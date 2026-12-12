@@ -177,6 +177,9 @@ drag it, then lock it again.
 
 - **Buff sets** you can switch between, a **Full Buff** or a **Refresh** on demand, and buffing from a
   buffbot.
+- **Your buffs:** pick a buff, then **Never Cast** or **Cast It**. **Add** takes a family or any spell's name
+  (Electric Bane, say). Protections and armor banes are cast by element: adding one ticks its element under
+  **Protections and armor**, and **Take Off** unticks it.
 - **Spell audit:** what you know and what's missing, by school and level.
 - **Buffing others:** answers players who tell you a word you choose, with a choice of who may ask. It uses
   your mana and components, and gets mana back as it goes.
@@ -225,6 +228,10 @@ drag it, then lock it again.
 - **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing
   **Add Selected** (which also notes where it stands). You can have several; **Try First** puts one at the top.
 - **Mule Is Here:** stand by a mule and press it, so Big Brother knows where to find it.
+- **Meet in the Marketplace:** for a mule that waits in the Marketplace, Big Brother goes by /mp and looks for it
+  there.
+- **A full mule** is passed over and the next one gets the rest. When every mule is full and your pack is full
+  too, **"When your pack is full and every mule is full too"** decides what happens, with the full-pack choices.
 - **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule) or **Mark Selected
   Junk** (salvaged). The same button again takes the mark off.
 - **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage

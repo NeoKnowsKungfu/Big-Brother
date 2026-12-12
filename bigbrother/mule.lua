@@ -7,6 +7,8 @@ local C = require("core")
 local MU = {}
 
 MU.DECIDE = { "both", "Big Brother's marks", "the loot profile" }
+-- When every mule refuses (too full): what the pack-full choices do, without "mule".
+MU.WHEN_FULL = { "stop looting, keep hunting", "marketplace", "marketplace, log out", "stop", "recall", "vendor", "keep" }
 MU.status = "Mule: no run yet"
 
 -- Never given or salvaged by the loot profile's say (a mark of yours still counts): what you use to play.
@@ -81,6 +83,18 @@ function MU.here(i)
 	m[i].at = p
 	keep_list(m)
 	return true, m[i].name .. " stands here: noted"
+end
+
+-- The mule picked waits in the Marketplace (Big Brother goes by /mp and looks for it there), or where it was
+-- last seen. Answers what it did.
+function MU.market(i)
+	local m = MU.list()
+	if m[i] == nil then
+		return false, "pick a mule in the list first"
+	end
+	m[i].mp = not m[i].mp
+	keep_list(m)
+	return true, m[i].name .. (m[i].mp and " is met in the Marketplace (by /mp)" or " is met where it was last seen")
 end
 
 -- Big Brother's marks, by item id: "keep" or "junk". Kept for the character.
@@ -227,23 +241,31 @@ local function salvage_all(list)
 end
 
 -- Gives the items to the mule in sight. Answers how many went, and the names of those that didn't.
+-- Gives the items to the mule in sight. Answers how many went, the names of those that can't be given
+-- (attuned), and the items the mule refused (too full, mostly), to try on another mule.
 local function give_all(list, mule)
-	local went, left = 0, {}
+	local went, left, refused = 0, {}, {}
 	for _, it in ipairs(list) do
 		if C.cancelled then
 			break
 		end
-		local ok = pawait(items.give(it.id, mule.id))
+		local ok, why = pawait(items.give(it.id, mule.id))
 		if ok then
 			went = went + 1
 			marks()[tostring(it.id)] = nil
 		else
-			left[#left + 1] = tostring(it.name)
+			local w = string.lower(tostring(why or ""))
+			if string.find(w, "attun", 1, true) or string.find(w, "bond", 1, true) or string.find(w, "can't be given", 1, true)
+				or string.find(w, "cannot be given", 1, true) then
+				left[#left + 1] = tostring(it.name)
+			else
+				refused[#refused + 1] = it
+			end
 		end
 		task.sleep(300)
 	end
 	C.save()
-	return went, left
+	return went, left, refused
 end
 
 -- Whether the character is away from a place (another landblock, or 30 m off).
@@ -259,8 +281,9 @@ local function moved(origin)
 end
 
 -- The whole run; inside a task. `reason` is said; Answers whether everything was given that was to be.
-function MU.run(reason)
+function MU.run(reason, full_pack)
 	local result = false
+	MU.full_pack, MU.resume = full_pack == true, false
 	local ran, busy = C.run("the mule run", function()
 		say("starting (%s)", reason)
 		local plan = MU.plan()
@@ -286,13 +309,30 @@ function MU.run(reason)
 		local p = game.player.position
 		local origin = plain(p)
 		local V, R = require("travel"), require("restock")
-		local mule, tried = nil, {}
+		local todo, given, cant, tried, met = plan.give, 0, {}, {}, {}
 		for _, m in ipairs(MU.list()) do
 			if C.cancelled then
 				return "stay"
+			elseif #todo == 0 then
+				break
 			end
-			mule = in_sight(m.name)
-			if mule == nil and m.at ~= nil then
+			local mule = in_sight(m.name)
+			if mule == nil and m.mp then
+				C.say("Mule: to the Marketplace for %s.", m.name)
+				local there = C.recall(function() return C.type("/mp") end)
+				if there then
+					C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
+					mule = in_sight(m.name)
+					if mule == nil and m.at ~= nil and math.floor(m.at.cell / 0x10000) == R.MARKET then
+						V.to(m.at)
+						C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
+						mule = in_sight(m.name)
+					end
+				end
+				if mule == nil then
+					tried[#tried + 1] = m.name .. " (not in the Marketplace: logged out?)"
+				end
+			elseif mule == nil and m.at ~= nil then
 				C.say("Mule: going to %s.", m.name)
 				local there, why = V.to(m.at)
 				if not there then
@@ -310,28 +350,59 @@ function MU.run(reason)
 			if mule ~= nil then
 				m.at = plain(mule.position) or m.at
 				keep_list(MU.list())
-				break
+				R.walk_to(function() return mule.id end, function() return (mule:distance() or 99) <= 3 end, false, "Mule")
+				local went, left, refused = give_all(todo, mule)
+				given = given + went
+				if went > 0 then
+					met[#met + 1] = mule.name
+				end
+				for _, n in ipairs(left) do
+					cant[#cant + 1] = n
+				end
+				if #refused > 0 then
+					tried[#tried + 1] = m.name .. " (full: refused " .. #refused .. ")"
+				end
+				todo = refused
 			end
 		end
-		if mule == nil then
+		local any_full = string.find(table.concat(tried, ","), "full:", 1, true) ~= nil
+		if given == 0 and not any_full then
 			say("no mule found%s", #tried > 0 and (": " .. table.concat(tried, ", ")) or ": add one on the Loot tab")
-			if origin ~= nil and moved(origin) then
-				R.go_back(origin)
-			end
-			return "stay"
+		else
+			say("gave %d items%s%s%s", given, #met > 0 and (" to " .. table.concat(met, " and ")) or "",
+				#cant > 0 and (", not given: " .. table.concat(cant, ", ") .. " (attuned)") or "",
+				#todo > 0 and string.format("; %d refused by every mule (full)", #todo) or "")
 		end
-		R.walk_to(function() return mule.id end, function() return (mule:distance() or 99) <= 3 end, false, "Mule")
-		local went, left = give_all(plan.give, mule)
-		say("gave %d items to %s%s", went, tostring(mule.name),
-			#left > 0 and (" (not given: " .. table.concat(left, ", ") .. "; attuned items can't be)") or "")
-		result = #left == 0
+		MU.left = #todo
+		result = #todo == 0 and #cant == 0 and (given > 0 or #plan.give == 0)
 		if C.cancelled then
 			return "stay"
 		end
-		if origin ~= nil then
+		if #todo > 0 and MU.full_pack then
+			-- Every mule full, and your pack too: what you chose for that.
+			local how = C.S.mule_full or MU.WHEN_FULL[1]
+			C.toast("Your mules are full too: %s.", how)
+			if how == "stop" then
+				return "stay"
+			elseif how == "recall" then
+				C.recall(function() return C.type("/ls") end)
+				return "stay"
+			elseif how == "marketplace" or how == "marketplace, log out" then
+				C.recall(function() return C.type("/mp") end)
+				if how == "marketplace, log out" then
+					pcall(function() require("death").logout() end)
+				end
+				return "stay"
+			end
+			-- Back to hunting, and Tank does this with the full pack until there is room.
+			require("tank").ask("bb_do", { what = "full_once", choice = how })
+			MU.resume = true
+		end
+		if origin ~= nil and moved(origin) then
 			local back, why = R.go_back(origin)
 			if not back then
 				C.say("Mule: not back where you started (%s).", tostring(why))
+				MU.resume = false
 				return "stay"
 			end
 		end

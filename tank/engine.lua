@@ -4373,6 +4373,8 @@ local function tick()
 	-- to, the macro stops (or recalls and stops).
 	local full = pack_full()
 	if not full then
+		-- (Room again: what Big Brother said to do with a full pack, when your mules were full, is done with.)
+		E.full_once = nil
 		E.full_trip_done, E.full_since = false, nil
 		if E.loot_off_full then
 			-- (OnFullPack "stop looting, keep hunting": room again, so looting again.)
@@ -4380,10 +4382,12 @@ local function tick()
 			E.note("there is room in your pack again: looting again")
 		end
 	end
-	local stop_looting = S.get("OnFullPack") == "stop looting, keep hunting"
+	-- What to do with a full pack: Big Brother may have said, for once (your mules were full too).
+	local how = E.full_once or S.get("OnFullPack")
+	local stop_looting = how == "stop looting, keep hunting"
 	-- (BigBrother: room made first, the main pack's items moved into the side packs; then nothing is done in the
 	-- middle of a fight, which is how a stop got the character killed.)
-	if full and S.get("EnableLooting") and E.profile ~= nil and S.get("OnFullPack") ~= "keep" and E.trip == nil then
+	if full and S.get("EnableLooting") and E.profile ~= nil and how ~= "keep" and E.trip == nil then
 		local line = pack.stack_step() or pack.cram_step()
 		if line ~= nil and not string.find(line, ": ", 1, true) then
 			set_state("Making room")
@@ -4401,19 +4405,19 @@ local function tick()
 			E.loot_off_full = true
 			E.note("your pack is full: looting is off until there is room; still hunting")
 		end
-	elseif S.get("EnableLooting") and E.profile ~= nil and full and S.get("OnFullPack") ~= "keep" and E.trip == nil then
-		if S.get("OnFullPack") == "vendor" and not E.full_trip_done then
+	elseif S.get("EnableLooting") and E.profile ~= nil and full and how ~= "keep" and E.trip == nil then
+		if how == "vendor" and not E.full_trip_done then
 			local line = E.vendor_trip("the pack is full")
 			if E.trip == nil then
 				give_in("the pack is full, and " .. line)
 				return
 			end
 			E.trip.full = true
-		elseif S.get("OnFullPack") == "marketplace" or S.get("OnFullPack") == "marketplace, log out" then
+		elseif how == "marketplace" or how == "marketplace, log out" then
 			-- BigBrother takes it from here.
-			E.stop(S.get("OnFullPack") == "marketplace" and "the pack is full: to the Marketplace" or "the pack is full: to the Marketplace to log out")
+			E.stop(how == "marketplace" and "the pack is full: to the Marketplace" or "the pack is full: to the Marketplace to log out")
 			return
-		elseif S.get("OnFullPack") == "mule" then
+		elseif how == "mule" then
 			-- BigBrother's mule run: keep items to a mule, junk salvaged, then back to hunting.
 			E.stop("the pack is full: to the mule")
 			return

@@ -49,7 +49,7 @@ The tests run under `texlua` (part of TeX Live), which includes a Lua 5.3 interp
 texlua tests/t2.lua bigbrother .
 ```
 
-The last line reports how many checks passed and failed. The harness also checks every window against
+The last line reports how many checks passed and failed. Tank's spell-family check runs on its own: `texlua tests/spells_family.lua`. The harness also checks every window against
 Pyreal's limits on nodes, depth and text.
 
 ## Regenerating the data

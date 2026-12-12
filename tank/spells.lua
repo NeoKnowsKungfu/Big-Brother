@@ -173,6 +173,47 @@ function M.refresh(in_task)
 			end
 		end
 	end
+	-- A wanted family none of whose numbered levels (nor its Incantation) is in the book: the spell table's level I
+	-- (or Incantation) of it gives its category and wording, and the known spells with both are the family's
+	-- (a character that knows only "Electric Bane", Lightning Bane's level 7). (BigBrother.)
+	if in_task and magic.find ~= nil then
+		local asked = 0
+		for key in pairs(wanted) do
+			if fresh[key] == nil then
+				asked = asked + 1
+				if asked % 10 == 0 then
+					__acx.sleep(0)
+				end
+				local template = nil
+				for _, name in ipairs({ key .. " i", "incantation of " .. key }) do
+					local ok, found = pcall(magic.find, name)
+					if ok and type(found) == "table" then
+						for _, sp in ipairs(found) do
+							if template == nil and sp.category ~= nil and sp.description ~= nil then
+								template = sp
+							end
+						end
+					end
+					if template ~= nil then
+						break
+					end
+				end
+				if template ~= nil then
+					local want = shape(template.description)
+					for i = 1, #cats do
+						if cats[i] == template.category and levels[i] > 0 and look(ids[i]) == want then
+							fresh[key] = fresh[key] or {}
+							table.insert(fresh[key], { id = ids[i], name = names[i], level = levels[i], category = cats[i], higher = true,
+								difficulty = diffs[i] or nil, mana = manas[i] or nil, school = schools[i] or nil })
+						end
+					end
+					if fresh[key] ~= nil then
+						family_category[key] = template.category
+					end
+				end
+			end
+		end
+	end
 	-- A family none of whose numbered levels (nor its Incantation) is in the book has no name to be found by:
 	-- a character that bought only the named level 7 ("Stamina to Mana Self" bought as its level 7 alone).
 	-- Those the macro restores vitals with are found by what their description says. (BigBrother.)

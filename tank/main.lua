@@ -607,6 +607,12 @@ function DO.buff(args)
 	end
 	return args.all and "casting every buff" or "casting the buffs you need"
 end
+-- What to do with a full pack this once, in place of OnFullPack, until there is room again (Big Brother, when
+-- your mules were full).
+function DO.full_once(args)
+	E.full_once = args.choice
+	return "with a full pack: " .. tostring(args.choice) .. ", until there is room"
+end
 function DO.cancel_buff()
 	local was = buffs.forcing()
 	buffs.cancel_force()
@@ -871,9 +877,53 @@ local function put_list(setting, name, on)
 	end
 	keep({ name = setting, value = table.concat(list, ", ") })
 end
+-- A protection or bane family: its element letter, and which of the profile's sets ("Prots" or "Banes") has it.
+local function element_of(family)
+	for _, which in ipairs({ "Prots", "Banes" }) do
+		for letter, f in pairs(which == "Prots" and buffs.PROTS or buffs.BANES) do
+			if string.lower(f) == string.lower(family) then
+				return letter, which
+			end
+		end
+	end
+	return nil
+end
+-- Turns an element of the profile's protections or banes on or off.
+local function set_element(which, letter, on)
+	local now, out = buffs.profile_letters(which), ""
+	for _, l in ipairs({ "S", "P", "B", "F", "C", "A", "L" }) do
+		local want = string.find(now, l, 1, true) ~= nil
+		if l == letter then
+			want = on
+		end
+		out = out .. (want and l or "")
+	end
+	keep({ name = "BuffProfile_" .. which, value = "Custom" })
+	keep({ name = "BuffProfile-" .. which, value = out })
+end
 function DO.buff_edit(args)
 	local f = string.match(tostring(args.family or ""), "^%s*(.-)%s*$")
 	assert(f ~= "" and not string.find(f, ",", 1, true), "name the buff first (Leadership Mastery Self, say)")
+	-- Protections and banes are cast by element (the Protections and Armor banes ticks), not from the list of
+	-- buffs: adding, casting or taking off one ticks or unticks its element. (BigBrother.)
+	local fam = spells.family_of(f) or f
+	local letter, which = element_of(fam)
+	if letter ~= nil then
+		fam = (which == "Prots" and buffs.PROTS or buffs.BANES)[letter]
+	end
+	if letter ~= nil and args.how ~= "never" then
+		local on = args.how ~= "remove"
+		set_element(which, letter, on)
+		put_list("ExcludedBuffs", fam, false)
+		put_list("AddedBuffs", fam, false)
+		put_list("BuffSpells", fam, false)
+		buffs.want_settings()
+		task.spawn(spells.refresh, true)
+		buffs.report.at = -100
+		local kind = which == "Prots" and "Protections" or "Armor banes"
+		return string.format("%s %s (%s, under %s)", fam, on and "is cast now" or "is no longer cast",
+			on and "its element is ticked" or "its element is unticked", kind)
+	end
 	if args.how == "never" then
 		put_list("ExcludedBuffs", f, true)
 	elseif args.how == "cast" then
