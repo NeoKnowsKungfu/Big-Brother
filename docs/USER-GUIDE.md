@@ -1,0 +1,388 @@
+# Big Brother User Guide
+
+Big Brother (version 2.2) is a plugin for the [Pyreal](https://github.com/jacobjohnston/pyreal) client for
+Asheron's Call, made for the Conquest server. It is one window for everything: it runs **Tank** (a
+VTank-style hunting, healing and looting bot) and adds everything around a hunt: resupply trips, banking,
+dailies, quests, safety checks and recovery when things go wrong.
+
+It reads your character (level, skills, spells, gear) and sets Tank up to suit, so a mage, a melee
+character and an archer each get sensible defaults.
+
+**Contents:** [Installing](#installing) · [The window](#the-window) · [Welcome](#welcome) · [Home](#home) ·
+[Lil Brother, hotkeys and commands](#lil-brother-hotkeys-and-commands) · [Hunt](#hunt) · [Buffs](#buffs) ·
+[Supplies and the bank](#supplies-and-the-bank) · [Loot](#loot) · [Fellow](#fellow) ·
+[Nav: places, routes, portals and travel](#nav-places-routes-portals-and-travel) · [Quests](#quests) ·
+[Progression](#progression) · [Conquest](#conquest) · [Settings and safety nets](#settings-and-safety-nets) ·
+[Where your files are](#where-your-files-are) · [Troubleshooting](#troubleshooting) · [Getting help](#getting-help)
+
+Throughout, **Good to know** points out limits and surprises.
+
+---
+
+## Installing
+
+1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
+2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
+3. If you have no Pyreal 0.5.0-preview.6 or newer, the setup offers to download it from Pyreal's GitHub
+   releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
+   shortcut on your desktop.
+4. Start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
+
+**Good to know**
+- Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
+  Click **More info**, then **Run anyway**.
+- Big Brother needs **Pyreal 0.5.0-preview.6 or newer**. On an older Pyreal it won't load.
+- Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
+  pause it and resume it, and Big Brother will say "Tank needs updating".
+- Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
+  folder.
+- If the setup doesn't work, press U, start Pyreal, open Plugins, and use **Install from File...** for
+  `files\Tank.zip` and `files\BigBrother.zip` in the setup folder.
+
+---
+
+## The window
+
+Open it from Pyreal's plugin bar, with Alt+Shift+B, or by typing `/buff`. It has twelve tabs: Welcome,
+Home, Buffs, Supplies, Loot, Fellow, Hunt, Nav, Quests, Progression, Conquest and Settings.
+
+- The **minimize** button rolls the window up to its title bar.
+- Big Brother's button on the plugin bar shows **running**, **paused** or **idle**.
+- **Pop-up messages** appear at the top of the screen for restocks due or done, dailies that become ready,
+  deaths, Lazy Mode tasks done and Tank reloads. Turn them off under Settings > Extra Settings.
+
+**Good to know**
+- Settings are kept **per character**. What Big Brother learns about the world (portals, saved quest spots)
+  is shared by all your characters on that world.
+
+---
+
+## Welcome
+
+An 11-step setup checklist with a **Go** button for each step, and a short guide to what every tab is for.
+Hide the tab under Settings > Extra Settings once you're set up.
+
+---
+
+## Home
+
+- **Bars:** health, stamina and mana.
+- **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
+- **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,
+  Resupply, Supplies, Profiles, LFG, Recover Body and Lil Brother.
+- **What Big Brother is doing:** restock, bank, fellowship and buffing status, and the next daily.
+- **Find a Setting:** type a word ("brain", "lifestone", "loot") to list every matching setting and button
+  and the tab it's on. Click a result to go there.
+
+**Hunting and monitoring**
+- **Monitor** heals and buffs you while you play yourself.
+- **Hunt** does that and fights too.
+- **Stop Hunting** stops the fighting but keeps healing and buffing you. **Stop Monitor** stops both.
+
+**Cancel All** stops everything at once:
+- whatever Big Brother is doing (a trip, corpse recovery, travel)
+- buffing others
+- Lazy Mode, Guide Me and the arrow
+- Tank's following, hunting and monitoring
+
+**Good to know**
+- After **Cancel All**, nothing heals you until you start Monitor or Hunt again.
+- The **Cancel** buttons on the other tabs (and Alt+Shift+X) cancel only Big Brother's own job, not Tank.
+- The Hunt and Monitor buttons change the moment you click. Tank takes a moment to get going; if it hasn't
+  within 20 seconds, the button goes back.
+- While Big Brother is busy (a trip, travel, corpse recovery), Tank's buttons don't act, and a pop-up says
+  so. Wait for it to finish, or press Cancel All.
+
+---
+
+## Lil Brother, hotkeys and commands
+
+**Lil Brother** is a small on-screen panel showing:
+- your bars and what's going on
+- where the arrow points and how far
+- Hunt, Monitor, Buff, Resupply, LFG and Cancel buttons
+
+**Less** and **More** switch between the full panel and a small one. To move it, type `/plugin huds unlock`,
+drag it, then lock it again.
+
+**Hotkeys** (change any of them under Settings > Hotkeys):
+
+| Keys | Does |
+|---|---|
+| Alt+Shift+H | Start or stop hunting |
+| Alt+Shift+M | Start or stop monitoring |
+| Alt+Shift+L | Show or hide Lil Brother |
+| Alt+Shift+K | Lil Brother smaller or bigger |
+| Alt+Shift+B | Open or close the Big Brother window |
+| Alt+Shift+R | Resupply now |
+| Alt+Shift+X | Cancel what Big Brother is doing |
+| Alt+Shift+N | Next step of the picked quest |
+| Alt+Shift+G | Go to the picked quest's step |
+
+**Commands:** `/buff help` lists them. Among them:
+- `/buff hunt`, `monitor`, `stop`, `now`, `full`, `loot`
+- `/buff follow`, `unfollow`, `rejoin`, `player`
+- `/buff lil`, `compact`, `window`, `next`, `quest`
+- `/buff restock`, `cancel`, `deposit`, `withdraw <pyreals>`, `bank`
+- `/buff dailies`, `gear`, `scan`, `body`, `spells`, `status`
+- `/buff go <name or coordinates>`
+
+**Good to know**
+- A changed hotkey takes effect about 3 seconds after you stop typing.
+
+---
+
+## Hunt
+
+- **Hunt Now checks:** before hunting, Big Brother checks you have a weapon, buffs, supplies and pack space,
+  and tells you what's missing. Press Hunt again within 10 seconds to hunt anyway.
+- **Why? window:** every reason Tank is or isn't hunting right now, each with its fix (also under Settings >
+  Extra Settings).
+- **Weapons and monsters:** your usual weapon (or wand), a weapon per monster, monster priorities, debuffs and
+  metas.
+- **Pets:** Summon pets, and the summoning mastery Tank summons for (Primalist, Necromancer or Naturalist),
+  with "pick up only essences of my mastery, from level" right beside it.
+- **Big Brother Mode:** after close calls or deaths it makes Tank safer: heal earlier, pull fewer, stay near
+  a fellow, or move to a safer spot. Your own settings come back when you turn it off, or after 45 calm
+  minutes.
+
+**When you die**
+- **With corpse recovery off,** Big Brother can stop, /ls to your lifestone, cast Lifestone Recall, go to
+  the Marketplace, or log out.
+- **Corpse recovery** (optionally rebuffing first) goes back for your body by the quickest way it knows (/ls,
+  Lifestone Recall, portals or walking), loots it, and logs out.
+- **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
+  lifestone you last used, which can be a different one.
+
+**DAFUQ: what just killed me**
+- For your last five deaths it keeps the last 45 seconds of combat and game text, with your health, stamina
+  and mana. It sums up who hit you and how hard, the biggest hits, and heals, resists and fizzles.
+- **Where each death's body is:** coordinates and the nearest town outdoors, or the dungeon indoors, and
+  whether you've opened it yet.
+- **Go to Body**, **Point the Arrow** and **Mark All Bodies** (map, radar and world).
+- **Print to Chat** and **Save to File**. Collect Logs includes them too.
+
+**Good to know**
+- The game's own `/corpse` only remembers your last outdoor death. DAFUQ covers indoor deaths and older
+  bodies, but only deaths since Big Brother 2.2.2.
+- Big Brother can't tell when the server has decayed a body, so an old one may say "not opened" and be gone.
+
+---
+
+## Buffs
+
+- **Buff sets** you can switch between, a **Full Buff** or a **Refresh** on demand, and buffing from a
+  buffbot.
+- **Spell audit:** what you know and what's missing, by school and level.
+- **Buffing others:** answers players who tell you a word you choose, with a choice of who may ask. It uses
+  your mana and components, and gets mana back as it goes.
+
+---
+
+## Supplies and the bank
+
+- **Restocking:** pick what to keep stocked (tapers, scarabs, mana charges, or any vendor item), with a Low
+  and a Target for each, typed or set with the -10 and +10 buttons.
+- **Ask me first** (on by default): when something drops to Low while hunting, Big Brother pops up
+  "Restock due" (again every 10 minutes) and goes only when you press **Resupply Now** (Alt+Shift+R).
+- **Resupply Now** fills everything up to its Target, and doesn't make the trip when everything is full.
+- **Vendors:** a default vendor, plus any NPC you add by selecting it; each item remembers which vendor
+  sells it.
+- **Pay from the bank:** uses /autobank so you don't carry pyreals.
+- **Coming back:** by lifestone, Marketplace or walking. **Big Brain Mode** works out the quickest way back,
+  such as Portal Recall to the hunting spot.
+- **Bank:** deposits automatically every so often, then stacks items of the same name (peas, tapers,
+  scarabs). **Stack Now** does it at once.
+
+**Good to know**
+- In a dungeon Big Brother **always** asks before a trip, so it never pulls you out of one by itself. With
+  "Ask me first" off, trips go by themselves outdoors only.
+- A trip that fails is retried 5 minutes later, and the Supplies tab says why nothing is going.
+
+---
+
+## Loot
+
+- **Loot profiles:** choose your VTank-style loot profile. Big Brother can make one for you.
+  **Loot Converter.html** (in the setup folder) turns VTank files into Pyreal's format.
+- **Always Loot:** ticks that add rules on top of your loot file without editing it: rares, set pieces,
+  items worth a set amount, Legendary cantrips (all, or only the ones you list), and more.
+- **Summoning:** keeps only the essences of your mastery (the same choice as on the Hunt tab's Pets), from a
+  level you choose up to 600, and caps how many you carry.
+- **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep
+  hunting with looting off until there's room.
+- **Item Scan:** reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
+  what matches your loot profile.
+
+**Good to know**
+- Tank's first setup chooses the LootSnob profile when Tank has it, and Tank's own basic profile otherwise.
+- Keep your own .utl files in `%APPDATA%\Pyreal\plugin-data\network.dereth.tank\profiles` (make the folder if
+  needed). Run a VTank file through the Loot Converter first.
+
+---
+
+## Fellow
+
+- **LFG:** finds and joins open fellowships.
+- **Rejoins** after a disconnect.
+- Shows each member's health, stamina and mana, and heals fellows, with marks of its own per member.
+- **Follows** a leader while hunting (**Follow and Hunt**) or only healing (**Start Following**).
+  **Stop Following**, or Cancel All, ends it.
+
+---
+
+## Nav: places, routes, portals and travel
+
+- **Find a place:** a name, a saved place, or coordinates such as `34.1S 80.7E`, and travel there.
+- **Saved places:** **Save Here**, then travel to them later.
+- **Routes:** record a route by walking it, or load a VTank .nav file.
+- **The arrow:** every trip points Pyreal's arrow where it's going. On the game's map, **Ctrl+click** travels
+  there and **Alt+click** points the arrow (turn this off on the Nav tab).
+- **Ledge drops:** "Trips may jump down ledges that cost up to this much health" (0, the default, never jumps down).
+
+**Travel** takes the shortest way it knows:
+- walking, and Pyreal's own routes
+- the Town Network
+- recalls (/ls, Lifestone Recall, Portal Recall)
+- chains of up to three portals, starting where you stand or at the Marketplace (/mp), and on through the
+  Subway (the Abandoned Mines portal) to its portals
+
+When it uses portals it says the way in chat, for example "Travel: /mp, Ayan Baqur Portal, then on foot
+(about 2 minutes)".
+
+**Portals**
+- Big Brother comes knowing 73 portals (every Marketplace floor, the Subway and others).
+- It learns each portal you go through and where it really leads ("Learn each portal I go through").
+- **Scan Portals** reads every portal you walk past: walk past each one without touching it, on every floor,
+  then press Stop Scan.
+- **Export Portals** writes them to a file to share.
+
+**Good to know**
+- A portal it has only scanned, which shows no coordinates, is used only when its name says the town it leads
+  to ("Portal to Ayan Baqur"). Going through it once teaches the rest.
+- A place inside a building counts as the building's spot on the map; a place inside a dungeon counts as the
+  dungeon's entrance.
+- Pyreal's arrow can't point into an area you aren't in. So for a place inside a building elsewhere, it
+  points at the building from outside; for a place inside a dungeon, at its entrance.
+
+---
+
+## Quests
+
+The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
+
+- **Every retail quest:** 779 quests from the Asheron's Call Community Wiki, each with its level, timer,
+  rewards and whole walkthrough, step by step, inside the game.
+- **Find and filter:** by quest, NPC, item or reward; by your level, ready now, not done yet, kill tasks,
+  group, solo, society, flagging, luminance or augmentation gems. Retired quests can be hidden.
+- **Your status:** **Read Timers** (or any /myquests list, including Pyreal's own Journal) shows which you've
+  done and when each is ready again.
+- **Getting there:** **Go There** travels to the quest giver (exact spots for about 400 of them) or to the
+  coordinates a step gives. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
+  **Save This Spot** for steps nobody wrote down. **Clear Marks** takes the marks down.
+- **Guide Me:** for any quest, takes you to each step in turn, points the arrow and shows that step's
+  walkthrough. Do what the step asks, then **Next Step** (Alt+Shift+N). Press Guide Me again to stop.
+- **Do It (Lazy Mode):** runs a kill task by itself (167 of them): gets it from the giver, hunts where the
+  walkthrough says (or at a spot you saved) until the game counts it done, and hands it in.
+
+**Good to know**
+- Big Brother hides the long /myquests list from your chat; Debug mode shows it.
+- Lazy Mode only runs kill tasks. Other quests are pointed to Guide Me.
+- Steps with no known place just show their walkthrough. Save This Spot fills the gap for next time, for all
+  your characters on the world.
+- The walkthroughs are the wiki's, so they can be out of date or describe retail rather than Conquest.
+
+---
+
+## Progression
+
+Three tabs of their own:
+
+- **Augmentations:** every XP augmentation and luminance aura, with what it does, its cost and whom to see
+  (**Go There**, **Point the Arrow**). Filter by kind and group, and hide the ones you've finished.
+- **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
+  how to get there.
+- **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,
+  tinkering, set pieces, wards), checks whether you can use a selected item and what would fix it, and makes
+  a loot profile for it.
+
+**Good to know**
+- Your augmentation count is read from your character for 51 of them. For the rest, use **I Have One More**
+  and **One Less**.
+- Point the Arrow always says what it did: where it points, or why it couldn't.
+
+---
+
+## Conquest
+
+Conquest's own content, kept up to date by hand as the server changes.
+
+- **Dailies and timers:** tracks Conquest's timed quests and stipends from /myquests (kill tasks, Edric Thane,
+  Ice Giants, Bellas gems, treasure maps, the Anti Parazi and Monroe stipends and more), shows what's ready
+  next, and pops up when one becomes ready.
+- **Lazy Mode:** for a kill task, it talks to the NPC, puts the task's monsters first, hunts at the kill spot
+  until the game's own count says done, hands it in, and tells you. It ignores chat, and goes back to hunting
+  if the NPC says the task isn't finished.
+- **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
+  which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
+- **Bank and character:** your balance and the server's character commands.
+
+---
+
+## Settings and safety nets
+
+- **Vitals:** when to heal, restore stamina and mana, and rest.
+- **Hotkeys:** see [above](#lil-brother-hotkeys-and-commands).
+- **Pop-up messages:** on by default.
+- **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
+  you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
+  answered at most every 30 seconds, and Big Brother tells you each time.
+- **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat.
+- **Recovery:**
+  - Big Brother and Tank rest before running out of Pyreal's time budget, and catch their own errors, so
+    Pyreal doesn't suspend them for errors.
+  - If Pyreal cuts Tank off anyway, Tank starts itself again and Big Brother reloads it, then puts it back to
+    hunting or monitoring.
+  - If it keeps happening, Tank stops hunting but keeps healing you, and warns you.
+  - **Reload Big Brother** does it by hand.
+- **Server questions:** a Yes or No the server asks after one of Big Brother's own actions (handing an item to
+  a quest giver, using a portal) is answered Yes. It never says Yes to an augmentation.
+- **Warnings:** low mana with nothing to restore it, a full pack, low supplies.
+- **Bugs? Contact Me!:** **Collect Logs** writes one report with everything needed to fix a problem.
+
+**Good to know**
+- **Stalk Me Mode** tells other players where you are. Set "who may ask" carefully, especially "anyone".
+- Debug mode is very chatty. Turn it on only to look into a problem.
+
+---
+
+## Where your files are
+
+| What | Where |
+|---|---|
+| Big Brother's files (DAFUQ saves, Collect Logs reports, portal exports) | `%APPDATA%\Pyreal\plugin-data\com.cyberchrist.bigbrother` |
+| Tank's files, your loot profiles, Tank's log | `%APPDATA%\Pyreal\plugin-data\network.dereth.tank` (profiles in `profiles`) |
+| Backups made by the setup | the "Pyreal plugin backups" folder in your user folder |
+
+---
+
+## Troubleshooting
+
+| Problem | Try |
+|---|---|
+| Big Brother doesn't load | Check you're running Pyreal 0.5.0-preview.6 or newer, and that both Tank and Big Brother are ticked |
+| "Tank isn't running" | Tick Tank on Pyreal's Plugins screen |
+| "Tank needs updating" | Install the Tank that came with this Big Brother (run the setup again) |
+| Hunt does nothing | Open the **Why?** window; or Big Brother may be busy, so press Cancel All |
+| Tank keeps being stopped by Pyreal | Big Brother reloads it by itself; if it says Tank stopped hunting, send Collect Logs |
+| Travel takes a long way | Make sure the portals on the way are known: take them once, or Scan Portals there |
+| Restock never goes | With "Ask me first" on, press Resupply Now; the Supplies tab says why nothing is going |
+| "Something went wrong (...)" | Turn on Debug mode, restart Pyreal, do it again, and send Collect Logs |
+
+---
+
+## Getting help
+
+Questions, ideas or bugs: **CyberChrist** on Discord, or open an issue on GitHub. Use **Settings > Bugs?
+Contact Me! > Collect Logs** and send the report with your message. If the problem is with Tank, include
+`tank-log-<your name>.txt` from Tank's folder too.

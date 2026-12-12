@@ -14,6 +14,7 @@ run the setup and press **I**. If you have no recent Pyreal, the setup offers to
 start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
 **U** in the setup undoes the install.
 
+Every feature, how to use it, and what to watch out for: **[the User Guide](docs/USER-GUIDE.md)**.
 What changed in each version: [bigbrother/whatsnew.txt](bigbrother/whatsnew.txt).
 
 ## What's here
@@ -26,6 +27,7 @@ What changed in each version: [bigbrother/whatsnew.txt](bigbrother/whatsnew.txt)
 | `tools/build.py` | Builds the installer from this repository |
 | `tools/mk*.py` | Regenerate the quest, place, spell and navigation data from their sources (see below) |
 | `tests/` | The test harness: runs Big Brother and Tank against a fake Pyreal |
+| `docs/` | The User Guide |
 
 ## Building the installer
 
