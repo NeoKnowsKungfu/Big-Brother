@@ -1,6 +1,6 @@
 # Big Brother User Guide
 
-Big Brother (version 2.2) is a plugin for the [Pyreal](https://github.com/jacobjohnston/pyreal) client for
+Big Brother (version 2.3) is a plugin for the [Pyreal](https://github.com/jacobjohnston/pyreal) client for
 Asheron's Call, made for the Conquest server. It is one window for everything: it runs **Tank** (a
 VTank-style hunting, healing and looting bot) and adds everything around a hunt: resupply trips, banking,
 dailies, quests, safety checks and recovery when things go wrong.
@@ -217,7 +217,26 @@ drag it, then lock it again.
 - **Item Scan:** reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
   what matches your loot profile.
 
+**Mules: what you keep to a mule, your junk salvaged**
+- **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing
+  **Add Selected** (which also notes where it stands). You can have several; **Try First** puts one at the top.
+- **Mule Is Here:** stand by a mule and press it, so Big Brother knows where to find it.
+- **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule) or **Mark Selected
+  Junk** (salvaged). The same button again takes the mark off.
+- **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage
+  rules are salvaged), or both.
+- **Mule Run Now** (or `/buff mule`): salvages the junk where you stand with your Ust, goes to the first mule on
+  the list that's logged in where it was last seen, gives it what you keep, and comes back.
+- **When your pack is full → mule** (Hunt tab) makes the run by itself whenever your pack fills, then goes back
+  to hunting.
+
 **Good to know**
+- Your mule must be **logged in** (a second Pyreal) and standing where Big Brother last saw it. A mule that isn't
+  there is skipped, and the next one on the list is tried.
+- By the loot profile, what you wear, components, kits, food, pyreals, trade notes, essences and what you restock
+  never go. Your own marks always count (except on what you wear).
+- Attuned items can't be given; they stay in your pack and are named.
+- Salvaging needs a Ust in your pack.
 - Tank's first setup chooses the LootSnob profile when Tank has it, and Tank's own basic profile otherwise.
 - Keep your own .utl files in `%APPDATA%\Pyreal\plugin-data\network.dereth.tank\profiles` (make the folder if
   needed). Run a VTank file through the Loot Converter first.
@@ -341,9 +360,9 @@ Conquest's own content, kept up to date by hand as the server changes.
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.
 - **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat.
-- **Gentle Mode** (for slower PCs): Big Brother takes smaller steps and leaves more of Pyreal's time budget unused,
-  so Pyreal doesn't cut it off. It turns on by itself the first time Big Brother runs past the time budget, and
-  stays on for that PC. Startup takes a little longer with it on.
+- **Gentle Mode** (on by default): Big Brother takes smaller steps and leaves more of Pyreal's time budget
+  unused, so Pyreal doesn't cut it off on slower PCs. Startup takes a little longer with it on. If your PC never
+  has trouble, you can turn it off for that PC; a time budget error turns it back on.
 - **Recovery:**
   - Big Brother and Tank rest before running out of Pyreal's time budget, and catch their own errors, so
     Pyreal doesn't suspend them for errors.
@@ -380,8 +399,9 @@ Conquest's own content, kept up to date by hand as the server changes.
 | "Tank isn't running" | Tick Tank on Pyreal's Plugins screen |
 | "Tank needs updating" | Install the Tank that came with this Big Brother (run the setup again) |
 | Hunt does nothing | Open the **Why?** window; or Big Brother may be busy, so press Cancel All |
-| Pyreal suspends Big Brother for its time budget (often at login) | Turn on **Gentle Mode** (Settings > Extra Settings), then `/plugin reload com.cyberchrist.bigbrother`. It turns on by itself after the first time, so it only happens once per PC |
+| Pyreal suspends Big Brother for its time budget (often at login) | Check **Gentle Mode** is on (Settings > Extra Settings; it is by default), then `/plugin reload com.cyberchrist.bigbrother`, and send Collect Logs if it happens again |
 | Tank keeps being stopped by Pyreal | Big Brother reloads it by itself; if it says Tank stopped hunting, send Collect Logs |
+| A mule run says "no mule found" | Log the mule in, stand by it and press **Mule Is Here** |
 | Travel takes a long way | Make sure the portals on the way are known: take them once, or Scan Portals there |
 | Restock never goes | With "Ask me first" on, press Resupply Now; the Supplies tab says why nothing is going |
 | "Something went wrong (...)" | Turn on Debug mode, restart Pyreal, do it again, and send Collect Logs |

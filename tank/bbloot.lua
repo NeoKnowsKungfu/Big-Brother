@@ -402,6 +402,26 @@ function DO.test(args)
 	return string.format("%s: %s, by the rule %s", tostring(o.name), (string.gsub(hit.action, "_", " ")), hit.name)
 end
 
+-- What the profile in use makes of each item, by id: { ["id"] = "keep" | "salvage" | "sell" | ... }, nothing for
+-- one it leaves. For Big Brother's mule run.
+function DO.classify(args)
+	assert(B.E.profile ~= nil, "no loot file is in use")
+	local out = {}
+	for i, id in ipairs(args.ids or {}) do
+		local o = game.world:get(id)
+		if o ~= nil then
+			local hit = B.E.profile:classify(o)
+			if hit ~= nil and hit.action ~= "none" then
+				out[tostring(id)] = hit.action
+			end
+		end
+		if i % 20 == 0 then
+			task.sleep(0)
+		end
+	end
+	return out
+end
+
 -- How the file stands.
 function B.info()
 	local w = open()

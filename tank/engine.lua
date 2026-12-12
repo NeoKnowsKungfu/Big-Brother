@@ -4413,6 +4413,10 @@ local function tick()
 			-- BigBrother takes it from here.
 			E.stop(S.get("OnFullPack") == "marketplace" and "the pack is full: to the Marketplace" or "the pack is full: to the Marketplace to log out")
 			return
+		elseif S.get("OnFullPack") == "mule" then
+			-- BigBrother's mule run: keep items to a mule, junk salvaged, then back to hunting.
+			E.stop("the pack is full: to the mule")
+			return
 		else
 			give_in(E.full_trip_done and "the pack is still full after the vendor" or "the pack is full")
 			return

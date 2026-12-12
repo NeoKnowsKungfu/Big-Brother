@@ -196,7 +196,7 @@ T.PAGES = {
 	pack = {
 		{ "CombineSalvage", "Combine salvage bags", "toggle" },
 		{ "ReadUnknownScrolls", "Read scrolls you don't know", "toggle" },
-		{ "OnFullPack", "When your pack is full (after moving loot into side packs)", "choice", { "marketplace", "marketplace, log out", "stop looting, keep hunting", "stop", "recall", "vendor", "keep" } },
+		{ "OnFullPack", "When your pack is full (after moving loot into side packs)", "choice", { "marketplace", "marketplace, log out", "mule", "stop looting, keep hunting", "stop", "recall", "vendor", "keep" } },
 	},
 	buffs = {
 		{ "EnableBuffing", "Keep your buffs up", "toggle" },

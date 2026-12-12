@@ -1,3 +1,10 @@
+# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.0, Tank 0.3.0+bb66)
+- Mules (Loot tab): add your mules by typing a name or by selecting one in the game (Add Selected, which also notes where it stands); Mule Is Here notes where a mule stands; Try First puts one at the top. A mule run salvages your junk where you stand (with your Ust), goes to the first mule on the list that's logged in where it was last seen, gives it what you keep, and comes back.
+- What goes and what's junk: your own marks (select an item in your pack, then Mark Selected Keep or Mark Selected Junk), your loot profile's Keep and Salvage rules, or both. By the profile, what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go; your marks always count.
+- Mule Run Now on the Loot tab, or /buff mule. Choose "mule" under When your pack is full (Hunt tab) to make the run whenever your pack fills, then go back to hunting.
+- Gentle Mode is now on by default, on every PC. Turn it off under Settings > Extra Settings if your PC never has time budget trouble; a time budget error turns it back on.
+- Tank 0.3.0+bb66: "mule" for a full pack, and tells Big Brother what your loot profile makes of each item.
+
 # 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.10, Tank 0.3.0+bb65)
 - Gentle Mode, for slower PCs: Big Brother takes smaller steps, leaves more of each frame's time budget unused, and pauses longer between the steps of starting up, so Pyreal doesn't cut it off. It turns on by itself the first time Big Brother runs past Pyreal's time budget, and stays on for that PC (Settings > Extra Settings turns it off).
 - Loot tab, Always Loot, Cantrips: "Legendary weapons: only" a kind you pick: casting (wands, staves, orbs), melee, or missile (bows, crossbows, atlatls, thrown). Weapons of the other two kinds with Legendaries are left, by rules at the very top of your loot file, so nothing below keeps them; armor and jewelry aren't affected. (This replaces 2.2.8's melee-and-missile-only tick.)

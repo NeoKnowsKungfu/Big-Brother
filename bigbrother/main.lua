@@ -38,6 +38,7 @@ local DQ = require("dafuq")
 local RQ = require("retail")
 local AU = require("augs")
 local MK = require("mk")
+local MU = require("mule")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -54,7 +55,7 @@ local win, portable
 -- Which tab each page is on, set as the window is built.
 local PAGE = {}
 -- What the player has typed or picked and not yet used.
-local typed = { new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
+local typed = { mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
@@ -194,7 +195,7 @@ local PAGES = {
 				{ { text = "Home", color = ACCENT }, "Health, stamina and mana; Quick Actions, Cancel All among them; this session's XP and progress; what Big Brother is doing" },
 				{ { text = "Buffs", color = ACCENT }, "Your own buffs and buff profiles; buffing other players who ask" },
 				{ { text = "Supplies", color = ACCENT }, "What to restock and from which vendor; how to come back (Big Brain Mode)" },
-				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot; Item Scan for trade bots" },
+				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot; Item Scan for trade bots; Mules: your keeps to a mule, your junk salvaged" },
 				{ { text = "Fellow", color = ACCENT }, "LFG and rejoining; following someone; healing your fellows" },
 				{ { text = "Hunt", color = ACCENT }, "Your weapon, and one per monster; pets; metas; priorities; Bitch Slap Mode; what to do when you die; DAFUQ: what killed you and where each body is" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
@@ -344,6 +345,17 @@ local PAGES = {
 					ui.label{ text = "Each tick adds a rule to the top of your loot file and saves it.", color = DIM, grow = 1 } }),
 		}
 		table.insert(page, box("Your pack", tank("pack")))
+		table.insert(page, box("Mules: what you keep to a mule, your junk salvaged",
+			ui.row{ ui.input{ id = "mule_name", text = "Mule's name", value = "", grow = 1 }, ui.button{ id = "mule_add", text = "Add" },
+				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
+			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Where it stands", grow = 1 } }, rows = {}, height = 4 },
+			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
+			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
+			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
+				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
+			ui.row{ ui.label{ id = "mule_status", text = MU.status, color = DIM, grow = 1 }, ui.button{ id = "mule_run", text = "Mule Run Now" },
+				ui.button{ id = "cancel12", text = "Cancel" } },
+			hint("A mule run salvages your junk where you stand (with your Ust), then goes to the first mule on the list that's logged in where it was last seen, gives it what you keep, and comes back. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -574,7 +586,7 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
-			ui.toggle{ id = "gentle", text = "Gentle Mode for slower PCs: smaller steps, so Pyreal doesn't cut Big Brother off (turns on by itself after a time budget error)", value = C.gentle_now },
+			ui.toggle{ id = "gentle", text = "Gentle Mode: smaller steps, so Pyreal doesn't cut Big Brother off on slower PCs (on by default; turns on again by itself after a time budget error)", value = C.gentle_now },
 			ui.row{ ui.toggle{ id = "debug", text = "Debug mode: print everything Big Brother and Tank do to chat", value = C.S.debug == true, grow = 1 },
 				ui.button{ id = "why_open", text = "Why? (what's in the way)" } },
 			hint("Off: Big Brother speaks only to answer you or when something goes wrong. Turn it on (and restart Pyreal) if something misbehaves, to see what happened."),
@@ -995,9 +1007,35 @@ local function picked_body()
 	return b, "Your body (" .. d.when .. ")"
 end
 
+-- Mules on the Loot tab.
+SUP.mule_i = nil
+local mule_counted = -100
+function SUP.show_mules()
+	if MU.changed or os.clock() - mule_counted > 5 then
+		MU.changed, mule_counted = false, os.clock()
+		local rows = {}
+		for _, m in ipairs(MU.list()) do
+			local where = "not known: stand by it and press Mule Is Here"
+			if m.at ~= nil then
+				local okw, w = pcall(function() return require("stalk").where(m.at) end)
+				where = okw and tostring(w) or "known"
+			end
+			rows[#rows + 1] = { m.name, where }
+		end
+		if #rows == 0 then
+			rows[1] = { "", { text = "No mules yet: type a name and press Add, or select your mule and press Add Selected.", color = DIM } }
+		end
+		set_rows("mules", rows)
+		local keep, junk = MU.marked()
+		set("mule_marks", "text", string.format("Marked: %d Keep, %d Junk", keep, junk))
+	end
+	set("mule_status", "text", MU.status)
+end
+
 local lines_shown = nil
 local function refresh()
 	pcall(SUP.show_dafuq)
+	pcall(SUP.show_mules)
 	set("home_restock", "text", "Restock: " .. R.status)
 	set("home_bank", "text", "Bank: " .. R.bank_status)
 	set("home_fellow", "text", "Fellowship: " .. F.status)
@@ -2231,6 +2269,37 @@ local CLICKS = {
 	p_compact = function() SUP.toggle_compact() end,
 	p_next = function() SUP.quest_next() end,
 	why_open = function() WY.open() end,
+	mule_add = function()
+		local ok, said = MU.add(typed.mule_name)
+		C.say("Mules: %s.", said)
+		if ok then
+			typed.mule_name = ""
+			set("mule_name", "value", "", "")
+		end
+	end,
+	mule_add_sel = function() C.say("Mules: %s.", select(2, MU.add_selected())) end,
+	mule_here = function() C.say("Mules: %s.", select(2, MU.here(SUP.mule_i or 0))) end,
+	mule_remove = function()
+		C.say("Mules: %s.", select(2, MU.remove(SUP.mule_i or 0)))
+		SUP.mule_i = nil
+	end,
+	mule_up = function()
+		local m = MU.list()
+		local i = SUP.mule_i or 0
+		if m[i] == nil then
+			C.say("Mules: pick a mule in the list first.")
+		elseif i > 1 then
+			table.insert(m, 1, table.remove(m, i))
+			pcall(function() store.world.bigbrother_mules = m end)
+			MU.changed, SUP.mule_i = true, 1
+			C.say("Mules: %s is tried first now.", m[1].name)
+		end
+	end,
+	mule_keep = function() C.say("%s.", select(2, MU.mark_selected("keep"))) end,
+	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
+	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
+	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
+	cancel12 = cancel,
 	body_to = function()
 		local b, label = picked_body()
 		if b ~= nil then
@@ -2948,6 +3017,8 @@ C.on("ui.selected", function(e)
 			page(f.page)
 			C.say("Find: \"%s\" is on the %s tab%s.", f.text, f.page == "restock" and "Supplies" or (f.page:gsub("^%l", string.upper)), f.box and (", in " .. f.box) or "")
 		end
+	elseif e.id == "mules" then
+		SUP.mule_i = row
 	elseif e.id == "vendors" then
 		SUP.vendor = row
 	elseif e.id == "places" then
@@ -2989,7 +3060,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { mule_decide = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -3014,6 +3085,17 @@ local function full_pack()
 	local stopped = was_running and not now
 	was_running = now
 	local why = tostring(t.why or "")
+	if stopped and string.find(why, "the pack is full: to the mule", 1, true) then
+		C.toast("Your pack is full: Big Brother is taking your keeps to your mule.")
+		C.spawn("mule", function()
+			if MU.run("your pack is full") then
+				T.act("hunt")
+			else
+				C.toast("Mule run didn't finish (%s). Hunting is stopped; empty your pack, then press Start Hunting.", MU.status)
+			end
+		end)
+		return
+	end
 	if not stopped or not string.find(why, "the pack is full: to the Marketplace", 1, true) then
 		return
 	end
@@ -3297,6 +3379,8 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		restock()
 	elseif w == "cancel" then
 		cancel()
+	elseif w == "mule" then
+		C.spawn("mule", MU.run, "you asked")
 	elseif w == "deposit" then
 		R.deposit()
 	elseif w == "withdraw" then
@@ -3389,7 +3473,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		C.say("Restock: %s. Bank: %s. Fellowship: %s.", R.status, R.bank_status, F.status)
 	else
 		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | gear | scan | body | spells | dailies | bank | go <name or coordinates>")
-		C.say("/buff restock | cancel | deposit | withdraw <pyreals> | rejoin | player | status")
+		C.say("/buff restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
 	end
 end)
 

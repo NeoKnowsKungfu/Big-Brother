@@ -1,0 +1,352 @@
+-- Mules: characters of yours that hold what you keep. A mule run salvages your junk where you stand, takes the
+-- items to keep to the first of your mules that is logged in where it was last seen, gives them, and comes back.
+-- What is kept and what is junk: Big Brother's own marks (Mark Selected Keep / Junk), the loot profile Tank uses
+-- (its Keep and Salvage rules), or both.
+
+local C = require("core")
+local MU = {}
+
+MU.DECIDE = { "both", "Big Brother's marks", "the loot profile" }
+MU.status = "Mule: no run yet"
+
+-- Never given or salvaged by the loot profile's say (a mark of yours still counts): what you use to play.
+local NEVER = { Container = true, Money = true, SpellComponent = true, HealingKit = true, Lockpick = true, Food = true,
+	Foci = true, TradeNote = true }
+
+local function trim(s)
+	return (string.gsub(tostring(s or ""), "^%s*(.-)%s*$", "%1"))
+end
+local function plain(p)
+	return p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x or 0, y = p.y or 0, z = p.z or 0 } or nil
+end
+
+-- Your mules, kept for the world (every character of yours there shares them): { name, at = place or nil }.
+function MU.list()
+	local ok, m = pcall(function() return store.world.bigbrother_mules end)
+	return ok and type(m) == "table" and m or {}
+end
+local function keep_list(m)
+	pcall(function() store.world.bigbrother_mules = m end)
+	MU.changed = true
+end
+
+-- Adds a mule by name (and where it stands, when known). Answers true, or false and why.
+function MU.add(name, at)
+	name = trim(name)
+	if name == "" then
+		return false, "type your mule's name, or select your mule in the game and press Add Selected"
+	end
+	local m = MU.list()
+	for _, x in ipairs(m) do
+		if string.lower(x.name) == string.lower(name) then
+			x.at = plain(at) or x.at
+			keep_list(m)
+			return true, x.name .. " is on the list already" .. (at and "; where it stands is noted" or "")
+		end
+	end
+	m[#m + 1] = { name = name, at = plain(at) }
+	keep_list(m)
+	return true, "added " .. name .. (at and ", where it stands now" or ". Stand by it and press Mule Is Here, so Big Brother knows where to find it")
+end
+
+-- The player selected in the game, added with where it stands.
+function MU.add_selected()
+	local o = game.selection()
+	if o == nil or o.name == nil or o.name == game.player.name or (o.class ~= nil and o.class ~= "Player") then
+		return false, "select your mule (a player) in the game first"
+	end
+	return MU.add(o.name, o.position)
+end
+
+function MU.remove(i)
+	local m = MU.list()
+	if m[i] == nil then
+		return false, "pick a mule in the list first"
+	end
+	local name = m[i].name
+	table.remove(m, i)
+	keep_list(m)
+	return true, "removed " .. name
+end
+
+-- The mule picked stands where you stand now.
+function MU.here(i)
+	local m = MU.list()
+	local p = plain(game.player.position)
+	if m[i] == nil then
+		return false, "pick a mule in the list first"
+	elseif p == nil then
+		return false, "your position can't be read"
+	end
+	m[i].at = p
+	keep_list(m)
+	return true, m[i].name .. " stands here: noted"
+end
+
+-- Big Brother's marks, by item id: "keep" or "junk". Kept for the character.
+local function marks()
+	C.S.marks = type(C.S.marks) == "table" and C.S.marks or {}
+	return C.S.marks
+end
+-- Marks the item selected in your pack; the same mark again takes it off. Answers what it did.
+function MU.mark_selected(kind)
+	local o = game.selection()
+	if o == nil or o.id == nil then
+		return false, "select an item in your pack first"
+	end
+	local mine = false
+	for _, it in ipairs(game.inventory.items()) do
+		mine = mine or it.id == o.id
+	end
+	if not mine then
+		return false, tostring(o.name) .. " isn't in your pack"
+	end
+	local m = marks()
+	local key = tostring(o.id)
+	if kind == nil or m[key] == kind then
+		m[key] = nil
+		C.save()
+		MU.changed = true
+		return true, tostring(o.name) .. ": mark taken off"
+	end
+	m[key] = kind
+	C.save()
+	MU.changed = true
+	return true, string.format("%s marked %s", tostring(o.name), kind == "keep" and "Keep (goes to your mule)" or "Junk (salvaged)")
+end
+-- Marks on items still carried, and how many of each.
+function MU.marked()
+	local m, keep, junk, here = marks(), 0, 0, {}
+	for _, it in ipairs(game.inventory.items()) do
+		local k = m[tostring(it.id)]
+		if k ~= nil then
+			here[tostring(it.id)] = k
+			if k == "keep" then
+				keep = keep + 1
+			else
+				junk = junk + 1
+			end
+		end
+	end
+	-- Marks on items no longer carried go.
+	local gone = false
+	for id in pairs(m) do
+		if here[id] == nil then
+			m[id], gone = nil, true
+		end
+	end
+	if gone then
+		C.save()
+	end
+	return keep, junk
+end
+
+-- What a run would do: { give = { item, ... }, salvage = { item, ... } }. Inside a task (the profile is Tank's).
+function MU.plan()
+	local how = C.S.mule_decide or MU.DECIDE[1]
+	local use_marks = how ~= "the loot profile"
+	local use_profile = how ~= "Big Brother's marks"
+	local restocked = {}
+	for _, i in ipairs(C.all_items()) do
+		restocked[i.name] = true
+	end
+	local m = marks()
+	local give, salvage, ask = {}, {}, {}
+	for _, it in ipairs(game.inventory.items()) do
+		local worn = (it.wielder or 0) ~= 0
+		local mark = use_marks and m[tostring(it.id)] or nil
+		if worn then
+			-- Never what you wear or wield.
+		elseif mark == "keep" then
+			give[#give + 1] = it
+		elseif mark == "junk" then
+			salvage[#salvage + 1] = it
+		elseif use_profile and not NEVER[it.class or ""] and not restocked[it.name or ""] and it.name ~= "Ust"
+			and not string.find(it.name or "", "Essence (", 1, true) then
+			ask[#ask + 1] = it
+		end
+	end
+	if #ask > 0 then
+		local ids = {}
+		for i, it in ipairs(ask) do
+			ids[i] = it.id
+		end
+		local ok, said = require("tank").ask("bb_loot", { what = "classify", ids = ids })
+		if ok and type(said) == "table" then
+			for _, it in ipairs(ask) do
+				local a = said[tostring(it.id)]
+				if a == "keep" or a == "keep_up_to" then
+					give[#give + 1] = it
+				elseif a == "salvage" then
+					salvage[#salvage + 1] = it
+				end
+			end
+		elseif not ok then
+			C.say("Mule: the loot profile couldn't be asked (%s); only your marks count this time.", tostring(said))
+		end
+	end
+	return { give = give, salvage = salvage }
+end
+
+local function say(fmt, ...)
+	MU.status = "Mule: " .. string.format(fmt, ...)
+	C.say("%s.", MU.status)
+end
+
+-- Your mule in sight, or nil.
+local function in_sight(name)
+	return game.world:first({ name = name, class = "Player", sort = "distance" })
+end
+
+-- Salvages the items with the Ust in your pack, a few at a time. Answers how many were salvaged.
+local function salvage_all(list)
+	local ust = false
+	for _, it in ipairs(game.inventory.items()) do
+		ust = ust or it.name == "Ust"
+	end
+	if not ust then
+		say("no Ust in your pack, so %d junk items weren't salvaged", #list)
+		return 0
+	end
+	local done = 0
+	for i = 1, #list, 8 do
+		local ids = {}
+		for j = i, math.min(#list, i + 7) do
+			ids[#ids + 1] = list[j].id
+		end
+		local ok = pawait(items.salvage(ids))
+		if ok then
+			done = done + #ids
+		end
+		if C.cancelled then
+			break
+		end
+		task.sleep(500)
+	end
+	return done
+end
+
+-- Gives the items to the mule in sight. Answers how many went, and the names of those that didn't.
+local function give_all(list, mule)
+	local went, left = 0, {}
+	for _, it in ipairs(list) do
+		if C.cancelled then
+			break
+		end
+		local ok = pawait(items.give(it.id, mule.id))
+		if ok then
+			went = went + 1
+			marks()[tostring(it.id)] = nil
+		else
+			left[#left + 1] = tostring(it.name)
+		end
+		task.sleep(300)
+	end
+	C.save()
+	return went, left
+end
+
+-- Whether the character is away from a place (another landblock, or 30 m off).
+local function moved(origin)
+	local p = game.player.position
+	if p == nil or p.cell == nil then
+		return false
+	end
+	if math.floor(p.cell / 0x10000) ~= math.floor(origin.cell / 0x10000) then
+		return true
+	end
+	return ((p.x or 0) - origin.x) ^ 2 + ((p.y or 0) - origin.y) ^ 2 > 900
+end
+
+-- The whole run; inside a task. `reason` is said; Answers whether everything was given that was to be.
+function MU.run(reason)
+	local result = false
+	local ran, busy = C.run("the mule run", function()
+		say("starting (%s)", reason)
+		local plan = MU.plan()
+		if #plan.give == 0 and #plan.salvage == 0 then
+			say("nothing to give or salvage")
+			result = true
+			return
+		end
+		if #plan.salvage > 0 then
+			local n = salvage_all(plan.salvage)
+			if n > 0 then
+				C.say("Mule: salvaged %d junk items.", n)
+			end
+		end
+		if C.cancelled then
+			return "stay"
+		end
+		if #plan.give == 0 then
+			say("junk salvaged; nothing to give")
+			result = true
+			return
+		end
+		local p = game.player.position
+		local origin = plain(p)
+		local V, R = require("travel"), require("restock")
+		local mule, tried = nil, {}
+		for _, m in ipairs(MU.list()) do
+			if C.cancelled then
+				return "stay"
+			end
+			mule = in_sight(m.name)
+			if mule == nil and m.at ~= nil then
+				C.say("Mule: going to %s.", m.name)
+				local there, why = V.to(m.at)
+				if not there then
+					tried[#tried + 1] = m.name .. " (" .. tostring(why) .. ")"
+				else
+					C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
+					mule = in_sight(m.name)
+					if mule == nil then
+						tried[#tried + 1] = m.name .. " (not there: logged out?)"
+					end
+				end
+			elseif mule == nil then
+				tried[#tried + 1] = m.name .. " (where it stands isn't known)"
+			end
+			if mule ~= nil then
+				m.at = plain(mule.position) or m.at
+				keep_list(MU.list())
+				break
+			end
+		end
+		if mule == nil then
+			say("no mule found%s", #tried > 0 and (": " .. table.concat(tried, ", ")) or ": add one on the Loot tab")
+			if origin ~= nil and moved(origin) then
+				R.go_back(origin)
+			end
+			return "stay"
+		end
+		R.walk_to(function() return mule.id end, function() return (mule:distance() or 99) <= 3 end, false, "Mule")
+		local went, left = give_all(plan.give, mule)
+		say("gave %d items to %s%s", went, tostring(mule.name),
+			#left > 0 and (" (not given: " .. table.concat(left, ", ") .. "; attuned items can't be)") or "")
+		result = #left == 0
+		if C.cancelled then
+			return "stay"
+		end
+		if origin ~= nil then
+			local back, why = R.go_back(origin)
+			if not back then
+				C.say("Mule: not back where you started (%s).", tostring(why))
+				return "stay"
+			end
+		end
+		pcall(function()
+			if C.S.toasts ~= false then
+				ui.toast(MU.status, 6)
+			end
+		end)
+	end)
+	if not ran then
+		say("can't start: %s", tostring(busy))
+		return false
+	end
+	return result
+end
+
+
+return MU

@@ -427,6 +427,8 @@ local function go_back(origin)
 	return R.walk_to(function() return origin end, function() return false end, true)
 end
 
+R.go_back = go_back
+
 -- The whole trip. Call inside a task. Answers whether it restocked.
 function R.trip(reason)
 	local done = false

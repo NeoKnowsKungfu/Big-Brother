@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "2.2.10"
+C.VERSION = "2.3.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb65"
+C.TANK_VERSION = "0.3.0+bb66"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -248,9 +248,12 @@ end
 local LIMIT = 100
 C.work, C.work_frame = 0, -1
 -- Gentle Mode, for slower PCs: smaller steps, more of the budget left over, and a longer pause between the
--- steps of starting up. Kept for this PC (store.global); turned on by itself after a time budget error.
-C.gentle_now = false
-pcall(function() C.gentle_now = store.global.bigbrother_gentle == true end)
+-- steps of starting up. On unless turned off for this PC (store.global); turned on again by a time budget error.
+function C.gentle_saved()
+	local ok, g = pcall(function() return store.global.bigbrother_gentle end)
+	return not (ok and g == false)
+end
+C.gentle_now = C.gentle_saved()
 function C.set_gentle(on)
 	C.gentle_now = on == true
 	pcall(function() store.global.bigbrother_gentle = C.gentle_now end)

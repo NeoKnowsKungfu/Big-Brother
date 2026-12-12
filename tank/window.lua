@@ -122,7 +122,7 @@ W.PAGES = {
 		{ "AutoStack", "Stack", "toggle" },
 		{ "AutoCram", "Cram into side packs", "toggle" },
 		{ "MinFreeSlots", "Pack full below (slots)", "number", { 0, 50, 1 } },
-		{ "OnFullPack", "When the pack is full", "choice", { "stop", "recall", "vendor", "keep", "stop looting, keep hunting" } },
+		{ "OnFullPack", "When the pack is full", "choice", { "stop", "recall", "vendor", "keep", "stop looting, keep hunting", "mule" } },
 		{ "CorpseOpenTimeoutSeconds", "Open again after (s)", "number", { 1, 120, 1 } },
 		{ "BlacklistCorpseOpenAttemptCount", "Tries at opening", "number", { 1, 100, 1 } },
 		{ "BlacklistCorpseOpenTimeoutSeconds", "Then leave it (s)", "number", { 10, 3600, 10 } },
