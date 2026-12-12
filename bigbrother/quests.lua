@@ -194,6 +194,7 @@ local function known_for(quest)
 	end
 	matched[quest] = false
 	for _, k in ipairs(Q.known()) do
+		C.breathe(1)
 		for _, w in ipairs(k.words) do
 			if string.find(quest, w, 1, true) then
 				matched[quest] = k
@@ -271,6 +272,7 @@ function Q.build_list(hidden)
 	end
 	local now = os.time()
 	for quest, t in pairs(D.timers) do
+		C.breathe(2)
 		local k = known_for(quest)
 		local e = k ~= nil and (by[k.key] or entry(k.key, k.name, k)) or entry(quest, readable(quest, t.text))
 		local left = t.last + t.delta - now
@@ -311,6 +313,7 @@ local UNIT = { k = 1e3, m = 1e6, b = 1e9 }
 function Q.worth(list)
 	local sum = { lum = 0, coins = 0, mmd = 0, xp = 0 }
 	for _, e in ipairs(list) do
+		C.breathe(2)
 		local g = e.ready and G.by(e.key) or nil
 		local text = g and g.reward and string.lower(g.reward) or nil
 		if text ~= nil then

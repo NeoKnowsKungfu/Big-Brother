@@ -1,4 +1,8 @@
-# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.1, Tank 0.3.0+bb66)
+# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.2, Tank 0.3.0+bb66)
+- More protection against Pyreal's time budget (the "Ran past Pyreal's time budget in: Window" and "in: Dailies" errors):
+  - Every change Big Brother makes to its window now checks how much time is left and pauses before it runs out, so a big update is spread over several frames instead of done at once.
+  - The Conquest guide was copied whole for every lookup, many times a second while working out the dailies and what the ready ones pay; it's now kept and only rebuilt when you edit the guide.
+  - The window's pages are only updated while the window is open (and every 10 seconds while it's closed); Lil Brother, the Home bars and Tank's settings still update every second.
 - Fixed: time budget errors with Lazy Mode and dailies on slower PCs and on characters with long quest histories. A /myquests list (from Read Timers, Lazy Mode or Pyreal's Journal) was saved again after every one of its hundreds of lines; it's now saved once, when the list ends. The dailies list, which Lazy Mode looks at every second, is built once every two seconds at most instead of several times a second.
 - Mules (Loot tab): add your mules by typing a name or by selecting one in the game (Add Selected, which also notes where it stands); Mule Is Here notes where a mule stands; Try First puts one at the top. A mule run salvages your junk where you stand (with your Ust), goes to the first mule on the list that's logged in where it was last seen, gives it what you keep, and comes back.
 - What goes and what's junk: your own marks (select an item in your pack, then Mark Selected Keep or Mark Selected Junk), your loot profile's Keep and Salvage rules, or both. By the profile, what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go; your marks always count.

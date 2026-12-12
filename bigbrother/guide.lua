@@ -3,6 +3,7 @@
 -- of the Marketplace portal there; `market`: in the Marketplace; `person`: a word of whom to look for.
 -- `level` and `enl`: what it asks of a character.
 
+local C = require("core")
 local G = {}
 
 G.KINDS = { "Everything", "Quests", "Boss fights", "Hunting areas", "Marketplace", "Getting started" }
@@ -121,20 +122,35 @@ local function own()
 	end
 	return mine
 end
+-- G.all's answer, and its entries by id, kept until the guide changes (it was built afresh for every lookup).
+local cache, by_id = nil, nil
 local function keep()
 	pcall(function() store.world.bigbrother_guide = mine end)
 	G.changed = true
+	cache, by_id = nil, nil
 end
 function G.reload()
 	mine = nil
 	G.changed = true
+	cache, by_id = nil, nil
 end
 
 -- Every entry, the player's changes made.
 function G.all()
+	if cache == nil then
+		cache = G.build_all()
+		by_id = {}
+		for _, e in ipairs(cache) do
+			by_id[e.id] = by_id[e.id] or e
+		end
+	end
+	return cache
+end
+function G.build_all()
 	local m, out = own(), {}
 	for _, g in ipairs(G.LIST) do
 		if not m.removed[g.id] then
+			C.breathe(2)
 			local e = {}
 			for k, v in pairs(g) do
 				e[k] = v
@@ -160,12 +176,8 @@ function G.all()
 	return out
 end
 function G.by(id)
-	for _, e in ipairs(G.all()) do
-		if e.id == id then
-			return e
-		end
-	end
-	return nil
+	G.all()
+	return by_id[id]
 end
 
 -- Saves `fields` for entry `id` (nil: a new one). Answers its id.

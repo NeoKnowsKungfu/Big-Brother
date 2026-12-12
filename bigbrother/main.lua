@@ -759,6 +759,8 @@ local function put(w, name, id, key, value, mark)
 		end
 		shown[k] = mark
 		n[key] = value
+		-- Each change goes to Pyreal: a pause before the time budget runs out (where a pause can be taken).
+		C.breathe(5)
 	end
 end
 local function set(id, key, value, mark)
@@ -768,6 +770,7 @@ end
 local function set_rows(id, rows)
 	local marks = {}
 	for i, r in ipairs(rows) do
+		C.breathe(1)
 		local cells = {}
 		for j, c in ipairs(r) do
 			cells[j] = type(c) == "table" and (c.text .. (c.color or "")) or tostring(c)
@@ -1125,6 +1128,7 @@ local function refresh_dailies()
 	Q.shown = {}
 	local list = Q.list()
 	for i, e in ipairs(list) do
+		C.breathe(1)
 		Q.shown[i] = e.key
 		if e.key == Q.chosen then
 			at = i
@@ -2074,6 +2078,7 @@ local function page(name)
 		win:get("tabs").selected = PAGE[name]
 	end
 	win:show()
+	SUP.main_open = true
 end
 local function go(name)
 	return function() page(name) end
@@ -3617,14 +3622,20 @@ C.spawn("main", function()
 				try("Fellowship", F.tick)
 				try("Restock", R.tick)
 				try("Window", refresh_home)
-				try("Window", refresh)
+				-- The window's pages, while it's open (and now and then while it's closed, so they're right when it opens).
+				local seen = SUP.main_open or turn % 10 == 0
+				if seen then
+					try("Window", refresh)
+				end
 				try("Tank's settings", refresh_tank)
-				try("Fellowship page", refresh_fellow)
-				try("Buffs page", refresh_buffs_page)
-				try("Metas", refresh_metas)
-				try("Weapons", refresh_arms)
-				try("Loot file", refresh_loot)
-				try("Quests", refresh_quests)
+				if seen then
+					try("Fellowship page", refresh_fellow)
+					try("Buffs page", refresh_buffs_page)
+					try("Metas", refresh_metas)
+					try("Weapons", refresh_arms)
+					try("Loot file", refresh_loot)
+					try("Quests", refresh_quests)
+				end
 				if SUP.hotkeys_changed ~= nil and os.clock() - SUP.hotkeys_changed > 3 then
 					-- A changed key takes once the window is declared again (after the typing stops).
 					SUP.hotkeys_changed = nil
