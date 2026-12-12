@@ -114,6 +114,9 @@ local function set_of(n)
 end
 local ARMOR, CLOTHING, WAND = 2, 3, 31
 local MELEE, MISSILE = 1, 9
+-- The kinds of weapon, and for each the two kinds a "Legendary weapons: only" tick leaves (the first tells it apart).
+local LEG_KINDS = { "casting (wands, staves, orbs)", "melee", "missile (bows, crossbows, atlatls, thrown)" }
+local LEG_WEAPONS = { [LEG_KINDS[1]] = { MELEE, MISSILE }, [LEG_KINDS[2]] = { MISSILE, WAND }, [LEG_KINDS[3]] = { WAND, MELEE } }
 -- The rends' flags, and the other imbues'.
 local RENDS, IMBUES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x100 + 0x200 + 0x4000, 0x1 + 0x2 + 0x4
 
@@ -131,10 +134,20 @@ X.GROUPS = {
 			return string.match(tostring(s or ""), "^%^Legendary %((.*)%)$") and string.gsub(string.match(s, "^%^Legendary %((.*)%)$"), "|", ", ") or nil
 		end },
 		{ "legskip", "Leave every other Legendary", function() return { leave(spell("^Legendary ")) } end, order = -1 },
-		-- On top of the file, so no rule below (the profile's own included) keeps them.
-		{ "legnoweap", "Never Legendary melee or missile weapons (bows, crossbows, atlatls, thrown)", function()
-			return { leave(spell("^Legendary "), class(MELEE)), leave(spell("^Legendary "), class(MISSILE)) }
-		end, order = 1 },
+		-- Weapons with Legendaries of the other two kinds left, on top of the file, so no rule below (the profile's own
+		-- included) keeps them. Each choice's first rule names a different kind, so the choice can be read back.
+		{ "legweap", "Legendary weapons: only", function(_, _, choice)
+			local others = LEG_WEAPONS[choice] or LEG_WEAPONS[LEG_KINDS[1]]
+			return { leave(class(others[1]), spell("^Legendary ")), leave(class(others[2]), spell("^Legendary ")) }
+		end, order = 1, choice = LEG_KINDS,
+		read_choice = function(s)
+			for kind, others in pairs(LEG_WEAPONS) do
+				if tostring(others[1]) == tostring(s) then
+					return kind
+				end
+			end
+			return nil
+		end },
 		{ "legmage", "Caster Legendaries", function() return { keep(spell("^Legendary (Void Magic|War Magic|Life Magic|Creature Enchantment|Item Enchantment|Summoning|Mana Conversion|Focus|Willpower|Hermetic Link|Spirit Thirst)")) } end },
 		{ "epic1", "Any Epic", function() return { keep(spell("^Epic ")) } end },
 		{ "epic2", "2+ Epics", function() return { keep(spells("^Epic ", 2)) } end },

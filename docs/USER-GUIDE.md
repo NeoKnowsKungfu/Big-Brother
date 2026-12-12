@@ -207,8 +207,9 @@ drag it, then lock it again.
   **Loot Converter.html** (in the setup folder) turns VTank files into Pyreal's format.
 - **Always Loot:** ticks that add rules on top of your loot file without editing it: rares, set pieces,
   items worth a set amount, Legendary cantrips (all, caster ones, or only the ones you list), and more.
-  **Never Legendary melee or missile weapons** sits above every other rule, so with it on you keep Legendary
-  wands, armor and jewelry but never Legendary swords, bows, crossbows, atlatls or thrown weapons.
+  **Legendary weapons: only** a kind you pick (casting, melee, or missile) leaves Legendary weapons of the
+  other two kinds. Its rules sit above every other rule, your profile's included, so nothing keeps them.
+  Armor and jewelry aren't affected.
 - **Summoning:** keeps only the essences of your mastery (the same choice as on the Hunt tab's Pets), from a
   level you choose up to 600, and caps how many you carry.
 - **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep
