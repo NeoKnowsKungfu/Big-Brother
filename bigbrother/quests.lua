@@ -63,8 +63,11 @@ end
 -- Kept with the character: timers[quest] = { last, delta, solves, text }; info[key] = { npc, who, spot, route,
 -- hidden, done }; own = the names the player added.
 local D = { timers = {}, info = {}, own = {} }
+-- Q.list's answers, kept for a moment (Lazy Mode and the window ask often; building it is work): by hidden.
+local lists = {}
 
 function Q.load()
+	lists = {}
 	local ok, saved = pcall(function() return store.character.bigbrother_quests end)
 	D = { timers = {}, info = {}, own = {} }
 	if ok and type(saved) == "table" then
@@ -80,6 +83,21 @@ end
 local function save()
 	store.character.bigbrother_quests = D
 	Q.changed = true
+	lists = {}
+end
+-- Saved once the lines stop coming: a /myquests list is hundreds of lines, and saving it all after each one
+-- ran past Pyreal's time budget on slower PCs.
+local save_due = 0
+local function save_soon()
+	lists = {}
+	Q.changed = true
+	save_due = save_due + 1
+	local mine = save_due
+	task.after(1500, function()
+		if mine == save_due then
+			pcall(save)
+		end
+	end)
 end
 
 -- What /myquests last said of a quest name (lower case): { last, delta, solves }, or nil; and when it was read.
@@ -138,7 +156,7 @@ C.on("chat.line", function(e)
 		Q.hear(text)
 		passive_at = os.time()
 		D.read_at = passive_at
-		save()
+		save_soon()
 	end
 	if not (C.S and C.S.debug) then
 		pcall(chat.hide, e)
@@ -223,6 +241,16 @@ end
 
 -- The dailies, the ready ones first: each { key, name, status, left, who, npc, spot, route }.
 function Q.list(hidden)
+	local key = hidden == true and "hidden" or "shown"
+	local kept = lists[key]
+	if kept ~= nil and os.clock() - kept.at < 2 then
+		return kept.list
+	end
+	local list = Q.build_list(hidden)
+	lists[key] = { at = os.clock(), list = list }
+	return list
+end
+function Q.build_list(hidden)
 	local by, out = {}, {}
 	local function entry(key, name, k)
 		local i = D.info[key] or {}

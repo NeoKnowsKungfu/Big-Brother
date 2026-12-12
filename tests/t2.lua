@@ -403,6 +403,9 @@ items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.."
 LOG={};click("mule_run");pump(80);ok(has("SALVAGE 902") and has("GIVE 901 TO 950") and has("GIVE 906 TO 950") and not has("GIVE 905") and not has("GIVE 904") and MUx.status:find("gave 2 items to MyMule",1,true),"a mule run: junk salvaged, keeps given: "..table.concat(LOG," | "):sub(1,400))
 W[n]=nil;LOG={};click("mule_run");pump(40);ok(MUx.status:find("no mule found",1,true) and MUx.status:find("Packrat",1,true),"no mule there is said: "..MUx.status)
 game.inventory.items,game.selection,Tk.ask,items=oinv,osel,oask,oitems;pcall(function() store.world.bigbrother_mules=nil end);C.S.marks={} end
+do local real=store.character;local writes=0;store.character=setmetatable({},{__index=real,__newindex=function(_,k,v) if k=="bigbrother_quests" then writes=writes+1 end;real[k]=v end})
+for i=1,300 do fire("chat.line",{kind="system",text="somequest"..i.." - 1 solves ("..(os.time()-100)..')"" -1 72000'}) end
+local after=writes;pump(5);ok(after==0 and writes==1 and require("quests").flag("somequest300")~=nil,"a 300-line /myquests list is saved once, after it ends: "..after.." then "..writes);store.character=real end
 do local Xl=require("loot");local tk=Xl.TICKS.legweap;local seen={}
 for _,kind in ipairs(tk.choice) do local rs=tk[3](nil,nil,kind);local first=rs[1].reqs[1][2][1];seen[first]=true;ok(#rs==2 and rs[1].action==0 and rs[2].action==0 and tk.read_choice(first)==kind,"Legendary weapons, only "..kind..": the other two kinds left, and read back") end
 local c=0;for _ in pairs(seen) do c=c+1 end;ok(tk.order==1 and c==3,"each kind tells itself apart, on top of the file") end
