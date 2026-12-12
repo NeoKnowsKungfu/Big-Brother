@@ -1,4 +1,5 @@
-# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.9, Tank 0.3.0+bb65)
+# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.10, Tank 0.3.0+bb65)
+- Gentle Mode, for slower PCs: Big Brother takes smaller steps, leaves more of each frame's time budget unused, and pauses longer between the steps of starting up, so Pyreal doesn't cut it off. It turns on by itself the first time Big Brother runs past Pyreal's time budget, and stays on for that PC (Settings > Extra Settings turns it off).
 - Loot tab, Always Loot, Cantrips: "Legendary weapons: only" a kind you pick: casting (wands, staves, orbs), melee, or missile (bows, crossbows, atlatls, thrown). Weapons of the other two kinds with Legendaries are left, by rules at the very top of your loot file, so nothing below keeps them; armor and jewelry aren't affected. (This replaces 2.2.8's melee-and-missile-only tick.)
 - Loot tab, Always Loot, Cantrips: new tick "Never Legendary melee or missile weapons (bows, crossbows, atlatls, thrown)". Its rules go at the very top of your loot file, so nothing below (your profile's own rules included) keeps them, while wands, staves and orbs, armor and jewelry with Legendaries are still kept.
 - Welcome tab brought up to date: Cancel All, DAFUQ's bodies, Guide Me and Lazy Mode on Quests, the portals Big Brother comes with, and where to find the User Guide.

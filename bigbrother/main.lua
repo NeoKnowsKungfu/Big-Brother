@@ -574,6 +574,7 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
+			ui.toggle{ id = "gentle", text = "Gentle Mode for slower PCs: smaller steps, so Pyreal doesn't cut Big Brother off (turns on by itself after a time budget error)", value = C.gentle_now },
 			ui.row{ ui.toggle{ id = "debug", text = "Debug mode: print everything Big Brother and Tank do to chat", value = C.S.debug == true, grow = 1 },
 				ui.button{ id = "why_open", text = "Why? (what's in the way)" } },
 			hint("Off: Big Brother speaks only to answer you or when something goes wrong. Turn it on (and restart Pyreal) if something misbehaves, to see what happened."),
@@ -3242,6 +3243,10 @@ C.on("ui.changed", function(e)
 		if id == "t_LootPriorityBoost" or id == "t_BBLoot" or id == "t_BBFight" then
 			task.after(1000, function() T.changed = true end)
 		end
+	elseif id == "gentle" then
+		shown["main.gentle.value"] = e.value
+		C.set_gentle(e.value == true)
+		C.say("Gentle Mode is %s.", e.value and "on: Big Brother takes smaller steps on this PC" or "off")
 	elseif id == "follow_distance" then
 		C.S.follow_distance = e.value
 		settle()
@@ -3481,6 +3486,10 @@ C.spawn("main", function()
 	local warned = {}
 	local turn = 3
 	local function try(name, fn)
+		if C.gentle_now then
+			-- Gentle Mode: each part in an entry of its own.
+			C.rest(name)
+		end
 		C.step = nil
 		local ok, err = pcall(fn)
 		if not ok and C.over_budget(name, err) then

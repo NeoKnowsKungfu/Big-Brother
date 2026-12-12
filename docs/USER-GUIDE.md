@@ -341,6 +341,9 @@ Conquest's own content, kept up to date by hand as the server changes.
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.
 - **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat.
+- **Gentle Mode** (for slower PCs): Big Brother takes smaller steps and leaves more of Pyreal's time budget unused,
+  so Pyreal doesn't cut it off. It turns on by itself the first time Big Brother runs past the time budget, and
+  stays on for that PC. Startup takes a little longer with it on.
 - **Recovery:**
   - Big Brother and Tank rest before running out of Pyreal's time budget, and catch their own errors, so
     Pyreal doesn't suspend them for errors.
@@ -377,6 +380,7 @@ Conquest's own content, kept up to date by hand as the server changes.
 | "Tank isn't running" | Tick Tank on Pyreal's Plugins screen |
 | "Tank needs updating" | Install the Tank that came with this Big Brother (run the setup again) |
 | Hunt does nothing | Open the **Why?** window; or Big Brother may be busy, so press Cancel All |
+| Pyreal suspends Big Brother for its time budget (often at login) | Turn on **Gentle Mode** (Settings > Extra Settings), then `/plugin reload com.cyberchrist.bigbrother`. It turns on by itself after the first time, so it only happens once per PC |
 | Tank keeps being stopped by Pyreal | Big Brother reloads it by itself; if it says Tank stopped hunting, send Collect Logs |
 | Travel takes a long way | Make sure the portals on the way are known: take them once, or Scan Portals there |
 | Restock never goes | With "Ask me first" on, press Resupply Now; the Supplies tab says why nothing is going |

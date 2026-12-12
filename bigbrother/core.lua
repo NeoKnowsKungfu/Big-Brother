@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.2.9"
+C.VERSION = "2.2.10"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb65"
 C.TANK = "network.dereth.tank"
@@ -247,6 +247,14 @@ end
 -- had LIMIT it waits for the next frame, a new entry. Where it may not wait (not in a task) it goes on.
 local LIMIT = 100
 C.work, C.work_frame = 0, -1
+-- Gentle Mode, for slower PCs: smaller steps, more of the budget left over, and a longer pause between the
+-- steps of starting up. Kept for this PC (store.global); turned on by itself after a time budget error.
+C.gentle_now = false
+pcall(function() C.gentle_now = store.global.bigbrother_gentle == true end)
+function C.set_gentle(on)
+	C.gentle_now = on == true
+	pcall(function() store.global.bigbrother_gentle = C.gentle_now end)
+end
 -- Whether the entry under way has little of its time budget left (Pyreal 0.5.0-preview.2 and later say,
 -- with task.budget_left; older ones don't, and the count below decides alone).
 local function nearly_out()
@@ -254,7 +262,7 @@ local function nearly_out()
 		return false
 	end
 	local ok, left = pcall(task.budget_left)
-	return ok and type(left) == "number" and left < 1.5
+	return ok and type(left) == "number" and left < (C.gentle_now and 2.5 or 1.5)
 end
 C.nearly_out = nearly_out
 function C.breathe(cost)
@@ -263,7 +271,7 @@ function C.breathe(cost)
 		C.work_frame, C.work = now, 0
 	end
 	C.work = C.work + (cost or 1)
-	if C.work >= LIMIT or nearly_out() then
+	if C.work >= (C.gentle_now and LIMIT * 0.4 or LIMIT) or nearly_out() then
 		local can = coroutine.isyieldable == nil or coroutine.isyieldable()
 		if can and pcall(task.sleep, 0) then
 			C.work, C.work_frame = 0, os.clock()
@@ -277,7 +285,7 @@ C.step = nil
 function C.rest(name)
 	C.step = name
 	if coroutine.isyieldable == nil or coroutine.isyieldable() then
-		pcall(task.sleep, 0)
+		pcall(task.sleep, C.gentle_now and 50 or 0)
 		C.work, C.work_frame = 0, os.clock()
 	end
 end
@@ -289,6 +297,15 @@ function C.over_budget(where, err)
 	end
 	local at = tostring(where) .. (C.step ~= nil and (" / " .. C.step) or "")
 	C.error("Time budget", at)
+	if not C.gentle_now then
+		-- This PC needs smaller steps: from now on, and next time too.
+		C.set_gentle(true)
+		pcall(function()
+			C.toast("Big Brother ran past Pyreal's time budget (%s), so it switched to Gentle Mode for this PC: smaller steps from now on. Settings > Extra Settings turns it off.", at)
+		end)
+		C.budget_said = true
+		return true
+	end
 	if C.S ~= nil and C.S.debug then
 		C.say("Ran past Pyreal's time budget in: %s.", at)
 	elseif not C.budget_said then
