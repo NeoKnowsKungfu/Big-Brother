@@ -149,6 +149,9 @@ drag it, then lock it again.
 **When you die**
 - **With corpse recovery off,** Big Brother can stop, /ls to your lifestone, cast Lifestone Recall, go to
   the Marketplace, or log out.
+- **When Tank goes on by itself after a death** (corpse recovery off, "Stop hunting when you die" off), it first
+  heals, rests and rebuffs, the same as corpse recovery, with **"Heal, rest and rebuff before going back after a
+  death"** ticked (on by default).
 - **Corpse recovery** gets you ready first, then goes back for your body by the quickest way it knows (/ls,
   Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals and rests until health
   is at 90% and stamina and mana at 70% (up to 3 minutes), rebuffs everything ("Rebuff before running back", on by
@@ -227,23 +230,23 @@ drag it, then lock it again.
 **Mules: what you keep to a mule, your junk salvaged**
 - **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing
   **Add Selected** (which also notes where it stands). You can have several; **Try First** puts one at the top.
-- **Mule Is Here:** stand by a mule and press it, so Big Brother knows where to find it.
-- **Meet in the Marketplace:** for a mule that waits in the Marketplace, Big Brother goes by /mp and looks for it
-  there.
+- **Your mules wait in the Marketplace** (Conquest lets one character per IP out of it). Big Brother goes by /mp,
+  looks for the mule where it lands, then where it last saw it in the Marketplace.
+- **Mule Is Here:** stand by a mule that waits on another floor and press it, so Big Brother knows where to look.
 - **A full mule** is passed over and the next one gets the rest. When every mule is full and your pack is full
   too, **"When your pack is full and every mule is full too"** decides what happens, with the full-pack choices.
 - **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule) or **Mark Selected
   Junk** (salvaged). The same button again takes the mark off.
 - **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage
   rules are salvaged), or both.
-- **Mule Run Now** (or `/buff mule`): salvages the junk where you stand with your Ust, goes to the first mule on
-  the list that's logged in where it was last seen, gives it what you keep, and comes back.
+- **Mule Run Now** (or `/buff mule`): salvages the junk where you stand with your Ust, goes by /mp to the first
+  mule on the list that's logged in, gives it what you keep, and comes back.
 - **When your pack is full → mule** (Hunt tab) makes the run by itself whenever your pack fills, then goes back
   to hunting.
 
 **Good to know**
-- Your mule must be **logged in** (a second Pyreal) and standing where Big Brother last saw it. A mule that isn't
-  there is skipped, and the next one on the list is tried.
+- Your mule must be **logged in** (a second Pyreal) and in the Marketplace. A mule that isn't there is skipped,
+  and the next one on the list is tried.
 - By the loot profile, what you wear, components, kits, food, pyreals, trade notes, essences and what you restock
   never go. Your own marks always count (except on what you wear).
 - Attuned items can't be given; they stay in your pack and are named.
@@ -370,7 +373,8 @@ Conquest's own content, kept up to date by hand as the server changes.
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.
-- **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat.
+- **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat. Off, chat only gets
+  what came of things (done, failed, and why); the steps of trips, mule runs and corpse recovery are left out.
 - **Gentle Mode** (on by default): Big Brother takes smaller steps and leaves more of Pyreal's time budget
   unused, so Pyreal doesn't cut it off on slower PCs. Startup takes a little longer with it on. If your PC never
   has trouble, you can turn it off for that PC; a time budget error turns it back on.

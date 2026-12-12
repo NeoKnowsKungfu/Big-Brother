@@ -79,6 +79,8 @@ S.defaults = {
 	DeleteGhostMonstersByHPTracker = false,
 	GhostDeleteHPTrackerSeconds = 30,
 	StopMacroOnDeath = true,
+	-- Back from death and going on by itself: healed, rested and rebuffed first. (BigBrother.)
+	RebuffAfterDeath = true,
 
 	-- Navigation.
 	NavCloseStopRange = 1.5 / 240, -- how close counts as reaching a waypoint, and as following

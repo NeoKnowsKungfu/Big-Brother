@@ -132,7 +132,7 @@ function GD.tick()
 				local who = nearest_fellow()
 				if who ~= nil then
 					T.act("follow", { name = who, hunt = true })
-					C.say("Big Brother Mode: sticking with %s, the nearest fellow, and hunting with them.", who)
+					C.info("Big Brother Mode: sticking with %s, the nearest fellow, and hunting with them.", who)
 				end
 			end
 		end
@@ -140,7 +140,7 @@ function GD.tick()
 		below = false
 	end
 	if GD.level > 0 and now() - last_call > CALM then
-		C.say("Big Brother Mode: calm for %d minutes.", math.floor(CALM / 60))
+		C.info("Big Brother Mode: calm for %d minutes.", math.floor(CALM / 60))
 		GD.restore()
 	end
 	if GD.move and C.job == nil and C.alive() and C.in_world() then
@@ -150,7 +150,7 @@ function GD.tick()
 				local ok, why = require("travel").to(C.S.bb_fallback)
 				if ok then
 					T.hunt(true)
-					C.say("Big Brother Mode: at your fallback spot, hunting.")
+					C.info("Big Brother Mode: at your fallback spot, hunting.")
 				else
 					C.say("Big Brother Mode: couldn't get to your fallback spot (%s).", tostring(why))
 				end

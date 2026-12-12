@@ -21,6 +21,11 @@ end
 local READY_HEALTH, READY_REST, READY_WAIT = 0.9, 0.7, 180
 local function say(fmt, ...)
 	D.status = string.format(fmt, ...)
+	-- The steps, in Debug mode; what came of it is said by tell().
+	C.info("Death: %s.", D.status)
+end
+local function tell(fmt, ...)
+	D.status = string.format(fmt, ...)
 	C.say("Death: %s.", D.status)
 end
 -- What came of it, for the player to find at the next login.
@@ -49,7 +54,7 @@ function D.logout()
 		end
 		task.sleep(3000)
 	end
-	say("could not log out (%s)", tostring(why))
+	tell("could not log out (%s)", tostring(why))
 	return false
 end
 
@@ -300,7 +305,7 @@ function D.recover(to_mp)
 			why, unready = not_ready, true
 			ended = not_ready == "cancelled"
 			if not ended then
-				say("not running back: %s. Get ready yourself, then press Recover Body", tostring(not_ready))
+				tell("not running back: %s. Get ready yourself, then press Recover Body", tostring(not_ready))
 				C.toast("Corpse recovery stopped: %s. Big Brother won't run back unready.", tostring(not_ready))
 			end
 			T.ask("bb_do", { what = "stop" })
@@ -328,7 +333,7 @@ function D.recover(to_mp)
 		-- Left where it is, alive and not logged out, for the player to get ready.
 		return
 	elseif ended or why == "cancelled" then
-		say(to_mp and "corpse recovery cancelled" or "corpse recovery cancelled; you are not logged out")
+		tell(to_mp and "corpse recovery cancelled" or "corpse recovery cancelled; you are not logged out")
 		return
 	elseif not ok and (why == "you died on the way" or not C.alive()) then
 		-- The new death is dealt with by itself.
@@ -343,7 +348,7 @@ function D.recover(to_mp)
 		C.save()
 	end
 	if to_mp then
-		say(ok and "got everything back; recalling to the Marketplace" or "did not get your body back (%s); recalling to the Marketplace", tostring(why))
+		tell(ok and "got everything back; recalling to the Marketplace" or "did not get your body back (%s); recalling to the Marketplace", tostring(why))
 		-- A job of its own, so Cancel stops it and nothing else starts meanwhile.
 		C.run("the recall to the Marketplace", function()
 			local there, err = false, nil
@@ -363,10 +368,10 @@ function D.recover(to_mp)
 	end
 	if ok then
 		report("got everything back from your body, and logged out")
-		say("got everything back; logging out")
+		tell("got everything back; logging out")
 	else
 		report("did not get your body back (%s), and logged out", tostring(why))
-		say("did not get your body back (%s); logging out", tostring(why))
+		tell("did not get your body back (%s); logging out", tostring(why))
 	end
 	D.logout()
 end
@@ -434,18 +439,18 @@ function D.died()
 			D.logout()
 			return
 		elseif not up then
-			say("you have not come back to life yet, so nothing more was done")
+			tell("you have not come back to life yet, so nothing more was done")
 			return
 		end
 		if fetch then
 			if nothing_left > handled_at - 2 then
 				C.S.body = nil
 				report("died with nothing left on your body, and logged out")
-				say("nothing was left on your body; logging out")
+				tell("nothing was left on your body; logging out")
 				D.logout()
 			elseif (C.S.body_deaths or 0) >= DEATHS then
 				report("gave up on your body after dying %d times on the way back, and logged out", C.S.body_deaths)
-				say("died %d times on the way back; logging out", C.S.body_deaths)
+				tell("died %d times on the way back; logging out", C.S.body_deaths)
 				D.logout()
 			else
 				D.recover()

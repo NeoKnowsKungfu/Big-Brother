@@ -249,7 +249,7 @@ function V.probe_tie()
 	if C.S.ls_tie ~= nil then
 		return false
 	end
-	C.say("Travel: casting Lifestone Recall once, to learn where it goes.")
+	C.info("Travel: casting Lifestone Recall once, to learn where it goes.")
 	local ok = HUB.ls_spell()
 	return ok
 end
@@ -467,7 +467,7 @@ function V.to(goal)
 		tried[type(hub) == "table" and "chain" or hub] = true
 		local went, why, raw
 		if type(hub) == "table" and hub.chain ~= nil then
-			C.say("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
+			C.info("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
 			went = true
 			for i, k in ipairs(hub.chain) do
 				if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
@@ -487,7 +487,7 @@ function V.to(goal)
 		if C.cancelled then
 			return false, "cancelled"
 		elseif not went then
-			C.say("Travel: %s.", tostring(why))
+			C.info("Travel: %s.", tostring(why))
 			last = tostring(why)
 			if raw == "stray" and strays < 2 then
 				-- The same way again.

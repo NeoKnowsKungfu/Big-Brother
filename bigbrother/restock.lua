@@ -172,7 +172,7 @@ function R.walk_to(target, there, far, label)
 			return false, "you died"
 		end
 		if try < TRIES then
-			C.say((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
+			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
 			task.sleep(why == "player_moving" and 5500 or 2000)
 			if there() then
 				return true
@@ -200,7 +200,7 @@ local function reach_vendor(v)
 		step("Restock: recalling to the Marketplace.")
 		local ok, why = C.recall(function() return C.type("/mp") end)
 		if not ok and not C.cancelled then
-			C.say("Restock: %s; recalling again.", tostring(why))
+			C.info("Restock: %s; recalling again.", tostring(why))
 			ok, why = C.recall(function() return C.type("/mp") end)
 		end
 		if not ok then
@@ -289,7 +289,7 @@ local function buy(from)
 		return false, "the vendor sells none of it"
 	end
 	if not vendor_bank_on() then
-		C.say("Restock: Vendor Bank Mode was not confirmed; buying with what you carry.")
+		C.info("Restock: Vendor Bank Mode was not confirmed; buying with what you carry.")
 	end
 	if vendor.info() == nil then
 		return false, "the vendor's window closed"
@@ -373,9 +373,9 @@ local function big_brain(origin)
 			if there or C.cancelled then
 				return there, why2
 			end
-			C.say("Restock: Big Brain: walking from the recall failed (%s); travelling another way.", tostring(why2))
+			C.info("Restock: Big Brain: walking from the recall failed (%s); travelling another way.", tostring(why2))
 		else
-			C.say("Restock: Big Brain: Portal Recall failed (%s); travelling another way.", tostring(why))
+			C.info("Restock: Big Brain: Portal Recall failed (%s); travelling another way.", tostring(why))
 		end
 	else
 		step("Restock: Big Brain: travelling back by the quickest way known (scanned portals, lifestone, Town Network).")
@@ -415,7 +415,7 @@ local function go_back(origin)
 		return false, "cancelled"
 	end
 	if not ok then
-		C.say("Restock: %s; trying to travel back from here.", tostring(why))
+		C.info("Restock: %s; trying to travel back from here.", tostring(why))
 	end
 	if not C.S.walk_back then
 		return false, "walking back is switched off"

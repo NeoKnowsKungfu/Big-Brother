@@ -227,7 +227,7 @@ C.on("session.portal_exit", function()
 		table.insert(list, { name = p.name, from = p.at, to = to })
 		sort()
 		save()
-		C.say("Learned a portal: %s. Travel can use it from now on.", p.name)
+		C.info("Learned a portal: %s. Travel can use it from now on.", p.name)
 	end)
 end)
 

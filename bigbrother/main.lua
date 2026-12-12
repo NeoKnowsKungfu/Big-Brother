@@ -349,15 +349,15 @@ local PAGES = {
 		table.insert(page, box("Mules: what you keep to a mule, your junk salvaged",
 			ui.row{ ui.input{ id = "mule_name", text = "Mule's name", value = "", grow = 1 }, ui.button{ id = "mule_add", text = "Add" },
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
-			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Where it stands", grow = 1 } }, rows = {}, height = 4 },
-			buttons({ "mule_here", "Mule Is Here" }, { "mule_mp", "Meet in the Marketplace" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
+			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
+			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
 				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
 			ui.row{ ui.label{ id = "mule_status", text = MU.status, color = DIM, grow = 1 }, ui.button{ id = "mule_run", text = "Mule Run Now" },
 				ui.button{ id = "cancel12", text = "Cancel" } },
-			hint("A mule run salvages your junk where you stand (with your Ust), then goes to the first mule on the list that's logged in where it was last seen (or, with Meet in the Marketplace, by /mp to the Marketplace), gives it what you keep, and comes back. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -431,7 +431,7 @@ local PAGES = {
 				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes.")),
 			box("When you die",
 				ui.toggle{ id = "corpse_recovery", text = "Corpse recovery: run back, loot your body, then log out", value = C.S.corpse_recovery },
-				ui.toggle{ id = "corpse_buff", text = "Rebuff before running back", value = C.S.corpse_buff },
+				ui.toggle{ id = "corpse_buff", text = "Heal, rest and rebuff before going back after a death (Big Brother's corpse recovery, and Tank when it goes on by itself)", value = C.S.corpse_buff },
 				ui.choice{ id = "death", text = "With corpse recovery off, go", options = C.DEATHS, value = C.S.death },
 				hint("/ls takes you to the lifestone you last used (where you come back to life). The Lifestone Recall spell takes you to the lifestone it is tied to, which can be a different one."),
 				tank_row("death"),
@@ -1020,10 +1020,8 @@ function SUP.show_mules()
 		MU.changed, mule_counted = false, os.clock()
 		local rows = {}
 		for _, m in ipairs(MU.list()) do
-			local where = "not known: stand by it and press Mule Is Here"
-			if m.mp then
-				where = "the Marketplace (by /mp)"
-			elseif m.at ~= nil then
+			local where = "not seen yet: looked for in the Marketplace, where /mp lands"
+			if m.at ~= nil then
 				local okw, w = pcall(function() return require("stalk").where(m.at) end)
 				where = okw and tostring(w) or "known"
 			end
@@ -1790,7 +1788,12 @@ end
 
 -- Tank's settings on the pages, read again now and then in case they were changed in Tank's window.
 local settings_at = 0
+T.want({ "RebuffAfterDeath" })
 local function refresh_tank()
+	-- Tank gets ready after a death as Big Brother's corpse recovery does, by the same tick.
+	if T.values.RebuffAfterDeath ~= nil and T.values.RebuffAfterDeath ~= (C.S.corpse_buff ~= false) then
+		T.set("RebuffAfterDeath", C.S.corpse_buff ~= false)
+	end
 	if not C.tank.controls or not (T.changed or os.clock() >= settings_at) then
 		return
 	end
@@ -2288,7 +2291,6 @@ local CLICKS = {
 	end,
 	mule_add_sel = function() C.say("Mules: %s.", select(2, MU.add_selected())) end,
 	mule_here = function() C.say("Mules: %s.", select(2, MU.here(SUP.mule_i or 0))) end,
-	mule_mp = function() C.say("Mules: %s.", select(2, MU.market(SUP.mule_i or 0))) end,
 	mule_remove = function()
 		C.say("Mules: %s.", select(2, MU.remove(SUP.mule_i or 0)))
 		SUP.mule_i = nil
@@ -3345,7 +3347,9 @@ C.on("ui.changed", function(e)
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()
-		if id == "buff_profile" then
+		if id == "corpse_buff" then
+			T.set("RebuffAfterDeath", e.value == true)
+		elseif id == "buff_profile" then
 			show_spells()
 		elseif id == "fellow_auto" or id == "fellow_keyword" then
 			F.reset()

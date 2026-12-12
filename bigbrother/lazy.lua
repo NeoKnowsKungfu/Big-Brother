@@ -261,13 +261,13 @@ function Z.start(Q, e, again)
 		end
 		if Z.task ~= nil then
 			if Z.task.count ~= nil then
-				C.say("Lazy Mode: the task is %d %s. Those are fought first.", Z.task.count, Z.task.many)
+				C.info("Lazy Mode: the task is %d %s. Those are fought first.", Z.task.count, Z.task.many)
 			else
-				C.say("Lazy Mode: the task is %s. Those are fought first.", Z.task.many)
+				C.info("Lazy Mode: the task is %s. Those are fought first.", Z.task.many)
 			end
 			T.ask("bb_do", { what = "target", monster = Z.task.monster, on = true })
 		else
-			C.say("Lazy Mode: got the task%s", #said > 0 and (". " .. string.sub(said[#said], 1, 200)) or ".")
+			C.info("Lazy Mode: got the task%s", #said > 0 and (". " .. string.sub(said[#said], 1, 200)) or ".")
 		end
 		-- 2. Out to hunt.
 		if e.spot ~= nil then
@@ -299,7 +299,7 @@ function Z.start(Q, e, again)
 				away_since = away_since or os.clock()
 				if os.clock() - away_since > 15 then
 					away_since = nil
-					C.say("Lazy Mode: drifted from the kill spot, going back.")
+					C.info("Lazy Mode: drifted from the kill spot, going back.")
 					trip(function() return Q.go_entry(Q.find(e.key) or e, "spot") end)
 					if stopped(mine) then
 						return
@@ -360,7 +360,7 @@ function Z.start(Q, e, again)
 		end
 		Q.mark_entry_done(e)
 		if #said > 0 then
-			C.say("%s", string.sub(said[#said], 1, 220))
+			C.info("%s", string.sub(said[#said], 1, 220))
 		end
 		finish(mine, "%s is done. Now stop being lazy and go do something yourself!", e.name)
 	end)

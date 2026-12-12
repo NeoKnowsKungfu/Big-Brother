@@ -4319,6 +4319,11 @@ local function tick()
 			give_in(string.format("died %d times", E.tally.deaths))
 			return
 		end
+		if S.get("RebuffAfterDeath") then
+			-- Not back out half healed and unbuffed: ready first (below). (BigBrother.)
+			E.after_death = { since = os.clock(), buffed = false }
+			E.note("alive again: healing, resting and rebuffing before going back")
+		end
 		local d = route_distance()
 		if E.corpse ~= nil then
 			E.note("alive again: back for the corpse first")
@@ -4349,6 +4354,44 @@ local function tick()
 	-- A force buff under way comes next: the player asked for the buffs now.
 	if buffs.forcing() and buff_step(buffs.needed(false)) then
 		return
+	end
+	-- Back from death: ready before anything else (but a monster at hand is dealt with). (BigBrother.)
+	if E.after_death ~= nil and not monster_near() then
+		local r = E.after_death
+		local function ready()
+			return (share("health") or 1) >= 0.9 and (share("stamina") or 1) >= 0.7 and (share("mana") or 1) >= 0.7
+		end
+		if os.clock() - r.since > 300 then
+			E.after_death = nil
+			E.stop("not ready 5 minutes after dying (health, stamina or mana won't come up, or buffing won't finish)")
+			return
+		elseif buffs.forcing() then
+			set_state("Buffing")
+			__acx.sleep(300)
+			return
+		elseif (share("health") or 1) < 0.9 and can_heal() and E.can("heal") then
+			heal_step(0.9)
+			return
+		elseif not ready() then
+			set_state("Getting ready")
+			nav.stop()
+			if (game.player.combat_mode or 1) > 1 and E.can("combat") then
+				__acx.pawait(combat.set_mode("peace"))
+			end
+			if E.can("heal") then
+				recharge_step("Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana")
+			end
+			__acx.sleep(1000)
+			return
+		elseif not r.buffed and S.get("EnableBuffing") then
+			r.buffed = true
+			E.note("ready to buff: casting every buff before going back")
+			buffs.forget_levels()
+			buffs.start_force()
+			return
+		end
+		E.after_death = nil
+		E.note("ready: going back")
 	end
 	-- A run started for the vendor trip alone ends with it.
 	if E.trip_only and E.trip == nil then

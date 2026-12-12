@@ -1,5 +1,6 @@
--- Mules: characters of yours that hold what you keep. A mule run salvages your junk where you stand, takes the
--- items to keep to the first of your mules that is logged in where it was last seen, gives them, and comes back.
+-- Mules: characters of yours that hold what you keep. They wait in the Marketplace (Conquest lets one character
+-- per IP out of it). A mule run salvages your junk where you stand, goes by /mp to the first of your mules that
+-- is logged in, gives it the items to keep, and comes back.
 -- What is kept and what is junk: Big Brother's own marks (Mark Selected Keep / Junk), the loot profile Tank uses
 -- (its Keep and Salvage rules), or both.
 
@@ -48,7 +49,7 @@ function MU.add(name, at)
 	end
 	m[#m + 1] = { name = name, at = plain(at) }
 	keep_list(m)
-	return true, "added " .. name .. (at and ", where it stands now" or ". Stand by it and press Mule Is Here, so Big Brother knows where to find it")
+	return true, "added " .. name .. ". Big Brother looks for it in the Marketplace"
 end
 
 -- The player selected in the game, added with where it stands.
@@ -83,18 +84,6 @@ function MU.here(i)
 	m[i].at = p
 	keep_list(m)
 	return true, m[i].name .. " stands here: noted"
-end
-
--- The mule picked waits in the Marketplace (Big Brother goes by /mp and looks for it there), or where it was
--- last seen. Answers what it did.
-function MU.market(i)
-	local m = MU.list()
-	if m[i] == nil then
-		return false, "pick a mule in the list first"
-	end
-	m[i].mp = not m[i].mp
-	keep_list(m)
-	return true, m[i].name .. (m[i].mp and " is met in the Marketplace (by /mp)" or " is met where it was last seen")
 end
 
 -- Big Brother's marks, by item id: "keep" or "junk". Kept for the character.
@@ -204,7 +193,7 @@ end
 
 local function say(fmt, ...)
 	MU.status = "Mule: " .. string.format(fmt, ...)
-	C.say("%s.", MU.status)
+	C.info("%s.", MU.status)
 end
 
 -- Your mule in sight, or nil.
@@ -295,7 +284,7 @@ function MU.run(reason, full_pack)
 		if #plan.salvage > 0 then
 			local n = salvage_all(plan.salvage)
 			if n > 0 then
-				C.say("Mule: salvaged %d junk items.", n)
+				C.info("Mule: salvaged %d junk items.", n)
 			end
 		end
 		if C.cancelled then
@@ -316,36 +305,25 @@ function MU.run(reason, full_pack)
 			elseif #todo == 0 then
 				break
 			end
+			-- Conquest lets one character per IP out of the Marketplace, so mules wait there: always met there.
 			local mule = in_sight(m.name)
-			if mule == nil and m.mp then
-				C.say("Mule: to the Marketplace for %s.", m.name)
-				local there = C.recall(function() return C.type("/mp") end)
-				if there then
+			if mule == nil then
+				local here = game.player.position
+				if here == nil or here.cell == nil or math.floor(here.cell / 0x10000) ~= R.MARKET then
+					C.info("Mule: to the Marketplace for %s.", m.name)
+					C.recall(function() return C.type("/mp") end)
+				end
+				C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
+				mule = in_sight(m.name)
+				if mule == nil and m.at ~= nil and math.floor(m.at.cell / 0x10000) == R.MARKET then
+					-- Not in sight from where /mp lands: where it was last seen in the Marketplace (another floor).
+					V.to(m.at)
 					C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
 					mule = in_sight(m.name)
-					if mule == nil and m.at ~= nil and math.floor(m.at.cell / 0x10000) == R.MARKET then
-						V.to(m.at)
-						C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
-						mule = in_sight(m.name)
-					end
 				end
 				if mule == nil then
 					tried[#tried + 1] = m.name .. " (not in the Marketplace: logged out?)"
 				end
-			elseif mule == nil and m.at ~= nil then
-				C.say("Mule: going to %s.", m.name)
-				local there, why = V.to(m.at)
-				if not there then
-					tried[#tried + 1] = m.name .. " (" .. tostring(why) .. ")"
-				else
-					C.wait_for(function() return in_sight(m.name) ~= nil or C.cancelled end, 8)
-					mule = in_sight(m.name)
-					if mule == nil then
-						tried[#tried + 1] = m.name .. " (not there: logged out?)"
-					end
-				end
-			elseif mule == nil then
-				tried[#tried + 1] = m.name .. " (where it stands isn't known)"
 			end
 			if mule ~= nil then
 				m.at = plain(mule.position) or m.at

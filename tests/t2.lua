@@ -393,8 +393,8 @@ store.global.bigbrother_gentle=nil;ok(C.gentle_saved()==true,"Gentle Mode is on 
 do local MUx=require("mule");local Tk=require("tank");local oinv,osel,oask,oitems=game.inventory.items,game.selection,Tk.ask,items
 local inv={{id=901,name="Legendary Wand",class="WandStaffOrb"},{id=902,name="Junk Sword",class="MeleeWeapon"},{id=903,name="Ust",class="Misc"},{id=904,name="Worn Robe",class="Armor",wielder=1},{id=905,name="Prismatic Taper",class="SpellComponent"},{id=906,name="Nice Ring",class="Jewelry"},{id=907,name="Coin Pile",class="Money"}}
 game.inventory.items=function() return inv end
-local n=#W+1;W[n]=O{id=950,name="MyMule",class="Player",at=AT,position={cell=0x57560130,x=5,y=5,z=0},_d=2}
-fire("ui.changed",{id="mule_name",value="Packrat"});LOG={};click("mule_add");ok(MUx.list()[1] and MUx.list()[1].name=="Packrat" and MUx.list()[1].at==nil and has("Mule Is Here"),"a mule added by typing: "..table.concat(LOG," | "):sub(1,200))
+local n=#W+1;W[n]=O{id=950,name="MyMule",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2}
+fire("ui.changed",{id="mule_name",value="Packrat"});LOG={};click("mule_add");ok(MUx.list()[1] and MUx.list()[1].name=="Packrat" and MUx.list()[1].at==nil and has("in the Marketplace"),"a mule added by typing: "..table.concat(LOG," | "):sub(1,200))
 game.selection=function() return W[n] end;LOG={};click("mule_add_sel");ok(#MUx.list()==2 and MUx.list()[2].name=="MyMule" and MUx.list()[2].at and MUx.list()[2].at.cell==0x57560130,"a mule added by selecting it, with where it stands")
 pump(8);ok(N("mules").rows[2][1]=="MyMule","mules listed")
 game.selection=function() return inv[6] end;click("mule_keep");game.selection=function() return inv[2] end;click("mule_junk");pump(8);ok(C.S.marks["906"]=="keep" and C.S.marks["902"]=="junk" and N("mule_marks").text:find("1 Keep, 1 Junk",1,true),"marks: "..tostring(N("mule_marks").text))
@@ -406,9 +406,9 @@ C.S.mule_decide="Big Brother's marks";local pl;task.spawn(function() pl=MUx.plan
 C.S.mule_decide="the loot profile";C.S.marks={};pl=nil;task.spawn(function() pl=MUx.plan() end);pump(3);ok(pl and names(pl.give)=="Legendary Wand" and names(pl.salvage)=="Junk Sword","by the loot profile: components, money and what you wear never go: "..tostring(pl and names(pl.give)))
 C.S.mule_decide="both";C.S.marks={["906"]="keep"}
 items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);return true end) end,salvage=function(ids) return P(.2,function() L("SALVAGE "..table.concat(ids,","));return true end) end},{__index=oitems})
-LOG={};click("mule_run");pump(80);ok(has("SALVAGE 902") and has("GIVE 901 TO 950") and has("GIVE 906 TO 950") and not has("GIVE 905") and not has("GIVE 904") and MUx.status:find("gave 2 items to MyMule",1,true),"a mule run: junk salvaged, keeps given: "..table.concat(LOG," | "):sub(1,400))
-W[n]=nil;LOG={};click("mule_run");pump(40);ok(MUx.status:find("no mule found",1,true) and MUx.status:find("Packrat",1,true),"no mule there is said: "..MUx.status)
-local before=AT;W[n]=O{id=951,name="Packrat",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2};fire("ui.selected",{id="mules",rows={1}});LOG={};click("mule_mp");pump(8);ok(MUx.list()[1].mp and N("mules").rows[1][2]:find("Marketplace",1,true),"a mule met in the Marketplace")
+LOG={};click("mule_run");pump(160);ok(has("SALVAGE 902") and has("GIVE 901 TO 950") and has("GIVE 906 TO 950") and not has("GIVE 905") and not has("GIVE 904") and MUx.status:find("gave 2 items to MyMule",1,true),"a mule run: junk salvaged, keeps given: "..table.concat(LOG," | "):sub(1,400))
+W[n]=nil;LOG={};click("mule_run");pump(160);ok(MUx.status:find("no mule found",1,true) and MUx.status:find("Packrat",1,true),"no mule there is said: "..MUx.status)
+local before=AT;W[n]=O{id=951,name="Packrat",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2};pump(8);ok(N("mules").rows[1][2]:find("Marketplace",1,true),"mules are met in the Marketplace")
 C.S.marks={["906"]="keep"};C.S.mule_decide="Big Brother's marks";LOG={};click("mule_run");pump(120);ok(has("/mp") and has("GIVE 906 TO 951") and MUx.status:find("gave 1 items to Packrat",1,true),"by /mp to the mule in the Marketplace, then back: "..table.concat(LOG," | "):sub(1,300))
 W[n+1]=O{id=950,name="MyMule",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2}
 local full={[951]=true};items=setmetatable({give=function(id,to) return P(.2,function() if full[to] then L("REFUSED "..id.." BY "..to);return false,"Packrat is too encumbered to take that." end L("GIVE "..id.." TO "..to);return true end) end,salvage=function(ids) return P(.2,function() return true end) end},{__index=oitems})
