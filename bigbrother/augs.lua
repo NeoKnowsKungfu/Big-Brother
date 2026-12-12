@@ -108,7 +108,8 @@ function AU.have(a)
 				if SEER[a.name] or a.name == "Specialization" and a.npc ~= "Nalicana" then
 					n = a.name == "Specialization" and n or math.max(0, n - 5)
 				else
-					n = math.min(n, 5)
+					-- Nalicana's own (World counts to 10).
+					n = math.min(n, a.most)
 				end
 			end
 			return math.min(n, a.most), true

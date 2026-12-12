@@ -762,4 +762,27 @@ do local R3=require("restock");C.S.bank_auto=false;C.S.restock_ask=true;C.S.rest
 R3.reset();R3.asked_at=nil;AT="hunt";LOG={};CMD("hunt start");pump(130);ok(has("Restock due: low on Prismatic Taper") and not has("CMD /mp") and C.job==nil,"asks before a trip instead of going: "..tostring(C.hunting()).." "..table.concat(LOG," | "):sub(1,400))
 LOG={};pump(40);ok(not has("Restock due"),"not asked again within 10 minutes")
 C.S.restock_ask=false;local oldpos=POS;POS={cell=0x01D90108,x=1,y=2,z=3};R3.asked_at=nil;LOG={};pump(40);ok(has("never leaves a dungeon by itself") and not has("CMD /mp"),"in a dungeon it always asks");POS=oldpos;C.cancel();pump(5) end
+do local ENx=require("enlighten");local AUx=require("augs");files.package=function(p) return slurp(dir.."/"..p) end
+local opi,oinv,oitems,oconf,olum,olvl=game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level
+local PI={[338]=5,[343]=5,[335]=5,[339]=5,[340]=5,[334]=5,[342]=5,[336]=5,[333]=4,[365]=10,[344]=0,[390]=0,[287]=1001};game.player_int=function(k) return PI[k] end
+ok(ENx.answer("Would you like to become enlightened and revert your mortal form to its most basic form?")==false,"the Font's question: No unless Big Brother means to enlighten")
+ENx.armed=true;ok(ENx.answer("Would you like to become enlightened and revert your mortal form to its most basic form?")==true,"armed: Yes");ENx.armed=false
+ok(ENx.answer("You have already chosen another path. Are you willing to be stripped of the enhancements granted by the Light by all others save Nalicana's gifts?")==false,"never Yes to switching Seers")
+ok(ENx.answer("Do you wish to spend 300,000 Luminance to increase your Aura of Valor?")==false and ENx.answer("Hand over the token?")==nil,"spending luminance only while buying; other questions left alone")
+C.S.enl_seer=nil;local s1,w1=ENx.seer();ok(s1==nil and w1:find("Your Seer",1,true),"no Seer yet: asks to choose")
+PI[344]=2;PI[333]=7;s1=ENx.seer();ok(s1=="Ka'hiri","Specialization and Destruction: Ka'hiri");PI[344]=0;PI[333]=4
+PI[334]=7;C.S.enl_seer="Ka'hiri";s1,w1=ENx.seer();ok(s1==nil and w1:find("Lord Tyragar",1,true),"bought Invulnerability: never Ka'hiri: "..tostring(w1));PI[334]=5
+C.S.enl_seer="Ka'hiri";task.spawn(AUx.load);pump(3);local miss=ENx.missing("Ka'hiri");ok(#miss==3 and miss[1].a.name=="Valor" and miss[1].cost==300000 and miss[2].a.npc=="Ka'hiri","missing: Nalicana's Valor first, then the Seer's: "..#miss)
+ok(AUx.have({kind="lum",group="Nalicana's Auras",name="World",npc="Nalicana",most=10})==10,"World counts to 10, not 5");ok(ENx.ranks()==54,"54 of 65 ranks: "..tostring(ENx.ranks()))
+ME.luminance={earned=400000,max=1000000};ME.level=275;C.cancel();pump(5);local ora=C.S.restock_auto;C.S.restock_auto=false;C.S.bank_auto=false;pump(40)
+W[#W+1]=O{id=880,name="Nalicana",class="Npc",_d=2};W[#W+1]=O{id=881,name="Token of the Aura of Valor",_d=3}
+local TOK=false;game.inventory.items=function() local o=oinv();if TOK then o[#o+1]={id=881,name="Token of the Aura of Valor"} end;return o end
+local said={};act.confirm=function(q,y) said[#said+1]=tostring(y);if y then PI[333]=5;ME.luminance.earned=ME.luminance.earned-300000 end;return P(.1,function() return true end) end
+items=setmetatable({move=function(id) return P(.2,function() L("MOVE "..id);TOK=true;return true end) end,give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);TOK=false;task.after(300,function() fire("game.confirm",{question=9,type="yes_no",after="give",text="Do you wish to spend 300,000 Luminance to increase your Aura of Valor?"}) end);return true end) end},{__index=oitems})
+N("tabs").selected=11;pump(10);ok(N("en_checks") and #N("en_checks").rows==5,"the Font's five checks listed")
+LOG={};click("en_buy");pump(80);ok(has("MOVE 881") and has("GIVE 881 TO 880") and PI[333]==5 and said[1]=="true","an aura bought: token picked up, handed to Nalicana, Yes to the luminance: "..table.concat(LOG," | "):sub(1,300))
+ok(ENx.status:find("1 aura ranks bought, then stopped",1,true) and ENx.status:find("Specialization costs 350000",1,true),"stops when the luminance runs out: "..ENx.status)
+LOG={};click("en_go");pump(2);ok(has("Press it again within 10 seconds") and not ENx.running,"Enlighten Now asks for a second press");C.cancel();pump(3)
+C.S.enl_seen=0;PI[390]=1;ENx.note();ok(#C.S.enl_history>=1 and C.S.enl_history[#C.S.enl_history].n==1 and C.S.enl_history[#C.S.enl_history].at~=nil and ENx.head():find("Enlightenment 1.",1,true),"a new enlightenment noted, with when: "..ENx.head())
+game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level=opi,oinv,oitems,oconf,olum,olvl;W[#W]=nil;W[#W]=nil;PI[390]=0;C.S.enl_seer=nil;C.S.restock_auto=ora;N("tabs").selected=1;pump(3) end
 print("pass",pass,"fail",fail)

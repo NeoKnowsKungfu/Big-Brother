@@ -39,6 +39,7 @@ local RQ = require("retail")
 local AU = require("augs")
 local MK = require("mk")
 local MU = require("mule")
+local EN = require("enlighten")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -201,7 +202,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder" },
-				{ { text = "Conquest", color = ACCENT }, "Conquest's dailies and Lazy Mode; ConQUESTS; the bank; your character" },
+				{ { text = "Conquest", color = ACCENT }, "Conquest's dailies and Lazy Mode; ConQUESTS; enlightenment; the bank; your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -565,6 +566,17 @@ local PAGES = {
 				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 8 },
 				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
 				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It (Lazy Mode)" }, { "guide_add", "Add to Dailies" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
+			box("Enlightenment",
+				label("en_head", ACCENT),
+				ui.list{ id = "en_checks", columns = { { title = "The Font asks", grow = 1 }, { title = "You", width = 16 }, { title = "", width = 6 } }, rows = {}, height = 5 },
+				label("en_lum", DIM),
+				ui.row{ ui.choice{ id = "enl_seer", text = "Your Seer", options = EN.SEERS, value = C.S.enl_seer or EN.SEERS[1] },
+					ui.choice{ id = "enl_after", text = "After enlightening", options = EN.AFTER, value = C.S.enl_after or EN.AFTER[1] } },
+				ui.row{ ui.number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 275, step = 5 } },
+				ui.toggle{ id = "enl_auto", text = "Enlighten automatically: when you're hunting at level 275 and everything is in hand, buy the auras left, go to the Font and enlighten (can't be undone)", value = C.S.enl_auto == true },
+				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
+				label("en_status", DIM),
+				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It only buys from the Seer you already walk with (or the one you choose, if you haven't bought from one), and always says No to switching Seers. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
 			box("Bank",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
@@ -1075,6 +1087,26 @@ local function refresh()
 		end
 	end
 	set("prog_figures", "text", #fig > 0 and table.concat(fig, "     ") or "Press Balance to see what you have banked")
+	-- Enlightenment: what the Font asks, against you.
+	if AU.ready then
+		local rows = {}
+		for _, r in ipairs(EN.checks()) do
+			rows[#rows + 1] = { r[1], r[2], r[3] and { text = "Yes", color = GOOD } or { text = "No", color = WARN } }
+		end
+		set_rows("en_checks", rows)
+		local seer, why = EN.seer()
+		local need = 0
+		for _, m in ipairs(EN.missing(seer)) do
+			need = need + m.left
+		end
+		local held = EN.luminance()
+		set("en_lum", "text", string.format("Seer: %s.  Auras left cost %s; you hold %s luminance.", seer or ("not known (" .. tostring(why) .. ")"),
+			EN.millions(need), held and EN.millions(held) or "?"))
+	else
+		EN.load()
+	end
+	set("en_head", "text", EN.head())
+	set("en_status", "text", EN.status)
 	local mark = tostring(P.lines) .. #P.lines
 	if mark ~= lines_shown then
 		lines_shown = mark
@@ -2327,7 +2359,35 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
-	cancel12 = cancel,
+	cancel12 = cancel, cancel13 = cancel,
+	en_buy = function()
+		C.spawn("enlighten", function()
+			AU.load()
+			EN.buy("you asked")
+		end)
+	end,
+	en_go = function()
+		-- Can't be undone: the first press asks, a second within 10 seconds goes.
+		if SUP.en_armed == nil or os.clock() - SUP.en_armed > 10 then
+			SUP.en_armed = os.clock()
+			C.toast("Enlighten Now takes you back to level 1, without your luminance and auras. Press it again within 10 seconds to go.")
+			EN.status = "Enlightenment: press Enlighten Now again within 10 seconds to go."
+			EN.changed = true
+			return
+		end
+		SUP.en_armed = nil
+		C.spawn("enlighten", function()
+			AU.load()
+			EN.run("you asked")
+		end)
+	end,
+	en_arrow = function()
+		if MK.arrow(EN.PORTAL, "Temple of the Font portal (Deru Tree, Viridian Rise)") then
+			C.say("The arrow points at the Temple of the Font portal by the Deru Tree on the Viridian Rise.")
+		else
+			C.say("Pyreal can't draw the arrow here.")
+		end
+	end,
 	body_to = function()
 		local b, label = picked_body()
 		if b ~= nil then
@@ -3088,7 +3148,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -3180,6 +3240,11 @@ end)
 C.on("game.confirm", function(e)
 	local text = tostring(e.text or "")
 	local yes = e.type ~= "augmentation"
+	-- Enlightenment's own: Yes to the Font only when Big Brother means to enlighten, never to switching Seers.
+	local said = EN.answer(text)
+	if said ~= nil then
+		yes = said
+	end
 	C.spawn("main", function()
 		pawait(act.confirm(e.question, yes))
 	end)
@@ -3365,6 +3430,10 @@ C.on("ui.changed", function(e)
 		C.save()
 		if id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
+		elseif id == "enl_auto" then
+			C.say(e.value and "Enlighten automatically is on: at level 275 while hunting, with everything in hand, Big Brother buys the auras left and enlightens you. This can't be undone." or "Enlighten automatically is off.")
+		elseif id == "enl_seer" or id == "enl_resume" or id == "enl_after" then
+			EN.changed = true
 		elseif id == "buff_profile" then
 			show_spells()
 		elseif id == "fellow_auto" or id == "fellow_keyword" then
@@ -3648,6 +3717,7 @@ C.spawn("main", function()
 				try("Experience", P.tick)
 				try("Fellowship", F.tick)
 				try("Restock", R.tick)
+				try("Enlightenment", EN.tick)
 				try("Window", refresh_home)
 				-- The window's pages, while it's open (and now and then while it's closed, so they're right when it opens).
 				local seen = SUP.main_open or turn % 10 == 0

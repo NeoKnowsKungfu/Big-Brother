@@ -366,6 +366,23 @@ Conquest's own content, kept up to date by hand as the server changes.
   if the NPC says the task isn't finished.
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
   which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
+- **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
+  and a checklist of what the Font of Enlightenment and Rebirth asks: level 275, all 65 aura ranks (every aura
+  but the skill credits), Master of a society, 25 free slots in your main pack, and Nalicana's Test done.
+  - **Your Seer:** you can only ever use one. Big Brother works out the one you've bought from; choose one
+    here if you haven't yet. It never buys from another Seer and always answers No to switching.
+  - **Buy Missing Auras:** for each rank still missing that your luminance pays for, Big Brother goes to the
+    Seer, picks up the aura's token where it lies, hands it over and answers Yes to spending the luminance,
+    Nalicana's first. Then it goes back where you were.
+  - **Enlighten Now** (press it twice): makes room with your mules if the pack is short of 25 free slots, buys
+    the auras left, travels to the Temple of the Font portal by the Deru Tree on the Viridian Rise (by the
+    Ancient Statue at the Menhir Ring when there's no other way in; you need Access to the Viridian Rise done),
+    uses the Font, and answers Yes. **This can't be undone:** you go back to level 1 without your luminance
+    and auras.
+  - **After enlightening:** go to your lifestone (/ls), the Marketplace, back where you were, stay at the Font,
+    or log out. **Then hunt again at level** starts hunting once you reach that level (0 is off).
+  - **Enlighten automatically** (off by default): while you're hunting at level 275 with everything in hand,
+    Big Brother does all of the above by itself.
 - **Bank and character:** your balance and the server's character commands.
 
 ---

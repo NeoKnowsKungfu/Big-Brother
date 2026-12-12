@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.3.7"
+C.VERSION = "2.3.8"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb69"
 C.TANK = "network.dereth.tank"
@@ -89,7 +89,7 @@ local function defaults()
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "",
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
-		death = "off", restock_ask = true, toasts = true, fall_share = 0, map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, fellow_delay = 10,
+		enl_auto = false, enl_resume = 0, death = "off", restock_ask = true, toasts = true, fall_share = 0, map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, fellow_delay = 10,
 		support = { health = true, stamina = true, mana = true }, member_marks = {}, follow_distance = 3, places = {}, items = {}, extra_items = {}, vendors = {}, item_count = 0,
 	}
 	for _, i in ipairs(C.ITEMS) do
@@ -111,6 +111,8 @@ function C.reset_settings()
 		s.items[x.key] = C.S.items[x.key]
 	end
 	s.tank_set_up = true
+	-- The enlightenment record is kept, not a setting.
+	s.enl_history, s.enl_seen = C.S.enl_history, C.S.enl_seen
 	C.S = s
 	C.save()
 end
