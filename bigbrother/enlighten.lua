@@ -8,7 +8,8 @@
 --   * An aura is bought by picking up its token where it lies by the Seer, handing it to the Seer, and
 --     answering Yes to "spend ... Luminance".
 --   * A Seer other than the one you walk with asks "Are you willing to be stripped of the enhancements ...":
---     Big Brother always answers that No.
+--     Big Brother answers Yes only when you chose that Seer under Your Seer (say, after respecing from magic to
+--     melee), and No any other time.
 
 local C = require("core")
 local EN = {}
@@ -88,6 +89,11 @@ function EN.seer()
 	local chosen = C.S.enl_seer
 	if chosen == EN.SEERS[1] or TOKENS[chosen or ""] == nil then
 		chosen = nil
+	end
+	EN.walking = walked
+	-- What you chose wins, even over the Seer you walk with now: that's a switch, and you meant it.
+	if chosen ~= nil then
+		return chosen
 	end
 	if walked ~= nil then
 		return walked
@@ -286,8 +292,12 @@ end
 function EN.answer(text)
 	local low = string.lower(text or "")
 	if string.find(low, "already chosen another path", 1, true) or string.find(low, "stripped of the enhancements", 1, true) then
-		-- Switching Seers loses every rank bought from the other: never.
-		return false
+		-- Switching Seers loses every rank bought from the other: only when you chose the new one yourself.
+		local yes = EN.buying ~= nil and EN.buying_from ~= nil and EN.buying_from == C.S.enl_seer
+		if yes then
+			EN.switched = os.clock()
+		end
+		return yes
 	end
 	if string.find(low, "become enlightened", 1, true) then
 		return EN.armed == true
@@ -407,15 +417,20 @@ local function buy_rank(m)
 	R.walk_to(function() return seer.id end, function() return (seer:distance() or 99) <= 3 end, false, "Enlightenment")
 	local AU = require("augs")
 	local before, at = AU.have(a) or 0, os.clock()
-	EN.buying = a.name
+	EN.buying, EN.buying_from = a.name, a.npc
 	local ok, why = pawait(items.give(t.id, seer.id))
 	local done = ok and C.wait_for(function()
 		return (AU.have(a) or 0) > before or C.cancelled
 			or heard_since(at, { "you do not have enough luminance", "maxxed out", "refuses your gesture", "come back when you are ready" }) ~= nil
 	end, 20)
-	EN.buying = nil
+	EN.buying, EN.buying_from = nil, nil
 	if (AU.have(a) or 0) > before then
 		return true
+	end
+	if EN.switched ~= nil and EN.switched >= at then
+		-- The old Seer's gifts are gone; what's missing is worked out again, and this one bought anew.
+		task.sleep(2000)
+		return false, "switched"
 	end
 	local said = heard_since(at, { "you do not have enough luminance", "maxxed out", "refuses your gesture", "come back when you are ready" })
 	return false, said or (not ok and tostring(why)) or (done and "it didn't take" or "no answer from " .. a.npc)
@@ -427,7 +442,7 @@ function EN.buy_all()
 	local AU = require("augs")
 	AU.load()
 	local seer, why = EN.seer()
-	local bought = 0
+	local bought, switched = 0, false
 	for _ = 1, 70 do
 		if C.cancelled then
 			return bought, "cancelled"
@@ -442,11 +457,15 @@ function EN.buy_all()
 		end
 		say("buying %s, rank %d of %d (%d luminance).", m.a.name, m.have + 1, m.a.most, m.cost)
 		local ok, err = buy_rank(m)
-		if not ok then
+		if not ok and err == "switched" and not switched then
+			switched = true
+			say("switched to %s; the ranks bought from your old Seer are gone.", m.a.npc)
+		elseif not ok then
 			return bought, err
+		else
+			bought = bought + 1
+			AU.changed = true
 		end
-		bought = bought + 1
-		AU.changed = true
 	end
 	return bought, "stopped after 70 tries"
 end

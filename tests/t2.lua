@@ -767,11 +767,16 @@ local opi,oinv,oitems,oconf,olum,olvl=game.player_int,game.inventory.items,items
 local PI={[338]=5,[343]=5,[335]=5,[339]=5,[340]=5,[334]=5,[342]=5,[336]=5,[333]=4,[365]=10,[344]=0,[390]=0,[287]=1001};game.player_int=function(k) return PI[k] end
 ok(ENx.answer("Would you like to become enlightened and revert your mortal form to its most basic form?")==false,"the Font's question: No unless Big Brother means to enlighten")
 ENx.armed=true;ok(ENx.answer("Would you like to become enlightened and revert your mortal form to its most basic form?")==true,"armed: Yes");ENx.armed=false
-ok(ENx.answer("You have already chosen another path. Are you willing to be stripped of the enhancements granted by the Light by all others save Nalicana's gifts?")==false,"never Yes to switching Seers")
+ok(ENx.answer("You have already chosen another path. Are you willing to be stripped of the enhancements granted by the Light by all others save Nalicana's gifts?")==false,"No to switching Seers unless buying from the one you chose")
 ok(ENx.answer("Do you wish to spend 300,000 Luminance to increase your Aura of Valor?")==false and ENx.answer("Hand over the token?")==nil,"spending luminance only while buying; other questions left alone")
 C.S.enl_seer=nil;local s1,w1=ENx.seer();ok(s1==nil and w1:find("Your Seer",1,true),"no Seer yet: asks to choose")
 PI[344]=2;PI[333]=7;s1=ENx.seer();ok(s1=="Ka'hiri","Specialization and Destruction: Ka'hiri");PI[344]=0;PI[333]=4
-PI[334]=7;C.S.enl_seer="Ka'hiri";s1,w1=ENx.seer();ok(s1==nil and w1:find("Lord Tyragar",1,true),"bought Invulnerability: never Ka'hiri: "..tostring(w1));PI[334]=5
+PI[334]=7;C.S.enl_seer=nil;s1,w1=ENx.seer();ok(s1==nil and w1:find("Lord Tyragar",1,true),"bought Invulnerability, none chosen: asks Adja or Tyragar: "..tostring(w1))
+C.S.enl_seer="Ka'hiri";s1=ENx.seer();ok(s1=="Ka'hiri","a Seer chosen wins (a respec can switch)");PI[334]=5
+PI[335]=8;C.S.enl_seer="Ka'hiri";s1=ENx.seer();ok(s1=="Ka'hiri" and ENx.walking=="Liam of Gelid","walks with Liam, chose Ka'hiri: switching")
+local SW="You have already chosen another path. Are you willing to be stripped of the enhancements granted by the Light by all others save Nalicana's gifts?"
+ENx.buying,ENx.buying_from="Specialization","Ka'hiri";ok(ENx.answer(SW)==true,"Yes to switching to the Seer you chose")
+ENx.buying_from="Lord Tyragar";ok(ENx.answer(SW)==false,"No to switching to one you didn't choose");ENx.buying,ENx.buying_from=nil,nil;PI[335]=5
 C.S.enl_seer="Ka'hiri";task.spawn(AUx.load);pump(3);local miss=ENx.missing("Ka'hiri");ok(#miss==3 and miss[1].a.name=="Valor" and miss[1].cost==300000 and miss[2].a.npc=="Ka'hiri","missing: Nalicana's Valor first, then the Seer's: "..#miss)
 ok(AUx.have({kind="lum",group="Nalicana's Auras",name="World",npc="Nalicana",most=10})==10,"World counts to 10, not 5");ok(ENx.ranks()==54,"54 of 65 ranks: "..tostring(ENx.ranks()))
 ME.luminance={earned=400000,max=1000000};ME.level=275;C.cancel();pump(5);local ora=C.S.restock_auto;C.S.restock_auto=false;C.S.bank_auto=false;pump(40)

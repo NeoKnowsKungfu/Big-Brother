@@ -576,7 +576,7 @@ local PAGES = {
 				ui.toggle{ id = "enl_auto", text = "Enlighten automatically: when you're hunting at level 275 and everything is in hand, buy the auras left, go to the Font and enlighten (can't be undone)", value = C.S.enl_auto == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
-				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It only buys from the Seer you already walk with (or the one you choose, if you haven't bought from one), and always says No to switching Seers. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
+				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
 			box("Bank",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
@@ -1100,7 +1100,8 @@ local function refresh()
 			need = need + m.left
 		end
 		local held = EN.luminance()
-		set("en_lum", "text", string.format("Seer: %s.  Auras left cost %s; you hold %s luminance.", seer or ("not known (" .. tostring(why) .. ")"),
+		local switching = (seer ~= nil and EN.walking ~= nil and EN.walking ~= seer) and string.format(" Switching from %s: those ranks will be lost.", EN.walking) or ""
+		set("en_lum", "text", string.format("Seer: %s.%s  Auras left cost %s; you hold %s luminance.", seer or ("not known (" .. tostring(why) .. ")"), switching,
 			EN.millions(need), held and EN.millions(held) or "?"))
 	else
 		EN.load()
@@ -3434,6 +3435,12 @@ C.on("ui.changed", function(e)
 			C.say(e.value and "Enlighten automatically is on: at level 275 while hunting, with everything in hand, Big Brother buys the auras left and enlightens you. This can't be undone." or "Enlighten automatically is off.")
 		elseif id == "enl_seer" or id == "enl_resume" or id == "enl_after" then
 			EN.changed = true
+			if id == "enl_seer" then
+				EN.seer()
+				if EN.walking ~= nil and e.value ~= EN.walking and e.value ~= EN.SEERS[1] then
+					C.say("Your Seer is now %s. You walk with %s: the next aura Big Brother buys from %s switches you, and every rank bought from %s is lost.", tostring(e.value), EN.walking, tostring(e.value), EN.walking)
+				end
+			end
 		elseif id == "buff_profile" then
 			show_spells()
 		elseif id == "fellow_auto" or id == "fellow_keyword" then

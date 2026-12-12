@@ -369,8 +369,10 @@ Conquest's own content, kept up to date by hand as the server changes.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
   and a checklist of what the Font of Enlightenment and Rebirth asks: level 275, all 65 aura ranks (every aura
   but the skill credits), Master of a society, 25 free slots in your main pack, and Nalicana's Test done.
-  - **Your Seer:** you can only ever use one. Big Brother works out the one you've bought from; choose one
-    here if you haven't yet. It never buys from another Seer and always answers No to switching.
+  - **Your Seer:** you walk with one Seer at a time. Big Brother works out the one you've bought from; choose one
+    here if you haven't yet. Choosing a different one (say, after respecing from magic to melee) switches you
+    on the next aura it buys, and every rank bought from the old Seer is lost. Without that choice, it always
+    answers No to switching.
   - **Buy Missing Auras:** for each rank still missing that your luminance pays for, Big Brother goes to the
     Seer, picks up the aura's token where it lies, hands it over and answers Yes to spending the luminance,
     Nalicana's first. Then it goes back where you were.
