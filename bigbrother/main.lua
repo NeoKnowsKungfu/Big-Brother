@@ -3580,7 +3580,9 @@ C.spawn("main", function()
 			C.rest(name)
 		end
 		C.step = nil
+		C.time_begin(name)
 		local ok, err = pcall(fn)
+		C.time_end()
 		if not ok and C.over_budget(name, err) then
 			ok = true
 			if name == "Settings" then

@@ -128,6 +128,22 @@ function Rp.collect()
 	end
 	task.sleep(0)
 
+	-- How close each step came to Pyreal's 4 ms an entry, slowest first.
+	local timing = {}
+	for name, tm in pairs(C.timing or {}) do
+		timing[#timing + 1] = { name = name, t = tm }
+	end
+	table.sort(timing, function(a, b) return a.t.max > b.t.max end)
+	head("Time budget (Pyreal allows 4 ms an entry; Gentle Mode " .. (C.gentle_now and "on" or "off") .. ")")
+	if #timing == 0 then
+		add("No timings: this Pyreal doesn't say how much of the budget is left (needs 0.5.0-preview.2 or newer).")
+	end
+	for i, e in ipairs(timing) do
+		if i > 40 then
+			break
+		end
+		add(string.format("%-40s most %.2f ms   runs %d   over 3 ms %d   over the budget %d", e.name, e.t.max, e.t.n, e.t.near, e.t.over or 0))
+	end
 	head("Errors in Big Brother (" .. #C.errors .. ")")
 	for _, e in ipairs(C.errors) do
 		add(e)

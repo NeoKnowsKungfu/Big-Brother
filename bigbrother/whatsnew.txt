@@ -1,4 +1,6 @@
-# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.2, Tank 0.3.0+bb66)
+# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.3, Tank 0.3.0+bb66)
+- Fixed: corpse recovery ran back to your body as soon as you came back to life, half healed and unbuffed. It now gets ready first: Tank heals and rests until health is at 90% and stamina and mana at 70% (up to 3 minutes), then rebuffs everything, then rests again, and only then runs back. If it can't (buffing is off or fails, or health won't come up), it doesn't run back and doesn't log you out: it tells you, so you can get ready yourself and press Recover Body. "Rebuff before running back" can still be turned off on the Hunt tab.
+- Collect Logs now has a Time budget section: for every part of Big Brother, the most of Pyreal's 4 ms it has used in one go, how often it came within 1 ms of the limit, and how often it went over. Send it after a session that had time budget errors, and the slow part shows at the top.
 - More protection against Pyreal's time budget (the "Ran past Pyreal's time budget in: Window" and "in: Dailies" errors):
   - Every change Big Brother makes to its window now checks how much time is left and pauses before it runs out, so a big update is spread over several frames instead of done at once.
   - The Conquest guide was copied whole for every lookup, many times a second while working out the dailies and what the ready ones pay; it's now kept and only rebuilt when you edit the guide.

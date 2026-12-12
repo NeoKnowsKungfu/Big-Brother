@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.3.2"
+C.VERSION = "2.3.3"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb66"
 C.TANK = "network.dereth.tank"
@@ -268,6 +268,52 @@ local function nearly_out()
 	return ok and type(left) == "number" and left < (C.gentle_now and 2.5 or 1.5)
 end
 C.nearly_out = nearly_out
+-- Timing: how much of an entry's budget each step uses (from task.budget_left, read at the step's start, after
+-- each pause, and at its end), kept for Collect Logs: C.timing[step] = { max, n, near, over }.
+C.timing = {}
+local function budget_left()
+	if task.budget_left == nil then
+		return nil
+	end
+	local ok, left = pcall(task.budget_left)
+	return ok and type(left) == "number" and left or nil
+end
+C.timing_name, C.piece_start = nil, nil
+local function piece_done()
+	local name, start = C.timing_name, C.piece_start
+	if name == nil or start == nil then
+		return
+	end
+	local now = budget_left()
+	if now == nil then
+		return
+	end
+	local used = start - now
+	if used < 0 then
+		-- The step waited (a call to Tank, a pause) and this is another entry: not known.
+		return
+	end
+	local t = C.timing[name]
+	if t == nil then
+		t = { max = 0, n = 0, near = 0, over = 0 }
+		C.timing[name] = t
+	end
+	t.n = t.n + 1
+	if used > t.max then
+		t.max = used
+	end
+	if used > 3 then
+		t.near = t.near + 1
+	end
+end
+-- A step begins (its name), and ends.
+function C.time_begin(name)
+	C.timing_name, C.piece_start = name, budget_left()
+end
+function C.time_end()
+	piece_done()
+	C.timing_name, C.piece_start = nil, nil
+end
 function C.breathe(cost)
 	local now = os.clock()
 	if now ~= C.work_frame then
@@ -276,8 +322,14 @@ function C.breathe(cost)
 	C.work = C.work + (cost or 1)
 	if C.work >= (C.gentle_now and LIMIT * 0.4 or LIMIT) or nearly_out() then
 		local can = coroutine.isyieldable == nil or coroutine.isyieldable()
-		if can and pcall(task.sleep, 0) then
-			C.work, C.work_frame = 0, os.clock()
+		if can then
+			piece_done()
+			local name = C.timing_name
+			if pcall(task.sleep, 0) then
+				C.work, C.work_frame = 0, os.clock()
+			end
+			-- A new entry: this step's next piece is timed from here.
+			C.timing_name, C.piece_start = name, budget_left()
 		end
 	end
 end
@@ -288,7 +340,10 @@ C.step = nil
 function C.rest(name)
 	C.step = name
 	if coroutine.isyieldable == nil or coroutine.isyieldable() then
+		piece_done()
+		local timed = C.timing_name
 		pcall(task.sleep, C.gentle_now and 50 or 0)
+		C.timing_name, C.piece_start = timed, budget_left()
 		C.work, C.work_frame = 0, os.clock()
 	end
 end
@@ -300,6 +355,9 @@ function C.over_budget(where, err)
 	end
 	local at = tostring(where) .. (C.step ~= nil and (" / " .. C.step) or "")
 	C.error("Time budget", at)
+	local tm = C.timing[tostring(where)] or { max = 0, n = 0, near = 0, over = 0 }
+	tm.over = (tm.over or 0) + 1
+	C.timing[tostring(where)] = tm
 	if not C.gentle_now then
 		-- This PC needs smaller steps: from now on, and next time too.
 		C.set_gentle(true)
@@ -336,7 +394,11 @@ function C.failed(where, err)
 end
 function C.guard(where, fn)
 	return function(...)
+		local was, was_start = C.timing_name, C.piece_start
+		C.time_begin(where)
 		local ok, err = pcall(fn, ...)
+		C.time_end()
+		C.timing_name, C.piece_start = was, was_start
 		if not ok then
 			C.failed(where, err)
 		end

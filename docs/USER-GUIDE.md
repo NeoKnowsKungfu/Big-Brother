@@ -149,8 +149,10 @@ drag it, then lock it again.
 **When you die**
 - **With corpse recovery off,** Big Brother can stop, /ls to your lifestone, cast Lifestone Recall, go to
   the Marketplace, or log out.
-- **Corpse recovery** (optionally rebuffing first) goes back for your body by the quickest way it knows (/ls,
-  Lifestone Recall, portals or walking), loots it, and logs out.
+- **Corpse recovery** gets you ready first, then goes back for your body by the quickest way it knows (/ls,
+  Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals and rests until health
+  is at 90% and stamina and mana at 70% (up to 3 minutes), rebuffs everything ("Rebuff before running back", on by
+  default), and rests again.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 
@@ -163,6 +165,8 @@ drag it, then lock it again.
 - **Print to Chat** and **Save to File**. Collect Logs includes them too.
 
 **Good to know**
+- If Big Brother can't get you ready (buffing is off or fails, or your health won't come up), it **doesn't run
+  back** and doesn't log you out. It tells you why; get ready yourself, then press **Recover Body**.
 - The game's own `/corpse` only remembers your last outdoor death. DAFUQ covers indoor deaths and older
   bodies, but only deaths since Big Brother 2.2.2.
 - Big Brother can't tell when the server has decayed a body, so an old one may say "not opened" and be gone.
@@ -404,6 +408,7 @@ Conquest's own content, kept up to date by hand as the server changes.
 | A mule run says "no mule found" | Log the mule in, stand by it and press **Mule Is Here** |
 | Travel takes a long way | Make sure the portals on the way are known: take them once, or Scan Portals there |
 | Restock never goes | With "Ask me first" on, press Resupply Now; the Supplies tab says why nothing is going |
+| Time budget errors keep coming | Play a while, then send **Collect Logs**: its Time budget section shows which part of Big Brother is slow on your PC |
 | "Something went wrong (...)" | Turn on Debug mode, restart Pyreal, do it again, and send Collect Logs |
 
 ---

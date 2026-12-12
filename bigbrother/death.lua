@@ -10,10 +10,15 @@ local D = { status = "" }
 local WELL, HURT, DANGER = 0.9, 0.6, 0.2
 local DEATHS, BUFF_WAIT, LOOT_WAIT = 2, 480, 900
 
-local function health()
-	local h = game.player.health
+local function share(v)
+	local h = game.player[v]
 	return h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max or 1
 end
+local function health()
+	return share("health")
+end
+-- How full health, stamina and mana must be before running back, and how long to wait for them.
+local READY_HEALTH, READY_REST, READY_WAIT = 0.9, 0.7, 180
 local function say(fmt, ...)
 	D.status = string.format(fmt, ...)
 	C.say("Death: %s.", D.status)
@@ -57,23 +62,58 @@ local function risen(before)
 	return up and C.loaded and C.alive()
 end
 
--- Every buff cast again, as far as it goes.
+-- Healed and rested before running back: Tank monitors (heals, restores and rests) until health, stamina and
+-- mana are back up. Answers true, or false and why.
+local function recover_vitals()
+	local function ready()
+		return share("health") >= READY_HEALTH and share("stamina") >= READY_REST and share("mana") >= READY_REST
+	end
+	if ready() then
+		return true
+	end
+	say("healing and resting before going back")
+	T.ask("bb_do", { what = "monitor" })
+	C.wait_for(function() return ready() or C.cancelled or not C.alive() end, READY_WAIT)
+	T.ask("bb_do", { what = "stop" })
+	if C.cancelled then
+		return false, "cancelled"
+	elseif not C.alive() then
+		return false, "you died again"
+	elseif share("health") < READY_HEALTH then
+		return false, string.format("health is still at %d%% after %d seconds", math.floor(share("health") * 100), READY_WAIT)
+	end
+	-- Health is up; stamina or mana short of the mark after the wait is gone on with.
+	return true
+end
+
+-- Every buff cast again. Answers true once Tank has buffed and finished, or false and why.
 local function rebuff()
 	say("buffing before going back")
 	local ok, why = T.ask("bb_do", { what = "buff", all = true })
 	if not ok then
-		C.say("Death: not buffed (%s).", tostring(why))
-		return
+		return false, tostring(why)
 	end
-	task.sleep(2000)
+	-- Tank takes a moment to start buffing (it may rest for mana first): waited for, then waited out.
+	local started = C.wait_for(function() return C.ask_tank().mode == "buffing" or C.cancelled end, 15)
+	if C.cancelled then
+		return false, "cancelled"
+	elseif not started then
+		return false, "Tank didn't start buffing"
+	end
 	local stop = os.clock() + BUFF_WAIT
 	while os.clock() < stop and not C.cancelled and C.alive() do
-		if C.ask_tank().mode ~= "buffing" then
-			return
-		end
 		task.sleep(1500)
+		if C.ask_tank().mode ~= "buffing" then
+			return true
+		end
 	end
 	T.ask("bb_do", { what = "stop" })
+	if C.cancelled then
+		return false, "cancelled"
+	elseif not C.alive() then
+		return false, "you died again"
+	end
+	return false, "buffing took too long"
 end
 
 -- Tank heals, without fighting, until the character is well. Answers false when it is no use.
@@ -242,13 +282,29 @@ function D.recover(to_mp)
 		return
 	end
 	local ok, why = false, "Big Brother was busy"
-	local ended = nil
+	local ended, unready = nil, false
 	if C.job == nil then
 		T.ask("bb_do", { what = "stop" })
 	end
 	local ran, busy = C.run("corpse recovery", function()
-		if C.S.corpse_buff then
-			rebuff()
+		-- Ready first: healed and rested, then buffed. Never run back unready.
+		local ready, not_ready = recover_vitals()
+		if ready and C.S.corpse_buff ~= false then
+			ready, not_ready = rebuff()
+			if ready then
+				-- Buffing costs mana and stamina: back up before going.
+				ready, not_ready = recover_vitals()
+			end
+		end
+		if not ready then
+			why, unready = not_ready, true
+			ended = not_ready == "cancelled"
+			if not ended then
+				say("not running back: %s. Get ready yourself, then press Recover Body", tostring(not_ready))
+				C.toast("Corpse recovery stopped: %s. Big Brother won't run back unready.", tostring(not_ready))
+			end
+			T.ask("bb_do", { what = "stop" })
+			return "stay"
 		end
 		if C.cancelled then
 			why = "cancelled"
@@ -268,7 +324,10 @@ function D.recover(to_mp)
 		C.say("%s.", tostring(busy))
 		return
 	end
-	if ended or why == "cancelled" then
+	if unready and not ended then
+		-- Left where it is, alive and not logged out, for the player to get ready.
+		return
+	elseif ended or why == "cancelled" then
 		say(to_mp and "corpse recovery cancelled" or "corpse recovery cancelled; you are not logged out")
 		return
 	elseif not ok and (why == "you died on the way" or not C.alive()) then
