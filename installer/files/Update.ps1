@@ -27,8 +27,16 @@ try {
     }
     if ($have) { Good "Installed: Big Brother $have" } else { Warn 'Big Brother is not installed yet' }
 
-    $latest = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" `
+    # The newest published release, pre-releases included (GitHub's "latest" leaves those out).
+    $all = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases?per_page=30" `
         -Headers @{ 'User-Agent' = 'BigBrotherUpdater'; 'Accept' = 'application/vnd.github+json' }
+    $latest = $null
+    foreach ($r in @($all)) {
+        if (-not $r.draft -and (As-Version $r.tag_name)) {
+            if (-not $latest -or (As-Version $r.tag_name) -gt (As-Version $latest.tag_name)) { $latest = $r }
+        }
+    }
+    if (-not $latest) { throw 'there is no release on GitHub yet' }
     $newest = As-Version $latest.tag_name
     if (-not $newest) { throw "the newest release on GitHub ($($latest.tag_name)) has no version number" }
     Good "Newest on GitHub: Big Brother $newest ($($latest.name))"
@@ -61,7 +69,7 @@ try {
 } catch {
     Write-Host ''
     Write-Host ('Could not update: ' + $_.Exception.Message) -ForegroundColor Red
-    Write-Host "   You can download the newest setup yourself: https://github.com/$Repo/releases/latest"
+    Write-Host "   You can download the newest setup yourself: https://github.com/$Repo/releases"
 }
 Write-Host ''
 Write-Host 'Press Enter to close.'
