@@ -304,7 +304,15 @@ local function spell(vital)
 		end
 	end
 	-- Cast when mana is low, so held to the hunting margin, as VTank holds them.
-	return spells.best(R.SPELLS[vital], S.get("MaxSpellLevel"), S.get("SpellDiffExcessThreshold-Hunt"))
+	local top = S.get("MaxSpellLevel")
+	if vital == "health" and (S.get("FastHealBelow") or 0) > 0 then
+		-- Near death, a level VI (or lower) heal: quicker to cast than the higher levels.
+		local h = game.player.health
+		if h ~= nil and (h.max or 0) > 0 and h.current / h.max * 100 < S.get("FastHealBelow") then
+			top = math.min(top or 6, 6)
+		end
+	end
+	return spells.best(R.SPELLS[vital], top, S.get("SpellDiffExcessThreshold-Hunt"))
 end
 
 -- What a restoring spell gives, from its description: the average of "Restores A-B points", or for

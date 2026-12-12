@@ -367,7 +367,8 @@ Conquest's own content, kept up to date by hand as the server changes.
 
 ## Settings and safety nets
 
-- **Vitals:** when to heal, restore stamina and mana, and rest.
+- **Vitals:** when to heal, restore stamina and mana, and rest. **Below this health %, heal with level VI spells** makes Tank use a
+  quicker-casting level VI heal when you're close to death (0 is off).
 - **Hotkeys:** see [above](#lil-brother-hotkeys-and-commands).
 - **Pop-up messages:** on by default.
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town

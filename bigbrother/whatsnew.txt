@@ -1,4 +1,5 @@
-# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.5, Tank 0.3.0+bb68)
+# 2.3: Mules, and Gentle Mode by default (Big Brother 2.3.6, Tank 0.3.0+bb69)
+- Settings, Vitals: "Below this health %, heal with level VI spells". Under that mark, Tank heals with Heal Self VI (or the best you know up to VI) instead of the higher levels, which take longer to cast. 0, the default, is off; 30 to 40 is a good start.
 - Mules always wait in the Marketplace (Conquest lets one character per IP out of it): a mule run goes by /mp, looks for the mule where it lands, then where it last saw that mule in the Marketplace (another floor), and comes back. Meet in the Marketplace is gone, as every mule is met there.
 - Fixed: after a death, with Big Brother's corpse recovery off, Tank went straight back to hunting (or its corpse), half healed and unbuffed. With "Heal, rest and rebuff before going back after a death" ticked (Hunt tab, on by default), Tank now heals to 90%, rests stamina and mana to 70%, casts every buff, and only then goes back; if it can't within 5 minutes, it stops instead.
 - Much less in chat: the steps of travel, restocks, mule runs, corpse recovery, Lazy Mode and Big Brother Mode, and each portal learned, are only printed in Debug mode. What came of them (done, failed, and why) is still said, and the pop-ups are unchanged.

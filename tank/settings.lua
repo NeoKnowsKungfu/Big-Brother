@@ -145,6 +145,8 @@ S.defaults = {
 	-- Vitals: during a fight, recharge below these percentages; with no monster in range, top off
 	-- to these.
 	["Recharge-Norm-HitP"] = 50,
+	-- Under this share of health, heal spells of level VI or lower: quicker to cast in an emergency (0 is off). (BigBrother.)
+	FastHealBelow = 0,
 	["Recharge-Norm-Stam"] = 20,
 	["Recharge-Norm-Mana"] = 20,
 	["Recharge-NoTarg-HitP"] = 80,
