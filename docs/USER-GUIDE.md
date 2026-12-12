@@ -27,6 +27,9 @@ Throughout, **Good to know** points out limits and surprises.
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
+5. **Updating later:** the setup puts **Update Big Brother** on your desktop. Double-click it: it checks GitHub
+   for a newer version, downloads its setup, checks it against GitHub's checksum, and starts it. Close Pyreal and
+   press **I**.
 
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
@@ -336,6 +339,8 @@ Three tabs of their own:
 
 - **Augmentations:** every XP augmentation and luminance aura, with what it does, its cost and whom to see
   (**Go There**, **Point the Arrow**). Filter by kind and group, and hide the ones you've finished.
+  At the bottom, a line says how much luminance you hold, what the aura ranks enlightenment still needs cost,
+  and how much more you need to earn.
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
   how to get there.
 - **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,

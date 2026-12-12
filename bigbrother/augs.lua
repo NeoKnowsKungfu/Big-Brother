@@ -138,6 +138,59 @@ function AU.rows()
 end
 
 -- How many augmentations (XP) are done out of all.
+-- The luminance each rank of an aura costs, in order ("100,000 / 150,000 / ... luminance").
+local function rank_costs(a)
+	local out = {}
+	for n in string.gmatch(tostring(a.cost or ""), "[%d,]+") do
+		local v = tonumber((string.gsub(n, ",", "")))
+		if v ~= nil and v > 0 then
+			out[#out + 1] = v
+		end
+	end
+	return out
+end
+
+-- The luminance still to spend on the auras enlightenment needs (every aura but the two skill-credit ranks):
+-- Nalicana's, and your Seer's two (the Seer you've bought from, else one Seer's price). Answers what you hold
+-- (nil where Pyreal can't tell), what the rest costs, and how many ranks are left.
+function AU.luminance()
+	local held = nil
+	pcall(function()
+		local l = game.player.luminance
+		held = l and tonumber(l.earned) or nil
+	end)
+	local need, ranks = 0, 0
+	local seers = {}
+	for _, a in ipairs(AU.list or {}) do
+		if a.kind == "lum" and a.group ~= "Luminance Items" and a.name ~= "Skill" then
+			local have = AU.have(a) or 0
+			local costs = rank_costs(a)
+			local left, cost = 0, 0
+			for r = have + 1, a.most do
+				left, cost = left + 1, cost + (costs[r] or costs[#costs] or 0)
+			end
+			if a.group == "Nalicana's Auras" then
+				need, ranks = need + cost, ranks + left
+			else
+				-- A Seer's auras: counted for the Seer you've bought from (or the first, priced alike).
+				local s = seers[a.npc] or { have = 0, cost = 0, left = 0, n = 0 }
+				s.have, s.cost, s.left, s.n = s.have + have, s.cost + cost, s.left + left, s.n + 1
+				seers[a.npc] = s
+			end
+		end
+	end
+	local pick = nil
+	for _, s in pairs(seers) do
+		if pick == nil or s.have > pick.have then
+			pick = s
+		end
+	end
+	if pick ~= nil then
+		need, ranks = need + pick.cost, ranks + pick.left
+	end
+	return held, need, ranks
+end
+
 function AU.totals()
 	local done, all = 0, 0
 	for _, a in ipairs(AU.list) do

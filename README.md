@@ -13,6 +13,7 @@ Get the latest **Big Brother Setup** from the [Releases](../../releases) page. C
 run the setup and press **I**. If you have no recent Pyreal, the setup offers to download it. Then
 start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
 **U** in the setup undoes the install.
+After that, the **Update Big Brother** shortcut on your desktop checks here for a newer version and installs it.
 
 Every feature, how to use it, and what to watch out for: **[the User Guide](docs/USER-GUIDE.md)**.
 What changed in each version: [bigbrother/whatsnew.txt](bigbrother/whatsnew.txt).

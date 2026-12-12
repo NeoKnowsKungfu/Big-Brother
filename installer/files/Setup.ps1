@@ -298,6 +298,25 @@ try {
         Unblock-File -LiteralPath $Hints
         Good 'The portal map'
 
+        # The updater: checks GitHub for a newer Big Brother and runs its setup. A shortcut on the desktop.
+        try {
+            $mine = Join-Path $env:LOCALAPPDATA 'Big Brother Setup'
+            New-Item -ItemType Directory -Path $mine -Force | Out-Null
+            $updater = Join-Path $mine 'Update Big Brother.ps1'
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Update.ps1') -Destination $updater -Force
+            Unblock-File -LiteralPath $updater
+            $sh  = New-Object -ComObject WScript.Shell
+            $lnk = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Update Big Brother.lnk'))
+            $lnk.TargetPath = (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')
+            $lnk.Arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + $updater + '"'
+            $lnk.WorkingDirectory = $mine
+            $lnk.Description = 'Checks GitHub for a newer Big Brother and installs it'
+            $lnk.Save()
+            Good 'Update Big Brother, on your desktop'
+        } catch {
+            Warn ('The updater could not be set up: ' + $_.Exception.Message)
+        }
+
         # Read back, as Pyreal will.
         $ids2 = @()
         $list = ConvertFrom-Json ([IO.File]::ReadAllText($Record))
@@ -306,7 +325,7 @@ try {
 
         Write-Host ''
         Write-Host 'Done. Start Pyreal and open its Plugins screen.' -ForegroundColor Green
-        Write-Host 'It should list Tank 0.3.0+bb69 and Big Brother 2.3.6. Tick both.'
+        Write-Host 'It should list Tank 0.3.0+bb69 and Big Brother 2.3.7. Tick both.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

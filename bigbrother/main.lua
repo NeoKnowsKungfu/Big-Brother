@@ -518,7 +518,7 @@ local PAGES = {
 				label("au_about", DIM),
 				buttons({ "au_go", "Go There" }, { "au_arrow", "Point the Arrow" }, { "au_up", "I Have One More" }, { "au_down", "One Less" }, { "cancel11", "Cancel" }),
 				hint("Your counts are read from your character where the game says them; for the rest, tell Big Brother with I Have One More. Rows from the Asheron's Call Community Wiki (CC BY-SA)."),
-				label("au_total", DIM)),
+				label("au_total", DIM), label("au_lum", ACCENT)),
 			box("Skill Goals",
 				ui.label{ text = "What it takes to reach a number in a skill: buffs, cantrips, augmentations and gear.", color = DIM },
 				ui.row{ ui.choice{ id = "goal_skill", text = "Skill", options = GL.names(), value = GL.skill },
@@ -1356,6 +1356,22 @@ local function refresh_progression()
 	end
 	local done, all = AU.totals()
 	set("au_total", "text", string.format("Done: %d of %d steps across every augmentation and aura listed.", done, all))
+	-- What the auras enlightenment needs still cost, against the luminance you hold.
+	local held, need, ranks = AU.luminance()
+	local function m(v)
+		return v >= 1000000 and string.format("%.1f million", v / 1000000) or string.format("%d,%03d", math.floor(v / 1000), math.floor(v % 1000))
+	end
+	local lum
+	if ranks == 0 then
+		lum = "Luminance: every aura enlightenment needs is bought."
+	elseif held == nil then
+		lum = string.format("Luminance: the %d aura ranks enlightenment still needs cost %s.", ranks, m(need))
+	elseif held >= need then
+		lum = string.format("Luminance: you hold %s; the %d aura ranks enlightenment still needs cost %s. You can buy them all now.", m(held), ranks, m(need))
+	else
+		lum = string.format("Luminance: you hold %s; the %d aura ranks enlightenment still needs cost %s. %s more to earn.", m(held), ranks, m(need), m(need - held))
+	end
+	set("au_lum", "text", lum)
 end
 
 -- The loot file, read while the Loot tab is open.

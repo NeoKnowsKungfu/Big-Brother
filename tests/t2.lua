@@ -737,6 +737,8 @@ fire("ui.changed",{id="hkey_hunt",value="alt+shift+j"});ok(C.S.hotkeys.hunt=="Al
 pump(8);ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
 host=nil;markers=nil;N("tabs").selected=1 end
 do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Gear Builder","Progression has three tabs: "..table.concat(t,"|"))
+do local AUx=require("augs");local held,need,ranks=AUx.luminance();ok(ranks==65 and need==19000000,"the auras enlightenment needs: 65 ranks, 19 million luminance: "..tostring(ranks).." "..tostring(need)) end
+ME.luminance={earned=16000000,max=50000000};N("tabs").selected=10;pump(12);ok(tostring(N("au_lum").text):find("you hold 16.0 million; the 65 aura ranks enlightenment still needs cost 19.0 million. 3.0 million more to earn",1,true),"the luminance still to earn: "..tostring(N("au_lum").text));ME.luminance=nil
 fire("ui.selected",{id="prog_tabs",rows={2}});pump(2);ok(N("goal_rows")~=nil,"Skill Goals page") end
 do local oc=act.confirm;local said={};act.confirm=function(q,y) said[#said+1]=tostring(q)..":"..tostring(y);return P and P(1,function() return true end) or nil end
 fire("game.confirm",{question=7,type="yes_no",after="give",text="Hand over the token?"});fire("game.confirm",{question=8,type="augmentation",after="use",text="Use the gem?"});pump(3)
