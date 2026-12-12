@@ -1,4 +1,5 @@
-# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.6, Tank 0.3.0+bb65)
+# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.7, Tank 0.3.0+bb65)
+- Welcome tab brought up to date: Cancel All, DAFUQ's bodies, Guide Me and Lazy Mode on Quests, the portals Big Brother comes with, and where to find the User Guide.
 - Big Brother now comes knowing 73 portals: the Marketplace's (every floor), the Subway's and others, scanned by CyberChrist. Every character on a world gets them once, added to the portals it has learned itself, so travel takes the short ways from the start without a scan.
 - Tank's first setup picks the LootSnob profile when Tank has it, and Tank's own basic profile when it doesn't.
 - Travel takes the shortest way through the portals Big Brother knows: /mp and a Marketplace portal, or on through the Subway (the Abandoned Mines portal, then one of its portals), up to three portals in a row. It says the way it chose in chat, such as "Travel: /mp, Portal to Abandoned Mines, Portal to Ayan Baqur, then on foot (about 2 minutes)".
