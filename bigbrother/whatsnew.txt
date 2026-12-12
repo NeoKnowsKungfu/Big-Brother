@@ -1,4 +1,5 @@
-# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.7, Tank 0.3.0+bb65)
+# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.8, Tank 0.3.0+bb65)
+- Loot tab, Always Loot, Cantrips: new tick "Never Legendary melee or missile weapons (bows, crossbows, atlatls, thrown)". Its rules go at the very top of your loot file, so nothing below (your profile's own rules included) keeps them, while wands, staves and orbs, armor and jewelry with Legendaries are still kept.
 - Welcome tab brought up to date: Cancel All, DAFUQ's bodies, Guide Me and Lazy Mode on Quests, the portals Big Brother comes with, and where to find the User Guide.
 - Big Brother now comes knowing 73 portals: the Marketplace's (every floor), the Subway's and others, scanned by CyberChrist. Every character on a world gets them once, added to the portals it has learned itself, so travel takes the short ways from the start without a scan.
 - Tank's first setup picks the LootSnob profile when Tank has it, and Tank's own basic profile when it doesn't.

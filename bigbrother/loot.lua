@@ -113,6 +113,7 @@ local function set_of(n)
 	return function() return { keep(exactly(n, 265), class(2)) } end
 end
 local ARMOR, CLOTHING, WAND = 2, 3, 31
+local MELEE, MISSILE = 1, 9
 -- The rends' flags, and the other imbues'.
 local RENDS, IMBUES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x100 + 0x200 + 0x4000, 0x1 + 0x2 + 0x4
 
@@ -130,6 +131,10 @@ X.GROUPS = {
 			return string.match(tostring(s or ""), "^%^Legendary %((.*)%)$") and string.gsub(string.match(s, "^%^Legendary %((.*)%)$"), "|", ", ") or nil
 		end },
 		{ "legskip", "Leave every other Legendary", function() return { leave(spell("^Legendary ")) } end, order = -1 },
+		-- On top of the file, so no rule below (the profile's own included) keeps them.
+		{ "legnoweap", "Never Legendary melee or missile weapons (bows, crossbows, atlatls, thrown)", function()
+			return { leave(spell("^Legendary "), class(MELEE)), leave(spell("^Legendary "), class(MISSILE)) }
+		end, order = 1 },
 		{ "legmage", "Caster Legendaries", function() return { keep(spell("^Legendary (Void Magic|War Magic|Life Magic|Creature Enchantment|Item Enchantment|Summoning|Mana Conversion|Focus|Willpower|Hermetic Link|Spirit Thirst)")) } end },
 		{ "epic1", "Any Epic", function() return { keep(spell("^Epic ")) } end },
 		{ "epic2", "2+ Epics", function() return { keep(spells("^Epic ", 2)) } end },
