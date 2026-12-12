@@ -1,0 +1,380 @@
+-- Walking without touching portals. Pyreal's own walks keep off portals, but for those within 6 meters of
+-- where the walk starts or ends: a person beside a portal, or one portal in a row of them, is walked to as
+-- though the others were not there. So a walk that ends by such portals is brought to a place from which a
+-- straight line to its end passes none of them; and one about to pass too near a portal is stopped and led
+-- round it.
+
+local C = require("core")
+local K = {}
+
+-- Meters: how near its ends Pyreal lets a walk come to portals (and a little); how far portals are looked
+-- for; how near a way may pass one before the walk is stopped; and the room given it going round, the
+-- first of these there is.
+-- (Wider than at first: a portal took the character passing one by.)
+local FREE, SEEN, TOUCH = 7.5, 45, 2.6
+local ROOMS = { 3.6, 3.0, 2.5 }
+-- How short of a person or a place to stop, and how far ahead to look.
+local SHORT, AHEAD = 2.5, 7
+local FLOOR = 3.5
+
+-- A place in meters across the world: x, y and z (nil for one by map coordinates).
+function K.meters(p)
+	-- (Answers nil for nothing.)
+	if p == nil then
+		return nil
+	elseif p.cell ~= nil then
+		local block = math.floor(p.cell / 0x10000)
+		return { x = math.floor(block / 0x100) * 192 + p.x, y = block % 0x100 * 192 + p.y, z = p.z, cell = p.cell }
+	elseif p.ns ~= nil then
+		return { x = (p.ew + 101.95) * 240, y = (p.ns + 101.95) * 240 }
+	end
+	return nil
+end
+-- And back, a place on the ground `like` is on.
+local function place(x, y, like)
+	if like.cell ~= nil and like.cell % 0x10000 >= 0x100 then
+		local block = math.floor(like.cell / 0x10000)
+		return { cell = like.cell, x = x - math.floor(block / 0x100) * 192, y = y - block % 0x100 * 192, z = like.z }
+	end
+	return { ns = y / 240 - 101.95, ew = x / 240 - 101.95 }
+end
+
+local function dist(a, b)
+	return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2)
+end
+local function level(a, b)
+	return a.z == nil or b.z == nil or math.abs(a.z - b.z) < FLOOR
+end
+-- How near the line from a to b passes to p.
+local function pass(a, b, p)
+	local dx, dy = b.x - a.x, b.y - a.y
+	local l = dx * dx + dy * dy
+	local t = l > 0 and math.max(0, math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)) or 0
+	return math.sqrt((a.x + t * dx - p.x) ^ 2 + (a.y + t * dy - p.y) ^ 2)
+end
+K.pass = pass
+
+local function me()
+	return K.meters(game.player.position)
+end
+
+-- The portals about that are not to be touched: all but `id`, and those the journey itself takes.
+local function portals(id, journey)
+	local out, takes = {}, {}
+	for _, leg in ipairs(journey and journey.legs or {}) do
+		if leg.kind == "portal" and leg.name ~= nil then
+			takes[leg.name] = true
+		end
+	end
+	local ok, list = pcall(function()
+		return game.world:find({ class = "Portal", within = SEEN, sort = "distance", limit = 40 })
+	end)
+	for _, o in ipairs(ok and list or {}) do
+		if o.class == "Portal" and o.id ~= id and not takes[o.name] and o.position ~= nil and o.position.cell ~= nil then
+			table.insert(out, K.meters(o.position))
+		end
+	end
+	return out
+end
+
+-- Whether the line a to b keeps `room` from each portal. One nearer than that at its start may be left, not neared.
+local function clear(a, b, list, room)
+	for _, p in ipairs(list) do
+		if level(a, p) and pass(a, b, p) < math.min(room, dist(a, p) - 0.05) then
+			return false
+		end
+	end
+	return true
+end
+-- Whether nothing solid stands between.
+local function sight(a, b, like)
+	local ok, seen = pcall(function() return nav.sight(place(b.x, b.y, like), place(a.x, a.y, like)) end)
+	return not (ok and seen == false)
+end
+
+-- (`before` nil: a journey that takes portals of its own.)
+local function stopped(before)
+	return C.cancelled or C.hold ~= nil or before ~= nil and C.arrivals() > before
+end
+
+-- Where a walk to `to` ends: in meters, whether it is a portal's own id, and how short of it to stop.
+local function goal(to)
+	if type(to) == "number" then
+		local o = game.world:get(to)
+		local t = o ~= nil and K.meters(o.position) or nil
+		if t == nil then
+			return nil
+		end
+		t.portal = o.class == "Portal"
+		t.short = t.portal and 0.3 or SHORT
+		return t
+	end
+	local t = K.meters(to)
+	if t ~= nil then
+		t.short = SHORT
+	end
+	return t
+end
+local function crowded(t, list)
+	for _, p in ipairs(list) do
+		if dist(t, p) < FREE and level(t, p) then
+			return true
+		end
+	end
+	return false
+end
+-- The end of a straight walk from a to the goal.
+local function finish(a, t)
+	local d = dist(a, t)
+	if t.portal or d <= t.short then
+		return t
+	end
+	local f = (d - t.short + 0.3) / d
+	return { x = a.x + (t.x - a.x) * f, y = a.y + (t.y - a.y) * f, z = a.z }
+end
+
+-- Awaits a movement, looking out for portals: answers "done", ok and why; or "crowd" once the goal is seen
+-- to have portals by it; or "near", the portal about to be touched and the way past it.
+local function watch(promise, to, look_goal)
+	local done, ok, r = false, nil, nil
+	C.spawn("step", function()
+		ok, r = pawait(promise)
+		done = true
+	end)
+	while not done do
+		task.sleep(100)
+		if not done then
+			local got, j = pcall(function() return nav.journey() end)
+			j = got and type(j) == "table" and j or nil
+			local here = me()
+			local list = here ~= nil and portals(type(to) == "number" and to or nil, j) or {}
+			local found, data = nil, nil
+			if #list > 0 then
+				local t = look_goal and goal(to) or nil
+				if t ~= nil and dist(here, t) < 30 and level(here, t) and crowded(t, list) then
+					found = "crowd"
+				elseif j ~= nil then
+					local a, left = here, AHEAD
+					for i, q in ipairs(j.route or {}) do
+						local b = K.meters(q)
+						if b == nil or left <= 0 then
+							break
+						end
+						for _, p in ipairs(list) do
+							-- (One it is walking away from is let be.)
+							if level(here, p) and dist(here, p) < AHEAD and pass(a, b, p) < TOUCH
+								and pass(a, b, p) < dist(here, p) - 0.1 then
+								found, data = "near", { portal = p, route = j.route, at = i, list = list }
+							end
+						end
+						left = left - dist(a, b)
+						a = b
+						if found ~= nil then
+							break
+						end
+					end
+				end
+			end
+			if found ~= nil and not done then
+				nav.stop()
+				C.wait_for(function() return done end, 3)
+				return found, data
+			end
+		end
+	end
+	return "done", ok, r
+end
+
+-- Round the portal in the way: to a place beside it, then on to where the way comes out past it.
+local function dodge(d)
+	local a, p = me(), d.portal
+	if a == nil then
+		return false
+	end
+	-- The first of the way that is well past it.
+	local b = nil
+	for i = d.at, #d.route do
+		local q = K.meters(d.route[i])
+		if q ~= nil and dist(q, p) >= 3 then
+			b = q
+			break
+		end
+	end
+	if b == nil then
+		return false
+	end
+	-- Not a long way on: just past it.
+	local l = dist(p, b)
+	if l > 5 then
+		b = { x = p.x + (b.x - p.x) / l * 5, y = p.y + (b.y - p.y) / l * 5, z = b.z }
+	end
+	for _, room in ipairs(ROOMS) do
+		local best, best_l = nil, nil
+		for _, r in ipairs({ room + 0.5, room + 1.5, room + 3 }) do
+			for k = 0, 15 do
+				local c = { x = p.x + math.cos(k * math.pi / 8) * r, y = p.y + math.sin(k * math.pi / 8) * r, z = a.z }
+				local far = dist(a, c) + dist(c, b)
+				if (best_l == nil or far < best_l) and clear(a, c, d.list, room) and clear(c, b, d.list, room) and sight(a, c, game.player.position)
+					and sight(c, b, game.player.position) then
+					best, best_l = c, far
+				end
+			end
+			task.sleep(0)
+		end
+		if best ~= nil then
+			C.info("Going round a portal.")
+			local like = game.player.position
+			local ok = pawait(nav.move_to(place(best.x, best.y, like), 0.6))
+			if ok and not C.cancelled then
+				ok = pawait(nav.move_to(place(b.x, b.y, like), 0.8))
+			end
+			return ok
+		end
+	end
+	return false
+end
+
+-- Beside a portal, with the goal on its far side: off to one side of it before the walk begins.
+local function leave(t, list)
+	local a = me()
+	if a == nil or t == nil or dist(a, t) < 5 then
+		return
+	end
+	for _, p in ipairs(list) do
+		if level(a, p) and dist(a, p) < 4 and pass(a, t, p) < ROOMS[2] and pass(a, t, p) < dist(a, p) - 0.1 then
+			local best, best_l = nil, nil
+			for k = 0, 23 do
+				local c = { x = p.x + math.cos(k * math.pi / 12) * 4.5, y = p.y + math.sin(k * math.pi / 12) * 4.5, z = a.z }
+				local far = dist(a, c) + dist(c, t) + (pass(c, t, p) < ROOMS[2] and 1000 or 0)
+				if (best_l == nil or far < best_l) and clear(a, c, list, ROOMS[2]) and sight(a, c, game.player.position) then
+					best, best_l = c, far
+				end
+			end
+			if best ~= nil then
+				pawait(nav.move_to(place(best.x, best.y, game.player.position), 0.6))
+			end
+			return
+		end
+	end
+end
+
+-- The place to walk straight to a goal with portals by it from; or true, for where the character stands.
+local function stand(t, list)
+	local a = me()
+	for _, room in ipairs(ROOMS) do
+		if dist(a, t) < 15 and clear(a, finish(a, t), list, room) and sight(a, finish(a, t), game.player.position) then
+			return true
+		end
+		local best, best_s = nil, nil
+		for _, r in ipairs({ 9, 7.5, 6, 4.5 }) do
+			for k = 0, 23 do
+				local s = { x = t.x + math.cos(k * math.pi / 12) * r, y = t.y + math.sin(k * math.pi / 12) * r, z = t.z or a.z }
+				local like = t.cell ~= nil and t or game.player.position
+				if clear(s, finish(s, t), list, room) and sight(s, finish(s, t), like) then
+					-- The nearest; one by no portal at all, where Pyreal's own walk keeps off them, above the rest.
+					local score = dist(a, s) + (crowded(s, list) and 1000 or 0)
+					if best_s == nil or score < best_s then
+						best, best_s = place(s.x, s.y, like), score
+					end
+				end
+			end
+			task.sleep(0)
+		end
+		if best ~= nil then
+			return best
+		end
+	end
+	-- None keeps that room: the line that keeps furthest from them all.
+	local best, most = nil, -1
+	for _, r in ipairs({ 10, 8, 6, 4.5 }) do
+		for k = 0, 35 do
+			local s = { x = t.x + math.cos(k * math.pi / 18) * r, y = t.y + math.sin(k * math.pi / 18) * r, z = t.z or a.z }
+			local like = t.cell ~= nil and t or game.player.position
+			local room = math.huge
+			for _, p in ipairs(list) do
+				if level(s, p) then
+					room = math.min(room, pass(s, finish(s, t), p), dist(s, p))
+				end
+			end
+			room = room - dist(a, s) / 1000
+			if room > most and sight(s, finish(s, t), like) then
+				best, most = place(s.x, s.y, like), room
+			end
+		end
+		task.sleep(0)
+	end
+	return best
+end
+
+-- Walks to `to`, an object's id or a place, as nav.path_to does with `opts`, touching no portal but one that
+-- is `to` itself or the journey's own. Inside a task. Answers true, or false and why.
+function K.go(to, opts)
+	opts = opts or {}
+	-- Drops off ledges that cost some health, up to the share the Nav tab allows (0: only unhurt ones).
+	local share = (C.S and tonumber(C.S.fall_share) or 0) / 100
+	if opts.max_fall_health_share == nil and share > 0 and opts.portals ~= false then
+		opts.max_fall_health_share = math.min(0.5, share)
+	end
+	local before = opts.portals == false and C.arrivals() or nil
+	local dodges, staged = 0, false
+	local function moved(promise, target, look)
+		while true do
+			local what, x, y = watch(promise, target, look)
+			if what == "near" and dodges < 5 and not stopped(before) then
+				dodges = dodges + 1
+				if not dodge(x) then
+					-- No way round: on as it was going.
+					dodges = 5
+				end
+			elseif what ~= "near" then
+				return what, x, y
+			end
+			if stopped(before) then
+				return "done", false, "interrupted"
+			end
+			promise = nav.path_to(target, target == to and opts or { portals = false, recalls = false })
+			if dodges >= 5 then
+				return "done", pawait(promise)
+			end
+		end
+	end
+	leave(goal(to), portals(type(to) == "number" and to or nil))
+	while true do
+		if stopped(before) then
+			return false, "interrupted"
+		end
+		local t = goal(to)
+		local here = me()
+		if not staged and t ~= nil and here ~= nil and dist(here, t) < 30 and dist(here, t) > t.short and level(here, t) then
+			local list = portals(type(to) == "number" and to or nil)
+			if crowded(t, list) then
+				staged = true
+				local from = stand(t, list)
+				local ready = from == true
+				if type(from) == "table" then
+					local what, ok = moved(nav.path_to(from, { portals = false, recalls = false }), from, false)
+					ready = what == "done" and ok == true
+				end
+				if stopped(before) then
+					return false, "interrupted"
+				end
+				here = me()
+				-- The straight line once more, from where it really stands.
+				-- (The place stood at was chosen for this line: it is walked, not left to the planner, which goes
+				-- near any portal close to the end.)
+				if ready and here ~= nil then
+					return pawait(nav.move_to(to, t.short))
+				end
+			end
+		end
+		local what, ok, r = moved(nav.path_to(to, opts), to, not staged)
+		if what == "done" then
+			return ok, r
+		elseif stopped(before) then
+			return false, "interrupted"
+		end
+		-- ("crowd": about again, for the last of the way.)
+	end
+end
+
+return K

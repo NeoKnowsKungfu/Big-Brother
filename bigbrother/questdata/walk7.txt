@@ -1,0 +1,1710 @@
+@@241
+## Walkthrough & Notes
+• Seneschal Dalmour will send you to retrieve a Fledgemaster's Tusk from a Ruschk Fledgemaster.
+• Go the icy area around 77.5N, 59.8W to find the Fledgemasters.
+• Route: Use the Fledgemaster's Camp portal in the east wing of the Facility Hub.
+• Bring it back to him for a pair of Ruschk Hunter Leggings.
+• Note: You will only get one pair of leggings per character, repeat hand ins are rewarded with experience and 1,000 pyreals.
+## Dungeons & Maps
+No quest dungeons.
+@@242
+## Overview
+Retrieve a bottle of perfectly aged distillery dew from the Floating City and return it to Jilsaya bint Dah or Lord Aleval.
+## Walkthrough & Notes
+The city is full of both stable and unstable portals (shown on the maps), it's best to use the stable portals otherwise you may end up in the Lost Chamber and have to start over as there is no way back.
+
+• Find the randomly appearing portal to The Floating City or the Golem Sanctum, which has a stable portal just inside the drop. Note: These are the only portals you can tie to, the portals inside the city cannot be tied or recalled to.
+• Floating City portal sightings:
+• West of Al-Jalima
+• Golem Sanctum portal sightings:
+• South of Sawato (near the Battlefield of Ayn Tayan).
+• Northeast of the Mite Maze (south Lost Wish Mountain Range).
+• Northeast of Khayyaban at 41.9S, 30.2E.
+• If you are using the stable portal in the Golem Sanctum you will end up in the tunnels and will have to use an unstable portal (like the landscape floating portal) to reach a section of the city with stable portals.
+• Hopefully you will end up in the city's bar area where the dew is found, if you don't you need to make your way to the Banderling area for the stable portal to the bar or you can use an unstable portal for a chance at appearing in the bar.
+• The Banderling part of the city can be reached through portals in the Construction Area and Museum (see the maps below).
+• When you finally reach the bar area, head east around the room and then go south at the stamina pool beneath the bridges.
+• At the end of the corridor, go right into the west room where you will find 3 Zombie Mages and the chest containing the Distillery Dew. You will want to dispatch the chain-casting mages one at a time using the corridor, as they could kill you very quickly when together.
+• Take the dew to Lord Aleval in the Lytelthorpe or Jilsaya bint Dah in Al-Arqas for your rewards.
+@@243
+## Walkthrough & Notes
+• Kill 50 Floesharks that spawn all around the Isle of Ruin.
+• Return to Ryuichi Tai to receive your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@244
+## Overview
+• You must obtain a Skull of High Acolyte from the Skull of High Acolyte Quest before you can obtain the keys to the mines.
+• This quest requires someone with Lockpick to pull two levers.
+• One person with Lockpick can accomplish Part 2. The rest of the fellowship can continue on to Part 3 while keeping the doors open for the lever puller.
+## Part 1: Obtaining Keys to the Mines
+• Find Le-Ai Rea at 75.9S 57.3E and hand him the Skull of High Acolyte. He will return a Golden Key (Mines of Despair) and Le-Ai Rea's Key.
+• Enter the Mines of Despair at 75.4S, 57.2E.
+## Part 2: Mines of Despair (Levers)
+• From the drop, head north and unlock the wooden door with the Golden Key.
+• If you have a group, have someone hold this door for you, as you'll need to come back through it.
+• Go left at the split and jump down into the pit.
+• Hug the left wall until you reach a locked door at the bottom of a wide ramp.  Unlock it.
+• Take a right at the next split, and then your first left.
+• At the next split, take a right, and then hug the wall left until you reach an intersection that has a pit to your left and a small square room to your right.
+• Open the door to the small square room and use the wall lever to open the first door.
+• Back out of the room,.jump down into the pit, and hug the wall left until you reach another small square room with a wall lever. Pull this lever to open the second door.
+• Now portal recall to bring you back to the Mines of Despair drop.
+• Head North and take a right at the split. Jump down into the pit, run down the ramp and hug the right wall to join your group.
+• Note: If the first door has closed already, use your Golden Key to open it again.
+## Part 3: Mines of Despair (Inactive Focusing Stone)
+• Head north through the first door, then take a right at the split.
+• Jump down into the pit, run down the ramp to the north, then hug the wall right until you reach a lever-activated door.
+• One the door opens (from the lever runner), one person should hold it while the rest continue.
+• Once through the door, take your first right.
+• Hug the left wall until you reach another lever-activated door, in a larger room with Undead Miners.
+• Again, wait here for the lever to be pulled, and when it opens, hold the door.
+• Once your party is all together, move down the linear dungeon until you reach the Lich Overseer.  Kill him and loot an Focusing Stone (Inactive) from his corpse (drops 3).
+• While in this room, you can also loot a Empyrean Sun Stone, which is used in Diemos Flagging and in making Crafting Golems.
+• Now, use Le-Ai Rea's Key on the door to the west, follow the hall into a larger room, and enter the portal to Beyond the Mines of Despair.
+## Part 3: Beyond the Mines of Despair
+• From the drop, follow the linear dungeon until you reach a suspended bridge.
+• Move to the center of the bridge and jump off to the West side.
+• Run around to the North West, then use the ramp down on the East side.
+• From here, its linear all the way to the final room, where you'll find a Vortex.
+• Use the Inactive Focusing Stone on the Vortex to activate your Focusing Stone.
+
+Notes
+• A Scrawled Note (Mines of Despair) can be found at the Mines of Despair drop point. It can be given to Le-Ai Rea for the Bound Book.
+@@245
+## Overview
+Explore a buried temple on west Moarsman City island to find four crystals that disrupt energy field generators long enough for you to retrieve two artifacts. Your society rewards you with a society shield.
+
+• You must be at least a Lord in one of the three Societies of Dereth to do this quest (and a Master to wield the shield).
+## Walkthrough & Notes
+• Head to your society's beach fort on Moarsman City and speak to the appropriate listed NPC.
+• Head to the Forgotten Tunnels. There are three different locations, they all go to the same dungeon, just drop you in a different corner of a triangular layout. It makes no difference which portal you use (see below for more details):
+• 92.9S, 56.4W
+• 93.1S, 56.9W
+• 93.6S, 56.6W
+• You will need four gems for your group (2 purple and 2 orange), designate one person to pick up gems and have only that person pick them up (all gems need to be on the same person).
+• From the drop either stick left or stick right (you follow a circular path around the triangular shaped dungeon). You will pass 4 rooms with a spawn of sclavus or moarsman. In each room a guardian drops a key (Key (Guardian Moarsman) and Key (Guardian Sclavus)) that opens a small side room with one of the four crystals. You will also pass two rooms with golems, for the moment just save the two keys that drop on the golem guardians.
+• NOTE: While all the keys are named "Key" and have 2 uses, each room's key is unique and will only open that room's door, so you will need to kill all six Guardians.
+• Once you have all four gems (2 Orange Energy Crystals and 2 Purple Energy Crystals) and the two Key (Guardian Golem)s from the golem rooms, head back a golem room (one is on the east side of dungeon and one is on the west side).
+• Use the key to open the door and use the lever, have the person that picked up all the gems go up the ramp and jump (normal jump straight across the room). The rest of the group should continue circling until they come back to the other golem room, use that room's key to get to lever, now everyone go up ramp and and jump across to join the gems holder.
+• Directions for person holding all 4 gems: The jump leads into a large room with walkways above a pit full of Slithis. The east and west walkways lead to the two guardian golem rooms. The north and south walkways lead to rooms with the Energy Field Generators. The two levers (one in each golem room) open the north and south doors respectively). Check which one opened first and jump across to the field generator. Each side takes 2 of the gems (North two orange and South two purple). Hand one gem and it will take both of that color). Then use a low power tap jump to return to the slithis area (if you use too much power you will hit your head and fall into the pit with no way back up).
+• Once the main group has used the other golem lever, the last door will be open (north or south). The gem holder jumps across and hands the remaining two gems then tap jumps back to the slithis area. Everyone should now jump down and use the Energy Ring in the middle of the slithis. This will give everyone an Energy Ring (handing in the four gems drops the fields and makes the ring usable, if the fields are still up you won't get a ring in your pack).
+• You now need to return to the drop area (each drop from each of the three portals has two lever doors by the drop). All three drops (all six doors) lead up to the same location. Handing in the four gems and using the energy ring starts a 5 minute timer. When this timer is up all the lever doors at the bottom of the three dungeon portal drops will open and stay open for 3–5 minutes. If you use a faction statue/portal you have enough time to run back to the dungeon and still make the door. If you jumped back across the pits, just wait at one of the six doors for it to open.
+• Go up (using a gem style lever to open a door midway) until you come to a large room with a ramp, go up the ramp and jump down (an invisible floor keeps you from falling onto the spikes).
+• Continue and kill the Guardian of The Secret Keeper who opens the two doors by him, they both go to the same place.
+• Kill The Secret Keeper. Loot a Glimmering Shard (he drops 9).
+• Return to your faction's fort on Moarsman City island outside (there are no surface portals, you will need to return normally) and give the ring or shard to the NPC (he takes both and gives you xp and the shield for your faction).
+• The shields are givable, but if you don't want it at all, you can turn it in to the fort NPC for a small amount of xp (3.5 mill).
+
+Notes
+• It is unclear why there are two field generators on the south side, perhaps it is an erroneous duplicate.
+## Opening Dialog
+Jin Kyong tells you, "Over on the west side of the island we have discovered a long forgotten system of tunnels under the island. At first look it appears these may be part of an ancient temple. We ask you to investigate this place and bring back to me any items of interest you may find there. But be warned, it is a dangerous place."
+## Rewards Dialog
+You allow Jin Kyong to examine your Energy Ring.
+  You hand over 1 of your Glimmering Shards.
+  You hand over 1 of your Energy Rings.
+  Jin Kyong gives you Shield of the Celestial Hand.
+  Jin Kyong gives you Braced Mana Forge Key.
+  You've earned 300,000,000 experience.
+  You've earned 15,000 Luminance.
+  Jin Kyong tells you, "I will send these items to our researchers immediately. You say he also mentioned something about the mist and finding white mist in the final room? This is a mystery indeed. Thank you for your efforts soldier, hopefully this all leads to a great discovery."
+
+  You give Jin Kyong Shield of the Celestial Hand.
+  Jin Kyong tells you, "You don't want this finely crafted shield? Well I shall compensate you for it instead."
+  You've earned 3,500,00 experience.
+## Showing Crystals
+You allow Jin Kyong to examine your Purple Energy Crystal.
+  Jin Kyong tells you, "This is an interesting item indeed but I suspect it will lead you to even greater finds."
+
+  You allow Jin Kyong to examine your Orange Energy Crystal.
+  Jin Kyong tells you, "This is an interesting item indeed but I suspect it will lead you to even greater finds."
+## Using Field Generator Without Both Crystals
+You feel the energy flowing from this device as your hand nears it. You decide it is best not to touch it.
+
+  You allow Energy Field Generator to examine your Orange Energy Crystal.
+  You think it would be wise to insert both crystals at the same time.
+## Using North Field Generator With Both Orange Crystals
+You allow Energy Field Generator to examine your Orange Energy Crystal.
+  You hand over all of your Orange Energy Crystals.
+  You hand over all of your Orange Energy Crystals.
+  You drop all of the orange crystals you have into the device.
+## Using South Field Generator With Both Purple Crystals
+You allow Energy Field Generator to examine your Purple Energy Crystal.
+  You hand over all of your Purple Energy Crystals.
+  You hand over all of your Purple Energy Crystals.
+  You drop all of the orange crystals you have into the device.
+## Using the Energy Ring Without Dropping the Energy Field
+As you reach for the ring your hand burns from the fields surrounding it.
+## Using the Energy Ring After Dropping the Energy Field
+As you try to grab the ring a new one appears in your hand.
+  Energy Ring gives you Energy Ring.
+@@246
+## Walkthrough & Notes
+• Go to Fort Tethana, and head northeast to the Viamontian camp at 5.9N, 69.0W. There you will find a Viamontian Man-at-Arms; kill him and take his note Tethana's Response and if you wish, a Fort Tethana Portal Gem. This gem will make the return trip to Teth slightly faster.
+• Loot the Knight's Stash for some randomly generated loot.
+• Return to Danby's Outpost and give Tethana's Response to Jin Ghao. He will give you The Queen's Missive.
+• Return to Teth.
+• Speak with the Soldier in front of the Purple Tumerok Tavern. He will send you to the nearby Renegade Incursion.
+• Go to the Renegade Incursion located at 0.5N, 73.3W and locate Arwyth Margyle, who is at the end of the dungeon with two soldiers. Present her with The Queen's Missive and she will give you Tethana's Price.
+• Bring this note to Jin Ghao or the Grand Knight, depending on what rewards you want and which side you wish to help. Note that there are no loyalty quest flags associated with this quest, and your choice on which side to help is purely a roleplaying decision.
+• Bring Tethana's Price to Jin Ghao in Danby's Outpost for 7,500,000 xp and the Blade of the Realm.
+• Bring Tethana's Price to the Grand Knight in Sanamar for 7,500,000 xp and Renlen's Grace.
+@@247
+## Walkthrough & Notes
+• Talk to Fahneph behind the Neftet Encampment tent to start the quest.
+• Head to the Foundry of Izexi at 19.4S, 6.7E to the. The drop is safe.
+• The dungeon is a maze of rooms which have Ensorcelled Weapons, Ghost A'nekshay, and Tainted Dust Golems.  Find your way through by clearing one room at a time.
+• There are locked doors which can be opened with lockpick in the dungeon.  These doors lead to short cuts through the dungeon.
+• Eventually you will come to a room with crystal.  Destroying it opens the nearby door so you can continue onward.
+• Beyond the room with the first crystal is another lock pick door.  If you follow this path you will reach another locked door.  This door leads to Xilkvar, an optional miniboss and a Chorizite Chest.  Xilkvar may drop a Bloodied strip of leather which is used for ?.
+• Further on you will come to a 2nd room with a crystal.  This is the last room before the boss.  Killing the crystal opens the door.
+• When ready, enter the door and down the ramp to the boss room.  There are a couple ghost A'nekshay, a Falatacot Zealot, and Izexi.
+• After Izexi is dead, loot a Legendary Key and an Ancient Falatacot Symbol from his corpse (drops 9 of each).
+• Proceed to the adjacent chest room to use your key.  Then recall back to the Neftet tent or take the surface portal and run back.
+• Give Fahneph the Ancient Falatacot Symbol for experience, luminance, and other item rewards.
+@@248
+## Overview
+Travel to dungeons located at the four corners of Dereth to acquire four signet fragments.
+## Part 1: The Charged Niche
+• This one involves a lever puzzle, unknown if it can be done solo.
+• The Charged Niche is located at 91.6N, 46.8E, on Aerlinthe island.
+• Route: Aerlinthe Recall or giving a D Note to Garaena the Emissary outside Candeth Keep. Run north and along the inner bay shore on Aerlinthe until you reach the crater to the north in the middle of the island. Take the path upward on the right side of the crater and follow it around to the back of the crater rim.
+• The drop has one enemy there, but is otherwise safe. The dungeon itself contains Mu-miyah Lords, Dust Golems, along with a few Infectious Rats.
+• In this dungeon you will need to hit a series of levers in order to progress through the dungeon.
+• From the drop go until you come to a 4 way split with 3 wooden doors. The first lever you will need to hit, will open the door to the west.
+• To get to the lever, take the east door, then turn south, then east and follow the hall to the lever at the end. Pull it, then retrace your steps to the 4 way intersection. The west door will now be open.
+• Jump across from the west door. When you land there will be 3 paths. To find the lever in this section, begin by heading south.
+• Ignore the 1st turn on the left, and continue west and take the SECOND left (south). The lever will be at the end of the hall.
+• After pulling the lever backtrack and take the 1st turn (now on the right) heading south that you passed moments ago.
+• At the top of the ramp will be a jump. Take it. This will put you back at the start of the dungeon. The west door will now be open. Jump across.
+• To get to the next lever take the north path, followed by a left (west). The lever will be at the end of the hall.
+• Note: After pulling this lever the final door will open. You will need to move fast to get back to it before it closes however (if by yourself). It seems to have a 3 minute timer so killing on your way back to it is not advised.
+• Pull it then backtrack to pit you jumped across. You will now need to take an alternate path to get back to the start of the dungeon.
+• The path back is littered with a series of short dead ends. Begin by going west and continue up a ramp.
+• At the top of the ramp head as far south as you can, then bear right (west).
+• Up another ramp then follow the hall south. In the small room head left (north) and then exit south from the next small room.
+• Continue to follow the hall east and you will head up another ramp. On the left will be the same jump you took earlier. Take it again now.
+• From the entrance head back to the intersection with the 3 doors, and take the east door and continue east at the split. The door will be open and you can now jump across.
+• Talk to the Bak'tshay Keeper and a he becomes attackable, the door into the room will lock behind you and 3 Infectious Rats will also spawn.
+• Tip - Kill the Infectious Rats 1st as they chain cast Incantation of Fester Other.
+• Defeat the Bak'tshay Keeper.
+• Loot a Signet Fragment (Charged Niche) (drops 9) and head to the next dungeon.
+## Part 2: The Fiery Alcove
+• This dungeon involves a jumping puzzle.
+• The Fiery Alcove is located at 79.1s, 90.1e, a short run from Kryst.
+• Route: Take the portal to Kryst in the Sho (east) wing of the Town Network.  Then follow the island chain around to the dungeon.
+• The drop inside the dungeon is safe. Go straight, ahead is a room with Mumiyah Lords, kill them.
+• The dungeon is not long but has a floating platform room that requires you to navigate from one side all the way around to an elevated doorway the other side by jumping from platform to platform.
+• If you happen to fall into the room that holds Infectious Rats, use either of the exit halls to run back up to the top, all paths leads directly back to same area at the top.
+• Video of the solution to Jumping Puzzle
+• Once you have successfully jumped across the room and landed inside the doorway on the other side you will see the Bak'tshay Keeper in the nest room.
+• Talk to the Bak'tshay Keeper and as he becomes attackable, the door into the room will lock behind you and 3 Infectious Rats will also spawn.
+• Tip - Kill the Infectious Rats 1st as they chain cast Incantation of Fester Other.
+• Defeat the Bak'tshay Keeper.
+• Loot a Signet Fragment (Fiery Alcove) (drops 9) and head to the next dungeon.
+
+Non-Jumping Strategy
+• It is possible to complete this part of the quest for a group without having everyone complete the jumps.
+• Have 2 people complete the jumping portion to the far doorway.  Have everyone else in your group clear the floor of the large room and wait underneath the far doorway above.
+• Have one of the two jumpers stand in the doorway to bug the door when the keeper is attacked.  This person must not move.
+• When everyone is in position, have the second jumper talk to the keeper to begin the boss fight.  Kill the rats first, then bait the keeper into attacking and drag him from the room.
+• Have the second jumper jump to the platform just outside the doorway, the keeper will follow and plummet to the floor below.
+• The rest of the group should now kill the keeper and loot the fragments.
+• If more fragments are needed, have the 2 jumpers stay in place until the keeper respawns.  Then repeat the process.
+## Part 3: The Frozen Recess
+• The Frozen Recess is located at 95.0n, 39.1w, a short run from Eastwatch.
+• Route: Take the Eastwatch portal in the Annex wing of the Town Network.  Then jump off the cliff and run.
+• The drop inside the dungeon is safe. In the entrance is a Burning Sands Guardian accompanied by two Mu-miyah Lords, guarding three locked doors (left and right Resistance 850, straight ahead Resistance 999). Kill the golem and loot a Chilled Key. Use the key to open the north door.
+• Follow the halls South until you head down a ramp. In the next room, take the exit heading west. Follow the hall until you come to another room with multiple exits. Take the North exit and you will come to a series of jumps.
+• Make two jumps across and there will be an open door into a room to the south. The danger here is in overshooting the jumps and falling into one of the pits.  If this happens you must portal recall and run back.
+• For a character with 500 buffed jump skill, the first jump is a 50% regular jump.  For different jump skill levels, adjust accordingly.
+• For a character with 500 buffed jump skill, the second jump is a 25% regular jump.  For different jump skill levels, adjust accordingly.
+• If anyone falls, others can run back to the start of the dungeon to open the locked door from the inside, if desired.
+• Talk to the Bak'tshay Keeper and as he becomes attackable, the door into the room will lock behind you and 3 Infectious Rats will also spawn.
+• Tip - Kill the Infectious Rats 1st as they chain cast Incantation of Fester Other.
+• Defeat the Bak'tshay Keeper.
+• Loot a Signet Fragment (Frozen Recess) (drops 9) and head to the next dungeon.
+## Part 4: The Stinging Corner
+• The Stinging Corner is located at 95.3s, 89.7w, on Singularity Caul island.
+• Route: Use Singularity Recall and then run.
+• This dungeon is a true maze. From the start, head right (east). Ignore the little loop in the hall on your left, and take the next left bearing north until you arrive at a T intersection.
+• Take the left heading West to the corner of the hall, then follow the hall north to another T intersection.
+• Head left (west) followed by another immediate left heading south.
+• Ignore the left turn and proceed west down the hall and down the ramp. At the bottom of the ramp take the right turn heading east.
+• Ignore the little loop on your right and take the first actual hall on your right bearing east.
+• Take the first hallway on your right and head as far south as you can until the hallway turns. Follow it west and take the first hallway you come to on your right (heading south).
+• At the next T intersection head left (east). Ignore the halls on your left and right, and simply follow the hall as far west as you can until it turns north and takes you up a ramp.
+• At the top of the ramp take a right (heading east) followed by a left at the T intersection (heading west).
+• Ignore the turn on your left and instead proceed down the hall as it heads east and then turns south.
+• Take the next hallway on your right (heading east) and follow the hallway south until it takes you down a ramp.
+• Talk to the Bak'tshay Keeper and as he becomes attackable, the door into the room will lock behind you and 3 Infectious Rats will also spawn.
+• Kill the Infectious Rats 1st as they chain cast Incantation of Fester Other.
+• Defeat the Bak'tshay Keeper.
+• Loot a Signet Fragment (Stinging Corner) (drops 9) and head to the next dungeon (if you have not completed them all yet).
+• Combine the the Signet Fragment (Frozen Recess) and Signet Fragment (Fiery Alcove) to create a Combined Signet Fragment (1st half)
+• Combine the Signet Fragment (Stinging Corner) and Signet Fragment (Charged Niche) to create a Combined Signet Fragment (2nd half)
+• Combine the two resulting halves to create the Complete Signet
+• Return the completed signet to El'Yst Maggann in Yanshi at 12.0S, 42.6E.  This will flag you to enter the Sanctuary of the Recluse within the Lost City of Neftet.
+• The flagging is permanent.  There is no need to repeat the 4 corners dungeons.
+## Part 6: The Sanctuary of the Recluse
+• Head to the Sanctuary of the Recluse at 20.8S, 7.5E within the Lost City of Neftet.  It is located on top of one of the taller buildings.
+• Route: Use Neftet Recall or run east from Yaraq.
+• From the drop follow the hallway heading north.
+• Note: Should you wish to loot the Chorizite Chest within the dungeon, take the path to the west. It is a series of rooms and T paths with dead ends one way, and the hall continuing the other. At the end is a room with four Dust Golems and the chest.
+• As you head north you will reach a room with four Mu-miyah Lords and killable door. Take down the door and continue down the hall.
+• In the following section the dungeon you have the option of using lockpick to continue on (door has 850 resistance) or killing a Dust Guardian for an Ancient Dusty Key to open a second door
+• If you wish to use the lockpick option simply go North west and pick the first wooden door you come to, then jump across the gap. If you plan on killing the guardian, head north east to the room he is in and kill him, then head back to the North west bypassing the first wooden door and instead using the key to open the second wooden door (999 resistance).
+• Regardless of which method you picked, open the door, jump across the gap, and take the first turn you can heading south (the 2 paths meet back up at this intersection) until you come to a room with an altar in the middle of it.
+• Using the altar will spawn two Bak'tshay Lackeys and four Dust Golems. As each Baktshay dies, it will spawn two Pillars in the corners of the room.  Archers and Mages should quickly kill the Pillars as they are very dangerous!
+• As each set of Pillars is destroyed, one of the two doors leading to the next room will open. The two doors are on separate timers, so the Baktshay Lackeys need to both die within a short amount of time of each other.
+• Note: If alone or with a small group, after the first Baktshay dies you can draw the second into the now open hallway and kill it there.  Then if the first door closes, you are already inside and past it.
+• Once both are dead and the second door opens head into the small room beyond which contains an altar. Now is the last time to rebuff or prepare for the final fight ahead. When your group is ready use the altar.
+## Part 7: Lair of the Magus
+• The drop into the Lair of the Magus is a very hot drop. When you come out of portal space you will be in a room with numerous Mu-miyah Lords, Dust Golems, a Mu-miyah Magus, and a Mu-miyah Recluse. All of these creatures can cast various forms of magical walls, waves, and rings (both War and Void). Be careful of getting multi-shot by bomb and ring spells.
+• A good strategy tends to be attacking the Dust Golems first, then the Lords, then the Magus and Recluse. This way you can minimize the number of spells flying around the room as quickly as possible. The Mu-miyah Magus uses Void Magic. Beware of getting hit by a void drain spell in the chaos of the battle.
+• When the Recluse dies, a sarcophagus will spawn in the center of the room. Use it to get to the rewards room. There is a 3 minute timer on the sarcophogus so do not delay.
+• Note: Because of the obstacles in the dungeon (destroyable door, locked door, mini boss room) and the timer on the sarcophogus, it is unlikely that anyone who dies will be able to get back.
+• Speak to the Lingering Spirit of the Recluse NPC for your Legendary Key and a non-useable Idol of the Recluse. Use the key on the chests nearby.
+• Return to El'Yst Maggann and give her the idol for your rewards.
+@@249
+## Overview
+The four Stones of Jojii are hidden in the Shreth Hive. Recover them and bring them to Oi-Tong Ye in Shoushi for an experience reward.
+## Walkthrough & Notes
+• Recover the four Stones of Jojii from inside the Hive|
+• Stone of Compassion - on the floor one level above the entrance
+• Stone of Humility - on the floor one level below the entrance
+• Stone of Discipline - on a ledge near the bottom of the hive
+• Stone of Detachment - in a chest at the very bottom of the hive
+• Return them to Oi-Tong Ye in Shoushi for your rewards.
+@@250
+## Overview
+One of the quests accessed through the Facility Hub, this quest is creepy and there are a lot of weird things to see.  Not for the squeamish!
+## Part 1: Frest Greelving's Haunted Mansion
+• Speak with Frest Greelving at 6.0N, 43.7E to receive Journal of Frest Greelving.
+• Run up the hill to 6.5N, 43.9E and enter Frest Greelving's Mansion.
+• Locate three of Frest Greelving's Chests to obtain the three items he requests:
+• Main Floor: Frest Greelving's Emerald
+• Bedroom: Frest Greelving's Puffy Shirt
+• Tower: Antique Platter
+• While you're in the tower, kill the level 44 Zombie and loot An Old Chronicle from his corpse.
+• Return the Emerald, Shirt and Platter to Frest Greelving for the rewards.  If you are only interested in completing the Hub quest, you may return to the Hub at this point and show the NPC one of the reward items.
+• If you want to continue the quest, bring An Old Chronicle to Bretself the Translator at 26.0N 47.0E in Cragstone for translation and to obtain a Chronicle of Archeological Site Celadon.
+• Return to Frest Greelving at 6.0N, 43.7E and hand him the Chronicle of Archeological Site Celadon. He will give you a Portal Chamber Key in return.
+• Head back to Frest Greelving's Mansion at 6.5N, 43.9E and work your way into the basement, where you'll find a locked door (500 Diff).
+• Use the Portal Chamber Key on the locked door and then use the Mansion Dungeon Portal to enter Frest Greelving's Dungeon.
+## Part 2: Frest Greelving's Dungeon
+• From the drop, head to the Northwest corner of the dungeon, and look for the broken wall opening.
+• Head North through the opening and work your way through the dungeon until you get to the icy part of the dungeon.
+• From here, hug the left wall, moving through several big rooms until you get to a wishbone type split.
+• Take the left hallway and follow it until you get to a large room with a swirling vortex.
+• Kill the Zombie underneath the vortex and loot the Staff of Nullification from its corpse.
+• Backtrack to the wishbone split, and now take the other (right) hallway.
+• Follow the hallway until you come to another large room with a Dark Sarcophagus in it.
+• Wield the Staff of Nullification and use it to kill the Dark Sarcophagus.
+• Return to Frest Greelving at 6.0N, 43.7E and talk to him to receive your rewards.
+@@251
+## Overview
+• For each person that wants to loot the rewards chest, you will need to obtain a Gelidite Standing Stone Translation. Note that the translation is givable, so it is possible for the quest leader to acquire multiple copies using multiple characters ahead of time.
+• Note 1: (Level 200+ characters) - Step 1 and 2 can be skipped if you're level 200 or greater. A level 200+ portal to the Mountain Cavern is located near Crater Village at  64.1N, 13.2E. You will also need a lockpicker to deal with the 999 difficulty chest.
+• Note 2: (Level 20+ characters) - Lockpicking skill (162+) is required for a door in part 3.
+
+;Prerequisites
+• You will require a Seal from an undead such as Lich Lords and Revenants. You will need one seal for each person going on the quest.
+## Part 1: Rune Transcription
+• Go to Bandit Castle and head to the nearby Bandit Castle Standing Stone at 66.1N, 51.4E.  To reach the stone, you must run to the top of the mountain and down a slope to a ledge only reachable from the top.
+• Use the Seal to unlock the standing stone and pick up the Bandit Rune Transcription. The nearby Hasty Note (Bandit Castle) will lead you to Neydisa.
+• Go to Neydisa Castle and head to the nearby Neydisa Castle Standing Stone at 69.2N, 15.3E.
+• Route: A portal to Neydisa can be found in the southern wing of the Town Network.
+• Open the standing stone and pick up the Neydisa Rune Transcription. The nearby Brief Note will lead you to Stonehold.
+• Go to Stonehold and head to the nearby Stonehold Standing Stone at 72.0N, 22.0W.
+• Route: A portal to Stonehold can be found in the northern wing of the Town Network.
+• Open the standing stone and pick up the Stonehold Rune Transcription. The nearby Quick Note will hint at combining the transcriptions.
+• Use the Bandit Transcription on the Neydisa Rune Transcription to create the Partial Rune Transcription.
+• Use the Stonehold Transcription on the Partial Rune Transcription to create the Complete Rune Transcription.
+• Bring the Complete Transcription to Kuyiza bint Zayi the Translator in Zaikhal to obtain the Gelidite Standing Stone Translation. You are now ready to venture in to Frore.
+• Note that the Gelidite Standing Stone Translation is attuned and bonded.  So if you are getting multiple for a group, keep the Complete Rune Transcription and give it to each person to turn in.  There is a 6 day timer on being able to get the rune transcriptions.
+## Part 2: Traveling to the Lost City
+• With Gelidite Standing Stone Translations in hand, go to Plateau Village.
+• Present your translation to Mairisa bint Fuda at 44.4N 43.4W. She will give you the Gelidite Treasure Key and summon a portal to the top of the peak outside the Mountain Cavern.
+• Everyone that wants to loot the reward chest must give Mairisa a translation. Do not take the portal if you have not turned yours in yet. Please allow Mairisa enough time to complete her interactions with each player before handing in translations. When everyone has their key, take the summoned portal.
+## Part 3: The Lost City of Frore
+• Following the map, proceed to the Lost City of Frore portal. Note that the first area is a repetitive maze and can be easy to get lost in.
+• Take all lefts from the jump down, and you will be brought directly to the end of the dungeon.
+• You will need lockpick to advance passed the resistance 162 door after the pressure plates. It is in the same room as the Mnemosyne.
+• To open the lever doors, one must step on the three pressure plates that are found at the center of the three standing stone rings found in three larger cave chambers, located after the maze and before the city.
+• If soloing, the magical portals beyond the doors take you to each of the three pressure plates. It is possible to use each portal and run back to the doors before they close. After you pass the first of the three pressure doors, you can close and reopen them using the buttons on the walls to reset the timers and give you some more time. The timers are more generous then they used to be, and as long as you hurry, you should have no problem getting them in one run.  Note: When soloing take note:  You can double back and reset the timers on the doors by opening all previous doors JUST before running through the next portal.  Also, the 3rd portal drops you in a different location than the first two.  From the third portal drop, run east first and then down.
+• When everyone is through, enter the Lost City of Frore.
+• Open the locked door in the entrance with lockpick. Proceed up, jump down into the pit, and enter the hallway below. You will come to an intersection. If you have high enough jumping skill to jump up one dungeon level, take the left. If you do not, take the right. The right path is slightly longer and requires the use of one lever.
+• Following the map, proceed to the end. The rewards chest is under a beam of light in the room just prior to the old crystal chamber. Clear the room and loot the chest for the item rewards. If you are with a group make sure to completely empty it.
+• Return the Glowing Box to Mairisa bint Fuda in Plateau Village for an experience reward.
+## Trivia
+See also: The Great Work Crystal event page
+
+When this quest was introduced, the Aluvian lord Sir Joffre Tremblant had only just been killed and then resurrected by the Gelidite. Each of the servers had a single chance to defeat him in his new form and loot his unique Ivory Staff.
+@@252
+## Walkthrough & Notes
+• Killing 20 Frost Golems.
+• Return to George to receive your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@253
+## Walkthrough & Notes
+• Kill 4 Frozen Crystals.
+• Return to Boone for your rewards.
+
+;Notes
+• When approaching or attacking a Frozen Crystal, it will spawn 3-4 Frost Golems.
+## Dungeons & Maps
+No related dungeons.
+@@254
+## Walkthrough & Notes
+• Kill 20 Frozen Dreads.
+• Return to Kumiko for your rewards.
+
+;Notes
+• They are a less common landscape spawn and are harder to find that most of the other enemies at the Frozen Valley.
+## Dungeons & Maps
+No related dungeons.
+@@255
+## Overview
+This quest takes place in ice structures in the Frozen Valley which were added when it was upgrade to tier 8 loot.  You must find and use an item dropped by enemies at the Frozen Valley in order to be flagged to enter the dungeon.
+## Walkthrough & Notes
+• Fight enemies at the Frozen Valley until a shard is dropped for Frozen Fortess Laboratory.
+• Use the shard to be flagged to enter the dungeon.  This also adds a contract to your contracts tab.
+• The entrance is located in the largest ice fort structure in the Frozen Valley. The Entrance to the fort at 83.6N 6.6W, can be hard to spot from outside the fortress so so might just jump over the walls. located in the largest ice the left portal in the antechamber to the Laboratory.
+• Proceed through the linear dungeon until you reach a T intersection.
+• Turn right at the intersection and proceed to find a large room with an Experimental Bloodstone enemy.  Kill it and loot an experimental bloodstone item (1 per kill).
+• Give the experimental bloodstone to Sir Donovan at the Frozen Valley cabins for rewards.
+Note: You can also run back to the T intersection and head left for a portal back to the antechamber.  You can then complete the  Frozen Fortress Testing Grounds Quest if you are flagged.
+@@256
+## Overview
+You must find and use an item dropped by enemies at the Frozen Valley in order to be flagged to enter the dungeon.
+## Walkthrough & Notes
+• Fight enemies at the Frozen Valley until a shard is dropped for Frozen Fortess Testing Grounds.
+• Use the shard to be flagged to enter the dungeon.  This also adds a contract to your contracts tab.
+• The entrance to the ice fort at 83.6N 6.6W, can be hard to spot from outside the fortress so so might just jump over the walls. Enter the Frozen Fortress, located inside the ice fort structure.  The drop is safe.
+• Take the right portal in the antechamber to the Testing Grounds.
+• Directly ahead and to the left of the drop is a Bloodstone NPC.  Kill a few enemies to reach the NPC and talk to it to be flagged for killing 20 guardians within the dungeon.
+• Proceed to kill 20 enemies within the dungeon and complete the task.  The dungeon eventually leads to a large room filled with enemies that is a dead end.
+• Talk to the Bloodstone NPC again after killing 20 enemies to be given a Prototype Bloodstone.
+• Give the Prototype Bloodstone to Sir Donovan at the Frozen Valley cabins for rewards.
+• Note: You can also take the portal back to the antechamber at the drop and then complete the Frozen Fortress Laboratory Quest if you are flagged.
+@@257
+## Overview
+Prove yourself worthy to Mage Syltyn Rillon by bringing her a Virindi Signet, you may then remove the Sword of Frozen Fury from its dais in Glenden Wood.
+## Part 1: The Virindi Complex
+• Speak to Mage Syltyn Rillon at 27.8N, 24.7E (near Glenden Wood), who will give you the text, A Tale of Paths, to help with navigating the Virindi Complex.
+• Make your way to the Virindi Complex at 73.8N, 25.1E.
+• Route 1: From Crater Lake Village, take the Patron's Honor Cottages portal at 66.2N, 14.2E. From the settlement, run west-southwest to the dungeon at 73.8N, 25.1E.
+• Route 2: From Neydisa Castle run east-northeast to the dungeon at 73.8N, 25.1E.
+• From the drop, jump down each step and through the passage to more drops with a bridge overhead (used to exit the dungeon). After reaching the bottom head south until you reach two portals with another copy of A Tale of Paths.
+• Pick up the book if you didn't keep the original and want to find your own way through the complex.
+## Part 2: Navigating the Portal Maze
+• The west portal follows Atlas' route and the east portal is Syretta's route from the story.
+• We will follow Atlas' route, so head west into the portal and you will appear in a room with four portals, from here take the west portal again to end up in a room with 8 portals.
+• Now take the east portal in the middle into a room with 4 portals lined up in a row.
+• Take the last portal to the east of the row and then in the next room take either of the middle portals.
+• You should now be in a room with a red moving light and two portals.
+• Take the west portal and then east in the next room with 4 portals.
+• If you succesfully traversed the portal rooms you will fall through some mysterious lights into the next section.  Go into the portal in the middle of the room.
+• Head around the caged lighting area and down the passage to the left.
+• Ignore all side passages and stick to the main path and you should come to a ledge with a flame in the center leading up into the ceiling. Jump down off the ledge to the left and head north - the next part is fairly linear and leads up and around platforms suspended in the air with crystals.
+• As you head up go east past the area that contains what looks like cells for experiments. You should now be in a room with a single platform in the middle with a Virindi Executor on top of it. The Virindi Interrogators here drop A Virindi Signet.
+• The exit portal leads to the bridges mentioned earlier which cross over into a room with the surface portal.
+• Bring the signet back to Mage Syltyn Rillon to be flagged to remove the Sword of Frozen Fury from the Sword of Frozen Fury (Dais) at 29.6N, 27.4E.
+• The sword can be given to Weaponsmith Omaro Nagate near Glenden Wood (30.0N, 25.8E) for the Dagger of Frozen Fury.
+
+Notes
+• The untranslated texts, Virindi Obsidian Shard and Obsidian Shard from Aerbax, can be found in the early and later sections of the complex.
+@@258
+## Walkthrough & Notes
+• Kill 20 Frozen Wights.
+• Return to Leilah for your rewards.
+
+;Notes
+• Frozen Wight Captains and Frozen Wight Sorcerers also count towards this kill task.
+## Dungeons & Maps
+No related dungeons.
+@@259
+## Overview
+Find a Pooky Token and rare trophies such as the pelt for Hulking Bunny Slippers dropped by Hulking Bunnies, or an Orb of the Baby Bunny Booty dropped by White Rabbits (landscape spawn only).
+## Walkthrough & Notes
+• Head to Asheron's Island during the Easter season when the baby creatures appear on the landscape.
+• When you're on the island, simply kill Black Bunnies until the Hulking Bunny or White Rabbit appears.
+• Beware, the white rabbit is no pushover.
+• Kill the bunny when it spawns and loot the orb, or Pooky Token and Hulking Rabbit Pelt (pelt doesn't always drop).
+• Take the title token to Larry the Rabbit Master, he is found outside of Lytelthorpe at 1.9N, 41.6E.
+• Shortcut| Lytelthorpe to Asbel Domain portal at 2.1N, 50.5E.
+• Pelts can be taken to William Witty in Lytelthorpe proper at 0.3N 51.7E.
+## Dungeons & Maps
+No quest dungeons.
+## Trivia
+• The Hulking Bunny first appeared in a live event during the Easter of 2007 (after the Ancient Enemies patch).
+• You can view screenshots of the event on Maggie the Jackcat's website here [http|//www.thejackcat.com/AC/Culture/ToD/ancient3.htm] (scroll down to the bottom).
+@@260
+## Walkthrough & Notes
+There is a pair of bunkers in Eastham (17.1N, 63.0E) that contain many portals related to this quest. Portals exist for the Ziggurats, Proving Grounds and the Citadel Library. If you die or lose connection, you can use the portals for fast re-entry.
+## Part 1: Lightning Guardian Lair
+• Enter the Lightning Guardian Lair at 86.7S, 10.4E.
+• Route: Take the Artifice Cottages portal at 32.9N, 59.4E from Arwic.
+• Work your way to the bottom of the dungeon, where you'll find a boss golem for your level range.
+• Kill the boss golem and take the portal that spawns at the top of the ramp to be portaled to Citadel Valley.
+## Part 2: Frost Ziggurat
+• Jump down off the cliff and run Southeast to 57.8N, 48.4E, where you'll find Asheron's Platinum Golem.
+• Speak with Asheron's Platinum Golem and you'll receive an Imbued Pyreal Nugget.
+• From here, run Southwest and enter the Frost Ziggurat portal at about 57.1N, 47.8E that matches your level range.
+• Note: From this point onward, and until you finish the quest, you may use the Frost Ziggurat portal in the bunkers south of Eastham.
+• Work your way through this dungeon, always going up, until you reach a Platinum Golem (NPC)
+• Hand the Platinum Golem (NPC) your Imbued Pyreal Nugget, and then enter the Proving Grounds portal located next to him.
+• Note: From this point onward, and until you finish the quest, you may use the Proving Grounds Extreme portal in the bunkers in Eastham.
+## Part 3: Proving Grounds Extreme
+Inside the proving grounds, you must tackle a series of trials:
+## Trial 1: The Riddle
+• Speak with the Tribunal located in the center of the room, and you'll be given a riddle.
+• To answer the riddle, use the statue that corresponds with the right answer. If correct, you'll receive a blue Seal Fragment (Blue) and be portaled to the Rolling Balls of Death.
+
+|I've legs, and a foot, and also a head. But I cannot think nor move on my own. What am I?
+| align="center"|Bed
+|I am void, and absence, I am not a color. What am I?
+| align="center"| Black
+|The maker want it not, the buyer does not use it, and the user never sees it. What am I?
+| align="center"| Coffin
+|No sound, no voice, no breath,no sleep, no thought, no sight, no more. What is it?
+| align="center"| Death
+|It begins eternity, ends time and space, it rests at the start of every end and the end of every place. What is it?
+| align="center"| E
+|I never grow, but can become very wide, and everything falls into darkness when I hide. What am I?
+| align="center"| Eyes
+|I can be an old love, but mostly a lost passion. My life grows as you feed me, but when I drink water I die.
+| align="center"| Flame
+|What is it that has one voice but becomes four-footed, two-footed, and three-footed?
+| align="center"| Man
+|I am a room without walls, windows or doors. What am I?
+| align="center"| Mushroom
+|A poor man has too much of me, a wealthy man needs me not, and if you feast upon me you will die. What am I ?
+| align="center"| Nothing
+|What has no beginning or end, yet binds two together?
+| align="center"| Ring
+|You will break me if you name me. What am I?
+| align="center"| Silence
+|At night they come without being called, but at dawn they are lost without being stolen. What are they?
+| align="center"| Stars
+|I pass through the water and never get wet. What am I?
+| align="center"| Sunshine
+|It waits for none and gauges all, it is eaten by leisure and work the same, it is abundant but there never seems to be enough. What is it?
+| align="center"| Time
+|It never was, is always to be, none have seen it, but many dream of it, it is the hope of all that live that it shall always come. What is it?
+| align="center"| Tomorrow
+|It cannot be slain so long as there is a ray,  it is inspires the heart to wish for the best, yet exercise caution to not lose this gift for then you shall just be forlorn. What is it?
+| align="center"| Hope
+|I whip, and I whistle all the day long, sometimes my voice can sound as a song. I never grow tired but sometimes grow weak, and I change without warning and cause door to creak. What am I?
+| align="center"| Wind
+## Trial 2: Rolling Balls of Death
+• Take a moment to identify the pattern, and when ready, move through the dungeon, only stopping at the safe spots (alcove corners) until you reach the last alcove.
+• Note: The only safe spots to stand inside this dungeon are on the 45 degree angles that are the corners of the alcoves.
+• Once you get to the last safe spot before the long hallway, you'll see a door.  Use missile weapons to destroy the door and then run into the room on the far side.
+• After the door has been destroyed, carefully make your way to the end of the room and loot an orange Seal Fragment (Orange) from the Chest on the South wall, and then use the Proving Grounds portal on the North wall.
+## Trial 3: Floor Puzzle
+The floor puzzle contains a series of tiles that contain a hidden path to the other side. If you step on a wrong tile you'll fall through and be forced to start over.
+
+• Navigate your way through the Floor Puzzle:
+• From the left side of the room, walk on to the Fire tile to start.
+• Move North 3 spaces to the 3rd Frost tile.
+• Move East 4 spaces to Fire tile.
+• Move North 1 space to the Frost tile.
+• Move East 2 spaces to the Acid tile.
+• Move North 2 spaces to the Frost tile.
+• Move West 1 space to the Acid tile.
+• Move North and exit the puzzle.
+• Enter the room to the North and loot a green Seal Fragment (Green) from the Chest on the East wall, and then use the Proving Grounds Extreme portal on the Northwest corner.
+## Trial 4: Reverence of the Ceremony
+The key to this riddle is to NOT TALK in open chat. If you do, you'll have to start over and fight your way through a series of golems.  This includes spellcasting and anything that your character says openly.  Fellow chat and global channels are still fine.
+  Reverence must be shown during a ceremony. (Note that sometimes this is bugged; nothing happens some trips when you speak out loud.)
+• Without speaking, run through the linear dungeon and loot a purple Seal Fragment (Purple) from the chest at the end of the hall, then use the Citadel Valley portal to complete the Trials.
+## Part 4: Citadel Library
+• Combine the the blue and orange Seal Fragments to create a Combined Seal Fragment (Blue-Orange).
+• Combine the green and purple Seal Fragments to create another Combined Seal Fragment (Green-Purple).
+• Combine the 2 Combined Seal Fragments to create an Ornate Seal.
+• Return to Asheron's Platinum Golem at 57.8N, 48.4E and hand him your Ornate Seal to receive an Imbued Ornate Seal and a Citadel Portal Gem.
+• Use the Citadel Portal Gem to be portaled to the Citadel Surface.
+• Hand your Imbued Ornate Seal to any Ornate Pillar on the structure to be portaled to the Citadel Library.
+• Note: From this point onward, and until you finish the quest, you may use the Citadel Library portal in the bunkers in Eastham.
+• From the drop, use the East facing staircase just to your front left and take it all the way to the platform at the top of the dungeon.
+• At the top, take the Electric Destruction portal at the very top to be portaled to final part of the quest.
+## Part 5: Electric Destruction: Gaerlan Electric Aspect
+• From the drop, follow the linear dungeon until you reach a catwalk, from which you can see Gaerlan himself in the room below.
+• Fully debuff and fester Gaerlan, and then kill him with Pierce or Slash weapons.
+• A common strategy is have melee players form a melee wall on the catwalk, and then drag him up to the catwalk.  This way mages and archers can attack from a safe distance.
+• Once Gaerlan is dead and vanishes, quickly take the portal to Gaerlan's Inner Sanctum that spawns in the room under the catwalk.
+• From the drop head up the ramp to the South, take your first 2 lefts, and then your first right.
+• At the T intersection, take either direction and run until you reach a pit of acid or fire. Jump down into the room with Gaerlan's Phylacteric Prison.
+• Use the prison to receive your rewards.
+• Take the Citadel Apex portal on the south wall and loot Martine's Mask and Martine's Robe.
+## Notes
+There are various bookshelves in the Citadel Library that can be used for lore dialog, an to obtain lore texts:
+• Bookshelf (Citadel Library - Falatacot) - use for additional lore dialog.
+• Bookshelf (Citadel Library - Dericost) - use once to obtain the tomes listed below, use repeatedly for additional lore dialog.
+• Decrepit Tome (Untranslated)
+• Fiery Tome
+• Icy Tome
+• Ebuillant Tome
+• Charged Tome
+• Bookshelf (Citadel Library - Yalain) - use once to obtain the Leather Bound Tome, use repeatedly for additional lore dialog.
+• The texts can be translated into the following:
+• Decrepit Tome (Untranslated) - translates into Decrepit Tome (Translated)
+• Charged Tome - translates into Disciples of Tempest
+• Ebuillant Tome - translates into Disciples of Corrosion
+• Fiery Tome - translates into Disciples of Strife
+• Icy Tome - translates into Disciples of Stasis
+• Leather Bound Tome - translates into Gaerlan's Research Notes
+@@261
+## Walkthrough & Notes
+There is a pair of bunkers in Eastham (17.1N, 63.0E) that contain many portals related to this quest. Portals exist for the Ziggurats, Proving Grounds and the Citadel Library. If you die or lose connection, you can use the portals for fast re-entry.
+## Part 1: Acid Guardian Lair
+• Enter the Acid Guardian Lair at 30.5S, 74.3W.
+• Route: Get some Sake and run to the Drunken Madman outside Baishi at 53.1S, 61.0E and take the portal he summons. An alternate route is to recall to Mount Lethe and run from there, or have someone who has the recall tie to the Sclavus Cathedral portal 33.4S, 80.1W. The surface portal drops you at a short run from the Lair.
+• Work your way to the bottom of the dungeon, where you'll find a boss golem for your level range.
+• Kill the boss golem and take the portal that spawns at the top of the ramp to be portaled to Citadel Valley.
+## Part 2: Fire Ziggurat
+• Jump down off the cliff and run Southeast to 57.8N, 48.4E, where you'll find Asheron's Platinum Golem.
+• Speak with Asheron's Platinum Golem and you'll receive an Imbued Pyreal Nugget.
+• From here, run Southwest and enter the Fire Ziggurat portal at about 57.1N, 47.8E.
+• Note: From this point onward, and until you finish the quest, you may use the Fire Ziggurat portal in the bunkers south of Eastham.
+• Work your way through this dungeon, always going up, until you reach a Platinum Golem (NPC)
+• Hand the Platinum Golem (NPC) your Imbued Pyreal Nugget, and then enter the Proving Grounds portal located next to him.
+• Note: From this point onward, and until you finish the quest, you may use the Proving Grounds High portalin the bunkers in Eastham.
+## Part 3: Proving Grounds High
+Inside the proving grounds, you must tackle a series of trials:
+## Trial 1: The Riddle
+• Speak with the Tribunal located in the center of the room, and you'll be given a riddle.
+• To answer the riddle, use the statue that corresponds with the right answer. If correct, you'll receive a blue Seal Fragment (Blue) and be portaled to the Rolling Balls of Death.
+
+|I've legs, and a foot, and also a head. But I cannot think nor move on my own. What am I?
+| align="center"|Bed
+|I am void, and absence, I am not a color. What am I?
+| align="center"| Black
+|The maker want it not, the buyer does not use it, and the user never sees it. What am I?
+| align="center"| Coffin
+|No sound, no voice, no breath,no sleep, no thought, no sight, no more. What is it?
+| align="center"| Death
+|It begins eternity, ends time and space, it rests at the start of every end and the end of every place. What is it?
+| align="center"| E
+|I never grow, but can become very wide, and everything falls into darkness when I hide. What am I?
+| align="center"| Eyes
+|I can be an old love, but mostly a lost passion. My life grows as you feed me, but when I drink water I die.
+| align="center"| Flame
+|What is it that has one voice but becomes four-footed, two-footed, and three-footed?
+| align="center"| Man
+|I am a room without walls, windows or doors. What am I?
+| align="center"| Mushroom
+|A poor man has too much of me, a wealthy man needs me not, and if you feast upon me you will die. What am I ?
+| align="center"| Nothing
+|What has no beginning or end, yet binds two together?
+| align="center"| Ring
+|You will break me if you name me. What am I?
+| align="center"| Silence
+|At night they come without being called, but at dawn they are lost without being stolen. What are they?
+| align="center"| Stars
+|I pass through the water and never get wet. What am I?
+| align="center"| Sunshine
+|It waits for none and gauges all, it is eaten by leisure and work the same, it is abundant but there never seems to be enough. What is it?
+| align="center"| Time
+|It never was, is always to be, none have seen it, but many dream of it, it is the hope of all that live that it shall always come. What is it?
+| align="center"| Tomorrow
+|It cannot be slain so long as there is a ray,  it is inspires the heart to wish for the best, yet exercise caution to not lose this gift for then you shall just be forlorn. What is it?
+| align="center"| Hope
+|I whip, and I whistle all the day long, sometimes my voice can sound as a song. I never grow tired but sometimes grow weak, and I change without warning and cause door to creak. What am I?
+| align="center"| Wind
+## Trial 2: Rolling Balls of Death
+• Take a moment to identify the pattern, and when ready, move through the dungeon, only stopping at the safe spots (alcove corners) until you reach the last alcove.
+• Note: The only safe spots to stand inside this dungeon are on the 45 degree angles that are the corners of the alcoves.
+• Once you get to the last safe spot before the long hallway, you'll see a door.  Use missile weapons to destroy the door and then run into the room on the far side.
+• After the door has been destroyed, carefully make your way to the end of the room and loot an orange Seal Fragment (Orange) from the Chest on the South wall, and then use the Proving Grounds portal on the North wall.
+## Trial 3: Floor Puzzle
+The floor puzzle contains a series of tiles that contain a hidden path to the other side. If you step on a wrong tile you'll fall through and be forced to start over.
+
+• Navigate your way through the Floor Puzzle:
+• From the left side of the room, walk on to the Fire tile to start.
+• Move North 3 spaces to the 3rd Frost tile.
+• Move East 4 spaces to Fire tile.
+• Move North 1 space to the Frost tile.
+• Move East 2 spaces to the Acid tile.
+• Move North 2 spaces to the Frost tile.
+• Move West 1 space to the Acid tile.
+• Move North and exit the puzzle.
+• Enter the room to the North and loot a green Seal Fragment (Green) from the Chest on the East wall, and then use the Proving Grounds Extreme portal on the Northwest corner.
+## Trial 4: Reverence of the Ceremony
+The key to this riddle is to NOT TALK in open chat. If you do, you'll have to start over and fight your way through a series of golems.  This includes spellcasting and anything that your character says openly.  Fellow chat and global channels are still fine.
+  Reverence must be shown during a ceremony. (Note that sometimes this is bugged; nothing happens some trips when you speak out loud.)
+• Without speaking, run through the linear dungeon and loot a purple Seal Fragment (Purple) from the chest at the end of the hall, then use the Citadel Valley portal to complete the Trials.
+## Part 4: Citadel Library
+• Combine the the blue and orange Seal Fragments to create a Combined Seal Fragment (Blue-Orange).
+• Combine the green and purple Seal Fragments to create another Combined Seal Fragment (Green-Purple).
+• Combine the 2 Combined Seal Fragments to create an Ornate Seal.
+• Return to Asheron's Platinum Golem at 57.8N, 48.4E and hand him your Ornate Seal to receive an Imbued Ornate Seal and a Citadel Portal Gem.
+• Use the Citadel Portal Gem to be portaled to the Citadel Surface.
+• Hand your Imbued Ornate Seal to any Ornate Pillar on the structure to be portaled to the Citadel Library.
+• Note: From this point onward, and until you finish the quest, you may use the Citadel Library portal in the bunkers in Eastham.
+• From the drop, use the East facing staircase just to your front left and take it all the way to the platform at the top of the dungeon.
+• At the top, take the Entropic Decay portal at the very top to be portaled to final part of the quest.
+## Part 5: Entropic Decay: Gaerlan's Acid Aspect
+• From the drop, follow the linear dungeon until you reach a catwalk, from which you can see Gaerlan himself in the room below.
+• Fully debuff and fester Gaerlan, and then kill him with Pierce or Slash weapons.
+• A common strategy is have melee players form a melee wall on the catwalk, and then drag him up to the catwalk.  This way mages and archers can attack from a safe distance.
+• Once Gaerlan is dead and vanishes, quickly take the portal to Gaerlan's Inner Sanctum that spawns in the room under the catwalk.
+• From the drop head up the ramp to the South, take your first 2 lefts, and then your first right.
+• At the T intersection, take either direction and run until you reach a pit of acid or fire. Jump down into the room with Gaerlan's Phylacteric Prison.
+• Use the prison to receive your rewards.
+• Take the Citadel Apex portal on the south wall and loot Martine's Mask and Martine's Robe.
+## Notes
+There are various bookshelves in the Citadel Library that can be used for lore dialog, an to obtain lore texts:
+• Bookshelf (Citadel Library - Falatacot) - use for additional lore dialog.
+• Bookshelf (Citadel Library - Dericost) - use once to obtain the tomes listed below, use repeatedly for additional lore dialog.
+• Decrepit Tome (Untranslated)
+• Fiery Tome
+• Icy Tome
+• Ebuillant Tome
+• Charged Tome
+• Bookshelf (Citadel Library - Yalain) - use once to obtain the Leather Bound Tome, use repeatedly for additional lore dialog.
+• The texts can be translated into the following:
+• Decrepit Tome (Untranslated) - translates into Decrepit Tome (Translated)
+• Charged Tome - translates into Disciples of Tempest
+• Ebuillant Tome - translates into Disciples of Corrosion
+• Fiery Tome - translates into Disciples of Strife
+• Icy Tome - translates into Disciples of Stasis
+• Leather Bound Tome - translates into Gaerlan's Research Notes
+@@262
+## Walkthrough & Notes
+There is a pair of bunkers in Eastham (17.1N, 63.0E) that contain many portals related to this quest. Portals exist for the Ziggurats, Proving Grounds and the Citadel Library. If you die or lose connection, you can use the portals for fast re-entry.
+## Part 1: Frost Guardian Lair
+• Enter to the Frost Guardian Lair at 52.8N, 62.4E.
+• Route: Take the Sennon Valley Retreat portal at 32.9N, 59.4E from Arwic.
+• Work your way to the bottom of the dungeon, where you'll find a boss golem for your level range.
+• Kill the boss golem and take the portal that spawns at the top of the ramp to be portaled to Citadel Valley.
+## Part 2: Lightning Ziggurat
+• Jump down off the cliff and run Southeast to 57.8N, 48.4E, where you'll find Asheron's Platinum Golem.
+• Speak with Asheron's Platinum Golem and you'll receive an Imbued Pyreal Nugget.
+• From here, run Southwest and enter the Lightning Zigguratat about 57.1N, 47.8E.
+• Note: From this point onward, and until you finish the quest, you may use the Ziggurat portal in the bunkers south of Eastham.
+• Work your way through this dungeon, always going up, until you reach a Platinum Golem (NPC)
+• Hand the Platinum Golem (NPC) your Imbued Pyreal Nugget, and then enter the Proving Grounds portal located next to him.
+• Note: From this point onward, and until you finish the quest, you may use the Proving Grounds portal appropriate for your level range in the bunkers in Eastham.
+## Part 3: Proving Grounds Low
+Inside the proving grounds, you must tackle a series of trials:
+## Trial 1: The Riddle
+• Speak with the Tribunal located in the center of the room, and you'll be given a riddle.
+• To answer the riddle, use the statue that corresponds with the right answer. If correct, you'll receive a blue Seal Fragment (Blue) and be portaled to the Rolling Balls of Death.
+
+|I've legs, and a foot, and also a head. But I cannot think nor move on my own. What am I?
+| align="center"|Bed
+|I am void, and absence, I am not a color. What am I?
+| align="center"| Black
+|The maker want it not, the buyer does not use it, and the user never sees it. What am I?
+| align="center"| Coffin
+|No sound, no voice, no breath,no sleep, no thought, no sight, no more. What is it?
+| align="center"| Death
+|It begins eternity, ends time and space, it rests at the start of every end and the end of every place. What is it?
+| align="center"| E
+|I never grow, but can become very wide, and everything falls into darkness when I hide. What am I?
+| align="center"| Eyes
+|I can be an old love, but mostly a lost passion. My life grows as you feed me, but when I drink water I die.
+| align="center"| Flame
+|What is it that has one voice but becomes four-footed, two-footed, and three-footed?
+| align="center"| Man
+|I am a room without walls, windows or doors. What am I?
+| align="center"| Mushroom
+|A poor man has too much of me, a wealthy man needs me not, and if you feast upon me you will die. What am I ?
+| align="center"| Nothing
+|What has no beginning or end, yet binds two together?
+| align="center"| Ring
+|You will break me if you name me. What am I?
+| align="center"| Silence
+|At night they come without being called, but at dawn they are lost without being stolen. What are they?
+| align="center"| Stars
+|I pass through the water and never get wet. What am I?
+| align="center"| Sunshine
+|It waits for none and gauges all, it is eaten by leisure and work the same, it is abundant but there never seems to be enough. What is it?
+| align="center"| Time
+|It never was, is always to be, none have seen it, but many dream of it, it is the hope of all that live that it shall always come. What is it?
+| align="center"| Tomorrow
+|It cannot be slain so long as there is a ray,  it is inspires the heart to wish for the best, yet exercise caution to not lose this gift for then you shall just be forlorn. What is it?
+| align="center"| Hope
+|I whip, and I whistle all the day long, sometimes my voice can sound as a song. I never grow tired but sometimes grow weak, and I change without warning and cause door to creak. What am I?
+| align="center"| Wind
+## Trial 2: Rolling Balls of Death
+• Take a moment to identify the pattern, and when ready, move through the dungeon, only stopping at the safe spots (alcove corners) until you reach the last alcove.
+• Note: The only safe spots to stand inside this dungeon are on the 45 degree angles that are the corners of the alcoves.
+• Once you get to the last safe spot before the long hallway, you'll see a door.  Use missile weapons to destroy the door and then run into the room on the far side.
+• After the door has been destroyed, carefully make your way to the end of the room and loot an orange Seal Fragment (Orange) from the Chest on the South wall, and then use the Proving Grounds portal on the North wall.
+## Trial 3: Floor Puzzle
+The floor puzzle contains a series of tiles that contain a hidden path to the other side. If you step on a wrong tile you'll fall through and be forced to start over.
+
+• Navigate your way through the Floor Puzzle:
+• From the left side of the room, walk on to the Fire tile to start.
+• Move North 3 spaces to the 3rd Frost tile.
+• Move East 4 spaces to Fire tile.
+• Move North 1 space to the Frost tile.
+• Move East 2 spaces to the Acid tile.
+• Move North 2 spaces to the Frost tile.
+• Move West 1 space to the Acid tile.
+• Move North and exit the puzzle.
+• Enter the room to the North and loot a green Seal Fragment (Green) from the Chest on the East wall, and then use the Proving Grounds Extreme portal on the Northwest corner.
+## Trial 4: Reverence of the Ceremony
+The key to this riddle is to NOT TALK in open chat. If you do, you'll have to start over and fight your way through a series of golems.  This includes spellcasting and anything that your character says openly.  Fellow chat and global channels are still fine.
+  Reverence must be shown during a ceremony. (Note that sometimes this is bugged; nothing happens some trips when you speak out loud.)
+• Without speaking, run through the linear dungeon and loot a purple Seal Fragment (Purple) from the chest at the end of the hall, then use the Citadel Valley portal to complete the Trials.
+## Part 4: Citadel Library
+• Combine the the blue and orange Seal Fragments to create a Combined Seal Fragment (Blue-Orange).
+• Combine the green and purple Seal Fragments to create another Combined Seal Fragment (Green-Purple).
+• Combine the 2 Combined Seal Fragments to create an Ornate Seal.
+• Return to Asheron's Platinum Golem at 57.8N, 48.4E and hand him your Ornate Seal to receive an Imbued Ornate Seal and a Citadel Portal Gem.
+• Use the Citadel Portal Gem to be portaled to the Citadel Surface.
+• Hand your Imbued Ornate Seal to any Ornate Pillar on the structure to be portaled to the Citadel Library.
+• Note: From this point onward, and until you finish the quest, you may use the Citadel Library portal in the bunkers in Eastham.
+• From the drop, use the East facing staircase just to your front left and take it all the way to the platform at the top of the dungeon.
+• At the top, take the Icy Demise portal at the very top to be portaled to final part of the quest.
+## Part 5: Icy Demise: Gaerlan's Frost Aspect
+• From the drop, follow the linear dungeon until you reach a catwalk, from which you can see Gaerlan himself in the room below.
+• Fully debuff and fester Gaerlan, and then kill him with Pierce or Slash weapons.
+• A common strategy is have melee players form a melee wall on the catwalk, and then drag him up to the catwalk.  This way mages and archers can attack from a safe distance.
+• Once Gaerlan is dead and vanishes, quickly take the portal to Gaerlan's Inner Sanctum that spawns in the room under the catwalk.
+• From the drop head up the ramp to the South, take your first 2 lefts, and then your first right.
+• At the T intersection, take either direction and run until you reach a pit of acid or fire. Jump down into the room with Gaerlan's Phylacteric Prison.
+• Use the prison to receive your rewards.
+• Take the Citadel Apex portal on the south wall and loot Martine's Mask and Martine's Robe.
+## Notes
+There are various bookshelves in the Citadel Library that can be used for lore dialog, an to obtain lore texts:
+• Bookshelf (Citadel Library - Falatacot) - use for additional lore dialog.
+• Bookshelf (Citadel Library - Dericost) - use once to obtain the tomes listed below, use repeatedly for additional lore dialog.
+• Decrepit Tome (Untranslated)
+• Fiery Tome
+• Icy Tome
+• Ebuillant Tome
+• Charged Tome
+• Bookshelf (Citadel Library - Yalain) - use once to obtain the Leather Bound Tome, use repeatedly for additional lore dialog.
+• The texts can be translated into the following:
+• Decrepit Tome (Untranslated) - translates into Decrepit Tome (Translated)
+• Charged Tome - translates into Disciples of Tempest
+• Ebuillant Tome - translates into Disciples of Corrosion
+• Fiery Tome - translates into Disciples of Strife
+• Icy Tome - translates into Disciples of Stasis
+• Leather Bound Tome - translates into Gaerlan's Research Notes
+@@263
+## Walkthrough & Notes
+There is a pair of bunkers in Eastham (17.1N, 63.0E) that contain many portals related to this quest. Portals exist for the Ziggurats, Proving Grounds and the Citadel Library. If you die or lose connection, you can use the portals for fast re-entry.
+## Part 1: Fire Guardian Lair
+• Enter the Fire Guardian Lair at 73.5N, 3.2W.
+• Route: Take the Anadil portal at 66.3N, 14.3E from Crater Village.
+• To get to Crater Village, take the Songview portal from Mayoi at 60.8S, 80.3E. Run to the Crater Pathway dungeon at 60.5N, 15.7E and take every path that leads upward as you go.  Take the surface portal at the end.
+• Work your way to the bottom of the dungeon, where you'll find a boss golem for your level range.
+• Kill the boss golem and take the portal that spawns at the top of the ramp to be portaled to Citadel Valley.
+## Part 2: Acid Ziggurat
+• Jump down off the cliff and run Southeast to 57.8N, 48.4E, where you'll find Asheron's Platinum Golem.
+• Speak with Asheron's Platinum Golem and you'll receive an Imbued Pyreal Nugget.
+• From here, run Southwest and enter the Acid Ziggurat portal at about 57.1N, 47.8E that matches your level range.
+• Note: From this point onward, and until you finish the quest, you may use the Ziggurat portal appropriate for your level range in the bunkers south of Eastham.
+• Work your way through this dungeon, always going up, until you reach a Platinum Golem (NPC)
+• Hand the Platinum Golem (NPC) your Imbued Pyreal Nugget, and then enter the Proving Grounds portal located next to him.
+• Note: From this point onward, and until you finish the quest, you may use the Proving Grounds Mid portal in the bunkers in Eastham.
+## Part 3: Proving Grounds Mid
+Inside the proving grounds, you must tackle a series of trials:
+## Trial 1: The Riddle
+• Speak with the Tribunal located in the center of the room, and you'll be given a riddle.
+• To answer the riddle, use the statue that corresponds with the right answer. If correct, you'll receive a blue Seal Fragment (Blue) and be portaled to the Rolling Balls of Death.
+
+|I've legs, and a foot, and also a head. But I cannot think nor move on my own. What am I?
+| align="center"|Bed
+|I am void, and absence, I am not a color. What am I?
+| align="center"| Black
+|The maker want it not, the buyer does not use it, and the user never sees it. What am I?
+| align="center"| Coffin
+|No sound, no voice, no breath,no sleep, no thought, no sight, no more. What is it?
+| align="center"| Death
+|It begins eternity, ends time and space, it rests at the start of every end and the end of every place. What is it?
+| align="center"| E
+|I never grow, but can become very wide, and everything falls into darkness when I hide. What am I?
+| align="center"| Eyes
+|I can be an old love, but mostly a lost passion. My life grows as you feed me, but when I drink water I die.
+| align="center"| Flame
+|What is it that has one voice but becomes four-footed, two-footed, and three-footed?
+| align="center"| Man
+|I am a room without walls, windows or doors. What am I?
+| align="center"| Mushroom
+|A poor man has too much of me, a wealthy man needs me not, and if you feast upon me you will die. What am I ?
+| align="center"| Nothing
+|What has no beginning or end, yet binds two together?
+| align="center"| Ring
+|You will break me if you name me. What am I?
+| align="center"| Silence
+|At night they come without being called, but at dawn they are lost without being stolen. What are they?
+| align="center"| Stars
+|I pass through the water and never get wet. What am I?
+| align="center"| Sunshine
+|It waits for none and gauges all, it is eaten by leisure and work the same, it is abundant but there never seems to be enough. What is it?
+| align="center"| Time
+|It never was, is always to be, none have seen it, but many dream of it, it is the hope of all that live that it shall always come. What is it?
+| align="center"| Tomorrow
+|It cannot be slain so long as there is a ray,  it is inspires the heart to wish for the best, yet exercise caution to not lose this gift for then you shall just be forlorn. What is it?
+| align="center"| Hope
+|I whip, and I whistle all the day long, sometimes my voice can sound as a song. I never grow tired but sometimes grow weak, and I change without warning and cause door to creak. What am I?
+| align="center"| Wind
+## Trial 2: Rolling Balls of Death
+• Take a moment to identify the pattern, and when ready, move through the dungeon, only stopping at the safe spots (alcove corners) until you reach the last alcove.
+• Note: The only safe spots to stand inside this dungeon are on the 45 degree angles that are the corners of the alcoves.
+• Once you get to the last safe spot before the long hallway, you'll see a door.  Use missile weapons to destroy the door and then run into the room on the far side.
+• After the door has been destroyed, carefully make your way to the end of the room and loot an orange Seal Fragment (Orange) from the Chest on the South wall, and then use the Proving Grounds portal on the North wall.
+## Trial 3: Floor Puzzle
+The floor puzzle contains a series of tiles that contain a hidden path to the other side. If you step on a wrong tile you'll fall through and be forced to start over.
+
+• Navigate your way through the Floor Puzzle:
+• From the left side of the room, walk on to the Fire tile to start.
+• Move North 3 spaces to the 3rd Frost tile.
+• Move East 4 spaces to Fire tile.
+• Move North 1 space to the Frost tile.
+• Move East 2 spaces to the Acid tile.
+• Move North 2 spaces to the Frost tile.
+• Move West 1 space to the Acid tile.
+• Move North and exit the puzzle.
+• Enter the room to the North and loot a green Seal Fragment (Green) from the Chest on the East wall, and then use the Proving Grounds Extreme portal on the Northwest corner.
+## Trial 4: Reverence of the Ceremony
+The key to this riddle is to NOT TALK in open chat. If you do, you'll have to start over and fight your way through a series of golems.  This includes spellcasting and anything that your character says openly.  Fellow chat and global channels are still fine.
+  Reverence must be shown during a ceremony. (Note that sometimes this is bugged; nothing happens some trips when you speak out loud.)
+• Without speaking, run through the linear dungeon and loot a purple Seal Fragment (Purple) from the chest at the end of the hall, then use the Citadel Valley portal to complete the Trials.
+## Part 4: Citadel Library
+• Combine the the blue and orange Seal Fragments to create a Combined Seal Fragment (Blue-Orange).
+• Combine the green and purple Seal Fragments to create another Combined Seal Fragment (Green-Purple).
+• Combine the 2 Combined Seal Fragments to create an Ornate Seal.
+• Return to Asheron's Platinum Golem at 57.8N, 48.4E and hand him your Ornate Seal to receive an Imbued Ornate Seal and a Citadel Portal Gem.
+• Use the Citadel Portal Gem to be portaled to the Citadel Surface.
+• Hand your Imbued Ornate Seal to any Ornate Pillar on the structure to be portaled to the Citadel Library.
+• Note: From this point onward, and until you finish the quest, you may use the Citadel Library portal in the bunkers in Eastham.
+• From the drop, use the East facing staircase just to your front left and take it all the way to the platform at the top of the dungeon.
+• At the top, take the Fiery Consumption portal at the very top to be portaled to final part of the quest.
+## Part 5: Fiery Consumption: Gaerlan's Fire Aspect
+• From the drop, follow the linear dungeon until you reach a catwalk, from which you can see Gaerlan himself in the room below.
+• Fully debuff and fester Gaerlan, and then kill him with Pierce or Slash weapons.
+• A common strategy is have melee players form a melee wall on the catwalk, and then drag him up to the catwalk.  This way mages and archers can attack from a safe distance.
+• Once Gaerlan is dead and vanishes, quickly take the portal to Gaerlan's Inner Sanctum that spawns in the room under the catwalk.
+• From the drop head up the ramp to the South, take your first 2 lefts, and then your first right.
+• At the T intersection, take either direction and run until you reach a pit of acid or fire. Jump down into the room with Gaerlan's Phylacteric Prison.
+• Use the prison to receive your rewards.
+• Take the Citadel Apex portal on the south wall and loot Martine's Mask and Martine's Robe.
+## Notes
+There are various bookshelves in the Citadel Library that can be used for lore dialog, an to obtain lore texts:
+• Bookshelf (Citadel Library - Falatacot) - use for additional lore dialog.
+• Bookshelf (Citadel Library - Dericost) - use once to obtain the tomes listed below, use repeatedly for additional lore dialog.
+• Decrepit Tome (Untranslated)
+• Fiery Tome
+• Icy Tome
+• Ebuillant Tome
+• Charged Tome
+• Bookshelf (Citadel Library - Yalain) - use once to obtain the Leather Bound Tome, use repeatedly for additional lore dialog.
+• The texts can be translated into the following:
+• Decrepit Tome (Untranslated) - translates into Decrepit Tome (Translated)
+• Charged Tome - translates into Disciples of Tempest
+• Ebuillant Tome - translates into Disciples of Corrosion
+• Fiery Tome - translates into Disciples of Strife
+• Icy Tome - translates into Disciples of Stasis
+• Leather Bound Tome - translates into Gaerlan's Research Notes
+@@264
+## Walkthrough & Notes
+There is a pair of bunkers in Eastham (17.1N, 63.0E) that contain many portals related to this quest. Portals exist for the Ziggurats, Proving Grounds and the Citadel Library. If you die or lose connection, you can use the portals for fast re-entry.
+## Part 1: Prismatic Guardian Lair
+• Enter the Prismatic Guardian Lair at 10.9N, 81.2W.
+• Route: Either from NW Direlands Aerlinthe portal or from Fort Tethana.
+• Work your way to the bottom of the dungeon, where you'll find a boss golem for your level range.
+• Kill the boss golem and take the portal that spawns at the top of the ramp to be portaled to Citadel Valley.
+## Part 2: Prismatic Ziggurat
+• Jump down off the cliff and run Southeast to 57.8N, 48.4E.
+• Speak with Asheron's Platinum Golem and you'll receive an Imbued Pyreal Nugget.
+• From here, run Southwest and enter the Prismatic Ziggurat portal at about 57.1N, 47.8E.
+• Note: From this point onward, and until you finish the quest, you may use the Prismatic Ziggurat in the bunkers south of Eastham.
+• Work your way through this dungeon, always going up, until you reach a Platinum Golem NPC.
+• Hand the Golem your Imbued Pyreal Nugget, and then enter the Proving Grounds portal located next to him.
+• Note: From this point onward, and until you finish the quest, you may use the Proving Grounds Uber portal in the bunkers in Eastham.
+## Part 3: Proving Grounds Uber
+Inside the proving grounds, you must tackle a series of trials:
+## Trial 1: The Riddle
+• Speak with the Tribunal located in the center of the room, and you'll be given a riddle.
+• To answer the riddle, use the statue that corresponds with the right answer. If correct, you'll receive a blue Seal Fragment (Blue) and be portaled to the Rolling Balls of Death. You have three attempts to get the right answer, if you don't succedd the 3rd time you will be portalled way high over Fort Tethana.
+
+|I've legs, and a foot, and also a head. But I cannot think nor move on my own. What am I?
+| align="center"|Bed
+|I am void, and absence, I am not a color. What am I?
+| align="center"| Black
+|The maker want it not, the buyer does not use it, and the user never sees it. What am I?
+| align="center"| Coffin
+|No sound, no voice, no breath,no sleep, no thought, no sight, no more. What is it?
+| align="center"| Death
+|It begins eternity, ends time and space, it rests at the start of every end and the end of every place. What is it?
+| align="center"| E
+|I never grow, but can become very wide, and everything falls into darkness when I hide. What am I?
+| align="center"| Eyes
+|I can be an old love, but mostly a lost passion. My life grows as you feed me, but when I drink water I die.
+| align="center"| Flame
+|What is it that has one voice but becomes four-footed, two-footed, and three-footed?
+| align="center"| Man
+|I am a room without walls, windows or doors. What am I?
+| align="center"| Mushroom
+|A poor man has too much of me, a wealthy man needs me not, and if you feast upon me you will die. What am I ?
+| align="center"| Nothing
+|What has no beginning or end, yet binds two together?
+| align="center"| Ring
+|You will break me if you name me. What am I?
+| align="center"| Silence
+|At night they come without being called, but at dawn they are lost without being stolen. What are they?
+| align="center"| Stars
+|I pass through the water and never get wet. What am I?
+| align="center"| Sunshine
+|It waits for none and gauges all, it is eaten by leisure and work the same, it is abundant but there never seems to be enough. What is it?
+| align="center"| Time
+|It never was, is always to be, none have seen it, but many dream of it, it is the hope of all that live that it shall always come. What is it?
+| align="center"| Tomorrow
+|It cannot be slain so long as there is a ray,  it is inspires the heart to wish for the best, yet exercise caution to not lose this gift for then you shall just be forlorn. What is it?
+| align="center"| Hope
+|I whip, and I whistle all the day long, sometimes my voice can sound as a song. I never grow tired but sometimes grow weak, and I change without warning and cause door to creak. What am I?
+| align="center"| Wind
+## Trial 2: Rolling Balls of Death
+• Take a moment to identify the pattern, and when ready, move through the dungeon, only stopping at the safe spots (alcove corners) until you reach the last alcove.
+• Note: The only safe spots to stand inside this dungeon are on the 45 degree angles that are the corners of the alcoves.
+• Once you get to the last safe spot before the long hallway, you'll see a door.  Use missile weapons to destroy the door and then run into the room on the far side.
+• After the door has been destroyed, carefully make your way to the end of the room and loot an orange Seal Fragment (Orange) from the Chest on the South wall, and then use the Proving Grounds portal on the North wall.
+## Trial 3: Floor Puzzle
+The floor puzzle contains a series of tiles that contain a hidden path to the other side. If you step on a wrong tile you'll fall through and be forced to start over.
+
+• Navigate your way through the Floor Puzzle:
+• From the left side of the room, walk on to the Fire tile to start.
+• Move North 3 spaces to the 3rd Frost tile.
+• Move East 4 spaces to Fire tile.
+• Move North 1 space to the Frost tile.
+• Move East 2 spaces to the Acid tile.
+• Move North 2 spaces to the Frost tile.
+• Move West 1 space to the Acid tile.
+• Move North and exit the puzzle.
+• Enter the room to the North and loot a green Seal Fragment (Green) from the Chest on the East wall, and then use the Proving Grounds Extreme portal on the Northwest corner.
+## Trial 4: Reverence of the Ceremony
+The key to this riddle is to NOT TALK in open chat. If you do, you'll have to start over and fight your way through a series of golems.  This includes spellcasting and anything that your character says openly.  Fellow chat and global channels are still fine.
+  Reverence must be shown during a ceremony. (Note that sometimes this is bugged; nothing happens some trips when you speak out loud.)
+• Without speaking, run through the linear dungeon and loot a purple Seal Fragment (Purple) from the chest at the end of the hall, then use the Citadel Valley portal to complete the Trials.
+## Part 4: Citadel Library
+• Combine the the blue and orange Seal Fragments to create a Combined Seal Fragment (Blue-Orange).
+• Combine the green and purple Seal Fragments to create another Combined Seal Fragment (Green-Purple).
+• Combine the 2 Combined Seal Fragments to create an Ornate Seal.
+• Return to Asheron's Platinum Golem at 57.8N, 48.4E and hand him your Ornate Seal to receive an Imbued Ornate Seal and a Citadel Portal Gem.
+• Use the portal gem to be portaled to the Citadel Surface.
+• Hand your Imbued Ornate Seal to any Ornate Pillar on the structure to be portaled to the Citadel Library.
+• Note: From this point onward, and until you finish the quest, you may use the Citadel Library portal in the bunkers in Eastham.
+• From the drop, use the East facing staircase just to your front left and take it all the way to the platform at the top of the dungeon.
+• At the top, take the Prismatic Devastation portal at the very top to be portaled to final part of the quest.
+## Part 5: Prismatic Devastation: Gaerlan's Prismatic Aspect
+• From the drop, follow the linear dungeon until you reach a catwalk, from which you can see Gaerlan himself in the room below.
+• Fully debuff and fester Gaerlan, and then kill him with Pierce or Slash weapons.
+• A common strategy is have melee players form a melee wall on the catwalk, and then drag him up to the catwalk.  This way mages and archers can attack from a safe distance.
+• Once Gaerlan is dead and vanishes, quickly take the portal to Gaerlan's Inner Sanctum that spawns in the room under the catwalk.
+• From the drop head up the ramp to the South, take your first 2 lefts, and then your first right.
+• At the T intersection, take either direction and run until you reach a pit of acid or fire. Jump down into the room with Gaerlan's Phylacteric Prison.
+• Use the prison to receive your rewards.
+• Take the Citadel Apex portal on the south wall and loot Martine's Mask and Martine's Robe.
+## Notes
+There are various bookshelves in the Citadel Library that can be used for lore dialog, an to obtain lore texts:
+• Bookshelf (Citadel Library - Falatacot) - use for additional lore dialog.
+• Bookshelf (Citadel Library - Dericost) - use once to obtain the tomes listed below, use repeatedly for additional lore dialog.
+• Decrepit Tome (Untranslated)
+• Fiery Tome
+• Icy Tome
+• Ebuillant Tome
+• Charged Tome
+• Bookshelf (Citadel Library - Yalain) - use once to obtain the Leather Bound Tome, use repeatedly for additional lore dialog.
+• The texts can be translated into the following:
+• Decrepit Tome (Untranslated) - translates into Decrepit Tome (Translated)
+• Charged Tome - translates into Disciples of Tempest
+• Ebuillant Tome - translates into Disciples of Corrosion
+• Fiery Tome - translates into Disciples of Strife
+• Icy Tome - translates into Disciples of Stasis
+• Leather Bound Tome - translates into Gaerlan's Research Notes
+@@265
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the The Dark Lair at 43.8N, 68.4W.
+• Note: The Facility Hub contains a shortcut portal (level 20+).
+• The Gardener Pincer is dropped by a Olthoi Gardener at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@266
+## Overview
+This Quest is also known as Vissidal Flagging or 130 Flagging. Completing this quest provides you with access to Vissidal Island.
+
+You need to collect 4 items before you start on your way. If with a fellowship, everyone will need each of the 4 items:
+• Yellow Jewel
+• Yellow Jewels are dropped by Virindi. Any place you can hunt Virindi will work, e.g. around Ayan Baqur.
+• Sezzherei's Lair (Portal Gem) portal gem
+• Sezzherei's Lair portal gem is dropped by any of the Fallen creatures, which are rare spawns found on the Singularity Caul and in the Valley of Death. The portal gem has a 100% drop rate.
+• Pyreal Bar
+• Pyreal Bars are crafted from Pyreal Motes, which are dropped by any golem.
+• Swamp Stone
+• Swamp Stones are dropped by most Mosswarts. Places to hunt for one include: Fort Aimaru, Saadia's Retreat, or the Moss Chamber.
+
+If you have already completed the quest and are helping players, you do not need the items and can instead simply use each statue to continue.
+## Walkthrough & Notes
+• Talk to Shuthoth (60.1S 87.7W in Ayan Baqur) will give you a Watcher Token.
+• Travel to Aerlinthe by going to Candeth Keep and Paying a D Note to an Undead (Garaena the Emissary) just southeast of Candeth Keep at 87.6s, 65.6w.
+• Once through the portal, follow the beach east then north to 87.3N 51.2E and give the Watcher Token to the Devastated Watcher statue on the beach. If you have previously given a token, simply use the statue.
+• The statue portals you inside the Devastated Falatacot Temple. At the end of the dungeon is a portal to the Gatekeepers.
+• Speak to Shemza, then give a Yellow Jewel to Shemza, you will be portaled into the dungeon Gateway of Shemza. You will need to use a candle stick shown on the map to open a door half way down. There is a free BMK chest by the jump. At the end kill the Radiant Crystal (melees work well with Imperil) and pick up one of the Radiant Shards. Use the exit portal to return to the Gatekeepers.
+• Give the Radiant Shard to Lurza, then give Lurza a Sezzherei's Lair Portal Gem. You'll be portaled into the dungeon Gateway of Lurza. There is another BMK on the way down. When you come to the end of the acid floor, shift jump up onto the grate then kill the Dazzling Crystal and pick up a Dazzling Shard. Use the exit portal.
+• Give the Dazzling Shard to Dmesne, then give Dmesne a Pyreal Bar to be portaled into the dungeon Gateway of Dmesne. At the end is the Brilliant Crystal that drops Brilliant Shard (Vissidal)s.
+• Give the Brilliant Shard to Rhujun, then give a Swamp Stone. You'll be portaled to a small island, speak to the Flame Guardian near the drop who tasks you with killing five Water Golems. Speak to the Guardian again when done.
+• The Flame Guardian sends you to Abandoned Mines Mirror, a dungeon very similar to subway. Head to the bottom and kill Bur Lizk who summons a portal on death.
+• You are sent to another small island, similar to the previous one. Speak to the Water Guardian who instructs you to kill five Fire Golems. Speak to the guardian after doing so and you will be given a Watery Token and portaled to 70.3N 65.4E.
+• Give the token to the Watcher of the Deep. You are now flagged for Vissidal Island, there is a portal just south of the statue on the beach. There's also a lifestone, however there is a lifestone on the island itself if you use the portal (at 80.2N 59.4E). Portal gems to Vissidal can also be purchased from Archmage Moldurg at 79.9N 59.2E.
+• There is a secondary watcher, the Ruined Watcher on the west beach of Aerlinthe. It will send you to the Corrupted Falatacot Temple, a mirror image of the Devastated Falatacot Temple though not the same place. Both have a portal to the Gatekeepers at the end. You can return to Shuthoth for a gem to access the other dungeon once you have reached Vissidal. Both of the Falatacot Temple dungeons have one of the mana fields for the Menhir Research quest.
+@@267
+## Overview
+• Enter either the Celestial Hand Gauntlet, Eldrytch Web Gauntlet or Radiant Blood Gauntlet
+• Important: Rare gems are not allowed - you will not be able to enter the Gauntlet if you have a Rare gem in your inventory. Any active creature, or life magic rares will also be dispelled upon entry;Item magic rares (ex: Pearl of Blood Drinking) will not be dispelled. However, you can enter with Spectral Rares.
+• There are three distinct dungeons accessed in front of each society stronghold but you can enter any one of them irrespective of what society you belong to.
+• You may also enter if you do not belong to any Society, however you will not be able to access the Gauntlet Bosses.
+• To initiate the event one must be in the society hosting the event rooms.
+• Each Society may have two concurrent groups attempting the event at the same time for a total of six possible concurrent groups.
+• There are Gauntlet Bosses that can be accessed after you complete a certain number of stages.
+• Required Slayers: Virindi, Tumerok, Mukkir, Olthoi, Shadow and Burun.
+
+;NPCs
+• Gauntlet Ticket Vendor
+• Gauntlet Ticket Vendor (Celestial Hand)
+• Gauntlet Ticket Vendor (Eldrytch Web)
+• Gauntlet Ticket Vendor (Radiant Blood)
+• Master of the Gauntlet
+• Master of the Gauntlet (Celestial Hand)
+• Master of the Gauntlet (Eldrytch Web)
+• Master of the Gauntlet (Radiant Blood)
+• Gauntlet Vendors;
+• Zabien - Vendor of the Blood
+• Wreen - Vendor of the Hand
+• Vellum - Vendor of the Web
+## Walkthrough
+Here is a rough set of notes. Note that some spawn information is incomplete and so is the detailed breakdown of the spawn waves:
+
+Most stages have 4 waves of spawns. An exception is stage 5. Recommended group composition is as many missile and void hybrids as possible, with secondary consideration to specialized life mages.
+
+• Note: You must use the exit door to have completed a room. For example, killing the spawn in room 2 then using the door and entering room 3 counts as having beaten 2.
+
+Stage 1
+
+Spawn 1 - Hollow Pawns, Corrosive Archer
+
+Spawn 2 - Hollow Pawns, Virindi Rival, Corrosive Archer
+
+Spawn 3 - Virindi Rival, Tumerok Savage
+
+Spawn 4 - Tumerok Savage
+
+Kill priority: Corrosive Archer >Tumerok Savage > Virindi Rival > Hollow Pawns
+• Tumeroks are extremely vulnerable to lightning damage. CS melee and missile weapons are very effective and recommended over slayers.
+• Virindi are vulnerable to lightning and fire.
+
+Stage 2
+
+Spawn 1 - Virindi Rival, Hollow Pawns, Corrosive Archer
+
+Spawn 2 - Lugian Launcher
+
+Spawn 3 - Virindi Rival, Lugian Launcher
+
+Spawn 4 - Hollow Pawns, Lugian Launcher
+
+Kill priority: Lugian Launcher > Virindi Rival > Hollow Pawns
+• Lugians have very high magic resistance. It is recommended all mages use spectral life rares, and then imp and lightning vuln. Missile/Melees should use CS lightning weapons, or a rend.
+
+Stage 3
+
+Spawn 1 - Torment Wisps, Corrosive Archer
+
+Spawn 2 - Torment Wisps
+
+Spawn 3 - Torment Wisps
+
+Spawn 4 - Torment Wisps, Corrosive Archer
+
+Kill priority:  Corrosive Archer > Torment Wisps > Hollow Pawns
+• Wisps should be imperiled and pierce vuled (slash does comparable damage). Melees and archers should us a slash or pierce AR weapon.
+• Adding an acid vuln to increase summoned pets' effectiveness is recommended.
+
+Stage 4
+
+Spawn 1 - Lugian Launcher, Corrosive Archer
+
+Spawn 2 - Tracking Fireball, Vicious Remoran Sapper
+
+Spawn 3 - Hollow Pawns, Vicious Remoran Sapper
+
+Spawn 4 - Vicious Remoran Sapper
+
+Kill priority: Vicious Remoran Sapper > Virindi Rival > Hollow Pawns
+• Do not stand in SW corner as a group of remoran spawns there.
+• Remoran stand still and chain-cast war spells. Bring lots of dispell gems for this room.
+• Remoran should NOT be vuled; they should be imperiled.
+• Melee/Missiles should use a blunt or fire rend. Mages should focus on imperils, and then use arcs (void) or TuskerFists (war).
+
+Stage 5
+
+Spawn 1 - Pike Grievver, Grievver Darter
+
+Kill priority:Pike Grievver > Grievver Darter
+• Upon entering, your group will be split (at random) between two separate rooms.  You will only be able to return to the same room you started in if you die or recall so each group is responsible for clearing their own room.
+• Grievvers should be imperiled and slash vulned. Melee/Missiles should use a slash Armor Rending weapon. War mages should use CS slash.
+• The door is triggered by killing all of the Pike Grievvers in each room.  When a Pike Grievver dies two Grievver Darters spawn.  You can ignore them.
+• The room is small, and has a central column. Flame waves shoot along the outer edges of the room so don't stand there.
+
+Stage 6
+
+Spawn 1 - Vibrant Shadow, Virindi Rival
+
+Spawn 2 - Vibrant Shadow, Virindi Rival
+
+Spawn 3 - Vibrant Shadow, Virindi Rival
+
+Spawn 4 - Hollow Pawns, Vibrant Shadow, Virindi Rival
+
+Kill priority: Vibrant Shadow > Virindi Rival
+• Void mages should focus on the shadows using slayer the whole time.
+• Shadows should not be imperiled or vuled as they counter protect. Even so, all damage types besides nether and offensive life magic appear to do little damage.
+• War mages, melees and archers should kill the Virindi and Hollows, then use sladow slayers wands and offensive life magic on the shadows.
+
+Stage 7
+
+Spawn 1 - Mukkir Predator, Ruuk Ranger
+
+Spawn 2 - Mukkir Predator, Guruk Grunt
+
+Spawn 3 - 2 Guruk Grunts, 2 Ruuk Ranger
+
+Spawn 4 - 2 Guruk Grunts, 2 Ruuk Ranger
+
+Kill priority: Mukkir Predator > Ruuk Ranger > Guruk Grunt
+• Guruk Grunts are resistant to all damage unless they become vulnerable, which appears to occur at random. A level up animation plays, and there is a green chat message. Everyone should switch on them at this point and ignore other spawns.
+• Guruk Ruuk cast a high damage bludge volley (forward cone attack). It does 250-300 damage. A level up animation is played, and there is a chat warning when this occurs.
+• Void mages should focus on the burun at all times, Ruuk until Guruk becomes vulnerable and then switch to Guruk. Use burun slayer and nether blast.
+• Burun are immune to life vulns and destructive curse.
+• Non-mages should use Burun slayer wands and offensive life magic (tugaks and hecatombs) on the burun, which have no magic resistance when vulnerable. War mages should use Soul Bound (or another rend). Void mages should also use Burun Slayer wands with void blasts/rings/arcs.
+• Due to extremely high health (~150k) the burun take a very long time to kill. Unclear if there's a better strategy.
+
+Stage 8
+
+Spawn 1 - Crazed Olthoi, Hollow Pawns
+
+Spawn 2 - Crazed Olthoi
+
+Spawn 3 - Crazed Olthoi
+
+Spawn 4 - Crazed Olthoi, Virindi
+
+Kill priority: Crazed Olthoi > Hollow Pawn
+• Mages should Imperil and bludge vuln all olthoi. Melee/Missile should us CS blunt weapons
+• All magics do very little damage, and should focus on imperil/vulns and the virindi/hollows.
+
+Stage 9
+
+Spawn 1 - Tusker Heavers
+
+Spawn 2 - Tusker Heavers, 1 Tundra Tusker, 2 Defensive Crystals
+
+Spawn 3 - 2 Tundra Tuskers, 2 Defensive Crystals
+
+Spawn 4 - 4 Tundra Tuskers, 2 Defensive Crystals
+
+Kill priority: Tundra Tusker > Crystal Shard > Tusker Heaver
+• Crystal Shards have 50k HP and cannot be Tusker Fisted
+• Tundra Tuskers are vulnerable to void and offensive life magic. All chars should focus on them until they're all dead before killing the Crystal Shards and/or Baby Snow Tuckers.
+
+Stage 10
+
+Spawn 1 - Stinging Armoredillos
+
+Spawn 2 - Stinging Armoredillos
+
+Kill priority: Stinging Armoredillos
+• Armordillos have extremely high magic resistance. A spectral life magic rare is recommended for all non archer/melees who should focus all their effort into landing an imperil
+• Armordillos appear to have a shield-like effect when being hit in the front. Arranging your fellow so half of your archers/melees are always hitting them in the back is recommended.
+
+Stage 11
+
+Spawn 1 - Wight Sages
+
+Spawn 2 - Wight Sages
+
+Spawn 3 - Wight Sages, Vibrant Shadows
+
+Spawn 2 - Wight Sages, Vibrant Shadows, Stinging Armoredillos, Lugian Launchers, Torment Wisps
+
+Kill Priority: Lugian Launchers > Torment Wisps > Vibrant Shadows > Stinging Armoredillos > Wight Sages
+• Wight Sages have low-AL shields
+• Armordillos have extremely high magic resistance. A spectral life magic rare is recommended for all non archer/melees who should focus all their effort into landing an imperil
+• Armordillos appear to have a shield-like effect when being hit in the front. Arranging your fellow so half of your archers/melees are always hitting them in the back is recommended.
+
+Stage 12
+
+Spawn 1 - Blade Lieutenants
+
+Spawn 2 - Blade Lieutenants, Blade Captains
+
+Spawn 3 - Blade Captains, Blade Champions
+
+Spawn 4 - Blade Captains, Blade Champions, Crazed Olthoi Vicious Remoran Sapper, Guruk Grunt, Ruuk Ranger, Tumerok Savage
+
+Kill priotity: Blade Lieutenants > Blade Captains > Blade Champions
+## Completing Stage 7
+|Master of the Gauntlet gives you Gauntlet Treasure Key
+|You've earned 150,000,000 experience.
+|You've earned 17,500 Luminance.
+|You have won two Gauntlet Coins!
+|Master of the Gauntlet gives you 2 Gauntlet Coins.
+}}
+@@268
+## Overview
+Defeat the three Gauntlet bosses.
+## Walkthrough & Notes
+• To access the bosses, you must first be flagged by reaching a certain arena in the Gauntlet.
+• Defeat the boss and loot the quest item.
+• Give the item to the Master of the Gauntlet to receive your rewards.
+
+|Tremb'Orh
+|?
+|Room 8
+|Helm of Tremb'Orh
+|Holcha
+|Idol Minion
+|Room 10
+|Holcha's Head
+|Gromnus Champion
+|Flame Gromnie
+|10 wins
+|Gromnus Eye
+• You must complete room 8 and 10 in the Gauntlet by entering the next room to flag for these bosses.
+@@269
+## Overview
+Find the Frozen Gearknight in the Frozen Cave dungeon and free him by slaying the Frozen Glacial Golem for xp and a Gear Crossbow. The dungeons has no level req but is very dangerous for all but the highest level characters, including high damage cold winds and frozen slurry floors. Mages should use their Chilling Ebony Staff if they have one to make it impossible to be cold vulned.
+
+• This is a fairly simple dungeon consisting of a series of tunnels between levels, and several frozen ledges/bridges that criss-cross back and forth over a large chasm with a high damage floor at the very bottom. Fortunately, with a little bit of jumping expertise, traversing the entire dungeon is quick and easy. Before attempting jumps, however, please note that jumping in this dungeon is risky due to high damage winds that can easily kill you if you are cold vulned (a near constant condition due to the frost elementals that spam wars and vulns). If you do not have a Chilling Ebony Staff equipped, be sure to dispel any cold vulns before each jump.
+## Walkthrough & Notes
+• Head west from the Fiun Outpost to the Frozen Cave at 93.5N, 60.5W.
+• Because it is easy to die in this dungeon, you may want to tie to the surface portal just inside the Ruschk Iceberg dungeon to the north at 96.3N 60.0W.
+## Method 1: Jumps (Skip killing walls)
+• From the entrance, proceed to jump down the first small chasm to the first level below. Head South out of the room, then cross the bridge over the chasm into a small chamber with 4 golems and a Wall of Ice - ignore all of them. (The golems should not attack you; if they do, you may simply cross back over the bridge and they will quickly return to their slumber).
+• Once all of the elementals from the first room have left you alone, walk back onto the bridge and angle your camera view to see the level directly beneath it. There are 2 small shelves directly below the bridge you are standing on, each protruding just beyond the width of your bridge.
+• Use a very small jump to drop down to either one of the shelves below, then cross over to the East. From there, head North following the East wall a short way down to the next level.
+• Remain in the middle of this hallway (before the bend leading to the next room) while you dispell, heal up, and clear out any elementals that may be blocking your path or which have followed you from the previous level.
+• Once you are safe, exit the hallway and proceed to the ledge directly West of you. Jump down a short way to the larger shelf directly below you, and immediately hug the East wall (underneath the ledge you just jumped down from) to avoid elementals dropping down on you from above. Dispell, heal, kill anything that may have stuck to you.
+• Once safe again, head to the West wall on your shelf to get a better view. Look South-east; you will see the next level below you and a medium distance across the chasm from where you are. This is your target. Read on to see what to do if you miss, then jump across to the next level.
+• IF YOU MISS your jump and fall to the bottom, quickly head back toward the direction of the shelf, and approach the SOUTH side. AVOID the area directly underneath the shelf you jumped from, as you will take heavy cold damage. From here, you can shift jump back up to the rock pillars/outcropping above you - be sure to aim between any two pillars to make sure you "stick."
+• Once off the chasm floor, you can then do a full jump directly to your target (doable with 500 buffed jump, but probably not much below that).
+• Note that, for some jumpers, this three-step process may actually be an easier way to make the final jump across - but beware possible cold damage!
+• Done with the jumps! From here, head North to another room, then to a winding hallway leading to the final area. It is recommended that you remain in this hallway until you know what to do in the last area. See below.
+## Method 2: Killing Walls (Skip jumps)
+• Other than the big jump at the very start, you can avoid the other jumps by killing Walls of Ice (normal damage). The Frozen Stone Walls are no longer killable and spawn randomly in place of some of the ice walls (previously you were able to kill them with life bolt ring spells). What this means is that of the several ways down, only one will be usable because the others will have at least one stone wall in the way (though one route does allow you to make a short jump to avoid a possible stone wall). Note that golems near each Wall will become aggressive once you begin attacking, so be careful. Because it is random, each time the dungeon spawns the stone wall placements can change. Below are the different possible routes you can take:
+• Route A: The quickest (fewest Walls to kill) way is to proceed North from the entrance and bear Right at the split, then proceed through as normal, bearing East and South after the first Wall of Ice.
+• Route B:
+• Route C:
+• It is recommended that you remain in the final windy hallway before the last large room until you know what to do in the last area. See below.
+## Part 2: Frozen Glacial Golem & Gear Knights
+• Near the very end of the dungeon you'll come to a large down-sloping room with a large ice overhang that is on both sides and the ceiling at the bottom of the slope. Under the overhang (where the path narrows just before the Frozen Glacial Golem) is a floor trap that spawns approximately half a dozen Gear Knights. There are two general ways to complete the quest from this point, but be sure to read the next section before attempting either:
+• Walk on the trap to trigger the Gear Knight spawn, kill them all and the Frozen Glacial Golem will die automatically, causing the Frozen Gearknight to change from ethereal to a killable creature.
+• Jump over the trap and kill the Frozen Glacial Golem yourself (pull him to the side for the best chance at avoiding issues). Once dead, the Frozen Gearknight changes from ethereal to a killable creature.
+• Important tip for mages and archers: after spawning the Gear Knights, it is possible to jump behind the Frozen Glacial Golem for protection; you will be safe from melee attacks on the far wall behind it (but NOT spells!), and can pick off the Gear Knights one by one with relative impunity. Stand to either side of the golem and jump over his shoulder toward the wall behind him.
+• In either case, once the Frozen Glacial Golem is dead and the Frozen Gearknight becomes attackable, do regular damage to break the ice around the it and the NPC Ordas Myr will immediately appear in the same spot. Speak to him for xp and the crossbow. Ordas will disappear after a few minutes, so if you have party members who need to make their way back after dying, it is best to wait to break the ice around the Frozen Gearknight until they have returned safely.
+• This quest can sometimes bug: if the ice around the frozen Gear Knight doesn't become attackable after the golem dies, have everybody in the fellow(s) log out for 5 min. Then all come back to repeat the process (kill gear knights or golem) until it works.
+
+Notes
+• The color of the xbow is random, colors found so far include black, gold and orange.
+• When released the transition from ethereal and encased in ice to killable creature for the Frozen Gearknight is unreliable. It is supposed to occur when the Frozen Glacial Golem is either killed directly, or dies indirectly as a result of killing all the Gear Knights that spawn from the nearby floor trap. As a consequence you may need to kill the golem more than once (the transition is brief so check right away).
+## Video
+|
+@@270
+## Overview
+Kaytin and Master Craftsman Takahume want you to retrieve Gear Knight parts to help build and maintain friendly Gear Knights.
+
+• Title rewards differ for each NPC.
+## Walkthrough & Notes
+• Gather parts from the Direlands Gear Knight Invasion Area (high level area) and Inner Sea Gear Knight Invasion Area (low level area)
+• Direlands Gear Knight Invasion Area (items worth 5 points each)
+• Aetherium Power Core
+• Aetherium Ore
+• Aetherium-infused Gear
+• Inner Sea Gear Knight Invasion Area (items worth 1 point each)
+• Gold Aetherium Core Fragment (possibly worth more than 1 point)
+• Large Gold Aetherium Core Fragment (possibly worth more than 1 point)
+• Depleted Aetherium Ore
+• Scratched Gear
+• Gear Knight Core Fragment
+• You are given xp rewards at 50, 100, 150, and 200 points turned in. You also get a title at 200.
+• Kaytin also asks you to get a Storage Box in the Direlands Invasion area, it is found in one of the little caves in the center.
+
+Notes
+• You're not rewarded for hand-ins past 200 points.
+• Respawn timer on the storage box is at least 15 minutes.
+## Master Craftsman Takahume
+Master Craftsman Takahume tells you, "Greetings!"
+  Master Craftsman Takahume tells you, "I am Master Craftsman Takahume, and I had been tasked with the reconstruction of the large and impressive Gear Knight Primus standing beside me. Now that he is complete, and once again functional, we are collecting further pieces, to be sure that he keeps operating at peak efficiency."
+  Master Craftsman Takahume tells you, "To this end, I am rewarding adventurers for the collection of Aetherium Power Cores, Aetherium Ore, and Gears from the invading Gear Knights found in either the Direlands, or along the coast of the eastern shore of the Inner Sea."
+  Master Craftsman Takahume tells you, "If you wish to assist us, just bring me whatever Aetherium Cores, pieces of Aetherium Ore, or Gear Knight Gears you find, and we will reward you when you've contributed different set amounts of parts."
+
+  You give Master Craftsman Takahume Aetherium Power Core.
+  Master Craftsman Takahume tells you, "Thank you for your help."
+  Master Craftsman Takahume tells you, "The work progresses well.  Please find me more Aetherium Ore, Power Cores and parts from the Gear Knights invading Dereth."
+## Kaytin
+Kaytin tells you, "It is an honor to speak with you, small one. I am Kaytin, one of Atamarr's entourage, as well as his acting supply officer."
+  Kaytin tells you, "In Atamarr's quest to rebuild and maintain the rest of our companions, I have been given the task of collecting parts retrieved from those Gear Knights who are acting against this place and its people."
+  Kaytin tells you, "To this end, I am rewarding adventurers for the collection of Aetherium Power Cores, Aetherium Ore, and Gears from the invading Gear Knights found in either the Direlands, or along the coast of the eastern shore of the Inner Sea. If they wish to present themselves as enemies to the peoples of this land, they can at least be put to more productive use in deactivation."
+  Kaytin tells you, "If you wish to assist us, just bring me whatever Aetherium Cores, pieces of Aetherium Ore, or Gear Knight Gears you find, and we will reward you when you've contributed different set amounts of parts."
+  Kaytin tells you, "Also, if you are willing, I have a secondary task for you. The Iron Blade invasion in the Direlands will have a storage box placed deep in their defenses. It is common for their House to hide updates, orders, etc. in these boxes, where they will go unnoticed by invading forces."
+  Kaytin tells you, "Acquisition for me one of these boxes, and I will see what we can learn about their plans and reasonings in this invasion."
+## 50 Points
+Master Craftsman Takahume tells you, "You've handed in at least fifty Aetherium Ore pieces, Aetherium Power Cores, or Gear Knight Gears.  Here's your reward."
+  You've earned 5,439,113 experience.
+  You've earned 99,078,618 experience.
+## 100 Points
+You give Master Craftsman Takahume Aetherium Power Core.
+  Master Craftsman Takahume tells you, "Thank you for your help."
+  Master Craftsman Takahume tells you, "You've handed in at least a hundred Aetherium Ore pieces, Aetherium Power Cores, or Gear Knight Gears.  Here's your reward."
+  You've earned 99,078,618 experience.
+## 150 Points
+You give Master Craftsman Takahume Aetherium Ore.
+  Master Craftsman Takahume tells you, "Thank you for your help."
+  Master Craftsman Takahume tells you, "You've handed in at least a hundred and fifty Aetherium Ore pieces, Aetherium Power Cores, or Gear Knight Gears.  Here's your reward."
+  You've earned 99,078,618 experience.
+## 200 Points
+You give Master Craftsman Takahume Aetherium Ore.
+  Master Craftsman Takahume tells you, "Thank you for your help."
+  Master Craftsman Takahume tells you, "You have been a great help to me in this project.  Please, accept this reward and may all know you have been a great help to the Arcanum this day."
+  You have been awarded the title, "Golden Gear Crafter".
+  You've earned 297,235,854 experience.
+
+  You give Kaytin Aetherium Power Core.
+  Kaytin tells you, "Thank you for your assistance."
+  Kaytin tells you, "You have been of great assistance to me in this endeavor.  May you always be known as an ally of Primus Atamarr's House, for the assistance you have imparted to him this day."
+  You have been awarded the title, "Ally of the Gold Primus".
+  You've earned 297,235,855 experience.
+## Storage Box
+You allow Kaytin to examine your Storage Box.
+  Kaytin tells you, "Ahh, that's what I hoped for."
+  You hand over 1 of your Storage Boxs.
+  Kaytin sifts through the box quickly, pulling out several innocuous looking parts, and assembles them together into something reminiscent of a key.  He then plugs the key into his torso.
+  Kaytin tells you, "It will take some time to decode this information, but I thank you for retrieving it for me.  Allow me to reward you.  I am told it is customary here, and the good Master Crafter has provided me with the means to do so."
+  Kaytin gives you Mana Forge Key.
+  You've earned 21,199,998 experience.
+## Trivia
+When first introduced, this was a server quest. When large numbers of parts were turned in, the Gold Gear Primus slowly took form next to Takahume. First the feet (1k), then the legs (10k), then the abdomen (20k), then the torso (30k), then the arms (40k), and finally Atamarr, the Gold Primus, was activated at 50k.
+
+Once activated, Atamarr accepted the items and gave a quest to retrieve a Storage Box.
+@@271
+## Overview
+Master Craftsman Takahume in Xarabydun has uncovered plans to the Gold Gear Primus. He believes he may be able to broker peace with the invading Gear Knights if he can build it and requests your assistance in securing the needed parts.
+
+This is a server quest and as large numbers of parts are turned in the Gold Gear Primus slowly takes form next to Takahume. First the feet (1k), then the legs (10k), then the abdomen (20k), then the torso (30k), then the arms (40k), and finally Atamarr, the Gold Primus, is activated at 50k.
+
+Once activated Atamarr will accept the items and gives a quest to retrieve a Storage Box located inside a bunker at 10.41S, 75.19W from the Direlands Invasion Area.
+
+During the Lay of the Land event, the tasks and rewards of Atamarr were taken over by a new friendly Gear Knight, Kaytin
+## Walkthrough & Notes
+• Speak to Master Craftsman Takahume in Xarabydun.
+• Route: Take portal at 21.8S 1.4W in Yaraq.
+• Kill Gear Knights to collect parts you can turn in to Takahume/Kaytin.
+• High Level Area (items worth 5 points each)
+• Aetherium Power Core
+• Aetherium Ore
+• Aetherium-infused Gear
+• Low Level Area (items worth 1 point each)
+• Gold Aetherium Core Fragment (possibly worth more than 1 point)
+• Large Gold Aetherium Core Fragment (possibly worth more than 1 point)
+• Depleted Aetherium Ore
+• Scratched Gear
+• Gear Knight Core Fragment
+• You are given xp rewards at 50, 100, 150, and 200 points turned in. You also get a title at 200.
+• Past 200 you are no longer rewarded, however you can continue turning in items to advance the construction of the golem/supply Atamarr (though you might as well use another character).
+• Kaytin also asks you to get a Storage Box in the Direlands Invasion area, it is found in one of the little caves in the center.
+• Respawn timer on the box is at least 15 minutes.
+@@272
+## Walkthrough & Notes
+• Kill 10 Gear Knight Knights in the Direlands Gear Knight Invasion Area.
+• Return to Sir Yanov for your rewards.
+• Note: Yanov will also give you the Gear Knight Squire Kill Task.
+## Dungeons & Maps
+No related dungeons.
+@@273
+## Overview
+Nurino wants you to look for Gear Knight parts to aid in his quest to build one himself.
+
+;Prerequisites
+• This quest requires someone with Lockpick skill.
+• You need to have at least started the following quests|
+• Lord Rytheran's Journal
+• Collegium Occultus Ring Quest
+• You cannot log out in the Thug Hideout - you will appear back at the lifestone.
+## Walkthrough & Notes
+• Speak with Nurino in Xarabydun.
+• Take part in Ries Woron's Story and obtain a Pile of random parts.
+• Return to Xarabydun and give Nurino the Pile of random parts. He will instruct you to travel to Lord Rytheran's Private Sanctum. If you have not previously done the quest Lord Rytheran's Journal, you will need to begin it to gain entrance.
+• Route: Take the Neydisa Castle portal in the South wing of the Town Network.  Then run to 74.7N, 18.5E and use the statue (not either of the two portals next to the statue).
+• You will need to retrieve the two halves of the Key to the Lord's Sanctum or Cloister Key (see the 00D8.gif|map) then unlock the door to the east wing and jump over the acid pit, then before the final room you will pass an Ancient Chest that contains the Strange Mana Gem.
+• Return the gem to Nurino who will then instruct you to travel to Lyceum of Knorr to retrieve a tome.
+• Travel to the Halls of Knorr to the Collegium Occultus and retrieve the Large Empyrean Tome from near Master Malsivir. Note that you must have at least once turned in the seal from the Collegium Occultus Ring Quest in order to enter the portal.
+• If you happen to have town criered the Broken Occultus Seal without handing it to Roderick, you cannot currently get another, you will need an envoy to fix it for you.
+• Route: Go to Stonehold and talk to Olcris, Nuhmudira's Student and then give him an M Note to him for a Knorr Portal Gem. Use the gem to be portaled to the Halls. Once inside, first give the Book on the ground to the Diamond Guardian golem, next give the Mead on ground to Diamond Guardian golem, last give the Kite Shield to Diamond Guardian golem. You can now go into the Collegium Occultus Anteroom portal to the south.
+• Return to Xarabydun and give Nurino the Large Empyrean Tome for your rewards.
+• Give your Gear Shield back to Nurino for additional experience.
+@@274
+## Walkthrough & Notes
+• Talk to the listed Society Agent to start this task.
+• Kill 10 Invading Gear Knight Phalanxs.
+• Return to your Society Agent for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Ladice tells you, "Greetings, the Gearknight Phalanx in the Direlands are causing quite a problem for adventurers who travel there. Go there and defeat 10 Phalanx."
+## Completing Kill Task
+Ladice tells you, "Satisfactory. Take these rewards as compensation for your efforts."
+  Ladice gives you 10 Celestial Hand Commendation Ribbons.
+  You've earned 10,000,000 experience.
+  You've earned 1,000 Luminance.
+  Ladice gives you 4 Celestial Hand Trade Tokens.
+@@275
+## Walkthrough & Notes
+• Kill 10 Gear Knight Squires in the Direlands Gear Knight Invasion Area.
+• Return to Sir Yanov for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@276
+## Overview
+One of the many quests from the Inner Sea Gear Knight Invasion Area aimed at lower level characters. The Gear Knights have established a beach head on the eastern shore of the Inner Sea. Dame Alistra has you assault the Gear Knight leaders.
+## Walkthrough & Notes
+• Travel to the nearby Gearknight Invasion Area at 36.7S, 7.3E.
+• In the center are six Empyrean head statues, each containing a Gear Knight guardian. After the guardians are defeated a portal will spawn between the statues. You may recall to any of the portals during the quest (but not summon them).
+• The portal will teleport you atop one of the six nearby towers, upon each you will defeat a Gear Knight lesser lord. A few seconds after each is defeated a portal will spawn that leads to the next tower.
+• Note: Be sure to step away from the tower's center if you do not wish to be instantly teleported when the portal spawns.
+• The final two lords you will face are Gold Gear Lesser Lords.
+• Return to Dame Alistra for your reward and title.
+
+Notes
+• Core fragments can be given to Jin Ato as part of the Inner Sea Aetherium Collection quest.
+• Rarely, Gear Knights will drop Large Aetherium Power Core, that when turned in to Atamarr, gives experience points instead of Mana Forge Key and Ornate Gear Marker.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Dame Alistra tells you, "I am Dame Alistra, one of Queen Elysa's Knights. It is my chare to disrupt the Gearknight's command structure."
+  Dame Alistra tells you, "Atop the six towers sit six Gearknight Lesser Lords. Destroy six Lesser Lords atop their towers and return to me once you have."
+  Dame Alistra tells you, "To reach the six Lesser Lords you must first make sure their gauntlet of six guardians is destroyed, only then will a portal open to the tower of the first lord."
+## Rewards Dialog
+Dame Alistra tells you, "I see that you've destroyed six Lesser Lords.  I shall reward you for your assistance to the Crown."
+  You've earned 2,000,000 experience.
+  You have been granted the title, "All for One".
+  Dame Alistra tells you, "It'll take their leaders time to regroup. Return tomorrow and I should have another task for you."
+@@277
+## Overview
+This Quest is a lore-heavy quest from the Gaerlan/Martine Story Arc. Nuhmudira was kidnapped, and held prisoner in this dungeon.
+The way you complete this quest, and if you choose to save or damn Nuhmudira, has its influences on other quests
+• If you choose to damn her, you will be flagged for The Callous Heart Quest, but will have to do all 3 parts in the Soul Stone Quest
+• If you choose to save her, you will be flagged for the Nuhmudira's Boon Quest, and will have to do only the first part in the Soul Stone Quest
+(Note that these are not the only influencing choices upon the Soul Stone quest, and your required steps may differ regardless of your choice.)
+## Part 1: Gelidite Library
+• Talk to Kai Mallan, Sho Enchanter near the entrance to the dungeon.
+• Enter the Gelidite Library. There are lower level elementals in this dungeon.
+• Go down, and down a ramp to a T intersection. To the left (S), there is a room with the lore book Linaural Urilaentai. To the right (N), there is a room with the lore book Miadun hu Okardunai.
+• If you are not interested in picking up the books, go right (N) through the room. On the N side, there is a hidden entrance to a corridor with a ramp down.
+• Follow this corridor through a smaller room, another corridor, a larger room, and exit this large room to the SE. You will find the portal to the next dungeon, the Gelidite Library Labyrinth.
+• At the drop, you will find the Empty Binding. Pick it up. Goal is to collect 8 pages.
+• The dungeon holds no creatures. Look at the map for the location of the pages, or see below for directions.
+## Part 2: Gelidite Library Labyrinth
+• After you portal in into the Library, grab the Empty Binding on the floor next to a golem corpse.
+• The Binding mentions it needs 8 pages, starting with a scrawling note. The following directions are not in the sequence you should add them, but the fastest way.
+• From the drop, go take the west passage. Go left at first intersection, and follow the hallway all the way to a fork. To the left, on the floor, is the first note, A Hastily Scrawled Note.
+• Backtrack to the first intersection, and go right (west) to find the third note.
+• Back to the 4way intersection with the golem corpse.
+• From there, take the South hallway. Go left (S) at the first fork, through 2 doors and up and down a ramp. The second note lies to the right in a little alcove.
+• Backtrack to the dead golem
+• The East hallway holds the next 4 notes.
+• Keep right hand rule (a relatively long way) until you come into a little room which is a dead end. The seventh Note is on the floor.
+• Backtrack S, at first intersection go left (S), hug right wall till you come to a 4way intersection. Go straight (SW), hug right wall till you come into a small room with a door on the other side. On the floor will be the fifth note.
+• Exit on the other side, and hang right for a short while. The sixth note is in an alcove behind a door.
+• Go back to the little room where the fifth note was, and from there, back up N to the 4way intersection. Go straight (NE) and keep hugging the right wall, up a few ramps to a little room which is a dead end. The fourth note is in this room.
+• Backtrack, first intersection go right, next one left, and you're back at the dead golem
+• The eighth and final note can be found by going into the N hallway. At the first intersection, go right (S), up a ramp, left, and right (N) up another. Left to a little room with the eighth note.
+• Backtrack to the first intersection, and this time, go right and east, this is where the Gelidite Dais. the Oubliette Gatekeeper and the portal to the next section are.
+• Assemble the Book, ID the notes for the right sequence:
+• First Note: Use an empty book binding on this item.
+• Second Note: Use a book binding with one page on this item.
+• Third Note: Use a book binding with two pages on this item.
+• Fourth Note: Use a book binding with two pages on this item.
+• Fifth Note: Use a half full book binding on this item.
+• Sixth Note: Use a book that is missing two pages on this note
+• Seventh Note: Use a book that is missing two pages on this page.
+• Eighth Note: Use a nearly full book binding on this note to complete the book
+• Adding the 8th Note changes the Book Binding into an Unreadable Tome.
+• Give the Unreadable Tome to the Oubliette Gatekeeper to receive Nuhmudira's Charm and be flagged to enter the Oubliette portal.
+## Part 3: Gelidite Library Oubliette
+• Again, no creatures in this dungeon. If you swap the camera up high, you can see where Nuhmudira used to be imprisoned, lying on top of the column in the middle. On the floor you will find different pieces of lore: A Hastily Scrawled Note (Text 1), A Hastily Scrawled Note (Text 2), A Hastily Scrawled Note (Text 3), Bloody Scrawled Note, Scrawled Bloody Note and A Painfully Scrawled Note.
+• There are TWO levers here. This is where you make your choice:
+• The Skull Lever with a SKULL on it, to the West, will give your lifeforce to Nuhmudira, you will die and have 5% vitae, but without leaving a corpse. This means you saved her. You will appear at a lifestone just outside of Zaikhal at 15.8N, 2.1E.
+• The Plain Lever, to the east, will make Nuhmudira suffer more, and you will be portaled back to Kai Mallan, Sho Enchanter. This means you condemned Nuhmudira, and you can talk to Kai Mallan for further instructions (see The Callous Heart Quest.
+## Trivia
+For the story on how and why Nuhmudira was kidnapped, and Kai Mallan, Sho Enchanter 's role it in it, see the Teaser of Betrayal.
+@@278
+## Overview
+• Lockpick skill is required to get to the first dungeon portal.
+• Gathering the Crystal Nodules is limited to level 1-25 characters, but they are not attuned and can be given to any character.
+## Walkthrough & Notes
+• Head to Xarabydun go down into the underground section at 41.9S, 16.1E. Take all right turns until you reach a locked door in the sewer area.
+• Pick the locked door (resistance: 82) and keep left to get to the Uninhabited Area portal.
+• When inside, go right at the cross and then keep left heading past a fire trap. Kill the Mite Squire here and loot the Guard Post Key.
+• Kill the Mite Warrior Princess and loot the 40 Discuses - notice the lever activated door here.
+• Run back to the area with the Wood Golem and Shadow Sprite and use the key on the door here.
+• Pull the lever (which can be reached without opening the door), to open the door in the Mite Warrior Princess' room.
+• Optional step - Pick the locked door (resistance: 82) and loot the Forgotten Text from the Armory Chest.
+• Run back to the Mite area and through the doors before they shut, jump over the stone wall and enter the Lightless Tunnels portal.
+• Go east from the drop and hug the left wall, head down the ramp in the K'nath room to a room filled with Crystal Nodules - take as many as you want, they can be stored on a mule until the repeat timer expires.
+• Hand a Crystal Nodule to Aino Lunnan-Shin to get a Gem of Impulse.
+@@279
+## Overview
+House Mhoire wants to take the offensive against Geraine.
+
+• If your fellowship obtains and hands in all 7 of the hearts within 10 minutes (each heart has a decay timer), the NPC, Mhoire Lieutenant, will spawn in Wai Jhou. Talking to him rewards you with special titles and a spell buff.
+• The Mhoire Lieutenant disappears after a 5 day period (increased in The Risen Princess to ??).
+
+;Prerequisites
+• You must have completed the Mhoire Infiltration quest before you can start this quest.
+## Walkthrough & Notes
+• Speak with the Mhoire Soldier in the Graveyard recall bunker, right next to the NPC for the Mhoire Infiltration Quest.
+## Fiery Refuge (Book 1)
+• From Singularity Caul, run to the Fiery Refuge at 95.3S, 94.1W (located in the Caulcano).
+• Note: Dungeon is a hot drop.
+• From the drop, take the east ramp down, and head south until you reach a room with several floating platforms. Jump onto the platform on your right, then full power shift jump to the nearby platform above you. At that point you should be able to jump fully onto the big ledge to the south.
+• Use the platforms (shift + jump) to reach the ledge at the top, and continue heading south until you reach Geraine.
+• Kill Geraine, and loot Geraine's Tome (1) from his corpse.
+• Note: The slayer can also loot Geraine's Still Beating Heart, which is on a 10 minute expiration timer.
+• Return Geraine's Tome and Geraine's Still Beating Heart to the Mhoire Soldier for your reward. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+## Charged Refuge (Book 2)
+• Enter the Charged Refuge, located at 86.8S, 10.5E.
+• Route: From Arwic, take the Artifice Cottages portal at 32.9N 59.6E and run to 86.8S, 10.5E.
+• Note: Dungeon is a hot drop.
+• Hug the left wall until you find a down ramp, which leads to a large room with Geraine inside.
+• Kill Geraine, and loot Geraine's Tome (2) from his corpse.
+• Note: The slayer can also loot Geraine's Punctured Heart, which is on a 10 minute expiration timer.
+• Return Geraine's Tome and Geraine's Punctured Heart to the Mhoire Soldier for your reward.If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+## Frozen Refuge (Book 3)
+• From Eastwatch run to the Frozen Refuge at 93.9N, 45.4W.
+• From the drop, Go NorthEast, West, South, South, West, South.
+• Note: Make sure you have full health when making the jumps.  You will take massive cold damage when jumping across the pits.
+• Note: West wall for ramp up if you fall
+• Continue around the corner and up the ramp until you reach a room with Geraine inside.
+• Make sure everyone is at the end before attacking Geraine, as the doors close once he is attacked.
+• Have two people hold the doors, and have one person drag Geraine down the hallway.  Once he is beyond the doors, your party can back down the hallway, leaving the spawn behind.
+• Once attacked, several protectors will spawn, including Wight Sorcerers, Wight Captains, and Glacial Guards.
+• Kill Geraine, and loot Geraine's Tome (3).
+• Note: The slayer can also loot Geraine's Crushed Heart, which is on a 10 minute expiration timer.
+• Return Geraine's Tome and Geraine's Crushed Heart to the Mhoire Soldier for your reward. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+## Acidic Refuge (Book 4)
+• Head to the Acidic Refuge, at 59.0N, 65.8E (just west of Black Death Catacombs).
+• Route: Take the Olthoi Lands Portal Device at your mansion to Black Death Catacombs, and run west to 59.0N, 65.8E.
+• From the drop, take the first right, and follow the linear dungeon to the end.
+• Note: There are two acid pools that do a good deal of damage. Jump across and take the ramps up as quick as possible.
+• Eventually you will come to Geraine, who is standing down in the acid.
+• Note 1: There is no ramp out of this pool and no safe floor.
+• Note 2: Once you attack Geraine, the doors will close, but you can still perch. The floor does rather high damage, so melees either need to stock up on kits and potions, or have a designated healer.
+• Kill Geraine, and loot Geraine's Tome (4) from his corpse.
+• Note: The slayer can also loot Geraine's Halved Heart, which is on a 10 minute expiration timer.
+• Return Geraine's Tome and Geraine's Halved Heart to the Mhoire Soldier for your reward.
+• Note: At this point, if you have collected the first four books, you can can complete the quest with Mhoire Solider in Graveyard for a reward or continue on for all 7 books for a bigger reward. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+## Cavernous Refuge (Book 5)
+• Head to the Cavernous Refuge, located at 7.3S, 13.4E.
+• Route: From Al-Jalima, take the Jackcat Canyon settlement portal at 5.7N, 4.3E.  Immediately head east to 0.3N, 9.3E and gain access to the mountain top, then run to 7.3S, 13.4E.
+• This dungeon is one of the few which has a safe drop
+• Take any of the 4 paths down until you come to a ledge (no monsters for this part)
+• Geraine and his minions are located in the pit below.
+• Note 1:  This Geraine is Undead, not human.
+• Note 2: There are Embers at the bottom of the dungeon that cannot be attacked. They will shoot random Flame Waves which are deadly.
+• Note 3: The floor casts random lighting ring spells.
+• Kill Geraine (Undead) and loot Geraine's Tome (5) from his corpse.  The slayer may also loot Geraine's Decaying Heart from the corpse.
+• Tip 1: Before attacking Geraine, jump down and stand on his head. This will keep you off the floor, and you will naturally evade the flame waves and electric rings.
+• Tip 2: Debuff Geraine's attack skill quickly, as he can one-hit you with his melee (bludgeon) attacks. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou the for a title reward.
+## Shadowy Refuge (Book 6)
+• From Tou-Tou, run to the Shadowy Refuge at 26.8S, 96.0E.
+• This dungeon has a hot drop, and is full of void-casting shadows.
+• From the drop, head SW until you reach a pit.
+• Jump across the pit (you can't see the ledge but its there).
+• Note: If you fall into the pit, you can easily Shift+Jump back up onto the ledge.
+• Head south and jump into the next pit, where you will find Geraine (Shadow).
+• Note 1: Attacking Geraine also spawns Formless Shadows and Tenebrous Guards.
+• Note 2: The shadows can move through doors.
+• Kill Geraine and loot Geraine's Tome (6) from his corpse.
+• Note: The slayer can also loot Geraine's Blackened Heart, which is on a 10 minute expiration timer.
+• Tip 1: Shadow slayer works on Geraine (Shadow)
+• Tip 2: Kill Formless Shadows first, they are easy to kill and do the most damage.
+• Tip 3: Perch healers on the ledge before the jump, and drag Geraine out toward them.
+• Return Geraine's Tome and Geraine's Blackened Heart to the Mhoire Soldier for your reward. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+## Twisted Refuge (Book 7)
+• From the Center of the Obsidian Plains, run to the Twisted Refuge at 62.7S 64.9W.
+• Route: Use the Dangerous Portal Device at your mansion.
+• Note: This dungeon has no monsters in it, and has a safe drop.
+• From the drop, head North, and take your first left, then first right, and then first left again.
+• Run down a ramp and jump into the pit in front of you.
+• Head East out of the pit, pass the next pit (don't jump in it), and then take your first left, up a ramp.
+• You will come to a room with platforms and portals.  One of the platforms is holding Geraine (Undead).
+• Note: If you miss, you will be portalled into the center of the Graveyard, at 65.6S, 44.1W.
+• Because the doors close when you attack Geraine, you may also wish to camp bows/mages in the door. This will allow people to get back if they die. The door will open up after approx. 30–35 minutes.
+• Attack Geraine (Undead) until he portals away (similar to Aerbax).
+• Note: When you attack, Geraine will summon a variety of elemental defenders onto each on different platforms; Kill them.
+• It is recommended that you NOT jump around with Geraine. Simply have ranged attackers kill him. If you move to lower platforms, other mobs will jump down at you and it is VERY easy to get overwhelmed.
+• Once he portals, Geraine will spawn a crystal of each element (Acid Crystal, Ice Crystal, Fire Crystal, Electric Crystal) on each platform:
+• Note: Bludgeon works on all the crystals and they die fairly quickly.
+• After killing the crystals, Geraine will appear again on one of the 4 platforms.
+• Note: Each of the 4 times Geraine appears, he is at 100% health, but with lower max health (200,000, 166,000, 133,000, 100,000).
+• Repeat this process, until finally, you kill Geraine (Undead) and loot Geraine's Tome (7) from his corpse.
+• Note: The slayer can also loot Geraine's Rotting Heart, which is on a 10 minute expiration timer.
+• Return Geraine's Tome and Geraine's Rotting Heart to the Mhoire Soldier for your reward. If you are part of a simultaneous heart turn in go quickly to the Mhoire Lieutenant in Wai Jhou for a title reward.
+
+Notes
+• There does not seem to be any level restriction on using the Mhoire Lieutenant to acquire the Vigor of Mhoire +20 Health buff.
+• Once you have acquired all 7 hearts the backpack they reside in gets renamed to "Contents of Corpse of Geraine".
+## Trivia
+• Leafcull was the 1st server to complete this quest and activate the Mhoire Lieutenant.
+• Team included Thase Skotoso (Leader), Trunkz, Picaro, Mentha, and efforts leading up to this Win include clan members : The Mighty, Majik Maker, Mysterious Assasain, Ovak and Arc 'Kane.
+@@280
+## Overview
+Sharia Blackmist investigates the paranormal for the Arcanum. Help her do some ghost busting by banishing 3 ghosts beneath the newly unearthed Mhoire Castle in Graveyard.
+## Walkthrough & Notes
+• Sharia will give you a Crystal of Spectral Blood and a Skull of One Thousand Torments.
+• Just outside the Graveyard to the northwest is a large rubble strewn pit at 64.4S 45.1W where the Mhoire Castle once erupted from the ground.
+• Walk around the pit using the Crystal every 10 feet or so. If there is no ghost nearby there will be no message. If a ghost is somewhat close but not near the message will be will be: The jewel swirls with a blood red color. If there is a ghost very close by the message will also include: You hear a faint whisper saying "A spirit is close now. I can taste it."
+• Once you find a location with a ghost, an area with a radius of about 15 feet will have a ghost somewhere within it (continue using the crystal to make sure you haven't left the area). Wander around within the area where a ghost is using the Skull until you get close enough to kill it (there will be no indication how close you are until you kill it) and you get the message: :A resonant voice cries out in anguish.
+• On the ground will be a Spectral Heart. Repeat two more times until you have 3 hearts then return to Sharia and give them to her.
+
+Notes
+• The ghosts can be found during the night and during the day.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Sharia Blackmist tells you, "Greetings. The Blackmist family has accepted the position of investigators of the paranormal for the Arcanum."
+  Sharia Blackmist gives you Crystal of Spectral Blood.
+  Sharia Blackmist tells you, "The recent unearthing of Mhoire Castle has left unusual paranormal disturbances in the rubble left behind. These unseen spirits corrupt the magic in this area. I need you to find and destroy the spirits there. Unfortunately the spirits are invisible and incorporeal."
+  Sharia Blackmist tells you, "I have developed two pieces of arcane equipment to locate and banish these spirits."
+  Sharia Blackmist gives you Skull of One Thousand Torments.
+  Sharia Blackmist tells you, "The Crystal of Spectral blood will glow red when it detects a spirit. If the spirit is close it will whisper to you."
+  Sharia Blackmist tells you, "The Skull of One Thousand Torments can destroy these spirits. The problem is you must be very close to a spirit for it to work. It alos takes a few seconds to recharge."
+  Sharia Blackmist tells you, "You must figure out the location of these spirits using the crystal and destroy three of them. Nothing will be left except for their corrupted, spectral hearts."
+  Sharia Blackmist tells you, "When you have obtained three hearts as proof that you have destroyed them hand one to me and I will reward you for your efforts."
+## Completing Quest
+Sharia Blackmist tells you, "Greetings. The Blackmist family has accepted the position of investigators of the paranormal for the Arcanum."
+  Sharia Blackmist tells you, "Have you destroyed three of these invisible spirits and retrieved their hearts? If not you can find them in the rubble under Mhoire Castle now that it has risen into the sky."
+  Sharia Blackmist tells you, "If you have the hearts then hand one to me."
+  You allow Sharia Blackmist to examine your Spectral Heart.
+  Sharia Blackmist tells you, "Excellent! I can now finish my studies! Take these tokens as a reward. The nobles have asked the Arcanum to acknowledge this reward and trade 10 of these tokens with forge keys."
+  You hand over all of your Spectral Hearts.
+  You hand over all of your Crystal of Spectral Bloods.
+  You hand over all of your Skull of One Thousand Tormentss.
+  You've earned 35,000,000 experience.
+  Sharia Blackmist gives you 2 Adventurer's Tokens.
+## Other Interactions
+The jewel swirls with a blood red color.
+  You hear a faint whisper saying "A spirit is close now. I can taste it."
+
+  A resonant voice cries out in anguish.

@@ -1,0 +1,954 @@
+@@561
+## Walkthrough & Notes
+• Talk to Uber P near Fiun Outpost at 94.6N, 53.2W to receive the Letter from Uber P.
+• If you want the pet reward, give the Letter to Larinne Kerendova near Holtburg at 35.2N, 39.4E.
+• Travel to the Frigid Grotto near Fiun Outpost at 97.1N, 51.8W.
+• Head south at the start of the dungeon and go left. Navigate through to find an Algid Warrior, an elemental who drops keys to chests in the same room. The chests appear to contain mana forge quality loot but almost all items, including weapons, have at least one major.
+• Head north from start of dungeon, the dungeon is more or less symmetrical with some destroyable ice walls blocking the path.
+• After the second ice wall, you will come to a gate, to the E there is a room with perched Cowardly Snowmen. The room will do environmental damage. At the other side there is a lever to open the gate.
+• Kill Tiny and loot Tiny's Head (only one person need to do it if in a group).
+• On the other side of the room with Tiny, there is a Security Door and a Security Station (found by using the key).
+• Hand the Head to the Security Station : The door will open and a Penguin Guard NPC will appear and portal out.
+• Talk to Mouf to receive the Letter from Mouf and a 2 use Legendary Key (a very small penguin in the second room).
+• Bring the letter back to Uber P to receive the Letter from Mouf and Uber P.
+• Hand this letter to Mr. P at 72.8S, 93.0E, near Freehold for your rewards.
+• Head back to the Pet Shop near Holtburg and talk to/give Larinne Kerendova the igloo for an optional reward if you completed the first optional step.
+@@562
+## Overview
+Help the Empyrean Researchers rediscover the lost rituals of the Light Falatacot by bringing them the needed components.
+## Walkthrough & Notes
+• Head to the Empyrean Researchers' tent found near Cragstone at 26.2N, 47.1E and speak to each for their task.
+• Route: From the Town Network, take the Aluvian wing to Cragstone.
+## Lady Dan'eel Trianna's task (Level ??)
+• Lady Dan'eel Trianna wants 10 pieces of Alb'arean Ore from the Inner Sea Gear Knight Invasion Area.
+• Once you have collected 10 pieces of Alb'arean Ore, return to Lady Dan'eel Trianna and hand her the ores for you reward.
+## Lady Sherath Trianna's task (Level 100)
+• Lady Sherath Trianna wants 10 Bloodroot Vines from the Valley of Death.
+• Once you have collected the 10 Bloodroot Vines, return to Lady Sherath Trianna and hand her the vines for you reward.
+## Lady Kiara Trianna's task (Level 150)
+• Lady Kiara Trianna wants 10 pieces of Rez'arean Ore from the Direlands Gear Knight Area.
+• Once you have collected the 10 pieces of Rez'arean Ore, return to Lady Kiara Trianna and hand her the ores for you reward.
+## Lady Mashal Trianna's task (Level 200)
+• Lady Mashal Trianna wants 10 Desert Flowers from the City of Neftet.
+• Once you have collected the 10 Desert Flowers, return to Lady Mashal Trianna and hand her the flowers for you reward.
+## Completing all 4 Tasks (One time reward)
+• Complete all the tasks to receive a special one time reward.
+## Dungeons & Maps
+No quest dungeons.
+@@563
+## Overview
+Short quest for 2 housing items and a title. Large groups of magic casting Undead are found in the Resting Place. If you die there you will need another gem to get back.
+
+• To access this quest, you need to obtain a Resting Place Portal Gem as a trophy from Phantasms or as a purchase from the Colosseum Coin Collector. Good spawns of Phantasms can be found in the East Direlands Swamp (portal near Dryreach at 8.1S, 74.5E) and near the end of the Undead Temple (near Eastwatch at 90.9N, 43.2W).
+## Walkthrough & Notes
+• Go north to the third intersection and go left, in the next room is a lever. Pull the lever and continue west. Stick to the right wall and you'll eventually come to another lever. Pull it and back track to that third intersection and go north.
+• In this room is the Ward of the Retreat who drops the Grave Robber Title Token. On the ground is a Coffin that can be take and used as a house decoration.
+• If you also want the Map of Auberean pull the lever in the north corner and go south. Stick to the left wall for a very long ways until you go up some spiral stairs. The map is in the room just past there.
+@@564
+## Walkthrough & Notes
+• Enter Coral Caves at 90.5N, 42.5W
+• Make your way to the end of the dungeon, until you reach the area with the Blood Golems.
+• Keep killing them, until you have a Red Blood Gem Fragment, a Blue Blood Gem Fragment, and a Green Blood Gem Fragment.
+• Combine the green and blue gem fragments to create Large Blood Gem Fragment.
+• Combine the large blood fragment with the red blood gem fragment to make a Blood Gem of Rikt Zir.
+• Return to Ricardo and hand him the gem to receive your rewards.
+@@565
+## Overview
+• This quest requires someone with Lockpick skill.
+• You cannot log out in the Thug Hideout - you will appear back at the lifestone.
+• If you intend to pick up the Pile of random parts as part of the Gear Knight Parts quest, make sure you have spoken to Nurino before starting this quest.
+## Part 1: Beginning Ries Woron's Story
+• When your group is assembled, speak to Ries Woron to get portaled to the Thug Hideout.
+• This quest has a 90 minute timer.  You must kill all the Thugs and complete the quest before the timer expires, otherwise the various checkpoints will shut, preventing you from completing the quest.
+• The first person who talks to Ries Woron should receive the Story of Ries Woron book, which tells you the amount of time you have remaining to complete the quest.  If this item is not received, someone has already started the quest and the timer is already running.  The book timer counts down from 90 minutes.
+• If another group has already started the quest, you will receive a message asking you if you want to enter anyway.  This only appears after a few minutes, allowing for everyone in your group to get inside first.
+• If you die or fall into a pit, portal recall and talk to Ries again for a ride back to the dungeon.
+• The respawn in the dungeon is 60 minutes for Thugs. Any brown or white mice that spawn are on a regular respawn.  This generally makes it safe to run back if you fall or die.
+• When you first enter the dungeon, it will likely be empty except for possibly a mouse.  The Thugs will soon spawn.
+• The first section of the dungeon contains Thugs and Thug Bosses.  Make sure you kill them all.
+• Beyond the first room there is a lever on the wall which opens the next 2 doors.  These doors can only be opened via the lever.
+• In the next rooms, one of the Thug Bosses holds the First Gate Key.  Use the key to open the first gate.  Note that the gate is a normal door and will shut and lock again after a minute or so.
+• The second section contains more Thugs.  Eventually you will reach another gate with 2 side rooms full of locked chests (500 difficulty).
+• The Second Gate Key is located in one of the locked chests.  This key is 2 use and is used to open the next 2 gates.
+• If you wait for it, the second key will respawn again in the chest.  You can then loot additional keys for future runs if desired.  The key is giveable.
+• Past the second gates is a room with 2 bridges.  The bridges are triggered by a floor plate at the front of the room. Do not jump while the bridge is going up or you may fall into the pit.  The bridges are on a normal timer and will go back down after a minute or so.
+• Keep heading north until you get to a long room with a throne.  This is the first checkpoint.  The wall behind the throne will only open if all the Thugs prior to this point have been killed.
+• Note that the fireplace mantle is not the checkpoint.  The checkpoint is the brick wall beyond and to the left.
+• Beyond the throne room, there is a fork in the path.  The right path leads back to the start of the dungeon and the backdoor (see below).  Take the left path to continue northward.
+• You will come to the first jump pit.  Use a full power jump over the pit.  If you fall, you must recall and talk to Ries again to re-enter the dungeon.  You need a jump skill of approximately 200 to make the jump.
+• You will come to a long room full of Thugs on three different levels.  Do not enter this room from the bottom or you will be swarmed and die.  Go up the left or right passages to the top level and start fighting from there.  All of the Thugs respawn once, so be ready.  This is where many people die or too much time is spent killing if you do not have a capable group.
+• In this room you will see cages, some with a Trapped Townsperson. Kill all the Thugs and you can open a cage and free the Townsperson. Talk to her for the title "No Cage Can Hold Me" (this part can be buggy and may not work).
+• Once all of the Thugs are dead, the doors to the north will open.  This is the second checkpoint.
+• Note: There are several sets of doors in this room on each level.  All of them lead to a pit you must jump over and then to the same location.  Most people use the doors on the bottom level.
+• Next you will come to the second jump pit.  Again use a full power jump to get across.
+• Eventually you get to a room where Fiona is trapped in a cage.  There are several Thugs to kill here.
+## Part 2: Rescuing Fiona Woron
+• On the right side of the room there are some tables containing Mixing Bowls and 4 bottles labeled A through D. There is also a Cooking Vat beside a table. On the left side of the room you will see a Recipe. Ignore the recipe! It will just get you killed. There is only one correct potion that will cure Fiona. Other combinations of potions will have various effects including: nothing happening, killing you, casting Poison Health on you, summoning a portal to the top of Palace at Sanamar, killing Fiona, or turning Fiona into a Wight Blade Sorcerer.  Only one person in your group needs to mix a potion:
+• Pick up Bottle A, Bottle C, and Bottle D.
+• Hand Bottle A to the Mixing Basin followed by Bottle C. This should get you a Green Potion.
+• Hand Bottle C to the Mixing Basin followed by Bottle D. This should get you a Purple Potion.
+• Hand both bottles to one of the Cooking Vats. This should get you a Black Potion.
+• Unlock the cage that holds Fiona (350 Difficulty) to let her out. Then hand her the Black Potion (only Black!). You only need one person from the group to hand her a potion.
+• Have everyone talk to Fiona for a Braced Mana Forge Key. Only talk to her once the potion has been handed in!
+## Part 3: The Unknown Warrior
+• There are 2 brick walls that open within the room where Fiona is.  Each is activated by a bookcase within the room.
+• If you want to obtain a Gear Shield as part of the Gear Knight Parts quest (Level 130), then use the NW bookcase to open the south brick wall and pick up thePile of random parts from the altar.  The parts weigh 1,000 burden so don't pick them up unless you want the shield.
+• Use the SW bookcase to open the north brick wall. When you get to the doorway wait for the bridge then all cross the bridge to the center platform where The Unknown Warrior waits. Do not talk to The Unknown Warrior until you are ready to fight. His sword and shield can be debuffed before you start the fight. When he is about to die he portals out and several Thug Bosses will spawn.  Kill them.
+• Once the Thug Bosses are killed, there is a 5 minute delay before the bridge reappears and the far gate opens.  Do not try to jump onto the bridge or you will have to recall and run back.
+• The bridge only stays up for approximately 5 minutes.  This means anyone who might be running back must get there before the 5 minutes is up.  Once the bridge goes down, the quest is over, regardless of how much of the 90 minutes has passed.
+• Across the bridge to the north is a room with the five pieces of the Armor of Darkness. Pick up the item of your choice.  The pieces are givable.
+
+;Notes
+
+Back Door
+• If someone dies or misses a jump, the back door can be used to rejoin the group after recalling and talking to Ries again.  The switch for the back door is on the inside, so someone who didn't fall/die must run and open it ahead of time.  It is a good idea to appoint someone to go and open the back door in case it is needed.  You cannot run back the normal way due to the various gates which require keys.
+• After the throne room, take the right path at the fork and run down the very long hallway.
+• Pull the switch on the wall to open the back door.  The door looks like a brick wall.
+• Note that the back door is accessed by taking the southeast path in the first room of the dungeon (turn right from portal drop).  A short jump is needed to hop over into the long passageway.
+• The backdoor is on its own timer and stays open for a very long time (possibly an hour or more)  It does not shut automatically when the quest timer expires.
+
+Obtaining multiple pieces of armor
+• Since the quest is not fellowship locked, it is possible to obtain multiple pieces of armor on a single account by having an alternate character enter the dungeon and run to the end.  If you are planning on attempting this, it is a good idea to move your second character to Baishi ahead of time.  There are several conditions that must be met for this to work.
+• The back door must be opened.
+• The character must have a jump of at least 200 to get over the 2 pits.
+• The quest must be completed (Unknown Warrior killed) with a sufficient amount of time left that another character can run to the end.  It takes approximately 5 minutes to run from the start of the dungeon to the armor room.
+
+Timer expiration
+• The exact mechanics of the quest timer expiring are not fully known.  Below is a list of known/unknown things which occur when the timer is up.
+• The first and second checkpoints close.  (wall behind throne, all double doors in multi-level room)
+• The bridge to the Unknown Warrior goes down (unconfirmed).
+• Fiona respawns within her cage (unconfirmed).
+• Any existing spawn within the dungeon (excluding mice) vanishes.
+• Note that the final bridge is on a separate timer which starts when the Unknown Warrior vanishes (5 minutes until it raises, then 5 minutes until it lowers again).
+## Trapped Townsperson
+Trapped Townsperson tells you, "Please get me out of here! You don't know what they do to us, it is terrible!"
+
+  You open the lock with ease.
+  Trapped Townsperson tells you, "Thank you for getting me out of that cell. I need to get out of here before they grab me again."
+  You have been awarded the title "No Cage Can Hold Me"
+@@566
+## Overview
+Captain Warner in Mayoi shows you how to enter the tunnels below the six Moarsmen Forts and asks you to retrieve evidence of how they are being blighted.
+
+• This quest can be completed in conjunction with Moarsmen on the Shores for additional XP.
+## Walkthrough & Notes
+• There are six moarsmen temples, increasing in difficulty and reward from Rank to Verdant.
+• Head to the forts listed below and enter the portal to the dungeon at the base of the temple.
+• All of the dungeons are identical and involve some minor jumping. From the drop go right, left, right, straight, straight, right, ignore the slanting side passages, right, then jump across the pits (tap jumps work well).
+• It's best to kill the moarsmen before jumping if possible. If you fall down, the water area leads back to an inviso staircase leading back up to the start of the jumps.
+• After making several jumps across pits you'll come to a large room, circle around (no need to jump) and kill the human, who will drop a tattered note and a book of lore, The Creation of Blighted Moarsmen. Each dungeon has a unique human that drops a unique note, the book however is the same for all six.
+• Siabot the Deranged for Tattered Rank Moarsman Ritual
+• Inkitan the Crazed for Tattered Disgusting Moarsman Ritual
+• Despe the Insane for Tattered Putrid Moarsman Ritual
+• Ves the Mad for Tattered Desolation Moarsman Ritual
+• Cloywer the Unstable for Tattered Grimy Moarsman Ritual
+• Lorfne the Unhinged for Tattered Verdant Moarsman Ritual
+• Return to Mayoi and give the tattered notes to Captain Warner for your rewards.
+@@567
+## Overview
+• This is the fifth quest in the quest chain for the Ordina Rossu Morta faction.
+## Walkthrough & Notes
+• Speak with Melaverre in the Royal Hall near Sanamar. Melaverre will give you an Elder Spirits Seal Fragment.
+• Travel to Black Spear Temple Upper Levels at 68.5S, 66.1W on the Obsidian Plains.
+• Easiest way is the Black Spawn Den Portal Device or the Dangerous Portal Device
+• Though the entrance portal is not recallable, the surface portal is
+• The dungeon is pretty straightforward. Run towards the end and hand your fragment to the Broken Seal of the Elder Spirits.
+• Note: if you die, run back to the dungeon and use the Seal again, you do not need a second fragment.
+• This will portal you to the lower level with Shadows.
+• Again, there is only one way to go. Run until you come to a pit.
+• Jump down, kill Shonossoar the Song-Keeper and loot the Shonossoar Fragment.
+• Jump into the next pit, kill Kaihoatai the Monitor and loot the Koihoatai Fragment.
+• Jump into the next pit, kill Parfarrail the Seer and loot the Parfarrail Fragment.
+• Combine Shonossoar and Koihoatai fragments together to make Partial Elder Spirits Tablet.
+• Combine the partial fragment and Parfarrail fragment together to create Elder Spirits Tablet.
+• Return to Melaverre, and hand her the tablet for your rewards.
+@@568
+## Walkthrough & Notes
+• To save time, you may want to get an Idol Gem ahead of time. A good place to hunt for these are the Idol Spawning Grounds.
+• You will find Rumuba's Hidey-Hole on Thesalene Island at 75.9S, 89.2E.
+• Route: From the Sho (east) wing of the Town Network, take the portal to MacNiall's Freehold.
+• To make your way down, follow the hallway out from the drop, pass the first right and go through to a room with a downward slope in it.
+• Exit that room and make a right in the next room, and then another right (North).
+• From here Follow left until you find Rumuba the Mosswart in a large room with a downward slope.
+• Give the Idol Gem to Rumuba the Mosswart to receive Rumuba's Jade Spearhead.
+• Next you will need to obtain a Wood Heart, a good place to hunt for these is in Folthid Cellar.
+• Once you have the Wood Heart bring it to a Trophy Smith to receive a Golem Jo.
+• Apply Rumuba's Jade Spearhead to the Golem Jo to receive Rumuba's Jade Spear.
+## Items
+• Rumuba's Jade Spear
+@@569
+## Walkthrough & Notes
+• After speaking with Lord Pyrovor, head on over to the Dericost Vault at 74.7N,24.6W. It is a short run from Lord Pyrovor.
+• At bottom of the dungeon there is a Ruschk Sadist Warchief that drops a Dericost Vault Key to the locked door.
+• Behind the door is the Unfinished Dericost Phylactery; return it to Lord Pyrovor to be flagged for Black Spear Temple at 74.0N, 28.6W.
+• Work your way to bottom of the Black Spear Temple until you find the Grael's Chamber portal.
+• Enter portal and you will come into contact with Ruschk Aspect of Grael. Entering this portal also flags you to use the Grael's Chamber portal at the top of the Black Spear Temple in case you get killed by the Ruschk Aspect of Grael. Kill loot Black Spear and key.
+• Enter portal to chest room and use key on any of the reliquaries to loot a random rare.
+• Take the Black Spear to Lord Pyrovor to get Black Spear of Ruschk Protection and a Ruschk Aspect Slayer Title Token.
+• Take title token to Lamorda Loschi in tent behind bar in Ayan for Champion of Daemal title and a Lesser Mukkir Slayer Stone.
+@@570
+## Walkthrough & Notes
+• Speak to the Ruschk Challenger to receive Ruschk Trials.
+• Collect 5 Ruschk Scalps.
+• Hand each scalp to the Ruschk Challenger.
+• Use the Ruschk Totem to be portaled into the Tursh Dungeon.
+• if you die, you need more scalps to re-enter!
+• Kill the Tursh.
+• Loot the Tursh Scalp.
+• Take the surface portal and hand the Tursh Scalp to the Ruschk Challenger for the xp reward.
+@@571
+## Walkthrough & Notes
+• Kill 30 higher level Ruschk from the nearby valley.
+• Return to Commander Rylane di Cinghalle and talk to him.
+• Go to the Ruschk Encampment nearby at 95.2N, 42.3W.
+• Double click the Ruschk Ice Totem to receive the Small Ruschk Ice Totem.
+• Return to Commander Rylane di Cinghalle, and hand him the Totem for your reward.
+
+;Notes
+• You need to have finished the kill task before you can retrieve the reward from the totem, otherwise 2 Ruschk Totem Guardians will spawn.
+## Dungeons & Maps
+No related dungeons.
+@@572
+## Overview
+Nurbaha bint Dah is looking for her mother's knives.  Travel to the Unfinished Temple to retrieve one.
+## Walkthrough & Notes
+• Speak to Nurbaha bint Dah at 31.3S, 10.8E in West Al-Arqas Outpost.
+• She will send you to the Unfinished Temple at 30.1S 9.1E to retrieve the Rusted Knife.
+• From the drop go West until you pass through your first door, from here go South.
+• When you get to a fork with ramps going down, take the West ramp. You will go through another door and into a room with a chest in it.
+• Loot the Rusted Knife from the chest, and bring it back to Nurbaha bint Dah for your reward.
+• You will receive a Hasty Note (Al-Arqas). Previously, this note could be brought to Jilsaya bint Dah in Al-Arqas to begin the Abandoned Shops Quest. Now, Jilsaya bint Dah does not accept this item.
+@@573
+## Overview
+At the Encampment near Rynthid Infested Plains, The Bringer of Light requests that you complete 3 tasks related to the Rynthid and their artifacts.  Collecting them requires that you visit each of the progressive dungeons on the platforms in the Rynthid Infested Plains.  2 of the artifacts require completing a kill task, the other requires picking up items that spawn randomly on the ground.
+
+The rewards for this quest are split evenly between the 3 individual tasks with a bonus for completing all 3.  Partial rewards are available for only completing 1 or 2 of the tasks.
+## Walkthrough
+• Speak to The Bringer of Light at the Encampment near Rynthid Infested Plains.
+• Head up the platforms on the Rynthid Infested Plains and enter the Path of Torment portal.
+• Hot drop!
+• Note: This is the same portal used for the Rynthid Genesis and Defeating the Curator of Torment quests.
+## Artifact 1: Tormented Shadow Kill Task
+• In the dungeon, find the room with a small red crystal NPC and talk to it to be given a kill task to kill 20 Tormented Shadows.
+• Route: Turn left after entering the dungeon and search the rooms on the left.  The room the crystal is in has 2 paths leading into it.
+• Talking to the crystal a second time before completing the kill task will spawn nearby Rynthid enemies!
+• Note: The kill task can be completed within any dungeon on the Rynthid Infested Plains.  Kills outside do not count toward the kill task.
+• After killing 20 Tormented Shadows, talk to the crystal again to be given a crystal artifact.
+## Artifact 2: Enraged Shadow Kill Task
+• Work your way through the dungeon and find the portal for the Platforms of Torment.
+• Back on the platforms, go straight down the ramp to the large platform, then turn left.
+• Take the ramp straight ahead, then turn left again up the ramp and into the Path of Rage portal.
+• Again you must locate a red crystal NPC in the dungeon.  It is located in a dead end room. When you reach the first large room, take the paths on the right to reach it.
+• The crystal gives a kill task for 20 Enraged Shadows.
+• Talking to the crystal a second time before completing the kill task will spawn Rynthid, similar to the first crystal.
+• Complete the kill task, then talk to the crystal again to be given a 2nd crystal artifact.
+## Artifact 3: Wisp Collection
+• Continue through the dungeon until you reach the Platforms of Rage portal.
+• Very hot drop!  Running recommended!
+• From the drop, run straight ahead to the ramp across the platform.
+• Take the ramp down, then turn right and follow another ramp down.
+• Do a half power jump to the platform nearby which has a floating crystal decoration in the middle of it.
+• Take the nearby portal for the Path of Sorrow.
+• This dungeon is linear and randomly spawns Wisp of Corrupted Emotion on the ground.  You need to collect 10 of them.
+• Note: Typically there are between 2-5 wisps on the ground per run through the dungeon.  So you will need to either visit multiple times or return to the dungeon drop and wait for more to spawn.  The dungeon is log-able, so you can log out to wait for more to spawn if desired.
+@@574
+## Overview
+Destroy 6 Rynthid Crystals for Lohrn
+## Walkthrough & Notes
+• Talk to Lohrn 61.6S, 63.3W at the Encampment near Rynthid Infested Plains
+• Head over to the Rynthid Infested Plains and destroy 6 Rynthid Crystals until your task is complete
+• Return to Lohrn for rewards.
+## Dungeons & Maps
+No related dungeons.
+@@575
+## Overview
+The Rynthid Virindi have begun invading Dereth.  Assist the Vision of Horror in stopping them from expanding their foothold in the Obsidian Plains any further into Dereth.
+## Part 1: Ascending the Platforms
+• To begin this quest, speak with Vision of Horror located at the Encampment near Rynthid Infested Plains at 61.6S, 63.3W.
+• Note: You should also speak with the other NPCs at the encampment to flag for various kill tasks which can be done concurrently with the quest.
+ portal is on the top right platform (portal not pictured).]]
+• Make your way to the access ramp at 62.5S, 65.4W to begin climbing the platforms
+• To get to the 1st of the dungeons, head up the ramp. Make a full power jump across to the southern platform, then take the west ramp. Head north to the T intersection, and turn west and head into the portal Path of Torment.
+• WARNING: the dungeon drop is HOT!
+• Inside the Path of Torment dungeon, head west and exit the room, then turn south. At the next split, head south.
+• Note: If desired, you can flag with a crystal in this dungeon for a kill task which is part of the Rynthid Artifact Collection quest.
+• Continue west until you come to a large room. In here, head north east and take the far east exit, then bear south all the way to the Platforms of Rage portal.
+• From the Platforms of Rage drop, head down the ramp, and bear south down the ramp. Take the next ramp heading east and up into the Path of Rage portal.
+• In the dungeon you will come to a large room. Take the 1st exit on the right bearing west.
+• Note: As in the first dungeon, you can optionally flag with a crystal in this dungeon for a kill task which is part of the Rynthid Artifact Collection quest.
+• After exiting the large room head east, then take the right bearing south. When you come to a 4 way split, head east until you come to a large room. In here, take the 1st left heading east. At the next split, head east and continue to the Platforms of Rage portal.
+• WARNING: the drop is VERY hot!!
+ from Platforms of Rage drop point]]
+• From the Platforms of Rage drop, walk north and look down. You will see a platform below you with a portal to Rynthid Genesis on it. Shift-jump down onto the platform and enter the portal.
+## Part 2: Rynthid Genesis
+• When you enter you will be standing on a grate above the floor. Jump down and head east. At the intersection there will be a door to the south. In order to continue past it you will need to pull a series of levers to open it.
+• WARNING: Beyond that door, all the hallways do constant electric damage. The rooms beyond are safe, but all hallways have this lightning damage. There is no way to jump over or avoid it, but a lightning protection rare will render all damage 0.  It is best to move quickly through the hallways into the larger rooms.
+• To find the levers to open the door, return to the main entrance room. You will be heading to 2 different rooms, each containing a pair of levers you will need to hit.
+• Note: the order in which you hit the levers does NOT matter & the hallways leading to all the lever rooms also have the electric damage.
+• To get to the 1st pair of levers, head north from the main room. The hallway will split but it doesnt matter which path you take as they both meet up in the room with the levers. Hit the 2 levers, then return back to the main entrance.
+• From the main entrance head south to find the second pair of levers. Again, when the hallway splits it does not matter which way you go, as they meet up in the lever room. Hit the pair of levers here, then return to the main entrance, and head east to the door which should now be open.
+• Head south through the now open door, until you come to another large room. In the room is a hallway to the south, blocked by another portal door. To open it, you will need to hit the levers contained in the room to the north.
+• Note: Again the hallways leading to the levers split, but it does not matter which way you go. The hallway again contains the electric damage.
+• After hitting the levers in the room to the north, the portal door blocking the south hallway will open. Continue moving forward through the hallways (it does not matter if you go left or right at T intersections, they all meet up) until you come to a large room. Exit this room to the east where you will come across a room with a Corrupt Bulwark and a hallway to the south, blocked once again by a portal-door.
+• When the Corrupt Bulwark dies, the portal door opens, and you may continue south until you come to a large room with a pit in the middle, and a portal down in it. This is your last chance to heal, rebuff, and prepare for the final fight. When everyone is ready, jump down into the pit and enter the portal, to begin the final fight.
+• Warning: The drop is hot!
+## Part 3: Aspect of Avarice
+• The final fight is not 1 fight, but a series of 5 successive waves. These waves of monsters get progressively tougher as you go. Immediately upon the death of the last monster for any given wave, the new wave will appear.
+• In the 5th and final spawn will be the Aspect of Avarice who is accompanied by a host of minions on a VERY fast respawn. When the Aspect of Avarice dies, an NPC version of the Aspect will appear along with Legendary Chests.
+• Note: The minions will also reset if you do not clear the spawns fast enough after the Aspect is dead.
+• Note: The minions do NOT disappear when the Aspect dies, so it would be wise to clear them out before collecting your rewards.
+• Talk to the NPC to receive a 3 use Legendary Key. Loot one of the chests in the room, and then head back to the Vision of Horror (61.6S, 63.2W) to collect your rewards.
+• Note: the surface portal in the room here is a SAFE drop, which will put you roughly 2.5 clicks away from the Vision of Horror at the Encampment near Rynthid Infested Plains at (61.6S, 63.2W).
+@@576
+## Walkthrough & Notes
+• Speak to Ilte Krongal and will give you 3 Tainted Aetherium Oils.
+• To gain entrance to the quest dungeon, you will need to make your way up the floating platforms that litter the area. You will be running around outside in the Rynthid Infested Plains.
+• To begin the climb, run to the access ramp located at 62.5S, 65.4W and make your way up to the Rynthid Foundry at 62.5S, 64.9W.
+• Make your way thru the Rynthid Foundry giving a Tainted Aetherium Oil to each of the 3 Aetherium Ores in the dungeon. In general you should be going down. There is a locked door (800) and also a Chorozite chest which you can open if you have Lockpick. When you start seeing crystals on the floor you are getting close and you will find the Atherium Ores in separate rooms on the way.
+• Optional: At the end kill the Rynthid Taskmaster to open the last door to the rewards room where you can use a Pile of Spare Parts in the rewards room to acquire a Legendary Key.
+• Return to Ilte Krongal for your rewards.
+
+• Note: A good tactic is to close the doors in between the rooms which has a heavy spawn on Rynthids and Gear Knights.
+• Note: Another good tactic can be to use a summoned creature to draw aggro in the rooms where the Aetherium Ores are located. They can usually last long enough to give the player time to hand in the Tainted Aetherium Oil and make an escape.
+@@577
+## Overview
+The Curator of Torment is looking to test Isparians through a series of 'tests'.
+
+• 5 tests must be completed in order to reach the rewards room.  Each test is chosen randomly from the collection 7 tests.  This quest will therefore vary each time it is completed.  This also makes retrieving a corpse problematic, as there is no guarantee you can easily return to the same test.
+## Walkthrough & Notes
+• To begin this quest, talk to the Rynthid Assessment Crystal located at 62.3S, 66.2W. The Rynthid Assessment Crystal will portal you to the beginning of the tests.
+• Route: Rynthid Recall or Mansion to Dangerous Portal Device to Center of the Obsidian Plains
+• The first room contains a portal to the first of the tests.  This portal is randomly generated upon entry to the dungeon.  The sequence of the tests is random.
+• Take note of the color of all portals you enter, starting with this one. The color of the portals will determine the color-coded levers at the end of the quest.
+## Mite Test
+• Kill the Troublesome Mites to the north, west, and east. All Troublesome Mites are accompanied by three Fiesty Mites.
+• Loot Key I, Key II and Key III that will unlock the doors to the south.
+• Take the colored portal to the next test.
+## Training Dummy Test
+• Move past the Training Dummies that cast lightning spells across the room.
+• Hug the right side of the wall until you reach the next colored portal.
+## Rock Jumping Test
+• Jump up the many rocks until you reach the next colored portal at the top.
+• Beware of lightning damage on the floor during this test!
+## Portal Jumping Test
+• Jump up the multi-colored portal platforms using shift jumps.
+• Take the portal at the top of the chamber.
+## Moars Test
+• Defeat a series of five spawns of Raging Moars and Enraging Moars. The moars hit with fire damage and spit acid damage.
+• Two Raging Moars
+• Three Raging Moars
+• One Enraging Moar
+• Three Raging Moars
+• Three Raging Moars
+• The door will open to the east.  Jump across the pit and take the next colored portal.
+## Margul Test
+• Defeat a series of three margul spawns.
+• ? Margul
+• ? Margul
+• ? Margul
+• A success message will be displayed and the door at the end of the hallway will open.
+• Jump across the short gap and proceed to take the next colored portal.
+## Gurog Test
+• Proceed through a series of rooms with Gurog Bruisers to reach the next colored portal at the end.
+• Each room has a maze of horizontal portals which appear and disappear.  These portals will drop you back at the start of this test.  Avoid them as you move through each room.
+## Assessment Chamber
+• Now you will be required to use the colored levers that correspond with each colored portal you previously entered. Pull the levers in order.
+• Once you receive the green message to do so, speak with the Rynthid Assessment Crystal for your rewards.
+@@578
+## Part 1: Lugian Excavation
+• From Rithwic, enter Martine's Retreat at 10.6N 58.3E, then run down the ramp and speak with Leandra to begin the quest.
+• Enter the Lugian Excavations, located at 77.0S, 64.4E.
+• From the drop, hug the wall left until you reach a Deposit of High-Grade Chorizite Ore (rock pile).
+• Kill the nearby Extas Raiders, and loot their corpses until you find a Lugian Pick Axe.
+• Note: Be careful, these lugians are hollow!
+• Use the Lugian Pick Axe on the Deposit of High-Grade Chorizite Ore to obtain a Chunk of High-Grade Chorizite.
+• Once you've mined the ore, hand it to Feruza ibn Salaq in the Beach Fort at 76.0N, 49.1W. He'll return some Refined High-Grade Chorizite.
+• Route: From Mayoi, take the Lady Maila Estates portal at 60.9S, 80.3E.
+• Return to Leandra at Martine's Retreat and hand her the Refined High-Grade Chorizite. You'll receive a Chorizite Formula and Notes of Chorizite Distillation.
+## Part 2: Abandoned Armory
+• Enter the Abandoned Armory, located at 83.6S, 14.7W.
+• Route: Take a Mansion Lesser Direlands Device portal and run to the Abandoned Armory, located at 83.6S, 14.7W
+• Route: From Qalaba'r, take the Land Bridge Villas portal at 74.8S, 17.8E.
+• From the drop, head North, then take the West (left) ramp down.
+• Note: This dungeon is symmetrical and either direction works, but for this walk through we assume starting from the left.
+• When you enter the next large room, run into the little room in the center and hit the floor plate, which opens the doors to the North and South.
+• Take the door to the North and go left at the split.  In the next large room, repeat the same floor plate procedure, but this time exit the door to the West.
+• Again, continue until you reach another large room.  Repeat the floor plate procedure and then take the door to the South.
+• Now take your first right (South), and head down the ramp until you reach a large room, where at the back of the room, you'll see several Deteriorated Aegis sitting on pedestals.
+• Pick up any color of Deteriorated Aegis you like (they are all the same), and use your Chorizite Formula on it to create a Sanguinary Aegis.
+## Items
+• Sanguinary Aegis
+## Leandra
+Leandra tells you, "Ah, a visitor!  It is so nice to see a new face around here, especially now that my spirits have been lifted.  I must tell you of my newest findings."
+  Leandra tells you, "I have been working on a distillation process that transforms chorizite ore into a viscous formula capable of absorbing magical damage."
+  Leandra tells you, "If you have the inclination, bring me a small amount of the highest quality refined chorizite available, and I will reward you with one application of the formula, and my notes."
+## Handing in Chunk of High-Grade Chorizite to Feruza ibn Salaq
+You give Feruza ibn Salaq Chunk of High-Grade Chorizite.
+  Feruza ibn Salaq tells you, "This is the very purest grade of chorizite. You must be formidable to have survived in the mines of the Lugians. I don't know of any smiths with a forge hot enough to shape it, though."
+  Feruza ibn Salaq gives you Refined High-Grade Chorizite.
+## Handing in Refined High-Grade Chorizite to Leandra
+You give Leandra Refined High-Grade Chorizite.
+  Leandra tells you, "One moment please.  The success of choritize distillation relies on steady hands and a clear mind."
+  Leandra gives you Chorizite Formula.
+  Leandra gives you Notes on Chorizite Distillation.
+  Leandra tells you, "All done, here is one flask of chorizite formula, as promised, and a copy of my notes."
+  Leandra tells you, "Be sure to read the notes I gave you - and remember, the formula is new and largely untested.  More research will be needed to fully understand its properties."
+@@579
+## Walkthrough & Notes
+• Head to Hoshino Fortress and destroy 4 Sarcophagi.
+• Return to Sergeant Freng for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@580
+## Overview
+Find the whereabouts of Lieutenant Karul, a Gear Knight who has gone missing near one of the Hoshino towns.
+
+• This quest has Hoshino golems which hit extremely hard.  Unless your melee defense is very high, beware of attempting this quest solo.
+## Walkthrough & Notes
+• Talk to Lieutenant Roothe at the Royal Tent at 80.7N, 43.0W.
+• Enter Samurai Hausu, portal is on 2nd floor of the building at 79.7N 40.8W.  You must go up the stairs and then around to the front of the house.
+• The dungeon is a bit of a maze but seems to be symmetrical. There are also samurai statues that cast level 8 debuffs when you walk on the floor in front of them.  These can be avoided by simplying jumping over the path directly in front of them.
+• Note: For quick reference, use bludgeon on the clay golems (brown), lightning on the bronze golems (green), and acid on the iron golems (black).
+• Proceed until you find a destroyable door, destroy it and continue until you find a second destroyable door.
+• The final room has a Clay Golem Kachi.  Killing it will summon a Bronze Golem Kachi, followed by an Iron Golem Kachi. The 2nd golem lets out a fire ring when killed, and the 3rd drops a key.
+• Use the key on the door behind the boss and jump across the pit.
+• Talk to Lieutenant Karul for your rewards.
+@@581
+## Overview
+;Prerequisites
+• At least one person must complete the Enhancing Mucor quest to take the Mana Barrier down in order to start the quest. The Mana Barrier remains down for 24 hours.
+## Walkthrough & Notes
+• Speak to the Collector Golem to begin the Saving Asheron portion of the quest. To the East and down some ramps eventually to the right.
+• Take the East hallway and then speak with Scout Leader Tmauruk.
+• Take the Southern Catacombs portal. Northern most East Tunnel From here.
+• Stick right past Guruk and use ROCK next to Temple of the Three, Ritual Chambers portal to enter Upper Catacombs.
+• Go up until you come to a hallway filled with side doors. This hallway forms a large square, you start in the middle on the west side. Follow the hallway around to the middle of the east side (don't open any doors). There will be some open doorways going west into a large room from the hallway there. Go up the ramps then up to the west as far as you can go until you come to another large room with a portal to the Temple of the Three.
+• This dungeon has a series of locked doors that can be unlocked using keys dropped by the Gate Guardians:
+• 1st Locked Gate Key
+• 2nd Locked Gate Key
+• 3rd Locked Gate Key
+• 4th Locked Gate Key
+• 5th Locked Gate Key
+• You'll come to two Mana Barriers that need to be destroyed to access the Crystal Array. Archers can destroy both barriers from the hallway before the dispel traps. The Mana Barriers have no missile defense, so even untrained missile skills can hit them. If you don't have a trained missile skill, use Greater Armor Piercing Arrows and a Red Rune Silveran Bow.
+• Use the crystal and a portal will open to the Temple of the Three, Ritual Chambers. The portal drop is a good place to rebuff safely. One way down to a large room with a statue at the bottom of three ramps. Kill the statue and a large spawn of sclavus and falatacots will appear.
+• After killing General Tain'Kivix and all of the Sclavus Ritualists three named Falatacots will appear.
+• Kill the High Acolyte of the Sacrifice first, then the High Acolyte of the Blood, then the High Acolyte of the Spirit.
+• With all of the falatacots dead, destroy the Empyrean Blooded Ritual Statue again.
+• Pick up a Glowing Statue Shard and exit using the Kor-Gursha portal to the north.
+• The shards remain on the ground for quite a while, anyone that died or disconnected (the dungeon sends to Lifestone when relogging) can run back (last portal recall to go to the Glystaene Cottages, run to 67.4N 30.5E to go back to Bur, Kor-Gursha, then Southern Catacombs. When you come to the Rock, instead use the portal next to it, it will send you right back to the Temple of the Three, Ritual Chambers. Run down and pick up a shard.
+• Once you are back in Kor-Gursha, give the shard to the Collector Golem for your rewards.
+
+Notes
+• You are now flagged to do the Bur Recall Quest which starts in Cragstone.
+## Trivia
+• When the quest was first introduced, Asheron actually needed to be saved from the ritual on Bur. Those who successfully completed the quest the first time received XP, a white Empowered Empyrean Robe (White) and the title Asheron's Savior.
+@@582
+## Walkthrough & Notes
+• Sergeant Huang will give you a Sawato Bandit's Mask.
+• Put on the mask and speak to the Unfriendly Barkeeper at 25.3S, 56.6E.
+• Note: If you do not wear the mask, the barkeeper will not speak with you.
+• Go outside behind the Bar and look for the Trap Door.  Use it to portal into the Sawato Bandit's Hideout.
+• Once inside, you must kill 15 Sawato Bandits to complete your task.
+• Note: Bandits use hollow weapons and their crossbows hit HARD.
+• Once you've completed the task, you're flagged to enter the Ringleader's Chambers, located in the East wing of the dungeon.
+• From the drop, locate the Sawato Bandit to the south. Kill him and loot the Sawato Bandit's Ledger from his corpse.
+• Return the ledger to Sergeant Huang for a Old Footlocker Key, which opens the Old Footlocker, nearby.
+• You may only pick up one of the three breastplates inside the chest.
+• Hand unwanted items back to Huang for experience rewards.
+@@583
+## Overview
+Seasonal festive quest to free the Sclavus Santa who has been imprisoned for years by an imposter.
+
+• Note: If you die during this quest, you will have to start all over again at the presents puzzle.
+## Walkthrough & Notes
+• Head to Sclavus Santa's House at 69.8S, 25.6E.
+• Route 1: Use the Citadels Portal Device at your Mansion to the Ridge Citadel then run 1.5 click to the house portal at 69.8S, 25.6E.
+• Route 2: From Qalaba'r, take the Qalabar Oasis Settlement at 74.8S, 17.8E (5 click run, some mountaineering).
+• Once inside the dungeon run straight ahead and talk to the Moarself NPC.
+• You will now have 5 minutes to solve a puzzle by opening Present (Sclavus Santa's House)s, and find the matching item to open the door. This puzzle is on a 5 minute timer. You need to find all matching items, and can only make 3 mistakes. If you fail, you have to start all over again, and the puzzle resets.
+• "You have found a snowman. Find its match."
+• There seem to be at least 5 patterns starting from the far left (see below for a puzzle guide).
+• If you're with a group, only one person needs to solve the puzzle, the rest can follow when the door opens.
+• After solving the puzzle, go straight (in a side room is another Moarself cooking) and talk to Santa Sclavus (NPC) who tells you to use the nearby door to get a present
+• This door portals you into a maze area with Gumdrops, a variant of Knathtead. Hot Drop! You will immediately be debuffed and though not directly in the line of fire, the Gumdrops will quickly find you and start chaincasting
+• Go E, up a ramp and left, through a bigger long room full of Gumdrops. On both sides you will see imprisoned Moarselves
+• Lockpicking the doors and talking to these NPCs (they will disappear after this) will give you additional experience and luminance when talking to the Santa Sclavus NPC at the end of the dungeon.
+• There will be another ramp up with 2 Gumdrops and 4 in the smaller room below. You can imp and bludge vuln the Gumdrops from the corridor.
+• One of the will drop a Door Key (Sclavus Santa's House), use it to open the door (resistance 1000).
+• Next is the Rolling Snowballs of Death part.
+• Look at the pattern, some will run from left to right, others from right to left.
+• You can follow directly behind one ball, to jump to the next row. Also, there is space between each row where no Snowball can hit you.
+• The exit is in the corner the farthest away from you (NE)
+• The next area is an area with Uber Penguins (level 240) and reinforced doors (diff 600).
+• There are 3 penguins in each section and one of the penguins drops another 2 use Door Key (Sclavus Santa's House). All keys look the same, but are only usable for the next 2 doors, to enter a safe area, and to exit it.
+• Above you are lots of Snowman Sentries, who keep cold vulning you and can war you from above in the Penguin rooms (and if you're unlucky and the door is open, in the safe areas too).
+• After 3 or 4 of such penguin-door-safe-door-penguin sections, you will arrive in a safe room without creatures. Run up the ramp and use the lever to open the door. You will now be in an area much alike the area after the puzzle, including a cooking NPC Moarself (NPC)
+• In the next area, you will be fighting the imposter Santa Sclavus who is guarded by two evil Moarselves and four Gumdrops.
+• The door behind Santa Sclavus him will open upon his death (no need to loot as he doesn't carry items). There, you will find the real Santa Sclavus who will reward you with xp, luminance and a pet Gumdrop summoning item.
+• Note: The door will stay open for about 5 minutes. The NPC disappears after about 5 minutes after killing the Creature Santa, and will respawn when the creature respawns. However, only after the creature is killed, you can talk to him for your reward.
+• Note 2: if you have first killed the Imposter and talked to Santa, and then free the moarselves and talk again, you will not get the rewards for freeing the moarselves.
+## Puzzle Guide
+Back to front, left to right
+| Globe
+| Peppermint Stick
+| Moarself
+| Snowman
+| Box
+| Balloon
+| Moarself
+| Box
+| Peppermint Stick
+| Ball
+| Santa
+| Globe
+| Snowman
+| Santa
+| Balloon
+| Ball
+| Santa
+| Santa
+| Globe
+| Balloon
+| Balloon
+| Peppermint Stick
+| Ball
+| Globe
+| Moarself
+| Moarself
+| Box
+| Peppermint Stick
+| Snowman
+| Box
+| Ball
+| Snowman
+| Santa
+| Box
+| Globe
+| Box
+| Peppermint Stick
+| Snowman
+| Moarself
+| Peppermint Stick
+| Moarself
+| Balloon
+| Globe
+| Ball
+| Balloon
+| Snowman
+| Santa
+| Ball
+| Globe
+| Peppermint Stick
+| Santa
+| Ball
+| Balloon
+| Box
+| Peppermint Stick
+| Moarself
+| Moarself
+| Snowman
+| Snowman
+| Ball
+| Box
+| Santa
+| Globe
+| Balloon
+| Peppermint Stick
+| Snowman
+| Globe
+| Snowman
+| Balloon
+| Box
+| Santa
+| Moarself
+| Moarself
+| Globe
+| Balloon
+| Santa
+| Ball
+| Peppermint Stick
+| Box
+| Ball
+## Moarself
+Moarself tells you, "Only one person may attempt the puzzle at a time.
+  Moarself tells you, "If you can solve the puzzle you can gain access to Santa's House."
+  Moarself tells you, "Be careful. If you make a 3 mistakes you will have to start over."
+  Moarself tells you, "You have 5 minutes. Good luck."
+## Santa Sclavus (Imposter)
+Santa Sclavus tells you, "Welcome to my humble home."
+  Santa Sclavus tells you, "Tisss the season to be generous and you've traveled so far to find me."
+  Santa Sclavus tells you, "Head down that hallway over there and take one of anything you'd like."
+## Santa Sclavus (Real)
+Santa Sclavus tells you, "Pleassssse you must help me."
+  Santa Sclavus tells you, "That imposter has imprisoned me for years."
+## Santa Sclavus (After defeating imposter Santa Sclavus)
+Santa Sclavus tells you, "Thank you for disposing of that imposter."
+  Santa Sclavus tells you, "His jealousy has left me imprisoned in this small room for years, unable to spread joy to Dereth."
+  Santa Sclavus tells you, "Take this as a small token of my appreciation."
+  Santa Sclavus gives you Bag of Gumdrops.
+  You've earned 9,009 Luminance.
+  You've earned 132,499,992 experience.
+## Santa Sclavus (After freeing the Moarselves)
+Santa Sclavus tells you, "You rescued my Moarselves.  I can't thank you enough."
+  You've earned 1,589 Luminance
+  You've earned 52,999,997 experience.
+@@584
+## Overview
+Asheron is asking adventurers to bear the burden of sealing away the Book of Eibhil one page at a time.
+## Walkthrough & Notes
+• Speak to Asheron in Asheron's Castle to receive A Page of the Book of Eibhil.
+• Head to the Deep Caves, located in the City of Neftet at 20.7S, 8.3E.
+• Route: From the Town Network, take the Gharu'ndim wing to Yaraq and then head northeast to the City of Neftet.
+• Hug the right wall until you reach the Guardian Spirit, and speak with him to be able to enter the Temple Trial.
+• Head through the trial until you reach the Apparition of Borelean Strathelar (Eibhil) and the Apparition of Lady Daenerah, after their interaction, the door beside them will open.  Jump down and find your next set of NPC's.
+• Repeat 4 more times until you reach the Avatar of the Deru.
+• Give him your page, and he will return the Deru Avatar's Gem.
+• Bring the Deru Avatar's Gem to Asheron for your reward.
+@@585
+## Overview
+Ma'yad ibn Ibsar is looking for her missing brother, Abmim ibn Ibsar.  Help her locate him and investigate the mystery of the Mad Star!
+## Walkthrough & Notes
+• Ma'yad ibn Ibsar will direct you to Akyafi ibn Sumwar, who in turn directs you to the other side of the Yaraq Cove.
+• Head west and follow the shore along the southern edge of the cove until you reach the Pillars of the Inner Sea.
+• Locate the Corpse of Abmim ibn Ibsar at 22.3S, 4.7W and loot Abmim's Jambiya from it.
+• Head to 21.5S, 4.1W where there is a bunker to the Under Cove Crypt, but the door will not open! Pick up A Note to Ma'yad located just outside the bunker door.
+• Go to the nearby Drudge Tower and work your way to the top.  One of the Drudges drops a Scrawled Note (Translation) that you will need.
+• On the top of the tower is a button that opens the bunker door.  Press the button and run down the stairs and into the bunker before the door closes!
+• Enter the Under Cove Crypt by jumping into the portal located in the bunker.
+• Work your way into the Crypt where you will find a Mad Star Marionette casting at you. Kill it through the window and loot the Mad Star Marionette's Head.
+• Return to Ma'yad ibn Ibsar and give her A Note to Ma'yad and Abmim's Jambiya for experience rewards.
+• Go upstairs to Akyafi ibn Sumwar and give him the Scrawled Note and the Mad Star Marionette's Head for further experience.
+@@586
+## Overview
+• This quest requires Lockpick skill.
+## Walkthrough & Notes
+• Speak to Talira Dain and Dalius Kendmar of Candeth Keep for initial details.
+• Head west to the Sclavus Temple at 82.5S, 75.0W.
+• Head down in the temple. You will reach a larger room with two stone heads and some altars. Pick the door on the western end of the room (resistance 525)
+• From here, you can head west, which will lead you to a room with the Book of Memories. The book is found down the hall through the secret passage behind the sarcophagi, use the nearby torch to access the passage. The book of memories is required to obtain the Polestar.
+• If you have no need for the book, head south to the boss chamber.
+• In the boss chamber, clear the sclavus.
+• Destroy the Sarcophagus (20,000 estimated HP).
+• When the Sarcophagus is destroyed, Sister Vitriaka spawns, along with approximately thirty Sclavus Lords. Plan to position yourself wisely beforehand.
+• Kill Sister Vitriaka and the Sclavus. Loot the Scrap of Paper (Gareth Dain) from Sister Vitriaka.
+• Once the boss is dead, pull the torch labeled on the map for access to the hidden room off the boss chamber, where you will find the Falatacot Tome (A Poorly Translated Journal). The tome is required to obtain the Staff of Coercion.
+• Note 1: Only the person that picked up the Scrap of Paper can use the torch to open the secret passage
+• Note 2: In the secret passage is another torch which can be used to open the door from there, so the person with the Scrap of Paper can run through.
+• Bring the Falatacot Tome to Fanzen San the Translator in Hebian-To to receive A Poorly Translated Journal.
+• Give the Book of Memories to Talira Dain For the Polestar OR give A Poorly Translated Journal to Dalius Kendmar for the Staff of Coercion. If you give them the incorrect book, they keep it and you cannot receive the reward.
+@@587
+## Overview
+Help the Virindi Delegate investigate strange power surges emanating from the Obsidian Plains.
+## Walkthrough & Notes
+• Head west to the Rynthid Crystal Access Device at 63.1S, 65.5W. It is surrounded by 3 dungeons.
+## Splinter of Anger
+• You will proceed through 4 number of rooms with portal doors. To open them, simply hit the lever in the alcove nearby.
+• After the 4th lever room, you will come to the final room containing Virindi Confer, high level hollow minions, and the Disciple of Anger. Kill the disciple and loot a Splinter of Anger from the floor (9 spawn). Once you have a splinter, take the exit portal back to the surface
+## Splinter of Misery
+• This dungeon has a number of large rooms with virindi and lightning pillars in them. Do not fight in the rooms, simply run through the large rooms, and follow the hall. The hall appears to split after each room, but in fact one route dead ends shortly.
+• Exit 1st big room to the north, go west
+• Exit 2nd big room to the east, go north
+• Exit 3rd big room to the south, go west
+• Exit 4th big room to the south, go east
+• After the 4th large room is a smaller one with Chorizite Pillars, more Virindi Confer and a Hollow Servitor. Kill the servitor to open the door to the east leading to the final room
+• Again in the final room kill the Disciple of Misery and loot a Splinter of Misery from the floor. When you have one, take the exit portal to the surface
+## Splinter of Hatred
+• This dungeon splits early on either to the east or to the west. Which way you go does not matter, as the dungeon is linear and the 2 paths meet up later on.
+• From the drop, head east (or west) through 2 large rooms with more Lightning Pillars and virindi, until you come to the smaller 3rd room, which has a killable door. Killing the door opens the hall to reveal a jump.
+• Do NOT use a full power jump! You will hit the ceiling above and fall down into the pit. For those with a high jump skill 1/3 should suffice. For those with a lower skill 1/2 will do it. There is no way out of the pit below, and if you are vulned the floor will deal SERIOUS lightning damage!
+• After making the jump, follow the hall north to a large room. This room has a number of giant pits you must now jump across
+• Note: If you fall, follow the hall back to the start of the dungeon. it is possible to overshoot the jumps!! For high jump skill players (600+) it is recommended not to aim straight across. Instead jump slightly north or south, to give yourself extra landing space.
+• Make the 2 jumps, then continue south down the hall to the final room with the Disciple of Hatred and his minions. Kill the Disciple and loot a Splinter of Hatred then take the exit portal.
+## Part 2: Rynthid Access Dungeon
+• Once you have all 3 Splinters, head to the Virindi Delegate located up on the rim of the Obsidian Crater (61.6S, 63.3W) to hand them in for the first 3 rewards.
+• In addition to your rewards, the Virindi Delegate will also give you Focused Splinter of Anger, Focused Splinter of Misery and Focused Splinter of Hatred. Take the focused splinters back to the Rynthid Crystal Access Device at 63.1S, 65.5W and give one (it will take all 3 Focused Splinters) to the device to be portalled into the next dungeon.
+• In here you will be completing a series of puzzles.
+• Note: If you die run back and use the Crystal Access Device again at 63.1S, 65.5W to be portalled back to the 1st puzzle room.
+• Head north through the 2 rooms with lightning pillars (be sure to dispel before running!). In the 3rd room, there will be lightning storms all over the ceiling shooting streaks at you. Run across this room as well but beware!! Throughout the rooms are traps to take all your stamina, and give you 300% burden by casting Weight of Eternity on you! After exiting the room with the lightning storm, head through the hallways with the lightning traps but STOP before entering the 4th large room!
+• This 4th large room (with red lightning coursing over the ground) is the final trial.
+• Note: If you fail this puzzle, you will be portalled to a small room leading to the start of the dungeon and need to run back.
+• In this room, you must walk ONLY where the lightning goes (it does not hurt). You can even move if ther is no lightning visible, as long as you don’t stray off of the lightnings path. Take your time and go SLOW. There is NO direct path to the south east exit. You will traverse the entire room on your way there. I went east, then south, then all the way west, then south, then east on my way to the door.
+• Note: There is also a Chorizite Chest in this room in the opposite corner to the exit hallway.
+• Note: Do not try and jump. There is an invisible ceiling and you will simply be portalled back to the start of the dungeon.
+• After crossing the room, sprint over and talk to the Mysterious Portal (be careful of the 2 pillars in the room as well). It will reward you with a Lightning Cloud before portalling you out of the room and dropped at (81.7S, 62.9W) near Candeth Keep.
+• Return once more to the Virindi Delegate located up on the rim of the Obsidian Crater your final rewards.
+@@588
+## Overview
+• You will need access to Singularity Caul to do this quest.
+## Part 1: Vestibule Lock
+• Head to Fortress of Xaa Xiil at 96.5S 95.0W, kill Xaa Xiil, and loot the Twilight Fragment.
+• Kill Archon Traesis for the Caliginous Aegis.
+• Head to the Raven Towers, kill the Greater Void Lord at 94.3S 93.4W, and loot the Raven Fragment.
+• Kill Archon Greis in the South Tower for the Circle of Raven Might.
+• Head to the Raven Hand Spire located at 95.0S 98.2W, kill the Greater Penumbral Horror, and loot the Iniquitous Fragment.
+• Kill Archon Ingfall for the Mitts of the Hunter.
+• Use the Twilight Fragment on the Raven Fragment to get a Combined Artifact Fragment.
+• Use the Combined Artifact Fragment on the Iniquitous Fragment to get a Vestibule Lock.
+• Give the Vestibule Lock to Sarkin Killcrane in Wai Jhou for xp and a repaired Vestibule Lock.
+• Run to the top of the tower in the Nightmare Gate Fortress at 89.7S, 93.3W.
+• Hand the Vestibule Lock to the Nightmare Gate to be teleported into the Nightmare Gate dungeon.
+## Part 2: Nightmare Gate
+• Work your way to the end of the dungeon.
+• Pickup Unreadable Dericost Tome and Journal of High Archon Kraest (Untranslated) from the tables in the two east rooms.
+• There is also a Black Marrow Reliquary at the south near the exit portal that you can loot.
+• Give the Unreadable Dericost Tome to Kuyiza bint Zayi the Translator in Zaikhal to receive the Translated Dericost Tome.
+• Give the Journal of High Archon Kraest and Translated Dericost Tome to Sarkin Killcrane in Wai Jhou to receive Account of the Spear of Mukkir, Journal of High Archon Kraest (Translated) and your rewards.
+• Note: Be sure to have three free pack spaces each time!
+@@589
+## Overview
+Infiltrate the Serpent Burial Grounds.
+
+• Although it's not required, Lockpick skill is recommended for this quest.
+## Walkthrough & Notes
+• Talk to Kraytuss Nallah in Stonehold at 68.8N, 21.7W to flag for this quest.
+• Head to the Serpent Burial Grounds at 67.6N, 25.3W (safe drop).
+• From the drop, continue north, into a large room with a locked door (800 diff).
+• Pick the door (Lockpick skill, diff 800 before debuff), and jump across the acid pit.
+• Note: If you do not have lockpick, you can take the side hallway for a longer, more difficult route that ends up at the Warding Crystal.
+• Continue forward and work your way down to a room containing a Warding Crystal.
+• Kill the Warding Crystal and take the door that opens to the east.
+• Continue through the linear dungeon until you come to a ledge with an acid pool below.
+• When your group is ready, jump down into the acid and quickly run forward into the room.
+• Tip: If you stay somewhat close to the acid pit after jumping, you can avoid drawing aggro from all of the enemies at once.
+• Clear the spawn, and kill Shikken Moriyaki.
+• Tip: Have a mage debuff Shikken Moriyaki's weapon.  He can hit very hard otherwise.
+• Once dead, loot a Bone Fragment from Shikken Moriyaki from the corpse of Shikken Moriyaki.
+• Also loot a 2 use Legendary Key from the Sclavus enemies.  Each Sclavus drops one.  Shikken Moriyaki also drops 2 keys.
+• Use the keys on the nearby chests, then portal recall back to Stonehold.
+• Give Kraytuss Nallah the Bone Fragment from Shikken Moriyaki to receive your rewards.
+@@590
+## Overview
+• To access this quest, you must first find a Sezzherei's Lair (Portal Gem) dropped by Fallen Creatures on the Singularity Caul and in the Valley of Death.
+## Walkthrough & Notes
+• Use the gem in an open space. A portal (no recall) is summoned.
+• Enter Sezzherei's Lair, the drop is safe.
+• The dungeon is short, except the drop room, there is only a hallway going down, and a larger room with Sezzherei, and 4 other Margul: a Biaka, a Helcan Margul, a Hellion and a Graal Margul.
+• The smaller Margul spawn with Sezzherei, so if you take too much time to kill them, you may find them spawning all at once whilst attacking the boss!.
+• If solo or with a small group, lure them out one by one. Use lightning attacks, or cold if you don't have lightning.
+• Loot the Salvager's Helm and a Sezzherei Slayer Token from the boss. It drops 6 per kill.
+• Return to Agent of the Arcanum, and hand him the token to get the title.
+@@591
+## Overview
+This quest was one of the "appetizers" in the The Rise of the New Singularity Story Arc.
+
+If you can survive the fall, much of the dungeon can be skipped by jumping into the pit rather than across it. If you can deal melee damage or magical damage that does not require line-of-sight, you can kill and loot Dirrich through the grates at the bottom of the pit. As long as its corpse is next to the grate you should be able to loot it.
+## Walkthrough & Notes
+• Head to the Stable Rift at 8.0N, 50.4E.
+• Route: Lytelthorpe to North Lytelthorpe Villas at 2.2N, 50.5E. From the settlement run northeast to the dungeon.
+• Kill the Rifts outside the dungeon until you get a message saying you feel changed.
+• Enter the mostly linear dungeon, do not jump into any pits
+• Kill Dirrich, the Warden, loot the Shackles of Obedience and an Obsidian Shard (Dirrich's Journal) from his corpse.
+• Bring the Shard to Diyas al-Yat to get it translated and receive Dirrich's Journal
+• Bring the Shackles to Josef in Martine's Retreat for an experience reward.
+@@592
+## Overview
+• To start this quest, You must have completed the first 3 quests of the Whispering Blade Faction to begin this quest.
+## Walkthrough & Notes
+• Speak with Mekhmet at 59.7S, 88.2W in Ayan Baqur to be flagged to enter the dungeon.
+• Travel south to the Shade Iron Mine at 65.0S 87.6W.
+• Near the end of the dungeon there are three branches going south. Each branch has a cluster of Viamontian Ore Collectors that drop a Shade Iron Ore Hammer. If you have a large group you can split up amongst the branches to save time.
+• Past each cluster of Ore Collectors is a Shade Iron Ore Deposit. Use the hammer on the deposit to extract a Shade Iron Ore Sample.
+• Return to Ayan Baqur and give the sample to Mekhmet to receive your rewards.
+@@593
+## Overview
+• Recommended items and pre-quests: Sanctuary Recall (or Invitation Ithaenc Cathedral from a Wedding Planner), Shadowfire Isparian Wand, Gems of Stillness. None of these are required, but will make your life MUCH easier.
+## Walkthrough & Notes
+• Head on over to the Falatacot Vault at 74.7S, 98.2E. It is a short run from the Abbess, just down the shore. The drop is safe, if you need to buff. The dungeon is quite simple. There is only one route through the dungeon, just make your way down however you need to. The easiest method is to run right by all the creatures (a run rare and high melee defense will help you here). Use dispell potions or Gems of Stillness as necessary if you brought some (recommended). Once at the end, you will be faced by Count Dardante and multiple Twisted Shadows. If you have your Shadowfire, you can vuln the Count and kill him in a short amount of time. If you don't, you are in for a much longer and harder battle.
+• Once Count Dardante is killed, loot the Falatacot Vault Key from his corpse, and use that to unlock the Falatacot Vault. Make your way down to the end and pick up the Falatacot Soul Trap from the ground.
+• Head back to Abbess Zik'Lir and hand the Soul Trap to him.
+• Again, it is a short run to the Shadow-Infested Black Spear Temple at 76.83S, 93.79E. Unlike the Ruschk Aspect dungeon, the Shadow-Infested Black Spear Temple is identical to the Mukkir Infested Black Spear Temple. The drop is safe, so rebuff as necessary. You can avoid 90% of the traps in this dungeon by hugging the walls, and jumping over intersections.
+• Hold to the right wall until you reach a room of Falling Rocks. You can avoid these rocks by hugging the left wall. If you have under 300 HP, you will most likely be one shot if hit. After the rock room, follow the left wall to a large room with a ramp and multiple exits. Take the west exit. Make your way down to a second room, and take first south exit. Take the left hall, and follow the left wall. At the next split, take the left again. Keep to the left wall until a 3-way. Take the middle hallway. Take four lefts through three 3-ways, and one 2-way split. Take the middle passage through the following two 2-way splits, then the next left. Take two rights, a left turn, and a right until you reach a ledge. Simply take a full running jump straight (with a triple axle, if you like), across to the next ledge. Turn around 180 degrees, and repeat. If you fall, it is a straight shot back to the ledge, but it is well-guarded, so avoid doing so. After the second jump, simply waltz right down the tunnel and enter Grael's Chamber.
+• Once inside Grael's Chamber, you will run to a ledge. The Shadow Aspect of Grael is down inside the pit, out of radar reach. There are multiple ways to defeat him easily:
+• Go all out and hope no one dies.
+• Stay on the ledge, and have melees cast Imperil 1 on him, while mages and archers rain missiles down on him.
+• Jump down, stand on opposite sides, and use wall spells (Tusker Fists works with a Shadowfire and Bludge Vuln, it is very effective). He will run in between the two sides, and this limits his offensive ability.
+• Push him in to a corner to avoid melee attacks.
+• Pray he glitches.
+• Note: Grael can be solo'd by a combination of methods #2 and #5, or #1 and #4.
+• When the aspect dies he casts Dark Vortex, a ring spell which quickly drains your health. Watch your health and back off to a safe distance as soon as you can.
+• From his corpse, retrieve a Falatacot Chest Key, and a Shard of the Black Spear. Enter the trophy room, and use your key on the Falatacot Chest. It will spawn a random Rare item, and high quality loot. The Rare item is generally tier 2 or higher, but it is possible to get lower tiers as well.
+• Once everyone has pulled their items, head back to Abbess Zik'Lir, and give her the Shard of the Black Spear.
+• Now that you have your nifty new spear, bring the Shadow Aspect Slayer Title Token you received to Soju Bo-Ki in Ayan Baqur.
+• The Mukkir Slayer Stone can be used on a loot-generated weapon to give it the "Mukkir Slayer" effect, alternatively it can be given to Soju Bo-Ki for xp.
+@@594
+## Overview
+• Quest five in the Shadow Invasion chain.
+• After completing this quest, you must wait 20 hours? before you may begin the 6th quest: Tou-Tou Blockade.
+## Walkthrough & Notes
+• You must first make a decision whether to aid the shadows, or defend the town against them.
+• Defending the town will give the "Bright Knight" title, aiding the shadows will give the "Shadow Soldier" title. All other rewards are the same.
+## Siding with Isin Dule
+• Isin Dule will ask you to kill 3 of the Shadow Vortexes that are surrounding Tou-Tou at 28.0S, 96.2E and 28.5S, 95.5E.
+• Head to Tou-Tou, defeat 3 Shadow Vortexes and return to Isin Dule.
+• You will then be sent to Asheron for your reward. Speak to Emissary of Asheron (Asheron's Castle).
+## Siding with Black Ferah and Ler Rhan
+• Black Ferah will send you to speak to the Shadow Captain in Tou-Tou at 27.9S 95.6E.
+• Then speak to the Shadow Soldiers nearby to spawn Soldiers to complete the kill task.
+• Kill 15 Soldiers, and then speak to Ler Rhan in The Shadows.
+
+Notes
+• Killing a Vortex is easiest with an archer. Mages get quite a few resists. Melee's have to contend with the other spawn.
+• Perching on the Meeting Hall works well too.
+## Isin Dule
+Isin Dule tells you, "This may be one of our last chances to hold back the shadow advances on the town of Tou-Tou. Go there and destroy several of the Shadow Vortex which have moved in around the edges of the town."
+## Black Ferah
+Black Ferah tells you, "We have setup forces at the edge of town."
+  Black Ferah tells you, "Find the Shadow Captain and provide her with any assistance she needs."
+## Completing Isin Dule's task
+Isin Dule tells you, "Excellent work soldier. I ask you to inform Asheron both of what is happening in Tou-Tou and the feat you achieved there. I think the time for action has arrived."
+
+  Asheron tells you, "The shadows are surrounding Tou-Tou and beginning an assault?"
+  Asheron tells you, "Isin Dule is correct. We must form a plan for action and end the madness that has gone on for far too long."
+  You've earned 350,000,000 experience.
+  You've earned 30,000 Luminance.
+  You have been awarded the title of "Bright Knight".
+  Asheron gives you Fortified Mana Forge Key.
+
+  Asheron tells you, "Your efforts against the shadows are greatly appreciated."
+  Asheron tells you, "I think Isin Dule is right and we can no longer stand idly by."
+
+  Isin Dule tells you, "We managed to slow down the shadow assault on Tou-Tou. I fear it is not enough and that a much larger action is needed."
+## Shadow Captain
+Shadow Captain tells you, "Black Ferah sent you to assist in the siege efforts?"
+  Shadow Captain tells you, "We are working on bringing Shadow Vortexes to the surface."
+  Shadow Captain tells you, "You may want to stand back. These things have a mind of their own."
+  Shadow Captain tells you, "As you can see, I am all set over here. However, the other Shadow Soldiers have been encountering resistance."
+  Shadow Captain tells you, "Go assist them and kill off anyone that tries to stop them."
+
+  Shadow Soldier tells you, "Come to help with the siege?"
+  Shadow Soldier tells you, "You'd better be ready for this."
+## Completing Black Ferah's task
+Ler Rhan tells you, "Isin Dule still thinks he has any chance of stopping our forces? That fool."
+  Ler Rhan tells you, "He never was the strong one, and he is even weaker now."
+  Ler Rhan tells you, "Soon we shall corrupt this land and all who have served us will gain great power."
+  You have been awarded the title of "Shadow Soldier".
+  You've earned 370,999,979 experience.
+  You've earned 31,799 Luminance.
+  Ler Rhan gives you Fortified Mana Forge Key.
+@@595
+## Quest Overview
+Originally, this quest was part of a Live Event during the Grael Story Arc. The portal opened up during the From the Darkest Depths event and remained open until it was retired during the Filling in the Blanks event.
+
+During the Shadow Raids, Shadow Shards could be gathered to obtain a device. Turning in this device and the Amulet after killing the Shadow Vortex to Riordin Nightbane gave the Grael's Claw, a mukkir slaying UA weapon.
+## Walkthrough
+• Travel to Arwic. Near the town is a pit with the portal to Shadow Breach
+• In this pit, there are a few Barbaric Panumbral Mukkir, higher level Shadows and the Makkar, a level 235 boss Mukkir.
+• Makkar and the Barbaric Panumbral Mukkir drop about 5 Amulet of Dark Rage each.
+• Wear this Amulet to be able to enter the portal
+• The dungeon is rather small. On the way, you encounter a few Shadows and Mukkir.
+• At the end of the corridor, the Shadow Vortex can be seen across a grate
+• Kill the Shadow Vortex.
+• Enter the portal back to Arwic which spawns when it dies, this flags you for the reward
+• Hand the Amulet to Sarkin Killcrane for your reward
+@@596
+## Overview
+• This quest requires at least 2 players/teams to complete.  There are two separate dungeons, each of which have levers that open doors in the other dungeon.
+## Walkthrough & Notes
+• For this walk through, instructions for Team 1 refer to those players that enter the Upper Shade Stronghold (26+), and instructions for Team 2 refer to those players that enter the Shade Stronghold (31+).
+• Note: The rewards on this quest are split. Team 1 will receive the Shadow Captain's Heaume, and Team 2 will receive the Heart of Shadow.
+## Part 1: Upper & Lower Shade Stronghold
+• From Crater Lake Village, take the Stone Triad Dell portal at 66.2N, 14.3E, and run to 73.5N, 0.2W.
+• Team 1: Enter the Upper Shade Stronghold at 73.5N, 0.2W.
+• Team 2: Enter the Shade Stronghold at 73.5N, 0.2W.
+• Team 1: From the drop, head North and flip the lever on the North wall, which opens the first door for Team 2.  Continue down the linear hall until you reach the next lever activated door.
+• Team 2: From the drop, head north through the first open door (Team 1 opened it), and flip the lever on then North wall, which opens the first door for Team 1. Continue down the linear hall until you reach the next lever.
+• Both dungeons are relatively straight and linear. Repeat the lever, door relationship back and forth until both parties reach rooms with a portals to the Upper Heart of Darkness and Heart of Darkness respectively.  Take the portals.
+• Note: When you get to the lava pits, jump over them, don't jump in them.
+## Part 2: Upper & Lower Heart of Darkness
+• Team 1: From the drop, head South and use the second (middle) lever on your left, which opens the first door for Team 2.
+• Team 2: From the drop, head North and use the first lever on your left, which opens the first door for Team 1.
+• Team 1: Continue to move through the hallway until you get to a small 4-room offshoot, each of which contains a lever.  Use the southwest most lever to open the final door for Team 2.
+• Team 2: Once through the door, take your first left at the bottom of the ramp and use the lever to open the next gate for Team 1.
+• Team 1: Once through the gate, continue until you reach the final room, where you'll the final lever on the North wall (under the statue).  Flip the lever for Team 2, then kill the Upper Shadow Heart Leader and loot the Shadow Captain's Heaume from his corpse (drops 1 per kill).
+• Team 2: Head through the last door, run down the ramp, and kill the Lower Shadow Heart Leader. Loot the Heart of Shadow from the ground nearby.
+
+Notes
+• If you visit the optional quest starter, Chosen of Asheron, he will hand you the texts: Asheron's Second Missive and Instructions (Sepulcher of the Hopeslayer).
+@@597
+## Overview
+• Quest one in the Shadow Invasion chain.
+• After completing Shadow Invasion, you must wait 20 hours? before you may begin the 2nd quest: Strange Crystal Quest.
+## Walkthrough & Notes
+• Run to The Shadows dungeon at 29.5S, 94.2E near Tou-Tou.
+• From the drop, head down 14 flights of stairs. Head north at the first intersection, then east at the second.  Take the first passage to the north, and then again to the east.  Finally, run straight until you see a large room with a pillar of rock in the middle.
+• Note: In order to pass through the hallways, you will have to take down at least one Void (door) that blocks your route.  Attack the door with a fire rend on full speed for maximum damage.  It is possible for archers to perch the door from across the room without being attacked by shadows.
+• Run up the ramp around the pillar and speak to Ler Rhan at the top.
+• He will give you a Message from Ler Rhan to Black Ferah.
+• Bring the message to Black Ferah for your rewards. Located outside Tou-Tou at 29.2S 95.8E.
+• If you first bring the message to Isin Dule and then to Ferah, you will receive a different title reward (see below).
+## Opening Dialog
+Isin Dule tells you, "I do not have time for idle chat, citizen. A shadow spire has appeared near Tou-Tou and we must discover the cause of this incident."
+## Defeating Shadow Children
+You hear a childish voice say, "They wait... no longer..."
+
+  You hear a childish voice say, "One betrayal leaves two remaining. Two who are stronger than ever before."
+
+  You hear a childish voice call upon the name of Ler Rhan, but the voice is faint and trails away into silence.
+## Ler Rhan
+Ler Rhan tells you, "You've survived to make it this far. Perhaps you have skills we could put to use."
+  Ler Rhan tells you, "Take this message to Black Ferah at her scouting post near Tou-Tou."
+  Ler Rhan tells you, "If you fail to do this, do not return."
+  Ler Rhan gives you Message from Ler Rhan to Black Ferah.
+
+  Ler Rhan tells you, "Either deliver that message to Black Ferah or suffer a fate worse than death."
+## Showing the message to Isin Dule
+You allow Isin Dule to examine your A message from Ler Rhan to Black Ferah.
+  Isin Dule examines the message carefully.
+  Isin Dule tells you, "Ah, most interesting. This explains the spire that has appeared near Tou-Tou and the beginning of the generals' plans."
+  Isin Dule tells you, "Bring this to Ferah so that they do not suspect we have received this information."
+  Isin Dule tells you, "You must bring this message to Ferah before they realize you have slipped the information to us. Hurry!"
+## Giving the message to Black Ferah (After first showing it to Isin Dule)
+You allow Black Ferah to examine your Message from Ler Rhan to Black Ferah.
+  You hand over 1 of your Message from Ler Rhan to Black Ferah.
+  Black Ferah tells you, "So Ler Rhan wants us to hold our attack for now. I have to wonder what he is waiting for, but I trust his lead on this."
+  Black Ferah tells you, "I have no further need for you. Leave this area and don't confuse that with a suggestion."
+  You've earned 350,000,000 experience.
+  You've earned 30,000 Luminance.
+  You have been award the title of Guiding Light
+  Black Ferah gives you Fortified Mana Forge Key.
+## Giving the message to Black Ferah (Without first showing it to Isin Dule)
+You allow Black Ferah to examine your A message from Ler Rhan to Black Ferah.
+  You hand over 1 of your Message from Ler Rhan to Black Ferah.
+  Black Ferah tells you, "So Ler Rhan wants us to hold our attack for now. I have to wonder what he is waiting for, but I trust his lead on this."
+  Black Ferah tells you, "I have no further need for you. If you keep up this kind of loyalty then perhaps we can use you in our ranks when the time comes."
+  You've earned 350,000,000 experience.
+  You've earned 30,000 Luminance.
+  You have been award the title of Clouded Soul
+  Black Ferah gives you Fortified Mana Forge Key.
+@@598
+## Walkthrough & Notes
+• Kill 15 Shadow Flyers in Tou-Tou.
+• Return to the Umbral Guard for your rewards.
+
+;Notes
+• Shadow Flyers on the periphery of Tou-Tou will not count towards the task.
+## Dungeons & Maps
+No related dungeons.
+@@599
+## Walkthrough & Notes
+• Kill 25 Shadows in Tou-Tou.
+• Return to the Royal Guard for your rewards.
+
+;Notes
+• Shadows on the periphery of Tou-Tou will not count towards the task.
+• Tou-Tou Shadows include:
+• Panumbris Shadow (Level 240)
+• Shadow's Breath
+• Shadow Flyer
+• Void Lord (Level 240)
+• Shadow Vortex (Tou-Tou)
+## Dungeons & Maps
+No related dungeons.
+@@600
+## Overview
+Riordin Nightbane in Wai Jhou is a member of the shadow hunting group, the Knights of the Golden Flame. They are opposed to the Order of the Raven Hand and he wants you to find statues that the Raven Cultists have built in the Valley of Death.
+## Walkthrough & Notes
+• Go to the Valley of Death and search for a Shadowy Statue of the Hopeslayer.
+• Use the Statue and 2 Void Knights (shadows) and 2 Raven Augurs (humans) will spawn.
+• Kill the Shadows and Augurs and check their corpses for a Small Shadow Statue of the Hopeslayer.
+• Note: The drop rate is very high. Maybe 20% or more.
+• Continue finding statues and killing until you collect 3 statues total.
+• Bring the three statues to Wai Jhou and give them to Riordin Nightbane who resides on the 2nd floor of the tower.
+• Note: If you turn in anymore statues before the week timer is up then you will get an M trade note rather than xp.
+## Dungeons & Maps
+No quest dungeons.

@@ -1,0 +1,1113 @@
+@@161
+## Overview
+Assist Morgethais in defeating the Curator of Torment.  This quest involves visiting most of the Rynthid Infested Plains.  A small group can do the first part of the quest and then the rest of the group can join.
+
+• This quest effectively ended the Curator of Torment storyline which ran from March - October 2013.
+## Part 1: Destroying the 4 Crystals
+• Morgethais will ask you to assist him in destroying 4 Sanctum Warding Crystals located throughout the Rynthid Infested Plains. These crystals must be destroyed to spawn the portal to the Catacombs of Torment (62.31S, 65.52W).
+• When all 4 crystals have been destroyed within the same hour, a global will appear letting players know that the final dungeon is now open.
+• It does not matter in what order you kill the crystals.  Players can split up and destroy them separately to save time.
+• Each crystal takes 1 hour to respawn.
+• As soon as even 1 of the crystals respawns, the portal to the Catacombs of Opposition will close.
+• Beware!  If the landblock the crystals are in resets, the crystals will respawn!  It is recommended to keep a character in the outside landblock while the quest is being run.
+• Of the 4 crystals, 2 can only be reached by going up the platforms, and the other 2 can be reached from the ground.
+## Platform Crystal #1: Platforms of Torment
+• Make your way to the access ramp at 62.5S, 65.4W to begin climbing the platforms.
+• To get to the first dungeon, head up the ramp. Make a full power jump across to the southern platform, then take the west ramp. Head north to the T intersection, and turn west and head into the Path of Torment portal.
+• the dungeon drop is HOT!
+• Inside, head west and exit the room, then turn south. At the next split, head south.
+• Continue west (from/past the southern hallway leading to the crystal) until you come to a large room. In here, head northeast and take the far east exit, then bear south all the way to the Platforms of Torment portal.
+• Note: The portal drops outside on the next higher series of platforms (Platforms of Torment).
+• The Sanctum Warding Crystal can be found not far from the drop at 62.0S 65.9W).  It is on the very large platform directly ahead.
+## Platform Crystal #2: Platforms of Rage
+• From the first platform crystal, head south and down the ramp. Take the next ramp heading east and up into the Path of Rage portal.
+• In the dungeon you will come to a large room. Take the first exit on the right bearing west.
+• After exiting the large room (or talking to the crystal) head east, then take the right bearing south. When you come to a 4 way split, head east until you come to a large room. In here, take the first left heading east. At the next split, head east and continue to the Platforms of Rage portal.
+• The drop is VERY hot!!
+• On the platforms, the crystal can be found by following the ramps down from the drop location (63.1S, 66.7W).
+• If you are with a small group, it is easier to just run directly to the crystal instead of fighting the many mobs on the large platform.
+• At the path split, it does not matter if you go left or right, both paths meet up at the crystal.
+## Ground Crystal #1: Ground Level
+• This crystal is located at 62.77S, 65.98W on the ground.
+• Note: The crystal is not far from the portals for the Seed of Power quest and the inner Obsidian Plains.  If necessary, re-group there before moving in to attack the crystal.
+## Ground Crystal #2: Platforms of Sorrow
+• This crystal is located on the Platforms of Sorrow, but can be reached by jumping to the platforms from a cliff on the ground.
+• From the first ground crystal, head up the nearby cliff and do a full power jump to the two nearby platforms.
+• Note: You will need to have high jump skill in order to make the jump.  Mages will have difficulty without a jump cantrip.
+• You will land on two platforms which are connected by a single ramp.  The platform with the crystal is just below.  Jump down to it and destroy the crystal.
+When all 4 crystals have been destroyed, a green global message will appear letting players know that the wards have been dropped, and the portal to the Catacombs of Torment (62.31S, 65.52W) has appeared.  The portal is located in the center of the Rynthid Infested Plains area on the ground.
+## Part 2: The Catacombs of Torment
+• When you enter there will be a surface portal behind you, and a portal to the Inner Sanctum on your right.
+• Accidentally going through the surface portal may cause you to be locked out should one of the crystals respawn.
+• The Inner Sanctum portal is a portal to return to the final fight should you die. This only applies if the crystals are all still dead and you can get back into the Catacombs.
+• Inside the catacombs you will enter in a large room. Make your way through it exiting west.
+• Take the first right turn (heading north) and at the next split turn right (north) and at the next split head north once more.
+• As you come to the next split take a right (west) and eventually you will come to a large room.
+• Proceed through the room heading south west, and exit to the west (taking the left of the 2 exits).
+• Head around and down the ramp and continue following the hall. Take the second hallway that you come to on your right (heading north).
+• At the next split, stay left (north east) until you come to another large room.
+• Head through the room heading south east, and eventually exiting to the east.
+• Follow the hall once again through a series of small looping corridors. Ignore the 2 hallways leading to the left, and instead turn right heading west.
+• Take the first turn on your left (heading south), followed by an immediate right (heading west), followed by an immediate left (heading south).
+• Down the hall you will find a room with a Lothus Slayer, a Lothus Archmage, and a portal to the Inner Sanctum.
+• Note: The drop of the Inner Sanctum is safe.
+## Part 3: The Inner Sanctum
+• Upon entering, the players will see the Curator of Torment NPC standing in the middle of the room. The room is completely safe for rebuffing until someone talks to him to trigger the final fight.
+• After talking to the Curator, there will be a series of waves of enemies, which culminates in a showdown with the Curator itself.  The first 2 waves of enemies are timed fights and last exactly 5 minutes total.  It is possible to use a wall strategy in the far hallway to minimize the difficulty of the battle for smaller groups.
+
+• In the first spawn players will fight Suppression Rifts, Containment Dolls, Lothus Servants, and Marionette Knight of Torments.
+• In the second spawn, players will face Rynthid Minions, Rynthid Minion of Rages, Rynthid Slayers, Lothus Slayers, Lothus Servants, Marionette Knight of Torments, Ravaging Rynthid Sorcerers, and Lothus Archmages.
+• After 5 minutes, any remaining enemies will despawn and 4 Lothus Guardian of Torments will appear. As each one is killed a small message will appear about the guardians dropping a Sanctum Summoning Crystal.  Destroy each crystal as it appears. Once all the Lothus Guardian of Torment are killed, the Curator of Torment will spawn.
+• Summoning Crystals spawn monsters until they are destroyed. Killing them will make the fight easier for the group. When the summoning crystals are all destroyed, the Curator of Torment makes his appearance.
+• When the Curator of Torment dies, a green global message appears, and he can be looted for a Shard of the Curator of Torment's Mask - he drops 20 of them. If needed, he will respawn in NPC-form just a few minutes after his death.
+• After collecting a shard, head north. The portal door that was blocking the path will now be open. Simply jump across the lava to the platform on the other side to collect your rewards.
+• Should you miss the jump do not worry. The pit is not very dangerous and easy to escape using a shift jump.
+• On the ground players will find the Rynthid Tentacle weapons, along with a Legendary Key (5 uses).
+• Once you have looted a weapon and used your kry, head back to Morgethais at the Encampment near Rynthid Infested Plains for your rewards.
+@@162
+## Walkthrough & Notes
+• Head to Dark Isle and go to the cave at 86.9N, 59.7E.
+• Take all rights to go down the branch with Sclavus Acolytes of T'thuun.
+• Kill Vaeshok.
+• Return to the Faction Stronghold NPC for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+[Society NPC] tells you, "I have a task suitable for one who has visited the Dark Isle. Listen, and I shall instruct you."
+  [Society NPC] tells you, "There is, upon the Dark Isle, an undead Ruschk named Vaeshok. He has thrown off the mantle of his former master, and now seeks to serve a new master - the dark power behind the Blight."
+  [Society NPC] tells you, "Go and defeat him, then return to me. I shall know if you have succeeded."
+## Completing Quest
+[Society NPC] tells you, "you have succeeded in my task. Very admirable. Take these in recognition of your service to our Society. Vaeshok may again be a threat to us in a week's time. Return then if you wish to defeat him again."
+  [Society NPC] gives you 10 [Society] Commendation Ribbons.
+  [Society NPC] gives you 4 [Society] Trade Tokens.
+@@163
+## Walkthrough & Notes
+• Enter the Copper Legion Keep at 12.1N, 0.6E
+• Go forward, use the torch to open the first door.
+• West exit, up one level.  Lever at SE exit open south door on main floor.
+• Go east to Kill a Copper Legion Quartermaster and loot a Copper Legion Quartermaster's Key, then west to loot the chest.
+• Kill the Copper Legion Doorkeeper and loot a Copper Legion Door Key.
+• Kill Captain Ramelle and loot a Copper Invader Lord Helm, Dispatch to Captain Ramelle, and a Corcima Castle Copper Ward Portal Gem.
+• Use the gem and enter the summoned portal.
+• Kill the Copper Legion Castellan and loot the Royal Blood and the Copper Knight Medallion.
+• Use the Royal Blood on the Copper Invader Lord Helm to get a Blooded Copper Invader Lord Helm.
+• Hand the Copper Knight Medallion to Jun Sawashima for the xp reward
+@@164
+## Walkthrough & Notes
+• Enter the Gold Legion Keep at 13.8N, 2.0E
+• Keep going S.
+• Kill the Gold Legion Doorkeeper and loot a Gold Legion Door Key.
+• Go east to kill the Gold Legion Quartermaster and loot a Gold Legion Quartermaster's Key, then loot the Gold Legion Quartermaster's Chest.
+• Open the door.
+• Kill Captain Aurachon and loot a Gold Invader Lord Helm, Dispatch to Captain Aurachon, and a Corcima Castle Gold Ward Portal Gem.
+• Use the gem and enter the summoned portal.
+• Kill the Gold Legion Castellan and loot the Royal Blood and the Gold Knight Medallion.
+• Use the Royal Blood on the Gold Invader Lord Helm to get a Blooded Gold Invader Lord Helm.
+• Hand the medallion to Jun Sawashima for the xp-reward
+## Trivia
+When this quest was first introduced in the Throne of Destiny expansion, the Viamontian legions and their leaders attacked Zaikhal proper where they were defeated by players.
+
+|[Player Name] has slain Captain Balanchi, one of the commanders of the Viamontian invasion! Without their leader, the Platinum Legion returns to its underground fortress and ceases to menace the land near Zaikhal.
+
+|[Player Name] has slain General Corcima, the commander of the Viamontian invasion! The last of the Viamontian invaders vanish from the roads near Zaikhal.
+@@165
+## Walkthrough & Notes
+• Enter the Platinum Legion Keep (100+) at 16.5N, 0.6E
+• Move through the dungeon until you reach a locked door. Use the lever on the platform above (North Wall) to open the door and then continue down the hall.
+• Again, move until you reach a room with another locked door. Use the lever on the pillar before the door to open it and move up the ramp.
+• At the top of the ramp, use the Torch (lever) to open the 2nd locked door and enter the hallway.
+• As you enter a room at the end of the hallway, there will be a cutback hallway to your right.  Head down this hallway, kill the Platinum Legion Quartermaster, and loot the Platinum Legion Quartermaster's Key.  At the end of this hall use the key on the Platinum Legion Quartermaster's Chest to get some decent treasure-generated loot.  Backtrack to the the cutback entrance to continue the quest.
+• Continue down the North West hallway until you reach the Platinum Legion Doorkeeper, kill him loot the Platinum Legion Door Key and enter the nearby door.
+• At the end of the hall, kill Captain Balanchi and his Platinum Legion Bodyguards, then loot a Platinum Invader Lord Helm, Corcima Castle Platinum Ward Portal Gem and Dispatch to Captain Balanchi from Captain Balanchi's corpse.
+• When everyone is ready, Use the Corcima Castle Platinum Ward Portal Gem to summon a portal to Corcima Castle. Enter the portal.
+• Note: The portal is a hot drop.
+• Once everyone is inside the Corcima Castle, kill the Platinum Legion Castellan nearby and loot Platinum Knight Medallion and Royal Blood from his corpse. Everyone in the fellow needs a medallion and the blood, so you may need to kill him several times, the respawn is pretty fast.
+• Next, find General Corcima deeper in the courtyard and loot a Shard of Corcima's Armor from his corpse. He also drops 1 vial of Royal Blood and a Dispatch to General Corcima.
+• Return to Jun Sawashima at 44.1N, 43.4W in Plateau Village and hand him your Shard of Corcima's Armor to receive the Coat of the Zaikhal Defender.
+• Also hand the medallion to Jun Sawashima for experience reward.
+• Apply the Royal Blood to your Platinum Invader Lord Helm to create a Blooded Platinum Invader Lord Helm.
+## Trivia
+When this quest was first introduced in the Throne of Destiny expansion, the Viamontian legions and their leaders attacked Zaikhal proper where they were defeated by players.
+
+|[Player Name] has slain Captain Balanchi, one of the commanders of the Viamontian invasion! Without their leader, the Platinum Legion returns to its underground fortress and ceases to menace the land near Zaikhal.
+
+|[Player Name] has slain General Corcima, the commander of the Viamontian invasion! The last of the Viamontian invaders vanish from the roads near Zaikhal.
+@@166
+## Walkthrough & Notes
+• Enter the Silver Legion Keep at 13.5N, 1.5W
+• Keep going S to a large room with a plateau
+• Go straight to kill a Silver Legion Quartermaster and loot a Silver Legion Quartermaster's Key, then proceed south to loot the chest.
+• Use the lever on the top level in the bigger room to open the door to the E.
+• Kill the Silver Legion Doorkeeper and loot a Silver Legion Door Key.
+• Kill Captain Argenne and loot a Silver Invader Lord Helm, Dispatch to Captain Argenne, and a Corcima Castle Silver Ward Portal Gem.
+• Use the gem and enter the summoned portal.
+• Kill the Silver Legion Castellan and loot the Royal Blood and the Silver Knight Medallion.
+• Use the Royal Blood on the Silver Invader Lord Helm to get a Blooded Silver Invader Lord Helm.
+• Hand the medallion to Jun Sawashima for the xp reward.
+## Trivia
+When this quest was first introduced in the Throne of Destiny expansion, the Viamontian legions and their leaders attacked Zaikhal proper where they were defeated by players.
+
+|[Player Name] has slain Captain Balanchi, one of the commanders of the Viamontian invasion! Without their leader, the Platinum Legion returns to its underground fortress and ceases to menace the land near Zaikhal.
+
+|[Player Name] has slain General Corcima, the commander of the Viamontian invasion! The last of the Viamontian invaders vanish from the roads near Zaikhal.
+@@167
+## Overview
+"Delve into Claude's mind and discover the secrets it holds."
+
+;Prerequisites
+• The following only needs to be gathered by one person such as the quest leader.
+• You will need a Virindi Essence (Red) taken from the Virindi, Artifex of the Singularity. The Virindi can be found at the western end of the Artifex Collegium at 91.9S 93.7W on the Singularity Caul.
+• Note: The wiki map does not show a west end. Head west at the intersection for the north and east sections.
+• You will also need Atuakeh Dust. The dust is made by using high skill Alchemy skill to grind a Atuakeh Plant found on the Northern Ahurenga Plains.
+## Part 1: Delving into Claude's Mind
+• Make sure your fellow is together, and have your quest leader give the Atuakeh Dust to the Keh Fire (inside the tent).
+• This locks the fellowship, and you'll have one hour to complete the quest from here.
+• Have the whole fellow wait at the portal drop while the quest leader takes the Virindi Essence to Claude the Archmage, who is in the north part of the dungeon. Once you hand the Virindi Essence to Claude, the fellowship is portaled to the next part.
+• Have your quest leader talk to the Claude NPC, which will trigger spawns of Virindi.
+• Everyone should kill, but not loot while the quest leader picks up five unqiue essences:
+• Essence of Conformity
+• Essence of Loyalty
+• Essence of Order
+• Essence of Selflessness
+• Essence of Stasis
+• Once you have all 5 essences, give them to the Claude NPC, and your fellow will be portaled into the next part.
+## Part 2: Exploring the Past
+This section is a shadowy replica of Ayan Baqur.  All the NPCs from Ayan are in this room, however they are replaced by Virindi.
+
+ Take a look at the Ayan Reflection Map in order to get an idea where the proper NPCs are located.
+
+• Have your fellow run down the ramp to the South (left) and setup in the middle of the room.  They should continuously kill everything (and not loot).
+• The quest leader must now find 17 unique reflections on the ground and hand them to the proper Virindi NPCs, which take the place of actual Ayan Baqur NPCs.
+• Reflection of Aaminah
+• Reflection of the Agent of the Arcanum
+• Reflection of Aukherea
+• Reflection of Berkholt
+• Reflection of Claude
+• Reflection of Darym
+• Reflection of Ellimar Jorning
+• Reflection of Jaleh al-Thani
+• Reflection of Khekierea
+• Reflection of Leopold
+• Reflection of Muhiza
+• Reflection of Sang Nen-Kai
+• Reflection of a Scrivener
+• Reflection of Sung Wenxio
+• Reflection of Thiuda
+• Reflection of the Town Crier
+• Reflection of Yuan
+• Note: When you turn in a correct reflection, the virindi NPC will light up.
+• Reflections will only stay in your pack for about 5 minutes, so only pick up and turn in a few at a time.
+• Save the Reflection of Claude for last. If you've turned all your reflections in properly, handing Claude his reflection will portal your fellowship to the next part.
+## Part 3: Witnessing History
+In this section, there will be a memory sequence by some of Dereth's biggest celebrities. You'll catch a glimps of Asheron, Isin Dule, Claude the Archmage, Lord Haranue Amarand, Talaagran Sarian, Lady Aerfalle, and more!
+
+• Have one person run into the middle of the room and hit a floor plate which triggers the memory sequence.
+• Everyone should stand around the edges of the room while the memory plays.  Don't get stuck in the middle.
+• Shadows will spawn after the memory sequence is over, so be prepared to fight. You must kill all the shadows.
+• Once all the shadows are dead, The Path to More Recent Times portal will spawn in the center of the room.  Take it to access the next part.
+## Part 4: The Path to More Recent Times
+• Everyone should stay at the portal drop, and have the quest leader talk to the NPC nearby, which spawns Aerbax's Shadow.
+• Everyone in your fellow stand stand in place and heal while Aerbax's Shadow attacks you.  You will be portaled to the next section automatically within 30 seconds.
+## Part 5: Crossing the Threshold of Darkness
+• Dispell any debuffs, and have one person talk the Claude NPC, which will trigger the spawn of Claude the Dark Archmage.
+• Kill Claude the Dark Archmage and loot a Shadowy Virindi Essence from his corpse.
+• Return the essence to Leopold in Ayan Baqur at 59.2S, 88.3W for your rewards.
+@@168
+## Overview
+The goal of this quest is to find Exploration Markers that have been placed at different locations all over Dereth and its surrounding islands. Some Markers belong to a particular theme (ex. they are found near Festival Stones) but some are completely random locations.
+
+The quest culminated in 100 total markers during the 10th anniversary patch. The reward for all 100 is a global with your name plus a 30 slot backpack.
+## Walkthrough & Notes
+• Speaking with Sean the Speedy will allow you to start using the markers.
+• Find the Exploration Markers.
+• Return to Sean once you find 10 lots of markers for your rewards. Explorer titles are rewarded for every 20 markers, and special titles are rewarded for finding themed markers (listed in brackets).
+## Markers by Patch
+For a listing of markers by location / efficient route rather than by month, see Dereth Exploration/Markers by Efficiency.
+## 10 Markers (Shifting Tactics)
+• 42.2N, 33.7E - Holtburg
+• 42.6N, 57.4E - Olthoi North - On the ridge (Mountain Climber)
+• Cross mountain at 43.2N, 58.0E
+• If you do not have Paradox-touched Olthoi Infested Area Recall you can head to the Arwic Portals at 32.9N, 59.4E, take the Sennon Valley Retreat portal to 52.0N, 64.0E and run south-west approximately 11 clicks to the cross point at 43.2N, 58.1E then run onto the marker at 42.6N, 57.4E.  This marker must be approached from the north.
+• 34.6N, 41.6E - Obsidian Span - On top of the East Ring
+• 3.2N, 71.2W - Fort Tethana (Mountain Climber)  - Approach from the west side
+• From portal drop, cross at 2.3N, 71.8W - 2.5N, 71.9W -  2.8N, 72.0W and 3.1N, 71.8W
+• 52.3S, 67.9E - South Osteth (Mountain Climber)
+• Route: Baishi to South Osteth Peak portal at 52.8S, 67.3E, cross mountain at 53.2S 67.1E
+• 45.3N, 26.7W - Lake Lithanen - Near Plateau
+• Route: Tou-Tou to Dame Tolani Settlement Portal at 30.4S, 94.6E
+• 65.9N, 15.1E - Mount Esper - Crater Rim (Mountain Climber)
+• Route: Go to Jahannan Vault at 49.8S, 15.0E, the exit portal drops close by (non-summon), or run from Crater Lake Village, cross over with a small jump at 66.9N 11.1E
+• 7.9S, 73.1E - Dryreach, center of town
+• 78.5S, 28.2E - Linvak Tukal (Mountain Climber)
+• 85.9S, 79.1W - Withered Atoll - Tumerok hill
+• Route: Run from Candeth Keep or find a portal to one of the Withered Dungeons. (Vile Sanctuary or Ravaged Cathedral)
+## 20 Markers (Unfinished Business)
+• 40.6N, 41.3W - Plateau Village Outskirts- in the top of the tower by the 3 Windmills.
+• Route 1: Buy an Invitation Plateau scroll from a Wedding Planner, use, run to 40.6N, 41.3W.
+• Route 2: From Yaraq or Umbral Halls, take Khayyaban Portal. Enter Oriel Residential Halls at 47.4S, 25.1E, take Plateau portal, run to 40.6N, 41.3W.
+• 12.8S, 58.9W - Izji Qo's Temple - at the top of the Temple
+• Route 1: use the portal device at your mansion.
+• Route 2: Buy Sake, Available in Baishi. From Baishi run to Drunken Madman at 53S, 61E. Give Madman Sake, take portal. From Walled Portals take Outside Accursed Halls portal. From there, leave fort and run north to 12.8S, 58.9W.
+• 0.2N, 80.3W - Slaughterhouse near Fort Tethana
+• Route 1: Run from Teth.
+• Route 2: From South Direlands Portal (62.2S, 77.1E west of Mayoi) drop run to Slaughterhouse portal at 80.6S, 37.5W.
+• 53.6S, 76.6E - Outside Saadia's Retreat near Lin
+• 51.8N, 59.6E - Next to an Olthoi Brood Hive
+• Route: From Arwic to the Far Claw Villas Settlement Portal at 32.9N, 59.4E then run south to to marker at 51.8N 59.6E.
+• 78.1S, 48.7W - center of 1 of 3 SE dires craters
+• Route: Purchase a Invitation Wedding Hall from a Wedding Planner. Take South Direlands Portal inside. From drop, run to to 78S, 45.5W, run west into crater.
+• 9.9S, 86.3E - Outside Tusker Gauntlet, just south of Bobo's waterfall
+• Route: Use the Dangerous Portal Device at your mansion until it drops you on the Tusker Island.
+• 11.5N, 37.9E - Auroch Herd
+• Route: Rithwic to King Pwyll Square at 8.7N, 61.0E
+• 7.9N, 50.8E - Outside Stable Rift
+• Route 1: Run from Lytelthorpe or Rithwic.
+• Route 2: Lytelthorpe to North Lytelthorpe Villas, run to marker.
+• 45.6S, 14.0E - Outside South Tumerok Vanguard Outpost
+• Route: Run from Xarabydun
+## 30 Markers (Who Watches the Virindi?)
+• 83.0S, 93.2E - Camp of the Latzimestal near Ithaenc Cathedral - by the tents where the undead were
+• Route 1: Buy an Invitation Ithanc Cathedral scroll from a Wedding Planner, use, run to 83.0S, 93.2E.
+• Route 2: Use Sanctuary Recall
+• 66.2N, 2.3W - Banderling Castle/Camping Mastery Chest
+• Route 1: Take the Anadil Cottages portal from Crater Lake Village
+• Route 2: Take the Lake Nemuel Settlement portal at 69.56N, 20.16W from Stonehold
+• 6.9N, 2.9E - Near Al-Jalima, next to a petroglyph. Between town and Forbidden Crypts dungeon, near Tamar ibn Rashid and LS.
+• 3.6S, 70.0W - Festival Stone of Gloaming south of Fort Tethana. (Party-Goer)
+• 0.6N, 46.6E - Festival Stone of Seedsow west of Lytelthorpe. (Party-Goer)
+• 28.4N, 43.6E - Festival Stone of Thistledown north of Cragstone along the river near the waterfall. (Party-Goer)
+• 83.0S, 49.2E - Festival Stone of Coldeve east of Kara (Party-Goer)
+• 53.1S, 78.6E - Festival Stone of Morntide west of Nanto (Party-Goer)
+• 19.0N, 61.8E - Empyrean Landmark (Defunct Lifestone?) northwest of Eastham.
+• 40.5N, 78.2W - Bluespire near Tumerok Camp.
+## 40 Markers (What Once was Lost)
+• 86.9N, 59.8E - Dark Isle - Right by Vaeshok's Cave
+• 81.4N, 24.5E - by Northwatch Castle
+• 37.3S, 67.0W - By the Mukkir Infested Black Spear Temple (151+ Mukkir slayer dungeon)
+• Route: use the Dangerous Portal Device to Valley of Death
+• 76.8S, 93.9E - By the Shadow-Infested Black Spear Temple (101-150 Mukkir slayer dungeon)
+• Route: Recall the Sanctuary or a Invitation Ithanc Cathedral
+• 74.0N, 28.5W - By the Ruschk-Infested Black Spear Temple (100 and below Mukkir slayer dungeon
+• Route: Stonehold Portal to Westward Portal (68.6N, 23.2W)
+• 55.7N, 74.8W - On Marae Lassel
+• Route: Danby's Outpost to Central Tuatara Plains Portal at 23.9N, 28.0W
+• 2.6N, 95.2E - Tusker Island Drop
+• 69.9S, 89.9E - Outside the Moarsmen Hideout dungeon on the Vesayen Islands.
+• Route: Run from MacNiall's Freehold.
+• 1.7S, 36.6E - Kayna bint Iswas's Home
+• Route: Lytelthorpe to the Asbel Domain Settlement Poral at 2.2N, 50.4E. Run west to the marker at 1.7S, 36.6E.
+• 48.9S, 81.7E - Nanto North Outpost Advocate Spire
+## 50 Markers (Secrets of the Apostates)
+• 33.9N, 56.6E - Shadow Breach Crater outside of Arwic (Crater Crasher)
+• 15.3N, 68.7W - Shadow March (Crater Crasher)
+• Route: Run from Fort Tethana
+• 66.0N, 12.6E - Mount Esper Crater (Crater Crasher)
+• 64.0S, 63.8W - Center of the Obsidian Plains (Crater Crasher)
+• Route: Use Dangerous Portal Device at your allegiance mansion.
+• 94.8S, 94.8W - Center of Caul Crater (Crater Crasher)
+• 89.9N, 46.4E - Tenkarrdun, the central Aerlinthe caldera.
+• 64.2S, 97.9E - Near Freebooter Keep, in the K'nath valley to the East.
+• 75.9N, 49.0W - Inside Beach Fort
+• 23.2S, 46.1W - Outside the Malignant Tabernacle Dungeon.
+• Route: Run from Izji Qo's Portal Device Drop.
+• 1.4S, 71.9E - Farmer's Hut
+• Route: Run from Dryreach.
+## 60 Markers (Old Ghosts)
+• 92.8S, 52.8W - Moarsman City, Center of the Temple of T'thuun.
+• 38.3S, 34.5E - Former Essence location
+• Route: From Khayyaban, take the Ardent Realm portal.
+• 21.3N, 69.3E - Asheron's Castle
+• 51.2N, 76.3W - North Fork Dam on the Marescent Plateau, just outside the room with The Great Machine
+• 94.2N, 43.0W - Just outside the Thrungus Hole bunker
+• 95.0N, 47.1W - Near Augmentation Realm Upper Level portal
+• 94.1S, 11.1W - Ulgrim's Island, near Hatch
+• 26.7S, 51.0E - Near an old Shadow Spire Crater in the Blackmire Swamp outside Sawato
+• Route: Yanshi to Li-Po Cottages at 10.3S, 45.7E
+• 83.5S, 67.8W - Stone Pillars near Candeth Keep
+• 21.6S, 9.7E - Cactus Stand
+• Route: Al-Arqas to Djinaya Wind Settlement Portal at 33.5S, 13.1E then run northwest to 21.6S, 9.7E.
+## 70 Markers (Picking up the Pieces)
+• 44.5N, 57.4E - Near Paradox-touched Valley, just inside the Empty Paradox Olthoi Cave containing the Paradox-Touched Olthoi Queen's Lair shortcut portal.
+• 20.9S, 60.9W - South of Crystalline Crag.
+• Route 1:  If tied to Crystalline Crag, run from there.
+• Route 2: Drunken Madman to Walled Portals to Accursed Halls, jump walls and run.
+• 22.5N, 48.0E - near the top of the Fallen Shadow Spire of Cragstone
+• 96.3N, 54.6E - At the top of the Ruschk Ice Tower on Dark Isle.
+• Inside dungeon - Crystalline Portal - Near the end of the 110+ dungeon, in the room with the ramp in the lava pool that leads to the Progenitor's Lair portal. (Spelunker)
+• Inside dungeon - Nightmare Gate - At the end next to the BM chest. (Spelunker)
+• Inside dungeon - The Pit - At the bottom of the pit opposite the surface portals. (Spelunker)
+• Inside dungeon - Deeper Catacombs (Black Death Catacombs) - Next to portal to Catacombs of Opposition. (Spelunker)
+• Inside dungeon - Eater Pit 88.8N, 72.6W - At the bottom in the room with the sword Swallower. Route - Use a Silyun portal gem or Silyun portal and run from there. (Quest Flag: Speak to Sir Ginazio in Karlun's Fort at 88.8N 67.8W.) (Spelunker)
+• 52.6S, 62.6W - North of the Chakron Gate portal on the Obsidian Plains
+• Route: Use either the Dangerous Portal Device or Black Spawn Den Portal Device until you reach the Obsidian Plains, then run north to 54.6S, 63.9W to run up onto the hill where the Marker is (52.7S, 62.6W.)
+## 80 Markers (Reclamation)
+• 97.3N, 3.6E - Point Tremblant, the most northern point on mainland Dereth, Outside of Point Tremblant Mansion.
+• Route: Mayoi to Point Tremblant.
+• 88.3S, 34.0E - next to 88.2S, 34.0E - Gotrok Camp.
+• Route: Qalaba'r to Brigands Bay Settlement.
+• 21.4N, 54.0E - Next to the Underground City Dungeon on the Isle of Tears.
+• 96.2N, 60.0W - Outside the Ruschk Iceberg dungeon.
+• Route: Run west from the Fiun Outpost.
+• 25.6S, 57.6E - Behind the Archmage (Male Sho)'s house, northwest of Sawato.
+• 80.4N, 74.0W - Outside the Small Empyrean Vault.
+• Route: Run from Silyun or Westwatch
+• 76.0S 67.1W - At the Forger's Hideout.
+• You must do the Counterfeit Writ quest to reach the Forger's Hideout.
+• 73.8S, 43.9W - At the base of the Assassin's Roost Tower
+• You do not need to to do the Assassin's Roost Quest to reach this marker.
+• Route 1:  Purchase a Invitation Wedding Hall from a Wedding Planner. Take South Direlands Portal inside. From drop, run to to 76.8S, 43.6W, run north into crater.
+• Route 2: Take South Direlands Portal outside Mayoi at 62.2S, 77.1E. From drop, run to to 76.8S, 43.6W, run north into crater.
+• Route 3: Take South Direlands Portal outside Candeth Keep at 88.5S, 66.8W (right outside the gate). From drop, run to to 76.8S, 43.6W, run north into crater.
+• 21.9S, 43.8W - Next to the entrance portal into the Western Power Forge
+• Route: Use the Portal to Kivik Lir's Temple hooked at a mansion and run from the drop
+• 0.7N, 44.7E - Outside Olthoi Chasm
+• Route: Run from Lytelthorpe
+## 90 Markers (Cogs in the Machine)
+• 26.4S, 97.0E - Top of Tou-Tou Lighthouse (Sky Diver)
+• Route: Run from Tou-Tou
+• 42.9N 66.9W - Top of Greenspire Lighthouse (Sky Diver)
+• Route: See Greenspire
+• 84.4N, 45.7E - Top of Western Aerlinthe Lighthouse (Sky Diver)
+• Route: See Aerlinthe - Run along inner harbor coast
+• 25.8S, 46.9W - Top of East Direlands Lighthouse (Sky Diver)
+• Route: Use Portal to Kivik Lir's Temple, run N
+• 89.3S 86.7E - Top of Western Xi Ru Lighthouse (Sky Diver)
+• Route: Recall the Sanctuary to Portalling Device at 83.4S, 89.8E
+• 88.8N, 67.6W - Near Iian di Alduressa and Karlun's Fort
+• Route: Run from Silyun
+• 53.7N, 24.2E - Outside 53.7N, 24.2E - Peddler's Hut between Glenden Wood and Crater
+• Route: Cragstone to Ispar Hill portal at 26.2N, 46.3E
+• 9.4S, 72.0W, near Teth Golem Mountain
+• Route: Run from Fort Tethana
+• 84.8S, 65.4W - Tumerok Bunker
+• Route: Run from Candeth Keep
+• 18.4N, 86.3W - Most northwestern point in the Direlands
+• Route 1: Run through all 3 dungeons of the Olthoi Arcade to the Surface portal at the end, then run north to the Marker
+• Route 2: Use the Black Spawn Den Portal Device until you arrive at the Teth BSD, then run from there
+• Route 3: Run from Fort Tethana
+## 100 Markers (Gears of Change)
+• 36.6S, 6.9E - Rear of the Inner Sea Gear Knight Invasion Area
+• Route: Yaraq to Ijaniya at 22.4S, 0.2E
+• Inside Dungeon - Egg Orchard in Egg room (room closest to the exit portal at bottom). (Daredevil)
+• Note: All 3 dungeons have the same Marker.
+• Inside Dungeon Inside Harbinger's lair Hard version Harbinger Quest  (Daredevil)
+• Aerbax's Center Platform Aerbax's Citadel (Daredevil)
+• 87.9S, 55.2W - Center of The Pit of Heretics (Daredevil)
+• Route: Run from Candeth Keep
+• 90.4S, 97.4W - Singularity Caul behind a broken statue of Bael'Zharon
+• 45.6S, 87.0W - Inside Pooky's (The White Rabbit) cave (Daredevil)
+• Note: The rabbit will NOT attack unless you ID or attack it.  Some Decal plugins automatically ID objects, so beware.
+• 35.9N, 59.7E - Mite Bunker
+• Route: Run from Arwic
+• 83.3N, 0.2E - Northeast shore of Wisp Lake.
+• Route: Eastham to Midhill Cottages at 17.5N, 61.5E or Stonehold to Wisp Lake Cottages at 69.6N, 20.2W.
+• 2.7S, 20.4E - Empty Lifestone Brackets
+• Route: Run from Samsur
+## Dungeons & Maps
+Hover over to see the patch it was added and any set it belongs to.
+## Opening Dialog
+You examine the marker, but are unsure what to do with it.  Engraved on a small plaque is the symbol of the Explorers Society, a long series of numbers, and the name Sean the Speedy.
+
+  Sean the Speedy tells you, "Hello traveler, my name is Sean, I'm a member of the Explorers Society. I've spent years exploring the wonders of Dereth. There are many interesting corners of Dereth that sadly go unvisited, but that's why I'm here."
+  Sean the Speedy tells you, "In order to introduce others to the joy of exploration I've placed markers on, above and below Dereth. If you feel the urge to explore you may come across a few of these Exploration Markers like the one next to me here. Come see me when you've found at least 10 of them and I'll reward you."
+  Sean the Speedy tells you, "Go ahead and use this marker. I hope it will be the first of many you find while exploring the majesty of this world."
+  Sean the Speedy tells you, "Over the past several months, I have been hiding more and more markers across this wondrous land.  There are now a grand total of 100 markers hidden in the world, some of which are linked by theme.  If you find all 100 markers, I may have something special for you.".
+## 10 Markers
+Sean the Speedy tells you, "Congratulations! You found your first 10 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+  Sean the Speedy tells you, "You've found all of the Markers I've placed for now.  Come back next month, when I've had a chance to hide some more."
+## 20 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 20 out of 20 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 20 Exploration Markers! You've proven your interest in being a full fledged Explorer, so let's make it official, shall we?"
+  You've earned 186,837,005 experience.
+  You have earned the title, "Amateur Explorer".
+## 30 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 30 out of 30 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 30 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+## 40 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 40 out of 40 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 40 Exploration Markers! You've gained much experience in exploring Dereth.  This will best acknowledge your experience as an Exploere of Dereth!"
+  You've earned 186,837,005 experience.
+  You have earned the title, "Experienced Explorer".
+## 50 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 50 out of 50 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 50 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+## 60 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 60 out of 60 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 60 Exploration Markers! You've proven quite adept at finding these markers.  I believe I have the perfect way to display that skill to your peers."
+  You've earned 186,837,005 experience.
+  You have earned the title, "Adept Explorer".
+## 70 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 70 out of 70 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 70 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+## 80 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 80 out of 80 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 80 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+## 90 Markers
+Sean the Speedy tells you, "Let's see what you've found so far..."
+  You have found a total of 90 out of 90 Exploration Markers.
+  Sean the Speedy tells you, "Congratulations! You've found 90 Exploration Markers! Let's see, I have your reward right here."
+  You've earned 186,837,005 experience.
+## 100 Markers
+Sean the Speedy tells you, "Congratulations!  You've found all 100 Exploration Markers!  This calls for something special..."
+  Sean the Speedy gives you Explorer's Backpack Token.
+  has proven to be a true Master of Exploration, having found all 100 markers, hidden over, under and around Dereth!  Let it be henseforth known that  is truly an Elite Explorer!
+  You've earned 186,837,005 experience.
+  You have earned the title, "Elite Explorer".
+## Mountain Climber Markers
+Sean the Speedy tells you, "Well done! You found all of the Mountain Climber markers!"
+  You have earned the title, "Mountain Climber".
+## Party-Goer Markers
+Sean the Speedy tells you, "Well done! You found all of the Party-Goer markers!"
+  You have earned the title, "Party-Goer".
+## Crater Crasher Markers
+Sean the Speedy tells you, "Well done! You found all of the Crater Crasher markers!"
+  You have earned the title, "Crater Crasher".
+## Spelunker Markers
+Sean the Speedy tells you, "Well done! You found all of the Spelunker markers!"
+  You have earned the title, "Spelunker".
+## Sky Diver Markers
+Sean the Speedy tells you, "Well done! You found all of the Sky Diver markers!"
+  You have earned the title, "Sky Diver".
+## Daredevil Markers
+Sean the Speedy tells you, "Well done! You found all of the Daredevil markers!"
+  You have earned the title, "Daredevil".
+@@169
+## Overview
+• Completing this quest allows you to access the Halt Dericost Ritual Quest.
+## Walkthrough & Notes
+• Sir Learth will ask you to track down 10 Enchanted Mnemosynes.
+• 83.7N, 6.7W - Frozen Valley - In the Valley. Due west of where the quest starts.
+• 65.7S, 44.1W - Graveyard - Inside a bunker ahead and slightly to the right as you come out of the Mhoire Forge Recall Bunker.
+• 2.5S, 16.4E - Large Mnemosyne Collection Site - Just outside of Samsur. Large Mnemonsyne (last portal in the place), to your left as you materialize.
+• 32.8N, 66.7E - in a Tower at the Skeleton Fort (Jacob's Axe Quest) - Skeleton Fort portal in the Facility Hub 35+ Section East side, ahead and to the right, run from the base up.
+• 87.6S, 65.5W - Anadil's Tomb - East of Candeth Keep. If running from Candeth Keep, the first tomb, down inside and to the right. If coming via Sylsfear portal, last tomb.
+• 17.0S, 57.3W - Chalicmere Castle - Give Sake to the Drunken Madman at 53.0S 61.0E in the Ridge Tower south of Baishi  then take the Outside Accursed Halls portal, alternatively you can use a Portal to Izji Qo's Temple if you have one hooked at your Allegiance Mansion. Use the door at the middle inside of the castle, and run around to the right inside the walls to the end where the Mnemosyne is.
+• 64.1N, 13.2E - Mountain Cavern - Right before the locked door, to the left in the corner. This is the Shortcut portal to Frore in Crater at 64.1N, 13.2E...up and to the left.
+• :Note: If you are below level 200, you will need to complete the Standing Stones section of the Frore quest in order to get this and the next Mnemosyne.
+• Inside - Frore - Past the Mountain Cavern, in the first room on top of the ledge on the right. 500 jump to get up there.
+• 17.3N, 32.8E - Catacombs of the Forgotten - Portal in Facility Hub 25+Section located in the east side room. Just stick to a wall and go down when you can.The mnemosyne is in an alcove in the East room before where the Note from Mi Krau-Li is found.
+• 10.3N, 54.9E - Trothyr's Rest - near Altar of Asheron (Rithwic Portal {Aluvian Wing} town network). You'll need to pick at least one door.
+• Talk to Sir Learth again for your rewards.
+@@170
+## Overview
+This is the first quest in either the Ordina Rossu Morta series of quests.
+## Walkthrough & Notes
+• Enter Dericost Ruin at 74.2N, 74.2W near Westwatch.
+• Follow right hand rule until you come into a large room with 3 ramps.
+• Go south and left hand rule through a series of rooms and down a few ramps, till a room with an exit N, and a ramp to the S, go down the ramp. Keep going S until you find the Ancient Discoveries book on the floor.
+• Backtrack and go N through 3 rooms. The fourth room has the Dericost Ruin Key on the floor. Pick it up.
+• Go N out of the room, next 4way right (N again), next intersection right (N) through 3 rooms, exit left in last room, N through 2 rooms, in last room exit left (West) until you find a locked door.
+• Use the key on the door, and retrieve the Dericost Tome which spawns on the floor in the middle W room near the portal.
+• Bring the items to either the Grand Knight of Sanamar or the Grand Mother of Silyun, depending on which faction you wish to join
+## Defecting from the Rossu Morta
+• Although officially a Rossu Morta quest, you can defect and help the Whispering Blade instead by bringing the heart to the Grand Mother of Silyun. You will receive the same rewards as you would if completing the 1st quest in the Rossu Morta quest line (Eleonora's Heart Quest).
+• Note: The Grand Mother will not reward you for Ancient Discoveries, and if you are a Friend of Silyun, neither with the Grand Knight.
+@@171
+## Walkthrough & Notes
+• Kill 6 Desert Cacti.
+• Return to Sir Unell bin Rakke and speak to him for your rewards.
+
+;Notes
+• When approaching a Desert Cactus, it will spawn 3-4 Desert Phyntos Swarms.
+@@172
+## Overview
+Obtain the Devastator Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Lacuna at 9.9S, 90.7E.
+• The Devastator Tusk is dropped by Devastators at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@173
+## Walkthrough & Notes
+• Kill 15 Devourer Marguls in Tou-Tou. Those on the periphery of Tou-Tou will not count.
+• Return to the Umbral Guard for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@174
+## Overview
+• This quest involved two parts: beating Colosseum ten times (completing all 18 rooms and earning a key), and fashioning an Empyrean Golem Stone and giving it to the Gladiator Diemos Statue.
+## Stone of Alb'arel
+• Go to Arwic and enter the Arwic Mines just outside the North city wall at 33.8N 56.8E. The dungeon is large and complicated, see the map for the route down. The Stone of Alb'arel is on the ground at the very bottom on Level -6. Unlike the other two dungeons, only a single stone spawns and takes a minute or two to respawn.
+## Stone of Rez'arel
+• Go to Cragstone and take the Colier View Hill portal west of town at 26.3N 46.3E. Run a short ways southwest to Colier at 56.8N 38.4E. Look for a two story building with a Banderling Raider Guardian inside at 56.7N 38.6E. He drops the Small Rusted Key. In another single story building you will find a Heavy Drudge Prowler at 56.5N 38.0E, which drops the Cell Key. Enter the Colier Mines portal in the building basement in the middle of the town (56.7N 38.5E).
+• This dungeon is also quite complicated and several doors are 1000 lockpick resistance so you need special keys, see the map for layout details. From the drop use the Small Rusted Key to open the north door, take a right, then left, then right, then left and you'll come to a locked door on the north wall of a small room. Use the Cell Key to open it, go left and up, then due west, use the Cell Key again and the hall will bend to the south, kill the Undead Curator to get the Scratched Key.
+• Last portal recall to the start of the dungeon and go northeast through several intersections until you come to a large room, stick left and you'll come to a lever, pull the lever and quickly run south and jump down past the door that just opened (it closes fast). After the jump go north past a room, right at the T intersection and follow the bend to the north, north through the 4 way intersection and you'll come to a small room with a locked chest, use the Scratched Key to open the chest which holds the Treasure Chest Key and The Baron's Key.
+• Last portal recall and backtrack to where you first used the Cell Key. From that Y intersection go east and down, you'll come to a 4 way intersection, go east then stick left until you come to another locked door. Use The Baron's Key to open it.
+• Past the door stick left, you'll go down twice then come to a large room with a hole in the middle of the floor, go down it. From this point stick right, you'll have to open another locked door with The Baron's Key.
+• At the end is a large room where the Baron is at, pick up a Stone of Rez'arel off the ground. If you happen to want the Baron's Amulet of Life Giving (+15 Health), you can use the Scratched Key on the chest in this room.
+## Empyrean Sun Stone
+• The Empyrean Sun Stone is on the ground at the end of the Mines of Despair, in the same room as the Lich Overseer. See Focusing Stone Quest for details, there is also a map showing the lever locations.
+## Empyrean Golem Stone and Gladiator Diemos
+• Combine Empyrean Sun Stone with Stone of Alb'arel to create Empyrean Sun and Moon Stone.
+• Combine Empyrean Sun and Moon Stone with Stone of Rez'arel to create an Empyrean Golem Stone.
+• Hand the Empyrean Golem Stone to the statue of Gladiator Diemos in the east hall of Colosseum.
+• With the stone handed in and 10 wins, the statue will portal you to Gladiator Diemos anytime you use the statue.
+• Diemos is very high health and can take about an hour to kill for a group. He drops the Gladiator Diemos Token that you give to the Master Arbitrator in return for the Gladiator Diemos Statue, the title "Immortal Champion," and a new token, Arbitrator's Augmentation Token, that can either be given back to the Master Arbitrator for a full level worth of experience or if you give the new token to Fiun Rehlyun in Fiun Outpost for a Blank Augmentation Gem.
+• When repeating the quest, you do not need to redo the stones, you can simply use the statue in Colosseum and proceed directly to Gladiator Diemos.
+@@175
+## Quest Overview
+A wide variety of creatures in the Direlands have a small chance of spawning a Champion upon death. These champions will always drop a Dire Champion Token that can be given to Aun Javhalrea south of Ayan Baqur (by the Uziz portal) for an xp reward. You are given a unique title for each creature type.
+• If you are going for the individual dire champion titles, be sure to turn in tokens one at a time.  Otherwise you'll only be awarded the title for the last Dire Champion Token you looted in a stack of 10.
+## Walkthrough & Notes
+|rowspan=5|Banderling
+|Banderling Aggressor
+|rowspan=4|West Direlands, Obsidian Plains
+|rowspan=4|Banderling Bully
+|Banderling Savage
+|Banderling Predator
+|Banderling Scalper
+|rowspan=5|Drudge
+|Ascendant Drudge
+|rowspan=4|West Direlands, Obsidian Plains
+|rowspan=4|Dire Drudge Decapitator
+|Drudge Bloodletter
+|Peerless Drudge
+|Drudge Cabalist
+|rowspan=8|Golem
+|Diamond Golem
+|Direlands (not the west coast)
+|rowspan=7|Gold Farmer
+|Gold Golem
+|North Direlands, Fort Tethana area
+|Pyreal Golem
+|North Direlands, West Direlands, Obsidian Plains
+|Acidic Diamond Golem
+|Direlands (not the west coast)
+|Platinum Golem
+|West Direlands, Obsidian Plains
+|Vapor Golem
+|Obsidian Plains, East Dires Swamp
+|Acidic Coral Golem
+|East Dires Swamp
+|rowspan=3|Lugian
+|Gotrok Juggernaut
+|rowspan=2|West Direlands, Obsidian Plains
+|rowspan=2| Renegade Hunter
+|Raider Juggernaut
+|rowspan=4|Monouga
+|Pugnacious Monouga
+|rowspan=3|North Direlands, Fort Tethana area
+|rowspan=3|Third Eye Blinder
+|Bloodthirsty Monouga
+|Insidious Monouga
+|rowspan=5|Shadow
+|Sinister Shadow
+|rowspan=4|South Direlands, Obsidian Plains
+|rowspan=4|Shadow Sunderer
+|Shadow Spectre
+|Abyssal Shadow
+|Maelstrom Shadow
+|rowspan=4|Skeleton
+|Armored Skeleton
+|rowspan=3|South Direlands, East Dires Swamp
+|rowspan=3|Anthropologist
+|Great Skeleton
+|Skeletal Hero
+|rowspan=4|Virindi
+|Virindi Adjudicator
+|rowspan=3|West Direlands, Obsidian Plains
+|rowspan=3|Xenophobic
+|Virindi Profane
+|Virindi Desecrator
+@@176
+## Walkthrough & Notes
+• Kill 10 Dire Mattekar.
+• Return to Fergal to receive your rewards.
+
+;Notes
+• Dire Mattekars can be found in many locations where there are mountains/hills with snow. Some areas to check are the mountains south of Baishi, the Lost Wish Range north of Arwic, and the area around the Mite Maze, which is reachable from the Facility Hub.
+## Dungeons & Maps
+No related dungeons.
+@@177
+## Walkthrough & Notes
+• Talk to the relevant listed Society Agent to start this quest.
+• You will be given an Unstable Mana Stone.
+• Go the Direlands Gear Knight Invasion Area.
+• Hand the Stone to the Mana Siphon at 10.2S, 75.1W.
+• Return to your Society Agent for your reward.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Edweena tells you, "Greetings. I had been studying the strange devices the Gear Knights have been erecting since their arrival."
+  Edweena tells you, "Of special concern to me is one that they have created using an Empyrean Beacon they've unearthed.  They seem to be using it to siphon the ambient Mana Energy from the area, to who only knows what end."
+  Edweena tells you, "I've figured out a way to disrupt it, if not destroy it, but I'll need your help.  I can create an Unstable Mana Stone using a device I've made, along with a Titan Mana Charge.  I'll give you the Unstable Mana Stone, and you go drop it into their Mana Siphon.  The unstable stone should cause the Mana Siphon to discharge everything it's accumulated, hopefully frying the device in the process.  Once you've done so, come back to me, and I'll reward you for your help."
+  Edweena applies a strange device to a Titan Mana Charge, making it spark erratically.
+  Edweena tells you, "Here you go.  Quickly now, drop that into the Mana Siphon!"
+  Edweena gives you Unstable Mana Stone.
+## Rewards Dialog
+Edweena tells you, "You've done it! That should slow them down, if nothing else.  Here, in thanks for what you've done."
+  Edweena gives you 10 Celestial Hand Commendation Ribbons.
+  You've earned 10,000,000 experience.
+  You've earned 1,000 Luminance.
+  Edweena gives you 4 Celestial Hand Trade Tokens.
+@@178
+## Overview
+Investigate possible ley line disruptions caused by Lord Rytheran at the behest of one of two societies for Major Life Magic and Major Magic Resist Headpiece. Very important lore developments for the observant.
+
+• There are two starting NPCs that are affiliated with the Celestial Hand and Radiant Blood socities. The NPC you start with has no long term impact on joining a Society. The Eldrytch Web and their leader of sorts, Lord Rytheran, are actually part of the disturbance.
+## Walkthrough & Notes
+• Travel to Graveyard and enter the Gardens of Menilesh at 64.7S, 43.8W.
+• You have a choice at this point, you can either assist Rytheran for the rewards, or you can kill Rytheran and take them. You will also receive additional loot.
+## Fellowship: Defeating Lord Rytheran
+• Attack and defeat Lord Rytheran.
+• Do not try to vuln or imperil him as he will counter-buff.
+• Once you've defeated him, loot Engraved Ashen Key.
+• Use the key on one of the Lord of Menilesh's Engraved Chests and loot your item rewards.
+• Go back to Wai Jhou and give the Mnemosyne to the NPC you originally talked to for the experience reward.
+• If you don't want the Visage, you can hand it in for additional XP.
+## Solo: Assisting Lord Rytheran
+• Speak to Lord Rytheran at the start, he will instruct you to retrieve a ring.
+• Not far from the start is a Strange Pillar. When used it summons many moarsmen and undead.
+• Note: This pillar also has a role in another quest, Jester Focuses.
+• From the drop, go down several levels, coming to a room with the Strange Pillar in the middle. Go west, up the ramp and south, stick left and you'll come to a large room with the Ring of Remembrance on the floor in the middle.
+• The dungeon forms a large circle, so you can go left or right and both lead to the large room with the ring.
+• Return to Lord Rytheran at the start and give him the ring for your item rewards.
+• Go back to Wai Jhou and give the Mnemosyne to the NPC you originally talked to for the experience reward.
+• If you don't want the Visage, you can hand it in for additional XP.
+
+Notes
+• Lord Rytheran, when killed, takes about 8–10 minutes to respawn.
+• If you choose to kill Lord Rytheran, Lady Aerfalle briefly appears after he dies.
+## Trivia
+• When implemented there was a bug allowing unlimited xp so it was taken down Friday June 20, and was hotfixed Tuesday June 24.
+@@179
+## Overview
+A strange visitor has caused the turkeys at Farmer Ar'Oyd's barn to get out of control.
+## Walkthrough & Notes
+• Purchase a Wishbone from the Gauntlet. (10 Gauntlet Coins)
+• Bring the wishbone to Farmer Ar'Oyd who is located at 53.1S, 80.7E at the Blue Ghost Falls near Nanto
+• In return for the wishbone, you will receive a Farmer's Basement Portal Gem.
+• Gather your friends, use the gem to summon the portal to gain entry into the Fowl Basement.
+• Defeat the Thunder Turkey, on his corpse will be one Thunder Turkey Leg.
+• Pick up a Mutilated Turkey Feather off the floor, and take the surface portal that appeared.
+• Give the feather to Farmer Ar'Oyd for your rewards.
+## Videos
+Thunder Turkey Video
+Produced by HotShot of Thistledown.
+@@180
+## Overview
+The Vision of Horror in Yanshi has recruited you to discover the intentions of the Curator of Torment's intentions who continues to plot and scheme against the Reaver of Dreams.
+## Walkthrough & Notes
+• Head to the Masked Preface dungeon at 48.1S 10.7E (safe drop). The Dungeon cannot be tied to or recalled, but the Empyrean Ruins LS at 47.5S 10.5E is nearby.
+• Route: Khayyaban to Serpent Hills Settlement portal at 49.3S, 25.9E
+• Head (North) from the drop. You will be in a hall with 3 hallways,one heading (North), one heading to the (East) (blue braziers) and one to the (West) (red braziers). You will need the Sealed Key from each hallway to continue through the dungeon.
+• Head (East) first past the red braziers and jump down, heading (South) again at the 1st split, and then bearing (East).
+• Note: There is also a Chorizite Chest located in the East side of the dungeon.
+• Turn (South) at the next bend, followed by an immediate right (West) into a large room.
+• Continue through it to another large room with a Simulacrum Shifter. Kill the Simulacrum Shifter and loot the Sealed Crackling Key (3 use, expires in 24 hours), then take the Masked Preface portal in the (South West) corner to return to the start of the Masked Preface dungeon.
+• Head (North) from the drop again, but this time head (West) past the blue braziers.
+• Jump down and follow the hall taking the second right turn (West).
+• At the next intersection head left (south), then continue straight (North) down the hall.
+• Eventually you will come to a large room with a Virindi Keeper. Kill the Virindi Keeper and loot the Sealed Sparkling Key (3 use, expires in 24 hours) before exiting through the Masked Preface portal to return to the start of the dungeon.
+• With both the Sealed Crackling Key and Sealed Sparkling Key you may now proceed (North) through the 2 Sealed Doors, Sealed Door 1 and Sealed Door 2.
+• Note: the 2 Sealed doors stay open for a total of 3 minutes.
+• Jump down and follow the hall taking the first right turn (North) and then following the hall and making your way through a several large rooms.
+• From the 3rd large room you come to take (the first one with multiple exits), the (West) exit which leads into a large room.
+• From the large room take the (North) exit to the Virindi Sentinel. Kill the sentinel and loot a Virindi Sentinel's Message Shard (drops 9, 15 min respawn timer on sentinel). Exit through the portal to the North West.
+• Hand the shard to the Vision of Horror (he will be in the dungeon) for your rewards. Jump up to the north to loot the chests.
+@@181
+## Walkthrough & Notes
+• Make your way to the Drudge balloon fort at 12.1S, 92.7W.
+• Go inside the statue portal in the middle of Ayan and take the Fort Tethana portal on the left.
+• If you have a large group it is worth the time to tie to the entrance portal of the War Room, it will save everyone else a run of 8–10 minutes.
+• You can also take the Northwest Direlands Portal from Aerlinthe for a shortcut.
+• Kill drudges in the fort until you've found the Drudge Key (Red), Drudge Key (Silver), Drudge Key (Black), and Drudge Key (Green) Drudge keys.
+• If you have lockpick you can skip this part.
+• Go inside the portal to the War Room. The portal is in the middle of the courtyard of the fort.
+• From the drop, pick the door or use the black Drudge Key and head east.
+• Stick right until you come to the next locked door, use the silver Drudge key.
+• Stick left to the next locked door and use the red Drudge Key.
+• Continue sticking left to the last locked door and use the green Drudge key.
+• The Drudge Aviator spawns above you on a platform near a table.
+• Run through the chamber to the west wall and follow the ramp up (it circles over the chambers).
+• When you reach the ledge, shift-jump over to the Drudge Aviator near the table on the platform.
+• Be aware of the "Escape Route" exit portal directly under the ledge. He's guarded by a group of Drudge Toilers on a fast respawn rate.
+• Kill the Drudge Aviator and retrieve the Flying Machine Plans and Flying Machine Instructions from its corpse. There is only one set per corpse (5 min respawn).
+• Once you have both take the "Escape Route" exit portal, climb the tower and give the Flying Machine Instructions to the Drudge Flying Machine. The flying machine balloon will portal you back to the hill south overlooking Ayan Baqur and Aludi al-Jaladh will be behind you.
+• Give the plans to Aludi al-Jaladh for your rewards. Aludi also accepts any leftover keys for a trivial amount of xp and pyreals.
+@@182
+## Walkthrough & Notes
+• Head over to the Drudge Crypt located at 27.8S, 12.1E just West of the outpost.
+• On the floor in the crypt is a Drudge Charm, pick it up and bring it back to Sarqah bint Ak for your rewards and the text, Lazily Scrawled Note.
+
+Notes
+• Bring the Lazily Scrawled Note to Jilsaya bint Dah in Al-Arqas to begin the Abandoned Shops Quest.
+## Dungeons & Maps
+No quest dungeons.
+@@183
+## Overview
+"Yes, drudge brother, you are invited to the biggest event of the year! The final Knock-Out fight between Kerthump, the Ear Taker, and Baktak the Human Slayer. A no claws death-match for the prized Drudge Championship Belt. Do not talk about Drudge Fight."
+
+• This quest is only accessible by finding a Drudge Fight Portal Gem as a trophy on certain creatures such as Drudge Lurkers and Drudge Stalkers.
+## Walkthrough & Notes
+• Use the gem in an open space to summon a portal to the Drudge Fight (dungeon)
+• It is a very short dungeon with a few Drudge Stalkers and Drudge Lurkers.
+• At the end you will find two boss drudges Baktak, the Human Slayer, and Kerthump, the Ear Taker
+• Loot the Drudge Championship Belt from the corps of the two boss drudges. Each drops 1 per kill.
+## Items
+• Drudge Championship Belt
+@@184
+## Walkthrough & Notes
+• Kill 100 Drudge Lurkers.
+• Return to Jarvis Hammerstone for your rewards.
+
+;Notes
+• He will give you Cull the Drudges - a list of Drudges he wants culled from the local area.
+• Drudge Lurkers can be found in a variety of places.  The Drudge Fort west of Cragstone has some that spawn outside the fort, along with Drudge Stalkers and Drudge Raveners which also have kill tasks.  However, there are Drudge Balloons in the area which can be deadly.
+• There are also several dungeons which have Drudge Lurkers and can be more consistent than searching the landscape.
+## Dungeons & Maps
+No related dungeons.
+@@185
+## Part 1: Drudge Plan
+• Kill the low level drudges outside around the Drudge Fort at 25.8N 46.1E and loot any Torn Cloth Scraps.
+• Drudge Prowler
+• Drudge Skulker
+• Drudge Stalker
+• Give the Torn Cloth Scraps to Jarvis Hammerstone until you have given each of the 18 unique scraps to him. Once you do, he will give you your rewards.
+## Part 2: Spire Chunk
+• Go to 23.8N, 49.3E near the Fallen Shadow Spire of Cragstone where you will find a group of Drudges.
+• The first group consist of 1 Drudge Lurker, 3 Drudge Stalkers, and 1 Drudge Ravener. Kill any of them and loot the Spire Chunk they were carrying.
+• Return the Chunk to Jarvis Hammerstone for an experience reward.
+## Dungeons & Maps
+No quest dungeons.
+@@186
+## Overview
+Drudges are randomly raiding present hordes in random towns across Dereth.
+
+• Randomly occurring quest/event that is active during the festival season (accompanied by a global announcement before it starts). See also: Seasonal Quests and Events.
+## Walkthrough & Notes
+• A global precedes the beginning of the raid with an announcement of the location.
+• The town chosen is random.  The following locations have been verified: Yaraq, Sanamar, Silyun
+• In the town, a pile of presents will appear which is ethereal and not attackable/useable.
+• After a few minutes, balloons will appear that begin to drop Drudge Pilferers.  The drudges will attempt to run to the pile of presents and steal them.  Kill the Drudge Pilferers before they can do so.
+• The balloons are not clickable or attackable.
+• One of the last drudges will drop a random trophy.
+• If all the enemies are killed and the pile of presents is still intact, a large single present will spawn. Use the present to receive your rewards.
+• The reward present is only there for 3 minutes after the raid.
+@@187
+## Walkthrough & Notes
+• Kill 100 Drudge Raveners.
+• Return to Jarvis Hammerstone for your rewards.
+
+;Notes
+• Jarvis will also give you Cull the Drudges - a list of Drudges he wants culled from the local area.
+## Dungeons & Maps
+No related dungeons.
+@@188
+## Walkthrough & Notes
+• Kill 100 Drudge Stalkers.
+• Return to Jarvis Hammerstone for your rewards.
+
+;Notes
+• Jarvis will also give you Cull the Drudges - a list of Drudges he wants culled from the local area.
+## Dungeons & Maps
+No related dungeons.
+@@189
+## Overview
+Help Yu Vuo-Ki locate her sister Dansha-Ki who has been captured by Tumeroks near Dryreach.
+
+• The Quest starts with a rumor from a beggar in Dryreach. Give one of the beggars a pyreal and they will tell about Yu Vuo-Ki.
+## Walkthrough & Notes
+• Before she will trust you to rescue her sister you must give her a Gold Tumerok Insignia taken from the corpse of a Tumerok.
+• Once you haven given Yu Vuo-Ki the Insignia, run to the building where Dansha-Ki is being kept at 9.0S, 73.7E.
+• Speak to Dansha-Ki through the cage in the basement of the building and a Tumerok Guard will spawn.
+• Kill the guard to get the Bone Engraved Key.
+• Following Dansha's clue, run north to 6.3S, 73.6E, where you will find a tower with a locked door. Use the key to open the door and run to the upper level, where you will find Dansha-Ki's Belongings. Return the bag to Dansha-Ki now and she will give you your rewards before portal recalling to safety.
+
+;Notes
+• Tumerok Taskmasters have the best drop rate for the Insignia.
+• The building that holds Dansha-Ki is occupied by low level tumeroks.
+## Dungeons & Maps
+No quest dungeons.
+@@190
+## Overview
+Explore the Eastham Sewer once used as a bandit hideout, and retrieve the Metal Round Shield and Samuel's Broad Sword.
+
+• Lockpick is needed for this quest.
+## Walkthrough & Notes
+• Purchase the Directions to Eastham Sewer from Degel Parson the Scrivener in Eastham.
+• In the northeast corner of the dungeon a Matted Drudge Ravener drops a Gold Key that unlocks the door to the shield room (resistance 350) and also several loot chests.
+• In the upper part of the dungeon a Drudge Stalker Pack Rat drops a Key (Eastham Sewer) that opens the chest (resistance 350) at the very top that holds the Metal Round Shield and the Slimy Broad Sword.
+• Bring the sword to Samuel, Former Guardian for 8,800,000xp. He is found in the The Leaping Stallion tavern in Eastham at 17.7N, 63.1E.
+@@191
+## Walkthrough & Notes
+• Kill 25 Ebon Gromnies.
+• Return to Afra for your rewards.
+
+;Notes
+• Ebon Gromnies can be found in the Northern Ahurenga Plains and the Northern Manumet Plains.
+• A good fast spawn of Ebon Gromnies can also be found in the Small Icecave near the Bandit Castle at 67.5N 50.3E.
+## Dungeons & Maps
+No related dungeons.
+@@192
+## Overview
+A band of Hea Tumeroks hunts on the Marescent Plateau. Among this party is Hea Temenua, who carries the bow formerly used by the infamous archer, Lilitha. Kill Temenua and obtain the two parts of the bow, which can be recombined.
+## Walkthrough & Notes
+• Find Hea Temenua on the Marescent Plateau. He is a rare spawn and is found with a number of other Hea Tumeroks including Hea Karenua  and Hea Kanokeh.
+• Kill Temenua and loot the two components of the bow on his corpse: the Greenwood Haft and the Gromnie Sinew Bowstring.
+• Hea Karenua also drops the Awakener and 4 Karenua's Keys.
+• Combine the Greenwood Haft and the Gromnie Sinew Bowstring to produce the Sublime Elari Wood Bow (Bow Skill Check).
+• Bow skill of 320 gives a 50/50 chance of success. If it breaks you have to wait three weeks to try again with new parts.
+
+Notes
+• Karenua's Key can be used on the Hea Raiders' Cache found on the plateau at 43.3N, 82.5W.
+## Dungeons & Maps
+No quest dungeons.
+@@193
+## Overview
+;Prerequisites
+In order to start this quest, you must have completed the Investigate the Factions quest, which allows you to preview each faction.
+## Walkthrough & Notes
+• Speak to Arturus of the Eldrytch Web at 26.3N 49.6E in Cragstone.
+• Head to the Corrupted Catacombs at 23.9S, 54.1E near Sawato. If you will be taking a group, you can tie to the surface portal just inside Empyrean Foundry at 25.1S 54.1E to make a much shorter run.
+• The place is somewhat of a maze so you might have to backtrack.  Run through the dungeon (look for down ramps) until you find a Slimy Key.
+• Once you have the key, you need to backtrack to a big open room and on the far side is another ramp down, here you should find sclavus, once you get to the sclavus section stick right and keep heading down, you will pass a surface portal. On the right hand side will be a door, use the Slimy Key on the door to unlock it.
+• Once through the door, grab a Corrupted Mana Shard from the pedestal.
+• Return the shard to Arturus of the Eldrytch Web to be initiated into the Eldrytch Web faction.
+• Use the Initiate's Treasure Key to loot one of the four chests inside the Eldrytch Web Stronghold (Armor Quartermaster's Chest, Equipment Quartermaster's Chest, Weapon Quartermaster's Chest, Researcher's Chest).
+
+Notes
+• The Corrupted Mana Shard will only last 1 hour before turning to dust so you must hand it in to Arturus of the Eldrytch Web within 1 hour of picking it up.
+• Once initiated, you can now use the portal to the Eldrytch Web Stronghold located next to Arturus.
+@@194
+## Overview
+A quest to upgrade the melee Weeping Weapons into elemental versions.
+
+;Prerequisites
+• Bring a Trade Note (250,000) (MMD Note) with you.
+## Walkthrough & Notes
+• Give the MMD note to Hemmik the Sly
+• Enter the Elemental Caverns at 82.6S, 47.5W.
+• Route: Use an Invitation Wedding Hall portal gem, and then take the South Direlands Portal inside. Run south to the ocean, then follow the beach west quite a ways to the inlet near 88.5S 48.2W. Go north to a tent/LS at 84.2S 48.8W and climb the hill heading due NE. This will take you to the top of the bluff where the dungeon at 82.6S, 47.5W. The dungeon portal is tiable and summonable.
+• Proceed down the path of the element of your choice. Dip your weapon in the elemental pool (give weapon to pool).
+• Northeast - Electric Elemental Pool
+• Northwest - Freezing Elemental Pool
+• Southeast - Flaming Elemental Pool
+• Southwest - Acidic Elemental Pool
+• Take the surface portal.
+• Repeat for other desired elements. Each element requires another weeping weapon. This change is permanent and cannot be undone or changed to a new element.
+
+Notes
+• The text, An Interesting Note, is found at the drop point for the Elemental Caverns.
+## Items
+• Elemental Weeping Weapons
+@@195
+## Walkthrough & Notes
+• Talk to Zahir at 68.7N 21.5W in Stonehold to begin the task of killing 25 of any of the following four types of Elementals| Caustics, Synnasts, Infernos, and Hyems.
+• The elementals can also drop essences that you can hand in for additional experience.
+• Crystal of Acidic Elemental Essence
+• Crystal of Electric Elemental Essence
+• Crystal of Fiery Elemental Essence
+• Crystal of Frozen Elemental Essence
+• Return to Zahir to receive your rewards.
+
+;Notes
+• You can find all four elementals in the Malignant Tabernacle dungeon (40+) at 23.2S 46.0W. A shortcut can be made by using the Portal to Izji Qo's Temple device at your mansion, or the Walled Portals via the Drunken Madman.
+## Dungeons & Maps
+No related dungeons.
+@@196
+## Overview
+This is the first quest in the Whispering Blade quests line.
+## Walkthrough & Notes
+• Travel to Sanamar. South of town, behind the Royal Hall is the Viamontian Torture Chamber at 69.6N 62.6W.
+• See the map for how to get down, if you don't have lockpick, you'll need to stop and pick up the Torture Chamber Key to unlock a door near the end.
+• Obtain Eleonora's Note from within a locked prison cell. This cell requires lockpick to unlock.
+• On a pedestal at the end of the dungeon is Eleonora's Heart.
+• Bring the items to the Grand Mother of Silyun.
+## Defecting from the Whispering Blade
+• Although officially a Whispering Blade quest, you can defect and help the Rossu Morta instead by bringing the heart to the Grand Knight of Sanamar. You will receive the same rewards as you would if completing the 1st quest in the Rossu Morta quest line (Dericost Ruin Quest).
+• Note: The Grand Knight will not reward you for Eleonora's Note, and if you are a Friend of Sanamar, neither will the Grand Mother.
+@@197
+## Overview
+During the Elements of Revenge story arc Martine attacked the starter towns where new Isparians first land on Dereth. He destroyed all the starting locations except for Holtburg, Shoushi, and Yaraq. In response Queen Elysa increased the defenses at the three remaining towns. In this quest you have to aid the local guards at all three of the towns then attack Martine's base of operations. The plot was to create Simulacrums to infiltrate the Queen's Guard and assassinate Borelean Strathelar, the Queen's son.
+
+The quest can be started in either Holtburg, Shoushi, or Yaraq. The order of the quest varies by where you start it:
+• Shoushi > Yaraq > Holtburg
+• Holtburg > Shoushi > Yaraq
+• Yaraq > Holtburg > Shoushi
+
+Since Shoushi's task is the least difficult, followed by Yaraq, and then Holtburg, that is the order this guide presents.
+## Shoushi
+• Speak with Sir Tenshin at 32.8S, 73.3E, in the Advocate Tower near Shoushi.
+• Go to the farm house at 37.4S, 75.5E where the Ostentatious Farmer lives and use the trap door in front of the fireplace. You will be portaled into the Farmer's Basement.
+• Use the candle on the wall to reveal a passageway behind the fireplace.
+• Run down to passageway until you come to two rooms with 2 Swamp Rats.
+• In the room on the left you will find an unlocked Storage Chest with a Folded Guard's Uniform and A Folded Note. The uniform is the item you need to continue the quest.
+• You can can run back to the trap door and use it return to the farm house. There is a candle lever on the other side of the fireplace that opens it from the other side too.
+• Return to Sir Tenshin and hand him the Uniform to receive experience and 3 Golem Hearts.
+• Tenshin will give you will give you Sir Tenshin's Letter to Dame Tsaya to take to the next town to continue the quest.
+## Yaraq
+• Give Sir Tenshin's Letter to Dame Tsaya to Dame Tsaya at 21.0S, 0.8W, in the Advocate Tower near Yaraq.
+• Go to the house at 23.7S, 2.8W where the Stranger in Town lives and talk to him. He will direct you to the Darkened Halls at 20.7S, 0.7E (You must speak with Dame Tsaya again before entering this portal)
+• Travel through the Darkened Halls till you reach a room filled with Hollow Minions and a Captured Adventurer suspended by energy between 4 pillars.
+• In the room is a level 30 Hollow Minion that drops a Storage Key and An Unsigned Message.
+• Behind the Captured Adventurer is a Storage Chest that you can unlock with the Storage Key. Inside the chest is a Human Husk.
+• There is a hallway out of the room with the chest that leads right to a surface portal.
+• Return to Dame Tsaya and hand her the Husk to receive experience and 3 Golem Hearts.
+• Tsaya will give you will give you Dame Tsaya's Letter to Sir Rylanan to take to the next town to continue the quest.
+## Holtburg
+• Give Dame Tsaya's Letter to Sir Rylanan to Sir Rylanan at 41.6N, 34.2E, in the Advocate Tower near Holtburg.
+• Go to the house at 42.8N 29.5E and kill the Hollow Minions in the basement. One will drop a A Cryptic Note.
+• Talk to the Reformed Bandit outside the house after you loot the note to watch him portal recall away.
+• Return the Cryptic Letter to Sir Rylanan who will direct you to the Asuger Temple at 45.1N, 30.4E.
+• Make your way through the dungeon until you find Hollow Minions and hallways that are colored red. This means you are near the end.
+• Kill the level 30 Hollow Minion boss and loot the Storage Key.
+• Use the key to open the Storage Chest and loot the Glass Spherule.
+• Return to Sir Rylanan and hand him the Spherule to get experience and 3 Golem Hearts.
+• Rylanan will give you Sir Rylanan's Letter to Sir Tenshin to take to the next town to continue the quest.
+## Fort Witshire
+• After you complete the quests for each of the Guards you will return the town where you started.
+• Give the Guard your last letter and he/she will direct you to Fort Witshire and flag you to use the Underground Passage which is really just the Witshire Dungeon. The Guard will also give you a Copy of Witshire's Key.
+• Travel through the Witshire Dungeon until you reach the Fort Witshire Surface Portal. In the dungeon keep going up until you reach a door that leads to an area with red virindi walls. There is a level 29 Hollow Minion near the surface portal.
+• The drop from the surface portal is very hot with about a half dozen Hollow Minions.
+• From the drop go to the door of the house in the fort and open it with the key.
+• Use the trap door in the house to be portaled into the Hall of Hollows.
+• Go down through the dungeon until you reach a huge room with a named Hollow Minion: Dranith Menacet.
+• Kill Menacet and loot Menacet's Orders off his corpse.
+• Return to the Guard for your reward.
+@@198
+## Overview
+Quest to kill the Harbinger with his full powers and drawing on the power of the Essences.
+
+• The Weakened, Essenceless and Empowered Harbinger quests all share timers for the free skill point and the Harbinger Arm Token.
+
+;Prerequisites
+• You will need one quest item to give to Issk or Vincadi to enter the Tunnels to the Harbinger. The items are all dropped randomly by certain creatures. Each item is also tied with a skill and on completion of the quest you will get one free point into that skill (see also quest XP reward).
+• Flagging items:
+| Slasher Reedshark Hide || Alchemy || Reedshark Slasher
+| Skull of a Skeletal Hero || Arcane Lore || Skeletal Hero
+| Sage Drudge Charm || Armor Tinkering || Drudge Sage
+| Wood Heart || Assess Creature || Wood Golem
+| Ash Gromnie Tooth || Assess Person || Ash Gromnie, Adolescent Ash Gromnie
+| Banderling Antagonist Scalp || Cooking || Banderling Antagonist
+| Murk Drudge Charm || Creature Enchantment || Murk Drudge
+| Granite Heart || Deception || Granite Golem
+| Primeval Skeleton Shin Bone || Dirty Fighting || Primeval Skeleton
+| Banderling Predator Scalp || Dual Wield || Banderling Predator
+| Banderling Bone Ring (Trophy) || Finesse Weapons || Banderling Scalper
+| Banderling Slayer Scalp || Fletching || Banderling Slayer
+| Olthoi Head || Healing || Olthoi Noble
+| Mutilator Head || Heavy Weapons || Olthoi Mutilator
+| Insidious Monouga Idol || Item Enchantment || Insidious Monouga
+| Plate Armoredillo Hide || Item Tinkering || Plate Armoredillo
+| Copper Heart || Jump || Copper Golem
+| Ravener Guts || Leadership || Drudge Ravener
+| Drudge Cabalist Charm || Life Magic || Drudge Cabalist
+| Rendeath Shreth Hide || Light Weapons || Rendeath Shreth
+| Merciless Monouga Idol || Lockpick || Merciless Monouga
+| Obsidian Heart || Loyalty || Obsidian Golem
+| Peerless Drudge Charm || Magic Defense || Peerless Drudge
+| Mystic Drudge Charm || Magic Item Tinkering || Drudge Mystic
+| Essence of a Phantasm || Mana Conversion || Phantasm
+| Telumiat Hollow Minion Essence || Melee Defense || Telumiat Hollow Minion
+| Banderling Savage Arm || Missile Defense || Banderling Savage
+| Gauloth Shreth Hide || Recklessness || Gauloth Shreth
+| Iron Heart || Run || Iron Golem
+| Diamond Heart || Shield || Diamond Golem, Diamond Lord, Acidic Diamond Golem
+| Gloom Drudge Charm || Sneak Attack || Gloom Drudge
+| Reaper Reedshark Hide || Two Handed Combat || Reaper
+| Skull of a Dark Master || Void Magic || Dark Master
+| Banderling Aggressor Scalp || War Magic || Banderling Aggressor
+| Bloodthirsty Monouga Idol || Weapon Tinkering || Bloodthirsty Monouga
+## Walkthrough & Notes
+• Make sure everyone from your fellow has a Harbinger Item before starting.
+## Step 1: The Tunnels
+• From Yanshi, run to either Issk at 12.9S, 46.5E or Vincadi at 12.6S 46.7E.
+• Note: Each NPC offers the same quest, however the lore is different for each.  Flagging with one will prevent you from accessing the other, so be sure your whole group flags with the same NPC.
+• Soft tie to the surface portal at 13.0S, 47.3E for convenience.  If you die, you'll want an easy way to get back quickly.
+• When your group is ready, everyone should hand their Harbinger Items to the NPC (either Issk or Vincadi) and then use the nearby Tunnels to the Harbinger portal to begin.
+• Note: If you are already flagged to enter the dungeon you do not need to turn in an item before doing the quest. You can do the quest then find the item for the skill you want afterward. Also even if you have never done the quest before and you are not flagged to enter you may hand in any Harbinger item (a common one like a Wood Heart) then after the quest is done find the item for the skill you really want and hand that in then talk to the NPC. You will be rewarded based on the last item you turn in to the NPC before talking to them.
+• Once inside, the dungeon is linear to the bottom (keep heading down).  The only obstacles are a series of 4 jumps that must be made.
+• Choosing Vincadi means you fight through Sclavi and tentacles on the way down.  Choosing Issk means you fight Virindi and Tentacles.
+• Jump 1: Acid Pit - Full jump ahead (land on invisible platform). Hit the far wall.
+• Jump 2: Lava Pit - Jump into the pit and take the hallway out.
+• Jump 3: Ice Shelf  - Shift-jump down onto the platform above the ice shelf, clear the spawn, and wait for your group.
+• Jump 4: Ice/Acid Pit Combo - Dispell, then shift Jump down onto the ice shelf and quicky run to the edge and full jump across the acid pit (land on invisible platform).  Hit the far wall, preferrably above the door.  The ice hurts, so be quick.
+• Jump 5: Staging Area - Shift jump down and quickly move to the south (near the portals).
+• At this point, everyone should check buffs, and when ready, use the Harbinger's Lair portal to begin the fight.
+## Step 2: Harbinger
+• When you get inside, someone should debuff Harbinger fully.  Start with UA/Strength and then Imperil, Slash/Blud/Pierce Vuln, Fester, etc...  He is basically immune to Elemental damage, but takes equal damage from all Physicals...thus, Pierce or Slash is the best way to go.
+• Rapid kills of the Harbinger are accomplished by holding him in place with a circle of archers, healers, and/or non-attacking melees...and then Tusker Fisting the crap out of him.  Pure attacking him is slow, as he has 500k+ hit points and is resistant to weapon damage.
+Special Note: The Harbingers are Elementals.  A Prismatic Atlan Wand thus deals double damage on them.  A Tusker Fisting mage with such a wand is basically equal to two of himself.  Having someone with life magic on hand to keep their mana full basically means he can nonstop Fist.
+• If you have low level players in your group, it is a good idea to designate them as fellowship healers.
+• Throughout the fight, Hands will spawn.  Stop attacking Harbinger and team up on each Hand one at a time. The Hands are an Imperil Vulnerable creature...don't use Armor Renders or Vulns, they counter buff.  Imperil them and use standard physical weapons for best all around results.  They also take little damage from magic, so melee and archers are the best to kill them with.
+• Green - Hand of Verdancy
+• Blue - Hand of Enchantment
+• Purple - Hand of Artifice
+• Red- Hand of Strife
+• Once Harbinger's health gets below 50%, Essences will spawn around the Harbinger (Note: If he's backed up against a wall, only two or three might spawn!)  Stop attacking Harbinger and team up on each Essence one at a time. Essences no longer smite.  The fastest way to kill them is Armor Rend Elemental weapons of the opposed elements, although Physicals work roughly half as well.  For instance, The Purple Essence is best Acid Vulned, Imperiled, and then attacked with AR ACid.
+• Purple - Essence of Artifice.  Highest rate of fire, this essence kills a lot of people, because it never uses Item magic, basically war war war.
+• Blue  - Essence of Enchantment.  Debuffs, and uses Cold magic.
+• Red - Essence of Strife.  Fire magic and vulns.
+• Green - Essence of Verdancy.  Uses a lot of life magic, and no longer Smites (the Harbinger does that).
+
+• When the Harbinger dies, loot a Harbinger Arm Token from the ground and then take the surface portal that spawns. Taking the Portal is ONE OF THE FLAGS...you cannot teleport out!  If you do, you can't get the skill point xp!
+
+Note: If you die, portal recall and run back to the Tunnels to the Harbinger, near Issk or Vincadi.  When you click to enter the portal it will ask you if you want to return to Harbinger's Lair. Click YES.
+@@199
+## Walkthrough & Notes
+• Start by heading to Baishi. Nab a Sake from the local bar, then head to the Drunken Madman (53S, 61W) and give him the Sake and take the portal that he summons. Then just run to the Propylaeum at 31.6S, 74.2W. A good idea to avoid making everyone run and get confused is to have someone head out ahead of time or use the Mount Lethe Recall spell and head to the Sclavus Cathedral at 33.5S, 80.1W and tie to the exit portal inside.
+• Take the tunnel ahead of you and take the right turn. Jump on down the hole you come to, and make sure you get out of the acid pool before you get hurt. Take the WEST passage, and form a line at the Chest. Everyone needs a Hammer of Acid from this chest. Once everyone has their Hammer, take the SOUTH passage from the room with the Acid pool. Head along the halls until you reach a large room with two portals. Split into 2 groups here.
+• If there is more than 1 fellowship, a good idea would be to assign group leaders both from the same fellowship. After the groups are split up and leaders assigned if needed, one group goes into the Upper portion, the other group goes into the Lower portion.
+• Both groups should stay in communication the whole time on when they are at doors/levers and if doors are opened. All of the following is considering both groups stay in constant communication of progress to make sure nobody gets stuck anywhere.
+• Steps for the group in the Lower section:
+• Head forward and at the intersection head SOUTH into the room with an acid pool, hit the button on the wall inside (Partially hard to see from the hall).
+• Head back to the intersection and head WEST to a door. (Ignore the path that turns off to the EAST)
+• Once the door opens, hit the lever inside and head back to the intersection at the beginning, then head NORTH and take the first left.
+• When the other group is ready, hit this lever and continue on NORTH, turning left at the fork. In the next room head through the NORTH exit and follow the path to the next door. (Ignore the path that heads off to the EAST)
+• After you get through the next door, continue on SOUTH to the pit. Angle your camera to see the door directly below you. (Example of camera angle)
+• Once the door opens, jump down and run through the door, then take a left at the fork.
+• In the first room you come to is a set of blight and dispel traps, jump to one side of the room and then through the next hallway. Rebuff if needed. (The first jump into the room.) (The second jump out of the room.)
+• In the next large room, take the NORTH exit once the door opens. Work your way around to the doorway, and jump through to avoid the trap there. (The jump through the doorway.) Use your hammer on the Prism of Acid like a chest and key.
+• Once everyone in the group has a Fragment of the Acid Prism, head on through the door you came through on the SOUTH side of the room and take the EAST exit and the portal at the end.
+• Steps for the group in the Upper section:
+• Run ahead of you and through the small passage to the first door. When it opens, run in and take the EAST exit, turning left at the fork.
+• Hit the lever in the room and head back WEST into the larger room, then take the SOUTH exit. Don't stand too close to the door, as the acid pool will hurt you through it.
+• Once the door opens, run through the pool and head NORTH at the intersection.
+• When you get past the door, take the NORTH exit from the room. Hit the lever inside and head back. Take the WEST exit from the room.
+• Head up the stairs and into the next room. Take the SOUTH exit and the first right. Hit the lever there once the other group reaches the pit.
+• After the other group is through the pit door, run EAST to the grate room.
+• From where you are, jump SOUTHEAST into the corner of the grates sticking upward. After that, jump over to the lever and wait there.
+• Once the other group reaches their final door, after the room with the traps, hit this lever and wait here.
+• As the other group gathers their prisms, this group may gather their bracelets from the room EAST of the lever (jump across to it). Do not exit the portal yet.
+• Once all prisms are collected in the other group, if the door is closed for them hit the lever, then head on through the portal in the room with the bracelet.
+• If anyone falls in the grate room, the following must occur:
+• The person(s) who fell hits the lever under the grates (Nobody should jump down for this unless help is needed to kill).
+• Someone in the Lower section runs out of the prism room (hit the lever on top of the grates if the door is closed) and on through the SOUTH exit of the room.
+• The person in the lower section hits the lever at the end of this passage and then runs back to the prism room (or through the portal).
+• The person(s) who fell run through the exit of the room under the grates and through the passage to an open door, from here the rest should be familiar.
+• When you exit you will need to run back to the Propylaeum. You will be dropped at the location where the Essence used to be when you take the exit portal.
+• Repeat the entire dungeon with a reversed group setup in order to get everyone a Ebuillant Bracelet and Prism.
+• Go to any Agent of the Arcanum and turn in the Prism for your reward. The Writs are only awarded for the first Prism that you hand in of each type, after that you only get the Craftable Prism and the XP.
+@@200
+## Overview
+This dungeon contains the first part of the Sword of Lost Hope Quest - the Skull of Avoren Palacost.
+## Walkthrough & Notes
+• Split your group into two teams.  About half way into the dungeon one team will need to enter the Empyrean Cloister Upper and one the Empyrean Cloister Lower.
+• Upper team members will receive the Skull of Avoren Palacost.
+• Lower team members will receive a Barbed Fletching Tool, Obsidian Dagger, and an Empyrean Scalemail Shirt.
+• Each team, as they proceed through the Upper and Lower dungeons, needs to throw levers for the other team.  So as levers are located by one team, they need to wait at the lever until the other team indicates that they are at their closed door.
+• As Acid Pits are encountered they must be jumped - make sure you have a high jump skill and that you are buffed!  Also a good tip is to have an Aphus Lassel Portal Gem ready for use in case you do fall in.
+• In the final room in Lower is a torch that acts as the final lever for the Upper team.
+• The Skull of Avoren Palacost spawns on the floor in Upper, the Barbed Fletching Tool and Obsidian Dagger in Lower are on the Mausoleum Guardian.
+
+TIP: This quest can easily be done "solo", provided you have 2 characters on your account that can survive the run. The lever-activated doors stay open for a minute or more; you can easily switch characters at each lever door, activate the lever using your other character and run it the next lever/door, then switch characters and proceed in the other dungeon in the same fashion.
+
+Notes
+• If you visit the optional quest starter, Chosen of Asheron, he will hand you the texts: Asheron's Second Missive and Instructions (Sepulcher of the Hopeslayer).
+## Opening Dialog
+Chosen of Asheron tells you, "My lord conveys his gratitude for the efforts of your people. If you are one of the champions who took part in the defeat of Bael'Zharon, I can take your Soul Crystal Gem and give you a spellcasting staff to commemorate your achievement.
+  Chosen of Asheron gives you Asheron's Second Missive
+  Chosen of Asheron tells you, "Also, I have instructions here that will lead you to the site of the Hopeslayer's defeat, should you wish to visit it.
+  Chosen of Asheron gives you Instructions.

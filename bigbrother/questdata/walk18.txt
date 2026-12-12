@@ -1,0 +1,1198 @@
+@@681
+## Overview
+"Light the Beacon for Elena Du Furza."
+## Walkthrough & Notes
+• Elena Du Furza will give you a Beacon Gem.
+• Proceed into the Beacon Tower portal behind her, which teleports you onto a platform high above the ground.
+• Make your way to the end of the series of platforms until you reach the Beacon.
+• Give the Beacon your Beacon Gem for an experience reward.
+• Return to Elena Du Furza for your item reward.
+## Dungeons & Maps
+No quest dungeons.
+@@682
+## Overview
+• You can repeat the quest after the timer is up and speak with the alternate quest NPC to get the second title reward.
+## Walkthrough & Notes
+• Speak with Arialle du Bellenesse at 93.2N, 48.2W or Kalakh at 94.0N 45.9W, both in the Shattered Outlands.
+• Travel to the Temple of the Black Spear at 95.3N, 52.2W (The coords given by Kalakh are slightly off).
+• Make your way to the end of the dungeon, generally speaking, down is good.
+• Retrieve the Black Spear Ice Totem, it is past the large room with the exit portal.
+• Return the Totem to either Kalakh or Arielle for your reward.
+@@683
+## Overview
+Help Aurten Rhell investigate the strange incidents on the Marescent Plateau.
+
+• If you're doing this quest as part of the 50-100 Contracts Quest, then you must give the Repugnant Bracelet to Aurten Rhell in Bluespire for the contract to display as complete. You cannot do this once it has been cleaned.
+## Part 1: Cultist Altar
+• Head to the Marescent Plateau and search for a randomly spawning Cultist Altar. Wait for your group to join you at the altar, then use it.
+• Kill the creatures that spawn from the altar until you finally kill a Dark Vapor, which will spawn a portal to the Caliginous Bethel. Enter the portal.
+• Note: If The Black Breath is one of the creatures you have to kill, you will need a mage of considerable ability to bring it down.  Solo low/mid-level melee/archer players will find themselves unable to make a dent in The Black Breath's health unless they use the Curse of Raven Fury spell to attack it.
+## Part 2: Caliginous Bethel
+• From the drop, turn around and pick up the Note (Order of the Raven Hand) on the floor (lore only).
+• Work your way North until you find a large room with a caged NPC named Twitch inside.  Take the West hallway and go straight up the ramp.
+• At the top of the ramp, take a left, and follow the hallway to a ramp down.  At the bottom of the ramp, in the adjacent room, the room is blocked by a Reinforced Door door on either side, destroy the door and pick up Jaeget's Journal from the floor.
+• Backtrack to the hallway just before the entrance to the large room with Twitch in it.  Take the south passage down the ramp, take your first left, then run straight until you dead end into a wall (which is actually a lever activated door).
+• Note: To open this door, 1 person must take a right at the split and then the first left up the ramp.  The lever is in the room at the top of the spiral staircase.
+• Once through the wall/door, work your way until you reach a room with a deep pit.  Jump down and pick up Bewren's Journal from the ground.
+• Use the floor-activated lever to open a hidden door inside the pit and continue down the hallway until you reach a large room with many shadows and an NPC named Proselytic Shadow.
+• Be carefull not to enter the Calignious Bethel Portal located in the same room as the Proselytic Shadow or you will end up back at the start of the dungeon.
+• Each person must loot a Repugnant Bracelet from the corpse of a Lesser Shadow Wretch, of which there are several in this area.
+• Once everyone has a Repugnant Bracelet, go to the Ithaenc Cathedral and pick up the Well Bucket at 82.6S, 93.6E.
+• If you don't want your bracelet, hand it to Aurten Rhell for a Writ of Refuge. You must choose this reward if you're completing the quest as part of the 50-100 contract.
+• Use the Well Bucket on Adja's Well to obtain Water of Ithaenc.
+• Use the Repugnant Bracelet on the Water of Ithaenc on to obtain the Refulgent Bracelet.
+• Do not attempt to use the Water of Ithaenc on the Repugnant Bracelet, you will drink it.
+• Return the Aurten Rhell in Bluespire and hand him both Bewren's Journal and Jaeget's Journal for random, casino style rewards.
+@@684
+## Overview
+You must have completed Gelidite Library Quest and have condemned Nuhmudira in order to begin this quest.
+## Walkthrough & Notes
+• Talk to Kai to get Kai's Reward Gem.
+• Give the gem to Kai Mallan, Sho Enchanter to get the Portal Gem to the Callous Heart.
+• Use the gem to enter The Callous Heart.
+• Grab A Bright Silver Key which spawn on the floor.
+• Make your choice on what gem to get, and use the appropriate portal (15+, 30+ or 45+).
+• If you go for the High Grounds, inside are huge amounts of Bound Crystal Golems and Bound Coral Golems. Don't bother to fight.
+• If you are quick, you can run past all the golems, down one, up another ramp, before they "wake up".
+• Loot the Encrusted Bloodstone Jewel (45+) from the Locked Rewards Chest in the second room.
+• If you die or have to portal out, return to Kai Mallan, Sho Enchanter, and he will portal you up to 3 times per week.
+@@685
+## Overview
+You must have completed Gelidite Library Quest and have condemned Nuhmudira in order to begin this quest.
+## Walkthrough & Notes
+• Talk to Kai to get Kai's Reward Gem.
+• Give the gem to Kai Mallan, Sho Enchanter to get the Portal Gem to the Callous Heart.
+• Use the gem to enter The Callous Heart.
+• Grab A Bright Silver Key which spawn on the floor.
+• Make your choice on what gem to get, and use the appropriate portal (15+, 30+ or 45+).
+• If you go for the High Grounds, inside are huge amounts of Bound Crystal Golems and Bound Coral Golems. Don't bother to fight.
+• If you are quick, you can run past all the golems, down one, up another ramp, before they "wake up".
+• Loot the Encrusted Bloodstone Jewel (15+) from the Locked Rewards Chest in the second room.
+• If you die or have to portal out, return to Kai Mallan, Sho Enchanter, and he will portal you up to 3 times per week.
+@@686
+## Overview
+You must have completed Gelidite Library Quest and have condemned Nuhmudira in order to begin this quest.
+## Walkthrough & Notes
+• Talk to Kai to get Kai's Reward Gem.
+• Give the gem to Kai Mallan, Sho Enchanter to get the Portal Gem to the Callous Heart.
+• Use the gem to enter The Callous Heart.
+• Grab A Bright Silver Key which spawn on the floor.
+• Make your choice on what gem to get, and use the appropriate portal (15+, 30+ or 45+).
+• If you go for the High Grounds, inside are huge amounts of Bound Crystal Golems and Bound Coral Golems. Don't bother to fight.
+• If you are quick, you can run past all the golems, down one, up another ramp, before they "wake up".
+• Loot the Encrusted Bloodstone Jewel (30+) from the Locked Rewards Chest in the second room.
+• If you die or have to portal out, return to Kai Mallan, Sho Enchanter, and he will portal you up to 3 times per week.
+@@687
+## Walkthrough & Notes
+• Go to the 20.5S, 7.6E - Ancient Portal.
+• Begin killing the Corrupt Conflagrations inside. They will drop an Corrupted Flame on the floor and the Corrupted Flame will appear as a green flame, the Corrupted Flame can also spawn on the ground by itself.
+• The Corrupted Flame will appear as a yellow NPC dot on your minimap.
+• "Using" the flames will make them disappear and you will get a message:
+• :As you reach out to touch the corrupt flames they are cleansed by the energies of the altar.
+• There is no counter, but when you have found 20 flames, you will get this message when using the next:
+• :You reach out to touch the flames but they burn your hand.
+• Though the respawn is fast, if you are with a group and in need of more Flames, use the Catacombs portal to another small dungeon with Corrupt Conflagrations
+• Once you have found 20 Corrupted Flames, use the Altar of the Green Crystal inside the dungeon to receive the Amulet of the Green Crystal.
+• Return the Amulet to Bemeth the Gatherer.
+
+Notes
+• The Corrupt Conflagrations in the 21.0S, 7.5E - Ancient Portal dungeon also leave a Flame after being killed, which gives the same message when used. It is unknown however, if these count towards the 20 total for this quest (the Altar mentions "in this place")
+## Opening Dialog
+Bemeth the Gatherer tells you, "Greetings, traveler. I am Bemeth the Gatherer, archivist of the great temple."
+  Bemeth the Gatherer tells you, "In ancient days we crafted artifacts from four great crystals that fell from the sky."
+  Bemeth the Gatherer tells you, "These were hidden away in Catacombs under the sands, and the tablets to reveal them were scattered in the Geresh'n Wars."
+  Bemeth the Gatherer tells you, "If you find these tablets and retrieve our crystal artifacts you may return them to me for a reward."
+  Bemeth the Gatherer tells you, "I will return them to our temple where they belong."
+## Rewards Dialog
+You allow Bemeth the Gatherer to examine your Amulet of Green Crystal.
+  You hand over all of your Amulet of Green Crystals.
+  Bemeth the Gatherer tells you, "You have found one of the ancient amulets! Thank you, traveler. These artifacts will adorn the guardians of our Temple once more!"
+  You've earned 25,000,000 experience.
+  You've earned 3,000 Luminance.
+  Bemeth the Gatherer gives you Aged Legendary Key.
+  Bemeth the Gatherer gives you A'nekshay Token.
+## Other Interactions
+You use the writings of the ancient tablet to open this portal.
+
+  This ancient altar has remained undisturbed for eons. It is covered with strange symbols.
+## Using a Corrupted Flame
+As you reach out to touch the corrupt flames they are cleansed by the energies of the altar.
+## Using the Altar of the Green Crystal before collecting 20 flames
+As if sensing you have not yet cleansed 20 flames in this place the altar remains still and quiet.
+## Message when having used 20 Flames
+You reach out to touch the flames but they burn your hand.
+
+  Altar of the Green Crystal gives you Amulet of Green Crystal.
+  Sensing you have completed its test, the altar opens and a crystal amulet is revealed.
+@@688
+## Walkthrough & Notes
+• Go to the 20.7S, 7.5E - Ancient Portal in the center of the City of Neftet (ground level)
+• Make your way to through the dungeon to the Altar of the Black Crystal and use the altar to flag for the kill task.
+• Begin killing the A'nekshay inside. They will drop a Sacred A'nakshay Crystal and there can also be Sacred A'nakshay Crystals on the floor.
+• You must kill 20 A'nekshay and collect 20 Sacred A'nakshay Crystals and then use the Altar of the Black Crystal inside the dungeon to receive the Idol of black Crystal.
+• Return the Idol to Bemeth the Gatherer.
+## Opening Dialog
+Bemeth the Gatherer tells you, "Greetings, traveler. I am Bemeth the Gatherer, archivist of the great temple."
+  Bemeth the Gatherer tells you, "In ancient days we crafted artifacts from four great crystals that fell from the sky."
+  Bemeth the Gatherer tells you, "These were hidden away in Catacombs under the sands, and the tablets to reveal them were scattered in the Geresh'n Wars."
+  Bemeth the Gatherer tells you, "If you find these tablets and retrieve our crystal artifacts you may return them to me for a reward."
+  Bemeth the Gatherer tells you, "I will return them to our temple where they belong."
+## Rewards Dialog
+You allow Bemeth the Gatherer to examine your Idol of black Crystal.
+  You hand over all of your Idol of black Crystals.
+  Bemeth the Gatherer tells you, "You have found one of the ancient idols! Thank you, traveler. These artifacts will grace our Temple once more, as they did in the old days!"
+  You've earned 25,000,000 experience.
+  You've earned 3,000 Luminance.
+  Bemeth the Gatherer gives you Aged Legendary Key.
+  Bemeth the Gatherer gives you A'nekshay Token.
+## Other Interactions
+You use the writings of the ancient tablet to open this portal.
+
+  You decipher the hierglyphs using the writings and instructions from the ancient tablet.
+  The writings say "Prove yourself by destroying 20 invaders in these catacombs and returning 20 sacred crystal that they have stolen from this altar.
+
+  As if sensing you have not yet destroyed 20 invaders in this place the altar remains still and quiet.
+
+  The crystals fit into the intricate work of the altar.
+  You hand over all of your Sacred A'nakshay Crystals.
+  Sensing you have completed its test, the altar opens and a crystal idol is revealed.
+  Altar of the Black Crystal gives you Idol of black Crystal.
+@@689
+## Walkthrough & Notes
+• Go to the 21.0S, 7.5E - Ancient Portal.
+• Make your way to through the dungeon to the Altar of the Red Crystal and use the altar to flag for the kill task.
+• After a small section with rooms, jump over to the other side with another section of rooms. If you fall down, portals called "Catacombs" will portal you back to the beginning.
+• Begin killing the Ancient Incendiary Guardians inside. Once you have killed 20 Ancient Incendiary Guardians and then use the Altar of the Red Crystal inside the dungeon to receive the Staff of Red Crystal.
+• Return the Staff to Bemeth the Gatherer.
+## Opening Dialog
+Bemeth the Gatherer tells you, "Greetings, traveler. I am Bemeth the Gatherer, archivist of the great temple."
+  Bemeth the Gatherer tells you, "In ancient days we crafted artifacts from four great crystals that fell from the sky."
+  Bemeth the Gatherer tells you, "These were hidden away in Catacombs under the sands, and the tablets to reveal them were scattered in the Geresh'n Wars."
+  Bemeth the Gatherer tells you, "If you find these tablets and retrieve our crystal artifacts you may return them to me for a reward."
+  Bemeth the Gatherer tells you, "I will return them to our temple where they belong."
+## Rewards Dialog
+You allow Bemeth the Gatherer to examine your Staff of Red Crystal.
+  You hand over all of your Staff of Red Crystals.
+  Bemeth the Gatherer tells you, "You have found one of the ancient staves! Thank you, traveler. These artifacts will aid our rituals as they did in the old days!"
+  You've earned 25,000,000 experience.
+  You've earned 3,000 Luminance.
+  Bemeth the Gatherer gives you Aged Legendary Key.
+  Bemeth the Gatherer gives you A'nekshay Token.
+## Other Interactions
+You use the writings of the ancient tablet to open this portal.
+
+  You decipher the hierglyphs using the writings and instructions from the ancient tablet.
+  The writings say "Prove yourself by defeating 20 guardians within these catacombs."
+
+  Sensing you have completed its test, the altar opens and a crystal staff is revealed.
+  Altar of the Red Crystal gives you Staff of Red Crystal.
+@@690
+## Walkthrough & Notes
+• Go to the 20.7S, 7.6E - Ancient Portal (top of building).
+• Enter the dungeon and begin killing the Mu-miyah inside. They will drop a Mu-miyah Sacrifical Dagger (and no other loot).
+• The dungeon consists of many small rooms with Mu-miyah Viziers, Mu-miyah Soldiers and Mu-miyah Champions; you can debuff through the doors, the Mu-miyah will not open the doors by themselves
+• Respawn is relatively fast, however, if you are with a group and do not want to wait for a respawn, you can take the Catacombs portal, which leads to another dungeon full of Mu-miyah
+• You must collect 20 Mu-miyah Sacrifical Daggers and then use the Altar of the White Crystal inside the dungeon to receive the Sword of White Crystal.
+• If you collect more than 20, the Altar will take also the remaining ones
+• Return the Sword to Bemeth the Gatherer.
+## Opening Dialog
+Bemeth the Gatherer tells you, "Greetings, traveler. I am Bemeth the Gatherer, archivist of the great temple."
+  Bemeth the Gatherer tells you, "In ancient days we crafted artifacts from four great crystals that fell from the sky."
+  Bemeth the Gatherer tells you, "These were hidden away in Catacombs under the sands, and the tablets to reveal them were scattered in the Geresh'n Wars."
+  Bemeth the Gatherer tells you, "If you find these tablets and retrieve our crystal artifacts you may return them to me for a reward."
+  Bemeth the Gatherer tells you, "I will return them to our temple where they belong."
+## Rewards Dialog
+You allow Bemeth the Gatherer to examine your Sword of White Crystal.
+  You hand over all of your Sword of White Crystals.
+  Bemeth the Gatherer tells you, "You have found one of the ancient swords! Thank you, traveler. These artifacts will hang on the walls of our Temple once more!"
+  You've earned 25,000,000 experience.
+  You've earned 3,000 Luminance.
+  Bemeth the Gatherer gives you Aged Legendary Key.
+  Bemeth the Gatherer gives you A'nekshay Token.
+## Other Interactions
+You use the writings of the ancient tablet to open this portal.
+
+  You place the bloodied blades upon the altar and they are destroyed with searing golden light.
+  You hand over all of your Mumiyah Sacrificial Daggers.
+  Sensing you have completed its test, the altar opens and a crystal sword is revealed.
+  Altar of the White Crystal gives you Sword of White Crystal.
+@@691
+## Overview
+There are three sides to this quest, each offering a unique reward. Note that this quest has no actual effect on your loyalties to Silyun or Sanamar.
+## Walkthrough & Notes
+• Run north of Fort Tethana to the Tumerok Post at 12.2N 68.1W and go in, tie to the surface portal (or just go through it) so you can easily return if you die.
+• Continue north to a large blackened battlefield and go to the north side where you'll find Lord Marsan's Log Book on the ground at 17.0N 68.1W.
+• The dungeon portal to The Dark Spiral is on top of a smoking hill in the middle of the blackened area. Climb up the hill at 15.9N, 68.8W.
+• The dungeon is very convoluted and you can run in circles endlessly, so either look at the map, or follow these directions closely. From the drop go down until you come to a 3 way branching intersection, take the middle tunnel, the rest of the intersections past here will be Y splits. Take the right split, then the left split, then the right split, then it will go down to a jump.
+• Pick up Lore of the Dark Spiral from the floor.
+• Bring Lord Marsan's Log Book to Lieutenant Durgan in Fort Tethana (1.5N, 71.7W) for an xp reward.
+• Hand in the Lore of the Dark Spiral to either Lieutenant Allandal, Lieutenant Durgan or Lieutenant Dialossa to receive your main reward.
+• If you do not want your item reward, hand it back to the NPC to receive an experience reward instead.
+@@692
+## Overview
+Help protect Lord Asheron's Portalspace devices from the an offshoot of the Virindi called the 'Apostates'. Kill 30 virindi in any of three locations to earn a house decoration.
+## An Empyrean Device near Neydisa Castle (No Level Restriction)
+• Talk to the Emissary of Asheron in Neydisa Castle at 69.6N, 17.6E.
+• Head to 84.8N, 17.6E.
+• Route: Crater Village to Pavanne Vale Freehold portal at 66.3N, 14.3E.
+• Route 2: Use a Portal Gem to Master Celdiseth the Archmage.
+• Kill 30 Apostate Virindi Aggressors.
+• Use An Empyrean Device to obtain a Faintly Glowing Data Crystal.
+• Return to Neydisa and hand in the Data Crystal for some xp and the Empyrean Portalspace Stabilizer.
+## An Empyrean Device near Ayan Baqur (Level 90)
+• Talk to the Emissary of Asheron in Ayan Baqur at 60.0S 88.0W by the statue.
+• Head to 65.9S, 85.1W.
+• Kill 30 Apostate Virindi Aggressors.
+• Use An Empyrean Device to obtain a Glowing Data Crystal.
+• Back to Ayan Baqur, and hand in the Data Crystal for some xp and another Empyrean Portalspace Stabilizer.
+## An Empyrean Device on Freebooter Isle (Level 180)
+• Talk to the Emissary of Asheron on Freebooter Isle at 62.9S, 96.0E.
+• Head to 60.0S, 98.4E.
+• Kill 30 Apostate Virindi Aggressors.
+• Use An Empyrean Device to obtain a Brightly Glowing Data Crystal.
+• Back to the Emissary, and hand in the Data Crystal for some xp and another Empyrean Portalspace Stabilizer.
+
+Notes
+• If you use any of the three Devices before killing 30 Virindi, two Apostate Rift Aggressors of an appropriate level will spawn near the device.
+## Opening Dialog
+Emissary of Asheron tells you, "Greetings to you."
+  Emissary of Asheron tells you, "I have been tasked with gathering adventurers to protect Lord Asheron's Portalspace devices from the depredations of an offshoot of the Virindi called the 'Apostates'.  The devices are set to both stabilize local portalspace fields and to analyze the disturbances that caused... problems... recently."
+  Emissary of Asheron tells you, "If you would be willing to go to 84.8N, 17.6E, dispose of 30 of these Apostate Virindi, and bring me back the data the device has collected, my Master would be grateful."
+## Rewards Dialog
+Emissary of Asheron tells you, "I can feel the data crystal's touch upon you.  May I have it?"
+  You hand over 1 of your Faintly Glowing Data Crystals.
+  Emissary of Asheron gives you Empyrean Portalspace Stabilizer.
+  You've earned 2,707,975 experience.
+  Emissary of Asheron tells you, "Thank you again for your assistance.  If these Apostates cause further difficulties, I will have work for you once again."
+## Opening Dialog
+Emissary of Asheron tells you, "Greetings to you."
+  Emissary of Asheron tells you, "I have been tasked with gathering adventurers to protect Lord Asheron's Portalspace devices from the depredations of an offshoot of the Virindi called the 'Apostates'.  The devices are set to both stabilize local portalspace fields and to analyze the disturbances that caused... problems... recently."
+  Emissary of Asheron tells you, "If you would be willing to go to 65.9S, 85.1W, dispose of 30 of these Apostate Virindi, and bring me back the data the device has collected, my Master would be grateful."
+## Rewards Dialog
+Emissary of Asheron tells you, "I can feel the data crystal's touch upon you.  May I have it?"
+  You allow Emissary of Asheron to examine your Glowing Data Crystal.
+  Emissary of Asheron tells you, "The data crystal.  Thank you, you have done well.  I have this for you, from Lord Asheron."
+  The Emissary absorbs the crystal, glowing brighter for a moment, and then hands you a fairly large device similar to the one you just returned from, but much smaller.
+  You hand over 1 of your Glowing Data Crystals.
+  Emissary of Asheron tells you, "It seems these Apostate Virindi are the cause of the disturbances, but there is not enough data here to answer why."
+  Emissary of Asheron tells you, "It will take about a week for the device to collect enough data to give me more information.  Come back then if you wish to further aid my Lord Asheron."
+  Emissary of Asheron gives you Empyrean Portalspace Stabilizer.
+  You've earned 13,782,215 experience.
+## Opening Dialog
+Emissary of Asheron tells you, "Greetings to you."
+  Emissary of Asheron tells you, "I have been tasked with gathering adventurers to protect Lord Asheron's Portalspace devices from the depredations of an offshoot of the Virindi called the 'Apostates'.  The devices are set to both stabilize local portalspace fields and to analyze the disturbances that caused... problems... recently."
+  Emissary of Asheron tells you, "If you would be willing to go to 60.0S, 98.4E, dispose of 30 of these Apostate Virindi, and bring me back the data the device has collected, my Master would be grateful."
+
+  Emissary of Asheron tells you, "I can sense the dissipating energies of the Apostates upon you, and there is less disruption emanating from the device.  Were you able to retrieve the data crystal from the device for me?  You'll find the device at 60.0S, 98.4E."
+## Rewards Dialog
+You allow Emissary of Asheron to examine your Brightly Glowing Data Crystal.
+  Emissary of Asheron tells you, "The data crystal.  Thank you, you have done well.  I have this for you, from Lord Asheron."
+  You hand over 1 of your Brightly Glowing Data Crystals.
+  The Emissary absorbs the crystal, glowing brighter for a moment, and then hands you a fairly large device similar to the one you just returned from, but much smaller.
+  Emissary of Asheron tells you, "It seems these Apostate Virindi are the cause of the disturbances, but there is not enough data here to answer why."
+  You've earned 49,539,309 experience.
+  Emissary of Asheron tells you, "It will take about a week for the device to collect enough data to give me more information.  Come back then if you wish to further aid my Lord Asheron."
+  Emissary of Asheron gives you Empyrean Portalspace Stabilizer.
+## Other Interactions
+As you touch the device, a humming begins to build up.  At the point where the humming gets too loud to bear, a crystal forms in your hand.
+  An Empyrean device gives you Faintly Glowing Data Crystal.
+
+  As you touch the device, a humming begins to build up.  At the point where the humming gets too loud to bear, a crystal forms in your hand.
+  An Empyrean device gives you Glowing Data Crystal.
+
+  As you touch the device, a humming begins to build up.  At the point where the humming gets too loud to bear, a crystal forms in your hand.
+  An Empyrean device gives you Brightly Glowing Data Crystal.
+@@693
+## Overview
+Fight your way to the bottom of the catacombs and claim the great treasure of the Forbidden.
+
+• You must be a Player Killer to access this quest.
+• First you must get a Shadow Fragment or Pyreal Bar to be given access to the Forbidden Catacombs.
+• Should you die in the catacombs you will need another Shadow Fragment or Pyreal Bar to enter.
+## Walkthrough & Notes
+• Double click the statue to enter the Greater Battle Dungeon and make your way down to the red area with the Bael'Zharon wannabe and Guardian of the Forbidden. The wannabe sells the Forbidden Note quest rumor and other items including exceptionally cheap spell components.
+• Go up the ramp to the Guardian and hand your item to it. You will be portaled in to a room with The Black Breath and 8 destroyable Doors.
+• Each of the doors lead to rooms with various creatures (see Forbidden Catacombs for a list). The Forbidden Key to the chest is randomly dropped by creatures on this level and also the next level down.
+• To reach the second level of the catacombs, destroy one of the doors in the northwest corner and then head north going left at the split. Destroy the door and jump down through the hole.
+• You will now be a room similiar to before, but this time with four doors.
+• Beyond these doors you will find more corridors leading to rooms filled with creatures; however, this time there are also creatures found in the main corridors.
+• Once you have found a key head east via the south corridor until you reach a door guarded by two Platinum Golems. Destroy the door and jump down into the pit leading to the third floor.
+• From this level take the north corridor and jump into the pit.
+• Note: There is a button on the south wall near the 2nd pit down. This opens a secret door on the north wall that leads back to the Tumerok room on the 1st floor (there is a locked door on the other end).
+• Jump down the hole and destroy the door leading into an area with a stone statue of Bael'Zharon. Head up the slope and around to a door and ledge overlooking the room with the Forbidden Chests.
+• There are no creatures on this level, however, once you jump down Drudges and Platinum Golems can fall from the room above.
+• Use the key on one of the chests for your rewards.
+## Items
+• Tier 5-6 Loot.
+## Guardian of the Forbidden
+Guardian of the Forbidden tells you, "Heed my warning -- Turn back now! This place is not for you."
+  Guardian of the Forbidden tells you, "You shall not enter."
+  Guardian of the Forbidden tells you, "Begone! Only death dwells within."
+## Handing in Shadow Fragment
+You give Guardian of the Forbidden Shadow Fragment.
+  Guardian of the Forbidden tells you, "A symbol of the Shadow -- you may enter."
+## Handing in Pyreal Bar
+You give Guardian of the Forbidden Pyreal Bar.
+  Guardian of the Forbidden tells you, "A symbol of Greed -- you may enter."
+@@694
+## Overview
+• This quest is intended for a group, but it is possible to solo it.
+• Lockpick skill is needed to complete this quest.
+• It comes in handy if someone bugs the doors when one of the party is doing the lockpick and lever parts
+There are several stamina blight, mana blight and dispell traps in the dungeon.
+## Walkthrough & Notes
+• Start the Quest by purchasing an Invitation Ithaenc Cathedral from any wedding planner in the starter towns at the Agent of the Arcanum.
+• Go up the stairs one stock, up the ramps. Tab jump into the window, or onto the ledge (if your jump is high, and you target the window, you might just jump out of the window on the other side of the bedroom).
+• Go outside on the balcony. Stand in front of the portal to Catacombs of Ithaenc and do a shift jump into the portal.
+• Once inside, go down 1 level. There are two doors, to the S and the N one. Leave at least one person at the S door to bug it if necessary. The rest of the party, except the lockpicker, can gather in front of the N door.
+• The lockpicker has to go all the way down (the dungeon is rather circular, with ramps further down on the other side). Best is to hang left to avoid traps.
+• On the lowest level, there is a locked door (diff 322). Pick it, and pull the lever in a room at the end of the corridor.
+• The lockpicker can now join the rest of the party, the S door on the first level should have opened.
+• One person should go through the S door (watch the dispell trap at the T), and down a ramp into a room, where two levers are situated in a smaller room in the middle.
+• Pulling the East level opens the door to the N.
+• Clean the spawn in this room, and anyone dispelled can rebuff. One stair down is a lever (torch) that opens the NORTH door so if anyone dies or get locked in at the South door, one can recall and let the other person open the North door directly.
+• Go down another ramp, and there will be a locked door (diff 322) before a pit.
+• Pick the lock and jump down.
+• The Ancient Key can be found on the corpse of one of the Putrid Moarsman. It drops one per kill, and the respawn is quite slow.
+• When everyone has a key, you can use the Cathedral Ruins Portal to the South which dumps you on the balcony of Ithaenc Cathedral.
+• Go back into the bedroom, and use your key on the Mistress' Chest. Note: the key is no-give, but the chest is accessible for anyone when opened, so one person can open it, and another person loot.
+• Loot the The Healer's Heart, the Scroll of Sanctuary Recall (level III item spell), and optional/lore the Tear-Stained Parchment and the Damp Scroll.
+• The Parchment and the Scroll can be given to Bretself the Translator for translation.
+## Handing Damp Scroll to Bretself the Translator
+You give Bretself the Translator Damp Scroll
+  Bretself the Translator tells you, "Hrm... I could be wrong, but... this seems to imply that the Lady of Ithaenc foresaw the arrival of Isparians, over two thousand years ago.
+  Bretself the Translator gives you Brief Letter
+## Handing Tear-Stained Parchment to Bretself the Translator
+You give Bretself the Translator Tear-Stained Parchment
+  Bretself the Translator tells you, "Sweet...
+  Bretself the Translator tells you, "Mothers...
+  Bretself the Translator hands back a translation with no further word, looking stunned
+  Bretself the Translator gives you Translated Letter
+@@695
+## Overview
+Join us in worship, mosswart brethren. Our God walks amongst, blessing us. The Homunculus will lead us to our rightful place as the rulers of this world. The Homunculus will bring low all who oppose us. Praise be to The Homunculus!
+
+• To access this quest, you must first obtain a Lair of The Homunculus (Portal Gem) trophy from Enthralled Zealots.
+• Because the summoned portal is no recall, you may want to have a backup gem in case of a death and you need to reenter the dungeon.
+## Walkthrough & Notes
+• Open a portal to the Lair of The Homunculus using a Lair of The Homunculus (Portal Gem) on a flat open surface.
+• Once everyone is inside, the dungeon is large but simply go down whenever you see a jump down and you'll eventually come to a large room where the Homunculus spawns in the middle.
+• Defeat the Homunculus and loot Head of the Homunculus.
+• He only drops a single head, so you will have to kill him once for every member in your fellowship, however he respawns once a minute.
+• The head can make three different items:
+• It can be used in its present form as a housing item which casts spells increasing each school of magic 2 points for three hours.
+• Bring to Grearrk, Mosswart Emissary at 29.0S 58.2E near Sawato for Head of the Homunculus (Casting Orb) casting orb. You can also add 2 Idol Gems (War and Item skill check) to turn it into a more powerful orb.
+• Hand to a Mask Maker to turn it into a Homunculus Mask.
+## Items
+• Head of the Homunculus
+• Head of the Homunculus (Casting Orb)
+• Head of the Homunculus (Casting Orb - 2 Eyes)
+• Homunculus Mask
+## Grearrk, Mosswart Emissary
+The creature speaks in a broken form of Roulean.
+  Grearrk, Mosswart Emissary tells you, "Grearrk see much sorrow in life. False god rise and hurt and enslave remaining tribe. Grearrk try stay safe with Ahumba here in place dedicated to old gods. Grearrk still think you  try kill banderlings in old home, too, but Grearrk not care so much anymore about try go back"
+## Handing in Head of the Homunculus
+You give Grearrk, Mosswart Emissary Head of the Homunculus.
+  Grearrk, Mosswart Emissary tells you, "Yes, Grearrk know this. It like god things some brothers and sisters make. They do bad things for these. You not listen to bad stone head. I fix it so it can't see you. Make it safe."
+  Grearrk pries the eyes from the head and smashes them with a rock.
+  Grearrk, Mosswart Emissary tells you, "Lucky good you talk to me. Stone heads no good. It blind now, don't worry. I help you, you kill evil banderlings. Everyone happy. Except evil banderlings, but that ok."
+## Handing in Head of the Homunculus (One Idol Gem)
+Grearrk, Mosswart Emissary tells you, "Whatever you do, don't put eyes back in. They make stone head wake up. Big evil power. You better off without that."
+  Grearrk, Mosswart Emissary gives you Head of the Homunculus.
+  You allow Grearrk, Mosswart Emissary to examine your Head of the Homunculus.
+  Grearrk, Mosswart Emissary tells you, "Why you not listen. I warn you, it evil head. Now it waking up, You keep bad head away from me."
+## Handing in Head of the Homunculus (Two Idol Gems)
+You allow Grearrk, Mosswart Emissary to examine your Head of the Homunculus.
+  Grearrk, Mosswart Emissary tells you, "You have learning problem? I say no and you do anyway. I say evil head and you act like it your best friend."
+  Grearrk, Mosswart Emissary tells you, "You must be listening to head. You leave now, take head, find a lost place."
+@@696
+## Overview
+This quest is do-able while also doing the Overlord's Sword Quest. The early steps of the Overlord Quest will give those without lockpicking keys that can be used in the Tumerok Mine.
+## Walkthrough & Notes
+• Mancanza the Wanderer will give you the text Muldaveus Sightings.
+• Go to the Tumerok Mine at 7.9N, 61.3W.
+• Loot the Torn Journal Page - Page 1 from the Pack in this Dungeon. It can be found at the pit "A", level 0 on the dungeon map.
+• Go to 75.5N 10.6E - Vendor House, northwest of Neydisa Castle. If you have a tie to Crater Village, the run is shorter from Frosty Dale Cottages.
+• Purchase a Torn Journal Page - Page 2 from the Merchant for 1 pyreal.
+• Loot the Torn Journal Page - Page 3 from a pack at 72.3N, 17.0W - Banderling Camp, northeast of Stonehold.
+• Loot the Torn Journal Page - Page 4 from the Book Shelf in the watch tower at 42.9N 42.3W (near Plateau Village).
+• Combine the first four pages, and hand the Incomplete Journal - Pages 1-4 to Mancanza in Silyun to get the Last Known Location of Muldaveus.
+• Go to the Icy Hideout at 89.5N, 56.3W, and get the Insignia Badge.
+• Route: Silyun to Plains of Ruin portal at 87.7N 69.7W.
+• Give the Insignia Badge to Mancanza for your rewards.
+@@697
+## Part 1: Behind the Waterfall
+• Beginning with Behind the Waterfall at 8.7S 85.7E, there are a series of 4 dungeons.
+• Route: from your mansion, use the Dangerous Portal Device until you drop at the western end of Aphus Lassel, and then run to 8.7S 85.7E.
+• Follow the linear path heading east whenever possible, you will pass down a number of ramps before reaching the area with a statue of Bael'Zharon and the Tusker Warrior's Lair portal behind it.
+## Part 2: Tusker Warrior's Lair
+• From the drop head north to the end of the room and go left at the split. At the bottom of the ramp hug the right wall untill you head down another ramp, from the small room take the west exit. From here the path is very linear: head south and you will get vulned with Tusker Gift before reaching a very long room filled with Tuskers. Simply head east from here until you reach the Tusker Food Storage portal.
+## Part 3: Tusker Food Storage
+• From the drop, go right at the split and head down the ramp. Take the immediate right and then the third passage from the next corridor, head down the ramp to the Tusker area and hug the right wall until you reach the last area with the Legend of the Tusker King portal.
+## Part 4: Legend of the Tusker King
+• From drop, run north to the wall - take the east (right) path at the split - Take the next possible East (right) path down a ramp.  Immediately at the bottom of the ramp, take a right (south) and go down the middle of the 3 ramps on your west (right) - Take 2 lefts to turn around and run east.  once you hit the wall, take another left to go down the center path/ramp.  Hug the right wall until the portal to Legend of the Tusker King at the end.
+## Part 5: Throne of the Tusker King
+• Speak to Oolutanga, the Tusker King who will portal you to a ready room with a portal to the Arena of the Tusker Hero and Mowen Udaun. Dispel any vulns before going in.
+## Part 6: Arena of the Tusker Hero
+• Kill Mowen Udaun then quickly go into the portal that appears on the north side of the room, this flags you for the reward. If you miss the portal you will need to run all the way back and kill Mowen again.
+• Speak to Oolutanga, the Tusker King again, don't move until you are given the Fabled Tusker Paw. It will have one use if you were in the group and used the portal that spawns when Mowen dies. If you did the most damage you will be given a three use paw.
+• To the south of Bobo are two portals, do not use the exit portal. Go inside Idol of Wishes in the SW corner.
+• Inside this dungeon are a series of tusker statues, each one corresponds to a skill and most give experience into that skill (random) or alternatively give a special reward about 3% of the time. The main exception is the Statue of Artificer's Wish which always gives the spell Recall Aphus Lassel. See the table below for a complete list of possible rewards.
+• You can also hand in various Nanner foods to Oolutanga to receive xp into your cooking skill.
+• The quest can be repeated every 3 days, during this period you cannot renenter the arena where Mowen spawns.
+## Statue Rewards
+The statues are mostly arranged in alphabetical order (of the skill) starting with A on the north and going south. Some statues have more than one rare reward. You have to be trained or specialized in the skill in order to successfully use a given statue.
+
+| Alchemy
+| Statue of Alchemical Wishes
+| XP only
+
+| Arcane Lore
+| Statue of Scholarly Wishes
+| XP into skill
+
+| Armor Tinkering
+| Statue of Armor Tinker's Wish
+| XP only
+
+| Recklessness
+| Statue of Berzerker's Wish
+| ??
+
+| Light Weapons
+| Statue of Light Duelist's Wish
+| Light Weapons Tattoo
+
+| Missile Weapons
+| Statue of Missile Specialist's Wish
+| Missile Weapons Tattoo
+
+| Cooking
+| Statue of Cook's Wish
+| XP only
+
+| Creature Enchantment
+| Statue of Enchanter's Wish
+| Tusker Might (spell)
+
+| Sneak Attack
+| Statue of Stealther's Wish
+| ??
+
+| Finesse Weapons
+| Statue of Swift Duelist's Wish
+| Finesse Weapons Tattoo
+
+| Fletching
+| Statue of Fletcher's Dreams
+| XP only
+
+| Healing
+| Statue of Healer's Wish
+| Plentiful Healing Kit components (100 of each)
+Treated Mandrake
+Soft Bandages
+Treated Hyssop
+
+| Item Magic
+| Statue of Artificer's Wish
+| Recall Aphus Lassel (spell)
+Tusker Skin (spell)
+
+| Item Tinkering
+| Statue of Item Tinker's Wish
+| XP only
+
+| Jump
+| Statue of Leaper's Wish
+| Tusker Leap (spell)
+
+| Life Magic
+| Statue of Life Giver's Wish
+| Tusker Hide (spell)
+
+| N/A
+| Statue of Greedy Wishes
+| Trade Note (100) x100 (random denomination, usually low).
+
+| Void Magic
+| Statue of Void Caster's Wish
+| ??
+
+| Lockpick
+| Statue of Lockpicker's Wish
+| XP only
+
+| Dual Wield
+| Statue of Swashbuckler's Wish
+| ??
+
+| Magic Defense
+| Statue of Resistance Wishes
+| Magic Defense Tattoo
+
+| Magic Item Tinkering
+| Statue of Magic Tinker's Wish
+| XP only
+
+| Mana Conversion
+| Statue of Archmage's Wish
+| Mana Conversion Tattoo
+
+| Melee Defense
+| Statue of Evasive Wishes
+| Melee Defense Tattoo
+
+| Missile Defense
+| Statue of Dodge Wishes
+| Missile Defense Tattoo
+
+| Run
+| Statue of Sprinter's Wish
+| Tusker Sprint (spell)
+
+| Shield
+| Statue of Shieldbearer's Wish
+| ??
+
+| Two Handed Combat
+| Statue of Cleaving Warrior's Wish
+| XP only
+
+| Heavy Weapons
+| Statue of Heavy Soldier's Wish
+| Heavy Weapons Tattoo
+
+| Dirty Fighting
+| Statue of Dirty Fighter's Wish
+| Tusker Paws
+
+| War Magic
+| Statue of Sorcerer's Wish
+| Tusker Fists (spell)
+
+| Weapon Tinkering
+| Statue of Weapon Tinker's Wish
+| XP only
+## Random Statue Rewards
+All experience received goes into the skill related to the statue.
+## Oolutanga's Cooking Rewards
+All experience received for nanner items goes into your Cooking skill.
+@@698
+## Overview
+"Search the Mage Academy for Lady Jaera's Tomb."
+
+• This quest involves quite a bit of lever pulling; however, there is currently a shortcut to skip them.
+• Lockpick skill is needed for some of the keyless locked doors inside the academy. If your skill is high enough, you could also skip part 2a where get the Stone/Old keys to unlock the 500 and 750 difficulty doors.
+## Part 1: The Burial Temple
+• He will ask you to go to the Burial Temple nearby at 8.5N, 6.0E and retrieve a black gem for him from the creature known as Kelannik.
+• When inside the temple, take the east passage and jump down. Now head to the end of the corridor and through a false wall. At the intersection head straight on through a room with Skeletons and at the T junction take a right.
+• In the next room go left and around to a lever, use it and then take the north passage continuing on through two rooms - take the first left down the ramp and open the door. You will come to another door that is now open, inside this room is Lord Kelannik and his two guards.
+• NOTE: Respawn in this room is ~5–10 minutes if doing this in a group (seems like a randomized time).
+• Defeat Kelannik and loot the Black Gem and Cursed Key. Take the exit portal just outside the room and run back to Tazal al-Ashfai.
+• Hand Tazal the Black Gem for experience and he will attempt to summon the portal Kelannik uses...
+## Part 2a: Levers 1 - 4 (Stone Key/Old Key)
+• From the drop room make a mental note of the lever to your right for later and head down the ramp hugging the left wall. You need to take the third turn off to the east on level 6 (see map).
+• You should come to a room with an Empyrean Statue and Masonry Golem behind a lever activated door.
+• Leave this area and turn right heading southwest and then turn left at the T into a room with Zefirs. Kill the Xekrit Zefir Guardian for the Stone Key.
+• Now head west down the hall to the room opposite with 3 levers. Hit the wall levers only (center lever #3 releases the Masonry Golem) and run back (left wall hug) to the ramp and up to the portal drop room to pull that lever you saw earlier.
+• Now head down again, but this time take the second turn off to the west (level 4) and through the floor plate activated door. Take a right and then left into the corridor and joining room.
+• Kill the Banderling Smashers here and loot the corpses until you find the Old Key. Only 1 of the 3 drops the key.
+## Part 2b: Lever 5 and the Sewers
+• Now you have the old key, run back to the ramp and head down and and unlock the wooden door for lever 4 (lvl 8 on the map).
+• Note| There are locked metal doors on either end of the corridor opposite this lever. The next lever (5) opens the large metal sewer doors in the room beyond.
+• Pull the lever and run back up the ramp to the third turn off with the Banderling Smasher. Turn right and then left and unlock the door (750 diff.) using the old key.
+• Inside the next room is a gate that requires lockpicking and the door you just opened beyond that with the lever to door 5.
+• Pull the lever and run back down the ramp to the metal doors on the bottom floor. Unlock one of the them and head into the sewer area.
+• Head east at the junction around to a locked metal door on your left. Use the Cursed Key to open it.
+• Go up the ramp and stick to the path ignoring all the smaller side rooms. You will cross bridges that pass through a number of areas, hop from the final ledge into the east passage and then jump down into a room with a surface portal and Zombie Mage.
+• Here you find the library where Rytheran's Apprentice awaits. Defeat him and take Rytheran's Key and Sheets of Paper for translation. Now you have Rytheran's Key you need to make your way to Lady Jaera's Tomb.
+• Use the surface portal and reenter the academy, go back to the room with the statue and the golem behind a lever door (third room down). Go south east and hug the left wall until you reach a room with pillars and a Black Coral Golem guarding a door.
+• Kill the Golem and use the Stone Key on the door. There are lightning traps in this room, dispatch the two Golems here.
+• Use Rytheran's Key on Lady Jaera's Tomb and loot Lady Jaera's Wand.
+• Note: The tomb will cast Gossamer Flesh on you when opened.
+• Bring the wand to Tazal al-Ashfai for the rest of the rewards.
+## Short Version
+• Skip part 1 with the Burial Temple for the 99 million xp and make your way straight to the Mage Academy.
+• Route: From the Town Network head to Neydisa Castle (south hall) and then run to 74.7N, 18.5E.
+• Jump up where it says "You may jump on monsters then on bridge from here" on the map to bypass the lever pulling and the majority of the quest.
+• Jump across south and then down past the portal, kill Rytheran's Apprentice and loot Rytheran's key.
+• Kill the Xekrit Zefir Guardian for the Stone Key if you don't have lockpick (door is diff. 500), and unlock the door to the tomb room.
+• Use Rytheran's Key on Lady Jaera's Tomb and loot Lady Jaera's Wand.
+• Bring the wand to Tazal al-Ashfai for your rewards.
+@@699
+## Overview
+Lorca Sammel of Sanamar needs help recovering his missing necklace from the nearby Penguin Den.
+## Walkthrough & Notes
+• Head over to the Penguin Den at 71.7N, 60.4W east of Sanamar.
+• Work your way down to the final room using the 'left-hand rule'.
+• Loot Lorca Sammel's Necklace out of one of the chests in the final room.
+• Return the necklace to Lorca Sammel for your rewards.
+## Items
+• Lorca Sammel's Gauntlets
+## Experience
+• 30,000
+## Opening Dialog
+|Lorca Sammel tells you, "Would you please help me? I have lost my most precious heirloom. And I am afraid that I have not the combat prowess required to obtain it."
+|Lorca Sammel tells you, "A group of wild beasts waylaid me as I wandered outside the city walls. If I had not run quickly to the town gates, I surely would have met my end."
+|Lorca Sammel tells you, "If you would, please explore the lair near 71.7N 60.4W. If you find my necklace, please return it to me. I will reward you as handsomely as I am able."
+## Handing in Lorca Sammel's Necklace
+|You give Lorca Sammel Lorca Sammel's Necklace.
+|Lorca Sammel tells you, "You found it! You found my missing necklace! Thank you so much, my friend."
+|Lorca Sammel tells you, "Please accept this as a token of my deepest appreciation!"
+|You've earned 30,000 experience.
+|Lorca Sammel gives you Lorca Sammel's Gauntlets.
+|Lorca Sammel gives you 200 Pyreals.
+|Lorca Sammel tells you, "You should visit Elena du Furza next. She may have an interesting task for one of your abilities."
+|Lorca Sammel tells you, "And, umm, if you wouldn't mind, do you think you could just keep this whole penguin business to ourselves?"
+}}
+@@700
+## Overview
+Quest to retrieve information for Sho translator Fanzen San on the Moarsmen and their ties with the ancient Falatacot.
+
+• The information he needs consists of lore texts that can be obtained from sections of the Sunken Mere.
+• To reach the sections of the Mere, you must first collect items from all over the Vesayen Isles in various Moarsmen dungeons and combine them to create the portal gems needed.
+• Alternatively, if you do not want the experience rewards, the items can be combined into other items rewards such as jewelry.
+## Part 1: Retrieving the Items
+• Go to the Mud Cave at 73.1S, 81.3E near Kryst and retrieve the Adjanite Gem and the Labyrinthine Necklace.
+• Go to the Moarsman Muck dungeon at 77.0S, 90.9E near Kryst and retrieve the Emerald Clasp.
+• Go to the Moarsmen Hideout at 69.9S, 89.9E near MacNiall's Freehold and retrieve the Amethyst Cradle.
+• Go to the Moars Laboratory at 68.3S, 94.4E near MacNiall's Freehold and retrieve the Aquamarine Prisms.
+• Go to the Moarsmen Spawning Grounds at 69.5S, 96.5E near MacNiall's Freehold and retrieve the Jade Dais.
+## Sunken Mere (No Restriction)
+• The Adjanite Gem gives access to a non-restricted dungeon, the Sunken Mere.
+• At the end of this dungeon, you will find the Muddy Tome
+• Turn in the tome to Fanzen San the Translator for 500,000 xp and Eating Habits of the Moars.
+## Sunken Mere (Level 20+)
+• Combine the Emerald Clasp with the Adjanite Gem to create a Decorated Adjanite Gem.
+• Use the gem to summon a portal to the 20+ section of the Sunken Mere.
+• Retrieve the Hunting Habits of the Moars.
+• Turn in the tome to Fanzen San the Translator for 1,000,000 xp and Hunting Habits of the Moars.
+## Sunken Mere (Level 40+)
+• Combine the Amethyst Cradle with the Decorated Adjanite Gem to create a Entrancing Adjanite Gem.
+• Use the Gem to be summon a portal to the 40+ section of the Sunken Mere
+• Retrieve the History of the Moars on Dereth, Part I.
+• Turn in the tome to Fanzen San the Translator for 4,000,000 xp and History of the Moars on Dereth, Part I.
+## Sunken Mere (Level 60+)
+• Combine the Aquamarine Prisms with the Entrancing Adjanite Gem to create a Beholding Adjanite Gem.
+• Use the Gem to be summon a portal to the 60+ section of the Sunken Mere
+• Retrieve the History of the Moars on Dereth, Part II.
+• Turn in the tome to Fanzen San the Translator for 8,000,000 xp and History of the Moars on Dereth, Part II.
+## Sunken Mere (Level 80+)
+• Combine the Jade Dais with the Beholding Adjanite Gem to create a Eye of the Depths.
+• Use the Gem to be summon a portal to the 80+ section of the Sunken Mere
+• Retrieve the Origin of the Moar.
+• Turn in the tome to Fanzen San the Translator for 15,000,000 xp and Origin of the Moar.
+## [[Imbued Adjanite Cameo]]
+• In addition to the items from the dungeon, you will also need an Excellent Oiled String and Mortar and Pestle.
+• Combine the Excellent Oiled String with the Emerald Clasp to create an Adjanite Cameo necklace.
+• Use a Mortar and Pestle on the Amethyst Cradle to create Powdered Adjanite Amethyst.
+• Use the Powdered Adjanite Amethyst on the Adjanite Cameo necklace to create an Imbued Adjanite Cameo necklace.
+## [[Adjanite Crown]]
+• Show Hiro, Arcanum Artificer the Jade Dais, and you will receive an Etheric Seal.
+• Combine the Etheric Seal with the Jade Dais to create an Adjanite Crown.
+## [[Adjanite Mana Stone]]
+• Show Fanzen San the Translator the Aquamarine Prisms, and you will receive an Onyx Cutting Tool.
+• Use the Onyx Cutting Tool on the Aquamarine Prisms to receive 5 Adjanite Mana Stones.
+@@701
+## Overview
+Quest to retrieve information for Sho translator Fanzen San on the Moarsmen and their ties with the ancient Falatacot.
+
+• The information he needs consists of lore texts that can be obtained from sections of the Sunken Mere.
+• To reach the sections of the Mere, you must first collect items from all over the Vesayen Isles in various Moarsmen dungeons and combine them to create the portal gems needed.
+• Alternatively, if you do not want the experience rewards, the items can be combined into other items rewards such as jewelry.
+## Walkthrough & Notes
+• Go to the Mud Cave at 73.1S, 81.3E near Kryst and retrieve the Adjanite Gem and the Labyrinthine Necklace.
+• The Adjanite Gem gives access to a non-restricted dungeon, the Sunken Mere.
+• At the end of this dungeon, you will find the Muddy Tome.
+• Give the tome to Fanzen San the Translator for your rewards.
+@@702
+## Walkthrough & Notes
+• Speak to Saqat at 3.2S, 22.2E in East Samsur Outpost.
+• Saqat will give you an Iron Key and ask you to retrieve some water from the old Dry Well nearby.
+• Run southwest to the well at 5.0S, 20.9E.
+• When inside head down the ramp in the misty area and then take the north passage.
+• You should now be in a room with a pit and a bridge above, run around the pit to the south and unlock the metal door with the key.
+• Do not be fooled by the Water in front of the well, what you need is the Flask of Well Water on top of the mound.
+• Return the flask to Saqat for your rewards.
+## Opening Dialog
+|Saqat tells you, "Say, I might have 200 nice, shiny Pyreals with your name on them!  I'll have you know this key was fashioned by the best lockpi... finest craftsman in Uziz!"
+|Saqat gives you Iron Key.
+|Saqat tells you, "Straight southwest from here, you'll find an old dry well.  Go down into it, and bring me back some well water.  And don't you believe those stories about the lower caves being haunted!"
+## Handing in Water
+|You give Saqat Water.
+|Saqat tells you, "What's this? This isn't water from the well - it's too clean! You're trying to swindle me, Malik take your eyes! I'll not give you a single Pyreal for this!"
+## Handing in Flask of Well Water
+|You give Saqat Flask of Well Water.
+|Saqat tells you, "Hah! My thanks, gentle friend. Here's that 200p I promised you."
+|Saqat gives you 200 Pyreals.
+|Saqat tells you, "Some people believe that since this water comes from an old Empyrean well, it's enchanted. As the Poet said, we're short of everything but foolishness, eh? But if they'll pay, I'll sell."
+|You've earned 7,500 experience.
+|Saqat gives you 2 Potions of Healing.
+}}
+@@703
+## Overview
+Brentsella will tell you about her old home in the Old Warehouse to the north, she mentions that you can keep any treasures you find within if you decide to explore it.
+
+This quest rewards a stamp that is used in the Exploration Society Letters quest to gain useful equipment.
+
+If you have Lockpicking and can pick a chest with 220 difficulty, you can skip much of this quest.
+## Walkthrough & Notes
+• Run to the Old Warehouse at 8.7N, 58.1E.
+• Go right at the first split and down the ramp in the north room.
+• Hug the right wall to the second chest that contains Brentsella's Key.
+• Head back to the split at the beginning and go south, unlock the chest with the key and take Letter to Celcynd (Brentsella) and the Rithwic Town Stamp. Note: There is no timer on picking up the letter.
+• Return the letter to Celcynd the Dour in Rithwic at 10.7N, 58.1E for Celcynd's Ring.
+• Take the ring to Brentsella at the South Rithwic Outpost or Mindorla at the East Rithwic Outpost for your rewards.
+@@704
+## Walkthrough & Notes
+• From the drop, take the west ramp down, then head north.  Take your first left, then take the first ramp down to the East.
+• At the bottom of the ramp, head south until you reach a large room with lots of tuskers and The Painbringer. Kill him and loot Painbringer's Head form his corpse.
+• Kill Assault Guards until you find a Rusted Brass Key, then take the down ramp behind the invisible entrance on the South wall.
+• Continue heading south until you reach a small room with an NPC named Jonas.
+• Hand him the Rusted Brass Key for the experience reward.
+• You can also give Sturdy Iron Keys to Jonas (no repeat timer) to receive random items including Nanner Island Portal Gems and other items (see dialog).
+• Return to Oolutanga's Refuge, and hand Painbringer's Head to Brighteyes, the Tailor at 2.2N 95.6E to receive the Staff of the Painbringer.
+@@705
+## Overview
+Farelaith's younger brothers have been corrupted into Shadows and must be destroyed.
+
+• Since most of the creatures, and the bosses, are Shadows, one of the Shadowfire Weapons comes in handy.
+## Walkthrough & Notes
+• Enter the Temple of Stirring Shadows.
+• First enter the South Wing.
+• From drop, head roughly South. Easiest way is to take the SE hallway, and hang left.
+• Attack Baranaith, he is not named, but he is the Shadow Phantom weilding a spear.
+• Loot the Spear of Baranaith from his corpse.
+• Take the surface portal, return to Shade of Farelaith, and hand him the spear for the Spear of Winter Flame.
+• You are now flagged for the next part.
+• Re-enter the Temple of Stirring Shadows
+• Now enter the North Wing.
+• From drop, head roughly North.
+• Take the right (east) passage and go immediately left down a ramp. From here, keep right until you reach Korogaith.
+• Attack Korogaith, he is not named, but he is the Shadow Phantom weilding an axe.
+• Loot the Axe of Korogaith from his corpse.
+• Take the surface portal, return to Shade of Farelaith at 74.3N 58.6E, and hand him the axe for the Axe of Winter Flame.
+• You are now flagged for the next part.
+• Re-enter the nearby Temple of Stirring Shadows
+• Now enter the East Wing.
+• From drop, head East, and East, and east.
+• Attack Hiranaith, he is not named, but he is the Shadow Phantom weilding a mace.
+• Loot the Mace of Hiranaith from his corpse.
+• Take the surface portal, return to Shade of Farelaith at 74.3N 58.6E, and hand him the mace for experience and the Mace of Winter Flame and Farelaith's Untranslated Journal.
+• Hand the jounal to Edobar the Esoteric in Cragstone at 26.0N 47.0E, or Gallatria du Ressetta in Sanamar at 70.0N 62.4W to receive an additional xp reward and the translated text, Our Bitter Winter.
+@@706
+## Overview
+• This is a fellowship quest, if you're not part of a fellowship when attempting to use the Sarcophagus at the end for your rewards, you will not receive anything. So, although this quest is soloable you will need to create a fellowship before starting.
+• This quest has three level ranges: 60-80, 80-100, and 100+.  The entrance splits into three sections for these ranges.  You can only use the Guardian portal at the end of the section appropriate to your level, although you can help other characters reach that Guardian.
+## Part 1: Hizk Ri's Temple
+• Each member of the fellowship must pick up the A Carved Plate on the southeast corner of the temple.
+• Jump down inside the temple and hand the plate to the south pillar to be teleported into the Hizk Ri's Temple Entrance.
+• The leader should talk to the Guardian statue and pick up the four plates.  Give the plates to the appropriate pillars (as listed below), and then talk to the Guardian again to open a door to the south.
+• A Carved Plate (Distant Star) - West Pillar
+• A Carved Plate (Rez'arel) - North Pillar
+• A Carved Plate (Au) - East Pillar
+• A Carved Plate (Alb'arel) - South Pillar
+• Go through the open door quickly before it closes.
+• Use the Sealed Door appropriate to your level to open it (Left (60-80), Middle (81-100), Right (100+)).
+• Use the torch at the end of this dungeon to open a door to a Guardian statue, and use the statue to be teleported to the Well of Tears.
+## Part 2: Well of Tears
+• Talk to the Guardian to enter Hizk Ri's Well of Tears.
+• Get the Ancient Enchanted Philter, use it on the Well of Tears to get A Phial of Bloody Tears, and hand that back to the Guardian to be teleported to the Hizk Ri's Test.
+## Part 3: Hizk Ri's Test
+• Now you must jump around the room using platforms and use four eyes to be flagged to enter the next dungeon.  There are eyes for each of the three level ranges, and if you use the wrong one you will be teleported to the beginning of the jumps.
+• If you fall, jump down the hole to the south. From there, run east to the wall, turn south, then east up the ramp, finally taking west at the split. The rest of the path to the starting platform is linear.
+• If you have used an eye and fall, you do not need to return to it and use it again.
+• One you complete the test and reach the Strange Device, use it to be teleported to Hizk Ri's Sewers.
+## Optional Jumping Guide (100+ version)
+This series of jumps take you to the SW, NW, NE, and SE eyes, in that order.  It works well for a wide range of jumping skills.  I'm sure a picture of the route would help.
+• Go to the NW corner of the starting platform.  3/4 shift jump NW.
+• Move directly east of the eye, and do a full jump west to the eye.
+• Move to the north edge, and do a full shift jump north.
+• Use this eye. (1)
+• Move to the NE corner of the platform and do a full shift jump NE.
+• Move to the NE corner of this platform, and do a 3/4 jump NE, aim for the NW corner of the platform that holds the big portal device.  (There is a platform that you're likely to hit if you don't aim correctly.)
+• Move to the NW corner of the portal platform, and do a 1/2 shift jump west.
+• Move directly east of the eye, and do a full shift jump west.
+• Use this eye. (2)
+• Tap shift jump north.
+• Move east, and do a full shift jump east to the portal platform.
+• Move to the east side of the portal platform, and do a 1/2 shift jump NE.
+• Move directly west of the eye, and do a full shift jump east.  (Maybe less than full if your jump skill is high—I've ended up on top of the eye once.)
+• Use this eye. (3)
+• Tap shift SW.
+• Move to the SE corner, and do a full shift SE to the platform near the wall.
+• Move southeast, and do a full shift jump south toward the eye.
+• Use this eye. (4)
+• Move north, and do a full shift jump north.
+• Move to the NW part of this platform, and do a 1/3 shift jump west.
+• Do a 1/2 shift jump north.
+• Move to the west edge, and do a full shift jump west to the portal platform.
+• That's it, use the portal!
+## Part 4: Hizk Ri's Sewers
+• Fight your way through Burun to a large room.
+• Use the lever to open the door to the Guardian statue.
+• Use the statue to be teleported to the Patriarch Zixki dungeon.
+## Part 5: Patriarch Zixki & Sarcophagus of the High Matriarch
+• Once inside, do not cast on the creatures or go any closer until you are ready to fight. The final fight is against eight Tormented Patriarches and Zixki.
+• There are eight cells around the room.  During the fight, Zixki will randomly teleport players to one of these cells.  When this happens, either someone in the main room can open the door, or else the locked up player can use the torch to open the inner door, kill the Tormented Patriarch, and loot A Worn Prison Master's Key to use on the cell door.  Contrary to the notes on the map, the hallways do not do any damage.
+• Once Zixki is dead, run through the door that opens on the north wall (opens for 15 seconds), and use the Guardian to be teleported into the reward room, Hizk Ri's Crypt.
+• Note: If running multiple fellowships through this quest, each fellowship needs to kill Zixki to be granted permission to loot the Sarcophagus.
+• Use the Sarcophagus of High Matriarch, Hizk Ri to get Ancient Armored Gauntlets and Ancient Armored Long Boots.
+• Use one of the other items to get your choice of reward.
+@@707
+## Overview
+Traverse the temple of Ixir Zi, one of the Matriarchs of the Falatacot, for rewards from ages past.
+
+• This quest has three level ranges: 40-69, 70-99, and 100+.
+## Walkthrough & Notes
+• When you reach the Temple of Ixir Zi, use the Odd Looking Vine to be teleported into the Temple entrance.
+• Have one person wait at the southeast door. Two other people will press buttons to open the doors.  One person should press the buttons in the main room to let the second person in and out.  The second person goes into the adjacent short hall to press the button at the end.  The doors stay open for about 5 minutes, so the order isn't important. Each hallway in the middle of each of the four walls of the room must be used.
+• Note: If running multiple fellowships, now is the best time to divide them equally if everyone wishes to receive full rewards. The boss battle must be done separately by each fellowship, so ensure that each group is able to take on the boss.
+• The person waiting at the southeast door needs to enter and run to the area above the entrance, pick up a Bloodstone Gem, then jump down and hand it to the statue.  This will teleport the entire fellowship into Hall of the Temple Guardians, as well as lock the fellowship.
+• Note 1: If running multiple fellowships, one person from each fellowship will need to pick up a Bloodstone.
+• Note 2: If anyone dies during the run before the boss battle, they can return by picking up another Bloodstone and then following the route below. There is a 1 hour timer on picking up the Bloodstone, so the same person can not pick it up repeatedly. Also, at least one other person will need to return to the entrance to retrieve them, as the buttons are very difficult to use solo.
+• Use the level appropriate Guardian to be teleported to the next section. The left (green) one is for levels 40-69, the middle (yellow) one is for levels 70-99, and the right (red) one is for levels 100+.
+• Make your way through the dungeon and use the Guardian of the Crypt to be teleported to the Hall of the Arbiter.
+• Designate one person (preferrably with over 300 health) to do the tasks for this area, as the items cannot be given to others. If running multiple fellowships, one person from each fellowship needs to be designated. The following tasks are their responsibility and should only be done by them|
+• Talk to the Arbiter statue.
+• Talk to the west statue, then run through the halls and avoid the medium-damage Sacrificial Edge spells. Hand the Heart of the Temple to the High Matron Arbiter at the end. Refer to the map for the path through. Run back through the halls to the main room once you have done this.
+• Talk to the north statue, then use the tables to get four Gem of Appeasement. Use the Offering Plate on the gems, and then hand the Offering Plate with Offerings to the statue at the end.
+• The Tables will cast fellowship debuffs which reduce your Health, Stamina or Mana by half. In addition, they cast harm spells which can do damage greater than 300 and some which can do in the mid-100s, so make sure to take your time getting them if you have a high risk of death. Having the group help heal the designated person helps greatly.
+• Note: In the 40-69 section, these rooms have enemies in them and the group should clear the rooms but touch nothing else. Keep the fellowship(s) in the rooms as long as this section is being done to ensure their safety.
+• Talk to the east statue, then use the Offering Urns to get three Sacrificial Bones. Use the Satchel on the Bones and then hand the Satchel with Offerings to the statue at the end.
+• Talk to the Arbiter statue again.  This will teleport the entire fellowship into Matron's Outer Chamber.
+• Note: If running multiple fellowships, only 1 fellowship should talk to the Arbiter at this time. Each fellowship needs to individually beat the upcoming boss in order to get full rewards, so wait until one fellowship has progressed further before the next should talk to the Arbiter.
+• Make sure everyone is buffed up, then have everyone use the statue to be teleported into the crypt which will be the boss battle room.
+• Each of the four eyes around the room must be used.  They lower all skills by 99% for one minute, and each eye drains some health periodically for several minutes from the person who used it.  You can choose one person to use all four, or divide it up among 4 people.  If divided between 4 people, wait for the 99% debuff to expire before using the fourth eye. If having one person use them all, make sure to have one or two people continually heal that person at least until the 99% skill debuff expires.
+• On 40-69 and (to a lesser extent) 70-99, it is best to have three people use one eye each and wait for the drains to subside before having someone use the fourth eye.
+• Shortly after the fourth eye is used, a Matriarch will spawn. Debuff and kill the Matriarch, making sure the person or people who used the eyes remain alive through the battle. Physical damage types are best, and the Matriarch will often fixate upon one person when possible, so using a melee wall is often very useful.
+• After the Matriarch has been killed, use the north statue to be teleported into the reward room. Clear the room of the Burun. If the Matriarch has been killed quickly enough following the use of any of the eyes, they will continue to drain their targets in the reward room.
+• Use the Sarcophagus of High Matriarch, Ixir Zi to get the Ancient Armored Vestment, and one other item from around the room for your other reward. Rewards are based on your current level and can vary from others with the same name. The Portal to Kivik Lir's Temple will give you the hookable mansion portal and does count as your 'other' reward.
+@@708
+## Overview
+Easiest of the five Blackmire quests. This one provides you with useful fellowship spells for mana, stamina and health regeneration at levels IV to VII.
+## Walkthrough & Notes
+• From your mansion use the Portal to Izji Qo's Temple device. Run to the nearby temple at 12.8S, 58.9W, jump into the pit and use the Guardian Statue.
+• From the drop take the north east passage, all other directions lead to dead ends with Burun and Guruk creatures.
+• You will come to three guardian statues, each one portals you into a different version of the Trials dungeon depending on your level. The left statue is 100+, the middle is 80-99 and the right statue is 60-79.
+• The trials are not very difficult to navigate, after going right at the first T section it's very linear and impossible to get lost, at the end of the trials is another guardian statue use it to portal to the next section.
+• This dungeon is longer than the previous dungeon and contains the same creatures, however, if you're doing the 100+ it also contains Guruk Titans. Like before there is only one route you can take through the dungeon.
+• Eventually, you should end up on a ledge overlooking a room with stone heads. Mages can debuff creatures from here and jump over to the statues whilst others clear the room.
+• Once it is safe, run north and use the final guardian statue to be portalled in to the room with the scrolls and Izji Qo's defiled crypt.
+• Use one of the three daises to receive level 4-7 spell scrolls in mana, stamina or health regeneration for fellowship members.
+@@709
+## Overview
+This quest has three level ranges: 60-80, 80-100, and 100+.
+## Part 1: Temple of Kivik Lir Entrance
+• Take Kivik Lir mansion portal device and run to 38.1S, 47.3W.
+• Go into temple and jump down into pit. Use Odd Looking Vine to enter dungeon.
+• Do not talk to the Watcher of the Dead!
+• Take the West hall, go WEST at the fork.  When you get to a deadend room, look for a Fragment of Charred Wood on the ground.
+• Go back the way you came, and this time continue straight (EAST) where you originally went west.
+• When you come to another dead end room, look for a Fragment of Solidified Blood on the floor.
+• Combine Wood and Blood to make Emblem of Blackened Blood.
+• Go back the way you came, to the statue where you first portaled in.
+• Hand the the Emblem of Blackened Blood to the statue one at a time (go slow to avoid bugs).
+## Part 2: Haven of Kivik Lir
+• Take the SOUTH hall, and take a RIGHT at the fork.  Continue to hug the wall to the LEFT all the way until you find a ramp up to a big room.
+• Use the lever on the NORTH wall, which opens a door on the SE side of the room (You can also take the door on the west side if you prefer).
+• Continue up the ramp until you get to a portal device (Watch out for flying daggers).
+• Use all 4 eyes (one in each direction) ONE TIME.  Then use Strange Device on North wall.  Do all this quickly, or the device won't accept you.
+• DO NOT TALK TO STATUE or do anything once inside the next part.
+## Part 3: Trials of Kivik Lir
+• At this point in the quest, the leader must split from the group in order to complete another section of the quest (the Trials) and rejoin with the fellow in a few moments.
+• There are 3 Trials, which are on a 15 minute timer.  If you don't complete it in time you have to disband your fellow, and recreate it in order to start over.
+• The person doing the trials (and only them) should talk to the statue at the drop ONE time.
+## Trial #1: The Jumps
+• You should be a decent Jumper to do this part.  Its the hardest trial. Its best to do this one first because the timer starts after you complete your first trial.
+If the platforms are fading in and out, they are safe.  If they are solid, you can fall through them.
+• If you fall during the jumps, head to the back of the room and complete the last 3 steps of the trial to get back to the start.
+
+• Head to the North.  Jump up on the platform to your right side and then up again twice more to the top platform.
+• You'll need to make several jumps to the little room ahead of you.
+• Now jump out the back door to the platform in the far back of the room where you'll see an Eye.  Use the eye to start the timer and complete the first trial.
+• Jump down onto the level below you. You'll see a lever on the wall, which will open a nearby door.
+• Run through the door and hang all lefts until you see another lever, which opens a nearby door.  This door opens just above where you started the trial.
+• Jump down to the starting platform and head south back into the waiting room.
+## Trial #2: Bag of Bones
+• Head into the East hallway and take a left at the split.  Talk to the eye on the wall and you will receive a sachel.
+• Run back the way you came and go straight at the split. Use the Offering Urn to get a Brittle Bone.
+• Put the bone in the Empty Satchel and return it to the eye on the wall.
+## Trial #3: Bloodstone Emblem
+• Head into the west hallway and talk to the statue at the end of the hall twice to be portaled into a dungeon.
+• You need to kill 3 creatures (1 of each species) in here, each one drops a piece of a Bloodstone Emblem: Small Bloodstone Shard, Sharp Bloodstone Fragment and Small Bloodstone Fragment.
+• Once you have all 3 pieces, head back to where you portaled in and talk to the statue to be sent back to the beginning.
+• Combine the small fragment and shard to create a Fused Bloodstone Chunk. Combine the fused piece with the sharp fragment to make a  complete Bloodstone Emblem.
+• Hand the emblem to the statue at the end of the West hallway.
+• Now that you've completed all 3 tasks, talk to the statue in the middle of the waiting room to be portaled into the last part.
+## Part 4
+• Use all 4 eyes ONE time, then use the portal device.  Once you go in: DO NOT MOVE FORWARD.
+• The person with highest creature/life magic skills will be in charge of debuffing the Boss (The Special Burun in the middle). Use Cold/Slash debuffs.
+• Its also a good idea to have the lowest couple people be healers.
+• If you have a mage with Tusker Fists, have them TF the wall behind the boss while everyone else kills him.  Once the wall drops, the spawn dissapears.
+• Once the boss and the wall are down, head through the opening, up the ramp, and use the statue at the end of the hall to be portaled into the treasure room
+• Use the Sarcophagus of High Matriarch, Kivik Lir to receive your main reward and then choose 1 additional reward by using one of the daises around the room.
+
+Notes
+• When using the sarcophagus to obtain your leggings, you'll get 2 nasty debuffs cast on you that cannot be dispelled.  They last an hour, so if you have the Enduring Enchantment augmentation, you'll have to sit it out.  Otherwise you can suicide to get rid of them.
+## Main Reward
+• Ancient Armored Leggings
+## (1) Additional Reward
+• Conjurant Chant = Creature Enchantment
+• Artificant Chant = Item Enchantment
+• Vitaeic Chant = Life Magic
+• Hieromantic Chant = War Magic
+• Conveyic Chant = Mana Conversion
+@@710
+## Overview
+More commonly known as Blackmire 2, this quest has four level ranges: 40 - 59, 60 - 79, 80 - 99, and 100+
+
+• If you are soloing this quest you must be in a fellowship to claim the reward at the end.
+
+Prerequisites
+• Before heading out, buy 1 Dragonsblood from your local archmage.
+## Walkthrough & Notes
+• Use the Odd Looking Vine to be teleported into the Antechamber of Liazk Itzi.
+## Part 1: Antechamber of Liazk Itzi
+• Hand your Dragonsblood to the statue and go through the door it opens.
+• There are 4 statues. Use the one designated for your level range to be teleported into Liazk Itzi Guardians:
+• Northwest - Levels 40 to 59
+• Southwest - Levels 60 to 79
+• Northeast - Levels 80 to 99
+• Southeast - Levels 100 and up
+## Part 2: Liazk Itzi Guardians
+• At the entrance, take the first right. From then on there is only one path to the end. The dungeon is full of a single type of Falatacot undead:
+• 40 - 59: Grave Spirit
+• 60 - 79: Crypt Spirit
+• 80 - 99: Restless Soul
+• 100+: Ancient Soul
+• There are several doors opened by levers. The lever is always in the hallway very close to the door. Near the end you will come to a large room full of undead and two paths down. Both lead to the final room. Use the statue in this final room to be teleported to Lair of Liazk Itzi.
+## Part 3: Lair of Liazk Itzi
+• There are two options - jump down a hole and run past/fight a gauntlet of Slithis, or complete a jumping puzzle to avoid the monsters. Should you fall in the jumping puzzle, you will land in pit lined with flying dagger traps. There is a lever in the north end of the pit room will open a door to the south, and once out of the pit you'll have to fight slithis to reach the end of this section.
+• 40 - 59: Ithik Stalk
+• 60 - 79: Irkith Stalk
+• 80 - 99: Irkith Stalk ?
+• 100+: Slithis Spthis
+• After passing the jumping puzzle or creatures, use the statue at the intersection to be teleported to Liazk Itzi's Offering Room.
+## Part 4: Liazk Itzi's Offering Room
+• This next area is a test of speed. The dungeon is small and contains no creatures. One person must use all three Eye statues fast enough to activate the Strange Device.
+• After using an eye, jump to break the animation and exit the room before the door closes. Being in combat or casting mode when using the eye will achieve this effect as well.
+• When the three eyes have been used fast enough, use the strange device and all members of the fellowship will be teleported to Halls of Liazk Itzi.
+## Part 5: Halls of Liazk Itzi
+• This section is full of Burun. There are 3 larger rooms, one to the northwest, one to the north, and one to the northeast. A Special burun boss randomly spawns in one of these rooms.
+• 40 - 59: Burun Ruuk Adherent & Burun Ruuk Adherent Overseer
+• 60 - 79: Burun Ruuk Seer & Burun Ruuk Seer Watcher
+• 80 - 99: Burun Ruuk Soothsayer & Burun Ruuk Adherent Officer
+• 100+: Burun Ruuk Shaman & Burun Ruuk Shaman Keeper
+• Once the Burun boss is dead, use the statue in the the mid wing to be teleported to Liazk Itzi's Crypt.
+## Part 6: Liazk Itzi's Crypt
+• Claim your rewards in this section. Use the Sarcophagus of High Matriarch, Liazk Itzi to obtain the Bracers, and then use one of the other objects in the room to claim another reward.
+@@711
+## Overview
+• Everyone will need an Amber Gem for this quest.  Amber can be purchased from vendors, such as Thimrin Woodsetter in Candeth Keep.
+• You should loot the undead that you kill to search for Offerings to Xik Minru, which are needed to summon the boss.
+• Make sure everyone picks up Geowulf's Wedding Ring in the hallways before the south exit portal in order to get Rose of Celdon ring.
+## Walkthrough & Notes
+• Run to 73.3N 69.0E, on Vissidal Island, and enter the portal to Temple of Xik Minru in the small building.
+• Hand the piece of amber to the Causeway Sentinel to be teleported to the next dungeon.
+• Jump up onto the ledge on the left.  There are small platforms on the side to help.  Pull the lever to open the door to the north.
+• This is a small dungeon with Moarsmen and Niffis.  Another lever opens the door with the portal to the next dungeon.
+• Pick up Geowulf's Journal (Logs 1-2) on the floor of the room to the left. Geowulf's Journal (Logs 3-4) and Geowulf's Journal (Logs 5-7) are found elsewhere in the dungeon.
+• The other three small rooms have levers that open doors to the north.
+• Pick up Geowulf's Wedding Ring in the hallways before the south exit portal.
+• Continue to the portal that takes you to the boss fight platform.
+• Hand an Offering to Xik Minru to the Shrine of Xik Minru in the center part of the courtyard. to earn 50,000 xp and summon the High Priestess Xik Minru
+• She appears to be immune to both fire and acid damage.
+• Loot the Unreadable Falatacot Volume and Aurulent Key from the boss.
+• Use the key on Xik Minru's Reserve found on the platform and loot a set of dyes for Ancient Armor. The reserve also contains some Loot items.
+• Go to Branwyn, south of Arwic at 29.1N 57.9E.
+• Give Branwyn the three parts of Geowulf's Journal for a small amount of experience.
+• Give Branwyn the ring to get a Rose Quartz Wedding Ring.
+• Give the Rose Quartz Wedding Ring to Roderick in the Mite Maze to get an upgraded ring that is not attuned.
+• Give the Unreadable Falatacot Volume to Fanzen San the Translator in Hebian-To to receive the translated Book of Xik Minru.
+• Give the Book of Xik Minru to Sarkin Killcrane in Wai Jhou for a small amount of experience and Shadow Stalker Title Token.
+@@712
+## Overview
+A quest to retrieve the remaining three of the four Writings of Jhong Mi. The missing part (part 3) is found by completing the previous Yanshi Starter Quest: Lou Ei's Stolen Bracelet.
+
+This quest rewards a stamp that is used in the Exploration Society Letters quest to gain useful equipment.
+## Part 1 of the Writings of Jhong Mi (40+)
+• Once you have obtained Te Ven's Key from Te Ven (15.7S, 46.4E) run to the nearby Deserted Ruin at 16.0S, 47.2E.
+• Inside the dungeon take a right at the split and then keep left until you reach a locked door use the key and loot the first of Jhong Mi's Writings (Deserted Ruin) from the chest. Yanshi Town Stamp is also in the chest.
+• Return the writings to Dai Ya the Scholar in Yanshi (12.0S, 42.6E) for your rewards.
+## Parts 2 and 4 of the Writings of Jhong Mi (Starter Quest - Optional)
+These two quest turn-ins are for very little XP, and are not required to complete the high xp/exploration society quest, The Deserted Ruin
+• Head to Old Yanshi and go to the Yanshi Tunnels just a few clicks away at 12.1S, 45.6E.
+• Take all lefts until you reach an open room with furniture and food on the floor, in the corner near the beds is a chest which contains the second of Jhong Mi's Writings (Yanshi Tunnels).
+• Go back to the start and use the surface portal, when outside head east to the ReedShark Lair at 12.2S, 48.3E.
+• Make your way through the hall ignoring the first few side rooms, you will be in an open room with a bridge above you.
+• From here head west past the bridge and up the ramp to the third of Jhong Mi's Writings (ReedShark Lair) stored in a chest.
+• Return both of the writings to Dai Ya the Scholar in Yanshi (12.0S, 42.6E) for your rewards.
+## Opening Dialog
+|Te Ven tells you, "Greetings."
+|Te Ven tells you, "Nearby, hidden amidst the swamp trees to the east, is the deserted ruin where some lived before Yanshi was founded.  Follow the gaze of the statues."
+|Te Ven tells you, "Unless you have lockpicking or a friend who has the skill, you will need this key once inside. If you recover one of the writings of Jhong Mi and take it to Scholar Dai Ya in Yanshi, he will reward you and give you more information."
+|Te Ven gives you Te Ven's Key.
+## Handing in Writings from Deserted Ruin to Dai Ya the Scholar
+|You give Dai Ya the Scholar Writings.
+|Dai Ya the Scholar tells you, "Ah, Thank you. A fine example of Jhong Mi's writing. There are others in the dungeons near Yanshi too."
+|You've earned 4,500,000 experience.
+|Dai Ya the Scholar gives you Mid-Stakes Gambling Token.
+|Dai Ya the Scholar gives you 2 Health Tonics.
+|Dai Ya the Scholar tells you, "You may find the Atlan and Isparian weapons are powerful tools in combat."
+|Dai Ya the Scholar tells you, "If you wish to, read these books on how to obtain them."
+|Dai Ya the Scholar gives you Pragmatic Guide to Atlan Weapons.
+|Dai Ya the Scholar gives you Isparian Arms.
+## Handing in Writings from Yanshi Tunnels to Dai Ya the Scholar
+|You give Dai Ya the Scholar Writings.
+|Dai Ya the Scholar tells you, "An early work, but an important one."
+|Dai Ya the Scholar gives you 200 Pyreals.
+|Dai Ya the Scholar gives you 2 Potions of Healing.
+|You've earned 3,750 experience.
+## Handing in Writings from ReedShark Lair to Dai Ya the Scholar
+|You give Dai Ya the Scholar Writings.
+|Dai Ya the Scholar tells you, "A work that shows Jhong Mi's dissatisfaction. Fascinating."
+|Dai Ya the Scholar gives you 200 Pyreals.
+|Dai Ya the Scholar gives you 2 Potions of Healing.
+|You've earned 3,750 experience.
+}}
+@@713
+## Overview
+Thorsten Cragstone is dead, but his armor and axe are on display, and you can have your own replica if you dare to enter the Hidden Dungeon!
+
+• Note 1: When doing this quest with multiple people, make sure you take turns when interacting with NPCs, otherwise you may not receive items (such as the wax) and not be able to complete the quest!
+• Note 2: While this quest is restricted to level 20+, it is possible for a character below 20 to obtain the first note, A Letter of Grief, by having a higher level get the key and unlock the chest for them. This lower level can then turn in the note for the full reward.
+## Walkthrough & Notes
+• Glysander will give you A Bronze Key and A Certificate of Permission.  They key has three uses and can be given.
+• Head to a cottage at 15.2N, 65.6E outside Eastham and use A Bronze Key on Brontynn Marshad's Chest and loot A tightly scrawled Note and A Letter of Grief.
+• Next head to Brontynn Marshad at 10.3S, 57.6E in a locked tower (Shortcut:  Neu Gerz Villas Portal at 2.1N, 50.4E just outside of Lytelthorpe).
+• Killing any of the Tumerok Gladiators guarding the tower will drop the Gate Key needed to unlock the Gate.
+• Giving A Certificate of Permission to Brontynn Marshad will cause him to give you Elysa Strathelar's Letter to Lania Cartoth (First) and A Letter of Correspondence.
+• Who you go to next depends on which reward you want:
+• For Thorsten's Armor go to Lia Tze at 49.4S, 62.4E in Baishi and talk to her, she will give you A Letter of Correspondence (Lia Tze) and Wax.
+• For Cragstone's Axe go to Tai Wo at 61.8S, 82.4E in Mayoi and talk to him, he will give you A faithful copy of Elysa Strathelar's Letter to Lania Cartoth and Wax.
+• Head back to Cragstone and take the portal to the Isle of Tears at 25.3N 49.9E.
+• Take the portal to the Underground City at 21.3N, 53.9E.
+• Within the Underground City, follow the path down to the Hidden Dungeon.
+• The Hidden Dungeon map above will provide the route down to Thorsten Cragstone's Axe and Thorsten Cragstone's Armor.
+• Loot Elysa Strathelar's Letter to Lania Cartoth (Second) off The skeleton of Lania Cartoth.
+• Use the wax on either the axe or the armor to receive a Wax Mould of the item.
+• Head back to who you received the Wax from and give them the Wax Mould for your reward:
+• Return to Lia Tze at 49.4S, 62.4E in Baishi for Thorsten's Armor.
+• Return to Tai Wo at 61.8S, 82.4E in Mayoi for Cragstone's Axe.
+• Take the notes to Glysander Cartoth at 25.7N, 48.5E in Cragstone for your rewards.
+@@714
+## Walkthrough & Notes
+• Kill 5 Three Eyed Snowman.
+• Report back to the the Blind Snowman to receive your rewards.
+
+;Notes
+• Three Eyed Snowman can be found in the Esper Mountain Range and to its west in areas such as Stonehold Valley. They can also be to the south of Osteth in the Linvak Mountain Range.
+• The Blind Snowman also accepts other Snowman trophies in return for housing item rewards such A Perfect Snowman Eye dropped by Three Eyed Snowmen. See the Blind Snowman page for further details.
+## Dungeons & Maps
+No related dungeons.
+@@715
+## Overview
+There are four Thrungus dens on the outskirts of Sanamar. The Thrungus have been stealing shiny objects from the royal halls of Sanamar. Return the stolen items to the Portal Guardian and you will be rewarded.
+## Walkthrough & Notes
+• Speak to the Portal Guardian to receive Thrungus Hovel Locations.
+• Head to each of the Hovels listed below (and in the text).
+• In each hovel you will find two old chests that contain one of the stolen items|
+• Stolen Necklace
+• Stolen Platter
+• Stolen Ring
+• Stolen Brew Kettle
+• Stolen Amulet
+• Stolen Ewer
+• Stolen Bracelet
+• Stolen Frying Pan
+• You will also find part of a journal written by Sir Binwas Loc who was investigating the disappearance of items from Sanamar|
+• The Thrungus - Part I
+• The Thrungus - Part II
+• The Thrungus - Part III
+• The Thrungus - Part IV
+• Hand each stolen item to the Portal Guardian for experience rewards.
+• You will also receive a Viamontian Guardian Bracelet for the stolen platter, kettle, ewer frying pan items, which can be handed in for pyreals.
+@@716
+## Overview
+Bring Carolyn Woron some items of her parents and investigate the reasons behind the Thug Raids.
+
+• Retired quest
+• Carolyn Woron originally appeared in Lin at 54.5S, 73.1E during the Picking up the Pieces event. She disappeared on  July 27th until she later reappeared as a permanent NPC in Baishi during the Reclamation event.
+## Walkthrough & Notes
+• Go to the Thug Hideout dungeon and pick up Fiona's Charm off the ground. It located in a hallway just beyond the Throne Room.
+• Route: Mayoi to Vesayan Overlook portal (60.8S, 80.3E) to the dungeon at 65.8S, 77.2E.
+• Go to Lin and get Journal of Ries Woron. It is located on a table near the Scribe.
+• Hand both items to Carolyn Woron and then talk to her again to be portaled into a small cave-like dungeon. You are now reliving past events that happened to Ries and his brother (aka The Unknown Warrior).
+• Note: Only one person can be in the dungeon at a time. If you hand in the items then talk to Carolyn while someone is still doing the quest then she will say you are rude to interrupt. You just have to wait for the process to reset then talk to Carolyn again.
+• Talk to The Unknown Warrior (he is an NPC) at the top of the dungeon then follow him down and jump into a pit.
+• Follow him down the left passage where you will see several components of a Gear Knight.
+• Suddenly many Apostate Hollow Minions, Virindi, and Lugians will spawn and The Unknown Warrior will fall. A portal will open in the right passage from the Pit where you jumped down. It is called "End of the Story".
+• Do not try and fight the Apostate - run at fast as you can to the portal!
+• The portal drops you right in front of Carolyn. Talk to her for your reward.
+@@717
+## Walkthrough & Notes
+• Go to the dungeon A Cave located southwest of Cragstone at 24.2N, 43.2E. Once you enter the cave it is not necessary to talk to Tibri first you can just head down and get the spear.
+• From the dungeon drop continue South and take your second right (West) and continue going down the ramp until you are in the rat infested room and the spear will be on the ground
+• At the back of the room the spear is lying on the ground. Pick up the spear and return to to the beginning of the dungeon.
+• From the three way split head down the middle hallway way (south). When it splits bear east and hug the right wall till you reach Tibri the Cavedweller. Hand the spear to Tibri for an experience reward. She will only examine the spear, not keep it.
+
+;Notes
+• Because the spear is givable, a higher level may obtain the spear and give it to a lower level. The lower level then just has to reach Tibri for the 75,000 exp, not retrieve the spear.
+@@718
+## Walkthrough & Notes
+• Kill 30 Viamontian Knights.
+• Return to Torgash, and talk to him.
+• Go to the Viamontian Knight Encampment nearby at 93.5N, 51.4W.
+• Retrieve the Vial of strange fluid from the Alchemist Table in the small building far most of the gate (93.5N, 51.7W) - double click the table to receive the Vial.
+• Return to Torgash, and hand him the Vial for your reward.
+## Dungeons & Maps
+No quest dungeons.
+@@719
+## Overview
+• Quest six in the Shadow Invasion chain.
+• After completing this quest, you must wait 20 hours? before you may begin the final quest: Stop the Rebuilding.
+• Make certain when choosing between Isin Dule or Black Ferah, as once you speak to either, you cannot change sides.
+## Isin Dule's Task
+• After speaking with Isin Dule enter the Shadow Vortex in Tou-Tou at 28.1S, 95.5E.
+• Kill 5 of the towns folk (Bai-Nu Ru the Weaponsmith, Armorer Xao Fen, Rou Beh the Bowyer, Jeweler Lo Dai-Ou, Mi Chi the Barkeep, Healer Rili Sou) and 10 of the shadows.
+• Return to Isin Dule and speak with him for your rewards.
+## Black Ferah's Task
+• After speaking with Black Ferah, enter the Shadow Vortex nearby at 28.9S, 95.46E.
+• Kill 15 Soldiers inside the dungeon.
+• Return to Black Ferah for your rewards.
+
+Notes
+• Upon entering the Shadow Vortex, run into the first room on the left rather than contending with the entire spawn within the narrow hallway.
+## Isin Dule
+Isin Dule tells you, "Something strange has happened to Tou-Tou. It has been blocked off by some sort of energy. I feel this will result in awful things. A dark portal has been spotted at the entrance to the town. Investigate this and return to me with what you discover."
+## Black Ferah
+Dialog needed.
+## Corrupted Tou-Tou Shopkeepers
+Mi Chi the Barkeep says, "The pain... the darkness..."
+  Jeweler Lo Dai-Ou says, "I do not want to become one of those monsters. That is a fate worse than death."
+  Rou Beh stares off into the darkness with a vacant look in his eyes.
+
+  Isin Dule tells you, "Those souls are better off having not been fully corrupted by the darkness. I only wish we could have acted sooner to prevent this."
+## Completing Isin Dule's task
+Dialog needed.
+## Completing Black Ferah's task
+Black Ferah tells you, "Isin Dule's forces left with their tails between their legs."
+  Black Ferah tells you, "Ler Rhan will be pleased, the last phase of the plan is almost ready..."
+  You've earned 370,999,979 experience.
+  You've earned 31,799 Luminance.
+  You have been awarded the title of "Soul Siphon".
+  Black Ferah gives you Fortified Mana Forge Key.
+@@720
+## Overview
+• This quest flags you for access to the Tree Portal in Candeth Keep.
+## Walkthrough & Notes
+• Speak with the three NPCs, Aun Teverea (cloth), Caelis Renning (metal & wood), and Kreavon (gem).
+• To complete the quest, you must give the three of them a combined total of 100 partial bags of salvage. Each NPC only accepts a certain type of Salvage.
+• Note: A partial bag of Salvage is defined as a bag that has at least 1 Unit of salvaged material in it. Thus you loot and Salvage everything since one of them will accept it.
+• Example: You could give 50 bags to one, 25 to another and 25 to the last one.
+• Continue collecting and handing bags until you receive a Candeth Keep Stamp, which indicates you're now flagged for the Tree Portal in Candeth Keep.
+• If you're interested in hats and titles, continue to hand bags of Salvage to the appropriate NPCs until you give each of them 100 partial bags of Salvage to the relevant NPC for a hat and title.
+## Dungeons & Maps
+No quest dungeons.

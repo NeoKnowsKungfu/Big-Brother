@@ -1,0 +1,79 @@
+# Augmentations: from the Asheron's Call Community Wiki (asheron.fandom.com, CC BY-SA 3.0): XP Augmentation and
+# Luminance Augmentation pages; NPC places from the ACE world data.
+# kind	group	name	effect	cost	most	shared	npc	where	place
+xp	Burden and Pack Slots	Might of the Seventh Mule	+20% burden capacity	1 billion	5		Husoon	Zaikhal	2156920847 35.51 156.86 132.81
+xp	Burden and Pack Slots	Shadow of the Seventh Mule	Eighth pack slot - (When you acquire this augmentation you will need to use a portal, relog, or buy/pick up another pack for the extra pack slot to show up as part of your inventory.)	4 billion	1		Dumida bint Ruminre	Zaikhal	2156920847 28.73 157.15 132.81
+xp	Burden and Pack Slots	Infused War Magic	You no longer need any Foci or component to cast War Magic spells, though you still require scarabs and tapers. (Foci of Strife)	2 billion	1		Raphel Detante	Silyun	669777942 64.07 133.51 80.00
+xp	Burden and Pack Slots	Infused Life Magic	You no longer need any Foci or component to cast Life Magic spells, though you still require scarabs and tapers. (Foci of Verdancy)	2 billion	1		Akemi Fei	Hebian-To	3880648735 92.44 154.30 37.01
+xp	Burden and Pack Slots	Infused Item Magic	You no longer need any Foci or component to cast Item Magic spells, though you still require scarabs and tapers. (Foci of Artifice)	2 billion	1		Gan Fo	Hebian-To	3880648735 92.15 158.53 37.01
+xp	Burden and Pack Slots	Infused Creature Magic	You no longer need any Foci or component to cast Creature Magic spells, though you still require scarabs and tapers. (Foci of Enchantment)	2 billion	1		Gustuv Lansdown	Cragstone	3164471552 10.09 106.21 70.00
+xp	Burden and Pack Slots	Infused Void Magic	You no longer need any Foci or component to cast Void Magic spells, though you still require scarabs and tapers. (Foci of Shadow)	2 billion	1		Morathe	Candeth Keep	722534684 165.65 173.53 47.20
+xp	Death Penalties	Clutch of the Miser	-5 items dropped on death	2 billion	3		Rohula bint Ludun	Ayan Baqur	288620871 134.29 130.92 38.01
+xp	Death Penalties	Enduring Enchantment	Spells not lost on death	4 billion	1		Erik Festus	Ayan Baqur	288620871 134.84 135.57 38.01
+xp	Experience Bonus	Quick Learner	+5% experience bonus	4 billion	1		Rickard Dumalia	Silyun	669777934 30.91 126.05 80.00
+xp	Health, Armor and Regeneration	Asheron's Lesser Benediction	Health bonus: +10% of base	2 billion	1		Donatello Linante	Silyun	669778178 67.88 138.76 84.00
+xp	Health, Armor and Regeneration	Asheron's Benediction	Health bonus: +10% of base	ToD Preorder	1		N/A	N/A	
+xp	Health, Armor and Regeneration	Blackmoor's Favor	+50 Natural Armor cantrip	ToD Preorder	1		N/A	N/A	
+xp	Health, Armor and Regeneration	Innate Renewal	100% bonus to regenerations while lying down	1 billion	2		Alison Dulane	Bandit Castle	3184656428 128.68 73.12 186.00
+xp	Innate Attribute	Reinforcement of the Lugians	+5 innate Strength	500 million	10	shared	Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Attribute	Bleeargh's Fortitude	+5 innate Endurance	500 million	1		Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Attribute	Oswald's Enhancement	+5 innate Coordination	500 million	1		Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Attribute	Siraluun's Blessing	+5 innate Quickness	500 million	1		Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Attribute	Enduring Calm	+5 innate Focus	500 million	1		Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Attribute	Steadfast Will	+5 innate Self	500 million	1		Fiun Luunere	Fiun Outpost	955711489 20.55 14.91 2.01
+xp	Innate Resistance	Enhancement of the Mace Turner	+10% innate resistance to Bludgeoning	2 billion	2	shared	Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Enhancement of the Blade Turner	+10% innate resistance to Slashing	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Enhancement of the Arrow Turner	+10% innate resistance to Piercing	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Storm's Enhancement	+10% innate resistance to Electric	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Fiery Enhancement	+10% innate resistance to Fire	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Icy Enhancement	+10% innate resistance to Cold	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Innate Resistance	Caustic Enhancement	+10% innate resistance to Acid	2 billion	1		Nawamara Dia	Hebian-To	3880648990 77.22 64.39 32.01
+xp	Rating	Critical Protection	25% negation of critical hits (5% PvP)	1 billion	1		Piersanti Linante	Sanamar	836108546 113.41 137.52 80.11
+xp	Rating	Frenzy of the Slayer	Damage rating of 3 which increases all damage you do with any attack	2 billion	1		Neela Nashua	Bandit Castle	3184656683 146.05 80.86 190.00
+xp	Rating	Iron Skin of the Invincible	Damage reduction rating of 3 which reduces all damage you take	2 billion	1		Emily Yarow	Cragstone	3164471552 9.52 108.19 70.00
+xp	Rating	Eye of the Remorseless	1% increased chance of a critical hit	4 billion	1		Anfram Mellow	Ayan Baqur	288620814 135.58 90.44 42.01
+xp	Rating	Hand of the Remorseless	Critical Damage Rating of 3 which increases damage of all critical hits.	4 billion	1		Alishia bint Aldan	Ayan Baqur	288620814 139.70 88.27 42.01
+xp	Salvaging and Tinkering	Ciandra's Fortune	25% extra salvage material	1 billion	4		Kris Cennis	Cragstone	3147759882 176.12 56.07 57.01
+xp	Salvaging and Tinkering	Charmed Smith	+5% chance of imbue	2 billion	1		Lug	Oolutanga's Refuge	4135714842 94.18 36.17 63.45
+xp	Salvaging and Tinkering	Jibril's Essence	Specialize Armor Tinkering	1 billion	1		Joshun Felden	Cragstone	3147759885 181.49 64.17 57.01
+xp	Salvaging and Tinkering	Yoshi's Essence	Specialize Item Tinkering	1 billion	1		Brienne Carlus		3147759675 184.69 55.13 57.01
+xp	Salvaging and Tinkering	Celdiseth's Essence	Specialize Magic Item Tinkering	1 billion	1		Burrell Sammrun		3147759878 178.01 63.77 54.01
+xp	Salvaging and Tinkering	Koga's Essence	Specialize Weapon Tinkering	1 billion	1		Lenor Turk		3147759877 185.46 61.99 54.01
+xp	Salvaging and Tinkering	Ciandra's Essence	Specialize Salvaging	1 billion	1		Robert Crow		3147759878 176.73 55.08 54.01
+xp	Skills	Master of the Steel Circle	Your effective melee skill when using any melee weapon is increased by +10.	2 billion	1		Carlito Gallo	Silyun	669777942 65.66 133.51 80.00
+xp	Skills	Master of the Five Fold Path	Your effective magic skill when casting any spell is increased by +10.	2 billion	1		Rahina bint Zalanis	Zaikhal	2156920853 58.22 114.32 132.81
+xp	Skills	Master of the Focused Eye	Your effective missile skill when using any missile weapon is increased by +10.	2 billion	1		Kilaf	Zaikhal	2156920853 59.86 115.34 132.81
+xp	Skills	Jack of All Trades	Use this gem to gain an extra 5 points to all of your skills. Be sure to read the gem's inscription for further details on its usage.	4 billion	1		Arianna the Adept	Bandit Castle	3184656437 147.51 111.65 186.00
+xp	Spell Duration	Archmage's Endurance	+20% spell duration	1 billion	5		Nawamara Ujio	Mayoi	3845259520 181.89 39.92 32.41
+lum	Nalicana's Auras	Aetheric Vision	Slightly increases your chance to gain an Aetheria Surge on a successful hit with a weapon or spell.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Craftsman	Increases the effective skill level of your Crafting and Tinkering Skills by 1 point.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Glory	Increases your Critical Damage rating by 1.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Mana Flow	Provides a reduction in the Mana Consumption of your items equal to 5 rating points per level.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Mana Infusion	Increases the mana provided by Mana Stones to your items. The mana is increased by a rating of 5 per level.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Protection	Increases your Damage Reduction rating by 1.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Purity	Increases the amount that Healing affects you by 1 heal rating.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Skill	Gain an additional Skill Credit.	1,000,000 / 1,000,000 luminance	2		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Temperance	Increases your Critical Damage Reduction rating by 1.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	Valor	Increases your Damage Rating by 1.	100,000 / 150,000 / 200,000 / 250,000 / 300,000 luminance	5		Nalicana		3600351239 4.18 146.61 374.01
+lum	Nalicana's Auras	World	Increases the effective skill level of all of your Skills by 1.	100,000 / 200,000 / 300,000 / 400,000 / 500,000 / 600,000 / 700,000 / 800,000 / 900,000 / 1,000,000 luminance	10		Nalicana		3600351239 4.18 146.61 374.01
+lum	Other Seer Auras	Specialization	Increases your Specialized Skills by 2.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Shade of Lady Adja		4095213842 34.92 18.14 169.81
+lum	Other Seer Auras	Invulnerability	Increases your Damage Reduction rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Shade of Lady Adja		4095213842 34.92 18.14 169.81
+lum	Other Seer Auras	Specialization	Increases your Specialized Skills by 2.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Ka'hiri		3160211712 14.54 108.67 -0.33
+lum	Other Seer Auras	Destruction	Increases your Damage Rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Ka'hiri		3160211712 14.54 108.67 -0.33
+lum	Other Seer Auras	Retribution	Increases your Critical Damage rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Liam of Gelid		22872658 28.87 -43.11 36.01
+lum	Other Seer Auras	Destruction	Increases your Damage Rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Liam of Gelid		22872658 28.87 -43.11 36.01
+lum	Other Seer Auras	Hardening	Increases your Critical Damage Reduction rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Lord Tyragar		669777950 72.90 142.77 80.01
+lum	Other Seer Auras	Invulnerability	Increases your Damage Reduction rating by 1.	350,000 / 400,000 / 450,000 / 500,000 / 550,000 luminance	5		Lord Tyragar		669777950 72.90 142.77 80.01
+lum	Luminance Items	Token of the Augmentation Gem	Blank Augmentation Gem	100,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Token of Resistance Augmentation Changing (x2)		100,000 luminance	1		Sakeenah Qureshi		2140078133 155.63 104.45 129.21
+lum	Luminance Items	Crystal of Surging Strength	Luminous Crystal of Surging Strength	5,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Crystal of Towering Defense	Luminous Crystal of Towering Defense	5,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Crystal of Vitality	5x Luminous Crystal of Vitality	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Draught of Revitalization	5x Draught of Revitalization	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Infused Healing Kit	Light Infused Healing Kit	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Pearl of Blood Drinking	5x Luminous Pearl of Blood Drinking	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Pearl of Defending	5x Luminous Pearl of Defending	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Pearl of Heart Seeking	5x Luminous Pearl of Heart Seeking	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Pearl of Spirit Drinker	5x Luminous Pearl of Spirit Drinking	25,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Rare Armor Damage Boost V	Luminous Crystal of Rare Armor Damage Boost V	10,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01
+lum	Luminance Items	Rare Damage Reduction V	Luminous Crystal of Rare Damage Reduction V	10,000 luminance	1		Nalicana		3600351239 4.18 146.61 374.01

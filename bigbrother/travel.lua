@@ -1,0 +1,548 @@
+-- Getting anywhere: Pyreal's own journeys (walking and the portals it knows), and where they find no
+-- way, the character's recalls and the Town Network first.
+
+local C = require("core")
+local R = require("restock")
+local TOWNS = require("towns")
+local P = require("portals")
+local V = {}
+
+-- Metres to a map unit; seconds a metre of walking takes; a recall and the Town Network's walk, in seconds.
+local UNIT, PER_METRE, RECALL, NETWORK = 240, 1.3 / 5, 25, 90
+-- A journey this long is worth comparing with the Town Network.
+local LONG = 240
+
+-- Map coordinates of an outdoor place, or nil.
+function V.coords(p)
+	if p == nil then
+		return nil
+	elseif p.at ~= nil then
+		-- A place indoors, whose building stands here.
+		return p.at.ns, p.at.ew
+	elseif p.ns ~= nil and p.ew ~= nil then
+		return p.ns, p.ew
+	elseif p.cell == nil or p.cell % 0x10000 >= 0x100 then
+		return nil
+	end
+	local block = math.floor(p.cell / 0x10000)
+	return ((block % 0x100) * 192 + p.y) / UNIT - 101.95, (math.floor(block / 0x100) * 192 + p.x) / UNIT - 101.95
+end
+
+-- Seconds to walk straight from one place to another, or nil where either is indoors.
+local function walk(a, b)
+	local n1, e1 = V.coords(a)
+	local n2, e2 = V.coords(b)
+	if n1 == nil or n2 == nil then
+		return nil
+	end
+	return math.sqrt((n1 - n2) ^ 2 + (e1 - e2) ^ 2) * UNIT * PER_METRE
+end
+
+-- Seconds walking from one place to another, or nil when one is indoors.
+V.seconds = walk
+
+-- Map coordinates for reckoning a way: outdoors as V.coords; inside a building, the building's spot on the
+-- landscape; inside a known dungeon, its entrance. Nil where that can't be told.
+local function reckon(p)
+	local ns, ew = V.coords(p)
+	if ns ~= nil or p == nil or p.cell == nil then
+		return ns, ew
+	end
+	local block = math.floor(p.cell / 0x10000)
+	local ok, dg = pcall(function() return require("stalk").dungeon_of(block) end)
+	if ok and dg then
+		return dg.ns, dg.ew
+	elseif ok and dg == false then
+		return ((block % 0x100) * 192 + (p.y or 0)) / UNIT - 101.95, (math.floor(block / 0x100) * 192 + (p.x or 0)) / UNIT - 101.95
+	end
+	return nil
+end
+V.reckon = reckon
+-- Seconds walking from one place to another, reckoned (see reckon); nil where either can't be placed.
+local function walk_far(a, b)
+	local n1, e1 = reckon(a)
+	local n2, e2 = reckon(b)
+	if n1 == nil or n2 == nil then
+		return nil
+	end
+	return math.sqrt((n1 - n2) ^ 2 + (e1 - e2) ^ 2) * UNIT * PER_METRE
+end
+-- The landblock of a place, from its cell or its coordinates.
+local function block_of(p)
+	if p == nil then
+		return nil
+	elseif p.cell ~= nil then
+		return math.floor(p.cell / 0x10000)
+	elseif p.ns ~= nil and p.ew ~= nil then
+		local x, y = (p.ew + 101.95) * UNIT, (p.ns + 101.95) * UNIT
+		return math.floor(x / 192) * 0x100 + math.floor(y / 192)
+	end
+	return nil
+end
+
+-- Where a learned portal leads, for reckoning: where it took a character, the coordinates it shows, or the
+-- town its name names ("Portal to Ayan Baqur").
+local function lands(k)
+	if k.to ~= nil then
+		return k.to
+	end
+	local ok, town = pcall(function() return require("stalk").town_named(P.short(k.name)) end)
+	return ok and town and { ns = town.ns, ew = town.ew } or nil
+end
+
+-- Seconds: to walk to a portal in the landblock you're in (any floor), and for a recall with the walk after it.
+local TO_PORTAL, MARKET_WALK, HOPS = 25, 45, 3
+-- The quickest chain of learned portals to `place`: from here, or from the Marketplace (/mp), and on through the
+-- portals where those lead (the Subway's, say), up to HOPS of them. Answers { chain = { portal, ... }, seconds },
+-- or nil.
+function V.chain(place)
+	local here = P.block(game.player.position)
+	local goal = block_of(place)
+	-- The landblocks you can stand in, and how: { seconds, chain }.
+	local reach = {}
+	if here ~= nil then
+		reach[here] = { s = 0, chain = {} }
+	end
+	if reach[R.MARKET] == nil then
+		reach[R.MARKET] = { s = RECALL + MARKET_WALK - TO_PORTAL, chain = {} }
+	end
+	local ports = {}
+	for _, k in ipairs(P.list()) do
+		local to = lands(k)
+		if to ~= nil and k.from ~= nil and P.lets(k) then
+			ports[#ports + 1] = { k = k, to = to, from = P.block(k.from), lands = block_of(to) }
+		end
+	end
+	local best, used = nil, {}
+	local frontier = reach
+	for _ = 1, HOPS do
+		local next_reach = {}
+		for i, p in ipairs(ports) do
+			if i % 50 == 0 then
+				C.breathe(0.5)
+			end
+			local r = frontier[p.from]
+			if r ~= nil and not used[p.k] then
+				local s = r.s + TO_PORTAL
+				local chain = {}
+				for j, c in ipairs(r.chain) do
+					chain[j] = c
+				end
+				chain[#chain + 1] = p.k
+				-- From where it lands to the place.
+				local after = (goal ~= nil and p.lands == goal) and 30 or walk_far(p.to, place)
+				if after ~= nil and (best == nil or s + after < best.seconds) then
+					best = { chain = chain, seconds = s + after }
+				end
+				if p.lands ~= nil and (reach[p.lands] == nil or reach[p.lands].s > s + 5) then
+					local nr = { s = s + 5, chain = chain }
+					reach[p.lands] = nr
+					next_reach[p.lands] = nr
+				end
+			end
+		end
+		for _, p in ipairs(ports) do
+			if frontier[p.from] ~= nil then
+				used[p.k] = true
+			end
+		end
+		frontier = next_reach
+		if next(frontier) == nil then
+			break
+		end
+	end
+	return best
+end
+
+-- A chain in words: "/mp, Portal to Abandoned Mines, Portal to Ayan Baqur".
+function V.chain_words(c)
+	local out = {}
+	if c.chain[1] ~= nil and P.block(c.chain[1].from) ~= P.block(game.player.position) then
+		out[1] = "/mp"
+	end
+	for _, k in ipairs(c.chain) do
+		out[#out + 1] = k.name
+	end
+	return table.concat(out, ", ")
+end
+
+-- The town of the Town Network nearest a place: its portal's name and the seconds there by it, or nil.
+function V.town(place)
+	local best, name = nil, nil
+	for _, t in ipairs(TOWNS) do
+		local s = walk_far({ ns = t[2], ew = t[3] }, place)
+		if s ~= nil and (best == nil or s < best) then
+			best, name = s, t[1]
+		end
+	end
+	return name, best and best + RECALL + NETWORK
+end
+
+-- The ways to a better place to start from, the quickest first: names of HUB's, or portals the player has
+-- shown. `tried` holds those already used. Answers them, and the seconds the best is reckoned at.
+local GUESS = { network = 500, lifestone = 600 }
+function V.hubs(place, tried)
+	local out, better = {}, math.huge
+	local function add(key, seconds, guess)
+		if not tried[type(key) == "table" and "chain" or key] and (seconds or guess) ~= nil then
+			table.insert(out, { key = key, seconds = seconds or guess })
+			better = math.min(better, seconds or math.huge)
+		end
+	end
+	local _, by_town = V.town(place)
+	local ls = C.S.lifestone ~= nil and walk_far(C.S.lifestone, place) or nil
+	add("network", by_town, GUESS.network)
+	add("lifestone", ls and ls + RECALL, GUESS.lifestone)
+	-- The Lifestone Recall spell's lifestone (the one tied to), which may not be the one /ls and dying take you to.
+	if C.S.ls_tie ~= nil then
+		local tie = walk_far(C.S.ls_tie, place) or (place.cell ~= nil and P.block(C.S.ls_tie) == P.block(place) and 30) or nil
+		add("ls_spell", tie and tie + RECALL + 5)
+	end
+	-- Portal Recall: back to where the last portal taken landed (the same reckoning as Big Brain Mode's).
+	local last = P.through and P.through() or nil
+	if last ~= nil and last.to ~= nil then
+		local by = walk_far(last.to, place) or (place.cell ~= nil and P.block(last.to) == P.block(place) and 30) or nil
+		add("portal_recall", by and by + RECALL + 5)
+	end
+	-- Learned portals, one after another (the Marketplace's, the Subway's): the quickest chain.
+	if not tried.chain then
+		local c = V.chain(place)
+		if c ~= nil then
+			c.key = "chain"
+			add(c, c.seconds)
+		end
+	end
+	table.sort(out, function(a, b) return a.seconds < b.seconds end)
+	local keys = {}
+	for i, h in ipairs(out) do
+		keys[i] = h.key
+	end
+	return keys, better
+end
+
+local HUB = {}
+function HUB.lifestone()
+	C.info("Travel: recalling to your lifestone first.")
+	local ok, why = C.recall(function() return C.type("/ls") end)
+	if ok then
+		local p = game.player.position
+		C.S.lifestone = p and { cell = p.cell, x = p.x, y = p.y, z = p.z } or C.S.lifestone
+		C.save()
+	end
+	return ok, why
+end
+-- Where the Lifestone Recall spell has just taken the character, kept.
+function V.learn_tie()
+	local p = game.player.position
+	if p ~= nil and p.cell ~= nil then
+		C.S.ls_tie = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+		C.save()
+	end
+end
+function HUB.portal_recall()
+	C.info("Travel: casting Portal Recall first.")
+	return R.cast_recall(R.PORTAL_RECALL)
+end
+-- Where the Lifestone Recall spell goes, found out by casting it (when it isn't known and the way is long):
+-- the character is there afterwards, and it is noted. Answers whether it went.
+function V.probe_tie()
+	if C.S.ls_tie ~= nil then
+		return false
+	end
+	C.say("Travel: casting Lifestone Recall once, to learn where it goes.")
+	local ok = HUB.ls_spell()
+	return ok
+end
+-- The game's own words about lifestones: attuning (where you come back to life) and linking (where the Lifestone
+-- Recall spell goes), each noted where the character stands.
+C.on("chat.line", function(e)
+	local t = string.lower(e.text or "")
+	local p = game.player.position
+	if p == nil or p.cell == nil or not string.find(t, "life ?stone") then
+		return
+	end
+	local here = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+	if string.find(t, "linked with") or string.find(t, "tied to") or string.find(t, "link your") then
+		C.S.ls_tie = here
+		C.save()
+		C.info("Travel: your Lifestone Recall spot is noted (you linked here).")
+	elseif string.find(t, "attune") or string.find(t, "resurrect here") then
+		C.S.respawn = here
+		C.save()
+		C.info("Travel: noted that you come back to life here.")
+	end
+end)
+-- A Lifestone Recall cast by the player: where it lands is kept (the spell's lifestone), so travel and corpse
+-- recovery know it without being told.
+local tie_cast_at = -100
+C.on("chat.line", function(e)
+	local text = e.text or ""
+	if string.find(text, "Lifestone Recall", 1, true) and (string.find(text, "^You cast") or string.find(text, "^You say,") == nil and e.kind == "magic") then
+		tie_cast_at = os.clock()
+	end
+end)
+C.on("session.portal_exit", function()
+	if os.clock() - tie_cast_at < 25 then
+		tie_cast_at = -100
+		C.spawn("travel", function()
+			task.sleep(1500)
+			V.learn_tie()
+			C.info("Travel: your Lifestone Recall spot is noted.")
+		end)
+	end
+end)
+function HUB.ls_spell()
+	C.info("Travel: casting Lifestone Recall first.")
+	local ok, why = R.cast_recall(R.LIFESTONE_RECALL)
+	if ok then
+		V.learn_tie()
+	end
+	return ok, why
+end
+local function network_portal()
+	return game.world:first({ name_contains = "Town Network", class = "Portal", sort = "distance" })
+end
+function HUB.network()
+	if network_portal() == nil then
+		C.info("Travel: recalling to the Marketplace first.")
+		local ok, why = C.recall(function() return C.type("/mp") end)
+		if not ok then
+			return false, why
+		end
+		C.wait_for(function() return network_portal() ~= nil or C.cancelled end, 6)
+	end
+	local portal = network_portal()
+	if portal == nil then
+		return false, "no Town Network portal in sight at the Marketplace"
+	end
+	C.info("Travel: taking the Town Network portal.")
+	return V.through(portal)
+end
+
+-- Goes through a portal in sight. A portal takes whoever touches it, so the walk there may be all it
+-- needs; and the client refuses to use one while the character is still moving, so that is tried again.
+-- Answers true, or false and why.
+local USES = 5
+function V.through(portal, before)
+	before = before or C.arrivals()
+	local function gone()
+		return C.teleporting(before)
+	end
+	if not gone() then
+		R.walk_to(function() return portal.id end, function() return gone() or (portal:distance() or 99) <= 3 end, false, "Travel")
+	end
+	local why = nil
+	for try = 1, USES do
+		-- Touched on the way, or the use just made taking hold.
+		C.wait_for(function() return gone() or C.cancelled end, try == 1 and 1.5 or 5)
+		if C.cancelled then
+			return false, "cancelled"
+		elseif gone() then
+			break
+		end
+		nav.stop()
+		local ok, r
+		if try % 2 == 1 then
+			ok, r = pawait(act.use(portal.id))
+		else
+			-- Straight into it.
+			ok, r = pawait(nav.move_to(portal.id, 0.3))
+		end
+		why = ok and why or tostring(r)
+		if ok then
+			C.wait_for(function() return gone() or C.cancelled end, 4)
+		end
+	end
+	if not gone() then
+		return false, "the portal did not take you" .. (why and (" (" .. why .. ")") or "")
+	end
+	if not C.wait_for(function() return C.arrivals() > before or C.cancelled end, 60) or C.cancelled then
+		return false, C.cancelled and "cancelled" or "stuck in portal space"
+	end
+	-- The land there loads before a way on is asked for.
+	task.sleep(3000)
+	return true
+end
+
+-- Goes through a portal the player has shown, from the Marketplace unless it is right here.
+function V.learned(k)
+	if P.block(game.player.position) ~= P.block(k.from) then
+		C.info("Travel: recalling to the Marketplace first.")
+		local ok, why = C.recall(function() return C.type("/mp") end)
+		if not ok then
+			return false, why
+		elseif P.block(game.player.position) ~= P.block(k.from) then
+			return false, "the Marketplace is not where " .. k.name .. " was"
+		end
+	end
+	C.info("Travel: taking %s.", k.name)
+	local before = C.arrivals()
+	local function portal()
+		for _, o in ipairs(game.world:find({ class = "Portal", name = k.name, sort = "distance", limit = 20 })) do
+			if P.same(o.position, k.from) then
+				return o
+			end
+		end
+		return nil
+	end
+	-- To where it stands, until it is in sight: a floor away it is not.
+	if portal() == nil then
+		local there, why = R.walk_to(function() return k.from end, function()
+			return C.teleporting(before) or portal() ~= nil
+		end, false, "Travel")
+		if C.cancelled then
+			return false, "cancelled"
+		elseif not there and not C.teleporting(before) and portal() == nil then
+			return false, "could not get to " .. k.name .. " (" .. tostring(why) .. ")"
+		end
+		C.wait_for(function() return C.teleporting(before) or portal() ~= nil or C.cancelled end, 4)
+	end
+	local o = portal()
+	if o == nil and not C.teleporting(before) then
+		return false, k.name .. " is not where it was"
+	end
+	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
+	if took and k.to ~= nil then
+		-- Where it should lead, or a portal beside it took the character.
+		local at = game.player.position
+		local s = walk(at, k.to)
+		local strayed = k.to.cell ~= nil and k.to.cell % 0x10000 >= 0x100 and P.block(at) ~= P.block(k.to)
+			or s == nil and V.coords(k.to) ~= nil and V.coords(at) == nil or s ~= nil and s > 400 * PER_METRE
+		if strayed then
+			return false, "another portal took you, not " .. k.name, "stray"
+		end
+	end
+	return took, why
+end
+
+-- Travels to `place`; inside C.run. Answers true, or false and why.
+function V.to(goal)
+	if goal.portal ~= nil then
+		-- Just through it: where it leads is not known.
+		return V.learned(goal.portal)
+	end
+	-- Without what only BigBrother reads.
+	local place = goal.cell ~= nil and { cell = goal.cell, x = goal.x, y = goal.y, z = goal.z } or { ns = goal.ns, ew = goal.ew }
+	local tried, last, strays = {}, "no way there is known", 0
+	for _ = 1, 8 do
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
+		local ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+		local hubs, better = V.hubs(goal, tried)
+		local seconds = ok and type(plan) == "table" and tonumber(plan.seconds) or nil
+		-- (A recall known to land near counts as soon as it is a fifth quicker; other ways must be much quicker.)
+		local recall_first = hubs[1] == "ls_spell" or hubs[1] == "portal_recall"
+		-- Learned portals known to land there are taken as soon as they're a fifth quicker.
+		local chain_first = type(hubs[1]) == "table" and hubs[1].chain ~= nil
+		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds * 0.6) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8))) then
+			local portals = 0
+			for _, leg in ipairs(plan.legs or {}) do
+				portals = portals + (leg.kind == "portal" and 1 or 0)
+			end
+			C.info("Travel: about %s%s.", seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(seconds / 60)),
+				portals > 0 and string.format(", through %d portal%s", portals, portals == 1 and "" or "s") or "")
+			local arrivals = C.arrivals()
+			local there, err, raw = R.walk_to(function() return place end, function() return false end, true, "Travel")
+			if there then
+				return true
+			end
+			last = err
+			if C.arrivals() > arrivals and strays < 2 then
+				-- A portal on the way took the character: every way is open again.
+				strays = strays + 1
+				tried = {}
+			end
+			if raw ~= "no_path" and raw ~= "no_route" and raw ~= "too_many_replans" and raw ~= "stuck" then
+				return false, err
+			end
+		elseif not ok then
+			last = plan == "no_path" and "no way there is known from here" or tostring(plan)
+		end
+		local hub = hubs[1]
+		if hub == nil then
+			break
+		end
+		tried[type(hub) == "table" and "chain" or hub] = true
+		local went, why, raw
+		if type(hub) == "table" and hub.chain ~= nil then
+			C.say("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
+			went = true
+			for i, k in ipairs(hub.chain) do
+				if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
+					went, why, raw = false, "the last portal didn't lead where " .. k.name .. " stands", "stray"
+					break
+				end
+				went, why, raw = V.learned(k)
+				if not went or C.cancelled then
+					break
+				end
+			end
+		elseif type(hub) == "table" then
+			went, why, raw = V.learned(hub)
+		else
+			went, why = HUB[hub]()
+		end
+		if C.cancelled then
+			return false, "cancelled"
+		elseif not went then
+			C.say("Travel: %s.", tostring(why))
+			last = tostring(why)
+			if raw == "stray" and strays < 2 then
+				-- The same way again.
+				strays = strays + 1
+				tried[hub] = nil
+			end
+		end
+	end
+	return false, last
+end
+
+-- Waypoints ----------------------------------------------------------------------------------------
+
+-- The first map coordinates in some text, as a place and as words; or nil.
+function V.read(text)
+	local ns, n, ew, e = string.match(string.upper(text or ""), "(%d+%.?%d*)%s*([NS])%s*,?%s*(%d+%.?%d*)%s*([EW])%f[%W]")
+	ns, ew = tonumber(ns), tonumber(ew)
+	if ns == nil or ew == nil or ns > 102 or ew > 102 then
+		return nil
+	end
+	return { ns = n == "S" and -ns or ns, ew = e == "W" and -ew or ew }, string.format("%.1f%s %.1f%s", ns, n, ew, e)
+end
+
+-- The waypoint last set in the game, and the coordinates last told to the character: { place, words, who }.
+V.waypoint, V.told = nil, nil
+
+-- What other characters can say. Only the client's own line sets a waypoint: nobody's chat moves the character.
+local SPOKEN = { speech = true, tell = true, tell_sent = true, channel = true, channel_sent = true, social = true, social_sent = true,
+	emote = true, allegiance = true, fellowship = true, all_channels = true, world_broadcast = true }
+C.on("chat.line", function(e)
+	local text = e.text or ""
+	if not SPOKEN[e.kind] and string.find(text, "^%s*Waypoint set to ") then
+		local place, words = V.read(text)
+		if place ~= nil then
+			V.waypoint = { place = place, words = words }
+			if V.on_waypoint ~= nil then
+				V.on_waypoint(V.waypoint)
+			end
+		end
+	elseif e.kind == "tell" or e.kind == "speech" then
+		local place, words = V.read(text)
+		if place ~= nil then
+			local plain = string.gsub(text, "<[^>]*>", "")
+			V.told = { place = place, words = words, who = string.match(plain, "^%s*(.-) tells you") or string.match(plain, "^%s*(.-) says") or "someone" }
+		end
+	end
+end)
+
+-- The last few steps to the person of that name, when they are in sight.
+function V.up_to(name)
+	local o = name ~= nil and name ~= "" and game.world:first({ name = name, sort = "distance" }) or nil
+	if o ~= nil and (o:distance() or 0) > 3 then
+		R.walk_to(function() return o.id end, function() return (o:distance() or 99) <= 3 end, false, "Travel")
+	end
+	return o ~= nil and (o:distance() or 99) <= 5
+end
+
+return V

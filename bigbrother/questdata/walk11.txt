@@ -1,0 +1,1133 @@
+@@401
+## Overview
+;Prerequisites
+• You must first hand in a total of 595 Commendation Ribbons to the Commendations Officer in your society stronghold, before you can start the quest.
+• It is possible to make mistakes on this quest. You will have to start the quest over, especially if you hand in the wrong item to your Clan member.
+## Part 1: Flagging
+• From Eastwatch head north to the Blighted Verdant Moarsman Tunnels at 92.7N 42.3W.
+• From the portal drop, take all lefts until you reach the Moarsmen Priory (180+) portal (its not far).
+• Once inside the Priory you'll first come to an octagon shaped bridge, go east (north and south loop around to the pit below the bridges). Continue until you come to a large room with ramps dropping down to a basin with an altar in the middle. A floor plate directly in front of the north door opens it. (The two locked doors on the east wall and south wall also lead to the final room but don't save any time, see map.)
+• Once you've opened the door go north you'll soon come to another large room with two Surface portals, do not go in any of them, go to the southeast corner of the room and a tunnel leads out of the room, stick left until you come to a very large room, back up and stay in the hallway, killing Moarsmen until Prior Kothmox appears.  He drops Kothmox's Staff.
+• Note: Prior Kothmox is surrounded by a large number of moarsman, and there is only one way in and out.  The spawn is relatively slow, so it's best to clear the room before fighting Prior Kothmox. Proceed with caution.
+• Alternate Note:  The Prior can be very tricky and long to kill especially if the spawn keeps attacking. Attack and kill the Moarsman right before the down ramp without bringing out any other moarsman.  Once they are dispatched inch your way down the ramp.  You will probably set off the spawn but only a few will make it up to you on the ramp.  Kill them.  If the Prior comes also ensure you keep his attention.  If he does show up, clear the spawn and inch down the ramp a little more without setting off the moarsmen in the room and ensuring the respawn behind will not get involved.  At that time you can kill the Prior.  If he does not show up after you have dispatch a few of the first spawn, let them reset. Inch down until you can see the feet of the Prior in front of you.  You cannot see him on radar at this time.  Do not go too far or you will alert the spawn.  Once you have his feet hit him with some spells and wars/arrows.  If he is bugged he won't even move and you can kill him. If you are a melee you will have to try to run in and attack him and run back out.  Either way you will need to find the right spot on the ramp as to not have anything spawn back on you and you can focus on the Prior. The all have high MagicD so a Will, Focus or War rare can be your friend!
+• The good Prior is vulnerable to Imperil (x7 dmg), and also prone to being bugged at the far end of the fighting hall.  Many of the (Vissidal level) moarsman ensconced in side passages cannot jump down the sides of the ramp leading up out of the room by which you enter.  The best tactic to use is to lure out all those that can come up the passage, butcher them, then stand at the bottom of the passage out of the range of the survivors, and proceed to use Futility, Imperil and Damage Vulns from afar.  If you don't have life magic, use a Royal Runed ranged weapon after you use a Royal Runed Wand to lower his magic defense so he doesn't resist the weapon. If you don't have such a weapon, then Futile him first, and use a Royal Runed melee weapon at fastest speed so you Imperil him as quickly as possible.  Then switch to a standard Slash Render (the Silvaran weapons are nice) and cut him down as quickly as possible.  If you've done it right, the other moarsmen in the room won't interfere with the fight until he's dead.  Loot the staff and recall out as rapidly as possible.  Note: he's got 60,000 hit points - you MUST Imperil him to get the fight done in any decent amount of time!  Mages, good luck with a crit strike Slash Rending item.  Keep the Magic Yield on him to keep his resistance down.
+
+Notes
+• The ideal weapon to kill him with, if he is Imped and Vulned, is a Crit Strike weapon.  A Silvaran will substitute nicely.  Do not use Armor Rending, its effect will be reduced by the Imperil.
+• From the time you loot Kothmox's Staff, you have 1 hour to complete Part 2 of the lord test.  If you fail, you must obtain the staff again.
+• The Prior is on a 5 minute respawn in case you are in a group.  One staff per spawn.
+## Part 2: The Riddle
+The second part of the quest is slightly different for each faction.  The Lord Advancement NPC asks you to bring him a specific item from this quest, which is different for each society (items listed below).
+
+• Depending on the time of day there will be a statue at 87.9S 55.9W west of The Pit of Heretics or east at 87.9S 54.5W, or there may be no statue at all (will have to wait for one to appear).  Each statue is surrounded by 3 Coral Hollows.
+• Use the West Statue from Evensong to Foredawn and a half (nighttime).
+• Use the East Statue Dawnsong to Warmtide and a half (daytime).
+• At the transitions between day and night the statues could be bugged. Try not to the do the riddles when the transition between night and day is occurring (between foredawn and half and dawnsong and between warmtide and a half and evensong).
+• Give the Statue the Kothmox's Staff and then talk with it.
+• It will give you one of three math riddles. Solve the problem and click on the appropriate coral. Now you are flagged to enter a portal in the side of the wall of the main temple structure (portal looks like a door).
+• Brood Mother's Reckoning here for Riddle Answers
+• Reefhunter's Reckoning here for Riddle Answers
+• Note: Each person gets a different riddle, if you answer incorrectly you will be portaled into the pit in the temple where you should quickly recall to avoid dying. *** You must talk to get a new Riddle on Failure. ***
+• Once you solve the riddle, use the corresponding Coral Hollow that matches your answer. You can ID the Coral Hollows to see the answers they represent. If you're correct, a Temple Door (portal) will spawn at the temple @ 87.9S, 55.2W.
+• Use the Temple Door quickly, it expires after 5 minutes.
+## Part 3: Moarsman Gateway Temple
+• Once in the Temple, follow the ramps/jumps (East/West) down until you come to a room with a Blind Keeper.
+• Kill the Blind Keeper, but be careful, it spawns Listris Sleeches randomly nearby during the fight.
+• This can be a lethal fight if you aren't smart.  You can see the Keeper from the room above on radar.  Proceed to put Magic Yield/Futility on him from on top, then your Imps and Slash Vulns (Frost might work, too). If you don't have life magic, then carry a Royal Runed Weapon to do the job for you.  You must Imperil him to have a shot of winning this Test using Melee/Archery.  Mages, your best shot is a Crit Strike Slash wand (the Drudge Scrying Orb works fine), casting the Slash Vuln yourself, of course.  Remember to keep him Yielded to magic!
+• He coughs up the Listris Sleech at a random chance every time he is hit with an attack or spell (similar to what the Burun Kings do).  Thus, attacking him at fastest speed can chain-spawn multiple Sleeches and result in a death sentence.  The Sleeches fade away after 30 sec to 1 minute, but in that time can easily kill you.  Have Dispel Gems or spells ready to deal with the vulns they put on you.  Attack the Keeper on Full Power (slowest attack) to minimize the chances a Sleech will spawn.  A Silvaran weapon at full power has an excellent chance at killing him without spawning a single Sleech, and can do so before the Imperil wears off.  He regenerates slowly enough that if you must re-Yield and re-Imperil him, you can do so without your work being undone.  If you must do so with a melee weapon, I recommend using a Black Page of Salt and Ash to up the lousy attack modifier of the Royal Runed melee weapons.
+  * Note If you attack him in one of the corners, as soon as the Sleech spawns run to the other side keeping the Keepers attention.  If you do this fast enough the Sleech won't even get a dispell off on you and won't follow.  Head to the opposite corner and repeat once another sleech shows up.
+• The ideal weapon to kill him with, if he is Imped and Vulned, is a Crit Strike weapon.  A Silvaran will sub nicely.  Do not use Armor Rending, it will reduce the effect of the Imperil.
+• Once dead, a Gate Watcher will spawn, kill it. This is simply a marginally tougher high level Moarsman.
+• Once you've killed him, loot the appropriate item from a dais in the room as required by your society|
+• Radiant Blood - Blood of T'thuun
+• Celestial Hand - Amulet of T'thuun
+• Eldrytch Web - Dagger of T'thuun
+• Note that you cannot loot until the Gate Watcher is dead! (No grab and go).
+• You can only loot one item per Watcher spawn, so if you are in a group you have to kill him once for each person.
+• Once you have the required item, return to your Lord Advancement NPC and hand it to them to complete the test.
+• Then talk to the Promotions Officer to receive your rewards and be promoted to Lord.
+• You can now access Moarsman City (Nyr'leha) by using the same statue you got the riddle from, using the statue now portals you to 90.8S 52.9W on the island. (The statue can be either at 88.0S 54.5W or at 88.0S 55.5W, the same as before.)
+@@402
+## Overview
+Help Lord Aleval recover his nectar and ambrosia from the Lost Distillery.
+
+• This quest rewards a stamp that is used in the Exploration Society Letters quest to gain useful equipment.
+## Walkthrough & Notes
+• Lord Aleval (1.0N 51.1E) will give you Key from Aleval and send you to the Lost Distillery in search of Distillery Nectar and Distillery Ambrosia.
+• Head to the Lost Distillery at 0.7S, 51.2E.
+• In this dungeon, there really is only one way you can go, head down a few ramps until you find a room with a chest in it, loot the Distillery Nectar and continue, farther in you will find another chest which holds the Distillery Ambrosia.
+• Bring both of these back to Lord Aleval for your rewards.
+
+;Notes
+• The Lost Distillery is home to chain casting K'nath - make sure you bring health items!
+• Lord Aleval also accepts Distillery Dew found in Floating City (150+). See the Floating City Quest for the write-up.
+@@403
+## Overview
+This quest reveals more lore about the Light Sisters and may shed some eventual light on their healing rituals.
+## Walkthrough & Notes
+• Run to the Lost Ruins dungeon at 82.6S, 94.8E near the Ithaenc Cathedral. Use the Recall the Sanctuary spell or run from the Invitation Ithaenc Cathedral drop point, the gem can be bought from any Wedding Planner.
+• From the drop, take the first right, turn right, then stick left to an open room with a Torn Strip of Parchment (Left) in the corner.
+• Take the South exit and stick left until you reach a large, open room; take the North exit and stick left where you'll find another Torn Strip of Parchment (Center) on the ground in a small western nook. Back-track to the large room.
+• Take the North exit again, a right at the fork, then stick left until you reach a large room where you can jump down. Do so, take the North ramp down where you'll find a level 390 Falatacot Blood Prophetess that will drop 9 more Torn Strip of Parchment (Right).
+• Combine all three strips into a Complete Page of Lost Lore.
+• Give the complete page to Fanzen San the Translator near Hebian-To at 39.2S, 81.6E to receive The Story of the Lost Sisters.
+• Return The Story of the Lost Sisters to Popkin of the Gate for your rewards. (you will be teleported in a room with Legendary Chests).
+@@404
+## Overview
+• Optional quest for the Rossu Morta faction quest chain.
+## Walkthrough & Notes
+• Go to the Lost Messenger's Corpse at 54.2S, 82.9W near Ayan Baqur and retrieve the Messenger's Journal.
+• Bring the journal page back to Barsinni (to save time, can be completed later).
+• Go to the Assassins' Hideout at 54.5S, 80.7W.
+• Proceed to the end with the Acolyte Herren.
+• Defeat him and loot the Acolyte Herren's Key.
+• Use the key on the Acolyte Herren's Chest to receive a random Royal Runed weapon Intercepted Note and some loot.
+• Pick up Herren's Orders from the floor (lore).
+• Return to Barsinni with the note. -- !!IMPORTANT!! If you have not yet given Barsinni the Messenger's Journal, give it to him BEFORE you give him the Intercepted Note! You might otherwise lock the quest to where Barsinni is sending you to the Assassin's Hideout, but you will be unable to interact with either the corpse or the portal, preventing any repeat of this quest.
+@@405
+## Overview
+"Xsao has lost her darling pet. Can you find it?"
+## Walkthrough & Notes
+• Talk to Xsao Lann in Fort Tethana.
+• Run to Creepy Canyons at 4.6N, 89.5W.
+• Route: Take a Northwest Direlands Portal (one of these portals is at the Aerlinthe Island Drop).
+• Kill Darling and loot Darling's Collar (Quest Item).
+• Return the collar to Xsao for your rewards.
+@@406
+## Overview
+Recover Lou Ei's bracelet from a band of pesky Drudges to receive one of the writings of Jhong Mi.
+## Walkthrough & Notes
+• Lou Ei will tell about a band of Drudges that have stolen her bracelet and taken it to a Small Cave nearby at 9.8S, 48.0E.
+• Retrieve Lou Ei's Bracelet and return it to Lou Ei for the Writings (Lou Ei).
+• Hand the Writings to Dai Ya the Scholar in Yanshi 12.0S, 42.6E for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@407
+## Overview
+Mosswarts have been stealing Lou Ka and Bai Den's possessions. Speak with Lou Ka, who resides in Shoushi's tavern. Then go to the Braid Mansion Ruin, recover all eight items, and return them to Lou Ka.
+## Walkthrough & Notes
+• Lou Ka will give you A List of Items of his that have been stolen.
+• Proceed to the Braid Mansion Ruin just outside of Shoushi at 34.2S, 72.0E.
+• Collect the eight stolen items from inside the dungeon.  Some items are found on the floor, others are in chests:
+• Bai Den's Bracelet -
+• Bai Den's Gem -
+• Bai Den's Necklace -
+• Bai Den's Ring -
+• Lou Ka's Katar -
+• Lou Ka's Shouken -
+• Lou Ka's Trident -
+• Lou Ka's Yaoji -
+• Return to Lou Ka and give him the eight items for experience and the text, Directions to Nen Ai's House.
+@@408
+## Overview
+Quest to reset your loyalties with either of the two factions so you can join its adversary instead.
+
+• You only need to complete this quest if you have completed more than 1 of the Ordina Rossu Morta or Whispering Blade Faction Quests. If you have not, you can simply hand the relevant NPC a single Trade Note (250,000) (MMD note) to reset your faction loyalty.
+## Ruschk Burial Mound (Ordina Rossu Morta)
+• Speak with Lydda at 59.8S, 88.0W in Ayan Baqur.
+• Head to Ruschk Burial Mound at 91.5N, 69.0W.
+• Route: Using the Town Network, take the Silyun portal from the south hall and run to 91.5N, 69.0W.
+• Work your way to the bottom where you'll find the Ruschk Crypt Guardian.
+• Kill the guardian and loot the Inner Burial Chamber Portal Sending Gem from its corpse.
+• Use the portal gem to be portaled to the Inner Burial Chamber.
+• Head up the ramp to the North and kill the Ruschk Grave Keeper.
+• Once dead, loot the Ruschk Funerary Fetish from its corpse.
+• Return the Ruschk Funerary Fetish to Lydda in Ayan Baqur to have your faction loyalty reset.
+## Sclavus Umbral Forge (Whispering Blade)
+• Speak with Giordonni at 72.1N, 61.3W in Sanamar
+• Head to the Sclavus Umbral Forge near the Plateau Village.
+• Route: Town Network to Eastham. Eastham to Sliver-of-BlueCottages (Located at 17.5N, 61.7E), then run to 34.1N, 50.6W.
+• From the drop run north along the mostly linear path to a room with a surface portal and acid pit.
+• There are two exits from this room and you need to take both to retrieve the two items that you need.
+• Start by taking the west exit and passing through 3 different areas until you reach a room with a Aste Soul Renderer and Lord. Kill the renderer and loot his key, use the key on the chest and take the Umbral Crucible Top.
+• Now head back to the acid room and head east, the layout is pretty much identical.
+• Kill the Essa Soul Renderer and take his key, loot the Umbral Crucible Base from the chest and combine it with the top to make Umbral Crucible.
+• Return the completed Umbral Crucible to Giordonni to reset your faction with the Whispering Blade.
+## Opening Dialog
+|Giordonni tells you, "You've just done the one thing in the Grand Mother's service?  If you regret what you have done, and wish to serve King Varicci, I can help you."
+|Giordonni tells you, "For the price of an MMD note, my associates and I can erase any evidence that you served the Grand Mother on that single occasion."
+|Giordonni tells you, "Be warned, however, that neither I nor my associates will be able to do anything like this for you again."
+
+|Giordonni tells you, "I see that you have done a couple of things for the Grand Mother of Silyun.  If you regret what you have done, and wish to serve King Varicci, my associates and I can help you.  With a word in the right ear, we can make your disloyal acts disappear from the royal archives."
+|Giordonni tells you, "But first you must do something for me.  I seek some arcane magical equipment, guarded by Sclavus in a fortified compound at 34.1 N, 50.6 W.  Bring me the Sclavus' Umbral Crucible, and your record will be cleansed.  I should tell you that the artifact may be incomplete, and need to be re-assembled."
+|Giordonni tells you, "Be warned, such influence as I wield must be exercised with discretion, so neither I nor my associates will do this more than once for you."
+## Handing in Umbral Crucible
+|You give Giordonni Umbral Crucible.
+|Giordonni tells you, "Excellent work.  I will make sure that the royal archives no longer have any trace of your cooperation with the Grand Mother or Queen Elysa.  However, this does not mean the King's agents or the Grand Knight will trust you.  You will have to earn their trust."
+## Opening Dialog
+|Lydda tells you, "I see that you have gone to some great lengths to serve King Varicci's interests.  If you regret what you have done, and wish to take service under Queen Elysa, my associates and I can help you.  We can arrange to have all evidence of your... transgressions disappear."
+|Lydda tells you, "But first you must do something for me.  I seek an artifact, a Ruschk funerary fetish, from the Ruschk burial mound at 91.5 N, 68.8 W.  Bring me the artifact, and your record will be wiped clean."
+|Lydda tells you, "Be warned, this is a very difficult and risky operation, so neither I nor my associates will do this for you again.  We will only help you change your allegiance once."
+## Handing in Funerary Fetish
+|You give Lydda Ruschk Funerary Fetish.
+|Lydda tells you, "Excellent work.  I will make sure that the royal archives no longer have any trace of your cooperation with King Varicci.  However, this does not mean the Queen's agents or the Grand Mother will trust you.  You will have to earn their trust."
+}}
+@@409
+## Overview
+The al-Luq family has always had trouble with Drudges. Help them by retrieving some stolen items. Speak with Lubziklan al-Luq at his villa located at 22.4S, 1.9W.
+## Walkthrough & Notes
+• Head to Yaraq and find Lubziklan al-Luq, just south of Yaraq. He will give you A List of Items (Lubziklan) that were stolen from his family by Drudges.
+• Head over to A Red Rat Lair at 21.1S, 2.2W in Yaraq.  Just outside the Lair is a group of Drudges.  Kill them and one drops a Cove Apple.
+• Enter A Red Rat Lair. Run straight ahead to the Sea Temple Catacombs portal.
+• Inside the catacombs, collect the eight stolen items throughout the dungeon:
+• Aged Cove Apple Cider -
+• Cove Apple Baking Pan -
+• Cove Apple Paring Knife -
+• Cove Apple Wine -
+• Hard Cove Apple Cider -
+• Hot Apple Pie -
+• Perfect Cove Apple -
+• Perfectly Aged Cider -
+• Return to Lubziklan al-Luq and hand in the items for your rewards and the text, Bulletin (Yaraq).
+@@410
+## Overview
+Deliver the Scroll to Commander Presk.
+
+• The greatest danger on this quest are the exploding rock traps in many of the rooms of the dungeon.  The rocks randomly fall from the ceiling and then split into pieces that fly outward in multiple directions.  These rocks do massive damage if you are bludgeon vulned.  It is recommended to dispel any vulnerabilities in the hallways between rooms.
+## Walkthrough & Notes
+• Talk to Raksaa in the Encampment near Rynthid Infested Plains at 61.6S, 63.2W, and he will give you a Sealed Scroll for Commander Presk.
+• Use Rynthid Recall or Mansion to Dangerous Portal Device to Center of the Obsidian Plains.
+• Head to the Presk's Bunker at 63.6S, 66.3W.  It is located on opposite side of the plains from the encampment NPCs.  The drop is safe.
+• The dungeon consists of a series of large rooms full of exploding rock traps.  Each large room has several levers and a door which is opened by only 1 of the levers.  One person should pull the correct lever while everyone else waits in the hallway until each door is open.  After each room, everyone should dispel any bludgeon vulns. (The levers used to activate each door may alternate but this is unconfirmed)
+• The 1st room has 4 levers.  Pull the NW lever to open the door.
+• Proceed through the door and you will come to a T intersection.
+• Note: Following the left path leads to more exploding rock rooms and eventually a Chorizite Chest.  The path then drops you back at the start of the dungeon.
+• The 2nd room has 4 levers.  Pull the SW lever to open the door.
+• The 3rd room has 6 levers.  Pull the middle lever on the north wall to open the door.
+• The 4th room has 8 levers.  Pull the 2nd lever on the south wall to open the door.
+• The 5th room has 4 levers.  Pull the NW lever on the north wall to open the Door.
+• The 6th room has 4 levers.  Pull the NE lever on the east wall to open the door.
+• Through the 6th door is a portal to Presk's Treasury ( hot drop).
+• Inside the treasury is a room with 3 Lugian Guardians, Captain Keeson, and 4 perched Lugian throwers.  The room also has exploding rock traps.
+• Run to the southwest corner and start attacking Captain Keeson and the Lugian Guardians.
+• Note 1: It is still possible to be hit by the rock traps and thrown rocks in the corners, but the amount of hits is greatly reduced.
+• Note 2: The Lugians use Dirty Fighting, so beware of health drains.  Captain Keeson's weapon randomly casts bludgeon vulnerability also.
+• Note 3: The drop inside Presk's Treasury is Hot, 3 x Lugian Guardians, Captain Keeson and a Door on the opposite side of the room.
+• Once Captain Keeson is dead, loot the Treasury Key off of his corpse to unlock the nearby door. Jump across the pit (1/4 power) and hand your Sealed Scroll for Commander Presk to Commander Presk for a Legendary Key and a Sealed Scroll for Raksaa.  The legendary chests are nearby.
+• Head back to the Encampment near Rynthid Infested Plains and hand your Sealed Scroll for Raksaa to Raksaa for your rewards.
+@@411
+## Overview
+• You must have completed the Lunnum's Pyre Quest before you can start this one. Also, this quest will flag you to do the Lunnum's Return (Undead Slayer) quest.
+## Walkthrough & Notes
+• After learning of the theft of Lunnum, follow the foot tracks north to the Thief's Encampment at 90.4N 47.6W. Pick up a Ruschk Totem, and optionally examine the Empty Dye Pot for an additional clue.
+• Examine the totem for your next location: 83.2N, 54.6W - Ruschk Camp. Give the Totem to the Ruschk Camp Leader (NPC) at 83.2N 54.6W, to receive a Thief's List.
+• Going on the name and location in the thief's list, go to Al-Jalima and show the list to Janda Sulifiya the Mask Maker at 7.4N 4.6E. She'll give you a Sketch of a Viamontian.
+• Show the sketch to the Grand Knight of Sanamar and the Grand Mother of Silyun for additional clues.
+• Show the Sketch to Fabian Strinjelli in Sanamar at 72.0N 61.1W, who will mention someone called Andrilos.
+• Go to the Cottage of Andrilos, at 78.6N, 72.2W. There is a note lying on the log next to the door saying "Gone hunting in the Thrungal Den".
+• Go to the Thrungal Den at 79.4N, 71.6W near Westwatch.
+• Head south through the corridor and take the next two right hand turns. Next, take all lefts until you reach a large room that slopes downward and take the southwest exit. Finally, make all left hand turns until you reach Andrilos.
+• You now a choice when dealing with Andrilos:
+• You can kill Andrilos and take his Worn Token, which you can hand in for an experience reward - you will not receive a bonus reward in the final quest: Lunnum's Return.
+• The Worn Token can also be shown to the Grand Knight and Grand Mother for additional information.
+• You can show Andrilos the sketch and you will receive information and your experience reward will be earned when you return to Fiun Gaya - you will also receive a bonus reward in the final quest: Lunnum's Return.
+• Return to Fiun Gaya and give him the token or speak to him to earn your reward.
+@@412
+## Overview
+• This quest will flag you to do the Lunnum's Disappearance, and subsequently, Lunnum's Return (Undead Slayer) quests.
+## Walkthrough & Notes
+• Speak to Fiun Gaya and he will give you Story of Lunnum's Pyre.
+• A portal to Abayar's Laboratory is closer to Fiun Gaya.
+• Loot a Fiun Hatchet from the Chest behind him.
+• Run to the Great Frost Tree at 92.1N 42.2W, and use the Hatchet on the tree to obtain an Ice Log.
+• Sometimes the tree is hard to target, stand back a ways when trying to use the hatchet on the tree.
+• Enter Abayar's Laboratory at 92.1N 46.3W.
+• From the drop, hug the left wall, run down to the Ice Cave portion at the bottom of the dungeon.
+• Use your Ice Log on the Pool of Glacial Water to obtain a Purified Ice Log.
+• Portal Recall, use the surface portal, and run to the Ruschk Fire at 90.1N 51.6W.
+• Use your Purified Ice Log on the fire to create a Smoldering Ice Log.
+• Return to Fiun Gaya and hand him your Smoldering Ice Log to receive your rewards.
+@@413
+## Overview
+• When repeating the quest, you do not need to do part 1.
+## Part 1: Blue Face Paint Recipe
+• After speaking with Fiun Layeel at the Fiun Outpost head to Nuhmudira's Mansion at 4.0S, 36.0E.
+• Route: From Lytelthorpe, take the Devana portal at 2.2N, 50.4E.
+• Run down to the basement and use Nuhmudira's Dungeon portal.
+• From the drop, head Northwest and use the Bookcase portal (middle bookcase in a series of 3 bookcases), to be portaled into the Bookcase Dungeon.
+• Head down the ramp and begin destroying Storage Crates until you find a Blue Face Paint Recipe, which will appear on the floor.
+• Once you have your recipe, return to Fiun Outpost and hand the recipe to Fiun Layeel to be flagged for the Temple Entrance.
+## Part 2: Temple Entrance
+• Use the Temple Entrance portal at 84.3N 24.7E.
+• Route: Celdiseth's Portal Gem, or from Arwic, take the Dagger Vale portal at 32.9N 59.4E.
+• From the drop, hug the left wall all the way down until you reach a room with an undead Patrician Phaerix.
+• Kill the Patrician Phaerix and loot the East Temple Key from its body.
+• Using the key, open the wooden door to the south, and use the lever at the bottom of the ramp, which opens the gate to the small west room.
+• Use the lever on the wall and move through the gate to another large room containing another undead, Patrician Kilkitris.
+• Note: Keep 1 person in the middle chamber while you kill the 2nd undead, so if the gate closes, they can re-open it with the wall lever.
+• Kill Patrician Kilkitris, loot the West Temple Key, and repeat the process of using the key to unlock the wooden door and use the lever, which opens the gate that leads down to Lunnum.
+• Using the lever past the West Temple Doors activates both the door leading to the middle room AND the door leading to Lunnum.  It is a good idea to hit the lever past the second locked door after waiting long enough for the door to the middle room to close (about 30 seconds, I think).  Hitting the lever then will open both doors and give you passage to Lunnum without worrying about leaving someone in the middle room (if you are soloing, for instance).
+• When you reach Lunnum, debuff and kill her.
+• Its a good idea to perch on the east or west alcoves and kill her from a distance.  This way she cannot reach you. You can also fight her in the room behind where she spawns. She only has around 3k stamina. With stamina bolts and innervation, an archer can quickly machine gun her down.
+• Once dead, loot a Ritual Chest Key from her corpse (she drops 30), and head south up the ramp to the chest room.
+• If your character is 275 or doesn't need the rewards, there is no pickup timer on the chest items, only on the key. This means you can unlock the chest and let someone else loot so they can pickup the items and turn them in for xp.
+• Loot Lunnum's Chest and  loot your rewards
+• Return to Fiun Outpost and give Lunnum's Token to Fiun Layeel to receive XP.
+• If you don't want your Fiun Crown, hand it to Fiun Layeel for an additional experience reward.
+• If you don't want your Black Skull of Xikma, hand it to Fiun Layeel for additional XP.
+@@414
+## Overview
+Quest that covers the plight of Candeth Martine, a member of the Exploration Society who was captured during a battle between the Mosswarts and Banderlings.
+## Part 1: Banderling Mace Shaft
+• Make your way to the Banderling Conquest Dungeon west of Sawato at 29.0S, 50.5E.
+• Route: Use the portal in the east wing of the Facility Hub.
+• From the drop, head south at the T junction into a room with two exits, take the south exit if you want the lore item, A Battered Leather Journal, otherwise head west until you reach a large room with a ramp down.
+• Ignore this room and head west again and down a ramp, now head south until you reach an area with rocks and the Banderling Mace Shaft on the floor. Take the shaft and head down the ramp to the surface portal.
+## Part 2: Banderling Mace Head
+• Now go to Al-Arqas and run to the Mosswart Maze at 25.2S, 19.4E or use the portal in the west wing of the Facility Hub.
+• From the drop point take the first right and head north along the corridor hugging the left wall if necessary.
+• If you want the second lore piece, A Dry Withered Leather Bound Journal, make another right turn before heading north.
+• Keep heading north east past the surface portal and you will come to an area with two Goldenback Tuskers and a Banderling Mace Head on the floor. Take the mace head and run back to the surface portal.
+• Combine the mace head with the shaft to make a Banderling Ceremonial Weapon, return it to Olivier Rognath for the Mace of the Explorer. You can also let him examine your journals for additional lore.
+@@415
+## Overview
+Kaywin is looking to fix the Great Machine in Mar'uun. Recover the needed Alloy Parts from various dungeons around Dereth.
+• You must either be finished with or at least on week 3 of the Time Warp portion of the Portal Space Research quest to complete this quest. Kaywin will not be present in Mar'uun until the third week.
+• This quest is very similiar to the Undead Mechanic Quest.
+• Some dungeons in this quest require Lockpick skill or keys to reach the alloy piece.
+## Walkthrough & Notes
+• If you decide to visit Kaywin, she will give you the Missing Mechanisms list.
+• Proceed to the following dungeons and collect the alloy pieces (see also Dungeons & Maps below). They do not need to be collected or turned in in any particular order.
+• Filo's Doom for the Alloy Device
+• Empyrean Garrison for the Alloy Apparatus
+• Lockpick skill required.
+• Bone Lair for the Alloy Instrument
+• Lockpick skill required.
+• Glenden Wood Dungeon for the Alloy Tool
+• Glenden Wood Dungeon - Lockpick or keys: Key (Plain-Looking), Key (Rusty Key) and Key (Antique Key).
+• Tomb of the Dead for the Alloy Contraption
+• Saadia's Retreat for the Alloy Implement
+• Enkindled Souls for the Alloy Utensil
+• Crypt of Ashen Tears for the Alloy Mechanism
+• Thieves' Den for the Alloy Cogwheel
+• Smuggler's Hideaway for the Alloy Contrivance
+• Mountain Keep for the Alloy Sprocket
+• Dungeon of Tatters for the Alloy Cylinder
+• Dungeon Nye for the Alloy Dynamo
+• Old Mine for the Alloy Piston
+• Lockpick skill required.
+• Crater Caves for the Alloy Fan
+• Small Icecave for the Alloy Pinion
+• Karwin's Key required (obtained by handing a bowl of Carol's Carrot Soup to Karwin, the Lunatic in Bandit Castle.
+• Lost Garden Ruins for the Alloy Engine
+• Inner Dungeon for the Alloy Motor
+• Lockpick skill or Inner Dungeon Key required
+• Mount Naipenset for the Alloy Generator
+• Phyntos Menace for the Alloy Turbine
+• Return to Kaywin and hand the alloys to receive your rewards.
+## Opening Dialog
+Kaywin tells you, "Beautiful piece of work isn't she?"
+  Kaywinnit looks at the machine quizzically.
+  Kaywin tells you, "No matter how many time I fix her she just seems to keep breaking down."
+  Kaywin gives you Missing Mechanisms.
+  Kaywin tells you, "A friend of mine found that list, it's full of wonderful things I could use. With my skills and those parts I could keep her running indefinitely."
+  Kaywin says, "How am I supposed to fix this with nothing but naught? Maybe I'll get a few more pieces of alloy today... that'd be so great!"
+## Giving an Alloy to Kaywin
+You give Kaywin .
+  Kaywin tells you, "Wonderful, look at this workmanship."
+  Kaywin tells you, "I just need to..."
+  Kaywin tells you, "There we go. This will work wonderfully."
+  Kaywin tells you, "Keeping bringing me parts like this and I might just fall in love..."
+  Kaywin tells you, "This machine really is a beauty, how could I not!"
+  You've earned 10,000 experience.
+  Kaywin tells you, "Oh, I could always use more pieces..."
+  Kaywin tells you, "Hey! Maybe if you bring me enough I could come up with a little something special for ya, ya know?"
+## Giving 20th Alloy to Kaywin
+You give Kaywin .
+  Kaywin tells you, "Wonderful, look at this workmanship."
+  Kaywin tells you, "I just need to..."
+  Kaywin tells you, "There we go. This will work wonderfully."
+  Kaywin tells you, "Keeping bringing me parts like this and I might just fall in love..."
+  Kaywin tells you, "This machine really is a beauty, how could I not!"
+  You've earned 1,000,000 experience.
+  Kaywin tells you, "You're really dedicated, I appreciate that in a person!"
+  Kaywin gives you Machinist's Gloves.
+  You have been awarded the title of Dedicated!
+@@416
+## Overview
+A unique dungeon look and design highlights this starter-level quest.
+## Walkthrough & Notes
+• Travel to the Lytaway Dungeon and work your way to the end.
+• Broken Tapers can be found in the dungeon that can be handed in for very small amounts of pyreals.
+• Retrieve Inuo-Kon Kou's Book from the floor of the final room.
+• Return the book to Inuo at the Outpost.
+@@417
+## Walkthrough & Notes
+• Kill 5 Magma Golem Exarchs.
+• Return to Aun Autuorea to receive the item reward.
+• Talk to Aun Autuorea to start the task again.
+• Kill 5 more Magma Golem Exarchs.
+• Return to Aun Autuorea one final time to receive experience and the .
+
+;Notes
+• Look at the Magma Golem Exarch information page for its spawn map and general location.
+## Dungeons & Maps
+No related dungeons.
+## Aun Kielerea
+Aun Kielerea tells you, "Greetings. I am Aun Kielerea, a hunter for the Aun Xuta. My brothers and I have ventured away from the land of Palenqual to seek out mightier prey than what can be found near our home."
+  Aun Kielerea tells you, "This does not mean we have forsaken Aun Hareltah, rather that we are looking for glorious battle against truly worthy opponents. And we believe we have found it!"
+  Aun Kielerea tells you, "My brothers have stationed themselves across this land, hunting the strongest of the creatures you call golems. They are not selfish, and during the times that they are at rest, they will be happy to share in the hunt and reward those who have taken up the same challenge as they. Please go visit them."
+  Aun Kielerea tells you, "May you always be brave in battle."
+## Aun Akuarea
+Aun Autuorea tells you, "Greetings. I am Aun Autuorea. My brothers and I have left Palenqual to hunt! I have chosen to challenge myself by hunting the Magma Golem Exarch as my prey. They are powerful in their own right, but tend to employ the use of underlings in their battles as well."
+  Aun Autuorea tells you, "Would you like to hunt them as well? Very well, scour this region and others like it and I am sure you will find the golem. Kill five of these golems, return to me and I will see that your battles are rewarded!"
+## Completing Kill Task (First Time)
+Aun Autuorea you, "Excellent! Your keh burns brightly with victory! As I promised, a reward for you! It isn't much, simply some fixings I brought with me from Timaru! Here, feast with me as we celebrate your achievement!"
+  Aun Autuorea gives you 6 Burning Coals.
+## Completing Kill Task (Second Time)
+Aun Autuorea tells you, "Excellent! Your keh burns brightly with victory! Here is something to recognize your efforts in hunting the Magma Golem Exarchs!"
+  Aun Autuorea gives you Hunter Title Token.
+  You've earned 5,000,000 experience.
+  Aun Autuorea tells you, "Return the token to me and I will bestow an appropriate title upon you, buhdi!"
+  You give Aun Autuorea Hunter Title Token.
+  Aun Autuorea tells you, "Welcome back, Buhdi! Have you come to get your title? Excellent!"
+@@418
+## Walkthrough & Notes
+• Kill 20 Magshuth Moarsman at Moarsman City.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Jentha Strongarm tells you, "Greetings, I have an assignment for you, should you wish to prove yourself further to our glorious Society."
+  Jentha Strongarm tells you, "There is a Moarsman City rising from the ocean on the Southern Direland Shores, South East of Candeth Keep. The Blighted Moarsmen there have been raiding our cities and causing trouble all along the coasts. I believe they are just warming up for something worse."
+  Jentha Strongarm tells you, "Go to this city and kill 20 of the 'Magshuth Moarsmen'."
+  Jentha Strongarm tells you, "Return to me when you have killed 20 of the foul things and I will reward you."
+## Completing Kill Task
+Jentha Strongarm tells you, "Well done! Here, allow me to reward you for your assistance to our Society."
+  Jentha Strongarm gives you 4 Celestial Hand Trade Tokens.
+  Jentha Strongarm gives you 25 Celestial Hand Commendation Ribbons.
+  Jentha Strongarm tells you, "I'm sure other Task Masters have work for you. Return to me in a week, and I'll have more hunting for you."
+@@419
+## Overview
+• You will require a Singularity Key for this quest.
+## Walkthrough & Notes
+• Give Josef a Singularity Key to receive Gaerlan's Key. Now you must make your way to the Singularity Chest for your reward.
+• Route: From the drop of Martine's Retreat go forward into the large room, take the door on the right, go down the ramp and make a right.  Follow this around until you get to a room with a pit, there is an invisble floor here, go through the fake wall and into the room with the chest.
+• Use the key on the chest to receive the Unfashioned Prismatic Stone.  Also don't forget to pick up Gaerlan's Diary from the floor of this room.
+• Use an Intricate Carving Tool on the Unfashioned Prismatic Stone to create the Major Prismatic Stone. The tool will break in the process.
+
+Notes
+• When you speak to Josef he gives you Josef's Wish List, a list of items he would like with the final item being the the Singularity Key. Giving him the other items results in some interesting dialog that has been documented below.
+## Items
+• Major Prismatic Stone
+## Opening Dialog
+Josef tells you, "I knew if I whispered long enough one of you outsiders would make your way over to me. The names Josef, and before you ask no there's no surname. Just Josef. Don't ask cause I ain't tellin'.
+  Josef tells you, "Now listen up, and listen up well cause i don't like taking to much time in repeating myself. It makes me waste precious air and that's not fun.
+  Josef clears his throat and then drops his voice into a deep whisper
+  Josef tells you, "A while back the boss, Martine, was planning on opening the way to Marae Lassel. A new home for people. Thing is there were people there already, like us but they grew up different. No big deal right? Well the thing is when he did his spell or whatever something else happened.
+  Josef tells you, "He finished his little trick and suddenly a portal storm hit the center of the living area here. Portal energy was whipping off the walls and down the corridors. Next thing we know there's a guy sitting in the middle of the room, naked as the day he was born and about eight, maybe nine feet tall.
+  Josef tells you, "He was real confused. Had no clue where he had come from or where he was, just his name. Gaerlan. And he said over and over again...is Asheron among you.
+  Josef tells you, "Now here's the rub. I know a lot more than that, but I need some help. So you help me...I help you. Take this.
+  Josef gives you Josef's Wish List
+  Josef tells you, "Get me the things on that list and I'll talk. It's simple really."
+## Handing in Josef's Wish List" Items
+You give Josef Virindi Mask
+  Josef says, "Not bad. Not bad at all. You got connections kid. This will get me in real good.
+  Josef snickers and looks you over
+  Josef tells you, "I guess that means I've got some singing to do. No problem. Grab a chair maybe.
+  Josef pauses a long moment
+  Josef tells you, "Gaerlan, yeah that was the guys name. Where he came from nobody knows but Martine came right close to turning him into slag after he got back from opening the portals to Marae Lassel. The only thing that allowed the guy to stay was that he groveled better than anyone I had ever seen grovel. Even better than Ketnan.
+  Josef tells you, "Anyway, this guy said that he had the ability to help Martine, so long as he kept him alive. Martine was wary at first. When I say wary I mean really wary. You see Martine was really trying to get himself back on the straight and narrow. King of like what he did for us and all. But he listened to the guy anyway. It went well. I guess. Martine allowed him to stay. Heck he even gave him his own room within this underground city.
+  Josef tells you, "Where is it? Keep the goodies coming."
+
+  You give Josef Yellow Jewel
+  Josef tells you, "Hmm, nice trinket.
+  Josef tells you, "Okay so this Gaerlan guy, he starts "assisting" Martine with some of his endeavors, going with him out to blow up the arrival points around Dereth. See it went like this.
+  Josef tells you, "Martine told this guy about the fact that he had it in for Asheron. Mistake one, this guy was into that and used that to his advantage. See, this guy never looked at us as anything more than vermin. Really it's true. Once or twice I overheard him talking about how we had bred as quickly as the vermin that had come from our world.
+  Josef tells you, "I guess they brought them back after they visited us. Now this was something that was a little odd to hear, but I guess that a long time ago they used to go to different worlds and watch. Then the portals started opening to other places...I never pieced that together. But I know that this guy Gaerlan put the poison thoughts into Martine's head.
+  Josef tells you, "Martine has been getting better. He was less whimsical from time to time. More stable really. Then the poison started and the high-pitched voice came back. Then he set out to destroy the arrival point from Ispar.
+  Josef tells you, "Martine had no idea what was happening with that, but I know that this guy did. He even wrote about it I'd guess.
+  Josef tells you, "In his little diary. He carried it with him a lot. Sorry pal, no more until there is more payment."
+
+  You give Josef Quiddity Ingot
+  Josef tells you, "Pulling out all the stops now aren't you.
+  Josef tells you, "Okay then. Martine went to those places where the portals dropped people from Dereth and together with Gaerlan they sealed them closed. No more people that went through the portals that lead there could get through.
+  Josef tells you, "Kind of makes you wonder, huh? At any rate the deed was done. Martine was happy, no content, you can never really say that he has been happy. I mean the guy did lose his wife and child ant then his humanity. That has to be rought right?
+  Josef tells you, "So this Gaerlan guy starts riling him up and getting him to listen to his hatred, or the Virindi in him, whatever that is. Then Martine builds a son. I wouldn't say it if it wasn't true. He thought about it and it happened. Of course Gaerlan was there the entire time, assisting him in the creation of this thing. A Hollow Minion. I tell you, he called it son and embraced it. And sent it out onto the world.
+  Josef tells you, "He did that three times in all. Each time, they got a little tougher. But still Martine wasn't done. He set about a plan to kill the Queen. But then that was twisted. Gaerlan made sure of that. "The boy he said. The boy. You have a son now, Martine. You won't need two." Martine listened and lo, he set about to kill Borelean.
+  Josef shakes his head
+  Josef tells you, "That was just not like Martine. Just not like him. I'm sorry I can't talk about this anymore."
+
+  You give Josef Shackles of Obedience
+  Josef tells you, "These won't help me much, but...
+  You've earned 100,000 experience
+  Josef tells you, "That should help you a little. See, I want these for a specific reason. They'd remind Martine of what the Virindi did to him. We don't want that happening to him ever again. By we I mean the majority of us here. All of us had problems. Some greater than others, but we did all have problems and Martine gave us something that none of us had, Hope.
+  Josef tells you, "In a sense he was our savior. He took us out of the darkest times that any of us had ever faced, brought us back from that brink and got us motivated to live again.
+  Josef tells you, "Not easy to do with a bunch of ne'er do wells. But he did it. We started working with him to build places that we could call our own. Do things that we could have pride in. We struggled it's true but in the end we were feeling better and things were looking up. Until Gaerlan came back. And then the voice returned.
+  Josef lowers his eyes
+  Josef tells you, "It was like watching your best friend disappear. He had beaten that thing back. It was gone, forever. But now it was back.
+  Josef tells you, "Nothing more I can say about that."
+
+  You give Josef Directive Key
+  Josef tells you, "Nice one.
+  Josef tells you, "Settle in. So Martine set his sights on the kid. Vile. Out of Character. Why did we stay you wonder? We're loyal to Martine. Loyal cause he saved us from something worse than any death could be. He saved us from despair.
+  Josef tells you, "What else could we do? We stayed with him. But this guy Gaerlan preyed on him more. He helped him with the Olthoi. He demonstrated some intense understanding about their bodies. Strong points, weak points. The best place to strike them to incapacitate them but not kill them. Things that no one of us would have known. Where he got that knowledge I don't know.
+  Josef tells you, "He helped Martine where the Virindi failed. He made a hollow version of the Olthoi. Weaker. But damn they hit hard and there was no way to defend against them. Funny thing is Gaerlan would never go near them.
+  Josef tells you, "But he convinced Martine to invade the mainland of Dereth. That Elysa and Asheron were joined now, making war on his son. Trying to bring about Martine's destruction now.
+  Josef tells you, "And also about this time, Gaerlan started to gain more freedom, and he used it. We'd inform Martine but he didn't care. He was busy off on his own. Not until recently did we start to realize that he was visiting Elysa.
+  Josef tells you, "There's more, but we made a deal."
+
+  You give Josef Master Key
+  Josef tells you, "Hmm more trinkets. Good job.
+  Josef tells you, "Martine started getting a little more lucid around this time. Not a lot mind you, but with Gaerlan taking some time away from constant contact with Martine he started to act more normal. Though something had really changed within him and every night he would leave here to go visit Elysa.
+  Josef tells you, "He watched her from afar at first, then got closer and closer until recently and became very solemn. No silent.
+  Josef tells you, "He hasn't spoken in the longest time. Not since Gaerlan shunted him like a child. Not since he killed Asheron.
+  Josef lowers his eyes and shakes his head
+  Josef tells you, "Now, things are breaking down. We need him you see. Some of us still think that we can pull him around. Others think that we'd be best to foster his hate and tell him to finish the job. Still others...like me think he did the job. There is no hop e left. Asheron is dead. And Martine has finally realized the truth.
+  Josef looks you dead in the eye and speaks solemnly
+  Josef tells you, "Asheron never meant harm to anyone. This world, the Olthoi, the pain. It was never him. It was never him...and now Martine has killed the brightest list that this world had."
+
+  You give Josef Singularity Key
+  Josef tells you, "This is the best possible thing you could give me friend.
+  Josef tells you, "Martine likes these the most because it means that you not only killed one of their most powerful members, but you have also found a way to steal some of their treasures.
+  Josef manages a weak smile
+  Josef tells you, "Take this.
+  Josef gives you Gaerlan's Key
+  Josef tells you, "See I've made a life of finding information. I listened to everything and learned as much as I could. In his room Gaerlan kept a chest. In that chest must be something special. It was bright, like the rainbow and vibrant. Get what you can, he left it. Oh and getting there just takes a little leap of faith.
+  Josef tells you, "Good luck, friend."
+@@420
+## Overview
+Obtain the Male Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Lodge at 0.1N, 98.1E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Male Tusker Tusk is dropped by Male Tuskers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@421
+## Overview
+• This quest was replaced with the Disrupting the Mana Siphon and is now retired.
+## Walkthrough & Notes
+• Talk to Al-Shashqa to receive an .
+• Hand the stone to the Mana Siphon nearby at 10.2S, 75.1W.
+• Return to Al-Shashqa for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Al-Shashqa tells you, "Greetings.  I am known as Al-Shasqa.  I have been sent here to study the strange devices the Gear Knights have been erecting here since their arrival."
+  Al-Shashqa tells you, "Of special concern to me is one that they have created using an Empyrean Beacon they've unearthed.  They seem to be using it to siphon the ambient Mana Energy from the area, to Asheron only knows what end."
+  Al-Shashqa tells you, "I've figured out a way to disrupt it, if not destroy it, but I'll need your help.  I can create an Unstable Mana Stone using a device I've made, along with a Titan Mana Charge.  I'll give you the Unstable Mana Stone, and you go drop it into their Mana Siphon.  The unstable stone should cause the Mana Siphon to discharge everything it's accumulated, hopefully frying the device in the process.  Once you've done so, come back to me, and I'll reward you for your help."
+  Al-Shashqa applies a strange device to a Titan Mana Charge, making it spark erratically.
+  Al-Shashqa tells you, "Here you go.  Quickly now, drop that into the Mana Siphon!"
+  Al-Shashqa gives you Unstable Mana Stone.
+## Rewards Dialog
+Al-Shashqa tells you, "You've done it!  I saw the discharge from here!  That should slow them down, if nothing else.  Here, in thanks for what you've done."
+  You've earned 15,000,000 experience.
+  Al-Shashqa gives you 2 Adventurer's Tokens.
+@@422
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• Collect 20 Mana-Infused Jungle Flowers, they spawn randomly on the landscape around Freebooter Isle.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Opening Dialog
+Giri bint Ashud tells you, "Greetings.  I see that you have gained access to the isle north of the Veseyans.  I wonder if you could help me with my research."
+  Giri bint Ashud tells you, "There are some rather unique flowers growing on that isle, which have absorbed a good deal of mana from the surroundings, giving them unusual properties.  I need at least 20 of these for my research."
+  Giri bint Ashud tells you, "If you get me at least 20 Mana-Infused Jungle Flowers, I can grant you Commendation Ribbons and some tokens for the Quartermaster.  If you get more than 20, I'll take them all, since they won't last forever."
+## Speaking to NPC after Completing Task
+Giri bint Ashud tells you, "Ahh, the flowers, here, let me take those from you..."
+  You hand over all of your Mana-Infused Jungle Flowers.
+  Giri bint Ashud tells you, "Thank you.  Here, accept these in reward for your assistance."
+  Giri bint Ashud gives you 4 Celestial Hand Trade Tokens.
+  Giri bint Ashud gives you 20 Celestial Hand Commendation Ribbons.
+  Giri bint Ashud tells you, "This batch should last me about a week, return to me then, and I can send you out to get me another batch, for the same reward, of course."
+@@423
+## Overview
+• Third quest in the Whispering Blade faction quest line.
+## Walkthrough & Notes
+• Talk to Grand Mother in Silyun. She tells you to go kill the Marauder.
+• Run southeast to the Marauder's Lair at 83.9N 66.4W.
+• At the end of the dungeon kill the Marauder and loot the Marauder's Jaw. Respawns every couple minutes, each person in group will need a jaw.
+• Return to Silyun and give the jaw to the Grand Mother for a Hero of Silyun Token and the Grand Mother's Medallion.
+@@424
+## Overview
+;Prerequisites
+• You must first hand in a total of 995 Commendation Ribbons to the Commendations Officer in your society stronghold, before you can start the quest.
+## Walkthrough & Notes
+• After speaking with the Inspector of Masters NPC, head to Freebooter Isle and run north to 55.7S, 97.7E. Use the Statue of Transport to enter the Catacombs of Tar'Kelyn.
+• From here, the linear path varies depending on which faction you're in. Note: If you have Lockpick, you can simply pick debuff the 700 difficulty door and lockpick the door then run directly to your respective end boss. If not, you must obtain one of three keys depending on your faction (see below):
+• Celestial Hand - Find the Skith'Kirit's Key on the floor in the East Wing (first room you pass), head back to the start and head North until you reach Skith'Kirit. Kill him and loot Skith'Kirit's Severed Head from his corpse.
+• Eldrytch Web - Find the Armory Key on the floor in the West Wing (first room you pass), head back to the start and head East until you reach Tikchti. Kill him and loot the Titanic Dericost Mnemosyne from his corpse.
+• Radiant Blood - Find the Vault Key on the floor in the North Wing (first room you pass), head back to the start and head West until you reach Kathirik. Kill him, he respawns every four minutes, and loot the Ancient Falatacot Tome of Light from his corpse.
+• Return to your Faction Stronghold and hand the trophy item to your Inspector of Masters to complete the test.
+## Opening Dialog
+Brizinna du Corcosi tells you, "It is an honor to meet you."
+  Brizinna du Corcosi tells you, "The time has come for your final tests to prove yourself to our Mistress, and I will set that task before you now."
+  Brizinna du Corcosi tells you, "On what some call Freebooter Isle, beyond the Ruins of Dagar'Alesh, you will find the Catacombs of Tar'Kelyn.  They are around 55.7S, 97.5E."
+  Brizinna du Corcosi tells you, "Our Mistress has told me of a tome held within the Catacombs, written by the Falatacot of Light, long ago.  It is presently held by the Sclavus, Kathirik."
+  Brizinna du Corcosi tells you, "This Sclavus has been entrusted to guard the book within a sealed Vault within the catacombs.  If T'thuun fears this book enough to seal it away and set guards upon it, we wish it for our Society."
+  Brizinna du Corcosi tells you, "I will attune you to the statue that guards the entrance to the catacombs now."
+  Brizinna du Corcosi pricks your hand with a small, sharp blade and mumbles a few flowing words in a strange tongue.  You feel mildly dizzy as a wave of energy washes over you, settling in your bones.
+  Brizinna du Corcosi tells you, "Retrieve this book, bring it to me, and you will have acquitted yourself well in the eyes of our Society, and be worthy of elevation to the Rank of Master."
+## Showing Ancient Falatacot Tome of Light to Brizinna du Corcosi
+You give Brizinna du Corcosi Ancient Falatacot Tome of Light.
+  Brizinna du Corcosi tells you, "An amazing tome.  On behalf of our Mistress, I thank you.  You should go speak with the Promotions Officer now.  He is expecting you."
+## Promotions Officer
+Promotions Officer tells you, "Congratulations, you have completed the final tests within our Society and earned the right to become one of the great Masters.  I am truly honored to be here this day, to present to you the honors you so greatly deserve."
+  Promotions Officer gives you 10 Radiant Blood Trade Tokens.
+  Promotions Officer tells you, "For immeasurable deeds, compounded by glorious actions, I do hereby elevate you to the rank of Master within our Society.  Welcome."
+  You've earned 644,822,383 experience. (Level 214)
+  The Promotions Officer declares in a loud, clear voice, "Let all within the Stronghold know that  has achieved the Rank of Master within our great Society.  Rejoice, all, for our Society has grown stronger this day."
+  Promotions Officer tells you, "And, as you have not previously achieved this Rank in any Society, I have something extra for you as well."
+  Promotions Officer gives you Master's Treasure Key.
+## Opening Dialog
+Hizuki Tama tells you, "Greetings to you, honored Lord of the Eldrytch Web."
+  Hizuki Tama tells you, "I have been informed that the time has come for you to be tested to achieve the honorable rank of Master within this Society."
+  Hizuki Tama tells you, "The task of proving your worth has fallen to me.  You will do the following to prove yourself."
+  Hizuki Tama tells you, "Travel to the Ruins of Dagar'Alesh, on the isle some call Freebooter Isle.  From there, travel to the Catacombs of Tar'Kelyn, which you will find at 55.7S, 97.5E.  Enter the catacombs and find the Sclavus called Tikchti.  He has recently stolen an important Mnemosyne from the Dericost.  Truly titanic in size, it is the repository of lifetimes of knowledge of Geomancy, the Falatacot, and the 'being' called T'thuun.  Take this titanic Mnemosyne from Tikchti and bring it back here to me."
+  Hizuki Tama tells you, "Our scouts tell us that the Sclavus you seek is holed up within a locked Armory within the catacombs.  Seek him there."
+  Hizuki Tama tells you, "I will attune you to the statue that guards the entrance to the catacombs now."
+  Hizuki Tama shatters a small gem, and you feel a wave of energy wash over you, settling in your bones.
+  Hizuki Tama tells you, "This is the task that I set before you.  Complete it, and your elevation to honored Master is assured."
+## Giving Titanic Dericost Mnemosyne to Hizuki Tama
+You give Hizuki Tama Titanic Dericost Mnemosyne.
+  Hizuki Tama tells you, "Well done."
+  Hizuki Tama tells you, "Our Masters will be greatly pleased to receive this.  You have proven yourself well.  Very well indeed."
+  Hizuki Tama tells you, "Go, speak with the Promotions Officer, in the Great Hall below.  He will make your elevation to one of the honored Masters of our Society complete."
+## Promotions Officer
+Promotions Officer tells you, "Congratulations, you have completed the final tests within our Society and earned the right to become one of the great Masters.  I am truly honored to be here this day, to present to you the honors you so greatly deserve."
+  Promotions Officer gives you 10 Eldrytch Web Trade Tokens.
+  Promotions Officer tells you, "For immeasurable deeds, compounded by glorious actions, I do hereby elevate you to the rank of Master within our Society.  Welcome."
+  You've earned 680,803,762 experience.
+  The Promotions Officer declares in a loud, clear voice, "Let all within the Stronghold know that <Player< has achieved the Rank of Master within our great Society.  Rejoice, all, for our Society has grown stronger this day."
+  Promotions Officer tells you, "And, as you have not previously achieved this Rank in any Society, I have something extra for you as well."
+  Promotions Officer gives you Master's Treasure Key.
+## Opening Dialog
+Alicia Bladesworn tells you, "Ahh.  I've been expecting you."
+  Alicia Bladesworn tells you, "Nothing supernatural or anything, word just travels fast in the Stronghold, you know?"
+  Alicia Bladesworn tells you, "you need a task worthy of your skills, to prove yourself worthy of the Rank of Master in the Celestial Hand.  I think I have one for you."
+  Alicia Bladesworn tells you, "On the Isle where you'll find the Ruins of Dagar'Alesh and Freebooter Keep, a place I've started calling Freebooter Isle, because, well, it's easier on the tongue and ears than Dagar'Alesh, there is a set of Catacombs overrun by T'thuun's Sclavus servants."
+  Alicia Bladesworn tells you, "Inside of these Catacombs, called the Catacombs of Tar'Kelyn, by the way, seems to be where all of the raids and incursions T'thuun's followers make against us are organized."
+  Alicia Bladesworn tells you, "From what our Scouts have been able to learn, a Sclavus named Skith'Kirit seems to be the main thinker and organizer for these raids."
+  Alicia Bladesworn tells you, "My task for you is simple.  Sneak into the Catacombs of Tar'Kelyn, kill the Sclavus Skith'Kirit, and bring me his head.  Do that, and you pass."
+  Alicia Bladesworn tells you, "I will attune you to the statue that guards the entrance to the catacombs now."
+  Alicia Bladesworn shatters a small gem, and you feel a wave of energy wash over you, settling in your bones.
+  Alicia Bladesworn tells you, "You'll find the Catacombs around 55.7S, 97.5E, on Freebooter Isle.  You should find Skith'Kirit in his private quarters within the catacombs, most likely well guarded.  Good luck."
+## Giving Skith'Kirit's Severed Head to Alicia Bladesworn
+You give Alicia Bladesworn Skith'Kirit's Severed Head.
+  Alicia Bladesworn tells you, "Ahhh, the Head of the Beast!  Wonderful."
+  Alicia Bladesworn tells you, "With this abomination dead, perhaps we can weaken T'thuun's followers to the point where they will finally fall forever.  Thank you."
+  Alicia Bladesworn tells you, "You have passed your test, and you have my thanks and congratulations.  Go, speak with the Promotions Officer in the Great Hall.  I'll let him know you've passed and are worthy to be a Master of our Society."
+## Promotions Officer
+Promotions Officer tells you, "Congratulations, you have completed the final tests within our Society and earned the right to become one of the great Masters.  I am truly honored to be here this day, to present to you the honors you so greatly deserve."
+  Promotions Officer gives you 10 Celestial Hand Trade Tokens.
+  The Promotions Officer declares in a loud, clear voice, "Let all within the Stronghold know that  has achieved the Rank of Master within our great Society.  Rejoice, all, for our Society has grown stronger this day."
+  Promotions Officer tells you, "For immeasurable deeds, compounded by glorious actions, I do hereby elevate you to the rank of Master within our Society.  Welcome."
+  You've earned 680,803,762 experience.
+  Promotions Officer tells you, "And, as you have not previously achieved this Rank in any Society, I have something extra for you as well."
+  Promotions Officer gives you Master's Treasure Key.
+@@425
+## Overview
+This quest was colloquially known as xp levers, and was only available on Darktide. It was announced in January 2005, introduced in February 2005, and then removed in June 2005.
+
+There are four versions of this quest. See:
+• Mausoleum of Bitterness Quest (20-49)
+• Mausoleum of Anger Quest (40-69)
+• Mausoleum of Cruelty Quest (60-89)
+• Mausoleum of Slaughter Quest (80-109)
+
+In addition to the level requirements, this quest requires that you have the Player Killer status.
+## Walkthrough & Notes
+• Run to the Gatekeeper of Anger. Known locations for this gatekeeper are:
+• 79.7S, 44.3E, west of Kara.
+• 10.1S, 74.0E, South of Dryreach.
+• Speak to the Gatekeeper to be teleported into the Mausoleum of Anger.
+• Make your way to the Pillar of Anger and interact with it. This will flag you to use the Effigy for 30 minutes.
+• Make your way to the Effigy of Anger and interact with it. As long as you are flagged, you may use the Effigy every 5 minutes for a reward.
+• If you exceed the level restrictions of the dungeon while inside and attempt to use the Pillar or Effigy again, it will dispel your protections, cast Tusker's Gift on you, and debuff your jump skill. Then it will teleport you to high in the air at 65.3N, 5.4E, near the Mountain Cavern, where you will fall to your death.
+## Gatekeeper of Anger
+;If NPK:
+|Gatekeeper of Anger tells you, "The Gate does not open for those who carry the temporary protection of the Light."
+
+;If PK, too high or too low level:
+|Gatekeeper of Anger tells you, "The Gate does not open for those who seek powers above or below their station."
+
+;If PK, correct level:
+|Gatekeeper of Anger tells you, "The Gate opens for the worthy supplicant."
+|
+## Pillar of Anger
+; If correct level:
+|You touch the Pillar, infusing some of its darkness into your self.
+|Pillar of Anger tells you, "You have 30 minutes to touch the associated Effigy, elsewhere in this Mausoleum."
+
+;If too high level, too low level, or NPK:
+|Pillar of Anger tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+## Effigy of Anger
+;If not flagged:
+|Effigy of Anger tells you, "You must infuse your soul with the darkness of the Pillar and return within 30 minutes."
+
+;If flagged:
+|Effigy of Anger tells you, "We recognize the darkness in your soul and we will grant you strength."
+
+;Repeat:
+|Effigy of Anger tells you, "You may only be empowered by the Effigy once every 5 minutes."
+
+;If too high level, too low level, or NPK:
+|Effigy of Anger tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+}}
+@@426
+## Overview
+This quest was colloquially known as xp levers, and was only available on Darktide. It was announced in January 2005, introduced in February 2005, and then removed in June 2005.
+
+There are four versions of this quest. See:
+• Mausoleum of Bitterness Quest (20-49)
+• Mausoleum of Anger Quest (40-69)
+• Mausoleum of Cruelty Quest (60-89)
+• Mausoleum of Slaughter Quest (80-109)
+
+In addition to the level requirements, this quest requires that you have the Player Killer status.
+## Walkthrough & Notes
+• Run to the Gatekeeper of Bitterness. Known locations for this gatekeeper are:
+• 2.8N, 97.1E, Northeast of Oolutanga’s Refuge.
+• 29.5S, 59.3E, South of Sawato.
+• 23.7S, 26.3E, Northwest of Uziz.
+• Speak to the Gatekeeper to be teleported into the Mausoleum of Bitterness.
+• Make your way to the Pillar of Bitterness and interact with it. This will flag you to use the Effigy for 30 minutes.
+• Make your way to the Effigy of Bitterness and interact with it. As long as you are flagged, you may use the Effigy every 5 minutes for a reward.
+• If you exceed the level restrictions of the dungeon while inside and attempt to use the Pillar or Effigy again, it will dispel your protections, cast Tusker's Gift on you, and debuff your jump skill. Then it will teleport you to high in the air at 41.3S, 52.5E, Battlefield of Ayn Tayan, where you will fall to your death.
+## Gatekeeper of Bitterness
+;If NPK:
+|Gatekeeper of Bitterness tells you, "The Gate does not open for those who carry the temporary protection of the Light."
+
+;If PK, too high or too low level:
+|Gatekeeper of Bitterness tells you, "The Gate does not open for those who seek powers above or below their station."
+
+;If PK, correct level:
+|Gatekeeper of Bitterness tells you, "The Gate opens for the worthy supplicant."
+|
+## Pillar of Bitterness
+; If correct level:
+|You touch the Pillar, infusing some of its darkness into your self.
+|Pillar of Bitterness tells you, "You have 30 minutes to touch the associated Effigy, elsewhere in this Mausoleum."
+
+;If too high level, too low level, or NPK:
+|Pillar of Bitterness tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+## Effigy of Bitterness
+;If not flagged:
+|Effigy of Bitterness tells you, "You must infuse your soul with the darkness of the Pillar and return within 30 minutes."
+
+;If flagged:
+|Effigy of Bitterness tells you, "We recognize the darkness in your soul and we will grant you strength."
+
+;Repeat:
+|Effigy of Bitterness tells you, "You may only be empowered by the Effigy once every 5 minutes."
+
+;If too high level, too low level, or NPK:
+|Effigy of Bitterness tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+}}
+@@427
+## Overview
+This quest was colloquially known as xp levers, and was only available on Darktide. It was announced in January 2005, introduced in February 2005, and then removed in June 2005.
+
+There are four versions of this quest. See:
+• Mausoleum of Bitterness Quest (20-49)
+• Mausoleum of Anger Quest (40-69)
+• Mausoleum of Cruelty Quest (60-89)
+• Mausoleum of Slaughter Quest (80-109)
+
+In addition to the level requirements, this quest requires that you have the Player Killer status.
+## Walkthrough & Notes
+• Run to the Gatekeeper of Cruelty. Known locations for this gatekeeper are:
+• 84.5S, 64.9W, Northeast of Candeth Keep
+• 66.1N, 23.5W, Southwest of Stonehold
+• 1.0S, 76.0W, West of Fort Tethana
+• Speak to the Gatekeeper to be teleported into the Mausoleum of Cruelty.
+• Make your way to the Pillar of Cruelty and interact with it. This will flag you to use the Effigy for 30 minutes.
+• Make your way to the Effigy of Cruelty and interact with it. As long as you are flagged, you may use the Effigy every 5 minutes for a reward.
+• If you exceed the level restrictions of the dungeon while inside and attempt to use the Pillar or Effigy again, it will dispel your protections, cast Tusker's Gift on you, and debuff your jump skill. Then it will teleport you to high in the air at 20.2N, 71.2W, at the Shadow Spire crater north of Fort Tethana, where you will fall to your death.
+## Gatekeeper of Cruelty
+;If NPK:
+|Gatekeeper of Cruelty tells you, "The Gate does not open for those who carry the temporary protection of the Light."
+
+;If PK, too high or too low level:
+|Gatekeeper of Cruelty tells you, "The Gate does not open for those who seek powers above or below their station."
+
+;If PK, correct level:
+|Gatekeeper of Cruelty tells you, "The Gate opens for the worthy supplicant."
+|
+## Pillar of Cruelty
+; If correct level:
+|You touch the Pillar, infusing some of its darkness into your self.
+|Pillar of Cruelty tells you, "You have 30 minutes to touch the associated Effigy, elsewhere in this Mausoleum."
+
+;If too high level, too low level, or NPK:
+|Pillar of Cruelty tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+## Effigy of Cruelty
+;If not flagged:
+|Effigy of Cruelty tells you, "You must infuse your soul with the darkness of the Pillar and return within 30 minutes."
+
+;If flagged:
+|Effigy of Cruelty tells you, "We recognize the darkness in your soul and we will grant you strength."
+
+;Repeat:
+|Effigy of Cruelty tells you, "You may only be empowered by the Effigy once every 5 minutes."
+
+;If too high level, too low level, or NPK:
+|Effigy of Cruelty tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+}}
+@@428
+## Overview
+This quest was colloquially known as xp levers, and was only available on Darktide. It was announced in January 2005, introduced in February 2005, and then removed in June 2005.
+
+There are four versions of this quest. See:
+• Mausoleum of Bitterness Quest (20-49)
+• Mausoleum of Anger Quest (40-69)
+• Mausoleum of Cruelty Quest (60-89)
+• Mausoleum of Slaughter Quest (80-109)
+
+In addition to the level requirements, this quest requires that you have the Player Killer status.
+## Walkthrough & Notes
+• Run to the Accursed Gatekeeper of Slaughter or the Unholy Gatekeeper of Slaughter. Known locations for these gatekeeper are:
+• 60.1S, 66.5W, Obsidian Plains - Accursed Gatekeeper.
+• 82.9S, 81.0W, Southwest Direlands - Unholy Gatekeeper.
+• 63.7S, 51.5W, south of Wai Jhou - Unholy Gatekeeper.
+• Speak to the Gatekeeper to be teleported into the Accursed Mausoleum of Slaughter or Unholy Mausoleum of Slaughter, depending on which Gatekeeper you used.
+• Make your way to the Pillar of Slaughter and interact with it. This will flag you to use the Effigy for 30 minutes.
+• Make your way to the Effigy of Slaughter and interact with it. As long as you are flagged, you may use the Effigy every 5 minutes for a reward.
+• If you exceed the level restrictions of the dungeon while inside and attempt to use the Pillar or Effigy again, it will dispel your protections, cast Tusker's Gift on you, and debuff your jump skill. Then it will teleport you to high in the air at 62.4S, 71.1W, at the Shadow Spire crater on the Obsidian Plains, where you will fall to your death.
+## Accursed Gatekeeper of Slaughter
+;If NPK:
+|Accursed Gatekeeper of Slaughter tells you, "The Gate does not open for those who carry the temporary protection of the Light."
+
+;If PK, too high or too low level:
+|Accursed Gatekeeper of Slaughter tells you, "The Gate does not open for those who seek powers above or below their station."
+
+;If PK, correct level:
+|Accursed Gatekeeper of Slaughter tells you, "The Gate opens for the worthy supplicant."
+|
+## Unholy Gatekeeper of Slaughter
+;If NPK:
+|Unholy Gatekeeper of Slaughter tells you, "The Gate does not open for those who carry the temporary protection of the Light."
+
+;If PK, too high or too low level:
+|Unholy Gatekeeper of Slaughter tells you, "The Gate does not open for those who seek powers above or below their station."
+
+;If PK, correct level:
+|Unholy Gatekeeper of Slaughter tells you, "The Gate opens for the worthy supplicant."
+|
+## Pillar of Slaughter
+; If correct level:
+|You touch the Pillar, infusing some of its darkness into your self.
+|Pillar of Slaughter tells you, "You have 30 minutes to touch the associated Effigy, elsewhere in this Mausoleum."
+
+;If too high level, too low level, or NPK:
+|Pillar of Slaughter tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+## Effigy of Slaughter
+;If not flagged:
+|Effigy of Slaughter tells you, "You must infuse your soul with the darkness of the Pillar and return within 30 minutes."
+
+;If flagged:
+|Effigy of Slaughter tells you, "We recognize the darkness in your soul and we will grant you strength."
+
+;Repeat:
+|Effigy of Slaughter tells you, "You may only be empowered by the Effigy once every 5 minutes."
+
+;If too high level, too low level, or NPK:
+|Effigy of Slaughter tells you, "You are unworthy to be in this Mausoleum!"
+|
+|
+}}
+@@429
+## Overview
+Cara needs your help in collecting Menhir Mana Field signatures.
+
+;Prerequisites
+• Although this quest is level 50 and above, you must be level 180 and in a society to reach all 20 of the mana fields. A level 50 may reach up to 16 of the 20 fields for a reduced reward.
+## Walkthrough & Notes
+See also: Menhir Research/Menhir by Efficiency for completing the quest on multiple characters.
+
+• Cara the Apprentice will hand you an Enchanted Mana Stone, which you must use whilst standing at at a menhir mana field to see if the mana fields have changed. Menhir mana fields are typically found at Menhir Rings, but not all menhir rings have mana fields, and not all mana fields are found at menhir rings.
+• Menhir mana fields are found inside dungeons and on the landscape all over Dereth. See the map for confirmed locations.
+• You can take the stone back to Cara when you have found 5 or more fields, or you can continue on for up to 20 mana fields.
+• Turning in the stone at any point completes the quest and resets the repeat timer. If you turn in the stone before you have found 20 fields, a pop-up box will ask you if you want to complete the quest now.
+
+Notes
+• The menhir mana fields are numbered, but it does not matter in which order you complete them.
+• The Enchanted Mana Stone may be used while running, and using it will not stop you. You must be within the borders of the mana ring to receive credit, however; be as close to the center as possible.
+• Giving the stone to Cara is a good way to check how many menhir mana fields you've found. Just be sure to click "No" to prevent completing the quest if you wish to continue searching.
+## Menhir Mana Fields
+| 01
+| 45.3S, 61.1W
+| 45.3S, 61.1W - Menhir Ring
+| 50
+| East of Obsidian Rim Portal drop and lifestone.
+| 02
+| 46.2S, 71.8W
+| 46.2S, 71.8W - Menhir Ring
+| 50
+| West of Obsidian Rim Portal drop and lifestone. As of the Shedding Skin patch, this is also the location of the Empyrean Facility, which has an exit portal that has no restrictions and is summonable, but requires level 225+ to reach from inside.
+| 03
+| 14.0N, 59.1E
+| Outside Rithwic Crypt
+| 50
+| At the entrance portal outside the dungeon.
+| 04
+| 65.4S, 52.3E
+| 65.4S, 52.3E - Menhir Ring
+| 50
+| Kara to Yukikaze housing portal at 82.9S, 48.2E.
+| 05
+| 88.0S, 48.7E
+| Ishilai Lyceum
+| 50
+| Access via a Lyceum Recall Gem from the Hieromancer's Armor quest.
+| 06
+| 11.2S, 43.6E
+| 11.2S, 43.6E - Stone Ring
+| 50
+| Near Yanshi.
+| 07
+| 69.7S, 40.1E
+| 69.7S, 40.1E - Menhir Ring
+| 50
+| Kara to Lake Thrasyl Cottages housing portal at 82.9S, 48.0E.
+| 08
+| 61.7N, 34.1E
+| 61.7N, 34.1E - Menhir Ring
+| 50
+| Holtburg to New Colier housing portal at 40.2N, 35.1E.
+| 09
+| 41.9N, 33.3E
+| Holtburg Menhir Ring
+| 50
+| Directly west of the Holtburg lifestone and portal drop.
+| 10
+| 19.3N, 17.7E
+| 19.3N, 17.7E - Mount Alphus Menhir Ring
+| 50
+| Glenden Wood to Zabool Overlook Settlement housing portal at 27.9N, 29.5E, or the Hammer of Lightning quest portal from the 40+ section of the Facility Hub. Run up Zabool Tower at 21.7N, 19.4E, take the exit portal to the top of Mt. Zabool, and from the top take the portal to Mount Alphus.
+| 11
+| 8.2N, 5.4E
+| 8.2N 5.4E - Standing Stone Outlook
+| 50
+| Near Al-Jalima.
+| 12
+| 16.0N, 1.8E
+| 16.0N, 1.8E - Incomplete Menhir Ring
+| 50
+| Near Zaikhal.
+| 13
+| 87.3N, 51.2E
+| Devastated Falatacot Temple
+| 130
+| Part of the Vissidal flagging quest. Stick to the right wall throughout. Soon after you reach the temple section, the field is in a small room with eastern and southern exits and a slight glow in the air. On the map, this is the small room northwest of the first SSK chest.
+| 14
+| 87.3N, 41.6E
+| Corrupted Falatacot Temple
+| 130
+| Part of the Vissidal flagging quest. Stick to the right wall throughout. Soon after you reach the temple section, the field is in a small room with eastern and southern exits and a slight glow in the air. On the map, this is the small room northwest of the first SSK chest.
+| 15
+| 39.7S, 83.6E26.3N, 49.6E12.8N, 0.7E
+| Celestial Hand StrongholdEldrytch Web StrongholdRadiant Blood Stronghold
+| 180
+| You must be in a society. Located in the vortex behind the promotions officer in each society stronghold. All three societies count as the same field. Be prepared to take massive damage in this vortex; be quick.
+| 16
+| 86.4N, 45.4E
+| Aerfalle's Sanctum
+| 150
+| Inside of Aerfalle Keep, the 150+ version of the Lady Aerfalle Quest. In the room with Lady Aerfalle.
+| 17
+| 51.5N, 32.6E
+| Outside Northern Resonating Crystal
+| 50
+| Holtburg to Mountain Keep Cottages housing portal  at 40.2N, 35.1E.
+| 18
+| 82.7N, 21.0E
+| Aun Settlement
+| 50
+| Buadren Quest area. Arwic to Dagger Vale housing portal  at 32.9N, 59.4E. The Celdiseth's Portal Gem drop is even closer, if you have one handy.
+| 19
+| 14.0S, 5.3E
+| Tufa Menhir Ring
+| 50
+| Tufa Portal in Town Network
+
+| 20
+| 49.2N, 74.6W
+| 49.2N, 74.6W - Menhir Ring
+| 50
+| Take the Ancient Empyrean Grotto portal in the Facility Hub.
+## Dungeons & Maps
+• Menhir with mana fields  are marked with
+• Menhir mana fields without a menhir ring are marked with
+@@430
+## Overview
+• For quest repeats, you can go straight to part 2 and use your old collar to enter the dungeon. The collars are givable, so you can take any character directly to the 2nd part as long as they have a collar on.
+• While the quest can first be completed at level 90, the experience does not cap until level 125. It is possible to run the quest repeatedly and stockpile all your tomes until 125, and turn them all in then. If you have the pack space available to do this it is highly advisable. As an example I (An Adventurer) recently saved 13 tomes. Upon reaching 125, I turned them all in and advanced to 129.
+## Part 1: Strange Swamp Temple
+• Loot Explorer's Journal from the Corpse of Ainea Besu near the drop point.
+• Go to the bottom of this dungeon. Step near the strange portal device to spawn the Burun Messenger.
+• Kill the Burun Messenger and loot the Messenger's Collar. He has 100,000 health and drops five collars each time. Note: Unless you can imp/vuln as a melee/ranged AND have a crushing blow-type weapon (preferably frost), expect it to take a while to kill him.
+## Part 2: Ikzisik Tika Ri Zikma
+• Go to Ikzisik Tika Ri Zikma east of Stonehold at 70.6N, 14.5W.
+• Enter the dungeon, you must have the Messenger's Collar equipped to enter.
+• From the entrance, stay to the left.  Go down a ramp and stay to the left.  You'll pass 2 dead ends shaped like a cross, guarded by a Sclavus.  At the third, stay to the left and run past a Burun.  Go up a ramp, then enter a large room (dangerous, don't linger); run through it across a bridge.  Stay to the right and run through a hall that shoots fire spells on both sides.  At the end of the hall, go left.  Stop and kill the Falatacot Patrician and Falatacot Matrician, or run past to grab the Falatacot Tome (Messenger's Collar).
+• Bring the tome to Fanzen San the Translator in Hebian-To for your rewards and the translated text, Words of the High Matriarch.
+@@431
+## Overview
+This quest is part of the Asheron's Departure Lower series, allowing characters level 1-79 to be flagged to use the Portal to Bur. For full details, see the Asheron's Departure Lower guide. For information on flagging for characters level 80 and above, see Asheron's Departure.
+## Walkthrough & Notes
+• Head to either the Halls of Metos near Ayan Baqur and the one near Wai Jhou. The order is unimportant, but you will need to visit both. Shortcut portals have been created so lower level characters can reach these dungeons located in the dangerous Direlands.
+• The Halls of Metos near Wai Jhou is located at 61.4S, 46.6W.
+• Route 1: Lytelthorpe to Neu Gerz Villas at 2.2N, 50.3E. South from Neu Gerz to Imuth Maer Doquin at 11.6S, 57.9E. In one of the ruins at Imuth, behind a fake wall, is the Gateway to the Halls of Metos portal.
+• Route 2: Run from Wai Jhou, Small Black Hill, the Graveyard, or other nearby location.
+• The Halls of Metos near Ayan Baqur is located at 56.0S, 89.2W.
+• Route 1: Zaikhal to Sharvale at 12.7N, 1.8W. Southwest from Sharvale to a Halls of Metos portal at 12.8N, 12.2W.
+• Route 2: Run from Ayan Baqur or other nearby location.
+• Proceed to the end of the dungeon and collect the special Metos Pyreal Mote. Repeat for other Halls of Metos.
+• Once you have the motes from Ayan and Wai Jhou, proceed to the Halls of Metos near Tufa located at 4.4S 0.6W.
+• Route 1: Al-Jalima to Midsong Cottages at 5.7N, 4.3E.
+• Route 2: Yaraq to Aqalah at 22.5S, 0.2E.
+• Proceed to the end of the dungeon, to the same room where you found the motes in the previous two halls.
+• Give your two special motes to the Golem Warden of Metos to receive your rewards.
+@@432
+## Overview
+House Mhoire needs help to investigating the whereabouts of Geraine, and the missing book.
+## Walkthrough & Notes
+• Head to Geraine's Study, at 82.9N, 6.4W.
+• Route/Shortcut: Tou-Tou to Snowy Valley portal at 30.5S, 94.6E
+• Once inside, take each corridor (East, West, and South), killing creatures and looting the Stone Tablets from their corpses.
+• Stone Tablet (Circular)
+• Stone Tablet (Crescent)
+• Stone Tablet (Crossed)
+• Stone Tablet (Star)
+• Stone Tablet (Triangular)
+• Stone Tablet (Wavy)
+• Tip 1: It's a good idea to collect as many Stone Tablets as you can, because the quest requires different ones depending on what parchments you find.
+• Tip 2: If you find multiple sets of the correct tablets, you can solve the puzzle and go directly to Geraine on immediate subsequent runs.
+• At the end of each wing, you will need find a key in order to obtain a Torn Parchment, which will help unlock the puzzle:
+• Door Key (Geraine's Study East) - The key is found on a Cultist High Priest, and the parchment is found by using the book on the table beyond the locked door.
+• Door Key (Geraine's Study West) - The key is found on a Cultist High Priest, and the parchment is located on a Wight Captain in the dead-end room beyond the locked door.
+• Door Key (Geraine's Study South) - The key is found on a Wight Captain in a dead end room, and the parchment is found on a corpse in a cell which requires the key to open.
+• Lockpick Bonus: There is a Chorizite Chest behind the desk in the Wight Captain room.
+• Once you have all three torn parchments, return to the main room (with the altars and bookshelves), and use the number on the icon along with the tear location (in the description) to determine which book contains the proper sequence:
+• The number on the parchment which is torn down the right side indicates how many bookshelves to count (from left to right).
+• The number on the parchment torn down both sides or down the middle indicates what row on the bookshelf (from top to bottom).
+• The number on the parchment torn down the left side indicates what book to use (from left to right).
+• Note: Only books with stone tablet icons count. Skip over empty spine books as you count.
+• Once you have identified the right book, use the three icons on its spine to break the code:
+• The tablet matching the Top icon goes to the West altar.
+• The tablet matching the Middle icon goes to the Middle altar.
+• The tablet matching the Bottom icon goes to the East altar.
+• Have one person in your party hand the proper stone tablet to each altar.  If you are correct, the doors to the north will open.
+• Work your way north a short ways until you reach Renselm (an undead).  Kill it, and more doors will open to the north, revealing a large room with Geraine and several cell doors inside.
+• Once through the doors, you will find Geraine standing at the far side of the room.
+• Do not attack Geraine until all participants are in the room.  Attacking him will cause the entry doors to close and they will not re-open upon his death.
+• Once you kill Geraine, the cell doors around the room will open, allowing you to loot a Book (Geraine's Study) from the tables inside.
+• Note: The books will not respawn, so it may be necessary to kill Geraine again with a larger group.
+• Geraine also drops 9 Legendary Keys on a 27 day timer.
+• Take the book to the Mhoire Soldier (65.4S 44.0W) in Graveyard for your rewards.
+
+• Weeping or AR fire seem to work best on Geraine (he is a Human)
+• There are no special death messages after killing Renselm or Geraine. Geraine is also classified as a Human, not Empyrean/Dericost/Undead. Since there are many Cultists (Raven Hand?) in the dungeon, one could speculate if the being killed in this dungeon is the real Geraine, or perhaps one of the Raven Hand posing as Geraine.
+@@433
+## Overview
+Mi Krau-Li is too busy to be dead! Recover Mi Krau-Li's Jitte, and help him continue his work.
+
+This quest optionally starts with the rumor Mi Krau-Li Rumor.
+## Mi Krau-Li's Jitte
+• The dungeon is very linear and easy to navigate, head north through the large room and then just keep going south ignoring all the side passages, until you get to a room with a coffin.
+• The coffin is Mi Krau-Li's Sarcophagus, and is empty, except for a Note from Mi Krau-Li himself.
+• After you have taken the note, head east through a winding passage, taking the first turn off to the south.
+• You will notice an altar with green mist at the end of the passage. Mi Krau-Li's Jitte is just in front of the altar. If you are doing the Hub Quests, show the jitte to Warden (Catacombs of the Forgotten) before proceeding or you will lose the bonus xp. If you are not a finesse weapon character you can stop here.
+## Mi Krau-Li's Improved Jitte
+• Now you have the Jitte, follow the instructions in the note and head to Krau Li's Labyrinth at 35.1S, 23.8E in the A'mun Desert.
+• Route: From Al-Arqas, take the Al-Hatar Settlement portal at 33.5S, 13.2E.
+• From the drop go forward to the door and then head west to the end of the corridor. Take a mental note of the door to the south and then continue down a ramp to the north.
+• You will now start to see green lights which can be used as an indicator that you're heading the right way. Follow the corridor and turn north into a room with a green flame and a torch tucked away in an alcove. Use the torch to activate the door you saw earlier.
+• Run back to the now opened door and use the lever. Head back through the doors and this time head east (the first right turn from the drop) and then north east.
+• Follow the green mist east to the next lever and then backtrack west through the green mist, through the doors and then south to door 3 of 4.
+• For the final lever head southwest; this opens the very first door you see when entering the dungeon.
+• Portal recall or use the nearby surface portal and make your way through the door then follow the lights east to Mi Krau-Li.
+• Hand him Mi Krau-Li's Jitte for Mi Krau-Li's Improved Jitte.
+## Mi Krau-Li's Remastered Jitte
+• If you hand the Jitte back one more time he will ask you to retrieve some components for another upgrade: A Pyreal Bar, Dark Revenant Thighbone and some Cartilage of Old Scratchy from Old Scratchy the Reedshark.
+• You must give him the components in the order he requests them. You may hand in both the bar and thighbone at the same time but you cannot pick up the cartilage until you have handed those first 2 parts in.
+• Once you have given him all 3 parts, hand him the Improved Jitte and he will then give you Mi Krau-Li's Remastered Jitte.
+@@434
+## Walkthrough & Notes
+• Mindorla will give you Letter to Celcynd (Mindorla) to take to her old trading partner Celcynd the Dour.
+• Go to Celcynd who is currently found inside the Rithwic tavern at 10.7N, 58.1E.
+• Hand him the letter for your rewards.
+@@435
+## Overview
+Quest to obtain one of Lady Maila's elemental stones. See  Atlan Stones for the other quest guides.
+
+• Minor stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+
+• Any combination of two minor stones can be given to an Agent of the Arcanum for a Writ of Refuge.
+## Walkthrough & Notes
+• Travel to the igloo at 42.7N, 49.8E.
+• Route: From Holtburg, take the Holtburg Wilderness Settlement portal at 40.2N, 35.1E. Run northeast to the igloo at 42.7N, 49.8E.
+• Once there you will see it is surrounded by Frost elementals, you can run right past them into the cave where you will find the Minor Shivering Stone.
+• You can take the Textbook (Atlan's Treatise), that is found with the stone, to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@436
+## Overview
+Quest to obtain one of Lady Maila's elemental stones. See  Atlan Stones for the other quest guides.
+
+• Minor stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+
+• Any combination of two minor stones can be given to an Agent of the Arcanum for a Writ of Refuge.
+## Walkthrough & Notes
+• Travel to the cave at 15.0S, 31.2E.
+• Route: From Uziz, take the Narziz Cottages portal at 24.8S, 29.7E. Run North-northwest to the cave at 15.0S, 31.2E.
+• Once there you will see Embers, run right past them down into the cave and pick up the Minor Smoldering Stone.
+• You can take Textbook (Atlan's Treatise), that is found with the stone, to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@437
+## Overview
+Quest to obtain one of Lady Maila's elemental stones. See  Atlan Stones for the other quest guides.
+
+• Minor stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+
+• Any combination of two minor stones can be given to an Agent of the Arcanum for a Writ of Refuge.
+## Walkthrough & Notes
+• Travel to the  cave at 59.9S, 75.5E.
+• Route: From Mayoi, take the West Mayoi Mountain Villas portal at 60.8S, 80.3E. Run East-northeast to the cave at 60.0S, 75.5E.
+• Pick up the Minor Sparking Stone from inside the cave.
+• You can take the Textbook (Atlan's Treatise) and the Hastily Scrawled Note found with the stone to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@438
+## Overview
+Quest to obtain one of Lady Maila's elemental stones. See  Atlan Stones for the other quest guides.
+
+• Minor stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+
+• Any combination of two minor stones can be given to an Agent of the Arcanum for a Writ of Refuge.
+## Walkthrough & Notes
+• Travel to the cave at 24.5S, 47.4E.
+• Route: From Yanshi take the Swamp Temple Place Portal at 10.3S, 45.7E. Run east to the cave at 24.5S, 47.4E.
+• Once there you will see Apozim elementals, kill them then run down into the cave and pick up the Minor Stinging Stone, you will also see a Textbook and a Soiled Parchment which you can take if you wish.
+• Optionally, you can take the Textbook (Atlan's Treatise) and Soiled Parchment to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@439
+## Quest Overview
+During the Ancient Enemies event, various creatures were kidnapped from their homes and used as Virindi experiments; the outcome of which can be seen in the Aerbax's Prodigal quests. At each of the kidnap sites, could be found a Shred of Blue Cloth that when handed to Guard Hrothgar earned you an experience reward (now retired).
+## Kidnap Sites/Victim
+• Timaru - Aun Town Crier
+• : Fate Unknown - possibly Aerbax's Prodigal Tumerok
+• Holtburg - Apple tree Drudge
+• : Aerbax's Prodigal Drudge
+• Hidden Cavern - Harraag, Banderling Champion
+• : Aerbax's Prodigal Banderling
+• Candeth Keep - Candeth Keep Grocer (Dojiro Sangi)
+• : Aerbax's Prodigal Human
+• Ayan Baqur - Claude the Archmage
+• : Delving into Claude's Mind
+@@440
+## Overview
+Delve into the depths of the Mysterious Tunnels in search of a lost book.
+## Walkthrough & Notes
+• Head to the Mysterious Tunnels at 52.9S, 82.9E.
+• There are a number of paths you can take, the green path leads to a chest.
+• Open the chest and retrieve Reflections of a Portal.
+• Return the book to Miyako for your rewards.

@@ -1,0 +1,148 @@
+# 2.2: Lazy Mode for quests, and Guide Me (Big Brother 2.2.6, Tank 0.3.0+bb65)
+- Big Brother now comes knowing 73 portals: the Marketplace's (every floor), the Subway's and others, scanned by CyberChrist. Every character on a world gets them once, added to the portals it has learned itself, so travel takes the short ways from the start without a scan.
+- Tank's first setup picks the LootSnob profile when Tank has it, and Tank's own basic profile when it doesn't.
+- Travel takes the shortest way through the portals Big Brother knows: /mp and a Marketplace portal, or on through the Subway (the Abandoned Mines portal, then one of its portals), up to three portals in a row. It says the way it chose in chat, such as "Travel: /mp, Portal to Abandoned Mines, Portal to Ayan Baqur, then on foot (about 2 minutes)".
+- Fixed: going to someone indoors (an NPC in a town's building) never used the Marketplace's portals, because Big Brother couldn't place an indoor spot on the map, so it took Pyreal's long walk instead. A spot inside a building now counts as the building's place on the landscape, and one inside a dungeon as its entrance.
+- A portal Big Brother has seen but never gone through counts too when its name says the town it leads to ("Portal to Ayan Baqur").
+- Progression tab, Augmentations: Point the Arrow now always says what it did: where the arrow points, or that nothing is picked, the place isn't known, or Pyreal can't draw the arrow.
+- Every Point the Arrow: a place inside a building in another part of the world is pointed at from outside (the building's spot on the landscape), and a place inside a dungeon at the dungeon's entrance, since Pyreal can only point into the area you're in.
+- Fixed: Start Hunting (and Start Monitor) didn't turn into Stop Hunting when clicked, while Tank was getting going. The buttons now change as soon as you click, and go back if Tank doesn't get there within 20 seconds.
+- Home tab: Cancel is now Cancel All. It stops everything: whatever Big Brother is doing (a trip, corpse recovery, travel), buffing others, Lazy Mode, Guide Me and the arrow, and Tank: following, hunting and monitoring. The Cancel buttons on the other tabs still cancel only Big Brother's own job.
+- When a Tank button can't act because Big Brother is busy, it now says so in a pop-up as well as in chat.
+- Hunt tab, DAFUQ: each death now shows where its body is (outdoors as coordinates and the nearest town or dungeon, indoors as the dungeon), and whether you've opened it yet. Go to Body travels there, Point the Arrow points at it, and Mark All Bodies marks every unopened one on the map and radar, so you can find all your bodies, not just the last one /corpse tells you about.
+- Restock asks first: when something runs low while hunting, Big Brother pops up "Restock due" (again every 10 minutes) and goes only when you press Resupply Now (Alt+Shift+R). In a dungeon it always asks, so it never pulls you out of one by itself. Turn off "Ask me first" on the Supplies tab to have trips go by themselves outside dungeons, as before.
+- Quests tab, Do It (Lazy Mode): runs a retail kill task by itself (167 of them are marked as kill tasks): to the giver, takes the task, hunts where the walkthrough's coordinates say (or a spot you saved with Save This Spot), until the game counts it done, and hands it in. Quests that aren't kill tasks are pointed to Guide Me.
+- Quests tab, Guide Me: for any quest, takes you to each step in turn, points the arrow at it and shows its walkthrough. Do what the step asks, then Next Step (or Alt+Shift+N) goes on to the next; steps with no known place just show their walkthrough. Press Guide Me again to stop.
+- Conquest tab, ConQUESTS: Do It (Lazy Mode) right on an entry, without adding it to the dailies first.
+
+# 2.1: for Pyreal 0.5.0-preview.6 (Big Brother 2.1.1, Tank 0.3.0+bb65)
+- Fixed: Restock Now walked to the vendor, opened it and walked back without buying when nothing was down to its Low mark. It now fills everything up to its Target, and says so instead of making the trip when everything is full already. (The automatic restock still waits for Low.)
+- The /myquests list (from Read Timers, or from Pyreal's own Journal) no longer floods your chat: Big Brother keeps every line for your quest timers and hides them, unless Debug mode is on. "Big Brother is watching" at login is Debug-mode only too.
+- Needs Pyreal 0.5.0-preview.2 or newer (preview.6 recommended).
+- The Big Brother window and Lil Brother (where it's a window) have a minimize button: it rolls the window up to its title bar.
+- Fewer time budget stops: Big Brother and Tank now ask Pyreal how much of each frame's time is left (new in Pyreal), and rest a frame before it runs out, on top of the counting they did before.
+- When the server asks Yes or No after one of Big Brother's own actions (handing something to a quest giver, using a portal), Pyreal now asks Big Brother: it answers Yes and, in Debug mode, says what was asked. It never answers Yes to an augmentation for you.
+- Nav tab: trips may jump down ledges that cost some health, up to the share you set (0 by default: only drops you land from unhurt, which Pyreal now takes by itself).
+# 2.0: Quests, Progression, and Big Brother on the game screen (Big Brother 2.0.2, Tank 0.3.0+bb64)
+- New Quests tab: every retail quest (779) from the Asheron's Call Community Wiki, with its level, timer, rewards and the whole walkthrough, step by step, inside the game. Find by name, NPC, item or reward; filter by your level, ready now, not done yet, kill tasks, group, solo, society, flagging, luminance or augmentation gems. Read Timers (/myquests) shows which you've done and when each is ready again.
+- Quests: Go There travels to the quest giver (exact spots for about 400 of them) or to the coordinates a step gives; Point the Arrow, Mark on Map (the steps on the map, the radar and in the world), Next Step, and Save This Spot for steps nobody wrote down.
+- New Progression tab: every XP augmentation and luminance aura, with what it does, its cost, whom to see (Go There, Point the Arrow) and how many you have, read from your character where the game keeps the count. Skill Goals (from Conquest) and the Gear Builder (from Loot) moved here; the three are tabs of their own inside Progression.
+- The Conquest tab is Conquest's own again: dailies, Lazy Mode, ConQUESTS, the bank and your character.
+- Lil Brother is now an on-screen panel (drag it with /plugin huds unlock): vitals, what's going on, where the arrow points and how far, and its buttons. Less and More switch between the full panel and a small one.
+- Hotkeys (Settings > Hotkeys): Alt+Shift+H hunting, M monitoring, L Lil Brother, K its size, B the Big Brother window, R resupply, X cancel, N the next quest step, G go to it. Type a different key in any box.
+- The arrow: every trip (Go There, Nav, dailies) points Pyreal's arrow where it's going. On the game's map, Ctrl+click travels there and Alt+click points the arrow (Nav tab).
+- Pop-up messages at the top of the screen for restocks, dailies that become ready, deaths, Lazy Mode tasks done and Tank reloads (Settings > Extra Settings to turn them off). Big Brother's button on Pyreal's plugin bar shows running, paused or idle.
+- Item Scan and the spell audit show the game's icons.
+- Old carry-over code is gone: Big Brother no longer reads the pre-1.0 BuffBuddy settings and profiles, no longer asks Big Brother Migration for settings (no more short wait on a character's first login), and no longer translates renamed choices. Big Brother Migration can be removed.
+
+# 1.2: a new plugin id (Big Brother 1.2.28, Tank 0.3.0+bb64)
+- Steadier: Pyreal suspends a plugin after 10 errors in a minute. Every one of Big Brother's event handlers and background tasks, and Tank's own handlers, now catches its own errors: they're kept for Collect Logs (and said once in Debug mode) and everything else carries on, instead of the plugin being suspended.
+- Reading a big spellbook now makes room between pages, so it can't run past Pyreal's time budget.
+- Hunt tab, Pets: pick your summoning Mastery and "Pick up only essences of my mastery, from level" right next to Summon pets. It's the same setting as Always Loot > Summoning (change either, both follow), and Tank summons only for that mastery. The Always Loot dropdown is now labelled Mastery too.
+- Fixed: Tank summoned pets from essences of another mastery (Necromancer essences for a Primalist). The mastery you pick in Always Loot, Summoning (Primalist, Necromancer, Naturalist) is now also the one Tank summons for, and Tank checks an essence's creature name as well as what the game says it needs. An essence the game refuses isn't tried again that session.
+- The installer no longer includes Big Brother Migration. If you already have it, it's left alone; you can remove it once every character has logged in with Big Brother 1.2.
+- DAFUQ (bottom of the Hunt tab): when you die, the last 45 seconds of combat and game text with your health, stamina and mana, and a summary of who hit you, the biggest hits and what went wrong on your side. The last five deaths are kept; print them to chat, save them to a file, and Collect Logs includes the last one.
+- Whenever Pyreal stops Tank past its time budget, Big Brother reloads Tank (/plugin reload network.dereth.tank <version>) and sets it back to hunting or monitoring: at most 6 times in 10 minutes, 20 seconds apart.
+- Fixed: Tank 0.3.0+bb60 stopped with "acx:154: attempt to call a nil value" whenever it checked line of sight.
+- Start/Stop Monitor and Start/Stop Hunting are two switches again. Monitor shows on while you hunt (hunting heals and buffs too). Stop Hunting stops the fighting and keeps healing and buffing you; Stop Monitor stops everything.
+- Tank's time budget: each line-of-sight check in a crowd now gets a frame to itself (and is remembered 3 seconds), and a search of a crowd makes room as it goes. A run Pyreal cuts off now and then is always started again, quietly; only when it's cut off 4 times inside a minute does Tank stop hunting, and then it keeps healing and buffing you (monitoring) and Big Brother says so.
+- Fixed: Tank never cast Stamina to Mana (or other restoring spells) for a character who knows only the named top level (level 7, like Meditative Trance) and none of the numbered ones: Tank couldn't tell which family that spell belongs to. It now recognises them by what their description says.
+- When your mana is low and Tank has nothing to get it back (no Stamina to Mana Self spell, no mana potions or kits), Big Brother warns you plainly instead of Tank quietly fighting on empty; the Why? window shows it too.
+- Fixed: 1.2.19's restart of a cut-off run fired while Tank was only resting or busy, over and over, and started a second run beside the first (double casting, "You're too busy!"). Tank now restarts a run only when Pyreal has really ended it (or it hasn't moved in two minutes), only one run at a time, as it was (hunting or monitoring), and at most 3 times in 5 minutes. After that Tank stops, and Big Brother warns you plainly that you are NOT hunting or being healed.
+- Tank makes room before each search of a crowded place.
+- While hunting, the Monitor button says "Switch to Monitor" (it was "Stop All"); Stop Hunting stops everything.
+- Tank recovers from Pyreal's time budget by itself: its run has a heartbeat, and a run that has stopped (Pyreal cut it off, so it still said "Fighting" and nothing happened, Stop and Start didn't help) is started again within seconds. Each time it runs long, Tank does less in each frame from then on.
+- Tank does less in a fight: the line-of-sight checks are counted, and the pack is no longer searched for your wand every step.
+- If Pyreal suspends Tank, Big Brother reloads it and sets it back to hunting or monitoring (at most 3 times in 10 minutes; Settings > Extra Settings).
+- Tank no longer runs past Pyreal's time budget when Big Brother starts it hunting (Lazy Mode, Hunt Now, after a death): reading the route and meta and the first look round now happen a frame later, where Tank can spread them over several frames.
+- Lazy Mode knows the task's monster when the NPC only says where they are ("Those Dragon Eggs can be found..."), and fights them first.
+- The Big Brother window can be made narrow again: long help lines (Stalk Me Mode's, Reload's and others) are split over several lines, instead of one line wider than the screen that the window couldn't be shrunk past.
+- Always Loot, Summoning: "from level" goes up to 600, and any essence level at or above it is kept (not only the retail 50 to 200).
+- Lazy Mode no longer thinks a task is done because of chat: trade, allegiance and fellowship channels, tells and speech are ignored ("Updated 12/5" on trade was read as 12 of 5). Once the game counts the task ("You have killed 6 Black Dragons! You must kill 25"), only that count says it's done. If the NPC answers that it isn't done, Lazy Mode goes back to hunting instead of calling it finished.
+- Supplies: Low and Target are boxes you can type in, with -10 and +10 buttons.
+- Supplies: failed restock trips no longer turn automatic restocking off; it tries again 5 minutes later and says why the trip failed. When something is low and no trip is going, the Restock line says why (not hunting, busy, waiting to try again, or restocking by itself is off).
+- Settings, Stalk Me Mode: a player who tells you your word ("where" to start) is told your map coordinates and the dungeon you're in, or the town or dungeon you're near. Choose who may ask (fellowship only, fellowship and allegiance, only the names you list, anyone) and add names who always may. Once every 30 seconds a player, and Big Brother tells you each time it answers.
+- Logging in: Big Brother starts up in small steps, a frame each, instead of all at once. If one ever runs past Pyreal's time budget, Big Brother says which step, keeps it for Collect Logs, and carries on.
+- Find a Setting no longer gets Big Brother suspended: its list is made in the background a little at a time (counted, since a plugin can't time itself), and each search waits until you stop typing.
+- Settings, Extra Settings: Reload Big Brother; and Tank reloads Big Brother by itself if Pyreal suspends it (at most 3 times in 10 minutes; you can turn it off).
+- One-file installer: download "Big Brother Setup N.cmd" and double-click it, with nothing to unzip. Press I to install or U to undo.
+- Always Loot, Summoning: "Only essences I can use" keeps the essences of your mastery (Big Brother reads it, or pick Primalist, Necromancer or Naturalist) from the level you set, and leaves every other essence. "At most this many essences" then counts only those.
+- Conquest, Bank: "And stack items of the same name" merges partial stacks (pyreal peas, tapers, scarabs...) after each automatic deposit, and Stack Now does it at once.
+- Always Loot: "Pet essences, all kinds: keep at most" picks essences up until you hold that many, then leaves the rest, whatever your loot file says.
+- Always Loot: "Only these Legendaries": type the cantrips you want (Void Magic, Focus, Arcane Prowess...). "Leave every other Legendary" stops the rest being picked up, below your other ticks, so a set piece or a rare you ticked is still kept.
+- Hunt, When you die: with corpse recovery off you can go back by /ls (the lifestone you last used, where you come back to life) or by the Lifestone Recall spell (the lifestone it is tied to). Your old "lifestone" choice is now "/ls to your lifestone".
+- The Test Log Out button is gone from Hunt: logging out works, and corpse recovery and a full pack use it as before.
+- Loot tab, When your pack is full: "stop looting, keep hunting". Loot is moved into side packs first; then looting stops and the hunt goes on, and looting comes back by itself when there's room. Lil Brother and Why? say so.
+- Corpse recovery finds out where your Lifestone Recall goes by casting it once when it doesn't know and the way back is long. It also notes it when you link with a lifestone, and notes where you come back to life when you attune to one. A recall that lands near is taken over a walk as soon as it's a fifth quicker.
+- Corpse recovery and every trip weigh Lifestone Recall and Portal Recall against walking, the Town Network and portals, and take the quickest. Big Brother notes where your Lifestone Recall goes whenever you cast it, and says so if it doesn't know yet.
+- Find a Setting finds every setting and button on every tab, Tank's sliders and boxes included ("big brain", "attack range"), and when nothing has all your words, what has the most. Its box no longer fills the Home tab.
+- Big Brother's plugin id is now com.cyberchrist.bigbrother. Your settings, places, portals, dailies, ConQUESTS edits and gear plans come over by themselves: the first time each character logs in, Big Brother takes them from "Big Brother Migration" (the old id, kept only for this). The installer copies Big Brother's data folder (reports, exports) to the new name too.
+- Once every character has logged in once, you can untick or remove Big Brother Migration.
+
+# 1.1: Big Brother Mode, Why?, Find a Setting, a new Lil Brother (Big Brother 1.1.1, Tank 0.3.0+bb49)
+- Lil Brother is a proper HUD: health, stamina and mana bars; level, time to the next, XP an hour, kills and kills an hour, deaths; loot profile, free pack slots, dailies ready and the next one; red warnings for low supplies or a nearly full pack; what Big Brother is busy with right now (no more old bank times); and badges for Big Brother Mode, Big Brain, Slap and Debug.
+- Big Brother Mode (Hunt): watches how close to death you come. After repeated close calls it heals earlier, pulls fewer monsters and fights closer; it can stick with the nearest fellow, and after two deaths in one place within the hour it goes to your fallback spot. Your own settings come back when it's off or after 45 calm minutes.
+- Why? (Settings > Extra Settings, and Why Isn't It Hunting? on Hunt): a window of every check between you and hunting, with what to do. It opens when Debug mode is turned on.
+- Hunt Now won't start with no weapon set or in hand (the way to stand and die); it says why. Pressed again within 10 seconds, it hunts anyway.
+- Find a Setting (Home): type a word, and it finds the setting or button, which tab and box it's in, and takes you there.
+- Corpse recovery and travel know both lifestones: the one you come back to life at, and the one your Lifestone Recall spell goes to (learned when it's cast, or set with My Lifestone Recall Comes Here on Hunt). It casts Lifestone Recall when that's quicker.
+- Export Portals (Nav), and portals in Collect Logs, so scanned portals can ship with Big Brother for new players. The Welcome tab asks you to scan the Marketplace and the Subway.
+
+# 1.0.1: examine any item, and Collect Logs (Big Brother 1.0.1, Tank 0.3.0+bb49)
+- Item Scan: click any item to see everything about it, as an examine window would: description, every property by name, its spells and what they do, each requirement against yours, and every other number the game sent. Examine Selected does the same for whatever you have selected; Select in Game selects a scanned item.
+- Settings: What's New and Bugs? Contact Me! buttons. Contact Me has Collect Logs: one file with everything needed to find a problem (versions, Tank's state and settings, your settings, errors, what Big Brother and Tank said, recent chat without tells), and Tank's whole log beside it.
+- Welcome: "What each tab is for" is a table, one tab a row.
+
+# 1.0: the first stable release (Big Brother 1.0.0, Tank 0.3.0+bb48)
+- BigBrother is now Big Brother. The version and contact are in this What's New / About window.
+- Settings > Extra Settings: Debug mode (off by default). Off, Big Brother speaks only to answer you or when something goes wrong; on, everything Big Brother and Tank do is printed to chat.
+- "Initialization complete... Big Brother is watching." when it has loaded. If something goes wrong, it says so and suggests Debug mode.
+- A new Welcome tab that walks you through first-time setup, step by step.
+- Fixed: Make Profile and Use It ran Tank past its time budget; it used the name last sent rather than the one in the box; and it refused to rebuild a gear profile it had made itself.
+
+# 0.63: Item Scan, and your own quest timers
+- Item Scan (Loot tab, or /buff scan): a trade bot's items, a chest or a vendor, each appraised against your loot profile and the Gear Builder, with what stops you using it. Save Report writes a file.
+- Stipends (Anti Parazi every 6 days, Monroe every 4), Sir Bellas's blank aug gem, the aug gem turn-in and timers up to 30 days, read from /myquests.
+- Kill counts from /myquests in Dailies, and readable names for quests the server only calls "quest timer".
+
+# 0.62: from the Conquest wiki
+- Dailies track stipends, treasure maps and the Death Temple Run, and add up what the ready ones pay.
+- ConQUESTS: every UCM area by ENL tier, the Ubers, Den of Ghosts, T'Huun, Viridian Rise, the quests to hold until you enlighten, Marketplace NPCs, the starter suit and Conquest's tinkering rules.
+
+# 0.59 to 0.61: Gear Builder and Skill Goals
+- Gear Builder (Loot tab, or /buff gear): reads any character and lists what to build towards (weapon, set, cantrips, wards, ratings) against what you wear, with your own lines for new content.
+- Make Profile and Use It: a new loot profile that keeps only what you can wield and activate.
+- Check Selected Item: every wield and activation requirement against yours, and what to do: the skill or level to reach, or the salvage that changes it.
+- Skill Goals (Conquest tab): every way to reach a skill number, such as an item's Arcane Lore, and what you already have.
+
+# 0.57 and 0.58: the Supplies tab
+- Comps became Supplies: restock any item from any vendor, and add your own vendors. Master Raiden Stormcaller stays the default.
+- The Always Loot ticks moved to their own window.
+
+# 0.56: Big Brain Mode
+- After a resupply run, Big Brother works out the way back: Portal Recall when your last portal lands near where you were, else your scanned portals, lifestone or the Town Network.
+
+# 0.53 to 0.55: Lazy Mode and ConQUESTS
+- Lazy Mode: talks to the NPC, reads the task, hunts those monsters near your kill spot until it's done, and hands it in.
+- ConQUESTS: the Conquest guide, which you can edit and add to; Go There and Add to Dailies.
+- Lil Brother (the small window) shows your loot profile and what Big Brother is doing. LFG with List Groups on the Fellow tab.
+
+# 0.47 to 0.52: loot, full packs and Bitch Slap Mode
+- Loot tab: ticks that add rules to the top of your loot file, a full rule editor, Test Selected Item, Undo and Save Copy.
+- A full pack moves loot into side packs and finishes the fight first; then the Marketplace, or the Marketplace and log out.
+- Bitch Slap Mode: something hitting you from out of range is run down and killed, and you run back.
+- What's New on the Settings tab.
+
+# 0.43 to 0.46: metas, priorities and weapons
+- Metas on the Hunt tab: use, make, copy, delete and edit.
+- Fight, Loot and Follow priorities; Follow and Hunt; the Hunt tab says why Tank isn't fighting.
+- A different weapon for some monsters (Cow King's Darkness for Bovines).
+- Walking steers around portals it isn't taking.
+
+# 0.37 to 0.42: portals, the Conquest guide and spells
+- Portals you walk through, or scan in the Marketplace, are learned and used for travel.
+- The first Conquest guide, Fix Invisible, the missing spells audit, and resting settings.
+
+# 0.28 to 0.36: Big Brother and Tank become one
+- Big Brother is the one window, and it runs Tank: Home, Quick Actions, Welcome, Settings and the Conquest tab.
+- Travel by the Town Network and your lifestone, waypoints, the Buffs tab with training wheels, and corpse recovery.

@@ -1,0 +1,924 @@
+@@601
+## Walkthrough & Notes
+• Kill 75 Shadow-touched Virindi Paradoxes.
+• Return to Guard Li for your rewards.
+
+;Notes
+• Shadow-touched Virindi Paradoxes can be found in the Valley of Death.
+• The item reward is a piece of the Scepter of the Portal Currents (Candeth Keep recall wand).
+## Dungeons & Maps
+No related dungeons.
+@@602
+## Walkthrough & Notes
+• Kill 75 Shadow-touched Virindi Quidioxes.
+• Return to Guard Alfric for your rewards.
+
+;Notes
+• Shadow-touched Virindi Quidiox can be found in the Valley of Death.
+• The item reward is a piece of the Scepter of the Portal Currents (Candeth Keep recall wand).
+## Dungeons & Maps
+No related dungeons.
+@@603
+## Overview
+Quest to gain a stone to add the Shadow Slayer property to an Isparian Weapon. Unlike other stones, the change is permanent and the stone cannot be removed.
+
+• You must have a Repaired Shadow Stone from the Repaired Shadow Stone Quest in order to start this quest.
+• You will also need three Decanter of Essences to complete your Shadowfire Weapon.
+• To get the title "Honorary Shadow Hunter" you have to give a completed stone to Sarkin Killcrane, which means if you want both the title and the stone you will need to repeat the quest.
+## Part 1: Empyrean Workshop
+• Show the Repaired Shadow Stone to Ciandra, Arcanum Alchemist in Xarabydun to get flagged for the first dungeon portal.
+• Go to the Empyrean Workshop at 66.9N, 15.9E near Neydisa Castle.
+• From the drop continue east until you come to stairs leading down into a large room. Do not jump down into any of the pits. From there go east and down, once down go west until you come to a room with the Inner Chamber Guardian who you can either kill now, or on your return trip, he drops the Inner Chamber Key. Do not use key yet.
+• Everyone must pick up the Empyrean Notebook from the ground and then portal out.
+• Take the book to Bretself the Translator in Cragstone at 26.0N 47.0E to get Atlan's Coded Notebook.
+• Take the translated book to Ciandra, Arcanum Alchemist in Xarabydun to be flagged for the second dungeon.
+• Return to the Empyrean Workshop and take the same path down, this time use the Inner Chamber Key to open the door just past the golem and go in the portal to Atlan's Laboratory.
+## Part 2: Atlan's Laboratory
+• From the drop continue to the large ocatagon room with a pit in the middle. Jump down then run south. At the first intersection go west. You'll come to a large room that loops around (shaped like the letter "C"). Follow the room until you come to the northeast corner where tunnel leads off to the east. Go east past the first intersection just past the room (T intersection west south east) then stick right the rest of the way.
+• You will cross several bridges then come to a platform in lava, Atlan's Crafting Golem spawns here and he drops five or six Damaged Stone Infusers.  He is on a 5 minute respawn timer.
+• Return to Xarabydun and give the Damaged Stone Infuser to Ciandra, Arcanum Alchemist for 161 million xp, Ciandra's Stone Infuser Instructions and Repaired Stone Infuser.
+• Take Cragstone to Haliana housing portal and then go West along the beach then up into the mountain to Shade of Farelaith at 74.3N, 58.6E and give him the Repaired Shadow Stone and Decanter of Essence for a Dormant Shadowfire Stone.
+• Route: Cragstone to Haliana portal at 26.2N 46.3E.
+• Apply a Decanter of Essence to the Repaired Stone Infuser to obtain a Charged Stone Infuser.
+• Use the Charged Stone Infuser on the Dormant Shadowfire Stone to obtain the Shadowfire Stone.
+
+• Unwanted stones can be given to Sarkin Killcrane in Wai Jhou for experience and a title reward.
+## (Optional) Part 3: Coverting the Stone into a Shadownether or Life-attuned Shadowfire Stone
+This step makes the stone useful for mages trained in Void Magic (Nether) and offensive Life Magic
+• If you are looking to obtain the Shadownether Stone or Life-attuned Shadowfire Stone return the Shadowfire Stone to the Shade of Farelaith.  Dialog boxes will pop up, just answer accordingly:
+• Dialogue box pops up asking "Do you wish this stone attuned to the power of Nether?"
+• If no, another box pops up asking "Do you wish this stone attuned to be able to craft a Life-attuned Shadowfire Isparian Wand?"
+• The stone is now ready to either be inserted into an Isparian Weapon.
+@@604
+## Walkthrough & Notes
+• Talk to Royal Guard in Tou-Tou Outpost at 30.3S, 94.8E.
+• Head to Tou-Tou proper and destroy 4 Shadowy Pillars until your task is complete.
+• Return to Royal Guard for rewards.
+## Dungeons & Maps
+No related dungeons.
+@@605
+## Walkthrough & Notes
+• Kill 50 Shallows Gorgers.
+• Speak to Dayla again for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@606
+## Walkthrough & Notes
+• Head to the Graveyard and kill the Shambling Archivist, he spawns around 65.5S 43.9W day or night.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Eccai Marinni tells you, "So, another eager young acolyte wishes to serve the Society and climb the ranks.  I have a task for you, if you are up to it.  There is a particularly troublesome undead in the Empyrean Graveyard in the Direlands... For reasons beyond your need to know, we would like the Shambling Archivist destroyed.  Seek out the Graveyard, find the Archivist wherever it may wander, and grant it the sweet release of temporary death."
+## Completing Task
+Eccai Marinni tells you, "Our scouts report that you did manage to hunt down and destroy the Shambling Archivist.  I am pleased and impressed.  I can reward you now."
+  Eccai Marinni gives you 10 Celestial Hand Commendation Ribbons.
+  Eccai Marinni gives you 4 Celestial Hand Trade Tokens.
+  Eccai Marinni tells you, "If you wish to serve me again some day, come back in a week.  The Shambling Archivist will have reconstituted itself by then and will need to be put down again."
+## Opening Dialog
+Garain di Spesi tells you, "So, another eager young acolyte wishes to serve the Society and climb the ranks.  I have a task for you, if you are up to it.  There is a particularly troublesome undead in the Empyrean Graveyard in the Direlands... For reasons beyond your need to know, we would like the Shambling Archivist destroyed.  Seek out the Graveyard, find the Archivist wherever it may wander, and grant it the sweet release of temporary death."
+## Completing Task
+Garain di Spesi tells you, "Our scouts report that you did manage to hunt down and destroy the Shambling Archivist.  I am pleased and impressed.  I can reward you now."
+  Garain di Spesi gives you 10 Eldrytch Web Commendation Ribbons.
+  Garain di Spesi gives you 4 Eldrytch Web Trade Tokens.
+  Garain di Spesi tells you, "If you wish to serve me again some day, come back in a week.  The Shambling Archivist will have reconstituted itself by then and will need to be put down again."
+## Opening Dialog
+Aldoro di Belleforte tells you, "So, another eager young acolyte wishes to serve the Society and climb the ranks.  I have a task for you, if you are up to it.  There is a particularly troublesome undead in the Empyrean Graveyard in the Direlands... For reasons beyond your need to know, we would like the Shambling Archivist destroyed.  Seek out the Graveyard, find the Archivist wherever it may wander, and grant it the sweet release of temporary death."
+## Completing Task
+Aldoro di Belleforte tells you, "Our scouts report that you did manage to hunt down and destroy the Shambling Archivist.  I am pleased and impressed.  I can reward you now."
+  Aldoro di Belleforte gives you 10 Radiant Blood Commendation Ribbons.
+  Aldoro di Belleforte gives you 4 Radiant Blood Trade Tokens.
+  Aldoro di Belleforte tells you, "If you wish to serve me again some day, come back in a week.  The Shambling Archivist will have reconstituted itself by then and will need to be put down again."
+@@607
+## Overview
+Quest to destroy a replica of the powerful Soul Crystal that was once found in the Shendolain Chamber.
+## Walkthrough & Notes
+Notes:
+• It is strongly recommended to have at least one other player to operate the levers at the top of the dungeon, which open doors throughout the way down to the bottom. The doors only stay open for 60 seconds.
+• Lockpick is required inside the Shendolain Chamber.
+• Each player that wants a reward must have a Shendolain Key. These keys are not attuned/bonded so anyone can obtain them ahead of time and distribute them to the group.
+• There are two entrances to the Shendolain Vestibule. One is on the Obsidian Plains, and the other is on the southwestern shores of the Inner Sea. The Obsidian Plains entrance will be more difficult to reach but a quick route, while the Inner Sea entrance will be less difficult to reach but take longer.
+## Part 1: Preparation & Reaching the Dungeon
+• Obtain enough Shendolain Keys for everyone that wants to complete the quest.
+• Dropped by: Bane Grievvers, Blighted Bane Grievvers, Destroyer Grievvers, Harrower Grievvers, Rufous Grievvers, and  Venomous Grievvers.
+• Good farming location: Cave of the Escaped Thief.
+• Head to the Shendolain Vestibule. There are two entrances to the dungeon. The original entrance is at 53.8S, 59.6W on the Obsidian Plains. The secondary entrance is at 61.3S, 39.5W on the southwestern shores of the Inner Sea.
+• Route to original location: Danby's Outpost to Desert March at 22.6N, 28.8W. Take the Black Hill portal inside. From the destination, run to the vestibule.
+• Route to duplicate location: Facility Hub to Folthid Estate, run east-southeast to Imuth Maer Doquin at 11.6S, 57.9E. From there, take the shortcut portal to Halls of Metos (Wai Jhou). Take the surface portal then head northwest, staying on the current plateau level. Turn north, then northeast. When you reach the point of the plateau (approx. 58.4S, 43.8W) you can either keep hugging the wall of the upper level, or you can jump down to the shoreline. If you want to avoid jumping down, there is a hill where you can descend at 61.0S, 43.5W. Either way, once you are on the shore, hug the coast and head generally southeast until you reach the dungeon entrance.
+• Tip: If leading for a larger group, one character can tie to the surface portal of the Shendolain Vestibule, then summon it for the group.
+## Part 2: Shendolain Vestibule
+• Once inside, make your way to the lever room. From the drop, head forward (south), then turn right (west). Follow this hall down a ramp, accross a bridge, around a bend, and down another ramp. When you reach a split, continue forward (south). The dungeon is symmetrical, so you will head up a ramp, around a bend, across a bridge, and up another ramp. When you reach the top of the ramp, turn right (south) to reach the lever room.
+• Split the party into two groups: One group to make their way to the Shendolain Gate, the other group to operate the levers. The lever room and adjoining hallway have undead/skeleton spawns, so the person/people left behind to use the levers must be capable in combat.
+• Proceed down into the dungeon. Refer to the map for one possible route down.
+• Note: At each set of doors, one of the doors will not have a corresponding lever in the lever room. On the map, these doors are: D4, D5, D10, and D&ndash; (D15).
+• When you reach the bottom, use the Shendolain Key on the Shendolain Gate to receive a Shendolain Portal Gem. This is a teleporting gem, not a portal summoning gem, so each player will need one.
+
+If the lever operator(s) want a reward as well, you will need to swap positions and repeat this part for them.
+## Part 3: Shendolain Chamber
+• Use your Shendolain Portal Gem to be teleported into the Shendolain Chamber. This dungeon is also fairly symmetrical, with multiple paths leading to the end.
+• From the drop, jump into the pit.
+• Enter the hallway to the north, then take a left (west), an immediate right (north), and once down the ramp head forward (east). A short ways down the hall you will reach a locked door (resistance: 322). Pick the door and pull both levers.
+• Exit the lever room at to the north, where you entered. Make your way back up the hall. At the split you previously ignored, turn left (south).
+• You will run into Elleina of Berkesh. You can choose to kill her and loot the Petulantly Written Note (1 drops). There is no reward for this untranslated lore text.
+• At the intersection with Elleina, immediately turn right (west) at the next split, go forward (west) then immediately turn right (north). Follow this down and around and you will reach the one of the doors activated by the levers you pulled.
+• Proceed through the door. At the split, go forward (south). There is a Mana Blight trap at the bend before the ramp. Jump over to avoid or be prepared to recover your mana. Head down the ramp and you will reach the chamber of the Shendolain Crystal.
+• Kill the Shendolain Crystal and loot the Shendolain Gem. It drops 5 crystals in total.
+## Part 4: Rewards
+• Head to Al-Arqas. The reward NPCs are found on the upper balcony of the jeweler's shop House of Treasure.
+• Hand the crystal to the NPC that corresponds to the reward you want:
+• Give the crystal to Gerloc the Defender to receive the Shendolain Crystal Shield.
+• Give the crystal to Gervena the Oblique to receive the Shendolain Crystal Orb.
+• Give the crystal to Gersan the Sureshot to receive the Shendolain Crystal Bow.
+• If you want a crossbow instead, obtain a Crossbow Stock from Barnar the Tinker and attach it to the bow to create the Shendolain Crystal Crossbow.
+• If you want an atlatl instead, give the bow back to Gersan the Sureshot Shendolain Crystal Atlatl.
+@@608
+## Walkthrough & Notes
+• From the Singularity Caul portal drop, run to 91.8S 92.7W and clear the mobs underneath the Shadow Spire. This will trigger another spawn to appear, which you must defeat to trigger the third and final spawn of Isin Dule's Lieutenants.
+• Lieutenant Beraxis
+• Lieutenant Yezusthule
+• Lieutenant Shenza
+• Kill all 3 and then enter the portal that spawns beneath the spire.
+• Climb the stairs to the top of the tower, where you'll find Captain Faalx.
+• When Captain Faalx is killed, a portal to the Spire's Head opens above you on the ceiling. Double-click it to enter.
+• Note: The portal can be difficult to see, it looks like a black swirling mist on the ceiling.
+• Kill the Shadow Cyst, and loot a Boney Lump of Flesh (key) from its corpse.
+• The Cyst casts the spell Black Madness that reduces all skills by 30% for 1 minute. It also spawns a group of Shadow creatures when its health reaches 50%.
+• Use the Boney Lump of Flesh to open the Fleshy Trove on the ledge nearby.  It contains the Shield of Isin Dule and the untranslated text, Fleshy Lump (Isin Dule's Orders).
+• If you have no use for the shield, you can hand to to Sarkin Killcrane at 61.9S, 51.5W in Wai Jhou an experience reward.
+@@609
+## Overview
+• You only have to flag for the dungeon once (Steps 1 and 2).
+• The Repugnant Eater Kill Task is recommended while doing this quest.
+## Walkthrough & Notes
+• Run due west to the Granite Quarry at 11.8S 39.0E, there is no portal, just an open entrance. Stick left until you find the Underminer Leader who drops the Underminer Notes.
+• Return the notes to Adrana in Yanshi who will flag you for the next portal.
+• Return to the Granite Quarry but this time stick right to the portal to the Yanshi Lower Undermine. Stick right again. At the end of the lower mine is a portal to Yanshi Upper Undermine.
+• Stick left and continue climbing up to the top where you'll find the Yanshi Swarm Matron that drops the Yanshi Swarm Matron's Claw.
+• Return the claw to Adrana in Yanshi to receive your rewards.
+@@610
+## Overview
+Quest to obtain one of Lady Maila's elemental stones (also known as Atlan Stones). The stones can be used to upgrade various weapons and armor:
+
+• Minor and major stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+• Major stones can be used to upgrade Shadow Armor.
+• Both the stones can also be given to an Agent of the Arcanum for a Writ of Refuge (you need 1 major stone or 2 minor stones for the writ).
+• The minor stone is weaker than the major stone and therefore much easier to obtain.
+## The Major Shivering Stone
+• From the vault entrance room, go straight ahead into the east passage and hug the right wall. At the end you should come to a ledge looking into a large room with rock formations, jump down and head east into the passage behind the rock.
+• At the end of the passage you will come out onto a catwalk back in the first area. Follow the path around to a ledge and jump across to the north catwalk.
+• Now follow it west ignoring the bridge to the north and at the end shift jump across west to the catwalk. From here, follow the path north to the final area.
+• You should now see a lever on the wall to your right. Pause for a moment and use your bracket keys to search for more levers. You should pick up two more levers to your left across the gap, the passage with the levers is blocked by metal grating. One of these levers opens the wooden door to the north and to the room with the stone.
+• The wall lever to your right opens the door to the area behind the grating. Once you pull it, you need to run back along the path you just came from and it will lead to that area.
+• Once you have pulled the lever on the left wall behind the grating (other lever closes the metal door here), run back one last time and jump across into the room for the Major Shivering Stone.
+• You can take Textbook (Atlan's Treatise) and Elaborate Scroll, that is found with the stone, to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+## The Minor Shivering Stone
+• To get to the igloo quickly, start in Holtburg and take the Holtburg Wilderness Settlement portal from Holtburg at 40.2N, 35.1E, this will drop you only a short run from the igloo at 42.7N, 49.8E.
+• Once there you will see it is surrounded by Frost elementals, you can run right past them into the cave where you will find the Minor Shivering Stone.
+• You can take the Textbook (Atlan's Treatise), that is found with the stone, to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@611
+## Walkthrough & Notes
+• Kill 40 Shoguth Moarsmen at Moarsman City.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Gavin Hammerstone tells you, "Greetings, I have an assignment for you, should you wish to prove yourself further to our glorious Society."
+  Gavin Hammerstone tells you, "There is a Moarsman City rising from the ocean on the Southern Direland Shores, South East of Candeth Keep. The Blighted Moarsmen there have been raiding our cities and causing trouble all along the coasts. I believe they are just warming up for something worse."
+  Gavin Hammerstone tells you, "Go to this city and kill 40 of the 'Shoguth Moarsmen'."
+  Gavin Hammerstone tells you, "Return to me when you have killed 40 of the foul things and I will reward you."
+## Completing Kill Task
+Gavin Hammerstone tells you, "Well done! Here, allow me to reward you for your assistance to our Society."
+  Gavin Hammerstone gives you 4 Celestial Hand Trade Tokens.
+  Gavin Hammerstone gives you 25 Celestial Hand Commendation Ribbons.
+  Gavin Hammerstone tells you, "I'm sure other Task Masters have work for you. Return to me in a week, and I'll have more hunting for you."
+@@612
+## Overview
+Investigate the Rynthid Infested Plains for evidence of strange emotional energy.
+
+• The dungeon for this quest is on the third set of platforms at the Rynthid Infested Plains.  Getting to the dungeon is the most dangerous part of this quest.
+## Part 1: Ascending the Platforms
+• To begin this quest, speak with Rinne Gorber at 61.6S, 63.3W at the Encampment near Rynthid Infested Plains.
+• Route: Use Rynthid Recall or take the Dangerous Portal Device from a mansion to Center of the Obsidian Plains.
+• To gain entrance to the quest dungeon, you will need to make your way up the floating platforms and through a series of dungeons on the Rynthid Infested Plains.
+• To begin the climb, run to the access ramp located at 62.5S, 65.4W.  At the third platform, perform a full power jump to the south.  Then go west one platform, north two platforms, then west again to the Path of Torment portal at 62.1S, 65.8W.
+• Inside, you will need to make you way to the Platforms of Torment portal at the end of the dungeon. The dungeon is filled with Rynthid Virindi and their helpers.
+• Begin by going through the large room and heading west. Take the south tunnel, followed by going west at the next split. Head northeast through the next large room and exit this room through the east tunnel. From there, turn right and head south and follow the hall until you come to a room with the Platforms of Torment portal.
+• Back outside on the platforms, head west down the ramp and then south.  Turn east up the ramp platform with the Path of Rage portal.  The drop is safe.
+• Inside the Path of Rage you will need to make your way to the end of the dungeon to the Platforms of Rage portal.
+• Proceed south through the 1st large room, exiting to the east. Continue east to another large room where you will take the 1st exit on the left (heading east). Stay east again at the split, and follow the halls to the Platforms of Rage portal ( unsafe drop point).
+• Outside, quickly head south and into the Spirited Halls portal straight ahead!
+## Part 2: Collecting the Shrouds
+• Next is a series of dungeons each leading to a mini boss.  There are 4 dungeons and bosses total.
+• The first dungeon is entirely linear. Make your way to the end where you will find a portal.
+• Go through the portal to begin the first boss fight with the Apparition of Bloodlust. He is weak to cold and accompanied several Deadly Spirits which die easily but cast a fire ring spell on death.  Beware of being fire vulned when killing them!  When the Apparition dies, loot a Shroud of Bloodlust (drops 9), then exit through the portal that spawns.
+• Note: The Deadly Spirits will respawn if the fight lasts for a long time.
+• The second dungeon is also linear. Whether you choose to go east or west at the path splits does not matter, just keep moving north through the dungeon until you come to another portal.
+• Through the portal is the second boss fight with the Apparition of Apathy. He is weak to fire and has several Pillar of Frosts that spawn with him.  Be sure to take out the pillars first as they can be dangerous.  Kill him and loot a Shroud of Apathy then take the portal that spawns.
+• Note: If attempting the quest alone or with a small group, you can back up from the drop and move into one of the corners.  From here, only 1 of the pillars can shoot spells at you.  The boss will eventually come and attack you.  Stay dispelled to avoid taking major cold damage from the spells.
+• The third dungeon is not linear like the previous 2. Head west from the drop, take the path south, take the 2nd hallway going west, then head east to the portal.
+• Beyond it is the third boss, the Apparition of Envy, who is weak to lightning.  He spawns with several Acidic Tendrils.  Beware of missile attacks and void magic during the fight.  Kill the Apparition for a Shroud of Envy then take the portal that spawns.
+• The fourth dungeon is entirely linear again. Towards the end of the dungeon, you reach 4 long rooms that shoot wall spells as you run through them.  Each of these rooms corresponds to one of the four elements and has a Virindi (Flame Spirit, Acidic Spirit) before it which casts the corresponding vuln spell.  Be careful if you get vulned.
+• Eventually you will come to a portal, leading to the final boss, the Apparition of Spite.  He is weak to acid, but also counterbuffs when debuffed.  He spawns with Malicious Spirits, Rynthid Virindi similar to the ones in the first boss, except that they cast lightning ring spells on death instead of fire.  Kill the last boss for a Shroud of Spite, then take the portal that spawns.
+• You will find yourself in a room with legendary chests, and 4 large crystal "Annex". Each crystal is colored to match the shroud that you need to hand to it.  Make sure you hand the correct shroud to the correct annex!
+• Ruby Annex: Shroud of Bloodlust
+• Amethyst Annex: Shroud of Spite
+• Jade Annex: Shroud of Envy
+• Sapphire Annex: Shroud of Apathy
+• Upon handing in the final Shroud, you will be rewarded with a 2 use Legendary Key and a Spirit Crystal.
+• Note: The surface portal in the middle of the room is not a safe drop!  It will drop you on the third set of platforms again.
+• Return the Spirit Crystal to Rinne Gorber at 61.6S, 63.3W for your rewards.
+@@613
+## Overview
+Quest to upgrade the Silifi of Crimson Stars. The Ruby of Crimson Night improves the attack modifier from +15% to +20%, increases speed from 70 to 50, and adds the property  of Resistance Cleaving| Electric.
+
+;Prerequisites
+• You will need a Plate Armoredillo Spine and a Shadow Fragment before you can begin the quest.
+## Walkthrough & Notes
+• Hand the spine and fragment to Maqudh al Nishadina.
+• Go to the Crypt of Crimson Night at 12.2N, 8.2E.
+• Enter the dungeon and make your way north.  In the northernmost room, kill Caravaush the Chamberlain and loot the Key to the Crypt of Darayavaush.
+• The key opens the locked door in the room where you killed Caravaush.
+• Go through that door, down the ramp and go left.
+• Kill Darayavaush the Red and loot the Key to the Chest of Darayavaush and the Ruby of Crimson Night from his corpse.
+• The key opens the Chest of Darayavaush located at the back of the room.
+• Return the Ruby of Crimson Night to Maqudh in Zaikhal to obtain the Crimson Night Gem Setting.
+• Combine the setting with your Silifi of Crimson Stars to make the Silifi of Crimson Night.
+• Note: you must have three gems in the Silifi of Crimson Stars before you can apply the setting.
+@@614
+## Overview
+Reclaim a lost relic of Ispar, the Silifi of Crimson Stars.
+## Crafting the Silifi
+• Visit Leikotha's Crypt at 10.1S 31.3E. Once inside, Speak to Leikotha to obtain a Broken Haft.
+• Route: From Samsur, take the Yinar portal at 0.9S, 18.9E. From there, run west (and slightly south) to the crypt at 10.1S 31.3E.
+• Next, visit Kayna bint Iswas in her home at 1.7S, 36.6E. Hand your Broken Haft to Kayna to receive a Repaired Haft and the text, Notes on the Silifi.
+• Route: From Lytelthorpe, take the Devana portal at 2.2N, 50.3E. From there, run east to the house at 1.7S, 36.6E
+• You can also give a Skeleton's Skull to Kayna to receive the text, The Silifi of the Crimson Stars.
+• Find an appropriate Armoredillo Spine and attach it to the Repaired Haft to create a Silifi of Crimson Stars. (Heavy Weapon skill check).
+• Note: If you fail to attach the spine, you will end up with a Broken Haft.  Bring it back to Kayna bint Iswas to have her repair it again.
+
+| Sandy Armoredillo Spine
+| Sandy Armoredillo
+| 8.5 - 17
+| align=center| +4%
+| align=center| +10%
+| align=center| (40)
+| 250 Wield
+| Bronze Armoredillo Spine
+| Bronze Armoredillo
+| 8.5 - 17
+| align=center| +10%
+| align=center| +4%
+| align=center| (40)
+| 250 Wield
+| Grey Spine
+| Freshwater Armoredillo
+| 10.5 - 21
+| align=center| +6%
+| align=center| +10%
+| align=center| (70)
+| 250 Wield
+| Shore Armoredillo Spine
+| Shore Armoredillo
+| 10.5 - 21
+| align=center| +10%
+| align=center| +6%
+| align=center| (70)
+| 250 Wield
+| Island Armoredillo Spine
+| Island Armoredillo
+| 14 - 28
+| align=center| +10%
+| align=center| +10%
+| align=center| (70)
+| 250 Wield
+| Hoary Armoredillo Spine
+| Hoary Armoredillo
+| 17 - 34
+| align=center| +12%
+| align=center| +12%
+| align=center| (70)
+| 300 Wield
+| Plate Armoredillo Spine
+| Plate Armoredillo
+| 30 - 60
+| align=center| +15%
+| align=center| +15%
+| align=center| (70)
+| 350 Wield
+## Rubies
+• Choose three rubies and attach them to your Silifi of Crimson Stars to add spells to it. Any rubies you don't use can be handed to Leikotha for an experience reward.
+• Weapon Upgrade: Complete the Silifi of Crimson Night Quest to gain a 4th gem that gives your axe improved attack modifier, speed and the Crushing Blow and Resistance Cleaving properties. It also increases the weapons spells to level VII.
+## The Ruby Al-Khur
+Spell: Blood Drinker VI
+• Weathered Red Key required. This is located in the Skeleton Bunker at 24.8S, 19.7E.
+• Route 1: From Facility Hub, take the Mosswart Maze portal (25+). From there, run northeast to the bunker at 24.8S, 19.7E.
+• Route 2: From Uziz, take the West Uziz Settlement at 24.9S, 29.8E. From there, run west (and slightly north) to the bunker at 24.8S, 19.7E.
+• Once the key is obtained, head to the Sylsfear Dungeon at 11.0N, 14.7E.
+• Route: From Al-Jalima, take the Unified Heart Villas portal at 5.6N, 4.2E. From there, run south-southwest to the dungeon at 11.0N, 14.7E.
+• Once in the dungeon take the first passage to your left and hug the right wall. Ignore all the side passages sticking to the main path until you reach a split. There will be a Dusty Sign to your right and an incomplete lifestone in front of you.
+• Take the left passage and use the withered key on the door.
+• In the large room, step in front of the fountain on the east wall. This will open the door in the northwest corner.
+• Enter the northwest door and kill Wari al Sha'im for the ruby.
+## The Ruby Yujazik
+Spell: Fire Protection Self VI
+• The The Ruby Yujazik is located in a Skeleton Tent at 18.4S, 12.6E.
+• Route: From Al-Arqas, take the Desert Mirage Cottages portal at 33.4S, 13.1E. From there, run south-southwest to the tent at 18.4S, 12.6E.
+• The ruby is dropped by the Skeleton Lord here.
+## The Ruby Sulmada
+Spell: Coordination Self VI
+• The The Ruby Sulmada is located in the Amiantos Bethel.
+• Route: From Uziz, take the Broken Sword Bethel Settlement portal at 24.8S 29.8E. From there, run west (and slightly north) to the dungeon at 16.3S, 35.1E.
+• Once you portal in, turn to your left and notice the lever on the wall. This lever opens the timed door that gives access to the Skeleton Lord and the ruby.
+• When ready pull the lever and head east - jump down and take the southeast passage. Go left in this room and north down the ramp in the third room, you should now be in a room with bridges.
+• Jump down below the bridge to the south and hug the right wall up a ramp and hopefully through the wooden doors before they have shut.
+## The Ruby Mahwan
+Spell: Defender VI
+• The The Ruby Mahwan is located in the Grievous Vault.
+• Route: From Uziz, run southwest to the dungeon at 25.8S, 27.3E.
+• From the drop head past the portal and jump down into the side openings. Head north and then west through the wooden doors and take the ramp to your immediate right.
+• Follow the passage around and jump down into the east pit. Then take the third passage to the north and around before jumping into another pit. From here, go west through the doors and jump down, you will see a level to your right and the final pit.
+• Make sure that you pull the lever before jumping down. Quickly head northeast past the portal into the room with the Greater Mu-miyah, kill it and loot the ruby.
+## The Ruby Al-Shajar
+Spell: Lightning Protection Self VI
+• The The Ruby Al-Shajar is located in a Skeleton tomb at 18.4S, 21.3E.
+• Route: From Uziz, head to the Djebel al-Nar Cottages portal at 25.0S, 29.8E. From there, run south to the tomb at 18.4S, 21.3E.
+• Head down the stairs and go left down a level then up again, the ruby is found on the Skeleton Lord.
+@@615
+## Walkthrough & Notes
+• Kill 25 Silver Scope Troopers at the nearby Inner Sea Gear Knight Invasion Area at 36.7S, 7.3E.
+• Return to Lieutenant Faen for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@616
+## Overview
+Obtain the Silver Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Pits at 1.3N, 91.8E.
+• The Silver Tusker Tusk is dropped by Silver Tuskers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@617
+## Walkthrough & Notes
+;Part 1 - Northern Infiltrator Keep (Shield of the Simulacra)
+• Head to the Northern Infiltrator Keep at 15.4N, 5.0E, near Zaikhal.
+• Proceed to the end of the dungeon and destroy the Northern Infiltrator Master.
+• Loot the Shield of the Simulacra and the Northern Infiltrator Message Shard from the corpse.
+• Hand the message shard to Diyas al-Yat for your experience reward and the translated text from the shard.
+
+;Part 2 - Southern Infiltrator Keep (Helm of the Simulacra)
+• Head to the Southern Infiltrator Keep at 52.3S, 24.9E, near Khayyaban.
+• Proceed to the end of the dungeon and destroy the Southern Infiltrator Master.
+• Loot the Helm of the Simulacra and the Southern Infiltrator Message Shard from the corpse.
+• Hand the message shard to Diyas al-Yat for your experience reward and the translated text from the shard.
+
+;Part 3 - The Asteliary (Asteliary Orb)
+• Head to The Asteliary at 10.2S, 17.5E, near Samsur.
+• Proceed to the end of the dungeon and destroy The Crafter.
+• Loot the Asteliary Orb, the Asteliary Crafter's Message Shard and the Asteliary Gem from the corpse.
+• Hand the message shard to Diyas al-Yat for your experience reward and the translated text from the shard.
+
+;Part 4 - Upgrades
+• Combine the gem with either the Shield, Helm, or Orb to upgrade it. Note: The timer to pick up the gem is 20 hours, however the gem is tradeable so it can be acquired with other characters. Only imbue the item with the character who you intend to use it with - imbuing an item stamps it with a spells can only be activated by crafter restriction.
+• Imbued Shield of the Simulacra
+• Imbued Helm of the Simulacra
+• Imbued Asteliary Orb
+@@618
+## Overview
+• Note 1: Everyone must be flagged for Singularity Caul to complete this quest. See Caul Flagging for details.
+• Note 2: Someone in your group will need to have Lockpick to complete this quest.
+• Note 3: The three dark ring rewards share the same timer and cannot all be picked up. Make sure it's the ring you want before you loot it (see rewards).
+## Part 1: Caul Asylum
+• From the Caul drop, head to the Caul Asylum at 94.8S 91.0W.
+• From the drop, Lockpick the door to the North and run through the linear dungeon (always going down) until you get to a large room behind a locked gate.
+• Unlock the gate to the large room, and head to the South exit.  Unlock it and head down the ramp.
+• From the split, take the West hallway until you get to a room with The Gatekeeper. Kill him and loot an Asylum Chest Key (one per group needed).
+• Backtrack to the split.  One person (with lockpick) should now head back through the large room, and up the first ramp.  Take all lefts until you reach a room with a locked door and an Asylum Chest inside. Use the Asylum Chest Key on the chest and loot the Asylum Key, then rejoin the group.
+• The group should now take the east hallway to a large room with a locked door.  Use the Asylum Key on the locked door and enter the portal to the Caul Athenaeum.
+## Part 2: Caul Anthenauem
+• From the drop, take the Northeast ramp up.  Take the first ramp up on your left, and continue until you reach a 3-way split.
+• You must now access the portal to the Caul Sanitorium, which is located behind a locked gate in the first hallway after taking a right at the 3-way split.
+• Long Route: You must find The Sage, who always spawns in the southeast corner room on this level. He drops an Athenaeum Key, which is used to unlock the gate to the Caul Sanitorium portal.
+• Short Route: You can use the PKLite exploit to bypass the locked gate.
+• Once the gate is open, jump accross the portal walkway and use the Caul Sanitorium portal.
+## Part 3: Caul Sanitorium
+• In this part, you need to find the real portal to Aerbax's Antechamber. Only 1 portal is real and all portals are named "Caul Sanitorium".
+• From the drop, run down the portal staircase, and jump across to the Southeast platform
+• Tip: Its easiest to jump from the portal staircase to the Southwest platform, back to the center pillar, and then to the Southeast platform.
+• From here, take the ramps down, take your first right, and then the first cutback to your left.
+• Now hug the left wall, take the ramp up, and follow the long straight hallway until you dead-end into a split.
+• Take the hallway on the left (Southeast), and use this portal to enter Aerbax's Antechamber.  NOTE:  All portals are labeled with Caul Sanitorium name, there isn't a uniquely named "Aerbax's Antechamber".  Take the Caul Sanitorium portal that is the second one on the left.
+## Part 4: Aerbax's Antechamber
+• From the drop, you'll need to use a series of levers (see map) to open the South gate.
+• Tip: You can use the PKLite exploit here to bypass the levers and save time.
+• Head down the ramp and take a right at the split. Follow the linear dungeon.
+• Note: 2 doors along the way will require you to use a lever, which are behind locked doors just around the corner.
+• Once you open the last gate, jump down and take a right, where you'll find a group of Shadows.  Kill them and then hit the lever on the South wall.
+• Enter the room to the North and kill the The Auditor. Loot the green Asylum Chest Key (Auditor).
+• One person also needs to get the blue Key (Auditor) from the The Auditor to open the final door.
+• Once everyone has their Asylum Chest Key, take the Northeast exit and work your way back to the portal drop.  A lever on the way opens the North door.
+
+• From the drop zone, take the North ramp down, but be sure to jump over the base of the ramp (at the intersection) to avoid the dispell trap.
+• Note: If you forgot to hit the lever on the way, you can also use the PKLite exploit to open the North door.
+• From the intersection, your first left, and then your first right will take you to the final room.
+• Note: You must use a lever to open the locked gate here.  The locked door to the Northeast provides access to the lever in the room to the Northwest, which subsequently opens the door to the North.
+• Use the Key (Auditor) (from the The Auditor) to open the final room, which contains a number of Sanatorium Chests.
+• Use your Asylum Chest Key on any of the Sanatorium Chests to obtain the Recall to the Singularity Caul scroll.
+## Items
+• Recall to the Singularity Caul
+
+One of the following:
+• Dark Amber Ring
+• Dark Ruby Ring
+• Dark Sapphire Ring
+@@619
+## Overview
+Quest to gain one of Candeth Martine's Virindi Slaying weapons.
+
+• Completing the first part of the quest requires a Sturdy Iron Key and completing the second part of the quest requires Lockpick skill.
+• The 1st part of the quest gets you the base weapon, which has the unfavorable Destroyed on Death property.
+• The 2nd part of the quest removes the Destroyed on Death property, but keeps the stats the same.
+• The 3rd part improves the stats and increases the wield requirement.
+• The 4th and final step improves the spells, bonuses, and adds Armor Cleaving to weapons or a bonus percent damage to wands while again raising the wield requirement.
+## Part 1: The Base Weapon
+• First you must obtain a Tattered Virindi Cloak. This is dropped by Mosswart Mire-Witches, but only special spawns of them. You must find a group of 5 Mire-Witches with no other types of mosswarts. Areas to find these special spawns include:
+• The lake by Kara.
+• Route: Town Network to Kara.
+• The shores of the South Direlands Landbridge.
+• Route: Town Network to Qalaba'r, Qalaba'r to Land Bridge Villas.
+• Adjamaer.
+• Route: Town Network to Kara, Kara to North Adjamaer Cottages or South Adjamaer Cottages.
+• Once you've found a Cloak, take the Freehold (portal in the East wing (Sho) of Town Network). Just to the northwest is the dungeon A Mosswart Hideout at 72.7S, 90.7E.
+• Once in the Hideout, head west and hug the right wall. After going down 2 ramps you'll end up at the Chest.
+• Open the chest with a Sturdy Iron Key and loot the Virindi Essence (Blue). There is a 20 hour timer on the essence. Use the Virindi Essence on the Tattered Virindi Cloak to get a Glowing Virindi Cloak.
+• Go to the Moss Chamber near Zaikhal at 14.1N 0.7W.
+• Down east ramp from big hall, stay all rights, thru door, down several right turning ramps, continue rights until you see Gragghk in between two big wooden ramps.  Moss Chamber portal located in South wall.
+• Go in that portal and give the Glowing Virindi Cloak to the Virindi NPC that is standing behind the item you want to get your Singularity Weapon. The item will be destroyed if you die, however you can make it permanent as described in the next section.
+
+| Atlatl - Missile Weapons
+| Atlatl Minion
+| Axe - Heavy Weapons
+| Beaten Virindi
+| Bow - Missile Weapons
+| Bow Minion
+| Crossbow - Missile Weapons
+| Crossbow Minion
+| Dagger - Finesse Weapons
+| Dagger Minion
+| Mace - Light Weapons
+| Conquered Virindi
+| Spear - Heavy Weapons
+| Leashed Virindi
+| Staff - Heavy Weapons
+| Staff Minion
+| Sword - Light Weapons
+| Tamed Virindi
+| 2 Handed - Two Handed Combat
+| Yoked Virindi
+| Unarmed - Finesse Weapons
+| Unarmed Minion
+| Wand (Life Magic) - Life Magic
+| Life Magic Minion
+| Wand (War Magic) - War Magic
+| War Magic Minion
+## Part 2: The Bound Weapon
+• Travel to the Black Dominion dungeon at 88.6S 25.9W on the South Landbridge. To get there you can take the South Direlands Portal west of Mayoi on a hill at 62.2S 77.1E. From the drop run south to the coast, then follow the shore due east to 88.6S 25.9W.
+• Inside the dungeon, go east until you come to books shelf area, go to southeast corner of the book area and down to the east. Pick the 40 resistance locked door. Go South, sticking left, until you come to a jump. Warning, there are lots of hollow minions, so if you are a mage you might want to hold a shield for this part, they are low level (level 85 Terebrous Hollow Minion) but a lot.
+• Jump down and take the hallway in the Northeast corner going East, just after you get into the hallway turn North and down where you'll jump down into a large octagon shaped room.
+• Go south down a few more jumps and you'll come to the final octagon shaped room with an exit portal and the Virindi Castaway NPC. Give him your singularity weapon/caster and don't move until he gives you back a Bound version. Now the item will not be destroyed on death. Take the exit portal to get out quickly.
+## Part 3: The Ultimate Weapon
+• Travel to Martinate Holding at 59.6N 77.1W on the Tuatara Plains on northern Marae Lassel.
+• Route: Take the South wing (Annex) of the Town Network to Danby's Outpost. Then go northeast past the fort and take the Central Tuatara Plains Portal at 23.9N 28.0W. Run north to the dungeon at 59.6N 77.1W.
+• There is a dispel trap near the start of the dungeon, and a mana trap at the end before the last group of virindis. See Maps for locations.
+• Sticking left will get you to the end of the dungeon where you'll find a virindi NPC, the Executor Assistant. Give him your Bound Singularity weapon and he will return an Ultimate Singularity weapon.
+• Speak to the assistant to receive A Journal by Martine.
+## Part 4: Further Upgrading the Quest Weapon
+• Purchase a Weapon Upgrade Kit Containment Gem from Colosseum Coin Collector, Hisham al-Evv, Panhsj, Lintareal or Hurnmel the Smith.
+• Use the gem to obtain a Weapon Upgrade Kit (givable/tradeable) and add to the ultimate weapon to create the upgraded version.
+
+Notes
+• Gragghk at the end of part 1 drops a Torn Mosswart Shroud, you can apply the Virindi Essence (Blue) to this shroud to create the Glowing Mosswart Shroud. The glowing shroud can be given to the Broken Virindi in the Moss Chamber for 5 Diamond Scarabs.
+@@620
+## Walkthrough & Notes
+• Kill 150 Sishalti Slithis.
+• Return to Zava bint Laurma for your rewards.
+
+;Rewards
+• Sishalti Slithis include Sishalti Tentacles, Sishalti Tendrils, and Sishalti Eye Stalks.
+• The best place to hunt them en masse is in the Tunnels to the Harbinger (the Vincadi side) near Yanshi. Entering his dungeon requires handing a Harbinger Item to Vincadi in order to be flagged to enter the dungeon.
+@@621
+## Overview
+Old quest that was good fun to do with a fellowship and offered some good loot at the end. Now the quest is only really worth doing for the Skull of High Acolyte which is required to gain access to the Mines of Despair for the Focusing Stone Quest.
+## Part 1: Portal to the Acolyte Towers
+• To start this quest head to Qalaba'r and use the Land Bridge Villas portal at 74.8S 17.8E.
+• From there run to 88.4S, 10.6W.  (Note: unless you have more than 200 health and a reasonably high jump, it would be a good idea NOT to jump down behind the Villas. Even at 165, my mage took more than 140 points of impact damage and she was fully buffed.)
+• Kill the lich outside of the middle (East) tower. Its death opens the door. Run to the top and pull the lever. This will open the door to the highest (North) tower. Enter the highest tower which spawns a group of liches and undead, kill the lich that is taller than the other undead to open the door to the lowest (South) tower.
+• Run down and go inside to trigger a Lesser Acolyte to spawn outside. Kill the Acolyte to spawn the portal.  Enter the Soul Fearing Vestry Portal.
+## Part 2: The Acolyte Towers
+• From the drop turn right, follow the passage, look for a button in an alcove to your right. It opens a door to the right further down the passage. Straight across from the open door is another locked door. To open it, go up the ramp and run around the wall to a room full of zombies. Pull the lever in the back of the room.  Run back down through both doors.
+• Head north down the ramp. At the "T" turn left, then right, heading north. Ignore all side passages til the next "T". Turn left, then right, heading north into the final room and the first Lesser Acolyte.  Kill him to spawn a portal to the next dungeon.
+• From the drop, go west 'til you get to a locked door on the right. To open it, there is a corridor (just around the corner) on the south wall.  Hug the right or west wall, the button is located across the bridge at the end of a short corridor to the right. In order to make the run back easier, you may want to kill everything on your way to the button.
+• Back to the door, and down the ramp. At the "T" turn right then north up the ramp to a ledge. You must jump across to the room with the lever. After pulling the lever, jump down and go to the west around a wall to a ramp. Go down the ramp and through two doors. The second Lesser Acolyte awaits. Kill him to spawn a portal to the next dungeon.
+## Part 3: The High Acolyte
+• From the drop use the west corridor, then up the ramp and north 'til you hit a dead end. Go through the door to the right, then north up a ramp. Follow the corridor around 'til you're once again heading north down a ramp. Turn left, then left again, there is a button in an alcove to your right. It unlocks a door on the south wall behind you.
+• Follow the corridor to the High Acolyte. Kill him to spawn a portal.
+• But, wait! There's more! Make sure that everyone loots a Yucky Key and a Skull of High Acolyte. Since the High Acolyte only drops one Yucky Key and Skull per death, you'll have to wait for respawn.  The respawn is about 5 minutes.  After everyone has their skull and key, use the portal.  The Yucky Key has 4 uses. The Small Chests are located across the hall from the surface portal.
+• Take the Skull of High Acolyte to Le-Ai Rea located at 75.9S 57.3E. He gives a Golden Key and Le-Ai Rea's Key for each Skull of High Acolyte. These keys are needed for the Focusing Stone Quest.
+@@622
+## Overview
+This quest is the original quest at the Lost City of Neftet.  It features the prominent temple up on the cliffs for the final dungeon.  Due to having to repeat the flagging portion each time, this quest tends to not be very popular.
+## Part 1: Sand Caves Flagging
+• Speak to Nephthys inside the tent to get the Scrying Rod.
+• Use the Scrying Rod on top of the cliffs. This will cause a Mu-miyah Device to spawn, and when it does, use the device to flag for the next stage of the quest. You will get a message about it shocking you. The device moves around, and can be found at 1 of 4 locations (See map below). When you use the rod near one of the possible areas, a green message about "wind whipping through the chasms" will appear.
+• 21.7S 8.0E
+• 20.0S 7.1E
+• 21.7S 7.4E
+• 19.8S 8.0E
+• Note: A common pitfall on this quest is not being able to find the device up on the cliffs.  Note that the message about the "wind whipping through the chasms" is given at each of the possible locations where the device can spawn.  Many people get the message and believe they are in the correct location when they really are not.  A good strategy is to go the exact coordinates shown above and use the Scrying Rod 2-3 times within those coordinates.  If the device does not spawn, move on to the next coordinate location.
+• Return to the tent and talk to Nephthys to receive the first reward.
+## Part 2: Temple Flagging
+• Now you need to go into the Sand Caves dungeon. There are multiple portals found on top of the cliffs along the western edge that all drop at the same place (safe drop).
+• There are multiple portals which drop at different locations within the dungeon.  This appears somewhat random, but has been stated by the devs that it is not fully random.  The exact mechanics of how the portals work is unconfirmed.
+• Run around the dungeon until you find a room with a Mu-miyah Soothsayer and Mu-miyah Channeller. There are 5 possible rooms where they can spawn and the dungeon is a maze with rocks that randomly spawn to block passages. The dungeon is filled with Mu-miyah, Armoredillos, A'nekshay, and Golems. The dungeon portal is recallable if you die.
+• Loot Red Destabilizing Crystal and Yellow Destabilizing Crystal off the Soothsayer and Channeller.  There are 6 of each crystal per spawn.
+• Leave the dungeon and find the Mu-miyah Device again using the Scrying Rod.  It may or may not be in the same location as previously.
+• Hand the crystals to the device and it will give you the second reward and flag you for Temple entrance. Nephthys will spawn next the device and direct you to enter the temple. Speaking to her is not required.
+## Part 3: Inside the Temple
+• Now go to the Temple dungeon portal (Portal is recallable) on top of one of the cliffs.
+• Kill every creature on the lower levels in order to open the doors to the wings at the top of the stairs above the huge statue. The only creatures in the dungeon are Mu-miyah and A'nekshay.
+• Note: The doors will only stay open for 20 minutes.
+• Once the creatures in the wings are all dead the doors to the next level will open.
+• Note: It appears that only the Mu-miyah Grand Vizier and Bak'tshay Lady trigger the final set of doors. There is no need to clear the upper wings completely if these creatures can be killed.  However, it is very difficult to kill them without killing everything else.
+• Go back to the top of the main stairway, enter the final set of doors, and kill the Mu-miyah Slave Master. When you attack him a bunch of guards will spawn but focus on the Slave Master because the guards disappear when the Slave Master dies. The doors to the room close when you attack him, but will open again when he dies.
+• Use the bookcase in the room on the left to spawn the reward NPC in the room on the right.  Note that the NPC does not appear on the radar.
+• Talk to him for the final reward.
+
+• Quickly run to the beginning of the dungeon and take the right hallway (from the entrance) on the first floor.  You'll find a path that was previously blocked by books. Now that it's cleared, run down the hall to pick up a Large Tome which is part of the Strathelar Royal Cloak Quest.
+
+Notes
+• Once you reach the upstairs area, creatures start dropping the following keys to chests also located on the same floor. The keys also have a repeat timer.
+• Sandstone Mixed Key used to unlock the Mixed Equipment Chest
+• Sandstone Armor Key used to unlock the Armor Chest
+• Sandstone Weapon Key used to unlock the Weapon Chest
+• Sandstone Magic Key used to unlock the Magic Chest
+## Opening Dialog
+Nephthys tells you, "The Sand Kings took control of our temple and began enslaving our people inside. Those of us who have managed to stay out of their grasp have not been able to gain access. Our hopes of freeing them have slowly turned to despair."
+  Nephthys gives you Scrying Rod.
+  Nephthys tells you, "My research has led me to believe that the Mumiyah have a hidden device somewhere in these cliffs that is blocking our entry."
+  Nephthys tells you, "I have been working on a Scrying Rod which may allow us to discover the device in hopes of figuring out a way to disable it. Unfortunately, I have yet to be able to locate their device as I fear they move it regularly."
+  Nephthys tells you, "Please, take this Scrying Rod and see if you can find that device and hopefully bring us one step closer to our freedom."
+## Rewards Dialog
+Nephthys tells you, "The device has been discovered? Excellent. Now I must discover a way to disable it."
+  Nephthys gives you Mana Forge Key.
+  You've earned 5,000 Luminance.
+  You've earned 80,000,000 experience.
+
+  Nephthys tells you, "We have discovered some caves at the western cliffs. I am hoping that there may be something useful in those caves that will allow us to better understand the device or even show us how to disable it."
+  Nephthys tells you, "If you do discover something that may allow you to disable it do not waste time coming back here. Instead disable the device immediately."
+
+  You allow Mu-miyah Device to examine your Yellow Destabilizing Crystal.
+  Using both pieces of the destabalizer you manage to interupt the energy field within the device.
+  You hand over all of your Red Destabilizing Crystals.
+  You hand over all of your Yellow Destabilizing Crystals.
+  You hand over all of your Scrying Rods.
+  You've earned 5,000 Luminance.
+  You've earned 80,000,000 experience.
+
+  Nephthys tells you, "Excellent work on destabilizing the device. Now we must find a way into the temple."
+  Nephthys tells you, "We have figured out a way into the temple at last."
+  Nephthys tells you, "There is no telling what awaits in there. Proceed with extreme caution."
+
+  Hatshepsut tells you, "I am not sure where you came from but I certainly appreciate you freeing me from this place."
+  Hatshepsut tells you, "Those Mumiyah simply came out of no where without any warning and enslaved so many of my people."
+  Hatshepsut tells you, "I can't thank you enough."
+  Hatshepsut gives you Mana Forge Key.
+  You've earned 5,000 Luminance.
+  You've earned 80,000,000 experience.
+
+  Hatshepsut tells you, "Thank you for freeing me from this prison. I am truly grateful."
+
+  Nephthys tells you, "Thank you for defeating the Slave Master. Maybe this will be the beginning of peace for our people."
+## Using Scrying Rod
+You hear the wind blow through the canyons... and then nothing.
+
+  As you reach out and touch the device a small shock strikes your hand.
+@@623
+## Walkthrough & Notes
+• Kill 15 Small Fledgling Mukkirs.
+• Head Northeast from the advocate tower towards the Small Fledgling Mukkir Nest.
+• If in Holtburg, the Small Fledgling Mukkir Nest is located at 43.5N, 36.1E, across the river.
+• If in Shoushi, the Small Fledgling Mukkir Nest is located at 31.3S 74.8E, across the river.
+• If in Yaraq, the Small Fledgling Mukkir Nest is located at 20.3S 0.2W, op top of the ridge.
+• When you arrive there will be two mukkir outside a hole in the ground. The nest is an open dungeon; there is no portal. Kill the mukkir inside.
+• Return to the Royal Guard for your rewards.
+@@624
+## Overview
+Quest to obtain one of Lady Maila's elemental stones (also known as Atlan Stones). The stones can be used to upgrade various weapons and armor:
+
+• Minor and major stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+• Major stones can be used to upgrade Shadow Armor.
+• Both the stones can also be given to an Agent of the Arcanum for a Writ of Refuge (you need 1 major stone or 2 minor stones for the writ).
+• The minor stone is weaker than the major stone and therefore much easier to obtain.
+## The Major Smoldering Stone
+• Once inside the dungeon, head through the doors and take the west passage. Don't bother jumping across the platforms, the room beyond is a dead end (unless you have very high jump skill) - instead jump down to the lower section.
+• Go south down the stairs, killing the chain casting Zefir as you go. Head down the corridor and at the split go south up the ramp and follow it along to a room with a catwalk opposite.
+• Jump across to the platform (picture), no need to shift jump as the wall beyond the chains will stop you falling.
+• Go to the end of the catwalk, jump into the north room and head up the ramp to the next set of platforms.
+• Jump across to the brown platforms aiming for the wall like before. From here simply tap jump into the corridor to the south and move on to the next set of platforms.
+• At the next jump (picture), carefully shift jump across making sure to land on the dark brown wood and not the lighter colored beam near the wall, if you land on this part you will fall straight through into the area below. Once on the platform, jump across to the east platform and then tap jump into the corridor.
+• Go up the ramp into the next area with an Inferno and two spiral staircases. Head up the stairs and jump across to the platform and then into the corridor.
+• You will come to an open room with a bridge in the middle (picture), you will need to get across to the bridge and then to the mesh wall before going up the final passage to the west. If you do not have enough jump skill to reach it, you can simply jump down and take the long route around to the bridge that way.
+• At the end of the west passage you will come to a long drop, at the bottom is the adjoining room with the Major Smoldering Stone.
+• You can take the Textbook (Atlan's Treatise) found with the stone, and the Carefully Printed Note found on the way to the stone to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+## The Minor Smoldering Stone
+• To get to the cave quickly, start in Samsur and then proceed to the Yinar settlement portal at 0.8S, 18.9E, from here it is a short run to the cave at 15.0S, 31.2E.
+• Once there you will see Embers, run right past them down into the cave and pick up the Minor Smoldering Stone.
+• You can take Textbook (Atlan's Treatise), that is found with the stone, to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@625
+## Overview
+Lila Fiori needs fresh Snow Lilies for the Grand Mother's order but has run out. Help her by gathering 3 Lilies from the Isle of Ruin near Eastwatch.
+## Walkthrough & Notes
+• Snow Lilies spawn on the landscape and when you used them they generate a spawn of four creatures| an Insolent Penguin, 2 Bloated Eaters, and a Mudwort Thrungus.
+• Each of these creatures has a chance of dropping a Snow Lily.
+• When you have three Lilies, return them to Lila to receive your rewards.
+• Note: You may also bring single Snow Lilies to Fiun Gaya at 89.1N, 47.6W for a lesser xp reward (no repeat timer).
+## Dungeons & Maps
+No quest dungeons.
+@@626
+## Walkthrough & Notes
+• Kill Snow Tuskers in the Frozen Valley area and collect 10 Snow Tusker Blood Samples.
+• Return to Archmage Ichihiri and give him the samples to receive your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Archmage Ichihiri tells you, "You may be able to help me."
+  Archmage Ichihiri tells you, "I am here collecting samples from these odd Snow Tuskers, in order to single out what has been done to them.  It may give us clues to all of the strange creatures being created here."
+  Archmage Ichihiri tells you, "If you could bring me 10 samples of Snow Tusker Blood, to aid in my research, and I will gladly reward you."
+## Completing Quest
+Archmage Ichihiri tells you, "You may be able to help me."
+  Archmage Ichihiri tells you, "I see that you have gathered 10 vials of blood from these Snow Tuskers."
+  Archmage Ichihiri tells you, "Perfect.  I'll add these samples to my research.  Hopefully, we'll be able to learn something."
+  You hand over 10 of your Snow Tusker Blood Samples.
+  You've earned 7,000,000 experience.
+  You've earned 5,000 Luminance.
+  Archmage Ichihiri gives you Aged Legendary Key.
+  Archmage Ichihiri gives you Aged Legendary Key.
+  Archmage Ichihiri gives you Aged Legendary Key.
+  Archmage Ichihiri gives you Aged Legendary Key.
+  Archmage Ichihiri gives you Aged Legendary Key.
+@@627
+## Walkthrough & Notes
+• The Hunter will ask you to hunt:
+• 20 Snow Tuskers.
+• 20 Snow Tusker Warriors.
+• 10 Snow Tusker Leaders.
+• Return to the Hunter when you have completed some or all of the tasks for rewards.
+
+;Notes
+• Snow Tuskers drop Snow Tusker Blood Sample that can be used in the quest| Snow Tusker Blood Collection.
+## Dungeons & Maps
+No related dungeons.
+@@628
+## Overview
+Collect the tusk of a Snow Tusker Leader from the dungeon and return it to Brighteyes the Tailor.
+## Walk Through
+• Head to the Tusker Den at 84.3N, 6.4W.
+• Route: Tou-Tou to Snowy Valley portal
+• From the drop head east making your way through tunnels with Snow Tuskie and Snow Tusker Leader.
+• Except for the tusker tusk room, the spawn is widespread and small, so the quest is relatively easy to solo.
+• In the first big room, head North through one room to the second with 3 more tuskers and take the south west exit.
+• In the next large room, take north west exit and continue through the halls (all 1 way) until you come to a large room.
+• Cross the large room heading East, and turn north at the Surface Portal.
+• Ahead is a large room with 10-12 tuskers. Kill Snow Tusker Leader's until you see a green message about knocking a Snow Tusker Leader Tusk off.
+• Loot the Snow Tusker Leader Tusk and return to Brighteyes the Tailor at 2.2N 95.6E in Oolatanga's Refuge on Aphus Lassel for the rewards.
+@@629
+## Overview
+Help the inhabitants of Frost Haven by defeating the homicidal Magma Golem, Scold.
+## Walkthrough & Notes
+• From Frost Haven, head to Mount Ingot at 67.7S, 25.5E.
+• Run to the bottom of the dungeon (linear) and kill the Scold. (Weakness for Scold-Cold)
+• When the Scold dies, Scold Chunks will spawn. Kill them.
+• When the Scold Chunks die, Scold Lumps will spawn.  Kill them too.
+• Loot a Scold's Heart from the corpse of the Scold Lump and return it to one of the various NPCs in Frost Haven for a unique reward.
+@@630
+## Overview
+Feuding Societies are now going after each other by infiltrating each others basements.  Your mission, if you choose to accept it, is to sneak in, do as much damage as you can and get out.
+
+• You have 40 minutes to complete the tasks. A strong mage can complete this quest in as little as 10 minutes.
+• Only one person may attempt this quest at a time from each society.
+• If you die, you must wait until the 40 minutes is up in order to try again.
+## Walkthrough & Notes
+• Flagging. Talk to the Operations Aid in your Society's Stronghold ( In the west wing of the Faction Stronghold near the society armor NPCs.).  If the quest is available, the Aid will teleport you to a room with an Operations Specialist and an exit portal.  Talk to the Specialist, and click "Yes" only once you are ready to begin.
+• Clear Two Rooms. Run, don't fight, out of the south hallway into the main room and turn left into the west hallway taking either split past the first room and stop. Kill any spawn that followed. Then clear the side room on that split and go back to the other split in the west hall and clear it. Both small side rooms must be killed. (There is no need to kill spawns in main room you passed as you went from the south hall to the west hall.) As you approach each side room, you can lure two of the soldiers into the hallway staying out of the line of fire from archers and mages.  Once both side rooms are clear, this will open a door further in towards the west. **You need to pass the entry-way to each room in order for the door to open.
+• Supply Room. Kill the Soldier in the next room and loot the Supply Room Key on his corpse.  Unlock the Supply Room door and use the Lantern which will set the supply crates ablaze.
+• Main Keys.  Head east back to the main room and run across to the east hall and the next set of doors that have opened.  Kill the two Master Sodiers in the hallway on both sides of the split for the two Main Keys No need to kill the remaining spawns in the side rooms - saving time.  One key will unlock a door to a weapons room and the other to the locked north door in the main room.
+• Loot Weapons.  Unlock weapons room and loot Well Crafted Sword, Well Crafted Wand and Well Crafted Bow from the ground.
+• Prison Key.  Head back to the main room and unlock the remaining door before the spawn in the main room has a chance to attack you. Once inside door, head back to the split hallway in order to stay out of line of fire from main room spawn.  Bring one of the Master Soldiers out from the room into hallway and kill him looting the Prison Key he drops.
+• Free Captives.  Continue to a closed door and a "T" in the hallway.  Head right and unlock the two doors with the prison key.  Note that the prison doors are not directly across from one another.  Talk to the Captives inside to free them.
+• Vat.  Head back up and across to the Smelting Vat. There is a bug in this quest though. The door into the room with the smelting pot should be unlocked after the prisoners have been freed. Sometimes however the door will remain locked. When the door is locked there is a small chance you can wait for the prisoners to reappear, free them, and finish the quest. This bug appears to have something to do with timers not resetting from the previous questor. Place one weapon inside and it will take all three weapons, destroying them.
+• Commander and Documents.  Once the weapons are destroyed, the final door at the "T" will open where you will face a Commander. You must defeat him before you can use the Documents, otherwise you will receive a message that you do not safe with the Commander nearby. In certain cases, you can avoid killing the Commander by trapping him on the spiral staircase and simply running past to use the documents. If he is not on the top level but trapped below you will be able to use the documents without killing him. A melee character pressed for time can save several minutes with this strategy.
+• Pick up the documents that can be found by pressing the '/' key after killing the Commander and you will be portaled back to the Operations Specialist.  Talk to him to receive your reward.
+
+;Notes
+
+General Strategies
+• If you have a high base Assess Creature, you can use the Utterly Flawless Lense or Incomparable Lense to Imperil enemies quickly.
+• If you have a high base Alchemy, you can use the Alchemical Throwing Phials to Imperil and Vuln your targets.
+
+Strategies for Melees
+• Use a magic absorbing shield.
+• Do not stand toe-to-toe with the Mages in the first two rooms.  Hit one, then leave room and heal.  Come back and repeat until they are dead.
+• Use a Spectral Rare from Lord M quest.  The rare costs only 2 Lord Mhoire Coins and it raises your skill enough to kill quickly.
+• Use Dispell Gems when taking on the mages.
+• After the store room is set on fire, you do not need to worry about killing mages or archers any more.  Lure the soldiers out of each room and kill them in the hallway.
+• Do not try to heal inside the rooms with mages.  Run to the hall and heal.  The mages and archers will not follow you.
+• Use Blighted/Weeping Weapon on the soldiers.
+• Use Acid Rend Weapon on archers and Mages.
+
+Master Soldiers
+• The Master Soldiers have an extremely high melee defense and a shield. Debuffing the shield does not significantly improve damage—you must use a weapon that ignores shields.
+• If you have a Weeping weapon, you will find it difficult to hit them, even with 530+ buffed skill. You must either used a Blighted weapon (which has a higher attack modifier) or debuff their weapons melee defense modifier. Since hitting them is a challenge, using a Royal Runed Weapon is not feasible until their melee defense modifier is debuffed. If you do choose to use a Weeping weapon, make sure you use an elemental one.
+• Debuffing their weapons can be accomplished by using a Royal Runed Slashing Baton to land Futility, and then casting Wi's Folly. Note that the Master Mages will cast level 8 magic ineptitudes on you, except for Item Enchantment. A 360 buffed skill with Futility gives a somewhat decent chance to affect them.
+• If you are an archer, using a Weeping weapon and Royal Runed Weapon on the Master Soldiers is usually fine.
+
+Master Archers
+• These have an extremely high melee defense skill as well. See above strategies for countering it.
+• If you are a Player Killer, you can use a Black Page of Salt and Ash to get an additional 10% attack skill modifier.
+
+Master Mages
+• These have a higher magic defense, but a lower melee defense than the rest. A good weapon with rending capability will help.
+• They debuff magic skills with 8s, so a Spectral Rare or a Society Gem of Dispelling comes in handy if you are a mage.
+@@631
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the An Olthoi Soldier Nest at 45.2N, 76.3W.
+• Note: The Facility Hub contains a shortcut portal.
+• The Soldier Pincer is dropped by a Olthoi Soldier at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@632
+## Walkthrough & Notes
+• Head to the White Rabbit's Cave at 45.6S, 87.0W near Ayan Baqur.
+• If you can get a portal to Ancient Caves, it drops very close.
+• Kill the White Rabbit and loot a Son of Pooky's Den (Portal Gem).
+• Note: Whoever gets the kill will be instantly killed by Bunny Smite.  There is no way to avoid this.
+• Once everyone is buffed and ready, use the Son of Pooky's Den Portal Gem to summon a 1 minute portal to Son of Pooky's Den.
+• Run to the bottom of the dungeon, and kill Son of Pooky (see map).
+• Loot a Rabbit Hutch Key and use it on the nearby Rabbit Hutch for a random reward.
+• Note: Make sure your team mates don't drop their unwanted loot from the hutch onto the floor, there have been cases of it interfering with an open hutch (dropped loot appears in the hutch and then it closes).
+• If you lucky enough to receive a Lucky White Rabbit's Foot and don't want to use or sell it, you can hand it to Larry the Rabbit Master near Lytelthorpe for a title reward.
+## Videos
+|
+@@633
+## Walkthrough & Notes
+• After speaking with Hasin Lin in Sawato, run north by west to the Soul Hunter's Lair at 27.7S, 55.8E.
+• Make your way to the end of the dungeon.
+• If you wish, you can skip ahead in the dungeon by making a sacrifice. This is not required, and places a quest flag on your character as a Falatacot helper.
+• Pick up the Sacrificial Goblet and the Sacrificial Knife.
+• Use the knife on the goblet to create a Filled Sacrificial Goblet.
+• Give the filled goblet to the Altar of Urdhinivix
+• You are now flagged to enter the Soul Hunter's Chambers, a shortcut portal that leads further into the dungeon.
+• Kill the Soul Hunter and loot the Soul Hunter's Untranslated Orders. It drops 1 per kill.
+• Bring this text to Fanzen San the Translator at 39.2S 81.6E, near Hebian-To, for translation and Soul Hunter's Orders.
+• Return to Hasin Lin, and hand him the translation to get experience and a Copy of Soul Hunter's Orders.
+@@634
+## Overview
+Quest to gain the Soul Stone which, wrapped with a Bloodied Burun Hide, turns into a Burun Soaked Soul Stone.
+This gives Noble Weapons the Burun Slayer attribute. These weapons can again be turned into Regal Weapons by completing the Burun Kings quests.
+In addition, after completing the quest, you get all Salvage Spells (self and other), and, if you damned Nuhmudira before and completed all 3 dungeons, the Gem of Ardent Loyalty.
+
+How many parts you have to do to get the rewards, depends partially on if you saved or damned Nuhmudira during the Gelidite Library Quest.
+
+• If you saved her, you just need to do the Hand-Written Journal
+• If you never made a choice, you need to do Hand-Written Journal and Burial Urn
+• If you damned her, you need to do Hand-Written Journal, Burial Urn and Remains of Xi Ru.
+
+(Note that these are not the only things that influence your steps required, and your requirements may differ from the above.)
+## Walkthrough & Notes
+• Head to Nuhmudira's Hidden Cottage at 20.8S, 22.5E.
+• Route: Uziz to Djebel al-Nar Cottages at 24.9S, 29.8E.
+• Once at the cottage, go inside and use the Open Journal.
+## Part 1: Xi Ru's Chapel
+• Go to Vesayen Islands to use the Portalling Device at 83.4S, 89.8E to Xi Ru's Island.
+• From (hot) drop, run into cathedral, kill Sclavus Lords, run up up, jump on platform, turn 180 degrees, and run to the "balcony", there's the portal to Xi Ru's Chapel where you will find Camryn, Nuhmudira's Student.
+• Talk to Camryn, Nuhmudira's Student
+• Talk to the 3 "ghosts"(transparent NPCs)
+• The left ghost, Jif Loz has busts, choose Bust of Nali Valind.
+• The right one, Hevk Loz has paintings, choose Portrait of Geraine IV
+• The middle one, Kir Loz has statues up the ramp, choose Statue of Aurlanna.
+• Talk to all ghosts again, and you can go through door up the ramps
+## Part 2: Hand-Written Journal
+• Go left, lever, door, portal to Xi Ru's Library.
+• Route: Straight, button & door, room, a lever to the E-side of room opens door at opposite side, up ramp, right, room with books, right, go over a small catwalk, more rooms, a catwalk with a book, more rooms again, a door with a button, behind it a big room, use middle lever to open door on opposite side, go right, left at next intersection, button with door,
+• behind it pedestal with the Indecipherable Book (click it to get the Hand-Written Journal) and portal back to Camryn, Nuhmudira's Student.
+• Hand Camryn the book.
+## Part 3: Burial Urn
+• Door up ramps again, straight this time. you really NEED 2 people here (or a very very high jump skill).
+• Lever to go through door & portal to Xi Ru's Crypt.
+• At first intersection, go right and immediately left up a ramp. Doors, buttons everywhere. Room. another ramp, left, go up ramp, big room.
+• Here's the trick: Before you enter the room, there are two buttons. Open the door to the room, let someone go to NNW corner room, push other button, person 1 goes in, opens door for person 2, and runs to NEE corner room. Person 2 runs to dead end, there's a trigger plate there to open door NEE.
+• Always check if door is opened, otherwise you can start all over.
+• So: person 1 stands in front to-be-open-door, steps in, opens door for person 2, goes to next door. Person 2 runs to trigger plate, opens next door, runs back to big room. Rinse repeat.
+• Door sequence: 1. NNW; 2. ENE, 3. WSW, 4. NNE, 5. SSW, 6. WNW, 7. ESE, 8. SSW.
+• Last trigger plate will open the door in the middle of S wall. Person 1 gets in. To open door for person 2, the button is UP.
+• To get up, you need to shift jump 3 stepping stones that fade in and out vision the whole time. No worries, they are there all the time. Up there, person 1 opens door for person 2.
+• Fight your way to the portal. On the other side, over a half-invisible catwalk, is the Urn. Click it to get the Burial Urn.
+• Return the urn to Camryn, Nuhmudira's Student.
+## Part 4: Remains of Xi Ru
+• Again, door, this time right. Also here, 2 people needed. Lever, door, portal to Xi Ru's Remembrance.
+• Go right, ramp, open door with button, you're in a big room with platforms and a catwalk up in the air. go underneath either of the platforms and fight your way up. There's a small room with a lever. 1 person stays there. The other goes on, opens door to platform, and in the middle of the catwalk is the next door. person 1 opens that door with the lever.
+• Little shift jump to get from catwalk through door. Wait on other side near button for lever puller. Right, down ramp, down again, right, down ramp again, a door with 2 buttons. Kill the Moarsmen, use both buttons to open both doors. Room with paintings and crypt. Door to crypt can be opened simply by double click. double click Sarcophagus of Xi Ru to get the Remains of Xi Ru.
+• Portal, and back to Camryn, Nuhmudira's Student.
+## Part 5: Epilogue
+• Talking to Camryn, Nuhmudira's Student after completion will get you the Soul Stone which, wrapped with a Bloodied Burun Hide, turns into a Burun Soaked Soul Stone.
+• This gives Noble Weapons the Burun Slayer attribute. These weapons can again be turned into Regal Weapons by completing the Burun Kings quests.
+• Additionally, if you only had to do 1 or 2 of the steps, you will receive the Nuhmudira's Enlightenment and Nuhmudira's Wisdom spells (levels 1-7) when talking to Camryn along with a Gem of Arcane Corruption.
+• If you had to do all 3 steps, you will need to talk to Guard Chandler Hammett in Lytelthorpe, Guard Gabrielle in Rithwic, or Emissary Ydnew in Yanshi to receive the "normal" Salvage Spells (Arcanum Salvaging, levels 1-7). You will also receive the Gem of Ardent Loyalty, which adds a +12 Melee and +12 Loyalty cantrip to Noble Armor.
+@@635
+## Overview
+There are two Shroud Cabal Quest, the Northern Shroud Cabal and Southern, with similar quest sequence, and similar rewards.
+## Walkthrough & Notes
+• Find and defeat a Shroud Cabal Forager Captain.
+• The captain and Shroud Cabal Foragers appear in the Linvak Mountain Range. Explore the areas near Kara or Qalaba'r.
+• Loot the Forager Captain's Resonator.
+• The inscription indicates that the Resonator should be taken to the Southern Resonating Crystal at 52.6S, 46.7E, between Khayyaban and Baishi.
+• Shortcut: Baishi to Shara portal at 50.1S, 63.5E.
+• Hand the resonator to the crystal to enter the Southern Resonating Crystal dungeon.
+• Form the drop point, go generally right and up through a series of rooms and corridors
+• In the room with an altar and pink plasma, kill the Shroud Cabal Ley-Leech.
+• Loot the Ley Leech's Medallion and Ley-Leech's Orders (optional).
+• Return the medallion to Nomendar al-Rakh in Sawato at 28.6S, 59.2E for your rewards.
+## Opening Dialog
+Nomendar al-Rakh tells you, "Greetings! Have you run into any human bandits that belong to a group known as the Shroud Cabal? I represent a group of concerned Geomancers who are afraid that these renegades may pose some kind of threat, or represent a new threat to the people of Dereth... If you come across any of their artifacts, please bring them to me and I shall try to reward you."
+## Giving Forager Captain's Resonator to Southern Resonating Crystal
+You give Southern Resonating Crystal Forager Captain's Resonator.
+  As you hold the resonator against the crystal, a warm, harmonious tone fills the center of the menhir ring, and you feel yourself being pulled gently into portal space...
+## Giving Ley Leech's Medallion to Nomendar al-Rakh
+You give Nomendar al-Rakh Ley Leech's Medallion.
+  Nomendar al-Rakh tells you, "Very interesting!  This medallion can actually be used to directly siphon mana out of a node between ley lines, if one possesses the geomantic skill necessary...  Not useful to one such as yourself, you understand, but I have colleagues who would find this medallion to be valuable and informative.  All I can do is thank you with some practical experience..."
+  You've earned 5,000,000 experience.
+@@636
+## Overview
+Quest to obtain one of Lady Maila's elemental stones (also known as Atlan Stones). The stones can be used to upgrade various weapons and armor:
+
+• Minor and major stones can be used to upgrade Atlan Weapons and Isparian Weapons.
+• Major stones can be used to upgrade Shadow Armor.
+• Both the stones can also be given to an Agent of the Arcanum for a Writ of Refuge (you need 1 major stone or 2 minor stones for the writ).
+
+The minor stone is weaker than the major stone and therefore much easier to obtain.
+## The Major Sparking Stone
+• The dungeon has Amethyst Gromnies and lightning elementals.
+• From the drop take the first right, continue across the bridge, and then jump down.
+• Then follow either hall to large room. Cross the room and take the West(right) hall and follow it to another big room.
+• Take an immediate left without crossing this room and follow that path. In the next big room cross to the other side and take the north hall(right).
+• At the intersection go strait and down to another big room. Take the hall immediately on the right and down across a bridge. At the intersection go East(right) to the end of the hall and head north.
+• Go right at the intersection and right again. You should be in a square room with a path up to the West. Follow that path to a ledge and jump down to the bottom with the Major Sparking Stone and some other gems. Collect it and recall.
+• You can take the Textbook (Atlan's Treatise) found with the stone to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+## The Minor Sparking Stone
+• To get to the cave quickly, start in Mayoi take the West Mayoi Mountain Villas portal at 60.8S, 80.3E, from here it is a short run to the cave at 60.0S, 75.5E.
+• Pick up the Minor Sparking Stone from inside the cave.
+• You can take the Textbook (Atlan's Treatise) and the Hastily Scrawled Note found with the stone to Bretself the Translator in Cragstone for translation at 26.0N, 47.0E.
+@@637
+## Overview
+The search for Tamian Wilmot will uncover an ancient love story, and spear.
+## Walkthrough & Notes
+• Astara Duskshield will send you to speak to Delton Hardor at 10.7N, 59.4E.
+• Delton sends you to speak to Ji Tenxien the Tailor at 10.7N 59.2E.
+• From Ji, speak to Wylreda the Scribe at 10.6N 58.4E.
+• Now make your way back to Astara Duskshield, she will then send you to Lin.
+• Once in Lin you will find Tian Li Quan at 54.4S 73.1E.  He will give you the Journal of Tamian Wilmot.
+• Now we are off to our first dungeon, An Archive located at 63.5S 36.8E.
+• Route: A quick way to get here is to take the Ro-Nan portal outside Qalaba'r located at 74.8S 17.9E.
+• Optional: Go into the dungeon and you will find A Note from Tamian Wilmot (First Note) on the wall next to a locked door.
+• The note will tell you to go outside the dungeon and find a group of Iron Golem Guardians to the Northwest.
+• Kill the golems, one or more of them will drop a Key to an Archive.  Head back into the dungeon, go through the door and follow it to the end.
+• At the end of the dungeon you will find another A Note from Tamian Wilmot (Second Note) this one will direct you to the Aia's Tower outside Uziz.
+• Head to the Tower Base Dungeon outside of Uziz located at 34.7S 33.6E.  Go in the dungeon, follow it all the way until you reach the Upper Tower.
+• Route: Take the South Uziz Villas portal at 24.9S 29.8E and run to the Tower Base Dungeon from there.
+• About halfway up the tower you will find a Stone Plaque and another A Note from Tamian Wilmot (Third Note) besides it.
+• Pick up the note, and head up one side of the tower, at the top will be a chest holding a Glass Token Half, do the same to the other side of the tower to receive the other half.
+• Combine the halves into A Glass Token, and bring them to the room at the bottom of the tower.  Give the token to the Spear of the Given Heart to receive the Spear of the Given Heart.
+• Bring back the third note and journal to Astara Duskshield to receive your experience reward.
+@@638
+## Walkthrough & Notes
+• Kill 15 Spectral Archers.
+• Return to Sergeant Trebuus for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@639
+## Walkthrough & Notes
+• Kill 10 Spectral Claws.
+• Return to Griffon for your rewards.
+
+;Notes
+• Spectral Claws include:
+• Spectral Blade Adept
+• Spectral Blade Master
+• Spectral Claw Adept
+• Spectral Claw Master
+## Dungeons & Maps
+No related dungeons.
+@@640
+## Walkthrough & Notes
+• Kill 10 Spectral Bushis.
+• Return to Corporal Irashi for your rewards.
+## Dungeons & Maps
+No related dungeons.

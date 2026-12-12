@@ -1,0 +1,440 @@
+-- What every part of BigBrother shares: chat, settings, and taking turns with Tank.
+
+local C = {}
+
+C.VERSION = "2.2.6"
+-- The Tank that comes with this Big Brother.
+C.TANK_VERSION = "0.3.0+bb65"
+C.TANK = "network.dereth.tank"
+
+-- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
+C.lines, C.errors = {}, {}
+local function keep(list, line, most)
+	list[#list + 1] = os.date("%H:%M:%S ") .. line
+	if #list > most then
+		table.remove(list, 1)
+	end
+end
+function C.keep_line(line)
+	keep(C.lines, line, 400)
+end
+function C.error(where, err)
+	keep(C.errors, tostring(where) .. ": " .. tostring(err), 100)
+end
+
+function C.say(fmt, ...)
+	local text = select("#", ...) > 0 and string.format(fmt, ...) or fmt
+	chat.print("[Big Brother] " .. text, "system")
+	C.last = text
+	C.keep_line(text)
+end
+
+-- A short pop-up line at the top of the screen (Pyreal's toasts), as well as in chat; off with the Pop-up
+-- messages setting, and where the host has none.
+function C.toast(fmt, ...)
+	local text = select("#", ...) > 0 and string.format(fmt, ...) or fmt
+	C.say(text)
+	if C.S ~= nil and C.S.toasts == false then
+		return
+	end
+	pcall(function() ui.toast(text, 6) end)
+end
+
+-- What is going on (each step of a trip, a walk, a buff): said only in Debug mode, kept always.
+function C.info(fmt, ...)
+	if C.S.debug then
+		C.say(fmt, ...)
+	else
+		local ok, text = pcall(string.format, fmt, ...)
+		C.keep_line("(quiet) " .. (ok and text or tostring(fmt)))
+	end
+end
+
+-- Settings, kept with each character ---------------------------------------------------------------
+
+C.ITEMS = {
+	{ "taper", "Prismatic Taper", true, 300, 1000 }, { "platinum", "Platinum Scarab", true, 25, 100 },
+	{ "mana", "Mana Scarab", false, 25, 100 }, { "pyreal", "Pyreal Scarab", false, 25, 100 },
+	{ "gold", "Gold Scarab", false, 25, 100 }, { "silver", "Silver Scarab", false, 25, 100 },
+	{ "copper", "Copper Scarab", false, 25, 100 }, { "iron", "Iron Scarab", false, 25, 100 },
+	{ "lead", "Lead Scarab", false, 25, 100 }, { "diamond", "Diamond Scarab", false, 10, 50 },
+	{ "charge", "Massive Mana Charge", false, 5, 10 },
+}
+C.DEFAULT_VENDOR = "Master Raiden Stormcaller"
+-- What an added item's From says when it is bought from the default vendor.
+C.DEFAULT_FROM = "Default vendor"
+
+-- Every item kept stocked: those built in, then those the player added. Each { key, name, extra }.
+function C.all_items()
+	local out = {}
+	for _, i in ipairs(C.ITEMS) do
+		out[#out + 1] = { key = i[1], name = i[2] }
+	end
+	for _, x in ipairs(C.S.extra_items or {}) do
+		if C.S.items[x.key] ~= nil then
+			out[#out + 1] = { key = x.key, name = x.name, extra = true }
+		end
+	end
+	return out
+end
+
+C.RETURNS = { "lifestone", "journey", "portal recall", "lifestone recall", "town network", "stay" }
+C.DEATHS = { "off", "/ls to your lifestone", "Lifestone Recall spell", "marketplace", "logout" }
+
+local function defaults()
+	local s = {
+		restock_auto = true, vendor = "Master Raiden Stormcaller", return_by = "lifestone", walk_back = true, big_brain = false,
+		vendor_bank = true, withdraw_limit = 250000,
+		bank_auto = true, bank_seconds = 90, bank_stack = true, bb_watchdog = true,
+		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "",
+		fellow_auto = false, fellow_keyword = "",
+		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
+		death = "off", restock_ask = true, toasts = true, fall_share = 0, map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, fellow_delay = 10,
+		support = { health = true, stamina = true, mana = true }, member_marks = {}, follow_distance = 3, places = {}, items = {}, extra_items = {}, vendors = {}, item_count = 0,
+	}
+	for _, i in ipairs(C.ITEMS) do
+		s.items[i[1]] = { on = i[3], low = i[4], target = i[5] }
+	end
+	return s
+end
+
+C.S = defaults()
+
+-- Settings as they come, but for what the player typed in that is not a choice: places and marks.
+function C.reset_settings()
+	local s = defaults()
+	s.buff_set, s.buff_sets = C.S.buff_set, C.S.buff_sets
+	s.places, s.buffs, s.buff_profile = C.S.places, C.S.buffs, C.S.buff_profile
+	-- What the player added, and whom they buy from.
+	s.extra_items, s.vendors, s.vendor = C.S.extra_items, C.S.vendors, C.S.vendor
+	for _, x in ipairs(s.extra_items) do
+		s.items[x.key] = C.S.items[x.key]
+	end
+	s.tank_set_up = true
+	C.S = s
+	C.save()
+end
+C.loaded = false
+
+function C.save()
+	if C.loaded then
+		store.character.bigbrother = C.S
+	end
+end
+
+-- Loads the character's settings; false while there is no character.
+function C.load()
+	local ok, saved = pcall(function()
+		return store.character.bigbrother
+	end)
+	if not ok then
+		return false
+	end
+	local s = defaults()
+	s.body = type(saved) == "table" and type(saved.body) == "table" and saved.body or nil
+	s.lifestone = type(saved) == "table" and type(saved.lifestone) == "table" and saved.lifestone or nil
+	s.ls_tie = type(saved) == "table" and type(saved.ls_tie) == "table" and saved.ls_tie or nil
+	s.respawn = type(saved) == "table" and type(saved.respawn) == "table" and saved.respawn or nil
+	s.bb_fallback = type(saved) == "table" and type(saved.bb_fallback) == "table" and saved.bb_fallback or nil
+	s.bb_mode_saved = type(saved) == "table" and type(saved.bb_mode_saved) == "table" and saved.bb_mode_saved or nil
+	if type(saved) == "table" then
+		for k, v in pairs(saved) do
+			if k == "items" then
+				for name, row in pairs(v) do
+					-- Added items' keys begin with x.
+					if s.items[name] ~= nil or type(row) == "table" and string.match(name, "^x%a+$") then
+						s.items[name] = row
+					end
+				end
+			elseif s[k] ~= nil and type(s[k]) == type(v) then
+				s[k] = v
+			end
+		end
+	end
+	-- A death choice that is no longer offered goes back to the default.
+	local known = false
+	for _, d in ipairs(C.DEATHS) do
+		known = known or d == s.death
+	end
+	if not known then
+		s.death = defaults().death
+	end
+	C.S, C.loaded = s, true
+	C.save()
+	return true
+end
+
+-- The world ----------------------------------------------------------------------------------------
+
+function C.wait_for(fn, seconds)
+	local stop = os.clock() + seconds
+	while not fn() do
+		if os.clock() >= stop then
+			return false
+		end
+		task.sleep(100)
+	end
+	return true
+end
+
+function C.in_world()
+	local ok, info = pcall(session.info)
+	return ok and type(info) == "table" and info.phase == "in_world" and info.portal_space ~= true
+end
+
+function C.alive()
+	local h = game.player.health
+	return h ~= nil and (h.current or 0) > 0
+end
+
+function C.monsters_near(metres)
+	return game.world:first({ monster = true, within = metres or 20 }) ~= nil
+end
+
+-- Arrivals through portal space, counted: a recall has landed when this has risen.
+local arrivals = 0
+on("session.portal_exit", function()
+	arrivals = arrivals + 1
+end)
+
+-- How many arrivals there have been; and whether the character is in portal space, or has come through
+-- it since there were `before`.
+function C.arrivals()
+	return arrivals
+end
+function C.teleporting(before)
+	local good, info = pcall(session.info)
+	return arrivals > before or good and type(info) == "table" and info.portal_space == true
+end
+
+-- Does `fn` (a recall) and waits to land. Answers true, or false and why.
+local function recall(fn, seconds)
+	local before = arrivals
+	local ok, why = fn()
+	if ok == false then
+		return false, why
+	end
+	-- Begun within so long (in portal space, or already through it), or it did not take.
+	local function landed()
+		return arrivals > before or C.cancelled
+	end
+	local function portal()
+		local good, info = pcall(session.info)
+		return good and type(info) == "table" and info.portal_space == true
+	end
+	local begun = C.wait_for(function() return landed() or portal() end, seconds or 25)
+	if not begun or not C.wait_for(landed, 60) or C.cancelled then
+		return false, C.cancelled and "cancelled" or "the recall did not go through"
+	end
+	task.sleep(3000)
+	return true
+end
+function C.recall(fn, seconds)
+	-- (A portal stood by is not what takes the character: see portals.lua.)
+	C.recalling = true
+	local good, ok, why = pcall(recall, fn, seconds)
+	C.recalling = false
+	if not good then
+		error(ok, 0)
+	end
+	return ok, why
+end
+
+-- A command typed; answers true, or false and why.
+-- The guard against Pyreal's time budget (4 ms an entry: one event, or one resume of a task). A plugin
+-- can't time itself (os.clock() is the frame's time, the same all through an entry), so work is counted:
+-- long work calls this with what a step costs (1 = a small step, ~10 microseconds), and once an entry has
+-- had LIMIT it waits for the next frame, a new entry. Where it may not wait (not in a task) it goes on.
+local LIMIT = 100
+C.work, C.work_frame = 0, -1
+-- Whether the entry under way has little of its time budget left (Pyreal 0.5.0-preview.2 and later say,
+-- with task.budget_left; older ones don't, and the count below decides alone).
+local function nearly_out()
+	if task.budget_left == nil then
+		return false
+	end
+	local ok, left = pcall(task.budget_left)
+	return ok and type(left) == "number" and left < 1.5
+end
+C.nearly_out = nearly_out
+function C.breathe(cost)
+	local now = os.clock()
+	if now ~= C.work_frame then
+		C.work_frame, C.work = now, 0
+	end
+	C.work = C.work + (cost or 1)
+	if C.work >= LIMIT or nearly_out() then
+		local can = coroutine.isyieldable == nil or coroutine.isyieldable()
+		if can and pcall(task.sleep, 0) then
+			C.work, C.work_frame = 0, os.clock()
+		end
+	end
+end
+C.RELOAD = "/plugin reload com.cyberchrist.bigbrother"
+-- A frame's wait between big steps, each step then in an entry of its own; and which step is running, so
+-- a time budget error can say where it happened.
+C.step = nil
+function C.rest(name)
+	C.step = name
+	if coroutine.isyieldable == nil or coroutine.isyieldable() then
+		pcall(task.sleep, 0)
+		C.work, C.work_frame = 0, os.clock()
+	end
+end
+-- Pyreal's time budget error, kept with where it happened (and said once a session).
+C.budget_said = false
+function C.over_budget(where, err)
+	if not string.find(tostring(err), "time budget", 1, true) then
+		return false
+	end
+	local at = tostring(where) .. (C.step ~= nil and (" / " .. C.step) or "")
+	C.error("Time budget", at)
+	if C.S ~= nil and C.S.debug then
+		C.say("Ran past Pyreal's time budget in: %s.", at)
+	elseif not C.budget_said then
+		C.budget_said = true
+		C.say("Big Brother ran a little long once (%s). Nothing is lost; if it keeps happening, tell CyberChrist which part it names.", at)
+	end
+	return true
+end
+
+-- Guarded handlers and tasks. Pyreal suspends a plugin after 10 errors in a minute, so an error in one of
+-- Big Brother's handlers or tasks is caught here: kept for Collect Logs, said once per place in Debug mode,
+-- and the rest of Big Brother carries on.
+local said_where = {}
+function C.failed(where, err)
+	if C.over_budget(where, err) then
+		return
+	end
+	C.error(where, err)
+	if not said_where[where] then
+		said_where[where] = true
+		if C.S ~= nil and C.S.debug then
+			C.say("%s: %s", tostring(where), tostring(err))
+		end
+	end
+end
+function C.guard(where, fn)
+	return function(...)
+		local ok, err = pcall(fn, ...)
+		if not ok then
+			C.failed(where, err)
+		end
+	end
+end
+-- An event handler, guarded (each its own entry, so its own time budget).
+function C.on(event, fn, where)
+	if where == nil then
+		local ok, src = pcall(function()
+			return debug.info and debug.info(fn, "s") or debug.getinfo(fn, "S").short_src
+		end)
+		where = event .. (ok and src and (" in " .. tostring(string.match(tostring(src), "([%w_]+)%.lua") or src)) or "")
+	end
+	on(event, C.guard(where, fn))
+end
+-- A task, guarded.
+function C.spawn(where, fn, ...)
+	return task.spawn(C.guard(where, fn), ...)
+end
+
+function C.type(line)
+	local ok, why = pcall(chat.command, line)
+	if not ok then
+		return false, tostring(why)
+	end
+	return true
+end
+
+-- Taking turns with Tank ---------------------------------------------------------------------------
+
+-- Tank as last asked: { here, running, paused, state, can_pause }.
+C.tank = { here = false, running = false, paused = false, mode = "stopped", state = "", can_pause = false }
+
+-- Whether Tank is out hunting now.
+function C.hunting()
+	return C.tank.mode == "hunting" and not C.tank.paused
+end
+
+function C.ask_tank()
+	local ok, st = pawait(services.call(C.TANK, "bb_state"))
+	if ok and type(st) == "table" then
+		st.here, st.can_pause = true, true
+		-- A Tank from before BigBrother's controls says no mode.
+		st.controls = st.mode ~= nil
+		st.mode = st.mode or (st.running and "hunting" or "stopped")
+		C.tank = st
+		if C.on_tank ~= nil then
+			pcall(C.on_tank, st)
+		end
+		return st
+	end
+	local ok2, running = pawait(services.call(C.TANK, "running"))
+	C.tank = { here = ok2, running = ok2 and running == true, paused = false, mode = ok2 and running == true and "hunting" or "stopped",
+		state = "", can_pause = false }
+	return C.tank
+end
+
+-- The job in hand (one at a time), and whether it has been told to stop.
+C.job = nil
+C.cancelled = false
+
+function C.cancel()
+	if C.job == nil then
+		return false
+	end
+	C.cancelled = true
+	nav.stop()
+	return true
+end
+
+-- Runs `fn` as the one job, with Tank paused for it. Tank carries on afterwards only if this paused
+-- it, the job was not cancelled, and `fn` did not answer "stay". Call inside a task. Answers whether
+-- it ran, and why not.
+function C.run(name, fn)
+	if C.job ~= nil then
+		return false, "busy with " .. C.job
+	end
+	C.job, C.cancelled = name, false
+	local tank = C.ask_tank()
+	local paused = false
+	if tank.running and not tank.paused then
+		if not tank.can_pause then
+			C.job = nil
+			return false, "this copy of Tank can't be paused by Big Brother: install the Tank that came with it"
+		end
+		local ok, did = pawait(services.call(C.TANK, "bb_pause"))
+		paused = ok and did == true
+		if not paused then
+			C.job = nil
+			return false, "Tank would not pause"
+		end
+		-- Tank's step in hand (a cast, an item) ends first: what it did meanwhile would break a recall.
+		if tank.parked == nil then
+			task.sleep(3000)
+		else
+			local stop = os.clock() + 6
+			while os.clock() < stop and not C.ask_tank().parked do
+				task.sleep(200)
+			end
+		end
+	end
+	local ok, answer = pcall(fn)
+	if not ok then
+		C.say("%s stopped on an error: %s", name, tostring(answer))
+	end
+	local cancelled = C.cancelled
+	C.job, C.cancelled = nil, false
+	if paused then
+		if ok and answer ~= "stay" and not cancelled then
+			local resumed = pawait(services.call(C.TANK, "bb_resume"))
+			if not resumed then
+				C.say("Tank did not answer: press Start Hunting to carry on.")
+			end
+		else
+			C.say("Hunting is left paused. Press Start Hunting when you want to carry on.")
+		end
+	end
+	return true
+end
+
+return C

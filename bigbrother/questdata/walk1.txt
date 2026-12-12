@@ -1,0 +1,1284 @@
+@@1
+## Walkthrough & Notes
+• Talk to T'ing Setsuko to receive the quest contract.
+• Kill A'nekshay such as the Bak'tshay until you collect 15 Engraved A'nekshay Bracers.
+• Return the Bracers to T'ing Setsuko for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+|T'ing Setsuko tells you, "Salutations, I am known as T'ing Setsuko, and I have been sent here by the Arcanum to collect the strange metal bracers worn by the sand creatures called the A'nekshay."
+|T'ing Setsuko tells you, "I am prepared to reward Adventurers of sufficient experience for their efforts in collecting 15 of these A'nekshay Bracers.  I have enough supplies to reward each adventurer who helps me once per day.  I will not accept multiple donations per day."
+|T'ing Setsuko gives you A'nekshay Bracer Collecting (Level 200+).
+## Rewards Dialog
+|You allow T'ing Setsuko to examine your Engraved A'nekshay Bracers.
+|T'ing Setsuko tells you, "Ahh, a full stack of 15 A'nekshay Bracers.  Thank you.  Please, accept this reward for your service to the Arcanum."
+|You hand over 15 of your Engraved A'nekshay Bracerss.
+|You've earned 15,000,000 experience.
+|You've earned 2,000 Luminance.
+|T'ing Setsuko gives you Aged Legendary Key.
+|T'ing Setsuko gives you Aged Legendary Key.
+|T'ing Setsuko gives you Aged Legendary Key.
+|T'ing Setsuko gives you A'nekshay Token.
+}}
+@@2
+## Overview
+Bring Jilsaya bint Dah the Distillery Ambrosia.
+• This quest rewards a stamp that is used in the Exploration Society Letters quest to gain useful equipment.
+
+If you have lockpicking skill, you do not need to obtain Jilsaya's key - the door only has a difficulty of 112.
+## Walkthrough & Notes
+• Speak with Jilsaya bint Dah at 31.3S, 13.5E in Al-Arqas.
+• Once you have obtained Jilsaya's Key from Jilsaya, run to the Abandoned Shops at 32.4S, 12.7E.
+• Once inside, take your first left, continue straight, go down a ramp, and take the left there.
+• Follow the hall to a locked door, use Jilsaya's Key to open it, go through to the second room and loot the Distillery Ambrosia and Al-Arqas Town Stamp from the chest.
+• Bring the Distillery Ambrosia back to Jilsaya bint Dah for your reward.
+@@3
+## Overview
+Claim the jaw from one of the the Kingdom of Viamont's weapons - the Abhorrent Eater - to receive currency, experience and titles.
+
+• The Abhorrent and Ravenous Eater Jaws can be used for the Chasing Oswald quest.
+• Part of an XP reward can be shared among Fellowship members (see dialog for examples).
+## Walkthrough & Notes
+• Head to to the Abhorrent Vault at 88.5N, 50.4W.
+• Using the map, locate and kill the Eaters that drop the jaw. The jaw is generally dropped by Eaters located at the exit portal at the bottom of each dungeon.
+• Loot the Abhorrent Eater Jaw.
+• Return the jaw to Clemenza for your rewards.
+@@4
+## Overview
+• Solve a puzzle to gain access to the Viridian Rise
+## Walkthrough & Notes
+• Talk to Asheron, Ulgrim the Unpleasant, Isin Dule (Arwic) and Shade of Lady Adja and tell them "Viridian Rise" for some Lore and clues to the puzzle.
+• Head to the Menhir Ring at 43.2S 41.6E at the entrance of the Viridian Rise and use the Scattered Notes on the ground
+• From Baishi, take the Kelnen Village portal at 50.0S 63.5E.
+• Use the Guardian Statue in the following order: Guardian of Oak, Hickory, Birch, Willow, Maple, Cedar, Pine, Spruce, Yew and Ash
+• You are now flagged to enter the Viridian Rise
+• Talk to the Ancient Statue of the Viridian Rise and a Viridian Portal will appear which you can use. It will only be active for a very short time, and the Statue needs to reset before you can use it again
+• Note: if you make a mistake, you can use the Ancient Statue of the Viridian Rise to reset.
+## Dungeons & Maps
+No quest dungeons.
+## Asheron
+|You tell Asheron, "Viridian Rise"
+|Asheron tells you, "I did indeed spend time studying this place. In ages past it was called the Viridian Rise. It may seem that it has sprung forth overnight, but in reality the Deru trees are all hidden by extremely strong illusions and wards. Something has disrupted one of the great trees."
+|Asheron tells you, "Someone will have to enter this place and find out what happened."
+|Asheron fixes his stare on you expectantly.
+|Asheron tells you, "The ritual to enter the Viridian Rise is hidden in the guardian statues. I do not know the ritual order, but my studies did reveal the following:"
+|Asheron tells you, "Each guardian must be invoked in order, and only once. The ritual begins with Oak and ends with Ash."
+|Asheron tells you, "I can sense that other beings skilled in magic have also studied the area. Perhaps you can find them and convince them to share their findings with you."
+## Ulgrim the Unpleasant
+|You tell Ulgrim the Unpleasant, "Viridian Rise"
+|Ulgrim the Unpleasant tells you, "Why are you bothering ME about the Viridian Rise? Oh yeah, something attacked that Deru and the tree sent out unhealthy amounts of magic. Everything there is growing like crazy, and even the guardians are a bit... off because of it. Probably too tough for someone like you. I went up there looking for good ingredients for a new mead. Found the guardian statues, and figured out two things."
+|Ulgrim the Unpleasant tells you, "Spruce follows directly after Pine."
+|Ulgrim the Unpleasant tells you, "Maple follows directly after Willow."
+|Ulgrim the Unpleasant tells you, "Yeah, good luck with that."
+## Shade of Lady Adja
+|You tell Shade of Lady Adja, "Viridian Rise"
+|Shade of Lady Adja tells you, "Yes, the Virdian Rise. I have wandered that place in my visions. The magics of the wounded Deru endanger us. It expends too much of the world's magic, and the guardians have become infused by it. They must be... culled before the forest spreads. It saddens me, but there is no other way that I know of to prevent the tree's growth from overwhelming all in its path."
+|Shade of Lady Adja tells you, "Know that the Guardian of Yew must be invoked at some point after the Guardian of Pine."
+|Shade of Lady Adja tells you, "If you earn your entrance into that place, then follow the crowned ancients. They will mark your path."
+## Isin Dule
+|You tell Isin Dule, "Viridian Rise"
+|Isin Dule tells you, "Yes, I sensed a darkness attack one of the elder trees. Something corrupt gnaws at the roots of the great tree. When I investigated the area I found the guardians. Although their ritual is hidden from my eyes, my research did reveal the following about the magics of those guardians."
+|Isin Dule tells you, "The Guardian of Spruce must be invoked at some point after the Guardian of Willow."
+## Other Interactions
+|You find pages with indecipherable magical notes and symbols. You recognize two things among the magical glyphs, however. The first is the mark of Asheron. The second is a phrase or name written on the pages| Viridian Rise
+
+|The eyes of the statue briefly burn with blue flame.
+
+|You feel as though you are cleansed of the magics of the Guardians and can begin the ritual from the beginning.
+
+|As you finish the ritual of the Viridian Guardians blue fire emblazons a Mark of the Guardian on your hand! As the flame and mark fade you realize you have learned the magic necessary to enter the Viridian Rise.
+
+|The mark of the Viridian Guardians briefly burns with blue flame.
+
+|The statue seems to be recharging its energies.
+}}
+@@5
+## Overview
+• Quest rumors include the Letter of Request and Suntik Village (Text).
+## Walkthrough & Notes
+• Travel to Suntik Village at 16.2N 4.3E.
+• Route 1: Take the Suntik portal in the west wing of the Facility Hub.
+• Route 2: Go to Zaikhal and head northeast out of town to 16.9N 3.5E, a section of the hill that can be climbed.
+• Enter the blacksmith building and grab the Acid Axe on the ground next to the body of the dead blacksmith. If you want multiple axes simply wait for it to reappear. (Respawn| 5 minutes)
+• Bring Acid Axe to an Ivory Crafter for 37,500 experience (show to Warden (Suntik) first for a one time xp bonus).
+## Dungeons & Maps
+No quest dungeons.
+@@6
+## Overview
+;Prerequisites
+• You must first hand in a total of 95 Commendation Ribbons to the Commendations Officer in your society stronghold, before you can start the quest.
+## Walkthrough & Notes
+• Take the Neydisa Castle portal in Town Network (South Wing) and run north to 74.8N, 18.4E. Go inside the Mage Academy and then exit the surface portal, this will allow you to easily portal recall. Enter the Rogue Delvings right next to the Mage Academy.
+• There are three keys you need to obtain, the Celestial Hand encampment is on the west side from the drop, the Eldrytch Web to the north, and the Radiant Blood to the east.
+• At the end of each wing is a named Captain surrounded by Scouts that will give you a key (if same faction) or will drop the key on his corpse (if opposing faction).
+• Donnarion's Key : can be found in the west wing
+• Haroush's Key : can be found in the north wing
+• Joroshi's Key : can be found in the east wing
+• Note: It is easier to recall after each key and start from the drop instead of running back through the undead (if you used the surface portal in Mage Academy as suggested).
+• Once you have all three keys, use them to open three successive doors (color coded) to the south of the drop. Silver first, Gold second, and Green third. The doors close quickly (30 seconds).
+• At the end of the south wing you will find Benedino.  Kill him and loot the Lens of Filinuvekta and Benedino's Letter (optional).
+• Remember this if you pass through all three doors and die: the keys are on an hour timer, meaning you cannot finish this till an hour later if you die because you will need keys again to pass through the doors.
+• Return to your faction stronghold and give the lens to your Inspector of the Adepts. The item will disintegrate 1 hour (or less) after it's picked up so you must turn it in quickly.
+@@7
+## Overview
+The most important thing any group will need for a successful colosseum run is a group of 9 players who can work well together and follow directions. There are no set rules to beating the colosseum.
+## Walkthrough & Notes
+• Exchange five MMDs or one tier 1/2 rare gem for a Colosseum Ticket from the Colosseum Ticket Vendor.
+• Hand the ticket to the Master Arbitrator to flag the fellowship to enter the arena.
+• Enter the Advanced Colosseum arena using the door to the right of the Master Arbitrator.
+• Progress through as many rooms of the arena as you can in 1 hour. See player guides below on how to beat each of the rooms of the Colosseum.
+• You must use the exit door to have completed a room. For example, killing the spawn in room 10 then using the door and entering room 11 counts as having beaten 10.
+• Once your timer is up, speak to the Master Arbitrator to receive your rewards.
+• If you completed all 18 rooms, you will receive a key to the Colosseum Vault that contains Tier 7 Loot and a random Empyrean Ring.
+• You can turn in unwanted rings to the Arbitrator for additional rewards.
+
+;Rooms of the Advanced Colosseum Arena
+|rowspan=2 align=center|6
+|Spawn 1
+|
+• Mosswart Swamp Lord
+• Mosswart Scavenger
+• Mosswart Scrounger
+|Spawn 2
+|
+• Bokrok Lugian
+• War Mattekar
+• Gotrok Juggernaut
+|rowspan=2 align=center|7
+|Spawn 1
+|
+• Repugnant Eater
+• Insatiable Eater
+|Spawn 2
+|
+• Viamontian Tribune
+• Adept of Acid
+• Adept of Fire
+• Adept of Frost
+• Adept of Lightning
+|rowspan=2 align=center|8
+|Spawn 1
+|
+• Titanium Armoredillo
+• Kirit Zefir
+• Infernal Zefir
+|Spawn 2
+|
+• Sentient Crystal Shard
+• Crystal Shard Sentinel
+• Crystal Minion
+• Crystal Lord
+|rowspan=2 align=center|9
+|Spawn 1
+|
+• Olthoi Larvae
+• Olthoi Ripper
+• Olthoi Slayer
+• Olthoi Slasher
+|Spawn 2
+|
+• Degenerate Shadow
+• Depraved Shadow
+|rowspan=2 align=center|10
+|Spawn 1
+|
+• Listris Sleech
+• Parfal Sleech
+|Spawn 2
+|
+• Disgraced Nanjou Shou-jen
+|rowspan=2 align=center|11
+|Spawn 1
+|
+• Virindi Paradox
+• Stomper
+|Spawn 2
+|
+• Tortured Spirit
+|rowspan=2 align=center|12
+|Spawn 1
+|
+• Ruschk Draktehn
+|Spawn 2
+|
+• Mukkir Kartak
+• Mukkir Laktar
+• Umbral Mukkir
+|rowspan=3 align=center|13
+|Spawn 1
+|
+• Ravager
+• Virindi Quidiox
+|Spawn 2
+|
+• Tukora Sentinel
+• Tukora Commander
+|Spawn 3
+|
+• Inflamed Ursuin
+|rowspan=2 align=center|14
+|Spawn 1
+|
+• Virindi Paradox
+• Virindi Quidiox
+|Spawn 2
+|
+• Olthoi Progenitor
+• Olthoi Ripper
+• Olthoi Slayer
+• Olthoi Slasher
+|rowspan=2 align=center|15
+|Spawn 1
+|
+• Mosswart Agitator
+• Mosswart Elder
+• Mosswart Gladiator
+|Spawn 2
+|
+• Enraged Ancient Soul
+|rowspan=2 align=center|16
+|Spawn 1
+|
+• Viamontian Hand
+|Spawn 2
+|
+• Swarm Demon
+|rowspan=2 align=center|17
+|Spawn 1
+|
+• Annihilator
+• Virindi Paradox
+|Spawn 2
+|
+• Uber Penguin
+|rowspan=2 align=center|18
+|Spawn 1
+|
+• Tremendous Monouga
+|Spawn 2
+|
+• Elite Guardian
+
+;Player Guides
+• Atarax's Colosseum Walkthrough (Non-PK)
+• Kromwell's Colosseum Walkthrough (Non-PK)
+• Tlosk's Colosseum Walkthrough (Non-PK) (In Progress)
+• SusieQue's Colo Guide  (Non-PK) July, 2010
+• Buffslave II and Azura's Colosseum Guide (PK / Darktide)
+• Kronik's Colosseum Guide (Non-PK) April 2011
+• Shedao Shai's Colosseum Walkthrough - Standard Fellow
+• Shedao Shai's Colosseum Walkthrough - All Melee/Archer
+@@8
+## Walkthrough & Notes
+• Collect 3 unique Harmonic Crystals by killing and looting them from the Virindi Artificer at each of the three gates surrounding the citadel.  You only need one set of crystals per fellowship, and they are givable:
+• North Gate Harmonic Crystal - 63.3S 63.7W
+• East Gate Harmonic Crystal - 64.0S 62.9W
+• West Gate Harmonic Crystal - 64.1S 64.7W
+• When you have your crystals, your fellowship (max 9 people) will enter the South Gate portal (tieable & recallable) at 65.0S 63.8W and run to the very bottom.
+• Note: Its a long run to the bottom, but its safe.  Make sure you have everything you need for the quest before making the trip.
+• Once your fellow is buffed and ready, the quest leader needs to hand the 3 Harmonic Crystals to the Emmisary of Asheron, which will lock the fellowship.
+• Once the fellowship is locked, you have one hour to complete the quest.
+• Everyone should now use the Harmonic Transference Field to be portaled on to Aerbax's Citadel.
+• If you die, disconnect, or are portaled off the platform (yes Aerbax can do that to you), simply portal recall to the South Gate and use one of the portals at the TOP of the dungeon to be sent back to the device room. Just like before, use the Harmonic Transference Field to be portaled back to the citadel platform and join your group.
+• While fighting Aerbax's Shadow, he will portal several times to the platforms surrounding his citadel based on his HP %.  Each time he portals he will start at 100% HP, but his total HP will be reduced.
+• 90% HP - Portals to East platform.
+• 77% HP - Portals to North platform.
+• 72% HP - Portals to West platform.
+• 60% HP - Portals to South platform.
+• 33% HP - Portals to Center platform.
+• Once Aerbax's Shadow is slain, loot an Aerbax Mask Shard off the ground, and use the Emissary's Return Portal that appears to return to the Emmisary of Asheron, and speak with him for your rewards.
+• Turn the mask shard in to Leopold in Ayan Baqur for Aerbax's Defeat or save it for your Paragon Weapons quest.
+## Opening Dialog
+Emissary of Asheron tells you, "Good, you made it."
+  Emissary of Asheron tells you, "I have been sent here by Lord Asheron to help you stop Aerbax."
+  Emissary of Asheron tells you, "I have been unable to destroy this device. Aerbax realized what you were doing and protected his last device somehow."
+  Emissary of Asheron tells you, "However, I have studied the device and believe there is a way to use it's resonant magic field."Emissary of Asheron tells you, "Scouts report that Aerbax's forces are even now attempting to repair the other devices you destroyed. Return to the other Gates and bring me back the crystals they are using to repair the devices. Once I have all three crystals I believe I can send a fellowship of you through to the platforms above."
+## Giving Harmonic Crystals to Emissary of Asheron
+You give Emissary of Asheron West Gate Harmonic Crystal.
+  Emissary of Asheron tells you, "You haven't brought me the East Gate Harmonic Crystal yet."
+  Emissary of Asheron tells you, "You haven't brought me the North Gate Harmonic Crystal yet."
+  Emissary of Asheron tells you, "Return to me when you have them and I will prepare you and a Fellowship of your choosing for travel to Aerbax's Platforms above."
+
+  You give Emissary of Asheron North Gate Harmonic Crystal.
+  Emissary of Asheron tells you, "You haven't brought me the East Gate Harmonic Crystal yet."
+  Emissary of Asheron tells you, "Return to me when you have them and I will prepare you and a Fellowship of your choosing for travel to Aerbax's Platforms above."
+
+  You give Emissary of Asheron East Gate Harmonic Crystal.
+  Emissary of Asheron tells you, "Excellent! You have brought me all three Harmonic Crystals."
+  Emissary of Asheron tells you, "Have you prepared a fellowship friend?"
+  Emissary of Asheron says, "Good, I am attuning your fellowship to the resonant magic field surrounding the device. Be warned, this spell will only allow you access to Aerbax's platforms for one hour before it fails and Aerbax expels you."
+  Emissary of Asheron says, "Please return to me if you succeed in defeating Aerbax and I will reward you."
+  Your fellowship is now locked.  You may not recruit new members.  If you leave the fellowship, you have 15 minutes to be recruited back into the fellowship.
+## Aerbax's Shadow
+Aerbax's Shadow tells you, "I am Aerbax. I am afraid that I must end some of you in a moment. Take comfort in the knowledge that you have facilitated a great awakening of all sentient races on Dereth."
+## Completing the quest one time
+You've earned 1,000,000,000 experience.
+  Emissary of Asheron gives you Empowered Helm of the Perfect Light.
+## Completing the quest five times
+Emissary of Asheron tells you, "Well done! Aerbax's Shadow has lost his hold on the planar energies his device has been extracting. We must stay vigilant for he will continue to gain power as long as he holds the platforms. Return in 29 days to defeat Aerbax's Shadow again and I will reward you further."
+  You've earned 400,000,000 experience.
+  Emissary of Asheron tells you, "I see you have completed the Perfect Light Armor Set. I am impressed human."
+@@9
+## Overview
+You must complete this quest before you are eligible for The Archivist Quest.
+## Walkthrough & Notes
+• Speak with Guard Winterborn at 59.7S, 87.8W in Ayan Baqur.
+• Speak with Chief Taraash at 60.2S, 81.9W. This locks your fellowship and allows entrance into Harraag's Hideout.
+• Enter Harraag's Hideout at 60.2S, 80.2W.
+• Go to the end of the dungeon and enter the Harraag's Lair portal (this flags you to use the Lair portal at the start of the dungeon should you die).
+• Kill Harraag and loot the Sack of Banderling Artifacts and Shard of Harraag's Dagger (Quest Item).
+• Hand the sack to Chief Taraash to receive experience.
+• Hand the shard to Guard Winterborn to receive experience and the useable dagger shard.
+• If you don't want the weapon, you can hand it back for additional experience.
+@@10
+## Overview
+• Investigate the Drudge Fort near Cragstone for Jarvis Hammerstone.
+
+;Prerequisites
+• Before heading to the Drudge Fort make sure you have multiple food items to feed Sergeant Shanks in step 3 and Farmer Kao's Shovel for step 4.  Most groups choose to omit these steps and instead have someone PKL through the cave door.  If your group is doing this, skip steps 3 and 4.
+## Walkthrough & Notes
+• Jarvis Hammerstone will inform you of a Drudge Fort west of Cragstone at 25.4N 45.9E.
+• Head to the fort, destroy the walls, and work your way to the inner ring of the fortress. You will find two NPCs: Sergeant Shanks the Drudge and Hoogan the Banderling. There is also a cave with a locked door.
+• Give Sergeant Shanks food items until he slips and tells you about the blueprints. This flags you to pick up the Drudge Fort Blueprints dropped by the Drudge Biters surrounding the cave entrance. You only need to get flagged once per character and then they can pick up blueprints forever.  Not many of the Drudge Biters drop the blueprints, so you may need to do some searching to find them.
+• Bring the blueprints to Hoogan the Banderling, barricaded inside the small hut.  Note that you cannot enter the hut, instead you must interact with Hoogan via the small window in the back of the hut. Give him the blueprints and he will tell you that he requires a shovel to escape.  There is a rumor sitting in a pile of trash and stolen loot which will lead you to Farmer Kao, the owner of the only shovel in Dereth. It saves time to get Farmer Kao's Shovel before the quest. Give the shovel to Hoogan in return for the Cave Door Key.
+• Use the Cave Door Key to access the Cave Dungeon. You will enter in a tunnel which connects to a large chamber. Opposite of you will be a portal to the next area. In order to enter it, you must first kill Kernel Klank. This will release the restrictions on the portal which takes you to the main and final dungeon, Under Drudge Fort.
+• Under Drudge Fort is a large maze, but experienced players will know the way through. If no one knows the way, study the map carefully.  Eventually you will jump down to the lower level where Bonecrunch is.
+• If you don't have the map:  Once your portal to the lower dungeon, go straight until you hit a wall; go right 90 degrees until you hit a wall; go left and stay left until you go down a ramp; at the bottom of the ramp, stay right until you reach a balloon and a jump down.
+• When you reach the final room, there is one important thing to remember: Do not kill Captain Burnja. Killing Burnja puts out the Wall of Fire and lets Bonecrunch into the main room where he can and will lay waste to the entire group with his high hollow damage. The general strategy for the final room is this:
+• Have one ore more players lead Burnja off to a side room and hold him there until Bonecrunch dies.
+• Have an archer open the door behind the fire wall and lure Bonecrunch with an arrow.
+• Have all archers and mages open fire on Bonecrunch. Slashing ammo with a rending bow is said to be best.
+• Melees keep the spawns of drudges clear so the archers/mages can stay alive and concentrate on Bonecrunch.
+• If anyone dies, they can portal recall and land at the top of the Under Drudge Fort
+• When Bonecrunch dies, it is then safe to kill Captain Burnja.  Once Burnja is dead and the flame wall is down, have everyone in the fellowship loot Bonecrunch's Chest Key from his corpse.
+• Captain Burnja carries 1 special board with nail that can also be turned in for a small amount of XP. He also drops Burnja Token that can be given in for a title reward.
+• Once everyone has a key, exit the dungeon using the Escape Portal that appears behind Bonecrunch's throne. Using this portal is what flags you to get a reward from Jarvis.
+• Close the chest, if open, and then unlock it using your key.
+• You can tell what item is in the chest by looking at the burden:
+• Orb = 9140 BU
+• Scroll = 9070 BU
+• Hammer = 9840 BU
+• When finished, use the surface portal and run back to Cragstone and speak with Jarvis for experience and a random title reward.
+• Unwanted items can be traded or turned in for bonus experience.
+
+Notes
+• If you have more than 1 fellowship, you will need to kill Bonecrunch more than 1 time so everyone gets a key.  To do this safely, everyone should move back to one of the side rooms and wait for Bonecrunch and Burnja to respawn.  If you do not, there is a chance that Bonecrunch will get beyond the flame wall before it can respawn.
+## Opening Dialog
+Jarvis Hammerstone tells you, "We've driven those theiving Drudges back to their fort! but I'm worried they're still planning something..."
+  Jarvis lowers his voice to a whisper.
+  Jarvis Hammerstone tells you, "Alot of help those Royal Guard were, just standing around and sending messages back and forth!"
+  Jarvis Hammerstone tells you, "The Healer, Avalenne, says she can see Drudges patrolling their fort west of town."
+  Jarvis Hammerstone tells you, "The Cragstone Elders have charged me with the task of getting rid of the drudges and I will reward you well if you can discover what they're doing in that fort of theirs."
+## Sergeant Shanks
+Sergeant Shanks tells you, "I no talk to you. You are not Drudge and I told not to talk to not Drudge!"
+## Handing in Drudge Fort Blueprints to Hoogan
+You give Hoogan Drudge Fort Blueprints.
+  Hoogan looks the blueprints over.
+  Hoogan tells you, "Alright, we know we need to dig to avoid these tunnels the Drudges dug here and here, but we don't have anything to dig with. If we had a shovel we could really get out of here."
+  Hoogan tells you, "Can you find us a shovel? I don't know what the drudges used to dig their tunnels, but maybe you can find a clue around. If you bring me back a shovel I'll give you this key we slipped off of Shanks when he was sleeping today. I think it leads into their tunnels below."
+  Hoogan tells you, "Remember, if you find a shovel be sure not to give it to anyone else. Bring it to me."
+## Handing in Farmer Kao's Shovel to Hoogan
+You allow Hoogan to examine your Farmer Kao's Shovel.
+  You hand over 1 of your Farmer Kao's Shovels.
+  Hoogan bestows the title "Hoogan's Hero" on you.
+  Hoogan tells you, "Perfect! With this we can finish the tunnel we've been clawing and scrapping out under the bed in here. You've saved my skin friend. Take this key and bring the fight to the Drudges in their tunnels and caves below."
+  Hoogan gives you Cave Door Key.
+  Hoogan tells you, "The tunneling is going much faster now that we have the shovel you brought us. You should use that key I gave you to get into the Drudges under ground caves. I'm pretty sure their leader is down there. At least that's what Shanks let slip :the other day. Thanks again human and good luck."
+## Bonecrunch
+Bonecrunch says, "Stay away from my apples!"
+  Bonecrunch says, "You! How did you get into my fortress? Never mind, now it's time for you to go crunch!"
+  Bonecrunch says, "This is my throne room. I am BoneCrunch and that's my throne. There, tours over, now you die."
+  Bonecrunch says, "Your time as masters of this land is at an end humans. You have no idea what is coming."
+
+  Bonecrunch says, "You have defeated my child. Your kind shows just as much promise as the Martine creature did. Soon you will embrace the simple truth. Clarity and purpose will be paid for with free will."
+  Bonecrunch says, "Your not part of the Plan!"
+  Bonecrunch says, "What? You call this loot? How come I never get your weapons?"
+  Bonecrunch says, "Come! Protect your leader! Bite! Stab! Burn!"
+## Captain Burnja
+Captain Burnja tells you, "Leave now humans or I burn you so bad you be dead!"
+## Returning to Jarvis Hammerstone
+Jarvis Hammerstone tells you, "Ah, I see you bested the Drudge leader, Bonecrunch, again. Well done! His sudden rise to power still worries me though."
+  Jarvis Hammerstone tells you, "The Royal Council is investigating the various creature uprisings in Dereth. It seems that the Mosswarts and Banderling have also been acting a bit odd lately. These are troubling times. I am glad that we have brave souls like you to protect our people."
+  Jarvis Hammerstone tells you, "For your continued bravery and service to Cragstone I grant you the wisdom of the Town Elders of Cragstone and the title "Cragstone Knight.""
+  You've earned (20%) experience.
+## Handing in Burnja Token
+You give Jarvis Hammerstone Burnja Token.
+  Jarvis Hammerstone tells you, "Ah, this is from that pyro-maniacal Drudge. I never did buy him as the leader of the raids."
+  Jarvis Hammerstone tells you, "Still, I'm glad you were able to defeat him. I'm so tired of trying to put out all the fires he keeps starting."
+  Jarvis Hammerstone tells you, "I hereby name you a "Cragstone Firefighter.""
+## Handing in Protective Drudge Charms
+You allow Jarvis Hammerstone to examine your Protective Drudge Charm.
+  You hand over 1 of your Protective Drudge Charms.
+  Jarvis Hammerstone tells you, "This is one of BoneCrunch's treasures? It looks like some of the other Drudge Charms I've seen, but it's obviously more powerful. I'll have Suya the Jeweler take a look at it. Thank you, here is a small reward for your help."
+  You've earned 66,000,000 experience. (Level 200)
+## Handing in Burnja's Board with Nails
+You give Jarvis Hammerstone Burnja's Board with Nails.
+  Jarvis Hammerstone tells you, "This is the weapon that Drudge you called Burnja was wielding? Not very sophisticated is it?"
+  Jarvis Hammerstone tells you, "I'm sure I can find someone who will buy this. Here have some of my writings on economics in a Post-Magical Revolutionary society."
+  You've earned 1,839,776 experience.
+@@11
+## Overview
+Quest to kill the modified Harbinger, an experiment by The Progenitor.
+
+• Prodigal Harbinger does not share a timer with the other Harbinger quests.
+
+;Prerequisites
+• If you have never done any version of the original Harbinger Quest, you will need one quest item to give to Issk or Vincadi to enter the Tunnels to the Harbinger. The items are all dropped randomly by certain creatures. Unlike, the other Harbinger Quests, the item (and final XP reward) is not tied with a skill.
+• Flagging Items:
+
+| Slasher Reedshark Hide || Alchemy || Reedshark Slasher
+| Skull of a Skeletal Hero || Arcane Lore || Skeletal Hero
+| Drudge Sage Charm || Armor Tinkering || Drudge Sage
+| Wood Heart || Assess Creature || Wood Golem
+| Ash Gromnie Tooth || Assess Person || Ash Gromnie, Adolescent Ash Gromnie
+| Banderling Antagonist Scalp || Cooking || Banderling Antagonist
+| Murk Drudge Charm || Creature Enchantment || Murk Drudge
+| Granite Heart || Deception || Granite Golem
+| Primeval Skeleton Shin Bone || Dirty Fighting || Primeval Skeleton
+| Banderling Predator Scalp || Dual Wield || Banderling Predator
+| Banderling Bone Ring (Trophy) || Finesse Weapons || Banderling Scalper
+| Banderling Slayer Scalp || Fletching || Banderling Slayer
+| Olthoi Head || Healing || Olthoi Noble
+| Mutilator Head || Heavy Weapons || Olthoi Mutilator
+| Insidious Monouga Idol || Item Enchantment || Insidious Monouga
+| Plate Armoredillo Hide || Item Tinkering || Plate Armoredillo
+| Copper Heart || Jump || Copper Golem
+| Ravener Guts || Leadership || Drudge Ravener
+| Drudge Cabalist Charm || Life Magic || Drudge Cabalist
+| Rendeath Shreth Hide || Light Weapons || Rendeath Shreth
+| Merciless Monouga Idol || Lockpick || Merciless Monouga
+| Obsidian Heart || Loyalty || Obsidian Golem
+| Peerless Drudge Charm || Magic Defense || Peerless Drudge
+| Mystic Drudge Charm || Magic Item Tinkering || Drudge Mystic
+| Essence of a Phantasm || Mana Conversion || Phantasm
+| Telumiat Hollow Minion Essence || Melee Defense || Telumiat Hollow Minion
+| Banderling Savage Arm || Missile Defense || Banderling Savage
+| Gauloth Shreth Hide || Recklessness || Gauloth Shreth
+| Iron Heart || Run || Iron Golem
+| Diamond Heart || Shield || Diamond Golem, Diamond Lord, Acidic Diamond Golem
+| Gloom Drudge Charm || Sneak Attack || Gloom Drudge
+| Reaper Reedshark Hide || Two Handed Combat || Reaper
+| Skull of a Dark Master || Void Magic || Dark Master
+| Banderling Aggressor Scalp || War Magic || Banderling Aggressor
+| Bloodthirsty Monouga Idol || Weapon Tinkering || Bloodthirsty Monouga
+## Part 1: Retrieving the Elemental Talisman
+• Everyone needs the Elemental Talisman key to access the Prodigal Harbinger's lair.
+• The Talisman is found in the Artifex Collegium dungeon located on the north part of the Singularity Caul at 91.9S, 93.7W. You will only need to do this once, as you can use the same talisman for future quests.
+• Once inside the collegium, head north and take the east passage from the first large room you enter. From there, it's a linear path to the room with the Artifex of the Elements and the talisman (found on the floor). The Artifex drops the text Message to the Elemental Artifex.
+## Part 2: Tunnels to the Harbinger
+• Just like the other Harbinger Quests, start by entering the Tunnels to the Harbinger, located next to Issk at 12.9S, 46.5E or Vincadi at 12.6S 46.7E.
+• Note: If you enter the Issk side, you are restricted from entering the Vincadi side and vice versa.  Make sure everyone in your fellowship hands their item to the same NPC.
+• Once inside, the dungeon is linear to the bottom (keep heading down).  The only obstacles are a series of 5 jumps that must be made.
+• Jump 1: Acid Pit - Full jump ahead (land on invisible platform)
+• Jump 2: Lava Pit - Jump into the pit and take the hallway to the North
+• Jump 3: Ice Shelf  - Shift-jump down onto the platform above the ice shelf, clear the spawn, and wait for your group.
+• Jump 4: Ice/Acid Pit Combo - Dispel, then shift Jump down onto the ice shelf and quicky run to the edge and full jump across the acid pit (land on invisible platform).  The ice hurts, so be quick.
+• Jump 5: Staging Area - Shift jump down and quickly move to the south (near the portals).
+• This is a good place to rebuff if needed; if not use the Essence Chambers.
+• After using the portal it is imperative that you look behind you and find a Hollow on the wall.
+• It cannot be selected by using Next/Closest Item keys; it can only be seen by hovering over it with your mouse, using a program that enables Dungeon Light will make this easier.
+• After everyone has found the Hollow, and can easily recognize and find it again, everyone needs to take their Elemental Talisman and give it to four Hollows.  Each of these four are located behind each of the four Essences.  If you give it to the hollow successfully there will be a message in green verifying as much.
+• Ignore the portals which appear after all 4 essences have been killed.  These portals are for the Essenceless Harbinger, not Prodigal!
+• Return to the drop and hand the last talisman to the wall right right behind you. You will be portaled into Prodigal Harbinger's Antechamber.
+## Part 3: Prodigal Harbinger's Antechamber
+• You will be teleported to one of four alcoves, overlooking Harbinger and several of his Elemental minions.
+• Note: Be careful, it is possible to take damage from the frozen cold when standing here.
+• From here, its best to debuff everything in the room before jumping down.
+• Note: Once Harbinger is attacked, anyone who enters Prodigal Harbinger's Antechamber will be portaled directly into the pit with Harbinger.
+• Once you kill Harbinger, loot a Corrupted Harbinger Blood from the floor and use the surface portal that spawns nearby.  You MUST use the surface portal to flag for the rewards.
+## Opening Dialog
+Vincadi tells you, "Greetings Isparian, I welcome you to my current location. I wish to convey certain fragments of information to you. The information contained within these fragments offers our assistance in the removal of a grave danger to your ilk."
+  Vincadi tells you, "We wish to aid you so that you are spared a most horrific death at the hands of a thing that, "should not be"."
+  Vincadi tells you, "Accept this small treatise and read the words of Aerbax to comprehend the stipulation of our proposal."
+  Vincadi gives you Experimentation.
+## Showing Corrupted Harbinger Blood to Vincadi
+You allow Vincadi to examine your Corrupted Harbinger Blood.
+  Vincadi tells you, "How did you obtain this substance? Have you been sneaking around the Essence Chambers?"
+  Vincadi tells you, "Tell no one of what you found beneath the Essence Chambers or you shall suffer far worse than this "Meddler"!"
+
+  You allow Vincadi to examine your Corrupted Harbinger Blood.
+  Vincadi tells you, "How did you obtain this substance? Have you been sneaking around the Essence Chambers?"
+  Vincadi tells you, "Has the Blood Witch sent you to disrupt our experiments? Begone "Spy"!"
+
+  You allow Vincadi to examine your Corrupted Harbinger Blood.
+  Vincadi tells you, "How did you obtain this substance? Have you been sneaking around the Essence Chambers?"
+  Vincadi tells you, "Has the Blood Witch sent you to disrupt our experiments? Begone "Meddler"!"
+## Handing in Corrupted Harbinger Blood to Emissary of Asheron
+You give Emissary of Asheron Corrupted Harbinger Blood.
+  Emissary of Asheron tells you, "Goodness, this befouled ichor came from the Harbinger?"
+  Emissary of Asheron tells you, "A different Harbinger you say? Beneath the Essence Chambers?"
+  Emissary of Asheron tells you, "Lord Asheron must be informed of this immediately. Here take these trinkets I have gathered from the brave people who have fought the Harbinger and may those you meet know that you are a "Storm Rider.""
+  Emissary of Asheron gives you Harbinger's Foci.
+  You've earned 140,127,753 experience.
+  You've earned 302,711,100 experience.
+  Emissary of Asheron gives you Gem of Harbinger's Acid Barrier.
+  Emissary of Asheron gives you Braced Mana Forge Key.
+## Handing in Harbinger's Foci to Emissary of Asheron
+You allow Emissary of Asheron to examine your Harbinger's Foci.
+  Emissary of Asheron tells you, "I see. Perhaps you would prefer some information instead?"
+  You hand over 1 of your Harbinger's Focis.
+  Emissary of Asheron tells you, "Where to begin... Oh, yes, It was long ago in a land far from here..."
+  The Emissary drones on and on and while you do learn quite a bit you realize there must be a better way to acquire experience.
+  You've earned 201,808,000 experience.
+## Handing in Corrupted Harbinger Blood to Issk
+You give Issk Corrupted Harbinger Blood.
+  Issk tells you, "Exceedingly well done "Blood Seeker"... She who ssings to the world may find a use for this strange Harbinger's blood."
+  Issk tells you, "Our Mistress tells us that Aerbax has begun his experiments anew. Perhaps you have seen ssome of his children? The Harbinger has long evaded his attempts to uncover its secretss, but he may have discovered a way to control its energies. I must inform my Mistress of this new manifestation."
+  Issk tells you, "Here take this infusion and protective gem my Mistresss devised from the Harbinger's many gifts."
+  Issk gives you Harbinger Blood Infusion.
+  You've earned 302,711,100 experience.
+  Issk gives you Gem of Harbinger's Frost Barrier.
+  Issk gives you Braced Mana Forge Key.
+## Handing in Harbinger Blood Infusion Blood to Issk
+You allow Issk to examine your Harbinger Blood Infusion.
+  Issk tells you, "You do not wish to partake of the Harbinger's Blood?"
+  Issk's eye slits expand in surprise. In an eager voice he speaks almost to quickly to understand.
+  Issk tells you, "I would gladly exchange sssome ssecret knowledge with you for the blood."
+  Issk's yellow eyes contract.
+  Issk tells you, "Very well, perhaps another time."
+## Interactions
+You allow Hollow to examine your Elemental Talisman.
+  You place the Elemental Talisman in the hollow and its blue gem shines with cold blue light.
+  You allow Hollow to examine your Elemental Talisman.
+  You place the Elemental Talisman in the hollow and its red gem burns with fiery light.
+  You allow Hollow to examine your Elemental Talisman.
+  You place the Elemental Talisman in the hollow and its purple gem flickers with arcs of electric light.
+  You allow Hollow to examine your Elemental Talisman.
+  You place the Elemental Talisman in the hollow and its green gem glows with caustic green light.
+
+  As you place the Elemental Talisman into the hollow you hear a distant unearthly cry. The wall quakes gelatinously and you are suddenly pulled through its horrible fleshy surface.
+
+  Inhuman eyes stare at you from the blackness. An impossibly cold hand grips your heart and squeezes. Your being fills with pain, there is nothing else. Suddenly it stops and you are falling toward your lifestone.
+
+  The Prodigal Harbinger's death cry shakes the walls of the chamber, threatening to cave it in.
+  has destroyed the Prodigal Harbinger!
+@@12
+## Overview
+Dojiro Sangi went missing some time ago, along with a drudge near holtburg, Harraag the Banderling, the Aun Town Crier from Timaru, and Claude the Virindi mage of Ayan. Now we have learned the fate of Dojiro. Thankfully he was not fully turned by Aerbax, and with our help, he has ended his new tortured life and rendered Aerbax's Prodigal Isparian experiment useless.
+See Missing Persons Investigation for more information.
+
+• This quest opened up with a live event during the Children of the Prodigal Lord patch. It currently has no starting rumor or NPC to speak to.
+• Lockpick is not required, but can be used instead of the key. However, the key is found in the same room as the door, so picking the lock is not much of a time saver.
+## Walkthrough & Notes
+• Proceed carefully through dungeon. There are high level Simulacra, Tuskers, Virindi, and Hollow Minions, including the Blight Hollow Minion (new to this dungeon).
+• When you reach a large room with a door made of glowing energy, you must either kill the Lab Guardian Virindi to acquire the Lab Guardian's Key, or pick the door with lockpick (800 resistance can be reduced to 600 with weaken lock 7). The key has 3 uses to open three doors so it can be worth your time to get it.
+• Continue through dungeon. There is a doorway leading to a large pit full of energy. There is an invisible floor here. Cross to the other side and open the energy door with the same key from before or pick it again.
+• Continue to the final room. It is best to destroy the minions before taking on the Virindi boss Demerax the Sculptor.  He is not easy to solo unless you have a very high magic resist, due to all the other mobs debuffing every spell in the book.  He also regens health very quickly, so debuff him if possible.
+• Kill Demerax and loot the Paradox-infused Potion and Virindi Message Shard (Demerax the Sculptor).
+• Give the potion to Dojiro Sangi, located in the center of the room.
+• Go to Candeth Keep and give Dojiro Sangi's Ring to Ryukai Hiro at 87.8S, 67.3W, next to the grocer's shop.
+• Bring the message shard to Diyas al-Yat to receive the text Observations and Instructions: Dojiro Sangi.
+## Video
+|
+@@13
+## Overview
+;Prerequisites
+• In order to start this quest you must have completed the Bur Recall Quest also given by Oswent the Pale. If you have not done the Bur Recall quest recently you may need to repeat it.
+## Part 1: Chambers Beneath Linvak Tukal and Entering the Trials
+• Oswent the Pale will give you Royal Summons.
+• Head to Linvak Tukal. You can find a portal to there in Town Network (Annex). While you are there you can speak to Kifandal the Imbuer and buy some Linvak Tukal Portal Gems. When you are ready head up to Lord Kresovus and present him with the Royal Summons.
+• Now use Kresovus' Lockbox and you will be portaled into a dungeon similar in layout to the dungeon from the Bur Recall quest. In the first room is Lord Kresovus.
+• Kill the guards and take down the door and then portal in to the next area. In this next room, you will find an Altar with a Pristine White Mattekar Hide (piece of Balor's hide) on top of it - it is guarded by various Virindi and Shadow creatures. Take the hide and then use the altar to open the nearby door. Work your way through the halls, fighting the Abyssal Shadow Lugians to enter the portal to the first trial.
+## Part 2: Trial of the Arm
+• You will again enter a hallway leading to a large room. In the center of the room is a large Boulder. It is attackable, and when destroyed a hallway is revealed underneath it.
+• Right below the boulder in the hallway is the Corpse of Phlynt, the lugian Oswent sent to spy on Shadow Kresovus. Open his corpse and loot the Phial of Chorizite and the Hidden Note. Then continue down the hallway. You will find a large room with Shadow Kresovus and some of his minions.
+• Note: The Phial of Chorizite is also dropped by Shadow Kresovus in the room with the energy cage.
+• When you defeat this Shadow Kresovus enter the portal in the hallway behind him to enter the next trial.
+## Part 3: Trial of the Mind
+• Once again you are portaled into the same style chambers. Head down to the open room for your next task. In the center of the room is the Pillar of the Mind. Read it's description closely, as you will need this information to solve the puzzle. When you are ready, use the pillar to begin your first attempt. You have 5 minutes to attempt the puzzle, and 3 attempts total.  If you fail, using the portal will teleport you to the beginning of the Trial of the Arm, but you can run through that dungeon to get back to this puzzle.
+• When you use the pillar, the following objects/items will spawn near the pillar:
+• Three Bag of Stones
+• A scale with two Buckets
+• Four Red Stones (weighing 3 stones each)
+• Three Yellow Stone (weighing 2 stones each)
+• Two White Stone (weighing 1 stones each)
+• You must use the stones provided to make each bag contain one color and "maintain its current weight in stones". You then must use the remaining stones to balance the scales correctly.
+• Where by "current" they mean the initial weight.  The bags already contain some stones, and you can use the bag to see what stones are currently in it.  Initially the bags contain the following stones:
+|align=center| -
+|align=center| 1
+|align=center| 1
+|align=center| 1
+|align=center| 1
+|align=center| 2
+|align=center| 1
+|align=center| 1
+|align=center| 2
+|align=center| 3
+|align=center| 6
+|align=center| 9
+  5. Give each bag one color of stones until it only contains stones of that color (the other colored stones will pop out and be put in your inventory), and the weight of the stones will be the same as the initial weight.
+  # Give 2 white stones to the western bag.
+  # Give 2 yellow stones to the middle bag.
+  # Give 2 red stones to the eastern bag.
+  6. You should have 3 red, 4 yellow, and 3 white stones left.  The description of the north bucket says "Progressive numbers, equal weight", and the one on the south bucket says "This bucket must contain an equal number of any stones within it."
+  7. So the scale must balance, the south bucket must contain even numbers of each color, and the north bucket will have 1, 2, and 3 stones of each color.
+  # Give 3 white stones, 2 yellow stones and 1 red stone to the scale's northern bucket.
+  # Give 2 yellow stones and 2 red stones to the scale's southern bucket.
+  8. Use the Pillar again to complete the puzzle.
+  9. When you have solved the puzzle, enter the door and head down the hall to the next portal.
+  10. Another Shadow Kresovus will appear, this time with Virindi minions. Destroy him and you will be allowed to enter the portal to the next trial.
+## Part 4: Trial of the Heart
+• In this next dungeon you will find the Pillar of the Heart.
+• You must answer its question before you may advance. It asks you to pick the thing which Lugians value most.
+• Enter a nearby hallway lined with rooms.
+• Each room contains several items which a lugian may value.  When you think you have found the correct item, use it and return to the pillar:
+• Bastion of Tukal (Aerbax's Prodigal Lugian)
+• Bolt of Velvet
+• Chalice of Morkindmity
+• Chorizite Pea
+• Crest of Kings (Aerbax's Prodigal Lugian)
+• Crown of the First King
+• Cutters Cup
+• Energy Cage
+• Gauntlets of Power
+• Hammer of the Ages
+• Helm of the Crag (Aerbax's Prodigal Lugian)
+• Painting of the Building of Linvak Tukal - Correct item
+• Pyreal Bar (Aerbax's Prodigal Lugian)
+• Robes of Grey Dawn
+• Sack of Black Opal
+• Sack of Brass
+• Sack of Fire Opal
+• Sack of Granite
+• Sack of Green Garnet
+• Sack of Iron
+• Sack of Steel
+• Scepter of Might (Aerbax's Prodigal Lugian)
+• Spear of Purity (Aerbax's Prodigal Lugian)
+• Staff of Clarity (Aerbax's Prodigal Lugian)
+• Treasure (Aerbax's Prodigal Lugian)
+• Ulkra's Sword
+• The correct answer will open the large door in front of the pillar. Head down the hallway and you will find Shadow Kresovus and the real Kresovus trapped in an energy cage.
+• Defeat this Shadow, then hand the Phial of Chorizite to the real Kresovus to remove the energy cage. Then talk to him this will set him free.
+• Enter the final portal and defeat Shadow Kresovus. This Shadow Kresovus has some powerful war spells, including a wave spells, heavy rings, and a health draining vortex. He will also summon Virindi, shadow, and shadow Lugian minions to defend him.
+• When you defeat him loot the Sigil of Linvak Tukal.
+• Return to Linvak Tukal and present Lord Kresovus with the Sigil to receive your rewards. There are also additional rewards available, see below for details.
+
+Notes
+• When repeating the quest, you must speak to Oswent again.
+• You will not have to repeat the trials. Using the chest sends you directly to the final room.
+• You're only able to get Balor's Robe once.
+• You can upgrade one item from the Arm, Mind, Heart quest every time you complete the quest.
+@@14
+## Part 1: Mosswart Holding
+• Speak with Sergeant Brigitta in Kryst.
+• Head to the Mosswart Holding at 78.2S, 86.7E.
+• From the drop, go north and take the ramp down. At each intersection, go South, East, South, North, East, and East respectively, then take the ramp to the lower level intersection.
+• At this intersection, go West, then South, East, and South respectively, where you'll need to speak with any of the Visiting Shaman.
+• Backtrack to the lower level intersection, and go North. From here, pass through each intersection, going East, South, South, and North respectively.
+• In the small side room nearby, use the Pile of Stained Papers to make a copy of them and receive Piece of Paper.
+• Continue South until you reach Bragara, the Chosen One, Aerbax's Prodigal Mosswart. The rooms are full of powerful Mosswarts and it is recommended that you approach slowly as a solo. There is no additional reward for killing Bragara.
+• Head to MacNiall's Freehold and give the Piece of Paper to Researcher Tharin, located in the bar at 74.0S, 92.3E.
+• Head back to Kryst and speak to Sergeant Brigitta for your experience and title rewards.
+## Part 2: Mosswart Worship Cavern
+• Head to the Mosswart Worship Cavern at 41.1S 48.8W in the East Direlands Swamp.
+• Hug the right wall until you find an NPC, Ahumba, at the end of the dungeon.
+• Speak to him to obtain the Blessed Spear of the Mosswart Gods.
+• If you don't want the spear, you can return it to Sergeant Brigitta for additional xp.
+@@15
+## Overview
+;Prerequisites
+• Everyone who participates in this quest must have a Coruscating Olthoi Scent Gland.  Glands are only found on level 160+ Paradox Olthoi. The best place to hunt for glands is in Olthoi North.
+• There are several convenience ties that you can get ahead of time to speed things up|
+• Part 1: Surface portal of the Olthoi Tunnels at 48.0N, 53.0E.
+• Part 2: Black Death Catacombs at 60.0N, 71.1E.
+## Part 1: Paradox-touched Olthoi Ward Guardian
+• From Paradox-touched Valley, enter the Ward Guardian Cave, the western most burrow at the back of the valley.
+• Stick right until you come to a 4-way intersection, go SE.
+• When you come to a large room, stick right until you leave the large room then go straight NE.
+• Pass by the first intersection and the dungeon becomes linear from here until you reach a large room containing the Paradox-touched Olthoi Ward Guardian.
+• Kill the Paradox-touched Olthoi Ward Guardian to open access to Aerbax's Prodigal Olthoi quest.
+• Once the Ward Guardian is dead, you have a 6 hour window to run the quest.
+## Part 2: Deeper Catacombs
+• From the drop of the Black Death Catacombs, head down the ramp, and head to the south side of the room, where you'll find an opening in the wall that leads to the Deeper Catacombs (Paradox) portal.
+• Loot Directives from one of the Tanada corpses scattered near the portal as part of the Tanada House of Water's Directives quest.
+• Work your way through the dungeon until you reach the Egg Room.  Loot an Paradox-touched Olthoi Egg, from the ground.
+• Hand your Coruscating Olthoi Scent Gland to the olthoi-style door and you'll be portaled to the Sealed Olthoi Passage.
+• From here you have 2 hours of access to the Sealed Olthoi Passage. Should you die before reaching the Queen, go back and use the olthoi-style door and you'll be portaled inside again.
+## Part 3: Sealed Olthoi Passage
+• From the drop, go left at the first intersection then stick right until you come to a square room, take the NE passage.
+• You'll eventually come to a large room. Go east then south in the room, and take the passage down.
+• Stick to the right wall and you'll come to a jagged bridge over a pool of acid. Follow the bridge to the other side of the room.
+• Note: If anyone falls into the acid, there is a tunnel back up on the west side.
+• At the wishbone intersection go right, and then follow the hallway straight, ignoring all other cut-backs.
+• When you come to a dead-end pit, turn around, hold shift and jump down backwards into the pit to be portaled into the Paradox-touched Olthoi Queen's lair. If you jump into the middle of the pit you will drop into the acid and not on the ledge. This will bring the queen before your party gets setup and if she gets up on the ledge she will kill everyone.
+• When you portal in, do not move forward.  This is a good place to rebuff and/or give final instructions.
+## Part 4: Paradox-touched Olthoi Queen
+• You'll portal in on a ledge, overlooking the queen.  There are a couple of strategies to killing the queen, however if you have a small/moderate size group, the best way is to setup on the mushroom on the far wall.
+• One person with high melee should lead the way for everyone to jump up onto the mushroom that is against the center of the far back wall
+• From here, you're safe from melee attacks as long as you stay against the wall.
+• Fully debuff the queen (including her UA & Strength), then attack.
+• Once the queen dies, loot a Carapace Shard from her corpse.
+• She also drops one Paradox-touched Olthoi Queen's Head, which can be turned in for a title.
+## In Case of Death
+• If anyone should die while fighting the queen, you can quickly get back by heading to the burrow east of Olthoi North at 44.5N 57.3E.
+• Someone inside the Queen's Lair must use open the door to the burrow by using the Olthoi Cistern Lever, located in the corner of the Queen's Lair.
+• Once the door opens, use the portal just inside to be portaled back to the Queens Lair.
+• Note: Access via this entrance is restricted to players who have entered the Queen's Lair within the past 2 hours.
+## Part 5: Rewards
+• Return to the valley Tent at 43.8N 54.9E and hand the Carapace Shard to Ethan Wintermaine to receive a Paradox-touched Olthoi Weapon Token and a Braced Mana Forge Key.
+• Note: If you don't want a weapon, wand or shield, the token can be returned to Ethan Wintermaine for XP.
+• If you looted a Paradox-touched Olthoi Egg, it can be given to Adrien Swiftblade in the tent for experience.
+• If you have the Queen's Head, hand it to Ethan Wintermaine for the title of Paradox-touched Queenslayer.
+• To obtain your weapon or shield, bring the token to one of the NPCs located in the northermost burrow inside the valley (Paradox Olthoi Refuge, 43.5N 55.2E).
+• Note: Each NPC is holding the reward they give in exchange for the Paradox-touched Olthoi Weapon Token.
+• Crusher - Axe (Light Weapon)
+• Deena - Katar (Light Weapon)
+• Miko - Spear (Finesse Weapon)
+• Thrasher - Mace (Finesse Weapon)
+• Sasha - Sword (Heavy Weapon)
+• Lash - Dagger (Heavy Weapon)
+• Mac - Staff (Heavy Weapon)
+• Slasha - Great Sword (Two Handed)
+• Tikka - Shield
+• Long-Shot - Bow
+• Dead-Eye - Crossbow
+• Swift-Eye - Atlatl
+• Peda - Wand (War)
+• Peda's Assistant - Wand (Life)
+@@16
+## Overview
+;Prerequisites
+• To run this quest, everyone must have a Pulsating Bony Lump, which is found on the floor at the bottom of the North wing of the Artifex Collegium at 91.9S 93.7W on Singularity Caul.
+• There is no pick-up timer on the lumps and they are givable, so its easiest if one person gets them for everyone before the quest starts.
+• Before starting, it's easiest if you have a Pandemic Key to open the locked door in the Orphanage.
+• There is no pick-up timer on Pandemic Keys and they are givable, so someone should get one before the quest starts (pick up a couple in case you have to run people back down that die on the flagging portion).
+• The final part of this quest typically causes a lot of deaths, so its a good idea to have several vitae items in your pack so you can return to the fight as quickly as possible.
+## Part 1: The Orphanage
+• To begin, locate a randomly spawning The Orphanage portal on Singularity Caul, or alternatively use an Orphanage Portal Gem if you have one.
+• Once you locate The Orphanage portal, someone should stand outside to hold the land block while everyone gets there.
+• Once everyone is inside The Orphanage, head down the ramp in the North East corner (North, then East).  Follow the ramp down and take a Right at the bottom of the ramp.   You'll see a locked door on your left.
+• Use the map of The Orphanage (see above) if you need help navigating the dungeon.
+• Use your Pandemic Key to open the door, and jump down three times to the bottom of the pit.
+• From here, take the North exit and follow the hallway to a large room, where you'll take either the East or West ramps up (both lead to the same place).
+• At the top of the ramp, you'll see a room with a surface portal and a Statue of Bael'Zharon.
+• Everyone must hand their Pulsating Bony Lump to the Statue of Bael'Zharon to be portaled to the Orphanage Wing.
+• Do not use the Statue of Bael'Zharon, it will give you 5% vitae each time you use it.
+## Part 2: The Orphanage Wing
+• From the drop, head North and hug the left wall, down the ramp, until you've passed through two larger rooms.
+• At the next intersection, take a Right, and follow the long linear path (ignoring all cut-backs) until you reach two-way split.
+• From here, take a Left and then take your First Right and follow the linear path to the final dungeon, the Prodigal Shadow Child's Lair, which is an intense hot drop.
+• The Prodigal Shadow Child's Lair will require a download for most people, so the best strategy is to have everyone immediately run across the dungeon and hit the surface portal in the North East corner of the dungeon (there is an easy way back).  This way everyone will portal in together on the next attempt.
+## Part 3: Prodigal Shadow Child's Lair
+If you die inside the Prodigal Shadow Child's Lair, you can easily get back by using the Statue of Bael'Zharon, the Hopeslayer, just North of the Caul Recall drop.
+
+• Everyone should rebuff at the Caul Recall drop, and when ready, use the Statue of Bael'Zharon, the Hopeslayer to re-enter the Prodigal Shadow Child's Lair.
+• You must survive three waves of Shadows and Penumbral Terrors to eventually reach the bosses (A Shadow of Ler Rhan and A Shadow of Black Ferah).
+• Note: There are several strategies that people use, but typically its a good idea to have several healers in your group.
+• Try to kill the Shadow Eddys first, they trigger the spawn of the mobs.
+• Once everything is dead, you'll need to kill the final boss, Kirienne Palacost, who for most of the fight appears as a protected NPC in the North West corner of the dungeon.
+• Do not attempt to use or talk to Kirienne Palacost while he is surrounded by his protective bubble.  You will be smited.
+• Once defeated, everyone must loot a Scrap of Shadow Essence from Kirienne Palacost's corpse (he drops 20 scraps).
+• Take the Scrap of Shadow Essence to Riordin Nightbane in Wai Jhou at 61.9S 51.4W for your rewards.
+
+Notes
+• There is an active Shadow library in part of the Orphanage Wing where Uninscribed Fleshy Lumps are being bred and where several old and new lore items can be found:
+• Shriveled Lump
+• Sticky Lump
+• Fleshy Lump (Shadow Note Translation)
+• Fleshy Lump (Isin Dule's Orders)
+• Throbbing Lump
+• Oozing Lump
+• Pulsing Lump
+• Amorphous Lump
+• Misty Message Shard
+• Aerbax's Message Shard
+• Obsidian Shard (The Mirror)
+@@17
+## Walkthrough & Notes
+• Speak with Nomea ibn Makar in Qalaba'r.
+• After speaking with Nomea, head to Ayan Baqur and run north to the Lonely Fortress at 56.7S, 88.5W.
+• The portal to the lonely fortress is surrounded by Virindi Executors, Virindi Profatrix and Paroxysm Shadows. Get in the bunker fast or you risk being pinned down by all the creatures.
+• Once inside, you face some narrow tunnels full of the same monsters and a few hollows as well, stay right until you reach an acid pit you must jump across.
+• The next part of the dungeon is full of small iron golems called Rheaga's Companions. Continue up to the top where you will find Hea Rheaga, speak to him and choose either to kill him or spare him.
+• If you choose to spare him, pick up the Letter to Nomea. This will get you the Friend of Rheaga title.
+• If you choose to kill him, loot the Head of Rheaga off his corpse. This will get you the Slayer of Rheaga title.
+• Before you leave you may also read Rheaga's Journal on the floor in a little room near Rheaga. It is only lore and must be read in the dungeon because it can't be picked up.
+• Once you're finished, head back to Qalaba'r and give the Letter or Head to Nomea.
+• Note: Once you get one of the titles you cannot get the other title on a future run.
+@@18
+## Walkthrough & Notes
+• Clear the Virindi Paradoxes and Chained Tuskers on your way down.
+• Stop at the turn in the hall just after the exit portal. One person will lure up Dark Bobo, hopefully alone.
+• Kill Dark Bobo. Loot the Prodigal Tusker's Tokens now. Note that another Dark Bobo will spawn shortly.
+• Lure up Mudmouth, if possible so it is standing on the ramp (to reduce effect of war magic spells).
+• Watch out for Mudmouths powerful war magic and debuffs. In addition, Mudmouth will occasionally summon Imps, small shadow tuskers that have high damage missile attacks. When Imps die they spawn a cloud of black smoke that will drain health, so if possible use archers/mages to clear them.
+• Kill Mudmouth. Loot Dark Tusker Paw. Take exit portal to return to the shrines.
+• Speak to the Dark Tusker Shrine and purchase the Tusker Skull Helm, Tusker Bone Sword, or Tusker Paw Wand with your paw. If you do not desire any of the items, each can be turned in for experience.
+• Recall to Oolutanga's Refuge. Give Jilna Fullgood the token and any undesired items.
+## Trivia
+• The NPC Jilna Fullgood is a popculture reference to Jane Goodall, a famous primate researcher.
+@@19
+## Overview
+This is the quest to open your Aetheria slots for the first time.
+
+• For the creation and use of Aetheria see the main article.
+## Walkthrough & Notes
+• Go to Xarabydun and speak with Cypher the Apprentice who will give you an Aligned Mana Stone.
+• Travel to the Empyrean Facility Upper Level 46.2S, 71.8W, the portal is tieable and summonable.
+• Route: Short run from the VoD lifestone (take the Obsidian Rim portal at Caul drop or after Aerfalle drop portal).
+• The dungeon is divided into three levels. Your task on each level is the same, only the creatures differ. TIP| If the masonry golems prove too difficult to deal with, lure them to the pits to get them off of you.
+• You start in a large room that has five smaller rooms with doors on all sides placed within the larger room. One in the middle and ones to the north, east, west, and south. Enter each of the side rooms, one by one, and kill the four wisps that are present inside the rooms. Once they are dead, walk to the middle of each room to the colored mana fountains inside each one. Use the Aligned Mana Stone and you should get a message ending| "A shiver moves across your body up into your chest and quickly down through your feet.".
+• Note 1: If you have already completed this room (and killed the four wisps on a previous visit), the third line of the message will say "you feel no change.".
+• Note 2:  If you don't get the message, make sure all spawn are dead (they can get pulled out of the room if there are other players in the dungeon). Wait another 15 seconds or so after your first attempt, then try again (for some reason, the first attempt often fails, even if the spawn was killed correctly). If it still doesn't work, you need to find and kill the spawn, which has probably wandered outside the room, and then return to the room to retry using the Aligned Mana Stone. Wisps often get stuck in the pits when accidentally dragged outside their rooms; check there first.
+• Once you've gotten the message in the north, south, east and west rooms, go to the middle room and stand in the mana fountain next to the portal (be careful not to accidentally go in! You will not be able to portal recall back to the previous level, and must re-enter the dungeon from the surface portal (if level 225+ only) or via your hard tie if you got it earlier).
+• On the upper level, using your Aligned Mana Stone at the final mana fountain opens the 75+ blue slot (next to your head on your paper doll inventory) and gives you the Aetheria Mana Stone and a green message. This is a permanent tool you hang onto and you use it on any Coalesced Aetheria you find as creature loot or in chests to cause a random sigil to appear (ID to see what Set and Surge the revealed Aetheria possesses).
+• Take the Middle portal and repeat the same sequence described above, this will open the 150+ yellow slot.
+• Take the Lower level portal (note a hot landing) and repeat, this will open the 225+ red slot. Once all three slots are opened you are done.
+## Videos
+|
+@@20
+## Walkthrough & Notes
+• Head to the the Direland Gear Knight invasion area around 12.3S 75.0W.
+• Find 10 Aetherium Ore on the ground in the invasion area.
+• Hand each stack of 10 to T'ing Douzen for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+T'ing Douzen tells you, "Salutations, I am known as T'ing Douzen, and I have been sent here by the Arcanum to collect the Aetherium Power Cores dropped by the Gear Knights, and the Aetherium Ore they've been piling up in their excavations here."
+  T'ing Douzen tells you, "I am prepared to reward Adventurers of sufficient experience for their efforts in collecting 10 Aetherium Power Cores, and also for 10 Aetherium Ore.  I only have enough supplies on hand to reward adventurers for one pile of 10 Cores and one pile of 10 Ores each per day."
+## Rewards Dialog
+You allow T'ing Douzen to examine your Aetherium Ore.
+  T'ing Douzen tells you, "Ahh, a full stack of 10 Aetherium Ore samples.  Thank you.  Please, accept this reward for your service to the Arcanum."
+  You hand over 10 of your Aetherium Ores.
+  You've earned 15,000,000 experience.
+  T'ing Douzen gives you 2 Adventurer's Tokens.
+@@21
+## Aetherium Cores
+• Head to the the Direland Gear Knight invasion area around 12.3S 75.0W.
+• Kill Gear Knights until you collect 10 Aetherium Power Core.
+• Hand each stack of 10 to T'ing Douzen for your rewards.
+## Large Shattered Aetherium Core
+• Look for the rare spawn of an Iron Blade Overseer in the Direlands Gear Knight Invasion Area.  Spawns at or near 11.2S, 75.5W.
+• Defeat the Iron Blade Overseer, and a Large Shattered Aetherium Core will appear. (Warning: it has a 5 minute timer)
+• Double Click on the Large Shattered Aetherium Core to receive a Shattered Aetherium Core Sample.  (5 Minute timer as well)
+• Bring the Shattered Aetherium Core Sample back to T'ing Douzen to receive your reward.
+
+Notes
+• You cannot click the Core again for the same kill, however, if you kill the Overseer again, there is no timer to get the Sample or turn it in.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+T'ing Douzen tells you, "Salutations, I am known as T'ing Douzen, and I have been sent here by the Arcanum to collect the Aetherium Power Cores dropped by the Gear Knights, and the Aetherium Ore they've been piling up in their excavations here."
+  T'ing Douzen tells you, "I am prepared to reward Adventurers of sufficient experience for their efforts in collecting 10 Aetherium Power Cores, and also for 10 Aetherium Ore.  I only have enough supplies on hand to reward adventurers for one pile of 10 Cores and one pile of 10 Ores each per day."
+## Rewards Dialog
+You allow T'ing Douzen to examine your Aetherium Power Core.
+  T'ing Douzen tells you, "Ahh, a full stack of 10 Aetherium Power Cores.  Thank you.  Please, accept this reward for your service to the Arcanum."
+  You hand over 10 of your Aetherium Power Cores.
+  You've earned 15,000,000 experience.
+  T'ing Douzen gives you 2 Adventurer's Tokens.
+
+  You give T'ing Douzen Shattered Aetherium Core Sample.
+  T'ing Douzen examines the piece while you explain where it came from.
+  T'ing Douzen tells you, "Well, this is a fascinating piece.  You say is came from a larger Gear Knight called an Overseer?"
+  T'ing Douzen tells you, "I've heard mention of these particular Gear Knights before.  They are impressively strong.
+  Please, allow me to reward you appropriately for this.  I'm sure it'll make one of the Arcanum Researchers very pleased and busy for some time."
+  You have been granted the title, "One for All".
+  T'ing Douzen gives you Mana Forge Key.
+## Other Interactions
+You deftly pluck a piece of the shattered core out of the unstable mass.
+
+  As you reach for another piece of the shattered core, you feel the one in your possession begin to resonate with the pile in a bad way, and decide that discretion is the better part of valor.
+@@22
+## Overview
+Sir Durnstad needs assistance in Destroying the Aetherium Stockpile.
+
+• One of the many quests from the Direlands Gear Knight Resistance Camp.
+## Walkthrough & Notes
+• After everyone in the fellowship has spoken with Durnstad, head to the Direlands Gear Knight Dungeon at 10.4S, 75.2W.
+• Work your way to the bottom. There are a few dead ends and the dungeon is fairly extensive. Down, first Right, next left.
+• At the end you will find a Bright Aetherium Ore Stockpile guarded by several Stockpile Guardians. Destroy the stockpile.
+• When the stockpile is destroyed, several Bright Aetherium Ore Fragments appear on the ground. Pick one up.
+• Return to Sir Durnstad and give him the fragment for your reward.
+
+Notes
+• The guardians respawn very quickly, and do not leave a corpse or drop any loot.
+• The stockpile has 100,000+ health, is it indirect magic immune, any de-buffs, drains fail. But any direct magic spells (of any sort)  can hit. It has zero missile defense. It regenerates health so can be very difficult to kill if you are alone.
+## Opening Dialog
+Sir Durnstad tells you, "Greetings. I have been stationed here by the Queen in order to assist in the slowing of the Gear Knight forces invading Dereth."
+  Sir Durnstad tells you, "To that end, my scouts have identified a stockpile of Aetherium Ore at the bottom of one of the Gear Knights excavations. If you are willing, I am authorized to send adventurers to destroy the stockpile, and reward you if you bring me proof of its destruction."
+  Sir Durnstad tells you, "You will find the tunnels they have dug at 10.4 S, 75.2 W. They've been reinforcing the location since they created it, so expect defenses in place."
+  Sir Durnstad tells you, "My reports indicate that the resistance in the site is quite high, so you may want to recruit a few of your compatriots to assist in this mission. Just make sure they all come to me first, so I can properly reward them upon your successful completion."
+
+  Sir Durnstad tells you, "You'll find the excavation they're using to store their Aetherium Stockpile at 10.4 S, 75.2 W. Get in there, destroy it, and bring me back some of the remaining debris as proof."
+## Rewards Dialog
+You allow Sir Durnstad to examine your Bright Aetherium Ore Fragment.
+  Sir Durnstad tells you, "A job well done.  I'll take the remaining debris off your hands, and reward you."
+  You hand over 1 of your Bright Aetherium Ore Fragments.
+  You've earned 20,000,000 experience.
+  Sir Durnstad gives you Mana Forge Key.
+  Sir Durnstad tells you, "It'll take them a while to build up another stockpile.  Come back in a week, and I'll have another mission for you."
+## Other Interactions
+With a thunderous explosion, the stockpile is destroyed, leaving only scattered pieces of debris to mark its passage.
+@@23
+## Overview
+One of the many quests from the Inner Sea Gear Knight Invasion Area aimed at lower level characters.
+## Walkthrough & Notes
+• After everyone has spoken with Sir Oakley, head to the Gear Knight Excavation at 36.0S, 7.2E.
+• Work your way to the bottom. There are a few dead ends but the dungeon is fairly small and easy to navigate.  Just hug the right wall and you'll get there quickly.
+• At the end you will find a Dull Aetherium Ore Stockpile guarded by several Stockpile Guardians. Destroy the stockpile. Note: The guardians respawn very quicky, and do not leave a corpse or drop any loot so there is no use killing them.
+• When the stockpile is destroyed, several Dull Aetherium Ore Fragments appear on the ground after about 10 seconds. Pick one up.
+• Return to Sir Oakley and give him the fragment for your reward.
+## Opening Dialog
+Sir Oakley tells you, "Greetings.  I have been stationed here by the Queen in order to assist in the slowing of the Gear Knight forces invading Dereth."
+  Sir Oakley tells you, "To that end, my scouts have identified a stockpile of Aetherium Ore at the bottom of one of the Gear Knights excavations.  If you are willing, I am authorized to send adventurers to destroy the stockpile, and reward you if you bring me proof of its destruction."
+  Sir Oakley tells you, "You will find the tunnels they have dug at 36.1 S, 7.2 E.  They've been reinforcing the location since they created it, so expect defenses in place."
+  Sir Oakley tells you, "My reports indicate that the resistance in the site is quite high, so you may want to recruit a few of your compatriots to assist in this mission.  Just make sure they all come to me first, so I can properly reward them upon your successful completion."
+
+  Sir Oakley tells you, "You'll find the excavation they're using to store their Aetherium Stockpile at 36.1 S, 7.2 E.  Get in there, destroy it, and bring me back some of the remaining debris as proof."
+## Rewards Dialog
+You allow Sir Oakley to examine your Dull Aetherium Ore Fragment.
+  Sir Oakley tells you, "A job well done.  I'll take the remaining debris off your hands, and reward you."
+  You hand over 1 of your Dull Aetherium Ore Fragments.
+  You've earned 5,000,000 experience.
+  Sir Oakley tells you, "It'll take them a while to build up another stockpile.  Come back in a week, and I'll have another mission for you."
+## Other Interactions
+With a thunderous explosion, the stockpile is destroyed, leaving only scattered pieces of debris to mark its passage.
+@@24
+## Overview
+This quest was only available during the Down Twisting Paths event and is now retired. You had to help Iian di Alduressa get assistance from the Master Armorers so he learn to forge his own Alduressa Shadow armor. He started crafting the armor from the Shining Runes and Shadowed Hands event onwards.
+## Walkthrough & Notes
+• Speak to Iian di Alduressa, at 89.0N, 67.6W in Silyun, and receive A letter to Jibril ibn Rashid.
+• Give the letter to Jibril ibn Rashid at 7.1N, 3.0E near Al-Jalima to receive a Tome on the Metallurgy and Crafting of Shadow Armors.
+• Head back to Silyun, and give Iian the tome. He will give you A letter to Alean the Steel Forger and A letter to Koga Hideki in return.
+• Bring A letter to Alean the Steel Forger to Alean the Steel Forger at 18.5N, 62.8E near Eastham. He will give you a Crystal Shard Sample.
+• Bring letter to Koga Hideki at 82.8S, 46.0E near Kara to receive a Shadow Shard Sample.
+• Finally, head back to Silyun and give the Crystal Shard Sample and Shadow Shard Sample to Iian di Alduressa for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@25
+## Overview
+Alfrin, who can be found in Holtburg's bar, aspires to be a farmer - but drudges keep stealing his supplies. Head to the Drudge Hideout at 41.4N, 33.3E, recover his seed bags and then find and slay the Drudge Robber Baron and bring its severed head to Alfrin.
+## Walkthrough & Notes
+• Proceed to the Drudge Hideout near Holtburg at 41.3N, 33.3E.
+• Locate and pickup the Bag of Corn Seed, Bag of Rye Seed and Bag of Wheat Seed from the dungeon floor.
+• Locate and kill the Drudge Robber Baron and loot Robber Baron Head.
+• Return to Alfrin and give him the bags of seed and the head for experience rewards.
+@@26
+## Overview
+The original two quests for turning Player Killer.
+
+Follow in the footsteps of Y'leric Loredane, an Isparian who was one of the first to leave Asheron's protections by swearing allegiance to Bael'Zharon. He found one of the Hopeslayer's altars inside a dungeon in the Direlands.
+
+The Warning Letter written by Y'leric is found at both quest NPCs.
+## Method 1: Grilhud the Hermit
+• Purchase the Bloodshed Rumor from scribes.
+• Find the Broken Sigil in Dungeon Nye.
+• Route: Take the Enchanter's Meadow portal near Lytelthorpe at 2.2N, 50.4E and then run to 6.2N, 34.4E.
+• From the drop, take the south passage up the ramp and hug the left wall until you come to a door leading into a small room.
+• Head north out of the room and at the T section turn right and head up the ramp.
+• Go through the metal door and head north to the next T section and go left heading down.
+• Follow the corridor across the bridge into a room where you will find the Sigil on the floor.
+• Now you have the sigil, you must bring it to Grilhud the Hermit who is found in a bunker not far from the dungeon at 11.8N, 33.7E.
+• Route: Run from Dungeon Nye or take the Hermit Hill Cottages Settlement portal outside Eastham and then run southeast to the Hermit.
+• Give the sigil to Grilhud and she will summon a portal that drops you just outside the Old Talisman dungeon.
+• Once inside the Old Talisman, head west and follow the left hand rule.
+• Note: Two of the upper levels of the dungeon have spots where you can drop out into the main chamber with the altar, but it's quite a long way down.
+• Eventually you should come out just above the Altar of Bael'Zharon, jump down and use it to turn into a Player Killer.
+## Method 2: Drunken Madman
+• Purchase the Path of Strife Rumor from shopkeepers.
+• Head to the the tower mentioned in the rumor, it is found outside of Baishi at 53.0S 61.0E.
+• Route: Take the portal to Baishi from the east hall of the Town Network.
+• When in Baishi first purchase some Sake from Kiun Baicho the Barkeeper in the bar at 49.5S, 62.7E.
+• Give the Sake to the Drunken Madman and he will summon a portal to the Walled Portals.
+• Now take the Outside Accursed Halls portal and enter the halls.
+• From the drop, go west through the doors and hug the left wall until you have climbed two lots of stairs.
+• At the third lot of stairs head north and then north again at the split leading into the open room.
+• Now head up the ramp to the north into the room with the Altar of Bael'Zharon.
+• Use the altar to turn into a Player Killer.
+@@27
+## Walkthrough & Notes
+• Jarvis will give you Cull the Drudges - a list of Drudges he wants culled from the local area.
+• Kill 40 Altered Drudges
+• Return to Jarvis Hammerstone to receive your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@28
+## Overview
+Help Amelia, the ghost of a small girl, recover her lost toys in the Graveyard.
+
+• If someone is currently doing the quest, she will be wandering the area looking for her toys.
+## Walkthrough & Notes
+• Talking to Amelia flags you to use the Dirt Piles, and also removes any previous toys you've collected from your inventory.  You can use the dirt piles until you successfully complete the quest.  The toys only exist for one real-time hour before disappearing from your inventory.
+• Use each Dirt Pile that appears when Amelia stops to get one of her toys.  The Dirt Piles appear as NPCs on the mini map, and disappear after about 30 seconds if not used.  There are 6 total:
+• Amelia's Red Ball
+• Amelia's Snowman Doll
+• Amelia's Doll House
+• Amelia's Green Ball
+• Amelia's Toy Sword
+• Amelia's Golem Doll
+• Return to Amelia, and give her each of the toys to receive your rewards.
+@@29
+## Overview
+During the Pillars Made of Sand event, this quest was updated with two paths to complete it.
+## Path 1
+• Travel to Greenspire and speak to Hea Toneawa at 43.7N 66.9W.
+• Travel to Bluespire and give the Note from Hea Toneawa to Aun Mariona to Aun Bernawa at 41.1N 74.4W.
+• Travel to Greenspire and give the Note from Aun Bernawa to Hea Toneawa to Hea Toneawa for your rewards.
+## Path 2
+• Travel to Redspire and retrieve the Note from Aun Mariona to Hea Toneawa at 42.2N, 82.8W.
+• Travel to Greenspire and give the Note from Aun Mariona to Hea Toneawa to Hea Toneawa for your rewards.
+@@30
+## Overview
+Help the Arcanum investigate a new excavation by the Apostate Virindi in the Direlands.
+## Walk Through
+• After speaking with Felizio Calmasi go to the Apostate Excavation at 24.6S, 56.2W.
+• Route| Buy Sake and give it to the Drunken Madman south of Baishi at 53.0S, 61.0E. He'll summon a portal to the Walled Portals. Take the Outside Accursed Halls Portal and from there run to the dungeon entrance at 24.6S, 56.2W (its just a hole in the ground, no portal).
+• Hug the left wall past many Gotrok Aetherium Miners until you reach the Apostate Excavation portal.
+• Run through the dungeon past more Gotrok, Hea, and Virindi until you reach a room with the Apostate Excavation Master. The locked door can be opened with the Apostate Excavation Laboratory Key on the Apostate Excavation Foreman in a side room near the door.
+• Kill him and loot his Excavation Master's Message Shard (4 per kill) (5-8 minute re-spawn timer).
+• Take the Shard to Diyas al-Yat at 13.8N, 0.1E in Zaikhal for translation then take the translated version to Felizio for your reward.
+@@31
+## Overview
+The Emissary of Asheron has you investigate the appearance of new portals inside Gear Knight dungeons which brings leads you to fight the Apostate Grand Director. You are rewarded with a triple Epic virindi mask. It helps greatly to have the Gear Knight Recall spell, or a handful of MMDs so you can use the portal summoned by Merkitz ibn'Akadh in Xarabydun.
+## Walkthrough & Notes
+• After speaking with the Emissary of Asheron, head due north to a burrow entrance to the Gear Hunter Dungeon at 7.2S, 75.0W.
+• From entrance stick left until you come to a room with hallways leading down to the north and south.
+• Go north and down, at the next intersection go east (left). Soon after you'll come to a 4 way intersection, go north (left).
+• Stick left until you come to a six-sided room with a 150+ req Mysterious Portal and go inside.
+• In this dungeon is the first of three shards you need. See map for the location of the Apostate Nexus Master that drops nine Sparkling Apostate Shards. Or follow the directions below for each intersection after the drop.
+• Straight (West)
+• Left (West)
+• Straight (North)
+• Straight (East)
+• Once each person has a Sparkling Apostate Shard exit the dungeon.
+• If you return to the Emissary and show him your shard.  He will direct you to proceed you to the next section. To speed along simply go to the next step. The shard lasts 60 minutes so if you lose your shard for some reason you will need to get another one to continue.
+• Run to the Direlands Gear Knight Dungeon at 10.4S 75.2W (southmost of the three burrows around the Resonator device). Go straight at the intersections go straight, left, and finally turn right.  You will find a Virindi mask attached to the wall of the right column.  Use the shard and a portal will open, everyone go in.
+• Once inside the Apostate Nexus (Scintillating), either stick left or stick right and you'll soon come to a large room with mana fountains at the bottom/end. Next to it will be another Apostate Nexus Master that drops 9 Scintillating Apostate Shards.
+• When everyone has a shard exit the dungeon. Return to the Direlands Gear Knight Dungeon at 10.4S 75.2W and stick left until you come to the room with the Iron Blade Warmaster. Use the most recent shard in this room to open a portal to the Apostate Nexus (Shimmering).
+• When everyone has a shard exit the dungeon. Return to the Direlands Gear Knight Dungeon at 10.4S 75.2W and stick left until you come to the Virindi Mask on the wall next to the tunnel that leads down to the room with the Iron Blade Warmaster. Use the most recent shard in this room to open a portal to the Heart of the Apostate Nexi.
+• Once inside, stick left until you come to a large room, continue sticking left and take the hallway leading east out of the large room and continue sticking left until you come to a jump. At the bottom of the jump is the final boss, the Apostate Grand Director.
+• When you have defeated him, loot one of the 9 Shard of the Apostate Grand Director's Broken Mask. Kill again if more shards are needed.
+• Once everyone has a shard, head back to the camp and give the shard to the Emissary to receive your rewards.
+
+Notes
+• The boss frequently doesn't drop a corpse on death. He respawns in five minutes, it seems to work best if you surround his spawn spot (the pillar of energy in the middle of the room) and don't let him move from his spawn spot. He also sometimes disappears before he dies (again wait for respawn).
+• Once you complete the quest (turn in the mask shard) you lose your flag to enter the Mysterious Portal so you won't be able to help anyone with the quest.
+• The Large Tome for the Strathelar Royal Cloak Quest is found in the only dungeon that has checkerboard tile floors. When you enter there is a ramp in front of you going down. At the bottom of the ramp are two rooms, one to the left, and one to the right. The Large Tome is in the room on the right in the far left corner on the floor.
+## Opening Dialog
+Emissary of Asheron tells you, "Greetings!"
+  Emissary of Asheron tells you, "I have been sent here to ask adventurers, such as yourself, to aid in a rather delicate situation my Lord Asheron has found himself in."
+  Emissary of Asheron tells you, "He has learned that the disruptions endangering a small pocket of located Empyreans are tied to a set of growing Temporal anomalies, as well as direct interference by these 'Apostate' Virindi."
+  Emissary of Asheron tells you, "To that end, he has located a confluence of overlapping temporal and portalspace disturbances in the Iron Blade fortifications to the north of here, as well as a defended portal in the caves of the Apostate Simulacra."
+  Emissary of Asheron tells you, "I have been given the means to allow you passage through the defended portal, but from there, it will be up to you to locate and end the disturbances, so my Lord Asheron may stabilize the area around the located Empyreans, and extract them from their present circumstances."
+  Emissary of Asheron tells you, "There are several ... points, of greater disturbance within the Iron Blade's tunnels.  we originally thought them to be due to the high levels of Aetherium, combined with the methods the Iron Blade Primus is using to control the portal pathway to his or her homeworld, but there are temporal anomalies mixed into the disturbances that lead my Lord to believe that they are related to the Portalspace that have prevented him from simply removing the group of Empyreans he has located..."
+  Emissary of Asheron tells you, "My apologies, I do ramble on sometimes."
+  Emissary of Asheron tells you, "The short form.  There's a portal in the simulacra cave we believe to be key to ending the disturbance.  I can protect you from the barriers and wards upon it."
+  Emissary of Asheron tells you, "In there, hopefully, you'll find the source of the problem, or something that will lead you through the points of greatest disturbance in the Iron Blade Tunnels."
+  Emissary of Asheron tells you, "Find the force or entity responsible, end it.  Return to me with proof, and I'll reward you."
+  Emissary of Asheron tells you, "Any questions?"
+
+  Emissary of Asheron tells you, "Hello again!  Have you located the source of the disturbances that are blocking my Lord Asheron from rescuing the pocket of Empyreans he has located?"
+  Emissary of Asheron tells you, "We managed to detect several temporal and portalspace disturbances within the Iron Blade's area of influence, and believe that masked portals may be hidden within their tunnels."
+  Emissary of Asheron tells you, "We also managed to locate a new portal in the deep cave the Simulacra have delved near to the Iron Blade fortifications, and believe that may be a good place to seek out what is needed to find the masked portals within the Iron Blade tunnels."
+## Giving Sparkling Apostate Shard to Emissary of Asheron
+You allow Emissary of Asheron to examine your Sparkling Apostate Shard.
+  Emissary of Asheron tells you, "A fascinating piece of congealed energy.  It does not look very stable though.  I fear it would not long survive contact with the energies that animate this form."
+  Emissary of Asheron tells you, "Perhaps it can be used to open a passageway into portalspace, if brought to the correct area in the Iron Blade tunnels?  It does resonate similarly to one of the detected anomalies within the tunnels."
+  Emissary of Asheron tells you, "I wish I could tell you more, but the Aetherium levels in the tunnels and in the Gear Knights make it difficult to pin down an exact location... Which would indeed be a great reason to hide something there..."
+  Emissary of Asheron tells you, "Good luck!"
+## Giving Scintillating Apostate Shard to Emissary of Asheron
+You allow Emissary of Asheron to examine your Scintillating Apostate Shard.
+  Emissary of Asheron tells you, "A fascinating piece of congealed energy.  It does not look very stable though.  I fear it would not long survive contact with the energies that animate this form."
+  Emissary of Asheron tells you, "Perhaps it can be used to open a passageway into portalspace, if brought to the correct area in the Iron Blade tunnels?  It does resonate similarly to one of the detected anomalies within the tunnels."
+  Emissary of Asheron tells you, "I wish I could tell you more, but the Aetherium levels in the tunnels and in the Gear Knights make it difficult to pin down an exact location... Which would indeed be a great reason to hide something there..."
+  Emissary of Asheron tells you, "Good luck!"
+## Giving Shimmering Apostate Shard to Emissary of Asheron
+You allow Emissary of Asheron to examine your Shimmering Apostate Shard.
+  Emissary of Asheron tells you, "A fascinating piece of congealed energy.  It does not look very stable though.  I fear it would not long survive contact with the energies that animate this form."
+  Emissary of Asheron tells you, "Perhaps it can be used to open a passageway into portalspace, if brought to the correct area in the Iron Blade tunnels?  It does resonate similarly to one of the detected anomalies within the tunnels."
+  Emissary of Asheron tells you, "I wish I could tell you more, but the Aetherium levels in the tunnels and in the Gear Knights make it difficult to pin down an exact location... Which would indeed be a great reason to hide something there..."
+  Emissary of Asheron tells you, "Good luck!"
+## The Grand Director
+A throbbing pain forms in your mind and you hear, "You will pay for the mistake of interrupting our work here, fleshling.  You'll beg for death before I finish with you."
+
+  As 's final blow rends the Grand Director's cloak asunder, the creatures' mask shatters into multiple shards.
+## Rewards Dialog
+You allow Emissary of Asheron to examine your Shard of the Apostate Grand Director's Broken Mask.
+  Emissary of Asheron tells you, "This is amazing!  I have never seen so much power packed into a small shard of Virindi mask like this before!"
+  Emissary of Asheron tells you, "The energy signature on this also matches the brunt force of the disturbances that have striven against my Lord Asheron!"
+  Emissary of Asheron tells you, "I believe, I owe you both great thanks, and reward for the aid you have given me in my task.  Ah, I have an idea!"
+  The Emissary absorbs the shard, glowing brighter for a moment, and then pulls from his center a smaller mask, identical to the one the Grand Director wore.
+  Emissary of Asheron tells you, "This being was indeed at the heart of the Portalspace disturbances, but strangely not the temporal ones..."
+  Emissary of Asheron tells you, "I will relay your success and these findings to my Lord Asheron.  Hopefully, the temporal disturbances alone are not enough to further delay his rescue efforts."
+  You hand over 1 of your Shard of the Apostate Grand Director's Broken Masks.
+  Emissary of Asheron gives you Apostate Grand Director's Mask.
+  Emissary of Asheron gives you Strengthened Mana Forge Key.
+  You've earned 430,962,225 experience.
+@@32
+## Part 1: Acquiring the Gelidite Dais
+• This quest's lore piece, Rumor of an Artifact, can be purchased from the Barkeeper in Glenden Wood, Qalaba'r or Zaikhal.
+• In order to complete the production of the Arcane Pedestal, you will need to acquire a Gelidite Dais from the Gelidite Library, and also three Bronze Statue pieces. You can acquire these prior to retrieving the other parts to save a fair amount of running later.
+• To acquire the Gelidite Dais, head to the main quest dungeon at 69.2N, 17.2W. Once inside, continue through to the second dungeon. At the four-way intersection, go through the north door and take the immediate first east hallway. Through the two doors, you'll find the Gelidite Dais beside the Oubliette Gatekeeper. Double-click the Dais to receive one in your inventory.
+## Part 2: Bronze Gear, Coil and Spring
+• To acquire the Bronze pieces from three different creature Statues, you will have to head to three different foundries. It's important to note that the parts need to drop off of a specific creature. If you try to turn in a Bronze piece that was dropped off of a creature not listed, Slithe Tradittor will refuse it.
+• Note: The Mammet Foundry is the most dangerous of the three, with numerous creature magic casters. It would be advisable to enlist the help of a friend to help keep the dungeon clear. Also note that the Bronze pieces are attuned, so they cannot be passed from one character to another.
+
+|
+| Bronze Gear from a Statue
+| Mannikin Foundry Portal in:
+Holtburg, Rithwic or Yaraq.
+| Bronze Statue of a Reedshark
+| Bronze Coil from a Statue
+| Effigy Foundry Portal in
+Cragstone, Glenden Wood or Zaikhal.
+| Bronze Statue of a Sclavus
+| Bronze Spring from a Statue
+| Mammet Foundry Portal in
+Arwic, Mayoi or Stonehold.
+| Bronze Statue of a Skeleton
+## Part 3: The Precarious Sojourn
+• Go to Slithe Tradittor's cottage at 3.9N, 44.8E.
+• Route: From the Town Network, take the Aluvian (north) wing to Lytelthorpe. From there, run to the Osric Cottages portal at 2.2N, 50.5E.
+• Talk to Slithe Tradittor to receive Slithe Tradittor's Notes. and Imaging Crystal, then go to the Precarious Sojourn portal at 2.3N, 0.8W outside of Al-Jalima.
+• Note: The quickest route is to take the Midsong Cottages portal outside of Al-Jalima at 5.7N, 4.3E.
+• Note: The Precarious Sojourn portal is found high atop a hill. You can climb up at 2.8N, 0.7W.
+• At the Precarious Sojourn drop, run north until the final platform, then turn east. Continue until the second-last platform and head north again. Turn east at the next platform and continue until the end. At this point, turn south and jump onto the floating tower. You may wish to clear the platform of creatures before attempting the jump to avoid bouncing off of them (which may drop you to the ground, requiring you to make the trip to Precarious Sojourn a second time).
+• Talk to Alatar Locke at the second-highest floor of the floating tower, and you will receive an Unframed map of Dereth.
+• Use your Imaging Crystal on the An Empyrean device atop the tower to receive an Imaging Crystal- Arcane Pedestal imprinted in its place.
+• Return to Slithe Tradittor and hand him the Imaging Crystal. At this point, you can hand him the Gelidite Dais if you acquired one earlier, and follow with the Bronze pieces if you also have those. If you have neither, it's recommend you spend time to acquire both the Dais and three Bronze pieces before heading back, to save a somewhat lengthy run. The instructions to acquire these can be found at the top of this walkthrough.
+• Return to Slithe Tradittor and hand him the Gelidite Dais, and receive a  Parts List for Arcane Pedestal in return. Listed inside are the required Bronze pieces to complete the construction of the Pedestal. Acquire these if you have not already. If you have, hand them over, one at a time.
+• Return once more to Slithe Tradittor and hand him the three Bronze pieces the Bronze Gear from a Statue, Bronze Coil from a Statue and the Bronze Spring from a Statue. He'll award you with a fully-completed Arcane Pedestal.
+• To complete the Dereth Map, pay a visit to the Woodsman who resides along the shoreline outside of Holtburg, at 43.4N, 33.3E. Purchase a bundle of Wood.
+• Head to the southwest side of Zaikhal, to the Agent of the Arcanum's cottage at 13.2N 0.3E. There you will find Jordan Ibn'Ikia. First hand him the Unframed map of Dereth, then the Wood, and you will receive back a constructed Dereth Map.
+## Trivia
+• An interview with the Arcane Pedestal quest designer, Les Nelken, can be found here.
+@@33
+## General
+Vanquish the Minion Leader at the end of the Hollow Lair for access to the Arcanum Furniture Shop.
+
+Be sure to bring some MMD notes with you on this quest if you plan to buy furniture. This vendor isn't cheap!
+## Walkthrough & Notes
+• Head to the Hollow Lair near Lytelthorpe at 2.2S, 50.7E, and once inside, talk to the Arcanum Envoy.
+• Take the south hallway and then your second left.  Follow the hallway until you reach a room with a Minion Leader.
+• Kill the Minion Leader and then pick up A Near Illegible Note‎ on the ground nearby.
+• Give A Near Illegible Note‎ to the Arcanum Envoy and he will give you Nuhmudira's Token in exchange.
+• You can either give him the token back for access to the Arcanum Furniture Shop, or you can hand it to an Agent of the Arcanum in exchange for a Writ of Refuge (Non Repeatable).
+• If you decide to get Arcanum Furniture Shop access, speak with Jasin of the Arcanum inside to purchase everything you need.
+@@34
+## Walkthrough & Notes
+• Kill 25 Arctic Mattekar that spawn in the snowy areas north of Silyun.
+• Return to Enzo to receive your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@35
+## Overview
+Gotrok raiders have stolen sacred totems from the Linvak Tukal, retrieve them from each encampment to receive gifts from the Linvak Lugians.
+## Part 1: Linvak Tukal Entryway
+• Go to the Linvak Tukal Entryway at 76.7S, 28.0E.
+• Work your way to the end and slay the Lugian Commander. Loot the Lugian Armor.
+• Give Lugian Armor to Master Ulkas for the Bastion of Tukal.
+## Part 2: First Raider Camp
+• Go to the First Gotrok Raider Camp at 80.8S, 37.6E - Shortcut: Sourthern Park (Qalaba'r)
+• Kill the Master of the Hunt for the Lugian Scepter. Kill the Lieutenant Master of the Hunt for the Cloth of the Arm.
+• Give Lugian Scepter to Master Ulkas for the Scepter of Might.
+• Give the Cloth of the Arm to Aurutis for the Sleeves of the Arm.
+• Use the Calm Strength on the Sleeves of the Arm (Light Weapon Skill check) to create the Sleeves of Inexhaustibility.
+## Part 3: Second Raider Camp
+• Go to the Second Gotrok Raider Camp at 87.2S, 27.3E. Shortcut: Brigand's Bay Settlement (Qalaba'r)
+• Kill the Gotrok Montok Commander for the Lugian Crest. Kill the Gotrok Montok Lieutenant for the Sceptre of the Mind.
+• Give Lugian Crest to Master Ulkas for the Crest of Kings.
+• Give the Sceptre of the Mind to Aurutis for the Staff of the Mind.
+• Use the Benevolent Calm on the Staff of the Mind (Mana Conversion Skill check) to create the Staff of Clarity.
+• Complete Aerbax's Prodigal Lugian, then give the Staff of Clarity to Aurutis for the ENHANCED Staff of Clarity.
+## Part 4: Third Raider Camp
+• Go to the Third Gotrok Raider Camp at 67.9S, 32.8E - . Shortcut: Mattekar Slopes Cottages (Qalaba'r)
+• Kill the Master of the Gotrok for the Lugian Pauldron. Kill the Lieutenant of the Gotrok for the Blade of the Heart.
+• Give Lugian Pauldron to Master Ulkas for the Helm of the Crag.
+• Give Blade of the Heart to Aurutis for the Spear of the Heart.
+• Use the Strong Benevolence on the Spear of the Heart (Heavy Weapon Skill check) to create the Spear of Purity.
+
+Notes
+• The opening quest text, Lugian Scout Report, is given by Aurutis when you speak to him.
+• The text, Arm, Mind, Heart, can be purchased from Kifandal the Imbuer in the Linvak Tukal mage tower.
+## Trivia
+When first introduced, this quest was much more intricate. To complete the quest, one would first have to go to the Linvak Tukal Entryway and kill the Lugian Commander. This would spawn the lugians at the first raider camp. In order to spawn the second camp, the first one would need to be killed, and same for the third camp. The Commander would not respawn unless the camps were all defeated. This caused issues as people would sometimes only spawn up to the camp they needed to get their desired item, leaving the quest in an unfinished state.
+
+In addition to the spawning order, creation of the Sleeves of Inexhaustability, Staff of Clarity, Spear of Purity did not require Axe, Mana Conversion, and Spear skill respectively as they do now. Instead, the sleeves required Mana Conversion skill, the staff required Spear skill, and the spear required axe skill. Since the trophies were attuned/bonded, this required people to drag someone else along to get their reward, or temporarily training a skill to complete their item.
+
+When the quest was redesigned, the spawning pattern and restrictive skill requirements were removed. In addition, all the items were updated.
+@@36
+## Overview
+Obtain the Armored Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Armory at 0.0N, 89.4E.
+• The Armored Tusker Tusk is dropped by Armored Tuskers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@37
+## Walkthrough & Notes
+• Kill 30 Armoredillos in the City of Neftet such as the Guardian Armoredillo.
+• Return to Dame Tularin for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Dame Tularin tells you, "Greetings.  I am rewarding those who will aid in the removal of the armoredillos within the desert city.  They're making it hard for the researchers to operate within the canyon."
+  Dame Tularin tells you, "If you will kill 30 of the armoredillos within the canyon walls or up on the plateaus, I will reward you for your help."
+  Dame Tularin gives you Armoredillo Hunting: Lost City of Neftet (Level 200+).
+## Completing Kill Task
+Dame Tularin tells you, "Well done.  Please, accept this reward with my thanks for your assistance.
+  You've earned 15,000,000 experience.
+  You've earned 2,000 Luminance.
+  Dame Tularin gives you Aged Legendary Key.
+  Dame Tularin gives you Aged Legendary Key.
+  Dame Tularin gives you Aged Legendary Key.
+  Dame Tularin gives you A'nekshay Token.
+@@38
+## Walkthrough & Notes
+• Speak to the quest NPC in your Faction Stronghold.
+• Collect all 10 artifacts by using the shrines at the following locations:
+• 92.3S, 52.8W - Shrine of the Temple Horn to receive Temple Horn.
+• 92.6S, 54.1W - Shrine of the Coral's Heart to receive Coral's Heart.
+• 92.9S, 55.5W - Shrine of the Sacred Deep Water to receive Sacred Deep Water.
+• 93.5S, 57.4W - Shrine of the Blood Pearl to receive Blood Pearl.
+• 93.5S, 54.3W - Shrine of the Spear of Baalforth, the Slayer to receive Spear of Baalfroth, the Slayer.
+• 93.4S, 52.9W - Shrine of the Scroll of Prophecy to receive Scroll of Prophecy.
+• 93.3S, 51.0W - Shrine of the Finger Bone of Mishfain to receive Finger Bone of Mishfain.
+• 92.5S, 48.6W - Shrine of the Skull of Mishfain to receive Skull of Mishfain.
+• 92.2S, 51.2W - Shrine of Hagrafash's Tooth Necklace to receive Hagrafash Tooth Necklace.
+• 91.0S, 51.9W - Shrine of the Eye of T'thuun to receive Eye of T'thuun.
+• Return to the quest NPC for a reward.
+
+Notes
+• The shrines can be used in any order to complete the task, however we've ordered them so that they can be reached in the least amount of running (from the portal drop).
+## Opening Dialog
+Kanji Hatashiya tells you, "Our Society Researchers have made a request that I think you may be able to help with. It seems the Moarsmen have a number of artifacts, 10 to be precise, displayed in shrines throughout their city. The researchers wish to study these artifacts so that we can learn more about these Blighted Moarsmen."
+  Kanji Hatashiya tells you, "Travel to Nyr'leha, the Moarsmen City, South East of Candeth Keep on the Southern Shores of the Direlands and collect all 10 of the artifacts from the shrines. Be careful, the Moarsmen seem to hold great value on these artifacts."
+## Speaking to NPC after Completing Task
+You hand over all of your Finger Bone of Mishfains.
+  You hand over all of your Skull of Mishfains.
+  You hand over all of your Sacred Deep Waters.
+  You hand over all of your Spear of Baalfroth, the Slayers.
+  You hand over all of your Temple Horns.
+  You hand over all of your Hagrafash Tooth Necklaces.
+  You hand over all of your Eye of T'thuuns.
+  You hand over all of your Scroll of Prophecys.
+  You hand over all of your Blood Pearls.
+  You hand over all of your Coral's Hearts.
+  Kanji Hatashiya tells you, "You found all 10 artifacts! Our researchers will be very grateful. Allow me to reward you for your service to our Society."
+  Kanji Hatashiya gives you 4 Celestial Hand Trade Tokens.
+  Kanji Hatashiya gives you 25 Celestial Hand Commendation Ribbons.
+@@39
+## Quest Overview
+• This quest is now retired.
+
+• Asheron wishes to mollify the golem Deewain and hopes to win his assistance in the coming conflict. He sends you as his messenger.
+## Walkthrough
+• This quest shares its timer with Deewain's Dark Cavern, so if you complete that one, you can't do this one also as Asheron will turn you away.
+
+• Speak to Asheron located in his castle's courtyard at 21.1N 69.2E. He will give you a Message from Asheron to Deewain. Talk one at a time (you can lose out and not get a note at all if you speak too many at a time).
+• Route: Town Network to Eastham (north hall), run northeast to the windmill portal to Asheron's Island at 17.9N 64.3E. Use the device in front of the drop and open the castle doors.
+• The quest from this point forward overlaps the Deewain's Dark Cavern quest, see that writeup for detailed directions on how to proceed.
+• Once the portal to Deewain's Chamber spawns (it can take a while of killing his defenders), enter the portal and don't attack Deewain, give him the Message from Asheron to Deewain.
+• Return to Asheron and speak to him for your reward.
+• If you have an Energy Infused Rock from killing Deewain in your pack, no matter when you picked it up, Asheron will take it when you speak to him for the reward.
+@@40
+## Overview
+This guide briefly explains how to get characters level 15-79 to be flagged to use the Portal to Bur. For more details, see the individual quest guides linked to in the walk through. For information on flagging for characters level 80 and above, see Asheron's Departure.
+
+The notes you receive from these quests contain hints for the flagging for higher level characters.
+## Walkthrough & Notes
+• As part of the Dagger of Tikola Quest, obtain the Ancient Shard of Metal and present it to Felscuda. She will give you the Ruminations on Portal Creation.
+• As part of the Mountain Sewer Quest, obtain the Inscribed Purple Gem and present it to Bretself the Translator. He will give you the Letter to Bretself the Translator.
+• As part of the Metos Motes quest, obtain Metos Pyreal Motes and present them to the Golem Warden of Metos. It will give you Ruminations and Warnings on Portal Creation.
+• Obtaining all three of these notes flags your character to use the Portal to Bur.
+• Only characters level 1-79 can be flagged this way. Once flagged, it is permanent. You do not need to complete Asheron's Departure at level 80.

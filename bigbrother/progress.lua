@@ -1,0 +1,132 @@
+-- Experience (a rolling five minutes, and the time to the next level) and the server's own figures.
+
+local P = { lines = {}, status = "Ready", values = {} }
+local C = require("core")
+
+local WINDOW = 300
+local samples, start = {}, nil
+-- Experience an hour, a figure a minute, the last hour of them.
+P.history = {}
+local minute = 0
+P.xp = {}
+
+function P.reset_xp()
+	samples, start = {}, nil
+	P.history, minute = {}, 0
+end
+
+function P.tick()
+	local xp = game.player.xp
+	if xp == nil or xp.total == nil then
+		return
+	end
+	local now = os.time()
+	if start == nil or xp.total < start.xp then
+		start = { t = now, xp = xp.total }
+		samples = { start }
+	end
+	table.insert(samples, { t = now, xp = xp.total })
+	while #samples > 2 and samples[2].t <= now - WINDOW do
+		table.remove(samples, 1)
+	end
+	local first = samples[1]
+	local rate = now > first.t and (xp.total - first.xp) * 3600 / (now - first.t) or 0
+	if now - minute >= 60 then
+		minute = now
+		table.insert(P.history, math.floor(rate / 1e6 * 10) / 10)
+		if #P.history > 60 then
+			table.remove(P.history, 1)
+		end
+	end
+	P.xp = { level = game.player.level, rate = rate, earned = xp.total - start.xp, to_level = xp.to_level,
+		unassigned = xp.unassigned, seconds = rate > 0 and xp.to_level and xp.to_level / rate * 3600 or nil }
+end
+
+function P.short(n)
+	if n == nil then
+		return "?"
+	elseif n >= 1e9 then
+		return string.format("%.2fB", n / 1e9)
+	elseif n >= 1e6 then
+		return string.format("%.1fM", n / 1e6)
+	elseif n >= 1e3 then
+		return string.format("%.1fK", n / 1e3)
+	end
+	return string.format("%.0f", n)
+end
+
+function P.time(s)
+	if s == nil then
+		return "?"
+	end
+	local m = math.floor(s / 60)
+	if m >= 60 then
+		return string.format("%dh %dm", math.floor(m / 60), m % 60)
+	end
+	return string.format("%dm", m)
+end
+
+-- The server's commands, and the figures read out of what it answers.
+P.BANK = { { "bank", "Balance", "/b b" }, { "deposit", "Deposit All", "/b d" }, { "lhs", "Lum Sent", "/lhs" }, { "lhr", "Lum Received", "/lhr" } }
+P.CHARACTER = { { "augs", "Augs", "/augs" }, { "aug_info", "Aug Detail", "/aug info" }, { "enl", "ENL Rank", "/top enl" },
+	{ "qb", "QB Rank", "/top qb" }, { "quests", "Quests", "/myquests" }, { "qstlist", "Account Quests", "/myqstlist" } }
+P.MORE = { { "fi", "Fix Invisible", "/fi" } }
+P.FIGURES = { "Enlightenment", "Luminance", "Pyreals", "Conquest Coins", "Soul Fragments", "Event Tokens", "Legendary Keys" }
+
+local hearing, quests = 0, false
+C.on("chat.line", function(e)
+	if hearing == 0 or e.kind == "tell" or string.find(e.text or "", "^%[") and (string.find(e.text, "[Big Brother]", 1, true)
+		or string.find(e.text, "[Tank]", 1, true)) then
+		return
+	end
+	local Q = quests and require("quests") or nil
+	for line in string.gmatch(e.text or "", "[^\r\n]+") do
+		if #P.lines < 120 then
+			table.insert(P.lines, { string.sub(line, 1, 200) })
+		end
+		if Q ~= nil then
+			Q.hear(line)
+		else
+			local low = string.lower(line)
+			for _, f in ipairs(P.FIGURES) do
+				local v = string.match(low, string.lower(f) .. "[^%d%-]*([%d,]+)")
+				if v ~= nil then
+					P.values[f] = v
+				end
+			end
+		end
+	end
+end)
+
+-- Types `command` and shows what the server answers.
+function P.run(command)
+	P.lines = {}
+	hearing = hearing + 1
+	local ok, why = C.type(command)
+	P.status = ok and ("Asked " .. command) or tostring(why)
+	local reading = command == "/myquests"
+	if reading then
+		quests = true
+		require("quests").begin()
+	end
+	task.after(reading and 8000 or 5000, function()
+		hearing = hearing - 1
+		P.status = command .. " at " .. os.date("%H:%M:%S")
+		if reading then
+			quests = false
+			require("quests").finish()
+		end
+	end)
+end
+
+function P.ask(id)
+	for _, list in ipairs({ P.BANK, P.CHARACTER, P.MORE }) do
+		for _, c in ipairs(list) do
+			if c[1] == id then
+				P.run(c[3])
+			end
+		end
+	end
+end
+
+return P

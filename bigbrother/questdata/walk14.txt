@@ -1,0 +1,987 @@
+@@521
+## Walkthrough & Notes
+• Kill 10 Polardillos.
+• Return to Alessandro Mardor for your rewards.
+
+;Notes
+• Good places to find these creatures include Corcosi Island. Just head north out of Sanamar until you see the snow-covered area.
+## Dungeons & Maps
+No related dungeons.
+@@522
+## Quest Overview
+• This quest was updated and changed over several months. Information is presented in the order in which it was released.
+• This quest is mostly retired. You can still access the first test portal through the Portal Space Time Travel quest.
+## Unfinished Business
+• Go to the Resonant Portal at 14.6S 62.2W. Double click the portal and you will get a green message but not be portaled anywhere. This will result in a slightly different response from the NPCs and the Test Portal but as far as we know does not give any benefit.
+• Route: Use the Izji Qo's Portal Device at your mansion.
+
+• Talk to Marcus Manfried then Wren the Curious and he will direct you to enter the Test portal by double clicking it.
+• : If you didn't go to the Resonant Portal it will only portal you a short distance away.
+• : If you went to the Resonant Portal before you went to Mar'uun there is a chance you may get portaled to a strange area called the Portal Space Eddy where lots of portal space energy is flowing (it looks like the Portal Space dungeon from the Invoker quest). After a few seconds you will be portaled back to Mar'uun near the NPCs.
+• Talk to the two NPCs again and you will be flagged to enter the Resonant Portal. It will now portal you to the top of the Crystalline Crag.
+## Who Watches the Virindi?
+• Enter the Mar'uun portal at 10.6S, 17.1E.
+• Route: From Al-Arqas, take the Al-Nosaj portal at 33.5S, 13.1E.
+• Talk to Marcus Manfried then Wren the Curious and he will direct you to enter the Enhanced Test portal by double clicking it.
+## Secrets of the Apostates
+• During this patch the Test Portal has become unstable so no experiments are possible.
+## Old Ghosts
+• With the destruction of Mar'uun, the Test Portal is still there, but does not function. There are corpses strewn about Mar'uun.
+• You will find a Scrap of Paper (Mar'uun) on the ground near where Kaywin once was.
+@@523
+## Overview
+• In order to access the version of Mar'uun that is not destroyed, and thus this quest, you must complete the Portal Space Time Travel quest.
+## Walkthrough & Notes
+• Talk to Marcus Manfried and he will direct you to Kaywin, who will give you a Rift Opening Device and Rift Closing Device.
+• Now start looking for a Portalspace Rift, which appears on the floor as a little vent of colored gas. They are found all over Mar'uun, not just near the Test Portal area. They disappear after a short time (due to a decay timer) but always appear in the same places.
+Some known places of specific rifts:
+• Fire: At the portal drop into town, one is in the hallway in front of you, and one is behind the bar on your right.
+• Frost: One is behind the northern screen in the furnished room, and one is near Kaywin in the little nook across from the stabilizing machines.
+• Acid: One is in the hallway near Kaywin, and one is under the stairs in the portal space research area.
+• Electricity: One is next to the exit portal near the entrance, one is in Mar'uun's main circle hall, at a bend to the left of the entrance hallway, and one is in the furnished room behind the southern screen.
+• When you see one stand near it and use the Rift Opening Device and you will be portaled into the elemental plane of the elemental rift you used.
+• When you land in a room use your Rift Closing Device to initiate a spawn of elemental creatures. Kill all of them and a Elemental Zenith will spawn. Kill it and you will be portaled back to Mar'uun.
+• If the Zenith does not spawn for you once you kill all the elemetals simply use the Rift Closing Device again and it should appear.
+• Repeat the steps above for 3 more elements until you have done all four then talk to Marcus for your rewards.
+## Wren
+Wren the Curious tells you, "I can't even start to tell you how much we appreciate all the help we've received from the great adventurers of Dereth."
+  Wren the Curious tells you, "Marcus changed our experiments thanks to the information we received from the Arcanum though it wasn't all in time."
+  Wren the Curious tells you, "We've been left with rifts coming through trying to merge the elemental planes with our own."
+  Wren the Curious tells you, "Luckily we're only dealing with the base four elements and we can control this."
+## Marcus Manfried
+Marcus Manfried tells you, "Our experiments opened rifts to the elemental planes."
+  Marcus Manfried tells you, "We need to seal these rifts..."
+  Marcus Manfried tells you, "I've commissioned the creation of several items to my specifications."
+  Marcus Manfried tells you, "Go see Kaywin and she'll provide you with what you need."
+## Kaywin
+Kaywin tells you, "Oh, I see you're here for Marcus's latest requests."
+  Kaywin tells you, "Truely wonderful gadgets."
+  Kaywin gives you Rift Opening Device.
+  Kaywin tells you, "One is used to open rifts. It's a crazy sight to behold... you'll be ripped directly into the rift."
+  Kaywin tells you, "The other is used to close rifts once you are inside. I can't truly say what that's like..."
+  Kaywin gives you Rift Closing Device.
+## Rewards Dialog
+Marcus Manfried tells you, "Excellent, you've closed all the rifts."
+  Marcus Manfried tells you, "The Arcanum has given these to reward those who aid our call for help."
+  Marcus Manfried gives you Mana Forge Key.
+  You've earned 100,000,000 experience.
+  Marcus Manfried tells you, "This won't be the end of the rifts. By my calculations you'll be able to assist us again in over six days time."
+  You hand over 1 of your Rift Opening Devices.
+  You hand over 1 of your Rift Closing Devices.
+## Speaking to Marcus after completion
+Marcus Manfried tells you, "Any further exposure may cause catastrophic consequences."
+  Marcus Manfried tells you, "My calculations say that you'll have to wait at least six days from your last exposure to the elemental planes."
+  Marcus Manfried tells you, "Adventurers into the elemental planes act as an anchor, rooting it. Any one individual spending too much time in the elemental planes will cause it to become coterminous with our own plane."
+  Marcus Manfried tells you, "Trust me, that's something we don't want but we must close these rifts..."
+  Marcus Manfried tells you, "Luckily we stopped our experiments before we tapped into any planes beyond the four basic elemental planes."
+## Using the Rift Opening Device near a Portalspace Rift
+Portalspace Rift teleports you with Portalspace Rift.
+## Using the Rift Closing Device inside the elemental plane
+The rift expands as elemental creatures flow out.
+## Killing a Acid Elemental
+Acid dissipates into the surroundings. The sour taste of acid lingers in the atmosphere.
+## Killing a Fire Elemental
+Fire dissipates into the surroundings. The atmosphere warms and your flesh blisters.
+## Killing a Frost Elemental
+Frost dissipates into the surroundings. The atmosphere cools and a chill numbs you to the core.
+## Killing a Electricity Elemental
+Electricity dissipates into the surroundings. A charge lingers in the atmosphere striking at exposed surfaces.
+## Killing a Zenith
+As the elemental creature collapses you feel space fold in on itself. It feels like your gut turned inside out as you're ripped back through portal space.
+@@524
+## Overview
+• This quest is broken up into 4 days. You must wait 20 hours after completing one part before you may move on to the next.
+• While on this quest, you will have the option to complete the older Portal Space Research quests.
+• Upon completing this quest, you will have access to a restored Mar'uun, and the Portal Space Rifts quest within.
+• There is some degree of divergence based on your choices, which can net you additional dialog and an extra title.
+## Flagging
+• Go to Mar'uun, which will be in a destroyed state. Merely entering the portal is all that is required for the use of the randomly spawning Resonant portals.
+• Route: Al-Arqas to Al-Nosaj settlement portal at 33.5S, 13.1E. Alternatively, run from Samsur
+• While in the destroyed Mar'uun, collect the Scrap of Paper. It is located where Kaywin was, in the area behind the researchers next to the Stabilizing Machines. To reach it, go to the portal research area, climb the stairs to the west and find a hole on the wooden floor. Jump down and pick up the Scrap of Paper. This will be worth experience in day 3 or 4, so hang on to it.
+## Day 1
+This portion takes place during Coldeve, 20 PY (February 2009, Unfinished Business) when Mar'uun was first introduced. Marcus and Wren are conducting the original experiments. The Virindi Jean and Luc are not present, neither is Kaywin the machinist.
+• Locate a Resonant Portal (no level restrict, no summon/tie/recall).
+• Known locations include the western Direlands (i.e. Ayan, Lethe areas).
+• Use the portal to travel to Mar'uun in the past.
+• Proceed to the portal space research area north of the main loop and across the bridge. Speak with Wren the Curious and Marcus Manfried. During your interactions with Marcus, you are presented with the option to reveal to him about the arrival of Jean and Luc via a Yes/No Dialog Box.
+• After making your choice, you will be told to come back in a day's time.
+• The Test Portal can be used for 1 million experience if you didn't do so prior to Mar'uun's destruction. The Test Portal sends you to the wooden platform above it, but in the present day destroyed Mar'uun. Make sure you do everything you want in this version of Mar'uun before you do this.
+• Once you've talked to the NPCs once and have left, you cannot return for 20 hours.
+## Day 2
+This portion takes place during Wintersebb, 20 PY (March 2009, Who Watches the Virindi?). Marcus is next to the Enhanced Test Portal, which is unstable, and Wren has moved to the back room. The Virindi Jean and Luc are now present, but Kaywin is not.
+• Return to the destroyed Mar'uun and collect another Scrap of Paper, as described in the Flagging section. This is for additional experience on day 3 or 4.
+• For a free trip to the Resonant Portal, do this step after Marcus gives you the Research Notes - then just go out the Mar'uun exit portal and it's right there)
+• Locate a Resonant Portal.
+• Talk to Jean and Luc at the portal drop. A dialog box will appear asking "Would you like to confront the Virindi about their presence in Mar'uun?". You can answer Yes or No. Answering Yes gives additional dialog.
+• This appears to interfere with earning the Virindi Informer title! This step is not necessary and should probably be avoided.
+• Proceed to the portal space research area. You'll notice Wren isn't in her usual spot but rather inside the nearby room staring at the wall. She doesn't say much when you talk to her. Also, the Test Portal is now the Enhanced Test Portal.
+• Talk to Marcus to receive the Research Notes (First Notes), which he asks you to take to an Arcanum Researcher.
+• If you told him about the Virindi yesterday, he will award you 1,000,000 xp.
+• If you didn't tell him about the Virindi yesterday, he will award you 750,000 xp.
+• Hand the Research Notes to Jean or Luc. They will just examine them and give you some dialog.
+• Note: This step appears necessary to earn the Virindi Informer title.
+• Take the Research Notes (First Notes) to any Arcanum Researcher in any one of the capital heritage libraries. The Arcanum Researcher will examine them and direct you to give them to Ned the Clever in Zaikhal.
+• Give the Research Notes to Ned and he will give you Aetherium Research Notes. He directs you to give these to Marcus. Hold on to these notes for tomorrow, when you may enter Mar'uun again.
+## Day 3
+This portion takes place during Morningthaw, 20 PY (April 2009, What Once was Lost). Marcus and Wren are next to the Enhanced Test Portal. Kaywin is now in town.
+• Return to the destroyed Mar'uun and collect another Scrap of Paper, as described in the Flagging section. This is for additional experience on day 3 or 4.
+• Locate a Resonant Portal.
+• You now have two different ;divergent; set of steps you can follow.
+• Hand your Aetherium Research Notes to Jean or Luc. They will keep the notes so you will be unable to turn them into to Marcus. They award you 250,000 xp.
+• Talk to Marcus and he will award you 750,000 xp and give you Research Notes.
+;Or you can;
+• Hand the Aetherium Research Notes to Marcus for 1 million xp and the Research Notes.
+• Give your Scraps of Paper to Kaywin who is at the Stabilizing Machine behind the portal space research area, near where you found them in the destroyed Mar'uun.
+• Allow Jean or Luc to examine the Research Notes. They will not keep the Notes.
+• Take the Research Notes to Ned the Clever in Zaikhal. He will hand you Aetherium Research Notes to deliver to Marcus tomorrow.
+## Day 4
+This portion takes place during Solclaim, 20 PY (May 2009, Secrets of the Apostates), before the town is destroyed.
+• Return to the destroyed Mar'uun and collect another Scrap of Paper, as described in the Flagging section. This is for additional experience on day 3 or 4. Note that this is the last time you can do this.
+• Locate a Resonant Portal.
+• You now have two different ;divergent; set of steps you can follow.
+• Hand your Aetherium Research Notes to Jean or Luc. They will keep the notes so you will be unable to turn them into to Marcus. They will award you 250,000 xp. If you handed ;all; of the previous Notes (Research Notes and Aetherium Research Notes) to the Virindi then they will give you the title Virindi Informer.
+• Talk to Marcus and he will award you 750,000 xp and the title Timeless Adventurer.
+;Or you can;
+• Hand the Aetherium Research Notes to Marcus for 1 million xp and the title Timeless Aventurer.
+• Give your Scraps of Paper to Kaywin who is at the Stabilizing Machine behind the portal space research area, near where you found them in the destroyed Mar'uun. This is your final chance to turn these in.
+## Beyond Day Four
+• Using the Resonant Portal at 10.6S, 17.1E will send you to a Mar'uun that has avoided destruction. You will now have access to the Portal Space Rifts quest.
+• Kaywin in this version doesn't know what to do with the Scrap of Paper but she gives the Machinist's Gloves Quest as usual.
+• You will be unable to enter the random Resonant Portals in the Direlands.
+@@525
+## Overview
+An old quest added during the first event, the Sudden Season. Its rewards are only knowledge of the events of the past and those which were to come, the Fourth Sending of Darkness.
+
+The Lightless Catacombs and Small Icecave were repopulated with stronger creatures in later events, and are thus more difficult. The Ancient Lighthouse and Disaster Maze may have the original creatures, but several monster rebalances may have made some more difficult. In addition, all dungeons are in areas that are not survivable for lower levels - the Dires and the Lost Wish Range. It is recommended you run this quest with a higher level character than it was initially designed for.
+
+• Portions of this quest require Lockpicking and keys.
+## Ancient Lighthouse (18+)
+• Go to Fort Tethana.
+• Head North to 3.9N, 72.5W and take the portal to lighthouse to be transported atop the nearby mountain. Enter the Ancient Lighthouse.
+• Following the map, proceed to the lowest level of the dungeon.
+• Pick up the Dusty Volume, found in a small cell by a skeleton.
+• Bring the book to Bretself in Cragstone for translation.
+## Disaster Maze (20+)
+• Go to Wai Jhou.
+• Head northeast to the Disaster Maze at 61.3S, 50.9W.
+• Following the map, first collect the Silvery Key (lockpicking required), then proceed to the end, using the key to open a 1400 resistance door.
+• Pick up the Slimy Note in the Virindi Director's chambers.
+• Bring the note to Kuyiza bint Zayi in Zaikhal for translation.
+## Lightless Catacombs (14+)
+• Use a South Direlands Portal. An easy one to reach is located within the Wedding Hall, which you may reach by using the Invitation Wedding Hall sold at all Wedding Planners.
+• Head to the Lightless Catacombs at 82.3S, 35.2W.
+• Following the map, proceed to end of the dungeon (lockpicking required)
+• Pick up the Dark Note.
+• Bring the note to Fanzen San in Hebian-To for translation.
+## Small Icecave (1+)
+• Obtain a bowl of Carol's Carrot Soup.
+• Go to Bandit Castle, give Karwin, the Lunatic the soup to obtain Karwin's Key.
+• Head north of the castle to the Small Icecave at 67.5N, 50.3E.
+• Following the map, proceed to the end. Use Karwin's Key to open the door to the final room and pick up An Old Volume off the floor.
+• Pick up the Alloy Pinion, part of the Undead Mechanic quest.
+• Bring the book to Bretself in Cragstone for translation.
+@@526
+## Overview
+Originally, this quest was designed for the Ancient Olthoi Queen Story Arc. Nuhmudira asked players to gather 3 items, each obtained from level restricted dungeons. After the Story Arc, the items remained ingame. The lore texts, however, are not available anymore.
+
+• Lockpick skill is required for the Ancient Temple (Max. difficulty 600).
+## Gerent's Compound and the Energy Crystal
+• Travel to Gerent's Compound at 87.2S, 17.5W.
+• Route: Take the Land Bridge Villas portal in Qalaba'r (74.8S 17.8E) and go west to 87.2S, 17.5W.
+• Make your way to the end of the dungeon (see map).
+• Talk to the Representative of the Singularity to receive the Energy Crystal.
+## Aerbax's Holding and the Bracelet of Dark Essence
+• Travel to Aerbax's Holding at 62.4S, 71.1W on the Obsidian Plains.
+• Route: The dungeon is a short run west of Singularity Bore, you can use the Dangerous Portal Device at your mansion to quickly go to the Bore.
+• Keep hugging the right wall. The dungeon is relatively short.
+• Warning, when trying to run through, after the ramp up to the room, and the subsequent hallway, it's easy to get stuck between creatures.
+• Use the Magically Sealed Dais to receive the Bracelet of Dark Essence.
+## Ancient Temple and the Living Tome
+• Travel to the Ancient Temple at 33.0S, 88.0W north of Ayan Baqur.
+• Route: Use Mount Lethe Recall and go west to 33.0S, 88.0W.
+• Make your way to the end of the (rather long) dungeon (see map).
+• In the final room, with a Falatacot Abbess, use the tome to receive your Living Tome.
+
+Notes
+• The Living Tome can also be given to Fanzen San the Translator at 39.2S, 81.6E near Hebian-To for the Unknown Script lore text.
+## Items
+• Energy Crystal
+• Bracelet of Dark Essence
+• Living Tome
+@@527
+## Walkthrough & Notes
+• Talk to Hammah al Rundik to receive the quest contract.
+• Use the Prickly Pear in the City of Neftet to spawn Angry Desert Phyntos Swarm.
+• Defeat phyntos swarms and loot any Prickly Pears.
+• Collect 15 Prickly Pears (Stack up to 30).
+• Return the pears to Hammah al Rundik for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Hammah al Rundik tells you, "Greetings! I've been assigned here to make sure the researchers and guards are fed.  While we're doing well on supplies, i couldn't help but notice the most interesting little cacti out in the canyons."
+  Hammah al Rundik tells you, "I'd be interested in a number of them to experiment with, but I learned the hard way that the desert wasps also covet these, Prickly Pears."
+  Hammah al Rundik tells you, "If you'll bring me 15 Prickly Pears, I'll happily reward you.  Be careful though, those wasps are mean!"
+  Hammah al Rundik gives you Prickly Pear Collecting (Level 200+).
+## Rewards Dialog
+Hammah al Rundik tells you, "Ahh, a full bushel of Prickly Pears, just what every gourmet needs.  Thank you.  Please, accept this reward for your service to the Arcanum."
+  You hand over 15 of your Prickly Pears.
+  You've earned 15,000,000 experience.
+  You've earned 2,000 Luminance.
+  Hammah al Rundik gives you Aged Legendary Key.
+  Hammah al Rundik gives you Aged Legendary Key.
+  Hammah al Rundik gives you A'nekshay Token.
+@@528
+## Walkthrough & Notes
+• Talk to Colton Reeyan at Danby's Outpost to receive Sealed Letter and 3 Drugged Meats.
+• Run to Colton Reeyan's Sanctuary at 22.9N 37.0W (Approx 8 clicks West of Danby's Outpost).
+• Hand the Sealed Letter to the Mosswart Messenger at the entrance. If he isn't there, it means someone else just handed. Wait for him to respawn.
+• Note: if you die, you need to get another Sealed Letter to get back in. The killtask does not reset by handing a new letter.
+• As you make your way through the dungeon 'killing' the Mosswart Workers and Mosswart Grunts. When they die, they respawn in NPC form. Talk to them when they do. You will need to talk to 10 of them (does not matter if Mosswart Worker or Mosswart Grunt).
+• The dungeon has 3 sections. Straight ahead, left and right. Make your way through each section and find the loose pets. Two of the sections require you to jump up a series of platforms.
+• Down the left passage (West) you will encounter more mosswarts, and eventually end in a room with platforms going up the wall (you may need to change the camera to see them)
+• The following is one of many routes to take to the top: From the lowest platform in the South East Corner, make a half power regular jump to the platform to the west - From there, full power to the middle platform on the east wall - from there full power across to the west - from there, make a full power sidestep jump up to the south west - stand in the middle of the platform and make a second full power sidestep jump to the south. If all went well (and your jump skill is sufficiently high) you should have 1 final jump over to the elevated hallway (which a jump just below 1/2 power should cover).
+• At the top, continue into a room with a Mosswart Director and 2 Mosswart Grunts and kill them all. Killing the Director will open a door on the opposite side of the room (for getting back to the entrance)
+• Note: Should someone die in the room with the Mosswart Director, the door will re-open after a few minutes
+• Hand the Drugged Meat to Shady the Armoredillo to poison him.
+• Pick up the Sleeping Armoredillo by using the drugged Shady and place him in Shady's Cage in the other corner of the room.
+• Proceed to the end of the passage over the 2 lava jumps and onto the next section.
+• Down the middle (north) passage you will come to a room with 2 Mosswart Workers you need to kill and Bubba the pet snow tusker.
+• Hand the Drugged Meat to Bubba the Snow Tusker to poison him.
+• Pick up the Sleeping Tusker and place him in Bubba's Cage in the other corner of the room.
+• Proceed to the end of the passage over the 2 lava jumps and onto the next (E) section. You will find yourself in another room with platforms
+• The following is one of many routes to take to the top: Shift-jump upon the first platform on the opposite side of the entrance. From the middle of this platform, another shift-jump towards a platform on the same wall. One step from the ledge of this platform, full power jump to the platform in the corner. From this platform, halfpower-jump to the platform in the middle of still the same wall. Full power jump to the opposite side. Stand on the corner of this platform, and fullpower jump to either of the corners on the opposite sides of the room. Two shift-jumps to get to the exit on top.
+• At the top, continue into a room with a Mosswart Director and 2 Mosswart Workers and kill them all.
+• Hand the Drugged Meat to Spot the Ursuin to poison him.
+• Pick up the Sleeping Ursuin and place him in Spot's Cage in the other corner of the room.
+• Proceed to the end of the passage over a lava jump and back to the start.
+• Return to Colton Reeyan to collect your rewards.
+@@529
+## Walkthrough & Notes
+This task is Seasonal
+
+• Kill 3 Pumpkin Lords.
+• Report back to the Majestic Pumpkin to receive a random item reward.
+
+;Notes
+• Talk to the Majestic Pumpkin twice to receive the Harvest Reaper Kill Task as well.
+• Make sure you have an empty space for a pack and item otherwise you may not receive your reward properly. You can talk to the NPC again to receive a reward once you have freed up some space.
+• Pumpkin Kin accompany Pumpkin Lords, they can drop Seeds of Anger, Seeds of Hope, Candy Corn and Pumpkin Cookie Cutters.
+• Seeds of Anger can be handed in for Golden Pumpkins and the Seeds of Hope can be turned in for a Sprouting Pumpkin Vine (Pet Pumpkin).
+• Golden Pumpkins can be crafted into various Jack o' Lanterns using Whittling Knives and Carving Knives.
+• Sometimes you will find a corpse of the Pumpkin Follower near Pumpkin Lords and Kin on the landscape of Osteth. The corpse holds the Blue Blanket, which can be used to gain entrance into the Arena of the Pumpkin King as well as turn a Pitiful Pine Tree into a Little Pine Tree.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Majestic Pumpkin tells you, "Do not fear me friend. I am a spirit of the earth and I would have you help me."
+
+  Majestic Pumpkin tells you, "A few days ago I witnessed a terrible evil while visiting one of the growing places. A monstrous form was moving in the patch. It's shape was that of a huge man, but it's body was made of my kin. I do not wish to speak of what I found in the patch after destroying the abomination. Know that it fills me with a great sadness and rage."
+
+  Majestic Pumpkin tells you, "I will not abide with these perversions of my kin. Find three of these Pumpkin Lords, as they call themselves, and destroy them. Return to me when your task is complete and I will reward you as best I can."
+## Completing Kill Task
+Majestic Pumpkin tells you, "My thanks to you child. You have killed three of the Pumpkin Lords."
+  Majestic Pumpkin tells you, "The corruption of my spirit has subsided. I will soon be be able to set down roots and sleep for another year."
+  Majestic Pumpkin gives you Pumpkin Backpack.
+## Handing in Seeds of Anger
+You give Majestic Pumpkin Seeds of Anger.
+  Majestic Pumpkin tells you, "These appear to be the cause of the problem. Someone has sown the seed of anger in my patches. Here, take this Golden Pumpkin as a reward my friend."
+  Majestic Pumpkin gives you Golden Pumpkin.
+## Handing in Seeds of Hope
+You give Majestic Pumpkin Seed of Hope.
+  Majestic Pumpkin tells you, "Amazing this little seed resisted the corruption of the Pumpkin Lord. I shall give this seed the gift of growth."
+  The Majestic Pumpkin blows it's warm loamy breath over the seed. The seed splits, unfolding green leaves and growing into a thick vine dotted with small orange pumpkin buds.
+  Majestic Pumpkin tells you, "Please take care of this vine for me. It will thrive on your caring and attention."
+  Majestic Pumpkin gives you Sprouting Pumpkin Vine.
+  Majestic Pumpkin tells you, "Be sure to take it's pumpkins out for a walk every once in awhile."
+@@530
+## Walkthrough & Notes
+• After speaking to the Virindi Delagate in Candeth Keep, head to the Curator of Torment's Study at 79.0S, 39.2W ( hot drop)
+• Route: Candeth Keep to South Direlands portal at 88.5S, 66.8W
+• From the main drop head east, then an immediate right south, then an immediate left east. You will be fighting Simulacra, Olthoi Hive Warriors, and Hollow minions.
+• In the room with 3 bookshelves use the right most Bookcase to open the portal door. You may also loot the Shard from the middle book shelf if you should wish to.
+• Take the first right south to a room with a pit. Jump down.
+• From the pit, head west through the hall into a large room. Use the book shelf again to enter the hall to the south. The book case on the right has another shard.
+• Continue through the 1st large room to the a large rectangular room with lightning shooting through it. Exit this room to the North and continue to the east
+• In the next large room is the Hollow Servitor along with a host of other minions. Kill the Hollow Servitor and loot a key off of him.
+• Once you have the key, enter the large room and take the west exit. Use the key to open the “Private Chamber” door, and jump across the gap to the portal.
+• Inside the portal are 3 NPCs: Aun Siminua, Kul Bronzegear, and Oggma.
+• Talk to Kul Bronzegear to begin the fight. All 3 become attackable. Oggma the Lugian has hollow rocks, Aun Siminua the Tumerok uses lightning vulns/spells, and Kul Bronzegear the Gear Knight has a 2 handed sword.
+• WARNING: Be careful where you stand in the room. The areas near the edges do considerable lightning damage! Also the "cages" around the creatures do damage, even after the creature inside is dead.
+• Kill the 3, and loot the appropriate items from each. Kul Bronzegear will drop 9 Legendary Keys, and Aun Siminua and Oggma will drop Crimson Key and Azure Key needed to open the portal doors to the rewards room to the north.
+• Note: each NPC has a table in the room with Chipped Message Shard (Purging the Corruption)s (untranslated lore texts).
+• After looting the chests in the south room, head back to the Virindi Delegate (in Candeth Keep) to collect the rewards.
+@@531
+## Overview
+Help the Tumerok boy Tekapua retreive an onga for his pet grub, putiputi.
+## Walkthrough & Notes
+• Speak with Hea Mutuona, then give him some Ale from the local barkeep. He sends you to see Tekapuapuh located at 46.4N, 91.5W.
+• Tekapuapuh sends to you the Secret Putiputi Place located at 46.3N, 82.1W to get the "Onga" for Putiputipuh and gives you Tekapuapuh's Note.
+• Once inside you must first find the Olthoi Cisterns, one of these will contain a Mysterious Tumerok Artifact some will contain nothing, and others will trigger spawns.  See the maps below to find out which one to use.
+• Tip: The cisterns can be examined, and the ones containing the artifacts will have burden of 9050 and be labeled "Unlocked".
+• When you have your artifact, find the room with the Glowing Pustules, by killing one of these it will open a portal to the next area.  Again, only one specific one will open the portal, see the map for clarification.
+• Do the same thing for the next two dungeons until you have the 2nd and final Mysterious Tumerok Artifact (handgrip-shaped).
+• Once you're in the fourth and final dungeon, use the cisterns, until you receive a message about an itch on your hand. This message means you're now flagged to feed Putiputipuh later on.
+• From here you can go south to the room with the apples on the floor and pick one up.
+• Once you have the apple take the "Way Back to Tekapuapuh's" portal in the east room.
+• Turn in the apple to Putiputipuh, and then the three artifacts to Tekapuapuh for your reward.
+@@532
+## Walkthrough & Notes
+• Head to the Swamp Cavern.
+• Kill 25 Putrid Moars.
+• Report back to Tibik for your rewards.
+
+;Notes
+• To get to the Swamp Cavern, take the Eastern Catacombs portal and head through the Northwest tunnel, you'll come to a large room with the portal to the Swamp Cavern on the south side.
+• The Swamp Cavern is also home to the rare spawn, Spiketooth. If you manage to find and kill Spiketooth, bring his Spiketooth's Head back to Tibik for additional xp and a special title.
+@@533
+## Walkthrough & Notes
+• Talk to Lord Dargeth in Arwic at 33.42N, 56.90E (upstairs).
+• Go to Glenden Wood and speak to Messenger for The Stranger located in the basement of the Agent of the Arcanum's house at 29.70N, 27.79E. He will give you an Ingot.
+• Speak with Yuudai on the 2nd floor of the grocer (10.2N, 58.5E) in Rithwic. The Ingot will disappear from your inventory.
+• From Cragstone, go to the house across from the Agent of the Arcanum's building (24.6N, 46.9E). There you will find the NPC Aleesa Stateler together with 3 New Aluvian Champions and 3 New Aluvian War Mage Champions. They will not attack you until you attack them first.
+• Kill Aleesa Stateler.
+• Only one person per fellowship needs the bow. As long as you have given the ingot, you will be flagged to receive the reward. Only the strongest needs to fight and defeat Aleesa.
+• Loot Aleesa's Longbow from her corpse.
+• Take the Longbow back to Yuudai in Rithwic.
+• An event will occur and Queen Elysa will appear behind you.
+• Everyone present should speak to Elysa.
+• Return to Lord Dargeth in Arwic for your reward.
+
+Notes
+• Aleesa's 6 guards are on a fast respawn.
+• If you're doing this as part of a fellowship: Yuudai disappears with each turnin, and takes about four minutes to reappear. Be sure to talk to Elysa, or you might not get a reward.
+@@534
+## Northern Quiddity Dungeon
+• Kill a Northern Black Claw Raider to summon a portal to the Northern Quiddity Dungeon. The Northern Black Claw Raiders are commonly found along the Lost Wish Mountain Range north of Arwic (through the Mountain Shortcut portal).
+• Proceed to the end of the dungeon and loot a Northern Quiddity Fragment off of the Northern Black Claw Leader.
+## Southern Quiddity Dungeon
+• Kill a Southern Black Claw Raider to summon a portal to the Southern Quiddity Dungeon. The Southern Black Claw Raiders are commonly found near Baishi and Mayoi (often found near the Mayoi Master Mage at 63.5s, 85.9e).
+• Proceed to the end of the dungeon and loot a Southern Quiddity Fragment off of the Southern Black Claw Leader.
+• Join the Northern and Southern pieces together to get the Quiddity Orb.
+## Land Bridge Staging Complex (Optional)
+You will lose the orb doing the following:
+• Travel to the Land Bridge Staging Complex at 86.1S 2.5W (level 32+)
+• : Route: Qalaba'r to Land Bridge Villas (74.8S, 17.8E) or use the Lesser Direlands Device to South Land Bridge (drops at 64.9N, 51.8W)
+• Hand the orb to the Director's Majordomo at the end to summon a portal to the Director's Private Chambers
+• Kill the Staging Ground Director
+• The Director used to drop a Virindi Message Shard which could be translated into the Translated Staging Complex Note by Diyas al-Yat in Zaikhal.
+## Items
+• Quiddity Orb
+@@535
+## Overview
+• The quest involves gathering the parts to a key and then using it to unlock a singularity trove containing a Quiddity Ingot. The ingot can then be used to obtain one of the Quiddity Weapons.
+## Ring of a Singularity Key
+• First make your way to the Malignant Tabernacle located at 23.3S, 46.0W.
+• Route 1: From Baishi, run to the Drunken Madman's Tower at  53.1S, 61.0E. Give the Drunken Madman Sake and take his summoned portal to Walled Portals. From there, take the portal to Outside Accursed Halls. climb up and over the walls of the fort and run east to the dungeon.
+• Route 2: From Sawato, take the Mire Hill settlement portal. From the settlement, run to the Incunabula Vault portal at 23.0S, 60.0E. From inside the dungeon, take the surface portal, then run north to the dungeon.
+• Note: There is an Exploration Marker just outside the dungeon.
+• This dungeon is fairly linear (keep going down) and contains Elementals and Dual Elementals. Make your way to a large open room - the Elementals in this room drop the Ring of a Singularity Key.
+## Teeth of a Singularity Key
+• For the second part of the key you need to go to Venemous Nidus at 13.1S, 91.8W.
+• Route 1: From Baishi, run to the Drunken Madman's Tower at  53.1S, 61.0E. Give the Drunken Madman Sake and take his summoned portal to Walled Portals. Jump over the walls and run west-northwest to the dungeon.
+• Route 2: From the Aerlinthe Island drop, take the Northwest Direlands Portal, then run south to the dungeon.
+• From the drop, head east and then take your first right. Head straight south and down a ramp. Hug the right wall and continue down a series of ramps until you reach a pit.  Jump down and make your way south into a large room. This room contain Simulacra - once you have cleared the room find the way out on the west wall.
+• In this next area Hollow Olthoi await - kill them to find Teeth of a Singularity Key.
+• Once you have the Teeth you can combine it with the Ring to make a Martinate Trove Key.
+## Part 2: Unlocking a Martinate Singularity Trove
+• Make your way to the Convergent Median dungeon found south of the Direlands at at 87.1S, 40.3W.
+• Route: Purchase an Invitation Wedding Hall portal gem from a Wedding Planner. From the Wedding Hall, take the South Direlands Portal. From the drop, head south to the shore, then head west. Ascend the hill at 87.0S, 39.3W and make your way to the dungeon.
+• This dungeon is the most dangerous of the three containing Dual Elementals, Hollow Olthoi, Martinate Simulacra, and Virindi.
+• Once you arrive in the dungeon, head west to a dead end. Turn to face north and go down a ramp and then go east and down another ramp.
+• You should end in a large room with a large ring in the middle. Take the north or south exit and head down the ramp. Make your way east killing both Duals and Virindi.
+• Both corridors lead to a large open room, filled with more Duals, Virindi, and some Hollow Olthoi.  Dispatch these and then make your way toward the door in the middle of the east side wall. Make your way through it and you will reach the final room.  There is section in the middle of the room containing Martinate Singularity Trove. Use your key and grab the Quiddity Ingot.
+## Part 3: Obtaining the Quiddity Weapon
+• The inscription on the Ingot gives you the coordinates 32.0N, 43.2W. Go here to receive your weapon by giving the Ingot to the appropriate Virindi Crafter.
+• Route: Head to Qalaba'r and take the Axefall Glen settlement portal at 74.9S, 17.6E.
+## Part 4: Enhancing the Quiddity Weapon
+• Purchase a Weapon Upgrade Kit Containment Gem from Colosseum Coin Collector, Hisham al-Evv, Hurnmel the Smith, Lintareal or Panhsj
+• Use the gem to obtain a Weapon Upgrade Kit (givable/tradeable) and add to the weapon to create the enhanced version.
+## Items
+• Quiddity Weapons
+## Virindi crafter
+Crafter of Axes tells you, "You are made of flesh, and are therefore the one whom I seek.  Grant me the ore delivered by the Quiddity, and I will make what you desire.
+  Crafter of Axes tells you, "Odd... you are not as the master described.  Your epidermis is fair and supple.
+## Handing in Quiddity Ingot to a Virindi crafter
+You give Crafter of Axes Quiddity Ingot
+  Crafter of Axes tells you, "Here is the item you seek.  Use it on our enemies.
+  Crafter of Axes gives you Axe of the Quiddity
+## Trivia
+The Quiddity Ingot originally spawned on raids made up of Dark Marionettes, Tuskers and Virindi Masters during the Lost in the New Horizon event. These raids were admin triggered. See 2001/07 - Virindi Death Squads for details.
+@@536
+## Overview
+In order to start this quest, you must have completed the Investigating the Societies quest, which allows you to preview each Society.
+## Walkthrough & Notes
+• First you must talk to Ayesha of the Radiant Blood in Zaikhal,  before you go.
+• Head to the Corrupted Catacombs at 23.9S, 54.1E near Sawato. If you will be taking a group, you can tie to Empyrean Foundry at 25.1S 54.1E to make a much shorter run.
+• The place is somewhat of a maze so you might have to backtrack.  Run through the dungeon (look for down ramps) until you find a Slimy Key on the ground in a room with pillars. The route from the drop is straight at first intersection, right on next, then left. Keep right hand rule until a ramp down into a room with pillars, and go left (South) here and more ramps down. Next intersection go right, and on the floor is the key.
+• From here head back up in the dungeon and look for a locked door (660 diff). The door isn't far past a surface portal in the area with Sclavus. If you have run through the Swamp Ruin portal, it might be easier to recall and re-enter the dungeon. The route from the drop is straight at first intersection, right on next, then left. Keep right hand rule until a ramp down into a room with pillars, and go straight (West) here into the sclavus part. From there, go right at next intersection and down, once you find the portal in a pillar room, go straight (West) and there is the door.
+• Once through the door, grab the Corrupted Mana Shard from the pedestal.
+• Return the shard to Ayesha of the Radiant Blood to be initiated into the Radiant Blood Society.
+
+Notes
+• Once initiated, you can now use the portal to the Radiant Blood Stronghold located next to Ayesha.
+@@537
+## Overview
+• Quest to gain the Radiant Mana Infusion used to empower the Sword of Lost Light or Sword of Lost Hope.
+## Walkthrough & Notes
+• From Dark Isle, enter the Sclavus Tunnels at 92.3N 55.5E.
+• Hug the wall left until you reach a dead end, where you'll find a Charred Falatacot Journal on the ground.
+• Kill the nearby Sclavus Acolyte of T'thuun and loot the Reinforced Door Key from its corpse.
+• Turn around and hug the left wall until you reach a large room.
+• Continue through this room exiting down a hallway to the northeast.
+• Take your first right, then first left, and follow the right wall to the locked door.
+• When you reach the locked door (resistance: 700), use the Reinforced Door Key and continue to follow the right wall until you reach a ramp down to a small room. Loot the Radiant Mana Infusion from the altar.
+• there is an exposed Ley Line in the right hand corner of room with the altar that does massive typeless damage if you stand in it. Beware!
+
+;Notes
+• Apply the Radiant Mana Infusion to the Sword of Lost Hope to upgrade to an Empowered Sword of Lost Hope or to the Sword of Lost Light to upgrade it to an Empowered Sword of Lost Light (The Red Fire, White Fire, and Blue Fire Infusions must be added before you add the radiant infusion).
+• You can also use a Radiant Mana Infusion with Inert Shadowfire Infusion, Inert Skeletonbane Infusion or Inert Olthoibane Infusions to create an empowered slayer infusion. The empowered infusion can only be added to an empowered sword (2 Radiant Infusions in total required).
+@@538
+## Walkthrough & Notes
+• Aun Papileona will ask you to retrieve his amulet from the nearby Shrine just south at 38.9N, 76.3W.
+• From the drop make your way south east through the metal doors into the large misty room.
+• Ignore the the side rooms and go straight south down the ramp. The side rooms are all dead ends full of Carenzi Pouchling (Pouchling drop pelts which can be given to Merlonna Farel the Collector in Bluespire for 500xp, Good Healing Kit and a Lead Pea)
+• Go either left or right at the split to end up in a large room with Carenzi Sentries, Carenzi Pouchling and Aun Papileona's Chest.
+• Kill all the Carenzi and loot Aun Papileona's Key from one of the four Sentries.
+• When you have defeated the Sentry that drops the key butterflies will appear above the chest.
+• Use the key on the chest and take Aun Papileona's Amulet. Bring it to Aun Papileona in return for Raeta's Necklace.
+• If you let Aun Papileona examine the necklace he will grant you the title Carenzi Slayer.
+@@539
+## Part 1: Eastern Temple Catacombs
+• Enter the Temple of N'cthail portal at 70.4N, 50.5E.
+• Enter the Eastern Temple Catacombs.
+• Kill Vault Mistress Shilaanis Ri and loot the Eastern Vault Key from her corpse.
+• Use the key to unlock the door.
+• Get Eastern Temple Tablet.
+• Give the Eastern Temple Tablet to Kiriel Shadowborn.
+## Part 2: Western Temple Catacombs
+• Go to the Temple of N'cthail at 70.4N 50.5E.
+• Enter the Western Temple Catacombs.
+• Use the levers to finally open the south door.
+• Go through two more sections of levers.  The door after the last lever operated door (marked D11) is actually opened by a pressure plate, not lever 11. The pressure plate is in the room just north of the first D11.
+• Kill Vault Mistress Niktari Xsu and loot the Western Vault Key from her corpse.
+• Use the key to unlock the door.
+• Get Western Temple Tablet.
+• Give the Western Temple Tablet to Kiriel Shadowborn.
+## Part 3: Northern Temple Catacombs
+• Go to the Temple of N'cthail at 70.4N 50.5E.
+• Enter the Northern Temple Catacombs.
+• Fight to the end and enter the Vault of Eternal Slumber.
+## Part 4: Vault of Eternal Slumber
+• There is an invisible floor over the acid, and a dispel trap just before the ledge down to the acid.
+• Kill the Crystal of the Dark Isle, and loot a Crystal Shard (Item).
+• Give Kiriel Shadowborn the Crystal Shard to receive your rewards.
+## Trivia
+• When this quest was introduced, the first person from each server to complete it received a special Empowered Helm of Isin Dule.
+@@540
+## Overview
+Obtain the Rampager Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Holding at 3.5S, 85.3E.
+• The Rampager Tusk is dropped by Rampagers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@541
+## Overview
+• The Corrupted Pyre Oak is a rare spawn boss creature found in the Burning Wood section of the Graveyard that only appears in the nighttime hours (Gloaming to Dawnsong).
+## Walkthrough & Notes
+• Keep a look out for the Corrupted Pyre Oak. It spawns in the Burning Wood area of the Graveyard, the valley to the southwest. It is found right near the edge of the Graveyard around 66.5S, 44.8W. Remember that it only spawns during the night and disappears at Dawnsong.
+• If you are lucky enough to be around when he spawns immediately summon reinforcements. It is not easy to fight alone and has a great deal of health.
+• The golem spawns with a number of Corrupted Pyre Sparks that cast level 8 Fire Vulns so it is best to avoid them completely. It also has many of the normal spawns of Pyre Skeletons near it.
+• The absolute best way to kill it is for archers kill it from afar with using Spectral Bows with Lightning Arrows (Raider Lightning Arrows preferably). Archers should be able to find a spot outside the agro range of the creatures (Sparks and Skeletons) where they can fire on the golem. The Sparks will not defend the golem. Mages should just support the archers and debuff the golem. Melees should also just heal because it is normally too dangerous to jump down into the fray.
+• The Pyre Oak's most dangerous attacks are fire attacks including Flame Wave and Fire Bomb. When fire vulned these spells do tremendous damage and can even one shot you.
+• When the Pyre Oak dies an NPC, Ranger Lord Grymar Mhoire, spawns that hands out Lord Grymar Mhoire's Key.
+• Once you have a key go to the Burnt and Twisted Stump located just behind the bunker near where the Golem and NPC were at 66.3S, 44.8W.
+• Unlock the Stump and loot your rewards.
+
+Notes
+• When the Corrupted Pyre Oak has spawned, a Corrupted Frost Grave will appear in the main section of the Graveyard notifying you that the golem is up.
+• Ranger Lord Mhoire only gives out a maximum of 10 keys, after which he disappears.
+• You do not need to participate in the fight to get a key.
+• After the NPC disppears a pile of Noble Remains appears where he was and it remains until Dawnsong.
+• The Pyre Oak drops a treasure pile when it dies that has a good chance of having a Jester Card or Ancient Mhoire Coin on it.
+## Ranger Lord Grymar Mhoire
+His corrupted forest form destroyed, the spirit of Lord Grymar appears.
+  Lord Grymar says, "I can linger in this wood for only a short time. Come speak gentlefolk."
+
+  Ranger Lord Grymar Mhoire tells you, "The corruption of my spirit binds me to these trees. I can feel the burning of the wood as if it was my own flesh."
+  Ranger Lord Grymar Mhoire tells you, "You have my thanks for becoming watchers of this wood, however burnt. Take my key and seek my hidden vault. The treasures there are yours."
+  Ranger Lord Grymar Mhoire gives you Lord Grymar Mhoire's Key
+  Ranger Lord Grymar Mhoire tells you, "I thank you for your skill and bravery."
+  Ranger Lord Grymar Mhoire bestows to you the title "Warden of the Burning Wood."
+## Giving Lord Grymar's Ancient Emblem of Mhoire to Arcanum Mana-smith
+You allow Arcanum Mana-smith to examine your Lord Grymar's Ancient Emblem of Mhoire.
+  You hand over 1 of your Lord Grymar's Ancient Emblem of Mhoires.
+  Arcanum Mana-smith tells you, "Here's an interesting bit of information for you.  Mhoire had his family's emblems infused with a small bit of mana - enough that I can use it in the forges successfully.  I'll give you a key - one of the special keys, not my normal keys - in thanks."
+  Arcanum Mana-smith gives you Mana Forge Key.
+@@542
+## Walkthrough & Notes
+• Belinda will give you a List of Hunted Creatures.
+• Hunt down 50 of the Rare Game creatures from the list.
+• Return to Belinda for your rewards.
+
+;Notes
+• These creatures are rare outdoor spawns. For locations of individual creatures, see the spawn maps on their pages:
+• Basalt Golem
+• Cold One
+• Dark Myrmidon
+• Dark Sorcerer
+• Lord of Decay
+• Lugian Warlord
+• Master of the Pack
+• Pure One
+• Sentient Fragment
+• Swamp King
+• Tundra Mattekar
+• She will also flag you for the Banished Creature Kill Task and Fallen Creature Kill Task.
+• Belinda will enhance any of the special trophies dropped by the creatures on her list, and will also reward you a small amount of experience for any enhanced item you do not want. There is no timer to turn in these items.
+## Dungeons & Maps
+No related dungeons.
+@@543
+## Overview
+Collect rare trophies on Freebooter Isle and Moarsman City for the Factions.
+## Walkthrough & Notes
+• After speaking with your listed Society NPC, head to either Freebooter Isle or the Moarsman City.
+• Find the rare spawns:
+• Tch'Keryk the Emissary near the western end of the Moarsman City. (Confirmed sitings at 93.2S, 57.0W)
+• Moarsman Blight-caller near the eastern end of the Moarsman City. (Confirmed siting at 93S, 49.2W at Dawnsong)
+• Tchk'Tain the Tender  near the Deru Tree of Degar'Alesh on Freebooter Isle. (Confirmed siting at 61.44S, 96.16E at ForeDawn. ForeDawn and a Half, and at Gloaming)
+• Giant Blessed Moarsman  near the eastern end of the Freebooter Isle. (Confirmed sightings at 57.0S 97.5E at Dawnsong and at 57.0S 97.3E Also at WarmTide and a half)
+• Kill one and loot its Severed Head.
+• Tch'Keryk the Emissary's Severed Head
+• Moarsman Blight-caller's Severed Head
+• Tchk'Tain the Tender's Severed Head
+• Giant Blessed Moarsman's Severed Head
+• Return the head to the Society Rare Trophy Collector at your stronghold for your rewards.
+
+Notes
+• You can be in the landblock when they appear.
+• The spawns are random like Lady Tairla Mhoire from the Graveyard.
+• Like the Lady the spawns are tied to the time of the day. They can appear in both the daytime or nighttime but they will disappear as time of day turns from Warmtide to Evensong or Foredawn to Dawnsong.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Narthran Two-Blades tells you, "Greetings."
+  Narthran Two-Blades tells you, "I collect certain rare trophies from our adversaries on Freebooter Isle and the Moarsman City dedicated to T'thuun. If you find one of these trophies, bring it to me and I will reward you for it."
+## Giving Tch'Keryk the Emissary's Severed Head to Narthran Two-Blades
+You give Narthran Two-Blades Tch'Keryk the Emissary's Severed Head.
+  Narthran Two-Blades tells you, "Hmmm...  This seems to be the head of that annoying little Sclavus, Tch'Keryk the Emissary.  We've been looking for him.  Here, allow me to reward you."
+  You've earned 97,164,124 experience.
+  Narthran Two-Blades gives you Mana Forge Key.
+  Narthran Two-Blades awards you the title, "Negotiator".
+## Giving Blight-caller's Severed Head to Narthran Two-Blades
+You give Narthran Two-Blades Moarsman Blight-caller's Severed Head.
+  Narthran Two-Blades tells you, "Ugh.  This one stinks.  I think I've heard of this thing.  The Blight-caller, wasn't it?  The bosses will be pleased to see this thing gone.  Here, allow me to reward you."
+  You've earned 97,164,124 experience.
+  Narthran Two-Blades gives you Mana Forge Key.
+  Narthran Two-Blades awards you the title, "Bane of the Blight".
+## Giving Giant Blessed Moarsman's Severed Head to Narthran Two-Blades
+You give Narthran Two-Blades Giant Blessed Moarsman's Severed Head.
+  Two-Blades gives you Mana Forge Key.
+  Two-Blades awards you the title, "Bane of the Blessed".
+  Two-Blades tells you, "Impressive!  I didn't think they grew this big.  I think I can come up with an appropriate award for this."
+  You've earned 97,164,124 experience.
+## Opening Dialog
+Marek al-Evv tells you, "Greetings."
+  Marek al-Evv tells you, "I collect certain rare trophies from our adversaries on Freebooter Isle and the Moarsman City dedicated to T'thuun. If you find one of these trophies, bring it to me and I will reward you for it."
+## Giving Tch'Keryk the Emissary's Severed Head to Marek al-Evv
+You give Marek al-Evv Tch'Keryk the Emissary's Severed Head.
+  Marek al-Evv tells you, "Ahh, the head of the infamous Tch'Keryk the Emissary.  The Mistress will be gladdened to hear of his demise.  Please, accept this for your service."
+  You've earned 97,164,124 experience.
+  Marek al-Evv gives you Mana Forge Key.
+  Marek al-Evv awards you the title, "Negotiator".
+## Giving Tchk'Tain the Tender's Severed Head to Marek al-Evv
+You give Marek al-Evv Tchk'Tain the Tender's Severed Head.
+  Marek al-Evv tells you, "Ahh, the head of the infamous Tchk'Tain the Tender.  The Mistress will be gladdened to hear of his demise.  Please, accept this for your service."
+  You've earned 97,164,124 experience.
+  Marek al-Evv gives you Mana Forge Key.
+  Marek al-Evv awards you the title, "Defender of the Deru"
+## Opening Dialog
+Hiro Sawatogo tells you, "Greetings."
+  Hiro Sawatogo tells you, "I collect certain rare trophies from our adversaries on Freebooter Isle and the Moarsman City dedicated to T'thuun. If you find one of these trophies, bring it to me and I will reward you for it."
+## Giving Tch'Keryk the Emissary's Severed Head to Hiro Sawatogo
+You give Hiro Sawatogo Tch'Keryk the Emissary's Severed Head.
+  Hiro Sawatogo tells you, "I see you have brought me an honorable trophy from conflict.  Let me see..."
+  Hiro Sawatogo peers into the dead eyes of the severed head.
+  Hiro Sawatogo tells you, "Tch'Keryk the Emissary?  Truly a worthy kill.  Please, accept this humble gift in exchange for the service you have done our Society."
+  You've earned 97,164,124 experience.
+  Hiro Sawatogo gives you Mana Forge Key.
+  Hiro Sawatogo awards you the title, "Negotiator".
+## Giving Blight-caller's Severed Head to Hiro Sawatogo
+You give Hiro Sawatogo Moarsman Blight-caller's Severed Head.
+  Hiro Sawatogo tells you, "I see you have brought me an honorable trophy from conflict.  Let me see..."
+  Hiro Sawatogo examines the large head, spending some time peering into the lifeless eyes.
+  Hiro Sawatogo tells you, "There was much power in this one. Much dark power indeed.  The death of this abomination is good for all of Dereth, not just our society. Please, accept this humble gift in exchange for the service you have done our Society."
+  You've earned 97,164,124 experience.
+  Hiro Sawatogo gives you Mana Forge Key.
+  Hiro Sawatogo awards you the title, "Bane of the Blight".
+## Tch'Keryk the Emissary
+Tch'Keryk the Emissary says, "Sssoon, very sssoon, we will be poised to crusssh the defilersss of our landsss..."
+
+  As he dies, Tch'Keryk the Emissary howls at [Killer's Name], "T'thuun take you!  Missserable creature!"
+## Moarsman Blight-caller
+With a great wail, the Moarsman Blight-caller falls to the mortal blow delivered by [Killer's Name]!
+## Tchk'Tain the Tender
+As he dies, Tchk'Tain the Tender howls at Gali Nala, "May T'thuun take everything you hold dear, you miserable interloper!"
+## Giant Blessed Moarsman
+With a great wail, the Giant Blessed Moarsman falls to the mortal blow delivered by [Killer's name]!
+@@544
+## Walkthrough & Notes
+• Speak to Lo Raen in Shoushi.
+• He will hand you Lo Raen's List of Tasks that you must complete until he will let you help him with his problem:
+• Blood Shreth Kill Task
+• Polardillo Kill Task
+• Dire Mattekar Kill Task
+• Littoral Siraluun Kill Task
+• Olthoi Nettler Kill Task
+• Olthoi Nymph Kill Task
+• Olthoi Drone Kill Task
+• Speak to Lo Raen once you have completed all the tasks.
+• Travel to the Rat King's Cave at 32.9S, 70.5E, defeat it and loot the Rat King's Tail.
+• Return to Shoushi and give the tail to Lo Raen for your rewards.
+@@545
+## Overview
+Claim the jaw from one of the the Kingdom of Viamont's weapons - the Ravenous Eater - to receive currency, experience and titles.
+
+• The less valuable Abhorrent and Ravenous Eater Jaws can also be used for the Chasing Oswald quest.
+• Part of an XP reward can be shared among Fellowship members (see dialog for examples).
+## Walkthrough & Notes
+• Head to to the Ravenous Vault at 92.8N, 48.9W.
+• Using the map, locate and kill the Eaters that drop the jaw. The jaw is generally dropped by Eaters located at the exit portal at the bottom of each dungeon.
+• Loot the Ravenous Eater Jaw.
+• Return the jaw to Clemenza for your rewards.
+@@546
+## Overview
+There are different games and other activities which went live after the Wedding of Borelean and Hoshino.
+## Current Status of the Games
+The games are Seasonal and are activated on the anniversary of the wedding around the time of the May event. The games finish when the June patch goes live (now deactivated).
+## Candle Race
+• Talk to Hoshino Kiri.
+• A pop-up will ask you if you want to start the race. Click yes to begin, you now have 30 seconds to reach the First Enchanted Candle. Run up to the platforms, some skill jumping required.
+• Use the First Enchanted Candle, you now have 30 seconds the reach the Second Enchanted Candle.
+• Use the Second Enchanted Candle, you now have 30 seconds the reach the Third Enchanted Candle.
+• Use the Third Enchanted Candle, you now have 30 seconds to return back to Hoshino Kiri.
+• Return to Hoshino Kiri for your reward.
+• If you fail, you have to wait 15 minutes to try again.
+## Hidden Egg Search
+• Go to the Celebration Castle nearby
+• Talk to the Game Coordinator
+• Jump into the castle and use the Rock Piles.
+• You will have 3 minutes to get the random Egg (Blue) from the Rock Piles, one per random pile
+• If you by accident hit one of the brown tiles, you will get portaled into the Pavillion on the Wedding Chapel site and have to run back.
+• Collect at least 5 eggs for a Top Hat or 8 eggs for the hat and a special reward.
+
+Notes
+• If you want to guarantee yourself the Grand Casino Key and not just the Top Hat : Run the game, if you don't get all 8 Egg (Blue), then hand in all your eggs to game coordinator and then talk to him to restart it. Your quest timer only kicks in if you get any of the rewards.
+• When looking for Rock Piles don't forget to check on top of the roofs on the towers. (Only the NE tower roof can spawn an egg, all the others are decoys)
+## Opening Dialog
+Hoshino Kiri tells you, "Greetings!"
+  Hoshino Kiri tells you, "on this joyous occasion, it brings me pleasure to provide one of the entertainments provided for all of you."
+  Hoshino Kiri tells you, "If you wish to participate, I have a race you can run.  If you succeed, you can have a copy of the bouquet akin to the one my sister has, and like the one I am holding."
+  Hoshino Kiri tells you, "There are 3 candles, ringing this area in a loop, that you must touch in turn and return to me, before the enchantments placed on you run out."
+  Hoshino Kiri tells you, "Be warned.  The time runs out quickly, and you must touch them in the proper order, which is a loop back to me, starting with the one to the east of here."
+  Hoshino Kiri tells you, "The path should be fairly obvious, just look for the floating platforms and ramps that mark it."
+  Hoshino Kiri tells you, "And remember, you must make it to each candle in turn, and then back to me, before the time runs out."
+  Hoshino Kiri tells you, "Are you ready to start?"
+
+  Hoshino Kiri tells you, "When you're ready to start the race, speak to me again."
+
+  Hoshino Kiri tells you, "Begin! Run! Off you go! Get to the first candle!"
+
+  Hoshino Kiri tells you, "What're you talking to me for?!?!  RUN!!!  Time's a wasting!"
+
+  Hoshino Kiri tells you, "Aww, you didn't make it in time.  I'm sorry.  You can try again in fifteen minutes, if you'd like."
+
+  Hoshino Kiri tells you, "I'm sorry that you didn't make it in time, but you can try again soon."
+  You may attempt this race again in 14m 57s.
+## Rewards Dialog
+You touch the candle, feeling the wash of enchantment fall over you.  You now have 30 seconds to reach the next candle.
+  You touch the candle, feeling the wash of enchantment fall over you.  You now have 30 seconds to reach the next candle.
+  You touch the candle, feeling the wash of enchantment fall over you.  You now have 30 seconds to reach Hoshino Kiri and complete the race.
+  Hoshino Kiri tells you, "You did it!  Congratulations!"
+  Hoshino Kiri tells you, "Here's your reward, and I hope you had fun."
+  Hoshino Kiri gives you Royal Bouquet.
+
+  Hoshino Kiri tells you, "Congratulations again on winnning the race."
+## Opening Dalog
+Game Coordinator tells you, "Search the rock piles inside the structure to find hidden eggs."
+  Game Coordinator tells you, "You have three minutes to look, starting... NOW!"
+  Game Coordinator tells you, "Return to me with the eggs you find and I'll reward you if you find enough."
+
+  You find nothing in this pile of rocks.
+  You find a small egg hidden in this pile of rocks.
+  You find a note indicating you should talk to the event coordinator to participate.
+## Rewards Dialog
+You hand over all of your Eggs.
+  Game Coordinator tells you, "You didn't find enough eggs, find more and you could earn a prize."
+
+  You hand over all of your Eggs.
+  Game Coordinator tells you, "You have already received a prize for finding five eggs."
+  Game Coordinator tells you, "If you find eight or more eggs I have additional prizes."
+
+  You hand over all of your Eggs.
+  Game Coordinator gives you Top Hat.
+  Game Coordinator gives you Grand Casino Key.
+
+  You hand over all of your Eggs.
+  Game Coordinator gives you Ancient Mhoire Coin.
+## Other Interactions
+Game Coordinator tells you, "I don't have prizes for adventurers of all experience levels."
+  Game Coordinator tells you, "Return when you're a bit more experienced."
+  You must be level 50 or greater to participate in this game.
+
+  Game Coordinator tells you, "It's not the season for playing this game. I'm only here to maintain the area and make sure nobody's makin trouble."
+@@547
+## Overview
+• This is the third in the series of quests for the Ordina Rossu Morta.
+## Walkthrough & Notes
+• After speaking with the Grand Knight, talk to Old Lascare at 87.9N, 55.4W.
+• Route: Silyun to Plains of Ruin at 87.7N, 69.7W.
+• Use Old Lascare's Journal inside his cottage to get more background information.
+• Enter the nearby Cannibal Caverns at 88.0N 58.5W.
+• Keep heading south, south and again south through a series of rooms and corridors.
+• After a ramp down, you will find the Page from a Journal on the floor in a corridor (pickup is optional/lore).
+• Go further down the dungeon, until you spot Atavistic Fiuns, and deeper down, Cannibal Fiun.
+• Kill them until one of them drops a Maddened Fiun Heart.
+• Return to the Grand Knight at 70.0N 62.5W, and hand him the heart to receive your rewards. Hand the Hero of Sanamar Token back for your title reward.
+@@548
+## Overview
+• You must have completed the Guardians of Mhoire Castle to access this quest.
+• This is a good side quest to run, while doing the Oubliette of Mhoire Castle Quest.
+## Walkthrough & Notes
+• Enter the Mhoire Castle Great Hall portal, nearby.
+• Work your way through the dungeon, and head down the ramp (behind the Ancient Throne).
+• Find and enter the Oubliette of Mhoire Castle portal.
+• Kill creatures until you collect 20 Red Veined Grubs.
+• Return and speak to Guliant for your reward.
+## Opening Dialog
+Dialog needed
+## Rewards Dialog
+Guliant tells you, "Like many of our house, I have been freed from torment and my mind is my own."
+  Guliant tells you, "I see that you have recovered 20 Red Veined Grubs! Most excellent."
+  You hand over 20 of your Red Veined Grubs.
+  Guliant tells you, "Thank you, traveler. These grubs will prove crucial to my experimentation. Allow me to reward you."
+  You've earned 25,000,000 experience.
+  You've earned 20,000 Luminance.
+  Guliant gives you 2 Legendary Tokens.
+  Guliant gives you Ancient Mhoire Coin.
+@@549
+## Walkthrough & Notes
+• Kill 30 Reedsharks in the City of Neftet such as the Reedshark Hunter, Reedshark Seeker, War Reaper, or Tamed Reaper
+• Talk to Sir Hassim bin Tamarek for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Sir Hassim bin Tamarek tells you, "Greetings.  In my duties to protect the researchers here, I am rewarding those who will aid in the removal of the reedsharks within the desert city."
+  Sir Hassim bin Tamarek tells you, "If you will kill 30 of the reedsharks within the canyon walls or up on the plateaus, I will reward you for your aid to the crown."
+  Sir Hassim bin Tamarek gives you Reedshark Hunting: Lost City of Neftet (Level 200+).
+## Rewards Dialog
+Sir Hassim bin Tamarek tells you, "Well done.  Please, accept this reward with my thanks for your assistance.
+  You've earned 15,000,000 experience.
+  You've earned 3,000 Luminance.
+  Sir Hassim bin Tamarek gives you Aged Legendary Keys.
+  Sir Hassim bin Tamarek gives you Aged Legendary Keys.
+  Sir Hassim bin Tamarek gives you Aged Legendary Keys.
+  Sir Hassim bin Tamarek gives you A'nekshay Token.
+  Sir Hassim bin Tamarek tells you, "I'm authorized to send adventurers out on daily hunts, so return tomorrow if you wish to aid us again."
+@@550
+## Overview
+;Prerequisites
+• This quest coincides with, and requires completion of, the Lord Mhoire Quest (GY Colo) to obtain the key.
+• Due to the timer on Jester Prison Key, you have 24 hours (real time) to complete Releasing Jester before the key crumbles to dust.
+## Walkthrough & Notes
+• Return to Jester's Prison and give the key to the door to be portaled to the next section.  Note that every person must have a key to get to the next section!
+• You can skip doing the dungeon portion of part 1 by giving the wall at the drop Laylana's Love Letter.  However, the quest rewards are different and this does not flag you to do part 2 if you have never completed part 1.
+• Move through the dungeon and use switches to open doors, ignoring the lifeless guardians.  Eventually, you'll come to a door with a switch in a side room that is stuck.  Nearby is another wall on the radar that you can talk to.  Give the wall Laylana's Love Letter, this will activate the nearby switch and also cause the guardians in the dungeon to attack you.
+• Continue moving through the dungeon.  You will encounter several rooms with switches you must pull in a progressive order.  See the map for details.  Each alcove room typically has 2 switches, one that opens the next alcove in the sequence, and one that reopens the door to that alcove.
+• Eventually you will reach the trap hallway with the arcane pyramids.  These pyramids are usually a quick death if you get hit.  They are the same pyramids as the ones on the Empyrean Rescue Quest and Hoshino Must Die.  Watch the pattern of pyramids as they come down the hall and zigzag to the safe side hallways as you move forward.  Use the door in the next room to reach the final room (safe drop).
+• Note that if you die, you can easily get back by using the Jester's Prison portal again in Graveyard.  Answer 'Yes' when prompted to return.
+• Kill the pillar in the middle of the final room (Jester's Entombment Wall).  The pillar can be vuln'd before attacking.  When it reaches 50% health, the Jester will summmon some guardians to attack you.  Once the pillar dies, the Jester will be freed and will spawn nearby.
+• If you die in the last room, you can easily get back by using the Jester's Prison portal in Graveyard and answering 'Yes'.
+• Speak to the Jester two times to receive all possible rewards.
+• Return to Layla and speak to her for the remaining rewards.
+@@551
+## Overview
+Explore an excavation site and learn the history of the Sisters of Light.
+## Walkthrough & Notes
+• Head to the Excavation Site at 77.7S, 97.0E and speak with Shah-hi.
+• Route: Run from the Sanctuary Recall drop or use an Invitation Ithanc Cathedral portal gem from a Wedding Planner.
+• Enter the hole in the ground (northwest of the NPCs at 77.6S 96.8E) and enter the portal to the Blessed Cave at 77.6S 96.7E in the cave .
+• Keep making your way down whenever possible (you will encounter numerous Adolescent Gromnies, as well as the new "Emergent" gromnus, complete with wings!).
+• Eventually you will come to a large room with a bridge made of the blocks that fade in and out, with numerous gromnies below.
+• Cross the room, and continue making your way down whenever possible, until you reach a ledge with numerous tentacles and more gromnus below.
+• Note: you may also in this room, jump up to collect the Damaged Yalaini Tome above. It may be turned in later for an additional 5,000 luminance XP and a Legendary Key.
+• Route to pit: South East at split > Exit the large room South East > Down the ramp ahead to the North East > South West across the intersection > North West down the ramp > North East (right turn) > Arrive at pit/jump.
+• Work your way through the tentacles being mindful of the numerous drain spells, until you reach large room full of pillars and tentacles with a Ritual Statue of Entrapment in the middle.
+• Kill the Ritual Statue of Entrapment statue to free the Spirit of Bist'elle.
+• Talk to the Spirit of Bist'elle who will tell you of her imprisonment, and instruct you to return with news to your employer.
+• Return to Shah-hi for your initial rewards. You will also be portaled to the Neftet Chest Room to use your keys.
+• Note: the nearby surface portal just down one of the halls (up a ramp from the statue) will take you right back to the excavation.
+• Take the Damaged Yalaini Tome to Bretself the Translator in Cragstone and in return he will give you The Sisters of Light tome.
+• Return the The Sisters of Light tome to Popkin of the Gate for your final rewards. You will also be portaled to the Neftet Chest Room to use your keys.
+@@552
+## Walkthrough & Notes
+• Kill 50 Remoran Sea Raptors.
+• Speak to Peng-Ya again for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@553
+## Overview
+Uncover more of the alliance between the Renegade Tumeroks and Lugians and the Burun.
+
+When this quest was first added, Royal Guard Gabrielle had a specific rumor related to the starting location. In its current state, there is very little information to get you started on this quest. Gabrielle will tell you the general area where the dungeon may be found, but the majority of her dialog is related to the Noble Weapons Quest.
+
+Originally, it is possible that players were intended to visit Fadsahil's old shop in the A'mun desert, find the nearby Burun Oasis, and continue north until stumbling upon the Renegade Chest, which contains in the description, "A small etching near the bottom of the chest makes reference to a stronghold near Tufa."
+## Walkthrough & Notes
+• Speak to Royal Guard Gabrielle at 10.5N, 58.2E in Rithwic. She will tell you the general areas where six different renegade/burun locations may be found, including this one.
+• Go to the Renegade Stronghold at 17.0S, 5.9E near Tufa.
+• Route: Town Network to Tufa, run south.
+• Once inside the stronghold (which is a near identical layout of the lugian citadels) stick right and keep heading upwards until you find a Strong Iron Key (Tufa) on a large stone table in a circular room. Once you have the key, leave the dungeon.
+• Run to the Renegade Chest at 34.6S, 12.3E from Al-Arqas.
+• Route: Town Network to Al-Arqas, run south-southwest.
+• Open the chest with the key.
+• The chest casts Flame Bolt VI upon opening.
+• Loot the Tumerok Salted Meats, Renegade Bone Charm and the Salted Meat text.
+@@554
+## Overview
+Uncover more of the alliance between the Renegade Tumeroks and Lugians and the Burun.
+
+When this quest was first added, Royal Guard Gabrielle had a specific rumor related to the starting location. In its current state, there is very little information to get you started on this quest. Gabrielle will tell you the general area where the dungeon may be found, but the majority of her dialog is related to the Noble Weapons Quest.
+
+Lockpick is needed to unlock the 124 difficulty door in the Burun Cathedral.
+## Walkthrough & Notes
+• Speak to Royal Guard Gabrielle at 10.5N, 58.2E in Rithwic. She will tell you the general areas where six different renegade/burun locations may be found, including this one.
+• Go to the Small Complex at 39.1S, 53.4W in the East Direlands Swamp.
+• Route: Town Network to Dryreach, Dryreach to East Direlands Swamp portal at 8.1S, 74.4E. Run northeast to the dungeon.
+• From the drop, take the north passage and then take all left turns to get to the bottom of the dungeon.
+• Kill Captain Waliknua and loot a Strong Iron Key (Small Complex) from his corpse (drops 6).
+• Portal recall, exit, and head to the Burun Cathedral at 42.3S,52.6W, a short run from the Small Complex.
+• Go north through the main large room and pick open the locked door (resistance: 124), hug the left wall from the T section until you go down a ramp.
+• After the ramp down, hug the right wall and you will end up in a small room with a surface portal and the Renegade Chest.
+• Use your Strong Iron Key to open the chest, which contains 10 Renegade Herbal Kits, Correspondence and a Renegade Stone Clasp. If in a fellowship, check the burden of the chest before unlocking (6,475 burden is when all items inside have respawned, takes approximately 300 seconds, or 30 seconds per kit).
+@@555
+## Overview
+Quest to upgrade one of Palenqual's Living Weapons.
+
+• If you plan to solo this, and run through, a tinked up cov shield might come in handy because of all the rocks flying.
+## Walkthrough & Notes
+• Enter the Renegade Fortress (120+) at 29.5S 65.6W. The portal is in the basement of the Lugian style building to the right.
+• Run through the dungeon until you see a Renegade Elite Trooper, a very tall tumerok with 4,800 hp. Kill him and loot the  Vault Key (Renegade Fortress).
+• From drop, go up the stairs, in the first large room, take E exit.
+• Follow the corridor, in the next larger room, cross over to the opposite side into a hallway.
+• Go up a ramp, over a bridge, next a ridge over the larger room. Follow that ridge until you can go East into the next hallway.
+• Up another ramp, and in the next larger room, the Renegade Elite Trooper can be found.
+• Portal recall and find the Tumerok Vault which is in a room in a dead end hallway.
+• From drop, go up the stairs, in the first large room, take the S exit.
+• Follow the corridor into a dead end hallway with enforced doors on both sides.
+• The second room on the left holds the Vault.
+• Unlock the Tumerok Vault with the Vault Key and loot the Ritual Spear.
+• Run back up through the dungeon past where you found the Elite Trooper till you come to a big open room with a surface portal. In that room behind a door is the Living Vault.
+• After the Elite Trooper, you will have to go through a series of large rooms and up large ramps. Some ramps it is safe to hide behind until the spawn quiets down.
+• Through another corridor and a few doors.
+• Next there will be another corridor with side rooms and enforced doors.
+• The last doors on left and right will lead to the large room.
+• On top of a plateau is the exit portal. Under the plateau is the Living Vault.
+• The Vault is behind a door, access the room from the left side, otherwise you are looking at the back of the Vault. You might want to close the door behind you to be able to open the vault without being hammered on.
+• Open it with the Ritual Spear and loot the Nutrient Oil Soked Totem.
+• Apply the Totem to any of the Living Weapons to upgrade them to Renegade Weapons.
+## Other Interactions
+The oil flows over the weapon. You feel the living weapon grow stronger as it absorbs the oil.
+@@556
+## Walkthrough & Notes
+• Travel to Renegade Camp at 17.1N, 4.8W.
+• Route: Zaikhal to Sharvale at 12.7N, 1.8W.
+• Double click the Renegade's Pack to obtain Letter to General Garsh and Travel Log.
+• This flags you to enter the Renegade Garrison (either take the Mountain Shortcut portal E from Arwic Mines and cross the mountains at 42.9N 53.1E ).
+• Enter Renegade Garrison at 44.1N 51.8E.
+• Inside, hand the Travel log, the Letter and a M Note to Sergeant Maloth to open the door.
+• The dungeon is pretty straightforward. Go straight (S) at first intersection, through a room, straight (S) again at next intersection, another larger room, again straight (E) at next intersection, and two more rooms.
+• On the way, you will be facing lots of Renegade Lugians and Tumeroks until you run into a Reinforced Door.
+• Best is to let melees kill the huge spawn of Olthoi behind the door before killing the door itself.
+• Archers can shoot the Olthoi through the door.
+• The next part is all kinds of olthoi. The dungeon is straightforward again, keep going E, until you run into the Royal Olthoi Guardian.
+• Kill it, loot the Smelly Olthoi Gland, and use this to open the next door.
+• Left hand rule until you come to a jump. Jump down, a bit more going E, and another jump to the Young Olthoi Queen.
+• Kill it and a door to the N will open, also loot a Olthoi Chitin from her corpse (she drops 15).
+• Behind the door is a Pool of Goo with the corpse of the Dead Olthoi Queen in it. Use it to obtain Royal Olthoi Jelly.
+• Portal recall to Sergeant Maloth, and hand him the Olthoi Chitin to receive your main rewards.
+• The Royal Olthoi Jelly was used in the Ancient Olthoi Queen story arc by Nuhmudira, but now you can turn it in for a Writ of Refuge at an Agent of the Arcanum
+@@557
+## Walkthrough & Notes
+• Route:
+• Run west from Fort Tethana to the Renegade Encampment at 1.4N, 73.5W.
+• Quadruple-bladed Axe
+• Dropped by General Garsh located in the Renegade Encampment.
+• Renegade Bow
+• Dropped by Renegade Commander Kianar located in the Renegade Encampment.
+• Tumerok Hunting Brace
+• Dropped by Renegade Commander Kianar, and Renegade Commander Walanawa located in the Renegade Encampment.
+• Renegade Crossbow
+• Dropped by Renegade Commander Walanawa located in the Renegade Encampment.
+@@558
+## Walkthrough & Notes
+• From the Singularity Caul drop, run to the Repository at 89.3S, 93.5W.
+• From the drop, head down the ramp and hug the right wall.
+• Continue hugging the wall right until you reach a large room with 2 Barbaric Mukkirs in it. Loot the Damaged Shadow Stone from the ground nearby.
+• Note: A secondary location for the stone can be found in a room with a surface portal, a statue and 2 Obsidian Sentient Fragments - see map)
+• Note: While in the dungeon se sure to also hunt down and kill a Greater Penumbral Horror that drop the Iniquitous Fragment needed for Sepulcher of Nightmares quest. It can be found on the way down to the Mukkirs.
+• Now head to Xarabydun and hand the Damaged Shadow Stone to Ciandra, Arcanum Alchemist at 41.8S, 15.8E.  She will give you a Repaired Shadow Stone in return.
+@@559
+## Walkthrough & Notes
+• Kill 50 Repugnant Eaters.
+• Return to Xun Yu to receive your rewards.
+
+;Notes
+• Repugnant Eaters can be found on the Plains of Ruin and inside the Viamontian Royal Prison and Yanshi Lower Undermine.
+## Dungeons & Maps
+No related dungeons.
+@@560
+## Quest Overview
+• This quest is now retired as of the Gears of Change patch. Fiona Woron is now found in the bar in Baishi with Ries and Carolyn.
+
+• Part 3 in the series of Thug quests.
+• This quest requires 350 lockpicking skill.
+• This quest is now part of the Gear Knight Parts quest.  Although this version of the quest (below) is now retired, Fiona Woron can still be rescued from the cage and everyone can still get a Braced Mana Forge Key.  Follow the instructions below on how to release and cure Fiona.
+## Walkthrough
+• Talk to Carolyn Woron in Baishi.
+• Head to 39.2S, 77.2E - Abandoned Sho Building to the west of Hebian-To and loot the Strange Stone from the chest (3 stones per chest pull). The chest is guarded by 6 Thug Bosses  on a quick respawn.
+• Carolyn then redirects you to the Thug Hideout at 65.8S 77.2E.
+• Go to the dead end wall just beyond the Throne Room (where Fiona's Charm was found during July's Patch).
+• Use the Strange Stone and it should open the Brick Wall. There is a pit you have to jump over right after the wall.
+• Note: The door sometimes will refuse to open when you use the stone. Its unknown why this happens and it can take a while to work. Just keep trying is my advice.
+• Run down to an area with a bunch of Thugs and NPCs in cages. Kill every single Thug in the area. Once every Thug is dead then the doors will open to the next part of the dungeon.
+• Not far a head you will find big room with Fiona Woron and a some various objects and items
+• Look on the set of tables on the right side of the room you will see| Mixing Bowls and 4 bottles labeled A through D. There is a Cooking Vat beside the table. On the left side of the room you will see a Recipe. Ignore the recipe! It will just get you killed. There is only one correct potion that will cure Fiona. Other combinations of potions will have various effects including| nothing happening, killing you, casting Poison Health on you, summoning a portal to the top of Palace at Sanamar, killing Fiona, or turning Fiona into a Wight Blade Sorcerer.
+• Pick up bottles A, C, and D.
+• Hand Bottle A to the mixing bowl followed by Bottle C. This should get you a Green Potion.
+• Hand Bottle C to the mixing bowl followed by Bottle D. This should get you a Purple Potion.
+• Hand both bottles to one of the Cooking Vats. This should get you a Black Potion.
+• Unlock the cage that holds Fiona (350 Lockpick). Then hand her the Black Potion (only Black!). You only need one person from the group to hand in a potion.
+• Have everyone talk to Fiona for your reward. Only talk to her once the potion has been handed in. Carolyn Woron has nothing new to say to you even after the rescue.
+## Mixing Vat
+• A+B: Blue potion (1)
+• A+C: Green potion (2)
+• A+D: Gray potion (3)
+• B+C: Orange potion (4)
+• B+D: Pink potion (5)
+• C+D: Purple potion (6)
+## Cooking vat
+• 1+2:
+
+• 1+3: Red potion
+• 1+4: Botched potion portal
+• 1+5:
+
+• 1+6:
+
+• 2+3: Red potion
+• 2+4: Poison Health spell
+• 2+5:
+
+• 2+6: Black potion (Antidote)
+• 3+4: Botched potion portal
+• 3+5:
+
+• 3+6:
+
+• 4+5: White potion
+• 4+6: Poison Health spell
+• 5+6: Yellow potion

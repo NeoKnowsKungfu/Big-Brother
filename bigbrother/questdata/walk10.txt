@@ -1,0 +1,703 @@
+@@361
+## Walkthrough & Notes
+• Kill 50 Iron Spined Chitticks.
+• Return to Aidene to receive your rewards.
+
+;Notes
+• Good places to find Iron Spined Chittick include Aphus Lassel.
+## Dungeons & Maps
+No related dungeons.
+@@362
+## Walkthrough & Notes
+• Head to Ishaq's Cellar at 66.1S, 86.6W south of Ayan Baqur.
+• Run down through the dungeon. It is short and filled with Singularity Caul creatures (Giant Mites, Sephal Nefane, and Pestilence Rats). It can be easily run through without much danger.
+• Take Ishaq's Lost Key off the floor at the bottom of the dungeon. Be careful when you stop to pick it up because the creatures can surround you quickly.
+• Run back to the top of the dungeon where the surface portal and Ishaq's Storage Chest is.
+• Once you have the key you have two choices:
+• You can turn it in to Ishaq for Ishaq's Mace, an MMD, and experience.
+• You can open the Storage Chest at the top of the dungeon by the portal drop and take the Ruined Notes inside to Tanami Kei in the bar in Ayan Baqur for Tanami's Crossbow, an MMD, and experience.
+@@363
+## Quest Overview
+• Quest to gain a weapon forged from pyreal using pure mana. These weapons were designed during the Elements of Revenge story arc for use against Elementals, but they can also be adapted for fighting Shadows. See Atlan Stones for more information.
+## Step 1: Creating the Perfect Diamond Infused Pyreal Ingot
+• [Optional] Speak with Alaine the Apprentice in Xarabydun.
+• Proceed to the Arcanum Research Facility outside of Al-Jalima and pick up Enchanted Decanters.  There is no limit to how many you can take, but bear in mind their burden.
+• Proceed to the Fathomless Chasm (36.9S 63.4E) near Shoushi.
+• Locate the level-appropriate sub-dungeon within the Fathomless Chasm and enter with your group.
+• Fill your Decanters in the pool at the end of the dungeon to get Decanter of Essence (no longer Attuned and Bonded, and now stackable to 10)
+• To create an Isparian Weapon, you will need to get an Alchemist to craft you a Quality Diamond Infused Pyreal Ingot, Superb Diamond Infused Pyreal Ingot, or a Perfect Diamond Infused Pyreal Ingot:
+• Combine a Decanter of Essence with Diamond Powder to create Thick Diamond Oil (Alchemy Skill Check):
+• :*
+• Combine Thick Diamond Oil with a Quality Pyreal Ingot to create a Perfect Diamond Infused Pyreal Ingot (Alchemy Skill Check):
+• :*
+## Step 2: Forging the Isparian Weapon at Crater Lake Village
+• Once you have your Ingot, buff up and proceed to Crater Lake Village.
+• Go up the tower and shop with Silencia the Archmage. Purchase a New  Glyph (see below).
+• Combine your New  Glyph with your Perfect Diamond Infused Pyreal Ingot to create a Perfect Isparian  Ingot (weapon skill check)
+• Hand your Perfect Isparian  Ingot to Silencia's Magma Golem next to Silencia the Archmage to obtain an Isparian Weapon.
+## Step 3: Adding Stones to your Weapon
+• There are a range of stones available for the Isparian Weapons that can add elemental damage and special properties such as Slayers. See Atlan Stones for more information.
+## Step 3b: Creating the Isparian Weapons Modifying Tool
+• To obtain an Isparian Weapons Modifying Tool used to remove Atlan Stones from a weapon, you will need the assistance of an Alchemist again:
+• Combine a Decanter of Essence with Ground Chorizite to get Nullification Oil (Alchemy Skill Check):
+• :*
+• Combine the Nullification Oil with a Diamond Heart to get a Treated Diamond Heart (Alchemy Skill Check):
+• :*
+• Use an Intricate Carving Tool on the Treated Diamond Heart to get an Isparian Weapons Modifying Tool. (Lockpick Skill Check)
+• :*
+@@364
+## Overview
+• The Purified Quiddity Ingot obtained from this quest was originally used in the Aerbax's Citadel quest when it first went live. These days the Purified Ingot has no known use.
+
+;Prerequisites
+• You must have done the Ithaenc Quiddity Seed Quest Quest before doing this quest in order to have the Quiddity Ingot (Ithaenc) you need for this quest. The Ithaenc Ingot is the one that says it "glows with a deep red light" in its description. You must use that ingot and not the ingots from the other two Quiddity Seed quests.
+• You must have access to the Dark Isle to enter the dungeon.
+## Walkthrough & Notes
+• Proceed through the dungeon filled with Sclavus (that cast Poison Health), Ghosts, and some Remoran. Through the dungeon you will encounter three major obstacles besides the normal dungeon creatures.
+• First obstacle is a lava pit with some small platforms hovering over it. You must jump from platform to platform to reach of the exit on the other side of the pit. Mostly long jumps are required, not shift jumps. If you fall it is easy to get back up and try again but note that the lava does about 40 damage per hit.
+• Second obstacle is a large room overflowing with Sishalti tentacles. You have to clear the way through the room and hallway to get past them. A mage with Tusker Fists helps a lot here.
+• Third, and last, obstacle is a room with a hidden, winding path over a another lava pit. It may appear you have to jump but you don't. Just feel your way across the invisible bridge to the exit in the opposite corner of the room.
+• You'll arrive in the last area and see a bridge over a lava pit with a locked door on the other side. You don't need lockpick here. Simply jump from ledge you're on to ledge on the other side of the bridge on either side of the locked door.
+• In the next step do not use the Well of Blood or it will just kill you. Only hand your ingot to the Well.
+• Enter the room on the side of the bridge (its filled with tentacles) and give your Quiddity Ingot to the Well of Blood at the back of the room to receive experience and a Purified Quiddity Ingot (Ithaenc). You are now done, portal recall or use the nearby surface portal that takes you back to the The Deep
+## Opening Dialog
+You allow Hoshino Kei to examine your Quiddity Ingot.
+  Hoshino Kei tells you, "This ingot is attuned to the power of Shadow. The being it is most similar to is Bael'zharon.  To purify it, one would need access to a power that is similarly dark, but not allied with Shadow. I would suggest inquiring with the Deep - its appetite for destruction is unparalleled, yet it fights Shadow as surely as those who follow the Light."
+  Hoshino Kei tells you, "Note that the journey to the Deep is dangerous - only the strongest heroes should consider purifying this ingot."
+## Giving Quiddity Ingot to Well of Blood
+You give Well of Blood Quiddity Ingot.
+  You immerse the ingot within the well of blood.  The ingot's glow changes from red to purple.
+  Well of Blood gives you Purified Quiddity Ingot.
+  You've earned 197,347,085 experience.
+## Showing Purified Ithaenc Quiddity Ingot to Hoshino Kei
+You allow Hoshino Kei to examine your Purified Quiddity Ingot.
+  Hoshino Kei tells you, "This ingot is attuned to the power of Shadow, but it has been purified already. You need not do anything else with this ingot, except wait for an opportunity for it to be used."
+@@365
+## Walkthrough & Notes
+• To begin this quest, you must first have spoken with Asheron located in his sanctum. Since the introduction of this quest, Asheron has been replaced by an Emissary of Asheron located in the base of Asheron's Tower."
+• Go to Ft. Tethana. After you speak with the emissary, head to Aun Aemaua located at 1.6N,71.7W in Fort Teth. He will tell you to go to the Ithaenc Seed at Ithaenc Cathedral.
+• The Ithaenc Quiddity Seed is located at rear of Ithaenc Cathedral. Use the Recall to Sanctuary, and head up the stairs to the read balcony.
+• The drop is safe. Head down and speak with Shade of Dule.
+• The dungeon is small, but full of deadly Virindi called Dream Marauders. At the end you will find the Thief of Dreams, a virindi boss that drops Avoren's Skull. Only one skull is needed per fellowship. Grab the skull and return it to Shade of Dule.
+• Dule will summon a portal to the next dungeon. He will summon more portals if spoken too again, should anyone die or get lost.
+• Inside the dungeon are powerful shadows and grievvers on a very fast respawn. It is best not to try to fight your way through. From the drop, head east down a ramp and continue east until you get to a locked olthoi style door.  Wait there until the door is opened, and then go through and kill until it closes again.  To open the door, one person should run east from the drop down the ramp, take a left (heading north), and press the button on the wall of the second room, then continue on to meet up with the rest of the group at the locked door.  The door stays open for a minute or two. Once everyone is through the door, mages can begin to vuln creatures in the pit below. This pit is the final room and location of the Shade of Bael'Zharon.
+• When the group is ready, jump down in the pit. Melees are best to clear the grievvers while mages take out the Black breaths.  The Shade of Bael'Zharon is a large creature, and wall and volley/blast spells are highly effective. Note that it's creature type is "Hopeslayer" so shadow slayer weapons and wands will not increase damage.
+• When the Shade of Bael'Zharon is dead, everyone should loot the Claw of the Hopeslayer. He drops 10 claws, so you may have to kill again if your group is larger. He respawns in approx 5 – 10 minutes.
+• The surface portal drops you at 0.0S, 0.0W, not far from the Precarious Sojourn dungeon so you will need to use the Sanctuary Recall or a Wedding Invitation to get back to the Cathedral.
+• Return the claw to Aun Aemaua for your rewards.
+@@366
+## Overview
+Jacob Durstan requires assistance in recovering an axe he lost.
+## Walkthrough & Notes
+• Go to the Skeleton Fort at 32.5N, 66.1E.
+• Route: Facility Hub (35+ section, West wing, first right) to Skeleton Fort portal.
+• Kill  the Hard-Headed Skeleton at the opposite end of the Fort from the door.
+• Loot Jacob's Axe.
+• Return the axe to Jacob Durstan in Arwic for your rewards.
+• (Optional) If you are doing the Facility Hub quests return to the warden with the helmet and show it for bonus xp reward.
+
+Notes
+• The Fort is populated primarily by Skeleton Lords and a few Skeleton Wraiths.
+• The door of the Fort is at the southeast end.
+## Dungeons & Maps
+No quest dungeons.
+@@367
+## Walkthrough & Notes
+• Speak to Nekshla at Encampment near Neftet (22.2S, 6.2E).
+• Enter the Desert Dwelling portal at 21.0S 7.6E.
+• The dungeon is filled with traps.  In the bigger rooms are statues that rotate and cast high-damage void volleys. The hallways have alcoves which cast blade trap spells.
+• The drop is not safe, be healed and ready before entering the portal.  The safe locations are against the walls in the hallways, away from the alcoves.
+• The dungeon is linear, follow the path, being wary of the traps. It is recommended that you hug the walls and wait at safe spots. There are Ensorcelled Weapons throughout the dungeon, but only 1 at a time.
+• When you reach Janthef, talk to him, and he will summon a group of Ensorcelled Weapons. Kill them and loot the key and use it to open the locked door ahead.
+• Follow the path once more. When you find Janthef again, he will summon more weapons.  When one of the weapons is killed (you won't know which one), a Whirlwind Golem will spawn (weak to cold, similar to Dust Golem, watch for wave spells). The golem drops the next key.
+• When you reach a split in the dungeon, the left path has more traps and leads to a chorizite chest, the right path leads to the end of the dungeon.
+• On the left path, there are bludgeon vuln traps just before and after multiple bludgeon spell traps which cross the hallway.  Move carefully down the hallway to avoid the spells.
+• At the end  of the right path is Janthef (Creature) along with 3 Whirlwind Golems.  You can drag them into the side room one at a time for safety.
+• Kill Janthef and the Spirit of Janthef will spawn right next to where he died. Talk to the spirit for your rewards.
+• The exit portal is a hot drop into Neftet and is not recommended.
+@@368
+## Overview
+Help the Jester clear out the voices of the lalalas from his head for bit.
+
+• You must have completed the Jester's Lost Marbles quest once before in order to complete this quest.
+• This quest overlaps greatly with two other quests| Lord Rytheran's Journal and Disturbance in the Ley Lines. It might be best to do all three at the same time.
+## Walkthrough & Notes
+• Go to Graveyard at 62.8S 45.1 where you can climb up onto the cliff ledge.
+• Follow the ledge back towards Graveyard and at 63.1S 44.3W is the entrance to the Knathtead Excavation. Some archers and mages have had success solo by perching on ledges near the end.
+• Note: With a large group the best way to make your way down is for the mages to imperil all the little k'naths then let the archers and melees kill them.
+• Note: Solo tip| When you reach the section of the valley that houses the K'nath Mother and leyline, run in circles around the K'naths to force them into melee mode. They rarely cast war spells again once in this mode.
+• The Knathtead spawns become more dense as you continue into the valley cut. At the end of the valley is the K'nath Mother. She drops 9x Piece of K'nath Core and respawns after 5 minutes. Each person in your group will need one.
+• Return to Graveyard and summon the Jester again, give the Piece of K'nath Core to the Jester. He will give you a K'nath Core.
+• Get a Rytheran's Master Seal while you are in Graveyard. It is in the Ancient Chest in a bunker at 65.6S, 43.9W at the south end of the Graveyard (near south summoning stone).
+• Go to Lord Rytheran's Private Sanctum accessed by handing the Master Seal to the Master's Sentinel statue located at 74.7N, 18.4E north of Neydisa Castle.
+• Note: Once you have handed the Master Seal to the statue once then you are flagged to enter forever. From then on just use the statue to be teleoprted into the dungeon.
+• Once inside Lord Rytheran's Private Sanctum, the drop is safe so make sure you are buffed and have a fire weapon buffed as you will encounter numerous undead in this dungeon. When ready, proceed north and then east through the dungeon and you will come upon Imperial Guards and Imperial Archivists, kill them and continue on until you come upon a room with a 3-way split, to the north and south you will find locked cloister doors and to the east you will find a locked Lord's Sanctum door.
+• First, head to the north, upon clearing your way through you will find a spot with a monster named Majordomo of the North Cloister, kill it and retrieve the North Cloister Key (no timer), use this on the nearby locked northern cloister door.
+• Continue on and you will encounter many Blood Priestesses, they will spam level 7 acid attacks and drain your health and mana quite a bit, kill them and move on. Eventually you will come to an open room with 3 priestesses and some pillars and bookshelves, once you clear the room, on the eastern side on the floor near one of the pillars you will find the North Cloister Key Half (no timer), pick it up and head back to the 3-way split room again.
+• Proceed to the south clearing the Imperial Guards and Imperial Archivists along the way until you locate the Majordomo of the South Cloister, kill it and retrieve the South Cloister Key (no timer), use this on the nearby locked southern cloister door.
+• Continue on through the door and you will encounter many Celestial Illuminators, kill them and proceed through again until you come to another open room with pillars and bookshelves, kill the 3 illuminators in here and on the southern side of the room, near one of the bookshelves you will find the South Cloister Key Half (no timer), pick it up.
+• Combine the North Cloister Key Half with the South Cloister Key Half to create Key to the Lord's Sanctum.
+• Head back to the 3-way split and this time go to the east, now use Key to the Lord's Sanctum to unlock the Lord's Sanctum door. You will see a pit immediately with a Imperial Guard on the other side, jump over the pit and proceed straight east, killing all the guards and archivists along the way, eventually you will turn north and proceed past more guards. Continue on until you reach a room with 2 Imperial Guards and 2 Imperial Archivists standing around the Master's Lectern in the center of the room.
+• Give the K'nath Core to the Master's Lectern at the end of the dungeon. After a few seconds the lectern will give you back the K'nath Core (Malignant).
+• When you hand in the core the Lectern will cast Black Madness (reduces all skills by 30%) on you and several undead with spawn.
+• While you are there you can pick up Rytheran's Untranslated Journal that lies on the ground in the same room as the Lectern. The book is worth a good amount of xp when given to Danira the Dusty in the Zaikhal Library. The book is on a 5 minute respawn timer.
+• Return to Graveyard and give the K'nath Core (Malignant) to the Jester who will give you K'nath Core (Peaceful).
+• Enter the Gardens of Menilesh at 64.7S 43.8W. You must have talked to either Zho Heishan or Lacarra Avanthi in Wai Jhou in order to be flagged to enter the dungeon. Once you're flagged you are flagged to enter forever.
+• Not far from the start is a Strange Pillar, several moarsman and undead spawn when you interact with it, but be sure not to move until you have the item back. Give the K'nath Core (Peaceful) to the Strange Pillar to get the Empowered K'nath Core.
+• While you are there you can do the Disturbance in the Ley Lines Quest.
+• Give the Empowered K'nath Core to the Jester for your rewards.
+## Videos
+|
+|
+@@369
+## Overview
+After Releasing Jester, you must now try and return him to his cell.
+
+;Prerequisites
+• Complete Releasing Jester once and wait 20 hours (still needed?).
+## Walkthrough & Notes
+• The Jailer will hand you 200 Ball of Fire and a Jester Prison Key with which to access the dungeon where Jester is now loose.
+• Due to the timer on Jester Prison Key, you have 24 hours (real time) to complete Jester Released before the key crumbles to dust.
+• Travel through the dungeon just the same as before until you get to the Cell portal at the end.
+• The cell portal will now teleport you to a new area. Light the Brazier (use fire attacks) to make the Jester and several guardians spawn.
+• Kill the guardians first so that you can focus on the Jester.
+• Battle the Jester using the Balls of Fire given to you by the Jailer.  The Balls of Fire have "Touched" slayer on them, so they are generally effective on him. The Jester can be vulned.  His melee defense is very high, so hitting him with melee weapons is typically not an effective strategy.  The Jester will spawn on the platforms that ring around the room and he will constantly teleport from one to another. Throw the Balls of Fire at him to kill him. He casts a lot of interesting spells including| the Arcane Pyramid spell, a spell that shoots a Cow-shaped projectile, a spell that shoots a table projectile, Blood Bolt, and several volley spells with special names.  The Jester will also randomly cast Adja's Gift on you during the battle.
+• Once defeated, speak to the Jester (NPC) twice to receive all your rewards.
+@@370
+## Overview
+Obtain a complete deck of Jester's missing cards to obtain a reusable spell gem that will cast +15 Focus (Deck of Eyes) or +15 Coordination (Deck of Hands) for 10 minutes. The two decks have a shared 60 minute cooldown timer.
+## Walkthrough & Notes
+• Obtain the cards listed below from undead creatures in the Graveyard (random trophies) and the Jester quests Jester Released and Jester's Lost Marbles.
+• Combine two cards from the same deck in order from Ace to King until you have a complete deck of 13 cards. There is also a a rare card, The Jester (Card), which is wild and can be used in place of any other card.
+• Ace of Eyes or Ace of Hands
+• Two of Eyes or Two of Hands
+• Three of Eyes or Three of Hands
+• Four of Eyes or Four of Hands
+• Five of Eyes or Five of Hands
+• Six of Eyes or Six of Hands
+• Seven of Eyes or Seven of Hands
+• Eight of Eyes or Eight of Hands
+• Nine of Eyes or Nine of Hands
+• Ten of Eyes or Ten of Hands
+• Jack of Eyes or Jack of Hands
+• Queen of Eyes or Queen of Hands
+• King of Eyes or King of Hands
+• Deck of Eyes or Deck of Hands
+• Once you have combined a complete suit of cards into a deck, give the deck to Jester at 65.8S, 43.8W who will return an activated deck.
+• It's best to hand during the day even though Jester can be summoned during the night. And make sure you're in no immediate danger, it's worth your time to clear any dangerous creatures that come over to you first, then use the Summoning Stone. He takes a good 15–20 seconds from when you hand the completed deck until he returns the new item.
+
+Notes
+• The same creatures/quests that give cards can also give a Jester's Token. The token lets you gamble for a new card by giving the token to a Casino boss. The boss then permits you to give the card you want to gamble to a High-Stakes Gamesmaster. The Gamesmaster will return a new, random card. The token is attuned and bonded, cards are not. The token is only good for a single exchange of cards.
+• The combined deck is tradable, but once you hand to jester and it's activated and is Attuned (not ivoryable) and can only be used by the character that turned it in.
+@@371
+## Overview
+The Jester in the Graveyard has lost his marbles, return them to him and then complete his test in the Mhoire Armory.
+
+• The summoning gems for Spectral Weapons can be obtained in part 2 of this quest. Spectral Weapons are Ghost Slayers and can be made permanent (Soul Bound) by purchasing a Spectral Binding Stone from Hurnmel the Smith in the Graveyard.
+## Part 1: Jester's Marbles and Markers
+• Go to 62.8S, 45.1W to get up onto the cliffside. Follow the ledge around to 65.1S 43.7W and pick up the Jester's Marbles.
+• Return the marbles to Jester and he will open a portal to the Mhoire Armory.
+• If you miss it there is also a fixed location portal at 64.8S 44.3W inside a bunker. This same portal can be used to get back if you die, or when repeating the quest.
+• Explore the armory and find all 10 of Jester's Markers.
+• The dungeon is filled with very high level ghosts such as Corrupted Maidens that hit extremely hard but are slow moving. If you are running past them, as long as you avoid getting close they won't sticky melee and are too slow to catch up to you. Fighting is probably counterproductive, the ghosts are both high health and highly resistant.
+• There are many locked doors that are one way locked (can be opened from the other side). There are two options here, you can either use lockpick skill (doors are 330 difficulty) to pick doors (fastest) or there are Armory Captains at the top of each armory wing that drop a 8 hour keys that open the doors for that wing. You can get to each captain without LP:
+• East Armory Key
+• North Armory Key
+• West Armory Key
+• South Armory Key
+• There are 2 markers in the West Armory, 3 markers in the North Armory, 2 markers in the East Armory, 1 marker in the South Armory, and 2 markers in the Forge (bottom) area (see map).
+• When you use the 10th and final marker, a Jester's Marker will be put in your pack. Bring it to the Jester in GY (southern Summoning Stone again) for your rewards.
+## Part 2: Mhoire Armory Forge
+• In addition to the markers (can skip markers if you do not want the xp or title rewards), there is a Forge Golem that drops 10 Forge Vault Keys to the nearby Forge Vault. He is on the Forge level, all paths that do not involve passing a destroyable door lead to his room. One way to go is from the Forge portal drop, take the south passage, go past a round room on the left, go left at the next Y intersection, then stick right until you come to a large room, the golem will be in the middle. (A lot in the room, some prefer to go into north tunnel then lure golem and fight there.)
+• After looting keys from the golem, go north and use the key to open the Forge Vault that contains a Spectral Ingot and may also contain GY cards and one or two Mhoire coins. Just past the vault is another version of Hurnmel the Smith (he says he comes here during the day, though he is always there).
+• He sells the Spectral weapon stamps. These are summoning gems that when used put the weapon in your pack, the weapon will last 3 days and then expire. However it's possible to convert the weapon into a Soul Bound version that is permanent. Do this by adding a Spectral Binding Stone sold by Hurnmel the Smith in Gravyard  for 15 Ancient Mhoire Coins.
+• The weapons are drop on death, so wait to use the stamp until you have the binding stone if you don't want to risk losing it.
+• On the table by Hurnmel is a ToDo List (misc lore item).
+
+Notes
+• If you do not want the title or xp rewards, you do not need to find the markers.
+• When repeating the quest, you do not need to give the marbles to Jester.
+• You cannot log in the dungeon, it will send you to the Lifestone when logging back in. The dungeon is a "No item drop on death" dungeon, even Dropped on Death items will not drop. The dungeon is large and extremely dangerous.  The markers show up when using "Find Next Item".
+## Videos
+|
+@@372
+## Walkthrough & Notes
+• Speak with Nona in Wai Jhou to be flagged.
+• Kill 25 K'nath An'dras.
+• Return to Nona for your rewards.
+
+;Notes
+• Good places to find these creatures include the Valley of Death.
+## Dungeons & Maps
+No related dungeons.
+@@373
+## Quest Overview
+• This quest is now retired.
+• During the Blood From Stone event, this quest was removed from the game due to it being "hard on the servers and on players' machines".
+• You can find more details about its removal on Turbine's forums [http|//forums.ac.turbine.com/showthread.php?t=52175 here].
+## Walkthrough
+• Speak to Kaurik in Kor-Gursha on Bur.
+• Enter the Southern Catacombs, stick right until you come to a portal, use the large Rock next to the portal.
+• In the Upper Catacombs you'll soon come to a large square shaped hallway that is filled with doors. Go to the north wall and use the 5th door (counting from the NW corner of the square, room just past the one with the chest). Use the statue in that room to enter the Messenger's Sanctuary.
+• Speak to Tikreek
+• Hunt the catacomb levels for the NPC "Ghostly Messenger". Each time you click him, he will teleport to a different location (see NPC Spawn Locations below).
+• Eventually the Ghostly Messenger will appear as an attackable creature in the upper room.  Kill him and retrieve the "Ghostly Messenger's Missive" from the ground.
+• Return to Kaurik in Kor-Gursha, upon speaking to him, he says "Human! There's a Falatacot messenger trapped in the Upper Catacomb right now! Please go and take dare of it if you can, for the sake of both our peoples! Bring the message it bears back to me once you are done."
+• Hand him the missive
+• You give Kaurik Ghostly Messenger's Missive.
+• You've earned 164,455,904 experience. (lvl 256)
+• Kaurik tells you, "Hail, speedy one! You have deprived the Falatacot on Dereth of the advice they need.  This will hopefully cause confusion in their ranks, and who knows what the result will be. I shall watch for more messengers - return in a short time to help us again."
+• You have received the title Honorary Burun Scout!
+
+;NPC Spawn Locations
+• LOWER LEVEL - SW Corner
+• MIDDLE LEVEL - NW Corner
+• MIDDLE LEVEL - SE Corner
+• UPPER LEVEL - NE Corner
+• LOWER LEVEL - SW Corner
+• MIDDLE LEVEL - NW Corner
+• MIDDLE LEVEL - SE Corner
+• UPPER LEVEL - NE Corner
+
+It repeats the pattern half way through. Once you talk to all 8 spawns, head to the highest level (above Upper).
+@@374
+## Overview
+Rescue Ayaname Chiyoko.
+
+;Prerequisites
+• You must have completed Castle of Lord Mhoire Quest to access Mhoire Castle and the Throne Room.
+## Walkthrough & Notes
+• Talk to Sir Draithon at 12.9S 41.7E west of Yanshi for a Attuned Essence Gem.
+• On the ground at 64.3S, 45.5W (Graveyard), you can find Ayaname Chiyoko way above you. You can use the Attuned Essence Gem to get some dialog.
+• Head to Mhoire Castle.
+• Use the Northeast portal to enter the castle.
+• Use the Great Hall portal inside the room you portal into.
+• Make your way to the Throne room.
+• Behind the throne, use the Attuned Essence Gem right in front of the gargoyle style statue to the right in the corner. A portal will appear, enter the portal which takes you to a floating portal at 64.3S 45.5W (be warned it is not a safe drop).
+• Kill the Pyre Champion and make your way down the stairs to another Pyre Champion.
+• At the bottom you will find Hoshino Kei and a Wight Kidnapper.
+• Kill the Wight Kidnapper and loot the Vile Potion. There is only one of these potions per kill, so if you have a group, you need to kill mulitiple times.
+• Hand the Vile Potion to Ayaname Chiyoko.
+• Return to Sir Draithon in Yanshi for your reward.
+## Trivia
+When this quest was first introduced, you had to rescue the bride, Hoshino Kei, who went missing causing the royal wedding to be postponed. During the Celebration event, the quest was updated and now Hoshino's handmaiden, Ayaname Chiyoko, must be rescued instead.
+@@375
+## Walkthrough & Notes
+• Speak with Hadiya bint Anan at 33.7S, 73.1E in Shoushi to start the task. She will give you the text Kilif Zefir Sites.
+• Kill 35 Kilif Zefirs. Kilif Zefirs may be found in the following locations:
+• 18 Kilif Zefirs are found in the Mountain Sewer. This is a level 15+ dungeon near Mayoi, and is also accessible via a 30+ portal in the Facility Hub.
+• 12 Kilif Zefirs are found in the Crater Pathway.
+• 2 Kilif Zefirs are found at the Fycheck Ruins, a point of interest near Shoushi.
+• The dungeons Mountain Halls, Sclavus Keep, and Virindi Fort. These dungeons are in the Direlands and would be difficult to reach for the intended level of this quest.
+• Return to Hadiya bint Anan to receive your rewards.
+@@376
+## Walkthrough & Notes
+• Kill 3 Empowered Wisps.
+• Return to Tillahan for your rewards.
+
+;Notes
+• Empowered Wisps include Empowered Despair Wisps, ...??
+## Dungeons & Maps
+No related dungeons.
+@@377
+## Walkthrough & Notes
+• Head to the Rynthid Infested Plains and kill 25 Rynthid Minions.
+• Return to Marcus for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@378
+## Walkthrough & Notes
+• Head to the Rynthid Infested Plains and kill 15 Rynthid Ragers.
+• Return to Ranulf for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@379
+## Walkthrough & Notes
+• Talk to Hernd 61.6S, 63.3W for a Contract for Kill: Rynthid Rare Boss.
+• Head over to the Rynthid Infested Plains and Kill 1 Rynthid Berserker, Rynthid Ravager, Aspect of Rage, or Aspect of Torment until your task is complete
+• Return to Hernd for rewards.
+## Dungeons & Maps
+No related dungeons.
+@@380
+## Walkthrough & Notes
+• Head to the Rynthid Infested Plains and kill 10 Rynthid Rifts.
+• Return to Rhys for your rewards.
+
+;Notes
+• Rynthid Rifts include: Rift of Blind Rage, Rift of Consuming Torment and Rift of Torment.
+## Dungeons & Maps
+No related dungeons.
+@@381
+## Walkthrough & Notes
+• Head to the Rynthid Infested Plains and kill 15 Rynthid Slayers.
+• Return to Sylvanus for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@382
+## Walkthrough & Notes
+• Head to the Rynthid Infested Plains and kill 15 Rynthid Sorcerers.
+• Return to Wido for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@383
+## Walkthrough & Notes
+• Travel to the Freebooter Phyntos Wasp Hive, if you are a Master you can use the portal statue at the Faction Stronghold drop (Freebooter Isle). The dungeon is a short run to the east and is an open burrow style dungeon.
+• Kill 50 Killer Phyntos Wasp.
+• Return to your Faction Stronghold and speak to the NPC again for your rewards.
+
+;Notes
+• Killer Phyntos Wasps include Killer Phyntos Drones, Killer Phyntos Soldiers and Killer Phyntos Swarms.
+## Opening Dialog
+Khanldun tells you, "A new breed of Phyntos has appeared on Freebooter Isle."
+  Khanldun tells you, "This breed is extremely vicious and has killed many society members."
+  Khanldun tells you, "The society will appreciate any efforts you make towards their extermination."
+## Completing Kill Task
+Khanldun tells you, "You've done well in exterminating this aggressive breed of Phyntos."
+  Khanldun gives you 25 Celestial Hand Commendation Ribbons.
+  Khanldun gives you 4 Celestial Hand Trade Tokens.
+  You've earned 50,000,000 experience.
+  You've earned ??,??? luminance.
+@@384
+## Walkthrough & Notes
+• Take the Southern Catacombs portal and work your way down to the Deep Guruk Caverns.
+• Bosh Bosh can spawn in 3 different small square rooms in these catacombs.  See the map for the location of each room.
+• Bosh Bosh is a semi-rare spawn.  If he is not there in one of the rooms, kill the Guruk there and wait for the respawn.  By repeating this, Bosh Bosh will eventually spawn in place of one of the other Guruk in the room.  The respawn timer for each room is fairly low (less than 5 min).  It can take anywhere in the range of 5 to 50 times to get Bosh Bosh to spawn.
+• If you kill the spawn that appear along with Bosh Bosh, they will not respawn until after he is dead.
+• Bosh Bosh is a boss similar to the other Clutch of Kings.  He casts similar debuffs and counters any debuffs you might cast on him.  However, he does not have the ability to swallow characters (portal into stomach) like the other kings.  Use cold weapons.
+• When Bosh Bosh dies, there are 2 kinds of tokens found on his corpse.  The larger tokens can only be looted by those who scored a critical hit while fighting.  These tokens give a title and xp.  The smaller tokens can be looted by anyone else who is present.  These tokens give less xp and no title.
+• Both types of tokens should be handed into Kuuru in Kor-Gursha.
+
+;Notes
+• Bosh Bosh can be solo'd by a higher level player (level 200+).
+• Beware of spells cast by Bosh Bosh that lower all attributes (Grip of Death, Greater Muccor Blight).
+@@385
+## Overview
+• You will need an Untranslated Writing dropped by Burun such as Burun Ruuk Seer and Burun Ruuk Shaman before starting this quest.
+## Walkthrough & Notes
+• Bring the Untranslated Writing to Translator Aun Laokhe to be flagged for the King Toad Idol dungeon. You will also receive the texts, Note to Torgluuk and Of the Burun.
+• Use the King Toad Idol statue at 39.3S, 51.1W to enter the dungeon.
+• Route: Dryreach to East Direlands Swamp at 8.1S, 74.5E or Mansion to Portal to Kivik Lir's Temple.
+• From the portal drop, take either direction around and take then ramp down on the south side of the back hallway.
+• At the bottom of the ramp, head south until you reach the 4-way split.
+• From the split, each direction wields yields different Unusable Scrolls. Use the statues at the bottom of the ramp in each direction to obtain them:
+• North: Missile Defense (IV, V, VI)
+• South: Melee Defense (IV, V, VI)
+• West: Magic Defense (IV, V, VI)
+• East: Magic Defense, Melee Defense, & Missile Defense (VII Only)
+• In the room at the end of the West ramp, you can use the Mosswart Enchantment Idol to retreive a A Carved Mosswart Statue housing item for a Mansion)
+• Return the Unusable Scrolls to Translator Aun Laokhe at 33.5N, 56.8E in Arwic to obtain the learnable version of each.
+## Items
+• A Carved Mosswart Statue
+## Fellowship Scrolls
+| Scroll of Lesser Sanctifier of the Clutch
+| Scroll of Inferior Sanctifier of the Clutch
+| Scroll of Sanctifier of the Clutch
+| Scroll of Potent Sanctifier of the Clutch
+| Scroll of Lesser Guardian of the Clutch
+| Scroll of Inferior Guardian of the Clutch
+| Scroll of Guardian of the Clutch
+| Scroll of Potent Guardian of the Clutch
+| Scroll of Lesser Warden of the Clutch
+| Scroll of Inferior Warden of the Clutch
+| Scroll of Warden of the Clutch
+| Scroll of Potent Warden of the Clutch
+@@386
+## Overview
+;Prerequisites
+• You must first hand in a total of 295 Commendation Ribbons to the Commendations Officer in your society stronghold, before you can start the quest.
+## Walkthrough & Notes
+• Travel to the Ancient Cloister dungeon at 82.5S 96.1E on Ithaenc Island, near the Sanctuary in a keyhole depression.
+• Going up (never down) you will eventually come to a large room with a surface portal and a Leatherbound Journal on the ground. Take the journal.
+• Return the journal to the Inspector of Knights in your Faction Stronghold and then speak to the Promotions Officer in the south wing for your rewards.
+• The dungeon cannot be reentered after you speak to the NPC for Eldrytch Web and Celestial Hand, so be sure to recover any bodies before speaking (or get a Radiant Blood friend to recover for you).
+
+Notes
+• The dungeon has a large number of lore items scattered around the dungeon that can be translated in Hebian-To by Fanzen San the Translator. These are optional and give lore texts:
+• Aged Falatacot Scroll
+• Stained Falatacot Scroll
+• Tattered Falatacot Scroll
+• Worn Falatacot Scroll
+• Wrinkled Falatacot Scroll
+@@387
+## Overview
+• This is the second quest in the quest chain for the Whispering Blade (WB) and the Ordina Rossu Morta (RM) factions.
+## Part 1: Eater Pit
+• Speak with the Grand Mother. She gives you instructions on the quest.
+• From Silyun, travel northeast to Karlun's Fort at 89.0N 67.6W and take the portal up. Speak to Sir Ginazio.
+• Use the exit portal and run due west to the Eater Pit at 88.8N 72.6W. At the end of the dungeon is an Eater named Sword Swallower. Kill him and loot Sir Ginazio's Sword. Each person in the party will need a sword, one per spawn.
+• Return to Karlun's Fort and give return Sir Ginazio's sword to him.
+## Part 2: Heart of Madness
+• Recall to Silyun and run southeast to the Heart of Madness at 84.8N 68.6W.
+• In a side passage room near the end of the dungeon you will find Sir Coretto.  Talk to him if you wish, then kill him and loot the Testament of Sir Coretto.
+• Return to Karlun's Fort and give the note to Sir Ginazio.  He will give you the Breastplate of Karlun.
+## Part 3: Hall of Karlun
+• Enter the Hall of Karlun at 88.9N 67.8W and at the end kill Sir Belfelor and loot the Ring of Karlun.
+• For Whispering Blade: return to Silyun and give the ring to the Grand Mother, return the Champion of Silyun Token if you want the title.
+• For Rossu Morta: return to Sanamar and give the ring to the Grand Knight, return the Champion of Sanamar Token if you want the title.
+@@388
+## Overview
+;Prerequisites
+• You must have done the Knorr Quiddity Seed Quest Quest before doing this quest in order to have the Quiddity Ingot (Knorr) you need for this quest. The Knorr Ingot is the one that says it "glows with a soft white light" in its description. You must use that ingot and not the ingots from the other two Quiddity Seed quests.
+• The Purified Quiddity Ingot obtained from this quest was originally used in the Aerbax's Citadel quest when it first went live. These days the Purified Ingot has no known use.
+## Walkthrough & Notes
+• From Xi Ru's Island, run to the Roots of the Deru Tree dungeon at 90.3S, 87.3E beneath the waterfall behind Xi Ru's Chapel.
+• The dungeon is a hallway wrapped around one large main room. The Drop point puts you in the hallway which wraps around the room first going up then down, until you reach the large room. There are many windows in the hallway which allow you to see into the main room but they are blocked by roots. At the end of the dungeon you will find the Pool of Water.
+• Give the Knorr Quiddity Ingot to the Pool to receive your rewards.
+## Opening Dialog
+You allow Hoshino Kei to examine your Quiddity Ingot.
+  Hoshino Kei tells you, "This ingot is attuned to the power of Light. The being it is most similar to is Asheron. To purify it, I would seek the font from which Asheron's powers spring forth. If you could find a primal vessel, something deep at the foundation of what we call the Deru Tree perhaps, that should suffice."
+  Hoshino Kei tells you, "The places where the Deru Trees are located do not tend to be as dangerous as some places on Dereth. I would advise seeking a vassal, perhaps, who might be willing to perform this task for you."
+## Giving Knorr Quiddity Ingot to the Pool of Water
+You give Pool of Water Quiddity Ingot.
+  You immerse the ingot in the waters of the pool.  The ingot's glow changes from white to yellow.
+  Pool of Water gives you Purified Quiddity Ingot.
+  You've earned 11,876,314 experience.
+## Showing Purified Knorr Quiddity Ingot to Hoshino Kei
+You allow Hoshino Kei to examine your Purified Quiddity Ingot.
+  Hoshino Kei tells you, "This ingot is attuned to the power of Light, but it has been purified already. You need not do anything else with this ingot, except wait for an opportunity for it to be used."
+@@389
+## Overview
+In this quest you have stop Aerbax from erasing the memory of Asheron saving the Empyrean from the Olthoi.
+
+;Prerequisites
+• You'll need to bring a Trade Note (100,000) or Trade Note (250,000) with you in order to gain access to the Knorr Lyceum where Quiddity Seed is. Bring both if you're not sure.
+## Walkthrough & Notes
+• Head to Stonehold. There, speak with Olcris, Nuhmudira's Student in the barn.
+• If you have never been to Knorr before he will ask you for an M note in exchange for a Knorr Portal Gem.
+• Note: You can only get 2 Knorr Portals Gems every 3 days from Olcris.
+• If you have previously been to Knorr and talked to Arikas, Warden of Knorr you can hand Olcris an M Note in exchange for a Seat of Knorr Portal Gem. If you do this you can skip the riddles of the next step and go straight to Step 4.
+• Use the gem to be teleported to the Gates of Knorr. To reach the Seat of Knorr you must complete three riddles given by the Diamond Guardians. You must pick up the correct item on the ground that answers the riddle and hand it to the golem to be teleported in the next part.
+• First Riddle: Book
+• Second Riddle: Mead
+• Third Riddle: Kite Shield
+• Once in the Seat of Knorr first talk to Arikas, Warden of Knorr. This will flag you to get another Seat of Knorr Portal Gem from Olcris for an MMD Note when you need another.
+• Take the south hall and enter the Collegium Planar Abstraction Conveyance (level restriction 130+). Its the second conveyance in the right side of the hall. The dungeon is populated by Olthoi and Virindi.
+• The first thing you come to are a series of levers you must pull to open a few bookcases. First pull the torch lever in the hallway then watch which bookcase opens leading into a small room. Pull the lever in the room and go back into the hall and see which bookcase is open now. Keep pulling levers until you find a bookcase that leads to a long hall rather than another room.
+• Keep going up until you find a Planar Academy Lecture Hall portal. Go in the portal.
+• Run straight across the Lecture Hall and up a hallway and go in the Planar Academy Headmaster's Rooms portal.
+• Find the Quiddity Seed and use it to be portaled. You will enter a dreamworld of the room you were just in, only hundreds of years ago. If this room looks familiar, it is because its the room featured in the original opening movie sequence. Asheron appears at one end of the room, casting The Sundering, the spell which sent all the Yalaini into Portal Space when the Olthoi overtook them. His health slowly drains, so you only have a certain amount of time to defeat the virindi forces.
+• Kill the Virindi Portals that appear in this room, along with Olthoi and Virindi minions. The portal is attackable, and once you destroy it the Olthoi and Virindi will vanish. Acid attacks worked well on the portal, others have reported that any damage type will work. Once the first portal is destroyed another will open, and you will repeat the process for 4 portals total. With each portal, the Olthoi and Virindi get stronger.
+• A final portal will appear near the stairs, but this one is not attackable. Instead, a Virindi called the Cleaner spawns with a few Virindi minions. The Cleaner was not difficult with imperil+vuln+Singularity weapon.
+• Once the Cleaner has been defeated talk to Asheron and he will give you an Empyrean Spherule (Quest Item). You will automatically be booted from the dungeon after a couple minutes back to the Quiddity Seed.
+• Give the Spherule to Asheron's Emissary at Asheron's Castle for your rewards.
+• Note: The Quiddity Ingot (Knorr) you are given as a reward is used in the Knorr Quiddity Ingot Purification Quest.
+@@390
+## Overview
+• There are three versions of this quest:
+• Low: Defeat Aerfalle's Weakened Apprentice in Aerfalle Keep. This most closely resembles the original difficulty of the quest.
+• High: Defeat Aerfalle's Apprentice in Aerfalle Keep. This has an increased difficulty for the final room.
+• Uber: Defeat Lady Aerfalle in Aerfalle's Sanctum. This is an additional dungeon beyond the original quest for higher level characters.
+• If leading a group, the first portions of the quest can be completed solo. Everyone must be present when the Relic Watchman is killed to enter Aerfalle's Keep.
+• There is a separate 20 hour timer for the each chest key so you can do the different versions without having to wait out the timer.
+• Lockpick is required inside Aerfalle Keep.
+## Part 1: Preparation
+These steps can be done alone or with a smaller group, there are no rewards and participation is not essential to being a part of the later sections of this quest.
+• At the bottom of the Crater Caves Dungeon near the forges, take the Pyreal Forge Bellows laying on the ground.
+• Travel to Aerlinthe island by handing a D Note to Garaena the Emissary at 87.6S, 65.6W, just East of Candeth Keep.
+• Note: You can also hand a C Note to Faladha the Emissary, an undead NPC located inside Chalicmere Castle or use the Aerlinthe Recall spell if you have completed the Lady Aerfalle quest before.
+• From Aerlinthe Island, follow the inner harbor beach around to the harbor's northwest corner (87.7N 44.4E). Go due west up the slope to 88.0N 43.4E then follow the ledge that wraps around the mountain to the north and enter the Tenkarrdun Foundry at 88.8N 42.8E.
+• Retrieve the Sluice Gate Bar from the Foundry. Lockpick is required.
+• Note 1: See map for location of the Sluice Gate Bar.
+• Note 2: You can take any surface portal to exit the dungeon with the bar, however one portal in particular drops at 88.6N 42.4E, near your next destination (see map for portal's location).
+• Run to the Aerlinthe Reservoir at 85.5N 43.4E.
+• On the way down, stop and pick up one Sacrificial Dagger if you will be doing the standard/low version of the quest. It is behind a locked door just before you get to the large downward sloping room. Only one person needs to pick up a dagger and if you are doing the high version it is not needed at all. Most people pick it up just in case.
+• At the bottom of the reservoir behind a locked door (322) is a portal to the Aerlinthe Lower Reservoir, use this portal.
+• Run to the bottom of the Lower Reservoir and hand the Sluice Gate Bar to the Repair Golem. If the golem is NOT there, that means the quest is in progress, or someone has killed the watchman within the last 3 hours.
+• Note: There is an important jump near the end, when you come to a shaft facing west. There is a small grate you need to hit or you'll fall to the very bottom of the shaft and there is no way back except running back to the dungeon from Aerlinthe drop. To hit the grate, jump normally towards the SW corner of the shaft, you'll slide down the corner and hit the grate.
+• Back up onto the ramp next to the Repair Golem and jump through the left wall opening to get to the exit portal. This officially starts the quest and causes the Smithing Golem to spawn.
+• Run back to the Tenkarrdun Foundry and at the very end give the Pyreal Forge Bellows to the Smithing Golem. Retrace your steps (use floor lever to reopen door) and use the exit portal in the broken bridge room.
+## Part 2: Tenkarrdun and the Relic Town
+• Handing the bellows to the Smithing Golem causes the Tenkarrdun Hellfire to spawn after 5–10 minutes in the Tenkarrdun crater near 90.3N, 46.3E.
+• Kill the Hellfire and loot a Red Fire Infusion.
+• See Part 2b below on how to retrieve the other two infusions.
+• Go to Relic Town at 86.0N, 45.4E with your entire fellowship.
+• Kill the Relic Watchman and loot Ring of the Watchman.
+• Upon the death of the Watchman, a portal to Aerfalle Keep will appear at 86.4N, 45.4E.
+• The portal lasts for 5 minutes.
+• Use the portal to enter the keep.
+• Note: The watchman normally spawns nearby, but can spawn anywhere in the town. Like the Behemoth, the spawn is random (~10% per minute). So sometimes he appears quickly, but sometimes it takes a while.
+## (Optional) Part 2b: Retrieving the Sword of Lost Light Infusions and Black Boulder
+Killing the first Hellfire causes the Relic Watchman spawn check to begin, and the Mount Esper Firestorm to spawn. Killing the Mount Esper Firestorm will then cause the Mount Lethe Hellfire to spawn.
+• If you do not intend to complete the Lady Aerfalle quest, be sure to go to relic town afterwards to kill the Watchman, this allows the quest to reset properly for the next fellowship.
+## Red Fire Infusion and Black Boulder
+• The first infusion is dropped by the Tenkarrdun Hellfire that spawns at 90.3N, 46.3E.
+• Defeat it and loot a Red Fire Infusion.
+• Just south of the Hellfire spawn is the spawn spot for the Behemoth of Tenkarrdun at 90.0N 46.3E. The spawn is independent so it may or may not be there right away.
+• Defeat the Behemoth at 90.0N 46.3E.
+• Loot a Black Boulder.
+## White Fire Infusion
+• The Mount Esper Firestorm is located at 66.0N 13.0E in the middle of Crater Lake.
+• Defeat it and loot a White Fire Infusion.
+## Blue Fire Infusion
+• The Mount Lethe Hellfire is located at 34.4S 84.9W in the middle of the Mount Lethe crater.
+• Defeat it and loot a Blue Fire Infusion.
+## Part 3: Aerlinthe Keep and Lady Aerfalle
+• Note 1: Lockpick is required for this part
+• Note 2: In order to get the main rewards everyone needs to be at Relic Town when the portal opens.
+• Note 3: A five minute portal opens upon the death of the Relic Watchman that leads to Aerfalle Keep. Once you take the portal, you have 90 minutes to complete the quest.
+## Low Version
+• Hand the Sacrificial Dagger to the Ghost of Dylaeral to trigger the low version of Lady Aerfalle.
+• Kill Aerfalle's Weakened Apprentice and loot Ashen Key.
+• Use the key to unlock Lady of Aerlinthe's Chest located in the earlier room with the levers and Infernos.
+## High Version
+• Head straight to the NE room of Aerfalle Keep (high version is the default).
+• Kill Aerfalle's Apprentice and loot Ornate Ashen Key and Sheets of Paper (optional lore item).
+• Use the key to unlock Lady of Aerlinthe's Ornate Chest located in the earlier room with the levers and Infernos.
+## Uber Version
+• Hand the Nexus-keyed Mana Shard to the Ghost of Galaeral. The shard is located on an altar in the chest rewards room (go down, get shard, backtrack to give shard).
+• Go down the the NE room of Aerfalle Keep where Lady Aerfalle normally appears. There will be a portal to Aerfalle's Sanctum. Use the portal (it cannot be walked through) to enter the sanctum.
+• The dungeon is no log, if you log out or disconnect you will be sent to your lifestone and will be unable to rejoin the quest.
+• The dungeon has several side routes that are dead ends, you want to get to a jump that leads down to a room with Lady Aerfalle.
+• Note: Lady Aerfalle is high health and many debuffs. She also counter-vulns and dispells, so you should use rends.
+• Kill Lady aerfalle and loot an Embossed Ashen Key (drops 9), and Lady Aerfalle's Charm (drops 9) from her corpse.
+• Take the hallway behind her, and hand Lady Aerfalle's Charm to the Ghost of Galaeral.
+• Note: Ghost of Galaeral despawn after 5 min so be sure to turn in right away.
+• Use the key to unlock Lady of Aerlinthe's Embossed Chest behind the Ghost of Galaeral for your rewards.
+@@391
+## Overview
+• Lady Tairla Mhoire is a rare spawn boss creature in the Graveyard that only appears in the nighttime hours (Gloaming to Dawnsong).
+## Walkthrough & Notes
+• Keep a look out for the Lady. She spawns in the area of the Graveyard with the rows of bunkers near the temple where you start the Lord Mhoire Quest. Remember that she only spawns during the night and disappears at Dawnsong.
+• If you are lucky enough to be around when she spawns immediately summon reinforcements. She is not easy to fight alone and has a great deal of health.
+• The absolute best way to kill her is for archers to perch on the nearby bunkers and kill with using either a Critical Strike Lightning Bow, or a Spectral Bows with Lightning Arrows (the Ghost SLayer neutralizes the Armor Render at negative AL) (Raider Lightning Arrows preferably). Vuln her to Lightning, and Imperil her...she goes to a negative AL.  Mages should use their Spectral Staff or just heal the archers. Melees should just heal because it is normally too dangerous to jump down into the fray.
+• The Lady's most dangerous attacks are frost attacks including Frost Wave and Glacial Strike. When  frost vulned (and you will be vulned thanks all the ghosts around) these spells do tremendous damage.
+• When the Lady dies an NPC version of the Lady spawns that hands out Lady Tairla Mhoire's Key. She only has 10 keys to give. After she hands 10 keys the NPC disappears. You do not need to participate in the fight to get a key. After Lady Tairla Mhoire is killed, and while her NPC ghost is present, a pile of Noble Remains appears in the area and it remains until Dawnsong.
+• Don't forget to loot her corpse, it generally contains Ancient Mhoire Coins, and sometimes a House Mhoire Cloak.
+• Once you have a key enter the bunker where the Sealed Vault is located (64.9S, 44.1W). It is the 2nd bunker on the right when you are facing north. Unlock the Vault and loot the Ancient Mhoire Coins (3 to 5 coins) and the Lady Tairla's Ancient Emblem of Mhoire inside.
+• Take the emblem to a Arcanum Mana-smith at one of the Mana Forges for a single use Mana Forge Key in return.
+@@392
+## Overview
+Gain trophies for titles while helping rid Larry's garden of pesky rabbits.
+## Walkthrough & Notes
+• Go to Larry the Rabbit Master near Lytelthorpe
+• Route: From Lytelthorpe, take the Asbel Domain Settlement Portal at 2.1N 50.5E
+• Hand Larry a Pyreal to get portaled into Larry's Garden.
+• Kill one of the Bleached Boss Rabbits until you find one of the three colored lucky rabbit's feet: Lucky Rabbit's Foot (Green), Lucky Rabbit's Foot (Pink) and Lucky Rabbit's Foot (Purple).
+• Kill Grimacing Rabbits until a Purple Marshmallow Eep (lower drop rate) drops.
+• Hand the Rabbit's Foot to Larry to receive the title of "Bunny Master".
+• Bring the Eep to Ulgrim the Unpleasant in Ayan to receive the title of "Ulgrim's Eep".
+@@393
+## Overview
+• Speak with John in Arwic.
+• Completed 30 Legendary Key Quests.
+• Return to John to receive your rewards.
+## Dungeons & Maps
+Varies by quest.
+@@394
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the Ancient Empyrean Grotto at 52.6N, 73.1W.
+• Note: The Facility Hub contains a shortcut portal.
+• The Legionary Pincer is dropped by an Olthoi Legionary at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@395
+## Quest Overview
+• Olthoi armor for level 20+.
+• Lesser Olthoi Armor is unenchantable.
+## Walkthrough
+• Work your way down to the Olthoi Brood Matron Nymph and camp her until you have all 3 of her random trophies: Brood Matron Nymph Tail, Brood Matron Nymph Tarsus and Brood Matron Nymph Tibia
+• There are two Matrons if the spawn time is too slow for your group (see map).
+• After you have the three Matron parts, work your way down to the Olthoi Brood Queen Nymph and camp her until you have all 6 of her random trophies: Brood Queen Nymph Carapace, Brood Queen Nymph Claw, Brood Queen Nymph Crest, Brood Queen Nymph Femur, Brood Queen Nymph Head and Brood Queen Nymph Metathorax.
+• There are two Queens if the spawn time is too slow for your group (see map).
+• If in a fellowship, make sure everyone has all 9 trophies before you leave.
+• Hand the parts to the Olthoi Hunter near Arwic at 30.9N, 56.3E to receive your rewards.
+
+Notes
+• There is also a second 20+ Olthoi Brood Hive at 51.2N, 48.2E.
+@@396
+## Walkthrough & Notes
+• Travel to the Virindi Edifice in the desert at 19.4S 18.2E.
+• Route: Al-Arqas to Ahr-Zona portal at 33.5S, 13.1E
+• Pick up Dream Beacon text on the floor outside the portal.
+• You will enter into a room with 3 hallways branching off to the left, right, and middle
+• Note: The dungeon is full of levers. Be careful as most of these are fake and drain your health when used.
+• Head left at the first split and make your way past the hollow minions and simulacra to a lever on the wall with blood spots below it.
+• Route:. After you make the initial turn left, take a right (north) at the first split and then another right (north) into a small room.
+• From here proceed west until you come to another T intersection. Head left (east) into the small room and up the ramp
+• Up the ramp in the first small room is a lever with puddles of blood under it.
+• Hit the bloodied lever, then continue up and jump down. From here, return to the main entrance with the 3 splits
+• From the main entrance again, take the right hallway followed by another right, then proceed straight through the now-open lever door and jump over the pit.
+• Continue through 3 rooms until you come to the 4 room (a small square room). In here you will find a jumping puzzle above you (if you come to a door opening to a pit, you have gone too far).
+• Make your way up the jumping puzzle. The platforms are grates, and may be difficult to see (try using overhead view). At the top of the jumping puzzle is a lever, hit it.
+• After hitting the lever, jump down and continue onward to the door opening to a pit. Jump down, and head west back to the main entrance.
+• From the main entrance take the middle path. Continue north until you come to an open door and a pit. Jump across, and continue until you find a lever with a blue flame above it. Pull it.
+• After pulling the lever, continue on opening doors as you go. When you come to a pit, jump down and head south back to the main entrance
+• From the main entrance, head right again, followed by a left. Follow the hall to the now-open door and jump down.
+• At the bottom you will find the Curator of Torment. When you enter the room he will summon and kill Uziz's Town Crier. (Stand back or he will kill you too!). He will then summon a Simulacrum Shifter. If you let him do that, The boss casts life protection over himself (like anek'shays) and summons lightning elementals that will hit hard, war and vuln. For a short fight, a life mage should do the imperil+vulns (debuffing his weapon next) while the others attack him immediately with AR/Soulbound weapons. (use Slash/Bludgeon/Pierce damage)
+• WARNING!!: If you fight the boss outside of the room and kill him, there is a triggering floor plate at the entrance of the room that will re trigger the event if you walk on it : Face the entrance and do a small power forward jump over it.
+• Kill the boss and loot the Door Key (Virindi Edifice). Use the key on the locked door ahead, jump over the pit, and continue until you find the Vision of Horror, along with the Uziz townsfolk.
+• Talk to the Virindi Delegate for your rewards.
+@@397
+## Overview
+Eldrista doesn't like mucking about dungeons, so asks you to do the dirty work for her.
+## Walkthrough & Notes
+• She will ask you to retrieve Lilitha's Bow from the Hunter's Leap found nearby at 35.7N, 32.6E.
+• At the drop, go southeast and jump onto the raised platform. Follow the platform around and jump into the east corridor.
+• You should come to another ledge. Jump across to the platform with multiple paths. Follow the platform to southeast corner of the room and exit to the east.
+• At the next intersection go straight, following the platform to the south exit.
+• You should come to a ledge overlooking a ramp below. Jump off and go north up the ramp. Then turn left.
+• Next will be a ramp leading down. At the bottom, there are several rooms behind the ramp. In the southeast room, Lilitha's Broken Bow spawns next to a Revitalizing Fountain.
+• Return it to Eldrista the Adventurer, who will mend the bow and give you an xp reward. If you do not want the bow you can give it to her for some small additional xp.
+@@398
+## Walkthrough & Notes
+• Kill 25 Littoral Siraluun.
+• Return to Rico for your rewards.
+
+;Notes
+• Littoral Siraluun spawn on Marae Lassel northeast of Greenspire.
+• Best place to hunt Littoral Siraluun is outside of Palenqual's Cavern since there is a permanent spawn of 5 of them.
+## Dungeons & Maps
+No related dungeons.
+@@399
+## Overview
+This quest closely coincides with the quest: Releasing Jester. If you intend to release Jester from his prison, you must complete part 1 once. After that, the ghost of Lord Mhoire will hand out the Jester Prison Key everytime you defeat his corrupted form.
+
+;Prerequisites
+• To begin this quest, you must obtain a Ornate Bone Key from Pyre Champions, Wight Blade Sorcerers, and Wight Captains that spawn during the night in the Graveyard.
+## (Optional) Part 1: Laylana and Jester's Prison
+• Speak with Laylana at 65.3S, 44.3W in the Graveyard.
+• Speak with the Jailer inside the tomb (middle in row of three) nearby at 64.9S, 44.1W. Turn right at the bottom of the first stairs in the bunker and keep going until you find the Jailer.
+• Go north from the Jailer past the hidden wall and use the portal to Jester's Prison.  You must click on the portal.
+• At the drop room, speak to the Wall, the white dot visible on radar near the north wall.  There is also a door in the room which you cannot use yet.
+• Return to Laylana and speak to her again to get Laylana's Love Letter and the Pleading Letter. Both are needed to complete the quest.
+• Take the Pleading Letter to Lord Cynreft.
+• The key has a timer and can be used repeatedly for 24 hours before disintegrating.  Note that this is a real world timer and will count down even when you are not logged in.
+## Part 2: Lord Cynreft Mhoire
+• Bring the fellowship inside the building at 64.6S 44.1W (guarded by two Guardian Statues).
+• Don't attack creatures while inside the building, it will get the attention of the entire graveyard and block the entrance for the key holder.
+• The quest leader should talk to one of the Guardian Statues outside the temple and click Yes to spawn With a portal to Lord Mhoire's Tomb.
+• Note: This portal only lasts about 30 seconds, so everyone must be close and ready to enter the portal immediately after it spawns.
+• Once inside, the person that used the key must speak with the Shade of Parieth NPC to begin the quest.
+• Note: If you died outside AFTER using a key, you are still flagged to activate the quest inside.
+• Archers & Mages can perch on top of the Sealed Vault to avoid getting hit by melee attacks.
+• The fellowship must now defeat 5 waves of skeletons and undeads to beat the quest:
+• Round 1: Pyre Minions
+• Round 2: Wights, Wight Captains, Wight Blade Sorcerers
+• Kill Sorcerers first.
+• Round 3: Pyre Minions
+• Round 4: Pyre Minions, Pyre Skeletons, Pyre Champions
+• Kill Pyre Champions first.
+• Round 5: Pyre Minions, Pyre Skeletons, Pyre Champions, Lord Cynreft Mhoire, Pillars of Fire
+• Ignore Lord Cynreft Mhoire until everything else is dead.  Also, kill the Pillars of Fire as soon as they spawn (1 or 2 hits when imperiled).
+• When Lord Cynreft Mhoire dies, the Lord Cynreft Mhoire (NPC) (ghost) spawns near the middle of the room. Speak to the NPC to obtain Lord Cynreft Mhoire's Key, which opens the Sealed Vault on the North wall. If you are planning to continue the Jester line of quests don't forget to give Pleading Letter to the ghost of Lord Cynreft Mhoire or you will not be able to do the next quest in line!
+• Note: Lord Cynreft Mhoire's corpse typically contains Mhoire Coins and sometimes a Jester Card.
+## Notes
+• Limit your group to 1 fellowship (+/- 2 people). The quest only yields 10 Lord Cynreft Mhoire's Keys.
+• Try to run this quest during the day to make accessing the portal without casualties much easier. If forced to start at night, you can heal from the NW tower while the person uses the key and goes inside.
+• If you have more than one Ornate Bone Key, the key holder can go outside and re-start the quest alone, while everyone else waits inside.
+• If the person with the key fails to make the portal that spawns, there is no way to activate the quest unless another key is used.
+• Each key used activates the quest for 1 hour. You and anyone else who dies while inside the Lord Mhoire's Tomb must wait out the time remaining in order to make another portal appear.
+@@400
+## Walkthrough & Notes
+• After speaking with Danira, head to the Graveyard, once there, clear your way to the crypt located at 65.6S, 43.9W, once inside you should see an ancient chest, open it and take the Rytheran's Master Seal.
+• From here, you must take the Master Seal to the statue located outside the mage academy, the fastest route here would be to take the Neydisa Castle portal in the south wing of the Town Network and run to the Master's Sentinel statue located at 74.7N, 18.4E. Once there, hand the Master's Sentinel statue your Rytheran's Master Seal and it will teleport you to the dungeon (the drop is safe).
+• Note: Once you have handed the Master's Sentinel your Rytheran's Master Seal, you are flagged to re-enter the dungeon (if repeating you do not need to get another seal, you're still flagged for entry). If you use the surface portal or tie to it, you can recall should you die (use the statue instead of handing seal to get back in).
+• Once inside Lord Rytheran's Private Sanctum, the drop is safe so make sure you are buffed and have a fire weapon buffed as you will encounter numerous undead in this dungeon. When ready, proceed north and then east through the dungeon and you will come upon Imperial Guards and Imperial Archivists, kill them and continue on until you come upon a room with a 3-way split, to the north and south you will find locked cloister doors and to the east you will find a locked Lord's Sanctum door.
+• First, head to the north, upon clearing your way through you will find a spot with a monster named Majordomo of the North Cloister, kill it and retrieve the North Cloister Key, use this on the nearby locked northern cloister door.
+• Continue on and you will encounter many Blood Priestesses, they will spam level 7 acid attacks and drain your health and mana quite a bit, kill them and move on. Eventually you will come to an open room with 3 priestesses and some pillars and bookshelves, once you clear the room, on the eastern side on the floor near one of the pillars you will find the North Cloister Key Half, pick it up and head back to the 3-way split room again.
+• Proceed to the south clearing the Imperial Guards and Imperial Archivists along the way until you locate the Majordomo of the South Cloister, kill it and retrieve the South Cloister Key, use this on the nearby locked southern cloister door.
+• Continue on through the door and you will encounter many Celestial Illuminators, kill them and proceed through again until you come to another open room with pillars and bookshelves, kill the 3 illuminators in here and on the southern side of the room, near one of the bookshelves you will find the South Cloister Key Half, pick it up.
+• Use North Cloister Key Half with the South Cloister Key Half to create Key to the Lord's Sanctum.
+• Head back to the 3-way split and this time go to the east, now use Key to the Lord's Sanctum to unlock the Lord's Sanctum door. You will see a pit immediately with a Imperial Guard on the other side, jump over the pit and proceed straight east, killing all the guards and archivists along the way, eventually you will turn north and proceed past more guards. Continue on until you reach a room with 2 Imperial Guards and 2 Imperial Archivists standing on a square block of obsidian in the middle of a room, clear the room and on the northern wall you will find a desk with Rytheran's Untranslated Journal to the left of it. Pick up the untranslated journal and take the surface portal to the west. (Book respawn is a 4 min timer)
+• Portal back to Zaikhal and hand the Rytheran's Untranslated Journal to Danira the Dusty to receive your rewards.

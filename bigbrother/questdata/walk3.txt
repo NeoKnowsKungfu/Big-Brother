@@ -1,0 +1,1275 @@
+@@81
+## Overview
+Rumors for this quest are Asheron's Call Manual: Branith's Blazing Staff and AC:DM CD Lore: Early Dereth Texts: Branith's Blazing Staff.
+## Walkthrough & Notes
+• Optional: Purchase The Blazing Staff of Branith rumor from Surnad the Peddler at the Lost Wish Lovers House.
+• To get to the staff, from the drop stick left until you come to an intersection leading east and south. Go south and then again stick to the left all (you'll back track once or twice, just stick to the wall, it's very mazy). You'll eventually come to a very large room with Branith's Staff.
+• Defeat the Mite Warrior Queen and loot the Mite Queen's Staff, A Crumpled Letter and 250 Discus.
+• Last portal recall and from the drop go straight east about 15 feet until you come to a T intersection going north and south. Go south and stick to the right wall until you go up a level, then stick left and you'll shortly come to a small room with the Branith's Shirt.
+@@82
+## Overview
+Quest to gain the Brew Kettle used in creating attribute buffing Beers.
+## Part 1: Brewmaster's Spine
+• Head to the Waterfall Cave, located at 84.0N, 75.4W.
+• Route: Sanamar to Cataracts of Sabella portal at 75.9N, 61.3W.
+• From the drop, hug the right wall all the way to the bottom, where you'll reach a pit.
+• Jump into the pit and follow the hallway until you reach a large room, where you'll pick up a Brewmaster's Spine and a Sdolin Buk! on the ground.
+• Now take the surface portal and run to the Remote Empyrean Vault at 81.6N, 71.2W.
+## Part 2: Brewmaster's Front Cover
+• From the Remote Empyrean Vault portal drop, continue to take the ramps down, doing a U-turn at each ramp until you reach a split with a corpse of a Famished Eater in it.
+• Take the right split and head down the ramp into a larger room. Pick up the Brewmaster's Front Cover, located on the floor to the South side of the room.
+## Part 3: Brewmaster's Back Cover
+• From Westwatch, run to the Viamontian Garrison at 75.3N, 73.8W.
+• Route: From Town Network, take the Westwatch portal at 71.2N, 61.3W.
+• From the portal drop, take the door to your immediate left (West), and hug the left wall until you reach a long hallway with a series of doors on either side.
+• Open the 2nd door on your right, and pick up the Brewmaster's Back Cover from the ground.
+## Part 4: Brewmaster's Pages
+• From Silyun, run to Lola's Den at 91.9N, 69.6W.
+• From the portal drop, hug the left wall all the way down until you find the Brewmaster's Pages resting on a pedestal near the Surface Portal. Take them.
+## Part 5: Brewmaster's Bible
+• Combine the Brewmaster's Spine with the Brewmaster's Front Cover to create an Incomplete Brewmaster's Bible.
+• Now combine the Incomplete Brewmaster's Bible with the Brewmaster's Back Cover to create an Nearly Complete Brewmaster's Bible.
+• Finally, combine the Nearly Complete Brewmaster's Bible with the Brewmaster's Pages to create Rand's Brewmaster's Bible.
+• Give Rand's Brewmaster's Bible to Rand to receive your rewards.
+@@83
+## Overview
+Brogord the Forester helped fend off the invading Tumeroks in PY 6. He met his demise in the Cave of Alabree, located at 41.8N, 32.1E. One of his axes and a letter he wrote to his wife can still be found within, and his daughter Flinrala Ryndmad, found in the Helm and Shield, will reward you for them.
+
+• The Blood Shreth Kill Task is a good task to complete while doing this quest due to the number of Blood Shreths in the quest dungeon.
+## Walkthrough & Notes
+• Proceed to the Cave of Alabree at 41.8N, 32.1E and locate Brogord's Axe and the Letter to Ryndya.
+• Return to Holtburg and present the axe and letter to Flinrala Ryndmad inside of the Inn at 42.1N 33.8E for experience rewards.
+## Retired Dialog
+;Giving Scrap of parchment to Flinrala Ryndmad
+|You give Flinrala Ryndmad Scrap of parchment.
+|Flinrala Ryndmad tells you, "My father, Brogord, was a mighty man. He crafted his own great axe to fell timber. Alas, he was slain at the old Redoubt when I was just a babe in swaddling."
+|Flinrala Ryndmad tells you, "This letter speaks highly of you. Take this key, which the mage Celcynd gave me. It unlocks the door to my father's room in the Redoubt."
+|Flinrala Ryndmad gives you Flinrala's Key.
+|Flinrala Ryndmad tells you, "If you can bring me back his axe, you will have whatever reward I can offer you."
+
+;Giving Hasty note to Flinrala Ryndmad
+|You give Flinrala Ryndmad Hasty note.
+|Flinrala Ryndmad tells you, "My father, Brogord, was a mighty man. He crafted his own great axe to fell timber. Alas, he was slain at the old Redoubt when I was just a babe in swaddling."
+|Flinrala Ryndmad tells you, "This letter speaks highly of you. Take this key, which the mage Celcynd gave me. It unlocks the door to my father's room in the Redoubt."
+|Flinrala Ryndmad gives you Flinrala's Key.
+|Flinrala Ryndmad tells you, "If you can bring me back his axe, you will have whatever reward I can offer you."
+
+;Giving Brogord's Axe to Flinrala Ryndmad
+|You give Flinrala Ryndmad Brogord's Axe.
+|Flinrala Ryndmad tells you, "My father's axe! Oh, bless you!"
+|Flinrala Ryndmad gives you 2 Potions of Healing.
+|You've earned 4000 experience.
+|Flinrala Ryndmad gives you 200 Pyreals.
+|Flinrala Ryndmad tells you, "Please accept this humble reward."
+}}
+@@84
+## Overview
+Complete the contracts sold by the Contract Brokers of Holtburg, Sanamar, Shoushi, and Yaraq. For every five contracts completed, receive a bonus reward.
+## Walkthrough & Notes
+• Purchase and use the Contract for Broker Contracts to add this quest to your contracts panel.
+• Purchase and complete the contracts sold by the Contract Brokers.
+• For every 5 quests completed, speak with Abd-al-Matin Basshir, Gawain Cooper, Giancarlo De Luc, or Ohayashi Hiroshi for your bonus reward.
+• Complete 35 contracts in total for a title and final reward.
+
+The table below lists the contracts that count towards this quest. Click the column headers to sort the table.
+
+(From descrip.)
+| Contract for Frozen Fury || 40 || 0+ || Holtburg || Solo
+| Contract for Banderling Haunt || 60 || 60+ || Holtburg || Solo
+| Contract for Assault (Low) || 40 || 40+ || Holtburg || Group
+| Contract for Assault (Mid) || 60 || 60+ || Holtburg || Group
+| Contract for Assault (High) || 80 || 80+ || Holtburg || Group
+| Contract for Assault (Expert) || 100 || 100+ || Holtburg || Group
+| Contract for Lost Pet || 100 || 100+ || Holtburg || Solo
+| Contract for Glenden Wood Invasion (Low) || 80 || 80+ || Holtburg || Group
+| Contract for Glenden Wood Invasion (Mid) || 100 || 100+ || Holtburg || Group
+| Contract for Glenden Wood Invasion (High) || 130 || 130+ || Holtburg || Group
+| Contract for Enrico's Betrayal || 50 || 50+ || Sanamar || Solo
+| Contract for The Caliginous Bethel || 50 || 35+ || Sanamar || Solo
+| Contract for Of Trust and Betrayal || 90 || 0+ || Sanamar || Solo
+| Contract for Haleatan Beach Camps || 80 || 0+ || Sanamar || Solo
+| Contract for Ricardo's Blood Gem || 85 || 0+ || Sanamar || Solo
+| Contract for Tentacles of T'thuun || 70 || 70+ || Sanamar || Solo
+| Contract for Fiun Healing Machine || 70 || 70+ || Sanamar || Solo
+| Contract for The Shadows of Bitter Winter || 90 || 80+ || Sanamar || Solo
+| Contract for Suzuhara Baijin's Delivery || 60 || 60+ || Sanamar || Solo
+| Contract for Southern Shroud Cabal || 40 || 0+ || Shoushi || Solo
+| Contract for Northern Shroud Cabal || 60 || 0+ || Shoushi || Solo
+| Contract for Ishaq's Lost Key || 80 || 80+ || Shoushi || Solo
+| Contract for Sawato Extortion || 100 || 100+ || Shoushi || Solo
+| Contract for Crafting Forges (Low) || 40 || 40+ || Shoushi || Group
+| Contract for Crafting Forges (Mid) || 70 || 70+ || Shoushi || Group
+| Contract for Crafting Forges (High) || 100 || 100+ || Shoushi || Group
+| Contract for Raising Grael's Island || 100 || 100+ || Shoushi || Group
+| Contract for The Legend of the Tusker Paw || 90 || 80+ || Shoushi || Group
+| Contract for Infiltration || 90 || 80+ || Shoushi || Solo
+| Contract for Faces of the Mukkir (Low) || 50 || 40-59 || Yaraq || Solo
+| Contract for Faces of the Mukkir (Mid) || 70 || 60-79 || Yaraq || Solo
+| Contract for Faces of the Mukkir (High) || 90 || 80-99 || Yaraq || Solo
+| Contract for Faces of the Mukkir (Expert) || 100 || 100+ || Yaraq || Solo
+| Contract for Reign of Terror || 60 || 40+ || Yaraq || Solo
+| Contract for Defense of Zaikhal (Copper) || 50 || 50+ || Yaraq || Group
+| Contract for Defense of Zaikhal (Silver) || 65 || 65+ || Yaraq || Group
+| Contract for Defense of Zaikhal (Gold) || 80 || 80+ || Yaraq || Group
+| Contract for Defense of Zaikhal (Platinum) || 100 || 100+ || Yaraq || Group
+| Contract for The Decrepit Tower || 55 || 40+ || Yaraq || Solo
+| Contract for First Contact || 70 || 60+ || Yaraq || Solo
+| Contract for His Master's Voice || 90 || 80+ || Yaraq || Group
+@@85
+## Walkthrough & Notes
+• Kill 25 Bronze Gauntlet Troopers, found at the nearby Inner Sea Gear Knight Invasion Area at 36.7S, 7.3E.
+• Return to Lieutenant Grenlin for your reward.
+## Dungeons & Maps
+No related dungeons.
+@@86
+## Quest Overview
+Starting in the Betrayal event, the statues came alive! Every 3-4 hours large alive bronze versions of the statues in town where spawned.  When you killed them they would drop bronze weapons along with keys to get into the statue.  These bronze weapons were retired after this one patch and are no longer available.  They are large, heavy and fun to hang on the wall or wield!
+
+• The Weapons can be turned in for xp by handing them to an Arcanum Researcher. There is a level restriction (below 20 only the ones that give 5,000xp, 20+ 25,000 xp, 30+ 250,000xp and 40+ 500,000xp.
+• Turning in the weapons happened a lot during the Hidden Vein patch, since all of a sudden, the weapons became Attuned. Because the weapons were very heavy and hampered all but the strongest characters, many players were forced to turn them in. After much uproar, the patch after that, they became givable again. This is one of the reasons the weapons are quite rare.
+
+| Bronze Statue of a Banderling  || Eastham, Glenden Wood and Tou-Tou || Bronze Atlatl, Bronze Longbow, Bronze Morning Star or Bronze Quarter Staff || 25,000
+| Bronze Statue of a Drudge || Holtburg, Shoushi and Yaraq || Bronze Dagger, Bronze Round Shield or Bronze Short Sword ||  5,000
+| Bronze Statue of a Golem || Baishi and Mayoi || Bronze Battle Axe, Bronze Cestus, Bronze Heavy Crossbow or Bronze Large Kite Shield || 250,000
+| Bronze Statue of a Grievver || Fort Tethana || Bronze Spear or Bronze Tower Shield || 500,000
+| Bronze Statue of a Gromnie || Al-Arqas and Samsur || Bronze Dagger, Bronze Round Shield or Bronze Short Sword || 5,000
+| Bronze Statue of a Mosswart || Lytelthorpe and Rithwic || Bronze Dagger, Bronze Round Shield or Bronze Short Sword || 5,000
+| Bronze Statue of a Reedshark || Nanto and Yanshi || Bronze Dagger, Bronze Round Shield or Bronze Short Sword || 5,000
+| Bronze Statue of a Sclavus (Effigy) || ?? || Bronze Atlatl, Bronze Longbow, Bronze Morning Star or Bronze Quarter Staff || 25,000
+| Bronze Statue of a Sclavus (Mammet) || MacNiall's Freehold and Sawato || Bronze Battle Axe, Bronze Heavy Crossbow or Bronze Large Kite Shield || 250,000
+| Bronze Statue of a Shadow || Kara and Wai Jhou || Bronze Spear or Bronze Tower Shield || 500,000
+| Bronze Statue of a Skeleton (Effigy) || Al-Jalima, Khayyaban, Lin and Uziz  || Bronze Atlatl, Bronze Longbow, Bronze Morning Star or Bronze Quarter Staff || 25,000
+| Bronze Statue of a Skeleton (Mammet) || Plateau Village and Tufa || Bronze Battle Axe, Bronze Cestus, Bronze Heavy Crossbow or Bronze Large Kite Shield || 250,000
+| Bronze Statue of a Tumerok || Arwic and Stonehold || Bronze Battle Axe, Bronze Cestus, Bronze Heavy Crossbow or Bronze Large Kite Shield || 250,000
+| Bronze Statue of a Virindi || Ayan Baqur || Bronze Quintessence Sickle || 500,000
+| Bronze Statue of a Zharalim || Zaikhal || Zharalim Simi || 25,000
+| Bronze Statue of Ben Ten || Hebian-To || Ben Ten's Tachi || 25,000
+| Bronze Statue of Thorsten Cragstone || Cragstone || Cragstone's Axe (Bronze Version) || 25,000
+@@87
+## Overview
+A quest to gather pieces from the statues found in each of the foundries for experience and/or decorative housing items.
+## Walkthrough & Notes
+• Go to either the Mannikin, Effigy, Mammet or Colossus foundry (view each foundry's page for a list of coordinates).
+• Kill the creatures you would like a statue of until it drops a statue piece, the piece is different depending on which dungeon you go to. Mannikin statues drop Bronze Gear from a Statue, Effigy statues drop Bronze Coil from a Statue, Mammet statues drop a Bronze Spring from a Statue and Colossus statues drop Bronze Nuts and Bolts from a Statue.
+• Once you have the statue piece bring it to Bhab, Arcanum Tinkerer in Xarabydun at 41.6S, 15.8E for your Oxidized statue.
+• You can also take the statue piece to one of the Arcanum Researchers for an experience reward.
+@@88
+## Overview
+• Part of this quest involves crafting steps for some of the items. However, there is no skill check for these steps and therefore can be carried out by any character.
+## Walkthrough & Notes
+• Kill Fire Shreths, and loot a Fire Shreth Hide.
+• Tip: Fire Shreths can be found in the area sorrounding Danby's Outpost and Neydisa Castle.
+• Use a Noodle Cutter on the hide to create Leather Straps.
+• Kill Ebon Mattekars, and loot a Ebon Mattekar Hide.
+• Tip: Ebon Mattekars are found in the mountain range between Linvak Tukal and Qalabar. High numbers can also be found on Traitor's Island.
+• Hand the hide to Aun Tikakhe, and you'll recieve Tanning Oil. Use this oil on the hide to create a Tanned Mattekar Hide.
+• Route: To reach Aun Tikakhe at the Aun Settlement, either use a Celdiseth's Portal Gem or take the Dagger Vale portal east of Arwic at 32.9N 59.4E, and then run west to 82.7N 21.0E.
+• Kill Mighty Oak Golems, and loot a Tree Trunk.
+• Tip: Mighty Oak Golems can be found in the north of Osteth, the area around the Aun Settlement is a good area.
+• Use a Whittling Knife to make it into a Hollowed-Out Tree Trunk.
+• Combine the items: use the tanned hide on the trunk, then add the straps to create Wrapped Hollowed-Out Tree Trunk.
+• Give the resulting Buadren (Quest Item) to Aun Tikakhe so he can add the spell "Heart of Oak" and the Buadren can be weilded.
+## Upgrading the Buadren to an Invoker
+See the Invoker quest for more details.
+## Dungeons & Maps
+No quest dungeons.
+## Items
+• Buadren
+## Opening Dialog
+Aun Tikakhe tells you, "When Aulakhe first came and told me he was leaving Timaru, I knew I could not let him go alone. We have journeyed across the breadth of Dereth on our quest, and I have seen much that could be used to create semblances of the items we had back on Palenqual.
+  Aun Tikakhe tells you, "In the days since we have settled here, even more powerful spirits than before have pledged their aid in the creation of the Buadrens much like the one you see in my hands.
+  Aun Tikakhe tells you, "The great Aualuan Kenchaua has sent word from the mountains of the south that Ebon Mattekar pledged his hides to form Buadren's head.
+  Aun Tikakhe tells you, "Fire Shreth from the plains of the north has pledged his hides to form Buadren's sinews.
+  Aun Tikakhe tells you, "As we finally settled here, near the akiekie of Aula's new ani, Ispar Celdisethaua, Mighty Oak promised his limbs to form Buadren's body.
+  Aun Tikakhe tells you, "Once you assemble these three gifts, give the hide of Ebon Mattekar to me. I will inspect it for its imperfections--if it is perfect, I will give you a fragrant oil brought from Timaru to tan it into a supple drumskin. Tanae speed your hunt, friend."
+## Showing Ebon Mattekar Hide
+You allow Aun Tikakhe to examine your Ebon Mattekar Hide
+  Tikakhe inspects the hide for any small imperfections and finds none
+  Aun Tikakhe tells you, "This hide will do nicely to create a drumhead for your buadren. Use this Tanning Oil on it to make it into a suitable leather. Once you complete your drum, give it to me and I will enjoin Mighty Oak to infuse it with his keh.
+  Aun Tikakhe gives you Tanning Oil.
+## Handing in Buadren
+You give Aun Tikakhe Buadren
+  Tikakhe slowly turns the buadren over in his hands, inspecting every detail
+  Aun Tikakhe tells you, "The spirits of this land are indeed generous. I could not have made a better buadren myself. Wait one moment, while I invoke the keh of Mighty Oak.
+  Beating gently upon the buadren, Tikakhe slowly murmurs a prayer to the anima of his choosing. A quiet descends upon the forest, and the trees themselves bend to listen to Tikakhe's call. Abruptly, a soft glow permeates the drum, one that is gone as suddenly as it came
+  Aun Tikakhe tells you, "A last tale to tell before my work is done: I must tell you that this was merely a test, to prove to us that you are the warrior that we have journeyed from Palenqual to find. Aun Aulakhe's has undertaken a grave mission for our people, and we shall not return to our beloved Timaru until it is accomplished. Speak to him now--I will let him know that you have been chosen.
+  Aun Tikakhe pauses a moment to take you into his confidence
+  Aun Tikakhe tells you, "Although he is still young and untested, my heart believes Aulakhe is destined one day to become the most gifted of our Aulauan, surpassing even his father, Shimauri. You would do well to guard this buadren safely--there may come a time when Aulakhe may be able to enhance it once more.
+  Aun Tikakhe gives you Buadren.
+@@89
+## Overview
+• This quest was originally part of the effort to open to the portals to the world of Bur. There were originally orbs in the three pedestal dungeons which were used to activate the portal. Those that turned in the orbs got the title "Portal Ritualist". Now there are only shards of the pedestals in the dungeons can can be turned in to the pedestals for experience rewards. The dungeons can be run without killing a single monster in about 2 or 3 minutes if you know the way well and can jump well.
+## Walkthrough & Notes
+• To open the portal to the pedestal dungeon there is an item magic skill check. Be sure to buff your skill if it doesn't work unbuffed. If you pass the skill check a gateway will appear.
+• The Western Pedestal requires about 360 or greater item magic skill to the open the portal.
+• Sucess: You examine the pedestal carefully, and divine how to open a portal using this pedestal.
+• From the room where the portal drops you there is a ramp down but there is a dispel trap at the top of the ramp. You must position yourself in front of the passage and do a tap jump through the doorway in order to avoid it.
+• At the bottom of the ramp turn right then take the first left and from there run straight through a hallway populated by ghosts (you'll go up then down and end up at a door).
+• From the door you will go down a ramp and at the bottom there is a dispel trap in the narrow hallway leading to a wider hallway. To avoid it stand at the bottom of the ramp and take a step forward (don't go too far forward though) then do a tap jump forward. Whether you miss the trap or not head straight down the hall and down a ramp. The hallway turns sharply so you can lose whatever is chasing you and can rebuff if you were dispelled.
+• A the bottom of the ramp turn right and go in the third room on your left. There is a passageway in the back of the room. Go down and then dispel yourself if you can to remove any frost vulns (and you probably will).
+• Now comes the lever room. The room does cold damage if you stand still too long so its best to keep moving. If you are not cold vulned you take about 32 damage a hit but if you are vulned then the damage increases to about 90 damage a hit and not many can survive that hence dispelling is imperative.
+• A rough map of the lever room is to the right
+• Note: If you fall into the pit with the ghosts there is a way back up by which you return to the ledge through a door to the west.
+• First run to the ledge in front of you to the north. Tap jump forward (not shift jump) at about 1/4 power. This will land you on a platform that spans the entire center of the room.
+• From the center platform you can see two platforms with levers across another gap like the one you just crossed. Aim for one of the levers (doesn't matter which is pulled first) and do another 1/4 power tap jump forward onto the lever platform.
+• Pull the lever then do another 1/4 power tap jump forward across to the other lever and pull it.
+• Now do another 1/4 power tap jump back to the center platform and then another jump back to the ledge where you came into the room. The doors that were opened by the levers are to the east.
+• Run up and you will enter a room filled with many monsters and a several Pedestal Shards on the ground. If you are solo its best to dispel yourself then sprint in and grab a Shard of the Western Pedestal then portal out fast.
+• Return to the Pedestals by the Portal to Bur and hand the western pedestal the shard for an xp reward.
+@@90
+## Overview
+• This quest was originally part of the effort to open to the portals to the world of Bur. There were originally orbs in the three pedestal dungeons which were used to activate the portal. Those that turned in the orbs got the title "Portal Ritualist". Now there are only shards of the pedestals in the dungeons can can be turned in to the pedestals for experience rewards. The dungeons can be run without killing a single monster in about 2 or 3 minutes if you know the way well and can jump well.
+## Walkthrough & Notes
+• To open the portal to the pedestal dungeon there is an item magic skill check. Be sure to buff your skill if it doesn't work unbuffed. If you pass the skill check a gateway will appear.
+• The Northern Pedestal requires a buffed Item Echantment skill of 260 or greater to the open the portal.
+• Sucess: You examine the pedestal carefully, and divine how to open a portal using this pedestal.
+• From the room where the portal drops you there is a ramp down but there is a dispel trap at the top of the ramp. You must position yourself in front of the passage and do a tap jump through the doorway in order to avoid it.
+• At the bottom of the ramp turn right then take the first left and from there run straight through a hallway populated by ghosts (you'll go up then down and end up at a door).
+• From the door you will go down a ramp and at the bottom there is a dispel trap in the narrow hallway leading to a wider hallway. To avoid it stand at the bottom of the ramp and take a step forward (don't go too far forward though) then do a tap jump forward. Whether you miss the trap or not head straight down the hall and down a ramp. The hallway turns sharply so you can lose whatever is chasing you and can rebuff if you were dispelled.
+• A the bottom of the ramp turn right and go in the third room on your left. There is a passageway in the back of the room. Go down and then dispel yourself if you can to remove any frost vulns (and you probably will).
+• Now comes the lever room. The room does cold damage if you stand still too long so its best to keep moving. If you are not cold vulned you take about 32 damage a hit but if you are vulned then the damage increases to about 90 damage a hit and not many can survive that hence dispelling is imperative.
+• A rough map of the lever room is to the right
+• Note: If you fall into the pit with the ghosts there is a way back up by which you return to the ledge through a door to the west.
+• First run to the ledge in front of you to the north. Tap jump forward (not shift jump) at about 1/4 power. This will land you on a platform that spans the entire center of the room.
+• From the center platform you can see two platforms with levers across another gap like the one you just crossed. Aim for one of the levers (doesn't matter which is pulled first) and do another 1/4 power tap jump forward onto the lever platform.
+• Pull the lever then do another 1/4 power tap jump forward across to the other lever and pull it.
+• Now do another 1/4 power tap jump back to the center platform and then another jump back to the ledge where you came into the room. The doors that were opened by the levers are to the east.
+• Run up and you will enter a room filled with many monsters and a several Pedestal Shards on the ground. If you are solo its best to dispel yourself then sprint in and grab the Shard of the Northern Pedestal then portal out fast.
+• Return to the Pedestals by the Portal to Bur and hand the Northern pedestal the shard for an xp reward.
+@@91
+## Overview
+• This quest was originally part of the effort to open to the portals to the world of Bur. There were originally orbs in the three pedestal dungeons which were used to activate the portal. Those that turned in the orbs got the title "Portal Ritualist". Now there are only shards of the pedestals in the dungeons can can be turned in to the pedestals for experience rewards. The dungeons can be run without killing a single monster in about 2 or 3 minutes if you know the way well and can jump well.
+## Walkthrough & Notes
+• To open the portal to the pedestal dungeon there is an item magic skill check. Be sure to buff your skill if it doesn't work unbuffed. If you pass the skill check a gateway will appear.
+• The Eastern Pedestal requires about 310 or greater item magic skill to the open the portal.
+• Sucess: You examine the pedestal carefully, and divine how to open a portal using this pedestal.
+• From the room where the portal drops you there is a ramp down but there is a dispel trap at the top of the ramp. You must position yourself in front of the passage and do a tap jump through the doorway in order to avoid it.
+• At the bottom of the ramp turn right then take the first left and from there run straight through a hallway populated by ghosts (you'll go up then down and end up at a door).
+• From the door you will go down a ramp and at the bottom there is a dispel trap in the narrow hallway leading to a wider hallway. To avoid it stand at the bottom of the ramp and take a step forward (don't go too far forward though) then do a tap jump forward. Whether you miss the trap or not head straight down the hall and down a ramp. The hallway turns sharply so you can lose whatever is chasing you and can rebuff if you were dispelled.
+• A the bottom of the ramp turn right and go in the third room on your left. There is a passageway in the back of the room. Go down and then dispel yourself if you can to remove any frost vulns (and you probably will).
+• Now comes the lever room. The room does cold damage if you stand still too long so its best to keep moving. If you are not cold vulned you take about 32 damage a hit but if you are vulned then the damage increases to about 90 damage a hit and not many can survive that hence dispelling is imperative.
+• A rough map of the lever room is to the right
+• Note: If you fall into the pit with the ghosts there is a way back up by which you return to the ledge through a door to the west.
+• First run to the ledge in front of you to the north. Tap jump forward (not shift jump) at about 1/4 power. This will land you on a platform that spans the entire center of the room.
+• From the center platform you can see two platforms with levers across another gap like the one you just crossed. Aim for one of the levers (doesn't matter which is pulled first) and do another 1/4 power tap jump forward onto the lever platform.
+• Pull the lever then do another 1/4 power tap jump forward across to the other lever and pull it.
+• Now do another 1/4 power tap jump back to the center platform and then another jump back to the ledge where you came into the room. The doors that were opened by the levers are to the east.
+• Run up and you will enter a room filled with many monsters and a several Pedestal Shards on the ground. If you are solo its best to dispel yourself then sprint in and grab the Shard of the Eastern Pedestal then portal out fast.
+• Return to the Pedestals by the Portal to Bur and hand the eastern pedestal the shard for an xp reward.
+@@92
+## Overview
+• To access this quest, you must have completed the Saving Asheron quest.
+• This quest is a prerequisite for Aerbax's Prodigal Lugian. Once that quest has been started with the Royal Summons, the dungeon for this quest becomes permanently inaccessible.
+## Walkthrough & Notes
+• Talk to Oswent the Pale in Cragstone.
+• Head to Linvak Tukal and use Kresovus' Lockbox located up in Kresovus' chambers at 77.6S, 28.0E. You will be sent to the Secret Chamber of Kresovus.
+• Destroy the Watcher's Wall, an attackable door, while keeping the Watcher's Guards killed (if in a group). The door is high health and the lugians respawn quickly.  Tusker Fists and Curse of Raven Fury work well.
+• If you are attempting this solo, Imp VII, Slash Vuln VII, and an AR weapon works very well on the door.
+• When the door is destroyed, kill the virindi Watcher in the Warren and loot the Watcher's Message Shard. Repeat as needed (1 shard per spawn, 5 minute respawn).
+• Return the shard to Oswent the Pale who will give you the Scroll of Bur Recall and an experience reward.
+@@93
+## Overview
+• You must complete First Contact before starting this quest.
+## Walkthrough & Notes
+• From Sawato, enter the Burun Burrow at 27.5S 53.9E.
+• From the drop, head north, until you reach a large room with a Corpse of Lugian Courier inside. Loot the corpse to obtain the Lugian-Forged Key.
+• Head down the ramp in the middle of the room, and continue heading south (including a pit jump) until you reach another large room with a Sealed Lugian Chest and a surface portal.
+• Use the Lugian-Forged Key on the Sealed Lugian Chest to obtain A Broken Insignia Ring (Burun Burrow) and a Mutual Assistance Pact.
+• Head to Arwic and hand the Mutual Assistance Pact to Translator Aun Laokhe to receive experience and Candeth Keep Blueprints.
+@@94
+## Overview
+Investigate the rise of Burun and Renegade activity at the Burin Fortress. Three dungeons range from level 40 to level 80.
+## Walkthrough & Notes
+• Head to Yanshi and speak to Ydnew. She will direct you to a Burun Fortress at 25.8S, 46.3E, to see if you can find explanation for the rise of Burun and Renegade activity.
+• Make your way to the Burun Fortress south of Yanshi.
+• Route: From Yanshi head to the Swamp Temple Place settlement portal at 10.3S 45.7E.
+• Pick up Blueprints for a Burun Fortress on a table (25.8S, 46.3E) and two A Missives on the ground nearby.
+• Once you have the blueprints, run to the Hidden Entrance dungeon at 24.3S, 46.3E.
+• In Hidden Entrance and the next three dungeons, collect 11 Reports to Niarltah.
+• Reports 1 and 2 are found in the Hidden Entrance.
+• Reports 3 and 4 are found in the Underway.
+• Reports 5, 6, 7, and 8 are found in the Tunnels.
+• Reports 9, 10, and 11 are found in the Halls.
+• Work through the linear dungeon and locate two reports. At the end of the dungeon, take the portal to Underway.
+• After collecting two reports, enter the portal to Tunnels.
+• Collect four reports and enter the portal to Halls.
+• Collect three reports.
+• Return to Ydnew in Yanshi and give them all 11 books for your rewards.
+@@95
+## Overview
+The Falatacot are abducting shamans of the Ruuk tribe in Kor-Gursha. Scout Leader Tmauruk will instruct you on the path to where they are being held captive and requests you bring back a broken lik of the chain binding them after you have freed them.
+## Walkthrough & Notes
+• Take the Southern Catacombs portal in the tunnel east of Tmauruk. Stick right until you come to another portal, use the Rock next to the portal to enter the Upper Catacombs.
+• See the map for the location of the statue that takes you to the Lower Catacomb. It is in the NE corner, the first door on the inner wall. Drop is safe.
+• The first large room has several tunnels branching off from it, each tunnel passes by a Falatacot Prison Warden that drops a single use Lower Catacomb Prison Key. Following the warden are a series of prison cells with the final cell that is either empty or holds the NPC Burun Shaman of Kor-Gursha.
+• If the NPC is there, use the key to open the Lower Catacomb Prison Door, the door can also be picked as it's 650 resistance (debuff first).
+• If the cell is empty, return to the large room and try another tunnel. The shaman spawns randomly.
+• Speak to the shaman to shatter his chain and free him. Several rings of the broken chain that held him will appear on the floor. Everyone take a Link of a Falatacot Chain.
+• Return to Kor-Gursha and give the link to Scout Leader Tmauruk for the xp and title rewards.
+## Trivia
+• When this quest was first introduced, you get the title Torgluuk's Liberator for liberating Torgluuk, High Shaman of Kor-Gursha from the prison.
+@@96
+## Overview
+Help Captain K'rank with his many errands.
+
+• The errands are randomly given out by Captain K'rank.
+## Treated Herbs Errand
+• If you receive a bag of Treated Herbs your destination is MacNiall's Freehold on the Vesayen Islands. To get to the Freehold, take the portal from the east (Sho) wing of the Town Network. You need to give the Treated herb to MacNiall the Unruled who resides outside in the center of town.
+• Now return to the Linvak Tukal and give the Sealed Missive (K'rank's Errands - Herbs) to Captain K'rank.
+## Refined Ore Errand
+• If you recieve Refined Ore from Captain K'rank then your destination is the Beachfort located to the far northwest. To get there go to the town of Mayoi then to the Lady Maila Estates settlement portal at 60.8S, 80.3E. Next run west to the Beachfort at 76.0N 49.1W and give your Refined Ore to Feruza ibn Salaq.
+• Now return to the Linvak Tukal and give the Sealed Missive (K'rank's Errands - Ore) to Captain K'rank.
+## Well-Balanced Lugian Axe Errand
+• If you receive a Well-Balanced Lugian Axe your destination is the town of Dryreach. To get to Dryreach, use the portal in the north (Aluvian) wing of the Town Network. Find a Lugian NPC named Gorak accompanied by several other Lugians, and give him the axe and he will give you Lugian Coins in return.
+• Now return to the Linvak Tukal and give the Lugian Coins to Captain K'rank.
+## Wheel Cart Errand
+• If you receive a Wheel Cart your destination is the town of Wai Jhou. Wai Jhou is a town located on the edge of the Obsidian Plains is fairly difficult to run to. The best option is to find a portal bot with a portal to the Small Black Hill which is very close to the town itself. Another option is to use the alternate portal to the Wai Jhou Halls of Metos found at Imuth Maer Doquin. There is still quite a run involved through a landscape filled with Direlands creature spawn. When you reach Wai Jhou the NPC you are looking for is located in the tent with two other NPCs. These NPCs are part of the Candeth Keep salvage collection quest. Hand your Wheel Cart to Kreavon, the Lugian in the tent.
+• Now return to the Linvak Tukal and give the Full Wheel Cart to Captain K'rank.
+## Armoredillo Hide Collection Errand
+• If you receive a Armoredillo Hide Collection Bag you must collect five types of hide dropped by various Armoredillos.
+• Small Armoredillo Hide from Brown and Spiny Armoredillos
+• Armoredillo Hide from Spikey and Stony Armoredillos
+• Large Armoredillo Hide from many types of Armoredillo
+• Sturdy Armoredillo Hide from a Island Armoredillo
+• Plate Armoredillo Hide from a Plate Armoredillo
+• When the bag is filled it will say so and you can return to the Linvak Tukal and give the sack to Captain K'rank.
+## Golem Heart Crate Errand
+• If you receive a Golem Heart Crate you must hunt down six types of golems and get a heart from each. The hearts must be added to the crate in a specific order. The crate will tell you which heart it wants next and the list (in the correct order) is as follows.
+• Granite Heart from a Granite Golem
+• Iron Heart from a Iron Golem
+• Copper Heart from a Copper Golem
+• Obsidian Heart from a Obsidian Golem
+• Gold Golem Heart from a Gold Golem
+• Diamond Heart from a Diamond Golem
+• When the crate is filled it will say so and you can return to the Linvak Tukal and give the Crate to Captain K'rank.
+## Sclavus Cataloguing Crate Errand
+• If you receive a Sclavus Cataloguing Crate you must hunt down 4 different sclavus trophies. The different trophies must be added to the crate in a specific order. The crate will tell you which heart it wants next and the list (in the correct order) is as follows.
+• Small Sclavus Hide from a Aste Sclavus or Se Sclavus
+• Sclavus Hide from a Essa Sclavus or a Sata Sclavus
+• Large Sclavus Hide from a Chomu Sclavus, Faisi Sclavus, Ulu Sclavus, the Cold One,or any Sclavus Lord
+• Sclavus Tongue from a Aste Sclavus, Sata Sclavus, Essa Sclavus, Chomu Sclavus, Faisi Sclavus, Ulu Sclavus, the Cold One, or any Sclavus Lord
+• When the crate is filled it will say so and you can return to the Linvak Tukal and give the Crate to Captain K'rank.
+## Dungeons & Maps
+No quest dungeons.
+@@97
+## Walkthrough & Notes
+• Aun Teriona will tell you a specific type of Carenzi to hunt based on your level, however you can hunt any of them. See each creature page linked below for spawn maps.
+• 4 livers from the Polar Carenzi on Corcosi Island
+• 35 livers from the Carenzi Stalker on Marae Lassel
+• 29 livers from the Feral Carenzi on Marae Lassel
+• 15 livers from the Carnivorous Carenzi on Marae Lassel
+• 19 livers from the Mangy Carenzi on Singularity Caul
+• 13 livers from the Tainted Carenzi on Singularity Caul
+• Kill Carenzi until one drops a liver (it drops on the ground beside the corpse).
+• Use the liver (nothing is actually picked up), and your 2 hour timer will begin. Continue killing the same type, using livers as they drop.
+
+Notes
+• You get an XP reward as soon as you finish, but you must return to Aun Teriona to receive your Writ of Refuge and your new title.
+• The 2 hour timer continues to count down even if you are logged out.
+## Dungeons & Maps
+No quest dungeons.
+@@98
+## Quest Overview
+Semi-retired quest that involves collecting 10 pages of the Halaetan Magic book from various creatures and locations. Originally the completed Halaetan Magic book could be returned to Carlo di Cenza in Rithwic and he then gave you a Viamontian related item. That item could then be taken to Antius Blackmoor in Yaraq for experience, who at that time was investigating into a possible Viamontian invasion. Carlo was later taken into custody by Elysa, and Antius was killed by the former commander of the Tethena forces turned augmented knight, Jared Kurth. While the pages can still be collected and the book assembled, both NPCs for the quest are retired.
+## Walkthrough
+• Go to Rithwic and pick up the Empty Book Binding from the floor at 10.8N, 58.2E.
+• Find all 10 pages of the book:
+  * Empty Book Binding - 10.8N, 58.2E in Rithwic.
+  * Halaetan Magic Page 1 - 78.6N, 27.2W, northwest of Stonehold.
+  * Halaetan Magic Page 2 - Dropped by Tumerok Champions.
+  * Halaetan Magic Page 3 - Dropped by Rufous Grievvers.
+  * Halaetan Magic Page 4 - Dropped by Acidic Coral Golems.
+  * Halaetan Magic Page 5 - Dropped by Stasis Wisps.
+  * Halaetan Magic Page 6 - Dropped by Diamond Golems.
+  * Halaetan Magic Page 7 - 77.2N, 48.0W, north of Beach Fort.
+  * Halaetan Magic Page 8 - Dropped by Banderling Antagonists & Banderling Enforcers
+  * Halaetan Magic Page 9 - Dropped by Banderling Thrashers
+  * Halaetan Magic Page 10 - Dropped by Gloom Drudges
+## Lore & Dialog
+Antius Blackmoor tells you, "Friend! A word!"
+
+Antius Blackmoor tells you, "As I am sure you are aware, a Viamontian recently appeared in Rithwic. His name is Carlo di Cenza. If my memory serves me correctly, he serves the house of Bellenesse, which was quite loyal - and quite close - to the King of Viamont."
+
+Antius Blackmoor tells you, "As far as we can tell, Carlo di Cenza is the only Viamontian on Dereth. But we cannot be sure of that. The man has yet to speak an intelligible word so far as we've seen."
+
+Antius Blackmoor tells you, "We must find out if others arrived with him. If there are Viamontians on Dereth, and if they are hiding from the Queen, then we may have a great deal of trouble ahead of us."
+
+Antius Blackmoor tells you, "Do what you can. Scour the continent. If you uncover any worthwhile intelligence, return it to me."
+
+You give Antius Blackmoore Shadow Pass
+
+Antius Blackmoor tells you, "This seems to indicate that the Viamontians may well be on Dereth, but we cannot be sure. I need more than this. Keep searching.
+
+You give Antius Blackmoor Halaetan Magic.
+
+Antius Blackmoor tells you, "This settles the matter. The Viamontians are here. And from what I can tell, they are the occupants of that mysterious landmass to the north."
+
+Antius Blackmoor tells you, "I wonder, how long have they been here? What plans do they have for the rest of us? And when will they make themselves known?"
+
+Antius Blackmoor tells you, "I thank you for your assistance in this matter. You have  done a great service to your Queen."
+
+You've earned 1,484,539 experience.
+
+You give Carlo di Cenza Halaetan Magic.
+
+Carlo di Cenza tells you, "My words... my words..."
+
+Carlo di Cenza gives you Bloody Tooth.
+
+You give Antius Blackmoor Bloody Tooth.
+
+Antius Blackmoor tells you, "What manner of creature is this from? I've never seen a tooth of this size. You say the Viamontian gave you this? What foul creatures did the blue-skins bring with them, I wonder?"
+
+Antius Blackmoor tells you, "I thank you for your assistance in this matter. You have done a great service to your Queen."
+
+You've earned 2,078,354 experience.
+
+You give Carlo di Cenza Halaetan Magic.
+
+Carlo di Cenza tells you, "My words... my words..."
+
+Carlo di Cenza gives you Broken Poniard.
+
+You give Antius Blackmoor Broken Poniard.
+
+Antius Blackmoor tells you, "A Viamontian dagger! I have not seen one of these in years!"
+
+Antius Blackmoor tells you, "We are in for a great deal of trouble, my friend. You would do well to prepare yourself for the worst."
+
+Antius Blackmoor tells you, "I thank you for your assistance in this matter. You have done a great service to your Queen."
+
+You've earned 2,078,354 experience.
+
+You give Carlo di Cenza Halaetan Magic.
+
+Carlo di Cenza tells you, "My words... my words..."
+
+Carlo di Cenza gives you Severed Olthoi Head.
+
+You give Antius Blackmoor Severed Olthoi Head.
+
+Antius Blackmoor tells you, "What creature is capable of doing this to an Olthoi? I have seen my fair share of Olthoi corpses, but this..."
+
+Antius Blackmoor tells you, "Do you see these ridges here? Along the neck? It appears that this head was bitten off."
+
+Antius Blackmoor tells you, "I thank you for your assistance in this matter. You have done a great service to your Queen."
+
+You've earned 2,078,354 experience.
+@@99
+## Overview
+• Defend Asheron's tower from Grael's Mukkir attackers.
+• This quest was active during the Toward Ancient Shores event only, and is now retired.
+• The name Carraida refers to the Queen of Haebrous, who was killed by Grael when he lead a slave revolt.
+## Walkthrough & Notes
+• Begin by heading to Eastham and flagging for the portal to Asheron's Island by handing a Shadow Fragment or Makkar's Eye (rare live event item) to Asheron's Servant (17.8N, 64.3E).
+• Once on the island, make your way up the hill to Asheron's Castle and enter one of the three Shadow Mouth dungeons.
+• Fight your way to the bottom and kill the Mukkir General.
+• When you defeat the general, pick the Confined Guardian Light that appears on the floor. You now need to repeat this for the other two dungeons.
+• Once you have all three lights, you have to give one to each of the three Fonts of the Guardian Light in Asheron's Castle and then speak to Asheron's Servant back in Eastham again. He will then ask you to speak to the Guardians reinforcing the tower's barriers back at the castle to gain access to the white tower.
+• Once in the tower, speak to the servant for some xp and the next task. You can speak to the Guardian again to be exit the tower.
+• You now have to return to each of the mouths and kill the generals again, but this time loot a Shadow Anchor Piece.
+• Give the three anchor pieces to the servant at the castle for a piece of the Carraida jewelry set.
+• You can do this an additional 2 times to get the remaining pieces of the set (in order) if you wish.
+• XP is awarded if the pieces are returned, and a title is also received upon acquiring all 3 pieces of the set. There is also a bonus when wearing all three pieces (see below).
+• The entire set of rewards is rewarded one time only regardless of whether you traded them in for xp or not.
+@@100
+## Overview
+Uncover more of the alliance between the Renegade Tumeroks and Lugians and the Burun, and obtain Dereth's one and only quest lockpick.
+
+When this quest was first added, Royal Guard Gabrielle had a specific rumor related to the starting location. In its current state, there is very little information to get you started on this quest. Gabrielle will tell you the general area where the dungeon may be found, but the majority of her dialog is related to the Noble Weapons Quest.
+## Walkthrough & Notes
+• Speak to Royal Guard Gabrielle at 10.5N, 58.2E in Rithwic. She will tell you the general areas where six different renegade/burun locations may be found, including this one.
+• Run to Renegade Camp at 10.2S, 59.0E. On the ground you can find and pick up the Map to Burun Lair and Campfire. These are both housing decorations.
+• Route: Lytelthorpe to Jin-Lai Stronghold, run southwest.
+• Go to the Burun Cavern at 12.0S, 50.0E.
+• Route 1: Facility Hub to Folthid Estate, run southwest.
+• Route 2: Town Network to Yanshi, run east.
+• From the drop point head north west down the ramp and then again down a second ramp. Hug the left wall until you go down another two ramps into an open room with trees and plants. Take the Carved Bone Key that is lying in the centre of the room and recall to the start.
+• This time hug the right wall down the ramp and continue to hug the wall until you pass down another two ramps. You will eventually come to an open room sim Burun Mud-packed Chest, use the Carved Bone Key on the chest for your rewards.
+@@101
+## Overview
+Access to the floating Mhoire Castle has finally been achieved. Secure the wards of three guardians in Graveyard before entering the castle to complete several trials, after which you are able to enter the Great Hall and confront the Shade of Lord Rytheran.
+
+• This guide breaks down each trial individually (by tower). If you have completed the quest more than once, you can do each of the trials in any order you choose.
+• There are additional miniquests inside the castle that can be carried out while doing the trials.
+• Noble Remains Kill Task
+• Guardian Statue Kill Task
+• Spectral Fountain Quest
+• Oubliette of Mhoire Castle Quest
+
+;Prerequisites
+• Complete Guardians of Mhoire Castle.
+## Entering the Castle
+• Use west gargoyle statue at 64.6S 44.1W to summon the portal to Mhoire Castle.
+• The portal will drop you in the ruins of Mhoire Castle up on the hill. There are various portals around the ruins which go to the different towers of the castle.
+• Note: For first timers, the only portal which works is the northeast tower portal. Once you've completed the quest for the first time, you can use the individual portals around the castle to access each tower trial quickly.
+• Enter the northeast tower and speak with Shade of Antemy. He assigns you three trials to complete, one in each of the remaining three towers.
+• Speak to the Shade of Fordroth and the Shade of Ormend to flag for two additional kill tasks.
+## Southeast Tower - Flames of Courage
+• If you plan on using a flame protection rare, it is recommended to complete the Southeast and Southwest trials together, so you can benefit from the rare in both trials.
+• From the Northeast tower drop, stick left until you reach a large room; take the SE corner door then stick left into through to another large room; take the NW door then stick left to the first test.
+• Talk to the Guardian of Mhoire statue in the middle of the room to receive a Mhoire Sword of Courage.
+• Note:  The room filled with Flame Guardians and high damage Flaming Skulls.  If you get hit by one, heal immediately as a 2nd hit will likely kill you.
+• Watch the patterns and you can avoid most Flaming Skulls.
+• If you use an Inferno's Jewel (flame protection rare), the Flaming Skulls will not harm you at all.
+• Once you've received the sword, kill 10 Flame Guardians and loot a Crystallized Blue Flame from each of their corpses.
+• Note: The corpses (indicated by a yellow dot on the map) only last 1 to 3 seconds, so you must loot after each kill.
+• Once you've collected 10 flames, speak to the Guardian of Mhoire Statue to complete the trial.
+## Northwest Tower - Rite of Wisdom
+• From the northeast tower drop, stick left to a large room and take the NW door then stick left through to another large room; take the SE door and stick left to the next test.
+• For this test you will be harassed by several Guardian Statues that respawn as fast as you can kill them. They spam war magic, so you will need to be quick or have someone else heal you while you solve the puzzle.
+• Talk to the Guardian of Mhoire statue in the middle of the room to receive a block of green text similar to the following (Each clue is different):
+• : DJZZKKE FBKV PTJ EKZCABKN MTNK
+KLZB OJLNE CV TNEKN CD PTJN ZBTNK
+XBK WCNDX XTJZB FCVED FBKNK WLMZTVD DTLN - Air (West)
+XBK VKUX BKLN ZNLDBCVO FLHKD TV DBTNK - Water (South)
+XBK XBCNE DKKQ ELIZCVO WMLIKD XBLX NTLN - Fire (North)
+XBK MLDX WCVE DXNTVOKDX ITJVXLCV ZTNK - Earth (East)
+RLVCDBIKVX WTN L ZBTCZK ITDX ATTN
+DJZZKDD LVE XBKV C ILNQ XBK ETTN
+• Use each of the four stationary statues located around the room that correspond with the clues above.
+• You must use the statues in the order that you read them in your clue. If you use the statues out of order (you will be portaled to the start), or run out of time, simply talk to the statue again and you will be given a new order and the task starts over.
+• After receiving your clue, run to the side hallway so you can safely identify the order of the statues you need to use.
+• Guardian of Fire is the North statue.
+• Guardian of Water is the South statue.
+• Guardian of Earth is the East statue.
+• Guardian of Air is the West statue.
+• If you use all 4 statues in the correct order, you will receive a message stating that you have completed the task, and been awarded the title reward.
+## Southwest Tower - Flames of Virtue
+• From the drop of the northeast tower, stick left to a large room and take the NW door. From here, stick left to another large room; use the SW door then stick left to another large room. Finally, take the NE door and stick left to find the third test.
+• You will enter a room with high damage Flaming Skulls (similar to the Southeast tower). These skulls can one or two hit you, so be careful to avoid them!
+• If you use an Inferno's Jewel (flame protection rare), you can avoid taking damage from the skulls.
+• Talk to the Guardian of Mhoire statue in the middle of the room to receive a Mhoire Sword of Virtue, and a green message dictating which flame to drop it in.
+• Note: The map (see right) shows the names and locations of the flames.
+• Drop the sword into the flame that corresponds with the message you received.  If you're correct, you'll receive yet another message, indicating where to drop the sword next.
+• Note: It is possible to receive the same statue twice in a row.
+• Once you've dropped the sword into a number of correct flames, you will receive a message telling you to bring the sword back to the Guardian of Mhoire statue. Talk to the Guardian to complete the trial.
+• Note: If you hand the sword to the wrong statue, simply speak with the Guardian of Mhoire again to get a new sword and start again.
+• Return the sword to the Guardian of Mhoire, and if you've done the test correctly, you will receive a message indicating you have passed the test and been awarded the title reward.
+## Part 2: The Great Hall - Cleansing the Throne
+• Talk to the Shade of Antemy at the northeast tower drop to flag for the Mhoire Castle Great Hall Portal (across the room from him).
+• Enter the Mhoire Castle Great Hall Portal and you'll be in a series of rooms with various doors. Take the following:
+• South double door
+• NE double door
+• East then North corner
+• NW double door
+• NW double door
+• North then West corner (killable doors)
+• SW double door
+• Head south through the double door (killable doors), and enter the Mhoire Throne Room
+• Use the Ancient Throne to spawn the Shade of Lord Rytheran and a horde of his Wights.
+• Each person in your group must loot a Rytheran's Jeweled Ring (drops 9) from his corpse.
+• Note: For ranged characters this is solo-able, use the Throne and hop onto a pillar.
+• The Shade of Lord Rytheran (Undead, weak to fire/acid/pierceSB) will spawn along with numerous GY creatures.  The various GY creatures will respawn reather quickly in the spot they are killed. Make use of doors in the vicinity as you see appropriate.
+• Head back to the Northeast tower and speak to the Shade of Antemy to receive your rewards. NOTE: If you talk to Shade of Antemy he will take your Rytherean's Jewelled Ring in exchange for the reward.  You may need this ring for the Paragon Weapons Quest.
+• Use the keys in the the legendary chest room located with the Sealed Treasury Vaults beyond the Mhoire Throne Room. You must go back to the Great Hall and beyond the throne to use the keys.  Also note that the legendary chests are in separate rooms for each type of chest (Armor, Weapon, Magic).
+
+Notes
+• Important: If you die while fighting the Shade of Lord Rytheran, you will not be able to respawn him on your own.  If you speak to the Shade of Antemy, he will tell you that you must abandon the quest and try again in two weeks, or else go with someone else to spawn him.  At this point, your best bet is to get someone else to spawn the boss, and simply loot Rytheran's Jeweled Ring when you've killed him.
+• Similar to how ghosts used to not always drop bodies, the same issue seems to be true for the Flame Guardians, when they are winding up to cast and are killed there's no corpse.
+• The ring has a 2 week timer on pickup, but you must complete the three tower trials again before the Shade of Antemy will reward you for repeat runs. That is you can pick up the ring, but if you have not completed the three trials and used the throne, you will not be rewarded by Antemy (you can do the trials and use the throne after picking up the ring if you forget).
+• If you use the Ancient Throne but fail to kill Lord Rytheran you can run back (slow respawn), but you cannot activate the Throne to spawn him again. You must either get another character to spawn Lord Rytheran by using the Throne or talk to the Shade of Antemy to reset your quest entirely.
+## Videos
+|
+|
+## Opening Dialog
+Shade of Antemy tells you, "In life I was the Seneschal of House Mhoire. In ancient times I walked these halls and served Lord Cynreft Mhoire."
+  Shade of Antemy tells you, "When the vile Rytheran rained destruction on these halls he used the dark magic of his foul tome to corrupt the throne of house Mhoire."
+  Shade of Antemy tells you, "This corruption is bound to the throne and bears his likeness to mock us. This aberration brings despair to the spirits of this place."
+  Shade of Antemy tells you, "To destroy this corruption you must earn the purest flame by completing all three tests to prove your worth as a champion of House Mhoire."
+  Shade of Antemy tells you, "Fight your way to the top of each castle tower and complete the tests there. When you have completed all three return to me."
+## Northwest Tower
+Order changes each time you talk and is unique to each person that talks.
+
+  Your Mhoire Defender's mark burn with blue flame, and the eyes on this ancient statue burn with that same flame.
+  You hear a whisper in your head that says "Your test has begun."
+  Burning letters appear at the base of the statue that read:
+  DJZZKKE FBKV PTJ EKZCABKN MTNK
+  KLZB OJLNE CV TNEKN CD PTJN ZBTNK
+  XBK WCNDX DKKQ ELIZCVO WMLIKD XBLX NTLN
+  XBK VKUX ZNLDBCVO FLHKD TV DBTNK
+  XBK XBCNE WCVE DXNTVOKDX ITJVXLCV ZTNK
+  XBK MLDX XTJZB FCVED FBKNK WLMZTVD DTLN
+  RLVCDBIKVX WTN L ZBTCZK ITDX ATTN
+  DJZZKDD LVE XBKV C ILNQ XBK ETTN
+
+Translation, the 4 middle lines change order whenever you use the Guardian of Mhoire statue:
+Succeed when you decipher lore.
+Each guard in order is your chore.
+  The third seek dancing flames that roar.
+  The next hear crashing waves on shore.
+  The last find strongest mountain core.
+  The first touch winds where falcons soar.
+Banishment for a choice most poor.
+Success and then I mark the door.
+
+  You have chosen correctly. You must choose the next guardian.
+  You have chosen correctly. You must choose the next guardian.
+  You have chosen correctly. You must choose the next guardian.
+  You have chosen correctly the final guardian correctly!
+
+  Defender, you have succeeded in the Test of the Northwest Tower.
+  You have been granted the title Knight of the Northwest Tower!
+## Southwest Tower
+As you disturb the statue its eyes burn with flame. It's voice whispers in your head.
+  Guardian of Mhoire tells you, "As Lord Cynreft Mhoire looked for eight virtues in his knights, so will you seek purity in the flames of those virtues."
+  Guardian of Mhoire tells you, "To pass this test, you must purify the Sword of Virtue eight times before the sword crumbles to dust."
+  Guardian of Mhoire tells you, "The sword must be purified only in the flames specified by the test. It will bear no flame out of order."
+  Guardian of Mhoire tells you, "As you purify the sword in each flame, you will hear the name of a virtue where you must bring the sword next."
+  Guardian of Mhoire tells you, "Bring the purified sword back to me before it crumbles in five minutes."
+  Guardian of Mhoire tells you, "You have five minutes before the sword turns to dust."
+  Guardian of Mhoire tells you, "Burn the corruption from the sword until it is pure and return it to me."
+  Purify the Sword of Virtue in the Flames of Patience.
+
+  You allow Flames of Patience to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Courage.
+  You allow Flames of Courage to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Charity.
+  You allow Flames of Charity to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Humility.
+  You allow Flames of Humility to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Honor.
+  You allow Flames of Honor to examine your Mhoire Sword of Virtue.
+  Purify the Sword of Virtue in the Flames of Charity.
+  You allow Flames of Charity to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Patience.
+  You allow Flames of Patience to examine your Mhoire Sword of Virtue.
+  Corruption is burned away from the sword, but it is not yet pure.
+  Purify the Sword of Virtue in the Flames of Patience.
+  You allow Flames of Patience to examine your Mhoire Sword of Virtue.
+  The last of the corruption is burned from the Sword of Virtue.
+  At last, the Sword of Virtue is pure! Quickly, return it to the quest guardian.
+
+  Guardian of Mhoire tells you, "The Sword of Virtue is pure. You have succeeded in the Test of Virtue."
+  The Brand of Mhoire burns with blue flame.
+  You hand over all of your Mhoire Sword of Virtues.
+  You have been granted the title Knight of the Southwest Tower!
+## Southeast Tower
+As you disturb the statue its eyes burn with flame.  Its voice whispers in your head.
+  Guardian of Mhoire tells you, "Knights in the service of Lord Mhoire must be prepared to face death at any time."
+  Guardian of Mhoire tells you, "To pass this test, you must bear the Sword of Courage while you gather blue flame."
+  Guardian of Mhoire tells you, "Destroy the elementals and gather ten blue flames.  Return them to me before the sword crumbles in five minutes."
+  Guardian of Mhoire tells you, "You have five minutes before the sword turns to dust."
+  Guardian of Mhoire tells you, "Gather blue flame from the elementals before you and bring ten to me."
+  Guardian of Mhoire tells you, "As you touch the flames they will crystallize and you may gather them."
+
+  Guardian of Mhoire tells you, "You carry the Sword of Courage and bear ten blue flames. You have succeeded in the Test of Courage."
+  The Brand of Mhoire burns with blue flame.
+  You hand over all of your Mhoire Sword of Courages.
+  You hand over all of your Crystallized Blue Flames.
+  You have been granted the title Knight of the Southeast Tower!
+## Speaking to Shade of Antemy after completing the trials
+The corrupted spirit is very powerful. You might want to bring a group.
+  Shade of Antemy tells you, "In life I was the Seneschal of House Mhoire. In ancient times I walked these halls and served Lord Cynreft Mhoire."
+  Shade of Antemy tells you, "You have completed all three tests of the Champions of Mhoire! The guardians have imbued with with the purest magical flame."
+  Shade of Antemy tells you, "I can grant you passage to the inner halls of Mhoire Castle. Make your way into the throne room and use this flame on the Mhoire Throne."
+  Shade of Antemy tells you, "The corruption will not be able to bear the purity and will reveal itself. Destroy it and bring one of its corrupt signet rings to me as proof of your deed."
+## Speaking to Antemy after failing to kill Lord Rytheran
+Shade of Antemy tells you, "You have used the pure flame on the throne yet you do not bear the ring of the corrupt spirit that bears Rytheran's visage."
+  Shade of Antemy tells you, "The flames granted by the tests have been consumed, and yet the throne remains corrupted for the spirit bears all the rings."
+  Shade of Antemy tells you, "Although you have failed in your attempt you may still yet succeed by joining another champion who bears the power of the three tests of Mhoire."
+
+Mark the quest failed and try again in two weeks, or aid another champion to earn the ring?
+## Rewards Dialog
+Shade of Antemy tells you, "In life I was the Seneschal of House Mhoire. In ancient times I walked these halls and served Lord Cynreft Mhoire."
+  You hand over 10 of your Rytheran's Jeweled Rings.
+  Shade of Antemy tells you, "Well done, champion and defender of House Mhoire. You have cleansed the throne of House Mhoire, and countless spirits within these halls rest peacefully."
+  Shade of Antemy tells you, "You have proven yourself a hundred fold, and I am in your debt. The corruption will remain clear of the throne for some time. Take these items as thanks."
+  You have been awarded the title Champion of House Mhoire!
+  You've earned 1,695,225,700 experience.
+  You've earned 15,000 Luminance.
+  Shade of Antemy gives you 2 Ancient Mhoire Coins.
+  Shade of Antemy gives you Legendary Key.
+## Using the Ancient Throne
+As you touch the throne blue fire erupts from your body!
+  As blue fire burns on the throne a cry of rage rises in the throne room.
+## Speaking to Antemy with a Full Pack
+Shade of Antemy tells you, "In life I was the Seneschal of House Mhoire. In ancient times I walked these halls and served Lord Cynreft Mhoire."
+  You need at least two free pack spaces to complete this quest.
+## Repeat Timer
+Shade of Antemy tells you, "In life I was the Seneschal of House Mhoire. In ancient times I walked these halls and served Lord Cynreft Mhoire."
+  Shade of Antemy tells you, "The destruction of the corrupt spirit of the throne was a great task. My thanks go out to you."
+  You may only complete this quest once every two weeks.
+@@102
+## Overview
+• Singularity Bore flags you to be able to use the portal to Singularity Caul. Flagging consists of killing The Guardian of the Singularity. There are 4 possible routes to different Guardians.
+• The number of chain casting enemies can become overwhelming if you are not near maxxed magic defense. One way to accomplish this quest easily if your buffed magic defense is already around 250 to use a magic defense rare boosting magic defense to approximately 500. Almost no spells will get through a magic defense of 500 which makes killing the Guardian a matter of finishing before the 15 minutes on the rare are up.
+## Walkthrough & Notes
+• You need to obtain the kill on the Guardian of the Singularity to be flagged for Caul. There are 4 Guardians available in the dungeon.
+• From drop, go S and jump down a pit (two traps, a mana blight and a lightning bolt one)
+• After the jump, go either W or E, next either N or S. At the end, each room will hold a Guardian.
+• The shortest run is to go W, next S. Enemies in the Southwest route consist of Drudge Bloodletters, Ascendant Drudges, and various high level virindi.
+• Kill the Guardian of the Singularity, and loot the Quintessence Sickle from his corpse.
+• Once the guardian is dead you are flagged after you get the message about only opening the path to your doom.
+• You can now access Singularity Caul from the hall north of the dungeon drop. For the Caul island recall spell complete the Singularity Recall quest.
+## Items
+• Quintessence Sickle
+## Defeating the Guardian of the Singularity
+The Virindi's cloak seems to boil, as if a thousand insects were seeking to escape before it collapses. The dying Virindi shares its final thoughts with you: "Your life is forfeit, human.  You simply do not know it yet.  In killing me, [Player Character Name] you have gained access to your doom."
+@@103
+## Overview
+Quest to destroy a replica of the powerful Soul Crystal that was once found in the Caulnalain Chamber.
+
+;Prerequisites
+• Retrieve a Caulnalain Key as a trophy from Shadow Lieutenants, Sinister Shadows and Lesser Void Knights. You can find Lieutenants in the Caulnalain dungeon itself.
+## Walkthrough & Notes
+• Once you portal in, jump down into the area below using either the east or west room, it doesn't matter which.
+• At the bottom go into the south west room and head down the passage, once you reach the T section head left and then take the second left turn heading south.
+• You will come to a room with green lighting in two corners, take the east passage from this room and just follow the path all the way to the room with the Caulnalain Gate. You will find that the gate is just metres away from the pit you dropped into at the start.
+• Use a Caulnalain Key on the gate to receive a Caulnalain Portal Gem.
+• After using the portal gem, head up the slope to the doorway and go right. Follow the left wall down the corridor to the first drop. (Careful, this is a decently long drop). Now exit the room going right and follow the right wall to the second drop and jump down. Now take the east exit from the room and turn left at the fork. Follow this corridor all the way to the Caulnalain Crystal.
+• Note: The Caulnalain Crystal has high regeneration and a decent amount of hit points for a quest of this level. It also heals itself and drains your health.
+• Once you have defeated the crystal loot a gem (it drops 5 in total).
+• Go to Al-Arqas for the turn-in. There are 3 NPCs on the roof of the building at (31.3S, 13.5E). Each one gives a different reward (See Rewards table below).
+
+;Notes
+• The untranslated text, Throbbing Lump, is dropped by the Caulnalain Shadow Leader in the Caulnalain Chamber.
+• If you continue on into the sections behind the Caulnalain Crystal you will find lots of areas that spawn Crystal Spurs. The Spurs drop Tiny Shards, which can be given to Gersan the Sureshot for 30 Bundle of Crystal Arrowheads. The arrowheads can be used to fletch ammunition for crystal missile weapons.
+@@104
+## Walkthrough & Notes
+• Head to the Penguin Cave Hatchery located at 94.2N, 51.7W.
+• Route: Silyun to Plains of Ruin at 87.7N, 69.7W.
+• In the upper levels you will see Cave Penguins, they will eventually drop a Cave Penguin Egg.
+• In the lower levels you will find Great Cave Penguins, and like the smaller versions, they drop the Great Cave Penguin Egg.
+• Hand in the Great Cave Penguin Egg to receive experience and a Cave Penguin Cake.
+• Hand in the Cave Penguin Egg to receive a random reward (repeat timer?).
+@@105
+## Overview
+;Prerequisites
+• In order to start this quest, you must have completed the Investigate the Factions quest, which allows you to preview each faction. Once you have decided to join the Celestial Hand, this quest will make you a member.
+## Walkthrough & Notes
+• Talk to Kirina of the Celestial Hand in Hebian-to.
+• Head to the Corrupted Catacombs at 23.9S, 54.1E near Sawato. If you will be taking a group, you can tie to the surface portal just inside Empyrean Foundry at 25.1S 54.1E to make a much shorter run.
+• The place is somewhat of a maze so you might have to backtrack.  From the entrance turn right then left and then right and right again. You will be at a place with two ramps down. take the right one and follow the left wall down, after the double down ramp go right until you find a Slimy Key on the ground.
+• Once you have the key, you need to backtrack to the place with the 2 ramps down. (can also portal recall and reenter the dungeon if you get lost) this time take the left ramp and follow the right wall into the sclavus section until you see a locked door, use the Slimy Key on the door to unlock it.
+• Once through the door, grab the Corrupted Mana Shard from the pedestal.
+• Return the shard to Kirina of the Celestial Hand to be initiated into the Celestial Hand faction.
+• Use the Initiate's Treasure Key to loot one of the four chests inside the Celestial Hand Stronghold (Armor Quartermaster's Chest, Equipment Quartermaster's Chest, Weapon Quartermaster's Chest, Researcher's Chest).
+
+Notes
+• The Corrupted Mana Shard will only last 1 hour before turning to dust so you must hand it in to Kirina of the Celestial Hand within 1 hour of picking it up.
+• Once initiated, you can now use the portal to the Celestial Hand Stronghold located next to Kirina.
+@@106
+## Overview
+Help the Huntsman of Silyun find Oswald, the infamous assassin, and gain an additional Skill Credit.
+
+• The Huntsman of Silyun will ask you to bring him a Abhorrent Eater Jaw, Ravenous Eater Jaw or Insatiable Eater Jaw before he will let you help him.
+• The recommended jaw is the Abhorrent Eater Jaw since it's the easiest to retrieve, from the Abhorrent Vault at 88.5N, 50.3W.
+## Part 1: Lugian Ice Tunnels
+• After you have handed the jaw to the huntsman, he will send you to the Lugian Ice Tunnels at 93.3N, 50.1W.
+• Route: Silyun to Plains of Ruin portal at 87.7N 69.7W.
+• From the drop in Lugian Ice Tunnels, stick right until you come to a squarish room with tunnels leading off to the north and to the south.
+• Go south and you'll come to a large room that has a corpse in an alcove on the south wall. Loot the Note to Alvirre off the Corpse and return it to the Huntsman of Silyun (If you took the Plains of Ruin portal use portal recall and take the Silyun portal at 90,6N 51.0W - right infront of you).
+## Part 2: Ruschk Icehold
+• Again, take the Plains of Ruin portal at 87.7N 69.7W in Silyun and run south to Ruschk Icehold at 87.3N 51.8W. (You can also take the surface portal in 90 Eaters if you know someone with that tie.)
+• Stick left from the drop and in the last large room there is another corpse in an alcove on the south wall. Loot Varette's Orders from the corpse and return it to the Huntsman of Silyun (If you took the Plains of Ruin portal use portal recall and take the Silyun portal at 90,6N 51.0W - right infront of you).
+## Part 3: Viamontian Royal Prison
+• Go to Eastwatch through Town Network, (Annex, last portal on the left side) then run north to the Viamontian Royal Prison at 92.0N 41.6W.
+• From the drop stick to the middle until you come to a room with an acid pit in the middle, go north to a small room where you'll go east, continue east until you come to a large L shaped room, there's a small hallway leading up in the middle of the room where you'll find a lever that opens a door on the far east side of the room. Use the lever and go through the door and continue east until you come to a T intersection, go north to a green room, there's two hidden walls here. Use the hidden wall on the east wall near the NE corner of the room.
+• Past several doors is the Royal Prison Warden who drops the Prison Warden's Orders and Prison Warden's Key. Use the key to open the Prison Warden's Chest that contains the Seven Habits of Effective Adventurers and Oswald's Prison Journal.
+• Near the chest is a lever that opens the door to the prison cell to the north across the large acid pit. Use the lever then from the top level jump across to the platform before the cell door. On the Prison Guard's Corpse in the cell is a Note to a generous host.
+• Return to Silyun and give Huntsman of Silyun first Oswald's Prison Journal, then give him the Seven Habits of Effective Adventurers, he will then award your bonus Skill Credit. (Note there's no explicit message regarding the credit, your credits just go up by one when you hand the 2nd book).
+@@107
+## Overview
+Uncover more of the alliance between the Renegade Tumeroks and Lugians and the Burun.
+
+When this quest was first added, Royal Guard Gabrielle had a specific rumor related to the starting location. In its current state, there is very little information to get you started on this quest. Gabrielle will tell you the general area where the dungeon may be found, but the majority of her dialog is related to the Noble Weapons Quest.
+## Walkthrough & Notes
+• Speak to Royal Guard Gabrielle at 10.5N, 58.2E in Rithwic. She will tell you the general areas where six different renegade/burun locations may be found, including this one.
+• Go to the Renegade Stronghold at 34.4S, 64.8E near Shoushi.
+• Route: Town Network to Shoushi, run west to the West Shoushi Outpost and continue west to the Fycheck Outpost.
+• From the dungeon drop, take the first left (west) at the 4-way intersection. At the next intersection, take the left (south) hall. At the T intersection, take the left (west) again. From here the dungeon is linear.
+• In the final room, grab the Strong Iron Key (Shoushi) off of the stone desk.
+• Once you have the key, exit the dungeon. Proceed to the Renegade Camp at 31.3S, 58.9E.
+• Route: Town Network to Sawato, run south to the camp.
+• Use the key to unlock the Renegade Chest. Loot the chest to obtain your rewards:
+• Chorizite Veined Shield
+• Refined Chorizite Chunk
+• Chorizite Ore
+• Use a Mortar and Pestle on the Refined Chorizite Chunk to obtain 20 Ground Chorizite.
+@@108
+## Walkthrough & Notes
+• Travel to the Withered Atoll Lugian Mine.
+• Pick up a Lugian Pick Axe off the floor near the NPCs.
+• Venture into the mine use the axe on Ore Deposits until you have collected 50 Chunk of Ore and return them to the Mine Foreman for your reward.
+
+Notes
+• A maximum of 250 ores can be turned in every 20 hours for a maximum reward of 5 mmds.
+## Opening Dialog
+Mine Foreman tells you, "The mines have been shut down and it's costing us in pyreal."
+  Mine Foreman tells you, "Our contracted miners get paid if we're getting ore or not."
+  Mine Foreman tells you, "If you're in the mine bring a pick axe, you'll need it to look around."
+  Mine Foreman tells you, "I'll accept a stack of fifty ore in exchange for its trade note value."
+## Lugian Miners
+Lugian Miner tells you, "This mine has proven to be an excellent source of ore, it's a shame we're not allowed to mine it."
+
+  Lugian Miner tells you, "I hear they found something in the tunnels, we've been ordered to halt all mining."
+
+  Lugian Miner tells you, "Enough talking."
+## Rewards Dialog
+You allow Mine Foreman to examine your Chunk of Ore.
+  Mine Foreman tells you, "Looks like you're quite the miner."
+  You hand over 50 of your Chunks of Ore.
+  Mine Foreman tells you, "Take this as compensation for the ore and your hard work."
+  Mine Foreman gives you Trade Note (250,000).
+
+  You allow Mine Foreman to examine your Chunk of Ore.
+  Mine Foreman tells you, "We don't accept small parcels of ore, this is a large operation."
+  Mine Foreman tells you, "You will only be paid for stacks of fifty ore."
+@@109
+## Overview
+Climb to the aerie of the Viridian Deru Tree.
+
+;Prerequisites
+• A buffed Jump skill of around 630 is recommended for this quest.  It is possible to complete with a much lower jump skill, but not without special tactics.
+## Walkthrough & Notes
+• To reach the Viridian Deru Tree, you must first traverse the forest of the Viridian Rise.  This typically requires a group and a minimum of 1 hour to complete.
+• At the Deru Tree are a series of platforms surrounding the tree.  You must simply jump from one to another until you reach the top.  There are more than 30 jumps that must be completed.
+• Speak with Doriathazaar to receive your rewards.
+## Video
+Tree Jumping Video by Hotshot
+http://vimeo.com/hotshot/anekshaywoods
+## Rewards Dialog
+|Doriathazaar tells you, "You have climbed far to reach our aerie. That is quite an effort."
+|Doriathazaar tells you, "Perhaps you would take the Infused Amber I have gathered to Kervim'telek so it might heal and purify the great tree?"
+|Doriathazaar gives you 100 Infused Amber Shards.
+
+|Doriathazaar tells you, "Have returned to visit me, or has the magnificent view lured you back up to our aerie?"
+}}
+@@110
+## Overview
+• The Clutch of Kings is a series of six parts, that each stand alone as individual quests.  Each quest has its own rewards and title, but if you complete all six, there are some additional rewards.
+• Each of the six Burun Kings drops a hide as a reward.  Save them if you wish to earn the title of Kingslayer (see Walk Through).
+## Walkthrough & Notes
+• Complete each of the following quests from the Clutch of Kings series (order of completion does not matter):
+• Reeshan
+• Kiree
+• Broodu
+• Keerik
+• Rehir
+• Browerk
+• Once you've defeated all 6 of the Burun Kings, speak to Guard Devon at 25.7N, 48.9E in Cragstone to receive XP and a random piece of Noble Armor.
+• If you've saved the hides from all 6 of the kings, combine them in the following order to create the complete Combined Kukuur Hides: Kiree's Hide + Reeshan's Hide + Kiree's Hide + Broodu's Hide + Keerik's Hide + Rehir's Hide + Browerk's Hide.
+• Hand the Combined Kukuur Hides to Guard Devon to receive a Burun Kukuur Floatee, Mana Forge Key (125+), and the title of Kingslayer!
+## Dungeons & Maps
+See individual Burun King quest pages.
+@@111
+## Overview
+• This is the third of six quests in the Clutch of Kings, or  Burun Kings, series of quests.
+• It is broken up into four parts; a dungeon, a puzzle, another dungeon, and finally the boss, Broodu.
+• The trophy is acquired from the ground after killing the boss.
+• It is then taken to Cragstone, and given to Guard Hamdyn for your reward(s); or can be saved for the Clutch of Kings series.
+• You will be facing Burun Ruuks and Burun Guruks in both dungeons and with the boss.  All the monsters are commonly weak to frost and additionally a Critical Strike weapon will be needed for the boss fight.
+## Part 1: Depth's of Liazk Itzi's Temple
+• From Xarabydun, run to the temple  at 40.8S, 11.9E and speak to the Watcher of the Dead to be portaled into the Depth's of Liazk Itzi's Temple.
+• From the drop, jump down and take the North exit. From here, hug the wall left for the rest of the dungeon, with the only obstacle being a lever activated door in the first large room:
+• In the first large room you come to, open the Southeast door by entering the room on the East wall and pulling the lever inside. The entrance to the East room is activated by floor plates on either side of the door.
+• When you reach the end of the dungeon, use the Portal Gateway to be sent to the Secrets of Liazk Itzi's Temple.
+## Part 2: Secrets of Liazk Itzi's Temple
+• From the drop, pull one of the 3 levers in front of you, which will determine the following sequence of levers you will pull:
+• Pull lever 0 1 1 2 3 5, then pull 8, 13, 21, 34 and 55.
+• Pull lever 3 1 4 1, then pull 5, 9, 2, 6 and 5.
+• Pull lever 2 3 5 7 11, then pull 13, 17, 19, 23 and 29.
+• If you succeed, you'll be portaled in front of an exit portal which leads to Liazk Itzi's Temple, take it.
+• Note: If you fail, you'll be portaled to the beginning, where you'll have to start over again.
+## Part 3: Liazk Itzi's Temple
+• From the drop, head East and hug the left wall all the way to the end, there are no levers are misdirections in here.
+• At the end, you'll find a hallway on the West wall, which leads to a Portal Gateway.   The device leads to Broodu, the boss.
+• Before using the device, there are several things to know before going into the fight with Broodu, review these tactics:
+• Do not debuff him, he counters most debuffs.
+• Disband your fellowship before going into battle. Broodu casts Fellowship Debuffs, so you lessen the chance to be debuffed when not in a fellowship.
+• If you are swallowed (portaled into Broodu's stomach), quickly switch to a Critical Strike weapon, and attack his Stomach Wall on full speed.  You have only have a percent chance of escaping his stomach when you land a critical hit.
+• If you're a mage, use wall spells for a greater chance to critical hit.
+• Once everyone is ready, use the Portal Gateway to be porataled into the Center of Liazk Itzi's Temple (hot drop).
+## Part 4: Center of Liazk Itzi's Temple
+• When you portal in, you'll immediately be attacked by Burun, and Broodu is just to the North.
+• Kill Broodu using frost weapons/bows and Tusker Fists or Frost Wall.
+• : Note: Do not debuff Broodu, he will counter. See above for tactics.
+• Once you kill Broodu, loot Broodu's Hide from the floor.
+• Head to Cragstone, and speak to Guard Hamdyn at 25.7N, 48.8E for your XP, Mana Forge Key (125+), and random reward.
+• Hand Broodu's Hide to Guard Hamdyn for the title of Broodu Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@112
+## Overview
+• This is the last of six part Clutch of Kings quest series.
+• The quest consists mostly of Burun, so frost weapons are recommended.
+## Part 1: Xi Ru's Island
+• Speak to the Watcher of the Dead to be portaled to Xi Ru's Island.
+• Note: If the Watcher of the Dead is not there, this means the quest is in progress by another group, and you must wait until the 3 hour timer is up.
+• Note 2: If you cannot enter a font portal, the statue will not speak with you, or you cannot enter the portal that is summoned in the floating tower, you just need to speak to the Watcher of the Dead in Ayan again to refresh your flag.
+
+• To setup this quest, there are four Sealed Valves that must be opened; each is located at the bottom of one of the four "Font Dungeons". This preparation can be completed ahead of time by 1 high level person with Lockpick.
+## Steamy Font (North)
+• Enter the Steamy Font at 91.1S, 89.6E
+• From the drop, go North and take your second Right, and head up the ramp.
+• Work your way up the ramps until you reach a locked gate. Unlock it, and flip the lever inside.
+• Backtrack the drop and jump down, through the now open gate in the floor.
+• From here, Take the North ramp down and follow the ramps down to the bottom floor.
+• Pick the locks to the East and West doors, and flip the levers inside each.
+• Backtrack to the drop, and now take the West ramp down and follow the ramps down to the bottom floor.
+• Use the Sealed Valve on the West side of the room, then take the exit portal to the East.
+## Balmy Font (South)
+• Enter the Balmy Font at 91.5S, 89.7E.
+• From the drop, go South and take your second Left, and head up the ramp.
+• Work your way up the ramps until you reach a locked gate. Unlock it, and flip the lever inside.
+• Backtrack the drop and jump down, through the now open gate in the floor.
+• From here, Take the North ramp down and follow the ramps down to the bottom floor.
+• Pick the locks to the North and South doors, and flip the levers inside each.
+• Backtrack to the drop, and now take the West ramp down and follow the ramps down to the bottom floor.
+• Use the Sealed Valve on the West side of the room, then take the exit portal to the East.
+## Humid Font (East)
+• Enter the Humid Font at 91.3S, 89.8E
+• From the drop, go South and take your second Right, and head up the ramp.
+• Work your way up the ramps until you reach a locked gate. Unlock it, and flip the lever inside.
+• Backtrack the drop and jump down, through the now open gate in the floor.
+• From here, Take the North ramp down and follow the ramps down to the bottom floor.
+• Pick the locks to the North and East doors, and flip the levers inside each.
+• Backtrack to the drop, and now take the West ramp down and follow the ramps down to the bottom floor.
+• Use the Sealed Valve on the West side of the room, then take the exit portal to the East.
+## Muggy Font (West)
+• Enter the Muggy Font at 91.5S, 89.4E
+• From the drop, go North and take your second Left, and head up the ramp.
+• Work your way up the ramps until you reach a locked gate. Unlock it, and flip the lever inside.
+• Backtrack the drop and jump down, through the now open gate in the floor.
+• From here, Take the North ramp down and follow the ramps down to the bottom floor.
+• Pick the locks to the North and East doors, and flip the levers inside each.
+• Backtrack to the drop, and now take the West ramp down and follow the ramps down to the bottom floor.
+• Use the Sealed Valve on the West side of the room, then take the exit portal to the East.
+## Font Guardian (Font Tower)
+• At this point, all 4 Sealed Valves should be open and the quest is now live.  The rest of the group should join you at this point.
+
+• When the group is ready, everyone should run to the top of the Font Tower at 91.3S, 89.5E, and jump to the adjacent floating platform to the south where the Font Guardian is located.
+• After everyone has made the jump, one person should talk to the Font Guardian, and everyone should use the portal to Qin Xikit's Hidden Crown, that spawns down the stairs.
+• The portal remains open for 20 minutes.
+## Part 2: Qin Xikit's Hidden Crown
+• From the drop, pull the lever on the south wall, and then head North into the room ahead.
+• ONE person should now use the Ensorcelled Dais, which will give them Qin Xikit's Crown and spawn several Ancient Sentinels and an Ancient Defender (Ghosts).
+• Kill the Ancient Defender, and then head through the door that opens to the North, and down the ramp (either direction).
+• Use the lever on the south wall, and then enter the room to the North.
+• The person who has Qin Xikit's Crown must hand it to the Enchanted Dais in this room, which will spawn a portal to Qin Xikit's Island.  Take it.
+## Part 3A: Qin Xikit's Island
+• From the drop, run Northwest until you reach a large temple.
+• Run to the top of the temple, go inside, and shift-jump down to the bottom.
+• To activate the Portal Device, all 4 eyes (north, south, east, west) must be used one time. Be careful, each time you use an eye, you will receive 5% vitae.
+• Have 4 separate people each use one eye in order to spread the vitae around.
+• Once all 4 eyes are used, head back to the middle and use the Portal Device to be portaled to Qin Xikit's Antechamber.
+## Part 3B: Qin Xikit's Antechamber
+• From the drop, take the hallway on the North wall. Hug the right wall, and work your way through the dungeon until you come to another Portal Device.
+• Note: There are two spots in the dungeon where you'll have to flip levers/floor plates in order to open doors. See the map for more info.
+• Use the Guardian statue that is located just to the right of the Portal Device (NOT the Portal Device itself) to be portaled into the Secrets of Qin Xikit's Temple.
+## Part 4: Secrets of Qin Xikit's Temple
+• From the drop, jump down into the pit in front of you and move into the next room.
+• All must pick up an Empty Water Skin from the floor, and fill it with 6 pints of blood by using it on the Pool of Blood 6 times.
+• Once your Water Skin has 6 pints, hand it to the West Sacrificial Statue to pass the trial.
+• Note: You can also fill the Water Skin with 9 or 10 pints of blood and hand it to the East or South Statues, respectively.
+• Once you've passed the trial, go to the South room, jump down into the pit, and use the Exit Portal to go to Qin Xikit's Temple.
+## Part 5: Qin Xikit's Temple
+• From the portal drop, hug the left wall all the way to the end of the dungeon, where you'll find a Guardian statue.
+• Note: Once you pass through the octagonal type room, and go through a short narrow hallway, you'll need to descend a 2nd ramp. See the map for details.
+• Use the Guardian to be portaled into Qin Xikit's Tomb.
+## Part 6: Qin Xikit's Tomb
+• From the drop, use the Sarcophagus of High Matriarch Qin Xikit on the North wall, which will give you the Ancient Armored Helm, a piece of Ancient Armor.
+• Use the Portal Device on the West wall to be portaled into Qin Xikit's Receiving Chamber, the last dungeon.
+• Note: You will receive 5% vitae upon using the Portal Device.
+## Part 7: Qin Xikit's Receiving Chamber
+• Work your way North through the dungeon to the end, where you'll find the end boss, Browerk, sitting in his throne room.
+• Note: If you choose, you can work off vitae in the first part of the dungeon before reaching the boss.
+• There are several things to know before going into the fight with Browerk, review these tactics:
+• Do not debuff him, he counters most debuffs.
+• Disband your fellowship before going into battle. Browerk casts Fellowship Debuffs, so you lessen the chance to be debuffed when not in a fellowship.
+• If you are swallowed (portaled into Browerk's stomach), quickly switch to a Critical Strike weapon, and attack his Stomach Wall on full speed.  You have only have a percent chance of escaping his stomach when you land a critical hit.
+• If you're a mage, use wall spells for a greater chance to critical hit.
+• Once you kill Browerk, loot Browerk's Hide from the floor.
+• Speak to Guard Haigh at 25.7N, 48.9E in Cragstone for your XP and random reward.
+• Hand Browerk's Hide to Guard Haigh for the title of Browerk Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@113
+## Overview
+• This is the fourth of six quests in the Clutch of Kings, or Burun Kings, series of quests.
+• You will be facing Burun Ruuks and Burun Guruks in both dungeons and with the boss.  All the monsters are commonly weak to frost and additionally a Critical Strike weapon will be needed for the boss fight.
+## Part 1: Depth's of Hizk Ri's Temple
+• Speak to the Watcher of the Dead to be portaled into the Depth's of Hizk Ri's Temple.
+• Take the Northeast exit from this room, noticeable by a broken in Falatacot door sitting at an angle in the hall.
+• Right away you will come to a door beyond an intersection, head through the door and at the end of the path beyond it turn to your left and head into the passage next to you. Head through the door here and down the ramp.
+• You will now be in a rather large room with many exits. The exits on the East and West walls both lead to rooms with levers inside, hit them to open doors back inside the big room, you can get into the rooms via plates on the floor that open the doors (there are plates inside the rooms that close the doors too, so be wary of them when you run back out).
+• Take either door (You only need one) on the South wall and then head up the ramp past the door to get to the portal.
+## Part 2: Secrets of Hizk Ri's Temple
+• From the drop, walk to one of the 4 Shell Tables throughout the room.
+• Use the table, and then watch as the cups switch positions randomly, always keeping an eye on which cup is covering the shell.
+• Tip: Move your camera into aerial mode in order to get a better view of the movements.
+• Once the cups stop moving, pick up shell from the floor that most represents where it is on the table, then hand it back to the Shell Table:
+• Left Shell
+• Center Shell
+• Right Shell
+• If you receive a success message, take the portal on the north wall to move on to the next part.
+• Note: If you fail, talk to the Shell Table in order to attempt to solve the puzzle again.
+## Part 3: Hizk Ri's Temple
+• From the drop, head East and hug the left wall all the way to the end (make sure to head down in the grated area), there are no misdirections other than that, and no levers.
+• At the end, you'll find a hallway on the east wall, which leads to a Portal Gateway. The device leads to Keerik, the boss.
+## Part 4: Center of Hizk Ri's Temple
+• The drop is hot so check your buffs before entering.
+• Keerik can be seen across the room and will attack when he or his minions are attacked.
+• Once you kill Keerik, loot Keerik's Hide from the floor.
+• Speak to Guard Sorchia at 25.7N, 48.9E in Cragstone for your XP and random reward.
+• Hand Keerik's Hide to Guard Sorchia for the title of Keerik Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@114
+## Overview
+• This is the second of six quests in the Clutch of Kings series.
+• Frost weapons are recommended.
+## Part 1: Depth's of Ixir Zi's Temple
+• Speak to the Watcher of the Dead to be portaled into the Depth's of Ixir Zi's Temple.
+• Jump down and take the South exit.  From here, hug the wall left for the rest of the dungeon, with the only obstacle being a lever activated door in the first large room:
+• In the first large room you come to, open the Southeast door by entering the room on the East wall and pulling the lever inside. The entrance to the East room is activated by floor plates on either side of the door.
+• When you reach the end of the dungeon, use the Portal Gateway to be sent to the Secrets of Ixir Zi's Temple.
+## Part 2: Secrets of Ixir Zi's Temple
+• From the drop, pick up a Clue Card from the floor.  Upon picking it up, you will receive a clue in green text.
+• Use the clue to determine the answer, then pick up the colored ball that matches it.
+• Note: If you pick up the wrong ball, you will have to wait 2 minutes while your timer expires.
+• Hand to Clue Card and the colored ball to the Arbiter to pass the test, then take the exit portal to be sent to Ixir Zi's Temple.
+
+|It's also a fruit.
+|Orange Ball
+|It's that thing you read me yesterday, between me and you.
+|Red Ball (Kiree)
+|The answer comes to me when I yell "OW!"
+|Yellow Ball (Kiree)
+|The answer is at the short end of the rainbow.
+|Violet Ball
+|The answer is green.
+|Green Ball (Kiree)
+|The answer is sad.
+|Blue Ball (Kiree)
+|The answer starts after you ...
+|Violet Ball
+|What is: I doing.
+|Indigo Ball
+## Part 3: Ixir Zi's Temple
+• From the drop, head East and hug the left wall all the way to the end, there are no levers or misdirections in here.
+• At the end, you'll find a hallway on the West wall, which leads to a Portal Gateway.   The device leads to Kiree, the boss.
+• Before using the device, there are several things to know before going into the fight with Kiree, review these tactics:
+• Do not debuff him, he counters most debuffs.
+• Disband your fellowship before going into battle. Kiree casts Fellowship Debuffs, so you lessen the chance to be debuffed when not in a fellowship.
+• If you are swallowed (portaled into Kiree's stomach), quickly switch to a Critical Strike weapon, and attack his Stomach Wall on full speed.  You have only have a percent chance of escaping his stomach when you land a critical hit.
+• If you're a mage, use wall spells for a greater chance to critical hit.
+• Once everyone is ready, use the Portal Gateway to be porataled into the Center of Ixir Zi's Temple (hot drop).
+## Part 4: Center of Ixir Zi's Temple
+• When you portal in, you'll immediately be attacked by Burun, and Kiree is just to the North.
+• Kill Broodu using frost weapons/bows and Tusker Fists or Frost Wall.
+• : Note: Do not debuff Kiree, he will counter. See above for tactics.
+• Once you kill Kiree, loot Kiree's Hide from the floor.
+• Head to Cragstone, and speak to Guard Fassel at 25.7N, 48.8E for your XP, Mana Forge Key (125+), and random reward.
+• Hand Kiree's Hide to Guard Fassel for the title of Kiree Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@115
+## Overview
+• This is the first of six quests in the Clutch of Kings series.
+• Frost weapons are recommended.
+• Having melee/ranged weapons users against the final boss is strongly recommended. Boss is highly resistant to magic.
+## Part 1: Depth's of Izji Qo's Temple
+• Speak to the Watcher of the Dead to be portaled into the Depth's of Izji Qo's Temple.
+• From the drop, jump down and take the East exit.  From here, hug the wall left for the rest of the dungeon, with the only obstacles being two lever activated doors:
+• In the first large room you come to, you'll need to open the Southwest door, which is activated by a floor plate, inside the Western most head of a statue in the Southwest part of the room.
+• In the second large room you come to, open the Southeast door by entering the room on the East wall and pulling the lever inside.  The entrance to the East room is activated by floor plates on either side of the door.
+• When you reach the end of the dungeon, use the Portal Gateway to be sent to the Secrets of Izji Qo's Temple.
+## Part 2: Secrets of Izji Qo's Temple
+• From the portal drop, head north and use the Instructions (Sign), located on the East wall.  You will obtain three sets of marbles: Mixed Marbles, White Marbles and Black Marbles.
+• Once you have your marbles, go to the West wall and speak with the Bag labeled "Mixed", you'll get either a black or white marble (clue):
+• : Example: "You reach into the bag and pull out a black marble."
+• Now, depending on the marble you received in your clue, you'll need to hand the marbles in your pack to the appropriate bags:
+• Black marbles: Hand your Black Marbles to the Bag labeled "Mixed", Mixed Marbles to the Bag labeled "White", and your White Marbles to the Bag labeled "Black".
+• White marbles: Hand your White Marbles to the Bag labeled "Mixed", Black Marbles to the Bag labeled "White", and your Mixed Marbles to the Bag labeled "Black".
+• If you've done the task correctly, you'll receive a success message: "You have successfully determined the contents of all three bags!"
+• Note: If you fail, speak to the Instructions sign, and attempt the puzzle again.
+• Once complete, use the portal in the North wall to be portaled into Izji Qo's Temple.
+## Part 3: Izji Qo's Temple
+• From the drop, head East and hug the left wall all the way to the end, there are no levers are misdirections in here.
+• At the end, you'll find a hallway on the West wall, which leads to a Portal Gateway.   The device leads to Reeshan, the boss.
+• Before using the device, there are several things to know before going into the fight with Reeshan, review these tactics:
+• Do not debuff him, he counters most debuffs.
+• Disband your fellowship before going into battle. Browerk casts Fellowship Debuffs, so you lessen the chance to be debuffed when not in a fellowship.
+• If you are swallowed (portaled into Reeshan's stomach), quickly switch to a Critical Strike weapon, and attack his Stomach Wall on full speed.  You have only have a percent chance of escaping his stomach when you land a critical hit.
+• If you're a mage, use wall spells for a greater chance to critical hit.
+• Once everyone is ready, use the Portal Gateway to be porataled into the Center of Izji Qo's Temple (hot drop).
+## Part 4: Center of Izji Qo's Temple
+• When you portal in, you'll immediately be attacked by Burun, and Reeshan is just to the North.
+• Kill Reeshan using frost weapons/bows and Tusker Fists or Frost Wall.
+• Note: Do not debuff Reeshan, he will counter. See above for tactics.
+• Once you kill Reeshan, loot Reeshan's Hide from the floor.
+• Head to Cragstone, and speak to Guard Ellyon at 25.7N, 48.8E for your XP, Mana Forge Key (125+), and random reward.
+• Hand Reeshan's Hide to Guard Ellyon for the title of Reeshan Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@116
+## Overview
+• This is the fifth of six quests in the Clutch of Kings quest series.
+• Frost weapons are recommended.
+## Part 1: Depth's of Kivik Lir's Temple
+• Speak to the Watcher of the Dead to be portaled into the Depth's of Kivik Lir's Temple.
+• Jump down and take the West ramp up, and continue heading west until you reach a ramp down on the east wall.  Take the ramp down, then hug the wall left for the rest of the dungeon, with the only obstacle being a lever activated door in the first large room:
+• In the first large room you come to, open the Southeast door by entering the room on the East wall and pulling the lever inside. The entrance to the East room is activated by floor plates on either side of the door.
+• When you reach the end of the dungeon, use the Portal Gateway to be sent to the Secrets of Kivik Lir's Temple.
+## Part 2: Secrets of Kivik Lir's Temple
+• From the drop, pick up all 4 weapons lying on the ground.  Also, take note of weapons' colored counterparts hanging on the wall:
+• Once you have collected all 4 weapons, talk to the statue in the middle to be portaled to the first room.
+• Once inside, note the tint of the room.  Drop the weapon whose colored counterpart matches the tint, then talk to the statue to be portaled to the next room.
+• Blue Sword then drop Sword (Rehir)
+• Green Spear then drop Spear (Rehir)
+• Purple Axe then drop Axe (Rehir)
+• Red Mace then drop Mace (Rehir)
+• Continue this process until you are portaled into a square room with an exit portal.  Take the portal to complete the puzzle and enter Kivik Lir's Temple.
+## Part 3: Kivik Lir's Temple
+• From the drop, head East and hug the left wall all the way to the end, there are no levers are misdirections in here.
+• At the end, you'll find a hallway on the West wall, which leads to a Portal Gateway.   The device leads to Rehir, the boss.
+• Before using the device, there are several things to know before going into the fight with Rehir, review these tactics:
+• Do not debuff him, he counters most debuffs.
+• Disband your fellowship before going into battle. Rehir casts Fellowship Debuffs, so you lessen the chance to be debuffed when not in a fellowship.
+• If you are swallowed (portaled into Rehir's stomach), quickly switch to a Critical Strike weapon, and attack his Stomach Wall on full speed.  You have only have a percent chance of escaping his stomach when you land a critical hit.
+• Tip: If you're a mage, use wall spells for a greater chance to critical hit.
+• Once everyone is ready, use the Portal Gateway to be portaled into the Center of Kivik Lir's Temple (hot drop).
+## Part 4: Center of Kivik Lir's Temple
+• When you portal in, you'll immediately be attacked by Burun, and Rehir is just to the North.
+• Kill Broodu using frost weapons/bows and Tusker Fists or Frost Wall.
+• Note: Do not debuff Rehir, he will counter. See above for tactics.
+• Once you kill Broodu, loot Rehir's Hide from the floor.
+• Head to Cragstone, and speak to Guard Lo Pan at 25.7N, 48.8E for your XP, Mana Forge Key (125+), and random reward.
+• Hand Rehir's Hide to Guard Lo Pan for the title of Rehir Killer.
+• Note: Hold on to the hide if you are trying to obtain the Kingslayer title.  See the Clutch of Kings for more information.
+@@117
+## Walkthrough & Notes
+• From the drop run forward and take right turns until you find Ollar, Renegade Captain. Defeat him and take his Strong Iron Key (Stonehold). Now portal recall back to the entrance to save time.
+• This time head left until you reach a room with doors. Go through the doors heading north to the Renegade Chest.
+• Use the key on the chest for your rewards including the text, Mana Oil (Text).
+• The chest will cast a level VI fire spell when opened.
+## Items
+• Distilled Mana Potion (x100)
+• Coarse Hide Shirt
+@@118
+## Walkthrough & Notes
+• Talk to the listed Society Agent to start this quest.
+• Go the Direlands Gear Knight Invasion Area
+• Kill Gear Knights till you have collected 10 Pile of Gearknight Parts.
+• Return to your Society Agent for your reward
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Dark Reshan tells you, "The Gearknights in the Direlands must be destroyed."
+  Dark Reshan tells you, "Bring back parts from 10 of the Gearknights and I shall reward you."
+## Rewards Dialog
+You allow Dark Reshan to examine your Pile of Gearknight Parts.
+  You hand over all of your Piles of Gearknight Parts.
+  Dark Reshan tells you, "A solid blow to their forces. May they learn they are outnumbered and outclassed."
+  You've earned 10,000,000 experience.
+  You've earned 1,000 Luminance.
+  Dark Reshan gives you 10 Celestial Hand Commendation Ribbons.
+  Dark Reshan gives you 4 Celestial Hand Trade Tokens.
+
+  Dark Reshan tells you, "There seems to be no end to the Gearknights. I am sure we will need your assistance again soon."
+@@119
+## Overview
+;Prerequisites
+• You will need a Trade Note (100,000) to enter the quest location.
+• Step 5 requires Lockpick skill.
+• You only need to complete steps 4-6 once (not necessary for quest repeats).
+## Walkthrough & Notes
+• Give Olcris the trade note to receive a Knorr Portal Gem.
+• Complete the riddles from the Halls of Knorr:
+• A moth ate a word = Book
+• ... Empyrean steeped me in vats = Mead
+• A lonely wanderer = Kite Shield
+• Go south and enter the Collegium Occultus Anteroom.
+• Talk to Bailor, he'll give you a Broken Occultus Seal.
+• Give the seal to Roderick in the Mite Maze. (You will need the Lockpick skill to get to him.)
+• Return to the Seat of Knorr and enter the Anteroom again.
+• Talk to Bailor, he'll ask for a Void Crystal.
+• Enter the Collegium Occultus portal Head Mostly South and East until you reach Master Malsivir.
+• Defeat him and loot the Void Crystal and Malsivir's Journal.
+• Use the exit portal back down the hall you came down to return to Bailor and give him the Void Crystal. He'll give you the XP reward and hand back the crystal.
+• Balior will tell you to hand the crystal to Harlune, you will however have to bring it to Roderick who says he is acting on Harlune's behalf.
+• Give the Void Crystal to Roderick. He will give you Collegium Occultus Ring.
+@@120
+## Overview
+Also known as "Colosseum Flagging", the first 5 arena's of the Colosseum are usually only accessed by younger toons and/or those who wish to flag to be able to do the Colosseum Bosses.
+
+If you're interested in doing the tougher rooms beyond room 5, see the Advanced Colosseum Arena.
+## Walkthrough & Notes
+• Exchange five MMDs or one tier 1/2 rare gem for a Colosseum Ticket from the Colosseum Ticket Vendor.
+• Hand the ticket to the Master Arbitrator to flag the fellowship to enter the arena.
+• Enter the Colosseum Arena using the door to the left of the Master Arbitrator.
+• Progress through 5 rooms of the arena within 1 hour. See the room guide below to prepare for what creatures you will encounter in the standard arena.
+• You must use the exit door to have completed a room. For example, killing the spawn in room 4 then using the door and entering room 5 counts as having beaten 4.
+• Once your timer is up, speak to the Master Arbitrator to receive your rewards.
+
+;Rooms of the Colosseum Arena
+|rowspan=2 align=center|1
+|Spawn 1
+|
+• Iron Golem
+• Copper Golem
+• Granite Golem
+• Unstable Magma Golem
+|Spawn 2
+|
+• Risen Knight
+• Skeleton Lord
+• Skeleton Wraith
+• Lich Lord
+|rowspan=2 align=center|2
+|Spawn 1
+|
+• Innocent Doll
+• Pristine Doll
+• Contained Rift
+• Charge
+• Flamma
+• Flare
+• Frost
+• Gout
+|Spawn 2
+|
+• Banderling Berserker
+• Banderling Rogue
+• Banderling Striker
+•
+|rowspan=2 align=center|3
+|Spawn 1
+|
+• Tumerok Gladiator
+• Tumerok Priest
+|Spawn 2
+|
+• Crazed Zharalim
+• Demented Zharalim
+• Maddened Zharalim
+|rowspan=2 align=center|4
+|Spawn 1
+|
+• Black Phyntos Hive
+• Black Phyntos Swarm
+• Black Phyntos Wasp
+• White Phyntos Wasp
+|Spawn 2
+|
+• Altered Drudge
+• Augmented Drudge
+• Kerthump, the Ear Taker
+• Baktak, the Human Slayer
+|rowspan=2 align=center|5
+|Spawn 1
+|
+• Corrosion Wisp
+• Cursed Wisp
+• Fire Wisp
+• Stasis Wisp
+• Strife Wisp
+|Spawn 2
+|
+• Amethyst Gromnie
+• Brass Gromnie
+• Emerald Gromnie
+• Ruby Gromnie
+• Sapphire Gromnie

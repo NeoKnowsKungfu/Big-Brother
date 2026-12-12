@@ -1,0 +1,322 @@
+# Installs Tank and Big Brother into Pyreal's plugin shelf, the list on its Plugins screen; and, where there is
+# no Pyreal new enough for them, offers to download and unpack the Pyreal they were made for.
+# Run by the Big Brother Setup .cmd (I to install, U to undo, which puts the shelf back as it was before the first install.
+# It changes only %APPDATA%\Pyreal\plugin-shelf, navigation-hints.tsv (the portals Pyreal's travel knows)
+# and the plugins in %APPDATA%\Pyreal\plugins, and copies Big Brother's data folder to its new id's,
+# and copies what it changes to a backup folder first.
+param([switch]$Undo)
+
+$ErrorActionPreference = 'Stop'
+$Root    = Join-Path $env:APPDATA 'Pyreal'
+$Shelf   = Join-Path $Root 'plugin-shelf'
+$Loose   = Join-Path $Root 'plugins'
+$Record  = Join-Path $Shelf 'installed.json'
+$Ids     = @('network.dereth.tank', 'com.cyberchrist.bigbrother')
+$Backups = Join-Path $env:USERPROFILE 'Pyreal plugin backups'
+$Backup  = Join-Path $Backups (Get-Date -Format 'yyyy-MM-dd HHmmss')
+$Hints   = Join-Path $Root 'navigation-hints.tsv'
+$Utf8    = New-Object System.Text.UTF8Encoding($false)
+
+function Good($text) { Write-Host "   $text" -ForegroundColor Green }
+function Warn($text) { Write-Host "   $text" -ForegroundColor Yellow }
+
+# The id in a plugin folder's plugin.toml, or an empty string.
+function Get-PluginId($folder) {
+    $toml = Join-Path $folder 'plugin.toml'
+    if (-not (Test-Path -LiteralPath $toml)) { return '' }
+    $m = [regex]::Match([IO.File]::ReadAllText($toml), '(?m)^\s*id\s*=\s*"([^"]+)"')
+    if ($m.Success) { return $m.Groups[1].Value }
+    return ''
+}
+
+# Copies a folder to a place where there is none yet, and checks that every file came.
+function Copy-Folder($from, $to) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $to) -Force | Out-Null
+    Copy-Item -LiteralPath $from -Destination $to -Recurse -Force
+    $a = @(Get-ChildItem -LiteralPath $from -Recurse -File -Force).Count
+    $b = @(Get-ChildItem -LiteralPath $to -Recurse -File -Force).Count
+    if ($a -ne $b) { throw "Could not copy all of $from." }
+}
+
+# The shelf made the same as a backup of it.
+function Restore-Shelf($from) {
+    if (Test-Path -LiteralPath $Shelf) { Remove-Item -LiteralPath $Shelf -Recurse -Force }
+    Copy-Folder $from $Shelf
+}
+
+# Takes out the copies the first installer put in the plugins folder.
+function Undo-FirstInstaller {
+    $n = 0
+    if (Test-Path -LiteralPath $Loose) {
+        foreach ($d in @(Get-ChildItem -LiteralPath $Loose -Directory)) {
+            if ($Ids -contains (Get-PluginId $d.FullName)) {
+                Copy-Folder $d.FullName (Join-Path $Backup ('plugins\' + $d.Name))
+                Remove-Item -LiteralPath $d.FullName -Recurse -Force
+                Good ('Removed ' + $d.FullName)
+                $n++
+            }
+        }
+    }
+    if ($n -eq 0) { Good 'Nothing left over from it' }
+}
+
+
+# The Pyreal these plugins were made for, and where its Windows download is.
+$PyrealVersion = '0.5.0-preview.6'
+$PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
+$PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
+$PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'
+$Remembered    = Join-Path $env:LOCALAPPDATA 'Big Brother Setup\pyreal-path.txt'
+
+# A version as something sortable: major, minor, patch, then a release after every pre-release of it.
+function Get-VersionKey($v) {
+    $m = [regex]::Match([string]$v, '(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+))?')
+    if (-not $m.Success) { return $null }
+    $pre = $m.Groups[4].Value
+    $n = 0
+    $p = [regex]::Match($pre, '(\d+)$')
+    if ($p.Success) { $n = [int]$p.Groups[1].Value }
+    $rank = 1000000
+    if ($pre -ne '') { $rank = $n }
+    return ('{0:D4}.{1:D4}.{2:D4}.{3:D7}' -f [int]$m.Groups[1].Value, [int]$m.Groups[2].Value, [int]$m.Groups[3].Value, $rank)
+}
+
+# The version of a pyreal.exe, from its folder's name (pyreal-0.5.0-preview.6), as Pyreal's download unpacks; '' when
+# the folder doesn't say (Pyreal isn't started just to ask it).
+function Get-PyrealVersion($exe) {
+    $dir = Split-Path -Leaf (Split-Path -Parent $exe)
+    $m = [regex]::Match($dir, '\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?')
+    if ($m.Success) { return $m.Value }
+    return ''
+}
+
+# Every pyreal.exe in the usual places, newest first: { Exe, Version }.
+function Find-Pyreal {
+    $places = @()
+    if (Test-Path -LiteralPath $Remembered) { $places += Split-Path -Parent ([IO.File]::ReadAllText($Remembered).Trim()) }
+    foreach ($p in @([Environment]::GetFolderPath('MyDocuments'), [Environment]::GetFolderPath('Desktop'),
+            (Join-Path $env:USERPROFILE 'Downloads'), (Join-Path $env:LOCALAPPDATA 'Programs'),
+            'C:\Games', 'C:\Pyreal')) {
+        if ($p -and (Test-Path -LiteralPath $p)) { $places += $p }
+    }
+    $found = @{}
+    foreach ($p in $places) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $p -Filter 'pyreal.exe' -Recurse -Depth 3 -File -ErrorAction SilentlyContinue)) {
+            $found[$f.FullName] = $true
+        }
+    }
+    $list = @()
+    foreach ($exe in $found.Keys) {
+        $v = Get-PyrealVersion $exe
+        $list += [pscustomobject]@{ Exe = $exe; Version = $v; Key = (Get-VersionKey $v) }
+    }
+    return @($list | Sort-Object Key -Descending)
+}
+
+# Downloads and unpacks the Pyreal these plugins were made for; answers its pyreal.exe, or '' and says why.
+function Install-Pyreal {
+    $where = Read-Host "   Where should Pyreal go? Press Enter for $([Environment]::GetFolderPath('MyDocuments'))"
+    if ($where -eq '') { $where = [Environment]::GetFolderPath('MyDocuments') }
+    New-Item -ItemType Directory -Path $where -Force | Out-Null
+    $zip = Join-Path $env:TEMP $PyrealZip
+    try {
+        Write-Host "   Downloading Pyreal $PyrealVersion from GitHub (this can take a few minutes)..."
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -Uri $PyrealUrl -OutFile $zip -UseBasicParsing
+        if ((Get-Item -LiteralPath $zip).Length -lt 5MB) { throw 'the download is too small to be Pyreal' }
+        # Checked against the release's own list of checksums.
+        $sums = Join-Path $env:TEMP 'pyreal-SHA256SUMS.txt'
+        Invoke-WebRequest -Uri ($PyrealUrl -replace '[^/]+$', 'SHA256SUMS') -OutFile $sums -UseBasicParsing
+        $line = @([IO.File]::ReadAllLines($sums) | Where-Object { $_ -like "*$PyrealZip*" }) | Select-Object -First 1
+        if (-not $line) { throw 'the release lists no checksum for its Windows download' }
+        $want = ($line -split '\s+')[0].ToLower()
+        $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
+        if ($want -ne $got) { throw 'the download does not match the release''s checksum (it may be damaged); try again' }
+        Good 'Checksum matches the release'
+        Write-Host '   Unpacking...'
+        # Unpacked aside first, so it lands as one pyreal-<version> folder whatever the zip holds at its top.
+        $tmp = Join-Path $env:TEMP ('bb-pyreal-' + [guid]::NewGuid().ToString('N'))
+        Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
+        $top = @(Get-ChildItem -LiteralPath $tmp -Force)
+        $dest = Join-Path $where "pyreal-$PyrealVersion"
+        if (Test-Path -LiteralPath $dest) { throw "$dest is there already: rename or remove it, then run this setup again" }
+        # (Copied, not moved: the temp folder may be on another drive than where Pyreal goes.)
+        $from = $tmp
+        if ($top.Count -eq 1 -and $top[0].PSIsContainer) { $from = $top[0].FullName }
+        Copy-Folder $from $dest
+        Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+    } catch {
+        Warn ("Could not download Pyreal: " + $_.Exception.Message)
+        Warn "Download $PyrealZip yourself from $PyrealPage, right-click it, Extract All, then run this setup again."
+        $open = Read-Host '   Open that page now? (Y/N)'
+        if ($open -match '^[Yy]') { Start-Process $PyrealPage }
+        return ''
+    }
+    $exe = @(Get-ChildItem -LiteralPath (Join-Path $where "pyreal-$PyrealVersion") -Filter 'pyreal.exe' -Recurse -Depth 3 -File -ErrorAction SilentlyContinue |
+        Select-Object -First 1)
+    if ($exe.Count -eq 0) { Warn 'Pyreal was unpacked, but its pyreal.exe was not found.'; return '' }
+    $exe = $exe[0].FullName
+    New-Item -ItemType Directory -Path (Split-Path -Parent $Remembered) -Force | Out-Null
+    [IO.File]::WriteAllText($Remembered, $exe, $Utf8)
+    try {
+        $sh = New-Object -ComObject WScript.Shell
+        $lnk = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) "Pyreal $PyrealVersion.lnk"))
+        $lnk.TargetPath = $exe
+        $lnk.WorkingDirectory = Split-Path -Parent $exe
+        $lnk.Save()
+        Good "Pyreal $PyrealVersion is in $(Split-Path -Parent $exe), with a shortcut on your desktop"
+    } catch {
+        Good "Pyreal $PyrealVersion is in $(Split-Path -Parent $exe)"
+    }
+    return $exe
+}
+
+# Whether there is a Pyreal new enough; if not, offers to get it. Never stops the plugins' install.
+function Check-Pyreal {
+    Write-Host "0. Looking for Pyreal ($PyrealVersion or newer)"
+    $need = Get-VersionKey $PyrealVersion
+    $all = Find-Pyreal
+    $best = $all | Select-Object -First 1
+    if ($best -and $best.Key -and $best.Key -ge $need) {
+        Good "Pyreal $($best.Version) at $($best.Exe)"
+        if ($all.Count -gt 1) {
+            foreach ($o in $all) {
+                if ($o.Key -and $o.Key -lt $need) { Warn "Also found Pyreal $($o.Version) at $($o.Exe): too old for Big Brother. Start the newer one." }
+            }
+        }
+        return
+    }
+    if ($best -and $best.Version -eq '') {
+        Warn "Found Pyreal at $($best.Exe), but its folder doesn't say which version it is. Big Brother needs $PyrealVersion or newer."
+    } elseif ($best) {
+        Warn "Found Pyreal $($best.Version) at $($best.Exe), but Big Brother needs $PyrealVersion or newer."
+    } else {
+        Warn 'No Pyreal found on this computer (in your Documents, Desktop, Downloads or Programs folders).'
+    }
+    $yes = Read-Host "   Download Pyreal $PyrealVersion now and set it up? (Y/N)"
+    if ($yes -match '^[Yy]') {
+        $exe = Install-Pyreal
+        if ($exe -ne '') {
+            Warn 'The first time Pyreal starts, it asks for your Asheron''s Call game files folder, then add your world (Conquest) to its world list.'
+        }
+    } else {
+        Warn "Big Brother is installed anyway. Get Pyreal $PyrealVersion or newer from $PyrealPage before you play."
+    }
+}
+
+$saved = ''
+$code  = 1
+try {
+    Write-Host ''
+    if (-not $Undo) {
+        try { Check-Pyreal } catch { Warn ("Could not check for Pyreal (" + $_.Exception.Message + "); installing Big Brother anyway.") }
+    }
+    # (Pyreal makes this folder the first time it starts; the plugins can be put in place before that.)
+    if (-not (Test-Path -LiteralPath $Root)) {
+        if ($Undo) { throw "Pyreal's folder ($Root) is not there." }
+        New-Item -ItemType Directory -Path $Root -Force | Out-Null
+    }
+    while (@(Get-Process -Name 'pyreal*' -ErrorAction SilentlyContinue).Count -gt 0) {
+        Warn 'Pyreal is open. Close it, then press Enter here.'
+        [void](Read-Host)
+    }
+
+    Write-Host '1. Checking for leftovers from the first installer'
+    Undo-FirstInstaller
+
+    if ($Undo) {
+        Write-Host '2. Putting the plugin shelf back'
+        $first = ''
+        if (Test-Path -LiteralPath $Backups) {
+            foreach ($b in @(Get-ChildItem -LiteralPath $Backups -Directory | Sort-Object Name)) {
+                $copy = Join-Path $b.FullName 'plugin-shelf'
+                if ($first -eq '' -and (Test-Path -LiteralPath $copy)) { $first = $copy }
+            }
+        }
+        if ($first -eq '') {
+            Good 'It was never changed'
+        } else {
+            if (Test-Path -LiteralPath $Shelf) {
+                $saved = Join-Path $Backup 'plugin-shelf'
+                Copy-Folder $Shelf $saved
+            }
+            Restore-Shelf $first
+            Good "Restored from $first"
+        }
+        if ((Test-Path -LiteralPath $Hints) -and ([IO.File]::ReadAllText($Hints).Contains('for BigBrother'))) {
+            Remove-Item -LiteralPath $Hints -Force
+            Good 'Removed the portal map'
+        }
+        Write-Host ''
+        Write-Host 'Done. Pyreal is as it was before.' -ForegroundColor Green
+        $code = 0
+    } else {
+        Write-Host '2. Backing up the plugin shelf'
+        if (Test-Path -LiteralPath $Shelf) {
+            $saved = Join-Path $Backup 'plugin-shelf'
+            Copy-Folder $Shelf $saved
+            Good $saved
+        } else {
+            New-Item -ItemType Directory -Path $Shelf -Force | Out-Null
+            Good 'There was none yet'
+        }
+
+        # The shelf's list, its other plugins kept as they are.
+        $entries = @()
+        if (Test-Path -LiteralPath $Record) {
+            $list = ConvertFrom-Json ([IO.File]::ReadAllText($Record))
+            foreach ($e in $list) {
+                if ($e -and ($Ids -notcontains $e.id)) { $entries += (ConvertTo-Json -InputObject $e -Depth 10) }
+            }
+        }
+
+        Write-Host '3. Installing'
+        foreach ($name in 'Tank', 'BigBrother') {
+            $zip  = Join-Path $PSScriptRoot "$name.zip"
+            $text = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "$name.json"))
+            $new  = ConvertFrom-Json $text
+            $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
+            if ($hash -ne $new.release.sha256) { throw "$name.zip is damaged. Download the setup again." }
+            $dir = Join-Path $Shelf $new.id
+            New-Item -ItemType Directory -Path $dir -Force | Out-Null
+            Copy-Item -LiteralPath $zip -Destination (Join-Path $dir 'current.zip') -Force
+            Unblock-File -LiteralPath (Join-Path $dir 'current.zip')
+            $entries += $text
+            Good ($new.release.name + ' ' + $new.release.version)
+        }
+        [IO.File]::WriteAllText($Record, "[`n" + ($entries -join ",`n") + "`n]`n", $Utf8)
+
+        # The portals Pyreal's travel may plan by. One that is there already is kept in the backup.
+        $map = Join-Path $PSScriptRoot 'navigation-hints.tsv'
+        if (Test-Path -LiteralPath $Hints) {
+            New-Item -ItemType Directory -Path $Backup -Force | Out-Null
+            Copy-Item -LiteralPath $Hints -Destination (Join-Path $Backup 'navigation-hints.tsv') -Force
+        }
+        Copy-Item -LiteralPath $map -Destination $Hints -Force
+        Unblock-File -LiteralPath $Hints
+        Good 'The portal map'
+
+        # Read back, as Pyreal will.
+        $ids2 = @()
+        $list = ConvertFrom-Json ([IO.File]::ReadAllText($Record))
+        foreach ($e in $list) { $ids2 += $e.id }
+        foreach ($id in $Ids) { if ($ids2 -notcontains $id) { throw "$id did not make it onto the plugin list." } }
+
+        Write-Host ''
+        Write-Host 'Done. Start Pyreal and open its Plugins screen.' -ForegroundColor Green
+        Write-Host 'It should list Tank 0.3.0+bb65 and Big Brother 2.2.6. Tick both.'
+        Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
+        $code = 0
+    }
+} catch {
+    Write-Host ''
+    Write-Host ('Stopped: ' + $_.Exception.Message) -ForegroundColor Red
+    if ($saved -ne '' -and (Test-Path -LiteralPath $saved)) {
+        try { Restore-Shelf $saved; Good 'The plugin shelf was put back as it was.' }
+        catch { Warn "The plugin shelf could not be put back. A copy of it is in $saved" }
+    }
+}
+Write-Host ''
+exit $code

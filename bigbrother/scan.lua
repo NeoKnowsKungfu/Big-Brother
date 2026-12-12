@@ -1,0 +1,350 @@
+-- Item Scan: every item a trade bot (or anyone) shows you, appraised one by one and put against your loot
+-- profile and the Gear Builder: what your profile would keep, what it meets of what you're building towards,
+-- and whether you could use it. The items: their side of an open trade, an open chest or pack, or a vendor.
+
+local C = require("core")
+local T = require("tank")
+local N = require("lootwords")
+local S = { rows = {}, status = "Open a trade with a trade bot (or a chest, or a vendor), then press Scan.", changed = true, running = false }
+
+-- The ids to look at, and where they are.
+local function sources()
+	local ids, where = {}, nil
+	local ok, t = pcall(trade.info)
+	if ok and type(t) == "table" and type(t.theirs) == "table" and #t.theirs > 0 then
+		for _, x in ipairs(t.theirs) do
+			ids[#ids + 1] = type(x) == "table" and x.id or x
+		end
+		return ids, "the trade with " .. tostring(t.partner_name or "them")
+	end
+	local box = game.inventory.open_container
+	if box ~= nil then
+		for _, o in ipairs(game.world:find({ container = box })) do
+			ids[#ids + 1] = o.id
+		end
+		if #ids > 0 then
+			local b = game.world:get(box)
+			return ids, tostring(b and b.name or "the open container")
+		end
+	end
+	local v = vendor.info()
+	if v ~= nil then
+		for _, row in ipairs(v.stock or {}) do
+			ids[#ids + 1] = row.id
+		end
+		local o = game.world:get(v.id)
+		return ids, tostring(o and o.name or "the vendor")
+	end
+	return ids, where
+end
+
+-- Each item: { name, loot (what the profile does), wishes, usable, why, keep (true when worth a look) }.
+function S.scan()
+	if S.running then
+		return
+	end
+	local ids, where = sources()
+	if #ids == 0 then
+		S.status = "Nothing to scan: open a trade with a bot (ask it to show its items), a chest, or a vendor first."
+		S.changed = true
+		return
+	end
+	S.running, S.rows, S.found, S.where = true, {}, 0, where
+	local GB = require("gear")
+	GB.read_char()
+	for i, id in ipairs(ids) do
+		if C.cancelled then
+			break
+		end
+		S.status = string.format("Looking at %d of %d in %s...", i, #ids, where)
+		S.changed = true
+		local o = game.world:get(id)
+		local ok, a = pawait(act.appraise(id))
+		if o ~= nil and ok and type(a) == "table" then
+			local names = {}
+			for _, sid in ipairs(a.spells or {}) do
+				local sp = type(sid) == "number" and sid > 0 and sid < 0x80000000 and magic.spell(sid) or nil
+				if sp ~= nil and sp.name ~= nil then
+					names[#names + 1] = sp.name
+				end
+			end
+			local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = a.ints or {}, floats = a.floats or {}, spells = names }
+			local tok, said = T.ask("bb_loot", { what = "test", id = id })
+			local loot = tok and tostring(said) or "?"
+			loot = string.gsub(loot, "^.-: ", "")
+			local kept = tok and not string.find(loot, "^left") and loot ~= "?"
+			local wishes = GB.matches(it)
+			local lines = GB.check(a, it.name)
+			local blocked = {}
+			for _, l in ipairs(lines) do
+				if not l[4] then
+					blocked[#blocked + 1] = l[1] .. " " .. l[2]
+				end
+			end
+			local row = { name = it.name, loot = kept and loot or "no", wishes = #wishes > 0 and table.concat(wishes, "; ") or "",
+				usable = #blocked == 0 and "Yes" or ("No: " .. table.concat(blocked, ", ")), keep = kept or #wishes > 0, id = id,
+				a = a, it = it, lines = lines, wished = wishes, said = loot, icon = o.icon }
+			if row.keep then
+				S.found = S.found + 1
+			end
+			S.rows[#S.rows + 1] = row
+		end
+		task.sleep(150)
+	end
+	-- The worth a look first.
+	table.sort(S.rows, function(x, y)
+		if x.keep ~= y.keep then
+			return x.keep
+		end
+		return #x.wishes > #y.wishes
+	end)
+	S.status = string.format("%s: %d items, %d worth a look (your loot profile keeps it, or it meets what you're building).", where, #S.rows, S.found)
+	C.say("Item Scan: %s", S.status)
+	S.running = false
+	S.changed = true
+end
+
+-- An item's every property, as the game's examine window would show it: { what, value } rows.
+local EXTRA_INTS = { [44] = "Damage", [49] = "Speed", [105] = "Workmanship", [108] = "Maximum mana", [110] = "Allegiance rank needed",
+	[115] = "Activation skill level", [176] = "Activation skill", [188] = "Heritage", [270] = "2nd wield requirement", [271] = "2nd wield skill",
+	[272] = "2nd wield level needed", [273] = "3rd wield requirement", [274] = "3rd wield skill", [275] = "3rd wield level needed" }
+local EXTRA_FLOATS = { [13] = "Slashing protection", [14] = "Piercing protection", [15] = "Bludgeoning protection", [16] = "Cold protection",
+	[17] = "Fire protection", [18] = "Acid protection", [19] = "Lightning protection", [22] = "Damage variance", [62] = "Attack bonus",
+	[63] = "Damage bonus", [155] = "Armor cleaving" }
+local DAMAGE = { [1] = "Slashing", [2] = "Piercing", [4] = "Bludgeoning", [8] = "Cold", [16] = "Fire", [32] = "Acid", [64] = "Lightning", [1024] = "Nether" }
+local IMBUES = { { 1, "Critical Strike" }, { 2, "Crippling Blow" }, { 4, "Armor Rending" }, { 8, "Slash Rending" }, { 16, "Pierce Rending" },
+	{ 32, "Bludgeon Rending" }, { 64, "Acid Rending" }, { 128, "Cold Rending" }, { 256, "Lightning Rending" }, { 512, "Fire Rending" },
+	{ 1024, "Melee Defense" }, { 2048, "Missile Defense" }, { 4096, "Magic Defense" }, { 16384, "Nether Rending" } }
+local function flags_of(v, list)
+	local out = {}
+	for _, f in ipairs(list) do
+		if bit32.band(v, f[1]) ~= 0 then
+			out[#out + 1] = f[2]
+		end
+	end
+	return #out > 0 and table.concat(out, ", ") or tostring(v)
+end
+local function sorted_keys(t)
+	local out = {}
+	for k in pairs(t or {}) do
+		out[#out + 1] = k
+	end
+	table.sort(out, function(a, b) return (tonumber(a) or 0) < (tonumber(b) or 0) end)
+	return out
+end
+function S.describe(r)
+	local a, rows = r.a or {}, {}
+	local GOODC, BADC, HEAD = "#7CD992", "#F0736A", "#8FC7F0"
+	local function head(t)
+		rows[#rows + 1] = { { text = t, color = HEAD }, "" }
+	end
+	local function row(k, v, color)
+		rows[#rows + 1] = { k, color and { text = tostring(v), color = color } or tostring(v) }
+	end
+	head(r.name)
+	local desc = a.strings and (a.strings[16] or a.strings[15]) or nil
+	if desc ~= nil and desc ~= "" then
+		row("Description", desc)
+	end
+	row("Your loot profile", r.said or "?", r.loot ~= "no" and GOODC or nil)
+	row("Meets (Gear Builder)", r.wishes ~= "" and r.wishes or "-")
+	row("You can use it", r.usable, r.usable == "Yes" and GOODC or BADC)
+	head("Properties")
+	local ints, floats = a.ints or {}, a.floats or {}
+	for _, k in ipairs(sorted_keys(ints)) do
+		local v = ints[k]
+		local name = N.of(N.INTS, k) or EXTRA_INTS[k]
+		if name ~= nil and v ~= 0 then
+			if k == 45 then
+				v = DAMAGE[v] or v
+			elseif k == 179 then
+				v = flags_of(v, IMBUES)
+			elseif k == 265 then
+				v = (N.SETS[v] or "set") .. " (" .. v .. ")"
+			end
+			row(name, v)
+		end
+	end
+	for _, k in ipairs(sorted_keys(floats)) do
+		local name = N.of(N.FLOATS, k) or EXTRA_FLOATS[k]
+		if name ~= nil then
+			local v = floats[k]
+			row(name, (k == 152 or k == 29 or k == 62 or k == 149 or k == 150 or k == 144 or k == 63) and string.format("%.4g (%+.1f%%)", v, (v - 1) * 100) or string.format("%.4g", v))
+		end
+	end
+	if #(a.spells or {}) > 0 then
+		head("Spells")
+		for _, sid in ipairs(a.spells) do
+			local sp = type(sid) == "number" and sid > 0 and sid < 0x80000000 and magic.spell(sid) or nil
+			if sp ~= nil then
+				row(sp.name or ("spell " .. sid), sp.description or "")
+			end
+		end
+	end
+	if #(r.lines or {}) > 0 then
+		head("Requirements")
+		for _, l in ipairs(r.lines) do
+			row(l[1], string.format("needs %s, you %s%s", l[2], l[3], l[5] ~= "" and (": " .. l[5]) or ""), l[4] and GOODC or BADC)
+		end
+	end
+	head("Every other number the game sent")
+	for _, k in ipairs(sorted_keys(ints)) do
+		if N.of(N.INTS, k) == nil and EXTRA_INTS[k] == nil then
+			row("Whole " .. tostring(k), ints[k])
+		end
+	end
+	for _, k in ipairs(sorted_keys(floats)) do
+		if N.of(N.FLOATS, k) == nil and EXTRA_FLOATS[k] == nil then
+			row("Decimal " .. tostring(k), string.format("%.6g", floats[k]))
+		end
+	end
+	for _, k in ipairs(sorted_keys(a.strings)) do
+		if k ~= 16 and k ~= 15 then
+			row("Text " .. tostring(k), a.strings[k])
+		end
+	end
+	for _, k in ipairs(sorted_keys(a.bools)) do
+		row("Yes/no " .. tostring(k), a.bools[k])
+	end
+	return rows
+end
+
+-- One item looked at on its own: the selected one in the game. Inside a task.
+function S.examine_selected()
+	local o = game.selection()
+	if o == nil then
+		S.status = "Select an item in the game first."
+		S.changed = true
+		return
+	end
+	local GB = require("gear")
+	GB.read_char()
+	local ok, a = pawait(act.appraise(o.id))
+	if not ok or type(a) ~= "table" then
+		S.status = "Couldn't examine " .. tostring(o.name) .. ": " .. tostring(a)
+		S.changed = true
+		return
+	end
+	local names = {}
+	for _, sid in ipairs(a.spells or {}) do
+		local sp = type(sid) == "number" and sid > 0 and sid < 0x80000000 and magic.spell(sid) or nil
+		if sp ~= nil and sp.name ~= nil then
+			names[#names + 1] = sp.name
+		end
+	end
+	local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = a.ints or {}, floats = a.floats or {}, spells = names }
+	local tok, said = T.ask("bb_loot", { what = "test", id = o.id })
+	local loot = string.gsub(tok and tostring(said) or "?", "^.-: ", "")
+	local lines = GB.check(a, it.name)
+	local wishes = GB.matches(it)
+	local blocked = {}
+	for _, l in ipairs(lines) do
+		if not l[4] then
+			blocked[#blocked + 1] = l[1] .. " " .. l[2]
+		end
+	end
+	S.detail = S.describe({ name = it.name, a = a, said = loot, loot = (tok and not string.find(loot, "^left")) and loot or "no",
+		wishes = table.concat(wishes, "; "), usable = #blocked == 0 and "Yes" or ("No: " .. table.concat(blocked, ", ")), lines = lines })
+	S.status = "Examined " .. it.name .. "."
+	S.changed = true
+end
+
+-- The report as text, for a file.
+function S.text()
+	local out = { "Item Scan of " .. tostring(S.where) .. ", " .. os.date("%Y-%m-%d %H:%M"), "" }
+	for _, r in ipairs(S.rows) do
+		out[#out + 1] = string.format("%s%s\n   Loot profile: %s\n   Building towards: %s\n   You can use it: %s", r.keep and "* " or "  ", r.name, r.loot,
+			r.wishes ~= "" and r.wishes or "-", r.usable)
+	end
+	return table.concat(out, "\n")
+end
+
+-- The window -----------------------------------------------------------------------------------------
+
+local win = nil
+local GOOD, DIM = "#7CD992", "#A8A29A"
+local function rows()
+	local out = {}
+	for i, r in ipairs(S.rows) do
+		out[i] = { { text = r.name, color = r.keep and GOOD or nil, icon = r.icon }, r.loot, r.wishes, r.usable }
+	end
+	return out
+end
+function S.open()
+	if win ~= nil then
+		win:show()
+		return
+	end
+	win = ui.window{ id = "scan", title = "Item Scan: trade bots, chests, vendors", width = 140, height = 54, resizable = true,
+		ui.label{ text = "Open a trade with a trade bot and have it put its items up (or open a chest, or a vendor), then Scan. Click an item to see everything about it below.", color = DIM },
+		ui.row{ ui.button{ id = "sc_go", text = "Scan" }, ui.button{ id = "sc_exam", text = "Examine Selected" }, ui.button{ id = "sc_select", text = "Select in Game" },
+			ui.button{ id = "sc_save", text = "Save Report" }, ui.button{ id = "sc_close", text = "Close" }, ui.label{ id = "sc_status", text = S.status, grow = 1 } },
+		ui.list{ id = "sc_list", columns = { { title = "Item", grow = 3 }, { title = "Your loot profile", grow = 3 }, { title = "Meets (Gear Builder)", grow = 4 },
+			{ title = "You can use it", grow = 3 } }, rows = rows(), height = 16 },
+		ui.list{ id = "sc_detail", columns = { { title = "Examine", width = 34 }, { title = "", grow = 1 } }, rows = S.detail or {}, height = 22 },
+	}
+	win:show()
+end
+
+function S.clicked(e)
+	if e.window ~= "scan" then
+		return false
+	end
+	if e.id == "sc_go" then
+		C.spawn("scan", S.scan)
+	elseif e.id == "sc_exam" then
+		C.spawn("scan", S.examine_selected)
+	elseif e.id == "sc_select" then
+		local r = S.rows[S.picked or 0]
+		if r == nil then
+			C.say("Item Scan: click an item in the list first.")
+		else
+			pcall(act.select, r.id)
+		end
+	elseif e.id == "sc_save" then
+		if #S.rows == 0 then
+			C.say("Item Scan: scan something first.")
+		else
+			local name = "item-scan-" .. os.date("%Y%m%d-%H%M") .. ".txt"
+			local ok, err = pcall(files.save_data, name, S.text())
+			C.say(ok and "Item Scan: saved %s in Big Brother's data folder." or "Item Scan: could not save %s (%s).", name, tostring(err))
+		end
+	elseif e.id == "sc_close" then
+		win:close()
+		win = nil
+	end
+	return true
+end
+function S.selected(e)
+	if e.window ~= "scan" then
+		return false
+	end
+	if e.id == "sc_list" then
+		S.picked = e.rows and e.rows[1]
+		local r = S.rows[S.picked or 0]
+		if r ~= nil then
+			S.detail = S.describe(r)
+			S.changed = true
+		end
+	end
+	return true
+end
+function S.closed(e)
+	if e.window == "scan" then
+		win = nil
+	end
+end
+function S.tick()
+	if win ~= nil and S.changed then
+		S.changed = false
+		win:get("sc_status").text = S.status
+		-- (The list set again only when it changed: setting it drops the row picked.)
+		if S.listed ~= S.rows or S.listed_n ~= #S.rows then
+			S.listed, S.listed_n = S.rows, #S.rows
+			win:get("sc_list").rows = rows()
+		end
+		win:get("sc_detail").rows = S.detail or {}
+	end
+end
+
+return S

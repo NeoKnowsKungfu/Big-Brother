@@ -1,0 +1,870 @@
+@@281
+## Overview
+• You can pick up a Quality Imprinting Mote while in the Crystal Mines, for the Crafting Golems quest.
+## Walkthrough & Notes
+• Anasha will give you a Iolite Gem.
+• Give the Iolite Gem to Aun Paritea at 26.6N, 28.6W.
+• Route: Take the Tia-Leh Homestead portal at 41.5S, 82.2E out of Hebian-To then run south to 26.6N, 28.6W.
+• Enter the Spirit Cell dungeon, and loot a Chrysoberyl compound from An Ancient Chest.
+• Exit and give the Chrysoberyl compound to Aun Paritea.
+• Go to 46.8N 30.5E, northwest of Holtburg, and enter the Access to Crystal Mines portal.
+• Jump down and enter the portal appropriate to your level.
+• Loot a Daichroic Crystal from one of the two Mine Storage Chests at the end of this dungeon.
+• Pick up a Quality Imprinting Mote for the Crafting Golems quest while you are here.
+• Give the Daichroic Crystal to Anasha for the rewards.  You should have several pack spaces empty to receive all of the rewards.
+## Trivia
+When this quest was first introduced in the xmas season, a giant Gift Box could be found in various town. When you used the gift box it told you to speak with one of Nuhmudira's students that could be found in town to begin the quest. On completion of the quest, you could obtain your rewards from the gift box.
+• Glenden Wood - 29.8N, 27.1E
+• Hebian-To - 39.0S, 83.4E
+• Lytelthorpe - 0.7N, 51.5E
+• Nanto - 52.7S, 82.5E
+• Qalaba'r - 74.5S, 19.4E
+• Rithwic - 10.8N, 58.2E
+• Shoushi - 33.4S, 72.8E
+• Yaraq - 21.3S, 1.6W
+• Zaikhal - 13.7N, 0.5E
+
+  Student tells you, "Thank you for your assistance in obtaining this Daichroic Crystal for Nuhmudira. I now grant you access to the gift container. Nuhmudira may require more of these materials in about four days if you wish to undertake this task again."
+@@282
+## Walkthrough & Notes
+• Kill 5 Glacial Golem Margraves.
+• Return to Aun Maerirea to receive the item reward.
+• Talk to Aun Maerirea to start the task again.
+• Kill 5 more Glacial Golem Margraves.
+• Return to Aun Maerirea one final time to receive experience and the Arctic Adventurer Title Token.
+
+;Notes
+• Look at the Glacial Golem Margrave information page for its spawn map and general location.
+## Dungeons & Maps
+No related dungeons.
+@@283
+## Walkthrough & Notes
+• Three crafters located in Glenden Wood are looking for items crafted from Gromnie Teeth and they will reward you for these items with experience in a given trade skill (Alchemy, Cooking, or Fletching).
+• Tiffany Comfore collects Gromnie Tooth Paste made by grinding Gromnie Teeth with a Mortar and Pestle using Alchemy skill.
+• Copper Vanurp collects Gromnie Toothbrushes made by carving Gromnie Teeth with a Carving Knife using Cooking skill.
+• Wils Morrem collects Gromnie Toothpicks made by whittling Gromnie Teeth with a Whittling Knife using Fletching skill.
+• Examples:
+•
+•
+•
+## Dungeons & Maps
+No quest dungeons.
+## Experience
+Experience rewards go directly into the crafting skill used to make the item.
+@@284
+## Overview
+This quest involves collecting a series of keys which will unlock the way to the Oversized Banderling Ogre and his Platemail Hauberk.
+
+• If you have the lockpick skill you do not need any of the keys - highest lock is 162 resistance.
+## Step 1: Plain-Looking Key
+• From the drop go northwest and head through the large room, you should see two passages, take the passage on your right heading north.
+• From the dining area, take the west exit at the opposite end of the room.
+• Continue west through a room with benches and a desk into a smaller room with a wooden door to your right.
+• Behind the door should be three Drudges, one of which is a Drudge Hoarder, kill it for the Key (Plain-Looking).
+## Step 2: Rusty Key
+• Head back into the room with the benches and unlock the door (res.100) to the north with your key.
+• Go up the stairs to a small room overlooking an area with two Lichs and a Banderling Bloodblade locked inside a room directly beneath you.
+• Jump down whilst taking care as the Lichs cast spells that could kill a lower level character.
+• Dispatch the Lichs and unlock the door (res.100) to the Bloodblade, kill it and loot the Key (Rusty Key).
+## Step 3: Antique Key
+• Exit this area through the south door and go left heading east into the prison cells section of the dungeon.
+• Continue on and turn right just before the lone Banderling Ogre that is guarding a chest.
+• The second cell to your right has a strangely Large Silver Rat. Unlock the doors (res.82) with the rusty key and kill it for the Key (Antique Key).
+## Step 4: The Oversized Banderling Ogre
+• Return to the Banderling that you saw before:
+• If you have the lockpick skill, head north up the corridor and go through the second to last cell.  This leads directly to a room with a chest, then go down ramp 6 on the map.
+• If you do not have the lockpick skill, head south down the corridor to the last room and open it with one of your keys.  Then go down ramp 1 on the map (gather the Alloy Tool if you wish) and back up ramp 3 - then you can proceed down ramp 6.
+• You'll find yourself in a very long corridor. Once you meet some rooms at the end, go north and then west into the room with the Oversized Banderling Ogre.
+• Kill the Ogre and loot the Platemail Hauberk of the Ogre, and (optionally) 250 Fire Arrows and an Key (Oddly-Shaped).
+• Return to the Facility Hub and show the hauberk to the correct Warden for your reward.
+• If you wish to use the key the Banderling dropped, return to the room at the top of ramp 6 on the map - the key is for the chest in this room.
+@@285
+## Walkthrough & Notes
+• Speak to Londigul Ellic the Armorer in Glenden Wood to be flagged for the quest.
+• Kill 20 Invaders at the different road blocks (see below), Note, the Blockade Guards do not count towards the killtask, the Eaters and Viamontian Knights do.
+• Speak with Londigul again.
+• Kill at least 1 Blockade Guard at each road block:
+• 29.2N, 29.3E - Road Block (Road E - Blockade Guard (80))
+• 31.7N, 27.9E - Road Block (Road N - Blockade Guard (100))
+• 30.3N, 25.5E - Road Block (Road W - Blockade Guard (115))
+• Return to Londigul to receive the Glenden Wood Recall Orb.
+• Hand the Orb back to receive the Scroll of Glenden Wood Recall (level V Item spell).
+## Dungeons & Maps
+No quest dungeons.
+## Trivia
+When this quest was first introduced, each of the captains (now found in Glenden Wood) would give you a quest to clear the Meeting Halls of Viamontion Invaders.
+
+Original walkthrough:
+
+• Speak to Tomo Genza
+• Travel to the following Meeting Halls (different level restrictions), talk to the NPC there, and kill the Strike Force Leader inside the Meeting Hall (see Table below)
+• Go back to Tomo Genza and receive level based xps, and a non-weildable Helm
+• Give the helm to Londigul Ellic the Armorer to obtain the wearable version
+
+|| 40-79 || Rithwic || Captain Tulmada || Viamontian Knight's Helm || Strike Force Leader (Rithwic), Viamontian Man-at-Arms, Viamontian Mercenary, Viamontian Warcaster
+|| 80-99 || Cragstone|| Captain Nyino || Viamontian Commander's Helm || Strike Force Leader (Cragstone), Viamontian Commander, Viamontian Knight (Creature), Viamontian War Wizard
+|| 100-129 || Zaikhal|| Captain Sovano || Viamontian Tribune's Helm || Strike Force Leader (Zaikhal), Viamontian Commander, Viamontian Counselor, Viamontian Tribune
+|| 130+ || Arwic||  Captain Anrayl || Viamontian Lord's Helm || Strike Force Leader (Arwic), Royal Thaumaturge, Viamontian Lord, Viamontian Tribune
+@@286
+## Overview
+Help fight off the Viamontian invasion of Glenden Wood and rescue some captured citizens.
+
+This is the high version of the quest. For the 80+ and 100+ versions see:
+• Glenden Wood Invasion (Low)
+• Glenden Wood Invasion (Mid)
+## Walkthrough & Notes
+• Speak to Captain Anrayl in Glenden Wood at 29.9N, 27.3E.
+• Go south of town to 27.2N 27.9E and kill the 3 Portal Pillars. Once all are dead the portal will turn from white to red and can be entered.
+• There are multiple levers to pull, reference the map for the path down.
+• Half way down you'll come to a locked door with an Unchained Knight in the same room that drops a Viamont Staging Area Key to open both this door, and a door at the very end (2 use key). Both doors are 9999 resistance.
+• You'll come to a Royal Vivimancer protected by a Mana Barrier. Melees, archers, and war mages will need to destroy the mana barrier before being able to kill the vivimancer. Life and void mages may harm the vivimancer with indirect damage spells.
+• When the vivimancer is killed, the passage opens to the end of the dungeon.
+• Use the key again on the final door and speak to one of the Captives. Use the exit portal (or recall) and speak to Captain Anrayl again in Glenden Wood for xp, title, and the True Strike Bow.
+• If you don't want the bow, you can turn it in to Tomo Genza for the Fleet Strike Gauntlets. If you don't want those either you can hand him the gaunts for 20,000,000 XP.
+## Tips
+• Once you reach the section with 3 of the Reinforced (destroyable) doors on a narrow pathway suspended across a room, wait in the hallway prior to the first door for 20–30 seconds; 4 of the 6 Viamontian casters perched along the sides of the room will jump down and run at you after a few moments, getting stuck down below the bridge. Once they do, if you have ~320 jump or higher, simply jump over each of the barriers rather than fighting through them. If you're sharp, you can even cross all 3 barriers in 2 jumps, by landing on top of the second door with your first jump.
+• This makes the trip across MUCH safer, as they would otherwise be spamming level 7 war streaks at you. You'll be able to see them on your radar once they jump down.
+
+• When you reach the area with the Unchained Knight, keep at least 2-3 of the less-powerful Viamontian Knights between you and it to minimize your damage taken (assuming you're not melee, of course). Debuff their weapons (if you can) as well as the Unchained Knight's, and go to town with ranged damage for an easy kill.
+
+• When you reach the section near the end with the Mana Barrier, mages CAN drain/harm the Vivimancer to death without needing to take down the mana barrier. This is probably the best way to do this quest solo, as:
+• the mana barriers are extremely resistant to all damage types and take a ridiculously long time to kill,
+• the mana barriers share a room with a ~30 second spawn of up to 5 Viamontian Knights (similar to the ones in the last small room on the way to it),
+• the Vivimancer casts a wide range of level 7 vulns and will chain-cast wars once he is initially attacked.
+
+• The Vivimancers have extremely high Magic Defense, so you may want to bring a Princely/Royal Runed Slashing Baton to cast Futility if your Creature is not higher than 400/450 (respectively). As a reference, the Vivimancer in the 80+ dungeon had an overall resist rate of 79% with a casting skill of 380 over the course of 200 casts.
+@@287
+## Overview
+Help fight off the Viamontian invasion of Glenden Wood and rescue some captured citizens.
+
+This is the low version of the quest. For the 100+ and 130+ versions see:
+• Glenden Wood Invasion (Mid)
+• Glenden Wood Invasion (High)
+## Walkthrough & Notes
+• Speak to Captain Nyino in Glenden Wood at 29.9N, 27.3E.
+• Go northeast of town to 32.2N, 29.5E and kill the 3 Portal Pillars. Once all are dead the portal will turn from white to red and can be entered.
+• There are multiple levers to pull, reference the map for the path down. To reach some of the levers, you need to kill multiple Reinforced Doors
+• Half way down you'll come to a locked door with an Unchained Knight in the same room that drops a Viamont Staging Area Key to open both this door, and a door at the very end (2 use key). Both doors are 9999 resistance.
+• You'll come to a Vivimancer Adept protected by a Mana Barrier. Melees, archers, and war mages will need to destroy the mana barrier before being able to kill the vivimancer. Life and void mages may harm the vivimancer with indirect damage spells.
+• When the vivimancer is killed, the passage opens to the end of the dungeon.
+• Use the key again on the final door and speak to one of the Captives. Use the exit portal (or recall) and speak to Captain Nyino again in Glenden Wood for xp, title, and the Steady Strike Bow.
+• If you don't want the bow, you can turn it in to Tomo Genza for the Quick Strike Gauntlets. If you don't want those either you can hand him them for 3,500,000 XP.
+## Tips
+• Once you reach the section with 3 of the Reinforced (destroyable) doors on a narrow pathway suspended across a room, wait in the hallway prior to the first door for 20–30 seconds; 4 of the 6 Viamontian casters perched along the sides of the room will jump down and run at you after a few moments, getting stuck down below the bridge. Once they do, if you have ~320 jump or higher, simply jump over each of the barriers rather than fighting through them. If you're sharp, you can even cross all 3 barriers in 2 jumps, by landing on top of the second door with your first jump.
+• This makes the trip across MUCH safer, as they would otherwise be spamming level 7 war streaks at you. You'll be able to see them on your radar once they jump down.
+
+• When you reach the area with the Unchained Knight, keep at least 2-3 of the less-powerful Viamontian Knights between you and it to minimize your damage taken (assuming you're not melee, of course). Debuff their weapons (if you can) as well as the Unchained Knight's, and go to town with ranged damage for an easy kill.
+
+• When you reach the section near the end with the Mana Barrier, mages CAN drain/harm the Vivimancer to death without needing to take down the mana barrier. This is probably the best way to do this quest solo, as:
+• the mana barriers are extremely resistant to all damage types and take a ridiculously long time to kill,
+• the mana barriers share a room with a ~30 second spawn of up to 5 Viamontian Knights (similar to the ones in the last small room on the way to it),
+• the Vivimancer casts a wide range of level 7 vulns and will chain-cast wars once he is initially attacked.
+
+• The Vivimancers have extremely high Magic Defense, so you may want to bring a Princely/Royal Runed Slashing Baton to cast Futility if your Creature is not higher than 400/450 (respectively). As a reference, the Vivimancer in the 80+ dungeon had an overall resist rate of 79% with a casting skill of 380 over the course of 200 casts.
+@@288
+## Overview
+Help fight off the Viamontian invasion of Glenden Wood and rescue some captured citizens.
+
+This is the mid version of the quest. For the 80+ and 130+ versions see:
+• Glenden Wood Invasion (Low)
+• Glenden Wood Invasion (High)
+## Walkthrough & Notes
+• Speak to Captain Sovano in Glenden Wood at 29.9N, 27.3E.
+• Go northwest of town to 31.4N 25.8E and kill the 3 Portal Pillars. Once all are dead the portal will turn from white to red and can be entered.
+• There are multiple levers to pull, reference the map for the path down.
+• Half way down you'll come to a locked door with an Unchained Knight in the same room that drops a Viamont Staging Area Key to open both this door, and a door at the very end (2 use key). Both doors are 9999 resistance.
+• You'll come to a Master Vivimancer protected by a Mana Barrier. Melees, archers, and war mages will need to destroy the mana barrier before being able to kill the vivimancer. Life and void mages may harm the vivimancer with indirect damage spells.
+• When the vivimancer is killed, the passage opens to the end of the dungeon.
+• Use the key again on the final door and speak to one of the Captives. Use the exit portal (or recall) and speak to Captain Sovano again in Glenden Wood for xp, title, and the Unerring Strike Bow.
+• If you don't want the bow, you can turn it in to Tomo Genza for the Swift Strike Gauntlets. If you don't want those either you can hand him the gaunts for 9,000,000 XP.
+## Tips
+• Once you reach the section with 3 of the Reinforced (destroyable) doors on a narrow pathway suspended across a room, wait in the hallway prior to the first door for 20–30 seconds; 4 of the 6 Viamontian casters perched along the sides of the room will jump down and run at you after a few moments, getting stuck down below the bridge. Once they do, if you have ~320 jump or higher, simply jump over each of the barriers rather than fighting through them. If you're sharp, you can even cross all 3 barriers in 2 jumps, by landing on top of the second door with your first jump.
+• This makes the trip across MUCH safer, as they would otherwise be spamming level 7 war streaks at you. You'll be able to see them on your radar once they jump down.
+
+• When you reach the area with the Unchained Knight, keep at least 2-3 of the less-powerful Viamontian Knights between you and it to minimize your damage taken (assuming you're not melee, of course). Debuff their weapons (if you can) as well as the Unchained Knight's, and go to town with ranged damage for an easy kill.
+
+• When you reach the section near the end with the Mana Barrier, mages CAN drain/harm the Vivimancer to death without needing to take down the mana barrier. This is probably the best way to do this quest solo, as:
+• the mana barriers are extremely resistant to all damage types and take a ridiculously long time to kill,
+• the mana barriers share a room with a ~30 second spawn of up to 5 Viamontian Knights (similar to the ones in the last small room on the way to it),
+• the Vivimancer casts a wide range of level 7 vulns and will chain-cast wars once he is initially attacked.
+
+• The Vivimancers have extremely high Magic Defense, so you may want to bring a Princely/Royal Runed Slashing Baton to cast Futility if your Creature is not higher than 400/450 (respectively). As a reference, the Vivimancer in the 80+ dungeon had an overall resist rate of 79% with a casting skill of 380 over the course of 200 casts.
+@@289
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• On Freebooter Isle there are random spawns of Glowing Jungle Lilies. Use a lily to spawn several creatures (usually 2-3 Blessed Moarsmen, 1-3 Blessed Moars, and an Ashris Niffis. Each of these has a chance of dropping a Glowing Jungle Lily.
+• Collect 20 lilies.
+• Return to the NPC in your Faction Stronghold for your rewards.
+
+Notes
+• It is safest to use the lily then run to a clear spot at some distance and draw them to you (dispel Acid vulns and save the Niffis for last).
+• This is an easy way to find Blessed Moars, which drop a gland for the quest Glowing Moar Gland Collector. Because you cannot use lilies to spawn creatures after you complete this quest, you may want to wait until you have finished both tasks. The Blessed Moarsmen also count towards the quest Blessed Moarsman Kill Task.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Kojina tells you, "Greetings.  I see that you have gained access to the isle north of the Veseyans.  I wonder if you could help our Society with our studies."
+  Kojina tells you, "There is a rare and coveted Glowing Jungle Lily that only grows on that isle.  Some trick of the nature of the isle makes them glow with energy. I need at least 20 of these for my research for our Society."
+  Kojina tells you, "Be warned, the lilies are very fragile, and you may have difficulty picking them, even if you use great care.  They draw creatures of the isle to them, however, so you may be able to get the flowers from the creatures that appear near the lily."
+  Kojina tells you, "If you get me at least 20 Glowing Jungle Lilies, I can grant you Commendation Ribbons and some tokens for the Quartermaster.  If you get more than 20, I'll take them all, since they are very fragile and do not store well."
+## Speaking to NPC after Completing Task
+Kojina tells you, "Ahh, the flowers, here, let me take those from you..."
+  You hand over all of your Glowing Jungle Lilies.
+  Kojina tells you, "Thank you.  Here, accept these in reward for your assistance."
+  Kojina gives you 20 Celestial Hand Commendation Ribbons.
+  Kojina gives you 4 Celestial Hand Trade Tokens.
+  Kojina tells you, "This batch should last me about a week, return to me then, and I can send you out to get me another batch, for the same reward, of course."
+@@290
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• Kill Blessed Moars on Freebooter Isle to get 30 Glowing Moar Glands, the drop rate is fairly high (30% or so). Note that several Blessed Moars usually spawn when using a Glowing Jungle Lily, but once you complete that task you cannot use the lilies to spawn creatures, so you may want to wait to talk to the NPCs until you have completed both tasks.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Opening Dialog
+Aurellia du Cinghalle tells you, "Greetings.  I see that you have gained access to the isle north of the Veseyans.  I wonder if you could help our Society with its studies."
+  Aurellia du Cinghalle tells you, "The Society's researchers have been studying the ties between the Moarsmen and the little Moars that infest the isle.  To do this, they've asked that I organize hunters to go collect Glowing Moar Glands from the Blessed Moars, for their research."
+  Aurellia du Cinghalle tells you, "My mission for you is simple.  Go to the isle, kill enough Blessed Moars to collect at least 30 Glowing Moar Glands for their studies, and I'll ensure you are recognized for your service to the Society."
+  Aurellia du Cinghalle tells you, "If you get more than 30, I'll take them all, so they don't rot in your packs, I hear the smell of one that's started to go is terrible and doesn't wash off..."
+## Speaking to NPC after Completing Task
+Aurellia du Cinghalle tells you, "Perfect, you have the glands, let me take those from you..."
+  You hand over all of your Glowing Moar Glands.
+  Aurellia du Cinghalle tells you, "Thank you.  Here, as promised, so your actions don't go unnoticed."
+  Aurellia du Cinghalle gives you 20 Celestial Hand Commendation Ribbons.
+  Aurellia du Cinghalle gives you 4 Celestial Hand Trade Tokens.
+  Aurellia du Cinghalle tells you, "This batch of glands should keep the researchers happy for about a week.  If you come back then, I can send you for another hunting trip."
+@@291
+## Walkthrough & Notes
+• Kill 25 Gold Gear Troopers.
+• Return to Sir Stavitor for your rewards.
+
+;Notes
+• Gold Gear Troopers are found at the Inner Sea Gear Knight Invasion Area nearby at 36.7S, 7.3E.
+## Dungeons & Maps
+No related dungeons.
+@@292
+## Overview
+"There's gold on that hill. While huntin' along the inland sea I got me a gem like this one off a Sclavus. It summoned a portal to a hill where the Sclavus were protectin' some sorta ruin. They forced me offin' that hill, but not before I caught me a glimpse of somethin' gold shinin' in the ruins. I finally found another one of these gems and I'm goin' back for the gold just as soon as I kill me another Sclavus. - Harker Shan-ue of the Exploration Society."
+
+• To access this quest, you must first obtain a Gold Hill Ruins (Portal Gem) dropped by some Sclavus creatures such as Chomu Sclavus and Faisi Sclavus.
+## Walkthrough & Notes
+• Use the gem in an open space to summon a portal to the Gold Hill Ruins, a location outside on a hill at 21.2N, 12.6W.
+• It is a safe drop. On the hill, in between the ruins, lots of Sclavus spawn| Chomu Sclavus, Faisi Sclavus, Aste Sclavus Lord, Essa Sclavus Lord
+• On the ground, at 21.0N 12.7W, you find a Large Golden Coin.
+• Give the Coin to a Beggar, such as Binthura the Beggar in Dryreach.
+• She will give you a Serpent Ring, and a Philanthropist Title Token which can be turned in at the Bestowers' Guild of Dereth in Eastham, Lin, or Qalaba'r for the title reward.
+## Dungeons & Maps
+No quest dungeons.
+@@293
+## Overview
+Obtain the Goldenback Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Cavern at 1.0N, 96.9E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Goldenback Tusker Tusk is dropped by Goldenback Tuskers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@294
+## Walkthrough & Notes
+• Kill 15 Golems in the City of Neftet such as the Dust Golem.
+• Return to Sir Ibreh bin Kassim for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Sir Ibreh bin Kassim tells you, "Greetings to you.  I am seeking those brave souls willing to remove 15 of the desert city's guardian Golems. Specifically, the Dust Golems and the Burning Sands Golems."
+  Sir Ibreh bin Kassim tells you, "If you will kill 15 of the golems within the canyon walls or up on the plateaus, I will reward you for your assistance."
+  Sir Ibreh bin Kassim gives you Golem Hunting: Lost City of Neftet (Level 200+).
+## Completing Kill Task
+Sir Ibreh bin Kassim tells you, "Well done.  Well done indeed.  Accept this reward with my thanks for your aid."
+  You've earned 15,000,000 experience.
+  You've earned 4,000 Luminance.
+  Sir Ibreh bin Kassim gives you Aged Legendary Key.
+  Sir Ibreh bin Kassim gives you Aged Legendary Key.
+  Sir Ibreh bin Kassim gives you Aged Legendary Key.
+  Sir Ibreh bin Kassim gives you 2 A'nekshay Tokens.
+  Sir Ibreh bin Kassim tells you, "I'm authorized to send adventurers out on daily hunts, so return tomorrow if you wish to aid us again."
+@@295
+## Walkthrough & Notes
+• Kill 10 Golem Samurai of any variety.
+• Return to Lieutenant Aurin for your rewards.
+
+;Notes
+• Golem Samurais include| Bronze Golem Samurais, Clay Golem Samurais and Iron Golem Samurais.
+## Dungeons & Maps
+No related dungeons.
+@@296
+## Overview
+• Olthoi Armor for level 40+.
+• Armor is non-enchantable.
+## Walkthrough & Notes
+• Work your way down to the Young Olthoi Brood Matron and camp her until you have all 3 of her random trophies: Young Brood Matron Tail, Young Brood Matron Tarsus and Young Brood Matron Tibia
+• There are two Matrons if the spawn time is too slow for your group (see map).
+• After you have the three Matron parts, work your way down to the Young Olthoi Brood Queen and camp her until you have all 6 of her random trophies: Young Brood Queen Carapace, Young Brood Queen Claw, Young Brood Queen Crest, Young Brood Queen Femur, Young Brood Queen Head and Young Brood Queen Metathorax.
+• There are two Queens if the spawn time is too slow for your group (see map).
+• If in a fellowship, make sure everyone has all 9 trophies before you leave.
+• Hand the parts to the Olthoi Hunter near Arwic at 30.9N, 56.3E to receive your rewards.
+
+Notes
+• There is also a second 40+ Olthoi Brood Hive at 66.5N, 70.6E.
+## Handing in Young Brood Matron Tarsus
+You give Olthoi Hunter Young Brood Matron Tarsus
+  Olthoi Hunter tells you, "A fine specimen!
+  Olthoi Hunter gives you Good Olthoi Sollerets
+  Olthoi Hunter tells you, "Here you are. Safe travels.
+## Handing in Young Brood Matron Tibia
+You give Olthoi Hunter Young Brood Matron Tibia
+  Olthoi Hunter gives you Good Olthoi Greaves
+  Olthoi Hunter tells you, "Here you go.
+## Handing in Young Brood Matron Tail
+You give Olthoi Hunter Young Brood Matron Tail
+  Olthoi Hunter gives you Good Olthoi Bracers
+  Olthoi Hunter tells you, "May these serve you well.
+## Handing in Young Brood Queen Head
+You give Olthoi Hunter Young Brood Queen Head
+  Olthoi Hunter tells you, "Just when I thought I knew all the derivations of these creatures, you bring me this!
+  Olthoi Hunter gives you Good Olthoi Brood Queen Helm
+  Olthoi Hunter tells you, "You have a good head on your shoulders, keep it there. Perhaps this will help do so.
+## Handing in Young Brood Queen Carapace
+You give Olthoi Hunter Young Brood Queen Carapace
+  Olthoi Hunter gives you Good Olthoi Breastplate
+  Olthoi Hunter tells you, "Well, you'll look rather like a bug in this.
+## Handing in Young Brood Queen Crest
+You give Olthoi Hunter Young Brood Queen Crest
+  Olthoi Hunter gives you Good Olthoi Gauntlets
+  Olthoi Hunter tells you, "These should be handy.
+## Handing in Young Brood Queen Femur
+You give Olthoi Hunter Young Brood Queen Femur
+  Olthoi Hunter gives you Good Olthoi Tassets
+  Olthoi Hunter tells you, "Sturdy tassets these are, I bet the Olthoi would like this back.
+## Handing in Young Brood Queen Metathorax
+You give Olthoi Hunter Young Brood Queen Metathorax
+  Olthoi Hunter gives you Good Olthoi Girth
+  Olthoi Hunter tells you, "Try not to lose this, you'll look rather silly without it.
+## Handing in Young Brood Matron Claw
+You give Olthoi Hunter Young Brood Queen Claw
+  Olthoi Hunter gives you Good Olthoi Pauldrons
+  Olthoi Hunter tells you, "Here are some pauldrons made from the foul creature."
+
+• When dyed, the veins change color, not the main color. Fail dyeing results in a bright orange.
+
+|+ Original Palette for Good Olthoi Armor
+|5572
+|GreaterOlthoi
+|bgcolor=#CA2A8F width=60|
+|CA2A8F
+|bgcolor=#3D2E5D width=60|
+|3D2E5D
+|colspan=8| The sample is only an approach of how the item looks ingame See User:Sanddh/Guides/Armor Color Table for other available palettes.
+
+|+ Known Palettes for Dyed Good Olthoi Armor
+|5570
+|GrOlthoiLapyan
+|bgcolor=#0A6273 width=60|
+|0A6273
+|5565
+|GrOlthoiColban
+|bgcolor=#0A1E73 width=60|
+|0A1E73
+|5566
+|GrOlthoiVerdalim
+|bgcolor=#2B6B2A width=60|
+|2B6B2A
+|5569
+|GrOlthoiMinalim
+|bgcolor=#108B69 width=60|
+|108B69
+|5567
+|GrOlthoiRelanim
+|bgcolor=#5B166C width=60|
+|5B166C
+|5562
+|GrOlthoiThananim
+|bgcolor=#2D2D2D width=60|
+|2D2D2D
+|5568
+|GrOlthoiHennacin
+|bgcolor=#6C1616 width=60|
+|6C1616
+|5571
+|GrOlthoiArgenory
+|bgcolor=#767676 width=60|
+|767676
+|5561
+|GrOlthoiBerimphur
+|bgcolor=#968713 width=60|
+|968713
+|5563
+|GrOlthoiFail
+|bgcolor=#B06200 width=60|
+|B06200
+|colspan=5| The sample is only an approach of how the item looks ingame See User:Sanddh/Guides/Armor Color Table for other available palettes.
+@@297
+## Overview
+Quest to get gems that increase the damage of your wielded weapon by 3 points for three hours.
+## Walkthrough & Notes
+• Go to Ssavish at 23.2S, 58.3E and speak with him.
+• Route: From Sawato, take the the Mire Hill portal at  27.2S, 59.9E
+• Enter the Lost Coastal Archive at 37.4N, 67.0E.
+• Route: From Arwic, take the South Beach Pass Villas portal at 32.9N, 59.4E.
+• From the drop, head south and follow the dungeon all the way to the end. In the east room, pick up the Untranslated Song of Grael from the floor.
+• Enter the Lost Desert Archive at 4.0N, 2.4W.
+• Route: From Al-Jalima, take the Bay of Sands portal at 5.7N, 4.3E.
+• From the drop, head south again and follow the dungeon all the way to the end.  As you near the bottom, stick to the left wall, and you'll find the Untranslated Grael Rebellion on the floor.
+• Enter the Frozen Cenotaph at 90.6N, 66.7W, near Silyun.
+• From the drop, hug the right wall all the way to the bottom, where you'll find the Untranslated Dreams of Salt and Ash lying on the floor near a Ruschk Sadist.
+• Return to Edobar the Esoteric and hand him all three books in exchange for your rewards and the texts, The Song of Grael and The Grael Rebellion.
+@@298
+## Overview
+• You must have completed the first five Ordina Rossu Morta quests in order to begin this quest.
+• You also need to have access to Vissidal Island.
+• Since many of the creatures inside look like humans and Viamontians, but are Shadows, a Shadowslayer weapon helps.
+## Walkthrough & Notes
+• Enter Black Spear Summoning Chamber at 75.8N, 70.5E on the east end of Vissidal.
+• The dungeon is pretty straightforward. From drop head N, next west.
+• There will be 3 Umbral Soldiers on the way.
+• Kill the Keeper of the First Door and loot the First Keeper's Key from his corpse.
+• Unlock the door and go east, south and then west, until you reach the Keeper of the Second Door.
+• Kill the keeper and loot the Second Keeper's Key.
+• Unlock the door and continue on until you find Archmage Aigonne.
+• He is with a Tainted Knight and a Tainted Vivimancer.
+• Kill him, loot Aigonne's Key, Heart of Archmage Aigonne and Archmage Aigonne's Notes (optional).
+• Use the key to unlock the door and jump down into the pit.
+• Kill Pontifex Maegris.
+• He's accompanied by 2 Panumbral Soldiers.
+• Loot the Head of Pontifex Maegris and the Journal of Maegris (optional).
+• Hand the head and the heart to Jathaq al-Nishadina for the Rossu Morta Chapterhouse Recall Orb, experience and a Rossu Morta Token.
+• The token can be used to purchase a Red Rune Silveran weapon from the Rossu Morta Quartermaster.
+
+Notes
+• Once you have completed this quest you cannot re-enter the Black Spear Summoning Chamber.
+• If you're not happy with your choice of weapon, you can exchange the weapon by handing it to Meerana du Renari for another Rossu Morta Token.
+@@299
+## Walkthrough & Notes
+• Kill 100 Grave Rats, which are only out in Graveyard during the daytime.
+• Once you have finished, speak to Lo Shoen again for some xp and then use Lo Shoen's Pack to obtain Lo Shoen's Rat Bait. The sack is used in the DeathTail Quest.
+
+;Notes
+• You can also kill rats safely inside Massilor's Crypt, if you are an Adept in your Society.
+• You can only use Lo Shoen's Pack for the bait every 20 hours. This timer is also started when you turn in Death Tail's Fang.
+## Dungeons & Maps
+No related dungeons.
+@@300
+## Walkthrough & Notes
+• Speak to the listed NPC to receive Supplies for Massilor.
+• Head to Massilor's Crypt at 65.4S, 43.6W in the Graveyard.
+• Run to the end of the crypt and talk with Massilor the Withered to hand over your supplies (You cannot directly hand them).
+• Return to the NPC in your Faction Stronghold for your rewards.
+
+Notes
+• The rats in this dungeon count towards the Grave Rat Kill Task, however you can only enter the dungeon while you have the supplies.
+## Opening Dialog
+[Society NPC] tells you, "You seek to improve your standing with the Society and do some good for your fellows, eh?  You can help me by delivering a package for me... We have a discreet cooperative arrangement with a certain sentient undead that lives in the Empyrean Graveyard.  Suffice it to say that Massilor the Withered was once a great scholar, and his rotting skull still holds useful knowledge.  Seek him out through a portal at the eastern edge of the Empyrean Graveyard.  Beware the rats down there."
+  [Society NPC] gives you Supplies for Massilor.
+## Massilor the Withered
+Massilor the Withered tells you, "So, my secret friends have a secret helper!  I'm not sure I've seen you before, but then again all you breathers look and sound the same to me.  I just need the supplies you brought.  Here, let me take that..."
+  You hand over 1 of your Supplies for Massilors.
+  Massilor the Withered tells you, "Be on your way now and report back to your masters.  Which ever of them you might serve.  Heh, heh.  I know something you don't know..."
+## Returning to NPC after Completing Task
+[Society NPC] tells you, "Excellent work.  Massilor communicated with me to let me know he received the package and is well pleased.  You have done well.  Now I can reward you for your service to the Society."
+  [Society NPC] tells you, "If you wish to serve me again, come back in a week.  Massilor will need to be re-supplied."
+  [Society NPC] gives you 15 [Society] Commendation Ribbons.
+  [Society NPC] gives you 4 [Society] Trade Tokens.
+@@301
+## Walkthrough & Notes
+• Kill 30 Graveyard Skeletons.
+• Return to Yoite for your rewards.
+
+;Notes
+• Graveyard Skeletons include Pyre Minions, Pyre Skeletons and Pyre Champions.
+## Dungeons & Maps
+No related dungeons.
+@@302
+## Walkthrough & Notes
+• Kill 10 Graveyard Spirits.
+• Return to Aethelswith for your rewards.
+
+;Notes
+• Graveyard Spirits include Corrupted Dreads and Spectral Dreads.
+## Dungeons & Maps
+No related dungeons.
+@@303
+## Walkthrough & Notes
+• Kill 30 Graveyard Wights.
+• Return to Gadi for your rewards.
+
+;Notes
+• Graveyard Wights include Wights, Wight Captains and Wight Blade Sorcerers.
+## Dungeons & Maps
+No related dungeons.
+@@304
+## Walkthrough & Notes
+• Kill 5 Graveyard Wisps.
+• Return to Renata for your rewards.
+
+;Notes
+• Graveyard Wisps include Despair Wisps, Hatred Wisps and Sorrow Wisps.
+## Dungeons & Maps
+No related dungeons.
+@@305
+## Quest Overview
+• Olthoi armor for level 80+.
+• Greater Olthoi Armor is unenchantable.
+• Additional Start at location is Bandit Castle.
+## Walkthrough
+• Work your way down to the Olthoi Elder Brood Matron and camp her until you have all 3 of her random trophies: Brood Matron Elder Tail, Brood Matron Elder Tarsus and Brood Matron Elder Tibia
+• There are two Matrons if the spawn time is too slow for your group (see map).
+• After you have the three Matron parts, work your way down to the Olthoi Brood Queen Elder and camp her until you have all 6 of her random trophies: Brood Queen Elder Carapace, Brood Queen Elder Claw, Brood Queen Elder Crest, Brood Queen Elder Femur, Brood Queen Elder Head and Brood Queen Elder Metathorax.
+• There are two Queens if the spawn time is too slow for your group (see map).
+• If in a fellowship, make sure everyone has all 9 trophies before you leave.
+• Hand the parts to the Olthoi Hunter near Arwic at 30.9N, 56.3E to receive your rewards.
+
+Notes
+• There is also a second 80+ Olthoi Brood Hive at 57.4N, 67.4E.
+@@306
+## Overview
+Recover the Green Mire Warrior's Yoroi Cuirass and Yari from his resting place.
+
+"In the swamps outside Shoushi you'll find the resting place of the once great Green Mire Warrior. You will need to discover a number of keys and use them to traverse his final resting place."
+
+Lockpick skill can also be used on doors instead finding and using the required keys.
+## Walkthrough & Notes
+• Purchase the rumor, Green Mire Camp Directions, from Jaikite Sanzen the Barkeeper in Shoushi (33.7S, 72.5E).
+• Talk to Hiro Ishigame in Shoushi at 33.7S, 72.8E.
+
+• Head to the Green Mire Grave at 27.8S, 71.6E.
+• Route 1: From the east wing of the Town Network, go to Shoushi and then directly to the Green Mire Grave.
+• Route 2: Go through the left portal in the level 15 room of the facility hub. You will spawn facing away from the portal to the Green Mire Grave.
+## Part 1: Worn Key
+• Go south from the portal room and hug the right wall.
+• Note: You should come to a big room filled with Drudges and a corpse in the corner with a Personal note.
+• Kill the Drudge Slave Keyholder and loot the Worn Key from its corpse
+• Portal recall if you have the spell, otherwise run back to the portal room by hugging the left wall.
+## Part 2: Short Key
+• Go north from the portal room past the Piece of parchment (North Passage).
+• Follow a series of larger rooms roughly, until you hit a big room with a Braggart Mosswart.
+• Kill and loot the Braggart Mosswart. The Key (Short Key) will be on its corpse.
+• Portal recall or run back to the portal room.
+## Part 3: Large Key and Yari
+• Go east from the portal room, following a corridor.
+• Keep going east through a big room, opening 2 doors.
+• Go through straight through two more rooms, turn right, go through two more rooms, go left, and left again.
+• Follow the corridor until you reach a split.
+• Follow either corridor from the split until you reach a ramp.
+• Go up the ramp, and unlock the door with the Short Key.
+• Go west, up another ramp, and where you can look down to a larger room.
+• Go south through a small room.
+• Follow the corridor up a few ramps to a large room, where the third Key (Large Key) can be found on a Ravenous Mosswart.
+• Also in this room is the chest holding the Green Mire Yari (Quest Item), which can be unlocked with the green Worn Key.
+• Portal recall or run back to the portal room.
+## Part 4: Simple Key
+• Go west from the portal room.
+• At the first split, go left, and then right down a ramp.
+• Go left at the next intersection.
+• Follow the corridor until you see 4 prison cells (2 by 2). Use the red and silver Large Key to open the prison door with a chest behind it, and the green Worn Key to open the chest - loot the Key (Simple Key).
+
+Note: do not portal recall yet!
+## Part 5: Silver Key and Cuirass
+• Turn around and follow the corridor back to the 4-way intersection.
+• Go west, and follow the corridor until you reach another locked door.
+• Use your newly acquired Simple Key to unlock the door.
+• Keep going down all the ramps, until you hit a larger room.
+• Kill the Mosswart Overchief for the final key, the Silver Key.
+• With this key, you can open the chest on the north side of the room, where the Green Mire Yoroi Cuirass (Quest Item) is stashed.
+• Bring the cuirass and the yari to Hiro Ishigame (33.7S 72.8E) in Shoushi to be repaired and receive an xp reward. If you do not want any of the items, simply hand them to Hiro for some additional xp.
+@@307
+## Walkthrough & Notes
+• Kill 15 Grievver Shredders in Tou-Tou.
+• Return to the Royal Guard for your rewards.
+
+;Notes
+• Grievver Shredders on the periphery of Tou-Tou will not count towards the task.
+## Dungeons & Maps
+No related dungeons.
+@@308
+## Walkthrough & Notes
+• Kill 100 Grievver Violators.
+• Return to Moina to receive your rewards.
+
+;Tips
+• Grievver Violators can be found in the Feeding Tubes at 96.7N, 42.4W and now also on Olthoi Island.
+## Dungeons & Maps
+No related dungeons.
+@@309
+## Overview
+Aun Kimintari in Timaru gives a quest to help protect the Deru and weaken the Wharu (Olthoi).
+## Part 1: Royal Olthoi Jelly
+• After speaking with Aun Kimintari, head north to the Roots of Skuld, Urd and Verdandi at 51.9N, 73.0W, and use the portal inside the hole in the ground.  From here, find the Pool of Goo:
+• You can land less than 1 click away from the destination by using Ancient Empyrean Grotto portal from inside the Facility Hub.
+• From the portal drop, hug the right wall (ignore first ramp down on right side.  Dead end) until you reach a room with several exits.
+• Take the exit in the far North East corner and continue and proceed to another room with a ramp down and several exits.
+• Take the East (left) exit and then immediately take North hallway.  Follow this hall and hug the left wall until you reach a winding bridge over a pool of acid.
+• Follow the bridge to the North West until you reach the Pool of Goo.
+• Use the Pool of Goo to collect Royal Olthoi Jelly and return it to Aun Kimintari in Timaru.
+## Part 2: Large Corrupted Mana Shard
+• Return to the Roots of Skuld, Urd and Verdandi @ 51.9N 73.0W and find the Large Corrupted Mana Shard:
+• This time hug the left wall until you reach a split with East and West ramps.
+• Take the East (right) ramp down, and follow the linear path until you reach a room with several pits and a ramp down. Note: Maze Ahead.
+• At the bottom of the ramp, go left and follow the linear path South until you reach several cut-backs (diagonal halls).
+• Take the first cut-back on the right, at the 3-way go West (middle), and then right at the split.
+• Follow the corridor and again take a Right at the next split.  Follow the path until you reach a room with a Large Corrupted Mana Shard.
+• Use the Large Corrupted Mana Shard to pick it up, and return it to Aun Kimintari in Timaru to get a Wharu Fetish.
+## Part 3: Wharu Fetish
+• Again, return to the Roots of Skuld, Urd and Verdandi @ 51.9N 73.0W and bring the Wharu Fetish to the Altar of T'thuun:
+• From the portal drop, hug the wall left again, and this time take the West (left) ramp at the split.
+• Kill the Tendril of T'thuuns on the way down, and eventually you'll reach a large room with the Altar of T'thuun in the center.
+• Hand your Wharu Fetish to the Altar of T'thuun, which will spawn a mob of Sclavus and Olthoi that begin fighting each other (you can ignore them, they don't drop corpses or loot).
+• If you use the altar, you will be portaled to The Pit of Heretics.
+• Head back to Timaru and speak to Aun Kimintari for your rewards.
+
+Notes
+• The Royal Olthoi Jelly, Large Corrupted Mana Shard, and Wharu Fetish each expire in 1 hour from pick up, so complete this quest when you start it.
+## Opening Dialog
+Aun Kimintari tells you, "I am called Aun Kimintari, and I am honored to meet you."
+  Aun Kimintari tells you, "It is my chosen duty to guard the Keh of Tanae in Palenqual, what your Xuta call the Deru Trees of Marae Lassel, who are named Skuld, Urd and Verdandi in their own tongue."
+  Aun Kimintari tells you, "These Deru, young by their count of years, have been weakened by Wharu, and are now attacked by a thing called T'thuun.  This thing must be stopped."
+  Aun Kimintari tells you, "I have a plan to weaken this 'T'thuun' and aid the Deru Trees, but I will need the assistance of your Xuta."
+  Aun Kimintari tells you, "I believe that we can use Wharu against this new threat, but I will need some items our scouts have found under the roots of the Deru."
+  Aun Kimintari tells you, "Find the passages of Wharu under the roots of the Deru Trees, east of Timaru.  In those passages, find the Jelly left by their Tah.  This can be used to attract Wharu, and will be important in our trap for this T'thuun."
+## Giving Royal Olthoi Jelly to Aun Kimintari
+You give Aun Kimintari Royal Olthoi Jelly.
+  Aun Kimintari tells you, "Ugh.  Only something that smells this bad could attract Wharu.  It will work, and I guess that is what matters most."
+  Aun Kimintari stashes the jar into a heavy bag, which cuts off some of the smell.
+  Aun Kimintari tells you, "Now, for the next part we need.  Our scouts have found a place in the Roots where the minions of 'T'thuun' have collected the power of this world into a shard, and then corrupted it.  I can use this power to anger Wharu against these creatures."
+  Aun Kimintari tells you, "I can protect you from the shard's corruption using a trick taught to me by these 'Societies' your Xuta has created."
+  Aun Kimintari chants softly while tapping on her drum with one hand.  you feel a wash of power settle over you.
+  Aun Kimintari tells you, "You'll find the shard under the roots of the Deru, guarded by this T'thuun's minions.  Bring it to me, and we can set the trap in motion."
+## Giving Corrupted Mana Shard to Aun Kimintari
+You give Aun Kimintari Corrupted Mana Shard.
+  Aun Kimintari tells you, "The level of corruption and raw power in this thing is horrifying.  Just taking this away from those things may help protect the Deru."
+  Aun Kimintari tells you, "But, we will do one better.  We will turn their corrrupted hopes into the very thing that destroys them."
+  Aun Kimintari combines the Royal Olthoi Jelly and the Corrupted Mana Shard with a carved fetish that she pulls from a pouch.  As she combines the items, she chants softly in a strange tongue and the Akiekie Fire flares up beside her.
+  Aun Kimintari tells you, "There, this should do it.  Take this fetish to the altar in the deepest part of the area hollowed out under the roots of the Deru.  If you keep going down, you should find it eventually."
+  Aun Kimintari tells you, "Place the fetish, a fetish to Wharu himself, upon the Altar.  This should call Wharu to the place, who will then war with this T'thuun, weakening them both.  This will help protect the Deru and weaken Wharu both, which will help the Tonk and those of your Xuta as well."
+  Aun Kimintari tells you, "Be careful, the conflict between Wharu and this T'thuun will be vicious, if what has been seen by our scouts is true."
+  Aun Kimintari gives you Wharu Fetish.
+## Completing Quest
+Aun Kimintari tells you, "You honor the Tonk, the Aun and your Xuta by your actions and sacrifice.  I thank you.  I have been given a number of these keys by our Tah, who has gotten them from Elysatah of the Ispar Xuta.  I am told your people prize them highly, and will take them as a proper reward for the risks you have taken."
+  Aun Kimintari tells you, "Our trap will not end the threat, but will keep them from progressing for a time, and keep the Deru safe until a better answer can be found.  Return to me in a month, and we should be able to trick them once again."
+  Aun Kimintari gives you Braced Mana Forge Key.
+## Giving Wharu Fetish to Altar of T'thuun
+You give Altar of T'thuun Wharu Fetish.
+  As you place the fetish upon the Altar of T'thuun, you can feel the pulse of power and hear both the commotion of guards coming to stop you and the rapid approach of the Olthoi, drawn to its call.
+@@310
+## Walkthrough & Notes
+• Kill 10 Guardian Statues found in Mhoire Castle and Mhoire Castle Great Hall.
+• Return to the Shade of Fordroth and speak to him for your rewards.
+
+;Notes
+• You must start the Castle of Lord Mhoire Quest in order to gain access to the dungeon where the statues are located.
+@@311
+## Overview
+• This quest must be completed before you can access the Castle of Lord Mhoire Quest.
+## Walkthrough & Notes
+• Use the Ancient Stones in the Burning Wood at 66.5S, 44.7W to get a Strange Jewel and Ancient Journal.
+• Note: The journal can be translated by Kuyiza in Zaikhal for Translated Tomb Writings.
+• The Strange Jewel must be used in 3 locations in the Graveyard to spawn bosses that must be killed in order to collect 3 candle items.
+• Each boss spawns along with some accompanying minions.  The minions respawn very quickly, so it is best to focus on attacking the boss.
+• There is no indication of where you should use the Strange Jewel.  You can use it repeatedly until you find the correct spot.
+• It is easier and recommended to do the flagging during the daytime.
+• Use Strange Jewel near the southwest edge of the Graveyard at 66.6S 45.2W to spawn Lord Hendrel.
+• The location is on the very edge of the Burning Woods area of the Graveyard.
+• Lord Hendrel is similar to a Wight Blade Sorcerer and spawns with several Wights.
+• Defeat Lord Hendrel and loot Lord Hendrel's Brand.
+• Use Strange Jewel near the southwest bunker of the five bunkers near the GY Colo building at 65.0S 44.2W to spawn Lady Saliane inside the bunker.
+• The bunker is the one directly across from the bunker for Count Phainor's Amulet.
+• Lady Saliane is similar to a Spectral Dread.  She spawns with several Corrupted Grave Frosts, which have low HP but are very dangerous when you are cold vuln'd.
+• Defeat Lady Saliane and loot Lady Saliane's Brand.
+• Use Strange Jewel on the far edge of the Graveyard at 65.1S 45.5W to spawn Lord Trimere.
+• Lord Trimere is similar to a Pyre Champion and spawns with several Pyre Minions.
+• Defeat Lord Trimere and loot Lord Trimere's Brand.
+• One by one, each person should hand all three items to the left (west) gargoyle statue at 64.6S 44.1W in order (Saliane, Hendrel, and then Trimere).
+• The gargoyle to the right (east) is the one used for the Lord Mhoire Quest and will not accept the items.
+• A blue portal will briefly open behind the statue. If you've handed all three items in, enter the portal to begin the Castle of Lord Mhoire Quest.
+• Note: This is a permanent flag, anytime in the future you can use the statue to reopen the portal.
+
+Notes
+• When repeating the candles, you must use the Ancient Stones again, if you haven't, you will get the following message when you try to hand a candle in (you can use after getting the candles if you forget):
+• From the Gaining Ground event until Retributions, the portal transported you to the Mhoire Castle courtyard which floated in the sky.  However, as part of the Retributions event, the courtyard fell and was destroyed on the hills below.
+## Dungeons & Maps
+No quest dungeons.
+## Using Ancient Stones
+Buried under these ancient stones is a stone box. Once sealed, recent tremors have cracked the seal. In the ruined box you find two items of interest.
+  Ancient Stones gives you Ancient Journal.
+  Ancient Stones gives you Strange Jewel.
+## Giving Ancient Journal to Kuyiza bint Zayi the Translator
+You give Kuyiza bint Zayi the Translator Ancient Journal.
+  Kuyiza bint Zayi the Translator tells you, "This journal is written in the runic script of old Dericost, a language not used in well over 5000 years.  A moment - I shall transcribe a copy for you into Roulean."
+  Kuyiza bint Zayi the Translator gives you Translated Tomb Writings.
+  Kuyiza bint Zayi the Translator tells you, "There you are.  This sounds to me like more lore from that ancient graveyard. Did you find anything with this journal? Perhaps they are related."
+## Handing the Brands and Using the Spawned Portal
+You allow Guardian Statue to examine your Lady Saliane's Brand.
+  As the brand flares with blue flame, so do the eyes of the statue. The blue flame burns part of a mark onto your flesh.
+  You hand over all of your Lady Saliane's Brands.
+
+  You allow Guardian Statue to examine your Lord Hendrel's Brand.
+  As the brand flares with blue flame, so do the eyes of the statue. The blue flame burns a second part of a mark onto your flesh.
+  You hand over all of your Lord Hendrel's Brands.
+
+  You allow Guardian Statue to examine your Lord Trimere's Brand.
+  As the brand flares with blue flame, so do the eyes of the statue. The blue flame burns a third part of a mark onto your flesh, completing the Defender's Mark of House Mhoire.
+  You hand over all of your Lord Trimere's Brands.
+
+  You've earned 100,000,000 experience.
+  The gorgoyle drops a coin from its mouth!
+
+  The Defender's Mark of House Mhoire burns with blue flame and you are transported to Mhoire Castle.
+
+  The Defender's Mark of House Mhoire burns with blue flame and you are transported to the Northeast Tower of Mhoire Castle.
+## Level requirement
+Being less that level 125, you are chased off before you can dig around these ancient stones.
+## Giving brands without first using the Ancient Stones
+You allow Guardian Statue to examine your Lady Saliane's Brand.
+  You hold the brand expectantly up to the statue, but nothing happens.
+  You suspect that the magic only works for those who start at the beginning.
+## Giving the incorrect Brands
+You allow Guardian Statue to examine your Lord Trimere's Brand.
+  The brand briefly flickers with blue flame, but nothing else happens.
+  You allow Guardian Statue to examine your Lord Hendrel's Brand.
+  The brand briefly flickers with blue flame, but nothing else happens.
+@@312
+## Overview
+Investigate the origins of the Gurog race in the Frozen Valley.
+
+• This quest coincides with both Nalicana's Test and Bloodstone Investigation. The Gurog Kill Task can also be completed at the same time.
+## Walkthrough & Notes
+• Travel to the Frozen Valley, and enter the Gurog Ice Cave at 84.9N, 7.1W.
+• Route/Shortcut: Stonehold to Wisp Lake Cottages portal at 69.7S, 20.2W.
+• After taking the shortcut, speak with Gregoria, Gurog Destroyer at 83.8N, 4.3W to first start the Gurog Kill Task.
+• One of the three gurogs in the first room drops the Entryway Key used on the second door (700 difficulty).
+• Within the dungeon, each person will need to obtain the Torn Note and the Journal of a Soldier.
+• Proceed straight ahead and go up the wooden ramp, then take the first left. The Journal of a Soldier is on the table surrounded by a few Gurog.
+• Return to the main hallway, then proceed straight across to find the Cellar Key. It spawns on a corpse with a few Gurog around it.
+• Return to the main hallway, go back down the wooden ramp, then take either the left or right down to a cellar door (700 difficulty).
+• The Torn Note is on the corpse of a Gurog in the room with 3 caged mattekars down below, one drop per kill on a 10-minute respawn.
+• After getting the note, give either the Torn Note or the Journal of a Soldier to the Mortified Soldier who is hiding behind the boxes in the same room.  He will give you a legendary key and not take either of the items from you.
+• Proceed back up to the main route, back up the wooden ramp to the north, then straight ahead to the last room where the legendary chests are located.
+• The portal to the Frozen Tomb can then be used if you are completing Nalicana's Test or Bloodstone Investigation.
+• Give both the note and the journal to Fayza in Xarabydun for rewards.
+• You must first have given them to the Mortified Soldier, otherwise Fayza will not accept the items.
+
+Notes
+• You must have both the note and the journal for the turn in.
+• Gurog Soldiers use Two-Handed Weapons with a cleaving property, meaning they will hit more than one person at once. Position characters intelligently to prevent this, as a few Gurogs cleaving players at once can quickly kill them.
+• Gurog Minions are shield hollow, but Gurog Soldiers and Gurog Henchmen are not.
+## Opening Dialog
+Fayza tells you, "I have been hearing rumors that a strange new creature has been spotted up in the icy north. Rumors have that it walks on two legs but has hair like an animal."
+  Fayza tells you, "Perhaps you could investigate for me and bring me back some information about where these creatures may have come from? I would be most appreciative if you would." Fayza tells you, "I would look around 7.1W 84.9N, as that is where I have heard of sightings."
+  Fayza tells you, "Best of luck, and be careful."
+## Mortified Soldier
+Mortified Soldier tells you, "They tore them to shreds. Literally tore limbs from bodies!"
+  Mortified Soldier tells you, "What did we do?!"
+
+  You allow Mortified Soldier to examine your Torn Note.
+  You hand over all of your Journal of a Soldiers.
+  You hand over all of your Torn Notes.
+  Mortified Soldier gives you Journal of a Soldier.
+  Mortified Soldier gives you Torn Note.
+  Mortified Soldier tells you, "Friedrich was always good to me. I knew he had his doubts about this place. We should have listened to him. But now, now we all die for these sins."
+  Mortified Soldier gives you Legendary Key.
+  Mortified Soldier tells you, "And this note..."
+  Mortified Soldier tells you, "It is clear we were used. Success or failure, I now suspect we'd be dead either way."
+  Mortified Soldier tells you, "Leave me. I've seen too much and stood idly by as all this unfolded. I deserve my fate."
+  Mortified Soldier tells you, "They paid us with these keys. Just holding one makes me feel sick."
+## Rewards Dialog
+You allow Fayza to examine your Journal of a Soldier.
+  You hand over all of your Journal of a Soldiers.
+  You hand over all of your Torn Notes.
+  Fayza tells you, "Ahh now this is fascinating stuff, terrifying, but fascinating none the less."
+  Fayza tells you, "We at the Arcanum will have to figure out what all this means, and what Geraine is planning."
+  Fayza tells you, "Thank you for bringing this to me."
+  You've earned 150,000,000 experience.
+  You've earned 10,000 Luminance.
+  Fayza gives you 8 Trade Notes (250,000).
+## Other Interactions
+You allow Fayza to examine your Journal of a Soldier.
+  Fayza tells you, "Hmm interesting but could you see if there is even more information to be gathered from that area?"
+@@313
+## Walkthrough & Notes
+• Kill 20 Gurog Soldiers, 20 Gurog Minions, and 20 Gurog Henchman.
+• Return to Gregoria, Gurog Destroyer to receive your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Gregoria, Gurog Destroyer tells you, "I have made it my mission to rid the land of those... things... which violate the laws of nature before they can infest the rest of Dereth. If you wish to help me then go destroy as many of these things as you can and I shall reward you for your time."
+  Gregoria, Gurog Destroyer tells you, "Kill 20 Gurog Soldiers and I will reward you for your efforts."
+  Gregoria, Gurog Destroyer tells you, "Kill 20 Gurog Minions and I will reward you for your efforts."
+  Gregoria, Gurog Destroyer tells you, "Kill 20 Gurog Henchmen and I will reward you for your efforts."
+## Rewards Dialog
+Gregoria, Gurog Destroyer tells you, "Well done! Always a pleasure to meet someone who shares my hatred of these beasts."
+  You've earned 80,000,000 experience.
+  You've earned 5,000 Luminance.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+
+  Gregoria, Gurog Destroyer tells you, "Well done! Ugly creatures aren't they? Glad to be rid of them."
+  You've earned 65,000,000 experience.
+  You've earned 4,000 Luminance.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+
+  Gregoria, Gurog Destroyer tells you, "Well done! Hardly a scratch on you as well, you truly are a great warrior."
+  You've earned 80,000,000 experience.
+  You've earned 5,000 Luminance.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+  Gregoria, Gurog Destroyer gives you Aged Legendary Key.
+@@314
+## Overview
+Gurogs are randomly raiding presents in random towns across Dereth.
+
+• This is a randomly occurring quest/event that is only active during the festival season. See also: Seasonal Quests and Events.
+## Walkthrough & Notes
+• A global precedes the beginning of the raid with an announcement of the location.
+• The town chosen is random.  The following locations have been verified: Tufa, Al-Jalima, Samsur, Khayyaban, Xarabydun
+• In the town, a huge Holiday Present appears, which is attackable.  Do not use summons nearby or they will attack the present!
+• After a few minutes, waves of Gurog Grumps will spawn and will try to attack and destroy the Holiday Present.  After several waves a Gurog Mastermind and the rat Max will appear.
+• Max drops one random trophy item.
+• If all the enemies are killed and the present is still intact, it will become usable. Use the present to receive your rewards.
+• The reward present is only there for 3 minutes after the raid.
+## Dungeons & Maps
+No quest dungeons.
+@@315
+## Walkthrough & Notes
+• Kill 40 Guruk Bashers.
+• Report back to Shiruuk for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@316
+## Walkthrough & Notes
+• Kill 30 Guruk Colossi.
+• Report back to Brogosh for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@317
+## Walkthrough & Notes
+• Kill 30 Guruk Fiend.
+• Report back to Mohor for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@318
+## Walkthrough & Notes
+• Kill 40 Guruk Marauders.
+• Report back to Kurket.
+## Dungeons & Maps
+No related dungeons.
+@@319
+## Walkthrough & Notes
+• Kill 10 Guruk Monstrosities.
+• Report back to Borsh for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@320
+## Walkthrough & Notes
+• Kill 40 Guruk Smashers.
+• Report back to Kushuk for your rewards.
+## Dungeons & Maps
+No related dungeons.

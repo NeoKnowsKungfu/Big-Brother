@@ -1,0 +1,462 @@
+@@761
+## Walkthrough & Notes
+• Kill 50 Voracious Eaters.
+• Return to Aun Ruperea to receive your rewards.
+
+;Notes
+• Good places to find these creatures include the Plains of Ruin and Ruined Empyrean Vault. You can take a shortcut to the vault by using the Beacon Tower portal in Sanamar at 71.7N, 61.0W.
+## Dungeons & Maps
+No related dungeons.
+@@762
+## Walkthrough & Notes
+• Go to the Cabin by the Frozen Valley near the Frozen Valley at 83.8N, 4.3W. Talk to Halvor. He will send you to look for his brother Wardley's camp.
+• Go to Wardley's Camp at 85.7N 7.1W and pick up the Note from Wardley. It will tell you to look for a cave to the west.
+• Follow the instructions and go to the Frozen Wight Lair portal at 85.3N 7.5W.
+• Kill Frozen Wights to get a Door Key (Frozen Wight Lair 1).
+• Follow a down ramp in the middle of the first big room through to the other side where you will find a locked door. Use the key.
+• You will continue to find a series of keys that unlock doors to allow you to proceed further into the dungeon.
+• Door Key (Frozen Wight Lair 2) - from the Frozen Wight Sorcerer near the Reinforced Door
+• Door Key (Frozen Wight Lair 3) - from the Frozen Wight between the first door and the Reinforced Door
+• Door Key (Frozen Wight Lair 4) - from the Frozen Wight Sorcerer E room at 4 way bridge
+• Door Key (Frozen Wight Lair 5) - from the Frozen Wight Captain W room at 4 way bridge
+• Door Key (Frozen Wight Lair 6) - from the Frozen Wight Captain just after the jump
+• Note: Doors are resistance 800 and are pickable also with high Lockpick and a Vagabond's Gift spell.
+• You will come to an area where you have to jump across to another passageway. If you don't have lockpick, find another key on the local Wights on the other side of the jump.
+• Shortly after that you will come to a locked door, open it with the last key. You will find an open room with a Frozen Wight High Acolyte. He drops 3 pieces: Wardley's Boots, Wardley's Shirt and Wardley's Necklace. Each person must pick up one of the items (you can't loot more than 1).
+• There is also a Large Tome on the desk that you can pick up. Take it to Zaikhal to be translated by Kuyiza bint Zayi the Translator.
+• Return the items to Halvor for your rewards.
+• Give the translated book, Book 2 The Gurogs and the beginnings of the Plan, to Sir Daeglan at Encampment near Neftet for an additional luminance reward.
+## Opening Dialog
+Halvor tells you, "My Brother, Wardley, has gone missing. He set out to survey the Frozen Valley."
+  Halvor tells you, "Last I heard he was setting up camp near 85.7N, 7.1W. Please, see if you can find him. I am very concerned."
+## Rewards Dialog
+You allow Halvor to examine your Wardley's Shirt.
+  You hand over all of your Wardley's Necklaces.
+  You hand over all of your Wardley's Boots.
+  You hand over all of your Wardley's Shirts.
+  Halvor tells you, "Wardley wouldn't survive long out in that cold without his clothes."
+  Halvor tells you, "That can only mean one thing... I will miss that man. He was always kind to me."
+  You've earned 104,939,994 experience.
+  You've earned 10,599 Luminance.
+## Giving Large Tome to Kuyiza bint Zayi the Translator
+You give Kuyiza bint Zayi the Translator Large Tome.
+  Kuyiza bint Zayi the Translator tells you, "The undead general who wrote this book seems to be very deeply involved in Emperor Geraine's plans. As you'll see, the information is disturbing, but may be the key needed to thwart whatever it is Emperor Geraine is up to."
+  Kuyiza bint Zayi the Translator tells you, "There's a Royal Investigator, Sir Daeglan, I believe his name is, that was researching any information he could find on Emperor Geraine's actions. He may well be interested in this."
+  Kuyiza bint Zayi the Translator tells you, "Last I heard, he was in the camp next to the Lost City of Neftet, researching the ritual site that was uncovered there."
+  Kuyiza bint Zayi the Translator gives you Book 2: The Gurogs and the beginnings of the Plan.
+## Giving translated text to Sir Daeglan
+You allow Sir Daeglan to examine your Book 2: The Gurogs and the beginnings of the Plan.
+  Sir Daeglan tells you, "Well, what do we have here.  Yes, I do believe I can use this.  Thank you."
+  You hand over 1 of your Book 2: The Gurogs and the beginnings of the Plans.
+  You've earned 500 Luminance.
+  Sir Daeglan tells you, "If you find any more texts like this, please, bring them to me.  If I can use them, I'll reward you."t
+@@763
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the Olthoi Warrior Nest at 46.9N, 81.2W.
+• The Warrior Pincer is dropped by an Olthoi Warrior at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@764
+## Overview
+Old starter-town quest that involves retrieving a bottle of water from inside the Water Temple.
+## Walkthrough & Notes
+• Once you have obtained the Water Temple Key (Water Temple) from Shin Ro (52.3S, 81.6E), proceed to the Water Temple at 52.1S, 80.3E and work your way down to the bottom.
+• Use the Key on the left chest in the final room to retrieve the Bottle of Water and the Nanto Town Stamp
+• Return the bottle to Shin Ro for your rewards.
+@@765
+## Overview
+• Lockpick skill is required for this quest.
+• The Water of Lethe is givable. If you already have a character with the recall, you might send this one in to grab the water, and give it to the character needing the recall. This saves you a run from Ayan Baqur.
+## Walkthrough & Notes
+• Talk to Roderik over and over until you get a A Crabbed Note.
+• Once you have the A Crabbed Note head to 33.8S, 85.3W - Mount Lethe Magma Tubes.
+• Head down and you will find critters until you get to a lever guarded by a Magma Golem.
+• Pull the lever, go right into the open door and pull the other lever go back near the surface portal and head down.
+• At the end when you find the Pool of Lethe, open it like a chest and loot Water of Lethe (2 minute respawn).
+• Take the water to Celcynd the Dour in Rithwic in the tavern at 10.7N, 58.1E and he will hand you The Reign of Alfrega.
+• Take this back to Roderick and he will give you the Scroll of Mount Lethe Recall.
+• Use the scroll to learn the recall spell. When you recall you will be high up in the air and then fall to the ground.  A very cool recall spell!
+
+Notes
+• Rumors for his quest include: The Reclusive Mage, Mount Lethe Rumor, Mount Lethe Directions and Of Lord Cambarth.
+• If you talk to Roderick multiple times, you can get the Diplomatic Message from Harlune - used for the Harlune's Diplomacy Quest.
+• Step 2: Route: You can run from Ayan or get a ride through the Sclavus Cathedral.
+• Step 4: Where you pulled the levers are the mini-bosses, Lord Cambarth and Foreman Brelax, that can be defeated for some lore.
+• Step 5: There is a bigger boss virindi (Virindi Overseer here, but you don't have to kill it for the water. If you do kill it you can get the Torn Journal lore text, but it's hard for a non-mage (barely possible for two level 170 melees).
+@@766
+## Overview
+Quest to kill the Harbinger after weakening it by cutting of its connection to the Essences of Magic.
+
+• You will need one quest item to give to Issk or Vincadi to enter the Tunnels to the Harbinger. The items are all dropped randomly by certain creatures. Each item is also tied with a skill and on completion of the quest you will get one free point into that skill (see also quest XP reward).
+• The Weakened, Essenceless and Empowered Harbinger quests all share timers for the free skill point and the Harbinger Arm Token.
+## Flagging Items
+| Slasher Reedshark Hide || Alchemy || Reedshark Slasher
+| Skull of a Skeletal Hero || Arcane Lore || Skeletal Hero
+| Sage Drudge Charm || Armor Tinkering || Drudge Sage
+| Wood Heart || Assess Creature || Wood Golem
+| Ash Gromnie Tooth || Assess Person || Ash Gromnie, Adolescent Ash Gromnie
+| Banderling Antagonist Scalp || Cooking || Banderling Antagonist
+| Murk Drudge Charm || Creature Enchantment || Murk Drudge
+| Granite Heart || Deception || Granite Golem
+| Primeval Skeleton Shin Bone || Dirty Fighting || Primeval Skeleton
+| Banderling Predator Scalp || Dual Wield || Banderling Predator
+| Banderling Bone Ring (Trophy) || Finesse Weapons || Banderling Scalper
+| Banderling Slayer Scalp || Fletching || Banderling Slayer
+| Olthoi Head || Healing || Olthoi Noble
+| Mutilator Head || Heavy Weapons || Olthoi Mutilator
+| Insidious Monouga Idol || Item Enchantment || Insidious Monouga
+| Plate Armoredillo Hide || Item Tinkering || Plate Armoredillo
+| Copper Heart || Jump || Copper Golem
+| Ravener Guts || Leadership || Drudge Ravener
+| Drudge Cabalist Charm || Life Magic || Drudge Cabalist
+| Rendeath Shreth Hide || Light Weapons || Rendeath Shreth
+| Merciless Monouga Idol || Lockpick || Merciless Monouga
+| Obsidian Heart || Loyalty || Obsidian Golem
+| Peerless Drudge Charm || Magic Defense || Peerless Drudge
+| Mystic Drudge Charm || Magic Item Tinkering || Drudge Mystic
+| Essence of a Phantasm || Mana Conversion || Phantasm
+| Telumiat Hollow Minion Essence || Melee Defense || Telumiat Hollow Minion
+| Banderling Savage Arm || Missile Defense || Banderling Savage
+| Gauloth Shreth Hide || Recklessness || Gauloth Shreth
+| Iron Heart || Run || Iron Golem
+| Diamond Heart || Shield || Diamond Golem, Diamond Lord, Acidic Diamond Golem
+| Gloom Drudge Charm || Sneak Attack || Gloom Drudge
+| Reaper Reedshark Hide || Two Handed Combat || Reaper
+| Skull of a Dark Master || Void Magic || Dark Master
+| Banderling Aggressor Scalp || War Magic || Banderling Aggressor
+| Bloodthirsty Monouga Idol || Weapon Tinkering || Bloodthirsty Monouga
+## Walkthrough & Notes
+• Buy a Decanter of Nullified Essence from Beldin the Gem Dealer in Old Yanshi.  He is in a burned out building. He also sells the Guide to Fighting the Harbinger.
+• Give Decanter to the nearby Stone of Yanshi.  Everyone must turn in a Decanter to be flagged to get rewards.
+• 3 waves of enemies will spawn nearby, first a wave of Elementals, next Child of Acid, Child of Fire, Child of Frost and Child of Lightning, then Caustic Knight, Galvanic Knights, Incendiary Knights and Glacial Knights.
+• After the enemies are all dead, the Reflection of the Harbinger will spawn.  Kill him.
+• Once the Reflection of the Harbinger is dead, loot a Reflective Shard from the ground.  The shard is used for reward turn in only.  Killing the Reflection activates the Tunnels to the Harbinger portals to be the "easy" version.  They will remain like this until the Harbinger is either defeated or the quest resets.
+• When your group is ready, everyone should hand their Harbinger Item to the NPC (either Issk or Vincadi) and then use the nearby Tunnels to the Harbinger portal to begin.
+• Once inside, the dungeon is linear to the bottom (keep heading down).  The only obstacles are a series of 4 jumps that must be made.
+• Jump 1: Acid Pit - Full jump ahead (land on invisible platform)
+• Jump 2: Lava Pit - Jump into the pit and take the hallway to the North
+• Jump 3: Ice Shelf  - Shift-jump down onto the platform above the ice shelf, clear the spawn, and wait for your group.
+• Jump 4: Ice/Acid Pit Combo - Dispel, then shift Jump down onto the ice shelf and quicky run to the edge and full jump across the acid pit (land on invisible platform).  The ice hurts, so be quick.
+• Jump 5: Staging Area - Shift jump down and quickly move off of the lava/ice floor.
+• Unlike the other Harbinger quests, there are no portals after the 5th jump.  Instead, you must continue to jump down a few times until you reach the Harbinger.
+• Note that because there is no portal to the Harbinger, there is no easy way to get back if you die.
+• The Harbinger has a few elementals with him at the bottom.  Clear them out first before attacking the Harbinger.
+• The Harbinger can be debuffed and is an elemental type, so Atlan Weapons and Isparian Weapons with Major Prismatic Stones in them work well.
+• Kill the Harbinger, loot a Harbinger Arm Token, and take the portal which spawns after he dies.  You must take the portal to be flagged for rewards!
+• Talk to Issk or Vincadi for 1 point in the skill related to Harbinger item turned in.
+• Hand the Harbinger Arm Token to the nearby Emissary of Asheron for the title "Champion of Dereth" and the Royal Coat of Arms Stamp.
+• Hand the Reflective Shard to Ciandra in Xarabydun for an experience reward.
+@@767
+## Quest Overview
+;Retired.
+
+Show your support for the upcoming marriage by bringing various items to the craftsman and florist.
+## Walkthrough
+• Make your way to the Wedding Chapel near Yanshi at 12.9S, 41.6E.
+## Gazebo Craftsman
+• Hand a Tree to the Gazebo Craftsman.
+• Trees spawns can be found on the landscape in the woodland areas to the north (North of Glendon Wood is good area to find trees).
+• Hand trees to npc until you receive msg stating that the gazebo is complete.
+• Hand Argenory Dye to npc until he states he no longer needs more Argenory Dye (25 dyes).
+• Hand Minalim Dyes to npc until he states the Gazebo is finished (25 dyes).
+## Tree Craftsman
+• Give Trees to the  Tree Craftsman.
+• Trees spawns can be found on the landscape near the woodland areas to the north high concentration of trees in the area north of Glendon Wood.
+• On handing the craftsman a 2nd tree, you get the option to exchange it for a Shaped Tree.
+## Stone Craftsman
+• Hand in Rocks to the Stone Craftsman.
+• Rocks can be found to the south near Linvak Tukal in the mountains and in parts of the Direlands. They have been mistakenly named "Tree" so watch out for them.
+• Hand in a second rock for the option of exchanging it for a Stone Bench (approx 25 rocks per section of benches - 4 sections in total).
+## Florist
+• Hand a Tree to the Florist.
+• Trees spawns can be found on the landscape near the woodland areas to the north.
+• Tulips can be found around Danby's Outpost and on Western Aphus Lassel (purple, yellow, white, orange, red)
+• Hand trees to the NPC for the Garden Box to appear in the Wedding Chapel (25 Trees per set?)
+• After 4 rows on each side of the empty looking wooden boxes are there, you can start delivering Tulips
+• If you hand in a second tulip, a pop-up box appears and asks if you want to change your trophy tulip for a hook-able one.
+
+When all tasks are complete, the area is beautiful and fit for the coming wedding. NPCs are still there, and now we wait.  If you would like to see finished chapel, Solclaim has completed it.
+## Shedding Skin Update
+• Speak to the Wedding Gifter who will give you experience if you turned in 1 or 2 items and allow you to choose one of the six bracelets on the table next to her if you turned in 3?? or more items in the previous patch.
+@@768
+## Part 1: The Wedding Trials
+• It's a straightforward quest dungeon. However, because it is for marriage, you do need to have two people (but yes with a good run skill you can solo).
+• Once you enter the dungeon one person takes a right hall, and one person takes the left hall. Follow the hall down past the "Cold Feet" portal, to a door that you can't open.
+• At this point on the wall in the room with the door you will find a button. Each room will have one. The person who took the right hall will open the left halls door with his button, and vise versa.
+• This will lead to hall where both of you will once more come together. Down the hall about half way there is another hall that leads to a room with a K'nath named "Jealousy".
+• Both of you will need to get a kill on Jealousy. He drops an item called, Symbol of Friendship. Don't worry though, he spawns about every 30 seconds. From this room there are two doors. Each person takes a door, and follows the hall to the next room.
+• In this room you will find a "pressure plate" that like the buttons will open the opposite door, and allow the other person to advance. Once you're past the door that is opened by the pressure plate follow the hall yet again to another room that holds the K'nath named Anger. Slay him and loot the Symbol of Love.
+• Combine your Symbol of Friendship and your Symbol of Love to get the Symbol of Commitment. Once you both have this, take the door that you didn't use to enter this room to leave it.
+• This will lead to hall and to the last K'nath. This one is named Greed, on it you will find the Symbol of Honor. Combine the Symbol of Honor and the Symbol of Commitment to get Symbol of Marriage.
+## Part 2: The Wedding Ceremony
+• Read the Wedding Handbook that can be purchased from one of the Wedding Planners.
+• You now have the "hard" part of the quest done, now off to find a Grand Sentinel to do the ceremony.
+• They are easily found by going to one of the Wedding Planners and getting a portal gem. There are 3 portal gems that you can buy for around 35k a piece. The Wedding Planners also sell many other items such as wedding cake, gowns, raiments and so on.
+• Each takes you to a different spot:
+• Grand Sentinel Ehcac at Ithaenc Wedding Site - 82.0S, 94.8E
+• Grand Sentinel Muroba at the Wedding Hall - use a recall scroll
+• Grand Sentinel Tretia at the Plateau Wedding Site - 45.7N, 43.3W
+• Once you and your friends have arrived give your Symbol of Marriage to the Grand Sentinel. He will then commence the ceremony. # During the ceremony you will receive a Wedding Ring, Emblem of Marriage, and Promise Gem—which, when used, makes the fireworks for hitting 126/maxing out a skill occur from your character.
+• Congratulations, on your new life in Dereth as husband and wife!
+## Grand Sentinels
+Grand Sentinel Muroba tells you, "It gives me great joy knowing those I join in union go forth to make this land a happier and healthier place to be."
+
+  Grand Sentinel Tretia tells you, "To begin the marriage ceremony, you must first hand me the Symbol of Marriage. If you are in search of the Symbol, a series of tests await you near Arwic."
+
+  Grand Sentinel Ehcac tells you, "To begin the marriage ceremony, you must first hand me the Symbol of Marriage. If you are in search of the Symbol, a series of tests await you near Arwic."
+## Handing in Symbol of Marriage
+Grand Sentinel Ehcac says, "Welcome, friends and family! Let us begin the ceremony of Marriage!"
+
+  You give Grand Sentinel Ehcac Symbol of Marriage.
+
+  Grand Sentinel Ehcac says, "You have come here today to demonstrate your commitment to one another. You come bearing the Symbol of Marriage as proof of that commitment. I accept this Symbol as a your vow that you agree to love, cherish and honor your spouse for all your time here in Dereth."
+
+  Grand Sentinel Ehcac gives you Emblem of Marriage.
+
+  Grand Sentinel Ehcac says, "You have made your vows under the Symbol of that which you hold important. Before the witnesses of your friends and family, I now pronounce this union to be made. There is one last step you must take to make this union complete."
+
+  Grand Sentinel Ehcac gives you Wedding Ring.
+
+  Grand Sentinel Ehcac says, "May your marriage bring you great happiness. You should take the time to inscribe the Emblem of Marriage with words that show your commitment to your spouse, then present them."
+
+  Grand Sentinel Ehcac says, "You who stand here as witnesses are the friends and family of those seeking our blessings today. You are charged with the task of helping them in their new role of marriage, to support them in their times of need, and to do all that you can to make their marriage a blessed and happy union."
+
+  Grand Sentinel Ehcac gives you Promise Gem.
+
+  Grand Sentinel Ehcac says, "Use this Promise Gem as a final demonstration of your love. When used, the of Marriage becomes complete."
+## Trivia
+Weddings were originally held on request by in-game volunteers known as Sentinels. The Sentinel and Advocates program was discontinued as of the Lonely In The World event. You can read the relevant letter to the players here
+See also:
+• For the Love of Dereth
+• Spring Brings New Expressions of Love
+• Mass Weddings, March 10
+• Emblem of Marriage (Retired)
+• The Wedding Guide
+@@769
+## Walkthrough & Notes
+• Head out to Freebooter Isle and run to the Deru Tree of Degar'Alesh just north of the island drop at 62.0S, 96.0E.
+• Kill 50 Slithis tentacles.
+• Return to Valerian McGreggor for your rewards.
+
+;Notes
+• This kill task is located on Freebooter Isle, which means you must have made Rank 3 in your society to start it.
+• Slithis tentacles include Eyestalk of T'thuun, Tendril of T'thuun and Tentacle of T'thuun.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Valerian McGreggor tells you, "Greetins to ye."
+  Valerian McGreggor tells you, "Me name's Valerian, Velerian McGreggor.  I've been studying the dead-lookin Deru Tree to the north of the Ruins of Degar'Alesh on Freebooter Isle, but me researches have been interrupted as of late."
+  Valerian McGreggor tells you, "Ya see, these nasty tentacles, like the Slithis you see on occasion, but bigger, erupted out all over the roots of the tree.  Worse!  Since they've appeared, the Mana flows around the ruins have been all choked up!  That there's bad for me and bad for business."
+  Valerian McGreggor tells you, "I'll tell ye what.  If ye go out there and kill 50 of those tentacles for me, just the ones on Freebooter, mind ye, I'll make it worth ye while."
+  Valerian McGreggor tells you, "The Marae Lassel Deru Trees can rot for all I care.  Damn Tumies won't let me within a mile of them for some reason."
+## Completing Kill Task
+Valerian McGreggor tells you, "That should do it!   The Mana flows around the Ruins of Degar'Alesh are moving much better now, thank ye.  Here's a little something for yer efforts."
+  Valerian McGreggor gives you Aged Legendary Key.
+  Valerian McGreggor gives you Aged Legendary Key.
+  You've earned 99,078,619 experience.
+@@770
+## Overview
+Find the Well-Balanced Lugian Greataxe hidden in the Ancient Lugian Fortress.
+## Walkthrough & Notes
+• Travel to the Withered Atoll Lugian Mine at 89.7S, 76.1W.
+• Once inside pick up a Lugian Pick Axe off the ground near the Lugian Miners.  You will need this to collect ore blocking your path.
+• Make your way through the mine as far South as you can go, and use the Surface Portal. Which will drop you into the Ancient Lugian Fortress. (see map for route)
+• This is a copy of Linvak Tukal, find the main ramp and go up, and you will find the Well-Balanced Lugian Greataxe behind some pots under a ramp.
+• Bring the Well-Balanced Lugian Greataxe back to the Mine Chamberlain in the Withered Atoll Lugian Mine for your rewards.
+
+Notes
+• There is a Lugian Lifestone in the fortress that can be tied to.
+• You will also find Rusty Lugian Axes in the fortress, pick up as many as you like and turn them in to the Sanamar Collector on any character for 15,000 xp and 10,000 pyreals each!
+• Axe may only be turned in once, everyone completing this quest will need their own.
+## Opening Dialog
+Mine Chamberlain tells you, "The mine has become too dangerous and we were forced to stop all work."
+  Mine Chamberlain tells you, "It's not unstable, we Lugians are excellent builders and miners."
+  Mine Chamberlain tells you, "We've encountered a new creature deep in the tunnels, some sort of Water Elemental."
+  Mine Chamberlain tells you, "They're very dangerous to fight with normal physical attacks."
+  Mine Chamberlain tells you, "If you find anything of value in the tunnels bring it to me."
+## Rewards Dialog
+You give Mine Chamberlain Well-Balanced Lugian Greataxe.
+  Mine Chamberlain tells you, "What is this? This is old..."
+  Mine Chamberlain tells you, "Where did you find it?"
+  You tell the story of the fortress you found.
+  Mine Chamberlain tells you, "When I was a boy I heard stories of an ancient fortress. I never imagined it could be true."
+  You've earned 15,000,000 experience.
+  Mine Chamberlain gives you Well-Balanced Lugian Greataxe.
+
+  You allow Mine Chamberlain to examine your Well-Balanced Lugian Greataxe.
+  Mine Chamberlain tells you, "Someone has already given me this axe."
+  Mine Chamberlain tells you, "You see right here?"
+  He points to a mark on the handle of the axe.
+  Mine Chamberlain tells you, "I mark every axe I see to keep track of it. It's something I learned keeping track of all this mining equipment."
+@@771
+## Overview
+Quest to gain access to the chapterhouse for the Whispering Blade faction.
+
+• You must have completed all previous Whispering Blade Faction Quests in order to begin this quest.
+## Walkthrough & Notes
+• Travel to Ayan Baqur and speak with Harkwull the Discreet. He will tell you to go to Sanamar.
+• Travel to Sanamar and go south to Dardante's Workshop at 69.6N, 62.7W.
+• The dungeon is linear, near the end of the first segment are several Summoning Chamber Adepts that drop a Ring of the Summoning Adepts. Each person in the party will need one, wear it to enter the next portal to the Summoning Chamber.
+• Continue to a large room where you can go left or right to find the Binding Realm where you'll find the Bound Falatacot. You can talk to him first, or go right to killing him, he drops the Untranslated Bound Falatacot Fragment.
+• Return to Ayan Baqur and give the fragment to Harkwull the Discreet who will reward you with the Ring of the Whispering Blade, a translation of the fragment, and xp. Wearing this ring allows you to enter the Whispering Blade Chapterhouse at 59.9S, 87.2W just east of Ayan.
+• Note: The quest Tracking Grael rewards you with an orb that allows you to recall inside the chapterhouse, which means you no longer need the ring to get inside.
+@@772
+## Overview
+• This is the fourth quest in the quest chain for the Ordina Rossu Morta faction.
+## Walkthrough & Notes
+• Garmasi will give you Whispering Blade Introduction.
+• Bring the Whispering Blade Introduction to Hashina at 87.3N 70.5W in Silyun to get flagged to enter the Silyun Chapterhouse
+• Enter Silyun Chapterhouse  at 85.4N, 70.4W near Silyun.
+• From drop, keep heading S through a series of rooms until a larger room with a side-room to the W.
+• Attack the Whispering Blade Chamberlain in this small room. He will drop the Chapterhouse Chamberlain's Key.
+• Take the SW exit out of the room, and head S. Use the key to unlock the door
+• Keep heading S over an acid pit and up a few ramps. You will come to a larger room with an exit portal to the N. Take the SW exit into another room.
+• Kill Commander Jin Zo and loot the Letter to Commander Jin Zo from his corpse.
+• Return to Garmasi, and hand him the letter to receive your rewards.
+@@773
+## Walkthrough & Notes
+• Kill 100 Wicked Skeletons.
+• Return to Ruqaya al Mubarak to receive your rewards.
+
+;Notes
+• Wicked and also Naughty Skeletons can be found in the Forgotten Chasm.
+@@774
+## Walkthrough & Notes
+• Kill 12 Wight Blade Sorcerers in the Graveyard.
+• Return to the NPC in your Faction Stronghold for your rewards.
+
+;Notes
+• Sorcerers only spawn at night time on the Graveyard landscape. However, the Wight Barrow pit in the Graveyard,  has sorcerers in it both day and night. The Mhoire Armory also has sorcerers.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Mashira bint Tamur tells you, "Come to prove yourself to the Society, have you? Good, I'm always pleased to see eager young acolytes. What you can do for me is venture into the Empyrean Graveyard in the Direlands and kill 12 Wight Blade Sorcerers. The creatures are proving to be an... impediment to some of the research we are conducting out there. Don't worry your pretty little head about what we're doing. Just concern yourself with killing 12 Wight Blade Sorcerers, and report back to me when you're done."
+## Completing Kill Task
+Mashira bint Tamur tells you, "Congratulations!  Twelve dead Wight Blade Sorcerers.  Our field researchers will be quite pleased.  I can reward you now."
+  Mashira bint Tamur gives you 10 Celestial Hand Commendation Ribbons.
+  Mashira bint Tamur gives you 4 Celestial Hand Trade Tokens.
+  Mashira bint Tamur tells you, "If you wish to serve me again some day, come back in a week.  Our researchers will probably need your services to clear out the Blade Sorcerers again."
+@@775
+## Overview
+Withered weapons are found within the Withered Atoll, on the landscape, or within its dungeons.
+## Walkthrough & Notes
+• Route:
+• Use a Direlands Midland Portal and run west.
+• Or, if available, you can run from Candeth Keep.
+• There is also the randomly appearing Direlands Southwest Shore Portal that drops right in the Banderling part of the Withered Atoll. The portal is summonable.
+• Wretched Crossbow
+• Dropped by a Withered Raider Prefect located at 80.7S, 79.4W.
+• Barren Bow
+• Dropped by a Withered Banderling Hierophant located at 86.4S, 80.4W.
+• You can also find The Withering on the ground nearby.
+• Anemic Atlatl
+• Found at the bottom of the Vile Sanctuary located at 86.7S, 78.2W.
+• Lifeless Knuckles
+• Dropped by a Withered Banderling Hierophant located at 77.8S, 80.6W.
+• Sterile Sword
+• Found at the bottom of Banished Assembly located at 87.0S, 79.6W.
+• Insensate Axe
+• Found at the bottom of the Ravaged Cathedral located at 86.2S, 79.0W.
+• Soulless Staff
+• Dropped by a Withered Revered Tumerok Shaman located at 88.2S, 75.4W.
+## Notes
+• Named after the Withered Atoll where they are found.
+• Found in various dungeons and locations in the Atoll.
+• Each weapon has a 20 hour pickup timer.
+@@776
+## Overview
+Worcer, who may be found in the Helm and Shield in Holtburg, wishes to create an exhibit to honor citizens of Holtburg who were slaughtered by Tumeroks in Portal Year 6 (including his mother June and Hardunna's mother Hope). But he needs help recovering lost heirlooms from the Holtburg Redoubt, located at 40.4N, 34.4E. Head there and recover the 8 items from Worcer's list. Then return them to Worcer.
+## Walkthrough & Notes
+• Proceed to the Holtburg Redoubt at 40.4N, 34.4E.
+• Locate and collect the items on Worcer's list.
+• The Bronze Candlestick - found in the room north at the 1st junction.
+• The Antique Bowl - at the next 4 way intersection, turn right followed by a left at the next intersection. Go down the ramp and turn left at the bottom. Take the stairs leading down and at the bottom, take a right through the door and then into the room to your right.
+• The Antique Platter and Bronze Lamp - Go back to the hall at the bottom of the stairs and head west to the door on your left.
+• The Bronze Handbell - Follow the corridor out to the catwalk and head to the room directly west of it.
+• The Wedding Band - Go to the south room and take the band from the Hope Chest near the beds.
+• The Antique Mug - Go through the door next to the chest and follow the corridor until you see a door on your right to the next item room.
+• The Antique Goblet - Exit and follow the path south and around to the north to the room where you will find the final item.
+• Return each item to Worcer for your rewards.
+• You will receive the next starter quest rumor, Directions to the Cave of Alabree, after turning in the 7th item in any order.
+## Retired Dialog
+;Worcer Opening Dialog
+|Worcer tells you, "If you bring me rat tails, wasp wings, or drudge charms, I'll reward you - I hate those cursed pests! I'd also appreciate help recovering one of my family's antique dishes from the old Redoubt."
+|Worcer tells you, "Many years ago, Holtburg was overrun by Tumeroks. I was but a boy myself, and whisked away to Rithwic by the mage Celcynd, at my parents' behest."
+|Worcer tells you, "They died in the Redoubt east of the South Outpost, trying to hold the enemy at bay. There now burns an eternal flame at the site, in memory of those slain."
+|Worcer gives you Worcer's Key.
+|Worcer tells you, "Take this key, and see if you can recover one of my family's antique dishes!"
+
+;Giving Antique Platter to Worcer
+|You give Worcer Antique Platter.
+|
+|Worcer tells you, "Bless you, friend! What a charitable deed you've done! If you have the time, I know Miss Ryndmad in Holtburg could also use your help."
+|You've earned 3000 experience.
+|Worcer gives you Scrap of parchment.
+|Worcer tells you, "Give this to her."
+
+;Giving Scrap of parchment to Flinrala Ryndmad
+|You give Flinrala Ryndmad Scrap of parchment.
+|Flinrala Ryndmad tells you, "My father, Brogord, was a mighty man. He crafted his own great axe to fell timber. Alas, he was slain at the old Redoubt when I was just a babe in swaddling."
+|Flinrala Ryndmad tells you, "This letter speaks highly of you. Take this key, which the mage Celcynd gave me. It unlocks the door to my father's room in the Redoubt."
+|Flinrala Ryndmad gives you Flinrala's Key.
+|Flinrala Ryndmad tells you, "If you can bring me back his axe, you will have whatever reward I can offer you."
+
+;Hardunna Opening Dialog
+|Hardunna tells you, "I use phyntos wasp wings, armoredillo spines, and drudge charms in my sculptures. If you bring me any, I'll reward you. Do you know someone willing to help me recover my mother's jewelry?"
+|Hardunna tells you, "When I was a girl, Holtburg was overrun by Tumeroks."
+|Hardunna tells you, "The children escaped to Rithwic, thanks to the mage Celcynd, but all the adults were slain in the Redoubt to the east of here - look for the eternal flame which burns in their memory."
+|Hardunna gives you Hardunna's Key.
+|Hardunna tells you, "Take this key. It will unlock my mother's old Hope Chest. Could you bring me back her wedding band?"
+
+;Giving Wedding Band to Hardunna
+|You give Hardunna Wedding Band.
+|Hardunna tells you, "Oh thank you! You have brought me much joy. If you're willing, my friend Flinrala in Holtburg could also use your help."
+|Hardunna gives you Hasty Note.
+|You've earned 3000 experience.
+|Hardunna tells you, "Give this letter to her."
+
+;Giving Hasty note to Flinrala Ryndmad
+|You give Flinrala Ryndmad Hasty note.
+|Flinrala Ryndmad tells you, "My father, Brogord, was a mighty man. He crafted his own great axe to fell timber. Alas, he was slain at the old Redoubt when I was just a babe in swaddling."
+|Flinrala Ryndmad tells you, "This letter speaks highly of you. Take this key, which the mage Celcynd gave me. It unlocks the door to my father's room in the Redoubt."
+|Flinrala Ryndmad gives you Flinrala's Key.
+|Flinrala Ryndmad tells you, "If you can bring me back his axe, you will have whatever reward I can offer you."
+}}
+@@777
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the Crumbling Empyrean Mansion at 46.8N, 67.8W.
+• Note: The Facility Hub contains a shortcut portal.
+• The Worker Pincer is dropped by an Olthoi Worker at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@778
+## Overview
+Enter The Orphanage and kill the foul creatures Ya'ruldi and Yaja the Shepherd.
+
+• The dungeon portal spawns randomly on the landscape. If you wish to take a large group, you can first find a portal, then keep someone standing near the portal to keep the Landblock active, while you run your group to it.
+## Walkthrough & Notes
+• From the drop, use the lever in the middle room of the east wing.
+• Southeast of the drop room, take the hallway leading up and pick up the Wretched Key.
+• Go back down and northwest of the drop room, take the hallway leading up. Use the Wretched Key to open the door and pick up a Depraved Key.
+• Backtrack and return to where you got the first key. Use the Depraved Key to open the door and pick up an Abyssal Key.
+• Backtrack to the NW again and use the Abyssal Key to open the room containing the Pandemic Key. Pick up several (key respawns every 15 seconds or so), so that if you die or need to return later, you can  go right down.
+• From the drop room, take either hall leading down (SW or NE).
+• Open any one of the four doors with the Pandemic Key and jump down three times to get to the end area with Yaja the Shepherd who drops six Fragment of Yaja's Arm and Ya'ruldi who drops 10 Key to Yaruldi's Hoard to Yaruldi's Hoard. The key has 3 uses and the three chests are identical (random loot plus, singularity quality, and a Shadow Gem).
+• Give the Shadow Gem to an Agent of the Arcanum for xp, give the Fragment of Yaja's Arm to Sarkin Killcrane in Wai Jhou for xp and Yaja's Reach.
+@@779
+## Walkthrough & Notes
+• Find an Old Gravestone.
+• Double click it to get a spawn of Old Zombies. Their level is dependent on what area the Gravestone is in.
+• Loot different body parts from their corpses, you will need 2 legs, 2 arms, a torso and a head.
+• Fresh Zombie Arm
+• Fresh Zombie Leg
+• Fresh Zombie Head
+• Fresh Zombie Torso
+• Hand each piece to Ungrim the Unpleasant Smelling in the tavern in Glenden Wood, he will tell you which parts you still miss
+• When all parts are there, Ungrim will give you an Inanimate Zombie Butler.
+• Use A Tiny Mnemosyne, A Small Mnemosyne or A Large Mnemosyne on the Inanimate Butler to receive a Zombie Butler housing item. How intelligent (can be used when hooked) it is depends on the kind of Mnemosyne you used.
+• Hand in an unwanted Zombie Butler to receive an experience reward instead.
+## Dungeons & Maps
+No quest dungeons.

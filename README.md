@@ -1,0 +1,90 @@
+# Big Brother
+
+Big Brother is a plugin for [Pyreal](https://github.com/jacobjohnston/pyreal), the Asheron's Call
+client, made for the Conquest server. It puts everything in one window. Through the **Tank** plugin
+(included here) it hunts, loots, heals and buffs. On its own it handles restocking, banking,
+rejoining your fellowship, buffing other players, recovering from a death, quests and progression.
+
+It needs **Pyreal 0.5.0-preview.6** or newer.
+
+## Download and install
+
+Get the latest **Big Brother Setup N.exe** from the [Releases](../../releases) page. Close Pyreal,
+run the setup and press **I**. If you have no recent Pyreal, the setup offers to download it. Then
+start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
+**U** in the setup undoes the install.
+
+What changed in each version: [bigbrother/whatsnew.txt](bigbrother/whatsnew.txt).
+
+## What's here
+
+| Folder | What it is |
+|---|---|
+| `bigbrother/` | The Big Brother plugin (Luau), as it is installed into Pyreal |
+| `tank/` | The Tank plugin, with the services Big Brother uses to set it up, pause it and resume it |
+| `installer/` | The setup folder (`Setup.ps1`, README, Loot Converter) and the Go program that turns it into one .exe |
+| `tools/build.py` | Builds the installer from this repository |
+| `tools/mk*.py` | Regenerate the quest, place, spell and navigation data from their sources (see below) |
+| `tests/` | The test harness: runs Big Brother and Tank against a fake Pyreal |
+
+## Building the installer
+
+You need Python 3 and Go 1.24 or newer.
+
+```
+python3 tools/build.py 90
+```
+
+This writes `dist/Big Brother Setup 90/` and `dist/Big Brother Setup 90.exe`, with the versions taken from
+`bigbrother/plugin.toml` and `tank/plugin.toml`. To give the .exe an icon, use any resource editor
+(for example rcedit) afterwards.
+
+## Running the tests
+
+The tests run under `texlua` (part of TeX Live), which includes a Lua 5.3 interpreter:
+
+```
+texlua tests/t2.lua bigbrother .
+```
+
+The last line reports how many checks passed and failed. The harness also checks every window against
+Pyreal's limits on nodes, depth and text.
+
+## Regenerating the data
+
+`bigbrother/questdata/`, `bigbrother/places.txt`, `bigbrother/scrolls.lua` and
+`installer/files/navigation-hints.tsv` are generated, and they're committed, so you only need this to
+refresh them. Point the scripts at their sources with environment variables:
+
+- `ACE_WORLD`: the ACEmulator world data, with `patches/Database/Patches` and `base/Database/3-Core`
+- `BB_WIKI`: a JSON export of the Asheron's Call Community Wiki's Quest Summary pages
+
+Then run, for example, `python3 tools/mkquests.py`.
+
+## Contributing
+
+Forks and pull requests are welcome. When you change something:
+
+- run the tests and keep them passing
+- add a line to `bigbrother/whatsnew.txt`
+- raise the version in `bigbrother/plugin.toml` (and `tank/plugin.toml` for Tank changes)
+
+## Credits and licenses
+
+- **Big Brother** is © CyberChrist, under the MIT license ([LICENSE](LICENSE)).
+- **Tank** is by the Dereth contributors, with tank-acx-kit's changes, both MIT; see
+  `tank/LICENSE-*.txt`. Its bundled routes and loot profiles are other people's; see
+  `tank/THIRD-PARTY.md`.
+- **Quest, walkthrough and augmentation text** comes from the
+  [Asheron's Call Community Wiki](https://asheron.fandom.com) contributors, under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The adapted text in
+  `bigbrother/questdata/` is shared under the same license.
+- **Places, quest givers, /myquests names and the portal map** are drawn from the
+  [ACEmulator](https://github.com/ACEmulator) project's world data (AGPL-3.0).
+
+See [NOTICE.md](NOTICE.md) for which files these apply to.
+
+Asheron's Call is a trademark of its owner. This project is not affiliated with or endorsed by its
+owner or by the Conquest server.
+
+Questions or bugs: **CyberChrist** on Discord, or open an issue.

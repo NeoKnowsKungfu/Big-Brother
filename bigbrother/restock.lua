@@ -1,0 +1,622 @@
+-- Restocking (Marketplace, the vendor, and back) and the Conquest bank.
+
+local C = require("core")
+local R = { status = "Ready", bank_status = "Ready" }
+
+-- Where the component vendor stands in the Marketplace.
+-- The Marketplace's landblock.
+R.MARKET = 0x5756
+local VENDOR_PLACE = { cell = 1465254192, x = 41.989, y = -30.752, z = 0.005 }
+local PORTAL_RECALL, LIFESTONE_RECALL = 2645, 1635
+local CHECK, AFTER, AFTER_FAILURE = 30, 120, 300
+
+local next_try, failures = 0, 0
+local bank_mode = nil
+
+C.on("chat.line", function(e)
+	local t = string.lower(e.text or "")
+	if string.find(t, "vendor bank mode is now enabled", 1, true) then
+		bank_mode = true
+	elseif string.find(t, "vendor bank mode is now disabled", 1, true) then
+		bank_mode = false
+	end
+end)
+
+-- How many of each restocked item the character carries, by name.
+-- The vendors bought from: the Marketplace's first, then those the player added. Each { name, place, builtin }.
+function R.vendors()
+	local out, seen = {}, {}
+	local function add(v)
+		if v.name ~= nil and v.name ~= "" and not seen[v.name] then
+			seen[v.name] = true
+			out[#out + 1] = v
+		end
+	end
+	local mine = {}
+	for _, v in ipairs(C.S.vendors or {}) do
+		mine[v.name] = v
+	end
+	add(mine[C.DEFAULT_VENDOR] or { name = C.DEFAULT_VENDOR, place = VENDOR_PLACE, builtin = true })
+	if mine[C.S.vendor] == nil and C.S.vendor ~= C.DEFAULT_VENDOR then
+		add({ name = C.S.vendor })
+	end
+	for _, v in ipairs(C.S.vendors or {}) do
+		add(v)
+	end
+	return out
+end
+function R.vendor(name)
+	for _, v in ipairs(R.vendors()) do
+		if v.name == name then
+			return v
+		end
+	end
+	return nil
+end
+-- Whom an item is bought from.
+function R.from(key)
+	local row = C.S.items[key]
+	local f = row and row.from
+	return (f ~= nil and f ~= C.DEFAULT_FROM and R.vendor(f) ~= nil) and f or C.S.vendor
+end
+-- Where a vendor stands, in words.
+function R.where(v)
+	local p = v.place
+	if p == nil then
+		return "the Marketplace (place not saved)"
+	elseif require("portals").block(p) == R.MARKET then
+		return "the Marketplace"
+	end
+	local n, e = require("travel").coords(p)
+	if n ~= nil then
+		return string.format("%.1f%s %.1f%s", math.abs(n), n < 0 and "S" or "N", math.abs(e), e < 0 and "W" or "E")
+	end
+	return "indoors, where you saved them"
+end
+
+function R.counts()
+	local want, out = {}, {}
+	for _, i in ipairs(C.all_items()) do
+		want[i.name] = true
+		out[i.name] = 0
+	end
+	for _, it in ipairs(game.inventory.items()) do
+		local n = it.name
+		if want[n] then
+			out[n] = out[n] + (it.stack or 1)
+		end
+	end
+	return out
+end
+
+-- What is at or under its low mark: each { name, count }, the count bringing it to its target.
+-- `from`: only what that vendor sells.
+-- `topup` (R.topup, while a trip you asked for runs): everything under its target, not only what is low.
+function R.needed(counts, from, topup)
+	counts = counts or R.counts()
+	if topup == nil then
+		topup = R.topup
+	end
+	local out = {}
+	for _, i in ipairs(C.all_items()) do
+		local row = C.S.items[i.key]
+		local have = counts[i.name] or 0
+		local v = R.from(i.key)
+		if row.on and (topup or have <= row.low) and row.target > have and (from == nil or from == v) then
+			table.insert(out, { name = i.name, count = row.target - have, target = row.target, vendor = v })
+		end
+	end
+	return out
+end
+
+local function step(text)
+	R.status = text
+	C.info(text)
+end
+
+-- /autobank only toggles: typed once, and again when the server says that turned it off.
+local function vendor_bank_on()
+	if not C.S.vendor_bank then
+		return true
+	end
+	for _ = 1, 2 do
+		bank_mode = nil
+		C.type("/autobank")
+		C.wait_for(function() return bank_mode ~= nil end, 4)
+		if bank_mode == true then
+			return true
+		elseif bank_mode == nil then
+			return false
+		end
+		task.sleep(1200)
+	end
+	return false
+end
+
+
+-- Walks to what `target()` answers until `there()` (`far`: by any way there is), trying again when the walk is broken off: the
+-- server taking over the character's movement (as it does about a landing), or a world not yet all
+-- loaded, ends a walk after a step or two. Answers true, or false and why.
+local TRIES = 6
+function R.walk_to(target, there, far, label)
+	local why = nil
+	local before = C.arrivals()
+	for try = 1, TRIES do
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		local to = target()
+		if to == nil then
+			return false, "nowhere to walk to"
+		end
+		local ok, r = require("step").go(to, far and {} or { portals = false, recalls = false })
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		-- Broken off on purpose (see death.lua).
+		if C.hold ~= nil then
+			return false, "stopped on the way", "hold"
+		end
+		if ok or there() then
+			return true
+		end
+		if not far and C.teleporting(before) then
+			return false, "a portal took you on the way", "portal"
+		end
+		why = tostring(r)
+		-- Asked again at once these answer the same: once more, in case the land was still loading.
+		if (why == "no_path" or why == "no_route" or why == "no_target") and try >= 2 then
+			return false, "no way there is known from here", why
+		end
+		if why == "dead" then
+			return false, "you died"
+		end
+		if try < TRIES then
+			C.say((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
+			task.sleep(why == "player_moving" and 5500 or 2000)
+			if there() then
+				return true
+			end
+		end
+	end
+	return false, "could not walk there (" .. tostring(why) .. ")", why
+end
+
+-- To the vendor, its wares open. Answers true, or false and why.
+local function reach_vendor(v)
+	local name = v.name
+	local place = v.place
+	local function vendor_object()
+		return game.world:first({ name = name, sort = "distance" })
+	end
+	if vendor_object() == nil and place ~= nil and require("portals").block(place) ~= R.MARKET then
+		-- Away from the Marketplace: by whatever way travel knows.
+		step("Restock: travelling to " .. name .. ".")
+		local ok, why = require("travel").to(place)
+		if not ok and vendor_object() == nil then
+			return false, "could not get to " .. name .. " (" .. tostring(why) .. ")"
+		end
+	elseif vendor_object() == nil then
+		step("Restock: recalling to the Marketplace.")
+		local ok, why = C.recall(function() return C.type("/mp") end)
+		if not ok and not C.cancelled then
+			C.say("Restock: %s; recalling again.", tostring(why))
+			ok, why = C.recall(function() return C.type("/mp") end)
+		end
+		if not ok then
+			return false, why
+		end
+	end
+	step("Restock: walking to " .. name .. ".")
+	local o = vendor_object()
+	if o == nil then
+		if place == nil then
+			return false, name .. " is not in sight, and where they stand is not saved"
+		end
+		local walked, why = R.walk_to(function() return place end, function() return vendor_object() ~= nil end)
+		if not walked then
+			return false, why
+		end
+		C.wait_for(function()
+			o = vendor_object()
+			return o ~= nil or C.cancelled
+		end, 10)
+	end
+	if C.cancelled then
+		return false, "cancelled"
+	end
+	if o == nil then
+		return false, name .. " is not in sight"
+	end
+	if (o:distance() or 99) > 3 then
+		local walked, why = R.walk_to(function()
+			o = vendor_object() or o
+			return o.id
+		end, function()
+			return (o:distance() or 99) <= 3
+		end)
+		if not walked then
+			return false, why
+		end
+	end
+	for _ = 1, 3 do
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		pawait(act.use(o.id))
+		if C.wait_for(function()
+			local v = vendor.info()
+			return v ~= nil and v.id == o.id
+		end, 4) then
+			return true
+		end
+	end
+	return false, "the vendor's window did not open"
+end
+
+-- Buys what is needed from the open vendor. Answers true, or false and why.
+local function buy(from)
+	local want = R.needed(nil, from)
+	if #want == 0 then
+		return true
+	end
+	local stock = {}
+	for _, row in ipairs(vendor.info().stock or {}) do
+		stock[row.name] = row
+	end
+	local order, cost, missing = {}, 0, {}
+	for _, w in ipairs(want) do
+		local row = stock[w.name]
+		if row == nil then
+			table.insert(missing, w.name)
+		else
+			cost = cost + w.count * (tonumber(row.price) or 0)
+			if w.name == "Massive Mana Charge" then
+				-- These don't stack: the vendor sells one a line.
+				for _ = 1, w.count do
+					table.insert(order, { id = row.id, count = 1 })
+				end
+			else
+				table.insert(order, { id = row.id, count = w.count })
+			end
+			step(string.format("Restock: buying %d %s.", w.count, w.name))
+		end
+	end
+	if #missing > 0 then
+		C.say("Restock: the vendor doesn't sell %s.", table.concat(missing, ", "))
+	end
+	if #order == 0 then
+		return false, "the vendor sells none of it"
+	end
+	if not vendor_bank_on() then
+		C.say("Restock: Vendor Bank Mode was not confirmed; buying with what you carry.")
+	end
+	if vendor.info() == nil then
+		return false, "the vendor's window closed"
+	end
+	local ok, why = pawait(vendor.buy(order))
+	task.sleep(1500)
+	if #R.needed(nil, from) > #missing and cost > 0 and cost <= C.S.withdraw_limit and vendor.info() ~= nil then
+		step(string.format("Restock: withdrawing %d pyreals and trying once more.", math.ceil(cost)))
+		C.type("/b w p " .. tostring(math.ceil(cost)))
+		task.sleep(2500)
+		-- Counted again: part of the first order may have come.
+		order = {}
+		for _, w in ipairs(R.needed(nil, from)) do
+			local row = stock[w.name]
+			if row ~= nil then
+				for _ = 1, w.name == "Massive Mana Charge" and w.count or 1 do
+					table.insert(order, { id = row.id, count = w.name == "Massive Mana Charge" and 1 or w.count })
+				end
+			end
+		end
+		if vendor.info() ~= nil then
+			ok, why = pawait(vendor.buy(order))
+			task.sleep(1500)
+		end
+	end
+	local short = R.needed(nil, from)
+	if #short > 0 then
+		local names = {}
+		for _, w in ipairs(short) do
+			table.insert(names, w.name)
+		end
+		return false, "still low on " .. table.concat(names, ", ") .. (ok and "" or (" (" .. tostring(why) .. ")"))
+	end
+	return true
+end
+
+local cast_recall
+R.PORTAL_RECALL, R.LIFESTONE_RECALL = PORTAL_RECALL, LIFESTONE_RECALL
+-- Cast through R, so travel can too.
+function R.cast_recall(spell)
+	return cast_recall(spell)
+end
+function cast_recall(spell)
+	return C.recall(function()
+		local fight = require("dereth.combat")
+		local ok, why = fight.ready_magic({})
+		if not ok then
+			return false, why
+		end
+		return pawait(magic.cast(spell))
+	end)
+end
+
+-- How long a walk after a Portal Recall may be, seconds, and still the way back.
+local RECALL_WALK = 300
+
+-- Big Brain Mode: the way back worked out, not set. Portal Recall when the last portal taken lands near where
+-- the trip began; otherwise travel, which weighs scanned portals, the lifestone and the Town Network.
+local function big_brain(origin)
+	if origin == nil then
+		return false, "where you started is not known"
+	end
+	local W, V = require("portals"), require("travel")
+	local function home()
+		local s = V.seconds(game.player.position, origin)
+		return W.block(game.player.position) == W.block(origin) and (s == nil or s < 60)
+	end
+	if home() then
+		return R.walk_to(function() return origin end, function() return false end, true)
+	end
+	local t = W.through()
+	local s = t and V.seconds(t.to, origin)
+	if t ~= nil and (W.block(t.to) == W.block(origin) or s ~= nil and s <= RECALL_WALK) then
+		step(string.format("Restock: Big Brain: Portal Recall to %s, the last portal you took, then walking.", W.short(t.name)))
+		local ok, why = cast_recall(PORTAL_RECALL)
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		if ok then
+			local there, why2 = R.walk_to(function() return origin end, function() return false end, true)
+			if there or C.cancelled then
+				return there, why2
+			end
+			C.say("Restock: Big Brain: walking from the recall failed (%s); travelling another way.", tostring(why2))
+		else
+			C.say("Restock: Big Brain: Portal Recall failed (%s); travelling another way.", tostring(why))
+		end
+	else
+		step("Restock: Big Brain: travelling back by the quickest way known (scanned portals, lifestone, Town Network).")
+	end
+	return V.to(origin)
+end
+
+-- Back to where the trip began. Answers true, or false and why.
+local function go_back(origin)
+	if C.S.big_brain then
+		return big_brain(origin)
+	end
+	local how = C.S.return_by
+	if how == "stay" then
+		return false, "set to stay at the vendor"
+	end
+	step("Restock: heading back (" .. how .. ").")
+	local ok, why = true, nil
+	if how == "lifestone" then
+		ok, why = C.recall(function() return C.type("/ls") end)
+	elseif how == "portal recall" then
+		ok, why = cast_recall(PORTAL_RECALL)
+	elseif how == "lifestone recall" then
+		ok, why = cast_recall(LIFESTONE_RECALL)
+		if ok then
+			require("travel").learn_tie()
+		end
+	elseif how == "town network" then
+		local portal = game.world:first({ name_contains = "Portal to Town Network", sort = "distance" })
+		if portal == nil then
+			return false, "the Town Network portal is not in sight"
+		end
+		require("step").go(portal.id)
+		ok, why = C.recall(function() return pawait(act.use(portal.id)) end)
+	end
+	if C.cancelled then
+		return false, "cancelled"
+	end
+	if not ok then
+		C.say("Restock: %s; trying to travel back from here.", tostring(why))
+	end
+	if not C.S.walk_back then
+		return false, "walking back is switched off"
+	end
+	if origin == nil then
+		return false, "where you started is not known"
+	end
+	-- A long way: by portals and recalls too.
+	return R.walk_to(function() return origin end, function() return false end, true)
+end
+
+-- The whole trip. Call inside a task. Answers whether it restocked.
+function R.trip(reason)
+	local done = false
+	-- Asked for: everything is brought up to its target; and with nothing under it, no trip.
+	local asked = reason == "you asked"
+	if asked and #R.needed(nil, nil, true) == 0 then
+		R.status = "Restock: everything is at its target already"
+		C.say("Restock: nothing to buy: everything you restock is at its Target already.")
+		return true
+	end
+	R.topup = asked
+	local ran, why = C.run("the restock trip", function()
+		step("Restock: starting (" .. reason .. ").")
+		if C.cancelled then
+			return "stay"
+		end
+		local p = game.player.position
+		local origin = p and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+		-- Each vendor something is wanted from, the default first.
+		local order, seen = { C.S.vendor }, { [C.S.vendor] = true }
+		for _, w in ipairs(R.needed()) do
+			if not seen[w.vendor] then
+				seen[w.vendor] = true
+				order[#order + 1] = w.vendor
+			end
+		end
+		if #order > 1 and #R.needed(nil, C.S.vendor) == 0 then
+			table.remove(order, 1)
+		end
+		local ok, err = true, nil
+		done = true
+		for _, name in ipairs(order) do
+			ok, err = reach_vendor(R.vendor(name) or { name = name })
+			if ok then
+				ok, err = buy(name)
+				pcall(vendor.close)
+			end
+			done = done and ok
+			if not ok then
+				R.status = "Restock: " .. tostring(err)
+				C.say(R.status .. ".")
+			end
+			if C.cancelled or err == "you died" then
+				break
+			end
+		end
+		if C.cancelled or err == "you died" then
+			return "stay"
+		end
+		local back, err2 = go_back(origin)
+		if not back then
+			R.status = "Restock: not back where you started: " .. tostring(err2)
+			C.say(R.status .. ".")
+			return "stay"
+		end
+		step(done and "Restock: done, and back." or "Restock: back, but not restocked.")
+		if done then
+			pcall(function()
+				if C.S.toasts ~= false then
+					ui.toast("Restock: done, and back.", 5)
+				end
+			end)
+		end
+	end)
+	R.topup = nil
+	if not ran then
+		step("Restock: " .. tostring(why) .. ".")
+		next_try = os.time() + 60
+		return false
+	end
+	failures = done and 0 or failures + 1
+	next_try = os.time() + (done and AFTER or AFTER_FAILURE)
+	if not done then
+		C.toast("Restock: the trip didn't work (%s). Trying again at %s; Resupply Now goes at once.", tostring(R.status), os.date("%H:%M", next_try))
+	end
+	return done
+end
+
+-- Every partial stack of one name (pyreal peas, tapers, scarabs...) merged by Tank, a merge at a time.
+function R.stack()
+	local T = require("tank")
+	local ok, said = T.ask("bb_do", { what = "stack" })
+	return ok, said
+end
+function R.deposit()
+	local ok, why = C.type("/b d")
+	R.bank_status = ok and ("Deposited at " .. os.date("%H:%M:%S")) or ("Deposit failed: " .. tostring(why))
+	if C.S.bank_stack then
+		local done = R.stack()
+		if done then
+			R.bank_status = R.bank_status .. ", stacking"
+		end
+	end
+	return ok
+end
+
+-- What the bank keeps, and its letter in the bank's commands.
+R.CURRENCIES = { { "Pyreals", "p" }, { "Trade notes (250k)", "n" }, { "Luminance", "l" }, { "Conquest Coins", "c" },
+	{ "Soul Fragments", "s" }, { "Event Tokens", "e" }, { "Legendary Keys", "k" } }
+-- Moves `amount` of a currency into (`d`) or out of (`w`) the bank. Answers the command typed, or nil.
+function R.bank_command(way, currency, amount)
+	local letter = "p"
+	for _, c in ipairs(R.CURRENCIES) do
+		if c[1] == currency then
+			letter = c[2]
+		end
+	end
+	amount = math.floor(tonumber((string.gsub(tostring(amount or ""), "[,%s]", ""))) or 0)
+	if amount <= 0 then
+		C.say("Type how many first.")
+		return nil
+	end
+	return string.format("/b %s %s %.0f", way, letter, amount)
+end
+
+function R.reset()
+	next_try, failures = 0, 0
+end
+
+-- Automatic trips and deposits happen only while Tank is hunting.
+local last_deposit, last_check = os.time(), 0
+-- Low on something, and why no trip goes for it yet: nil when nothing is low or a trip is about to go.
+function R.waiting()
+	local want = R.needed()
+	if #want == 0 then
+		return nil
+	end
+	local what = want[1].name
+	if not C.S.restock_auto then
+		return what .. " is low; restocking by itself is off (Resupply Now goes)"
+	elseif C.job ~= nil then
+		return what .. " is low; waiting until Big Brother is done " .. tostring(C.job)
+	elseif not C.hunting() then
+		return what .. " is low; a trip goes once you're hunting (Resupply Now goes at once)"
+	elseif os.time() < next_try then
+		return what .. " is low; " .. (failures > 0 and "the last trip failed" or "a trip just went") .. ", trying again at " .. os.date("%H:%M", next_try)
+	elseif R.asking() then
+		return what .. " is low; waiting for you: Resupply Now (Alt+Shift+R) goes"
+	end
+	return nil
+end
+
+-- Whether the character is indoors (a dungeon, or a building): an automatic trip there would mean the long way back.
+function R.indoors()
+	local p = game.player.position
+	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
+end
+-- Whether an automatic trip asks first: always in a dungeon, and everywhere with Ask before a trip on.
+function R.asking()
+	return C.S.restock_ask ~= false or R.indoors()
+end
+local waiting_at, waiting_was = -10, nil
+local plain_waiting = R.waiting
+-- Counting the pack is work: once every 5 seconds is enough for a status line.
+function R.waiting()
+	if os.time() - waiting_at >= 5 then
+		waiting_at = os.time()
+		local ok, w = pcall(plain_waiting)
+		waiting_was = ok and w or nil
+	end
+	return waiting_was
+end
+
+function R.tick()
+	if C.job ~= nil or not C.hunting() or not C.alive() then
+		return
+	end
+	local now = os.time()
+	if C.S.bank_auto and now - last_deposit >= math.max(30, C.S.bank_seconds) then
+		last_deposit = now
+		R.deposit()
+	end
+	if C.S.restock_auto and now >= next_try and now - last_check >= CHECK then
+		last_check = now
+		local want = R.needed()
+		if #want > 0 then
+			if R.asking() then
+				-- Not gone by itself: you're told (again every 10 minutes) and choose when.
+				if now - (R.asked_at or 0) >= 600 then
+					R.asked_at = now
+					C.toast("Restock due: low on %s. Press Resupply Now (Alt+Shift+R) when you're ready to go%s.", want[1].name,
+						R.indoors() and " (Big Brother never leaves a dungeon by itself)" or "")
+				end
+			else
+				C.spawn("restock", R.trip, "low on " .. want[1].name)
+			end
+		else
+			R.asked_at = nil
+		end
+	end
+end
+
+return R

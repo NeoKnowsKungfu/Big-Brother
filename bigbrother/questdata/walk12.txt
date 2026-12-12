@@ -1,0 +1,952 @@
+@@441
+## Overview
+Collect mnemosynes from Dericost undead, and bring them to the Zharalim Undead hunters in Tufa or the apprentices of the Archons of the Way outside of Samsur.
+
+The text Mnemosynes and the Art of Lockpicking describes some of the details and lore behind this quest.
+## Mnemosyne Collection
+• Collect mnemosynes:
+• A Tiny Mnemosyne - Dropped by lower level skeletons and greater Mu-miyah. Some good locations to hunt for tiny mnemosynes include: Amiantos Betheln Bone Lair, Dungeon Binar, and Grievous Vault.
+• A Small Mnemosyne - Dropped by lower level undead, skeletons, and mu-miyah.  Some good locations to hunt for small mnemosynes include: Mountain Keep and Trothyr's Rest.
+• A Large Mnemosyne - Dropped by mid to high level undead and skeletons. The Serac Vault is a good location to hunt for large mnemosynes, but many other locations exist.
+
+Locked mnenosynes may be turned in for rewards, but the rewards are greater if they are unlocked.
+## Intricate Keys
+• Collect Wood Hearts, Copper Hearts, and Obsidian Hearts. These may be obtained as trophies from their respective golems, or as rewards from the Elysa's Favor Quest.
+• Purchase an Intricate Carving Tool, available from numerous shopkeepers (see item for details).
+• With lockpicking skill, use the carving tool on the hearts to craft Intricate Wooden Keys, Intricate Copper Keys, and Intricate Obsidian Keys. Each heart yields three keys. The keys may be given after being crafted.
+• Use a wooden key on a tiny mnemosyne to produce An Unlocked Tiny Mnemosyne.
+• Use a copper key on a small mnemosyne to produce An Unlocked Small Mnemosyne.
+• Use an obsidian key on a large mnemosyne to produce An Unlocked Large Mnemosyne.
+## Undead Hunter Rewards
+• Go to the Undead Hunter's tent at 13.3S, 5.1E in Tufa
+• Bring locked or unlocked mnemosynes to Ya-Bint-Al-Hawa, Anid Al-Fadee, or ‎Gabal Feteh.
+• Ya-Bint-Al-Hawa exchanges mnemosynes for healing kits.
+• Anid Al-Fadee exchanges mnemosynes for dispel gems.
+• Gabal Feteh exchanges mnemosynes for crystal arrowheads.
+## Undead Rewards
+• Go to the Mnemosyne Collection Site at 2.5S, 16.4E near Samsur.
+• Give locked or unlocked tiny mnemosynes to Saelar's Apprentice for an experience reward.
+• Proceed to the Small Mnemosyne Collection Site, level 15+
+• Give locked or unlocked small mnemosynes to Hahnain's Apprentice for an experience reward.
+• Proceed to the Large Mnemosyne Collection Site, level 30+
+• Give locked or unlocked small mnemosynes to Renselm's Apprentice for an experience reward.
+@@442
+## Walkthrough & Notes
+• Speak to NPC in Faction Stronghold.
+• Travel to Nyr'leha and go to each of the Spawning Pools and kill the Brood Mother at each one, you will get a local message that you have cleared out the pool:
+• 91.9S 51.9W
+• 92.3S 49.7W
+• 93.7S 52.7W
+• 92.9S 54.5W
+• Return to the NPC for your reward of 25 Commendation Ribbons and 4 Trade Tokens.
+
+Notes
+• Note that if there's no Brood Mother present, you must kill the other spawn to make her appear. The creatures will fight amongst each other and do not drop loot.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Shishalti bint Jaffa tells you, "Your Society needs your assistance. The number of the Blighted Moarsmen in Nyr'leha, the Moarsmen City, has been growing incredibly fast.  We need to keep their number down to keep their potential threat to a minimum."
+  Shishalti bint Jaffa tells you, "Go to the Moarsmen City, South East of Candeth Keep, and search for their Spawning Pools.  Kill any of the foul beasts you find in the pools. Take no pity on these beasts. They sacrifice their own young much of the time."
+## Speaking to NPC after Completing Task
+Shishalti bint Jaffa tells you, "Well done, I know that was nasty work, but we have to ensure that we keep the Blighted Moarsmen population under control.  Allow me to reward you for your service to our Society."
+  Shishalti bint Jaffa gives you 25 Celestial Hand Commendation Ribbons.
+  Shishalti bint Jaffa gives you 4 Celestial Hand Trade Tokens.
+  Shishalti bint Jaffa tells you, "Those Brood Mothers you described will surely refill the Spawning Pools.  Return to me in a week when I will require your help again."
+@@443
+## Walkthrough & Notes
+• Speak with Gate Warden Kris to open the door leading down into the dungeon.
+• Kill 20 of the moarsmen in the dungeon and kill the 3 Leaders: Large Blessed Moarsman, Large Ardent Moarsman, and Large Verdant Moarsman. (The verdant leader is down the south passage, the blessed leader is down the east passage, and the ardant leader is down the north passage)
+• Return to Avarin for your rewards.
+## Opening Dialog
+Avarin tells you, "I'm authorized to pay a bounty for the death of the Ardent moarsman leader."
+  Avarin tells you, "I'm authorized to pay a bounty for the death of the Blessed moarsman leader."
+  Avarin tells you, "I'm authorized to pay a bounty for the death of the Verdant moarsman leader."
+  Avarin tells you, "I'm authorized to pay a bounty for culling the population of escaped moarsmen prisoners by twenty."
+## Prison Guard
+Prison Guard tells you, "We're guarding this prison. It was constructed to hold moarsmen prisoners."
+  Prison Guard tells you, "However the prisoners have escaped and taken over the prison. Best we can do now is make sure they don't get out."
+  Prison Guard tells you, "Talk to Avarin, he's paying out bounties to adventurers who help control the prison population."
+## Gate Warden Kris
+Gate Warden Kris tells you, "I'll open the gate to let you in. Once you're inside the best way out may be to simply recall. If you can call to me from inside the door I'll open it for you to let you out."
+## Completing Kill Tasks
+Avarin tells you, "For putting down the Ardent leader here's the bounty you're owed."
+  You've earned 25,000,000 experience.
+  You've earned 1,000 Luminance.
+  Avarin tells you, "I'm authorized to pay this bounty again in another week's time."
+  You've earned 1,500 Luminance.
+  Avarin tells you, "Talk to me again once you've completed all my tasks for an additional bounty."
+
+  Avarin tells you, "For putting down the Blessed leader here's the bounty you're owed."
+  You've earned 25,000,000 experience.
+  Avarin tells you, "I'm authorized to pay this bounty again in another week's time."
+  Avarin tells you, "Talk to me again once you've completed all my tasks for an additional bounty."
+
+  Avarin tells you, "For putting down the Verdant leader here's the bounty you're owed."
+  You've earned 25,000,000 experience.
+  You've earned 1,500 Luminance.
+  You've earned 50,000,000 experience.
+  Avarin tells you, "I'm authorized to pay this bounty again in another week's time."
+  Avarin tells you, "Talk to me again once you've completed all my tasks for an additional bounty."
+
+  Avarin tells you, "For culling the moarsman prisoner population here's the bounty you're owed."
+  You've earned 3,000 Luminance.
+  Avarin tells you, "I'm authorized to pay this bounty again in another week's time."
+  Avarin tells you, "For putting down the three bosses and culling the population I have an additional bounty to pay you."
+  Avarin gives you Mana Forge Key.
+  Avarin tells you, "I'm authorized to pay this bounty again in another week's time."
+@@444
+## Overview
+Recover the Extra Large Tainted Egg for Guard Bey.
+## Walkthrough & Notes
+• Speak to Guard Bey at Ayan Baqur at 59.8S, 88.2W.
+• Go to the Ayan Baqur Moarsman Fort at 60.9S, 89.8W.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Desolation Sea Invasion Key.
+• Go back upstairs and outside and loot the Extra Large Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Guard Bey for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@445
+## Overview
+Recover the Large Tainted Egg for Guard Al'Zira.
+## Walkthrough & Notes
+• Speak to Guard Al'Zira at Beach Fort at 75.9N, 49.1W.
+• Go to the Beach Fort Moarsman Fort at 75.1N, 49.6W.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Putrid Sea Invasion Key.
+• Go back upstairs and outside and loot the Large Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Guard Al'Zira for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@446
+## Overview
+Recover the Medium Tainted Egg for Marcus Danby.
+## Walkthrough & Notes
+• Speak to Marcus Danby at Danby's Outpost at 23.4N, 28.8W.
+• Go to the Danby's Outpost Moarsman Fort at 22.5N, 30.4W.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Disgusting Sea Invasion Key.
+• Go back upstairs and outside and loot the Medium Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Marcus Danby for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@447
+## Overview
+Recover the Huge Tainted Egg for Francisco the Hunter.
+## Walkthrough & Notes
+• Speak to Francisco the Hunter at Eastwatch at 90.7N, 43.0W.
+• Go to the Eastwatch Moarsman Fort at 92.7N, 42.5W.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Grimy Sea Invasion Key.
+• Go back upstairs and outside and loot the Huge Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Francisco for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@448
+## Overview
+Recover the Small Tainted Egg for Guard Taizo.
+## Walkthrough & Notes
+• Speak to Guard Taizo at Mayoi at 61.4S, 82.5E.
+• Go to the Mayoi Moarsman Fort at 60.7S, 83.0E.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Rank Sea Invasion Key.
+• Go back upstairs and outside and loot the Small Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Guard Taizo for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@449
+## Overview
+Recover the Tiny Tainted Egg for Guard Liaza.
+## Walkthrough & Notes
+• Speak to Guard Liaza at Redspire at 40.8N, 83.0W.
+• Go to the Redspire Moarsman Fort at 40.7N, 86.4W.
+• Enter the coral fort and head upstairs (note the chest) into the main building.
+• Once inside, go downstairs and kill Tainted Moarsmen until you find the Pallid Sea Invasion Key.
+• Go back upstairs and outside and loot the Tiny Tainted Egg from the Coral Encrusted Chest.
+• Return the egg to Guard Liaza for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@450
+## Walkthrough & Notes
+• Kill 60 Moguth Moarsman at Moarsman City.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Marconi di Bellenesse tells you, "Greetings, I have an assignment for you, should you wish to prove yourself further to our glorious Society."
+  Marconi di Bellenesse tells you, "There is a Moarsman City rising from the ocean on the Southern Direland Shores, South East of Candeth Keep. The Blighted Moarsmen there have been raiding our cities and causing trouble all along the coasts. I believe they are just warming up for something worse."
+  Marconi di Bellenesse tells you, "Go to this city and kill 60 of the 'Moguth Moarsmen'."
+  Marconi di Bellenesse tells you, "Return to me when you have killed 60 of the foul things and I will reward you."
+## Completing Kill Task
+Marconi di Bellenesse tells you, "Well done! Here, allow me to reward you for your assistance to our Society."
+  Marconi di Bellenesse gives you 4 Celestial Hand Trade Tokens.
+  Marconi di Bellenesse gives you 25 Celestial Hand Commendation Ribbons.
+@@451
+## Overview
+• You have one hour to kill an imprisoned Monouga before it gets portaled back to the Laboratory.  There are three versions of this quest, based upon which direction you take at the 4-way intersection near the dungeon entrance.
+• A closely related quest, Monouga Laboratory, was added the patch after this quest was added.  They are commonly done together.
+• If you are doing both this quest and Monouga Laboratory, it is best to follow the steps for that quest as there are more.  The steps for this quest are listed as optional on the other quest article.
+## Walkthrough & Notes
+• Corporal Liao Chen will give you Monouga Laboratory Portal Attunement Gem used in the related quest, Monouga Laboratory.
+• Run to the Monouga Feeding Pits southwest of Fort Tethana at 9.8S, 81.0W.
+• A 6.5 click run from Gear Knight Invasion Area Camp Recall.
+• If you don't have the Gear Knight Invasion Area Camp Recall Give Merkitz ibn'Akadh in Xarabydun one MMD Trade Note (250,000). He will summon a portal (level 150+) directly to the Direlands Gear Knight Resistance Camp.
+• Enter the section of the dungeon appropriate to the level of the quest that you want to do:
+• 80+: South
+• 120+: East
+• 150+: North
+• Pickup Instructions (Monouga Feeding Pit) from the ground.
+• Ring the bell to summon an imprisoned Monouga from the Laboratory to the feeding pits.  This portals him into the feeding pits for an hour.
+• 80+: Large Imprisoned Monouga
+• 120+: Huge Imprisoned Monouga
+• 150+: Giant Imprisoned Monouga
+• Once you ring the bell go to the door opposite the bell room. On the far side is a door that leads down to the imprisoned Monouga, There are no side exits on the way down so you cannot get lost.
+• If you see a Drudge Caretaker, you can kill it to get a Large Bag of Food (drops 10).  This can be turned in to Jarvis Hammerstone for approximately 6 million experience.
+• Kill the imprisioned Monouga and loot a rib.  The monouga has a huge amount of health and a high regeneration rate. You probably cannot complete the quest in the time given without debuffing it. There are 10 ribs on the corpse.
+• 80+: Large Monouga Rib
+• 120+: Huge Monouga Rib
+• 150+: Giant Monouga Rib
+• Give the rib to an Ivory Crafter to get a Thrown Weapon with the Monouga Slayer property.
+## Items
+80+:
+• Eyeslayer (Large)
+
+120+
+• Eyeslayer (Huge)
+
+150+
+• Eyeslayer (Giant)
+@@452
+## Overview
+Quest to retrieve experiment logs from the Monouga Laboratory.
+
+• There are three versions of this quest, based upon which direction you take at the 4-way intersection near the dungeon entrance. Levels are suggested and not required for portals.  This quest is commonly done with the Monouga Feeding Pit Quest which basically coincides with this one.
+• It is easy to run solo to the end of the two higher level versions to pick up the log.  The lowest level version, however, has dense spawns which makes it difficult to run without getting stuck.
+## Walkthrough & Notes
+• Corporal Liao Chen will give you Monouga Laboratory Portal Attunement Gem.
+• Run to the Monouga Feeding Pits at 9.8S 81.0W, southwest of Fort Tethana (bring your fire/slash weps).
+• A 6.5 click run from Gear Knight Invasion Area Camp Recall.
+• If you don't have the Gear Knight Invasion Area Camp Recall Give Merkitz ibn'Akadh in Xarabydun one Trade Note (250,000). He will summon a portal directly to the Direlands Gear Knight Resistance Camp.
+• Once inside, take the appropriate path for your level of difficulty.  Levels are suggested.
+• South| Monouga Laboratory (80+) - Tusker Experiment Orb
+• East| Monouga Laboratory (120+) - Olthoi Experiment Log
+• North| Monouga Laboratory (150+) - Monouga Experiment Log
+• Pickup Instructions (Monouga Feeding Pit) from the ground.
+• Ring the bell to summon an Imprisoned Monouga (Large, Huge or Giant) from the Laboratory to the Feeding Pits.  This portals him into the feeding pits for an hour, and means there will be one less creature to fight in the Laboratory. You can still hand a gem and use the bell after to summon portal after calling the Monouga.
+• Hand a Monouga Laboratory Portal Attunement Gem to the Bell.
+• Ring the bell again to summon a portal.
+• Follow the hallways opposite of the bell until they reach a dead end.
+• If you rang the bell twice, the imprisoned Monouga will be waiting for you.  You can then kill it as part of the Monouga Feeding Pit Quest.
+• Take the portal at the dead end to travel to the level appropriate Monouga Laboratory.
+• Stick to the middle tunnel, watch out for lots of shadows and virindi. If alone is likely safer to run. The mid version (120+) seems to have a higher spawn rate (many creatures that spawn almost as fast as you can kill them). All the side passages lead to dead end rooms with lots of spawn.
+• Just before the end is an Imprisoned Monouga (if you didn't summon it to the feeding pits earlier).  You are not required to kill it.
+• Just past the monouga room, pick up the experiment log on the ground.  Note that there is no exit portal available.
+• Return to Corporal Liao Chen and hand him the experiment log for your rewards.
+## Video
+|
+@@453
+## Overview
+The Explorer Society has established an outpost in Kara where they will award adventurer's for aiding the citizens of Dereth with their problems. Each month a different set of quests will be focused on by those NPCs.
+## Walkthrough & Notes
+• Each of the officers will tell you about their chosen quest when you speak to them (see Current Patch for details on their current quest focus).
+• Once you complete a quest, report back to the appropriate officer for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@454
+## Overview
+Speak to Rand the Game Hunter each month to receive a new group of kill tasks.
+## Walkthrough & Notes
+• Rand will tell you the creatures he has currrently tagged to test your skill (see Current Patch for his current chosen creatures).
+• Kill ten of Rand's tagged creatures.
+• Return to him to receive your rewards.
+## Kill Tasks
+|
+• White Phyntos Wasp
+| align=center| Easy to Moderate
+|
+• Banderling Aggressor
+| align=center| Moderate
+|
+• Adolescent Ash Gromnie
+• Adolescent Azure Gromnie
+• Adolescent Ivory Gromnie
+• Adolescent Rust Gromnie
+| align=center| Hard
+|
+• Ehlyis Sleech
+• Glissnal Sleech
+• Listris Sleech
+• Parfal Sleech
+| align=center| Very Hard
+|
+• Olthoi Slasher
+| align=center| Extreme
+|
+• Olthoi Swarm Soldier
+• Olthoi Swarm Eviscerator
+| align=center| Easy to Moderate
+|
+• Frenzied Fiun
+• Maniacal Fiun
+| align=center| Moderate
+|
+• Shadow-touched Virindi Paradox
+• Shadow-touched Virindi Quidiox
+• Virindi Paradox
+• Virindi Quidiox
+| align=center| Hard
+|
+• Biaka Mukkir
+• Degenerate Mukkir
+• Depraved Mukkir
+• Hellion Mukkir
+• Mukkir Draktehn
+• Mukkir Kartak
+• Mukkir Progenitor
+• Umbral Mukkir
+| align=center| Very Hard
+|
+• Naughty Skeleton
+• Wicked Skeleton
+| align=center| Extreme
+|
+• Voracious Eater
+| align=center| Easy to Moderate
+|
+• Olthoi Mutilator
+| align=center| Moderate
+|
+• Raider Justicar
+• Raider Prefect
+• Withered Raider Justicar
+• Withered Raider Prefect
+• Withered Atoll
+| align=center| Hard
+|
+• Shambling Undead Ruschk
+• Shambling Ruschk Chieftain
+• Sodden Undead Ruschk
+• Sodden Ruschk Chieftain
+• Dark Isle
+| align=center| Very Hard
+|
+• Mosswart Agitator
+• Mosswart Elder
+• Mosswart Worshipper
+| align=center| Extreme
+|
+• Rampager Tusker
+| align=center| Easy to Moderate
+|
+• Aggregate Crystalline Wisp
+• Corroding Crystalline Wisp
+• Crystalline Wisp
+• Incalescent Crystalline Wisp
+• Shivering Crystalline Wisp
+• Voltaic Crystalline Wisp
+| align=center| Moderate
+|
+• Drudge Seraph
+• Drudge Seraph Mystic
+• Valley of Death
+• Withered Drudge Seraph
+• Withered Drudge Seraph Mystic
+• Withered Atoll
+| align=center| Hard
+|
+• Degenerate Shadow
+• Degenerate Shadow Commander
+• Depraved Shadow
+• Depraved Shadow Commander
+| align=center| Very Hard
+|
+• Tukora Commander
+• Tukora Lieutenant
+• Tukora Sentinel
+| align=center| Extreme
+|
+• Coral Golem
+| align=center| Easy to Moderate
+|
+• Olthoi Swarm Mutilator
+| align=center| Moderate
+|
+• Titanium Armoredillo
+• Shadow-touched Virindi Paradox
+| align=center| Hard
+|
+• Black Coral Golem
+• Black Coral Golem Viceroy
+• Blighted Coral Golem
+• Blighted Coral Golem Viceroy
+• Dark Isle
+| align=center| Very Hard
+|
+• Burrowing Grievver
+• Grievver Violator
+| align=center| Extreme
+|
+• Voracious Eater
+| align=center| Easy to Moderate
+|
+• Abhorrent Eater
+| align=center| Moderate
+|
+• Revered Tumerok Shaman
+• Transcendent Tumerok
+• Valley of Death
+| align=center| Hard
+|
+• Dark Remoran
+• Fouled Remoran
+• Horrid Remoran
+• Remoran Corsair
+• Dark Isle
+| align=center| Very Hard
+|
+• Giant Jungle Phyntos Wasp
+• Agitated Phyntos Wasp
+| align=center| Extreme
+|
+• Virindi Consul
+• Virindi Desecrator
+• Virindi Profane
+| align=center| Easy to Moderate
+|
+• Shadow Phantom
+• Shadow Spectre
+• Shadow Wraith
+• Abyssal Shadow
+| align=center| Moderate
+|
+• K'nath An'dras
+• K'nath I'km
+• K'nath La'nal
+• K'nath N'aes
+• K'nath S'hirc
+• K'nath T'amt
+• K'nath Thea'reh
+• Valley of Death
+| align=center| Hard
+|
+• Ehlyis Sleech
+• Glissnal Sleech
+• Listris Sleech
+• Parfal Sleech
+• Dark Isle
+| align=center| Very Hard
+|
+• Olthoi Larvae
+| align=center| Extreme
+|
+• Olthoi Swarm Legionary
+| align=center| Easy to Moderate
+|
+• Olthoi Swarm Noble
+| align=center| Moderate
+|
+• Olthoi Primordial
+| align=center| Hard
+|
+• Paradox-touched Olthoi Slasher
+| align=center| Very Hard
+|
+• Olthoi Slayer
+| align=center| Extreme
+|
+• Bronze Gauntlet Trooper
+• Copper Cog Trooper
+• Iron Blade Trooper
+| align=center| Easy to Moderate
+|
+• Silver Scope Trooper
+• Gold Gear Trooper
+| align=center| Moderate
+|
+• Bronze Gauntlet Heavy Scout
+• Copper Cog Heavy Scout
+• Gold Gear Heavy Scout
+• Iron Blade Heavy Scout
+• Silver Scope Heavy Scout
+| align=center| Hard
+|
+• Invading Copper Cog Phalanx
+• Invading Iron Blade Phalanx
+• Invading Silver Scope Phalanx
+• Invading Bronze Gauntlet Phalanx
+| align=center| Very Hard
+|
+• Invading Copper Cog Knight
+• Invading Iron Blade Knight
+• Invading Silver Scope Knight
+• Invading Bronze Gauntlet Knight
+| align=center| Extreme
+|
+• Great Skeleton
+| align=center| Easy to Moderate
+|
+• Cursed Bones
+• Relic Bones
+| align=center| Moderate
+|
+• Tormenter
+• Archfiend
+| align=center| Hard
+|
+• Naughty Skeleton
+• Wicked Skeleton
+| align=center| Very Hard
+|
+• Shambling Undead Ruschk
+• Shambling Ruschk Chieftain
+• Sodden Undead Ruschk
+• Sodden Ruschk Chieftain
+| align=center| Extreme
+|
+• Vile Scarecrow
+• Vicious Scarecrow
+• Villainous Scarecrow
+| align=center| Easy to Moderate
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Rand, Game Hunter tells you, "As a game hunter I've tagged a variety of creatures to test your skills. Kill these creatures to test your skills and prove your abilities and I'll make it worth your while."
+## Completing a Kill Task
+Rand, Game Hunter tells you, "Excellent work. I'll be able to reward you again tomorrow."
+  Rand, Game Hunter gives you Adventurer's Token.
+  You've earned 15,000,000 experience.
+## Handing in 10 Adventurer's Tokens
+You allow Rand, Game Hunter to examine your Adventurer's Token.
+  Rand, Game Hunter tells you, "I see you've proven your abilities to us in the past. Accept this key as a reward for your services."
+  You hand over 10 of your Adventurer's Tokens.
+  Rand, Game Hunter gives you Mana Forge Key.
+@@455
+## Walkthrough & Notes
+• Head to the Mosswart Holding at 78.2S, 86.7E.
+• Kill 40 Mosswart Townsfolk.
+• Return to Corporal Massein to receive your reward.
+
+;Notes
+• Route to the Holding: Travel south from Kryst to the next island and then east to Thesalene Island where the holding is located.
+## Dungeons & Maps
+No related dungeons.
+@@456
+## Walkthrough & Notes
+• Kill 175 Mosswart Worshippers.
+• Return to Orfeo Orlando to receive your rewards.
+
+;Notes
+• Mosswart Worshippers can be found at Dark Design, located nearby at 93.8N, 45W.
+## Dungeons & Maps
+No related dungeons.
+@@457
+## Walkthrough & Notes
+• Kill 50 Mottled Carenzis.
+• Return to Grania to receive your rewards.
+
+;Notes
+• Mottled Carenzis spawn on the Singularity Caul, in the Tunnel of Love and a fixed spawn can be found in the Western Power Forge dungeon.
+## Dungeons & Maps
+No related dungeons.
+@@458
+## Overview
+• This quest is part of the Asheron's Departure Lower series, allowing characters level 1-79 to be flagged to use the Portal to Bur. For full details, see the Asheron's Departure Lower guide. For information on flagging for characters level 80 and above, see Asheron's Departure.
+• The mountain sewer is also a good location to complete the Kilif Zefir Kill Task.
+## Walkthrough & Notes
+• Make your way through the dungeon. After a section with rats and zefirs, you will head down a ramp with a gate at the bottom. Once through the gate, take the hall to the right. This will lead to the area containing the Inscribed Purple Gem and Ancient Arbalest.
+• Bring the Gem to Bretself the Translator located at 26.0N 47.0E in the Cragstone Library west of Cragstone to receive your rewards. If you're level 1-79, you will also receive Letter to Bretself the Translator.
+@@459
+## Walkthrough & Notes
+• Kill 50 Mucky Moarsman.
+• Speak to Algar Oreksun again for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@460
+## Walkthrough & Notes
+• Kill 5 Mud Golem Sludge Lords.
+• Return to Aun Akuarea to receive the item reward.
+• Talk to Aun Akuarea to start the task again.
+• Kill 5 more Mud Golem Sludge Lords.
+• Return to Aun Akuarea one final time to receive experience and the Mudslinger Title Token.
+
+;Notes
+• Look at the Mud Golem Sludge Lord information page for its spawn map and general location.
+## Dungeons & Maps
+No related dungeons.
+@@461
+## Part 1: Black Ferah's Vault
+• After speaking with Varetha at 44.4S, 62.5W, run northeast to Black Ferah's Vault at 39.1S, 60.1W.
+• Follow the linear dungeon, until you reach a large room with Commander Jared Kurth, kill him and loot the Shadow Vault Key from his corpse.
+• Kurth hits very hard, stay outside the room and have mages/archers attack him.
+• Use the key to open the door on the far side of the room, and follow the hallway until you reach a pedestal containing an Experimental Shadow Stone, take it.
+• Portal recall, run back to Varetha at 44.4S, 62.5W, and hand it the Experimental Shadow Stone to be flagged for part 2.
+## Part 2: Mukkir Infested Black Spear Temple
+• Now head to the Valley of Death and find the Mukkir Infested Black Spear Temple at 37.2S, 67.0W (access up the mountain is at 36.6S, 66.9W).
+• Its fastest if you can find a VoD Hot Drop portal.
+• From the portal drop, hug the wall right until you get to an L-shaped room with falling rocks (Rock Fall).
+• Watch the rock fall sequence, and run through the L-shaped just as the closest rock falls, hugging the left wall as you run.
+• From here, hug the left wall all the way down until you pass a group of three shadows
+• Note: Always take the first hallway on the left, even in big rooms (see map).
+• Note 2: Be sure to hug the wall, there are traps throughout the dungeon that will spawn Mukkir over and over, should you hit them.
+• Once you pass the three shadows, you'll descend a long and steep ramp. From here, go left, ignore the next left, and then take the next left again, which leads down a ramp and to the black pit.
+• When you get to the large black pit, jump to the north platform (strong, straight normal jump), and then back to the lower south platform (same jump).
+• Finally, you'll come to Grael's Chamber, home of the Mukkir Aspect of Grael.
+## Part 3: Grael's Chamber
+• Note: Once you have passed through the Grael's Chamber portal at the bottom of the dungeon you can use the portal at the start of the dungeon to quickly return if you should die.
+• Healers and debuffers can safely remain at the jump if, they wish.
+• Fully debuff the Mukkir Aspect of Grael, then jump down in the pit and kill him.
+• Once he's dead, loot a Shadow Chest Key and a Shard of the Black Spear from his corpse, and enter the Trophy Room portal.
+• Use the Shadow Chest Key on an Ancient Reliquary, which will always include a random Rares.
+• Return the Shard of the Black Spear to Varetha at 44.4S, 62.5W for XP, a Mukkir Aspect Slayer Title Token, and a hookable Black Spear of Mukkir Strength.
+• Note: You can also return the hookable black spear to Varetha for up to 20 Million XP.
+• Return the Mukkir Aspect Slayer Title Token to Hoshar ibn Jalaq at 59.6S, 88.0W in Ayan Baqur to obtain the Greater Mukkir Slayer Stone.
+• Apply the Greater Mukkir Slayer Stone to a loot generated weapon to give it the Mukkir Slayer property.
+• Once you apply the stone, it cannot be undone.  Be sure you use it on the intended weapon.
+@@462
+## Overview
+• This quest can only be accessed by using a Mukkir Nest Portal Gem dropped by Royal Inquisitors and Barbaric Mukkirs. It can also be purchased from the Colosseum Coin Collector for 4 Colosseum Coins.
+## Walkthrough & Notes
+• Use the gem in an open space to summon a portal to the Mukkir Nest.
+• The dungeon holds Barbaric Mukkir in thin spawns (singles, doubles).
+• At the end you will find the boss Mukkir, the Barbaric Mukkir Nest-lord.
+• Kill it, and loot the Barbaric Mukkir Nest-lord's Head from his corpse. He drops 1 per kill and respawns every five minutes. Each person will need a head to be rewarded.
+• Bring the head to Qath al-Haddash at 74.2S, 19.2E in Qalaba'r for your rewards.
+@@463
+## Walkthrough & Notes
+• Kill 30 Mu-miyahs in the City of Neftet.
+• Talk to Sir Adarl for your rewards.
+
+;Notes
+• Mumiyah include Mu-miyah Guardians, Mu-miyah Lords and Mu-miyah Champions.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Sir Adarl tells you, "Salutations! I am seeking those who will help us remove some of the Mumiyah that dwell within the canyons uncovered here."
+  Sir Adarl tells you, "If you will kill 30 of the Mumiyah within the canyon walls or up on the plateaus, I will reward you for your assistance."
+  Sir Adarl gives you Mumiyah Hunting: Lost City of Neftet (Level 200+).
+## Completing Kill Task
+Sir Adarl tells you, "Well done.  Please, accept this reward with my thanks for your assistance.
+  You've earned 15,000,000 experience.
+  You've earned 4,000 Luminance.
+  Sir Adarl gives you Aged Legendary Key.
+  Sir Adarl gives you Aged Legendary Key.
+  Sir Adarl gives you Aged Legendary Key.
+  Sir Adarl gives you A'nekshay Token.
+@@464
+## Overview
+If you have lockpicking skill, you do not need to obtain the library key - the door only has a difficulty of 100.
+## Walkthrough & Notes
+• Once you have received the Library Key from Rubid al-Jurma (0.0S, 16.3E), run east to Musansayn's Vaults at 1.0S, 18.7E.
+• When inside the vaults keep left through each room until you reach the Library Door, use the key Rubid gave you to unlock it.
+• From here, take the east door to the next section where you will come to a room with crazed Zharalim burning books from the library. Rescue the book, The Hundred Trackless Paths, from the fire.
+• Pick up the Samsur Town Stamp, which is also in this room.
+• Return the book to Rubid at the outpost for your rewards.
+@@465
+## Overview
+Behdo Yii wants you to defeat Olthoi in various Marae Lassel areas and bring back pincers as proof.
+## Walkthrough & Notes
+• Head to the Mutilator Tunnels at 52.8N, 78.1W.
+• The Mutilator Pincer is dropped by an Olthoi Mutilator at the end of the dungeon (see map).
+• When you have the pincer, bring it back to Behdo Yii to receive your rewards.
+@@466
+## Quest Overview
+• The Black Pool seems to be Sentient. Obtain a sample for Asheron and be rewarded. (This quest was only active during Plans Within Plans and has since been retired.)
+## Walkthrough
+• Stand at 4.3S, 14.8E, just outside Samsur, and use the Black Pool to emit a response from it.
+• Go to Asheron's Castle via Eastham and talk to Asheron.  He will give you an empty Vial.  Note: The portal to get to Asheron's Island is at 17.9N, 64.3E.
+• Go back to the Black Pool and use the pool again to fill the Vial.
+• Return to Asheron with the Filled Vial for an experience reward.
+• Go and speak to the Archons near the Black Pool.
+• Go back to Asheron one last time.
+@@467
+## Overview
+This quest allows you to begin earning luminance points from various higher level creatures and quests. Luminance is a critical game mechanic in advancing a character in Asheron's Call.  This quest is therefore essential for character progression beyond level 200.
+
+• The quests Gurog Creation, Bloodstone Investigation, and the Gurog Kill Task all overlap with this quest and can be completed at the same time, if desired.  It is not uncommon for higher level players who are already luminance flagged to accompany those who are just over level 200 to complete this quest.
+## Walkthrough & Notes
+• Nalicana will give you the quest contract, Contract for Nalicana's Test.
+• Travel to the Frozen Valley, and enter the Gurog Ice Cave at 84.9N, 7.1W.
+• Route: Tou-Tou to Snow Valley Settlement Portal.
+• Route: Stonehold to Wisp Lake Cottages portal at 69.7N, 20.2W.
+• Alternate Route: Cragstone to Far Horizon Cottages Portal at 26.1N, 46.3E takes you to the area of the Temple of Forgetfulness. Gurog Ice Caves are a short run from there.
+• After taking the shortcut, speak with Gregoria, Gurog Destroyer at 83.8N, 4.3W to first start the Gurog Kill Task.
+• One of the three Gurogs in the first room drops the Entryway Key used on the second door (700 difficulty).
+• Go straight ahead and take the portal to the Frozen Tomb.
+• Complete Gurog Creation in the current dungeon 1st before proceeding to the Frozen Tomb.
+• Continue forward through linear hallways, killing the Gurogs as you go.
+• Once you reach the maze-like section, hug the right hand wall and follow the path until you see the hallway ahead open into a larger room.
+• Defeat Battle Lord Gregor.
+• Loot Battle Lord Gregor's Mnemosyne.
+• If you are also completing Bloodstone Investigation, proceed into the room ahead and loot the scroll.
+• Return the mnemosyne to Nalicana in Asheron's Castle to receive your rewards.
+
+Notes
+• If you are quick, you can run directly to the last room with the Frozen Tomb portal without fighting.
+• It you're a melee fighter, it's safest to kill the Gurogs through the doors before opening them.
+• When fighting Gregor, staying in the back of the hallway prevents the nearby Gurogs from reaching you.
+• When everyone is ready, have mages and missile characters lure him out of the room and down the hallway. He is undead and is vulnerable to undead slayer and fire attacks.
+• Battle Lord Gregor respawns about twice as often as the eight Gurog Soldiers who surround him.
+## Opening Dialog
+Nalicana tells you, "Greetings, I am Nalicana, the Seer of the Yalain."
+  Nalicana tells you, "Due to several factors, including both the return of the... altered... Empyreans, as well as Geraine's manipulations of time via the Book of Eibhil, the Light has empowered several Seers, including myself."
+  Nalicana tells you, "We may, in turn, empower those who prove their worth to walk the ancient Empyrean Paths, and gain power from the Light itself, known as Luminance."
+  Nalicana tells you, "The different eras of Empyrean history have each empowered a Path, from our beginnings in the Paths of the Falatacot, through the more recent Dericost and Haebrean Paths, up to the Path of the Yalain."
+  Nalicana tells you, "To prove your worth, and be empowered to gain Luminance, my task for you is fairly straightforward.  There is an Undead, known as Battle Lord Gregor.  He is one of Geraine's top nobles, and is the overseer of the forces which now include the beings called Gurog."
+  Nalicana tells you, "Hidden deep in the area held by these Gurog, he organizes the forces Geraine has chosen to put forth.  Find him, defeat him, and bring me his Mnemosyne.  Contained therein, we hope to find much knowledge on what Geraine is up to."
+  Nalicana tells you, "The Gurog have emerged in an area of the mountains of Northern Osteth.  You'll find the Battle Lord deep in the caves there."
+## Lord Gregor
+Battle Lord Gregor is reduced to cinders!
+  Battle Lord Gregor tells you, "Fool.  Killing me will not change anything back to what it was.  It's too late for that now."
+## Rewards Dialog
+You allow Nalicana to examine your Battle Lord Gregor's Mnemosyne.
+  You hand over all of your Battle Lord Gregor's Mnemosynes.
+  Nalicana tells you, "Thank you for this.  Lord Asheron should be able to learn much from it, to help counter Geraine's mad schemes."
+  Nalicana tells you, "You have completed the task I have set before you.  Now, it is time for you to gain access to the Paths."
+  Nalicana touches your brow, and you feel a great upwelling of light and heat fill your entire form.  Just when it feels like you may burst from the pressure inside you, the feeling fades down to a comfortable warmth.
+  You've earned 15,000 Luminance.
+  Nalicana tells you, "Welcome into the Light. You now may gain inner Luminance from your adventures, if they be truly challenging to your strength."
+  Nalicana tells you, "This Luminance, in turn, may be used to empower both auras and items for your benefit."
+  Nalicana tells you, "You may always come to me, for the Path of the Yalain is open to all who have proven themselves to the Light."
+  Nalicana tells you, "In addition, you may also seek out one of the more... specialized... paths from the history of the Empyrean."
+  Nalicana tells you, "You must choose only one specialty path, for when you choose to walk one Path, you lose access to the others."
+  Nalicana tells you, "This book will explain the details."
+  Nalicana gives you Luminance, and the Paths of the Empyrean.
+
+  Nalicana tells you, "I see that you have not yet chosen to walk one of the more specialized paths yet."
+  Nalicana tells you, "There are special benefits that can be gained by choosing to follow one of the Seers of the past cultures of the Empyrean."
+  Nalicana tells you, "The Seer of the Light Falatacot, the Shade of Lady Adja, can be found in the Cathedral of Ithaenc.  Her specialties focus on furthering your resistance to damage, and your skill at the skills you have specialized in."
+  Nalicana tells you, "The Seer of the Dark Falatacot, Ka'hiri, can be found near the town of Sawato.  Her specialties focus on furthering your ability to damage others, and your skill at the skills you have specialized in."
+  Nalicana tells you, "The Seer of the Dericost, Liam of Gelid, can be found in the entrance of Frore.  His specialties focus on furthering your ability to damage others, and your ability to critically damage others."
+  Nalicana tells you, "The Seer of the Haebrean, Lord Tyragar, can be found in Silyun.  His specialties focus on furthering your resistance to damage, and your resistance to critical damage."
+  Nalicana tells you, "As for myself, I will empower any and all who have proven themselves and absorbed the Luminance necessary to empower themselves or items to help them.  I recommend also following one of the other, more specialized paths."
+  Nalicana tells you, "If you wish to leave one specialty path for another, speak with the Seer you wish to follow, and they will tell you what they require in order to induct you onto their Path."
+  Nalicana tells you, "Be warned: To change one's Path, once chosen, will disrupt your existing attunements to the Light.  All of your specialty path auras will fade."
+## Level Restriction
+Nalicana looks you over carefully.
+  Nalicana tells you, "Greetings, young one.  While I am pleased to meet you, you are not yet strong enough for what the Light can offer.  Gain in experience, and return to me later."
+  Nalicana tells you, "May the Light go with you."
+## Quest Repeat
+You hand over all of your Battle Lord Gregor's Mnemosynes.
+  You allow Nalicana to examine your Battle Lord Gregor's Mnemosyne.
+  Nalicana tells you, "You have already gained access to the Paths of the Empyrean, and may earn Luminance.  I have no other reward to offer you for this."
+@@468
+## Overview
+After helping the Nanjou in their fight against the Tanada in Tanada Intercept and Slaughter, they determine that you are too dangerous to be kept alive and send you to a Nanjou prison.
+## Walkthrough & Notes
+• Speak to Shorikan located on the 2nd floor of a house near the edge of Hoshino Town #2. He will portal you but beware he will speak for a while before doing so. Creatures spawn on both floors of the house, and those below can also hit you through the floor.
+• Route: Stonehold to Desolation Beach portal at 69.7N, 20.2W.
+• Shift jump your way out of the pit by using the stones along the walls. Make sure you do not land in one of the other pits on your final jump, otherwise you must recall and run back to Shorikan again.
+• The dungeon is filled with Spectral Nanjou Mihari and purple and green Spectral Minions and Archers.  For the most part, the dungeon is entirely linear.
+• Make your way through the dungeon until you reach Spectral Nanjou Kaibinn. You should never jump down into any of the pits you come across. Kill the boss for a Lower Chamber Key and use it to unlock the door behind him.
+• Continue onward, eventually you will reach a spot where you can choose to go straight or turn right.  Turning right leads to the second boss, a Spectral Nanjou Keibi which drops the Upper Chamber Key to the next door.
+• Note: The boss is located behind a wall in the middle of the room.  Melees can attack through the wall to kill him safely.
+• Continue onward and you will come to a large room with ledges and perched archers. Clear as much as you can from below, including the snipers along the walls.  It's unlikely you will be able to clear them all before jumping.
+• Jump your way up the large room by using the ledges along the walls. Most of these are full normal jumps from one ledge to the next. Use shift jumps for the small stones, and full jump from them onto ledges. Your goal is a tunnel at the very top with 2 skeletons pinned on the wall surrounding the tunnel entrance.
+• The jumps can be tricky because you often will bounce off arrows in the air or be blocked by the Spectral Nanjou Mihari that are on the ledges.
+• Past the jump room is the final chamber.  It contains the final boss, a Spectral Nanjou Zaikan, the Legendary Chests and an exit portal.  The doors to the room will close when you start attacking.
+• The boss is flanked by two Spectral Nanjou Mihari.  When the fight starts, Spectral Archers will also spawn in the corners of the room.
+• Note: Using the layout of the room, you can move to where the legendary chests are and control how many enemies attack you at one time.  It is possible to drag the boss away so that you don't have to deal with the respawning minions.
+• Loot a Spectral Nanjou Zaikan's Sword and a Legendary Key from the boss (he drops 9 of each). The key can be used on the chests nearby.
+• Take the surface portal to be dropped at a safe location outside of the Hoshino Towns.
+• Run back to Shorikan and give him the sword for experience and luminance rewards.
+@@469
+## Walkthrough & Notes
+• Kill 100 Naughty Skeletons.
+• Return to Taku to receive your rewards.
+
+;Notes
+• Naughty Skeletons can be found at the Forgotten Chasm.
+@@470
+## Overview
+• If you die on this quest, you will be unable to return unless you find someone else with a second portal gem to Count Dardante's Island.
+## Walkthrough & Notes
+• Head to the Viamontian Esper Mine at 72.2N, 3.0E.
+• Route: Crater Lake Village Frosty Dale Cottages portal at 66.3N, 14.3E.
+• Note: for a larger group, you can tie & summon the surface portal at the beginning of the dungeon
+• Kill the Esper Mine Commander at the end of the dungeon and loot the Esper Mine Commander's Gem, head back to Cragstone and hand it to Qumasha.
+• Head to the Viamontian Direlands Mine at 8.6N, 76.4W.
+• Route: Town Network to Fort Teth.
+• Kill the Direlands Mine Commander at the end of the dungeon and loot the Direlands Mine Commander's Gem, head back to Cragstone and hand it to Qumasha to receiveCount Dardante's Island Portal Gem.
+• Use the portal gem to summon a portal to Count Dardante's Island.
+• Note: you must have finished the prior steps to be able to use this portal.
+• Head into the villa and work your way down into the basement.
+• Defeat the Doorkeeper Knight and loot Dardante's Keep Key.
+• Use the key on the basement door and enter Dardante's Keep.
+• Head west through the keep and then north stopping just before a large room.
+• Inside this room are four elemental Adepts, Count Dardante's Desk on the north wall and an exit on the east wall leading up to Count Dardante's Chest and the surface portal.
+• The Adepts can easily kill you with their chain casting spells here.
+• If you don't have lockpick, you must destroy the desk and loot the Key to Dardante's Chest.
+• Unlock the chest and loot Count Dardante's Notes.
+• Hand the notes to Royal Guard Qumasha your rewards.
+• Hand the necklace back for additional experience.
+@@471
+## Walkthrough & Notes
+• From the entrance, head down the ramp, go straight through the 4-way intersection and then take a right at the wishbone split.
+• Work your way through the dungeon until you reach a large room with Archon Merille in it.
+• Kill Archon Merille and loot the High Archon Kraest's Instructions from her corpse.
+• Continue past the room and take a right at the next split.
+• Note: From here the dungeon becomes rather symmetrical, continue heading North.
+• Work your way until you reach a locked Outer Locked Gate (600 Diff), where you'll find a shadow named Dealith.  Kill him and loot the Outer Locked Gate Key.
+• Dealith also drops the untranslated text, Sticky Lump.
+• Use the key to open the gate, and continue until you reach another locked gate.  This time you must kill Faurset and loot the Middle Locked Gate Key from his corpse.
+• Again, use the key to open the gate and continue until you reach another locked gate.  This time you must kill Liantor and loot the Inner Locked Gate Key from his corpse.
+• Now, work your way through a series of Mukkir until you reach a dead end room.  Clear it out and wait just a moment for Targor, the boss, to spawn.
+• Kill Targor and loot a Frozen Black Crystal from its corpse.
+• Return the Frozen Black Crystal to Riordin Nightbane in Wai Jhou for XP and the Necklace of the Golden Flame.
+@@472
+## Overview
+Nen Ai has been raising a pet drudge in her home at 34.8S, 71.2E. She needs your help to recover his favorite treats from the Stone Cathedral, located just behind her home. Enter the cathedral and recover the cheese and cider.
+## Walkthrough & Notes
+• Go into the Stone Cathedral and locate the Greenmire Cheese and Greenmire Cider.
+• Return to Nen Ai and give her the cheese and cider for your rewards and the note Directions to the Shreth Hive.
+@@473
+## Walkthrough & Notes
+• Speak with Ecorto the Lost Director to receive Ecorto's Chisel. The chisel has a chance of breaking when used so talk to Ecorto three times to get a chisel for all three of the pillars.
+• You now need to head to each of the repositories to get a sliver from each of the pillars located there. First head to the Singular Pyreal Repository at 4.2S, 8.9E.
+• Route: using the Town Network, take the west hall to Samsur and then take the Return of Mumiyah Cottages portal at 1.1S, 18.9E to 6.4S,  4.2E. From there, it's a short run to the Repository at 4.2S, 8.9E.
+• Once inside the dungeon just stick to the main path heading north, at the T section take a right and then north again until you reach a large open room with a number of Singular Pyreal Pillars. Use the chisel on the pillar for a Sliver of Singular Pyreal.
+• Now head to the second Chorizite Repository at 77.3S, 51.6E.
+• Route: Head to Kara via the east hall of the Town Network and then take the North Adjamaer Cottages settlement portal at 83.0S, 48.0E. From there, it's a very short run to 77.3S, 51.6E.
+• From the drop just head north until you reach the last room with the Singular Chorizite Pillars. Use the chisel on a pillar to get a Sliver of Singular Chorizite.
+• Go to the Obsidian Repository at 55.9S, 64.8W.
+• Route: Use a Dangerous Portal Device at your mansion to get to the Obsidian Plains and then run to the dungeon Singular Obsidian Repository at 55.9s, 64.8w from there.
+• At the drop, take the west passage and then stick to the main path ignoring all side passages like in the previous repositories. Eventually, you should end up in a room with four Singular Obsidian Pillars above you in each corner of the room, to get up there head north and take either of the side passages. Use the chisel one final time to get a Sliver of Singular Obsidian.
+• Now you have all 3 slivers, combine the chorizite sliver with the pyreal sliver to make a Singularity Calyx. Then combine the calyx with the obsidian sliver to create a Fragment of the New Singularity.
+• Hand the fragment to Ecorto in Zaikhal and he will summon a portal to the final dungeon where the New Singularity Director awaits. This dungeon is just as linear as the others, simply head north through a number of rooms and you will come to the Director's lair. Kill the director and take the Virindi Shroud.
+## Trivia
+• During The Widening Gyre event, it was possible to kill the speaker of the new Singularity, Levistras. See the live event page for more details.
+
+• The Singular leaders within each repository once dropped items that are now retired, these included the Doll Leader's Charm, Lugian Warlord's Scepter, Obsidian Director's Mask and a number of notes.
+@@474
+## Overview
+• Help Ned the Clever investigate the Apostate Virindi by placing a listening device deep in the Apostate Nexus. Earn an Epic Magic Resist, Epic Life Magic Virindi Mask.
+## Walkthrough & Notes
+• Ned the Clever will give you an Aetheric Resonator.
+• Go to the old Nexus dungeon at 40.1S, 79.2W in the West Direlands.
+• Route: Run Northeast from Ayan Baqur or Southeast from Mount Lethe (if you have the recall spell) to 40.1S, 79.2W. The recall is the fastest way.
+• The surface of the Nexus dungeon is tieable. If taking a group or multiple characters, have one tie to the surface and summon.
+• Run through the Nexus dungeon (full of Viamontians and Eaters). At the second acid pit you have to jump over you will see a blue crystal called the Apostate Nexus Gateway in the bottom of the pit. Jump down into the pit rather than over it and use the crystal to be teleported into the Apostate Nexus.
+• Run through the dungeon (full of Apostate Tumeroks, Virindi, and Hollow Minions). It is fairly linear.
+• The Apostate Nexus Hollow Minions do large amounts of hollow melee damage. If you are lower level using a melee defense/magic defense rare can be very helpful if alone, the creatures near the end do a lot of hollow damage and draining.
+• Find the Apostate Nexus Master and kill him. He will drop an Apostate Master's Broken Mask and a Aetherium Vault Key.
+• Be sure everyone in group gets a mask, you will be locked out of the dungeon after you speak to Ned after having placed the resonator. The master is on a 5 minute respawn timer.
+• Use the key to open the locked door in the room with the Master. Proceed to the end of the dungeon where you will find an Apostate Aetherium Deposit guarded by 4 Apostate Nexus Hollow Minions.
+• Give your Aetheric Resonator to the Deposit.
+• Return to Ned in Zaikhal for a reward. Hand him the broken mask to receive the Nexus Crawler's Mask.  If you hand the mask to Ned the Clever a second time, he will take it for XP.
+@@475
+## Overview
+Banderling brother! Come one, come all to the most excitable, tentaclicacal, fighttastical, Niffcacal, underground fight of the year! Bring your well-trained Niffis fighter to the Niffis Fighting Pits! It's Niffis versus Niffis in the brutalist bloodsport of the Dires! Owned and operated by Grikflap the Uf-bringer!
+
+• To access this quest, you first need to obtain a Niffis Fighting Pits (Portal Gem) from a Banderling Aggressor, Predator or Scalper and summon on a flat surface. The gem can also be purchased from the Colosseum Coin Collector.
+## Walkthrough & Notes
+• Inside the Niffis Fighting Pits dungeon, pick up the note Heartfelt Plea on the ground near the drop.
+• The dungeon is linear, so just keep heading forward.
+• At the end of the dungeon, give the Heartfelt Plea to Reijiri. Each person in the group needs to hand a note to get the reward.
+@@476
+## Overview
+Prove to Hoshino Kei and the Spectral Nanjou that you are worthy to join their cause.
+## Walkthrough & Notes
+• Speak with Darviss inside the building in Hoshino Town #2 at 78.1N, 42.2W.
+• Route/Shortcut: Stonehold to Woodshore Cottages portal at 69.6N, 20.2W.
+• There are many spectral enemies around the building and inside.  Use caution!
+• Enter the Nanjou Shou-jen Academy portal located directly behind him.
+• The dungeon is linear and divided into 3 main sections each with a locked door at the end.  Each section has traps which cast vulns, walls, and bolts.  The first section is bludgeon, the second is pierce, and the third is slash.  The Tanada all seem to be weak to bludgeon damage.
+• Work your way through the linear dungeon, until you reach a Sapphire Door.
+• Kill the nearby Spectral Sapphire Assassins to spawn the Spectral Sapphire Gatekeeper.
+• Kill the Gatekeeper and loot a Sapphire Door Key from his corpse.
+• Use the key to open to door.
+• Continue through the linear dungeon, and repeat this process 2 more times, using an Emerald Door Key and Ruby Door Key on their respective doors.
+• After using the Ruby Key, you will enter the final room, with the Spectral Nanjou Master located inside.
+• Kill the master and loot the Spectral Nanjou Master's Sword and Legendary Key from his corpse (he drops 9 of each).
+• Give the sword to Darviss, who is also in the room for your reward.  Turning in flags you for the next quest in the series, Tanada Intercept and Slaughter.
+• Note: The surface portal is a hot drop back into the house in Hoshino Town.
+@@477
+## Walkthrough & Notes
+• Kill 10 Noble Remains and loot the Mhoire Signet Rings. The remains are found in fixed locations in Mhoire Castle and Mhoire Castle Great Hall. They respawn after 5 minutes and occasionally drop a Mhoire Castle Treasury Key in addition to the ring. The rings stack to 20.
+• Return to the Shade of Ormend and speak to him, a dialog will appear asking if you wish to turn in 10 rings, if you click yes he will take 10 rings and give you your rewards.
+
+;Notes
+• You must start the Castle of Lord Mhoire Quest in order to gain access to the dungeon where the NPC/remains are located.
+@@478
+## Overview
+• This quest is the first step in obtaining one of the Regal Weapons (Burun Slayer weapons).
+• Use a Burun Soaked Soul Stone to give the Noble Weapons Burun Slayer attributes and turn them into Burun Slaying Weapons. For how to obtain the Burun Soaked Soul Stone, see Soul Stone Quest
+• They can be turned into Regal Weapons by completing the Clutch of Kings (Browerk) quest. The random rewarded Gems can be added to a Burun Slaying Weapons.
+• Gem of Damage Addition - Melee
+• Gem of Damage Modification - Missile
+• Gem of Mana Management - Caster
+## Walkthrough & Notes
+• Proceed to the Renegade Fortress at 29.5S, 65.5W and locate the Lugian spy Toberik to obtain Toberik's Report.
+• He is not inside the dungeon itself, but instead can be found down a ramp near the dungeon entrance portal.
+• Go down the ramp and to the right, and locate a room with a number of crates that form a sort of stairway.  Jump up these crates and then up through a hole in the ceiling to get to Toberik.
+• You can talk to Toberik multiple times and receive multiple reports.  The reports are givable, so you can do this step ahead of time and grab a report for each person in your group.
+• Proceed to Linvak Tukal and have each person in your group present a copy of Toberik's Report to Captain K'rank. Handing the report to Captain K'rank is the official flag for the quest, so if you already have a report for each member of your group you can start at this step.
+• Proceed to the Burun Fortress at 25.8S, 46.3E outside of Yanshi.
+• To get there, take the Swamp Temple Place settlement portal at 10.3S 45.6E.  You will need to recall to this portal at least twice, so take note of the route to the castle.
+• Pick up the Blueprints for a Burun Fortress (hookable) off a table just outside the fortress' SW corner.
+• Destroy the Fortress Barrier to the south to gain entry.
+• Physical attack required: Magic doesn't do enough damage, although the gate has no melee defense so anyone can equip a weapon and attack.  You will have to destroy this gate at least three times (see below).
+• Inside the fortress there are four mini-boss dungeons, tunnels to which are located to the SE, NE, NW and SW.  At the end of each tunnel is a rock which serves as a portal (level 60+ restricted).
+• Enter each dungeon in turn and take out each mini-boss to weaken Morgluuk (by reducing the number of minions in the final room). Three of the mini-boss' has 'Watcher' in the name and a message is broadcast when killed.  One of the mini-bosses is an egg.
+• Note: Two of the dungeons do not have an exit portal, so you will need to recall back to the Swamp Temple Place housing portal, and run to the fortress and destroy the South Gate again.  Also the air in these dungeons is poisonous - if you stand in one place too long you take damage.  The ramps are the only clear spaces to rest.
+• The entrance to Morgluuk's dungeon (Burun Fortress Central Mound, see map below) entrance is above ground level, you can access it by using the ramp just inside the South Gate. Walk through the rock as if it is a portal (does not show up as a portal on radar).
+• Also the air in this dungeon does 15-30 points damage. Safe are the ramps and the larger rooms. Proceed through the dungeon (down is good...), and kill Morgluuk. Best place to kill him is at the last ramp before the large room. He spawns with multiple minions, and also the air down at the ramp does damage. It is possible to kill him without weakening him with a full fellow.
+• Once Morgluuk is killed, he drops Morgluuk's Head and Morgluuk's Flesh (x9).
+• Return to Linvak Tukal and hand Morgluuk's Flesh to Captain K'rank to receive experience, Portal Gem (Hidden Chamber) and Reward Key.
+• If you looted the head, hand that in to Krank also to receive Morgluuk's Trophy Head and an additional portal gem and key.
+• Use the recall gem to be portalled into a Hidden Chamber within High Queen Elysa's castle. Use your key on one of the Noble Weapon chests in the chamber, the wall behind the chest indicates what weapon it holds. If you don't need a weapon there is a Noble Treasure Chest.
+@@479
+## Overview
+This is a non-combat quest with a lot of NPC dialog.  It is intended to be entertaining.
+## Walkthrough & Notes
+• It is recommended to purchase some additional I trade notes (worth 100 pyreals) before starting.  These can prevent getting stuck accidentally later in the quest.
+• Read one of the 3 Signs, located in the capital cities by using it:
+• Cragstone - 25.4N, 49.2E
+• Hebian-To -  39.0S, 82.9E
+• Zaikhal - 13.5N, 0.7E
+• Once you've read a sign, return to Lytelthorpe and speak with Dame Brinna O'Shea at 1.0N, 51.1E.  She'll give you a Clean Towel and an Trade Note (100).
+• Now head to Nanto and run to a group of Tree Portals (look like trees) at 47.3S, 83.4E.  Use the proper tree to be portaled to La Casa del Noir at MacNiall's Freehold.
+• Note: If you use the wrong tree, you'll get a green message about feeling foolish.
+• Once you've portaled, read the Open Journal, on the table in front of you.
+• Head outside the building and speak with Gentleman Jake Hawkins, located at 74.5S, 92.3E. He'll give you a Confession, Torch, and Portal Gem (Bandit Hideout).
+• Use the Portal Gem to be transported to the Bandit Hideout.
+• Once inside, use the Bookcase to open the door to the hideout, and enter the hallway.
+• If you can't see inside the dungeon, wield the Torch.
+• Hug the right wall all the way to the bottom, and jump into the pit.
+• From here, head North into an octagon style room, where you'll find a Graven Idol. Use it to be portaled into the Bandit Hideout Prison.
+• Pick up the Broken Fishing Pole from the ground, and wield it as a weapon.
+• Once wielded, select the Key Ring (Bandit Hideout Prison), using the [ key on your keyboard and press R to use it.  You'll receive a Gate Key (Bandit Hideout Prison).
+• Use the Gate Key on the Prison Door to open it, and leave the cell.
+• Go to the Northwest corner of the room and pick up the Bandit Mask lying on the ground. Put it on your head.
+• Once you have the mask on, use the Torch on the North pillar, which opens the door on the West wall.
+• Quickly head through the door and up down the hall past the sleeping bandits.  At the intersection go left, and follow the hall until you reach an NPC named Klaus.
+• Note: If you go right at the intersection, you'll find an NPC named Argyle.
+• Bribe Klaus by handing him the trade note.  He will open the door to the treasure room for you.  Go inside.  Beware, the door does not stay open for long!  If you don't have any spare I trade notes, you will be stuck here.
+• Hand your Clean Towel to the Encrusted Scrollcase, located in the middle of the treasure room to receive an Odd Scroll Case.
+• Use the Undisclosed Location portal on the East wall to return to Lytelthorpe.
+• Return to Dame Brinna O'Shea at 1.0N, 51.1E and hand her the Broken Fishing Pole, Confession, Odd Scroll Case, and the Bandit Mask to receive your rewards.
+• Hand the Gumshoe Token back to Dame Brinna O'Shea to receive the title of Gumshoe.
+
+Notes
+• Rewards for the Broken Fishing Pole and Odd Scroll Case are random.
+@@480
+## Walkthrough & Notes
+• Find and defeat a Shroud Cabal Raider Captain.
+• The captain and Shroud Cabal Raiders appear west of the Esper Mountain Range. A good place to start searching is in Stonehold Valley.
+• Loot the Raider Captain's Resonator.
+• The inscription indicates that the Resonator should be taken to the Northern Resonating Crystal at 51.5N, 32.6E.
+• Shortcut: Holtburg to Mountain Keep portal at 40.2N, 35.1E.
+• Hand the resonator to the crystal to enter the Northern Resonating Crystal dungeon.
+• Form the drop point, go straight on until you come to a room with an altar and pink plasma.
+• Kill the Shroud Cabal Node-Leech here.
+• Loot the Node Leech's Medallion and Node-Leech's Orders (optional).
+• Return the medallion to Nomendar al-Rakh in Sawato at 28.6S, 59.2E for your rewards.
+## Opening Dialog
+Nomendar al-Rakh tells you, "Greetings! Have you run into any human bandits that belong to a group known as the Shroud Cabal? I represent a group of concerned Geomancers who are afraid that these renegades may pose some kind of threat, or represent a new threat to the people of Dereth... If you come across any of their artifacts, please bring them to me and I shall try to reward you."
+## Giving Raider Captain's Resonator to Northern Resonating Crystal
+You give Northern Resonating Crystal Raider Captain's Resonator.
+  As you hold the resonator against the crystal, a warm, harmonious tone fills the center of the menhir ring, and you feel yourself being pulled gently into portal space...
+## Giving Node Leech's Medallion to Nomendar al-Rakh
+You give Nomendar al-Rakh Node Leech's Medallion.
+  Nomendar al-Rakh tells you, "Very interesting!  This medallion can actually be used to directly siphon mana out of a node between ley lines, if one possesses the geomantic skill necessary...  Not useful to one such as yourself, you understand, but I have colleagues who would find this medallion to be valuable and informative.  All I can do is thank you with some practical experience..."
+  You've earned 12,000,000 experience.

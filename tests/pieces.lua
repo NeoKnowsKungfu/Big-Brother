@@ -1,0 +1,10 @@
+ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and arg[0] and arg[0]:match("^tests/") and ".") or ".."
+__acx={cost=function()end,sleep=function()end};local LOADS=0;package.preload["dereth.loot"]=function() return {load=function(t) LOADS=LOADS+1;if LOADS>64 then error("a plugin may read at most 64") end;return {t=t} end} end
+task={spawn=function(f) f() end};package.path=ROOT.."/tank/?.lua;"..package.path;local M=require("lootfile")
+local f=io.open(ROOT.."/tank/profiles/LootSnobV4-Pyreal041.utl","rb");if f==nil then print("pieces: skipped (LootSnobV4 is not in this repository)");return end;local t=f:read("a");f:close()
+local function whole(p) local n,b=0,{};for _,x in ipairs(p.parts) do local k,body=x.t:match("^UTL\r\n1\r\n(%d+)\r\n(.*)$");n=n+math.tointeger(tonumber(k));b[#b+1]=body end return "UTL\r\n1\r\n"..n.."\r\n"..table.concat(b) end
+local function load(d) local tx=M.text(d);local b=LOADS;local p,e;local r=M.load(tx,function(x,y) p,e=x,y end,d);p=r or p;assert(p,e);local w=whole(p);if w~=tx then for i=1,#tx do if w:byte(i)~=tx:byte(i) then print(i,#w,#tx,#p.parts,w:sub(i-30,i+30),"|",tx:sub(i-30,i+30));break end end;error("differs") end;return LOADS-b,#p.parts end
+local d=M.parse(t);assert(M.text(d)==t,"parse and text");for _,r in ipairs(d.rules) do assert(M.rule_text(M.rule(r.text))==r.text,"rule "..r.name) end
+print("first",load(d));local new=M.entry("[BB] Any\r\n\r\n0;1;0\r\n13\r\n^Legendary \r\n")
+table.insert(d.rules,1,new);print("top",load(d));table.insert(d.rules,1,M.entry("[BB] Two\r\n\r\n0;1;7\r\n4\r\n16\r\n"));print("top again",load(d));table.remove(d.rules,2);print("one off",load(d));d.rules[300]=M.entry((d.rules[300].text:gsub("^[^\r]*","Changed")));print("middle",load(d));table.remove(d.rules,400);print("deleted",load(d));table.insert(d.rules,new);print("end",load(d));d.rules[10],d.rules[11]=d.rules[11],d.rules[10];print("moved",load(d));math.randomseed(1);local n=0
+while true do local k=math.random(#d.rules);d.rules[k]=M.entry((d.rules[k].text:gsub("^[^\r]*","Edit"..n)));local ok=pcall(load,d);if not ok then break end;n=n+1 end;print("edits until the host says no",n,"used",M.used)

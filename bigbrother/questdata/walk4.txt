@@ -1,0 +1,1192 @@
+@@121
+## Walkthrough & Notes
+• The Colosseum Bosses are located within the Colosseum.
+• To access them you must first be flagged by reaching a certain arena in the regular Colosseum. Then simply use their statue to enter their personal chamber.
+• When you kill the boss and any remaining creatures, a door will appear leading back to the Colosseum drop point.
+• Colosseum Bosses drop tokens that can be turned in to the Master Arbitrator for experience and items.
+
+|Stone Fists
+|
+• Magma Golem
+• Crystal Golem
+|Complete Arena 3
+|Azaxis
+|
+• Armored Tusker
+• Virindi Executor
+|Complete Arena 5
+|Killagurg
+|
+• Enthralled Idolator
+• Enthralled Zealot
+|Complete Arena 7
+|Demon Swarm Matron
+|
+• Demon Swarm Clawbearer
+• Olthoi Swarm Mutilator
+|Complete Arena 8
+|The Master
+|
+• Master's Acolyte
+• Disgraced Nanjou Shou-jen
+|Complete arena 18 (1 Colo Win)
+|Gladiator Diemos
+|
+• Platinum Golem
+• Guardian of Diemos
+|Complete Diemos Flagging
+|Pumpkin King
+|
+• Pumpkin Kin
+• Pumpkin Vine
+• Scarecrow Guard
+|Blue Blanket item
+|Thunder Chicken
+|
+• Chick
+• Chicken
+• Rooster
+|Egg item
+|Very Mad Cow
+|
+• Cow
+• Mad Cow
+|Tipped Pack Cow item
+@@122
+## Overview
+The new killer phyntos wasps on Freebooter Isle are slaying Agents of the three factions. Recover damaged commendation ribbons from their corpses and return them for normal ribbons in exchange.
+## Walkthrough & Notes
+• Go to Freebooter Isle and look for random corpse spawns in the area around the Freebooter Phyntos Wasp Hive (63.1s, 97.5e). Corpses of Faction Agents appear as a yellow NPC dot on radar and will disappear after five minutes if you do not use the corpse.
+• Corpse of Celestial Hand Agent
+• Corpse of Eldrytch Web Agent
+• Corpse of Radiant Blood Agent
+• Use the corpse to obtain a damaged commendation ribbon.
+• Damaged Celestial Hand Commendation Ribbon
+• Damaged Eldrytch Web Commendation Ribbon
+• Damaged Radiant Blood Commendation Ribbon
+• Give the ribbon to your faction's Commendations Officer for a Commendation Ribbon (you are rewarded for ribbons of all three types) on a 1 to 1 basis.
+• A maximum of 25 damaged ribbons can be turned in within a 3 day period
+## Dungeons & Maps
+No quest dungeons.
+## Giving Commendation Ribbon to Commendations Officer (Same Society)
+You allow Commendations Officer to examine your Damaged Celestial Hand Commendation Ribbon.
+  Commendations Officer tells you, "A damaged society ribbon. It's good that you recovered this."
+  Commendations Officer tells you, "I'll exchange this for a proper ribbon from our society."
+  You hand over 1 of your Damaged Celestial Hand Commendation Ribbons.
+  Commendations Officer gives you Celestial Hand Commendation Ribbon.
+## Giving Commendation Ribbon to Commendations Officer (Different Society)
+You hand over 1 of your Damaged Radiant Blood Commendation Ribbons.
+  Commendations Officer gives you Celestial Hand Commendation Ribbon.
+  You allow Commendations Officer to examine your Damaged Radiant Blood Commendation Ribbon.
+  Commendations Officer tells you, "A damaged society ribbon. It's good that you recovered this."
+  Commendations Officer tells you, "I'll exchange this for a proper ribbon from our society."
+## Other Interactions
+You allow Commendations Officer to examine your Damaged Celestial Hand Commendation Ribbon.
+  Commendations Officer tells you, "You've redeemed as many damaged ribons as you can for now."
+@@123
+## Overview
+This quest covers creating the basic Composite Bow, Composite Crossbow, and Composite Atlatl. Once you create your weapon, you may proceed to the Composite Weapons Upgrade quest to enhance it.
+## Walkthrough & Notes
+There are 18 variations of the Composite Bow, 18 variations of the Composite Crossbow, 54 variations of the Composite Bow with Handle, and 54 variations of the Composite Crossbow with Handle. For all possible weapons, see Composite Weapons Quest/Full Rewards.
+
+The best possible Composite Bows and Crossbows are made from Great Mattekar Horns, Ravener Guts, Large Lugian Sinews, and a Dark Revenant Thighbone. For these weapons, see the rewards section.
+
+The Atlatl, which was a later addition, only has 4 variations. For these weapons, see the rewards section.
+
+The table below outlines all components and what property they grant to bows and crossbows.
+
+| Shaped Fire Auroch Horn
+| Fire Auroch Horn
+| +2% Melee Defense
+| Shaped Great Mattekar Horn
+| Great Mattekar Horn
+| +6% Melee Defense
+| Cured Small Lugian Sinew
+| Small Lugian Sinew (failure)
+| Bow: Speed 45
+Xbox: Speed 120
+| Cured Lugian Sinew
+| Small Lugian Sinew (success)
+Large Lugian Sinew (failure)
+| Bow: Speed 40
+Xbow: Speed 105
+| Cured Large Lugian Sinew
+| Large Lugian Sinew (success)
+| Bow: Speed 35
+Xbow: Speed 90
+| Oiled String
+| Sclavus Tongues (failure)
+| Bow: +40% Damage
+Xbox: +60% Damage
+| Fine Oiled String
+| Sclavus Tongues (success)
+Ravener Guts (failure)
+| Bow: +90% Damage
+Xbow: +120% Damage
+| Excellent Oiled String
+| Ravener Guts (success)
+| Bow: +110% Damage
+Xbow: +140% Damage
+| Bone Handle (Low)
+| Undead Thighbone (failure)
+|  +2% to Attack Bonus
+Aura of Blood Drinker III
+
+Missile Weapon Mastery III
+| Bone Handle (Medium)
+| Undead Thighbone (success)
+Dark Revenant Thighbone (failure)
+|  +4% to Attack Bonus
+Aura of Blood Drinker IV
+
+Missile Weapon Mastery IV
+| Bone Handle (High)
+| Dark Revenant Thighbone (success)
+|  +6% to Melee Bonus
++25% to Damage Bonus
+
+Armor Cleaving
+
+Brittlemail VI
+
+Defender VI
+
+Boon of Refinement
+
+Swift Killer VI
+
+Strathelar's Boon
+
+Infected Caress
+## Gathering Trophies
+For the Great Mattekar Horn, hunt Great Mattekars. The best location to do this is the Mattekar Cave near Neydisa Castle, but they can also be found as landscape spawns in locations such as the Lost Wish Mountain Range.
+
+For the Fire Auroch Horn, hunt Auroch Fire Bulls or the Master of the Herd. Fire auroch herds can be found at the following points of interest:
+• 11.5N, 37.9E - Auroch Herd
+• 29.6N, 39.1W - Fire Auroch Heard and Reedshark Pack
+• 26.9N, 39.0W - Fire Auroch Heard
+• 80.7S, 34.5W - Auroch Herd
+
+For the Large Lugian Sinew, hunt mid to high level lugians, such as Gotrok Gigas, Gotrok Montok, Gotrok Extas, Gotrok Tiatus, Gigas Raider, Extas Raider, and Tiatus Raider. These creatures may be found in the following dungeons: Hills Citadel, Wilderness Citadel, Ridge Citadel, Old Mine, Linvak Tukal Entryway, and Lugian Excavations
+
+For the Small Lugian Sinew, hunt low to mid level lugians, such as Gotrok Amploth, Gotrok Obeloth, Gotrok Lithos, Amploth Raider, Obeloth Raider, and Lithos Raider. These creatures may be found in the following dungeons: Hills Citadel, Forking Trail, Trialos, Lugian Post, Lugian Outpost, and Lugian Quarry.
+## Crafting Components
+More to come
+## Step 1: Crafting the Stave
+• Hunt Great Mattekars until you find two Great Mattekar Horns. (VERY low drop rate)
+• Head to Ayan Baqur and hand your two Great Mattekar Horns to Yuan Hanzu. You'll receive two Shaped Great Mattekar Horns.
+• Hunt Lugians until you find two Large Lugian Sinews.
+•
+  You expertly cure the lugian sinew.
+
+•
+  You combine the horn and sinew into a bow arm.
+• Repeat this step to get 2 arms for the stave.
+•
+  You combine the two arms into a stave.
+## Step 1b: Crafting the Stock for the Crossbow
+• Hunt Golems made of wood such as Wood Golems, Small Wood Golems and Forest Lords until you find a Wood Heart.
+• Hand your Wood Heart to Barnar the Tinker in Cragstone at 25.3N 49.1E to receive a Crossbow Stock.
+•
+## Step 2: Crafting the String
+• Hunt Drudge Raveners until you find three Ravener Guts.
+•
+•
+•
+  You apply the oil liberally to the string.
+• Attach the string to the bow stave or crossbow stock with stave (weapon skill check).
+•
+  You deftly attach the string to the stave.
+•
+  You deftly attach the string to the stave.
+## Step 3: Adding a Handle
+• Notes:
+• If you want to add the highest tier handle, skip this step and go directly to the Composite Weapons Upgrade quest.
+• You can upgrade the handle to your weapon at any time by simply adding another Bone Handle to your weapon.
+• Hunt Dark Revenants (some other Undead Creatures also drop the thighbone) until you find a Dark Revenant Thighbone.
+•
+You intricately carve the bone into a handle.
+• Attach the Bone Handle to your Composite Bow or Composite Crossbow to increase its stats.
+•
+You deftly attach the handle to the bow.
+•
+•
+•
+•
+•
+
+----
+## Step 1: Crafting the Stave
+• Hunt Great Mattekars until you find two Great Mattekar Horns.
+• Head to Ayan Baqur and hand your two Great Mattekar Horns to Havala bint Mylos. You'll receive two Carved Great Mattekar Horns.
+• Hunt Lugians until you find two Large Lugian Sinews.
+•
+•
+• Repeat this step to get 2 arms for the stave.
+•
+• Next you need to strengthen the stave using Grievver Spike Oil.
+## Step 2: Strengthening the Stave
+• Hunt Spiked Grievvers until you find three Grievver Spikes (low drop rate).
+•
+• Repeat 3 times.
+•
+•
+• Use the oil on the stave to strenthen it (Alchemy Skill Check).
+•
+## Step 3: Adding a Handle
+• Notes:
+• If you want to add the highest tier handle, skip this step and go directly to the Composite Weapons Upgrade quest.
+• You can upgrade the handle to your weapon at any time by simply adding another Bone Handle to your weapon.
+• Hunt Dark Revenants (some other Undead Creatures also drop the thighbone) until you find a Dark Revenant Thighbone.
+•
+• Attach the Bone Handle to your Composite Atlatl to increase its stats.
+•
+•
+•
+@@124
+## Quest Overview
+• You do not need to have a Composite Bow, Composite Crossbow, or Composite Atlatl to complete this quest, so you may do it ahead of time if you are planning to make one soon.
+• The quest yields three separate bones/bone handles, all of which have different wield requirements.  You only have to go as far as to get the bone that creates the handle you want.
+• You can upgrade your weapon with a higher-level handle at any time by simply using the new handle on your composite weapon.
+## Step 1: Obtaining the Bone for the Handle
+• From Ayan Baqur, head to Ancient Caves located at 46.1S, 87.2W (near Pooky)
+• Once inside the Ancient Caves, locate and pickup a Ancient Bone from the ground.
+• Note: This bone creates the lowest wield bone handle.  If you don't want a higher wield handle, you can skip the next two bones.
+• Use the Ancient Caves map (see above) to locate the Deeper Caves portal.
+• Once inside the Deeper Caves, locate and pickup a Hardened Bone from the ground.
+• Note: This bone creates the 2nd highest wield bone handle.  If you don't want a higher wield handle, you can skip the next bone.
+• Use the Deeper Caves map (see above) to locate the Deepest Caves portal.
+• Once inside the Deepest Caves, locate and pickup a Fossilized Bone from the ground.
+• Note: This bone creates the highest wield bone handle.
+• Once you have your bone(s), return to Ayan Baqur.
+## Step 2: Carving the Bone into a Handle
+• Hand each bone handle to either Yuan Hanzu (for Bow or Crossbow) or Havala bint Mylos (for Atlatl) at 60.1S 87.9W and have them carve the bones into Bone Handles.
+• Note: If you dont want any or all of the Bone Handles you have carved, simply hand them back to either Yuan Hanzu (for Bow or Crossbow) or Havala bint Mylos (for Atlatl) and they'll give you XP instead.
+
+| Ancient Bone
+| Fine Bone Handle
+| Fine Atlatl Handle
+| Hardened Bone
+| Superb Bone Handle
+| Superb Atlatl Handle
+| Fossilized Bone
+| Exquisite Bone Handle
+| Exquisite Atlatl Handle
+## Step 3: Adding the Handle to the Composite Weapon
+• Use the desired Bone Handle on a Composite Atlatl, Composite Bow, or Composite Crossbow to upgrade it:
+•
+•
+•
+•
+•
+•
+  You slide the Exquisite Handle into place with a satisfying snickt sound.
+•
+•
+•
+  You slide the Exquisite Handle into place with a satisfying snickt sound.
+@@125
+## Walkthrough & Notes
+• Kill 25 Copper Cog Troopers, found at the nearby Inner Sea Gear Knight Invasion Area at 36.7S, 7.3E.
+• Return to Lieutenant Zin for your reward.
+## Dungeons & Maps
+No related dungeons.
+@@126
+## Walkthrough & Notes
+• Kill 5 Copper Golem Kingpins.
+• Return to Aun Tiulerea to receive the item reward.
+• Talk to Aun Tiulerea to start the task again.
+• Kill 5 more Copper Golem Kingpins.
+• Return to Aun Tiulerea one final time to receive experience and the Honorary Windreave Title Token.
+
+;Notes
+• Look at the Copper Golem Kingpin information page for its spawn map and general location.
+## Dungeons & Maps
+No quest dungeons.
+@@127
+## Walkthrough & Notes
+• Kill 50 Coral Golems.
+• Return to Malrin to receive your rewards.
+
+;Notes
+• Aerlinthe has good spawns of Coral Golem not far from the drop point.
+## Dungeons & Maps
+No related dungeons.
+@@128
+## Walkthrough & Notes
+• Kill 5 Coral Golem Viceroys.
+• Return to Aun Aukherea to receive the item reward.
+• Talk to Aun Aukherea to start the task again.
+• Kill 5 more Coral Golem Viceroys.
+• Return to Aun Aukherea one final time to receive experience and the Tracker Title Token.
+
+;Notes
+• Look at the Coral Golem Viceroy information page for its spawn map and general location.
+## Dungeons & Maps
+No related dungeons.
+@@129
+## Walkthrough & Notes
+• Speak to the quest NPC in your Faction Stronghold.
+• Head to Moarsman City (Nyr'leha)
+• Destroy all 5 Coral Towers in the following locations:
+• Black: 93.5S, 49.5W
+• Blue:  92.8S, 51.3W
+• Green: 91.8S, 53.6W
+• Red:   93.5S, 55.2W
+• White: 92.7S, 57.6W
+• Return to your quest NPC for a reward.
+
+Notes
+• Acid works well on Coral Towers, especially as an archer with Olthoi Acid Arrows but if you dont have olthoi acid cold is better. For mages, use Tusker Fists. Archers use FAST MISSLE!
+## Opening Dialog
+Akahana tells you, "Hail! I have a mission that only a Lord may accomplish."
+  Akahana tells you, "5 Coral Towers rise above Nyr'leha, the Moarsmen City, which lies to the South East of Candeth Keep on the Southern Shores of the Direlands. These Towers seem to draw Coral Golems to the outskirts of the city, effectively protecting it. We wish to make the city more vulnerable to attack in case we need to move against the Blighted Moarsmen."
+  Akahana tells you, "Destroy the 5 Coral Towers and their protecting Coral Golems. Return to me when you have accomplished your task and I will reward you."
+## Completing Kill Task
+Akahana gives you 25 Radiant Blood Commendation Ribbons.
+  Akahana tells you, "Congratulations! You destroyed all 5 of the Coral Towers. That is no small feat. Allow me to reward you for your service to our Society."
+  Akahana tells you, "The Coral Towers grow extremely fast. Return to me in a week when I will require your help again."
+  Akahana gives you 4 Radiant Blood Trade Tokens.
+@@130
+## Overview
+Collect Corrupted Amber Shards inside the Viridian Root dungeon and exchange them for random rewards.  This quest is akin to the Infused Amber Collection quest which is found outside at the Viridian Rise.
+
+• This quest requires you to become a Player Killer in order to access the rewards NPC.
+## Walkthrough & Notes
+• Go to the Viridian Root dungeon.  You must complete the Access to the Viridian Rise quest in order to get inside.
+• Collect Corrupted Amber Shards.  There are several ways to get them.
+• Kill and loot creatures in the dungeon.  The shards can be randomly found in loot.
+• Loot 5 Viridian Essences from creatures in the dungeon and exchange them for 1 shard at a crystal in the dungeon.  The crystals appear to spawn randomly.  Note that you lose all your essences when moving to a new area of the dungeon.
+• Once you have 100, you must become a Player Killer if you are not already one.
+• Use the statue of Bael'Zharon inside the first area of the dungeon to be portaled to the rewards NPC.
+• Give Vvermurgor 100 shards to receive a random reward.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+|Vvermurgor tells you, "You are one of the chosen who understands power and blood. Within this crypt amber has spilled from the exposed roots and has become corrupted by the masters. Bring these to me and I will reward you with items from my own collection."
+|Vvermurgor tells you, "My magics will require 100 Corrupted Amber. I will reward you well for this task."
+## Rewards Dialog
+|Vvermurgor tells you, "I am pleased by your service. These crystals will empower our magics. And now for your reward."
+|You hand over 100 of your Corrupter Amber Shards.
+|Vvermurgor gives you Gem of Greater Luminance.
+
+|Vvermurgor tells you, "I am pleased by your service. These crystals will empower our magics. And now for your reward."
+|You hand over 100 of your Corrupter Amber Shards.
+|Vvermurgor gives you Empowered Amber: Sollerets of Life.
+
+|Vvermurgor tells you, "I am pleased by your service. These crystals will empower our magics. And now for your reward."
+|You hand over 100 of your Corrupter Amber Shards.
+|Vvermurgor gives you Empowered Amber: Pauldrons of Life.
+
+|Vvermurgor tells you, "I am pleased by your service. These crystals will empower our magics. And now for your reward."
+|You hand over 100 of your Corrupter Amber Shards.
+|Vvermurgor gives you Corrupted Amber: Girth of the Corrupted Soul..
+}}
+@@131
+## Walkthrough & Notes
+• Kill 6 Corrupted Gravestones.
+• Return to Slubbley and speak to him for your random reward.
+
+;Notes
+• When approaching, the Corrupted Gravestone will spawn 3-4 Undead.
+## Dungeons & Maps
+No related dungeons.
+@@132
+## Walk Through
+• Talk to Grularr Wa'ydo in Kara at 83.4S, 47.2E (upstairs).
+• Enter Count Phainor's Tomb, located in Graveyard at 65.0S 44.1W.
+• From the drop, speak to Grularr Wa'ydo, and then hug the left wall all the way down until you reach Grularr Wa'ydo again.
+• Along the way you'll pass a hidden Chorizite Chest on a ledge you can shift jump to, it can be picked then opened by anyone (diff 600). The exact location changes each time the landblock reloads. You can find it easily by hitting the find next item key as you run.
+• From here, head down the ramp and find the Spirit of Protection in the next room. Kill it and loot Phainor's Chamber Key.
+• Once you have the key, take the right passage and follow it until you reach Grularr Wa'ydo again.
+• Speak to Grularr Wa'ydo, use Phainor's Chamber Key on the door behind him, and jump across the pit into the final room.
+• Find the boss, Count Phainor, in the room beyond and kill him.
+• Note: Once he notices you, Phainor will summon Guardian Wisps that use fire vulns and arcs.
+• Kill the wisps first, as they are dangerous but die quickly and do not respawn after being killed.
+• Kill Count Phainor and enter the door that opens in his room.
+• Talk to Grularr Wa'ydo one last time to collect your rewards of a Legendary Key, 214,584,377 Xp and 10k Luminance.
+
+Notes
+• Once completed you cannot reenter the main dungeon unless someone not on the timer talks to the NPCs to open doors for you.
+@@133
+## Overview
+• You will need a Trade Note (10,000) before you can begin this quest.
+## Walkthrough & Notes
+• Give Shanrek  the trade note and head north to 75.6N, 46.9E where you'll find a Blue Coral Reef in the water.
+• Use the reef to spawn four Guardian Blue Coral Golems. Kill one to get a piece of Blue Coral.
+• Return to Bandit Castle and give the coral to Shanrek the Forger who will give you a Fake Niffis Pearl which you can then take to any Agent of the Arcanum.
+• The Agent will castigate you then give you an Official Agents of the Arcanum Notice to give to Shanrek. Shanrek will flag you to enter the portal to the Forger's Hideout just outside the walls at 66.6N 49.9E called KEEP OUT!.
+• The portal sends you to a bandit mansion tucked away on the top of an obsidian spire at 76.0S 67.1W.
+• There are several NPCs you can optionally talk to who give background about the operation. Go up and kill Gronk the Hammer who drops a Crate of Fake Niffis Pearls, a Niffis Shell Helm, and a Niffis Shell (Shield).
+• Return the crate to an Agent of the Arcanum for your rewards.
+@@134
+## Overview
+• This is a very quick way to go solo from level 8 after completing the Training Academy Quest (and starter contracts) to level 16 without any risk.
+• If you are using Decal, the Khao Tipper plugin can automate this task. See the Plugins page.
+## Walkthrough & Notes
+• Speak to Dwennon to start the quest.
+• Tip 300 Cows by using or double-clicking them. Any cow will work.
+• Return to Dwennon when you're finished to receive your rewards.
+
+|align="center"|1
+|You think to yourself "One tip down, I wonder how many more this guy could possibly expect..."
+|align="center"|50
+|The cows lips do not move but you would almost swear you just heard "Moooo, Mooo Mooooooo!"
+|align="center"|100
+|A thought pops into your head "Cow Logic" and you think... "What's that?" Maybe you can ask Dwennon about it some day.
+|align="center"|150
+|You think to yourself "I must be at least half done, and if not then Dwennon can just finish tipping this cow himself."
+|align="center"|200
+|Your arms are getting tired, you think to yourself "I must have tipped at least 200 times by now."
+|align="center"|250
+|Unless you lost track someplace along the way, which you think is very possible at this point, you believe that's your 250th tip. What, no fireworks? Maybe you have a few more tips to go still.
+|align="center"|300
+|It seems to you like you have done enough tipping for now, maybe Dwennon in Holtburg has an update for you...
+## Dungeons & Maps
+No quest dungeons.
+@@135
+## Overview
+Complete tasks for the Apprentice and Journeymen crafters of Dereth. You will be rewarded with experience directly into your trade skills.
+## Alchemists
+The first tier Apprentice Alchemists will reward alchemists with 5,000 experience into their Alchemy skill and 1 Trade Note (1,000):
+• The Apprentice Alchemist at 42.1N, 33.8E in Holtburg requires a Frost Infusion.
+• The Apprentice Alchemist at 33.3S, 72.8E in Shoushi requires an Acid Infusion.
+• The Apprentice Alchemist at 21.6S, 1.6W in Yaraq requires a Lightning Infusion.
+
+The second tier Apprentice Alchemists will reward alchemists with 10,000 experience into their Alchemy skill and 1 Trade Note (15,000):
+• The Apprentice Alchemist at 33.4N, 56.8E in Arwic requires a Concentrated Lightning Oil.
+• The Apprentice Alchemist at 54.4S, 73.5E in Lin requires a Concentrated Frost Oil.
+• The Apprentice Alchemist at 13.9N, 0.1E in Zaikhal requires a Concentrated Bloodseeker Oil.
+
+The Journeyman Alchemists will reward alchemists with 50,000 experience into their Alchemy skill and 3 Trade Notes (10,000):
+• The Journeyman Alchemist at 8.1S, 73.1E in Dryreach requires an Iron Lodestone.
+• The Journeyman Alchemist at 83.4S, 47.2E in Kara requires a Copper Lodestone.
+• The Journeyman Alchemist at 74.3S, 19.3E in Qalaba'r requires a Lead Lodestone.
+## Cooks
+The first tier Apprentice Cooks will reward Cooks with 5,000 experience into their Cooking skill and 1 Trade Note (1,000):
+• The Apprentice Cook at 31.1S 13.9E in Al-Arqas requires a Mushroom Noodle.
+• The Apprentice Cook at 0.7N, 51.2 in Lytelthorpe requires a Chicken Noodle.
+• The Apprentice Cook at 52.5S, 82.0E in Nanto requires a Fish Noodle.
+
+The second tier Apprentice Cooks will reward Cooks with 10,000 experience into their Cooking skill and 1 Trade Note (15,000):
+• The Apprentice Cook at 29.6N, 27.2E in Glenden Wood requires a Hot Kimchi.
+• The Apprentice Cook at 61.8S, 81.8E in Mayoi requires a Flaming Kimchi.
+• The Apprentice Cook at 25.7S, 28.3E in Uziz requires a Spiced Apple Pie.
+
+The Journeyman Cooks will reward Cooks with 50,000 experience into their Cooking skill and 3 Trade Notes (10,000):
+• The Journeyman Cook at 66.5N, 50.0E in Bandit Castle requires a Fried Cinnamon Dough.
+• The Journeyman Cook at 64.9N 13.6E in Crater Lake Village requires a Fried Mushroom Dough.
+• The Journeyman Cook at 69.5N, 17.7E in Neydisa Castle requires a Fried Anchovy Dough.
+## Fletchers
+The first tier Apprentice Fletchers will reward Fletchers with 5,000 experience into their Fletching skill and 1 Trade Note (1,000):
+• The Apprentice Fletcher at 10.4N, 58.2E in Rithwic requires a Bundle of Frost Arrowheads.
+• The Apprentice Fletcher at 2.9S, 19.6E in Samsur requires a Bundle of Lightning Arrowheads.
+• The Apprentice Fletcher at 12.1S, 42.6E in Yanshi requires a Bundle of Acid Arrowheads.
+
+The second tier Apprentice Fletchers will reward Fletchers with 10,000 experience into their Fletching skill and 1 Trade Note (15,000):
+• The Apprentice Fletcher at 17.3N, 63.2E in Eastham requires a Bundle of Greater Frost Arrowheads.
+• The Apprentice Fletcher at 47.1S, 24.7E in Khayyaban requires a Bundle of Greater Acid Arrowheads.
+• The Apprentice Fletcher at 28.6S, 59.4E in Sawato requires a Bundle of Greater Lightning Arrowheads.
+
+The Journeyman Fletchers will reward Fletchers with 50,000 experience into their Fletching skill and 3 Trade Notes (10,000):
+• The Journeyman Fletcher at 23.4N, 28.8W in Danby's Outpost requires a Hollow Arrowshaft.
+• The Journeyman Fletcher at 74.2S, 92.2E in MacNiall's Freehold requires a Hollow Atlatl Dartshaft.
+• The Journeyman Fletcher at 44.0N 43.5W in Plateau Village requires a Hollow Quarrelshaft.
+@@136
+## Overview
+Retrieve essences from the three Virindi dungeons to power the crafting forges for upgraded forge spells and experience rewards. They can also be given to the Arcanum for writs of refuge.
+## Walkthrough
+• Go to each of the three Power Forge dungeons. Each dungeon has the same layout, the only difference is that the higher level restricted dungeons have more formidable creatures.
+• Kill the Virindi Overseer located in the final area of each dungeon. The Overseer drops enough items for 3 people.
+• Western Overseer drops the Western Forge Essence and Band of Shielding
+• Each overseer also drops the Inner Sea Directive
+• Take each of the Essences to an Agent of the Arcanum for a Writ + experience reward or hand them to a forge to receive an experience reward and to upgrade all forges from a Master [Craft Name]'s Boon (3 minutes) to a Master [Craft Name]'s Greater Boon (6 minutes).
+@@137
+## Overview
+Retrieve essences from the three Virindi dungeons to power the crafting forges for upgraded forge spells and experience rewards. They can also be given to the Arcanum for writs of refuge.
+## Walkthrough
+• Go to each of the three Power Forge dungeons. Each dungeon has the same layout, the only difference is that the higher level restricted dungeons have more formidable creatures.
+• Kill the Virindi Overseer located in the final area of each dungeon. The Overseer drops enough items for 3 people.
+• Northern Overseer drops the Northern Forge Essence and Ring of Shielding
+• Each overseer also drops the Inner Sea Directive
+• Take each of the Essences to an Agent of the Arcanum for a Writ + experience reward or hand them to a forge to receive an experience reward and to upgrade all forges from a Master [Craft Name]'s Boon (3 minutes) to a Master [Craft Name]'s Greater Boon (6 minutes).
+@@138
+## Overview
+Retrieve essences from the three Virindi dungeons to power the crafting forges for upgraded forge spells and experience rewards. They can also be given to the Arcanum for writs of refuge.
+## Walkthrough
+• Go to each of the three Power Forge dungeons. Each dungeon has the same layout, the only difference is that the higher level restricted dungeons have more formidable creatures.
+• Kill the Virindi Overseer located in the final area of each dungeon. The Overseer drops enough items for 3 people.
+There is more then one overseer that spawns at once so a full fellow goes by quickly.
+• Southern Overseer drops the Southern Forge Essence and Circlet of Shielding
+• Each overseer also drops the Inner Sea Directive
+• Take each of the Essences to an Agent of the Arcanum for a Writ + experience reward or hand them to a forge to receive an experience reward and to upgrade all forges from a Master [Craft Name]'s Boon (3 minutes) to a Master [Craft Name]'s Greater Boon (6 minutes).
+@@139
+## Overview
+Lockpicking is required to get one item for this quest, in the Mines of Despair.  You  must also have a key from the Focusing Stone quest to get into the Mines of Despair.
+## Part 1: Empyrean Stones
+• Go to the Mines of Despair at 75.4S, 57.2E to get the Empyrean Sun Stone.
+• Go to the Arwic Mines at 33.8N, 56.8E to get the Stone of Alb'arel.
+• Go to the Colier Mines (direct portal in level 15+ section of Facility Hub) to get the Stone of Rez'arel.
+• Combine Empyrean Sun Stone with Stone of Alb'arel to create Empyrean Sun and Moon Stone.
+• Combine Empyrean Sun and Moon Stone with Stone of Rez'arel to create an Empyrean Golem Stone.
+## Part 2: Inactive Blank Golem
+• Go to the Halls of Metos near Tufa at 4.4S 0.6W (Restricted 15+).
+• Jump over the east acid pit, and go to near the end of the dungeon.
+• Hand the Empyrean Golem Stone to the Golem Constructor to get an Inactive Blank Golem and Finding Imprinting Motes.
+• Buy three Sigils from the Sigil Keeper.  They cost 50,000 pyreals each.
+• Alchemy Sigil
+• Cooking Sigil
+• Fletching Sigil
+• Lockpicking Sigil
+## Part 3: Imprinting Motes
+You must complete each level of imprinting mote in order.  For example, you can only add a Superb Imprinting Mote to a golem that is already stamped with a Quality Imprinting Mote.
+## Imprinting Mote (Level 25+)
+• Go to the Golem Sanctum.  This portal spawns randomly on the landscape, or is accessible from The Floating City, another randomly spawning landscape portal.
+• Pick up an Imprinting Mote from the ground inside the Golem Sanctum.
+• Use a Sigil on the Imprinting Mote to create an Imprinted Mote of the given skill.
+• Imprinted Mote (Alchemy)
+• Imprinted Mote (Cooking)
+• Imprinted Mote (Fletching)
+• Imprinted Mote (Lockpicking)
+• Use the Imprinted Mote on the Inactive Blank Golem to create a Journeyman Golem for the given skill.
+## Quality Imprinting Mote (Level 80+)
+• Do the Gift Box Quest, and get a Quality Imprinting Mote in the room with the chests.
+• Use a Sigil on the Quality Imprinting Mote to create a Quality Imprinted Mote of the given skill.
+• Quality Imprinted Mote (Alchemy)
+• Quality Imprinted Mote (Cooking)
+• Quality Imprinted Mote (Fletching)
+• Quality Imprinted Mote (Lockpicking)
+• Use the Quality Imprinted Mote on the Inactive Golem to create a Master Golem for the given skill.
+## Superb Imprinting Mote (Level 100+)
+• Go to the Ancient Masonry dungeon on Aerlinthe Island, and get a Superb Imprinting Mote near the end of that dungeon.
+• Use a Sigil on the Superb Imprinting Mote to create a Superb Imprinted Mote of the given skill.
+• Superb Imprinted Mote (Alchemy)
+• Superb Imprinted Mote (Cooking)
+• Superb Imprinted Mote (Fletching)
+• Superb Imprinted Mote (Lockpicking)
+• Note: 604 skill gives a 50% chance of success, so it's a good idea to use a rare. (751 skill gives a 99% chance).
+• Use the Superb Imprinted Mote on the Inactive Golem to create an Artisan Golem for the given skill.
+@@140
+## Walkthrough & Notes
+• Enter the Baron's castle and make your way to his throne room which is at the spire of the castle.
+• Defeat Baron Nuvillus and loot the Crown of Bone from his corpse.
+
+;Notes
+• Multiple Runed Chests can be found in the castle that contain loot ranging from tiers 1 to 4.
+## Dungeons & Maps
+No quest dungeons.
+@@141
+## Overview
+Help David the snowman investigate the strange crystals beginning to grow around Frost Haven.
+## Walkthrough & Notes
+• Talk to David the snowman in Frost Haven (68.6S, 25.4E) to begin this quest.
+• The quickest route is to take your manions Citadels Portal Device, then run to 68.6S, 25.4E.
+• Head north to the Crystal Core dungeon (level 50+) located at 66.6S, 25.9E.
+• Upon entering, use the red Crystal to open the Wall of Ice. Doing so will summon either 1 or 2 level 80 Scorching Flame fire elementals.
+• Note: you will also encounter Char Golems level 80 which are also weak to cold damage as well as Prism Shard (level 60 cyrstals).
+• Continue through the dungeon, using red Crystals to open more Walls of Ice.
+• Eventually you will come to a room with Scold (NPC). He will summon a Blazing Crystal (level 100) as well as 2 or 3 Prism Shards then disappear.
+• Defeat the Blazing Crystal and loot a Blazing Shard (drops 9 per kill).
+• Return to David the snowman for your rewards.
+@@142
+## Overview
+This is a 3 part quest to gather 3 crystals for research. You will fight lots of level 160 chain casting Golems in this quest.
+## Walkthrough & Notes
+• To start, speak with the Student at 29.9N, 27.1E in Glenden Wood.
+• Head to the Dark Tree Crystal Mine near Danby's Outpost (Town Network south) at 24.8N, 31.3W.
+• Inside the mine, run through to the southeast corner of the dungeon and find a Mining Storage Chest to loot the Dark Tree Crystal (there are 2 chests, and the item inside respawns quickly so this is group friendly)
+• Speak to the lugian Lartorus at 42.6N 62.4E to be teleported into a warehouse, then give the Dark Tree Crystal to Aun Talamura.
+• Route: Take the Eotensfang settlement portal from Arwic at 32.9N, 59.4E.
+• You will then be flagged to enter the Warehouse Annex Mine, enter it and find an Obsidian Excavation Golem near the end which drops the Valara Crystal (drop rate is about 1 in 4). Return to the warehouse via a portal near where the golems are located.  Give the Valara Crystal to Aun Talamura.
+• Hug the left wall and it will eventually get you to the bottom of the mine.
+• Take the surface portal.  It will portal you to a Misty Mine. Navigate your way to the bottom to find an Ancient Chest, which contains An unknown crystal (again, there are multiple chests and items inside respawn quickly).
+• Note:  Throughout this dungeon, there is what can only be described as an extremely bright psychedelic disco-ball effect.  It is extremely bright and extremely annoying.  If you suffer adversely from certain visual effects, you may want to exercise caution here.
+• Take the unknown crystal back to the "Student" in Glenden Wood to complete the quest and receive your rewards.
+@@143
+## Overview
+This quest is a series of dungeons of increasing difficulty to collect special trophies at the end of each one.
+## Crystalline Shards (50+)
+• Kill various wisps throughout the Crystalline Crag and its dungeons.
+• Wisps will randomly drop a yellow-colored Crystalline Shard.
+• Hand them to Tokashi Ando for 50,000 xp each.
+• Note: Unlike with the other shards, there is no pickup timer and they are giveable. Any character of level 50+ can hand them in for the xp reward.
+## Rare Crystalline Shards (50+)
+• On the Crag, and inside the dungeon, there are randomly spawning Crystals.  Use the crystal to spawn a pack of various Crystalline Wisps.
+• Once you've killed the spawn, open their corpses for Rare Crystalline Shards.  Each Crystalline Wisp spawned by the Crystal will hold one Rare Shard (as well as a chance at a regular Crystalline Shard).
+• Once you collect 10 Rare Shards, return them to Tokashi Ando for your reward.
+## Crystalline Dungeon (70+)
+• Enter the Crystalline Portal dungeon at 17.0S 61.2W.
+• Once inside, find and kill an Aggregate Crystalline Wisp.
+• There are various spawns of them around the dungeon, but you will find 2 near the portal at the end of the dungeon.
+• Loot an Aggregate Crystalline Shard from its corpse.
+## Icy Crystalline Dungeon (90+)
+• Enter the Crystalline Portal at the bottom of the 70+ Crystalline Portal dungeon.
+• Once inside, find and kill an Intense Aggregate Crystalline Wisp.
+• There is a room with many of them near one of the crystals for the Marker Crystals quest.  There are also many in the honeycomb section near the portal at the end of the dungeon.
+• Loot a Large Aggregate Crystalline Shard from its corpse.
+## Fiery Crystalline Dungeon (110+)
+• Enter the Crystalline Portal at the bottom of the 90+ Crystalline Portal dungeon.
+• Once inside, find and kill an Intense Aggregate Crystalline Wisp.
+• They spawn primarily in the final magma-floored rooms before the portal at the end.
+• Loot a Giant Aggregate Crystalline Shard from its corpse.
+## Progenitors' Lair (130+)
+• Enter the Crystalline Portal at the bottom of the 110+ Crystalline Portal dungeon.
+• Run up the ramp into the large room at the top.
+• Speak to the Shade of Ja'qu located in the center of the dungeon.
+• He will give you two kill tasks. You must complete both of these tasks in order to access the Progenitors above.
+• One task is to kill 25 Intense Corroding Crystalline Wisps and Intense Incalescent Crystalline Wisps. Both count toward this objective.
+• The other task is to kill 25 Intense Shivering Crystalline Wisps and Intense Voltaic Crystalline Wisps. Both count toward this objective.
+• Hit the two levers in the room with the Shade of Ja'qu.
+• Enter one of the doors that opened to the North or South. Either door is fine; the primary difference is the South hallways lead toward Acid/Fire Wisps and the North hallways lead toward Frost/Lightning Wisps. Kill all the wisps along the way to complete the kill tasks.
+• Go up a couple levels until you find a room with two kinds of wisps (either Acid/Fire or Frost/Lightning) and a lever door in the middle of the wall in front of you with two hallways on either side of it.
+• Go through one of the hallways and use the lever you find at the end right before the bridge.
+• Go back to the room with the lever door and go through the other open hallway until you find another lever. Use the lever and return to the lever door which should now be completely open.
+• Go through and use the lever on the other side of the door. That lever will open up the doors to 3 of the Progenitors you need to kill.
+• Note: You must have completed the kill task assigned by Ja'qu to activate the levers (25 Acid/Fire Wisps or 25 Frost/Lightning Wisps). The kill task needed corresponds to the wisps in the lever room.
+• If you have completed the task the lever will say: ":The lever responds to your touch.".
+• Kill the 3 Progenitors you can now access and loot their Progenitor Crystals:
+• Acidic Progenitor Crystal
+• Burning Progenitor Crystal
+• Chilling Progenitor Crystal
+• Run back down one level the way you came and make a circle around until you find another way up that will bring you to a similar room with the other two kinds of elemental wisps and a lever door. Activate all three levers as you did in the previous room to access the 3 other Progenitors.
+• Lightning Progenitor Crystal
+• Shadow Progenitor Crystal
+• Prismatic Progenitor Crystal
+• Note: On return trips, or if you have already finished both Intense Wisp kill tasks, you can run to the top and jump around the bridges to access the levers directly to the Progenitors to avoid running through each side for full access. This requires a minor degree of jumping prowess, however.
+• Combine the Shadow Progenitor Crystal with the Prismatic Progenitor Crystal to create Force Progenitor Crystal.
+• Combine the Burning Progenitor Crystal with the Chilling Progenitor Crystal to create Combined Thermal Progenitor Crystal.
+• Combine the the Lightning Progenitor Crystal with the Acidic Progenitor Crystal to create Combined Alkalemic Progenitor Crystal.
+• Combine the Combined Alkalemic Progenitor Crystal with the Combined Thermal Progenitor Crystal to create .Elemental Progenitor Crystal.
+• Finally, combine the Force Progenitor Crystal with the Elemental Progenitor Crystal to create the Progenitor Ingot.
+• Hand the ingot to Ja'qu for your rewards. Once you hand in the Ingot, you will be able to use the lever in front of the door east of Ja'qu.
+## Crater and Facility
+• In the Progenitors' Lair, head through the door that the newly-available lever opens and head through into the crater above.
+• Enter the Facility through the tunnel in the ground opposite where you exited the Progenitors' Lair.
+• Open the Essence Locks in the Facility. The locks can be found beyond locked doors that can be unlocked using various keys in the dungeon. (See Marker Crystals for full details)
+• Eastern Gate Key
+• Southern Gate Key
+• Western Gate Key
+• Northern Gate Key
+• You will need to activate all 4 Essence Locks per kill of the Array.  Be prepared to run back through the dungeon if you have a group of more than 4.
+• Use the Essence Lock in the Crater to spawn a Crystalline Essence Array.
+• The Array spawns with 6 Crystalline Array Satellites and many, many Crystalline Wisps.
+• The Array has huge health but has no regen.  However, the Wisps that spawn heal it extremely quickly. The Wisps are linked to the Satellites and will die if the Satellites are killed.
+• The best route is to kill the Satellites first. Archers can go full speed on whatever they attack. You will have about 60–90 seconds before the Satellites respawn. It is best to use a high-quality bow regardless of your character type, mainly because of attack speed.
+• The Array is extremely difficult, if not impossible to destroy alone unless you kill the Satellites before focusing on the Array itself.
+• Once the Array is dead, loot the Crystalline Array Fragment from the ground (4 drop per kill).
+• You can now run up the hill on the north side of the crater to up get to the rim and jump off, allowing you to run back to the Resonant Portal to the east instead of a lengthier run back.
+## Wrapup
+• Head back to Tokashi Ando to hand in all of the trophies you collected. You will receive xp for each trophy, titles for each of the Aggregate Shards, and a Braced Mana Forge Key for turning in the Crystalline Array Fragment.
+@@144
+## Overview
+Display your jumping prowess by travelling from platform to platform in search of the elusive Bound Wisp.
+
+• You will need a resonably high jump skill to complete this quest.  325-330 minimum, but 400+ suggested.
+## Walkthrough & Notes
+• From the Crystalline Crag portal drop, run to 15.8S, 61.9W where the floating platforms start.
+• Use a full power jump to reach the first platform.
+• Tap jump from two large platforms in close proximity to each other.
+• Use a full power jump to reach the large platform below.
+• Shift-jump to small platforms that fade in out, but do not jump onto the parts which do not fade as they are ethereal and you fall straight through them. Shift jumps may be at 2/3rds power depending on your jump skill.
+• Use a full power jump to reach the hilltop with the Crystal Marker (see Crystalline Markers quest) on it.
+• The jump from the Marker Crystal hilltop to the next large platform can be made directly.  When facing the target platform, stand against the left edge of the hilltop about 1/3rd of the way down from the top (behind you).  Full power long-jump should get you on to the platform (depending on your jump skill).
+• Finally, use a full power jump to reach the Bound Wisp.
+• Use the Bound Wisp to receive the reward and a portal back to the Resonant Portal drop on the Crag.
+## Dungeons & Maps
+No quest dungeons.
+## Other Interactions
+You have reached the bound wisp!
+  Bound Wisp gives you Adventurer's Token.
+  You've earned 10,000,000 experience.
+  Bound Wisp teleports you with Crystalline Portal.
+@@145
+## Walkthrough & Notes
+• Kill 100 of any variation of Crystalline Wisp on the plateau and in the Crystalline Portal (70+) dungeons.
+• Return to Oorjit for your rewards.
+
+Notes
+• All Wisps in the dungeons and on the plateau, and all Pillars in the dungeons count toward the task.  The Crystalline Essence Array and its Satellites (which are part of the Crystalline Adventurer quest) also count toward this task.
+• There are far more wisps in the dungeon than on the plateau. For a mage it would be faster to use ring spells in the dungeons than kill outside on the plateau.
+• Lower-level archers have an easier time on the plateau.
+• Lower-level melees can have a much easier time in the dungeons thanks to the walls.
+## Opening Dialog
+Oorjit tells you, "I'm here as a hunter and to assist Ando in his research. Go out and kill 100 Wisps in this area and I will reward you."
+## Completing Kill Task
+Oorjit tells you, "Excellent work in your hunt. We'll find your reports very useful."
+  You've earned 20,000,000 experience.
+  Oorjit tells you, "Congratulations! You are now truly a Wisp Whipper."
+@@146
+## Overview
+Explorer the Crystalline Crag and find the Crystal Markers.
+## Level 70+ Section
+• After speaking with Jyotsana, go to the beginning of the floating platforms that extend from the side of the Plateau at 15.8S, 61.9W.
+• Jump from platform to platform until you reach the hilltop where the 1st Crystal (Marker) resides. Double click the crystal to record it.
+• Only the parts of platforms that fade in and out are solid. The parts that never fade are ethereal and you will fall through them.
+• See the Crystalline Bound Wisp for jumping tips.
+• Keep going across the platforms and use the Bound Wisp for a free ride back to the Plateau, or jump down and use the Resonant Portal to get back to the Plateau.
+• From the drop run to the Crystalline Portal dungeon - it is at the opposite end of the Plateau at 17.0S, 61.2W.
+• The last 4 Crystal (Marker)s are in this dungeon. There are a ton of Wisps that will block your progress.  High Magic Defense will help, as well as a Magic Absorbing item.
+• Run through the dungeon and keep going down. There are some pits you have to jump down on the way. You will find the Crystal markers throughout the dungeon.
+• 2: Center of top level
+• 3: Center of middle level
+• 4: Center of bottom level
+• 5: South side of 2nd level
+• Once you have used all 5 Crystal (Marker)s, you can return to Jyotsana for a reward.
+## Level 90+ Section
+• At the bottom of the 70+ dungeon is a pit with the 5th Marker Crystal where there's another Crystalline Portal that is restricted to levels 90+. There are five more Marker Crystals in this dungeon (6th to 10th).
+• Run through the dungeon and use each of the 5 crystals (see map below for clarification):
+• 6: As you start running down the hallways, the first big room on your left has the first Marker on the ledge to your left on the top level.
+• 7: Keep heading down until you reach a second, smaller room with 4 exits.  Take the south exit and follow the hallway to the east to a large room.  At the end of the large 'U' shape is the Marker.
+• 8: Head back to the small room with 4 exits.  Take the east one and take your first available left turn. In the large room you get to, jump down one level to the west, then one level to the south, then jump to the northwest to reach the platform with the Marker.
+• 9: Jump back to the platform to the southeast, then jump down to the east. The Marker is just northwest.
+• 10: Continue through the dungeon to the end.  Next to the portal to the next dungeon will be the final Marker.
+• Once you have used all 5 Crystal (Marker)s, you can return to Jyotsana for a reward.
+## Level 110+ Section
+• At the bottom of the 90+ dungeon is a pit with the 10th Marker Crystal where there's another Crystalline Portal that is restricted to levels 110+. There are five more Marker Crystals in this dungeon (11th to 15th).
+• You can find the markers easiest in the order of their numbers. The dungeon can be confusing so use the map to get a better idea of layout but these directions will get you through.
+• 11: Exit Northwest from the drop room. Stay right till you go up a ramp. Once at the top of the ramp stay left till you reach the marker.
+• 12:From 11 jump back into the drop room. Exit through the west passage in the Southwest corner of the room. Stick to your left and you will go up a ramp then down back into the lava. Take the first left and then stay to your right until you reach the marker.
+• 13: From 12 stick to your right. You will come to a point where you will go down into the lava tubes then very quickly back up. After that, you will see a loop in the hallway. After you pass the loop, go left (south) at the fork. Go straight at the next intersection and continue to the marker.
+• 14: From 13 take the first passage on your right. The keep to your left until you reach a large open area. Once in the open area stick to your right until you come to the marker.
+• 15: From 14 stick to your right until you come to a large room that appears to be a dead end. There is a ramp in the middle of the floor concealed by the lava. You have to feel it out. Go down until you find the marker.
+• Once you have used all 5 Crystal (Marker)s, you can return to Jyotsana for a reward.
+## Level 130+ Section
+• From the 110+ Section, there is a portal near the 15th Marker to the Progenitors' Lair
+• 16 Can be found in the room with the Shade of Ja'qu
+• 17 can be found in the room with the cold wisps (open with the lever in front of the whirling portal-like door)
+• 18 is in a room with Ancient Golems in the Frost/Lightning Wisp section (opposite the ramp to the large room)
+• 19 is in the large room with the Fire and Acid Wisps
+• 20 Is in a small room on your way out to the crater (See Progenitors' Lair on how to access it)
+• You can exit to the crater at 15.2S, 65.1W, which is outdoors and can't be accessed any other way.
+• Once you have used all 5 Crystal (Marker)s return to Jyotsana for a reward.
+## Facility
+• From the 130+ section go outside into the Crater
+• Enter the Facility dungeon at 15.7S, 65.3W (no portal)
+• 21 you can find from going down: first intersection left, second intersection left, close to the Eastern Facility Door.
+• There are four locked doors, with the Northern, the Eastern, the Western and the Southern Facility. The dungeon is 4-way symmetrical, and the route through the Eastern also describes the one through the other parts.
+• The Eastern Gate Key can be found near a corpse in front of the door to the Eastern Gate Facility.
+• Enter the Eastern Facility, use a lever to get into a room with Ancient Golems and a ramp in the floor heading down.
+• Jump into the pit at the bottom of the ramp, and through the hallway to a door to a room with Ancient Golems
+• Use the Essence Lock in the room with the Ancient Golems to obtain the Southern Gate Key.
+• Use the lever in the room with the Essence Lock to get to a jump down of several levels. Aim for the northern edge to avoid landing in the portal before using the marker.
+• At the bottom, there is a portal back to the entrance of the Facility (50+, can be recalled but not summoned)
+• Open the door to the Southern Facility
+• 22 is at the bottom of the first pit in the Southern Facility
+• Use the Essence Lock in the room with Ancient Golems to obtain the Western Gate Key.
+• 23 is in the room with the Essence Lock in the Western Facility
+• Use the Essence Lock in the room with Ancient Golems to obtain the Northern Gate Key.
+• 24 is in the first big room in the Northern Facility, near where the Ancient Golems spawn
+• Use the Essence Lock in the room with Ancient Golems to unlock the last Essence
+• 25 is at the bottom of the dungeon, near the portal back to the Facility Entrance
+• Kill the Crystalline Essence Array and loot a Crystalline Array Fragment. (See Crystalline Adventurer)
+• Once you have used all 5 Crystal (Marker)s, return to Jyotsana for a reward.
+
+Notes
+• The markers have specific numbers assigned to them. So if you happen to enter the dungeon and use the 5th Marker first it will say you've found the 5th marker even if its the first one you found. This makes it hard to remember how many you have left.
+## Opening Dialog
+Jyotsana tells you, "I've found a variety of markers in this area and the ground under it. If you find these markers you can return to me and I will reward you for every five you discover."
+## Speaking with Jyotsana after finding all 25 Markers
+Jyotsana tells you, "You've discovered enough crystals to earn a reward. Good work."
+  Jyotsana gives you Reinforced Mana Forge Key.
+  You've earned 200,000,000 experience.
+  Jyotsana tells you, "You have not discovered enough new markers since we last talked. Please return to me when you have found more markers."
+@@147
+## Overview
+This quest is part of the Asheron's Departure Lower series, allowing characters level 1-79 to be flagged to use the Portal to Bur. For full details, see the Asheron's Departure Lower guide. For information on flagging for characters level 80 and above, see Asheron's Departure.
+## Part 1: Getting the key to Folthid Cellar
+• Speak with Raxanza Folthid at 8.8S, 53.7E and she will ask you to retrieve some Old Nectar for her and give you a Key (Dagger of Tikola Key 1) to the cellar where it can be found.
+## Part 2: Folthid Cellar
+• Go to the Folthid Cellar at 8.6S, 52.9E. Go inside. Use the Key (Dagger of Tikola Key 1) to open the cellar door.
+• Take a right after opening the door, working your way down into the dungeon.
+• Notice the lever to the west in the room below, to reach it jump down to the south side of the bridge and head around through the corridor to the lever. Pull it, run back and jump down to the north door in the large room below.
+• In this room is a Large Chest which contains the Old Nectar.
+• Loot the nectar and jump down into the deeper catacombs of the dungeon. In this lower chamber, take the hallway on the north wall. Follow this hall down, passed some mosswarts, across a bridge, and down a ramp into a room with some Liches.
+• The room with the ramp and liches has a hallway to the south and to the east. Take the hall to the east. turn into the two small rooms and pull the lever located within, then return to the ramp room.
+• Now take the hall to the south. Turn right into a small room, which should have an open door. Pull the lever in the center of this room and continue down the hall. Follow the hallway, passed the liches, down a ramp and across into the open door. Jump down into the pit, and take the hallway into the final room.
+• Kill the sclavi. One of the Aste Sclavus drops the Dagger of Tikola and a Key (Dagger of Tikola Key 2) to the exit door nearby.
+## Part 3: Additional Rewards
+• Open the Large Chest and loot the Dull Dagger and/or Ancient Shard of Metal.
+• Turn in the Ancient Shard of Metal to Felscuda for 135,000 (at lvl 54) xp and, if below level 80, Ruminations on Portal Creation and 1/3 of the Bur flag.
+• Turn in the Old Nectar to Raxanza Folthid for 39,293 xp and 1,500 pyreals.
+
+Notes
+• You can also give Raxanza's groundskeeper Felscuda at 8.8S, 53.1E a blank sheet of Parchment to learn how to gain access to the deeper areas of the cellar. Apparently you need to convince Raxanza to give you a key by giving her a heart from a Wood Golem.
+• Give Raxanza a Wood Heart for the Key (Dagger of Tikola Key 1). A Wood Golem is outside -the cellar and several more in the first room of the cellar.
+@@148
+## Walkthrough & Notes
+• Speak to the appropriate NPC in your Faction Stronghold to receive an .
+• Head to Dark Isle and hand your fin to The Deep at 85.5N 57.2E.
+• Note: You will be portaled high above Fort Teth.
+• Return to your Faction Stronghold NPC for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Erline the Fleet gives you Altered Dark Remoran Fin.
+  Erline the Fleet tells you, "Would you like to help me with a task? I assure you, your aid will be rewarded."
+  Erline the Fleet tells you, "You are probably familiar with the...thing...which exists in the cave on the Dark Isle. Some call it 'The Deep' and pay it homage by slaying its enemies. It has shared enemies with us, but there is more to it than meets the eye."
+  Erline the Fleet tells you, "It is actually one of the Dark Falatacot Old Gods - I will not name it, but suffice it to say that it uses us toward its own ends."
+  Erline the Fleet tells you, "It is in our interests to set it back a little. I have a specially prepared Dark Remoran fin which will hurt the Deep - just a little, but enough to interfere with its plans elsewhere, perhaps. Trust me when I say that this will help us - it just may not be evident how. Come back here when you are done and I will reward you."
+## Completing Task
+Erline the Fleet tells you, "Well done...and sorry about the little trip. This should set back those who would support the Deep a little, cause a little confusion. We can't hope to damage the Deep permanently in such a fashion, but every little bit of chaos helps."
+  Erline the Fleet gives you 10 Celestial Hand Commendation Ribbons.
+  Erline the Fleet gives you 4 Celestial Hand Trade Tokens.
+## Opening Dialog
+Aisley Swiftfoot gives you Altered Dark Remoran Fin.
+  Aisley Swiftfoot tells you, "Would you like to help me with a task? I assure you, your aid will be rewarded."
+  Aisley Swiftfoot tells you, "You are probably familiar with the...thing...which exists in the cave on the Dark Isle. Some call it 'The Deep' and pay it homage by slaying its enemies. It has shared enemies with us, but there is more to it than meets the eye."
+  Aisley Swiftfoot tells you, "It is actually one of the Dark Falatacot Old Gods - I will not name it, but suffice it to say that it uses us toward its own ends."
+  Aisley Swiftfoot tells you, "It is in our interests to set it back a little. I have a specially prepared Dark Remoran fin which will hurt the Deep - just a little, but enough to interfere with its plans elsewhere, perhaps. Trust me when I say that this will help us - it just may not be evident how. Come back here when you are done and I will reward you."
+## Completing Task
+Aisley Swiftfoot tells you, "Well done...and sorry about the little trip.  This should set back those who would support the Deep a little, cause a little confusion.  We can't hope to damage the Deep permanently in such a fashion, but every little bit of chaos helps."
+  Aisley Swiftfoot gives you 10 Eldrytch Web Commendation Ribbons.
+  Aisley Swiftfoot gives you 4 Eldrytch Web Trade Tokens.
+## Opening Dialog
+Rheda the Watcher gives you Altered Dark Remoran Fin.
+  Rheda the Watcher tells you, "Would you like to help me with a task? I assure you, your aid will be rewarded."
+  Rheda the Watcher tells you, "You are probably familiar with the...thing...which exists in the cave on the Dark Isle.  Some call it 'The Deep' and pay it homage by slaying its enemies.  It has shared enemies with us, but there is more to it than meets the eye."
+  Rheda the Watcher tells you, "It is actually one of the Dark Falatacot Old Gods - I will not name it, but suffice it to say that it uses us toward its own ends."
+  Rheda the Watcher tells you, "It is in our interests to set it back a little.  I have a specially prepared Dark Remoran fin which will hurt the Deep - just a little, but enough to interfere with its plans elsewhere, perhaps.  Trust me when I say that this will help us - it just may not be evident how.  Come back here when you are done and I will reward you."
+## Completing Task
+Rheda the Watcher tells you, "Well done...and sorry about the little trip.  This should set back those who would support the Deep a little, cause a little confusion.  We can't hope to damage the Deep permanently in such a fashion, but every little bit of chaos helps."
+  Rheda the Watcher gives you 10 Radiant Blood Commendation Ribbons.
+  Rheda the Watcher gives you 4 Radiant Blood Trade Tokens.
+## Giving Altered Dark Remoran Fin to The Deep
+You give The Deep Altered Dark Remoran Fin.
+  The Deep tells you, "Your actions please...WHAT!?"
+  A suddent pungent odor of rot arises from the ground.
+  The Deep tells you, "You have invoked my wrath! Feel my punishment!"
+@@149
+## Overview
+Dark Isle Quest - 150 Flagging
+
+This is a simple quest that gives access to Dark Isle for the first time and flags you to use the Dark Isle portal on the east end of Vissidal.
+
+• You must have completed the Gateway to the Deep before attempting this quest.
+• If you are planning to do this solo, using a weapon with a high melee bonus comes in handy when running through. The Mukkir all ignore shields but do use War Magic, so wielding a magic absorbing shield such as the Sanguinary Aegis will help.
+## Walkthrough & Notes
+• Speak to Lanaith at 70.4N, 50.5E. This will flag you to enter the Deep Mukkir Nest on Vissidal.
+• Route 1: Run north from Bandit Castle.
+• Route 2: From Arwic, take the Norvale Settlement Portal. From Norvale, run southwest.
+• Make your way to Vissidal.
+• Route 1: From Cragstone, take the Haliana Settlement Portal. From Haliana, run southeast to the Vissidal portal at 70.2N, 65.6E.
+• Route 2: Recall to Vissidal (if tied there), or use a Vissidal Island Portal Gem.
+• Run north from the Vissidal portal drop point and Enter the Deep Mukkir Nest at 81.0N 59.3E.
+• From drop go down, and hang left until a room with pillars, and multiple exits.
+• Take the East exit and stick to the right wall, there will be one dead end but just turn around and keep sticking to the right wall until you enter a 4 way intersection heading north. Continue straight north (the west and east tunnels connect to each other and take you right back to the intersection).
+• You'll come to some bridge like ledges over a pit. Go due north and once out of the pit room stick right and go down a few levels, continue until you go up a level.
+• At next intersection, go left (W), next one right (S), then left (W). You will be in a corridor with windows looking into a very large room. Go into the room and take the W exit.
+• You will find an unlocked gate. Go through, and stick right.
+• There will be one last Barbaric Mukkir in the (circular) hallway before the room with Fanatical Mukkir Ward Guardian. If you solo this, and have been running through, it might be an idea to kill this Mukkir in the hallway away from the room, so it doesn't come to the Guardian's aid (and does not lure the Mukkir on the other side of the circular hallway).
+• If you are ranged or a mage, you can jump on the frame of the door, and the Guardian will not be able to reach you with melee attacks and rings, making him an easily kill.
+• Kill the Guardian and loot the Locked Gate Key.
+• Unlock the door with the key and run, generally, north past a few Undead Ruschk.
+• Note that the door closes very quickly.
+• One last Mukkir before the Dark Crystal Spire. You can kill it or, in the room with the Spire, there is a hallway to the left with a surface portal at the end. If you are ranged/mage, you can attack the Spire without any Mukkir coming into the room from this hallway. Archers can go full speed (the Spire has no missile def). Mages do best using walls (especially Tusker Fist).
+• The portal spawned by the Spire needs to be double clicked to be used.
+• Destroy the Dark Crystal Spire, and enter the portal that appears.  This drops you on Dark Isle, and flags you to use the Dark Isle portal on Vissidal Island.
+@@150
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing to get a Crystal of Perception.
+• Go to Dark Isle.
+• Find and use three rocks located around the island:
+• 86.9N, 59.8E
+• 87.4N, 56.9E
+• 96.4N, 54.6E at the top of the ice tower
+• After you've used all three rocks, return to the NPC in your Faction Stronghold for your rewards.
+## Opening Dialog
+[Society NPC] gives you Crystal of Perception.
+  [Society NPC] tells you, "Greetings, comrade in arms. I seek your aid in a task."
+  [Society NPC] tells you, "There are many places of power in the world, and the Dark Isle is one of these places.  With all the recent ley line upheaval, we believe that one may become exposed there - it was, after all, a place of power for a long time."
+  [Society NPC] tells you, "Take this crystal and hold it near three markers on the Dark Isle - by the Ruschk iceberg, the entrance cavern where Grael was imprisoned, and a low point in the Coral Forest.  Once you have done that, bring it back here and I shall take it and reward you."
+## Speaking to NPC after Completing Task
+You hand over all of your Crystals of Perception.
+  [Society NPC] tells you, "Well done.  I can tell that you have completed your scouting of Dark Isle, and it would seem that any ley lines have not emerged, and are likely not to emerge for now.  This is satisfactory."
+  [Society NPC] tells you, "In a week, we will need to check these locations again.  Come back then."
+  [Society NPC] gives you 4 [Society] Trade Tokens.
+  [Society NPC] gives you 15 [Society] Commendation Ribbons.
+## Other Interactions
+You take the small crystal that was given to you and slowly pass it over the stone.  The crystal glows blue briefly, then stops.  You feel a warm sensation pass over your skin, followed by a chill.  You think that the crystal might have done something to you, but you're not sure what.
+@@151
+## Overview
+"A request to all Virindi sympathetic to Aerbax's cause. We would aquire a source of power from beneath the black plains the humans call the Direlands. This power source would be a significant benefit to our affairs." -Dark Monolith Caverns Portal Gem
+
+• This quest requires the Dark Monolith Caverns Portal Gem to begin. This item can be found on both high level Virindi and Raven Hand humans.
+## Walkthrough & Notes
+• Use the portal gem to open a portal to the Dark Monolith Caverns.
+• Split into two groups. The group going south will encounter large groups of Shadows and Virindi. The group going east will encounter large groups of Raven Hand cultists.
+• Have both groups progress to through the dungeon. Each group will come to a room with several large hostile crystals and a lever. The lever opens the door on the other wing of the dungeon. Pull both levels.
+• The groups will be re-united at this point. Destroy a group of Slithis. You will come to another large room full of more hostile crystals. Destroy these then one of the destructible doors.
+• Progress to the final chamber. Destroy the Guardian of the Monolith.
+• Loot the Title Token: Guardian of the Dark.
+• Use the Dark Monolith located on the platform in the center of the room to obtain the hookable version of the Dark Monolith.
+• Bring the title token to Ulgrim the Unpleasant to be rewarded with the title reward.
+• If you don't want the Dark Monolith, you can give it to Ulgrim for experience.
+@@152
+## Overview
+• Quest four in the Shadow Invasion chain.
+• After completing this quest, you must wait 20 hours? before you may begin the 5th quest: Shadow Assault.
+## Walkthrough & Notes
+• Isin Dule will send you to speak to Black Ferah near Tou-Tou at 29.2S, 95.8E.
+• The Black Ferah has asked you to visit three caves in the area which hold pieces of the Ley Line Recording Device.
+• Visit each cave nearby, make your way to the bottom and retrieve the Piece of Recording Device from the floor at the end of each of them.
+• Piece of Recording Device (Top) at 27.4S, 95.3E - Shadow Cave
+• Piece of Recording Device (Middle) at 28.9S, 96.1E - Shadow Cave
+• Piece of Recording Device (Bottom) at 28.3S, 96.9E - Shadow Cave
+• Combine middle and bottom pieces to make Pieces of Recording Device.
+• Combine the two joined pieces with the top part to create Recording Device.
+• Bring your recording device to each of the Dark Rocks.
+• : 28.0S, 96.5E
+• : 27.2S, 96.6E
+• Give the device to each rock, after a moment the device will spawn on top of the rock.
+• Shortly thereafter you will see a message stating that the device has completed it's readings, use the device (by double-clicking the Crystal, not the Dark Rock) to retrieve them.
+Siding with Isin Dule
+• Bring the Recording Device to Isin Dule, he will modify it and ask you to return it to Black Ferah.
+• Give device to Black Ferah for your reward.
+Siding with Black Ferah
+• Bring device back to Black Ferah.  For your reward. Do not bring to Isin Dule
+## Opening Dialog
+Isin Dule tells you, "If you wish to redeem yourself, go see if you can find out what Ferah is up to and return to me with the information."
+## Black Ferah
+Black Ferah tells you, "Ler Rhan says we need as many people collecting ley line data as we can get."
+  Black Ferah tells you, "It is a simple task, so even you shouldn't be able to screw it up."
+  Black Ferah tells you, "Some of the previous inept workers left pieces of the Recording Device in several caves around here."
+  Black Ferah tells you, "Collect the pieces and assemble the device. Then use that device at the two locations marked by the dark stones."
+  Black Ferah tells you, "Return to me with the information you've collected."
+## Giving Recording Device to Black Ferah
+You allow Black Ferah to examine your Recording Device.
+  Black Ferah tells you, "You've collected the data?"
+  Black Ferah tells you, "Let me have a look."
+  Black Ferah looks over the data quickly.
+  Black Ferah tells you, "Very odd, this data conflicts some of our early tests."
+  Black Ferah eyes you wearily.
+  Black Ferah tells you, "Are you sure you conducted the tests correctly?"
+  Black Ferah tells you, "Never mind, I will send someone else out to reverify the results."
+  You hand over all of your Recording Devices.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You've earned 350,000,000 experience.
+  You've earned 30,000 Luminance.
+  You have been awarded the title of "Searching the Shadows".
+  Black Ferah gives you Fortified Mana Forge Key.
+## Showing Recording Device to Isin Dule (Siding with Isin Dule)
+You allow Isin Dule to examine your Recording Device.
+  Isin Dule tells you, "Ahh that data is most interesting indeed, and quite disturbing."
+  Isin Dule tinkers with the Recording Device.
+  Isin Dule tells you, "Return the device to Ferah, but with the false information I've implanted in it."
+  Isin Dule tells you, "If we are lucky it will take them a while to figure out the information they have been using is incorrect and will allow us enough time to prepare for their next move."
+## Giving Recording Device to Black Ferah (After siding with Isin Dule)
+You allow Black Ferah to examine your Recording Device.
+  Black Ferah tells you, "You've collected the data?"
+  Black Ferah tells you, "Let me have a look."
+  Black Ferah looks over the data quickly.
+  Black Ferah tells you, "Very nice, this data confirms some of our early tests."
+  Black Ferah tells you, "I will pass this data on to Ler Rhan."
+  You hand over all of your Recording Devices.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You hand over all of your Pieces of Recording Device.
+  You've earned 350,000,000 experience.
+  You've earned 30,000 Luminance.
+  You have been awarded the title of "In the Dark".
+  Black Ferah gives you Fortified Mana Forge Key.
+@@153
+## Overview
+"Take heed! With the loss of our Lord, many shadows seek leadership other than the old generals. A new dark power is rising near the crater where our Lord was first imprisoned. Come and bask in the dark glory! We shall rise anew and consume this land with darkness!"
+
+• To access this quest, you must first obtain a Dark Towers (Portal Gem). They can be found as trophies from Shadow Spectres and as rare trophies in Black Marrow Reliquaries. You can find many spawns of Shadow Spectre in the Temple of Stirring Shadows (Take Haliana in Cragstone at 26.2N 46.3E and then run to 70.2N, 65.5E.
+## Walkthrough & Notes
+• Gather your group and then use the gem to summon a portal to the first of 3 Dark Towers suspended in the air above the Obsidian Plains.
+• Note: This is a hot drop full of Shadow Spectres, Abyssal Shadows, and Destroyer Grievvers.
+• Kill the Shadow Phantom Leader to spawn a portal to the next tower.
+• After portaling in to the 2nd tower, kill the Shadow Nightmare Leader to spawn a portal to the 3rd tower.
+• Note: This is a hot drop full of Shadow Wraiths, Shadow Phantoms, and Bane Grievvers.
+• The final tower has a bunker, which is home to a Consumed Wraith.  Kill the wraith and loot a Shadow Stone Necklace from its corpse (drops 5 necklaces).
+• Note: This is a hot drop full of Shadow Nightmares, Shadow Wraiths and Shadow Phantoms.
+• There is also an unlocked Runed Chest inside the bunker you can use if you choose.
+## Dungeons & Maps
+No quest dungeons.
+## Items
+• Shadow Stone Necklace
+@@154
+## Overview
+"The Hermit needs your help in hopes of finding a cure."
+## Walkthrough & Notes
+• Speak to the Hermit inside the cave, she will give you a Bag of Life Stone Chips, then enter the portal to Thrungus Hole.
+• Note:  The Thrungus Hole portal is tiable, recallable, and summonable.
+• Scattered through the dungeon are six Baby Thrungus NPCs. Hand the Bag of Lifestone Chips to each baby.
+• When you hand the bag of Lifestone Chips to a Baby Thrungus, a mob of higher level Thrungus will spawn. Be prepared to run or fight.
+• Baby Thrungus appear on the radar as yellow (NPC) dots. Refer to the dungeon map for locations.
+• After you have handed the lifestone chips to all six babies, you'll get a message that you have been coated with dust and to talk to the Hermit again.
+• Portal recall or use the surface portal at the bottom of the dungeon to return to the Hermit.  Speak with her for your reward.
+• Save the baby in the portal room for last, in order to make an easy escape.
+## Videos
+|
+@@155
+## Walkthrough & Notes
+• Speak to Jiang Li at 72.7N, 73.3W in Westwatch to start the task.
+• Kill 25 Deathcap Thrungus. Deathcap Thrungus may be found in the following locations:
+• On the surface of Lotila Island (Westwatch island). Go north to the forest part and go through it killing these creatures.
+• In the Northern Catacombs on Bur. You must be flagged for Bur to reach this dungeon.
+• In the Muggy Guruk Caverns on Bur. You must be flagged for Bur to reach this dungeon. This dungeon is restricted to level 1-40.
+• Return to Jiang Li to receive your rewards.
+@@156
+## Overview
+; Prerequisites
+• Prior to doing this quest, at least one person of the fellowship must complete the Grave Rat Kill Task to obtain Lo Shoen's Rat Bait.
+• The Grave Rat hunter quest is only active starting at Dawnsong and ending at Evensong.
+## Walkthrough & Notes
+• Gather your group at the Graveyard, and have one person give Lo Shoen's Rat Bait to one of the Rat Burrows, which spawns DeathTail as well as a slew of Grave Rats and Blood Curse Rats.
+• Defeat DeathTail and loot a Death Tail's Fang.
+• Note: The corpse will also contain between 0 and 5 Ancient Mhoire Coins, and possibly a House Mhoire Cloak.
+• Hand Death Tail's Fang to Lo Shoen at 65.3S, 43.4W to receive your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Trivia
+• When the quest was first released, it was bugged and was returning 2000% experience capped at 100 million.  The design was supposed to be 20%.
+@@157
+## Walkthrough & Notes
+• Loot a Crest of the Shagar Zharala from a Shreth-Gnawed Corpse. Only one is needed for the quest.
+• Shreth-Gnawed Corpses are typically located around the landscape near packs of Malus Shreths.
+• Head to the Decrepit Tower at 23.8N, 12.2W and enter the portal. The portal is located at the bottom inside a tower near the bridge. You will have to jump over one section of missing stairs while climbing to the top of the tower.
+• Note: The only accessible access to the mountain top where the dungeon is located is at 25.6N, 14.6W.
+• Once inside, hand your Crest of the Shagar Zharala to Yalik Ibn Ujsef, and he will give you a Skeleton Key in return.
+• Use the Skeleton Key on the locked Sturdy Door nearby to gain access to the rest of the dungeon. The key has three uses.
+• You must use the hidden button and lever in each room to open the six doors to gain access to the rest of the dungeon. One will open the door to the current room, the other will open the door to the next room in the sequence. The buttons are hidden and may be difficult to spot. Do them in the order NE SW E NW W SE.
+• Find Zharalim Master's Journal (see level -3 on the map). If you are at the second set of lever activated doors, you have gone too far. This journal yields a random trophy reward.
+• Find Zharalim Foreman's Journal (see level -6 on the map). If you are at the third set of lever activated doors (the large room with four stone heads) it is on that level. This journal yields a random trophy reward.
+• At the lowest level is one more lever puzzle. In the room with flames, walk into the northwest corner to open the lever activated door down the hallway.
+• Proceed all up the steps and continue on to the final lever puzzle.
+• In the final room, kill the three bosses for three tassels. Rayssid Ibn Alhath drops the Woven Tassel of Far Sight (x9), Rheth Al'Thok drops the Woven Tassel of Sound Mind (x9), and Tiyol Ibn Yufaj drops the Woven Tassel of Discord (x9). The tassels can be given to Ufet, Prophet of Blades experience rewards and quest items, or can be attached to a Shadow's Garb mask to upgrade it.
+@@158
+## Quest Overview
+"Fayza is interested in the Energy Infused Rocks from Deewain's Dark Cavern."
+## Walkthrough & Notes
+• Run to the Dark Cavern at 87.9N, 9.3W.
+• Route: Take the Snowy Valley settlement portal in Tou-Tou (27.1S, 96.0E)
+• You are dropped at a random starting location when you enter.
+## Maze
+• Preliminary Directions: (See also Retrospek's Map for map and possible drop points, use /loc to find where you have been dropped)
+• This is a maze, stretching east and west. Go up and as far north where you can. There are identical big rooms with pits on the north and south sides. You need the north big room.
+• The south side pit does NOT have a ledge, and will result in you falling all the way to the bottom, with no means of getting out other than recalling.
+• When you reach the north big room with a pit, you can zoom out, and see an opening one level down.
+• The pit has an invisible floor, do a shift jump down to it.  It was about a 3/4 jump.  The invisible floor is out a bit from the edge, so don't try to just jump as close to the edge as you can.
+• Proceed into the tunnel from the invisible floor, there is a "Surface" Portal. (It does NOT take you to the surface where you started!!)
+• This portals you to another big room with stones to jump (optional, read on ..).
+## Jumping Puzzle
+• If you do not want to jump, you can kill the Defender golems up the ramp on the right hand side of the room. The path leads to the same portal puzzle as the jumping puzzle.
+## Concerning the Path with the Golems
+• There is a series of 3 rooms  to pass through, each with 3 Follower of Deewain golems (lvl 220, 3250 hp), and a different element of "Defender" golem (25,000 hp) (Fiery Defender, Chilled Defender, Charged Defender).
+• The Followers are on a very fast respawn timer, but do minimal damage both melee and magic wise
+• Slay the "Defender" of a room to open the two doors into the room beyond. Once the "Defender" is killed, the Followers in it's room will disappear.
+• At the end of the 3 rooms is a room with 3 portals (see "portal puzzle" part below for further explanation)
+• Note: watch out when a double spawn occurs: killing a defender the second time closes the door again.
+## The Jumping Puzzle Option
+The locations of the platforms change, so there will be different routes. Route 1:
+• Shift Jump to the rock in the middle, just below the platform
+• Looong jump N, towards another rock in the middle, you won't land on top of it, but bump off it on another one
+• Shift jump to the NW
+• Long jump E, slightly N, to a rock against the wall
+• Shift jump to the next one
+• Backwards shift jump
+• Step backwards, shift jump
+• Long jump straight N
+• Shift jump W
+• Backwards shift jump on the platform
+## Portal Puzzle
+• Next, there will be three portals, each bringing you to a next section with more portals
+• Worked: (confirmed)
+• Left
+• Left
+• Mid
+• Right
+• Mid
+
+• If you take a wrong portal, you're back at the start of the jumping puzzle...
+## Fallen Spikes & Rocks
+• If you do it right, you will end up in another big room with LOTS of Falling Spikes.
+• Go left wall, watch sequence, when last one nearby falls, run like hell
+• Next, there are Missile Defender Golems who hurl rocks at you.
+• Step back into the hallway and kill the 4 Fallen Rocks that lie on the ramp.
+• On the other side, there is another large room with Followers of Deewain, 1 Fiery Defender, 1 Charged Defender and a Chilled Defender.
+• Kill the Chilled Defender, Fiery Defender, Charged Defender and a 5 minute portal to Deewain's Chambers will spawn.
+## Deewain's Chamber
+• Deewain Iron Golem (350) is surrounded by a few Rocks and Followers of Deewain. He is weak to bludgeoning and acid. Deewain has 200,250 health and nasty debuffs. It s wise to fully debuff him and start by killing of his companions (golems and "rocks". If you defeat him, the rocks blocking the passage out of the room disappear. Follow the passage and pick up a Energy Infused Rock on the ground (10 pieces, 1 day timer) and hand to Fayza in Xarabydun for your reward. There are also Legendare Chests which can only be opened by a Legendary Key found on the floor (6 keys, on a timer). Legendary keys found elsewhere does not fit in the chests.
+• Note: If you die at this point, run back to the Dark Cavern and you will be warped back to Deewain's Chamber.
+• Note: there are originally only a few rocks, but they respawn after being picked up, no need to kill Deewain again.
+@@159
+## Overview
+Strike down Hoshino Kei.
+
+• Final quest in the Sisters of Light quest chain.
+## Part 1: Breaking the Wards
+• Talk to Lord Brem at the Royal Tent.
+• Route: Take the Stonehold portal in the North wing of Town Network, then take the Desolation Beach portal at 69.9N, 20.2W, from the drop point run to the Royal Tent at 80.7n, 43.0w.
+• Everyone in the group will have to click 3 mnemosynes located in 3 separate dungeons.
+• In each of the 3 towns surrounding Hoshino Fort, look for a mysterious hatch. Click it to access each of the dungeons.
+• Town 1: 79.9N, 41.5W - the hatch is in the Sho-style armorer building and can be accessed from outside through the wall (no need to enter the building).
+• Town 2: 77.9N, 42.5W - from town 1, run W then S for a safe route. The hatch is in the mage tower,under the stairs on the first floor. You must enter the building to access it.
+• Town 3: 78.9N, 40.1W - the hatch is on the first floor of the tavern and you must enter the building to access it.
+• Note: The coordinates given are for safe areas on the edge of each town with the correct building just ahead.
+• Make your way to the end of each dungeon. There will be lever doors throughout. Sometimes the lever or button will be located next to the door, and sometimes you will have to backtrack to find it.
+• At the end, you must kill a Daimyo boss (25k HP), which will open a portal to the mnemosyne you need to click. You must kill the boss in the large room he is in or there will not be enough room for the portal to open.
+• Once you have clicked on all 3 mnemosynes, return to Lord Brem and talk to him (unknown if required).
+## Part 2: Gauntlet
+• You must now collect the pieces to get the key to Hoshino Fortress. See the Hoshino Fortress Infiltration page for more details.
+• Enter Hoshino Fort and in the first courtyard, look for a mysterious hatch inside the gazebo to the right of the main gate. Click it to access the final dungeon.
+• At the entrance you will see a Private Quarters portal, which will take you back to the final room once you have entered this portal at the end of the first section of the dungeon. However, keep in mind you will need a new key to enter Hoshino Fort every time in order to get back and access this portal. Thus, it is most useful only if the entire group dies.
+• The first section of the dungeon will be a gauntlet of several large rooms with a fast respawn rate. You must kill your way through, keeping in mind that if you take too long, respawn from the previous large room can catch you from the back.
+• After you clear the first room there is an especially fast respawn that is guaranteed to catch you before you finish the second room. This maybe by design or perhaps there is a floor trap in the exiting hallway that triggers it. Whatever the case be very careful after clearing the first room.
+• You will then come to a large metal door located at a 3-way. You will have to enter each fork to the left and right, pushing switches to open it.
+• The next section is a loop with another metal door opened by a nearby lever. Once you get past this door, you will jump down.
+• The jump is safe as long as you don't move forward. Ahead, you will notice 2 metal gates and tunnels to the east and west.
+• You have some options here. You can send two people to simultaneously pull levers located in the large rooms down these tunnels (healers can remain just inside each tunnel and still reach the pusher). Alternatively, one person or a small group can do the pulling while others are left behind to block the two gates, which close quickly. If blocking, pull the lever in the WEST tunnel first (as this opens the first gate). Note the respawn at the gates is fast so it is advised the bulk of the group remain to defend there.
+## Part 3: Trap Corridor
+• Once past the gates do not rush ahead - there is a pyramid trap. You will also find a lever on the wall right before the entrance to the tunnel with the trap.
+• Note: Pyramid traps do roughly 400 damage with an aegis active. A pierce protection rare negates all damage.
+• In the trap tunnel, there is a wooden door (no lever, it's just a normal door). Midway through the tunnel there is a 4-way (with colored mist) where you will notice a frost ring spell trap that fires every couple of seconds. Once the trap fires, pyramids will shoot out of the same location going in all 4 directions. Note that the pyramids may in rare cases fire simultaneously but more often will fire one at a time following a pattern. First, a pyramid will head toward you (backwards). Then a pyramid will head toward the wooden door (forward). Likewise, pyramids will also shoot off into the other 2 tunnels (to the left, S and right, N). There will be cubicles in the tunnel wall that you can use to make your way forward.
+• Solving this part requires coordinated lever work. Past the wooden door, you will find a lever-activated metal gate (your goal). To open this gate, you must first press the lever at the entrance to the trap tunnel.
+• This will then open a gate to a room with a lever in the tunnel to the right (N) from the 4-way. One person should make their way there to pull this lever when the door opens.
+• Doing so opens a door to a lever room in the S tunnel from the 4-way and likewise you should position a person there. The person pushing the lever in the N tunnel will not be able to make it to the S tunnel on time without hitting a pyramid - remember pyramids will also fly down these tunnels.
+• Once you pull this lever, the metal gate past the wooden door will open. There is a lever right after it, which you can use to re-open it. Thus, there is no need to block it as long as one person makes it past.
+## Part 4: Jumping Puzzle
+• You will next reach the jumping puzzle room, which you will enter from the S end. This room has an acid pit, and many creatures (most of whom will jump down in the acid). Only 1 person out of the whole group must complete the jumps. The goal to jump your way up, and into a tunnel (very high up) on the N side of the room. There is also a lever there, which will spawn a portal down below used to bypass the acid pit jumps for the rest of your group.
+• If you fall, you can get back up by shift jumping onto a small platform out of the acid pit. From there, you must do a full jump to a set of platforms arranged in a row. Keep in mind you should stand as far back on the small platform as you can before full jumping to make it. Once on the row of platforms, shift jump back out to the entrance stage.
+• Lockpick Bonus: In the acid pit, you will find a tunnel leading to a Chorizite Chest, which appears to follow a modified tier 8 rule. The difficulty is 600, and the chest resists spells so you cannot cast weaken lock on it. Only one person must have lockpick to open the chest for everyone else.
+• The first jump is to a set of platforms just to the left of the entrance to the room. This is a full shift jump (take a step back from the edge to do it).
+• Next, jump in a diagonal (about SW) to a set of platforms located along the S wall. This is a 3/8 power normal jump (for 563 jump skill, which I will assume for all other jumps). You can use the wall to stop you depending on how you aim.
+• Next, full jump to the SW corner of the room.
+• The next jump is to a square platform in the center of the room. This is a difficult jump that requires about, but no more than, 1/2 power.
+• From here you will make a jump to the W onto a set of platforms arranged in a right angle. This is a full power jump but you will barely make it. Keep in mind a higher jump skill can overshoot if using full power.
+• The last jump is to the opening on the N wall (marked by two torches), and also full power.
+• Once there, you can pull the lever to open the shortcut portal for the rest of your group below.
+## Part 5: Private Quarters
+• Ahead, you will fight a few more spawns and at last reach the Private Quarters portal. The drop is safe.
+• You will now be in a large room with the Spirit of Bist'elle and a mnemosyne. DO NOT click on the mnemosyne unless ready to begin combat. Everyone in the group can talk to her (unknown if this is required).
+• This fight requires teamwork. By clicking the mnemosyne, the room will be filled with creatures on a fast respawn. An NPC form of Hoshino Kei will also spawn next to the mnemosyne. DO NOT at any time speak to her - she will portal you to Fort Tethana. The goal is to kill three large ward crystals (Blight, Decay, and Darkness) that will also spawn in separate locations in this room. Archers can machine gun the crystals but they are immune to life magic. Once each crystal dies, it will be replaced by an NPC that you must protect. If the NPC dies, the crystal will respawn and you will have to kill it again. Note that you cannot heal the NPC and must instead kill the spawns that attack it.
+• The suggested strategy is to remain near the middle of the room and bring each crystal down to very low HP before killing them all simultaneously. This will save you from having to defend each NPC while some of the crystals are still alive.
+• Once all crystals are dead, and all NPCs remain alive for 5min, Hoshino Kei will become vulnerable and the NPCs you were defending will despawn, but the monster respawns will continue.
+• You can imperil and vul the Materialized Hoshino Kei, but she will dispell constantly (it is a level 8 dispell). You may choose to assign a dedicated vuler. Keep in mind she has very high magic defense and 500k HP (HP is unconfirmed). She can also dispel your buffs (including rares!). Hoshino sticks to the center of the room mostly, however, if she targets a player on the edge of the room with a ring spell she will move to them.
+• Once dead, pick up a Mirror Shard from her body. She drops 9. These shards are turned in to the Spirit of Bist'elle who will give you a key to a reward chest, as well as the XP and luminance rewards, then portal you to the chest room.
+• Loot the Legendary Empowered Robe of Utter Darkness from the altar in the NE corner, then use the key to loot the chest of your choice.
+@@160
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• Head to Freebooter Isle and run north to the west side of the volcano and enter the Bandit Magma Tubes at 54.4S, 97.2E.
+• Stick left until you find the Bandit Mana Hunter Boss near a large pool of lava.
+• Defeat Bandit Mana Hunter Boss.
+• Return to the NPC in your Faction Stronghold for your rewards.
+
+Notes
+• The bandits use hollow weapons and cast VIII frost bolts.
+## Opening Dialog
+Giovanni di Alduressa tells you, "I have an assignment for you, one important to our Society."
+  Giovanni di Alduressa tells you, "The Bandits that hide in the tunnels around the volcano on the north end of Freebooter Keep Isle have been harassing our supply lines and our researchers."
+  Giovanni di Alduressa tells you, "I want you to go teach them a lesson.  Go, kill the leader of the Bandits.  Send them a message they will not soon forget.  Do this, and I'll ensure that your efforts do not go unnoticed by our leadership."
+## Speaking to NPC after Completing Task
+Giovanni di Alduressa tells you, "I see from your eyes that you have taught the Bandits a lesson, and a poignant one.  Here, take these in recognition of your service to our Society."
+  Giovanni di Alduressa gives you 20 Celestial Hand Commendation Ribbons.
+  Giovanni di Alduressa gives you 4 Celestial Hand Trade Tokens.
+  Giovanni di Alduressa tells you, "It takes roughly a week for these Bandits to forget themselves.  Return to me then, and I'll send you to teach them another lesson."

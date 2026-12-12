@@ -1,0 +1,445 @@
+-- Working Tank from BigBrother: its buttons, and its settings as controls of BigBrother's window.
+
+local C = require("core")
+local T = {}
+
+-- Asks Tank to do something; inside a task. Answers true and what it said, or false and why.
+function T.ask(service, args)
+	local ok, v = pawait(services.call(C.TANK, service, args))
+	if ok then
+		return true, v
+	end
+	v = tostring(v)
+	if v == "no_plugin" then
+		return false, "Tank isn't running: tick it on Pyreal's Plugins screen"
+	elseif v == "no_service" then
+		return false, "Tank needs updating: install the Tank that came with this Big Brother"
+	end
+	-- The plugin's own words, without where in its code they were said.
+	return false, (string.gsub(v, "^.-:%d+: ", ""))
+end
+
+-- What each action leaves Tank doing, for the buttons.
+local EXPECT = { hunt = "hunting", monitor = "monitoring", stop = "stopped" }
+
+-- A button's work: `what` for Tank, with `args`; `after(said)` when it is done.
+function T.act(what, args, after)
+	args = args or {}
+	args.what = what
+	local expect = EXPECT[what]
+	if expect ~= nil then
+		-- The buttons say what was asked for at once; Tank takes a moment to get there.
+		T.expect = { mode = expect, till = os.clock() + 20 }
+		T.changed = true
+	end
+	C.spawn("tank", function()
+		if C.job ~= nil and what ~= "stop" and what ~= "cancel_buff" then
+			T.expect = nil
+			C.toast("Busy with %s. Press Cancel All on the Home tab first, or wait for it to finish.", C.job)
+			return
+		end
+		local ok, said = T.ask("bb_do", args)
+		if not ok then
+			T.expect = nil
+			C.say("%s.", said)
+		elseif after ~= nil then
+			after(said)
+		elseif type(said) == "string" then
+			C.info("Tank: %s.", said)
+		end
+		C.ask_tank()
+		T.changed = true
+		-- Asked again until Tank is there (it starts hunting or monitoring on its next turn).
+		for _ = 1, 20 do
+			if T.expect == nil or T.mode() == T.expect.mode then
+				break
+			end
+			task.sleep(500)
+			C.ask_tank()
+		end
+		if T.expect ~= nil and T.mode() == T.expect.mode then
+			T.expect = nil
+		end
+		T.changed = true
+	end)
+end
+
+-- What Tank is doing as the buttons show it: what was just asked for, until Tank gets there (20 seconds at most).
+function T.mode()
+	if C.tank.mode == "hunting" and C.tank.paused then
+		return "paused"
+	elseif C.tank.mode == "hunting" then
+		return "hunting"
+	elseif (C.tank.mode == "monitoring") and C.tank.running then
+		return "monitoring"
+	end
+	return "stopped"
+end
+local function shown_mode()
+	if T.expect ~= nil then
+		if os.clock() < T.expect.till and T.mode() ~= T.expect.mode then
+			return T.expect.mode
+		end
+		T.expect = nil
+	end
+	return T.mode()
+end
+
+-- Whether hunting was started out of monitoring, which Stop Hunting then goes back to.
+local from_monitor = false
+function T.hunt(on)
+	if on == nil then
+		on = shown_mode() ~= "hunting"
+	end
+	if on then
+		T.act("hunt")
+	else
+		-- Hunting is monitoring and fighting: Stop Hunting stops the fighting, and the healing and buffing go on.
+		-- (Stop Monitor stops both.)
+		C.cancel()
+		T.act("monitor")
+	end
+end
+
+function T.monitor(on)
+	from_monitor = false
+	if on == nil then
+		-- Monitoring is on while hunting too (hunting heals and buffs as it fights): Stop Monitor stops both.
+		on = shown_mode() == "stopped"
+	end
+	if on then
+		T.act("monitor")
+	else
+		C.cancel()
+		T.act("stop")
+	end
+end
+
+-- What the two buttons say now.
+function T.hunt_label(short)
+	local word = short and "Hunt" or "Hunting"
+	local m = shown_mode()
+	if m == "paused" then
+		return "Resume " .. word
+	end
+	return (m == "hunting" and "Stop " or "Start ") .. word
+end
+function T.monitor_label(short)
+	local word = short and "Mon" or "Monitor"
+	local m = shown_mode()
+	return ((m == "monitoring" or m == "hunting" or m == "paused") and "Stop " or "Start ") .. word
+end
+
+-- What comes first, by the sliders, in words.
+function T.first_words()
+	local v = T.values
+	local list = { { "fight", v.BBFight or 8, 1 }, { "loot", v.BBLoot or 5, 2 }, { "follow", v.BBFollow or 2, 3 } }
+	table.sort(list, function(a, b)
+		if a[2] ~= b[2] then
+			return a[2] > b[2]
+		end
+		return a[3] < b[3]
+	end)
+	return string.format("Now: %s first, then %s, then %s", list[1][1], list[2][1], list[3][1])
+end
+
+function T.status()
+	local t = C.tank
+	if not t.here then
+		return "Tank is not running"
+	end
+	local s = ({ stopped = "Stopped", hunting = "Hunting", monitoring = "Monitoring", buffing = "Buffing" })[t.mode] or t.mode
+	if t.running and t.paused then
+		return s .. " (paused)"
+	elseif t.running and (t.state or "") ~= "" then
+		s = s .. ": " .. t.state .. (t.target and (" " .. t.target) or "")
+	elseif t.mode == "stopped" and (t.why or "") ~= "" then
+		s = s .. " (" .. t.why .. ")"
+	end
+	return s
+end
+
+-- Settings -----------------------------------------------------------------------------------------
+
+-- Each control: Tank's setting, its label, its kind, and a number's least, most and step. `m` is a
+-- distance, kept in map units of 240 meters and shown in meters; `range`, one with a slider and a box to type in.
+T.PAGES = {
+	hunt = {
+		{ "AttackDistance", "Attack range (m)", "range", 1, 100, 1 },
+		{ "ApproachDistance", "Run at monsters within (m)", "range", 0, 150, 1 },
+		{ "UseArcs", "Arcs instead of bolts", "toggle" },
+	},
+	first = {
+		{ "BBFight", "Fight", "slider", 0, 10, 1 },
+		{ "BBLoot", "Loot", "slider", 0, 10, 1 },
+		{ "BBFollow", "Follow", "slider", 0, 10, 1 },
+	},
+	meta = {
+		{ "EnableMeta", "Run the meta while hunting", "toggle" },
+	},
+	pets = {
+		{ "SummonPets", "Summon pets", "toggle" },
+		{ "PetMonsterDensity", "Summon at (monsters)", "number", 1, 20, 1 },
+	},
+	nav = {
+		{ "Route", "Route", "routes" },
+		{ "EnableNav", "Walk the route while hunting", "toggle" },
+		{ "NavPriorityBoost", "Walk the route before fighting", "toggle" },
+	},
+	loot = {
+		{ "EnableLooting", "Loot corpses", "toggle" },
+		{ "LootProfile", "Loot file", "profiles" },
+		{ "LootPriorityBoost", "Loot before fighting on", "toggle" },
+		{ "LootFellowCorpses", "Loot fellows' kills", "toggle" },
+		{ "CorpseApproachRange-Max", "Corpses within (m)", "m", 2, 60, 2 },
+	},
+	pack = {
+		{ "CombineSalvage", "Combine salvage bags", "toggle" },
+		{ "ReadUnknownScrolls", "Read scrolls you don't know", "toggle" },
+		{ "OnFullPack", "When your pack is full (after moving loot into side packs)", "choice", { "marketplace", "marketplace, log out", "stop looting, keep hunting", "stop", "recall", "vendor", "keep" } },
+	},
+	buffs = {
+		{ "EnableBuffing", "Keep your buffs up", "toggle" },
+		{ "RebuffTimeRemainingSeconds", "Rebuff with under (seconds) left", "number", 0, 3600, 30 },
+	},
+	level = {
+		{ "MaxSpellLevel", "Highest spell level (hunting too)", "number", 1, 8, 1 },
+	},
+	idle = {
+		{ "IdleBuffTopoff", "Top up early when idle", "toggle" },
+		{ "IdleBuffTopoffTimeSeconds", "under (seconds)", "number", 0, 3600, 60 },
+	},
+	together = {
+		{ "BuffCastRecast_Seconds", "After one buff, cast others early by (seconds)", "number", 0, 3600, 30 },
+		{ "BuffCastRecastReset_Seconds", "for (seconds)", "number", 0, 3600, 30 },
+	},
+	gear = {
+		{ "BuffItems", "Buff your weapon and armor", "toggle" },
+		{ "FastCastBuffs", "Fast-cast (step back while casting)", "toggle" },
+	},
+	nobuff = {
+		{ "NoBuffItems", "Never buff (names, with commas)", "text" },
+	},
+	helper = {
+		{ "RandomHelperBuffs", "Buff passers-by now and then", "toggle" },
+		{ "RandomHelperIntervalSeconds", "every (seconds)", "number", 5, 3600, 5 },
+	},
+	bot = {
+		{ "Buffbot", "Buffbot", "text" },
+		{ "BuffbotRequest", "Tell it", "text" },
+	},
+	bot_times = {
+		{ "BuffbotMinutes", "Go with under (minutes)", "number", 0, 120, 1 },
+		{ "BuffbotWaitSeconds", "Wait (seconds)", "number", 30, 3600, 30 },
+		{ "BuffbotRetryMinutes", "Ask again (minutes)", "number", 1, 240, 1 },
+	},
+	vitals = {
+		{ "Recharge-Norm-HitP", "Heal below %", "slider", 0, 100, 5 },
+		{ "Recharge-Norm-Stam", "Stamina below %", "slider", 0, 100, 5 },
+		{ "Recharge-Norm-Mana", "Mana below %", "slider", 0, 100, 5 },
+	},
+	rest = {
+		{ "RestWhenIdle", "Stand and rest when low, with nothing to fight", "toggle" },
+		{ "Recharge-NoTarg-Stam", "until stamina is %", "slider", 0, 100, 5 },
+		{ "Recharge-NoTarg-Mana", "until mana is %", "slider", 0, 100, 5 },
+	},
+	death = {
+		{ "StopMacroOnDeath", "Stop hunting when you die", "toggle" },
+		{ "RecoverCorpse", "Get your body first when you next hunt", "toggle" },
+	},
+	fellow = {
+		{ "DoHelp", "Support your fellows", "toggle" },
+	},
+}
+T.DEBUFFS = { { "corrosion", "Corrosion" }, { "corruption", "Corruption" }, { "destructive", "Destructive" },
+	{ "festering", "Festering" }, { "weaken", "Weakening" }, { "imperil", "Imperil" }, { "vuln", "Vuln" } }
+
+-- The controls by their id in the window, and Tank's values as last read.
+local by_id, names = {}, {}
+for _, page in pairs(T.PAGES) do
+	for _, c in ipairs(page) do
+		by_id["t_" .. c[1]] = c
+		table.insert(names, c[1])
+	end
+end
+-- Read too, though other controls show them: the marks fellows are helped at.
+T.HELP = { health = "Recharge-Helper-HitP", stamina = "Recharge-Helper-Stam", mana = "Recharge-Helper-Mana" }
+for _, n in pairs(T.HELP) do
+	table.insert(names, n)
+end
+table.insert(names, "BBSlap")
+T.values = {}
+-- More settings to read, for what other parts show.
+function T.want(more)
+	for _, n in ipairs(more) do
+		if by_id["t_" .. n] == nil then
+			table.insert(names, n)
+		end
+	end
+end
+
+-- The page's controls, for the window.
+function T.nodes(page)
+	local out = {}
+	for _, c in ipairs(T.PAGES[page]) do
+		local id, kind = "t_" .. c[1], c[3]
+		if kind == "toggle" then
+			table.insert(out, ui.toggle{ id = id, text = c[2], value = false })
+		elseif kind == "range" then
+			table.insert(out, ui.row{ ui.slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 },
+				ui.input{ id = "tb_" .. c[1], text = "", value = "", width = 8 } })
+		elseif kind == "slider" then
+			table.insert(out, ui.slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 })
+		elseif kind == "number" or kind == "m" then
+			table.insert(out, ui.number{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6] })
+		elseif kind == "text" then
+			table.insert(out, ui.input{ id = id, text = c[2], value = "", grow = 1 })
+		elseif kind == "choice" then
+			table.insert(out, ui.choice{ id = id, text = c[2], options = c[4], value = c[4][1] })
+		else
+			table.insert(out, ui.choice{ id = id, text = c[2], options = { "" }, value = "" })
+		end
+	end
+	return out
+end
+
+-- Changes of the player's still on their way to Tank: what it answers meanwhile is out of date.
+local pending = 0
+
+-- Reads Tank's settings; inside a task. Answers whether they were read.
+function T.read()
+	local ok, v = T.ask("bb_settings", { names = names })
+	if not ok or pending > 0 or type(v) ~= "table" then
+		return false
+	end
+	T.weapon, T.route, T.recording = v.weapon, v.route, v.recording
+	T.values, T.profiles, T.routes, T.debuffs = v.values, v.profiles, v.routes, v.debuffs
+	T.known = true
+	return true
+end
+
+-- Shows what was read: `set(id, key, value)` sets a node's property.
+function T.show(set)
+	if not T.known then
+		return
+	end
+	set("nav_route", "text", tostring(T.route or ""))
+	set("nav_record", "text", T.recording and "Stop Recording" or "Record")
+	set("first_words", "text", T.first_words())
+	set("hunt_weapon", "text", "Usual weapon: " .. tostring(T.weapon or "?"))
+	for id, c in pairs(by_id) do
+		local v, kind = T.values[c[1]], c[3]
+		if v ~= nil then
+			if kind == "m" or kind == "range" then
+				v = math.max(c[4], math.min(c[5], math.floor(v * 240 * 10 + 0.5) / 10))
+			elseif kind == "number" or kind == "slider" then
+				v = math.max(c[4], math.min(c[5], v))
+			elseif kind == "profiles" or kind == "routes" then
+				local options, found = {}, false
+				for _, o in ipairs(T[kind] or {}) do
+					table.insert(options, o)
+					found = found or o == v
+				end
+				if not found then
+					table.insert(options, v)
+				end
+				-- The list is set anew only when it differs.
+				set(id, "options", options, table.concat(options, "|"))
+			end
+			set(id, "value", v)
+			if kind == "range" then
+				set("tb_" .. c[1], "value", string.format("%g", v))
+			end
+		end
+	end
+	set("slap", "text", T.values.BBSlap and "Bitch Slap Mode: On" or "Bitch Slap Mode: Off")
+	for _, d in ipairs(T.DEBUFFS) do
+		set("d_" .. d[1], "value", (T.debuffs or {})[d[1]] == true)
+	end
+end
+
+-- Sent to Tank once the player stops changing it: a slider tells each step it is dragged over.
+local latest = {}
+local function send(id, service, args)
+	if latest[id] == nil then
+		pending = pending + 1
+	end
+	local mine = {}
+	latest[id] = mine
+	C.spawn("tank", function()
+		task.sleep(400)
+		if latest[id] ~= mine then
+			return
+		end
+		local ok, why = T.ask(service, args)
+		if latest[id] == mine then
+			latest[id] = nil
+			pending = pending - 1
+		end
+		if not ok then
+			C.say("%s.", why)
+			T.changed = true
+		end
+	end)
+end
+
+-- The player changed control `id`. Answers whether it is one of these, and another control that shows the same
+-- thing, with its value.
+function T.change(id, value)
+	local service, args
+	local also, as = nil, nil
+	local box = string.match(id, "^tb_(.+)$")
+	if box ~= nil then
+		id = "t_" .. box
+		local c = by_id[id]
+		value = tonumber((string.gsub(tostring(value or ""), "[^%d%.]", "")))
+		if c == nil or value == nil then
+			-- Nothing typed yet.
+			return c ~= nil
+		end
+		value = math.max(c[4], math.min(c[5], value))
+		also, as = id, value
+	end
+	local c = by_id[id]
+	if c ~= nil then
+		if c[3] == "range" and also == nil then
+			also, as = "tb_" .. c[1], string.format("%g", value)
+		end
+		if c[3] == "m" or c[3] == "range" then
+			value = value / 240
+		end
+		service, args = "bb_set", { name = c[1], value = value }
+		T.values[c[1]] = value
+	else
+		local d = string.match(id, "^d_(%a+)$")
+		if d == nil then
+			return false
+		end
+		service, args = "bb_debuff", { name = d, on = value }
+		T.debuffs = T.debuffs or {}
+		T.debuffs[d] = value
+	end
+	send(id, service, args)
+	return true, also, as
+end
+
+-- A setting of Tank's that a control of another kind shows.
+function T.set(name, value)
+	T.values[name] = value
+	send(name, "bb_set", { name = name, value = value })
+end
+
+-- Who BigBrother's fellowship page says to help, and how; inside a task.
+function T.send_fellows()
+	local off, marks = {}, {}
+	for vital, on in pairs(C.S.support) do
+		off[vital] = not on
+	end
+	for name, m in pairs(C.S.member_marks) do
+		marks[string.lower(name)] = { health = m.health / 100, stamina = m.stamina / 100, mana = m.mana / 100 }
+	end
+	return T.ask("bb_fellows", { off = off, marks = marks, reach = C.S.follow_distance })
+end
+
+
+return T

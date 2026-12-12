@@ -1,0 +1,9 @@
+dist/
+*.exe
+installer/exe/payload.zip
+__pycache__/
+*.pyc
+*.ico
+.DS_Store
+Thumbs.db
+tank/profiles/Mads-Loot.utl

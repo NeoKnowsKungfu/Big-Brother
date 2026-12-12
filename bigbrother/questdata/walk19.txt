@@ -1,0 +1,1256 @@
+@@721
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold to receive .
+• Head to the Wight Barrow (hole in the ground) on the west middle side of Graveyard at 65.3S, 44.6W.
+• Run to the bottom of the cave (can stick left or stick right) and you'll come to a largish room with a dead end tunnel to the south. Inside the tunnel is the Mhoire Carved Cenotaph. Use your tracing paper on it to create an .
+• Note: You must be out of attack mode to succeed in the trace.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Opening Dialog
+[Society NPC] gives you Archaeologist's Tracing Paper.
+  [Society NPC] tells you, "Ah, are you here to prove your competence and loyalty to the rest of the Society?  I have a task for you.  Next to the Empyrean Graveyard, in a deep underground passage located at 65.3S, 44.6W, you will find a large chamber with a stone marker in it.  The marker has strange carvings... Fascinating carvings, really."
+  [Society NPC] tells you, "I tried to copy it myself but the light was poor and I was being menaced by undead.  The undead are still likely to be there.  You will have to fight your way through them to make the copy.  Here, let me give you a piece of paper that you can trace the design on easily..."
+## Speaking to NPC after Completing Task
+[Society NPC] tells you, "Beautiful!  An expert transcription of the carving.  You might have a future in archaeology, if you weren't so bent on advancing within the Society.  Well done, at any rate.  Let me just take that off your hands..."
+  You hand over 1 of your Imprinted Archaeologist's Papers.
+  [Society NPC] gives you 15 [Society] Commendation Ribbons.
+  [Society NPC] gives you 4 [Society] Trade Tokens.
+  [Society NPC] tells you, "If you wish to serve me again, come back in a week."
+## Other Interactions
+You deftly trace the intricate design of the wall carving onto the paper that you were supplied with.
+@@722
+## Overview
+• You must have completed the first five Whispering Blade (quest 6 is optional) quests in order to begin this quest.
+• You will also need to have access to Vissidal Island.
+## Walkthrough & Notes
+• Go to Eastwatch and run North East.
+• Run to the White Spear's Cave at 93.8N 40.1W.
+• The cave is guarded by 2 Uber Penguins and there are 2 also inside with Harrak the White Spear.
+• Kill Harrack and loot Head of the White Spear.
+• Return to the Whispering Blade Chapterhouse and give Varlanna the head.
+• Travel to the far east end of Vissidal island to the Altar Nest at 75.9N 69.4E.
+• Kill Vargol the Scion and loot Head of the Mukkir Scion.
+• He is protected by several Mukkir Broodlings.
+• Return to the Whispering Blade Chapterhouse and give Varlanna the head for the Whispering Blade Chapterhouse Recall Orb and a Whispering Blade Token.
+• The token can be used to purchase a Red Rune Silveran weapon from the Whispering Blade Quartermaster. First, select your weapon token, then give it to Eddred the Wolf. He gives you Whispering Blade Token in return that you use to buy the weapon from the Chapterhouse Quartermaster.
+
+Notes
+• Once you have completed this quest you cannot re-enter the Altar Nest.
+• If you're not happy with your choice of weapon, you can exchange the weapon by handing it to Eddred the Wolf for another Whispering Blade Token.
+@@723
+## Overview
+Anton Sillezi wants to form a trade alliance with the people of the towns through the nearby portals.  Do what you can to secure the agreements and Anton will reward you!
+## Walkthrough & Notes
+• Travel to Sanamar and speak with Anton Sillezi (on the left after entering the town walls). He will give you four documents:
+• Lubziklan al-Luq Trade Proposal
+• Renald the Eldest Trade Proposal
+• Gonjoku Den Trade Proposal
+• Trade Contacts
+• Travel to Yaraq via the Town Network and go see Lubziklan al-Luq at 22.4S, 1.9W.
+• Give the Lubziklan al-Luq Trade Proposal document to Lubziklan and he will give you a Wine Cellar Key for access to the nearby Drudge Hovel.
+• Go to the Drudge Hovel and open the Wine Cellar Door with the Wine Cellar Key. Work your way down to the end of the dungeon.
+• Loot the Glorious Apple and the Cove Apple Wine out of the Wine Chest near the exit portal.
+• Return to Lubziklan and give him the Apple and the Wine.  He will give you an Lubziklan al-Luq Trade Agreement to take back to Anton, and some experience.
+• Go to Holtburg via the Town Network and see Renald the Eldest at 42.1N, 33.8E.
+• Give the Renald the Eldest Trade Proposal document to Renald and he will send you out to a Drudge Cave at 36.9N, 35.1E.
+• Go to the cave and pick-up Renald's Old Mug off of the floor of the cave.
+• Return the Mug to Renald and he will give you his Renald the Eldest Refusal to take back to Anton.  He also gives you a Trade Note and some experience.
+• Go to Shoushi via the Town Network and see Gonjoku Den at 33.4S, 73.3E.
+• Give the Gonjoku Den Trade Proposal document to Gonjoku and he will send you to get a Mossy Herb from the nearby Mossy Cave.
+• Go to the Mossy Cave at 34.1S, 74.9E and make your way down to the end of the dungeon.
+• Grab yourself a Mossy Herb off of the mound right before the exit portal.
+• Return to Gonjoku for Gonjoku's Mana Infusion, his Gonjoku Den Trade Agreement, and some experience.
+• Return to Anton and deliver all of the documents for some experience, a Trade Note, and a Pack.
+@@724
+## Overview
+Complete the Training Academy to learn the basics of Asheron's Call, gain useful starter equipment and level up from 1 to 5.
+## Entering the Academy
+• Speak with the Society Greeter, hand her your Calling Stone, then use the door to the East.
+• If you wish to skip the tutorial, take the door to the North and speak with Jonathan to receive an Academy Exit Token. Hand it back to him to exit the Training Academy.
+• Read the text Letter From Home in your inventory.
+• Read the VIEW CONTROLS sign.
+• Pick up and read the text Restoring the Training Academies.
+• Speak with Samuel, then find all 3 pieces of armor and return to him.
+• Leather Cap (Training Academy) - South Room
+• Leather Gauntlets (Training Academy) - North Room
+• Leather Leggings (Training Academy) - South Room
+• Use the door to the East and speak with the Training Master.
+• Read the following signs: WIELDING ITEMS,  COMBAT BAR, STATUS BARS, BASICS OF MAGIC, SPELLCASTING, MAGIC TIPS.
+• Pick up and read the following books: Combat and Spellcasting Guide, Guide to Healing, Guide to Raising Skills and Attributes, Tinkering (Text).
+• Find the three Treasure Chest (Training Academy)s in the Sparring Golem room and take the Potion of Healing, Stamina Potion, and Mana Potion.
+• Kill a Sparring Golem, loot an Academy Token from its corpse, and return it to the Training Master.
+• Enter the Central Courtyard portal to the right and speak with the Academy Foreman.
+• Take the passage to the West and kill a Carpenter Wasp. Loot a Carpenter Wasp Wing from its corpse and return it to the Academy Foreman.
+• Speak to the Academy Blacksmith to the South, head through the South passage and kill a Thieving Thrungus to retrieve Bellows.  Return them to the Academy Blacksmith to receive an Academy Library Key.
+• Find the Treasure Chest (Training Academy) in the Thrungus area and take the Potion of Healing, Stamina Potion, and Mana Potion.
+• Use the Academy Library Key on the door to the East and speak with the Academy Researcher.
+• Purchase the Oil of Rendering from the Academy Researcher, and apply it to your Training Weapon to create an Academy Weapon.
+• Head up the stairs.
+• Speak with the Wordsmith to receive the text Guide to Chat.
+• Speak with the Academy Crier for some tips.
+• Speak with the Academy Shopkeep to buy and sell items.
+• Find the three Treasure Chest (Training Academy)s and take the Potion of Healing, Stamina Potion, and Mana Potion.
+• Speak with the Senior Guard, then take the portal to the Outer Courtyard.
+• Speak with the Sentry. Take the stairs down then enter the Olthoi Tunnels. Kill the Adolescent Olthoi and loot a Protection Orb. Return the orb to the Sentry and you'll be given an Academy Coat and a Facility Hub Portal Gem.
+• Read the LIFESTONES SIGN.
+• Find the Treasure Chest (Training Academy) and take the Potion of Healing, Stamina Potion, and Mana Potion.
+## After Leaving the Academy
+• Speak to one of the four Lifestone Greeters to learn about the Lifestone and receive a starter quest contract and advance one level.
+• Using the information in your contract panel (quill icon in the lower right corner), speak to Bartender Greeter inside the local tavern.
+• They will tell you a little about Contracts and the local Barkeep who sells contracts for the nearby Starter Quests. He will also give you enough xp to advance one level and another mini-quest which he gives you the contract for.
+• Head to one of the four Pathwarden Greeters who are found near the Lifestone to complete the "Find the Pathwarden" contract and earn another 12,500 xp. Give your Pathwarden Token to the greeter to receive a Pathwarden Supply Key, the key unlocks the Pathwarden Chest that contains race specific starter armor and a robe.
+• Thorolf - Holtburg - Plate Armor
+• Pathwarden Thierra Molanti - Sanamar - Diforsa Armor
+• Pathwarden Koro Ijida - Shoushi - Yoroi Armor
+• Pathwarden Qanara bint Qolosh - Yaraq - Scale Armor
+• Non Repeatable you have found better armor and no longer need the pathwarden armor, you can turn it back in to one of the Pathwarden Greeters for other useful items. Don't forget to wield the Pathwarden Trinket to increase experience earned by 4%.
+• See Starter Quests and Facility Hub Quests for more quests aimed at helping new explorers level up.
+@@725
+## Overview
+The Training Halls were the location of the original tutorial quest designed to familiarise players with the basic game mechanics of Asheron's Call.
+
+The halls were officially retired during the The First Strike event when six of the Starter Outposts were destroyed. The old tutorial has since been replaced with the newer Training Academy Quest.
+## Walkthrough
+• Read the  and Enter the Training Halls portal at the Starter Outposts.
+• Speak with the Greeter for instructions.
+• Follow the glowing green arrows through the halls, you will come to a long hallway with rows of Straw Target Drudges that you can practise your combat skills on.
+• Continue on and pick the  up from off the floor and unlock the door directly in front of you.
+• Hand your  to the Training Master for a Healing Tonic and 75 experience points.
+• Exit the hall via the surface portal nearby when finished.
+## Items
+• Healing Tonic
+## Experience
+• 75
+## Opening Dialog
+Greeter tells you, "Welcome! The Training Master is at the end of these Halls. Please follow the GLOWING ARROWS to get to the end. DOUBLE-CLICK the signs along the way to read them."
+## Training Master
+Training Master says, "If you come across a new monster or item, use the magnifying glass to try to learn more information. Since your assesssment or appraisal skills are used, you may not learn very much if those skills are low."
+
+  Training Master says, "Barkeeps in the main towns usually sell information about where to find adventure. Be sure to seek them out!"
+@@726
+## Overview
+Trothyr was mortally wounded by an undead lord in Trothyr's Rest. Reclaim his lost war hammer and shield that the mighty warrior left behind.
+
+• This quest can be completed with lockpick (skill req. 125) or by purchasing a key from a nearby apple seller.
+## Walkthrough & Notes
+• Use the Facility Hub portal in the level 20+ room south hall
+• If you don't have lockpick, at the portal drop visit Ringoshu the Apple Seller at 13.6N, 50.7E. Purchase Trothyr's Rest Key and Trothyr's Rest Rumor for some lore on Trothyr and the dungeon.
+• Run to 10.3N, 54.9E and enter Trothyr's Rest.
+• From the drop, head east through the doors and left at the split. Jump down into the large room below.
+• Head west down the ramp and use Trothyr's Rest Key on the door to your right (resistance: 125).
+• At the next split head left and straight on until you reach a room with a Lich Lord and a chest.
+• Take the passage next to the chest heading east and tap jump into the room on your right.
+• From here, go northeast down two ramps and you will come to a room with four ledges.
+• Jump over to the west side and pick up Trothyr's Shield and Trothyr's War Hammer from the floor.
+
+;Notes
+• Directly below the room with the hammer and shield is the Altar of Asheron. This altar is one of the two Shrines of Asheron that can be used to revert back to non PvP mode after turning Player Killer (See also Altar of Asheron Rumor).
+@@727
+## Walkthrough & Notes
+• Kill 250 Tukora Lieutenants.
+• Return to Claire Artmad to receive your rewards.
+
+;Notes
+• Many Tukora Lieutenants can be found in the Path of the Blind.
+## Dungeons & Maps
+No related dungeons.
+@@728
+## Overview
+This quest involves collecting different parts from Tumerok clans and then combining them to build a banner weapon or caster device that can also be turned in for other rewards. Crested Tumerok banners can be handed in for Tumerok Slaying Assault Weapons.
+
+When the quest was introduced during the Crests of a Turbulent Sea event, the banner parts were found on Virindi controlled Tumerok clans that were invading different parts of Dereth. However, in a later event the clans moved in to six dungeons near Dryreach.
+## Walkthrough & Notes
+• If you're looking to obtain an Assault Weapon, you will first need to check which clan you require the banner from (See the tables below).
+• Head to each of the Tumerok Training Camps from Dryreach.
+• Inside each clan's dungeon are five different types of Tumerok that each drop a particular component for the banner.
+• Tumerok Standard Bearers drop the banner signs, Commanders drop the spearheads and symbols, and Controllers drop the crests. The lighter colored hafts are dropped by Tumerok Lieutenants and the darker colored reinforced hafts are dropped by Tumerok Majors.
+• Each component changes what type of banner it becomes; for example, spear-head tipped banners are spear weapons, the symbol-tipped banners are wands and crest-tipped banners are spears with very low damage. The crested weapons can be turned in for an Assault Weapon (see table below).
+• Once you have a complete banner take it to an Army Recruiter in either of three capital towns for your rewards.
+• Lieutenant Kenneth in Cragstone at 25.8N, 49.1E.
+• Shosa Kiroji Matanui in Hebian-To at 39.0S, 83.2E.
+• Ufet, Prophet of Blades in Zaikhal at 13.9N, 0.7E.
+• Hafted banners, unhafted banners and also Tumerok Insignia can be given into the recruiters for various xp rewards.
+• If you have any spare unhafted banners and do not want the xp for them, they can be given to house decorators for framing into a house item:
+• Jubei Minawoto in Hebian-To at 39.4S, 82.8E.
+• Jordan Ibn'Ikia in Zaikhal at 13.2N, 0.3E.
+## Creating a Tumerok Banner
+|
+|+ Falcon Clan Banners
+|
+|  = Hafted Falcon Spear
+|colspan=2|
+
+|
+|  = Hafted Falcon Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Falcon Spear
+|colspan=2|
+
+|
+|  = Hafted Falcon Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Falcon Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Falcon Banner with Crest
+
+|
+
+|+ Serpent Clan Banners
+|
+|  = Hafted Serpent Spear
+|colspan=2|
+
+|
+|  = Hafted Serpent Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Serpent Spear
+|colspan=2|
+
+|
+|  = Hafted Serpent Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Serpent Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Serpent Banner with Crest
+
+|
+
+|+ Shreth Clan Banners
+|
+|  = Hafted Shreth Spear
+|colspan=2|
+
+|
+|  = Hafted Shreth Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Shreth Spear
+|colspan=2|
+
+|
+|  = Hafted Shreth Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Shreth Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Shreth Banner with Crest
+
+|
+
+|+ Reedshark Clan Banners
+|
+|  = Hafted Reedshark Spear
+|colspan=2|
+
+|
+|  = Hafted Reedshark Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Reedshark Spear
+|colspan=2|
+
+|
+|  = Hafted Reedshark Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Reedshark Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Reedshark Banner with Crest
+
+|
+
+|+ Gromnie Clan Banners
+|
+|  = Hafted Gromnie Spear
+|colspan=2|
+
+|
+|  = Hafted Gromnie Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Gromnie Spear
+|colspan=2|
+
+|
+|  = Hafted Gromnie Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Gromnie Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Gromnie Banner with Crest
+|
+|+ Mask Clan Banners
+|
+|  = Hafted Mask Spear
+|colspan=2|
+
+|
+|  = Hafted Mask Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Mask Spear
+|colspan=2|
+
+|
+|  = Hafted Mask Banner with Symbol
+|colspan=2|
+
+|
+|  = Hafted Mask Banner with Crest
+|colspan=2|
+
+|
+|  = Reinforced Mask Banner with Crest
+## <small>For Tumerok Trophies</small>
+|
+| align=center| 500 (Fixed)
+|colspan=2|
+
+|
+| align=center| 5,000 (Fixed)
+|colspan=2|
+
+|
+| align=center| 7,500 (Fixed)
+|colspan=2|
+
+|
+| align=center| 10,000 (Fixed)
+## <small>For Complete Tumerok Banners</small>
+| Hafted Falcon Spear
+| align=center| 7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Falcon Banner with Symbol
+| align=center| 7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Falcon Spear
+| align=center| 10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Falcon Banner with Symbol
+| align=center| 10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Falcon Banner with Crest
+|align=center| 15,000
+| Assault Greatsword
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Falcon Banner with Crest
+|align=center| 20,000
+|Assault Orb
+Low-Stakes Gambling Token
+
+| Hafted Serpent Spear
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Serpent Banner with Symbol
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Serpent Spear
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Serpent Banner with Symbol
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Serpent Banner with Crest
+| align=center|15,000
+| Assault Cestus
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Serpent Banner with Crest
+| align=center|20,000
+| Assault Sword
+Low-Stakes Gambling Token
+
+| Hafted Shreth Spear
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Shreth Banner with Symbol
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Shreth Spear
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Shreth Banner with Symbol
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Shreth Banner with Crest
+| align=center|15,000
+| Assault Dirk
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Shreth Banner with Crest
+| align=center|20,000
+| Assault Mace
+Low-Stakes Gambling Token
+
+| Hafted Reedshark Spear
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Reedshark Banner with Symbol
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Reedshark Spear
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Reedshark Banner with Symbol
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Reedshark Banner with Crest
+| align=center|15,000
+| Assault Crossbow
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Reedshark Banner with Crest
+| align=center|20,000
+| Assault Axe
+Low-Stakes Gambling Token
+
+| Hafted Gromnie Spear
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Gromnie Banner with Symbol
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Gromnie Spear
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Gromnie Banner with Symbol
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Gromnie Banner with Crest
+| align=center|15,000
+| Assault Bow
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Gromnie Banner with Crest
+| align=center|20,000
+| Assault Spear
+Low-Stakes Gambling Token
+
+| Hafted Mask Spear
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Hafted Mask Banner with Symbol
+| align=center|7,500
+| Gems of Worth
+|colspan=3|
+
+| Reinforced Mask Spear
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Reinforced Mask Banner with Symbol
+| align=center|10,000
+| Gems of Worth (x2)
+|colspan=3|
+
+| Hafted Mask Banner with Crest
+| align=center|15,000
+| Assault Atlatl
+Low-Stakes Gambling Token
+|colspan=3|
+
+| Reinforced Mask Banner with Crest
+| align=center|20,000
+| Assault Staff
+Low-Stakes Gambling Token
+## Trivia
+There were originally only four Assault weapons available when this quest was introduced. Tokens were handed out by the Army Recruiters in place of the missing weapons. When the other 7 weapons were made available during A Gathering of Colors the original tokens could be given in for yet another token as a joke by the developers.
+@@729
+## Walkthrough & Notes
+• Kill 25 Tumerok Gladiators.
+• Return to Lieutenant Rothe for your rewards.
+
+;Notes
+• Make sure you take the Town Network to Dryreach, otherwise you may require a key or lockpick to enter the fort where the NPC is found.
+• Many gladiators can be found outside the town walls and in the surrounding area.
+## Dungeons & Maps
+No related dungeons.
+@@730
+## Overview
+This quest is for the Vanguard Leader's amulet, insignia and his weapon, which is either a morningstar or crossbow depending on which outpost leader you defeat.
+
+• Both the insignias can be given in for experience.
+• The weapons have the  Cold property.
+## Part 1: North Vanguard Outpost
+• To reach the North Tumerok Vanguard Outpost at 7.5S, 0.0W, take the Aqalah settlement portal in Yaraq at 22.4S, 0.2E.
+• The leader is at the end of the dungeon and is guarded by Tumerok Gladiators. To make your way to him just simply make your way north through the dungeon. You will fight Drudge Raveners, Reedshark Stalkers and various Tumeroks including High Priests and Gladiators along the way.
+• Kill the Tumerok North Vanguard Leader and take his Vanguard Leader's Morningstar, Vanguard Leader's Amulet and the Northern Tumerok Insignia.
+• Give insignia to Ufet, Prophet of Blades in Zaikhal (13.9N, 0.7E) for 5,000,000 xp.
+## Part 2: South Vanguard Outpost
+• To reach the South Tumerok Vanguard Outpost at 45.9S, 14.2E, take the Desert Vanguard Cottages portal from Khayyaban at 49.4S, 26.0E.
+• The south outpost has similiar creatures as the north dungeon. To reach the leader just run south through the dungeon, most side rooms just loop around to the middle passages anyway so ignore them.
+• Kill the Tumerok South Vanguard Leader and take his Vanguard Leader's Crossbow, Vanguard Leader's Amulet and the Southern Tumerok Insignia.
+• Give the insignia to Ufet, Prophet of Blades in Zaikhal at 13.9N, 0.7E for 5,000,000 xp.
+
+Notes
+• The texts, Ardry's Reconnaissance and Ardry's Rant can be found at the drops points of the north and south outposts, respectively.
+@@731
+## Overview
+• Lockpick is not required for this quest, however, if you do have it, you can gain access to a free Black Marrow Reliquary chest pull.
+## Walkthrough & Notes
+• Find a Butterscotch Suckling dropped by Stalking Marguls (very rare drop.  Took 1.5 hours killing about 50/hour).
+• Give the suckling to Xireri at 94.4S 96.6W on Singularity Caul for entrance to the Tunnel of Love, located at 94.4S, 96.6W.
+• Once inside, the dungeon is linear. If your jump skill is high enough, you can jump from one bridge up to the next, saving you a few mob encounters.
+• Near the end of the dungeon is an Iron Chest containing A Letter From the Heart. Loot it, and bring A Letter From the Heart to NPC Surloshen Realaidain - 99.7S, 96.7W Located on Singularity Caul Island.
+@@732
+## Overview
+Obtain the Male Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Cave at 0.4N, 97.4E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Tusker Crimsonback Tusk is dropped by Tusker Crimsonbacks at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@733
+## Walkthrough & Notes
+• Kill 500 Tusker Guards.
+• Return to Shoichi to receive your rewards.
+
+;Notes
+• Good places to find these creatures include Aphus Lassel, Black Spawn Den, Tusker Barracks, Vengeance Caverns and the Tusker Temples.
+## Dungeons & Maps
+No related dungeons.
+@@734
+## Overview
+Obtain the Tusker Guard Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Barracks at 0.3S, 90.8E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Tusker Guard Tusk is dropped by Tusker Guards at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@735
+## Overview
+Obtain the Tusker Liberator Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Habitat at 0.5S, 95.9E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Tusker Liberator Tusk is dropped by Tusker Liberators at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@736
+## Overview
+Obtain the Tusker Redeemer Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Abode at 3.2S, 94.9E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Tusker Redeemer Tusk is dropped by Tusker Redeemers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@737
+## Overview
+Obtain the Male Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Quarters at 2.3S, 95.6E.
+• Note: The Facility Hub contains a shortcut portal.
+• The Tusker Slave Tusk is dropped by Tusker Slaves at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@738
+## Quest Overview
+Retired quest that was only active for 1 week as part of an April Fools event.
+
+During the Across the Vast Divide event, Ulgrim had managed to kill himself repeatedly due to his faulty wand. Unfortunately, he also attuned to the broken lifestone near Dryeach resulting in each of his 10 bodies becoming reanimated.
+
+You had to retrieve 9 pieces of his broken wand from Ulgrim's "copies" so he could restore himself.
+## Walkthrough
+• Each of the 10 Ulgrims were found in various cities and would hand over a splinter from his wand if given their correct favourite drink. The real Ulgrim could be found in Dryreach.
+• Ulgrim the Unintelligible - Rithwic - 10.8N, 58.9E - Mead
+• Ulgrim the Underdressed - Shoushi - 33.5S, 72.9E - Wah Chon's Winter Lager
+• Ulgrim the Unbalanced - Yanshi - 12.7S, 46.6E - Sake
+• Ulgrim the Uncooperative - Samsur - 2.8S, 19.6E - Filled Beer Stein
+• Ulgrim the Uncertain - Lytelthorpe - 0.5N, 51.4E - Red Wine
+• Ulgrim the Unreal - Tou-Tou - 28.0S, 95.5E - Ale
+• Ulgrim the Unlucky - Uziz - 25.7S, 28.2E - Red Wine
+• Ulgrim the Unclean - Sawato - 28.9S, 59.1E - Small Beer
+• Ulgrim the Underhanded - Eastham - 17.7N, 63.2E - Palm Wine
+• Ulgrim the Unruly - Ulgrim's Isle - 94.8S, 9.7W - (additional splinter after defeat)
+• After handing Ulgrim the Unpleasant the nine splinters he gave you a Bathrobe.
+• Note: During the Tricks and Treats halloween event, Splinters of Wood began dropping on Scarecrows that could be handed to Ulgrim for the Bathrobe of Ordinary Comfort.
+## Lore & Dialog
+Speaking with Ulgrim the Unpleasant
+
+  Ulgrim the Unpleasant tells you, "After what I've been through, I could sure use a drink."
+  Ulgrim the Unpleasant says, "Oh, my head. I need a drink!"
+  You give Ulgrim the Unpleasant Filled Beer Stein.
+  Ulgrim the Unpleasant tells you, "Oh, I'm so vitae'd up, still I suppose I'm lucky to be alive."
+  Ulgrim the Unpleasant tells you, "It all started a week ago when I decided to go on a trip. I was tired of all the the sun and relaxation, you know how it is. Anyway, I traveled around for awhile visiting pubs and inns and ended up in Dryreach, where I was astonished to find a wonderful house brew made by my friend Mordomor. He's downstairs."
+  Ulgrim the Unpleasant tells you, "I decided to spend awhile getting to know the drink better so I went to find the old lifestone NW of town. Yeah, I know there's a new lifestone now, but I didn't know that then. The old lifestone looked broken, but by this time I was heavily in my cups and unconcerned with trivial things."
+  Ulgrim the Unpleasant tells you, "Now, I'm going to give you a very important bit of information here. Never ever, under ANY circumstances, bind to a lifestone when your drunk. And if you have an old faulty wand. And if it looks like the lifestone's broken... especially if it looks like the lifestone is broken. I remember wondering why the lifestone was sparking like that, then why my wand was sparking like that. Then my wand caught fire, shot from my hand and exploded... then things got weird."
+  Ulgrim the Unpleasant tells you, "Everything after that is fuzzy, but I remember dying repeatedly. Not something I recommend, but what with all the explosions and electric shocks it seemed like the thing to do. My life flashed before my eyes, at least the part that involved being repeatedly killed and revived by a demented lifestone."
+  Ulgrim the Unpleasant tells you, "When I came to I found that the bodies I had left during my reincarnations hadn't died. In fact there were nine copies of myself standing around arguing with each other. I could have sworn that I died more than nine times, but like I said before I was pretty vitae'd up."
+  Ulgrim the Unpleasant tells you, "I've heard of similar lifestone malfunctions before. Usually the duplicate is just a creepy standing corpse of sorts that hasn't forgotten how to breathe. In most cases unbinding from your lifestone will return that corpses lifeforce or vitae back to its owner."
+  Ulgrim the Unpleasant tells you, "But to unbind from the lifestone I needed to use the same casting device that I tied to it with. By the time I found one of my wand's splinters in the pocket of my robe I realized the duplicates of me had run off. I am fairly certain that they each have a splinter from my wand."
+  Ulgrim the Unpleasant tells you, "I need you to seek out my copies and acquire their splinters. Luckily they don't appear to be as smart as I am. Get them good and drunk and you should be able to trick them into giving you the splinter. Once I have all of the splinters I'll be able to recraft the wand, unbind from that damned lifestone and pull myself together."
+  Ulgrim the Unpleasant tells you, "Succeed and I'm sure I can find a little something to reward your help."
+-----
+Bringing the first Splinter of Wood to Ulgrim the Unpleasant
+
+  You Give Ulgrim the Unpleasant a Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Thank you. The first of many I hope."
+  Ulgrim the Unpleasant tells you, "Boy, am I bored. The brew is good here, but there aren't a lot of stimulating people to talk to. I don't mean you of course, you're fascinating."
+  Ulgrim the Unpleasant says, "I have a splitting headache, literally!"
+----
+Ulgrim the Unintelligible
+
+  You give Ulgrim the Unintelligible Mead.
+  Ulgrim the Unintelligible tells you, "Sodding jackson ring! Feh! Dumb electric criers!"
+  You give Ulgrim the Unintelligible Mead.
+  Ulgrim the Unintelligible tells you, "Lucky apple tinker flakes."
+  You give Ulgrim the Unintelligible Mead.
+  Ulgrim the Unintelligible tells you, "Super pogo lake-insect nappy trouser eagle ring!"
+  Ulgrim the Unintelligible gives you Splinter of Wood.
+  Ulgrim the Unintelligible says, "Girls!"
+  Ulgrim the Unintelligible says, "Sumperbumperhuggies... soddin yipwangler!"
+----
+Ulgrim the Underdressed
+
+  Ulgrim the Underdressed tells you, "Can you buy me a drink? I seem to have left my money in my other pants."
+  Ulgrim the Underdressed tells you, "Oh, and get me a drink with a bit of zing to it."
+  You give Ulgrim the Underdressed Wah Chon's Winter Lager.
+  Ulgrim the Underdressed tells you, "Nope, it's just a nanner."
+  You give Ulgrim the Underdressed Wah Chon's Winter Lager.
+  Ulgrim the Underdressed tells you, "Clothes are for the weak. I save all my money for lager."
+  You give Ulgrim the Underdressed Wah Chon's Winter Lager.
+  Ulgrim the Underdressed tells you, "No, I'm not a sheriff. Why do you ask?"
+  Ulgrim the Underdressed tells you, "Ummm, I don't think so. What's a wardrobe malfunction?"
+  Ulgrim the Underdressed tells you, "Thanks!"
+  Ulgrim the Underdressed tells you, "Say, what's a Ursuin Shot? I heard someone talking about one. Are they a good drink?"
+  You give Ulgrim the Underdressed Wah Chon's Winter Lager.
+  Ulgrim the Underdressed tells you, "I'm naked as a Siraluun!"
+  Ulgrim the Underdressed tells you, "Hmph! I hear they aren't so prudish on Tusker Island."
+  You give Ulgrim the Underdressed Wah Chon's Winter Lager.
+  Ulgrim the Underdressed tells you, "Sure I have a toothpick."
+  Ulgrim the Underdressed tells you, "Here you go."
+  Ulgrim the Underdressed tells you, "Go on, take it."
+  Ulgrim the Underdressed gives you Splinter of Wood.
+  Ulgrim the Underdressed tells you, "Where did I pull that from?"
+  Ulgrim the Underdressed tells you, "You don't want to know."
+----
+Ulgrim the Unclean
+
+  Ulgrim the Unclean tells you, "Look, I'm thirsty, get me somethin' to drink, will ya?"
+  Ulgrim the Unintelligible says, "Sumperbumperhuggies... soddin yipwangler!"
+  You give Ulgrim the Unclean Small Beer.
+  Ulgrim the Unclean tells you, "Do you smell something?"
+  Ulgrim the Unclean tells you, "Phew! You should think about taking a bath there."
+  Ulgrim the Unclean tells you, "Cheers!"
+  You give Ulgrim the Unclean Small Beer.
+  Ulgrim the Unclean tells you, "What's with all these lugians in our towns. Don't get me wrong, they deserve all the freedoms and stuff, but just not around here."
+  You give Ulgrim the Unclean Small Beer.
+  Ulgrim the Unclean tells you, "See what I've done der? I've made it so this cup is empty. There should be beer there, but there's not. Heh?"
+  You give Ulgrim the Unclean Small Beer.
+  Ulgrim stirs the beer with a bit of wood and tosses it aside.
+  Ulgrim the Unclean gives you Splinter of Wood.
+----
+Ulgrim the Uncertain
+
+  You give Ulgrim the Uncertain Red Wine.
+  Ulgrim the Uncertain tells you, "Yes, I agree."
+  Ulgrim the Uncertain tells you, "Wait, no I don't."
+  Ulgrim the Uncertain tells you, "On second thought."
+  Ulgrim the Uncertain tells you, "Well, maybe."
+  You give Ulgrim the Uncertain Red Wine.
+  Ulgrim the Uncertain tells you, "Should I stay or should I go?"
+  You give Ulgrim the Uncertain Red Wine.
+  Ulgrim the Uncertain tells you, "Thanks."
+  Ulgrim the Uncertain tells you, "What would you do if you were a duplicate of someone else?"
+  Ulgrim the Uncertain tells you, "Really? But..."
+  Ulgrim the Uncertain tells you, "Where would I get a pair of oven mitts that large?"
+  You give Ulgrim the Uncertain Red Wine.
+  Ulgrim the Uncertain tells you, "I think you should have this."
+  Ulgrim the Uncertain gives you Splinter of Wood.
+----
+Ulgrim the Uncooperative
+
+  You give Ulgrim the Uncooperative Filled Beer Stein.
+  Ulgrim the Uncooperative tells you, "No!"
+  You give Ulgrim the Uncooperative Filled Beer Stein.
+  Ulgrim the Uncooperative tells you, "I'll kill you to death if you don't stop pestering me. See if I dont!"
+  You give Ulgrim the Uncooperative Filled Beer Stein.
+  Ulgrim the Uncooperative tells you, "Stop bothering me with your stupid problems."
+  You give Ulgrim the Uncooperative Filled Beer Stein.
+  Ulgrim the Uncooperative tells you, "What part of the word NO don't you understand?"
+  You give Ulgrim the Uncooperative Filled Beer Stein.
+  Ulgrim the Uncooperative tells you, "Do you know what you sound like?"
+  Ulgrim fakes a whiny voice, "I'm looking for a splinter. I want a piece of wood. Me, me, me! Look at me, I'm a flippin' ponce!"
+  Ulgrim the Uncooperative tells you, "Fine! Take it! Just stop talking."
+  Ulgrim the Uncooperative gives you Splinter of Wood.
+----
+Ulgrim the Unreal
+
+  You give Ulgrim the Unreal Ale.
+  Ulgrim seems to be yelling something, but you only hear a faint whisper.
+  You give Ulgrim the Unreal Ale.
+  Ulgrim the Unreal tells you, "The floor feels like sand almost."
+  Ulgrim the Unreal tells you, "I almost fell through a little while ago. I'm afraid to think where I might end up if that happens."
+  You give Ulgrim the Unreal Ale.
+  Ulgrim the Unreal tells you, "Ah, I could taste that one."
+  Ulgrim the Unreal tells you, "I just want you to know that I'm thankful for everything you've done."
+  Ulgrim the Unreal tells you, "Whatever happens, it wasn't your fault."
+  You give Ulgrim the Unreal Ale.
+  Ulgrim the Unreal tells you, "Not long now."
+  Ulgrim the Unreal tells you, "They... can definitely see something."
+  Ulgrim the Unreal tells you, "It's when they brush against me that I want to scream."
+  You give Ulgrim the Unreal Ale.
+  Ulgrim the Unreal tells you, "Oh, thank you!"
+  Ulgrim the Unreal tells you, "I don't know how much more of this I can handle. You have to help me."
+  Ulgrim the Unreal tells you, "Here, take this, it's the only thing I have that seems to still be solid. Maybe it has something to do with what happened to me."
+  Ulgrim the Unreal gives you Splinter of Wood.
+  Ulgrim the Unreal tells you, "Please hurry, those things seem to be looking for me. They're getting closer!"
+----
+Ulgrim the Unbalanced
+
+  You give Ulgrim the Unbalanced Sake.
+  Ulgrim the Unbalanced tells you, "I'm tellin' you fellows, you're gonna want that cowbell."
+  You give Ulgrim the Unbalanced Sake.
+  Ulgrim the Unbalanced tells you, "I gotta have more cowbell, baby!"
+  You give Ulgrim the Unbalanced Sake.
+  Ulgrim the Unbalanced tells you, "Easy guys, I drink my stout just like the rest of you - one sip at a time. Except, once my mugs empty, I make gold gromnies."
+  You give Ulgrim the Unbalanced Sake.
+  Ulgrim the Unbalanced tells you, "Listen, before you walk away from here you'll be wearin' gold girths."
+  Ulgrim the Unbalanced tells you, "Never question Ulgrim!"
+  You give Ulgrim the Unbalanced Sake.
+  Ulgrim the Unbalanced tells you, "Sweet nectar, thy name is sake."
+  Ulgrim the Unbalanced tells you, "I bet you ten sakes you'll never guess where this came from."
+  Ulgrim the Unbalanced gives you Splinter of Wood.
+  Ulgrim the Unbalanced tells you, "You don't know do you?"
+  Ulgrim the Unbalanced tells you, "I'm not telling you. You owe me ten sakes!"
+----
+Ulgrim the Underhanded
+
+  Ulgrim the Underhanded tells you, "If it's no bother, would you be kind enough to buy me something to wet my thirst? Byrdara seems to have locked up the liquor for some reason."
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "You look at me expectantly. You think this drink puts me in your debt? I would think again my friend. It is you who are in my debt. I have graced you with knowledge that you cannot acquire anywhere else. I would step carefully were I you."
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "So, are you looking to earn a little extra pyreal on the side? We could perhaps enter into a mutually beneficial arrangement."
+  Ulgrim the Underhanded tells you, "Now kiss the ring."
+  Ulgrim the Underhanded tells you, "Think about it. I'm always looking for bright new people to join my allegiance."
+  Ulgrim the Underhanded tells you, "Very Good."
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "What's that over there, behind you?!"
+  Ulgrim the Underhanded tells you, "What, nothing? My mistake, I thought I saw something. Well never mind, here let us drink to our continued friendship."
+  Ulgrim watches you expectantly from over his mug.
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "Yes and what would you like my friend?"
+  Ulgrim the Underhanded tells you, "Drink? I'm sure I don't know what drink you are talking of."
+  Ulgrim the Underhanded tells you, "No, you are mistaken, but if you were to bring me more drink I might be able to devise of an elaborate plan to track down the culprit."
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "Yes, yes, I think I'm remembering something..."
+  Ulgrim the Underhanded tells you, "No, I've lost it."
+  Ulgrim the Underhanded tells you, "Perhaps one more wine will help me cogitate."
+  You give Ulgrim the Underhanded Palm Wine.
+  Ulgrim the Underhanded tells you, "Mmmmm..Mmmmm..Ow!!!"
+  Ulgrim the Underhanded tells you, "Vers thomfing thuck in ma mouf!"
+  Ulgrim the Underhanded tells you, "A splinter? I guess they add all sorts of stuff to wine to give it that woody flavor."
+  Ulgrim tosses the splinter aside.
+  Ulgrim the Underhanded gives you Splinter of Wood.
+----
+Ulgrim the Unlucky
+
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "I went to visit the fortune shrine today. Want to hear my fortune?"
+  Ulgrim the Unlucky tells you, "You will fall into a very deep hole and your broken body will slowly be devoured by the foul things that reside in the lightless places."
+  Ulgrim the Unlucky tells you, "That didn't sound so good."
+  Ulgrim the Unlucky tells you, "My lucky numbers are 6,6,6."
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "After I clear up this whole bar tab mess I think I'll go and spend some quiet time in Yanshi. It's so nice and peaceful there. Someone else suggested the Singularity Caul too. That might be nice. I haven't been there in a long time."
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "I bet you don't know that some magical components are quite deadly if ingested."
+  Ulgrim the Unlucky tells you, "I sure didn't."
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "Maryata says that as long as I don't break any more mugs today I can go."
+  Ulgrim the Unlucky tells you, "I was so happy, I dropped another mug."
+  Ulgrim the Unlucky tells you, "She's so nice. She said that didn't count since I wasn't ready. And when I was leaving her office she pretended not to notice when I tripped over that table of mugs."
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "Maryata says that as long as I don't break any more mugs today I can go."
+  Ulgrim the Unlucky tells you, "I was so happy, I dropped another mug."
+  Ulgrim the Unlucky tells you, "She's so nice. She said that didn't count since I wasn't ready. And when I was leaving her office she pretended not to notice when I tripped over that table of mugs."
+  You give Ulgrim the Unlucky Red Wine.
+  Ulgrim the Unlucky tells you, "Ahhh!!! That should help with the gout."
+  Ulgrim the Unlucky tells you, "Oh joy! Things are looking up! That splinter embedded in my neck has finally come out!"
+  Ulgrim the Unlucky tells you, "Here, take it as a good luck charm."
+  Ulgrim the Unlucky gives you Splinter of Wood.
+----
+Giving the 9 Splinters to Ulgrim the Unpleasant
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "That's two pieces. Can you believe someone brought me a stick? Apparently one of my reflections tricked the silly bugger."
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Hmmm, even with this third splinter I don't know how they go together. I guess I'll need them all before I can figure out where they fit. There must be more of me out there, they couldn't have gone far. Unless they remember my house recall spell... But how likely is that?"
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "The fourth splinter! Thanks! Any word on my doppelgangers activities? I've heard that one of them is running around naked, heh heh!"
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Half way there! Well, OK, five ninths of the way there."
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Oh, good. Thanks."
+  Ulgrim the Unpleasant tells you, "It's odd, as much as I dislike having those imposters run around smearing my good name, I'll be a little sad to see them go. I never had any brothers before."
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Please hurry! The longer this lasts the stranger I feel. There are only two more pieces to find."
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Didn't you bring me any stout? Oh... well, this is fine. I'm not that thirsty. Not really. It's good to have the eighth piece though. One more and I can rebuild the wand!"
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Aha!"
+  Ulgrim the Unpleasant tells you, "Ow!"
+  Ulgrim the Unpleasant tells you, "That should be the last piece I need. You are a... um... good Samaritan and a... a well read individual and all that sort of thing. I bestow upon you the Robe of Extraordinary Comfort!"
+  Ulgrim the Unpleasant gives you Bathrobe.
+  Ulgrim the Unpleasant tells you, "Oh my head!"
+  Ulgrim the Unpleasant tells you, "I'll try unbinding from the lifestone as soon as I've recrafted this wand. With any luck the rest of those imposters will be dispelled. Thank you for your help, and won't you please help the poor beggars here, they need the pyreal so very much."
+  Ulgrim the Unpleasant tells you, "This could take awhile..."
+  Ulgrim the Unpleasant says, "Oh, my head. I need a drink!"
+
+  You give Ulgrim the Unpleasant Splinter of Wood.
+  Ulgrim the Unpleasant tells you, "Who the! Oh, this must be an extra piece. There's always extra pieces leftover when I put things together. Nothing to worry about I'm sure. Thanks though."
+@@739
+## Overview
+Ulgrim is thirsty but can't be arsed to trek down into the basement, so he has you fetch a mug of his special brew. He rewards you with a stein that can convert stamina into mana, a real boon for characters that don't have life magic trained.
+## Walkthrough & Notes
+• Head into the Ulgrim's Basement and through the portal.
+• Head through the basement until you find Ulgrim's Home Brew.
+• Now head back and kill mice until one drops Ulgrim's Golden Key. The key can be used to unlock a chest (see map) with some misc items or unlock the treasure room door to retrieve the housing item. You can also loot multiple keys to do both if you wish.
+• The chest on the left contains various beers, and the chest on the right contains a Hangover Cure, 2 Peppermint Sticks, an Ust and a Nanto Portal Gem.
+• Inside the room just before the chest room is a secret passage on the west wall with some hanging rugs behind barrels.
+• Unlock the door, you can find Treasure, Ulgrim's Golden Gromnie and a lock box containing Ulgrim's Ring (Ulgrim's Basement) (no rewards).
+• Hand in Ulgrim's Home Brew to Ulgrim the Unappreciated to receive the Casting Stein.
+• If you do not want the casting stein, it can also be given to Ulgrim the Unpleasant in Ayan for an Asheron Mask.
+@@740
+## Overview
+Challenge and beat Ulgrim the Unpleasant at his drinking contest to win titles and even the ultimate reward of a Mystical Mug.
+## Walkthrough & Notes
+• Purchase Wah Chon's Winter Lager from Wah Chon the Barkeep.
+• Head to Baishi and travel south from the town up a mountain to the Drunken Madman who resides outside a small tower at 53.0S 61.0E. Hand him the Winter Lager and he will open a portal to Ulgrim's Island.
+• On the small island adjacent from the one with the cottage that you port in on are many small golems. All the golems can drop an Ulgrim's Contest Mug trophy. Kill the golems until you have the desired number of mugs you need to reach your goal. If you want all three titles and the Mystical Mug then you'll need at *minimum* 11 of the mugs (10 to win and one to lose).
+• Once you have your mugs head to Ayan Baqur then Ulgrim resides just outside the bar in the center of town. Hand a Contest Mug to Ulgrim to begin the contest.
+• Five mugs will fall to the ground. The goal is to use each of the mugs before Ulgrim does. You can see the set up below.
+• The best way to do it is to first put your camera in overhead view (see images below).
+• After you give the mug to Ulgrim take a step backwards and turn slightly to the left or right. By starting out turned towards the mug you are going to use first you avoid having to spend time turning once the contest starts.
+• Target the mug with your mouse then press R (or what key you have set to "Use Item") as quickly as you can. As you are drinking the first mug target the next mug and keep pressing R. There is no room for any delays.
+• Continue in that manner until all 5 mugs have been used.
+## Dungeons & Maps
+No quest dungeons.
+@@741
+## Overview
+Quest to obtain a rare red or pink pack doll housing item.
+## Walkthrough & Notes
+• Find a The Black Breath and loot a Black Ball from it.
+• Combine the Black Ball with a Beer Stein, found at your local pub, to obtain a Black Ball in a Stein.
+• Next you must go to Ulgrim's Island.
+• Route: Give the Drunken Madman (53.0S, 61.0E) a pint of Wah Chon's Winter Lager sold by Wah Chon the Barkeep in Nanto.
+• Next you must give your Black Ball in a Stein to the Mysterious Hatch (94.1S, 11.2W) on Ulgrim's Island.
+• Speak to Ulgrim the Unquiet who flags you to enter the Secret Chambers of the Zharalim.
+• Use the bookcase in Xarabydun that is near Sifida bint Naril the Scribe.
+• Go into the underground area and take all rights.
+• You will be portaled to the Secret Chambers of the Zharalim where you can loot a Rare Red Pack Idol or a Rare Pink Pack Idol. They can be found on pedestals a short way into the dungeon. You will encounter many Zharalim that are level 80 so be prepared!
+@@742
+## Walkthrough & Notes
+• Kill 30 Umbral Rifts.
+• Return to Solange for your rewards.
+
+;Notes
+• Tenebrous Rifts can be mostly found around East Caul, West Caul and North Caul.
+## Dungeons & Maps
+No related dungeons.
+@@743
+## Overview
+Aruq ibn Balthar, a geomantic investigator in Zaikhal, is enlisting adventurers to search a new Renegade stronghold in the Direlands.
+
+• Prepare to fight lots of Lugians, Tumeroks, and Virindi in the Apostate Citadel dungeon.
+## Walkthrough & Notes
+• After speaking with Aruq, go to the Apostate Citadel Mines near the Obsidian Rim at 48.7S, 68.9W.
+• The Mines filled with Hollow Lugians. Run to the end of the dungeon where you will find locked door and a Gotrok Mining Foreman who has the Apostate Citadel Barracks Key. Get the key and unlock the Barracks Door (Lockpick Resistance 9999) then go the Apostate Citadel Barracks portal beyond.
+• The Barracks are full of Tumeroks. Run to the end of the dungeon where you will find a locked door and a Hea Apostate Warlord who has the Apostate Citadel Headquarters Key. Get the key and unlock the Headquarters Door (Lockpick Resistance 9999) then jump across an acid pit right on the other side of the door. Go in the Apostate Citadel Headquarters portal beyond.
+• The Headquarters are full of Virindi. Run to the end of the dungeon where you will find the Apostate Master.
+• Kill the Master and loot the Apostate Message Shard shard off his corpse (4 per kill).
+• Return to Zaikhal and give the Message Shard to Diyas al-Yat by the library for the translated Apostate Orders.
+• Give the Apostate Orders to Aruq ibn Balthar your rewards and a copy of the orders.
+
+Notes
+• You can not re-enter the dungeon until the repeat timer has expired.
+## Opening Dialog
+Aruq ibn Balthar tells you, "Aha!  A doughty Derethian warrior!  You may be just the person to help me here... There is a strange new fortified location in the Direlands, guarded by fearsome Gotrok Lugians!  It is quite strange to see renegades outside their normal bailiwick in the southern mountains, and our scouts report that these monsters are even more powerful than the others of their ilk that we have previously surveyed."
+  Aruq ibn Balthar tells you, "We suspect, based on geomantic emanations from that location, that they are working at the behest of rebel Virindi again, but we need an intrepid adventurer such as yourself to personally infiltrate the installation and gather intelligence.  Could you do this for us?  Journey to the depths of the new Gotrok fortress in the Direlands at 48.7S, 68.9W and bring back whatever message shards you can find.  I would be in your debt, and you would not go unrewarded."
+## Giving Apostate Message Shard to Diyas al-Yat
+You allow Diyas al-Yat to examine your Apostate Message Shard.
+  Diyas al-Yat tells you, "I heard that Aruq sent you off to that new fortress in the Direlands.  Is this the shard you found there?  Fascinating... Let me have a look..."
+  You hand over 1 of your Apostate Message Shards.
+  Diyas stares into the fragment of crystal for a moment, and his eyes widen with horror.
+  Diyas al-Yat tells you, "The Virindi rebels are gathering their allies again!  They seek to step into the gap left by T'thuun's defeat!  Quick, take this translation to Aruq, he will make sure the proper people are notified."
+  Diyas al-Yat gives you Apostate Orders.
+## Giving Apostate Orders to Aruq ibn Balthar
+Aruq ibn Balthar tells you, "Ah, Diyas translated the shard for you?  Please hand it over, I am most curious to see what it will reveal..."
+  You allow Aruq ibn Balthar to examine your Apostate Orders.
+  Aruq ibn Balthar tells you, "Good work, my friend!  I knew I could count on you!"
+  Aruq takes a moment to read the translated message.
+  You hand over 1 of your Apostate Orderss.
+  Aruq ibn Balthar tells you, "Zounds!  What a fell plot the rebel Virindi are hatching here!  I am glad you were able to escape with this critical intelligence.  I will send it on to my superiors on the Royal Council.  No doubt they will dispatch scouts as soon as possible to comb the lands for these Nexuses they speak of.  I imagine the secret societies will be quite interested in this as well... But here, here is your reward.  It's something a previous visitor left here, I think you may find it useful."
+  Aruq ibn Balthar gives you Mana Forge Key.
+  You've earned 315,069,990 experience.
+  You've earned 12,1719 Luminance.
+  Aruq ibn Balthar gives you Apostate Orders.
+  Aruq ibn Balthar tells you, "On further consideration, I should also give you a copy of this translation, for your own records... And perhaps you can help spread the word, if you belong to a secret society, that the Virindi rebels are rising to threaten Dereth again!"
+@@744
+## Overview
+• This is a seasonal quest. While the dungeon is available year round, players can only obtain the Enchanted Bone Fragments during the fall season. In addition, the quest NPC, Trevor Shunderson, is removed from Al-Jalima along with the undead raiders, making it impossible to get the experience and title reward.
+
+;Prerequisites
+• Al-Jalima Burial Temple: Each person in your group must have an Enchanted Bone Fragment, which are found on undead creatures spawning in Al-Jalima.
+• Enchanted Bone Fragments are givable and have no timer, so one person can collect bones for a group or for future runs.
+## Al-Jalima Zombie Incursion
+• Defeat Undead creatures attacking Al-Jalima.
+• Loot a Decaying Zombie Brain Portion.
+• Note: Enchanted Bone Fragments can also be found. These are used to enter the Warded Portal in the Burial Temple (see below).
+• Give the decaying brain portion to Ungrim the Unpleasant Smelling at 29.4N, 27.2E in Glenden Wood for your rewards.
+## Al-Jalima Burial Temple
+• Defeat creatures attacking Al-Jalima until you find a Enchanted Bone Fragment. Everyone in the fellowship will need one.
+• From Al-Jalima, head to the Burial Temple at 8.5N, 5.9E.
+• From the portal drop, take the North hall.  Jump down and hug the left wall until you get to a room with a Sarcophagus in the East end. In the SE corner there is a false wall behind a bench leading to a hidden hallway.
+• Take the ramp down behind the false wall, make your first left, and open the lever-activated door on the East wall.
+• The lever to open this door is on the North wall in the room to the North.
+• Each person should hand their Enchanted Bone Fragment to the Warded Portal located in the room behind the lever-activated door to be portaled into the next part.
+• Work your way through each of the 6 rooms to the Northeast. Each room is separated by attackable Walls that must be knocked down (there are two possible paths, it makes no difference which path you use).
+• Tusker Fists works well at destroying the doors quickly.
+• When you get to the final room, you will see Orisis, the boss. Be careful not to hit either of the exit portals (8.5N 5.9E) in the room, there is no way back without using another bone and destroying the walls again. If you have enough people you can fight him in his room, if you are few in number it may be preferably to lure Orisis to a side tunnel. He has very high health.
+• DO NOT cast vulns on Orisis, he will simply protect over them, requiring you to maintain the vulns just to break even.
+• Orisis casts several very debilitating vulns and debuffs that cannot be dispelled AT ALL, including spells that can reduce skills by 99%, attributes by 99%, fellow stamina by 50%, 1 Strength, and life vulns ranging from 200% to 300%.
+• Orisis cannot be resisted, even with a Resister's Crystal (Magic Defense Rare).
+• Kill Orisis. Loot an Ancient Crest, and one person can loot his Chilling Ebony Staff.  There is only 1 staff per kill.
+• Bring the Ancient Crest to Trevor Shunderson in the middle of Al-Jalima for your rewards.
+• Note: Although Trevor goes away after the seasonal patch ends, bones (if you have any left) can still be used to enter the dungeon where Orisis is located.
+## Opening Dialog
+Trevor Shunderson says, "I came to shoot zombies and chew monougat."
+  Trevor Shunderson says, "And I'm all out of monougat."
+  Trevor Shunderson says, "No one's getting up here without a pack of mana charges and a pulse!"
+  Trevor Shunderson says, "Ooo! Head Shot!"
+  Trevor Shunderson says, "I got one!"
+  Trevor Shunderson says, "Take that you dead bastard!"
+  Trevor Shunderson says, "That's right! You just got sent back to the grave by Trevor's magic!"
+
+  Trevor Shunderson tells you, "Oh, thank goodness! I almost shot you. It's good to see another living face. It feels like it's been days since I've seen anyone. How are the rest of the towns? Has the plague spread?"
+  Trevor Shunderson tells you, "Just Al-Jalima? That's odd. I presumed they had taken over everywhere. I wonder what's so different about Al-Jalima."
+  Trevor shiver violently.
+  Trevor Shunderson tells you, "I can't seem to get away from the undead! First that Orisis in Mayoi and now here..."
+  Trevor Shunderson tells you, "They must be after me!"
+  Trevor Shunderson tells you, "Well, I'm not going down without a fight! That's why I'm up here on the roof."
+  Trevor Shunderson tells you, "You better get out of here before they smell your brains."
+## Handing in Decaying Zombie Brain Portion to Ungrim the Unpleasant Smelling
+You give Ungrim the Unpleasant Smelling Decaying Zombie Brain Portion.
+  Ungrim the Unpleasant Smelling tells you, "What is this?"
+  Ungrim the Unpleasant Smelling tells you, "No! I don't eat brains!"
+  Ungrim the Unpleasant Smelling tells you, "What were you thinking?"
+  Ungrim the Unpleasant Smelling tells you, "You must be one of those traumatized survivors of the recent zombie attack."
+  You've earned 17,000,000 experience.
+  You have been granted the title of Zombie Incursion Survivor
+  Ungrim the Unpleasant Smelling tells you, "Zombies give me the creeps."
+  You see Ungrim move his hand towards his mouth.
+  Ungrim the Unpleasant Smelling tells you, "What? Was I going to eat that brain, you ask? Why, would you like some?"
+  Ungrim the Unpleasant Smelling tells you, "... err, I mean, I was just about to dispose of it, don't want to leave these things just laying around."
+## Handing in Ancient Crest to Trevor Shunderson
+Trevor Shunderson tells you, "This is from that Orisis fiend? I was running the news in Mayoi when he came to town. I knew he was bad news right from the start, but nobody wanted to hear it. They were all caught up in his sob story about being a poor helpless undead. If only those fools had listened to me..."
+  Trevor Shunderson tells you, "Well, that's all in the past eh?"
+  Trevor Shunderson tells you, "There do seem to be fewer undead now. For helping to clean up Al-Jalima I award you the title "Death Knight"."
+  Trevor looks around and in a whisper tells you some secrets to fighting the undead.
+  Trevor Shunderson tells you, "... and remember never ever give one of those to an undead. Ever."
+  You've earned 165,000,000 experience.
+@@745
+## Walkthrough & Notes
+• Head to the Graveyard and kill Pyre Minions, Pyre Skeletons, and Pyre Champions until you find 8 s.
+• Return to the Faction Stronghold NPC for your rewards.
+
+Notes
+• The higher level skeletons have a higher drop rate, but take longer to kill, so it evens out over the long run.
+• The skeletons on the Lord Mhoire Quest (GY Colosseum) also drop jaws. They drop on skeletons both during the day and night.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+[Society NPC] tells you, "Ah, here to prove yourself to the Society, are you? I commend you for your pro-active nature. You can help me, and earn yourself some rewards, by venturing into the Graveyard in the Direlands and bringing me eight jawbones. I seek a special kind of jawbone. You can't just dig up a skull and bring me a bone."
+  [Society NPC] tells you, "The only jawbones that I would find useful are the ones from magically enchanted skeletons: Pyre Minions, Pyre Skeletons, and Pyre Champions carry the kinds of bones I need. Be on your way, and come talk to me when you have eight!"
+## Completing Quest
+[Society NPC] tells you, "Well done. Let me take those from you..."
+  You hand over 8 of your Pyre Skeleton Jaws.
+  [Society NPC] tells you, "Now I can reward you for your service to the Society."
+  [Society NPC] tells you, "If you wish to serve me again, come back in a week. I will need more jaws then."
+  [Society NPC] gives you 10 [Society] Commendation Ribbons.
+  [Society NPC] gives you 4 [Society] Trade Tokens.
+@@746
+## Overview
+• Some dungeons in this quest require Lockpick skill or keys to reach the alloy piece.
+## Walkthrough & Notes
+• If you decide to visit the Undead Mechanic first, he will give you the Missing Mechanisms list.
+• Proceed to the 20 dungeons and collect the alloy pieces (see also Dungeons & Maps below).
+• Alloy Device from Filo's Doom
+• Alloy Apparatus from Empyrean Garrison (Lockpick required)
+• Alloy Instrument from Bone Lair (Lockpick required)
+• Alloy Tool from Glenden Wood Dungeon
+• Alloy Contraption from Tomb of the Dead
+• Alloy Implement from Saadia's Retreat
+• Alloy Utensil from Enkindled Souls
+• Alloy Mechanism from Crypt of Ashen Tears
+• Alloy Cogwheel from Thieves' Den
+• Alloy Contrivance from Smuggler's Hideaway
+• Alloy Sprocket from Mountain Keep
+• Alloy Cylinder from Dungeon of Tatters
+• Alloy Dynamo from Dungeon Nye
+• Alloy Piston from Old Mine (Lockpick required)
+• Alloy Fan from Crater Caves
+• Alloy Pinion from Small Icecave
+• Alloy Engine from Lost Garden Ruins
+• Alloy Motor from Inner Dungeon
+• Alloy Generator from Mount Naipenset
+• Alloy Turbine from Phyntos Menace
+• Return to the Undead Mechanic and exchange all 20 pieces for experience and Untranslated Pages.
+• Combine pages in order to complete the binder and make Blue Vellum Binder.
+• Hand the binder to the Undead Mechanic to receive your item and title rewards.
+@@747
+## Overview
+Apostates are ambushing clockwork soldiers. Hei Shou has you investigate the Gear Knight arrival.
+## Walkthrough & Notes
+• After speaking with Hei Shou, go to the Reaving Facility at 40.1 N, 50.9 W.
+• Route: Plateau Village to Wilomine Villas portal at 45.4N, 42.3W.
+• The dungeon starts as an open burrow, stick to all lefts until you come to the portal. You should not need to fight. The Lugians are hollow.
+• Inside are Apostate Servants and Reaver Simulacrums that cast tons of war magic. Near the end is the Apostate Reaving Master that drops a Arrival Chamber Key to a door down a ramp nearby. There is a large, deep pit just past the door. Jump ACROSS the Pit!
+• Past the door is a portal to the Arrival Chamber where you will find several Iron Blade Arrival Guards guarding the Iron Blade Lieutenant. They are weakest to Acid. If your group is small you can use the wall near the surface portal to hide behind so you don't have to fight them all at once.  You can lure the Lieutenant easily...his escort will return to their positions if you pull him from near the drop point.
+• The Lieutenant drops 9 Aetherium Core Fragments.
+• Talk to Hei Shou in Eastham for your rewards.
+• You lose your quest flag once you turn in the fragment and will not be able to reenter the dungeons. (until you get flagged again)
+## Opening Dialog
+Hei Shou tells you, "Hail, friend!  Are you as concerned about the Apostate Virindi threat to Dereth as I am?   If you are, I would ask you to investigate a site in northwestern Osteth that seems to be the source of some very interesting energy emanations."
+  Hei Shou tells you, "Seek the site at 40.1 N, 50.9 W, investigate it to its deepest levels, and bring me back anything interesting that you find.  You will be well rewarded."
+## Apostate Master
+The Apostate Master whirls to attack and screeches to its minions, "Destroy the Isparian interlopers!  Keep the Arrival Chamber sealed!  The Isparians must not reveal our deception!"
+
+  A shrieking sound pulses from the core of the falling Virindi. As the cloak become immobile a shrill voice sounds in your mind, "Your triumph is temporary and illusory.  The mechanical soldiers have accepted our ruse!"
+## Iron Blade Lieutenant
+The Gear Knight turns to attack and announces, "Isparian allies of traitor Asheron detected.  Commencing combat protocol.  Die, betrayers, die!"
+
+  The Gear Knight shudders to a stop and begins to rattle.  In a fading voice, it intones, "Power core critically damaged, fragmenting.  Protocol fails.  Uploading to backup."
+## Completing Quest
+Hei Shou tells you, "Fascinating!  So you discovered some kind of hostile metal men in that dungeon?  And they've destroyed the Apostate facility I asked you to investigate?  Well, that's quite a development.  I see you brought back some kind of souvenir from your excursion.  I'd love to analyze it to learn more about these clockwork soldiers.  May I have it?  I will reward you, of course..."
+
+  You allow Hei Shou to examine your Aetherium Core Fragment.
+  Hei Shou tells you, "A most interesting find!  From what you tell me, the Apostates were ambushing these clockwork soldiers, Gear Knights as you call them, and harvesting their Aetherium for their own purposes.  And to use Simulacra to do it, so the Gear Knights blamed us Isparians for it..."
+  Hei Shou tells you, "Whatever else they are, these Apostates are very clever."
+  You hand over all of your Aetherium Core Fragments.
+  Hei Shou gives you Mana Forge Key.
+  You've earned 12,000 Luminance.
+  You've earned 396,314,475 experience.
+  Hei Shou tells you, "I must send news to the Arcanum and to Lord Asheron, and all the royal council... What a discovery!"
+@@748
+## Walkthrough & Notes
+• Kill 50 Viamontian Man-at-Arms.
+• Return to Robert Gutsmasher to receive your rewards.
+
+;Notes
+• Good places to find these creatures include Tuatara Plains, Copper Legion Keep and Silver Legion Keep.
+## Dungeons & Maps
+No related dungeons.
+@@749
+## Walkthrough
+• Speak to Brellegia at the Viridian Rise at 42.4S, 43.0E.
+• Kill 10 A'nekshen.
+• Return to Brellegia for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@750
+## Walkthrough & Notes
+• Flag by by speaking to Aangesilus' Marker at the drop of the first stage of Viridian Rise.
+• Kill Brier Wasps, Brier Wasp Swarms, Poisonous Brier Wasps and Venomous Brier Wasps at the Viridian Rise.
+• Note: If you keep the wasp hives alive, they will respawn wasps fairly quickly.
+• Speak to Aangesilus located in the center of Viridian Rise for your reward.
+## Dungeons & Maps
+No related dungeons.
+@@751
+## Walkthrough
+• Speak to Swift on the Viridian Rise at 42.3S, 43.5E.
+• Kill 10 Viridian Zefirs.
+• Return to Swift for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@752
+## Overview
+Collect broken masks from Virindi, and bring them to Diyas al-Yat, Leopold, or Vincadi to be repaired.
+
+This quest leads into the Heritage Regalia Masks quest.
+## Walkthrough & Notes
+• Collect the broken Virindi mask:
+• Broken Virindi Mask - Dropped by Virindi Masters and Virindi Directors.
+• Broken Virindi Inquisitor Mask - Dropped by Virindi Inquisitors.
+• Broken Virindi Observer Mask - Dropped by Virindi Observers and Apostate Virindi Aggressors.
+• Broken Virindi Profatrix Mask - Dropped by Virindi Profatrices
+• Broken Virindi Consul Mask - Dropped by Virindi Consuls.
+• Broken Virindi Desecrator Mask - Dropped by Virindi Desecrators and Apostate Virindi Aggressors.
+• Bring the broken mask to the appropriate NPC for repair:
+• Leopold and Diyas al-Yat repair the Virindi, Inquisitor, and Observer masks.
+• Leopold and Vincadi repair the Profatrix mask.
+• Vincadi repairs the Consul and Desecrator masks.
+• Continue on to the Heritage Regalia Masks.
+
+You can give the Virindi Consul Mask to Vincadi to change the style of the mask.
+
+If you have an old style Virindi Profatrix mask, you can give it to one of the apprentice mask makers to update it to the new style.
+@@753
+## Walkthrough & Notes
+• Kill 75 Virindi Paradoxes.
+• Return to Guard Taziq for your rewards.
+
+;Notes
+• Virindi Paradox can be found in the Valley of Death.
+• Fixed spawns can also be found in the Whispering Caverns, Harraag's Hideout and the Monouga Laboratory (150+).
+• The item reward is a piece of the Scepter of the Portal Currents (Candeth Keep recall wand).
+## Dungeons & Maps
+No related dungeons.
+@@754
+## Walkthrough & Notes
+• Kill 75 Virindi Quidioxes.
+• Return to Guard Q'alia for your rewards.
+
+;Notes
+• Shadow-touched Virindi Quidiox can be found in the Valley of Death.
+• Fixed spawns can also be found in the Chaos Virindi Cave and Archive (Dungeon) dungeon.
+• The item reward is a piece of the Scepter of the Portal Currents (Candeth Keep recall wand).
+## Dungeons & Maps
+No related dungeons.
+@@755
+## Overview
+Retrieve the Essence of Dravann in the Virindi Research Facility and return it to Omarah in Plateau Village.
+## Walkthrough & Notes
+• Speak with Omarah in Plateau at 44.2N 43.2W, Omarah the Virindi is located in the basement of the Agent of the Arcanum.
+• Route: From the Town Network, take the Aluvian wing to Plateau Village.
+• As directed by Omarah head to the Virindi Research Facility dungeon located at 43.3N, 43.7W.
+• Work your way through the dungeon freeing all the 3 Virindi Captives as you proceed.
+• To Free a Virindi Captive kill the Virindi Jailor just outside the captives door and loot a Virindi Prison Key dropped by the Virindi Jailor which is used to unlock the cell doors.
+• A 2nd locked door will open once the Virindi Captive is freed, ensure you use it quickly as it will close and the only way to open it is to free the Virindi Captive again as per the step above.
+• You will then come upon the Virindi Keeper. Kill the Virindi Keeper and loot the Virindi Research Center Key which is dropped by the Virindi Keeper, used to unlock the Virindi Research Center Door.
+• Work your way through the dungeon to a ledge where you must jump down.
+• The jump down lands in the arena that has the Curator of Torment in it.
+• Talking to the Curator or just waiting a bit, the Curator disappears and Dravann the Hollow Minion spawns, alone.
+• Kill Dravann the Hollow Minion and loot an Essence of Dravann.
+• Return the Essence of Dravann to Omarah in Plateau for your reward.
+@@756
+## Walkthrough & Notes
+• Search the Marescent Plateau for a rare random spawn of the Virindi Collector.
+• Kill it and loot the Habitat Portal Gem.
+• Inside the dungeon there are three Virindi Observers in the main room that cast a lightning ring on death. Each of these has about a 5% chance of spawning a portal to the top on death.
+• You will need a lockpicker for this part, 350+ skill recommended (400+ ideally) and enough lockpicks to open for each person in the party.
+• There are two Habitat Caches, each contains a Glittering Blade and Flimsy Hilt used to make the Virindi Scalpel. A check against dagger skill is made and if it fails the parts are destroyed.
+## Items
+• Sharpened Virindi Scalpel
+@@757
+## Overview
+Half way through this quest the dungeon splits and each path has doors opened with levers in the other dungeon so at least two people are needed to open doors for each other. Each path has one of the two rewards so if both are wanted the groups must reverse and do both paths once.
+## Walkthrough & Notes
+• From the Obsidian Rim, run to the Chakron Gate dungeon at 52.9S, 62.7W.
+• Route: Access up the mountain is at 54.5S, 63.8W
+• The dungeon is symmetrical so you can either stick left or stick right and you will eventually come to a room with two portals.
+• At this point the group must divide. The Upper part contains the shard and the Lower part contains the amulet. To get both parts you will need to reverse after doing once.
+• See the map for details on door and lever placement.
+• Note: One of the door opening triggers is activated by running between 2 large crystals.
+• At the end of the Upper part the Fragment of the Singularity is on the ground and respawns every couple of minutes.
+• At the end of the Lower part is the Chakron Flux Servant that drops the Virindi Servant's Amulet and respawns every couple of minutes.
+• After everyone has looted the amulet do not take the exit portal, last recall instead to return you to the top where a portal will take you to the two portal room so you can switch dungeons (there's both an exit and dungeon portal so be sure to take the right one).
+
+Notes
+• If you visit the optional quest starter, Chosen of Asheron, he will hand you the texts: Asheron's Second Missive and Instructions (Sepulcher of the Hopeslayer).
+@@758
+## Overview
+Retrieve scrolls from the Virindi Legate which can then be translated into spells.
+## Walkthrough & Notes
+• You will portal onto a raised platform in a room with four exits and two surface portals.
+• Each NPC is found at the end of the east, west and north corridors.
+• Ignore each cross section with the Drudges, just keep heading in the one direction.
+• Eventually you will reach each of the Legate Virindi who hold the spell scrolls| Esard's Life Magic Scroll, Geraux's Life Magic Scroll and Nelamar's War Magic Scroll.
+• Take the shards to Diyas al-Yat in Zaikhal at 13.8N, 0.1E for the spells Dark Flame, Arcane Restoration, and Unnatural Persistence.
+• When you have all 3 scrolls, you can recall and take the south corridor which leads to The Envoy's Chamber where you will find Cazamal the Envoy. He drops Virindi Envoy's Obsidian Shard which can also be given to Diyas al-Yat for some additional lore.
+@@759
+## Walkthrough & Notes
+• Kill 15 Void Lords in Tou-Tou.
+• Return to the Royal Guard for your rewards.
+
+;Notes
+• Void Lords on the periphery of Tou-Tou will not count towards the task.
+## Dungeons & Maps
+No related dungeons.
+@@760
+## Overview
+Claim the jaw from one of the the Kingdom of Viamont's weapons - the Voracious Eater - to receive currency, experience and titles.
+
+• Part of an XP reward can be shared among Fellowship members (see dialog for examples).
+## Walkthrough & Notes
+• Head to to the Ruined Empyrean Vault at 85.9N, 59.0W.
+• Using the map, locate and kill the Eaters that drop the jaw. The jaw is generally dropped by Eaters located at the exit portal at the bottom of each dungeon.
+• Loot the Voracious Eater Jaw.
+• Return the jaw to Clemenza for your rewards.

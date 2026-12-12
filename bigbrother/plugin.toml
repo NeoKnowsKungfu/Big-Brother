@@ -1,0 +1,24 @@
+id = "com.cyberchrist.bigbrother"
+name = "Big Brother"
+version = "2.2.6"
+api = "0.7"
+entry = "main.lua"
+description = "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."
+authors = ["CyberChrist"]
+license = "MIT"
+
+[permissions]
+"act.interactive" = "Runs what you click in its window or type after /buff."
+"plugins.call" = "Pauses Tank while it needs the character, and starts it again after."
+"chat.filter" = "Keeps the long /myquests list out of your chat (Big Brother reads it for your quest timers); Debug mode shows it."
+"chat.send" = "Types the bank, recall and fellowship commands, and answers players who ask for buffs."
+"auto.nav" = "Walks to the component vendor and back when you run low."
+"auto.vendor" = "Buys components when you run low."
+"auto.support" = "Buffs players who ask."
+"auto.buff" = "Gets its mana back while buffing players, and casts a recall if you choose one."
+"auto.combat" = "Takes the magic stance to cast."
+"session.control" = "Logs out after a death or a corpse recovery, if you choose that."
+
+[capabilities]
+required = ["ui.window"]
+optional = ["nav.journey", "nav.path", "ui.hud", "ui.icons", "overlay.world", "overlay.arrow", "overlay.radar", "overlay.map", "map.clicks"]

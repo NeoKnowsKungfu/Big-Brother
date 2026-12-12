@@ -1,0 +1,33 @@
+ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and arg[0] and arg[0]:match("^tests/") and ".") or ".."
+-- The character walked about among portals; a portal within TAKE of it takes it.
+package.path="";local TAKE=1.3
+local now,q=0,{};os.clock=function() return now end
+local function res(co,...) local ok,e=coroutine.resume(co,...);assert(ok,e and debug.traceback(co,e)) end
+task={sleep=function(ms) q[#q+1]={coroutine.running(),now+math.max(16,ms)/1000};coroutine.yield() end,spawn=function(f) res(coroutine.create(f)) end}
+local me,PORT,OBJ,took,log,arr,move=nil,{},{},nil,{},0,nil
+local BLOCK=0x57560000;local function pos(x,y) return {cell=BLOCK+0x150,x=x,y=y,z=0} end
+C={info=function(s) log[#log+1]=s end,arrivals=function() return arr end,cancelled=false,wait_for=function(f,s) local t=now+s;while not f() do if now>t then return false end;task.sleep(100) end return true end}
+local mod;function require(n) assert(n=="core");return C end
+function pawait(p) while not p.done do task.sleep(16) end;return p.ok,p.r end
+local function start(target,range) if move then move.done,move.ok,move.r=true,false,"replaced" end;local p={target=target,range=range};move=p;return p end
+local function at(t) if type(t)=="number" then local o=OBJ[t];return o.position.x,o.position.y end;return t.x,t.y end
+nav={stop=function() if move then move.done,move.ok,move.r=true,false,"stopped";move=nil end end,move_to=function(t,r) return start(t,r) end,
+ path_to=function(t,o) local r=type(t)=="number" and (OBJ[t].class=="Portal" and 0.2 or 1) or .3;return start(t,r) end,
+ journey=function() if not move then return nil end;local x,y=at(move.target);return {legs={},leg=1,route={pos(x,y)}} end,sight=function(a,b) return not WALL or not WALL(a,b) end}
+local function O(id,name,class,x,y) local o={id=id,name=name,class=class,position=pos(x,y)};OBJ[id]=o;if class=="Portal" then PORT[#PORT+1]=o end return o end
+game={player=setmetatable({},{__index=function(_,k) if k=="position" then return pos(me.x,me.y) end end}),world={get=function(_,id) return OBJ[id] end,find=function(_,f) local o={};for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<f.within^2 then o[#o+1]=p end end return o end}}
+K=assert(loadfile(ROOT.."/bigbrother/step.lua"))()
+local function run(name,x,y,to,want,opts) me={x=x,y=y};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false;task.spawn(function() ok,r=K.go(to,opts or {portals=false});done=true end)
+ local t0=now;while not done and now-t0<120 do now=now+.02
+  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s end end
+  if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
+  local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
+ local good=done and took==want and (want or ok);print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
+local function clear() PORT,OBJ={},{} end
+for _,gap in ipairs{3,4,2.8} do clear();for i=0,6 do O(10+i,"P"..i,"Portal",60+i*gap,60) end
+ run("row "..gap.." along it",45,60.4,13,"P3");run("row "..gap.." from in front",70,40,13,"P3");run("row "..gap.." end on",60+3*gap,75,12,"P2");run("row "..gap.." slantwise",50,50,16,"P6") end
+WALL=function(a,b) return (a.y>60.8 or b.y>60.8) end;run("row by a wall",45,60.4,13,"P3");WALL=nil
+clear();O(1,"Alessia","Npc",60,60);O(2,"Hatchery","Portal",62.5,60);run("person behind a portal",85,60.3,1,nil);run("person before it",40,60,1,nil);run("by her place",85,60.2,pos(60,60),nil);O(1,"Alessia","Npc",60,60);run("walk of a journey",100,60.2,pos(60,60),nil,{})
+clear();O(2,"Hatchery","Portal",60,60);run("the place is the portal's own",80,61,pos(60,60),nil);run("a portal on the way",40,60.2,pos(90,60),nil)
+O(3,"Other","Portal",60,63.5);run("two on the way",40,61,pos(90,60.5),nil);run("starting beside one",61.8,60,pos(30,60.5),nil);clear();O(1,"N","Npc",60,60);run("none about",20,20,1,nil)
+os.exit(BAD and 1 or 0)

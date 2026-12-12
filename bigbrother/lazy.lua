@@ -1,0 +1,379 @@
+-- Lazy Mode: a daily done for the player. To its NPC and a word with them, out to hunt until the game says the
+-- task is done, back to the NPC to hand it in, and then a word to the player.
+
+local C = require("core")
+local Z = { on = false, status = "Off", changed = true }
+
+-- What says a task is done, on top of what the player adds; and what says an NPC won't give one now.
+local DONE = { "task is complete", "task complete", "completed your task", "completed the task", "you have completed",
+	"report back", "have killed enough", "have slain enough" }
+-- What an NPC says when the task you hand in isn't done.
+local NOT_YET = { "can be found", "still need", "haven't killed", "have not killed", "not yet", "come back when", "return when", "you must kill" }
+local NOT_NOW = { "you must wait", "too soon", "try again in", "already completed", "already done", "come back tomorrow", "cannot give you" }
+-- Seconds: how long an NPC is listened to, and the longest hunt.
+local LISTEN, LONGEST = 5, 3 * 3600
+
+local run = 0
+local heard = {}
+local listening = false
+local hunting_since = nil
+
+local function low(s)
+	return string.lower(s or "")
+end
+local function has_any(text, list)
+	local t = low(text)
+	for _, w in ipairs(list) do
+		if w ~= "" and string.find(t, low(w), 1, true) then
+			return true
+		end
+	end
+	return false
+end
+-- The player's own words that say it is done: comma separated.
+local function their_words()
+	local out = {}
+	for w in string.gmatch(C.S.lazy_words or "", "[^,]+") do
+		w = string.match(w, "^%s*(.-)%s*$")
+		if w ~= "" then
+			out[#out + 1] = w
+		end
+	end
+	return out
+end
+
+-- The monster one of many is called: "Bronze Dragons" is "Bronze Dragon".
+function Z.one(name)
+	name = string.match(name or "", "^%s*(.-)%s*$")
+	if string.find(name, "ies$") then
+		return (string.gsub(name, "ies$", "y"))
+	elseif string.find(name, "[^s]s$") then
+		return string.sub(name, 1, -2)
+	end
+	return name
+end
+
+-- What a task is, from what its NPC says: the monster and how many; or nil.
+function Z.task_of(text)
+	for _, verb in ipairs({ "destroy", "kill", "slay", "defeat", "eliminate", "hunt down", "hunt", "cull", "thin out" }) do
+		local n, rest = string.match(string.lower(text), verb .. " (%d+) (.+)$")
+		if n ~= nil then
+			-- The same words in their own case.
+			local at = string.find(string.lower(text), verb .. " " .. n .. " ", 1, true)
+			local name = string.sub(text, at + #verb + #n + 2)
+			name = string.match(name, "^(.-)[%.,!;\"]") or name
+			for _, cut in ipairs({ " to ", " for ", " in ", " from ", " before ", " near ", " at ", " and " }) do
+				local c = string.find(name, cut, 1, true)
+				if c ~= nil then
+					name = string.sub(name, 1, c - 1)
+				end
+			end
+			name = string.gsub(string.gsub(name, "^the ", ""), "^of the ", "")
+			if #name >= 3 then
+				return { monster = Z.one(name), many = name, count = tonumber(n) }
+			end
+		end
+	end
+	-- Where they are, without how many: "Those Dragon Eggs can be found just outside the village".
+	local many = string.match(text, "[Tt]hose ([%a' %-]-) can be found") or string.match(text, "[Tt]hose ([%a' %-]-) are found")
+	if many ~= nil and #many >= 3 then
+		return { monster = Z.one(many), many = many }
+	end
+	return nil
+end
+
+-- A kill task's own line: how many so far, the monsters, how many in all (nil once done) and whether it is done.
+function Z.progress(text)
+	local n, name, all = string.match(text, "You have killed (%d+) (.-)! You must kill (%d+)")
+	if n ~= nil then
+		return tonumber(n), name, tonumber(all), false
+	end
+	n, name = string.match(text, "You have killed (%d+) (.-)! Your task is complete")
+	if n ~= nil then
+		return tonumber(n), name, tonumber(n), true
+	end
+	return nil
+end
+
+function Z.say(fmt, ...)
+	Z.status = string.format(fmt, ...)
+	Z.changed = true
+end
+
+-- A line that is not BigBrother's or Tank's own, nor something the player or another player said.
+local function theirs(e)
+	local t = e.text or ""
+	return not (string.find(t, "[Big Brother]", 1, true) or string.find(t, "[Tank]", 1, true)) and e.kind ~= "tell_sent" and e.kind ~= "channel"
+		and e.kind ~= "channel_sent" and e.kind ~= "speech" and e.kind ~= "social"
+end
+
+-- Someone talking: a channel ("[Trade] Mortarion says, ..."), speech, a tell or an emote. Never a sign a task is done.
+local CHANNELS = { trade = true, allegiance = true, fellowship = true, general = true, lfg = true, roleplay = true,
+	society = true, olthoi = true, emote = true, tell = true, channel = true, speech = true, social = true }
+local function spoken(e, text)
+	return CHANNELS[tostring(e.kind)] == true or string.find(text, "^%s*%[[^%]]+%]") ~= nil
+		or string.find(text, ' says, "', 1, true) ~= nil or string.find(text, ' tells you, "', 1, true) ~= nil
+end
+Z.spoken = spoken
+-- The game's own count of the task, once it has given one: then only that count says it is done.
+local counted = nil
+
+C.on("chat.line", function(e)
+	if not Z.on or not theirs(e) then
+		return
+	end
+	local text = string.gsub(e.text or "", "%s+$", "")
+	if listening then
+		heard[#heard + 1] = text
+	end
+	if hunting_since ~= nil and not spoken(e, text) then
+		local k, name, all, done = Z.progress(text)
+		if k ~= nil then
+			Z.task = Z.task or { monster = Z.one(name), many = name, count = all }
+			counted = { k = k, all = all }
+			Z.say("Hunting: %d of %d %s", k, all, name)
+			if done or k >= all then
+				Z.done_line = text
+			end
+			return
+		end
+		if counted ~= nil then
+			-- "You have killed 6 Black Dragons! You must kill 25" is the word on it; other lines aren't.
+			if has_any(text, DONE) and counted.k >= counted.all - 1 then
+				Z.done_line = text
+			end
+			return
+		end
+		local a, b = string.match(text, "(%d+)%s*/%s*(%d+)")
+		if a == nil then
+			a, b = string.match(text, "(%d+) of (%d+)")
+		end
+		if a ~= nil and (string.find(low(text), "kill") or string.find(low(text), "slain") or string.find(low(text), "task")) then
+			Z.say("Hunting: %s of %s", a, b)
+		end
+		local counts = a ~= nil and (string.find(low(text), "kill") or string.find(low(text), "slain") or string.find(low(text), "task"))
+		if has_any(text, DONE) or has_any(text, their_words()) or (counts and tonumber(a) >= tonumber(b) and tonumber(b) > 0) then
+			Z.done_line = text
+		end
+	end
+end)
+
+-- Runs `start` (which begins one of BigBrother's trips) and waits for that trip to end. Answers whether it began.
+local function trip(start)
+	for _ = 1, 60 do
+		if C.job == nil then
+			break
+		end
+		task.sleep(1000)
+	end
+	local began = start()
+	if began == nil then
+		return false
+	end
+	C.wait_for(function() return C.job ~= nil end, 3)
+	while C.job ~= nil do
+		task.sleep(500)
+	end
+	return true
+end
+
+local function stopped(mine)
+	return run ~= mine or not Z.on or not C.in_world()
+end
+
+-- To the NPC and a word with them. Answers what they said, or nil and why not.
+local function talk(Q, e, mine)
+	if not trip(function() return Q.go_entry(e, "npc") end) then
+		return nil, "no place is known for " .. e.name .. "'s NPC"
+	end
+	if stopped(mine) then
+		return nil
+	end
+	local word = e.person or string.match(e.who or "", "^([^,]+)")
+	local o = word ~= nil and Q.person(word) or nil
+	if o == nil or (o:distance() or 99) > 6 then
+		return nil, "didn't reach " .. tostring(word or e.name)
+	end
+	heard, listening = {}, true
+	pawait(act.use(o.id))
+	task.sleep(LISTEN * 1000)
+	listening = false
+	local said = {}
+	for _, l in ipairs(heard) do
+		if string.find(l, tostring(o.name), 1, true) == 1 or string.find(l, "tells you", 1, true) then
+			said[#said + 1] = l
+		end
+	end
+	return #said > 0 and said or heard
+end
+
+-- The task's monsters fought as any other again.
+local function untarget()
+	if Z.task ~= nil then
+		local t = Z.task
+		C.spawn("lazy", function()
+			require("tank").ask("bb_do", { what = "target", monster = t.monster, on = false })
+		end)
+	end
+end
+
+local function finish(mine, fmt, ...)
+	if run == mine then
+		untarget()
+		Z.on = false
+		hunting_since = nil
+		Z.say(fmt, ...)
+		C.say(fmt, ...)
+	end
+end
+
+function Z.start(Q, e, again)
+	if e == nil then
+		return
+	end
+	if not again then
+		Z.again = 0
+	end
+	run = run + 1
+	local mine = run
+	Z.on, Z.key, Z.done_line, Z.task = true, e.key, nil, nil
+	counted = nil
+	Z.say("Going to %s", e.name)
+	C.say("Lazy Mode on for %s. Press Lazy Mode again to stop.", e.name)
+	C.spawn("lazy", function()
+		local T = require("tank")
+		-- 1. The task.
+		Z.say("Going to get the task")
+		local said, why = talk(Q, e, mine)
+		if stopped(mine) then
+			return
+		elseif said == nil then
+			finish(mine, "Lazy Mode stopped: %s.", tostring(why))
+			return
+		end
+		local words = table.concat(said, " ")
+		if has_any(words, NOT_NOW) then
+			finish(mine, "Lazy Mode stopped: the NPC won't give the task now. They said: %s", string.sub(words, 1, 200))
+			return
+		end
+		for _, l in ipairs(said) do
+			Z.task = Z.task or Z.task_of(l)
+		end
+		if Z.task ~= nil then
+			if Z.task.count ~= nil then
+				C.say("Lazy Mode: the task is %d %s. Those are fought first.", Z.task.count, Z.task.many)
+			else
+				C.say("Lazy Mode: the task is %s. Those are fought first.", Z.task.many)
+			end
+			T.ask("bb_do", { what = "target", monster = Z.task.monster, on = true })
+		else
+			C.say("Lazy Mode: got the task%s", #said > 0 and (". " .. string.sub(said[#said], 1, 200)) or ".")
+		end
+		-- 2. Out to hunt.
+		if e.spot ~= nil then
+			Z.say("Going to the hunting spot")
+			trip(function() return Q.go_entry(e, "spot") end)
+		else
+			C.say("Lazy Mode: no hunting spot saved for %s, so hunting here. Save Spot Here sets one.", e.name)
+		end
+		if stopped(mine) then
+			return
+		end
+		if e.route ~= nil then
+			T.set("Route", e.route)
+		end
+		Z.done_line = nil
+		hunting_since = os.clock()
+		local began = hunting_since
+		T.ask("bb_do", { what = "hunt" })
+		Z.say("Hunting until the task is done")
+		local off_since, away_since = nil, nil
+		local S = require("step")
+		while not stopped(mine) and Z.done_line == nil do
+			task.sleep(1000)
+			-- Kept near the kill spot: walked back to it once well away for a while.
+			local spot = Q.find(e.key) and Q.find(e.key).spot or e.spot
+			local a, b = S.meters(game.player.position), S.meters(spot)
+			local far = a ~= nil and b ~= nil and math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) > (C.S.lazy_leash or 60)
+			if far and C.job == nil and C.tank.mode == "hunting" then
+				away_since = away_since or os.clock()
+				if os.clock() - away_since > 15 then
+					away_since = nil
+					C.say("Lazy Mode: drifted from the kill spot, going back.")
+					trip(function() return Q.go_entry(Q.find(e.key) or e, "spot") end)
+					if stopped(mine) then
+						return
+					end
+					T.ask("bb_do", { what = "hunt" })
+				end
+			else
+				away_since = nil
+			end
+			-- Hunting ended by something else (a death, a full pack): Lazy Mode ends too.
+			if C.tank.mode ~= "hunting" and C.job == nil then
+				off_since = off_since or os.clock()
+				if os.clock() - off_since > 15 then
+					finish(mine, "Lazy Mode stopped: hunting stopped (%s).", tostring(C.tank.why or "Tank stopped"))
+					return
+				end
+			else
+				off_since = nil
+			end
+			if os.clock() - began > LONGEST then
+				T.ask("bb_do", { what = "stop" })
+				finish(mine, "Lazy Mode stopped: three hours and the task isn't done.")
+				return
+			end
+		end
+		if stopped(mine) then
+			return
+		end
+		hunting_since = nil
+		untarget()
+		C.toast("Lazy Mode: the task looks done (%s). Going back.", string.sub(Z.done_line, 1, 160))
+		-- A last look round for loot, then back.
+		task.sleep(5000)
+		T.ask("bb_do", { what = "stop" })
+		task.sleep(1000)
+		-- 3. Handed in.
+		Z.say("Handing the task in")
+		said, why = talk(Q, e, mine)
+		if stopped(mine) then
+			return
+		elseif said == nil then
+			finish(mine, "Lazy Mode stopped on the way back: %s.", tostring(why))
+			return
+		end
+		-- The NPC tells the task again ("Those Black Dragons can be found..."), or the count isn't there yet: not done.
+		local reply = table.concat(said, " ")
+		local not_yet = (counted ~= nil and counted.k < counted.all)
+			or (not has_any(reply, DONE) and (has_any(reply, NOT_YET) or Z.task_of(reply) ~= nil))
+		if not_yet then
+			Z.again = (Z.again or 0) + 1
+			if Z.again <= 2 then
+				finish(mine, "Lazy Mode: %s says the task isn't done yet, so back to hunting.", (string.match(e.who or "", "^([^,]+)") or "the NPC"))
+				C.spawn("lazy", function() Z.start(Q, e, true) end)
+			else
+				finish(mine, "Lazy Mode stopped: %s keeps saying the task isn't done. Check it yourself.", (string.match(e.who or "", "^([^,]+)") or "the NPC"))
+			end
+			return
+		end
+		Q.mark_entry_done(e)
+		if #said > 0 then
+			C.say("%s", string.sub(said[#said], 1, 220))
+		end
+		finish(mine, "%s is done. Now stop being lazy and go do something yourself!", e.name)
+	end)
+end
+
+function Z.stop()
+	if Z.on then
+		untarget()
+		run = run + 1
+		Z.on, hunting_since, listening = false, nil, false
+		Z.say("Off")
+		C.say("Lazy Mode off. Tank keeps doing whatever it was doing.")
+	end
+end
+
+return Z

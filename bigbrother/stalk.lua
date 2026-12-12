@@ -1,0 +1,242 @@
+-- Stalk Me Mode: a player who tells you the word is told where you are (map coordinates, and the dungeon you
+-- are in or the town or dungeon you are near), if Stalk Me Mode lets that player ask.
+
+local C = require("core")
+local SK = {}
+
+SK.WHO = { "fellowship only", "fellowship and allegiance", "only the names I list", "anyone" }
+local COOLDOWN = 30      -- seconds before the same player is answered again
+local NEAR = 3           -- map units: within this of a town or dungeon is "near" it
+local UNIT = 240         -- metres to a map unit
+
+-- Names heard on allegiance chat: in your allegiance.
+local allegiance = {}
+local asked = {}
+SK.answered = {}
+
+local function low(s)
+	return string.lower(tostring(s or ""))
+end
+
+-- The names typed in Stalk Me Mode's box, split by commas, in lower case.
+function SK.names()
+	local out = {}
+	for n in string.gmatch(tostring(C.S.stalk_names or ""), "[^,;]+") do
+		n = string.match(n, "^%s*(.-)%s*$")
+		if n ~= "" then
+			out[low(n)] = true
+		end
+	end
+	return out
+end
+
+local function in_fellowship(name)
+	local f = game.player.fellowship
+	for _, m in ipairs(f and f.members or {}) do
+		if low(m.name) == low(name) then
+			return true
+		end
+	end
+	return false
+end
+
+-- In your allegiance: your monarch, patron or a vassal (where Pyreal gives them), or heard on allegiance chat.
+local function in_allegiance(name)
+	if allegiance[low(name)] then
+		return true
+	end
+	local ok, al = pcall(function() return game.player.allegiance end)
+	if not ok or type(al) ~= "table" then
+		return false
+	end
+	for _, k in ipairs({ "monarch", "patron" }) do
+		local p = al[k]
+		if type(p) == "table" and low(p.name) == low(name) or type(p) == "string" and low(p) == low(name) then
+			return true
+		end
+	end
+	for _, k in ipairs({ "vassals", "members" }) do
+		for _, p in ipairs(type(al[k]) == "table" and al[k] or {}) do
+			if low(type(p) == "table" and p.name or p) == low(name) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- May this player ask? The names in the box always may.
+function SK.allowed(name)
+	if SK.names()[low(name)] then
+		return true
+	end
+	local who = C.S.stalk_who
+	if who == "anyone" then
+		return true
+	elseif who == "only the names I list" then
+		return false
+	elseif who == "fellowship and allegiance" then
+		return in_fellowship(name) or in_allegiance(name)
+	end
+	return in_fellowship(name)
+end
+
+-- Towns, dungeons and lifestones from places.txt, read once, a little at a time: { name, kind, ns, ew } outdoors,
+-- and the dungeons by landblock.
+local spots, dungeons = nil, nil
+local function read_places()
+	if spots ~= nil then
+		return
+	end
+	local s, d = {}, {}
+	local all = files.package("places.txt") or ""
+	for line in string.gmatch(all, "[^\n]+") do
+		C.breathe(1)
+		local name, kind, spot, map = string.match(line, "^[^\t]*\t([^\t]*)\t([^\t]*)\t[^\t]*\t([^\t]*)\t(.*)$")
+		if kind == "Town" or kind == "Dungeon" then
+			local cell = tonumber(string.match(spot or "", "^(%d+)"))
+			local ns, ew = string.match(map or "", "^(%S+) (%S+)$")
+			ns, ew = tonumber(ns), tonumber(ew)
+			if ns ~= nil then
+				s[#s + 1] = { name = name, kind = kind, ns = ns, ew = ew }
+			end
+			if kind == "Dungeon" and cell ~= nil and cell % 0x10000 >= 0x100 then
+				local b = math.floor(cell / 0x10000)
+				d[b] = d[b] or { name = name, ns = ns, ew = ew }
+			end
+		end
+	end
+	spots, dungeons = s, d
+end
+
+-- The dungeon a landblock holds ({ name, ns, ew } of its entrance), false when it holds none, or nil while the
+-- places are still being read.
+function SK.dungeon_of(block)
+	if dungeons == nil then
+		return nil
+	end
+	return dungeons[block] or false
+end
+C.spawn("stalk", read_places)
+
+-- The town named `word` ("Ayan Baqur"), as { name, ns, ew }; nil when there's none, or the places aren't read yet.
+-- Towns the place list doesn't have.
+local MORE_TOWNS = { { name = "Ayan Baqur", kind = "Town", ns = -59.9, ew = -88.0 } }
+function SK.town_named(word)
+	if spots == nil or word == nil then
+		return nil
+	end
+	word = string.lower(word)
+	for _, list in ipairs({ spots, MORE_TOWNS }) do
+		for _, s in ipairs(list) do
+			if s.kind == "Town" and string.lower(s.name) == word then
+				return s
+			end
+		end
+	end
+	-- The Town Network's towns ("Al-Jalima Portal").
+	for _, tw in ipairs(require("towns")) do
+		if string.lower((string.gsub(tw[1], " Portal$", ""))) == word then
+			return { name = tw[1], kind = "Town", ns = tw[2], ew = tw[3] }
+		end
+	end
+	return nil
+end
+
+local function map(ns, ew)
+	return string.format("%.1f%s, %.1f%s", math.abs(ns), ns >= 0 and "N" or "S", math.abs(ew), ew >= 0 and "E" or "W")
+end
+
+-- Where the character is, in words: "in Mosswart Hideout (entrance 72.7S, 90.7E)", or "42.1N, 33.7E, near Holtburg".
+-- Where a place is in words (default: where you stand now).
+function SK.where(p)
+	p = p or game.player.position
+	if p == nil or p.cell == nil then
+		return "somewhere I can't read right now"
+	end
+	read_places()
+	local block = math.floor(p.cell / 0x10000)
+	if p.cell % 0x10000 >= 0x100 then
+		local dg = dungeons[block]
+		if dg ~= nil then
+			return "in " .. dg.name .. (dg.ns ~= nil and (" (entrance " .. map(dg.ns, dg.ew) .. ")") or "")
+		end
+		-- Not in the list: through the last portal taken, when it led to this landblock.
+		local okp, t = pcall(function() return require("portals").through() end)
+		if okp and t ~= nil and type(t.to) == "table" and t.to.cell ~= nil and math.floor(t.to.cell / 0x10000) == block then
+			local name = string.gsub(tostring(t.name or "a portal"), "^Portal to ", "")
+			return "in " .. name .. " (I came in through its portal)"
+		end
+		return "indoors, in a building or a dungeon I don't know the name of"
+	end
+	local ns = (block % 0x100) * 192 / UNIT + (p.y or 0) / UNIT - 101.95
+	local ew = math.floor(block / 0x100) * 192 / UNIT + (p.x or 0) / UNIT - 101.95
+	local best, bd = nil, NEAR
+	for _, s in ipairs(spots) do
+		C.breathe(0.2)
+		local dd = math.sqrt((s.ns - ns) ^ 2 + (s.ew - ew) ^ 2)
+		if dd < bd or dd == bd and best ~= nil and s.kind == "Town" then
+			best, bd = s, dd
+		end
+	end
+	return map(ns, ew) .. (best ~= nil and (", near " .. best.name) or "")
+end
+
+-- A tell's sender and words, or nil (the name may come wrapped in the chat's clickable tag).
+function SK.tell_of(text)
+	text = string.gsub(tostring(text or ""), "<Tell:[^>]*>", "")
+	text = string.gsub(text, "<\\Tell>", "")
+	return string.match(text, '^%s*%+?(.-) tells you, "(.*)"')
+end
+
+-- The tell is the word (alone, or with other words around it, case aside).
+function SK.asks(words)
+	local w = low(C.S.stalk_word)
+	if w == "" then
+		return false
+	end
+	words = " " .. string.gsub(low(words), "[^%w']+", " ") .. " "
+	return string.find(words, " " .. string.gsub(w, "[^%w']+", " ") .. " ", 1, true) ~= nil
+end
+
+C.on("chat.line", function(e)
+	if not C.loaded or e.kind == nil then
+		return
+	end
+	if e.kind == "allegiance" then
+		local n = string.match(string.gsub(tostring(e.text or ""), "<[^>]*>", ""), "^%s*%[?[^%]]*%]?%s*(.-) says,")
+		if n ~= nil and n ~= "" then
+			allegiance[low(n)] = true
+		end
+		return
+	end
+	if not C.S.stalk_on or e.kind ~= "tell" then
+		return
+	end
+	local name, words = SK.tell_of(e.text)
+	if name == nil or not SK.asks(words) then
+		return
+	end
+	if not SK.allowed(name) then
+		C.info("Stalk Me Mode: %s asked where you are and isn't allowed to (%s).", name, tostring(C.S.stalk_who))
+		return
+	end
+	local now = os.time()
+	if now < (asked[low(name)] or 0) then
+		return
+	end
+	asked[low(name)] = now + COOLDOWN
+	C.spawn("stalk", function()
+		task.sleep(0)
+		local ok, where = pcall(SK.where)
+		where = ok and where or "somewhere I can't read right now"
+		C.type(string.format("/tell %s, I'm %s.", name, where))
+		table.insert(SK.answered, 1, { name = name, at = os.date("%H:%M"), where = where })
+		while #SK.answered > 5 do
+			table.remove(SK.answered)
+		end
+		C.say("Stalk Me Mode: told %s you are %s.", name, where)
+	end)
+end)
+
+return SK

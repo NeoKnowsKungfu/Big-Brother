@@ -1,0 +1,880 @@
+-- The Gear Builder: reads the character (how it fights, its skills, its level and Arcane Lore), works out what
+-- gear it should be building towards, shows what it wears against that, and makes a loot profile of it that
+-- keeps only what the character can wield and activate. Its own window; opened from the Loot tab.
+
+local C = require("core")
+local T = require("tank")
+local N = require("lootwords")
+local G = { char = nil, worn = nil, rows = {}, picked = nil, status = "Press Read Character", changed = true }
+
+-- What fights, by the skill: its number (Skill), the kind of weapon and the item class of it.
+local FIGHT = {
+	{ "Void Magic", 43, "magic" }, { "War Magic", 34, "magic" },
+	{ "Two Handed Combat", 41, "melee" }, { "Heavy Weapons", 44, "melee" }, { "Light Weapons", 45, "melee" },
+	{ "Finesse Weapons", 46, "melee" }, { "Missile Weapons", 47, "missile" },
+}
+local WEAPON = { magic = { 31, "Caster" }, melee = { 1, "Melee weapon" }, missile = { 9, "Missile weapon" } }
+-- The words a skill's cantrips are known by (Legendary ... ).
+local CANTRIP = {
+	["Void Magic"] = "Void Magic", ["War Magic"] = "War Magic", ["Life Magic"] = "Life Magic",
+	["Creature Enchantment"] = "Creature Enchantment", ["Item Enchantment"] = "Item Enchantment",
+	["Two Handed Combat"] = "Two Handed", ["Heavy Weapons"] = "Heavy Weapon", ["Light Weapons"] = "Light Weapon",
+	["Finesse Weapons"] = "Finesse Weapon", ["Missile Weapons"] = "Missile Weapon", ["Summoning"] = "Summoning",
+	["Mana Conversion"] = "Mana Conversion", ["Arcane Lore"] = "Arcane", ["Dual Wield"] = "Dual Wield", ["Shield"] = "Shield",
+	["Sneak Attack"] = "Sneak Attack", ["Recklessness"] = "Recklessness", ["Dirty Fighting"] = "Dirty Fighting",
+	["Healing"] = "Healing", ["Melee Defense"] = "Invulnerability", ["Missile Defense"] = "Impregnability",
+	["Magic Defense"] = "Magic Resistance",
+}
+G.CANTRIP = CANTRIP
+-- Skills that help whatever the build, when trained.
+local SUPPORT = { "Life Magic", "Creature Enchantment", "Item Enchantment", "Summoning", "Mana Conversion", "Arcane Lore", "Dual Wield", "Shield",
+	"Sneak Attack", "Recklessness", "Dirty Fighting", "Healing" }
+local DEFENSE = { "Melee Defense", "Missile Defense", "Magic Defense" }
+-- The attributes a way of fighting leans on.
+local ATTRS = {
+	["Void Magic"] = { "Focus", "Willpower" }, ["War Magic"] = { "Focus", "Willpower" },
+	["Two Handed Combat"] = { "Strength", "Endurance" }, ["Heavy Weapons"] = { "Strength", "Endurance" },
+	["Light Weapons"] = { "Coordination", "Quickness" }, ["Finesse Weapons"] = { "Quickness", "Coordination" },
+	["Missile Weapons"] = { "Coordination", "Quickness" },
+}
+-- The set a way of fighting starts from (a guess: any set can be chosen, by name or number).
+-- (The Conquest wiki's starter suit: Adept for mages, Hearty for melee, Dexterous for archers, with 5 Defender pieces.)
+local SET_FOR = { magic = 14, melee = 19, missile = 20 }
+local DEFENDER = 16
+-- Imbues: the rends, and crit strike, crippling blow and armor rend (ImbuedEffectType flags).
+local ELEMENT_RENDS, NETHER_REND, STRIKES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x100 + 0x200, 0x4000, 0x1 + 0x2 + 0x4
+local MARK = "[Gear] "
+
+-- Saved for the character: what was turned off, the numbers, the set, the player's own wishes, the file's name.
+local function saved()
+	local s = store.character.bigbrother_gear
+	if type(s) ~= "table" then
+		s = { off = {}, on = {}, n = {}, set = nil, mine = {}, file = nil, keep = true, made = {} }
+		store.character.bigbrother_gear = s
+	end
+	return s
+end
+local function save()
+	store.character.bigbrother_gear = saved()
+end
+
+-- Conditions, as loot files have them.
+local function spell(p) return { 0, { p } } end
+local function named(p) return { 1, { p, "1" } } end
+local function class(n) return { 7, { tostring(n) } } end
+local function at_least(v, k) return { 3, { tostring(v), tostring(k) } } end
+local function at_most(v, k) return { 2, { tostring(v), tostring(k) } } end
+local function exactly(v, k) return { 12, { tostring(v), tostring(k) } } end
+local function flags(v, k) return { 11, { tostring(v), tostring(k) } } end
+local function decimal(v, k) return { 5, { string.format("%.4f", v), tostring(k) } } end
+
+-- The character -------------------------------------------------------------------------------------
+
+function G.read_char()
+	local skills = {}
+	local by_id = {}
+	for _, sk in ipairs(game.player.skills or {}) do
+		if sk.name ~= nil then
+			skills[sk.name] = { value = sk.current or sk.base or 0, base = sk.base or sk.current or 0, training = sk.training or "untrained", id = sk.id }
+			if sk.id ~= nil then
+				by_id[sk.id] = sk.name
+			end
+		end
+	end
+	local best = nil
+	for _, f in ipairs(FIGHT) do
+		local s = skills[f[1]]
+		if s ~= nil and (s.training == "specialized" or s.training == "trained") then
+			local rank = (s.training == "specialized" and 100000 or 0) + s.value
+			if best == nil or rank > best.rank then
+				best = { name = f[1], id = f[2], role = f[3], value = s.value, training = s.training, rank = rank }
+			end
+		end
+	end
+	local arcane = skills["Arcane Lore"]
+	local attrs = {}
+	-- By name, as the host gives them (strength ... self; health, stamina, mana).
+	for _, a in ipairs(game.player.attributes or {}) do
+		attrs[string.lower(tostring(a.name or a.id))] = a
+	end
+	local vitals = {}
+	for _, v in ipairs(game.player.vital_stats or {}) do
+		vitals[string.lower(tostring(v.name or v.id))] = v
+	end
+	local ok, heritage = pcall(game.player_int, 188)
+	local al = game.player.allegiance
+	local defense = 0
+	for _, d in ipairs(DEFENSE) do
+		local sk = skills[d]
+		if sk ~= nil and sk.training ~= "untrained" then
+			defense = math.max(defense, sk.value)
+		end
+	end
+	G.char = { name = game.player.name or "?", level = game.player.level or 1, skills = skills, by_id = by_id, fight = best,
+		arcane = arcane and arcane.value or 0, attrs = attrs, vitals = vitals, heritage = ok and heritage or nil,
+		rank = al and al.rank or 0, defense = defense }
+	return G.char
+end
+
+-- How the character reads, in a line.
+function G.summary()
+	local c = G.char
+	if c == nil then
+		return "Press Read Character: Big Brother reads your skills and what you wear."
+	end
+	local f = c.fight
+	local also = {}
+	for _, n in ipairs(SUPPORT) do
+		local s = c.skills[n]
+		if s ~= nil and s.training == "specialized" and (f == nil or f.name ~= n) then
+			also[#also + 1] = n
+		end
+	end
+	return string.format("%s, level %d. %s.%s  Arcane Lore %d.", c.name, c.level,
+		f and string.format("Fights with %s (%s, %d)", f.name, f.training, f.value) or "No fighting skill trained",
+		#also > 0 and ("  Also specialized: " .. table.concat(also, ", ") .. ".") or "", c.arcane)
+end
+
+-- What to build towards ------------------------------------------------------------------------------
+
+-- Each wish: { id, group, text (with %d for its number), on, where ("weapon", "wear" or "any"), reqs(n), n, why }.
+local function wishes()
+	local c, s = G.char, saved()
+	local out = {}
+	local function add(w)
+		out[#out + 1] = w
+	end
+	if c == nil then
+		return out
+	end
+	local f = c.fight
+	if f ~= nil then
+		local wp = WEAPON[f.role]
+		local imbue, imbue_words = STRIKES + ELEMENT_RENDS, "a rend or imbue"
+		if f.name == "Void Magic" then
+			imbue, imbue_words = NETHER_REND + STRIKES, "Nether rend or an imbue"
+		end
+		add({ id = "wpn_leg", group = "Weapon", text = wp[2] .. " with a Legendary cantrip", where = "weapon",
+			reqs = function() return { spell("^Legendary ") } end, why = "the best weapons carry Legendary spells" })
+		add({ id = "wpn_slayer", group = "Weapon", text = wp[2] .. " with a slayer", where = "weapon",
+			reqs = function() return { at_least(1, 166) } end, why = "extra damage against one kind of monster" })
+		add({ id = "wpn_imbue", group = "Weapon", text = wp[2] .. " with " .. imbue_words, where = "weapon",
+			reqs = function() return { flags(imbue, 179) } end, why = f.name == "Void Magic" and "void mages need no rend to start; on Conquest Onyx adds Void Rend as a second imbue"
+				or "one main imbue (a rend, Fire Opal, Sunstone or Black Opal); secondary gems stack on it" })
+		if f.role == "magic" then
+			add({ id = "wpn_bonus", group = "Weapon", text = wp[2] .. " with a damage bonus of %d%% or more", where = "weapon", n = 10,
+				reqs = function(n)
+					local r = { decimal(1 + n / 100, 152) }
+					if f.name == "Void Magic" then
+						r[#r + 1] = exactly(1024, 45)
+					end
+					return r
+				end, why = f.name == "Void Magic" and "a Nether caster's damage bonus is your spells' damage" or "a caster's damage bonus is your spells' damage" })
+		else
+			add({ id = "wpn_dmg", group = "Weapon", text = wp[2] .. " of %d or more damage", where = "weapon", n = 50, on = false,
+				reqs = function(n) return { at_least(n, 218103842) } end, why = "its most damage, before buffs" })
+		end
+	end
+	local set = s.set or (f and SET_FOR[f.role]) or 16
+	local set_name = N.SETS[set] or ("set " .. set)
+	add({ id = "set", group = "Armor set", text = set_name .. " armor", where = "wear",
+		reqs = function() return { exactly(set, 265), class(2) } end, why = "a whole set adds its bonus; pick the set on the right" })
+	add({ id = "set_leg", group = "Armor set", text = set_name .. " armor with a Legendary cantrip", where = "wear",
+		reqs = function() return { exactly(set, 265), class(2), spell("^Legendary ") } end, why = "set pieces worth tinkering" })
+	if set ~= DEFENDER then
+		add({ id = "set_def", group = "Armor set", text = "Defender's armor (5 for a starter suit)", where = "wear",
+			reqs = function() return { exactly(DEFENDER, 265), class(2) } end, why = "the wiki's starter suit: 5 Defender pieces with a 4-piece class set" })
+	end
+	add({ id = "wards", group = "Cantrips", text = "Legendary elemental wards (all 7)", where = "any", distinct = 7,
+		reqs = function() return { spell("^Legendary .*Ward$") } end, why = "the wiki's starter suit has all 7 wards, mostly on jewelry" })
+	local function cantrip(skill, group, on, why)
+		local words = CANTRIP[skill]
+		if words ~= nil then
+			add({ id = "c_" .. string.gsub(skill, "%W", ""), group = group, text = "Legendary " .. skill .. " cantrip", where = "any", on = on,
+				reqs = function() return { spell("^Legendary .*" .. words) } end, why = why })
+		end
+	end
+	if f ~= nil then
+		cantrip(f.name, "Cantrips", true, "raises " .. f.name .. ", what you fight with")
+		for _, a in ipairs(ATTRS[f.name] or {}) do
+			add({ id = "a_" .. a, group = "Cantrips", text = "Legendary " .. a, where = "any",
+				reqs = function() return { spell("^Legendary " .. a) } end, why = f.name .. " leans on " .. a })
+		end
+	end
+	for _, d in ipairs(DEFENSE) do
+		local sk = c.skills[d]
+		if sk ~= nil and sk.training ~= "untrained" then
+			cantrip(d, "Cantrips", true, "your " .. string.lower(d))
+		end
+	end
+	local others = {}
+	for _, x in ipairs(FIGHT) do
+		others[#others + 1] = x[1]
+	end
+	for _, n in ipairs(SUPPORT) do
+		others[#others + 1] = n
+	end
+	for _, n in ipairs(others) do
+		local sk = c.skills[n]
+		if sk ~= nil and sk.training ~= "untrained" and (f == nil or f.name ~= n) then
+			cantrip(n, "Cantrips", sk.training == "specialized", "you have " .. n .. " " .. sk.training)
+		end
+	end
+	for _, r in ipairs({ { 370, "Damage rating" }, { 374, "Crit damage rating" }, { 371, "Damage resist rating" }, { 375, "Crit damage resist rating" } }) do
+		add({ id = "r_" .. r[1], group = "Ratings", text = r[2] .. " %d or more", where = "any", n = 1,
+			reqs = function(n) return { at_least(n, r[1]) } end, why = "ratings add up across everything you wear" })
+	end
+	-- The player's own, for what BigBrother doesn't know (and what new content brings).
+	for i, m in ipairs(s.mine) do
+		add({ id = "m_" .. i, group = "Yours", text = m.text, where = m.where, mine = i, n = m.n,
+			reqs = function(n)
+				if m.kind == "spell" then
+					return { spell(m.words) }
+				elseif m.kind == "name" then
+					return { named(m.words) }
+				elseif m.kind == "set" then
+					return { exactly(m.n, 265) }
+				end
+				return { at_least(n, m.key) }
+			end, why = "added by you" })
+	end
+	for _, w in ipairs(out) do
+		if s.n[w.id] ~= nil and w.n ~= nil and w.mine == nil then
+			w.n = s.n[w.id]
+		end
+		local default = w.on ~= false
+		w.on = default and not s.off[w.id] or not default and s.on[w.id] == true
+	end
+	return out
+end
+
+-- What is worn --------------------------------------------------------------------------------------
+
+-- Each worn item appraised: { name, class, ints, floats, spells (names) }. Inside a task.
+function G.read_worn()
+	local me = game.player.id
+	local out = {}
+	for _, it in ipairs(game.inventory.items()) do
+		if it.wielder ~= nil and it.wielder == me then
+			local ok, a = pawait(act.appraise(it.id))
+			local names = {}
+			for _, sid in ipairs(ok and a and a.spells or {}) do
+				local sp = type(sid) == "number" and sid > 0 and sid < 0x80000000 and magic.spell(sid) or nil
+				if sp ~= nil and sp.name ~= nil then
+					names[#names + 1] = sp.name
+				end
+			end
+			out[#out + 1] = { name = it.name or "?", class = it.class, class_id = it.class_id, ints = ok and a and a.ints or {},
+				floats = ok and a and a.floats or {}, spells = names }
+		end
+	end
+	G.worn = out
+	return out
+end
+
+local CLASS_OF = { Armor = 2, Clothing = 3, Jewelry = 4, WandStaffOrb = 31, MeleeWeapon = 1, MissileWeapon = 9 }
+-- Whether a worn item meets one condition (the wield conditions are not asked: it is worn).
+local function meets(q, it)
+	local k, b = q[1], q[2]
+	local function int(key) return tonumber(it.ints[tonumber(key)] or 0) or 0 end
+	if k == 0 then
+		for _, s in ipairs(it.spells) do
+			local ok, hit = pcall(string.find, s, b[1])
+			if ok and hit then
+				return true
+			end
+		end
+		return false
+	elseif k == 1 then
+		return string.find(string.lower(it.name), string.lower(b[1]), 1, true) ~= nil
+	elseif k == 7 then
+		return (it.class_id or CLASS_OF[it.class or ""]) == tonumber(b[1])
+	elseif k == 3 then
+		return int(b[2]) >= tonumber(b[1])
+	elseif k == 2 then
+		return int(b[2]) <= tonumber(b[1])
+	elseif k == 12 then
+		return int(b[2]) == tonumber(b[1])
+	elseif k == 11 then
+		return bit32.band(int(b[2]), tonumber(b[1])) ~= 0
+	elseif k == 5 then
+		return (tonumber(it.floats[tonumber(b[2])] or 0) or 0) >= tonumber(b[1]) - 0.00005
+	end
+	return false
+end
+local function is_weapon(it)
+	local c = it.class_id or CLASS_OF[it.class or ""]
+	return c == 31 or c == 1 or c == 9
+end
+-- What is worn of a wish, in words.
+local function have(w)
+	if G.worn == nil then
+		return "?"
+	end
+	local reqs = w.reqs(w.n)
+	local hits, names, sum = 0, {}, 0
+	for _, it in ipairs(G.worn) do
+		if (w.where ~= "weapon" or is_weapon(it)) and (w.where ~= "wear" or not is_weapon(it)) then
+			local all = true
+			for _, q in ipairs(reqs) do
+				all = all and meets(q, it)
+			end
+			if all then
+				hits = hits + 1
+				names[#names + 1] = it.name
+			end
+		end
+	end
+	if w.distinct ~= nil then
+		-- How many different spells of it are worn.
+		local seen, n = {}, 0
+		local pat = reqs[1][2][1]
+		for _, it in ipairs(G.worn) do
+			for _, s in ipairs(it.spells) do
+				local ok, hit = pcall(string.find, s, pat)
+				if ok and hit and not seen[s] then
+					seen[s], n = true, n + 1
+				end
+			end
+		end
+		return string.format("%d of %d", n, w.distinct)
+	elseif w.group == "Ratings" then
+		local key = tonumber(reqs[1][2][2])
+		for _, it in ipairs(G.worn) do
+			sum = sum + (tonumber(it.ints[key] or 0) or 0)
+		end
+		return sum > 0 and string.format("%d in all", sum) or "none"
+	elseif hits == 0 then
+		return "missing"
+	elseif w.group == "Armor set" then
+		return string.format("%d piece%s", hits, hits == 1 and "" or "s")
+	end
+	return hits == 1 and names[1] or string.format("%d items", hits)
+end
+
+-- The wishes (turned on) an appraised item meets: { name, class, ints, floats, spells (names) }. Answers their words.
+function G.matches(it)
+	if G.char == nil then
+		G.read_char()
+	end
+	local out = {}
+	for _, w in ipairs(wishes()) do
+		if w.on and (w.where ~= "weapon" or is_weapon(it)) and (w.where ~= "wear" or not is_weapon(it)) then
+			local all = true
+			for _, q in ipairs(w.reqs(w.n)) do
+				all = all and meets(q, it)
+			end
+			if all then
+				out[#out + 1] = w.n and string.format(w.text, w.n) or w.text
+			end
+		end
+	end
+	return out
+end
+
+-- The rows of the window's list, and the wishes behind them.
+function G.list()
+	local rows, ws = {}, wishes()
+	for i, w in ipairs(ws) do
+		rows[i] = { w.on and "On" or "Off", w.group, w.n and string.format(w.text, w.n) or w.text, have(w), w.why }
+	end
+	G.wished = ws
+	return rows
+end
+
+-- The rules --------------------------------------------------------------------------------------------
+
+-- The conditions that keep only what the character can use: wielded by its skill or level, activated by
+-- its Arcane Lore. Answers a list of alternatives (a file's rule has no "or": each becomes a rule).
+-- An item's three wield requirements (each kind, what it names, how much) and what activates it: the
+-- property numbers the client reads them from.
+local TRIPLES = { { 158, 159, 160 }, { 270, 271, 272 }, { 273, 274, 275 } }
+local function usable(where)
+	local c = G.char
+	-- Arcane Lore can't be tinkered down, so it is kept to; a defense activation one only to the best defense (Copper and
+	-- Silver swap Melee and Missile Defense); rank and heritage are left out: Silk, Teak, Ebony, Porcelain and Satin fix those.
+	local function after(list)
+		list[#list + 1] = at_most(math.max(0, c.arcane), 109)
+		list[#list + 1] = at_most(math.max(0, c.defense), 115)
+		-- The second and third requirements: mostly a level, else a skill (by then most of yours are above your level).
+		list[#list + 1] = at_most(c.level, 272)
+		list[#list + 1] = at_most(c.level, 275)
+		return list
+	end
+	if where == "weapon" and c.fight ~= nil then
+		local wp = WEAPON[c.fight.role]
+		return { after({ class(wp[1]), exactly(c.fight.id, 159), at_most(c.fight.value, 160) }) }
+	end
+	local out = {
+		-- No wield requirement, or a level one.
+		after({ exactly(0, 158) }),
+		after({ exactly(7, 158), at_most(c.level, 160) }),
+	}
+	if where == "wear" then
+		for _, o in ipairs(out) do
+			table.insert(o, 1, class(2))
+		end
+	end
+	return out
+end
+
+-- The rules of every wish turned on; or nil and why.
+function G.rules()
+	if G.char == nil then
+		return nil, "press Read Character first"
+	end
+	local out = {}
+	for _, w in ipairs(G.wished or wishes()) do
+		if w.on and (w.where ~= "weapon" or G.char.fight ~= nil) then
+			for _, u in ipairs(usable(w.where)) do
+				local reqs = {}
+				for _, q in ipairs(w.reqs(w.n)) do
+					reqs[#reqs + 1] = q
+				end
+				for _, q in ipairs(u) do
+					local dup = false
+					for _, h in ipairs(reqs) do
+						dup = dup or (h[1] == q[1] and h[2][1] == q[2][1] and h[2][2] == q[2][2])
+					end
+					if not dup then
+						reqs[#reqs + 1] = q
+					end
+				end
+				out[#out + 1] = { name = MARK .. (w.n and string.format(w.text, w.n) or w.text), action = 1, reqs = reqs }
+			end
+		end
+	end
+	if #out == 0 then
+		return nil, "turn something on first"
+	end
+	return out
+end
+
+-- What stands between the character and an item --------------------------------------------------------
+
+local ATTR_NAMES = { "Strength", "Endurance", "Quickness", "Coordination", "Focus", "Self" }
+local VITAL_NAMES = { [1] = "Health", [3] = "Stamina", [5] = "Mana" }
+local HERITAGES = { "Aluvian", "Gharu'ndim", "Sho", "Viamontian", "Umbraen", "Gear Knight", "Tumerok", "Lugian", "Empyrean", "Penumbraen",
+	"Undead", "Olthoi", "Olthoi (acid)" }
+-- The salvage that turns a heritage activation requirement into one heritage (Item Tinkering).
+local HERITAGE_SALVAGE = { [1] = "Teak", [2] = "Ebony", [3] = "Porcelain", [4] = "Satin" }
+local MELEE_D, MISSILE_D = 6, 7
+
+local function skill_by_id(id)
+	local c = G.char
+	local name = c.by_id[id]
+	return name, name and c.skills[name]
+end
+local function raise_tip(name, short, base)
+	local sk = G.char.skills[name]
+	if sk == nil or sk.training == "untrained" then
+		return "train " .. name .. " first, then raise it " .. short .. " more"
+	end
+	return base and string.format("raise %s's base by %d (experience or skill augmentations; buffs don't count)", name, short)
+		or string.format("raise %s by %d: experience, buffs, or gear with its cantrips", name, short)
+end
+
+-- Each requirement of an appraised item: { what, needs, have, ok, advice }.
+function G.check(a, name)
+	local c = G.char
+	local ints = a.ints or {}
+	local out = {}
+	local function line(what, needs, have, ok, advice)
+		out[#out + 1] = { what, tostring(needs), tostring(have), ok, ok and "" or advice }
+	end
+	for _, t in ipairs(TRIPLES) do
+		local kind, sid, d = ints[t[1]], ints[t[2]], ints[t[3]]
+		if kind ~= nil and kind ~= 0 and d ~= nil then
+			if kind == 1 or kind == 2 then
+				local sname, sk = skill_by_id(sid)
+				sname = sname or ("skill " .. tostring(sid))
+				local have = sk and (kind == 2 and sk.base or sk.value) or 0
+				line("Wield: " .. (kind == 2 and "base " or "") .. sname, d, have, have >= d, raise_tip(sname, d - have, kind == 2) ..
+					". No salvage lowers a wield requirement")
+			elseif kind == 3 or kind == 4 then
+				local an = ATTR_NAMES[sid] or ("attribute " .. tostring(sid))
+				local at = c.attrs[string.lower(an)]
+				local have = at and (kind == 4 and at.base or at.current) or 0
+				line("Wield: " .. (kind == 4 and "base " or "") .. an, d, have, have >= d, string.format("raise %s by %d", an, d - have))
+			elseif kind == 5 or kind == 6 then
+				local vn = VITAL_NAMES[sid] or ("vital " .. tostring(sid))
+				local v = c.vitals[string.lower(vn)]
+				local have = v and (kind == 6 and v.base or v.current) or 0
+				line("Wield: " .. (kind == 6 and "base " or "") .. "max " .. vn, d, have, have >= d, string.format("raise your maximum %s by %d", vn, d - have))
+			elseif kind == 7 then
+				line("Wield: level", d, c.level, c.level >= d, string.format("reach level %d (%d to go)", d, d - c.level))
+			elseif kind == 8 then
+				local sname, sk = skill_by_id(sid)
+				sname = sname or ("skill " .. tostring(sid))
+				local tr = sk and sk.training or "untrained"
+				local rank = tr == "specialized" and 3 or tr == "trained" and 2 or 1
+				line("Wield: " .. sname .. " " .. (d >= 3 and "specialized" or "trained"), d >= 3 and "specialized" or "trained", tr, rank >= d,
+					(d >= 3 and "specialize " or "train ") .. sname)
+			elseif kind == 12 then
+				local mine = c.heritage
+				line("Wield: heritage", HERITAGES[d] or d, HERITAGES[mine or 0] or "?", mine == d, "only that heritage can wield it; no salvage changes a wield heritage")
+			else
+				line("Wield: requirement " .. kind, d, "?", true, "")
+			end
+		end
+	end
+	local lore = ints[109]
+	G.last_lore = lore ~= nil and lore > 0 and { lore = lore, name = name } or G.last_lore
+	if lore ~= nil and lore > 0 then
+		line("Activate: Arcane Lore", lore, c.arcane, c.arcane >= lore, string.format(
+			"raise Arcane Lore by %d: %s, Arcane Enlightenment buffs, a Legendary Arcane Prowess cantrip in your gear, or a Trapped Virindi Essence (Gearcrafting, +8 to +40). No salvage lowers it",
+			lore - c.arcane, (c.skills["Arcane Lore"] and c.skills["Arcane Lore"].training ~= "untrained") and "specialize it or add experience" or "train or specialize it"))
+	end
+	local rank = ints[110]
+	if rank ~= nil and rank > 0 then
+		line("Activate: allegiance rank", rank, c.rank, c.rank >= rank, "tinker it with Silk salvage (Item Tinkering): it removes the rank requirement")
+	end
+	local h = ints[188]
+	if h ~= nil and h ~= 0 then
+		local fix = c.heritage and HERITAGE_SALVAGE[c.heritage]
+		line("Activate: heritage", HERITAGES[h] or h, HERITAGES[c.heritage or 0] or "?", c.heritage == h,
+			fix and ("tinker it with " .. fix .. " salvage (Item Tinkering): it changes the requirement to " .. HERITAGES[c.heritage])
+				or "only Teak, Ebony, Porcelain and Satin change it, to Aluvian, Gharu'ndim, Sho and Viamontian")
+	end
+	local need, sid = ints[115], ints[176]
+	if need ~= nil and need > 0 then
+		local sname, sk = skill_by_id(sid)
+		sname = sname or ("skill " .. tostring(sid))
+		local have = sk and sk.value or 0
+		local advice = raise_tip(sname, need - have, false)
+		local other = sid == MISSILE_D and MELEE_D or sid == MELEE_D and MISSILE_D or nil
+		if other ~= nil then
+			local oname, osk = skill_by_id(other)
+			if osk ~= nil and osk.value >= need then
+				advice = string.format("tinker it with %s salvage (Item Tinkering): it makes it need %s instead, and yours is %d", sid == MISSILE_D and "Copper" or "Silver", oname, osk.value)
+			end
+		end
+		line("Activate: " .. sname, need, have, have >= need, advice)
+	end
+	for _, p in ipairs({ { 258, 257, ATTR_NAMES, "attrs" }, { 260, 259, VITAL_NAMES, "vitals" } }) do
+		local n, id = ints[p[1]], ints[p[2]]
+		if n ~= nil and n > 0 then
+			local nm = p[3][id] or "?"
+			local v = p[4] == "attrs" and c.attrs[string.lower(nm)] or c.vitals[string.lower(nm)]
+			local have = v and v.current or 0
+			line("Activate: " .. nm, n, have, have >= n, string.format("raise %s by %d", nm, n - have))
+		end
+	end
+	local tinks = ints[171]
+	if tinks ~= nil and tinks > 0 then
+		line("Tinkered", tinks .. " of 20", "", true, "")
+	end
+	if #out == 0 then
+		line("Requirements", "none", "", true, "")
+	end
+	return out
+end
+
+-- The selected item checked, into the window; inside a task.
+function G.check_selected()
+	local o = game.selection()
+	if o == nil then
+		G.status = "Select an item first: click it in your pack, on a corpse or on the ground."
+		G.changed = true
+		return
+	end
+	if G.char == nil then
+		G.read_char()
+	end
+	local ok, a = pawait(act.appraise(o.id))
+	if not ok or type(a) ~= "table" then
+		G.status = "Couldn't appraise " .. tostring(o.name) .. ": " .. tostring(a)
+		G.changed = true
+		return
+	end
+	local lines = G.check(a, o.name)
+	local blocked = 0
+	G.checked = {}
+	for i, l in ipairs(lines) do
+		if not l[4] then
+			blocked = blocked + 1
+		end
+		G.checked[i] = { l[4] and "Yes" or "No", l[1], l[2], l[3], l[5] }
+	end
+	G.status = blocked == 0 and string.format("%s: you can use it.", tostring(o.name))
+		or string.format("%s: %d thing%s in the way (see What to do).", tostring(o.name), blocked, blocked == 1 and "" or "s")
+	G.changed = true
+end
+
+-- The window ------------------------------------------------------------------------------------------
+
+local win = nil
+local KINDS = { "Spell name has", "Item name has", "Set number is", "Number at least" }
+local WHERES = { "Anything you can use", "Armor", "Your weapon" }
+local WHERE_OF = { ["Anything you can use"] = "any", ["Armor"] = "wear", ["Your weapon"] = "weapon" }
+local typed = { kind = KINDS[1], words = "", key = 370, n = 1, where = WHERES[1] }
+
+local function set_names()
+	local out, ids = {}, {}
+	for id in pairs(N.SETS) do
+		ids[#ids + 1] = id
+	end
+	table.sort(ids)
+	for _, id in ipairs(ids) do
+		out[#out + 1] = N.SETS[id]
+	end
+	return out, ids
+end
+
+function G.file_name()
+	local s = saved()
+	return s.file or ((string.gsub(game.player.name or "My", "[^%w]", "")) .. "-Gear")
+end
+
+local function node(id)
+	return win ~= nil and win:get(id) or nil
+end
+function G.refresh()
+	if win == nil then
+		return
+	end
+	node("gb_who").text = G.summary()
+	node("gb_status").text = G.status
+	node("gb_list").rows = G.list()
+	node("gb_check").rows = G.checked or {}
+	G.changed = false
+end
+
+function G.open()
+	if win ~= nil then
+		win:show()
+		return
+	end
+	local s = saved()
+	if G.char == nil then
+		G.read_char()
+	end
+	local names, ids = set_names()
+	local cur = N.SETS[s.set or 0] or names[1]
+	if s.set == nil and G.char ~= nil and G.char.fight ~= nil then
+		cur = N.SETS[SET_FOR[G.char.fight.role]] or cur
+	end
+	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 58, resizable = true,
+		ui.label{ id = "gb_who", text = G.summary(), color = "#8FC7F0" },
+		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.label{ id = "gb_status", text = G.status, grow = 1 } },
+		ui.list{ id = "gb_list", columns = { { title = "", grow = 0 }, { title = "Kind", grow = 1 }, { title = "Building towards", grow = 3 },
+			{ title = "You wear now", grow = 2 }, { title = "Why", grow = 3 } }, rows = G.list(), height = 16 },
+		ui.row{ ui.button{ id = "gb_toggle", text = "Turn On/Off" }, ui.number{ id = "gb_n", text = "Its number", value = 1, min = 0, max = 100000, step = 1 },
+			ui.choice{ id = "gb_set", text = "Armor set", options = names, value = cur }, ui.button{ id = "gb_mine_remove", text = "Remove Mine" } },
+		ui.group{ title = "Can I use it? Select an item in the game, then check it",
+			ui.row{ ui.button{ id = "gb_check_btn", text = "Check Selected Item" },
+				ui.label{ text = "Wield and activation requirements against yours, and what would get you there: skill, level, or the salvage that changes a requirement.", color = "#A8A29A", grow = 1 } },
+			ui.list{ id = "gb_check", columns = { { title = "OK", grow = 0 }, { title = "Requirement", grow = 2 }, { title = "Needs", grow = 1 },
+				{ title = "You", grow = 1 }, { title = "What to do", grow = 6 } }, rows = G.checked or {}, height = 6 } },
+		ui.group{ title = "Add your own (for anything Big Brother doesn't know yet)",
+			ui.row{ ui.choice{ id = "gb_kind", text = "", options = KINDS, value = typed.kind },
+				ui.input{ id = "gb_words", text = "Words", value = "", placeholder = "Legendary Void, Shadow, ...", grow = 1 },
+				ui.number{ id = "gb_key", text = "Property", value = typed.key, min = 1, max = 999999999, step = 1 },
+				ui.number{ id = "gb_value", text = "At least / set", value = typed.n, min = 0, max = 100000000, step = 1 } },
+			ui.row{ ui.choice{ id = "gb_where", text = "On", options = WHERES, value = typed.where }, ui.button{ id = "gb_add", text = "Add" },
+				ui.label{ text = "Property numbers: see Edit Rules' list, e.g. 370 damage rating, 28 armor level.", color = "#A8A29A", grow = 1 } } },
+		ui.group{ title = "Make a loot profile of what is turned on",
+			ui.row{ ui.input{ id = "gb_file", text = "Profile name", value = G.file_name(), grow = 1 },
+				ui.toggle{ id = "gb_keep", text = "Then your usual loot file's rules", value = s.keep ~= false } },
+			ui.row{ ui.button{ id = "gb_make", text = "Make Profile and Use It" }, ui.button{ id = "gb_close", text = "Close" },
+				ui.label{ text = "Keeps only what you can wield and activate, by your skill, level and Arcane Lore. Your current file is not changed.",
+					color = "#A8A29A", grow = 1 } } },
+	}
+	win:show()
+	G.sets = ids
+	if G.worn == nil then
+		C.spawn("gear", G.read)
+	end
+end
+
+-- The character and its gear read anew; inside a task.
+function G.read()
+	G.status = "Reading your skills and what you wear..."
+	G.changed = true
+	G.read_char()
+	local ok, err = pcall(G.read_worn)
+	G.status = ok and string.format("Read %d worn items.", #(G.worn or {})) or ("Couldn't read what you wear: " .. tostring(err))
+	G.changed = true
+end
+
+local function picked()
+	return G.wished and G.wished[G.picked or 0] or nil
+end
+
+function G.clicked(e)
+	if e.window ~= "gear" then
+		return false
+	end
+	local s = saved()
+	local id = e.id
+	if id == "gb_read" then
+		C.spawn("gear", G.read)
+	elseif id == "gb_check_btn" then
+		C.spawn("gear", G.check_selected)
+	elseif id == "gb_toggle" then
+		local w = picked()
+		if w == nil then
+			C.say("Gear Builder: click a row first.")
+		else
+			if w.on then
+				s.off[w.id], s.on[w.id] = true, nil
+			else
+				s.off[w.id], s.on[w.id] = nil, true
+			end
+			save()
+			G.changed = true
+		end
+	elseif id == "gb_mine_remove" then
+		local w = picked()
+		if w == nil or w.mine == nil then
+			C.say("Gear Builder: click one of yours (Kind: Yours) first.")
+		else
+			table.remove(s.mine, w.mine)
+			save()
+			G.picked = nil
+			G.changed = true
+		end
+	elseif id == "gb_add" then
+		local where = WHERE_OF[typed.where] or "any"
+		local m = { kind = ({ ["Spell name has"] = "spell", ["Item name has"] = "name", ["Set number is"] = "set", ["Number at least"] = "int" })[typed.kind],
+			words = string.match(typed.words or "", "^%s*(.-)%s*$"), key = math.floor(typed.key or 0), n = math.floor(typed.n or 0), where = where }
+		if (m.kind == "spell" or m.kind == "name") and m.words == "" then
+			C.say("Gear Builder: type the words first.")
+			return true
+		end
+		if m.kind == "spell" then
+			m.text = "Spell named " .. m.words
+		elseif m.kind == "name" then
+			m.text = "Item named " .. m.words
+		elseif m.kind == "set" then
+			m.text = (N.SETS[m.n] or ("Set number " .. m.n)) .. " pieces"
+		else
+			m.text = (N.of(N.INTS, m.key) or ("Property " .. m.key)) .. " %d or more"
+		end
+		table.insert(s.mine, m)
+		save()
+		G.changed = true
+		C.say("Gear Builder: added %s.", m.kind == "int" and string.format(m.text, m.n) or m.text)
+	elseif id == "gb_make" then
+		local rules, why = G.rules()
+		if rules == nil then
+			C.say("Gear Builder: %s.", why)
+			return true
+		end
+		-- The field as it reads now (a typed name may not have been sent as a change yet).
+		local typed_name = node("gb_file") and node("gb_file").value
+		if type(typed_name) == "string" and string.match(typed_name, "%S") then
+			s.file = typed_name
+			save()
+		end
+		local name = string.match(s.file or G.file_name(), "^%s*(.-)%s*$")
+		local full = string.lower(string.sub(name, -4)) == ".utl" and name or name .. ".utl"
+		G.status = "Making " .. full .. "..."
+		G.changed = true
+		C.spawn("gear", function()
+			local ok, said = T.ask("bb_loot", { what = "create", to = name, rules = rules, keep = s.keep ~= false, replace = s.made[full] == true })
+			-- Tank makes it over some frames; asked how it went until it is done.
+			if ok then
+				ok, said = false, "Tank did not finish making it"
+				for _ = 1, 120 do
+					task.sleep(500)
+					local asked, st = T.ask("bb_loot", { what = "made" })
+					if asked and type(st) == "table" and st.done then
+						ok, said = st.ok, st.said
+						break
+					end
+				end
+			end
+			if not ok and string.find(tostring(said), "nothing to do", 1, true) then
+				said = "Tank needs updating: install the Tank that came with this Big Brother"
+			end
+			if ok then
+				s.made[full] = true
+				save()
+			end
+			G.status = ok and ("Done: " .. tostring(said) .. ". Edit Rules on the Loot tab shows them; Test Selected Item tries one.") or ("Not made: " .. tostring(said))
+			C.say("Gear Builder: %s.", tostring(said))
+			G.changed = true
+			require("loot").read()
+		end)
+	elseif id == "gb_close" then
+		win:close()
+		win = nil
+	end
+	return true
+end
+
+function G.change(e)
+	if e.window ~= "gear" then
+		return false
+	end
+	local s = saved()
+	local id, v = e.id, e.value
+	if id == "gb_n" then
+		local w = picked()
+		if w ~= nil and w.n ~= nil then
+			if w.mine ~= nil then
+				s.mine[w.mine].n = v
+			else
+				s.n[w.id] = v
+			end
+			save()
+			G.changed = true
+		end
+	elseif id == "gb_set" then
+		local names, ids = set_names()
+		for i, n in ipairs(names) do
+			if n == v then
+				s.set = ids[i]
+			end
+		end
+		save()
+		G.changed = true
+	elseif id == "gb_kind" then
+		typed.kind = v
+	elseif id == "gb_words" then
+		typed.words = v or ""
+	elseif id == "gb_key" then
+		typed.key = v
+	elseif id == "gb_value" then
+		typed.n = v
+	elseif id == "gb_where" then
+		typed.where = v
+	elseif id == "gb_file" then
+		s.file = v
+		save()
+	elseif id == "gb_keep" then
+		s.keep = v == true
+		save()
+	end
+	return true
+end
+
+function G.selected(e)
+	if e.window ~= "gear" then
+		return false
+	end
+	if e.id == "gb_list" then
+		G.picked = e.rows and e.rows[1]
+		local w = picked()
+		if w ~= nil and w.n ~= nil and win ~= nil then
+			node("gb_n").value = w.n
+		end
+	end
+	return true
+end
+
+function G.closed(e)
+	if e.window == "gear" then
+		win = nil
+	end
+end
+
+-- Kept up to date while the window is open.
+function G.tick()
+	if win ~= nil and G.changed then
+		G.refresh()
+	end
+end
+
+return G

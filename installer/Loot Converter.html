@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loot File Converter for Pyreal 0.4.1</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--fg:#22252b;--soft:#5d636e;--line:#cfcbc2;--card:#fff;--go:#8a4b1f;--gofg:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1d23;--fg:#e9e6df;--soft:#a3a8b3;--line:#3d414c;--card:#24272f;--go:#d08a52;--gofg:#1b1d23}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px}
+h1{font-size:26px;margin:0 0 6px}p{margin:0 0 16px}.soft{color:var(--soft)}
+#drop{display:block;border:2px dashed var(--line);border-radius:10px;background:var(--card);padding:36px 20px;text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--go)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+section{margin-top:24px}button{font:inherit;font-weight:600;background:var(--go);color:var(--gofg);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+ul{padding-left:20px;margin:6px 0 0}details{margin-top:14px}summary{cursor:pointer;font-weight:600}.warn{border-left:3px solid var(--go);padding-left:12px}
+</style></head><body><main>
+<h1>Loot File Converter</h1>
+<p class="soft">Makes a VTank loot file (.utl) work in Tank on Pyreal 0.4.1. Nothing is uploaded: it all happens on this page.</p>
+<label id="drop"><input type="file" id="file" accept=".utl"><strong>Choose a .utl file</strong><br><span class="soft">or drop it here</span></label>
+<section id="out" aria-live="polite"></section>
+</main><script>
+// Rewrites a VTank loot profile so Pyreal 0.4.1 reads it as VTank would.
+var LC=(function(){
+var ICON=0x06000000, X=0x0D000000, MAXDMG=X+34, MAT=["Minor","Major","Epic","Legendary"];
+var LINES={0:1,1:2,2:2,3:2,4:2,5:2,6:1,7:1,8:1,9:3,10:1,11:2,12:2,13:2,14:5,15:6,16:6,17:2,1000:2,1001:1,1002:1,1003:1,1004:3,9999:1};
+function tiers(name,adds){return adds.map(function(a,i){return ["^"+MAT[i]+" "+name+"$",a];});}
+var BLOOD=tiers("Blood Thirst",[2,4,7,10]), CANTRIPS={};
+CANTRIPS[MAXDMG]=BLOOD; CANTRIPS[44]=BLOOD; CANTRIPS[28]=tiers("Impenetrability",[20,40,60,80]);
+CANTRIPS[29]=tiers("Defender",[.03,.05,.07,.09]); CANTRIPS[167772172]=CANTRIPS[62]=tiers("Heart Thirst",[.03,.05,.07,.09]);
+CANTRIPS[152]=tiers("Spirit Thirst",[.01,.03,.05,.07]);
+var LINK=tiers("Hermetic Link",[1.1,1.2,1.25,1.3]);
+function parse(text){
+ var L=text.replace(/\r\n/g,"\n").split("\n"), i=0, v=0, n;
+ if(L[0].trim()==="UTL"){v=parseInt(L[1],10);n=parseInt(L[2],10);i=3;if(v>1)throw new Error("This file is a newer kind than Pyreal reads.");}
+ else {n=parseInt(L[0],10);i=1;}
+ if(!/^\d+$/.test((v||L[0].trim()==="UTL")?L[2].trim():L[0].trim()))throw new Error("This isn't a VTank loot profile.");
+ var rules=[];
+ for(var r=0;r<n;r++){
+  if(i>=L.length)throw new Error("The file ends early, at rule "+(r+1)+".");
+  var name=L[i++]; if(v>=1)i++;
+  var p=L[i++].split(";").map(Number); if(p.length<2||p.some(isNaN))throw new Error("Rule "+(r+1)+" ("+name+") doesn't read.");
+  var cnt=null; if(p[1]===10)cnt=L[i++];
+  var reqs=[];
+  p.slice(2).forEach(function(t){
+   var b=[],k;
+   if(v>=1){var len=parseInt(L[i++],10);if(LINES[t]!==undefined){for(k=0;k<LINES[t];k++)b.push(L[i++]);}
+    else{var got=0;while(got<len&&i<L.length){b.push(L[i]);got+=L[i].length+2;i++;}}}
+   else{if(LINES[t]===undefined)throw new Error("Rule "+name+" uses a condition this old file kind can't hold.");for(k=0;k<LINES[t];k++)b.push(L[i++]);}
+   reqs.push([t,b]);});
+  rules.push({name:name,pri:p[0],act:p[1],cnt:cnt,reqs:reqs});
+ }
+ return {rules:rules,tail:L.slice(i)};
+}
+function num(x){return String(Math.round(x*1e6)/1e6);}
+function ratings(n){
+ var K=[370,371,374,375],out=[];
+ (function go(idx,left,acc){ if(left===0){out.push(acc.map(function(a){return [3,[String(a[1]),String(a[0])]];}));return;}
+  if(idx>=K.length)return; for(var v=0;v<=left;v++)go(idx+1,left-v,v?acc.concat([[K[idx],v]]):acc);})(0,n,[]);
+ return out;
+}
+// The ways one condition can be met, or a string saying why it can't be read.
+function ways(t,b){
+ var k=b.length>1?Number(b[1]):0;
+ if(t>=14&&t<=17)return "armor color";
+ if(t===6)return "damage share";
+ if(t===2003||t===2005){
+  var v=Number(String(b[0]).replace(",",".")),ty=t===2003?3:5,f=t===2003?function(x){return String(Math.ceil(x-1e-9));}:num;
+  var out=[[[ty,[f(v),b[1]]]]];
+  if(k===144)LINK.forEach(function(c){out.push([[5,[num(v/c[1]),b[1]]],[0,[c[0]]]]);});
+  else (CANTRIPS[k]||[]).forEach(function(c){out.push([[ty,[f(v-c[1]),b[1]]],[0,[c[0]]]]);});
+  return out;
+ }
+ if(t===2007){var n=Math.ceil(Number(b[0]));return n>=1&&n<=6?ratings(n):"total ratings";}
+ if(t===2001)return "calculated missile damage";
+ if(t>=2000&&t<9999)return "calculated damage";
+ if(t>=7000&&t<=7002)return "scroll check";
+ if(LINES[t]===undefined)return "unknown condition "+t;
+ if([2,3,11,12,13].indexOf(t)>=0&&k>=X){
+  var o=k-X;
+  if(o===0)return "item's internal type number";
+  if(o===26)return [[[t,[b[0],String(X)]]]];
+  if((o===1||o===41||o===42)&&t!==11&&Number(b[0])>0)return [[[t,[String(Number(b[0])+ICON),b[1]]]]];
+ }
+ if(t===0||t===1||t===9){var pats=t===9?[b[0],b[1]]:[b[0]];
+  for(var j=0;j<pats.length;j++)if(/\(\?[=!<]|\\[1-9]/.test(pats[j]))return "pattern "+pats[j];}
+ return [[[t,b]]];
+}
+function convert(text){
+ var f=parse(text),out=[],rep={total:f.rules.length,off:0,on:0,changed:[],dropped:[],skips:[],salvage:0};
+ f.rules.forEach(function(r){
+  if(r.reqs.some(function(q){return q[0]===9999&&q[1][0]==="true";})){rep.off++;return;}
+  var q=r.reqs.filter(function(x){return x[0]!==9999;}),name=r.name.trim();
+  if(q.length&&q.some(function(x){return x[0]===1&&/^(do not edit|do not edit this|leave this disabled)$/i.test(x[1][0]);})){rep.off++;return;}
+  rep.on++;
+  var neg=[];
+  q=q.filter(function(x){var m=x[0]===1&&/^\^\(\(\?!((?:[^()\\])+)\)\.\)\*\$$/.exec(x[1][0]);if(m){neg.push([1,[m[1],x[1][1]]]);return false;}return true;});
+  var w=[],bad=null;
+  q.forEach(function(x){var y=ways(x[0],x[1]);if(typeof y==="string")bad=bad||y;else w.push(y);});
+  if(bad){rep.dropped.push([name,bad]);return;}
+  var size=w.reduce(function(a,x){return a*x.length;},1);
+  var ex=[[]];
+  if(size<=200)w.forEach(function(x){var nx=[];ex.forEach(function(a){x.forEach(function(y){nx.push(a.concat(y));});});ex=nx;});
+  else {var base=w.map(function(x){return x[0];});ex=[[].concat.apply([],base)];
+   w.forEach(function(x,j){x.slice(1).forEach(function(y){var c=base.slice();c[j]=y;ex.push([].concat.apply([],c));});});}
+  if(q.length===1&&q[0][0]===12&&Number(q[0][1][1])===X+42)ex.push(q);
+  neg.forEach(function(x){out.push({name:"(skip) "+name,pri:r.pri,act:0,cnt:null,reqs:[].concat(ex.length===1?ex[0]:q).concat([x])});});
+  if(neg.length)rep.skips.push(name);
+  if(neg.length||ex.length!==1||JSON.stringify(ex[0])!==JSON.stringify(q))rep.changed.push(name);
+  if(r.act===2)rep.salvage++;
+  ex.forEach(function(e){out.push({name:name,pri:r.pri,act:r.act,cnt:r.cnt,reqs:e});});
+ });
+ var L=["UTL","1",String(out.length)];
+ out.forEach(function(r){
+  L.push(r.name,"",[r.pri,r.act].concat(r.reqs.map(function(q){return q[0];})).join(";"));
+  if(r.act===10)L.push(r.cnt);
+  r.reqs.forEach(function(q){L.push(String(q[1].reduce(function(a,x){return a+x.length+2;},0)));q[1].forEach(function(x){L.push(x);});});});
+ rep.written=out.length;
+ return {text:L.concat(f.tail).join("\r\n"),report:rep};
+}
+return {convert:convert,parse:parse};
+})();
+
+var out=document.getElementById("out"),drop=document.getElementById("drop"),input=document.getElementById("file");
+function el(t,text,cls){var e=document.createElement(t);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function list(title,rows){if(!rows.length)return;var d=el("details");d.appendChild(el("summary",title+" ("+rows.length+")"));var u=el("ul");rows.forEach(function(r){u.appendChild(el("li",Array.isArray(r)?r[0]+": "+r[1]:r));});d.appendChild(u);out.appendChild(d);}
+function plural(n,w){return n+" "+w+(n===1?"":"s");}
+function handle(f){
+ if(!f)return; out.textContent="";
+ var rd=new FileReader();
+ rd.onload=function(){
+  try{
+   var c=LC.convert(rd.result),r=c.report,name=f.name.replace(/\.utl$/i,"").replace(/[^\w.-]+/g,"-")+"-Pyreal041.utl";
+   out.appendChild(el("p",plural(r.on,"active rule")+": "+(r.on-r.dropped.length)+" will work"+(r.dropped.length?", "+r.dropped.length+" can't be read by 0.4.1 and were left out":"")+"."));
+   if(r.salvage)out.appendChild(el("p",plural(r.salvage,"rule")+" will salvage items. Salvaging can't be undone.","warn"));
+   var b=el("button","Download "+name);
+   b.onclick=function(){var n=c.text.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=c.text.charCodeAt(i)&255;
+    var u=URL.createObjectURL(new Blob([a])),l=el("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);};
+   out.appendChild(b);
+   list("Rewritten so 0.4.1 reads them",r.changed);
+   list("Left out",r.dropped);
+   list("Worth checking: items these rules exclude are now always left on the corpse",r.skips);
+  }catch(e){out.appendChild(el("p","That file couldn't be converted. "+e.message,"warn"));}
+ };
+ rd.readAsText(f,"iso-8859-1");
+}
+input.onchange=function(){handle(input.files[0]);input.value="";};
+["dragover","dragenter"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){handle(e.dataTransfer.files[0]);});
+</script></body></html>

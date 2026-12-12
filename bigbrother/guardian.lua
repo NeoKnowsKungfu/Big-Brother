@@ -1,0 +1,174 @@
+-- Big Brother Mode (Hunt tab): watches how close to death the hunting comes, and plays safer the more often it
+-- does: heals earlier, pulls fewer monsters, sticks with a nearby fellow, and, after dying twice in one place,
+-- goes to the fallback hunting spot instead. Tank's own settings are kept and put back when it is turned off,
+-- or after a long calm.
+
+local C = require("core")
+local T = require("tank")
+local GD = { status = "Off", level = 0, changed = {} }
+
+local CLOSE = 0.30 -- a close call: health under this
+local WINDOW = 15 * 60 -- close calls counted over this, seconds
+local CALM = 45 * 60 -- with no close call for this long, the settings go back
+local DEATH_WINDOW = 60 * 60
+-- Each level: what it asks of Tank. Fractions of the range as Tank keeps them (meters / 240).
+local LEVELS = {
+	{ calls = 2, set = { ["Recharge-Norm-HitP"] = 65, ["Recharge-NoTarg-HitP"] = 90 }, words = "heal earlier (at 65% in a fight)" },
+	{ calls = 3, set = { ["Recharge-Norm-HitP"] = 75, ["Recharge-NoTarg-HitP"] = 95, ApproachDistance = 10 / 240 },
+		words = "heal at 75% and run at monsters only within 10 m, so fewer come at once" },
+	{ calls = 5, set = { ["Recharge-Norm-HitP"] = 85, ["Recharge-NoTarg-HitP"] = 100, ApproachDistance = 5 / 240, AttackDistance = 20 / 240 },
+		words = "heal at 85%, pull only what's within 5 m, and fight from at most 20 m" },
+}
+
+local calls, deaths = {}, {}
+local last_call, below = -1e9, false
+
+local function now()
+	return os.clock()
+end
+local function recent(list, span)
+	local out = {}
+	for _, t in ipairs(list) do
+		if now() - (type(t) == "table" and t.at or t) <= span then
+			out[#out + 1] = t
+		end
+	end
+	return out
+end
+
+-- Tank's settings as they were before Big Brother Mode touched them, kept to be put back.
+local function remember(name)
+	C.S.bb_mode_saved = C.S.bb_mode_saved or {}
+	if C.S.bb_mode_saved[name] == nil then
+		C.S.bb_mode_saved[name] = T.values[name]
+	end
+end
+local function apply(level)
+	local l = LEVELS[level]
+	for name, v in pairs(l.set) do
+		local cur = tonumber(T.values[name])
+		-- Only ever safer than what the player set: higher heal marks, shorter pulls.
+		local safer = cur == nil or (string.find(name, "HitP") and v > cur) or (not string.find(name, "HitP") and v < cur)
+		if safer then
+			remember(name)
+			T.set(name, v)
+		end
+	end
+	GD.level = level
+	C.save()
+	C.say("Big Brother Mode: %d close calls lately. Playing safer: %s.", #recent(calls, WINDOW), l.words)
+end
+function GD.restore(quiet)
+	for name, v in pairs(C.S.bb_mode_saved or {}) do
+		T.set(name, v)
+	end
+	C.S.bb_mode_saved = nil
+	GD.level = 0
+	C.save()
+	if not quiet then
+		C.say("Big Brother Mode: your own vitals and ranges are back.")
+	end
+end
+
+-- The nearest fellow, within 60 m: their name, or nil.
+local function nearest_fellow()
+	local f = game.player.fellowship
+	local best, bd = nil, 60
+	for _, m in ipairs(f and f.members or {}) do
+		if m.id ~= game.player.id then
+			local o = game.world:get(m.id)
+			local d = o and o:distance()
+			if d ~= nil and d < bd then
+				best, bd = m.name, d
+			end
+		end
+	end
+	return best
+end
+
+-- A death, where it happened.
+function GD.died(p)
+	if not C.S.bb_mode then
+		return
+	end
+	local block = p and p.cell and math.floor(p.cell / 0x10000) or nil
+	deaths[#deaths + 1] = { at = now(), block = block }
+	local same = 0
+	for _, d in ipairs(recent(deaths, DEATH_WINDOW)) do
+		if d.block ~= nil and d.block == block then
+			same = same + 1
+		end
+	end
+	if GD.level < #LEVELS then
+		apply(math.min(#LEVELS, GD.level + 1))
+	end
+	if same >= 2 and C.S.bb_move and C.S.bb_fallback ~= nil then
+		GD.move = true
+		C.say("Big Brother Mode: died %d times here within the hour. Once you're back on your feet, it goes to your fallback spot instead.", same)
+	end
+end
+
+-- Every second or so while it is on.
+function GD.tick()
+	if not C.S.bb_mode then
+		GD.status = "Off"
+		return
+	end
+	local h = game.player.health
+	local frac = h and h.max and h.max > 0 and (h.current or 0) / h.max or 1
+	if C.alive() and frac < CLOSE and not below then
+		below = true
+		if now() - last_call > 20 then
+			last_call = now()
+			calls[#calls + 1] = now()
+			local n = #recent(calls, WINDOW)
+			for i = #LEVELS, 1, -1 do
+				if n >= LEVELS[i].calls and GD.level < i then
+					apply(i)
+					break
+				end
+			end
+			if C.S.bb_stick and n >= 2 and C.tank.following == nil then
+				local who = nearest_fellow()
+				if who ~= nil then
+					T.act("follow", { name = who, hunt = true })
+					C.say("Big Brother Mode: sticking with %s, the nearest fellow, and hunting with them.", who)
+				end
+			end
+		end
+	elseif frac >= CLOSE + 0.1 then
+		below = false
+	end
+	if GD.level > 0 and now() - last_call > CALM then
+		C.say("Big Brother Mode: calm for %d minutes.", math.floor(CALM / 60))
+		GD.restore()
+	end
+	if GD.move and C.job == nil and C.alive() and C.in_world() then
+		GD.move = false
+		C.spawn("guardian", function()
+			C.run("going to your fallback spot", function()
+				local ok, why = require("travel").to(C.S.bb_fallback)
+				if ok then
+					T.hunt(true)
+					C.say("Big Brother Mode: at your fallback spot, hunting.")
+				else
+					C.say("Big Brother Mode: couldn't get to your fallback spot (%s).", tostring(why))
+				end
+			end)
+		end)
+	end
+	local n, d = #recent(calls, WINDOW), #recent(deaths, DEATH_WINDOW)
+	GD.status = string.format("Watching. Close calls in the last 15 minutes: %d. Deaths in the last hour: %d. %s", n, d,
+		GD.level == 0 and "Your own settings." or ("Playing safer: " .. LEVELS[GD.level].words .. "."))
+end
+
+-- Turned on or off.
+function GD.set(on)
+	C.S.bb_mode = on
+	if not on and C.S.bb_mode_saved ~= nil then
+		GD.restore()
+	end
+	C.save()
+end
+
+return GD

@@ -1,0 +1,1020 @@
+@@41
+## Overview
+A quest to get a one-piece full covering undergarment with various spells.
+## Walkthrough & Notes
+• Head to Matron Hive East in Baishi at 49.8S, 62.0E.
+• From the drop head north down the ramp ignoring the first two turns. At the T section go left and continue north through two acid pits until you come to a room with the Olthoi Brood Matron.
+• Kill the Matron and loot the Brood Matron Carapace.
+• Return the trophy to the Olthoi Hunter near Arwic at 30.9N, 56.3E.
+
+Notes
+• If you are a ranged or spellcasting character and have sufficient jumping skill, you can stand on top of the mushrooms in the queen's room to avoid all melee damage.
+@@42
+## Overview
+A quest to get a one-piece full covering undergarment with various spells.
+## Walkthrough & Notes
+• Head to Matron Hive West in Uziz at 25.0S, 28.1E.
+• From the drop head north down the ramp ignoring the first two turns. At the T section go left and continue north through two acid pits until you come to a room with the Olthoi Brood Matron.
+• Kill the Matron and loot the Brood Matron Crest.
+• Return the trophy to the Olthoi Hunter near Arwic at 30.9N, 56.3E.
+
+Notes
+• If you are a ranged or spellcasting character and have sufficient jumping skill, you can stand on top of the mushrooms in the queen's room to avoid all melee damage.
+@@43
+## Overview
+A quest to get a one-piece full covering undergarment with various spells.
+## Walkthrough & Notes
+• Head to Matron Hive South in Nanto at 52.5S, 81.9E.
+• From the drop head north down the ramp ignoring the first two turns. At the T section go left and continue north through two acid pits until you come to a room with the Olthoi Brood Matron.
+• Kill the Matron and loot the Brood Matron Claw.
+• Return the trophy to the Olthoi Hunter near Arwic at 30.9N, 56.3E.
+
+Notes
+• If you are a ranged or spellcasting character and have sufficient jumping skill, you can stand on top of the mushrooms in the queen's room to avoid all melee damage.
+## Videos
+Matron Hive South Video Information
+|
+@@44
+## Overview
+A quest to get a one-piece full covering undergarment with various spells.
+## Walkthrough & Notes
+• Head to Matron Hive North in Khayyaban at 47.5S, 24.9E.
+• From the drop head north down the ramp ignoring the first two turns. At the T section go left and continue north through two acid pits until you come to a room with the Olthoi Brood Matron.
+• Kill the Matron and loot the Brood Matron Pincer.
+• Return the trophy to the Olthoi Hunter near Arwic at 30.9N, 56.3E.
+
+Notes
+• If you are a ranged or spellcasting character and have sufficient jumping skill, you can stand on top of the mushrooms in the queen's room to avoid all melee damage.
+@@45
+## Overview
+Collect crystal and pyreal trophies and quest items to help maintain Asheron's Tower Guardian.
+## Tower Guardian Repairs
+• Enter the white tower and climb the stairs.
+• Read the text, Mote and Crystals needed for the Golem Construction, from the table opposite Asheron's Servant.
+• Follow the instructions and collect pyreal and crystal creature trophies in return for rewards from Asheron's Servant (see table below).
+## Fighting the Tower Guardian
+• Ever since the Tower Guardian has been built, it can be attacked and killed. Speak afterwards with Asheron's Servant to obtain the title "Guardian of the Tower"
+• The guardian is weak to acid
+• For ranged attacks, it is best to attack from the entrance hall. The guardian is too big to enter in here and use his melee skills
+
+| Pyreal Mote
+| 1
+| Pyreal Sliver Scored Shard Seared Shard Chilled Shard Charged Shard
+Imprinting Mote Hardened Shard Brilliant Shard Solid Shard Plated Shard
+| 2
+|Pyreal Nugget Quality Imprinting Mote
+| 4
+|Cracked Shard
+| 5
+|Superb Imprinting Mote
+| 6
+|Pyreal Bar
+| 8
+|Tiny Shard
+| 10
+|Pyreal Ingot
+| 16
+|Quality Pyreal Ingot
+| 20
+|Small Shard
+| 20
+|Crystal Fragment
+| 40
+## Dungeons & Maps
+No quest dungeons.
+## Under 50 points
+You give Asheron's Servant Pyreal Bar.
+  Asheron's Servant tells you, "Thank you for your help."
+  Asheron's Servant tells you, "These materials will serve me well. Please find me more and I will reward you when you've turned in 50 points of resources."
+## 50 points
+You give Asheron's Servant Pyreal Bar.
+  Asheron's Servant tells you, "Thank you for your help."
+  Asheron's Servant tells you, "Take this small bit of knowledge in reward."
+  You've earned 99,078,618 experience.
+  Asheron's Servant tells you, "You've handed in at least fifty motes and crystals now."
+  Asheron's Servant awards you the title "Tower Guardian Architect".
+## Over 50 points
+You give Asheron's Servant Pyreal Bar.
+  Asheron's Servant tells you, "Thank you for your help."
+  Asheron's Servant tells you, "Good work. I still need more motes and crystals so if you find any please bring them to me. I'll reward you again when you've turned in 100 points of resources."
+## 100 points
+You give Asheron's Servant Pyreal Bar.
+  Asheron's Servent tells you, "Thank you for your help."
+  Asheron tells you, "You've handed in quite a few crystal and motes now. At least a hundred by my count."
+  Asheron tells you, "Take this knowledge and one of the models I made when designing the Tower Guardian."
+  Asheron's Servent gives you Pack Tower Guardian.
+  You've earned 99,078,618 experience.
+## 200 points
+You give Asheron's Servant Small Shard
+  Asheron's Servant tells you, "Thank you for your help."
+  Asheron's Servant tells you, "You have earned this. Take care of this shield, it was crafted long ago, before your people came to this world."
+  Asheron's Servant tells you, "My master has given me a little more knowledge that I will impart to you."
+  Asheron's Servant tells you, "These are the last rewards I have for you. If you wish to continue aiding me you can test your skills against the Tower Guardian."
+  Asheron's Servant gives you Shield of Perfect Light.
+  You've earned 297,235,855 experience.
+## Defeating the Tower Guardian
+strikes the killing blow to the Tower Guardian. Its crystaline form flies apart. Each piece vanishing in a purple flash as the golem returns to its lifestone.
+  Asheron's Servant tells you, "Well done! The Tower Guardian learned alot from its last fight with you."
+  Asheron's Servant tells you, "You have been of great service to my master and shall henceforth be known as a "Guardian of the Tower""
+## Trivia
+• When this quest was first introduced, Lord Asheron himself would collect the materials necessary for the repairs. Now Asheron has delegated the collection of materials to his servant who resides in the main tower (not the sanctum). Once you have him enough materials to build his golem, he awarded you the title Artisan of Flame and Light.
+@@46
+## Overview
+Quest to gain the ability to use the Portal to Bur at the summoning site at 67.4N, 30.5E.
+
+• For characters between levels 15 and 80, see the Asheron's Departure Lower quest.
+• It's a good idea to get a tie to the Glystaene Cottages settlement portal (8.8N 60.9E).  You'll be going back here several times and it will save you a lot of time.
+• If you pick up the wrong item in one of the dungeons, there is a 30-minute timer for you to pick up another.  So don't make a mistake.  The golem inside of each dungeon will verify that you have the correct item if you attempt to give it to him.
+• You cannot skip dungeons, you must do them in the order below.
+• The Bur Portal Summoning quest can be done conveniently while doing this one.
+## Walkthrough & Notes
+• Speak with Shan Zhen in Cragstone at 25.8N, 49.2E.
+• Speak with the Portal Servitor at the Bur Portal Summoning Site at 67.4N, 30.5E
+• Route: From Rithwic, take the Glystaene Cottages portal at 8.7N, 60.9E.
+• Return to Shan Zhen to receive the text, Eastern Vault Notes.
+• Enter the to Realaidain Eastern Vault at 52.5N, 39.1E.
+• Route: Holtburg to Mountain Keep Cottages portal at 40.2N, 35.1E.
+• Pick up the Ancient Necklace with the description that contains the words: "a crown studded with emeralds" (it is located on the southwest pedestal of the western side).
+• Note: The House Golem at the start of the dungeon gives A Note on Ancient Necklaces if you pickup and give it the Imbued Pyreal Mote (Eastern Vault).
+• Return the necklace to the Portal Servitor at the Bur Portal Summoning Site.
+• Return to Shan Zhen to receive the text, Northern Vault Notes.
+• Enter the Realaidain Northern Vault at 75.8N, 4.3E.
+• Route: Crater Lake Village to Frosty Dale Cottages portal at 66.3N, 14.3E. (Or run from Neydisa Castle).
+• Pick up the Ancient Ring with the description that contains the words: "a sword ringed in purple fire, with the flames made of artfully layered amethyst shards" (located on the center pedestal on the southern side).
+• Note: The House Golem at the start of the dungeon gives A Note on Ancient Rings if you pickup and give it the Imbued Pyreal Mote (Northern Vault).
+• Return item to the Portal Servitor at the Bur Portal Summoning Site.
+• Return to Shan Zhen to receive the text, Western Vault Notes.
+• Enter the to Realaidain Western Vault at 58.0N, 20.8W.
+• Route: Stonehold to Hidden Valley portal at 69.6N, 20.2W.
+• You cannot run directly to the vault due to high cliffs and will need to go to the left or right to find a way onto the plateau (for example at 59.2N 19.8W).
+• Pick up the Ancient Goblet with the description that contains the words: "an alternating pattern of diamonds and engraved leaves" (located on the south east pedestal on the northern side).
+• Note: The House Golem at the start of the dungeon gives A Note on Ancient Goblets if you pickup and give it the Imbued Pyreal Mote (Western Vault).
+• Return item to the Portal Servitor at the Bur Portal Summoning Site to receive Asheron's Departure Journal.
+• Bring the journal to Shan Zhen in Cragstone to gain access to Bur.
+@@47
+## Overview
+Obtain the Assailer Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Honeycombs at 1.3S, 86.9E.
+• The Assailer Tusk is dropped by Assailers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@48
+## Overview
+• Selaina was a master assassin on Ispar and now she has come to Dereth and is creating a new order of assassins here.
+• During this quest you will track down Selaina to her headquarters called the Assassin's Roost, a tower in the South Direlands.
+• Getting to the top of the tower requires you to follow a series of clues found all over Dereth then traveling though a dungeon set with several puzzles you can complete, however, there are other ways though.
+• This quest has many different divergence points and gives you choices about how you want to complete it.
+• You must bring MMDs with you if you want to buy any of the item rewards. Be sure to bring enough MMDs to buy everything you want to buy. See prices for different items here.
+## Contact Instructions
+• Kill Human Bandits and Viamontians until one of them drops Contact Instructions (Bottle Clue), Contact Instructions (Knowledge Clue), or Contact Instructions (Sign Clue).
+• * Read the text of the instructions right away because it will "self destruct" in 8 minutes after you've looted it.
+• * The text will point you towards the first clue you must find. You must find the first clue referenced in the instructions within one week of looting it or else you'll need to find another text.
+• * Places to hunt:
+• ** Hunter's Leap dungeon.
+• ** All around Marae Lassel for Mercenaries, Poachers, Assassins and others.
+• ** Viamontians in the Augmentation dungeon.
+• ** Viamontians at the Staging Areas around Glendon Wood.
+• ** Viamontians on the Isle of Ruin (near Eastwatch).
+## Following the Clues
+• Read the Contact Instructions.
+• There are 3 separate ways the quest diverges at this point. Read your Instructions to see which of the three clue trails you must follow.
+## Contact Instructions 1
+"A wish to find the one for which you seek starts with knowledge.
+
+  Knowledge is power, even if it is not power you seek.
+
+  Discipline over ones temptations is needed to control power."
+
+• Go to the Hebian Library (39.2S, 81.6E) and use the Open Book on the top floor.
+• Now go to Bandit Castle and use the Tree at 65.8N 49.6E.
+• Find a Mud Golem Heart and give it to the Stone Collector in Zaikhal to receive a Mysterious Untranslated Scroll.
+• Take the scroll to Kuyiza bint Zayi in the Zaikhal Library at 14.0N, 0.1E.
+• Buy Danby's Ale at Danby's Outpost from Barkeep Aliece Landlig.
+• Hand Ulgrim the Ale and he will give you a Skipping Stone.
+• Give the Skipping Stone to any Fishing Hole to be portaled to the dungeon.
+## Contact Instructions 2
+"It is ours to search for signs in life.
+
+  Be it around town.
+
+  No matter how swamped you may be."
+
+• Go to the Sawato and use the Sign at 28.4S 59.7E.
+• Then go to Sanamar and use the Skeleton on the 2nd floor of the Viamontian Great Hall at 69.8N, 62.3W.
+• Find a Green Phyntos Wasp Wing and give it to a Sho Wing Collector (There is one in Mayoi) to receive a Mysterious Untranslated Scroll.
+• Take the Mysterious Untranslated Scroll to Fanzen San the Translator in the Hebian-To Library at 39.2S 81.6E.
+• Buy Danby's Ale at Danby's Outpost from Barkeep Aliece Landlig.
+• Hand Ulgrim the Ale and he will give you a .
+• Give the Skipping Stone to any Fishing Hole to be portaled to the dungeon.
+## Contact Instructions 3 (Bottle)
+"We often search for answers at the bottom of a bottle.
+
+  This time, you may find the answer is right."
+
+• Go to the Holtburg tavern and use the Bottle.
+• Now go to Wai Jhou and use the Encrusted Scroll Case. It is in the top floor of the tower in front of the Joji Shrine.
+• Then give a Drudge Charm to an Aluvian Collector (one in Holtburg) to receive a Aged Mysterious Untranslated Scroll.
+• Take the Aged Mysterious Untranslated Scroll to Bretself the Translator at the Cragstone Library at 26.0N 47.0E.
+• Buy Danby's Ale at Danby's Outpost from Barkeep Aliece Landlig.
+• Hand Ulgrim the Ale and he will give you a Skipping Stone.
+• Give the Skipping Stone to any Fishing Hole to be portaled to the dungeon.
+## The Roost Dungeon
+Note: Once you are in the dungeon, if you leave or die you will have to go through the entire series of clues again to obtain another Skipping Stone to return. You do not need another Contact Instructions but you do need to redo the clues starting at the bottle, sign, or book.
+
+You can also use the above to your advantage.  Since each item turn-in (Drudge Charm, Green Phyntos Wasp Wing or Mud Golem Heart) nets you 1 million experience points, you can redo the clues repeatedly for numerous Skipping Stones and experience rewards (unknown expiration timer).
+## Door Key
+• From the drop you will find a room full of Bottles, Barrels, and Kegs that can be killed like creatures, but you must manually select them. Destroy them until one drops a 3-use Door Key. (Barrels appear to have the best drop rate)
+• Mages may have difficulty destroying the items to find a key - they are highly magic resistant.
+• Use the key on the locked door.
+• From this point there are two trials to complete, with an optional kill task that can be used to bypass each trial.
+• By opting out of a trial, you will receive no xp or title.
+## Trial 1: Floor Puzzle
+• If you step on an incorrect tile, it will portal you back to the start (similar to the puzzle on the Gaerlan's Citadel quest).
+• Navigate a floor of tiles based on the pattern provided below.
+• Talk to Lander, the NPC at the end, to receive 10 million experience and the title Sure Step.
+
+• In order to bypass the trial:
+• You will find a hallway that will branch off from the hallway leading to the the trial.
+• Go down until you find Ardenson, an NPC that gives a kill task for 50 Black Rats which are found around him.
+• Kill 50 Rats and return to the NPC and he will teleport you past the trial.
+
+Step by step directions for the Floor Puzzle:
+
+• First will be the direction then the color of the tile you should be on having moved that direction. You will leave the board 4 times. 3 During the crossing and the 4th at the end.
+
+• Start on the north path. W, Green, W, Blue, W, Orange, W, Purple, W, Purple, W, Orange, S, Blue, W, Green, S, Blue, S, Orange, E, Orange, E, Green, S, Purple, S, Green, S, Purple, S, Orange, W, Orange, W, Purple, W, Purple, S, Green, W, Orange, W, Blue, N, Blue, W, Orange, W, Green, N, Green, W, Green, N, Orange, N, Purple, N, Green, N, Purple, E, Purple, E, Blue, E, Blue, N, Green, N, Orange, N at which point you are off the board.
+• You get back on at a green space it is 2 spaces west. Then W, Blue, W, Purple, W, Green, W, Blue, W, Orange, W, Orange, S, Purple, S, Green, W, Purple, W, Green, N, Green, W, Orange, N, Orange, N, at which point you are off the board for the second time.
+• You get back on at the Purple space it is 4 spaces west. Then S, Orange, E, Purple, S, Orange, E, Purple, E, Green, S, Green, S, Blue, S, Orange, S, Purple, S, Green, E, Purple, E, Orange, S, Blue, S, Orange, S at which point you are off the board for the third time.
+• You get back on at the Purple space it is 4 spaces west. Then N, Green, W, Orange, N, Purple, N, Purple, W, Blue, N, Orange, N, Orange, N, Purple, W, Green at which point you are finished.
+
+Abridged by direction:
+• Compass direction and number of tiles
+• N path, W6, S1, W1, S2, E2, S4, W3, S1, W2, N1, W2, N1, W1, N4, E3, N3 (off).
+• W2 to Green space (on), W6, S2, W2, N1, W1, N3 (off).
+• W4 to Purple space (on), S1, E1, S1, E2, S5, E2, S3 (off).
+• W4 to Purple space (on), N1, W1, N2, W1, N3, W2 (done).
+
+Abridged by color:
+• G = Green/Acid, B= Blue/Water, O = Orange/Fire, P = Purple/Lightning
+• G B O P P O B G B O O G P G P O
+• O P P G O B B O G G G O P G P
+• P B B G O G B P G B O O P G P G G O O
+• P O P O P G G B O P G P O B O
+• P G O P P B O O P G
+## Trial 2: Bridge Jumping
+• If you fall during this trial there are many Wailing Statues below which continually cast Sacrificial Edges (flying knives).  Movement when getting hit by knives is reduced significantly.  Lower level characters could easily die so you may want to have an Aphus Lassel Portal Gem handy.  If you survive a fall there is a door which allows access back to the jump quest start point, but it is a very difficult task.
+
+• Jump across several bridges and platforms, using the levers in each room to open doors as needed.
+• Talk to Maniel at the end to receive 10 million experience and the title Bridge Jumper.
+• To proceed to the portal, you must shift+jump down to a platform which is below the space between the last bridge and the landing where the NPC stands.
+
+• In order to bypass the trial:
+• You will find a hallway that will branch off from the hallway leading to the trial.
+• Go down until you find Maximas who gives a kill task for 50 Weak Mangy Carenzis which are found around him.
+• Kill 50 Carenzis and return to the NPC and he will teleport you past the trial.
+• :Maximas teleports you with Jump Puzzle Bypass.
+
+Suggested Jump Strategy
+• Doors stay open for about 5 minutes. If you have any doubts after a retry that they will stay open long enough, close and reopen them.
+• From the door, move toward the bridge ahead. Stand near the edge on the right side, turn left and aim at the opening on the left end of the bridge. Long jump.
+• Enter the room on the left and use the lever to open the gate on the other side of the bridge.
+• Go across to the room on the other side and use the lever.  Turn left and walk to the edge of the doorway opening in the wall.
+• If you look down, left and across the bridge below you should see the far gate open.  If it's not open, pull the lever behind you again.
+• Aim straight at the open gate below and do a full-power long jump.
+• Pull the lever in this room, and then run across the bridge and pull the next lever.
+• Go back onto the bridge and shift-jump onto the railing. The center is good for this - jump at a slight angle. Walk on the railing to the left until you are nearly to the corner of the left room.
+• Shift-jump to the first fading platform and turn left.
+• Check your jump height by jumping straight up and make sure you can jump high enough for the next fading platform - you may need to raise your jump skill.
+• Full power shift-jump up to the next fading platform, it is two-spaces wide.
+• Turn right and line-up with the opening in the wall across from you and slightly above.  Take a quick look down and note the floor below...
+• This jump is the hardest jump. It is not a tap jump, nor a full power jump, but somewhere in between (depending on your jump skill).  I always use an Aphus Lassel Portal Gem if I miss this jump, but use your best judgement.
+• After you make the jump, use the lever in the room to open the gate on the right.
+• Go across the bridge and use the next lever to open the door on the balcony below (provides access to the shopkeeper NPCs, not needed to complete the jump puzzle).
+• Turn left and walk to the edge of the doorway opening in the wall.  Long jump out of the doorway to Maniel on the far platform.
+• Talk to Maniel for your reward.  If you do not wish to access the tower NPCs then you are done.
+• To access the tower NPCs, go to the edge and note the balcony and door below.
+• Turn around, (optionally take one walking step forward) and do a tiny backward shift-jump to the balcony below.
+## Exit to the Tower
+• Once you are past the trials you must run up many flights of spiral stairs until you reach a yellow portal.
+• The portal deposits you at the bottom of the Tower in the South Direlands where Selaina the Subtle and Creed reside.
+• Once done it is possible to jump down and run to the Wai Jhou lifestone.
+## The Tower
+• If you attempted to kill Selaina in the past and have died or killed her and try to give her any of the writs before giving her a writ of forgiveness she will eat them up and give you nothing.
+• At the top of the tower is Creed and Selaina the Subtle.  Creed is a vendor that sells several different items in exchange for MMDs. Selaina looks like an NPC but can be attacked like a regular creature although she only attacks players once provoked.
+• Creed sells several writs that can be given to Selaina in exchange for an Society Armor Writ, a Mana Forge Key, or a couple special titles (Assassin and Death Dealer). Also he has a portal gem that goes straight to the tower.
+• Creed sells a Cowl and a Dagger that can also be obtained by killing Selaina. The Cowl always drops while the Dagger may not. The stats of the cowl and dagger sold by Creed and looted from Selaina have identical stats but slightly different descriptions.
+• If you kill Selaina you must purchase a Writ of Forgiveness from Creed and hand it to Seliana if you ever want to get anything from her in the future. According to her the more you kill her the more expensive it becomes to obtain forgiveness.
+## Fighting Selaina
+• Debuff Selaina's Dagger before starting the fight. The debuffs on her dagger will not cause her to attack you yet.
+• * When your first blow lands she will teleport you to the top of the tower so there is no point to trying to hide on the lower levels.
+• Selaina uses a multi-strike dagger and can hit for a lot of damage if your melee defense is not very high.  However, for characters over level 180 it is unlikely she poses a significant threat.  If you are with more than one person, consider having a healer on standby.
+• When she dies she drops the Assassin's Cowl (100% of the time) and can drop the Assassin's Edge (not 100% drop rate) as well as some generic armor.
+• * Note: The value of items dropped would be 520 MMDs if you were going to buy them from Creed. So if you want the Cowl and Dagger then killing Selaina may be the best option economically speaking presuming she drops the Dagger for you. 520 MMDs > 50 MMDs for the Writ of Forgiveness.
+
+Alternatively, a Duelist's Jewel, the slashing protection rare, will reduce all slashing melee damage significantly. When used in combination with a shield with 1000 buffed protection from slashing, all of Selaina's slashing hits were reduced to 0 damage, even with imperil 7. Piercing hits were rare and very weak, hitting for around 25 damage.
+
+Update: As of 2013, due to the introduction of higher level loot (tiers 7 and 8), a higher level character (level 250+) that is reasonably well equipped has little to fear from Selaina.  Having melee defense of 500 or higher will result in virtually no attacks hitting you.  Needing a slashing rare or healer is probably only necessary for lower level characters.
+
+Notes
+• The quest is not split up by race. As long as you find each respective letter, you can get the clues that correspond.
+## Creed the Vendor
+|Assassin's Cowl
+|20
+|Writ of Forgiveness
+|50
+|Mana Forge Key Writ
+|50
+|Society Armor Writ
+|50
+|Assassin Title Writ
+|100
+|Death Dealer Title Writ
+|50
+|Assassin's Recall Gem
+|100
+|Assassin's Edge
+|500
+@@49
+## Overview
+A seasonal quest in Frost Haven which rewards players with many holiday-themed Housing Items and Pet Items.
+## Walkthrough & Notes
+• Defeat the Abominable Snowman that is currently attacking the town and loot a Frozen Present from its corpse.
+• Shortly after defeating the Abominable Snowman, Scold will appear.
+• Attack and defeat Scold. He will break into Scold Chunks and then Scold Lumps as you work to beat him.
+• Loot a Hot Coal from the Scold Lump's body.
+• Use the Hot Coal on the Frozen Present to reveal a Present.
+• Note: If you don't receive a Frozen Present, hand your Hot Coal to The Mayor of Frost Haven and he'll give you one.
+## Dungeons & Maps
+No quest dungeons.
+## Items
+1 random reward from Present:
+## Opening Dialog
+The Mayor tells you, "Hello there, hello there!"
+  The Mayor tells you, "I'm Mayor of Frost Haven. Welcome to our humble little town."
+  The Mayor tells you, "Normally it isn't this quiet, but we've been having a bit of a problem."
+  The Mayor tells you, "Have you seen that mountain peak to the North? That's Mount Ingot, a homicidal Magma Golem named Scold lives up there. Every few weeks he emerges from his cave and marches down the mountain to stomp all over our town. Oh the snomanity, oh, it's awful!"
+  The Mayor tells you, "On top of all that, there's an Abominable Snowman tromping around the mountains and he doesn't like us non-abominable types."
+  The Mayor tells you, "Oh! You have to help us. He must be stopped. If you don't help us I'm afraid we may be doomed. Doomed! Doomed!"
+  The Mayor tells you, "Umm, I'm sure I could dip into the slush fund for a reward if you stop him."
+## Sam
+Sam screams, Defend the town!!!
+  Sam tells you, "Why does everyone keep attacking us? We are a peaceful race. All we want is to live in pea..."
+  Sam tells you, "Don't worry about me! I'll be fine. Go on without me... defend the town... I..I'm counting on you!"
+@@50
+## Overview
+"One of the Queen's hidden vaults has been assaulted. Find the object the creatures were after and bring it to Tirenia."
+
+• The Tursh Totem quest has 4 different defiled temples. Each temple has pretty much the exact same layout, the only difference being the creatures and some of the rewards for finishing them. There are no upper restrictions on the temples and they all reward you with a Replica of a Tursh Totem on completion.
+## Walkthrough & Notes
+• Speak with Tirenia at 42.1N, 33.7E in Holtburg to begin.
+• Enter the Defiled Temple Asylum at 77.8N, 32.8E.
+• Note: If your mansion already has a Replica of a Tursh Totem portal device, this is the easiest way to the dungeon (drops at 77.2N, 32.6E). If you do not have the mansion item available, take the Plateau portal from the Town Network [Aluvian], then take the Zatara portal at (45.3N 42.3W).
+• Jump down into the pit and kill the spirits until you receive a message about feeling "changed".
+• Run back up the ramp and enter the Fortified Vault Sewers portal.
+• Work your way through this mostly linear dungeon (see map), until you reach the Fortified Royal Vault portal.
+• Work your way to the end of the dungeon, kill the Shadow Annihilator, and loot a Tursh Totem Shard from its corpse.
+• Return the Tursh Totem Shard to Tirenia at 42.1N, 33.7E in Holtburg for your reward.
+@@51
+## Overview
+"One of the Queen's hidden vaults has been assaulted. Find the object the creatures were after and bring it to Tirenia."
+
+• The Tursh Totem quest has 4 different defiled temples. Each temple has pretty much the exact same layout, the only difference being the creatures and some of the rewards for finishing them. There are no upper restrictions on the temples and they all reward you with a Replica of a Tursh Totem on completion.
+## Walkthrough & Notes
+• Speak with Tirenia at 42.1N, 33.7E in Holtburg to begin.
+• Enter the Defiled Temple Upper Wing at 77.7N, 32.9E.
+• Note: If your mansion already has a Replica of a Tursh Totem portal device, this is the easiest way to the dungeon (drops at 77.2N, 32.6E). If you do not have the mansion item available, take the Plateau portal from the Town Network [Aluvian], then take the Zatara portal at (45.3N 42.3W).
+• Jump down into the pit and kill the spirits until you receive a message about feeling "changed".
+• Run back up the ramp and enter the Reinforced Vault Sewers portal.
+• Work your way through this mostly linear dungeon (see map), until you reach the Reinforced Royal Vault portal.
+• Work your way to the end of the dungeon, kill the Shadow Annihilator, and loot a Tursh Totem Shard from its corpse.
+• Return the Tursh Totem Shard to Tirenia at 42.1N, 33.7E in Holtburg for your reward.
+@@52
+## Overview
+"One of the Queen's hidden vaults has been assaulted. Find the object the creatures were after and bring it to Tirenia."
+
+• The Tursh Totem quest has 4 different defiled temples. Each temple has pretty much the exact same layout, the only difference being the creatures and some of the rewards for finishing them. There are no upper restrictions on the temples and they all reward you with a Replica of a Tursh Totem on completion.
+## Walkthrough & Notes
+• Speak with Tirenia at 42.1N, 33.7E in Holtburg to begin.
+• Enter the Defiled Temple Lower Wing at 77.6N, 32.8E.
+• Note: If your mansion already has a Replica of a Tursh Totem portal device, this is the easiest way to the dungeon (drops at 77.2N, 32.6E). If you do not have the mansion item available, take the Plateau portal from the Town Network [Aluvian], then take the Zatara portal at (45.3N 42.3W).
+• Jump down into the pit and kill the spirits until you receive a message about feeling "changed".
+• Run back up the ramp and enter the Weakened Vault Sewers portal.
+• Work your way through this mostly linear dungeon (see map), until you reach the Weakened Royal Vault portal.
+• Work your way to the end of the dungeon, kill the Shadow Annihilator, and loot a Tursh Totem Shard from its corpse.
+• Return the Tursh Totem Shard to Tirenia at 42.1N, 33.7E in Holtburg for your reward.
+@@53
+## Overview
+"One of the Queen's hidden vaults has been assaulted. Find the object the creatures were after and bring it to Tirenia."
+
+• The Tursh Totem quest has 4 different defiled temples. Each temple has pretty much the exact same layout, the only difference being the creatures and some of the rewards for finishing them. There are no upper restrictions on the temples and they all reward you with a Replica of a Tursh Totem on completion.
+## Walkthrough & Notes
+• Speak with Tirenia at 42.1N, 33.7E in Holtburg to begin.
+• Enter the Defiled Temple Middle Wing at 77.7N, 32.7E.
+• Note: If your mansion already has a Replica of a Tursh Totem portal device, this is the easiest way to the dungeon (drops at 77.2N, 32.6E). If you do not have the mansion item available, take the Plateau portal from the Town Network [Aluvian], then take the Zatara portal at (45.3N 42.3W).
+• Jump down into the pit and kill the spirits until you receive a message about feeling "changed".
+• Run back up the ramp and enter the Secured Vault Sewers portal.
+• Work your way through this mostly linear dungeon (see map), until you reach the Secured Royal Vault portal.
+• Work your way to the end of the dungeon, kill the Shadow Annihilator, and loot a Tursh Totem Shard from its corpse.
+• Return the Tursh Totem Shard to Tirenia at 42.1N, 33.7E in Holtburg for your reward.
+@@54
+## Walkthrough & Notes
+• Atamarr will give you a random task to complete. You can only complete one task every 20 Hours.
+## Iron Blade Warmaster Task
+One of the tasks Atamarr may give you is dispatching the Iron Blade Warmaster.
+
+• Run to 10.4S, 75.2W and enter the Direlands Gear Knight Dungeon.
+• Locate the Iron Blade Warmaster, and kill.
+• The Iron Blade Warmaster appears to spawn in one of the two rooms with a Storage Box (unconfirmed if these are the only locations).  The spawn time currently appears to be random in nature, or perhaps is related to talking to the two NPC Gearknights within the dungeon (unconfirmed location/spawning mechanism).
+• Return to Atamarr for reward.
+## Bronze Gauntlet Knight-Commander Task
+Atamarr asks you to approach the Bronze Gauntlet Knight-Commander and gain its trust.
+The Bronze Gauntlet Knight-Commander will ask you to kill General Tarkaris, the Gear Hunter leader.
+
+• Run to 10.4S, 75.2W and enter the Direlands Gear Knight Dungeon.
+• Locate the Bronze Gauntlet Knight-Commander and talk to it.
+• Run to 7.2S, 75.0W and enter the Gear Hunter Dungeon.
+• Find and kill General Tarkaris. Loot the Empty Skin.
+• Return to the Bronze Gauntlet Knight-Commander and give it the Empty Skin.
+• Return to Atamarr and talk to him for your reward.
+## Copper Cog Craftsmaster Task
+Atamarr asks you to approach the Copper Cog Craftsmaster and gain its trust.
+The Copper Cog Craftsmaster will ask you to kill the virindi leader in the Gear Hunter Dungeon, the Apostate Overseer.
+
+• Run to 10.4S, 75.2W and enter the Direlands Gear Knight Dungeon.
+• Locate the Copper Cog Craftsmaster and talk to it.
+• Run to 7.2S, 75.0W and enter the Gear Hunter Dungeon.
+• Find and kill the Apostate Overseer. Loot the Apostate Overseer's Mask.
+• Return to the Copper Cog Craftsmaster and give it the Apostate Oversee's Mask.
+• Return to Atamarr and talk to him for your reward.
+## Silver Scope Spymaster
+• Run to 10.4S, 75.2W and enter the Direlands Gear Knight Dungeon.
+• Locate the Silver Scope Spymaster and talk to her.
+• Run to 7.2S, 75.0W and enter the underground dungeon filled with Simulacra, Gear Hunters and Gear Hunter Mages.  Fire appears to work well on them.
+• At the three way split, take the right path and pick up the Silver Scope Spymaster Apostate Message Shard on the ground.
+• Return to the Silver Scope Spymaster and hand her the Apostate Message Shard.
+• Return to Atamarr and talk to him for your reward.
+@@55
+## Overview
+Quest to forge Atlan Weapons.
+## Walkthrough & Notes
+See also: Pragmatic Guide to Atlan Weapons.
+## Step 1: Creating the Pyreal Ingot
+• Atlan weapons are forged from Pyreal Motes, which are dropped by Golems. You will need the equivalent of 16 motes to create a weapon. See below for some good places to hunt Golems.
+• Combine two Pyreal Motes to create a Pyreal Sliver.
+• Combine two Pyreal Slivers to create a Pyreal Nugget.
+• Combine two Pyreal Nuggets to create a Pyreal Bar.
+• Finally, combine two Pyreal Bars to create a Quality Pyreal Ingot (Alchemy skill check).
+## Step 2: Forging the Atlan Weapon at Crater Lake Village
+• Head to Crater Lake Village and purchase the appropriate glyph from Silencia the Archmage at 64.8N 13.4E.
+• Route: Glenden Wood to Highland Manors portal at 28.0N, 29.5E. Run southwest to the Crater Pathway dungeon at 60.6N, 15.7E and when inside take all ramps up to the surface portal that exits at Crater Lake Village.
+• Apply the glyph to your Quality Pyreal Ingot (Weapon skill check) to create a Superb Infused Ingot.
+• Hand the Superb Infused Ingot to Silencia's Magma Golem and it will give you an Atlan Weapon of the same type as the stamp you used.
+
+| Magic Glyph || Atlan Wand
+| Missile Weapons Glyph || Atlan Bow
+| Two Handed Weapons Glyph || Atlan Two Handed Sword
+| Heavy Weapons Glyph || Atlan Sword
+| Light Weapons Glyph || Atlan Mace
+| Finesse Weapons Glyph || Atlan Axe
+## Step 3: Upgrading your Weapon
+For the full stats of all possible upgrades, see Atlan Weapons.
+
+The base weapons have no wield requirements.
+
+Minor Atlan stones can be applied to create wands that require 290 base War Magic to wield, bows that require 290 Missile Weapons to wield, and melee weapons that require 325 of a given weapon skill to wield. Atlan weapons with minor stones cannot be upgraded further, but the stones can be removed to revert the weapon to a base weapon.
+
+Major Atlan stones can be applied to create wands that require 310 base War Magic to wield, bows that require 315 Missile Weapons to wield, and melee weapons that require 350 of a given weapon skill to wield.
+
+The Black Fire Atlan Stone can be applied to Major stone weapons create wands that require 330 base War Magic to wield, bows that require 335 Missile Weapons to wield, and melee weapons that require 370 of a given weapon skill to wield.
+
+The Enhanced Black Fire Atlan Stone can be applied to Major+Black Fire stone weapons create wands that require 355 base War Magic to wield, bows that require 360 Missile Weapons to wield, and melee weapons that require 400 of a given weapon skill to wield.
+
+There are no upgrade paths for Life Magic or Void Magic wands.
+## Trivia
+• During the same month this quest was introduced it was possible to get a unique Shadow Stone in The Gauntlet (now retired).
+@@56
+## Part 1: The Augmentation Realm
+• Obtain an Insatiable Eater Jaw from one of the four Eaters that drop the jaw at the bottom of Insatiable Vault near the exit portal (97.4N, 48.0W near Eastwatch).
+• Give the jaw to Fiun Rehlyun and you can now access the Augmentation Realm.
+• Navigate the realm dungeons until you reach the main level (see maps).
+• There is a portal near the end that many people choose to portal tie to for convenience and may be able to summon it provided they have handed in a jaw first.
+## Part 2: Defeating Sir Bellas
+• At the end of the final dungeon is the Augmented Knight - Sir Bellas.
+• Sir Bellas is a Knight, and equally vulnerable to all elements.  His weapon is also hollow and so ignores Item Magic.  He buffs himself randomly against magic if vulned/imperiled (counterbuffing).  Use your best weapon against him.  If you can Imperil and Vuln him, a Knight Slaying Sword (the Replica Sword of Bellenesse) will kill him quickly, but most any AR or CS weapon will do. You can also use Lightning. Without good melee defense he can be difficult to tank.
+• Loot a Blank Augmentation Gem from Sir Bellas' corpse that you can then give to any Augmentation Trainer to get a gem that when used collects the xp and gives you the augmentation.
+• Note: If you make a mistake before using the gem, you can give it to any other Trainer for an exchange. See Augmentation Gems for a list of available augmentations, what they do, and where the NPCs are located.
+• Killing Sir Bellas (or the other viamontians) also sometimes earns you one of the notes that can start the Assassin's Roost Quest. He no longer has an uber loot profile, but he does drop boss-level quantities of loot.
+@@57
+## Walkthrough & Notes
+• Jarvis will give you Cull the Drudges - a list of Drudges he wants culled from the local area.
+• Kill 40 Augmented Drudges
+• Return to Jarvis Hammerstone to receive your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@58
+## Part 1: Tumerok Spear
+• Speak to Bachus Flufens above the Redspire Bar, she will tell you about rumors of a Tumerok artifact and direct you to the Tumerok Cavern at 40.2N 84.7W. She will also give you Bachus Flufen's Journal.
+• Run west along the coast to the cavern. You will be portalled in to a room with 3 exits, one of which is the surface portal, take the west exit and head down the stairs.
+• At the split go left down some more stairs leading to another split.
+• From here take either the left or right passage and head north until you reach some more stairs down.
+• At the split go either left or right to some metal doors.
+• You will come in to a large open section with a Hea Warrior at the end near a wooden Tumerok Vault.
+• Dispatch the Warrior and take his Vault Key (Tumerok Cavern).
+• Unlock the Tumerok Vault with the key and loot the Tumerok Spear.
+• Recall to Redspire and hand Bachus the spear.
+• She will examine it and suggest you retrieve the 2nd part of the spear from a nearby Tumerok Cave at 41.7N, 82.5W.
+## Part 2: Wooden Tumerok Figurine
+• Run over and enter the cave, you will portal into a room with 3 doors, take the south door.
+• Hug the right wall until you reach a room shaped like an L. From this room take the north door.
+• Take the stairs down and head right at the split.
+• Hug the left wall through a door and into a small room.
+• Take the east door out of this room and follow the the passage keeping to the left - ignore the next door.
+• Go through the door to your east into a small room and leave through the door to the north.
+• You should be near an exit portal, take the door opposite it to the east.
+• Follow the passage down the stairs into a similiar area to that of the last dungeon.
+• At the end of this area is a Hea Shaman defeat him and take his Vault Key (Tumerok Cave).
+• Use the key on the Tumerok Vault and take the Wooden Tumerok Figurine.
+• Combine the Wooden Figurine with the Tumerok Spear to form Aun Tanua's War Taiaha.
+• Recall to Redspire. If you do not want your newly formed weapon you can return it to Bachus Flufens for your rewards.
+@@59
+## Overview
+• Though the creatures in this dungeon are listed as "Shadows", preferred attack is lightning. The Shadowslayer does not seem to have a much better effect, and fire does less damage.
+• The Lugians in this quest inflict hollow type damage.
+## Walkthrough & Notes
+• Run to 12.2N, 81.1W and enter the hole in the ground to the Shadow Lugian Stronghold.
+• Route 1: Aerlinthe to Northwest Direlands.
+• Route 2: Town Network (north wing) to Fort Tethana.
+• Route 3: Mansion to Black Spawn Den Portal Device (North Dires).
+• Make your way to the end of the dungeon, and enter the Inner Stronghold (80+).
+• Kill Shoktok.
+• Loot the Doppelganger Shield from the boss. It drops 5 per kill. Shoktok, just like the other 2 Shadow Lugian Bosses, drops 1 Coda. If there are more than 3 people in your group, you might want to kill him more often.
+• Pick up the Filthy Key from on top of the barrel near Shoktok.
+• Backtrack back up and use the key on the door.
+• Fight your way to Urleg in the Lava Room. Kill him and loot a Doppelganger Robe from his corpse (he drops 5), and, if needed, a Coda.
+• Fight your way further down to Amaroth. Kill him and loot A Patch of Balor's Fur from his corpse (he drops 5), and, if needed, a Coda.
+• You can, but must not, fight your way further down to a room with a fast spawn of Shadow Lugians. Kill the Shadow Lugian Portal, and a portal will spawn
+• Enter, and you will see a NPC Shadow Lugian, called Shadow. If you talk to him, he portals you to Sub.
+• Return to Lord Kresovus in Linvak Tukal, and hand him the Coda to get experience. Handing him A Patch of Balor's Fur gives you additional experience.
+• Note: All bosses drops the same Coda so if you have a fellow of maximum 3, you won't have to wait for a respawn.
+@@60
+## Overview
+Cyphis Suldow wants to build a resort for weary adventurers and has found just the spot near the town of Stonehold. Unfortunately, Banderlings have decided to build a village there so it is up you to "relocate" them.
+
+• Lockpick is required to complete this quest.
+## Walkthrough & Notes
+• Go to the Banderling Village near Stonehold at 73.0N 6.6W.
+• Route: Take the Anadil portal near Crater Village at 66.4N 14.3E then run northwest to 73.0N 6.6W.
+• Kill the Banderling Spirit Dancer and loot the Crude Carving.
+• Hand the Crude Carving to the Crude Statue to summon a portal to Banderling Shrine dungeon.
+• Note: This next section requires Lockpick to be able to complete. Be sure to have your lockpicker loot all 3 parts of the key.
+• Navigating your way through the dungeon generally involves taking all left turns. In the first room you will come across a Banderling Spirit Seeker - kill it and loot the Ring of Vines.
+• Further in the dungeon you will find two more Banderling Spirit Seekers which drop parts needed to form a key, lockpick is needed to combine the different parts.
+• The second Spirit Seeker drops the Stone Emblem.
+• Combine the Ring of Vines with the emblem to create a Ringed Emblem.
+• Kill another Banderling Spirit Seeker and loot the Murky Gem.
+• Combine the Murky Gem with the Ringed Emblem to create a Banderling Holy Symbol.
+• Note: There is a skill check on all 3 key making actions.  With a lockpick skill of 315, the crafting percentage was 97%.
+• Unlock the Shrine Door to the left of the exit portal with the holy symbol.
+• Use the Banderling Idol to summon a Banderling Ancient Spirit and two Ruby Gromnies.
+• Kill the spirit and loot the Oily Stone.
+• Note: It is possible to shift jump on top of the Banderling Idol before using it.  This may be a safer perch for mages and archers.
+• Return the stone to Cyphis Suldow for your rewards.
+@@61
+## Walkthrough & Notes
+• Aquire an Idol Gem from one of the Idol creatures. The Umbral Hall dungeon is a good place to find these.
+• Return to MacNiall the Unruled and give him the Idol Gem.
+• In return he will give you Bandit Cousin's Letter which you must take to MacNiall's cousin MacDugal at the Bandit Castle.
+• Take Mountain Shortcut at 34.9N 56.0E in Arwic, run due east and then take the Bandit Castle Portal at 42.4N 60.5E. The castle is just north of the drop on the hill at 66.5N 50.0E.
+• Give MacDugal the letter for your experience reward.
+@@62
+## Overview
+This quest can be completed with lockpick but for those without the skill they will need to retrieve a number of keys from the dungeon to gain access to the shield.
+## Walkthrough & Notes
+• Once at Bandit Castle, enter the Bandit Castle Prison by taking a ramp into the center room. There's a ramp downward to the portal room.
+• From the drop point go straight ahead and right at the split. You will come to a large open room with creatures locked in cells and a pit in the center.
+• Jump down the pit and exit to the North East (East door, go left.)
+• In front of the portal are three Giant White Rats kill one of them and take the Key (Bridge Access).
+• Go back to the split and head right into the room with a locked gate, take the north room and use the key on the chest.
+• Take the Key (Cell Key). Now on the way back go to the side room with the Revenant and a locked door. Use the Bridge Access Key to open it.
+• Use the Cell Key on the locked chest inside this room and take the Key (Prison Access).
+• Go left into the main room and take the stairs in the south east corner. Use the Bridge Access Key on the next door to access the bridge leading to a room with 3 Revenants and a chest.
+• Use the Prison Access Key on the chest.
+• Take the Silver Key and make your way back to the area with the three rats and the surface portal.
+• Use the Silver Key on the chest in the alcove for the Bandit Shield.
+@@63
+## Walkthrough & Notes
+• Travel to the Creepy Chambers located at 80.0S 60.0W. The portal can be tied and summoned.
+• Route: Run from Candeth Keep or Wai Jhou.
+• From drop, go north and take second hallway on the right. Go south a long ways until you come to a ramp leading north that goes down into a large room. Stick left and you will come to a large room with a lever in the middle that opens a door in a side area on the north side. From there there's only one way to go.
+• Near the exit portal is an Armoredillo Key on the floor. There are five chests (one in each of the large rooms), but only the one in the western, octagonal room contains the Spinning Staff of Death. The correct chest has the description "Quiet waterside contemplation, mother and pup together...".
+• Give the unwanted staff to Xanda Har for an experience reward instead.
+@@64
+## Walkthrough & Notes
+• Belinda will task you to kill 10 Banished creatures. She will also give you List of Hunted Creatures and flag you for the Fallen Creature Kill Task and Rare Game Kill Task.
+• Hunt down the 10 creatures. Banished creatures are rare outdoor spawns. For locations of individual banished creatures, see the spawn maps on their pages|
+• Banished Banderling
+• Banished Drudge
+• Banished Grievver
+• Banished Lugian
+• Banished Monouga
+• Banished Mu-miyah
+• Banished Olthoi
+• Banished Phyntos Wasp
+• Banished Shadow
+• Banished Tumerok
+• Banished Tusker
+• Each creature drops one of the Banished Weapons.  Belinda will reward you a small amount of experience (1% exp capping at 500,000) for any banished weapon you may find. Regardless of whether your character killed the creature which held it. The  weapons can be muled.  There is no timer on return of the weapons.
+• When you have completed killing 10 creatures, return to Belinda for your experience and title rewards.
+## Dungeons & Maps
+No related dungeons.
+@@65
+## Overview
+Retrieve the Baron's coveted Amulet of Life Giver to increase your maximum health by 15 points.
+## Walkthrough & Notes
+• Look for a two story building with a Banderling Raider Guardian inside. He drops the Small Rusted Key.
+• In another single story building isolated on the SW side of the town, is a Heavy Drudge Prowler that drops the Cell Key.
+• Once you have your two keys, you're ready to enter the Colier Mines portal in the building basement in the middle of the town.
+• From the drop use the Small Rusted Key to open the north door, and head north east and then west at the second split.
+• You should now be in a room with a locked metal gate. Use the Cell Key to open it.
+• Now go left and up and then due west, use the Cell Key again and the hall will bend to the south, kill the Undead Curator and loot the Scratched Key off his corpse.
+• Go back to the room where you first used the Cell Key. Head east along the passage through the room and turn left into the room with a Drudges and a lever. Pull the lever and run south through the door and jump down into the pit.
+• From here head north east and then north at the cross section. You should end up in a room with a locked chest. Use the Scratched Key to unlock it and loot the Treasure Chest Key and The Baron's Key.
+• Now go south at the cross and up the ramp. Head through the room with the Banderlings and jump down into the pit. You're now back in the prison cell area where you got the two keys earlier.
+• From the pit, head south at the T and then west taking the second passage heading north down to first Cell Key door.
+• From that Y intersection go east and down, you'll come to a 4 way intersection, go east then stick left until you come to another locked door (diff. 1000). Use The Baron's Key to open it.
+• Past the door stick left, you'll go down twice then come to a large room with a hole in the middle of the floor, go down it. From this point stick right, you'll have to open another locked door with The Baron's Key.
+• At the end is a large room where the Baron is at. The Baron's Amulet of Life Giving (+15 Health) is inside the Treasure Chest in this room, use the Treasure Chest Key to open it.
+• In this room on the floor are also Stone of Rez'arel. These are part of the Diemos Flagging or Crafting Golem quests and you can pick one up while you're here if you wish.
+@@66
+## Overview
+Beltslora lost her shirt! It is up to you to bring it back.
+## Walkthrough & Notes
+• Speak to Beltslora outside Lytelthorpe at 1.0N, 48.3E to begin the quest.
+• She will send you to the Ruined Cave Outpost to retrieve her shirt.
+• Head to the Ruined Cave Outpost at 2.3N, 48.3E .
+• Once inside, go west until you get to a ramp leading down.  From there follow it through a couple rooms and into a large hall.
+• Go through the door at the North side into another room and go east.  Go into the first door on the North wall.
+• There will be two chests in this room, use the one on the left to receive Beltslora's Pretty Shirt.
+• Bring the shirt back to Beltslora to receive your reward, and Beltslora's recommendation letter.
+• To start the Lost Distillery Quest bring Beltslora's recommendation letter to Lord Aleval in Lytelthorpe at 2.3N, 51.7E.
+@@67
+## Walkthrough & Notes
+• Kill 50 Benek Niffis that can be found on the island.
+• Speak to Colista Fluress again for your rewards.
+## Dungeons & Maps
+No related dungeons.
+@@68
+## Overview
+• Note: though many of the skills became non-existent after the Master of Arms event, the Skill Puzzle Pieces sold by the Bestower Representative have not been updated.  However, each now corresponds to the updated weapons skills, so it is still possible to use each one.
+## Walkthrough & Notes
+• To start this quest go to one of the three Bestower Tents (see infobox for coords), and pick up a Skill Puzzle Base Piece.
+• In each town there is a Bestower Representative; a vendor that sells the Bestowers' Guild puzzle skill pieces (see below) for 10,000 pyreals and a Handbook of the Bestowers' Guild for 5 pyreals.
+• You will need to pick which puzzle skill piece you want, and you will need to be trained in that skill in order to combine the Skill Puzzle Base Piece and the Bestowers' Guild Puzzle Skill Piece.
+• After you purchase a skill piece, simply use the base piece on it to create a completed skill puzzle.
+• Give the completed skill puzzle to the Bestower Examiner for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+## Titles
+|Missile Weapons ||  || Sharpshooter  ||  || Deadeye
+|Missile Weapons ||  || Sniper ||  || Sureshot
+|Missile Weapons ||  || Ballisteer ||  || Projectilist
+|Light Weapons ||  || Axe Warrior ||  || Skullsplitter
+|Finesse Weapons ||  || Dagger Fighter ||  || Slicer
+|Light Weapons ||  || Mace Warrior ||  || Skullcrusher
+|Light Weapons ||  || Spear Warrior ||  || Impaler
+|Light Weapons ||  || Staff Warrior ||  || Master of Staves
+|Heavy Weapons ||  || Swordfighter ||  || Duelist
+|Light Weapons ||  || Unarmed Brawler ||  || Pugilist
+|Alchemy ||  || Apothecary ||  || Alchemist
+|Cooking ||  || Chef ||  || Iron Chef
+|Fletching ||  || Fletcher ||  || Master Fletcher
+|War Magic ||  || War Adept ||  || Warlock
+|Life Magic ||  || Life Adept ||  || Theurgist
+|Item Enchantment ||  || Item Adept ||  || Artifex
+|Creature Enchantment ||  || Creature Adept ||  || Evoker
+@@69
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• Head to Dark Isle and run around the black inland area and look for Black Coral, located on the ground throughout the landscape.
+• Once you collect 10 Black Coral, return to the NPC in your Faction Stronghold for your rewards.
+
+Notes
+• Most Black Coral is found in the colorful Coral Forest areas, near the Ruschk Iceberg and also near the Fanatical Mukkir Cave.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Hidoshi Kawara tells you, "Come here. I would have a task for you to complete."
+  Hidoshi Kawara tells you, "There is, upon the Dark Isle, a new kind of coral that has begun to appear - a black coral, radiating the power of the now-departed Grael."
+  Hidoshi Kawara tells you, "We must determine what to do with this power - if it is safe to utilize, or if it must be destroyed."
+  Hidoshi Kawara tells you, "Bring exactly ten of this black coral to me. Any more and you risk damaging yourself."
+## Speaking with NPC after Completing Task
+Hidoshi Kawara tells you, "This is sufficient.  I shall take them from you."
+  You hand over all of your Black Corals.
+  Hidoshi Kawara tells you, "In a week, it will be safe for you to collect more.  In the meantime, take this reward with my appreciation."
+  Hidoshi Kawara gives you 15 Celestial Hand Commendation Ribbons.
+  Hidoshi Kawara gives you 4 Celestial Hand Trade Tokens.
+@@70
+## Walkthrough & Notes
+• Kill 20 Black Coral Golems on Dark Isle (Black Coral Golem Viceroys do not count towards the task).
+• Speak to Chiriko again for your rewards.
+
+;Notes
+• You might also want to speak to Hanzo to flag for the Blighted Coral Golem Kill Task. You must be a Master in your society to do so.
+## Dungeons & Maps
+No related dungeons.
+@@71
+## Overview
+• The Purified Quiddity Ingot obtained from this quest was originally used in the Aerbax's Citadel quest when it first went live. These days the Purified Ingot has no known use.
+
+;Prerequisites
+• You must have done the Black Death Catacombs Quiddity Seed Quest Quest before doing this quest in order to have the Quiddity Ingot (BDC) you need for this quest. The Black Death Catacombs Ingot is the one that says it "glows with a bluish light" in its description. You must use that ingot and not the ingots from the other two Quiddity Seed quests.
+## Walkthrough & Notes
+• Run down through the dungeon until you find a Vat of Olthoi Jelly.
+• Give your Quiddity Ingot to the Vat to receive your rewards.
+@@72
+## Overview
+Aerbax used strange Virindi magic to try to erase the memory of the defeat of the Olthoi Queen from the minds of the Isparians in an attempt to break their spirits and make them more easily controlled. This quest replays events from the past, starting several years before the defeat of the Dereth Olthoi Queen, Starting with the point when Elysa first escaped the olthoi nest she was held captive in and met Thorsten Cragstone for the first time. It follows them to the Underground City where the Aluvian Resistance was headquartered, to Asheron's Castle where Elysa first met Asheron, and into the Black Death Catacombs where Cragstone was killed by the Olthoi Queen and Elysa used her enchanted arrow to defeat the Queen.
+## Part 1: 1st Strange Device
+• Make your way to the 1st Strange Device at 21.9N, 19.0E
+• Route: Enter the Facility Hub and run to the 40+ section to enter the Bellig Tower Base portal, then run to the Strange Device at 21.9N 19.0E
+• Using the device spawns a "ghost" of Elysa Strathelar and Thorsten Cragstone, a reflection of their first encounter. Some olthoi will also spawn.
+• You must kill all the Olthoi. When you have killed them several gems, called Elysa's Hope, will spawn around the device. more gems spawn if all are picked up.
+## Part 2: 2nd Strange Device
+• Go to the 2nd Strange Device found in the Underground City.
+• The place where the words of the past were found refers to Elysa discovering Empyrean texts within the Underground City. You can reach the Underground City by taking the portal in the Abandoned Mine or taking the Isle of Tears portal (25.2N, 49.9E) in Cragstone and running to the city at 21.3N, 53.9E.
+• The 2nd device is located in the area marked on the map as lvl -1. It is in the side room that does not contain the surface portal. If you are able to jump a whole level in dungeons, you can reach it quickly from the drop point by jumping on to the balcony just forward and to the left of the drop. Otherwise you will have to work your way through the dungeon.
+• When you use the device Elysa and Cragstone will appear again, and have a conversation about the texts Elysa has discovered. When they are done, Elysa's Resolve gems will appear on the floor.
+• Combine the two gems to form Elysa's Partial Reflection.
+## Part 3: 3rd Strange Device
+• Go to 3rd Strange Device located at 21.2N, 69.2E
+• The home of Light refers to Asheron's castle. Take the portal in Eastham near the windmill to reach Asheron's Isle and then take the portal device at the drop to reach his castle. The device is just outside the door. Use it to watch Elysa and Thorsten discover Asheron's Castle and see Elsya teleport away into Asheron's Sanctum. After Elysa returns outside they will speak once more before giving you another clue. Elysa's Courage gems then appear on the floor.
+• Combine the two gems to form Elysa's Incomplete Reflection.
+## Part 4: 4th Strange Device
+• The 4th Strange Device is also found in the Underground City.
+• The tomb of past warriors refers to Thorsten Cragstone's Tomb, found in the Underground City. Simply follow the directions on the map labeled "Shortest path to Hidden Dungeon" and stop in room with Thorsten's tomb. The Device is located on above this room, and you can reach it by jumping from one of the open windows.
+• Once the apparitions of Elysa and Thorsten disappear, Elysa's Determination gems will appear.
+• One again combine the two gems to form Elysa's Phantasmal Arrow.
+## Part 5: Black Death Catacombs Quiddity Seed
+• You must now go to the Black Death Catacombs Quiddity Seed found in the Black Death Catacombs. The Quiddity Seed is located behind the portal to the Paradox-touched Olthoi Queen's lair.
+• You will be portaled into a completely black version of the old Black Death Catacomb (before it was split up by portals) with purple mist on the ground. The dungeon is full of virindi and more of the ghost Olthoi. Note that players can run through these olthoi, but the olthoi also can stack on top of eachother.
+• You will notice you are not dropped in the normal drop point or where the seed was located in the regular dungeon. If you are looking at the map of the Black Death Catacomb and the Lower Corridor, you are in the Lower Corridor, in the only room with a split level (a place where you can jump up or down a level). Note that the ACMaps map has drawn this room incorrectly so the ledge is not where it appears on the map.
+• Elysa is back up where the Quiddity Seed is in the regular dungeon. To reach her, take the passage south and simply hug the right wall from the drop - do not jump down to the lower level. Give Elysa the arrow to see the Thorsten's final moments replayed.
+• After the scene is done and the queen dies, Head of the Apparition Olthoi Queen will appear on the ground. Pick it up and bring it back to Asheron.
+• Pickup Execution Log of Strathelar Modification from the floor here.
+• Note: if you are doing this with a group, you must wait 30 seconds between hand ins to make sure everyone gets the olthoi head. If you want to get the text from this quest, it is located in the dream BDC where the surface portal/drop point would be in the regular BDC.
+• Give the head to Emissary of Asheron for your rewards.
+@@73
+## Walkthrough & Notes
+• Head to the Burun Ruuk Village at 21.7S, 47.7E.
+• Kill Burun and loot any or all of the following randomly dropping texts:
+• Etched Fleshy Journal
+• Fleshy Tome
+• Foul-Smelling Hide
+• Marked Fleshy Journal
+• Scarred Fleshy Journal
+• Smelly Hide.
+• Bring the texts to Translator Aun Laokhe in Arwic at 33.5N, 56.8E, atop the central tower for Translation and a reward item.
+## Dungeons & Maps
+No quest dungeons.
+@@74
+## Overview
+Return all of the items that were stolen from Bleeargh's kin.
+
+• The location each item is kept increases in difficulty as you go on. Once you hand in an item, you gain the ability to use A Carved Mosswart Statue mansion house item (obtained from the King Toad Idol Quest). The statue teaches you all Item Magic spells of a certain level depending on what items you return to Bleeargh.
+• Spear of Kreerg = Level I spells
+• Vagurat's Hand = Level II spells
+• Necklace of Leerargh = Level III spells inc. Lifestone Sending
+• Eye of Drageerg = Level IV spells
+• Mire Witch Loincloth = Level V spells
+• Mosswart War Paint = Level VI spells
+## Spear of Kreerg (No Restriction)
+• Go to Drudge Camp at 30.8S, 74.1E near Shoushi.
+• Kill Drudge Prowlers for A Musty Key (drops 5 of them).
+• Use the key on the Mosswart Chest and loot the Spear of Kreerg.
+## Hand of Vagurat (10+)
+• Enter Banderling Hovel at 32.0S, 72.8E near Shoushi. Hug the right wall and retrieve Hand of Vagurat (respawns quickly) from the pedestal.
+## Necklace of Leerargh (20+)
+• Enter the Mossy Cave at 14.1S, 46.0E near Yanshi. Kill Burun Ruuk Scamps for A Smelly Key.  Note that the scamp that drops the keys can be found at the midpoint of the dungeon.  As you proceed through the dungeon, when you hit the third square room, go up a ramp in the opposite direction from the ramp you entered the room from.  You will be in a rectangular room with two exits.  Once you have the key, proceed back down the ramp to the square room and out the same-level hallway toward the the end of the dungeon to retrieve the Necklace of Leerargh from An Old Chest.
+## Eye of Drageerg (30+)
+• Next you need to go to the Dark Mosswart Hall at 74.2S, 83.6E near Kryst on the Vesayan Isles.
+• When inside the hall take all rights until you come to a ramp up where you will find the Eye of Drageerg on top of a pedestal guarded by Mosswarts and Shadows.
+• Take the exit portal behind the room with the Eye of Drageerg.
+## Mire Witch Loincloth (30+)
+• From outside the Dark Mosswart Hall, run to the Umbral Hall nearby at 75.8S, 83.1E.
+• From the drop you will find 4 passages in each direction, take any direction up to the room with portals. Inside this room is a side passage on the left hand wall in between two of the portals. Head down the passage and jump into the pit, from there continue on into a room with an Idol in front of a smaller room. There you will find the Mire Witch Loincloth on the floor.
+## Mosswart War Paint (40+)
+• Head to the Watery Grotto at 23.8S, 47.2E just outside of Yanshi.
+• Route: Take the Blackmire Portal in the level 45+ area of the Facility Hub, or if you are not level 45 yet from Yanshi run to the Swamp Temple Place settement portal at 10.3S, 45.7E and run to the Grotto.
+• Inside the Grotto, take the North hallway (straight ahead) from the drop and follow it first down, then up; once you exit into an open room, go straight across (again to the South) and follow that hallway to a large room sloping upward. At the end of that room is the Mosswart War Paint on top of a stone pedestal.
+• Take all six items back to Bleeargh in Yanshi for the usable versions of those items and the text, Interview with the Mosswart. You will also be given six Mosswart Thanking Stones which can be gambled to any one of the three Casino Owners for a chance at prizes including rare Pack Dolls.
+## Items
+• Mosswart Thanking Stone (1 for every item returned)
+• Kreerg's Spear
+• Vagurat's Hand
+• Leerargh's Necklace
+• The Eye of Drageerg
+• Mire Witch's Loincloth
+• Swamp Lord's War Paint
+@@75
+## Walkthrough & Notes
+• Kill 50 Blessed Moarsmen on Freebooter Isle.
+• Return to the NPC in your Faction Stronghold for your rewards.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Kieran Stronghammer tells you, "Greetings, I have an assignment for you, should you wish to prove yourself further to our glorious Society."
+  Kieran Stronghammer tells you, "There is an isle, north of the known Veseyans, which is of interest to our Society's researchers, however, their work is regularly interrupted by these odd, glowing Moarsmen which seem disturbingly protective of the isle and its secrets."
+  Kieran Stronghammer tells you, "I wish you to go to this isle and kill these, I believe the researchers called them, 'Blessed Moarsmen'.  50 should thin their numbers enough to allow our researchers to explore the isle without unnecessary return trips via the Lifestones."
+  Kieran Stronghammer tells you, "Survive, kill 50 Blessed Moarsmen, and I'll make sure you are recognized for your valorous service to our Society."
+## Completing Kill Task
+Kieran Stronghammer tells you, "Congratulations, you survived and succeeded.  Here, allow me to reward you for your assistance to our Society."
+  Kieran Stronghammer gives you 20 Celestial Hand Commendation Ribbons.
+  Kieran Stronghammer gives you 4 Celestial Hand Trade Tokens.
+  Kieran Stronghammer tells you, "Given the time it takes for these creatures to grow in number, return to me in a week, and I'll have another hunting trip for you."
+@@76
+## Overview
+• All six Gatestones share the same timer.
+## Walkthrough & Notes
+• Collect 20 Blighted Mana Crystals, these drop at 100% rate on the following creatures:
+• Blighted Sotiris Hollow Minions near the A'mun Node Pyramid at 38.2S, 12.0E
+• Blighted Dire Ursuins near the Linvak Node Pyramid at 64.8S, 59.3E
+• Blighted Hoary Armoredillo near the Halaetan Node Pyramid at 93.8N, 67.4W
+• Blighted Oak Golems near the Esper Node Pyramid at 62.0N, 18.0E
+• Blighted Pyreal Golems near the Aerlinthe Node Pyramid at 84.1N, 44.1E
+• Blighted Bane Grievvers near the Obsidian Node Pyramid at 68.0S, 62.2W
+• Use the gatestone at any of the six Node Pyramids to be portaled to its Blight Lord's Lair.
+• Aerlinthe Gatestone
+• A'mun Gatestone
+• Esper Gatestone
+• Halaetan Gatestone
+• Linvak Gatestone
+• Obsidian Gatestone
+• Defeat the Blight Guardians and the Blight Lord.
+• Aerlinthe Blight Lord for Head of the Aerlinthe Blight Lord
+• A'mun Blight Lord for Head of the A'mun Blight Lord
+• Esper Blight Lord for Head of the Esper Blight Lord
+• Halaetan Blight Lord for Head of the Halaetan Blight Lord
+• Linvak Blight Lord for Head of the Linvak Blight Lord
+• Obsidian Blight Lord for Head of the Obsidian Blight Lord
+• Loot the Blight Lord's head and give it to the node altar to receive your rewards.
+
+Notes
+• In terms of spawn density the best one to hunt is the Hoary Armoredillo north of Silyun. You can get 20 fairly quickly there by covering a fairly small area near the Node.
+• If you delay answering (about 10 seconds) the gatestone, the dialog box will disappear.
+• The drop is hot, so be ready to fight.
+• There are several Blight Guardian Sclavi along with the Blight Lord.  Beware of getting overwhelmed by war magic until you have taken out some of the Sclavi.
+• Once you agree to entry you will be portaled into a big cross shaped room with no visible exits and a selectable node altar at the drop point.
+## Opening Dialog
+You allow Halaetan Gatestone to examine your Blighted Mana Crystal.
+  You hold the Blighted Mana Shard against the gatestone to no effect. You get the sensation that simply trying to use the gatestone with at least 20 Blighted Mana Shards in your pack will activate its powers.
+## Giving 20 Blighted Mana Shards to a Gatestone
+You hand over 20 of your Blighted Mana Crystals.
+  The Gatestone teleports you into the lair of the Linvak Blight Lord!
+  You hear a sibilant voice whisper in your head, "Slay the desecrator of this sacred place and present its head to the altar within to receive your reward..."
+## Using Altar
+A voice whispers in your head, "Ashes for ashes, blood for blood... Give us the head of the desecrator and the Wheel shall turn anew."
+## Giving Head of Blight Lord to Altar
+You give Aerlinthe Altar Head of the Aerlinthe Blight Lord.
+  You present the head of the Blight Lord to the Altar, and the device seems to absorb the foul, rotting head into itself with an unmistakable air of satisfaction.  There is a flash of light, and you find that something has been dropped into your pack...
+  Aerlinthe Altar gives you Mana Forge Key.
+  You've earned 65,782,362 experience.
+  The altar whispers in your mind, "You have cleansed the taint... for now.  Receive your reward, and be on your way..."
+@@77
+## Walkthrough & Notes
+• Kill 20 Blighted Coral Golems on Dark Isle (Blighted Coral Golem Viceroys do not count towards the task).
+• Speak to Hanzo again for your rewards.
+
+;Notes
+• You can also speak to Chiriko in the Black Market to flag for the Black Coral Golem Kill Task.
+## Dungeons & Maps
+No related dungeons.
+@@78
+## Walkthrough & Notes
+• Kill 10 Blood Shreths.
+• Return to San Ming for your rewards.
+
+; Notes
+• A good place to do this task is in the Cave of Alabree near Holtburg (level 1-20).
+• You could also make your way to a gathering of 6 Blood Shreth at 39.2S, 63.5E whilst killing additional Shreth you find on route.
+@@79
+## Overview
+Investigate the Bloodstones origins for Sir Donovan.
+
+• The respawn timer for the final boss is very long (15 minutes).  For this reason, players often limit this quest to one fellowship, even though there is no hard restriction.
+• Several other quests and kill tasks coincide with this quest and can be completed at the same time as this quest if desired.
+## Part 1: Frozen Tomb
+• Head to the Gurog Ice Cave in the Frozen Valley.
+• Route/Shortcut: Stonehold to Wisp Lake Cottages portal at 69.7N, 20.2W.
+• After taking the shortcut, speak with Gregoria, Gurog Destroyer at 83.8N, 4.3W to first start the Gurog Kill Task.
+• One of the three gurogs in the first room drops the Entryway Key used on the second door (700 difficulty).
+• The next section of the dungeon is part of Nalicana's Test.  If flagged, you can complete that quest, otherwise, the portal to the Frozen Tomb is straight ahead in the last room.
+• The Frozen Tomb begins with a linear path that has several doors.  It is safest to have melee characters kill the Gurogs through the doors before opening them.
+• You will eventually reach a maze-like section.  This is an area where many players die due to being overwhelmed by Gurogs.  Hug the right wall and continue.
+• You will come to a longer hallway that opens into a larger room full of Gurogs and Battle Lord Gregor.
+• Battle Lord Gregor, the boss, is undead and is vulnerable to undead slayer and fire attacks. He respawns about twice as often as the eight Gurog Soldiers who surround him.
+• Pick up the Carefully rolled scroll next to Battle Lord Gregor at the end of the Nalicana's Test in the Frozen Tomb. Everyone must pick up a scroll.
+• If anyone needs luminance flagged, have them loot the mnemosyne from Battle Lord Gregor's corpse.  There is only 1 per kill.
+• Head to Zaikhal and give the Carefully rolled scroll to Kuyiza bint Zayi the Translator for the Bloodstone Report.
+• Hand the Bloodstone Report to Sir Donovan at the Cabin by the Frozen Valley (83.8N 4.3W).
+## Part 2: Lord Kastellar's Lab
+• Head back to the Gurog Ice Cave and all the way back to Battle Lord Gregor.
+• Use the Pillar on the wall in the back right corner of the room to be portaled to Lord Kastellar's Lab.
+• Work your way through the linear dungeon until you reach Lord Kastellar. You will be fighting Wights, Gurog, and Bloodstones.
+• Kill Lord Kastellar and loot a Large Tome.  He drops 9.
+• Head back to Zaikhal and give the Large Tome to Kuyiza bint Zayi the Translator for the translated Research Notes.
+• Head back to Sir Donovan and hand him the translated notes. This flags you to enter the next dungeon.
+## Part 3: Bloodstone Factory
+• Proceed to the hole in the ground nearby at 84.5N 5.1W and use the Pillar inside to get portaled to the Bloodstone Factory
+• Work your way through the dungeon. You will be fighting Wights, Gurog, and Bloodstones. At the first T-intersection, turn right.
+• Keep taking right turns until you reach a large big room. Exit west and immediately turn right. Follow the passage down until it stops above a pit.
+• Inside the pit will be a Bloodstone Crystal Stockpile surrounded by a few Gurog Guardians, Wights, and Bloodstones. The Gurog are on a very fast respawn.
+• Note: The Bloodstone Crystal Stockpile cannot be debuffed.
+• Note: It is a good idea to debuff all the enemies below before jumping so they can be killed quickly.  It is much easier to keep the room clear after it has been initially cleared. Casting Blood loather on the gurogs guardians instead of killing them can make things easier.
+• Have archers machine gun the Bloodstone Crystal Stockpile with acid or bludge attacks while the rest of your group distracts the mob.
+• Once the Bloodstone Crystal Stockpile is dead, a Master Bloodstone will spawn.
+• Kill the Master Bloodstone using bludgeoning attacks.
+• Loot a Shattered Master Bloodstone Shard and a 3 use Legendary Key.  It drops 9 of each per kill, with a very long respawn timer (15 to 20 minutes).  The legendary chests are located in an adjacent room.
+• Hand the Shattered Master Bloodstone Shard to Sir Donovan at the Cabin by the Frozen Valley for rewards.
+• The wand can be handed in for an alternate lower wield version and then again for an addition reward.
+
+Notes
+• As you must return to the Cabin by the Frozen Valley multiple times during the quest, it's best to have someone get a tie to Wisp Lake Cottages beforehand.
+• The Master Bloodstone can be imp'ed and vuln'ed.  Crippling Blow bludgeon weapons work very well.  It has been verified a CB bow has done over 25k points of damage on the Master Bloodstone when imp'ed and vuln'ed.
+## Opening Dialog
+Sir Donovan tells you, "Greetings."
+  Sir Donovan tells you, "My name is Sir Donovan. I have been dispatched here by Prince Borelean, in order to learn more about these mysterious Bloodstones that have been appearing in the area."
+  Sir Donovan tells you, "If you find any information pertaining to the Bloodstones, perhaps we can get to the bottom of this mystery."
+## Giving Bloodstone Report to Sir Donovan
+You give Sir Donovan Bloodstone Report.
+  Sir Donovan tells you, "What's this?  Hmmm..."
+  Sir Donovan carefully reads the scroll.
+  Sir Donovan tells you, "Well, this is disturbing.  I've faced one of these Bloodstones before.  They're not exactly pushovers in a fight.  I'd hate to see what an army of them could do."
+  Sir Donovan tells you, "See if you can find this pillar mentioned, and find this Lord Kastellar, or anything else that will help us get to the bottom of this mystery."
+  Sir Donovan tells you, "I'd expect, given the wording, that this pillar is somewhere close to this Battle Lord Gregor. I'd start my search there."
+  Sir Donovan tells you, "If nothing else, we at least need to shut down the creation of these Bloodstones."
+  Sir Donovan tells you, "This ritual they mention worries me.  Anything that involves the Archons and Geraine bodes very ill for the rest of us."
+
+  As you activate the runes in the order Sir Donovan gave you, you can feel the buildup of energy in the pillar.
+  Pillar teleports you with Entering Lord Kastellar's Lab.
+
+  As Lord Kastellar collapses into dust, a maniacal voice echoes in your mind, "You're too late ! The Bloodstones are complete, and you will never stop them now!"
+## Giving Research Notes to Sir Donovan
+You give Sir Donovan Research Notes.
+  Sir Donovan reads the first couple of pages, but shuts the book once it moves into the technical creation of the Bloodstones.
+  Sir Donovan tells you, "Sometimes, Kuyiza amazes me."
+  Sir Donovan tells you, "I'll send this book to the Prince.  With any luck, either he or Asheron will be able to make heads or tails of the notes."
+  Sir Donovan tells you, "As for this part Kuyiza noted.  This I can do something about now."
+  Sir Donovan tells you, "I can use this enchantment she noted to protect you from the wards on this facility. Since you've succeeded in finding everything so far, it's only proper I let you see this through."
+  Sir Donovan tells you, "Find this Bloodstone Facility, do whatever you can to hamper their production.  Better yet, see if you can find this 'Master Bloodstone' they mention.  Bring me back proof of your success, and I'll make sure you are properly rewarded for it."
+  Sir Donovan tells you, "Now, as for this enchantment..."
+  Sir Donovan mumbles a few words, while tracing a finger through the transcribed array.  Then he reaches out and touches your forehead.  A jolt of power passes through your body, making your hands and feet go numb for a moment.
+  Sir Donovan tells you, "Well, that seemed to work.  Let us hope Kuyiza transcribed it properly..."
+  Sir Donovan tells you, "Good luck!"
+## Rewards Dialog
+You allow Sir Donovan to examine your Shattered Master Bloodstone Shard.
+  Sir Donovan tells you, "Well, it looks like you were successful."
+  Sir Donovan tells you, "You've done well.  That crystal radiates a ton of geomantic power.  The Master Bloodstone must've been very powerful."
+  Sir Donovan tells you, "Here, let's see if we can put some of that power to work for you."
+  You hand over 1 of your Shattered Master Bloodstone Shards.
+  Sir Donovan pulls out some salvaged supplies, and converts a section of the shard into a rather delicate looking wand.
+  Sir Donovan gives you Delicate Bloodstone Wand.
+  Sir Donovan gives you Legendary Key.
+  You've earned 287,308,150 experience.
+  You've earned 40,000 Luminance.
+  Sir Donovan tells you, "And, to honor your success in the eyes of your peers."
+  Sir Donovan awards you the title, "Bloodstone Hunter".
+  Sir Donovan tells you, "If you are not specialized in the use of Life Magics, I can reinforce the wand to make it a bit less delicate, but it'll weaken its effects slightly.  Just hand it back to me and I'll do so."
+  Sir Donovan tells you, "Also, if you wish a reward other than the wand, hand me back the reinforced wand, and I'll release the Luminance trapped within the crystal and channel it into you."
+
+  You allow Sir Donovan to examine your Delicate Bloodstone Wand.
+  Sir Donovan tells you, "Very well.  This will only take a moment."
+  You hand over 1 of your Delicate Bloodstone Wands.
+  Sir Donovan gives you Sturdy Bloodstone Wand.
+
+  You give Sir Donovan Sturdy Bloodstone Wand.
+  Sir Donovan tells you, "Very well.  Let's see if I can remember how Nalicana taught me to release the luminance in an item..."
+  Sir Donovan concentrates, and the wand in his hands disintegrates.  Then he reaches out and touches your forehead.
+  You've earned 5,000 Luminance.
+  Sir Donovan tells you, "There.  That worked pretty well."
+## Other Interactions
+As you touch the pillar, you can feel the magics within it reacting to your enchantment.
+  Pillar teleports you with Entering the Bloodstone Factory.
+
+  You bring Gurog Guardian to a fiery end!
+  With a thunderous explosion, the stockpile is destroyed, leaving only scattered pieces of debris to mark its passage.
+@@80
+## Overview
+Help stop Bobo feeling sick from the Death Blossom by bringing him some King's Crown Infusion.
+## Walkthrough & Notes
+• Jilna will ask you to retrieve some more King's Crown from the base of a giant tree overlooking the Chapel of Xi Ru.
+• Route: There is a portal on Ithaenc Island to Xi Ru's Island at 83.4S 89.8E, for flagging details see Xi Ru's Island. There is also a way that requires no flagging, talk to the Watcher of the Dead in Ayan Baqur at 60.1S 88.1W.
+• Run west then north along the beach until you get to the Moarsmen Encampment at 88.6S 85.8E. From there, head south up the mountain all the way up to the Deru Tree of Xi Ru's Island at 89.8S 87.4E and take one of the King's Crown water lilies growing at the base of the tree.
+• Take the King's Crown to Jilna Fullgood at 2.0N 95.6E in Oolatanga's Refuge on Aphus Lassel. She gives you the King's Crown Infusion.
+• Give the King's Crown Infusion to Bobo, see The Legend of the Tusker Paw for details on reaching him.
+• Before heading to Bobo, pick a Jungle Orchid from outside the Tusker Lacuna dungeon at 9.9S, 90.7E. Various creatures (see Jungle Orchid) will spawn when you do, which will drop the trophy version. The orchid can be given to Kleeoh (2.5S 86.5E) for experience.
+## Dungeons & Maps
+No quest dungeons.
+
+See The Legend of the Tusker Paw for details on reaching Bobo.
+## Trivia
+• When this quest was first introduced, a character had to first be flagged to pick up a King's Crown. This was achieved by speaking with Jilna Fullgood (originally located in the Tusker Emporium), who asked you to find a Jungle Orchid and then bring it to Kleeoh. Giving Kleeoh the Jungle Orchid (also known as Death Blossom) gave a hint on where to find a cure.

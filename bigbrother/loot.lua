@@ -1,0 +1,868 @@
+-- The loot file, changed from here: ticks that put common rules at its top, and a window its rules are edited
+-- in. Tank has the file; what is done here is sent to it.
+
+local C = require("core")
+local T = require("tank")
+local N = require("lootwords")
+local X = { info = nil, changed = true, name = "" }
+
+-- The ticks ----------------------------------------------------------------------------------------
+
+-- A rule that keeps what meets each of `reqs`.
+local function keep(...)
+	return { action = 1, reqs = { ... } }
+end
+local function spell(s)
+	return { 0, { s } }
+end
+local function spells(s, n)
+	return { 9, { s, "", tostring(n) } }
+end
+local function named(s)
+	return { 1, { s, "1" } }
+end
+local function class(n)
+	return { 7, { tostring(n) } }
+end
+local function at_least(v, key)
+	return { 3, { tostring(v), tostring(key) } }
+end
+local function exactly(v, key)
+	return { 12, { tostring(v), tostring(key) } }
+end
+local function up_to(n, ...)
+	return { action = 10, count = n, reqs = { ... } }
+end
+local function leave(...)
+	return { action = 0, reqs = { ... } }
+end
+-- The Legendary cantrips typed ("Void Magic, Focus, Arcane Prowess"), as words the spell's name begins with.
+local function cantrip_words(s)
+	local out = {}
+	for w in string.gmatch(tostring(s or ""), "[^,;|]+") do
+		w = string.gsub(string.gsub(w, "[^%w%s']", ""), "^%s*(.-)%s*$", "%1")
+		w = string.gsub(w, "^[Ll]egendary%s+", "")
+		if w ~= "" then
+			out[#out + 1] = w
+		end
+	end
+	return out
+end
+X.cantrip_words = cantrip_words
+-- Summoning: the creatures of each mastery's essences ("Caustic Grievver Essence (200)"), its number
+-- on the character (property 362), and the levels essences come in.
+X.MASTERIES = {
+	Primalist = "Elemental|Child|Wisp|Knight|K'nath",
+	Necromancer = "Zombie|Spectre|Skeleton|Maiden",
+	Naturalist = "Grievver|Moar|Phyntos",
+}
+X.MASTERY_IDS = { [1] = "Primalist", [2] = "Necromancer", [3] = "Naturalist" }
+X.ESSENCE_LEVELS = { 15, 30, 50, 80, 100, 125, 150, 180, 200 }
+-- The character's mastery, or nil when it has none (or it can't be read).
+function X.my_mastery()
+	local ok, n = pcall(game.player_int, 362)
+	return ok and X.MASTERY_IDS[tonumber(n) or 0] or nil
+end
+-- Which mastery a choice means: "my mastery" is the character's.
+local function mastery_of(choice)
+	if choice == nil or choice == "my mastery" then
+		return X.my_mastery()
+	end
+	return X.MASTERIES[choice] and choice or nil
+end
+-- A pattern for any whole number at least n (up to 9999), n itself first: "215|21[6-9]|2[2-9][0-9]|[3-9][0-9][0-9]|[1-9][0-9][0-9][0-9]".
+function X.at_least(n)
+	n = math.max(0, math.floor(tonumber(n) or 0))
+	local s = tostring(n)
+	local alts = { s }
+	local any = function(k) return string.rep("[0-9]", k) end
+	for i = #s, 1, -1 do
+		local d = tonumber(string.sub(s, i, i))
+		if d < 9 then
+			local lo = d + 1
+			alts[#alts + 1] = string.sub(s, 1, i - 1) .. (lo == 9 and "9" or ("[" .. lo .. "-9]")) .. any(#s - i)
+		end
+	end
+	for k = #s + 1, 4 do
+		alts[#alts + 1] = "[1-9]" .. any(k - 1)
+	end
+	return table.concat(alts, "|")
+end
+-- The name pattern of the essences of a mastery from a level up (golems are anyone's), or nil.
+function X.essence_pattern(choice, from)
+	local m = mastery_of(choice)
+	if m == nil then
+		return nil
+	end
+	return "(" .. X.MASTERIES[m] .. "|Golem).*Essence \\((" .. X.at_least(from) .. ")\\)"
+end
+-- What a pattern was made from: its mastery and lowest level.
+local function essence_read(s)
+	s = tostring(s or "")
+	for m, words in pairs(X.MASTERIES) do
+		if string.sub(s, 1, #words + 2) == "(" .. words .. "|" then
+			local low = tonumber(string.match(s, "Essence \\%((%d+)"))
+			return m, low
+		end
+	end
+	return nil
+end
+X.essence_read = essence_read
+X.now_on = {}
+local function set_of(n)
+	return function() return { keep(exactly(n, 265), class(2)) } end
+end
+local ARMOR, CLOTHING, WAND = 2, 3, 31
+-- The rends' flags, and the other imbues'.
+local RENDS, IMBUES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x100 + 0x200 + 0x4000, 0x1 + 0x2 + 0x4
+
+-- Each group of ticks: its title, and each tick { id, its words, the rules it makes (given its number) }. `number`
+-- is { what it starts at, least, most, step }; `last`, at the file's end in place of its top.
+X.GROUPS = {
+	{ "Cantrips", {
+		{ "leg1", "Any Legendary", function() return { keep(spell("^Legendary ")) } end },
+		{ "leg2", "2+ Legendaries", function() return { keep(spells("^Legendary ", 2)) } end },
+		{ "leg3", "3+ Legendaries", function() return { keep(spells("^Legendary ", 3)) } end },
+		{ "legpick", "Only these Legendaries", function(_, words)
+			local w = cantrip_words(words)
+			return #w > 0 and { keep(spell("^Legendary (" .. table.concat(w, "|") .. ")")) } or {}
+		end, words = "Void Magic, Focus, Willpower, Arcane Prowess", read_words = function(s)
+			return string.match(tostring(s or ""), "^%^Legendary %((.*)%)$") and string.gsub(string.match(s, "^%^Legendary %((.*)%)$"), "|", ", ") or nil
+		end },
+		{ "legskip", "Leave every other Legendary", function() return { leave(spell("^Legendary ")) } end, order = -1 },
+		{ "legmage", "Caster Legendaries", function() return { keep(spell("^Legendary (Void Magic|War Magic|Life Magic|Creature Enchantment|Item Enchantment|Summoning|Mana Conversion|Focus|Willpower|Hermetic Link|Spirit Thirst)")) } end },
+		{ "epic1", "Any Epic", function() return { keep(spell("^Epic ")) } end },
+		{ "epic2", "2+ Epics", function() return { keep(spells("^Epic ", 2)) } end },
+		{ "epic3", "3+ Epics", function() return { keep(spells("^Epic ", 3)) } end },
+	} },
+	{ "Armor sets", {
+		{ "set", "Any set", function() return { keep(at_least(1, 265), class(ARMOR)) } end },
+		{ "setleg", "Any set + Legendary", function() return { keep(spell("^Legendary "), at_least(1, 265), class(ARMOR)) } end },
+		{ "adept", "Adept's", set_of(14) }, { "wise", "Wise", set_of(21) }, { "defender", "Defender's", set_of(16) }, { "hearty", "Hearty", set_of(19) },
+		{ "dexterous", "Dexterous", set_of(20) }, { "swift", "Swift", set_of(22) }, { "soldier", "Soldier's", set_of(13) }, { "archer", "Archer's", set_of(15) },
+		{ "dedication", "Dedication", set_of(30) },
+	} },
+	{ "Ratings and armor", {
+		{ "critdmg", "Crit damage rating", function(n) return { keep(at_least(n, 374)) } end, number = { 2, 1, 20, 1 } },
+		{ "dmg", "Damage rating", function(n) return { keep(at_least(n, 370)) } end, number = { 2, 1, 20, 1 } },
+		{ "critres", "Crit damage resist", function(n) return { keep(at_least(n, 375)) } end, number = { 2, 1, 20, 1 } },
+		{ "dmgres", "Damage resist rating", function(n) return { keep(at_least(n, 371)) } end, number = { 2, 1, 20, 1 } },
+		{ "al", "Armor level", function(n) return { keep(at_least(n, 28), class(ARMOR)) } end, number = { 500, 50, 2000, 10 } },
+	} },
+	{ "Weapons", {
+		{ "nether", "Nether wand, damage bonus %", function(n)
+			return { keep({ 5, { string.format("%.2f", 1 + n / 100), "152" } }, exactly(1024, 45), class(WAND)) }
+		end, number = { 15, 1, 100, 1 }, read = function(s) return math.floor((tonumber(s) or 1) * 100 - 100 + 0.5) end },
+		{ "slayer", "Any slayer", function() return { keep(at_least(1, 166), class(WAND)), keep(at_least(1, 166), class(1)), keep(at_least(1, 166), class(9)) } end },
+		{ "rend", "Any rend", function() return { keep({ 11, { tostring(RENDS), "179" } }) } end },
+		{ "imbue", "Crit strike, crippling blow or armor rend", function() return { keep({ 11, { tostring(IMBUES), "179" } }) } end },
+	} },
+	{ "Summoning", {
+		{ "summon", "Only essences I can use", function(n, _, choice)
+			local pat = X.essence_pattern(choice, n)
+			if pat == nil then
+				C.say("Summoning: Big Brother can't read your mastery. Pick it on the Hunt tab under Pets (Mastery), then turn the pick-up switch on again.")
+				return {}
+			end
+			-- Those of the mastery kept; every other essence left (below the other ticks).
+			return { keep(named(pat)), leave(named("Essence \\(")) }
+		end, number = { 150, 15, 600, 5 }, says = "from level", choice = { "my mastery", "Primalist", "Necromancer", "Naturalist" },
+		read = function(s) return select(2, essence_read(s)) end,
+		read_choice = function(s, was)
+			local m = essence_read(s)
+			if m ~= nil and was == "my mastery" and X.my_mastery() == m then
+				return "my mastery"
+			end
+			return m
+		end, order = -1 },
+		{ "essmax", "At most this many essences", function(n)
+			local pat = X.now_on.summon and X.essence_pattern(X.choices.summon, X.numbers.summon) or "Essence \\("
+			return { up_to(n, named(pat)) }
+		end, number = { 10, 0, 200, 1 }, says = "keep at most", count = true, order = 1 },
+	} },
+	{ "Other finds", {
+		{ "rare", "Rares", function() return { keep(exactly(100686604, 218103850)), keep(exactly(23308, 218103850)) } end },
+		{ "aetheria", "Aetheria", function() return { keep(named("Aetheria")) } end },
+		{ "cloak", "Cloaks", function() return { keep(named("Cloak"), class(CLOTHING)) } end },
+		{ "essence", "Pet essences 180+", function() return { keep(named("Essence \\((180|200)\\)")) } end },
+		{ "scroll8", "Level 8 scrolls", function() return { keep(named("Incantation"), class(42)) } end },
+		{ "legkey", "Legendary keys", function() return { keep(named("Legendary Key")) } end },
+		{ "keys", "All keys", function() return { keep(class(13)) } end },
+		{ "maps", "Treasure maps", function() return { keep(named("Treasure Map")) } end },
+		{ "notes", "Trade notes", function() return { keep(class(15)) } end },
+		{ "money", "Pyreals", function() return { keep(class(7)) } end },
+		{ "stones", "Mana stones", function() return { keep(class(16)) } end },
+		{ "worth", "Anything worth", function(n) return { keep(at_least(n, 19)) } end, number = { 50000, 1000, 1000000, 1000 } },
+	} },
+	{ "Salvage (goes last, so nothing above is salvaged)", {
+		{ "salvage", "Salvage workmanship", function(n)
+			return { { action = 2, reqs = { { 5, { tostring(n), "167772169" } }, at_least(1, 131) } } }
+		end, number = { 8, 1, 10, 1 }, last = true },
+	} },
+}
+local TICKS = {}
+X.numbers, X.words, X.choices = {}, {}, {}
+for _, g in ipairs(X.GROUPS) do
+	for _, t in ipairs(g[2]) do
+		TICKS[t[1]] = t
+		t.title = t[2]
+		if t.number ~= nil then
+			X.numbers[t[1]] = t.number[1]
+		end
+		if t.words ~= nil then
+			X.words[t[1]] = t.words
+		end
+		if t.choice ~= nil then
+			X.choices[t[1]] = t.choice[1]
+		end
+	end
+end
+X.TICKS = TICKS
+
+-- Those the player has changed and Tank has not yet: id -> on.
+local waiting, sending = {}, false
+
+-- Tank's word on the file; inside a task.
+function X.read()
+	local ok, v = T.ask("bb_loot_info", {})
+	X.info = ok and type(v) == "table" and v or { why = tostring(v) }
+	X.changed = true
+end
+
+-- Whether a tick is on, and its number, by the file.
+function X.tick(id)
+	if waiting[id] ~= nil then
+		return waiting[id]
+	end
+	for _, t in ipairs(X.info and X.info.ticks or {}) do
+		if t[1] == TICKS[id].title and t[2] then
+			local T0 = TICKS[id]
+			if T0.choice ~= nil and T0.read_choice ~= nil then
+				X.choices[id] = T0.read_choice(t[3], X.choices[id]) or X.choices[id]
+			end
+			if T0.words ~= nil and T0.read_words ~= nil then
+				X.words[id] = T0.read_words(t[3]) or X.words[id]
+			end
+			local n = T0.number and (T0.count and tonumber(t[4]) or T0.read and T0.read(t[3]) or tonumber(t[3]))
+			if n ~= nil then
+				X.numbers[id] = n
+			end
+			return true
+		end
+	end
+	return false
+end
+
+function X.status()
+	local i = X.info
+	if i == nil then
+		return "Waiting for Tank"
+	elseif i.busy then
+		return tostring(i.name) .. ": reading..."
+	elseif i.why ~= nil then
+		return i.why
+	end
+	return string.format("%s: %d rules%s", i.name, i.count or 0, (i.changes or 0) > 0 and string.format(", %d change%s not saved", i.changes, i.changes == 1 and "" or "s")
+		or i.note and (".  " .. i.note) or "")
+end
+
+local function send_ticks()
+	if sending then
+		return
+	end
+	sending = true
+	C.spawn("loot", function()
+		-- A few ticked together are one save.
+		local was
+		repeat
+			was = X.ticked_at
+			task.sleep(900)
+		until X.ticked_at == was
+		-- Every tick that is on is put again, those with an order last (or first), so a rule that has to be on top
+		-- (a cap) or below the others (leave the rest) stays there.
+		local sets, sent, all = {}, {}, {}
+		for id, on in pairs(waiting) do
+			sent[id] = on
+		end
+		for gi, g in ipairs(X.GROUPS) do
+			for ti, t in ipairs(g[2]) do
+				local id = t[1]
+				local on
+				if sent[id] ~= nil then
+					on = sent[id]
+				else
+					on = X.tick(id)
+				end
+				if sent[id] ~= nil or on then
+					all[#all + 1] = { t = t, on = on, key = (t.order or 0) * 10000 + gi * 100 + ti }
+				end
+			end
+		end
+		table.sort(all, function(a, b) return a.key < b.key end)
+		X.now_on = {}
+		for _, a in ipairs(all) do
+			X.now_on[a.t[1]] = a.on
+		end
+		for _, a in ipairs(all) do
+			local t = a.t
+			sets[#sets + 1] = { title = t.title, rules = a.on and t[3](X.numbers[t[1]], X.words[t[1]], X.choices[t[1]]) or {}, last = t.last }
+		end
+		local ok, said = T.ask("bb_loot", { what = "ticks", sets = sets })
+		for id, on in pairs(sent) do
+			if waiting[id] == on then
+				waiting[id] = nil
+			end
+		end
+		sending = false
+		if not ok then
+			C.say("Loot file: %s.", tostring(said))
+		end
+		X.read()
+		X.refresh_editor()
+		if next(waiting) ~= nil then
+			send_ticks()
+		end
+	end)
+end
+function X.set_tick(id, on)
+	waiting[id] = on
+	X.ticked_at = os.clock()
+	send_ticks()
+end
+-- The mastery Tank should summon for: the one picked for Summoning, or "" (the character's own).
+function X.pet_mastery()
+	local c = X.choices.summon
+	return (c ~= nil and X.MASTERIES[c] ~= nil) and c or ""
+end
+-- Tells Tank the mastery, when Tank's differs (`st`, Tank's state).
+function X.sync_mastery(st)
+	if type(st) == "table" and st.pet_mastery ~= nil and st.pet_mastery ~= X.pet_mastery() then
+		T.set("PetMastery", X.pet_mastery())
+	end
+end
+function X.set_choice(id, s)
+	local on = X.tick(id)
+	X.choices[id] = s
+	if id == "summon" then
+		T.set("PetMastery", X.pet_mastery())
+	end
+	if on then
+		X.set_tick(id, true)
+	end
+end
+function X.set_words(id, s)
+	local on = X.tick(id)
+	X.words[id] = s
+	if on then
+		X.set_tick(id, true)
+	end
+end
+function X.set_number(id, n)
+	local on = X.tick(id)
+	X.numbers[id] = n
+	if on then
+		X.set_tick(id, true)
+	end
+end
+
+local function tell(args)
+	C.spawn("loot", function()
+		local ok, said = T.ask("bb_loot", args)
+		C.say("Loot file: %s.", tostring(said))
+		X.read()
+		X.refresh_editor()
+	end)
+end
+function X.undo()
+	tell({ what = "undo" })
+end
+function X.save_as()
+	tell({ what = "save_as", to = X.name })
+	T.changed = true
+end
+function X.test()
+	local o = game.selection()
+	if o == nil then
+		C.say("Select an item first: in your pack, on a corpse, or on the ground.")
+		return
+	end
+	C.spawn("loot", function()
+		if not o.appraised then
+			pawait(act.appraise(o.id))
+		end
+		local ok, said = T.ask("bb_loot", { what = "test", id = o.id })
+		C.say("%s.", tostring(said))
+	end)
+end
+
+-- The editor ---------------------------------------------------------------------------------------
+
+local win, open = nil, false
+-- What is shown: the words looked for, the page's first, its rows and how many there are; the rule chosen, its
+-- number, and which of its conditions.
+local E = { find = "", from = 1, rows = {}, total = 0, i = nil, rule = nil, cond = nil, note = "", other = false }
+
+local OTHER = "Another (by number)"
+local function field(id, f, value)
+	local list = f[2] == "int" and N.INTS or f[2] == "float" and N.FLOATS or f[2] == "class" and N.CLASSES or nil
+	if list == nil then
+		return { ui.input{ id = id, text = f[1], value = value, grow = 1 } }
+	end
+	local options = N.names(list)
+	table.insert(options, OTHER)
+	local name = not E.other and N.of(list, tonumber(value)) or OTHER
+	local out = { ui.choice{ id = id .. "_pick", text = f[1], options = options, value = name, grow = 1 } }
+	if name == OTHER then
+		table.insert(out, ui.input{ id = id, text = "Number", value = value, grow = 1 })
+	end
+	return out
+end
+
+local function cond_rows()
+	local out = {}
+	for _, q in ipairs(E.rule and E.rule.reqs or {}) do
+		if q[1] ~= 9999 then
+			out[#out + 1] = { string.sub(N.words(q), 1, 200) }
+		end
+	end
+	return out
+end
+-- The conditions without the one that switches a rule off.
+local function conds()
+	local out = {}
+	for _, q in ipairs(E.rule and E.rule.reqs or {}) do
+		if q[1] ~= 9999 then
+			out[#out + 1] = q
+		end
+	end
+	return out
+end
+local function rule_rows()
+	local rows, at = {}, nil
+	for n, r in ipairs(E.rows) do
+		local dim = not r[2] and "#A8A29A" or nil
+		rows[n] = { tostring(r[1]), { text = r[3], color = dim }, r[2] and r[4] or "Off", { text = r[5], color = dim } }
+		at = r[1] == E.i and n or at
+	end
+	return rows, at
+end
+local function status()
+	if E.note ~= "" then
+		return E.note
+	end
+	local i = X.info
+	return i ~= nil and (i.changes or 0) > 0 and string.format("%d change%s not saved yet", i.changes, i.changes == 1 and "" or "s") or i and i.note or ""
+end
+
+local function draw()
+	local rows, at = rule_rows()
+	local last = math.min(E.total, E.from + #E.rows - 1)
+	local w = { id = "loot", title = "Loot file: " .. tostring(X.info and X.info.name or ""), width = 112, height = 42, resizable = true,
+		ui.row{ ui.button{ id = "le_save", text = "Save Changes" }, ui.button{ id = "le_discard", text = "Discard Changes" },
+			ui.label{ id = "le_status", text = status(), color = "#8FC7F0", grow = 1 } },
+		ui.row{ ui.input{ id = "le_find", text = "Find", value = E.find, placeholder = "Legendary", grow = 1 },
+			ui.label{ id = "le_page", text = E.total > 0 and string.format("%d to %d of %d", E.from, last, E.total) or "none" },
+			ui.button{ id = "le_prev", text = "Back", enabled = E.from > 1 }, ui.button{ id = "le_next", text = "More", enabled = last < E.total } },
+		ui.list{ id = "le_rules", columns = { { title = "#", width = 5 }, { title = "Rule", width = 30 }, { title = "Does", width = 12 }, { title = "When", grow = 1 } },
+			rows = rows, selected = at, height = 12, grow = 1 },
+		ui.row{ ui.button{ id = "le_new", text = "New Rule at Top" }, ui.button{ id = "le_copy", text = "Copy" }, ui.button{ id = "le_remove", text = "Delete" },
+			ui.button{ id = "le_switch", text = "On / Off" }, ui.button{ id = "le_top", text = "To Top" }, ui.button{ id = "le_up", text = "Up" },
+			ui.button{ id = "le_down", text = "Down" } } }
+	if E.rule ~= nil then
+		local actions = N.names(N.ACTIONS)
+		local does = N.of(N.ACTIONS, E.rule.action)
+		if does == nil then
+			does = "Action " .. tostring(E.rule.action)
+			table.insert(actions, does)
+		end
+		local top = { ui.input{ id = "le_name", text = "Name", value = string.sub(E.rule.name, 1, 200), grow = 1 }, ui.choice{ id = "le_does", text = "", options = actions, value = does } }
+		if E.rule.action == 10 then
+			table.insert(top, ui.number{ id = "le_count", text = "", value = math.max(0, math.min(9999, E.rule.count or 1)), min = 0, max = 9999, step = 1 })
+		end
+		local list = conds()
+		local g = { title = "Rule " .. tostring(E.i) .. ": an item must meet every condition", ui.row(top),
+			ui.list{ id = "le_conds", columns = { { title = "Condition", grow = 1 } }, rows = cond_rows(), selected = E.cond, height = 4 },
+			ui.row{ ui.button{ id = "le_cond_add", text = "Add Condition" }, ui.button{ id = "le_cond_remove", text = "Remove Condition" } } }
+		local q = E.cond ~= nil and list[E.cond] or nil
+		if q ~= nil then
+			local k = N.kind(q[1])
+			if k == nil then
+				table.insert(g, ui.label{ text = "This kind of condition can't be changed here." })
+			else
+				local line = { ui.choice{ id = "le_kind", text = "", options = N.names((function()
+					local out = {}
+					for n, x in ipairs(N.KINDS) do
+						out[n] = { x[1], x[2] }
+					end
+					return out
+				end)()), value = k[2] } }
+				for n, f in ipairs(k[3]) do
+					for _, node in ipairs(field("le_f" .. n, f, string.sub(q[2][n] or "", 1, 3000))) do
+						table.insert(line, node)
+					end
+				end
+				-- Two controls a line, so each has room.
+				local row = {}
+				for _, node in ipairs(line) do
+					row[#row + 1] = node
+					if #row == 2 then
+						table.insert(g, ui.row(row))
+						row = {}
+					end
+				end
+				if #row > 0 then
+					table.insert(g, ui.row(row))
+				end
+				if k[3][1][2] == "text" then
+					table.insert(g, ui.label{ text = "Part of a name is enough. | means or, ^ the start, $ the end: ^Legendary |^Epic ", color = "#A8A29A" })
+				end
+			end
+		end
+		table.insert(w, ui.group(g))
+	end
+	win = ui.window(w)
+end
+local function redraw()
+	if open then
+		local ok, err = pcall(draw)
+		if not ok then
+			C.say("The loot editor: %s", tostring(err))
+		end
+	end
+end
+
+-- The list and the words by it, set without drawing the window afresh (which the player may be typing in).
+local function show_list()
+	if not open or win == nil then
+		return
+	end
+	local rows, at = rule_rows()
+	local last = math.min(E.total, E.from + #E.rows - 1)
+	win:get("le_rules").rows = rows
+	win:get("le_rules").selected = at
+	win:get("le_page").text = E.total > 0 and string.format("%d to %d of %d", E.from, last, E.total) or "none"
+	win:get("le_prev").enabled = E.from > 1
+	win:get("le_next").enabled = last < E.total
+	win:get("le_status").text = status()
+end
+
+-- Asked of Tank one after another, in order.
+local queue, busy = {}, false
+local function ask(args, after)
+	table.insert(queue, { args, after })
+	if busy then
+		return
+	end
+	busy = true
+	C.spawn("loot", function()
+		while #queue > 0 do
+			local q = table.remove(queue, 1)
+			if q[1].text ~= nil and q[1].i == E.i then
+				q[1].text = E.text
+			end
+			local ok, v = T.ask("bb_loot", q[1])
+			E.note = ok and "" or tostring(v)
+			local good, err = pcall(function()
+				if q[2] ~= nil then
+					q[2](ok, v)
+				end
+			end)
+			if not good then
+				C.say("The loot editor: %s", tostring(err))
+			end
+		end
+		busy = false
+	end)
+end
+
+local function list(then_do)
+	ask({ what = "list", find = E.find, from = E.from }, function(ok, v)
+		if ok then
+			E.rows, E.total = v.rows or {}, v.total or 0
+		end
+		X.read()
+		if then_do ~= nil then
+			then_do()
+		end
+		show_list()
+	end)
+end
+local function choose(i)
+	if i == nil then
+		E.i, E.rule, E.cond = nil, nil, nil
+		redraw()
+		return
+	end
+	ask({ what = "rule", i = i }, function(ok, v)
+		if ok then
+			for n, q in ipairs(v.reqs or {}) do
+				v.reqs[n] = { q[1], q[2] or {} }
+			end
+			v.reqs = v.reqs or {}
+			E.text, v.text = v.text, nil
+			E.i, E.rule, E.cond, E.other = i, v, #v.reqs > 0 and v.reqs[1][1] ~= 9999 and 1 or nil, false
+		end
+		redraw()
+	end)
+end
+
+-- The rule as its fields hold it, sent once the typing stops (or before anything else is done).
+local dirty = 0
+local function flush()
+	if dirty == 0 or E.rule == nil then
+		return
+	end
+	dirty = 0
+	local i = E.i
+	local rule = E.rule
+	ask({ what = "put", i = i, rule = rule, text = E.text }, function(ok, v)
+		if ok then
+			if E.rule == rule then
+				E.text = v.text
+			end
+			for n, r in ipairs(E.rows) do
+				if r[1] == i and v.row ~= nil then
+					E.rows[n] = v.row
+				end
+			end
+		end
+		X.read()
+		if open and win ~= nil then
+			show_list()
+			if E.rule ~= nil and E.i == i then
+				win:get("le_conds").rows = cond_rows()
+			end
+		end
+	end)
+end
+local function edited()
+	dirty = dirty + 1
+	local mine = dirty
+	task.after(500, function()
+		if dirty == mine then
+			flush()
+		end
+	end)
+end
+
+function X.refresh_editor()
+	if open then
+		-- The rules may stand elsewhere now.
+		E.i, E.rule, E.cond = nil, nil, nil
+		redraw()
+		list()
+	end
+end
+
+-- The player's press: the window is drawn and shown at once, and filled in as Tank answers.
+function X.edit()
+	open = true
+	E.find, E.from, E.i, E.rule, E.cond, E.note, E.rows, E.total = "", 1, nil, nil, nil, "Reading...", {}, 0
+	draw()
+	win:show()
+	C.spawn("loot", function()
+		T.ask("bb_loot", { what = "sync" })
+		C.wait_for(function()
+			X.read()
+			return X.info == nil or not X.info.busy
+		end, 10)
+		redraw()
+		list()
+	end)
+end
+
+local function step(what)
+	return function()
+		if E.i == nil then
+			E.note = "Click a rule first"
+			redraw()
+			return
+		end
+		local i = E.i
+		local args = { what = what, i = i, text = E.text }
+		if what == "top" or what == "up" or what == "down" then
+			args.what, args.to = "move", what == "top" and 1 or what == "up" and i - 1 or i + 1
+		end
+		ask(args, function(ok, v)
+			if not ok then
+				redraw()
+				return
+			end
+			if what == "remove" then
+				E.i, E.rule, E.cond = nil, nil, nil
+			elseif type(v) == "table" and v.i ~= nil then
+				E.i = v.i
+			end
+			list(function()
+				if E.i ~= nil then
+					choose(E.i)
+				end
+			end)
+		end)
+	end
+end
+local BUTTONS = { le_remove = step("remove"), le_copy = step("copy"), le_switch = step("switch"), le_top = step("top"), le_up = step("up"), le_down = step("down") }
+function BUTTONS.le_save()
+	ask({ what = "save" }, function(ok, v)
+		list(function()
+			E.note = ok and "" or tostring(v)
+		end)
+	end)
+end
+function BUTTONS.le_discard()
+	E.i, E.rule, E.cond = nil, nil, nil
+	ask({ what = "discard" }, function()
+		-- The file is read again over a few frames.
+		C.wait_for(function()
+			X.read()
+			return X.info == nil or not X.info.busy
+		end, 5)
+		list()
+	end)
+end
+function BUTTONS.le_new()
+	ask({ what = "put", at = 1, rule = { name = "New rule", action = 1, reqs = { { 1, { "Name of the item", "1" } } } } }, function(ok)
+		if ok then
+			E.find, E.from = "", 1
+			list(function() choose(1) end)
+		else
+			redraw()
+		end
+	end)
+end
+function BUTTONS.le_prev()
+	E.from = math.max(1, E.from - 60)
+	list()
+end
+function BUTTONS.le_next()
+	E.from = E.from + 60
+	list()
+end
+function BUTTONS.le_cond_add()
+	if E.rule ~= nil then
+		local k = N.KINDS[1]
+		-- Before a switch-off, if there is one.
+		local at = #conds() + 1
+		table.insert(E.rule.reqs, at, { k[1], { k[3][1][3] } })
+		E.cond, E.other = at, false
+		edited()
+		flush()
+		redraw()
+	end
+end
+function BUTTONS.le_cond_remove()
+	local q = E.cond ~= nil and conds()[E.cond] or nil
+	if q ~= nil then
+		for n, x in ipairs(E.rule.reqs) do
+			if x == q then
+				table.remove(E.rule.reqs, n)
+				break
+			end
+		end
+		E.cond = nil
+		edited()
+		flush()
+		redraw()
+	end
+end
+
+-- The window's events: each answers whether it was one.
+function X.clicked(e)
+	if e.window ~= "loot" then
+		return false
+	end
+	flush()
+	local fn = BUTTONS[e.id]
+	if fn ~= nil then
+		fn()
+	end
+	return true
+end
+local finding = 0
+function X.change(e)
+	if e.window ~= "loot" then
+		return false
+	end
+	local id, v = e.id, e.value
+	if id == "le_find" then
+		E.find, E.from = v or "", 1
+		finding = finding + 1
+		local mine = finding
+		task.after(500, function()
+			if mine == finding then
+				list()
+			end
+		end)
+		return true
+	elseif E.rule == nil then
+		return true
+	end
+	local q = E.cond ~= nil and conds()[E.cond] or nil
+	local n, pick = string.match(id, "^le_f(%d+)(.*)$")
+	n = tonumber(n)
+	if id == "le_name" then
+		E.rule.name = v
+		edited()
+	elseif id == "le_does" then
+		E.rule.action = N.number(N.ACTIONS, v) or E.rule.action
+		E.rule.count = E.rule.count or 1
+		edited()
+		redraw()
+	elseif id == "le_count" then
+		E.rule.count = v
+		edited()
+	elseif q ~= nil and id == "le_kind" then
+		local k = N.kind_named(v)
+		if k ~= nil and k[1] ~= q[1] then
+			q[1], q[2] = k[1], {}
+			for j, f in ipairs(k[3]) do
+				q[2][j] = f[3]
+			end
+			E.other = false
+			edited()
+			redraw()
+		end
+	elseif q ~= nil and n ~= nil and pick == "_pick" then
+		local f = N.kind(q[1])[3][n]
+		local l = f[2] == "int" and N.INTS or f[2] == "float" and N.FLOATS or N.CLASSES
+		E.other = v == OTHER
+		if not E.other then
+			q[2][n] = tostring(N.number(l, v))
+			edited()
+		end
+		redraw()
+	elseif q ~= nil and n ~= nil then
+		q[2][n] = v
+		local f = N.kind(q[1])[3][n]
+		-- Half a number typed is not sent.
+		if f[2] == "text" or tonumber(v) ~= nil then
+			edited()
+		end
+	end
+	return true
+end
+function X.selected(e)
+	if e.window ~= "loot" then
+		return false
+	end
+	flush()
+	local row = e.rows and e.rows[1]
+	if e.id == "le_rules" then
+		local r = E.rows[row or 0]
+		if r ~= nil then
+			choose(r[1])
+		end
+	elseif e.id == "le_conds" then
+		E.cond, E.other = row, false
+		redraw()
+	end
+	return true
+end
+function X.closed(e)
+	if e.window == "loot" then
+		flush()
+		open = false
+	end
+end
+
+return X

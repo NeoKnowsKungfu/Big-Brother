@@ -1,0 +1,970 @@
+@@481
+## Overview
+Small quest to take notes of congratulation and thanks between the Yaraq outposts and Mara al-Luq in Yaraq proper.
+## Walkthrough & Notes
+• From Yaraq follow the paths either north to the North Yaraq Outpost or east to the East Yaraq Outpost.
+## Part 1: North Outpost and Nasun ibn Tifar
+• In the north outpost you will find Nasun ibn Tifar who will give you a Congratulations (Nasun ibn Tifar) note to be signed by Ahyara in the east outpost.
+• Take the note to Ahyara and she will sign it and hand you Congratulations (Nasun ibn Tifar & Ahyara).
+## Part 2: East Outpost and Ahyara
+• In the east outpost you will find Ahyara who will give you a Congratulations (Ahyara) note to be signed by Nasun ibn Tifar at the north outpost.
+• Take the note to Nasun ibn Tifar and he will sign it and hand you Congratulations (Ahyara & Nasun ibn Tifar).
+## Part 3: The Thank You Notes
+• Head back to Yaraq and find Mara al-Luq, she is in the Cerulian Cove tavern at 21.7S, 1.6W.
+• Hand her each note of congratulation to receive Thank You Note (Ahyara) and Thank You Note (Nasun ibn Tifar)
+• Take the notes to Ahyara and Nasun for your rewards.
+
+;Notes
+• You can Lifestone Tie in town to save time when running between outposts.
+## Dungeons & Maps
+No quest dungeons.
+## Items
+• Potion of Healing (per Thank You note)
+• Pyreal (per Thank You note
+• 3,000xp (per Thank You Note)
+## Opening Dialog (Nasun ibn Tifar)
+|Nasun ibn Tifar tells you, "My friend Mara al-Luq, the flower of Yaraq, has just received some happy news, and I want to congratulate her."
+|Nasun ibn Tifar gives you Congratulations.
+|Nasun ibn Tifar tells you, "Would you have the time to bring this to Ahyara in the East Yaraq Outpost? She is also a friend of Mara's, and would wish to sign this small note as well."
+## Opening Dialog (Ahyara)
+|Ahyara tells you, "My friend Mara al-Luq in Yaraq has just received some happy news, and I want to congratulate her.  Could you rush this to Nasun in the North Yaraq Outpost? He is a bit smitten with Mara, and would wish to sign it first."
+|Ahyara gives you Congratulations.
+## Handing in Congratulations" Notes
+|You give Ahyara Congratulations.
+|Ahyara tells you, "Ha!  Only for fair Mara would Nasun write sooner than I.  And overwritten, as usual.  He does love his vocabulary."
+|Ahyara gives you Congratulations.
+|Ahyara tells you, "Since you are here, would you do us the honor of presenting this note to Mara, at her father's villa outside Yaraq?  I am sure she will be pleased to receive it."
+
+|You give Nasun ibn Tifar Congratulations.
+|Nasun ibn Tifar tells you, "As ever, Ahyara is swifter to act than I.  Ah well."
+|Nasun ibn Tifar gives you Congratulations.
+|Nasun ibn Tifar tells you, "My friend, could I trouble you to bring this to Mara at her father's villa outside Yaraq? I am sure she will be pleased to receive it."
+
+|You give Mara al-Luq Congratulations.
+|Mara al-Luq tells you, "How kind of Ahyara to think of me! Could you carry this thank-you note back to her for me?"
+|Mara al-Luq gives you Thank You Note.
+|You give Mara al-Luq Congratulations.
+|Mara al-Luq tells you, "Oh, what a sweet man Nasun is! I wish I could understand but half of his words, but I know he means well."
+|Mara al-Luq gives you Thank You Note.
+|Mara al-Luq tells you, "Please, would you take him this thank-you note?"
+## Handing in Thank You Notes
+|You give Nasun ibn Tifar Thank You Note.
+|Nasun ibn Tifar tells you, "Ah, Mara's spirit is as lovely as her face!  You have my thanks, friend traveler,  for performing this little errand. I pray it was not too onerous."
+|Nasun ibn Tifar gives you 200 Pyreals.
+|Nasun ibn Tifar tells you, "Please accept this small token of my appreciation."
+|You've earned 3,000 experience.
+|Nasun ibn Tifar gives you 2 Potions of Healing.
+
+|You give Ahyara Thank You Note.
+|Ahyara tells you, "My apologies for the length of the errand.  I did not think that both Nasun and Mara would ask you to carry mail as well."
+|Ahyara gives you 200 Pyreals.
+|Ahyara tells you, "Take this, then, and my blessings on your journey."
+|You've earned 3,000 experience.
+|Ahyara gives you 2 Potions of Healing.
+}}
+@@482
+## Overview
+You must of chosen to save Nuhmudira in the Gelidite Library Quest to be flagged to complete the Nuhmudira's Boon quest. If you pulled the Plain Lever and not the Skull Lever in the Oubliette dungeon, then you're flagged for the The Callous Heart Quest instead.
+
+This quest allows you to improve gorgets created by Nuhmudira before she was imprisoned within the Gelidite Library. The gorgets are kept inside the Arcanum Storehouses which have since been overrun by Sclavus, when the Sclavus made their home there they also unintentionally brought other creatures that stole some of the ruined amulets that were kept in the storehouses.
+## Walkthrough & Notes
+• After you have flagged by saving Nuhmudira, speak to an Agent of the Arcanum who will thank you for your deed and direct you to Lin to speak with Balthazar, Royal Guardian.
+• Speak with Balthazar to receive A List of Raiding Creatures. Each creature on the list drops a specific Ruined Amulet, the ruined amulets can be handed to Balthazar for elixirs that imbue the gorget with different spells depending on which amulet you hand in. (see table below)
+• You can either go and find the amulets now or enter the Arcanum Storehouses for the gorgets first. Inside you see that there are three different storehouses that have different levels of difficulty. The north portal is the most difficult but the red gorgets found inside can be imbued with higher level V spells. The west portal takes you to middle level with the blue gorgets, these can be imbued with level IV spells. And finally the east portal takes the to the upper section which is the easiest but you will only find green gorgets here that provide lower level III spells.
+• Once you have the gorgets let Balthazar examine one and he will tell you to take them to Hiro, Arcanum Artificer in Xarabydun at 41.8S, 15.8E.
+• Hand the gorget you wish to imbue to Hiro and he will give you more information.
+• The gorget must be imbued with an elixir of the left hand (creature spell) first to activate it, and then (optional) an elixir of the heart (life spell).  Note, the ruined amulets are bound, but the elixirs are not. There is a 27 day timer for changing the spells on the gorget.
+
+| Unimbued Green Pyreal Gorget
+| Level III
+| Nuhmudiras Benefaction (5+ Magic Defense)
+| Nuhmudira's Benefaction
+| Unimbued Blue Pyreal Gorget
+| Level IV
+| Nuhmudiras Endowment (10+ Magic Defense)
+| Nuhmudira's Endowment
+| Unimbued Red Pyreal Gorget
+| Level V
+| Nuhmudiras Bestowment (15+ Magic Defense)
+| Nuhmudira's Bestowment
+
+| rowspan=6|Ruined Amulet of Light Weapons
+| Banderling Berserker
+| Elixir of Might
+| Strength
+| Drudge Ravener
+| Elixir of Misty Form
+| Bludgeoning Protection
+| Brutish Monouga
+| Elixir of Preservation
+| Armor
+| Ferocious Monouga
+| Elixir of Resolve
+| Focus
+| Lich Lord
+| Elixir of the Single Mind
+| Self
+| rowspan=4|Ruined Amulet of Missile Weapons
+| Scrawed Grievver
+| Elixir of Vigor
+| Endurance
+| Banderling Striker
+| Elixir of Nimbleness
+| Coordination
+| Drudge Lurker
+| Elixir of Plasmic Being
+| Pierce Protection
+| Ruined Amulet of Finesse Weapons
+| Virulent Grievver
+| Elixir of Speed
+| Quickness
+| Ruined Amulet of Heavy Weapons
+| Drudge Stalker
+| Elixir of Crystal Skin
+| Slashing Protection
+| Ruined Amulet of the Two Hander
+| Rampager
+| Elixir of Might
+| Strength
+| Ruined Amulet of the Arm
+| Mosswart Idolator
+| Elixir of Summer
+| Fire Protection
+| Ruined Amulet of the Left Hand
+| Mosswart Fanatic
+| Elixir of Winter
+| Cold Protection
+| Ruined Amulet of the Heart
+| Mosswart Soul Trapper
+| Elixir of Spring
+| Acid Protection
+| Ruined Amulet of the Right Hand
+| Mosswart Zealot
+| Elixir of Autumn
+| Lightning Protection
+| Ruined Amulet of the Void
+| Shadow (Lvl 30)
+| Elixir of the Single Mind
+| Focus
+@@483
+## Walkthrough & Notes
+• Kill 20 Moarsmen on Moarsman City (Nyr'leha).
+• Speak to Kagami again for rewards.
+
+;Notes
+• To start this quest, you must currently have access to Freebooter Isle (Knight in society) and the Freebooter Keep Black Market (your society must currently control the Freebooter Keep).
+• You can speak to Bayani in the black market to flag for the Nyr'leha Sclavus Kill Task.
+## Dungeons & Maps
+No related dungeons.
+@@484
+## Walkthrough & Notes
+• Kill 20 Sclavus on Moarsman City (Nyr'leha).
+• Speak to Bayani again for rewards.
+
+;Notes
+• To start this quest, you must currently have access to Freebooter Isle (Knight in society) and the Freebooter Keep Black Market (your society must currently control the Freebooter Keep).
+• You can speak to Kagami in the black market to flag for the Nyr'leha Moarsman Kill Task.
+## Dungeons & Maps
+No related dungeons.
+@@485
+## Walkthrough & Notes
+• Enter the through the rock down into the Rebel Hideout and speak to Jedeth Eckhart.
+• Just past him is a portal to the Back Tunnels, stick left for a long ways, cross the bridge spanning the deep pit, until you come to a big jump. Continue sticking left and you'll come to a room where you climb up some steps and over some boxes.
+• Not far past there enter a room north off the hallway and the Viamontian Seeker will spawn.
+• Kill the seeker and loot a Grazer Bug, return to the Rebel Hideout and give it to Jedeth Eckhart for your rewards.
+@@486
+## Overview
+The Olthoi Chasm quest is a series of increasingly difficult dungeons each with a note at the end. The goal of the quest is to retrieve a series of notes at the end of each dungeon and turn them in to Xavier, Royal Guard located on the surface by the entrance portal to the first dungeon.
+## Walkthrough & Notes
+• The progressive dungeons are all different but have similar set ups. First you encounter Undead and Skeletons, and then in the later portion of the dungeons you encounter Olthoi.  You can just run through the dungeons to the end and grab the notes if you wish.
+• The entrance to the second dungeon is at the end of the first dungeon, and so on - be sure and pick up the note before you enter each portal.
+• There is no surface portal in this dungeon. Once you have all 5 Untranslated Notes, you have to recall and run all the way back to hand in the notes to the Royal Guard for the rewards.
+• Each dungeon is progressively harder. A level 20 character may be able to make it through the first dungeon, but may not survive the second. The final dungeon is extremely hard and you should be Level 200+ or have a large group of 150+.
+• There is an Exploration Marker just outside the dungeon portal, if you are so inclined.
+## Part 1: Olthoi Chasm (Level 20+)
+• From the portal drop go down either the west or east ramp down and continue going down until a reach a large sloping room where there are several ramps on the floor. Take the ramp to the west or east (depending on which ramp you used from the drop) going down.
+• Off the passage you are in now will be a large pit that you have to jump down into. Exit the large room continue going down.
+• You'll come to another large sloping room with more ramps in the floor. Go down to the ramp to the Northwest and you should come to a green olthoi door at the end of the hall. Go through the door and continue straight down till you see the portal to the next area. Pick up the Untranslated Note at the bottom on front of the portal.
+## Part 2: Shallow Olthoi Chasm (Level 40+)
+• This is a pretty simple dungeon. The general rule is to always stay left the whole way through the dungeon and always go up, never down. There are some short dead ends off the main passage but you can navigate though pretty easily. Again the note is right in front of the portal to the next area.
+## Part 3: Deep Olthoi Chasm (Level 60+)
+• Take the first left then the first right. You will come to the a hall with several ramps down. Take the ramp down to the left and take a left at the bottom. Then go straight and up to another hallway with ramps.
+• In the hallway to the end with the metal door and go right. This passage will take you down then up again  at the top you'll be in yet another hallway with ramps. From the passage you just exited take the ramp down to the left and across from you (not the one right in front of you).
+• Stay left through a large room then stay right and down a long ramp and at the bottom stay left until you reach the portal and the note.
+## Part 4: Cavernous Olthoi Chasm (Level 80+)
+• From the drop stay right until you go down a ramp then left at the bottom. Go immediately right then straight to a green olthoi door and go through it. You'll go through a large room that slopes down then up again.
+• At the first T go left go take the first right and go straight down a ramp into a large room. Go left down a slope in the room to another ramp going down.
+• Take the first right then straight into a room filled with olthoi. Go down a ramp in the floor of the that room.
+• Take the first left and then go straight until you see the portal and note.
+## Part 5: Abyssal Olthoi Chasm (Level 100+)
+At the drop in this section you will find an undead NPC, Jaenyn, Stone Shaper. He has no use except for lore purposes. His interactions are listed on his wiki page.
+
+• The first part of this dungeon mirrors the first Chasm section almost exactly.
+• From the drop go down one of the ramps in the floor to the east or west and continue down until a reach a large sloping room where there are several ramps on the floor. Take the ramp to the west or east (depending on which ramp you used from the drop) going down.
+• Off the passage you are in now will be a large pit that you have to jump down into. Exit the large room continue going down.
+• You'll come to a large room with a ramp down in the center. Go down and go through a metal door to find the final note in a stone hallway with an alloy machine at the end (which cannot be picked up).
+
+Notes
+• Bring each Untranslated Note to Kuyiza bint Zayi at 14.0N 0.1E near Zaikhal to receive the following translated texts:
+• Missive to the World Shaper
+• Second Missive to the World Shaper
+• Third Missive to the World Shaper
+• Fourth Missive to the World Shaper
+• Fifth Missive to the World Shaper
+@@487
+## Walkthrough & Notes
+• Kill 20 Olthoi Drones.
+• Return to the Olthoi Hunter for your rewards.
+
+;Notes
+• A good number of Olthoi Nymphs and Olthoi Drones can be found in the Olthoi Brood Hive (20+).
+## Dungeons & Maps
+No related dungeons.
+@@488
+## Walkthrough & Notes
+• Kill 10 Olthoi Nettlers.
+• Return to the Olthoi Hunter for your rewards.
+
+;Notes
+• Olthoi Nettlers can be found north of Sanamar.
+## Dungeons & Maps
+No related dungeons.
+@@489
+## Walkthrough & Notes
+• Locate and kill 20 Olthoi Nymphs.
+• Return to the Olthoi Hunter for your rewards.
+
+;Notes
+• A good number of Olthoi Nymphs and Olthoi Drones can be found in the Olthoi Brood Hive (20+).
+## Dungeons & Maps
+No related dungeons.
+@@490
+## Overview
+• Part 1 of this walk through can be done ahead of time by someone who has Lockpick.  You will need someone with the skill along for the kill or you cannot reach the Queen normally.
+
+• During the Olthoi Swarm on the Marescent Plateau, certain Olthoi Brood Nobles will drop Tesserae, which can be turned in for a point in the specified skill.
+• The rings will remain broken until the queen is killed, so if someone drops bells only to collect Tesserae, you will have to kill the queen to reset the quest. So if you go to the fifth ring and it stays broken for more than a day, it's safe to consider the quest abandoned and you can go in and kill the queen.
+## Part 1: Crafting Bells
+Note: One person with Lockpick is required to complete this part of the quest.
+
+• Obtain 5 of each of the following parts at their respective locations (Lockpick required):
+• Piece of Curved Metal - East Fork Dam Hive - 48.5N, 76.4W - 50+
+• Sheet of Curved Metal - 48.3N, 80.5W - Olthoi Dam Structure - 48.8N, 80.6W
+• Pyreal Mace - North Fork Dam Hive - 51.4N, 76.0W - 70+
+• Note: All three parts are attuned, so you will need Lockpick to obtain them. The bells can be given once assembled, however.
+• Combine the Piece of Curved Metal with the Sheet of Curved Metal to create a Broken Pyreal Bell.
+• Combine the Pyreal Mace with the Broken Pyreal Bell to create a Pyreal Bell.
+• Repeat this process 4 times to create 5 Pyreal Bells.
+• : "The pieces of metal fit togetherThe loop of the pyreal mace attaches to the bell, allowing the item to serve as a clapper. The bell can now be rung!"
+## Part 2: Breaking the Rings (35+)
+Make sure that the designated killer is NOT one of the people handing in Bells.
+• 5 different characters must each have 1 Pyreal Bell, and wait at their assigned Menhir Ring.
+• Hand bells to drummers in the following order to break the Menhir rings:
+• Aun Kahmaula at 53.0N, 73.3W - Menhir Ring.
+• Aun Gehaua at 49.2N, 74.6W - Menhir Ring.
+• Aun Tanaua at 46.5N, 75.8W - Menhir Ring.
+• Aun Laiaua at 44.7N, 80.9W - Menhir Ring.
+• Aun Aanaua at 50.1N, 80.4W - Menhir Ring.
+• It will take a few minutes after dropping a Bell before the next drummer spawns (used to be 15 minutes, changed during ?? patch).
+• One character can only drop one (1) bell every 3 weeks. If you try within the 3 weeks, you will obtain the title "Stonebreaker". In addition, any character that drops a bell will not have access to Timaru for 3 weeks.
+• :  At this point olthoi will begin swarming on the plateau. This event lasts from the time the last bell is dropped until either the Queen dies or all teserra bearing Olthoi Brood Nobles have died in all five regions. See Tesserae for details, it can take hours to advance the swarms to the tessera dropping stage so if you just want the queen, skip this.
+## Part 3: Mount Elyrii Hive (Getting Sprayed) (70+)
+• Go to Mount Elyrii Hive at 48.5N, 81.7W
+• One party should trigger floor plates to open doors, the others take the NW ramp down and wait at first door.
+• The trigger team takes the SW ramp down and follows a short hallway. Jump down a pit, then run past the exit portal into a large room. The trigger plate is in the far NW corner of this room.
+• The trigger team takes exit portal and re-enters dungeon.
+• The main party goes in, and at least one persons either bugs the door, or waits at the trigger plate a bit further down. The rest of the main party moves further down to the second lever door.
+• The trigger team takes, from drop, the SE ramp down, then jumps down into the pit. The trigger plate is at the end of the hallway to the N. Backtrack, take the ramp and follow the corridor until you reach the pit from the other side. A small running jump should get you back.
+• One person bugs the second door until the trigger team and the bugger of the first door have gone through.
+• Shortly after the second door, a large room with two ramps down to the S and the N can be seen.
+• Everyone should kill Olthoi Eviscerators until they get the message of being sprayed, then not kill any more.
+• The spraying flags you for 1.5 hours to enter the Royal Hive
+• Once everyone is sprayed, have the whole group run back to the beginning (past both floor plate doors; the plate to re-open the first door you come to is in the alcove south of the door).  At the start, take the NE ramp down.  Jump into the pit and continually head NE to reach the Royal Hive portal.
+• Anyone not sprayed will be unable to enter.
+## Part 4: Royal Hive
+You will need a Lockpicker to get through this dungeon normally.  If one is not present, you must get one quickly.
+• The whole group runs up the hill to the center of the room.  Leave at least one person at the top to hit the floor plates for the group.
+• The main group heads down the ramp in the floor and turns left at the T to reach the locked door.  Have the Lockpicker open the door and proceed past it.  Leave one person here to open the door for the one(s) hitting the floor plates.
+• The lever person/team heads back down each direction from the top of the hill to the ramps in the floor.  There is a floor plate in the middle of the room at the bottom of each ramp.
+• Once all 4 (North/East/South/West) are hit, head back to the top of the main room and follow the directions of the other group.
+• Jump down the pit and head either northwest or southwest to reach an unopenable door.  When it opens, run past and into the room to the north/west.  Wait at the next door to the northwest of that room until it opens.
+• Run past the door (once it opens) into another room and into the east hallway to the final door.  Once it opens, run just past it and wait for the lever hitter(s).  One person may need to run back and hit the floor plates to open the doors that would have closed behind the group; they are at the hallway openings leading to the respective door.
+• Once the group is together, head southeast to the final pit.  Wait to jump.  Perform a final body and buff check here.
+• Have the higher level/stronger characters jump down first to clear the room.  DO NOT attack the Queen yet.  When clear, have everyone that has not yet jumped join the group in the southeast corner of the room.  Designate 2 people to pin the Queen or simply form a wall to block her from the group.  Also be sure you have your designated killer established.
+• Once the wall/pinning team is assembled, have 1 person shoot the Queen until she dies.  It does not matter who.
+• The 'real' Queen will spawn now.  After full debuffs, have only the designated killer attack until she reaches 45% or less, then have the rest of the non-wall team attack. Once the queen is killed, a global message will broadcast on the server.
+• : "In the darkest depths of Marescent Plateau on far Marae Lassel, the party of the bold  has slain the young queen of the island's Olthoi brood! As one, the Olthoi swarms recoil from her final burst of terror, and slowly begin to withdraw back into their hives."
+• Make sure that ONLY THE KILLER loots the The Queen's Head.  Nobody else will get credit for turning it in.  Decide who will get Olthoi Carapaces and Eggs as you wish, then head back to Timaru.
+• Hand the Head to Aun Hareltah for 40 million XP and the Queenslayer Title Token, which can be handed back for the Queenslayer title.  The Eggs can be used in cooking, and the Carapace is handed to the Olthoi Hunter for an Olthoi Cuirass.
+• Note: If the killer handed in a bell in the pre-quest section, the Head cannot be handed in for credit.
+@@491
+## Walkthrough & Notes
+• Kill 250 Olthoi Rippers.
+• Return to Marcello for your rewards.
+
+;Notes
+• Olthoi Ripper can be found in the three Egg Orchard dungeons.
+@@492
+## Overview
+This was the culmination of the A Time of Chaos Story Arc, evolving around the Ancient Olthoi Queen. She was chased away during the Reign of Terror event and has since been replaced by an Olthoi Sentinel.
+
+• Recommended damage types to bring: bludge, bludge, bludge, or pierce.
+## Part 1: Obtaining Cydna Wren's Portal Gem
+• Speak with Darhy, Assistant to Nuhmudira at 13.2N, 0.8E in Zaikhal. This flags you to enter the dungeon.
+• Go to the bottom of the Crystal Mine, at 49.3S 17.9E near Khayyaban.
+• Route: Khayyaban to Al-Mar Oasis at 49.2S, 26.0E.
+• Keep going down, and follow right hand rule. At the bottom, you will find A Bar Tab and Hiyp the Toad's pickaxe.
+• Return the bar tab and pickaxe to Hiyp the Toad in the Arwic tavern.
+• Hiyp the Toad sends you to Djusufa bint Huqis the Jeweler in Zaikhal, who will in return send you to Cydna Wren at 4.9N, 23.8E near Samsur.
+• Get Cydna Wren's Portal Gem from under A small pile of rocks near an Armoredillo Cave at 11.0N 21.1E.
+• Route: Al-Jalima to Dillo Butte Settlement at 5.7N, 4.3E.
+• Use the Portal Gem to get portaled into Nuhmudira's Dungeon. There are no creatures in this part of the dungeon. Several of the Crates in the bigger rooms hold Whispering Venom crystals.
+• Hand this crystal in to Darhy, Assistant to Nuhmudira to receive a Crystal Ring of Quickness, Crystal Ring of Protection, Whispering Venom Crystal Ring or a Scintillating Crystal Ring.
+• Wear the ring to get access to the Lair of the Ancient Queen.
+## Part 2: Lair of the Ancient Olthoi Queen
+• The portal to the Lair of the Ancient Queen can be found in Zaikhal at 13.2N, 0.8E near the residential housing portal.
+• You have the choice to take three different routes (with different level Olthoi, that leads towards an Olthoi Sentinel. Take the north passage for the route with the easiest Olthoi.
+• Kill the 100,000 hp Olthoi Sentinel at the end of the lair and loot an Olthoi Abdomen Fragment (1-3 fragments per kill).
+• Turn this in at the Olthoi Hunter and receive an Olthoi Shield. Which shield you receive depends on your level.
+
+Notes
+• If you go to Cydna Wren after step 5, she will hand you Cydna Wren's Journal.
+• You can get as many of Cydna Wren's portal gems as you like until you complete the quest. After which, you will need to speak with Darhy, Assistant to Nuhmudira and then Djusufa bint Huqis the Jeweler again to pick more up.
+@@493
+## Overview
+Due to events surrounding the Ancient Olthoi Queen, Olthoi activity on mainland Dereth increased greatly. Previously undiscovered deeper catacombs appeared in several of the older Olthoi dungeons, and these deeper catacombs all connected to an even deeper dungeon, the Catacombs of Opposition. Elysa sent scouts to investigate these new tunnels, and the scouts left notes behind for adventurers to find. In the deepest catacombs a group of Isparian Olthoi fighters were found, having been cut off from the outside world since the days of The One Queen. These fighters were adept at crafting weapons from the remains of Olthoi.
+## Deeper Catacombs
+• Enter one of the dungeons below.
+• Make your way to the end of the dungeon, and enter the Deeper Catacombs.
+• At the end of the Deeper Catacombs, pick up the Note from a Scout.
+• Note: For the Lair of Death, the note is found at the end of the first dungeon, and not in the deeper catacombs.
+• Repeat steps 1 - 3 for any other notes you wish to obtain.
+## Catacombs of Opposition
+• From any of the Deeper Catacombs, make your way to the end where you will find an entrance to the Catacombs of Opposition.
+• Traverse the dungeon to reach the Olthoi Fighter resistance camp.
+• Along the way, kill Olthoi and search for special trophies on them that can be handed in to the fighters in return for crafted Olthoi weapons.
+• You can find several Small Olthoi Grubs by following the corridor east from Ripper, take the east passage and follow it all the way to a dead end. There will be 3 Grubs on the ground there.
+• Return to the Olthoi Town and give the Grubs to Pincer Danta or Mandible in exchange for a Grub Bite.
+• Speak to Scout Luzumin Abigwei to receive A Note from a Scout.
+• Bring any notes you have collected to the Royal Guard in Cragstone for your rewards.
+## ;Handing in Small Olthoi Grub
+|You give Pincer Danta Small Olthoi Grub.
+|Pincer Danta turns the grub inside out and prepares a delicacy with practiced skill.
+|Pincer Danta gives you Grub Bite.
+|Pincer Danta tells you, "Want a grub bite? They're tasty and about all we get to eat. Okay, maybe not so tasty."
+
+;Mandible
+|Mandible tells you, "Yeah that's right we tear 'em up.  Never did find no way outa here though. Portal disappeared, got us trapped way back when. We got good at fightin' the bugs. There's more of the bugs now, though. Guess you got down here in your fancy armor. Well, maybe you ain't leavin' either.  Maybe we ain't leavin' too.  Kinda cozy down here."
+|Mandible tells you, "Ooo hah! I love the smell of burnin' chitin in the morning. But down here ya never know when it's morning."
+|Mandible tells you, "Yeah, I'm tough but I sure like to eat grub bites. Nothin' better than grub bites. 'cept maybe the foot races we used to have back home. Those was fun. Here we just run from bugs. But then we turn and ambush 'em. Yeah that's right we tear 'em up."
+
+;Handing in Small Olthoi Grub
+|You give Mandible Small Olthoi Grub.
+|Mandible turns the grub inside out and prepares a delicacy with practiced skill.
+|Mandible gives you Grub Bite.
+|Mandible tells you, "Ooo hah! Grub bite! Have one!"
+}}
+@@494
+## Walkthrough & Notes
+• From the drop, hug the left wall to the bottom of the dungeon, where you'll find the two bosses, General Fostok and War Chief Amanua.
+• Defeat General Fostok and loot the Horned Lugian Helm.
+• Defeat War Chief Amanua and loot the Ornate Tumerok Breastplate.
+## Items
+• Horned Lugian Helm
+• Ornate Tumerok Breastplate
+@@495
+## Overview
+• You must have Lockpick to complete this quest.
+• If you are flagging for the Heart of Innocence Quest, you are flagged once you enter the Fir Tree portal. No Lockpick is required up to this point.
+## Part 1: Access to the Secret Lair (The Fir Tree)
+• The Quest begins in Ayan Baqur.
+• Head up to the roof of the building behind Aaminah and pick up the Empty Mug, Half Empty Cider, Strands of Silk, and Sweet Smelling Bark.
+• While in Ayan, hand the Half Empty Cider to Ulgrim the Unpleasant at 59.7S, 88.0W.
+• Head to Sawato and give the silk to Ro Bi-Jor, Apprentice Tailor at 28.5S, 59.2E.
+• Now pick up the Dusty Sollerets, located on the floor next to Ro Bi-Jor, Apprentice Tailor and hand them to her.
+• Head to Rithwic and find Celcynd the Dour in the bar at 10.7N, 58.1E. Hand him the Empty Mug and the Sweet Smelling Bark.
+• Now, from Glenden Wood, run to 32.1N, 25.6E and use the Chunk of Wood, lying on the ground.
+• Once you have your Wooden Tablet, you're flagged to enter the Fir Tree portal, located at 80.0N, 45.5W. The tablet has no further use and can be discarded.
+• Route: From Stonehold, take the Woodshore Cottages portal at 69.6N, 20.2W. Alternate Route:   Take Town Portals to Mayoi, run to 61.0S, 80.4E and take the Lady Maila Estates Portal and run NE to the Fir Tree (this is a shorter run).
+## Trial #1: Trial of the Vagabond
+• From the Fir Tree drop, enter the Trial of the Vagabond portal to your left.
+• Buff your Lockpick and use to the Puzzle Box nearby.  If your skill is high enough, it will portal you to with Vagabond Passed.
+• If you fail the skill check, the Puzzle Box will drain your health with Heart Rend several times.  It can kill you!
+• If successful (passed the skill check), you'll be portaled to the next trial, the Test of Cunning.
+## Trial #2: Test of Cunning
+• This trial consists of Rolling Ball of Deaths. Starting to your left (West), jump up on the platform and then work your way across the suspended jumps until you reach the far side.
+• If you fall, you'll be killed and will not be able to recover your body.  You do drop Death Items in this dungeon, so don't carry anything you can't afford to lose!
+• Once you reach the other side, jump against the back wall and then enter the Eagle's Sight portal to access the next trial.
+## Trial #3: Eagle's Sight
+• From the drop, you'll notice a Target, directly across the room to the North. Using a Critical Strike weapon, continue to attack the Target until you land a Critical Hit.
+• This is a hot drop, and you'll be attacked by Invisible Assailants continuously until you've passed the trial.
+• Once you've landed a critical hit, you'll be instantly portaled to the next trial, Bobo's Babysitter.
+## Trial #4: Bobo's Babysitter
+• Speak with the Babysitter and you'll receive 4 balls: Blue Ball, Red Ball, Green Ball, and Yellow Ball.
+• Hand each ball to the appropriate statue of Bobo's kid:
+• Blue Ball (Oswald's Dirk) goes to the statue of Cao Cao.
+• Red Ball (Oswald's Dirk) goes to the statue of Shim Shim.
+• Green Ball (Oswald's Dirk) goes to the statue of Mu Mu.
+• Yellow Ball (Oswald's Dirk) goes to the statue of Po Po.
+• Once you've handed all 4 balls to their respective statues, talk with the Judgment Statue on the North wall to complete the trial.
+• If you're correct, you'll receive Oswald's Key and be portaled to Oswald's Room.
+## Part 3: Oswald's Room
+• From the drop, open the door to your left (West) and use Oswald's Key to open Oswald's Chest, where you'll find Oswald's Dirk and a Magnificent Bracelet. Take the bracelet to Aaminah in Ayan for an experience reward.
+• Note: The chest only has a 700 difficulty, so with it it can be picked with high enough skill, allowing you to obtain more than one dirk (managed to pick with Vagabond's Gift and 433 skill).
+• Loot the Heart of Innocence (Text) on the desk nearby.
+• Using your Lockpick, you can optionally open the several locked chests nearby for some poor man's loot.
+@@496
+## Overview
+• A key element to this quest is not aggrevating the Blinded Apparitions to attack.  They respawn very quickly and hit for high cold damage.  Using a good shield, a melee defense rare, or a frost protection rare are all good strategies if an apparition comes after you.
+• It is possible to solo this quest without rares if you can avoid aggrevating the apparitions.
+• The Oubliette is a gauntlet of dungeons, with each one connecting to the next.  Some of these require characters to collect items to proceed.  It may be restricting to bring a large group as you will have to wait for respawns to get enough items.
+
+;Prerequisites
+• You must have completed the Guardians of Mhoire Castle and Castle of Lord Mhoire Quests.
+## Walkthrough & Notes
+• Enter the the northeast tower of Mhoire Castle and speak to the Shade of Terelev.
+• Enter the Mhoire Castle Great Hall portal, run down past the Ancient Throne.
+• Keep north until you find the portal to the Oubliette of Mhoire Castle.
+• The portal to the Oubliette is located on the path which leads to the legendary armor chests, which is the northern middle room on the map.
+• Note: The Oubliette dungeons are not loggable.  You will end up at the lifestone if you logout.
+• Collect 10 Mhoire Oubliette Portal Glyphs by killing any monsters inside the dungeon.  Some enemies drop more than 1 per kill.
+• While collecting glyphs, you can also collect 20 Red Veined Grubs for the Red Veined Grub Collection Task (side quest).
+• Note: You will need more of these glyphs later in the quest, but the portal will take all of them in your inventory when portaling, so you cannot stock up.
+• Once you have 10 glyphs, work your way through the dungeon until you find the Deeper into the Oubliette portal.
+• Note: If you do not have 10 glyphs in your possession, you will not be able to use the portal.
+• The next dungeon has no enemies, only lightning traps.  Run through the dungeon, evading the random Incantation of Lightning Bolts shooting toward you from the walls, until you find the Deeper into the Oubliette portal.
+• Wear a weapon or shield with an aegis affect to absorb the damage if you get hit.
+• Note: Getting hit is not an instant death as long as you are not lightning vulned.  Be sure to dispel vulns before attempting.
+• In the next stage, you will once again need to collect 10 Mhoire Oubliette Portal Glyphs by killing any monsters inside the dungeon.
+• Once you have all 10, continue once again, to the Deeper into the Oubliette portal.
+• In the next section there more enemies, but you do not have to collect glyphs to move to the next section.  Make your way to the next portal and take it.
+• Note: Beware of the Blinded Apparitions, they are hollow and can kill you easily. If you don't run into them, they will not attack.  The apparitions first appear in this section.
+• In next dungeon, you must again collect 10 Mhoire Oubliette Portal Glyphs by killing any monsters inside the dungeon and use the portal to get to the next stage.
+• In the next stage, you will find a maze of hallways, including a series of jumps going both up and down.  It's mostly linear, so follow it through until you reach another portal.
+• Lockpick Bonus: There is a Chorizite Chest along the way in this section.
+• Note: When jumping up, use a full shift jump.
+• In the final stage, work your way through a mostly linear dungeon, with jumps going both up and down until you reach a large room where the boss, Hovoros the Shadowed resides.  He is there along with several Wight Blade Sorcerers and Blinded Apparitions who walk around the room.
+• Kill Hovoros and loot a Corrupted Spectral Page from his corpse (drops 8).  He respawns fairly quickly, so don't waste any time.
+• Note: Hovoros will occasionally drop a Blackened House Mhoire Cloak (rare drop).
+• Return to the Northeast tower of Mhoire Castle and speak to the Shade of Terelev for your reward.
+• Note: There is currently no exit portal from the Oubliette, so you must recall back to Graveyard and then return to Mhoire Castle from there for rewards.
+• Head back into the Mhoire Castle Great Hall and proceed beyond the throne room again to the treasure rooms with Legendary Chests.  Note that the chests are divided by type into 3 separate rooms.
+
+Tips
+• The Blinded Apparitions only aggro when provoked in this dungeon. So the key element during the boss fight is to avoid them.
+• It is advised not to use weapons or items that proc with ring spells (i.e. Replica BloodScorch and/or Great BloodScorch), as they will agro the apparitions.
+• If you accidentally make the apparitions go agro and you are alone you can run back to the last jump, leap up one level and wait on the ledge until they ignore you and then you can try again.
+• Killing apparitions is redundant as they respawn rather quickly. If you do decide to kill apparitions, a good shield prevents a lot of damage.
+• The Wight Blade Sorcerers respawn fairly quickly during the fight.  It is worth clearing them, but they do not stay gone for too long.
+• Horvoros uses Void Magic, so be ready for bleed damage and void blasts.
+• If you have a high Summoning skill, you can send high level summons into the final room to fight for you.  This can help to avoid aggrevating the apparitions.
+@@497
+## Overview
+The Oubliette is the Virindi's disposal site for "non-viable" test subjects.
+
+• The dungeon can only be accessed by using a Oubliette portal gem found on Virindi Consuls and Virindi Adjudicators.
+## Walkthrough & Notes
+• Once you have entered the dungeon, head north through the large room ignoring the side passages and jump into the pit.
+• From here, go south through the corridors until the walls and ceiling look different and then make your way around and down either of the ramps heading north.
+• Here you will find a pit with a very long drop. At the bottom is the The Gibbering.
+• Make sure you're buffed before jumping down. It debuffs your attributes as well as vulning you for armor and bludgeoning using level 7 spells.
+• Once you have defeated him take the Gibbering Claw.
+## Items
+• Gibbering Claw
+@@498
+## Overview
+Help the people of Dryreach by working your way up the ranks of the Tumerok army all the way to the Overlord himself.
+
+• There is a Tumerok Fortress Rumor for this quest.
+
+• The most time consuming part of this quest is aquiring all of the various keys. This can be skipped entirely, and the players can advance to the final dungeon, if there is a skilled Lockpick in the group (700 resistance is the final door), if you have 2+ fellowship members and you can PKL through the door, or you can tie to the portal from outside of the fortress. This will save you atleast an hour.  You can also have someone with buffed jump skill of 430+ jump over the fortress wall and open the door from the inside.
+## Priest's Key
+• As you come to the portal at 8.1S, 74.5E in Dryreach, you will meet a group of Tumeroks - kill the Tumerok Priest and loot the Tumerok Priest's Key.
+## Gladiator's Key
+• Enter the East Direlands Swamps portal and run to fort at 40.0S, 54.9W as inscribed on the key.
+• Enter the fort without the towers using the Priest's key and loot the Tumerok Gladiator's Key from the Tumerok Gladiator.
+## Major's Key
+• The key is inscribed with the nearby coordinates of 42.0S, 56.2W - run there for the next key.
+• Use the Tumerok Gladiator's key to unlock the door to the fort.
+• Defeat Tumerok Majors until you find the Tumerok Major's Key.
+## Taskmaster's Key
+• For the next key, head to Fort Tethana.
+• Route| From the Town Network, take the Aluvian wing (north) to Fort Teth.
+• Run to the Tumerok Mine at 7.9N, 61.3W.
+• From the drop, turn right and make your first left into a large open room.
+• Head west and head down the ramp. Hug the right wall along the hallway.
+• You'll come to a locked door (resistance 425), use the Tumerok Major's Key to open it.
+• Kill Taskmasters in the room until you find the Tumerok Taskmaster's Key.
+## Augmented Tumerok's Key
+• For the next key you will need to return to Dryreach and take the East Dires portal once more.
+• From there, run to the next fort located at 34.2S, 49.8W.
+• Enter the fort using the Tumerok Taskmaster's Key and kill the Augmented Tumeroks until you find the Augmented Tumerok's Key.
+## Heavy Tumerok Key
+• From Ayan Baqur, or using Mount Lethe Recall, run to the cave dungeon portal at 47.8S, 83.7W.
+• From the entrance hug the left wall ignoring the side rooms until you reach a ramp up.
+• Keep to the left until you reach a room, and take the west ramp up. Take the first left, then up once again.
+• Follow the corridor until you reach a T junction. Make a right to the locked door (resistance 550).
+• Use the Augmented Tumerok's Key to open it. In the room you will find two chests.
+• The Heavy Tumerok Key is inside one of the chests.
+## High Priest's Key
+• The final fort is a short way from the Cave at 51.1S, 82.0W.
+• Use the Heavy Tumerok Key to open the door (resistance 600).
+• The High Priest's Key is found on a High Priest at the top of the north east towers.
+## Gilded Tumerok Key
+• Return to Fort Teth and run to the Tumerok Fortress at 12.3N, 73.7W.
+• Use the High Priest's Key to open the door (resistance 650).
+• Make your way to the northeast tower. The entrance portal is up top (restricted to levels 20+).
+• From the entrance, take the passage around to the southeast until you reach some stairs.
+• Take the stairs down to the lower level and you'll see two passages on the west wall.
+• Take the one on your right, then hug the right wall until you reach a large open room.
+• Exit the room on the the west side and go through the doors. Continue straight ahead through two more doors and take the ramp up. # You should now be at a locked door. A pressure plate on the floor to the north opens it.
+• Inside is an altar guarded by Tumeroks. From this room take the passage to the north and go through two doors.
+• At the T junction take the right passage heading south and down a ramp. At the bottom of the ramp make a left into a small room.
+• You'll find 6 chests guarded by Wasteland Rats. One of the chests holds the Gilded Tumerok Key.
+## Defeating the Tumerok Overlord
+• Head back to the altar room and look for the blue crystal on the south wall, behind the crystal is a secret passage.
+• Follow the ramps down and around to the final locked door (resistance 700). Use the Gilded Tumerok Key to open it.
+• Follow the corridor to a room with Virindi Preceptors and blue crystals.
+• Take the corridor to the north and enter the Overlord's lair
+• Kill the Tumerok Overlord and take his Overlord's Sword and Overlord's Key. The key opens The Overlord's Chest in the middle of the room.
+• The chest contains various low tier loot and the Mark of the Overlord, which can be handed to Lieutenant Rothe in Dryreach for experience.
+@@499
+## Overview
+Delivery 4 packages to children in various towns for Raymond.
+
+• This quest is Seasonal and only occurs during the festival season. See also: Seasonal Quests and Events.
+## Walkthrough & Notes
+• Talk to Raymond at 95.7N 56.6W near the Fiun Outpost to receive a List of Deliveries, and 4 Undelivered Packages.
+• the packages expire in 30 minutes!
+• Head to each of the towns indicated, and deliver the Undelivered Packages to the intended recipient. There are 3 different lists to complete:
+• List of Deliveries (First Version):
+• Marcia - 39.0N 75.3W (Bluespire)
+• Joanne - 29.4N 27.2E (Glenden Wood)
+• Kim - 21.8S 1.6W (Yaraq)
+• Jenny - 10.3N 58.3E (Rithwic)
+• List of Deliveries (Second Version):
+• Jan - 43.0N, 66.7W (Greenspire)
+• Natalie - 74.4S, 19.2E (Qalaba'r)
+• Michelle - 41.5N, 34.5E (Holtburg)
+• Chrissy - 17.9N, 64.3E (Eastham)
+• List of Deliveries (Third Version):
+• Cindy – 40.8N, 83.3W (Redspire)
+• Blair – 61.3S, 82.1E (Mayoi)
+• Stephanie – 33.2S, 72.7E (Shoushi)
+• Janet – 25.3N, 49.2E (Cragstone)
+• After delivering the final Package, return to Fiun Outpost and speak to Raymond for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@500
+## Overview
+• Quest to gain pages from the Black Book of Salt and Ash. Each page can be used to add a stackable +10% attack modifier to the currently wielded weapon. The spell lasts 30 minutes.
+
+• You must be Player Killer to access this quest.
+## Walkthrough & Notes
+• After speaking with Hassha, enter the Cells of the Black Book.
+• Take the north hallway and up the ramp, use the Black Book of Salt and Ash nearby to receive 10 Black Pages of Salt and Ash.
+## Items
+• Black Page of Salt and Ash (x10)
+## Opening Dialog
+Hassha tells you, "Hassha grants you leave to enter the Cells of the Black Book, human.  Tread carefully, but rejoice!  Great power lies within.  You must take it, and use it... Let it be known, the portal will only accept you if you have given yourself to blood and darkness.  You may only enter the Cells of the Black Book if you seek the blood of your fellow humans..."
+@@501
+## Overview
+• Once you've obtained your Palenqual's Living Weapons, you can upgrade them to more powerful Renegade Living Weapons (120+).
+• You will need at least 10,000 pyreals (C or higher trade note) before you start so you can purchase the base weapon.
+## Walkthrough & Notes
+• Kill Hea Tumeroks, until you find four totems (1 for flagging, 3 for the weapon):
+• Note: The totem used for flagging does not matter.  The 3 additional totems will determine what type of weapon you create.
+• Tip: The Hea Raider's Cache at 43.3N 82.5W on the plateau is a good place to find a consistent spawn of Hea. Also the Western Dam at 48.7N, 79.9W has another large static spawn of Hea. For those under level 35, try also the Tumerok Camp at 40.5N, 78.2W
+• :  Totem of Audetaunga - Attack Bonus, Melee Defense
+• :  Totem of Tanae - Damage Bonus, Regeneration Self, Coord Self
+• :  Totem of Volkama - Weapon Mastery, Endurance Self, Quick Self
+• Hand one of your 4 totems to Aun Shimauri at 46.7N 70.7W, which flags you to enter Palenqual's Cavern at 48.9N, 72.5W.
+• If you have already handed him a totem, this will reflag you and the totem will be returned.
+• Enter the dungeon, and find your way down until you end up in a room with Aun Kerehanua, an NPC shopkeeper.
+• Note: This can be a confusing dungeon, see the map for help.
+• Purchase the weapon of your choice (10,000p), they are attuned.
+• Combine your remaining 3 totems to create a triple totem, then attach it to your base weapon to create a Living Weapon!
+• You can combine the totems in 6 different ways. To get the desired result, the sequence of combining the totems is important.
+
+| align=center|:
+| align=center|Audetaunga's Totem of the Mountains
+| Greater Rockslide - (Weapon Attack +5%),Greater Stone Cliffs - (Melee Def +15 pts),Greater Strength of Earth - (Strength +15 pts)
+| align=center|:
+| align=center|Tanae's Totem of the Forests
+| Greater Growth - (Heal Rate +75%),Greater Hunter's Acumen - (Coord +15 pts),Greater Thorns - (Damage Value +4pts)
+| align=center|:
+| align=center|Volkama's Totem of the Rivers
+| Greater Cascade - (Weapon Skill +15 pts),Greater Still Water - (Endurance +15 pts),Greater Torrent - (Quickness +15 pts)
+| align=center|:
+| align=center|Palenqual's Totem of the Chase
+| Hunter's Acumen - (Coord +12 pts),Growth - (Heal Rate +50%),Thorns - (Damage Value +3 pts),Lesser Still Water - (Endurance +8 pts),Lesser Cascade - (Weapon Skill +8 pts),Lesser Torrent - (Quickness +8 pts),Lesser Strength of Earth - (Strength +8 pts),Lesser Rockslide - (Weapon Attack +1%),Lesser Stone Cliffs - (Melee Def +8 pts)
+| align=center|:
+| align=center|Palenqual's Totem of the Heights
+| Lesser Hunter's Acumen - (Coord +8 pts),Lesser Growth - (Heal Rate +25%),Lesser Thorns - (Dam Value +2 pts),Lesser Still Water - (Endurance +8 pts),Lesser Cascade - (Weapon Skill +8 pts),Lesser Torrent - (Quickness +8 pts),Strength of Earth - (Strength +12 pts),Rockslide - (Weapon Attack +3%),Stone Cliffs - (Melee Def +12 pts)
+| align=center|:
+| align=center|Palenqual's Totem of the Vortex
+| Lesser Rockslide - (Weapon Attack +1%),Lesser Stone Cliffs - (Melee Def +8 pts),Lesser Strength of Earth - (Strength +8 pts),Lesser Growth - (Heal Rate +25%),Lesser Hunter's Acumen - (Coord +8 pts),Lesser Thorns - (Weapon Dam +2 pts),Cascade - (Weapon Skill +12 pts),Still Water - (Endurance +12 pts),Torrent - (Quickness +12 pts)
+@@502
+## Overview
+Defend Society forts on Moarsman Isle by talking to the fort commander. It will spawn a continuous wave of Moarsmen/Sclavus. The fort guards help you.
+• You need to have previously gained access to Moarsman City.
+• After completing this quest you will be able to do the Supply Saboteur quest.
+## Walkthrough & Notes
+• Speak to the Fort Commander of your respective faction to start.
+• Eldrytch Web Nyr'leha Beach Fort - 91.4S 53.8W
+• Radiant Blood Nyr'leha Beach Fort - 93.6S 51.8W
+• Celestial Hand Nyr'leha Beach Fort - 92.1S 50.3W
+• Several Reinforcement Soldiers will spawn in front of the fort and a steady stream of Moarsman Attackers and Sclavus Attackers will spawn and attack the fort. Along with the reinforcements, the existing Master Archers, Master Mages and Master Soldiers will aid in the defense.
+• It is easy to accidentally target your fellow faction members, if you attack them they will begin attacking you as well.
+• The attack lasts about 5 minutes, if all your Reinforcement Soldiers die before the attack ends, you lose. All spawned creatures disappear and you can immediately restart if you wish by talking to the commander again.
+• Speak to the Fort Commander after the attack has been won for 50 million xp, Luminance, 4 Trade Tokens, and 25 Commendation Ribbons. (Speak quickly, the commander will disappear after three minutes.) If you wait and he goes, you will have to repeat the quest when he returns after a few minutes.
+
+Notes
+• If you arrive and the NPC is gone, he should appear after a few minutes (may need landblock to reset, uncertain).
+• Stay inside fort during the attack.  Trying to defend outside of the fort won't work as the spawns will just continue.
+## Dungeons & Maps
+No quest dungeons.
+## Opening Dialog
+Fort Commander tells you, "Quickly! Another attack is on it's way, help your fellow warriors defend our fort!"
+## Loss
+One of our brethren has fallen! We must hold our lines!
+
+  One of our brethren has fallen! We must hold our lines!
+  Our losses are too great, I must report in.
+## Win
+Well done! I must certainly reward you for your fine defense of our fort.
+## Speaking to NPC After Win
+Fort Commander tells you, "We held out once again, thanks to you. But the cost was still great."
+  Fort Commander gives you 6 Radiant Blood Trade Tokens.
+  Fort Commander gives you 35 Radiant Blood Commendation Ribbons.
+  You've earned 40,000,000 experience.
+  You've earned 2500 luminance.
+## Three Minutes After Win
+Fort Commander says, "I must report our success back to the stronghold."
+@@503
+## Walkthrough & Notes
+• Kill 50 Paradox-touched Olthoi Grubs, such as Paradox-touched Olthoi Noble Grubs and Paradox-touched Olthoi Eviscerator Grubs.
+• Return to Alicia Swiftblade to receive your rewards.
+
+;Notes
+• Paradox-touched Grubs can be found throughout Olthoi North and the Paradox Valley.
+## Dungeons & Maps
+No related dungeons.
+@@504
+## Walkthrough & Notes
+• Kill 50 Paradox-touched Olthoi Nymphs, such as Warrior Nymphs, Olthoi Flyer Nymphs and Eviscerator Nymphs.
+• Return to Tomihino to receive your rewards.
+
+;Notes
+• Paradox-touched Nymphs can be found throughout Olthoi North and the Paradox-touched Valley.
+## Dungeons & Maps
+No related dungeons.
+@@505
+## Overview
+When first introduced, the Paradox-touched Olthoi Ward Guardian was only a nymph. The guardian and the minions in its dungeon have since been upgraded, and it is no longer possible for a character of the intended level range for this quest to kill the guardian. You will instead have to wait until the guardian has been killed in preparation for the Prodigal Olthoi quest.
+## Walkthrough & Notes
+• Adrien Swiftblade will inform you on the status of the ward guardian.
+• If it is still alive, kill the Paradox-touched Olthoi Ward Guardian, or alternatively wait for it to be killed, thus dropping the ward on the Deeper Catacombs portal found inside the Black Death Catacombs.
+• Go to the Black Death Catacombs and enter the Deeper Catacombs.
+• Work your way down to the bottom where you will find a room full of Paradox-touched Olthoi Eggs. Grab an egg.
+• Return to Adrien Swiftblade for your reward.
+@@506
+## Overview
+Upgrade a weapon of your choice by completing the 50 challenges of Summercrown.
+• You must talk to Summercrown before handing him 100 Infused Amber Shards for the 1st challenge. If not, your quest will not advance, and you will lose your shards. This is a known issue.
+• The Token of the New Paragon can be used to reset your progress, allowing you to start at the 1st challenge again. This is useful if you would like to start on a new weapon rather than taking your first one to maximum level.
+## Walkthrough & Notes
+• Make your way to the Deru Tree of the Viridian Rise.
+• Talk to Summercrown to receive a challenge. Complete the challenge and return to Summercrown to receive the next challenge.
+• Note: The spells on the weapon do not all stack.  Starting with level 11, the spells replace their previous, lower level version.
+• Note: Spells depend on type of weapon.  i.e. wands give plus magics, mana and focus/will, missile weapons give plus missile, stamina, strength/quick, etc.
+
+| 1 || Give 100 Infused Amber Shards to Summercrown || Luminous Amber of the 1st Tier Paragon || +1 Finesse, Light, Heavy, Two Handed, Void, War, Missile, Recklessness, Sneak, Dirty
+| 2 || Complete a Win at the Advanced Colosseum Arena then talk to Summercrown.|| Luminous Amber of the 2nd Tier Paragon || +2 to Mana or Stamina
+| 3 || Complete Aerbax's Citadel and return the Aerbax Mask Shard to Summercrown || Luminous Amber of the 3rd Tier Paragon || +1 Willpower or Strength
+| 4 || Forfeit 100,000 Luminance to Summercrown || Luminous Amber of the 4th Tier Paragon || +1 Focus or Quickness
+| 5 || Give 100 Infused Amber Shards to Summercrown || Luminous Amber of the 5th Tier Paragon || +1 Coordination
+| 6 || Defeat Tchk'Tain the Tender and bring his Head to Summercrown || Luminous Amber of the 6th Tier Paragon || +1 Endurance
+| 7 || Give 1000 A'nekshay Token's to Summercrown || Luminous Amber of the 7th Tier Paragon || +1 Critical Damage Rating
+| 8 || Complete the Slave Master Quest at Neftet then talk to Summercrown.|| Luminous Amber of the 8th Tier Paragon || +1 Critical Damage Reduction Rating
+| 9 || Forfeit 200,000 Luminance to Summercrown || Luminous Amber of the 9th Tier Paragon || +1 Damage Reduction Rating
+| 10 || Give 100 Infused Amber Shards to Summercrown || Luminous Amber of the 10th Tier Paragon || +1 Damage Rating
+| 11 || Obtain Lord Cynreft Mhoire's Signet Ring from within the Sealed Vault on the Lord Mhoire quest and return it to Summercrown || Luminous Amber of the 11th Tier Paragon || +2 Finesse, Light, Heavy, Two Handed, Void, War, Missile, Recklessness, Sneak, Dirty
+| 12 || Give 1000 Ancient Mhoire Coin's to Summercrown || Luminous Amber of the 12th Tier Paragon || +4 Mana or Stamina
+| 13 || Give Rytheran's Jeweled Ring to Summercrown || Luminous Amber of the 13th Tier Paragon || +2 Willpower or Strength
+| 14 || Forfeit 200,000 Luminance to Summercrown || Luminous Amber of the 14th Tier Paragon || +2 Focus or Quickness
+| 15 || Give 200 Infused Amber Shards to Summercrown || Luminous Amber of the 15th Tier Paragon || +2 Coordination
+| 16 || Give Lady Tairla Mhoire's Signet Ring to Summercrown || Luminous Amber of the 16th Tier Paragon ||  +2 Endurance
+| 17 || Give 1000 Small Olthoi Venom Sacs to Summercrown || Luminous Amber of the 17th Tier Paragon || +2 Critical Damage Rating
+| 18 || Defeat the Paradox-touched Olthoi Queen and return her Carapace Shard to Summercrown || Luminous Amber of the 18th Tier Paragon || +2 Critical Damage Reduction Rating
+| 19 || Forfeit 300,000 Luminance to Summercrown || Luminous Amber of the 19th Tier Paragon || +2 Damage Reduction Rating
+| 20 || Give 200 Infused Amber Shards to Summercrown || Luminous Amber of the 20th Tier Paragon || +2 Damage Rating
+| 21 || Defeat the Thunder Chicken Colosseum Boss and bring the Thunder Chicken Token to Summercrown || Luminous Amber of the 21st Tier Paragon || +3 Finesse, Light, Heavy, Two Handed, Void, War, Missile, Recklessness, Sneak, Dirty
+| 22 || Give 1000 Ornate Gear Markers to Summercrown || Luminous Amber of the 22nd Tier Paragon || +6 Mana or Stamina
+| 23 || Defeat the Iron Blade Overseer and return his Shattered Aetherium Core Sample to Summercrown || Luminous Amber of the 23rd Tier Paragon || +3 Willpower or Strength
+| 24 || Forfeit 300,000 Luminance to Summercrown || Luminous Amber of the 24th Tier Paragon || +3 Focus or Quickness
+| 25 || Give 200 Infused Amber Shards to Summercrown || Luminous Amber of the 25th Tier Paragon || +3 Coordination
+| 26 || Give 100 Corrupted Amber Shards to Summercrown || Luminous Amber of the 26th Tier Paragon || +3 Endurance
+| 27 || Give 1000 Colosseum Coins to Summercrown || Luminous Amber of the 27th Tier Paragon || +3 Critical Damage Rating
+| 28 || Give a Corrupted Amber Shard to a Spectral Fountain in The Castle of Lord Mhoire and return a Spectral Amber Shard to Summercrown || Luminous Amber of the 28th Tier Paragon || +3 Critical Damage Reduction Rating
+| 29 || Forfeit 300,000 Luminance to Summercrown  || Luminous Amber of the 29th Tier Paragon || +3 Damage Reduction Rating
+| 30 || Give 300 Infused Amber Shards to Summercrown || Luminous Amber of the 30th Tier Paragon || +3 Damage Rating
+| 31 || Defeat The Master Colosseum Boss and bring the The Master Token to Summercrown || Luminous Amber of the 31st Tier Paragon || +4 Finesse, Light, Heavy, Two Handed, Void, War, Missile, Recklessness, Sneak, Dirty
+| 32 || Defeat the Curator of Torment and bring the Shard of the Curator of Torment's Mask to Summercrown || Luminous Amber of the 32nd Tier Paragon || +8 Mana or Stamina
+| 33 || Give 200 Corrupted Amber Shards to Summercrown || Luminous Amber of the 33rd Tier Paragon || +4 Willpower or Strength
+| 34 || Forfeit 400,000 Luminance to Summercrown || Luminous Amber of the 34th Tier Paragon || +4 Focus or Quickness
+| 35 || Give 300 Infused Amber Shards to Summercrown|| Luminous Amber of the 35th Tier Paragon || +4 Coordination
+| 36 || Defeat Daimyo Idah and bring Daimyo Idah's Tattered Mask to Summercrown || Luminous Amber of the 36th Tier Paragon ||+4 Endurance
+| 37 || Complete 30 unique Legendary Quests for John in Arwic, then return to Summercrown.
+ Do NOT turn in to John in Arwic first. || Luminous Amber of the 37th Tier Paragon || +4 Critical Damage Rating
+| 38 || Defeat Gladiator Diemos and bring a Gladiator Diemos Token to Summercrown. || Luminous Amber of the 38th Tier Paragon || +4 Critical Damage Reduction Rating
+| 39 || Forfeit 400,000 Luminance to Summercrown. || Luminous Amber of the 39th Tier Paragon || +4 Damage Reduction Rating
+| 40 || Give 300 Infused Amber Shards to Summercrown. || Luminous Amber of the 40th Tier Paragon || +4 Damage Rating
+| 41 || Defeat Daimyo Nobanuga and bring Daimyo Nobanuga's Shattered Helm to Summercrown || Luminous Amber of the 41st Tier Paragon || +5 Finesse, Light, Heavy, Two Handed, Void, War, Missile, Recklessness, Sneak, Dirty
+| 42 || Defeat the Gauntlet Boss Tremb'Orh and return the helm to Summercrown || Luminous Amber of the 42nd Tier Paragon || +10 Mana or Stamina
+| 43 || Defeat Hoshino Kei and return the Mirror Shard to Summercrown from Hoshino Must Die Quest || Luminous Amber of the 43rd Tier Paragon || +5 Willpower or Strength
+| 44 || Forfeit 500,000 Luminance to Summercrown || Luminous Amber of the 44th Tier Paragon || +5 Focus or Quickness
+| 45 || Give 400 Infused Amber Shards to Summercrown || Luminous Amber of the 45th Tier Paragon || +5 Coordination
+| 46 || Defeat one of the Viridian Rise Rare Bosses and bring their Essence to Summercrown || Luminous Amber of the 46th Tier Paragon || +5 Endurance
+| 47 || Complete 40 unique Legendary Quests and return to Summercrown.
+ Do NOT turn in to John in Arwic first. || Luminous Amber of the 47th Tier Paragon || +5 Critical Damage Rating
+| 48 || Defeat the Gauntlet Boss Holcha and return the Holcha's Head to Summercrown || Luminous Amber of the 48th Tier Paragon || +5 Critical Damage Reduction Rating
+| 49 ||Forfeit 1,000,000 Luminance to Summercrown || Luminous Amber of the 49th Tier Paragon || +5 Damage Reduction Rating
+| 50 || Give 500 Infused Amber Shards to Summercrown || Luminous Amber of the 50th Tier Paragon || +5 Damage Rating
+@@507
+## Overview
+This quest gives you the Font of Jojii or individual items. Also, it flags you to use hooked fonts to get +2 to Focus, Coordination and Strength.
+
+The quest involves collecting three items from three different dungeons, and then finding Honshu Takeda:
+• Part 1: Grace of the Unicorn - Journey to the Unicorn's Grace and recover the Crystals of Grace. Preferred attack: Electrical.
+• Part 2: Splendor of the Firebird - Journey to the Firebird's Splendor and recover the Rock of Splendor. Preferred attack: Bludgeoning.
+• Part 3: Power of the Dragon - Journey to the Dragon's Power and recover the Brazier of Power. Preferred attack: Fire.
+• Part 4: Journey's End - Meet with Honshu Takeda and obtain the Pure Water.
+## Part 1: Grace of the Unicorn
+• Speak with Han Rin-Jo, Jojii Adherent in Nanto.
+• Go outside from Han Rin-Jo's building, and find the Nanto Jojii Shrine at 53.1S, 81.1E. Double click on the Scrawled Note (Jojii) next to it.
+• While in Nanto you can also talk to Ikomi Ra, Jojii Adherent at 49.1S, 81.7E, but it isn't necessary to proceed with the quest.
+• Go to Sawato and find the Sawato Jojii Shrine in town (28.7S, 59.2E). The shrine has an NPC blip (yellow dot on radar), so using the [ and ] keys for normal items does not work, use + and - to find it. Double click to get the Unicorn's Grace (Text) text.
+• Take the Ayn Tayan portal from Sawato hub at 27.2S 59.9E and run to Unicorn's Grace at 38.0S, 60.2E.
+• Head (S)W till you find a ramp down to the left, and a door. one ramp down, there's a room with the Crystal Formation.
+• Double click it and you get the Crystals of Grace.
+• The text, Unicorn's Cavern (Text), is also found here.
+## Part 2: Splendor of the Firebird
+• Go to Lin, find the Lin Jojii Shrine (54.3S 73.1E), double click it to get the note, Firebird's Splendor (Text).
+• You can now enter Firebird's Splendor at 53.6S, 66.7E near Lin.
+• When inside the dungeon go south, down a ramp and then left.
+• You come to a more or less circular area (maze).
+• Follow right hand rule till that rule drops you at a dead end (and 2 grated rooms). Turn 180 degrees and find a room with 2 grates and a non-grated exit to the S, and go S.
+• Follow right hand rule again, till you find a wooden door, behind it a room, another wooden door.
+• Go right (to your left is a portal), and down the stairs till you hit the lava-hallways, in the pit is the Smooth Rocks.
+• Double click on it, you get the Rock of Splendor.
+• The text, Stone of the Firebird (Text), is also found here.
+## Part 3: Power of the Dragon
+• Go to Kara, find Miko Li, Jojii Adherent in the tavern at 83.3S 47.2E.
+• This flag you to enter Dragon's Power at 82.3S, 41.4E recallable, on the top of mountain again.
+• Hug the left wall till you find a ramp down to the E.  Through a few rooms and up a ramp with an intersection.
+• Straight,  left, head N, till you can go down 2 ramps again. Another room, at  intersection go left.
+• Double click the Smoldering Brazier and you will get the Brazier of Power.
+• The text, Journey's End, is also found here.
+## Part 4: Journey's End
+• Find Honshu Takeda at 77.7s 59.2E.
+• Take the Xinh settlement portal at 60.8S, 80.3E from Mayoi. You'll exit at 78.4S, 60.2E, and run a bit NW up a hill to Honshu. He will give you Pure Water.
+• Note: By receiving the Pure Water, you are now flagged to use any hooked Font of Jojii.
+• You can use the Pure Water on either 3 of the objects, or on the combination of the three to create a Font of Jojii housing item. The Font of Jojii can be hooked on a yard or floor hook within a house.
+## Creating the Font of Jojii
+• Use the Brazier of Power on the Crystals of Grace to create Grace and Power
+• Use the Grace and Power on the Rock of Splendor to create Power, Grace and Splendor
+• Use the Pure Water on the Power, Grace and Splendor to create Font of Jojii
+## Creating Sollerets, Orb or Shield
+• Use the Pure Water on the following items:
+• Crystals of Grace to create Sollerets of Grace
+• Rock of Splendor to create Orb of Splendor
+• Brazier of Power to create Shield of Power
+## Items
+• Font of Jojii
+
+or one of the following items:
+• Sollerets of Grace
+• Orb of Splendor
+• Shield of Power
+@@508
+## Overview
+Complete tasks for Mr. P to receive your own Pet Penguin.
+## Walkthrough & Notes
+• Talk to Mr. P and he will give you a Marked Candy Wrapper.
+• Give the Marked Candy Wrapper to Larinne Kerendova at 35.2N, 39.3E out of Holtburg to get the Small Sack of Penguin Treats.
+• Take the sack of treats back to Mr. P and he will give you a Partially-eaten Cookie.
+• Take the Partially-eaten Cookie to Frost Haven and find Elijah and give him the Cookie.  He will be on the left side of town in an igloo and watch out for the big snowmen. Run into the igloo and you will be safe.
+• Elijah will give you Portable Igloo which of course you give back to Mr. P who will draw a map in the sand telling you to head to Penguin Rookery at 80.8N, 57.4W.
+• Route| Run from the Ruined Empyrean Vault or Silyun.
+• Eaters are in the dungeon so kill them and head down till you find a nest where a special eater will spawn with some others when you try to use the nest. Kill the Especially Famished Eater to be flagged to loot the nest.  Use the nest again and then you will get a Penguin Egg.
+• Take it back to Mr. P for your rewards.
+## Dungeons & Maps
+No quest dungeons.
+@@509
+## Walkthrough & Notes
+• Speak to Larinne Kerendova inside the building pet shop. She gives you four letters:
+• Letter to Renald the Eldest, from Larinne Kerendova
+• Letter to Nen Ai, from Larinne Kerendova
+• Letter to May'ad ibn Ibsar, from Larinne Kerendova
+• Letter to Turien Di Furza, from Larinne Kerendova
+• Take the first letter to Renald the Eldest in Holtburg at 42.1N, 33.8E to receive Renald the Eldest's Reply.
+• Take the second letter to Nen Ai near Shoushi at 34.8S, 71.2E to receive Nen Ai's Reply.
+• Take the third letter to Ma'yad ibn Ibsar in Yaraq at 21.7S, 1.6W to receive May'ad ibn Ibsar's Reply.
+• Take the fourth letter to Turien Di Furza in Sanamar at 71.8N, 61.2W to receive Turien Di Furza's Reply.
+• Return to Kerendova at 35.2N, 39.4E and give her the four replies and she will give you Baby Pet Token.
+• Give the Token to one of the pet vendors to receive the pet summoning item:
+• Ma-Kii for a Baby Drudge Crate.
+• Gharon al-Bhavarn for an Armoredillo Egg.
+• Elise Du Ricard for a Baby Thrungus Crate.
+• Tamara Mistrunner for a Ursuin Cub Kennel.
+## Dungeons & Maps
+No quest dungeons.
+@@510
+## Overview
+Quest to create Phantasmal weapons that ignore the physical protections armor and shields give, as if you were naked. Phantasmal items are crafted from pure chorizite and are unenchantable.
+## Walkthrough & Notes
+• Once inside keep heading east. After heading down two ramps you'll reach a large open room. You can reach a deposit of ore at the end of the second path heading west.
+• You will need a Lugian Pick Axe to mine the ore. They can be found on any of the Lugians near the ore deposits.
+• Use the pick axe on the deposit to recieve your Chunk of High-Grade Chorizite. You are able to mine more than one chunk of ore but you only need one for the quest.
+• Head to Feruza's Beach Fort at 76N, 49.1W and give the Ore to Feruza ibn Salaq to have it made into Refined High-Grade Chorizite.
+• With the Refined Ore in hand head to Silencia's Magma Golem located in Crater Lake Village.
+• Buy the appropriate glyph from Silencia the Archmage and combine with the refined ore.
+• Infused High-Grade Chorizite Ore (Atlatl)
+• Infused High-Grade Chorizite Ore (Axe)
+• Infused High-Grade Chorizite Ore (Bow)
+• Infused High-Grade Chorizite Ore (Claw)
+• Infused High-Grade Chorizite Ore (Crossbow)
+• Infused High-Grade Chorizite Ore (Dagger)
+• Infused High-Grade Chorizite Ore (Mace)
+• Infused High-Grade Chorizite Ore (Spear)
+• Infused High-Grade Chorizite Ore (Staff)
+• Infused High-Grade Chorizite Ore (Sword)
+• Infused High-Grade Chorizite Ore (Two Handed Spear)
+• Hand the Infused Ore to Silencia's Magma Golem to receive your Ravenous Weapon.
+• Apply Bloodhunter Oil to the Ravenous Weapon to turn it into a Phantom Weapon.
+
+;Notes
+• Step 4: Route - From Mayoi, take the Lady Maila Estates Settlement Portal at 60.8S, 80.3E.
+• Step 5: Route - From Glenden Wood, take the Highland Manors settlement portal nearby at 27.9N, 29.5E. Run southwest to the Crater Pathway at 60.6N, 15.7E and take all ramps up the surface portal.
+• Step 8: Phantom missile weapons are created straight from high grade ore, there is no ravenous missile weapon or upgrade step. You can craft deadly chorizite arrows using the Chorizite Fletching Tool (see Chorizite Ammunition for a guide).
+## Items
+• Phantom Weapons
+@@511
+## Overview
+• Optional quest for the Whispering Blade faction quest chain.
+## Walkthrough & Notes
+• Speak to Hassim in the Whispering Blade Chapterhouse.
+• This is a one time flagging and does not need to done again for repeat runs.
+• Make your way to Pheraion's Sanctum at 59.8S, 75.1W.
+• Route: Glenden Wood to Mountain Ridge Abodes portal at 27.9N, 29.5E. From there, go to Amperehelion Vault duplicate portal at 35.0N 20.0E and take the surface portal from inside.
+• Alternatively, you can also run east from Ayan Baqur to the Obsidian Plains.
+• Head north through the dungeon avoiding detours through the side passages. You should come to a room with an acid pit and a statue of Bael'Zharon. Jump down and take the north ramp heading south to Pheraion's room.
+• Defeat Pheraion and loot Diviner Pheraion's Key.
+• Use the key on Diviner Pheraion's Chest in the corner of the room for a random Royal Runed weapon, Pheraion's Notes and some tier 5 loot.
+• Return the notes to Hassim for your experience reward.
+@@512
+## Walkthrough & Notes
+• Speak to the Society Collector in your Faction Stronghold.
+• Travel to the Freebooter Phyntos Wasp Hive or the area outside the entrance at 63.1S 97.5E. Kill Killer Phyntos Drones, Killer Phyntos Swarms, and Killer Phyntos Soldiers which randomly drop Phyntos Honey.
+• Once you've collected 10 return to the faction NPC to receive your rewards.
+• You can pick up more than 10 at a time.
+@@513
+## Walkthrough & Notes
+• Travel to the Freebooter Phyntos Wasp Hive on Freebooter Isle.
+• Kill 20 Phyntos Larva.
+• Return to your Faction Stronghold and speak to the NPC again for your rewards.
+
+;Notes
+• If you are a Master, you can use the portal statue at the Faction Stronghold drop (Freebooter Isle). The dungeon is a short run to the east and is an open burrow style dungeon.
+• The Larva only spawn in the two rooms at the very bottom of the dungeon.
+## Opening Dialog
+Alderic tells you, "In order to control the population of hyper aggressive Phyntos I'm contracting adventurers to kill their larvae."
+  Alderic tells you, "This should keep their population in check and prevent their spread."
+## Completing Kill Task
+Alderic tells you, "Excellent work infiltrating the Phyntos hive and killing their larvae."
+  Alderic gives you 20 Celestial Hand Commendation Ribbons.
+  Alderic gives you 4 Celestial Hand Trade Tokens.
+  You've earned 15,000,000 experience.
+  You've earned ??,??? luminance.
+@@514
+## Walkthrough & Notes
+• Speak to the Society Collector in your Faction Stronghold.
+• Travel to the Freebooter Phyntos Wasp Hive, if you are a Master you can use the portal statue at the Faction Stronghold drop (Freebooter Isle). The dungeon is a short run to the east and is an open burrow style dungeon.
+• The Queen can spawn in either the West or East room at the very bottom of the dungeon.
+• After killing her loot the Phyntos Queen's Abdomen and give it to the NPC you spoke with to start.
+@@515
+## Walkthrough & Notes
+• Speak to the listed NPC in your Faction Stronghold in the east wing.
+• Head to Freebooter Isle and gather 10 Hive Splinters dropped by Killer Phyntos Hives.
+• Give the splinters to the listed NPC in your Faction Stronghold for your rewards.
+
+Notes
+• Wall spells work well to kill fast.
+• The splinter drops onto the ground and always drops.
+## Dungeons & Maps
+No related dungeons.
+## Opening Dialog
+Narris tells you, "I've been assigned to collect anything about the new breed of Phyntos on Freebooter."
+  Narris tells you, "Bring me anything phyntos related you find. I'll determine what we can use."
+## Rewards Dialog
+You allow Narris to examine your Hive Splinter.
+  Narris tells you, "These Phyntos Hive Splinters are proof of destroyed hives. Take this as a reward for all that you've done for us."
+  You hand over 10 of your Hive Splinters.
+  Narris gives you 15 Celestial Hand Commendation Ribbons.
+  Narris gives you 4 Celestial Hand Trade Tokens.
+  You've earned 25,000,000 experience.
+  You've earned ??,??? luminance.
+@@516
+## Walkthrough & Notes
+• Kill 25 Plate Armoredillos.
+• Return to Saqr to receive your rewards.
+
+;Notes
+• Good places to find these creatures include the area surrounding Fort Tethana.
+## Dungeons & Maps
+No related dungeons.
+@@517
+## Overview
+In response to the events of the Fort Tethana Tug of War quest, Queen Elysa had given orders to send soldiers from Plateau Village to Fort Tethana as reinforcements. But before they could achieve this the Viamontians had built a castle and overrun a nearby Renegade Tumerok fort to block this move.
+
+Lord Tyrell Marsan, the leader of the soldiers, required you to clear a path through the Viamontians and return to him with the enemy's colors (pennants). The mission was successful and the army of New Aluvia marched on towards Teth. To learn the fate of Lord Marsan see The Dark Spiral Quest.
+
+Since then, the soldiers are now gone and only Lieutenant Allandal remains. She still rewards adventurers for raiding the Viamontian fortifications.
+## Walkthrough & Notes
+• Head to Bluespire. From Bluespire enter the Viamontian Laboratory in the center of town (39.4N, 75.3W).
+• When inside the dungeon head north through the doors and ignore the next side rooms. At the T-intersection take either a left or right, you will come to a ramp down, instead turn around and go south into the room with two doors.
+• Inside the west room is the Viamontian Portal Mage, kill him and take his Bracelet of Passage. Now go take the ramp north and whilst wielding the bracelet enter the portal to Castle Pietrus.
+• You will portal into the basement of a villa type building at Castle Pietrus. Head up the stairs to the top floor and defeat Captain Vietre Lasallia, take his Viamontian Pennant (Pietrus Castle). The Castle Pietrus Log Book is downstairs in a side room full of books and can be handed in for additional xp.
+• Now you have the first of two Pennants head south east to the Tumerok Fortification at 16.5N, 50.5W.
+• Defeat Captain Iacollia Dimari here and loot the Viamontian Pennant (Bloodstone Company). The Tumerok Record Book found in the south east tower can also be given in for some experience (stairs are barricaded so use the outside wall).
+• Return the books and pennants to Lieutenant Allandal to be awarded the XP.
+@@518
+## Overview
+Obtain the Plated Tusker Tusk for Brighteyes, the Tailor as proof you're fighting against the Tuskers.
+## Walkthrough & Notes
+• Head to the Tusker Tunnels at 0.4N, 86.4E.
+• The Plated Tusker Tusk is dropped by Plated Tuskers at the end of the dungeon (see map).
+• When you have the tusk, bring it back to Brighteyes to receive your rewards.
+@@519
+## Walkthrough & Notes
+• Go to Aun Khekierea at 60.8S, 88.0W near Ayan Baqur to flag for the kill task.
+• Kill 5 Platinum Golem Mountain Kings.
+• Return to Aun Aukherea to receive the item reward.
+• Talk to Aun Aukherea to start the task again.
+• Kill 5 more Platinum Golem Mountain Kings.
+• Return to Aun Aukherea one final time to receive experience and the Platinum Prowler Title Token.
+
+;Notes
+• Look at the Platinum Golem Mountain King information page for its spawn map and general location.
+## Dungeons & Maps
+No related dungeons.
+@@520
+## Walkthrough & Notes
+• Kill 25 Polar Ursuins.
+• Return to Mariabella Varanese to claim your rewards.
+
+;Notes
+• Good places to find these creatures include Vanguard Isle.
+## Dungeons & Maps
+No related dungeons.
