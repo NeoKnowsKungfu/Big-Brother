@@ -9,7 +9,7 @@ It needs **Pyreal 0.5.0-preview.6** or newer.
 
 ## Download and install
 
-Get the latest **Big Brother Setup N.exe** from the [Releases](../../releases) page. Close Pyreal,
+Get the latest **Big Brother Setup** from the [Releases](../../releases) page. Close Pyreal,
 run the setup and press **I**. If you have no recent Pyreal, the setup offers to download it. Then
 start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
 **U** in the setup undoes the install.
