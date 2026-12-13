@@ -77,6 +77,70 @@ local function portals(id, journey)
 	return out
 end
 
+-- Where a movement stuck (a door frame, a corner by a portal): not chosen again for a while, so a walk tried
+-- again goes another way rather than the same way into the same wall.
+local BAD_FOR, BAD_ROOM = 600, 1.5
+K.bad = {}
+function K.mark_bad(p)
+	if p ~= nil then
+		table.insert(K.bad, { x = p.x, y = p.y, z = p.z, at = os.clock() })
+		while #K.bad > 30 do
+			table.remove(K.bad, 1)
+		end
+	end
+end
+local function bad_near(c)
+	local now = os.clock()
+	for _, b in ipairs(K.bad) do
+		if now - b.at < BAD_FOR and level(c, b) and dist(c, b) < BAD_ROOM then
+			return true
+		end
+	end
+	return false
+end
+K.bad_near = bad_near
+-- Whether the line a to b passes by where a movement stuck.
+local function bad_on(a, b)
+	local now = os.clock()
+	for _, p in ipairs(K.bad) do
+		if now - p.at < BAD_FOR and level(a, p) and pass(a, b, p) < BAD_ROOM then
+			return true
+		end
+	end
+	return false
+end
+-- Where the character has been lately, a point every metre or so: the way back out of a corner.
+K.trail = {}
+local function note_trail()
+	local a = me()
+	local last = K.trail[#K.trail]
+	if a ~= nil and (last == nil or dist(a, last) >= 1) then
+		table.insert(K.trail, { x = a.x, y = a.y, z = a.z, like = game.player.position })
+		while #K.trail > 40 do
+			table.remove(K.trail, 1)
+		end
+	end
+end
+-- A movement to a point; one that sticks marks the point and where it stuck.
+local function move(pt, range)
+	local ok, why = pawait(nav.move_to(pt, range))
+	if not ok and tostring(why) == "stuck" then
+		K.mark_bad(K.meters(pt))
+		K.mark_bad(me())
+	end
+	return ok, why
+end
+-- Two or more points in one movement (it keeps running between them, rather than stopping at each).
+local function move_along(points, range)
+	local ok, why = pawait(nav.move_along(points, { range = range }))
+	if not ok and string.find(tostring(why), "stuck", 1, true) then
+		-- (Where it stuck, and the corner it was making for; not the end, which the next way goes to as well.)
+		K.mark_bad(K.meters(points[1]))
+		K.mark_bad(me())
+	end
+	return ok, why
+end
+
 -- Whether the line a to b keeps `room` from each portal. One nearer than that at its start may be left, not neared.
 local function clear(a, b, list, room)
 	for _, p in ipairs(list) do
@@ -144,6 +208,7 @@ local function watch(promise, to, look_goal)
 	end)
 	while not done do
 		task.sleep(100)
+		note_trail()
 		-- Far enough: what the walk was for is done (a person in reach, short of the spot they stand on).
 		if not done and early ~= nil and early() == true then
 			nav.stop()
@@ -221,8 +286,8 @@ local function dodge(d)
 			for k = 0, 15 do
 				local c = { x = p.x + math.cos(k * math.pi / 8) * r, y = p.y + math.sin(k * math.pi / 8) * r, z = a.z }
 				local far = dist(a, c) + dist(c, b)
-				if (best_l == nil or far < best_l) and clear(a, c, d.list, room) and clear(c, b, d.list, room) and sight(a, c, game.player.position)
-					and sight(c, b, game.player.position) then
+				if (best_l == nil or far < best_l) and not bad_near(c) and not bad_on(a, c) and not bad_on(c, b) and clear(a, c, d.list, room) and clear(c, b, d.list, room)
+					and sight(a, c, game.player.position) and sight(c, b, game.player.position) then
 					best, best_l = c, far
 				end
 			end
@@ -231,10 +296,8 @@ local function dodge(d)
 		if best ~= nil then
 			C.info("Going round a portal.")
 			local like = game.player.position
-			local ok = pawait(nav.move_to(place(best.x, best.y, like), 0.6))
-			if ok and not C.cancelled then
-				ok = pawait(nav.move_to(place(b.x, b.y, like), 0.8))
-			end
+			-- Round it and on, in one run.
+			local ok = move_along({ place(best.x, best.y, like), place(b.x, b.y, like) }, 0.8)
 			return ok
 		end
 	end
@@ -253,12 +316,12 @@ local function leave(t, list)
 			for k = 0, 23 do
 				local c = { x = p.x + math.cos(k * math.pi / 12) * 4.5, y = p.y + math.sin(k * math.pi / 12) * 4.5, z = a.z }
 				local far = dist(a, c) + dist(c, t) + (pass(c, t, p) < ROOMS[2] and 1000 or 0)
-				if (best_l == nil or far < best_l) and clear(a, c, list, ROOMS[2]) and sight(a, c, game.player.position) then
+				if (best_l == nil or far < best_l) and not bad_near(c) and clear(a, c, list, ROOMS[2]) and sight(a, c, game.player.position) then
 					best, best_l = c, far
 				end
 			end
 			if best ~= nil then
-				pawait(nav.move_to(place(best.x, best.y, game.player.position), 0.6))
+				move(place(best.x, best.y, game.player.position), 0.6)
 			end
 			return
 		end
@@ -277,7 +340,7 @@ local function stand(t, list)
 			for k = 0, 23 do
 				local s = { x = t.x + math.cos(k * math.pi / 12) * r, y = t.y + math.sin(k * math.pi / 12) * r, z = t.z or a.z }
 				local like = t.cell ~= nil and t or game.player.position
-				if clear(s, finish(s, t), list, room) and sight(s, finish(s, t), like) then
+				if not bad_near(s) and clear(s, finish(s, t), list, room) and sight(s, finish(s, t), like) then
 					-- The nearest; one by no portal at all, where Pyreal's own walk keeps off them, above the rest.
 					local score = dist(a, s) + (crowded(s, list) and 1000 or 0)
 					if best_s == nil or score < best_s then
@@ -315,6 +378,43 @@ end
 
 -- Walks to `to`, an object's id or a place, as nav.path_to does with `opts`, touching no portal but one that
 -- is `to` itself or the journey's own. Inside a task. Answers true, or false and why.
+-- Out of a spot the character stuck in: back the way it came a few metres (else a step to one side clear of
+-- portals and walls), so the walk tried again starts somewhere else. Answers whether it moved.
+function K.unstick()
+	local a = me()
+	if a == nil then
+		return false
+	end
+	K.mark_bad(a)
+	local list = portals(nil)
+	-- Back along the trail: the latest point at least 3 metres off, in sight, by no portal.
+	for i = #K.trail, 1, -1 do
+		local q = K.trail[i]
+		if dist(a, q) >= 3 and dist(a, q) <= 12 and level(a, q) and not bad_near(q) and clear(a, q, list, ROOMS[3])
+			and sight(a, q, game.player.position) then
+			C.info("Stuck: backing out a few metres to try another way.")
+			local ok = move(place(q.x, q.y, game.player.position), 0.8)
+			if ok then
+				return true
+			end
+			break
+		end
+	end
+	-- Else a step aside.
+	for _, r in ipairs({ 3, 2 }) do
+		for k = 0, 7 do
+			local c = { x = a.x + math.cos(k * math.pi / 4) * r, y = a.y + math.sin(k * math.pi / 4) * r, z = a.z }
+			if not bad_near(c) and clear(a, c, list, ROOMS[3]) and sight(a, c, game.player.position) then
+				C.info("Stuck: a step aside to try another way.")
+				if move(place(c.x, c.y, game.player.position), 0.6) then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
 function K.go(to, opts)
 	opts = opts or {}
 	-- `opts.early`: a test that ends the walk as soon as it answers true. Not passed on to Pyreal.
@@ -357,7 +457,14 @@ function K.walk(to, opts)
 			end
 		end
 	end
-	leave(goal(to), portals(type(to) == "number" and to or nil))
+	-- `opts.plain`: Pyreal's own walk, without the going round and the standing off (a walk that stuck that way).
+	local plain = opts.plain
+	opts.plain = nil
+	if plain then
+		staged = true
+	else
+		leave(goal(to), portals(type(to) == "number" and to or nil))
+	end
 	while true do
 		if stopped(before) then
 			return false, "interrupted"

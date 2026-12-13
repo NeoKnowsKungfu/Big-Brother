@@ -6,12 +6,12 @@ local function res(co,...) local ok,e=coroutine.resume(co,...);assert(ok,e and d
 task={sleep=function(ms) q[#q+1]={coroutine.running(),now+math.max(16,ms)/1000};coroutine.yield() end,spawn=function(f) res(coroutine.create(f)) end}
 local me,PORT,OBJ,took,log,arr,move=nil,{},{},nil,{},0,nil
 local BLOCK=0x57560000;local function pos(x,y) return {cell=BLOCK+0x150,x=x,y=y,z=0} end
-C={info=function(s) log[#log+1]=s end,arrivals=function() return arr end,cancelled=false,wait_for=function(f,s) local t=now+s;while not f() do if now>t then return false end;task.sleep(100) end return true end}
+C={spawn=function(_,f) task.spawn(f) end,info=function(s) log[#log+1]=s end,arrivals=function() return arr end,cancelled=false,wait_for=function(f,s) local t=now+s;while not f() do if now>t then return false end;task.sleep(100) end return true end}
 local mod;function require(n) assert(n=="core");return C end
 function pawait(p) while not p.done do task.sleep(16) end;return p.ok,p.r end
 local function start(target,range) if move then move.done,move.ok,move.r=true,false,"replaced" end;local p={target=target,range=range};move=p;return p end
 local function at(t) if type(t)=="number" then local o=OBJ[t];return o.position.x,o.position.y end;return t.x,t.y end
-nav={stop=function() if move then move.done,move.ok,move.r=true,false,"stopped";move=nil end end,move_to=function(t,r) return start(t,r) end,
+nav={move_along=function(pts,o) local p={done=false};task.spawn(function() for _,pt in ipairs(pts) do local m=start(pt,(o and o.range) or 1);while not m.done do task.sleep(16) end;if not m.ok then p.done,p.ok,p.r=true,false,m.r;return end end;p.done,p.ok,p.r=true,true,{} end);return p end,stop=function() if move then move.done,move.ok,move.r=true,false,"stopped";move=nil end end,move_to=function(t,r) return start(t,r) end,
  path_to=function(t,o) local r=type(t)=="number" and (OBJ[t].class=="Portal" and 0.2 or 1) or .3;return start(t,r) end,
  journey=function() if not move then return nil end;local x,y=at(move.target);return {legs={},leg=1,route={pos(x,y)}} end,sight=function(a,b) return not WALL or not WALL(a,b) end}
 local function O(id,name,class,x,y) local o={id=id,name=name,class=class,position=pos(x,y)};OBJ[id]=o;if class=="Portal" then PORT[#PORT+1]=o end return o end
@@ -19,7 +19,8 @@ game={player=setmetatable({},{__index=function(_,k) if k=="position" then return
 K=assert(loadfile(ROOT.."/bigbrother/step.lua"))()
 local function run(name,x,y,to,want,opts) me={x=x,y=y};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false;task.spawn(function() ok,r=K.go(to,opts or {portals=false});done=true end)
  local t0=now;while not done and now-t0<120 do now=now+.02
-  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s end end
+  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);local nx,ny=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s
+   if BLOCKED and BLOCKED(nx,ny) then move.since=move.since or now;if now-move.since>6 then move.done,move.ok,move.r=true,false,"stuck";move=nil end else me.x,me.y=nx,ny;move.since=nil end end end
   if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
   local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
  local good=done and took==want and (want or ok);print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
@@ -30,4 +31,16 @@ WALL=function(a,b) return (a.y>60.8 or b.y>60.8) end;run("row by a wall",45,60.4
 clear();O(1,"Alessia","Npc",60,60);O(2,"Hatchery","Portal",62.5,60);run("person behind a portal",85,60.3,1,nil);run("person before it",40,60,1,nil);run("by her place",85,60.2,pos(60,60),nil);O(1,"Alessia","Npc",60,60);run("walk of a journey",100,60.2,pos(60,60),nil,{})
 clear();O(2,"Hatchery","Portal",60,60);run("the place is the portal's own",80,61,pos(60,60),nil);run("a portal on the way",40,60.2,pos(90,60),nil)
 O(3,"Other","Portal",60,63.5);run("two on the way",40,61,pos(90,60.5),nil);run("starting beside one",61.8,60,pos(30,60.5),nil);clear();O(1,"N","Npc",60,60);run("none about",20,20,1,nil)
+-- Stuck: a wall on one side of the way round a portal. The walk sticks, backs out, and the next goes the other way.
+local function again(name,x,y,to,tries)
+ me={x=x,y=y};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false;K.bad,K.trail={},{}
+ task.spawn(function() for i=1,tries do ok,r=K.go(to,{portals=false,plain=(i>=3) or nil});if ok or took then break end;if r=="stuck" then K.unstick() end end;done=true end)
+ local t0=now;while not done and now-t0<200 do now=now+.02
+  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);local nx,ny=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s
+   if BLOCKED and BLOCKED(nx,ny) then move.since=move.since or now;if now-move.since>6 then move.done,move.ok,move.r=true,false,"stuck";move=nil end else me.x,me.y=nx,ny;move.since=nil end end end
+  if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
+  local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
+ local good=done and ok and not took;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
+for _,side in ipairs({1,-1}) do clear();O(2,"Hatchery","Portal",60,60);BLOCKED=function(x,y) return x>56 and x<64 and (y-60)*side>1.2 and (y-60)*side<8 end
+ again("a wall on one side of the way round ("..(side>0 and "north" or "south")..")",40,60.2,pos(90,60),5) end;BLOCKED=nil
 os.exit(BAD and 1 or 0)

@@ -142,6 +142,7 @@ local TRIES = 6
 function R.walk_to(target, there, far, label, early)
 	local why = nil
 	local before = C.arrivals()
+	local stuck = 0
 	for try = 1, TRIES do
 		if C.cancelled then
 			return false, "cancelled"
@@ -155,6 +156,8 @@ function R.walk_to(target, there, far, label, early)
 		end
 		local opts = far and {} or { portals = false, recalls = false }
 		opts.early = early and there or nil
+		-- After sticking twice, Pyreal's own walk alone: Big Brother's way round portals led into the same corner.
+		opts.plain = (stuck or 0) >= 2 or nil
 		local ok, r = require("step").go(to, opts)
 		if C.cancelled then
 			return false, "cancelled"
@@ -179,7 +182,12 @@ function R.walk_to(target, there, far, label, early)
 		end
 		if try < TRIES then
 			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
-			task.sleep(why == "player_moving" and 5500 or 2000)
+			if why == "stuck" then
+				-- Not the same way into the same corner: out of it first.
+				stuck = (stuck or 0) + 1
+				require("step").unstick()
+			end
+			task.sleep(why == "player_moving" and 5500 or (why == "stuck" and 500 or 2000))
 			if there() then
 				return true
 			end
