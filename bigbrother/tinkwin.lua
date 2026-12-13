@@ -80,7 +80,7 @@ function W.plan()
 		return
 	end
 	local role = GB.char and GB.char.fight and GB.char.fight.role or nil
-	local steps, why = TK.plan(f, TK.you(), role, defenses(), TK.bag_w, TK.stop)
+	local steps, why, also = TK.plan(f, TK.you(), role, defenses(), TK.bag_w, TK.stop)
 	W.steps, W.piece = steps, f
 	if why ~= nil then
 		W.note = why
@@ -90,9 +90,14 @@ function W.plan()
 		for i = 1, n do
 			guessed = guessed or steps[i].guessed
 		end
-		W.note = string.format("%s: workmanship %s, %d of 20 tinkers done%s. Worth trying: the next %d (until a chance falls below %d%%).%s",
-			f.name, f.work and string.format("%.1f", f.work) or "?", f.done, f.imbued and ", imbued" or "", n, TK.stop,
-			guessed and " Chances past the 10th tinker are estimates." or "")
+		local fp = 0
+		for _, s in ipairs(steps) do
+			fp = fp + (s.foolproof and 1 or 0)
+		end
+		W.note = string.format("%s: workmanship %s, %d of 20 tinkers done%s%s. Worth trying: %d tinker%s (until a chance falls below %d%%)%s.%s%s",
+			f.name, f.work and string.format("%.1f", f.work) or "?", f.done, f.imbued and ", imbued" or "", f.od and (", OD" .. f.od) or "",
+			n, n == 1 and "" or "s", TK.stop, fp > 0 and string.format(", then the %d foolproof imbue%s", fp, fp == 1 and "" or "s") or "",
+			guessed and " Chances past the 10th tinker are estimates." or "", also and (" " .. also) or "")
 	end
 	W.shop = TK.shopping(steps, TK.held())
 	W.changed = true
@@ -102,7 +107,7 @@ function W.plan_rows()
 	local rows = {}
 	for _, s in ipairs(W.steps or {}) do
 		local chance = s.foolproof and string.format("100%% (%s without)", pct(s.raw)) or pct(s.chance) .. (s.guessed and " (est.)" or "")
-		rows[#rows + 1] = { tostring(s.n), s.mixed and "Mixed Gem Bag" or s.salvage.name .. (s.foolproof and " (FP)" or ""), s.mixed and "Biting Strike, Crushing Blow, Cleave" or s.salvage.does,
+		rows[#rows + 1] = { tostring(s.n), s.salvage.name .. (s.foolproof and " (FP)" or ""), s.salvage.does,
 			{ text = chance, color = s.ok and GOOD or BAD }, s.why or "" }
 	end
 	return rows
@@ -122,7 +127,7 @@ function W.gear_rows()
 	for _, f in ipairs(pieces()) do
 		local verdict, why = TK.verdict(f)
 		rows[#rows + 1] = { f.name, f.kind or "?", f.work and string.format("%.1f", f.work) or "?", string.format("%d / 20", f.done),
-			f.imbued and "yes" or "no", { text = verdict, color = verdict == "Good to tinker" and GOOD or verdict == "Careful" and BAD or DIM }, why }
+			f.imbued and "yes" or "no", f.od and ("OD" .. f.od) or "", { text = verdict, color = verdict == "Good to tinker" and GOOD or verdict == "Careful" and BAD or DIM }, why }
 	end
 	return rows
 end
@@ -189,7 +194,7 @@ function W.open()
 				ui.row{ ui.button{ id = "tk_read2", text = "Read My Gear" },
 					ui.label{ text = "Which of what you wear is worth tinkering. Lower workmanship is easier to tinker.", color = DIM, grow = 1 } },
 				ui.list{ id = "tk_gear", columns = { { title = "Piece", width = 26 }, { title = "Kind", width = 8 }, { title = "Work", width = 5 },
-					{ title = "Tinkers", width = 8 }, { title = "Imbued", width = 7 }, { title = "Verdict", width = 15 }, { title = "Why", grow = 1 } }, rows = {}, height = 14 } },
+					{ title = "Tinkers", width = 8 }, { title = "Imbued", width = 7 }, { title = "OD", width = 5 }, { title = "Verdict", width = 15 }, { title = "Why", grow = 1 } }, rows = {}, height = 14 } },
 			ui.group(rules) },
 	}
 	win:show()
@@ -218,7 +223,7 @@ function W.clicked(e)
 	elseif id == "tk_keep" then
 		local mats = {}
 		for _, r in ipairs(W.shop or {}) do
-			-- (Foolproof bags and the Mixed Gem Bag are bought, not salvaged.)
+			-- (Foolproof bags are bought, not salvaged.)
 			if r.salvage.mat > 0 then
 				mats[#mats + 1] = r.salvage.mat
 			end

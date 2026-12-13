@@ -414,22 +414,28 @@ Four tabs of their own:
 - **Plan a Piece:** pick something you wear and press **Plan It**. Each step shows the salvage, what it does and
   your chance, worked out from your skill, the item's workmanship, the bag's workmanship and how many tinkers
   are already on it (Conquest allows 20; past the 10th the chance is an estimate, marked *est.*).
-  - Armor: imbue first for your lowest defense (Peridot melee, Zircon magic, Yellow Topaz missile), then Steel.
-  - Weapons: the Mixed Gem Bag gamble for Conquest's secondaries (Biting Strike, Crushing Blow, Cleave), a
-    foolproof main imbue (the rend for its damage type), then Granite once and Iron (melee), Mahogany (missile)
-    or Green Garnet (casters).
-  - Nether (void) damage: Void Rending is Onyx, a Conquest secondary with no foolproof bag, so the plan gives a
-    foolproof main imbue first and then Onyx, marked as a gamble.
-  - Wands: the rend for the wand's element (it works on war spells of that element), or Black Opal. Never
-    Sunstone: Armor Rending does nothing for spells.
+  - Conquest's way: **tinker first, foolproof imbues last.** Every imbue comes as a foolproof bag, which always
+    works, and each imbue counts as a tinker, so done first it would make every tinker after it harder.
+  - Armor: Steel, then the imbue for your lowest defense (Peridot melee, Zircon magic, Yellow Topaz missile).
+  - Weapons and war wands: 16 tinkers (Granite once and Iron for melee, Mahogany for missile, Green Garnet for
+    wands), then 4 foolproof imbues: Yellow Garnet (Biting Strike), Turquoise (Crushing Blow), White Quartz
+    (Cleave or Arrow Split) and a main one, Fire Opal's Crippling Blow (or the rend for its damage type; Black Opal
+    on a wand with no element). Never Sunstone on a wand: Armor Rending does nothing for spells.
+  - Void wands: 17 Green Garnet, then 3 foolproof imbues: Yellow Garnet, Turquoise and Onyx (Void Rending, a void
+    wand's main imbue).
+  - A piece already imbued gets tinkers only: Big Brother can't tell which of Conquest's imbues it has.
   - **FP** means a foolproof bag: the imbue always works. The chance without one is shown beside it.
   - **Bag workmanship** and **Stop below** (default 50%) set where the plan says to stop.
 - **Shopping List:** the bags the worthwhile steps need, against the salvage bags you carry. **Keep This
   Salvage When Looting** adds a rule to your loot file that salvages items of those materials at the
   workmanship you pick and keeps the bags (**Stop** removes it). The same rule is under Loot > Salvage as
   **Salvage for my tinkering plan**.
-- **Your Gear:** every worn piece with its workmanship, tinkers, imbue and a verdict (Good to tinker, Careful,
-  Done, Hunt a better one).
+- **Your Gear:** every worn piece with its workmanship, tinkers, imbue, a wand's OD and a verdict (Good to
+  tinker, Careful, Finished, Hunt a better one).
+- **OD (over damage), wands only:** the wand's damage bonus vs monsters plus its Spirit Thirst (Minor 1, Major 3,
+  Epic 5, Legendary 7), over the best natural roll of +18%, one OD a percent. OD7 (+18% and Legendary Spirit
+  Thirst) is the most. A wand is worth tinkering from OD5 (say +18% with Epic, or +16% with Legendary). Only an
+  untinkered wand has an OD. **Loot > Weapons > Wand of OD at least** keeps wands that drop at that OD or better.
 - **How It Works:** the rules in plain words, and what to look for when hunting a piece to tinker (high
   workmanship, no tinkers yet, not imbued).
 

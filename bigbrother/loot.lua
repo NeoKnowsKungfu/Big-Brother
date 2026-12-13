@@ -171,6 +171,7 @@ X.GROUPS = {
 		{ "nether", "Nether wand, damage bonus %", function(n)
 			return { keep({ 5, { string.format("%.2f", 1 + n / 100), "152" } }, exactly(1024, 45), class(WAND)) }
 		end, number = { 15, 1, 100, 1 }, read = function(s) return math.floor((tonumber(s) or 1) * 100 - 100 + 0.5) end },
+		{ "wandod", "Wand of OD (over damage) at least", function(n) return require("tinker").od_rules(n) end, number = { 5, 1, 7, 1 } },
 		{ "slayer", "Any slayer", function() return { keep(at_least(1, 166), class(WAND)), keep(at_least(1, 166), class(1)), keep(at_least(1, 166), class(9)) } end },
 		{ "rend", "Any rend", function() return { keep({ 11, { tostring(RENDS), "179" } }) } end },
 		{ "imbue", "Crit strike, crippling blow or armor rend", function() return { keep({ 11, { tostring(IMBUES), "179" } }) } end },

@@ -72,7 +72,7 @@ TK.SALVAGE = {
 	{ M.YellowGarnet, "Yellow Garnet", W, "weapon", "Imbue (secondary): Biting Strike", "second", true },
 	{ M.Turquoise, "Turquoise", W, "weapon", "Imbue (secondary): Crushing Blow", "second", true },
 	{ M.WhiteQuartz, "White Quartz", W, "weapon", "Imbue (secondary): Cleave, or Arrow Split on a bow", "second", true },
-	{ M.Onyx, "Onyx", W, "weapon", "Imbue (secondary): Void Rending (nether damage, void magic too)", "second", true },
+	{ M.Onyx, "Onyx", W, "weapon", "Imbue: Void Rending, a void wand's main imbue (with Biting Strike and Crushing Blow)", "main", true },
 	-- Weapons: tinks
 	{ M.Iron, "Iron", W, "melee", "Maximum damage +1" },
 	{ M.Granite, "Granite", W, "melee", "Variance 20% less (steadier hits)" },
@@ -142,12 +142,15 @@ TK.RULES = {
 	"Each tinker is harder than the last. A higher-workmanship item is harder to tinker than a lower one.",
 	"A bag whose workmanship is at least the item's helps twice as much: use high-workmanship salvage.",
 	"Imbues succeed a third as often as a tinker would (at most about 33%, +5% for each Charmed Smith augmentation).",
-	"Foolproof salvage always works. Do imbues first, with foolproof bags if you can: an imbue is also a tinker.",
-	"Armor takes one imbue (Peridot, Zircon or Yellow Topaz). A weapon takes one main imbue (a rend, Sunstone, Black Opal,",
-	"  Fire Opal) and on Conquest any of the secondaries (Yellow Garnet, Turquoise, White Quartz, Onyx for Void Rending).",
-	"A rend on a wand works on war spells of its element; Onyx on a void wand works on void spells. Sunstone (Armor",
-	"  Rending) does nothing for spells.",
-	"Conquest's Mixed Gem Bag tries the three secondaries at once; follow a good one with a foolproof main imbue.",
+	"On Conquest every imbue comes as a foolproof bag, which always works. Put them LAST: each imbue counts as a tinker,",
+	"  so done first it makes every tinker after it harder. So: 16 tinkers then 4 foolproof imbues (17 and 3 on a void wand).",
+	"A weapon or war wand takes all three secondaries (Yellow Garnet: Biting Strike, Turquoise: Crushing Blow, White Quartz:",
+	"  Cleave or Arrow Split) plus one main imbue (a rend, Fire Opal's Crippling Blow, Black Opal, Sunstone).",
+	"A void wand takes Yellow Garnet and Turquoise, and Onyx (Void Rending) as its main imbue.",
+	"Sunstone (Armor Rending) does nothing for spells. A rend on a wand works on war spells of its element.",
+	"A wand's OD (over damage): its damage bonus vs monsters plus its Spirit Thirst (Major 3, Epic 5, Legendary 7), over",
+	"  the best natural roll of +18%. OD7 is the most. Tinker wands of OD5 and up.",
+	"Yellow Garnet and Turquoise: the Marketplace's 3rd floor vendor (or players, for MMDs). Onyx: there, or the Colosseum.",
 	"Your skill counts its buffs: cast your tinkering buffs (or a Divine Craftsman's Crystal) before tinkering.",
 }
 
@@ -205,7 +208,8 @@ function TK.facts(it)
 		kind = it.class == "Clothing" and "clothing" or kind
 	end
 	return { name = it.name or "?", kind = kind, work = w and (w / math.max(1, n)) or nil, done = tonumber(ints[171]) or 0,
-		imbued = (tonumber(ints[179]) or 0) ~= 0, al = tonumber(ints[28]), element = tonumber(ints[45]), retained = false }
+		imbued = (tonumber(ints[179]) or 0) ~= 0, al = tonumber(ints[28]), element = tonumber(ints[45]), retained = false,
+		od = TK.od and TK.od(it) or nil }
 end
 
 -- Whether salvage of `e` goes on an item of `kind`.
@@ -224,23 +228,52 @@ TK.fits = fits
 local REND_FOR = { [1] = "Imperial Topaz", [2] = "Black Garnet", [4] = "White Sapphire", [8] = "Aquamarine", [16] = "Red Garnet",
 	[32] = "Emerald", [64] = "Jet", [1024] = "Onyx" }
 
--- The imbues sold foolproof (always succeed): what a plan's imbue steps assume you use.
+-- The imbues sold foolproof (always succeed): on Conquest every imbue in the chart (Bad Magik, December 2026).
 local FOOLPROOF = {}
 for _, n in ipairs({ "Aquamarine", "BlackGarnet", "BlackOpal", "Emerald", "FireOpal", "ImperialTopaz", "Jet", "Peridot", "RedGarnet",
-	"Sunstone", "WhiteSapphire", "YellowTopaz", "Zircon" }) do
+	"Sunstone", "WhiteSapphire", "YellowTopaz", "Zircon", "YellowGarnet", "Turquoise", "WhiteQuartz", "Onyx" }) do
 	FOOLPROOF[M[n]] = true
 end
 TK.FOOLPROOF = FOOLPROOF
 
+-- A wand's OD ("over damage"): its damage bonus against monsters, plus its Spirit Thirst, over the best natural roll
+-- of +18%, one OD a percent. OD7 (+18% and Legendary Spirit Thirst) is the most; OD5 and up is worth tinkering.
+-- Only a wand not yet tinkered has one (each Green Garnet adds to the bonus). (Bad Magik, December 2026.)
+TK.OD_BASE, TK.OD_WORTH = 18, 5
+TK.THIRST = { Minor = 1, Major = 3, Epic = 5, Legendary = 7 }
+function TK.thirst(spells)
+	local best = 0
+	for _, n in ipairs(spells or {}) do
+		local lvl = string.match(tostring(n), "^(%a+) Spirit Thirst$")
+		best = math.max(best, lvl and TK.THIRST[lvl] or 0)
+	end
+	return best
+end
+function TK.od(it)
+	if KIND[it.class or ""] ~= "caster" or (tonumber((it.ints or {})[171]) or 0) > 0 then
+		return nil
+	end
+	local m = tonumber((it.floats or {})[152])
+	if m == nil or m <= 0 then
+		return nil
+	end
+	return math.floor((m - 1) * 100 + 0.5) + TK.thirst(it.spells) - TK.OD_BASE
+end
+
 -- A plan for item `f` (TK.facts) for a character whose defenses are `defense` ({ melee, missile, magic }) and fighting
--- role `role` (magic, melee, missile): each step { n, salvage, why, imbue, chance, guessed, ok, foolproof, gamble }.
--- An imbue with a foolproof bag counts as sure; a gamble (Conquest's secondaries, which come in no foolproof bag) is
--- shown with its chance and left to you: it neither counts towards the stop nor ends the plan.
+-- role `role` (magic, melee, missile): each step { n, salvage, why, imbue, chance, guessed, ok, foolproof }.
+-- Conquest's way (Bad Magik's chart): tinker first, and put the foolproof imbues last. They can't fail, and each one
+-- counts as a tinker, so done first they'd make every tinker after them harder.
+--   * armor: Steel, then its imbue (Peridot, Zircon or Yellow Topaz, for your lowest defense);
+--   * a void (nether) wand: 17 Green Garnet, then Yellow Garnet, Turquoise and Onyx;
+--   * any other weapon or wand: 16 tinkers, then Yellow Garnet, Turquoise, White Quartz and one main imbue (Fire Opal's
+--     Crippling Blow, or the rend for its damage type; Black Opal for a wand with no element).
+-- A piece already imbued gets tinkers only: which of Conquest's imbues it has can't be read.
 function TK.plan(f, you, role, defense, bag_w, stop)
 	local steps = {}
 	local done = f.done or 0
 	local work = f.work or 5
-	local function add(name, why, imbue, gamble)
+	local function add(name, why, imbue)
 		local e = TK.salvage(name)
 		if e == nil or done >= 20 then
 			return false
@@ -250,13 +283,16 @@ function TK.plan(f, you, role, defense, bag_w, stop)
 		done = done + 1
 		local fp = imbue and FOOLPROOF[e.mat] == true
 		steps[#steps + 1] = { n = done, salvage = e, why = why, imbue = imbue, chance = fp and 1 or c, raw = c, guessed = guessed and not fp,
-			foolproof = fp, gamble = gamble == true, mixed = gamble == true and name == "Yellow Garnet", ok = fp or (not gamble and c * 100 >= (stop or 50)) }
+			foolproof = fp, ok = fp or c * 100 >= (stop or 50) }
 		return true
 	end
+	-- The imbues to finish with: { name, why }.
+	local imbues = {}
 	local kind = f.kind
+	local tink
 	if kind == "armor" then
+		tink = { { "Steel", "Armor level +20" } }
 		if not f.imbued then
-			-- The defense that is lowest now gets the imbue.
 			local pick, low = "Peridot", math.huge
 			for _, p in ipairs({ { "Peridot", defense and defense.melee }, { "Zircon", defense and defense.magic }, { "Yellow Topaz", defense and defense.missile } }) do
 				if p[2] ~= nil and p[2] < low then
@@ -264,56 +300,80 @@ function TK.plan(f, you, role, defense, bag_w, stop)
 				end
 			end
 			local what = ({ Peridot = "melee", Zircon = "magic", ["Yellow Topaz"] = "missile" })[pick]
-			add(pick, "Imbue first, with a foolproof bag: your " .. what .. " defense is your lowest", true)
-		end
-		while done < 20 do
-			if not add("Steel", "Armor level +20") then
-				break
-			end
+			imbues[#imbues + 1] = { pick, "Imbue last, foolproof: your " .. what .. " defense is your lowest" }
 		end
 	elseif kind == "melee" or kind == "missile" or kind == "caster" then
-		if not f.imbued then
-			if kind ~= "caster" then
-				-- Conquest: the secondaries first (a Mixed Gem Bag tries all three), then a foolproof main imbue.
-				add("Yellow Garnet", "Gamble (Conquest): a Mixed Gem Bag tries Biting Strike, Crushing Blow and "
-					.. (kind == "missile" and "Arrow Split" or "Cleave") .. " at once. If it fails the weapon is gone", true, true)
-			end
-			local rend = f.element and REND_FOR[f.element] or nil
-			if rend ~= nil and FOOLPROOF[TK.salvage(rend).mat] then
-				add(rend, "Main imbue, foolproof: the rend for its own damage type" .. (kind == "caster" and " (its war spells)" or ""), true)
-			elseif kind == "caster" then
-				-- (Armor Rending does nothing for spells.)
-				add("Black Opal", "Main imbue, foolproof: Critical Strike (works on spells)", true)
-			else
-				add(role == "melee" and "Fire Opal" or "Black Opal", "Main imbue, foolproof", true)
-			end
-			if rend == "Onyx" then
-				add("Onyx", "Gamble (Conquest): Void Rending for its nether damage. No foolproof bag; if it fails the item is gone", true, true)
-			end
-		end
-		local main = kind == "melee" and "Iron" or kind == "missile" and "Mahogany" or "Green Garnet"
+		local void = f.element == 1024
 		if kind == "melee" then
-			add("Granite", "Steadier hits (once is plenty)")
+			tink = { { "Granite", "Steadier hits (once is plenty)", once = true }, { "Iron", TK.salvage("Iron").does } }
+		elseif kind == "missile" then
+			tink = { { "Mahogany", TK.salvage("Mahogany").does } }
+		else
+			tink = { { "Green Garnet", TK.salvage("Green Garnet").does } }
 		end
-		while done < 20 do
-			if not add(main, TK.salvage(main).does) then
-				break
+		if not f.imbued then
+			imbues[#imbues + 1] = { "Yellow Garnet", "Imbue last, foolproof (Conquest secondary): Biting Strike" }
+			imbues[#imbues + 1] = { "Turquoise", "Imbue last, foolproof (Conquest secondary): Crushing Blow" }
+			if void then
+				imbues[#imbues + 1] = { "Onyx", "Imbue last, foolproof: Void Rending, a void wand's main imbue" }
+			else
+				imbues[#imbues + 1] = { "White Quartz", "Imbue last, foolproof (Conquest secondary): " .. (kind == "missile" and "Arrow Split" or "Cleave") }
+				local rend = f.element and REND_FOR[f.element] or nil
+				if kind == "caster" and rend == nil then
+					imbues[#imbues + 1] = { "Black Opal", "Imbue last, foolproof, main: Critical Strike (Sunstone does nothing for spells)" }
+				else
+					imbues[#imbues + 1] = { "Fire Opal", "Imbue last, foolproof, main: Crippling Blow (up to 7x crits)"
+						.. (rend and ("; or " .. rend .. " for its rend") or "") }
+				end
 			end
 		end
 	else
 		return steps, "Big Brother plans armor, clothing with armor level, and weapons and casters. For jewelry, see the Salvage page."
 	end
+	-- The tinkers: every slot the imbues leave.
+	local slots = 20 - done - #imbues
+	local used_once = {}
+	for _ = 1, math.max(0, slots) do
+		local pick = nil
+		for _, t in ipairs(tink) do
+			if not (t.once and used_once[t[1]]) then
+				pick = t
+				break
+			end
+		end
+		used_once[pick[1]] = true
+		add(pick[1], pick[2])
+	end
+	for _, im in ipairs(imbues) do
+		add(im[1], im[2], true)
+	end
+	if f.imbued and kind ~= "armor" then
+		return steps, nil, "Already imbued: Big Brother can't tell which of Conquest's imbues it has, so this plans tinkers only. Add any it lacks with foolproof bags, last."
+	end
 	return steps, nil
 end
 
--- How many tinkers to try: the steps until a sure one's chance first drops below the stop (gambles skipped).
+-- The steps worth doing: the tinkers until a chance first drops below the stop, and every foolproof imbue.
+function TK.worth(steps)
+	local out, stopped = {}, false
+	for _, s in ipairs(steps) do
+		if s.foolproof then
+			out[#out + 1] = s
+		elseif not stopped and s.ok then
+			out[#out + 1] = s
+		else
+			stopped = true
+		end
+	end
+	return out
+end
+-- How many tinkers (not foolproof imbues) are worth trying.
 function TK.worth_steps(steps)
 	local n = 0
-	for i, s in ipairs(steps) do
-		if not s.ok and not s.gamble then
-			break
+	for _, s in ipairs(TK.worth(steps)) do
+		if not s.foolproof then
+			n = n + 1
 		end
-		n = i
 	end
 	return n
 end
@@ -348,11 +408,9 @@ end
 -- The salvage a plan's worthwhile steps need, against what is held: rows { name, need, have, short }.
 function TK.shopping(steps, held)
 	local need, order = {}, {}
-	for i = 1, TK.worth_steps(steps) do
-		local e = steps[i].salvage
-		if steps[i].mixed then
-			e = { mat = -1, name = "Mixed Gem Bag (gamble)", skill = e.skill }
-		elseif steps[i].foolproof then
+	for _, st in ipairs(TK.worth(steps)) do
+		local e = st.salvage
+		if st.foolproof then
 			e = { mat = -e.mat, name = e.name .. " (foolproof)", skill = e.skill, foolproof = e.mat }
 		end
 		if need[e.mat] == nil then
@@ -385,11 +443,17 @@ function TK.verdict(f)
 	if f.done >= 10 then
 		notes[#notes + 1] = string.format("%d tinkers in: each more is a big risk", f.done)
 	end
+	if f.od ~= nil and f.od < TK.OD_WORTH then
+		return "Hunt a better one", string.format("OD%d: a wand is worth tinkering from OD%d (damage bonus plus Spirit Thirst over +18%%)", f.od, TK.OD_WORTH)
+	end
+	if f.od ~= nil then
+		notes[#notes + 1] = string.format("OD%d", f.od)
+	end
 	if not f.imbued then
-		notes[#notes + 1] = "imbue it first"
+		notes[#notes + 1] = "foolproof imbues go last"
 	end
 	if #notes == 0 then
-		return "Good to tinker", string.format("%d of 20 tinkers, workmanship %s", f.done, f.work and string.format("%.0f", f.work) or "?")
+		notes[1] = string.format("%d of 20 tinkers, workmanship %s", f.done, f.work and string.format("%.0f", f.work) or "?")
 	end
 	return f.done >= 10 and "Careful" or "Good to tinker", table.concat(notes, "; ")
 end
@@ -401,6 +465,23 @@ function TK.loot_rules(mats, w)
 	for _, mat in ipairs(mats) do
 		rules[#rules + 1] = { action = 1, reqs = { { 7, { "39" } }, { 12, { tostring(mat), "131" } } } }
 		rules[#rules + 1] = { action = 2, reqs = { { 12, { tostring(mat), "131" } }, { 5, { string.format("%.4f", w or 7), "167772169" } } } }
+	end
+	return rules
+end
+
+-- Loot rules that keep wands of OD `n` or more: the bonus needed with each Spirit Thirst, and with none.
+function TK.od_rules(n)
+	local rules = {}
+	local function rule(need, thirst)
+		local r = { { 7, { "31" } }, { 5, { string.format("%.4f", 1 + need / 100 - 0.0005), "152" } } }
+		if thirst ~= nil then
+			r[#r + 1] = { 0, { "^" .. thirst .. " Spirit Thirst$" } }
+		end
+		rules[#rules + 1] = { action = 1, reqs = r }
+	end
+	rule(TK.OD_BASE + n, nil)
+	for _, lvl in ipairs({ "Minor", "Major", "Epic", "Legendary" }) do
+		rule(TK.OD_BASE + n - TK.THIRST[lvl], lvl)
 	end
 	return rules
 end
