@@ -258,7 +258,9 @@ end
 
 -- A place a long stretch may pause at, where no loop runs.
 function M.breathe()
-	if work >= LIMIT then
+	now()
+	-- (Also when Pyreal says the entry's time is nearly gone: a slower PC gets there before the count does.)
+	if work >= LIMIT or (work > 0 and tight()) then
 		pause()
 	end
 end
@@ -282,7 +284,7 @@ function M.ipairs(t)
 		else
 			work = work + ITER
 		end
-		if work >= LIMIT then
+		if work >= LIMIT or (i % 16 == 0 and tight()) then
 			pause()
 		end
 		return i, v

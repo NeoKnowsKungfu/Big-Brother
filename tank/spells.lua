@@ -112,6 +112,9 @@ function M.refresh(in_task)
 	-- Each family's highest named spell, by category.
 	local tops = {}
 	for key, list in pairs(fresh) do
+		if in_task and __acx.breathe ~= nil then
+			__acx.breathe()
+		end
 		-- The highest of the numbered levels (I to VI): the levels above them are named for
 		-- themselves, but for the Incantation (level 8), which names its family.
 		local top, named = nil, {}
@@ -148,6 +151,10 @@ function M.refresh(in_task)
 	end
 	local shapes = {}
 	for i = 1, #cats do
+		-- (A big spell book, 1,000 and more, on a slow PC: a pause where the entry's time runs short.)
+		if in_task and i % 8 == 0 and __acx.cost ~= nil then
+			__acx.cost(8)
+		end
 		local fams = tops[cats[i]]
 		if fams ~= nil then
 			for _, f in __acx.ipairs(fams) do

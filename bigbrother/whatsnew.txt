@@ -1,4 +1,5 @@
-# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.8, Tank 0.3.0+bb72)
+# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.9, Tank 0.3.0+bb73)
+- Tank no longer gets stopped by Pyreal ("over its time budget") when it starts or buffs on a slower PC with a big spell book (1,000+ spells): reading the spell book now pauses whenever Pyreal says the frame's time is nearly gone, not only after a fixed amount of work.
 - Your own loot profiles show up in the Loot file list when their folder is named "Profiles" (capital P) instead of "profiles". The same goes for "Routes" and "Metas".
 - The setup no longer comes with an extra loot profile that wasn't meant to ship. It only has the ones Tank and LootSnob come with.
 - The Big Brother window can be resized again: a long line (the usual weapon list on the Hunt tab, a long status) kept it wider than the screen. The weapon list now reads "the best of 15 (Blunt Staff, Tome of Chill, Fire Staff and 12 more)", any line set while running is cut short, and the longest fixed lines were shortened.
