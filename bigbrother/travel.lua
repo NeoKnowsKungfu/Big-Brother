@@ -531,6 +531,12 @@ function V.to(goal, stop)
 	end
 	local outer = R.in_trip
 	R.in_trip, R.no_recall = true, outer and R.no_recall or nil
+	-- Portal Recall lands where the last portal took you; standing there (the Trade Depot, say), it takes you
+	-- nowhere: no recalls in Pyreal's own ways this trip (/mp and the lifestone are still tried).
+	local last = P.through and P.through() or nil
+	if last ~= nil and last.to ~= nil and P.block(last.to) == P.block(game.player.position) then
+		R.no_recall = true
+	end
 	local ok, why = V.to_rest(goal, place, stop)
 	R.in_trip = outer
 	if not outer then

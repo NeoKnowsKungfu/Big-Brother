@@ -356,6 +356,15 @@ local function leave(t, list)
 	end
 end
 
+-- Whether a spot stands at least `room` from every portal on its floor.
+local function apart(s, list, room)
+	for _, p in ipairs(list) do
+		if level(s, p) and dist(s, p) < room then
+			return false
+		end
+	end
+	return true
+end
 -- The place to walk straight to a goal with portals by it from; or true, for where the character stands.
 local function stand(t, list)
 	local a = me()
@@ -368,9 +377,10 @@ local function stand(t, list)
 			for k = 0, 23 do
 				local s = { x = t.x + math.cos(k * math.pi / 12) * r, y = t.y + math.sin(k * math.pi / 12) * r, z = t.z or a.z }
 				local like = t.cell ~= nil and t or game.player.position
-				if not bad_near(s) and clear(s, finish(s, t), list, room) and sight(s, finish(s, t), like) then
-					-- The nearest; one by no portal at all, where Pyreal's own walk keeps off them, above the rest.
-					local score = dist(a, s) + (crowded(s, list) and 1000 or 0)
+				if not bad_near(s) and apart(s, list, TOUCH + 0.6) and clear(s, finish(s, t), list, room) and sight(s, finish(s, t), like) then
+					-- The nearest; one by no portal at all, where Pyreal's own walk keeps off them, above the rest; and
+					-- one reached by a straight line clear of them above one that isn't.
+					local score = dist(a, s) + (crowded(s, list) and 1000 or 0) + (clear(a, s, list, TOUCH) and 0 or 500)
 					if best_s == nil or score < best_s then
 						best, best_s = place(s.x, s.y, like), score
 					end
@@ -503,7 +513,15 @@ function K.walk(to, opts)
 			local list = portals(type(to) == "number" and to or nil)
 			if crowded(t, list) then
 				staged = true
-				local from = stand(t, list)
+				-- A walk to where a portal stands (going to take it): the line in is chosen against the others only.
+				-- (Counting it as well left no line clear, and the fallback could stand beside the one next to it.)
+				local others = {}
+				for _, p in ipairs(list) do
+					if dist(p, t) > 1.0 or not level(p, t) then
+						others[#others + 1] = p
+					end
+				end
+				local from = stand(t, others)
 				local ready = from == true
 				if type(from) == "table" then
 					local what, ok = moved(nav.path_to(from, { portals = false, recalls = false }), from, false)
@@ -586,6 +604,7 @@ function K.enter(id)
 	if best == nil then
 		return false, "no clear way into it: other portals stand too close"
 	end
+	C.info(string.format("Into the portal: from a spot %.1f m off it, clear of the others.", dist(best, t)))
 	local ok, why = K.walk(place(best.x, best.y, like), { portals = false, recalls = false })
 	if gone() then
 		-- Another portal took the character on the way: the caller sees which.

@@ -52,12 +52,21 @@ local function enter(name,x,y,id,want,place)
   if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s end end
   if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
   local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
- local good=done and took==want;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y));if not good then BAD=true end end
+ local good=done and took==want;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
 local function subway() clear();O(20,"Graveyard","Portal",64.5,40);O(21,"Path of the Blind","Portal",69.1,40);O(22,"Egg Orchard","Portal",73.3,40)
  O(23,"Insatiable Vault","Portal",69.4,33.2);O(24,"Legend of the Tusker King","Portal",73.3,33.1);O(25,"Candeth Keep Portal","Portal",57.1,37.1);O(26,"Ridge Citadel Portal","Portal",58.3,33) end
 for _,s in ipairs({{"from the east, along the row",85,40.3},{"from the south",69,26},{"from the north",69,55},{"from the west",45,40},{"standing right by Path of the Blind",69.1,42.6}}) do
  subway();enter("into the Graveyard "..s[1],s[2],s[3],20,"Graveyard") end
 subway();enter("walking to where the Graveyard portal stands (a place, not its id): up to it, past no other",85,40.3,nil,nil,pos(64.5,40))
+-- The Subway as learned on Conquest (y + 120): two rows 7 m apart, the Graveyard west of Path of the Blind, and the
+-- way in from the east between them. Walking to where the Graveyard portal stands takes no portal; going in takes
+-- the Graveyard. Also with portals that take you from further off.
+local function subway2() clear();O(30,"Graveyard","Portal",64.5,43.4);O(31,"Path of the Blind","Portal",69.1,43.4);O(32,"Egg Orchard","Portal",73.3,43.3)
+ O(33,"Augmentation Realm","Portal",65.0,36.4);O(34,"Insatiable Vault","Portal",69.4,36.6);O(35,"Legend of the Tusker King","Portal",73.3,36.5);O(36,"Candeth Keep Portal","Portal",57.1,40.5);O(37,"Ridge Citadel Portal","Portal",58.3,36.4) end
+for _,tk in ipairs({1.3,2.2}) do TAKE=tk
+ subway2();enter("Subway: walking from the way in to where the Graveyard portal stands (takes "..tk.." m)",90,40,nil,nil,pos(64.5,43.4))
+ subway2();enter("Subway: from the way in, into the Graveyard (takes "..tk.." m)",90,40,30,"Graveyard") end
+TAKE=1.3
 -- A stuck spot steered clear of has its clock start again; one left alone 60 days is forgotten.
 K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*86400}}
 local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
