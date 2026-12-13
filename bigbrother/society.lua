@@ -372,6 +372,9 @@ function SO.promote()
 	return trip("seeing the Promotions Officer", SO.promote_now)
 end
 
+-- Quests a quest giver sends you to first, by a word in what they say.
+SO.FIRST = { { title = "Investigating the Societies", word = "Jondor Torgren" } }
+
 -- Goes to the start of a quest from the index (a test, an initiation) and talks to who gives it.
 function SO.go_quest(title)
 	local RQ = require("retail")
@@ -385,7 +388,8 @@ function SO.go_quest(title)
 		tell("the %s isn't in the quest list.", title)
 		return false
 	end
-	RQ.picked = q.id
+	-- Shown under Quests, its walkthrough with Guide Me.
+	RQ.picked, RQ.changed = q, true
 	-- Who: the one named, or your society's of "A (CH) B (EW) C (RB)"; where: the index's, else the stronghold's.
 	local s = SO.mine() or SO.called(C.S.so_join or C.S.so_society or "")
 	local who = s and SO.giver(q, s) or nil
@@ -425,11 +429,31 @@ function SO.go_quest(title)
 				words[#words + 1] = l
 			end
 		end
-		tell("talked to %s for the %s.%s", who, title, #words > 0 and (" " .. string.sub(words[#words], 1, 200)) or "")
+		local all = table.concat(words, " ")
+		-- Sent on first: Ayesha and the other recruiters send you to Jondor Torgren (Investigating the Societies).
+		local first = nil
+		for _, pre in ipairs(SO.FIRST) do
+			if pre.title ~= title and string.find(all, pre.word, 1, true) then
+				first = pre.title
+			end
+		end
+		if first ~= nil then
+			SO.next_quest = first
+			tell("%s sends you to do %s first. Going there now; its walkthrough is under Quests (Guide Me).", who, first)
+			return "stay"
+		end
+		tell("talked to %s for the %s.%s Its walkthrough is under Quests (Guide Me): the rest is yours to do.", who, title,
+			#words > 0 and (" " .. string.sub(words[#words], 1, 200)) or "")
 		return "stay"
 	end)
 	if not ran then
 		tell("can't start: %s.", tostring(busy))
+	elseif SO.next_quest ~= nil then
+		-- On to the quest sent to first (a trip of its own, once this one has ended).
+		local nq = SO.next_quest
+		SO.next_quest = nil
+		C.wait_for(function() return C.job == nil end, 10)
+		return SO.go_quest(nq)
 	end
 	return ran
 end

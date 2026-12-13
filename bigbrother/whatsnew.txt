@@ -1,4 +1,6 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.12, Tank 0.3.0+bb70)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.13, Tank 0.3.0+bb70)
+- Fixed: Go to the Test or Initiation caused "Something went wrong (Window)" and "(Quests)" errors.
+- When a society recruiter sends you to Jondor Torgren first, Big Brother goes on to him for Investigating the Societies. The quest it goes to is shown under Quests, with its walkthrough and Guide Me.
 - Fixed: with Nav off, Tank still walked to monsters far off or out of sight, through the packs between. Now it stands its ground and only fights what it can reach from where it stands.
 - An attack range over 35 m pulls: monsters that far off become targets, and one out of sight is walked to. Big Brother now says so (once a session, and when you set one), Collect Logs flags it, and the Attack range slider stops at 60 m. About 25 m suits a mage.
 - Big Brother Mode lowers the attack range to 30 m at its second level, not only at its last.

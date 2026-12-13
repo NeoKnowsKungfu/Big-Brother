@@ -814,13 +814,17 @@ ok(SOx.window().full==true and SOx.status:find("+50",1,true),"the Officer's limi
 LOG={};click("so_log");pump(2);ok(has("Society hand-in") and has("rank 150 to 200 (+50)"),"Show Hand-ins")
 game.player_int,game.inventory.items,items=opi,oinv,oitems;W[#W]=nil;C.S.so_window=nil;pump(3) end
 do local SOx=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end;C.S.so_join="Radiant Blood";C.S.so_society=nil
-W[#W+1]=O{id=995,name="Ayesha of the Radiant Blood",class="Npc",_d=40}
+local AY=O{id=995,name="Ayesha of the Radiant Blood",class="Npc",_d=40};W[#W+1]=AY
 -- Walking at the spot she stands on never ends (it circles her): she comes in reach on the way.
-local onp=nav.path_to;nav.path_to=function(t,o) if type(t)=="table" and t.cell==2156855316 then L("NAV circling");task.after(2000,function() W[#W]._d=2 end);return P(9999,function() return true end) end;return onp(t,o) end
-local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function() fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"So you wish to join the Radiant Blood?\""}) end) end;return ou2(id) end
+local onp=nav.path_to;nav.path_to=function(t,o) if type(t)=="table" and t.cell==2156855316 then L("NAV circling");task.after(2000,function() AY._d=2 end);return P(9999,function() return true end) end;return onp(t,o) end
+W[#W+1]=O{id=996,name="Jondor Torgren",class="Npc",_d=2}
+local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function() fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"So you wish to join the Radiant Blood?\""});fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"Go to Jondor Torgren in Zaikhal.\""}) end) end;return ou2(id) end
 LOG={};click("so_test");pump(160);act.use=ou2;nav.path_to=onp
-ok(has("USE 995") and SOx.status:find("talked to Ayesha of the Radiant Blood",1,true) and SOx.status:find("wish to join",1,true),"Go to the Test or Initiation stops the walk once Ayesha is in reach and talks to her: "..SOx.status);ok(has("NAV circling") and has("NAV stop"),"the circling walk was stopped")
-ok(C.job==nil,"and stops there");W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
+ok(has("USE 995"),"Go to the Test or Initiation stops the walk once Ayesha is in reach and talks to her");ok(has("NAV circling") and has("NAV stop"),"the circling walk was stopped")
+ok(has("USE 996") and SOx.status:find("talked to Jondor Torgren for the Investigating the Societies",1,true),"sent to Jondor first: on to him: "..SOx.status)
+local RQy=require("retail");ok(type(RQy.picked)=="table" and RQy.picked.title=="Investigating the Societies","its walkthrough shown under Quests")
+local e0=#(C.errors or {});N("tabs").selected=9;pump(40);N("tabs").selected=11;pump(20);ok(#(C.errors or {})==e0 and not has("Something went wrong"),"no window errors with it picked")
+ok(C.job==nil,"and stops there");W[#W]=nil;W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
 do local Tx=require("tank");local old=Tx.values.AttackDistance;Tx.values.AttackDistance=0.25;LOG={};ok(Tx.warn_range(true) and has("attack range is 60 m"),"an attack range of 60 m is warned of")
 Tx.values.AttackDistance=25/240;ok(not Tx.warn_range(true),"25 m isn't");Tx.values.AttackDistance=old
 local Rpx=require("report");ok(Tx.FAR==35,"over 35 m is far") end
