@@ -372,30 +372,66 @@ function SO.promote()
 	return trip("seeing the Promotions Officer", SO.promote_now)
 end
 
--- Goes to the start of a quest from the index (a test, an initiation).
+-- Goes to the start of a quest from the index (a test, an initiation) and talks to who gives it.
 function SO.go_quest(title)
 	local RQ = require("retail")
-	for _, q in ipairs(RQ.list) do
-		if q.title == title then
-			RQ.picked = q.id
-			local Q = require("quests")
-			if q.place ~= nil then
-				Q.travel(q.place, q.title)
-			else
-				local s = SO.mine() or SO.called(C.S.so_society or "")
-				local who = s and SO.giver(q, s)
-				local at = who and s and place_of(who, s)
-				if at ~= nil then
-					Q.travel(at, q.title, who)
-				else
-					tell("no place is known for the %s: see its walkthrough under Quests.", title)
-				end
-			end
-			return true
+	local q = nil
+	for _, it in ipairs(RQ.list) do
+		if it.title == title then
+			q = it
 		end
 	end
-	tell("the %s isn't in the quest list.", title)
-	return false
+	if q == nil then
+		tell("the %s isn't in the quest list.", title)
+		return false
+	end
+	RQ.picked = q.id
+	-- Who: the one named, or your society's of "A (CH) B (EW) C (RB)"; where: the index's, else the stronghold's.
+	local s = SO.mine() or SO.called(C.S.so_join or C.S.so_society or "")
+	local who = s and SO.giver(q, s) or nil
+	if who == nil and not string.find(q.who or "", "(", 1, true) and (q.who or "") ~= "" then
+		who = string.match(q.who, "^%s*(.-)%s*$")
+	end
+	local at = q.place or (who and s and place_of(who, s)) or nil
+	if at == nil then
+		tell("no place is known for the %s: see its walkthrough under Quests.", title)
+		return false
+	end
+	local ran, busy = C.run("the " .. title, function()
+		pcall(function() require("mk").arrow(at, title) end)
+		say("travelling to %s for the %s.", who or "its start", title)
+		local V = require("travel")
+		V.to(at, who and V.near(who) or nil)
+		if C.cancelled then
+			return "stay"
+		end
+		if who == nil then
+			tell("you're at the start of the %s.", title)
+			return "stay"
+		end
+		C.wait_for(function() return V.near(who, 60)() end, 8)
+		if not V.up_to(who) then
+			tell("couldn't get up to %s.", who)
+			return "stay"
+		end
+		local o = game.world:first({ name = who, sort = "distance" })
+		heard, listening = {}, true
+		pawait(act.use(o.id))
+		task.sleep(5000)
+		listening = false
+		local words = {}
+		for _, l in ipairs(heard) do
+			if string.find(l, who, 1, true) == 1 then
+				words[#words + 1] = l
+			end
+		end
+		tell("talked to %s for the %s.%s", who, title, #words > 0 and (" " .. string.sub(words[#words], 1, 200)) or "")
+		return "stay"
+	end)
+	if not ran then
+		tell("can't start: %s.", tostring(busy))
+	end
+	return ran
 end
 
 -- The one thing to do next, in words, for the window.

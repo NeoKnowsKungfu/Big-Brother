@@ -533,7 +533,13 @@ function Q.travel(place, what, who, journey)
 					task.sleep(1000)
 				end
 			end)
-			local good, ok, err = pcall(journey or V.to, place)
+			-- Going to a person: the trip ends once they are in reach, not on the spot they stand on.
+			local good, ok, err
+			if journey == nil and who ~= nil then
+				good, ok, err = pcall(V.to, place, V.near(who))
+			else
+				good, ok, err = pcall(journey or V.to, place)
+			end
 			if good and who ~= nil and not C.cancelled then
 				-- Up to the person; one behind a counter is reached from the front of it.
 				local near, reached = pcall(V.up_to, who)

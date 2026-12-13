@@ -416,7 +416,9 @@ function V.learned(k)
 end
 
 -- Travels to `place`; inside C.run. Answers true, or false and why.
-function V.to(goal)
+-- `stop`, when given, ends the trip early once it answers true (a person in reach, say: the trip aims at where
+-- they stand, which can't be stood on).
+function V.to(goal, stop)
 	if goal.portal ~= nil then
 		-- Just through it: where it leads is not known.
 		return V.learned(goal.portal)
@@ -444,7 +446,10 @@ function V.to(goal)
 			C.info("Travel: about %s%s.", seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(seconds / 60)),
 				portals > 0 and string.format(", through %d portal%s", portals, portals == 1 and "" or "s") or "")
 			local arrivals = C.arrivals()
-			local there, err, raw = R.walk_to(function() return place end, function() return false end, true, "Travel")
+			local there, err, raw = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, true, "Travel")
+			if stop ~= nil and stop() == true then
+				return true
+			end
 			if there then
 				return true
 			end
@@ -537,6 +542,13 @@ C.on("chat.line", function(e)
 end)
 
 -- The last few steps to the person of that name, when they are in sight.
+-- Answers a test for V.to's `stop`: the person named within reach.
+function V.near(name, most)
+	return function()
+		local ok, o = pcall(function() return game.world:first({ name = name, sort = "distance" }) end)
+		return ok and o ~= nil and (o:distance() or 99) <= (most or 3)
+	end
+end
 function V.up_to(name)
 	local o = name ~= nil and name ~= "" and game.world:first({ name = name, sort = "distance" }) or nil
 	if o ~= nil and (o:distance() or 0) > 3 then

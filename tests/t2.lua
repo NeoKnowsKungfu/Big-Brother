@@ -813,4 +813,10 @@ ok(has("GIVE 990 TO 991") and lg and lg.gave==50 and lg.from==150 and lg.to==200
 ok(SOx.window().full==true and SOx.status:find("+50",1,true),"the Officer's limit noted: "..SOx.status)
 LOG={};click("so_log");pump(2);ok(has("Society hand-in") and has("rank 150 to 200 (+50)"),"Show Hand-ins")
 game.player_int,game.inventory.items,items=opi,oinv,oitems;W[#W]=nil;C.S.so_window=nil;pump(3) end
+do local SOx=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end;C.S.so_join="Radiant Blood";C.S.so_society=nil
+W[#W+1]=O{id=995,name="Ayesha of the Radiant Blood",class="Npc",_d=2}
+local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function() fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"So you wish to join the Radiant Blood?\""}) end) end;return ou2(id) end
+LOG={};click("so_test");pump(120);act.use=ou2
+ok(has("USE 995") and SOx.status:find("talked to Ayesha of the Radiant Blood",1,true) and SOx.status:find("wish to join",1,true),"Go to the Test or Initiation talks to Ayesha: "..SOx.status)
+ok(C.job==nil,"and stops there");W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
 print("pass",pass,"fail",fail)
