@@ -1,19 +1,21 @@
 ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and arg[0] and arg[0]:match("^tests/") and ".") or ".."
 local dir=arg[1];local up=arg[2]
 local function slurp(p) local f=io.open(p,"rb");if not f then return nil end;local s=f:read("a");f:close();return s end
+-- BUDGET=1: slow-PC test mode (tests/budget.lua): every entry metered against Pyreal's 4 ms budget; a full-size character at the end.
+BUD=os.getenv("BUDGET") and dofile(ROOT.."/tests/budget.lua") or nil;if BUD then BUD.watch_strings() end
 local now,c0=1000,1000;local q,errs={},{}
 local rd=os.date;os.clock=function()return now-c0 end;os.time=function()return math.floor(1796760000+now)end;os.date=function(f)return rd(f,os.time())end
 local function sched(co,at) q[#q+1]={co=co,at=at} end
-local function res(co,...) local ok,e=coroutine.resume(co,...);if not ok then errs[#errs+1]=debug.traceback(co,tostring(e)) end end
+local function res(co,...) local ok,e=(BUD and BUD.resume or coroutine.resume)(co,...);if not ok then errs[#errs+1]=debug.traceback(co,tostring(e)) end end
 task={sleep=function(ms) assert(coroutine.isyieldable(),"sleep outside task");sched(coroutine.running(),now+math.max(16,ms)/1000);coroutine.yield() end,
- spawn=function(f,...) res(coroutine.create(f),...) end,after=function(ms,f) sched(coroutine.create(f),now+ms/1000) end,every=function()end}
+ spawn=function(f,...) local co=coroutine.create(f);if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="spawn "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,...) end,after=function(ms,f) local co=coroutine.create(f);if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="after "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;sched(co,now+ms/1000) end,every=function()end,budget_left=BUD and BUD.left or nil}
 function pump(s) local stop=now+s;while true do local b;for i,e in ipairs(q) do if not b or e.at<q[b].at then b=i end end
  if not b or q[b].at>stop then now=stop;return end;local e=table.remove(q,b);now=math.max(now,e.at);res(e.co) end end
 local function P(dt,f) local p={state="pending"};task.after(dt*1000,function() local ok,v=f();p.state=ok and "completed" or "failed";p.value,p.reason=v,v;if p.co then local c=p.co;p.co=nil;res(c) end end);return p end
 function pawait(p) if p.state=="pending" then p.co=coroutine.running();coroutine.yield() end;return p.state=="completed",p.value end
 function await(p) local ok,v=pawait(p);if not ok then error(v) end;return v end
 H={};function on(n,f) H[n]=H[n] or {};table.insert(H[n],f) end
-function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);res(co,e or {}) end end
+function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="on "..n.." "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,e or {}) end end
 LOG={};local function L(s) LOG[#LOG+1]=s end
 function has(s) for _,l in ipairs(LOG) do if l:find(s,1,true) then return true end end end
 function idx(s) for i,l in ipairs(LOG) do if l:find(s,1,true) then return i end end return 0 end
@@ -807,7 +809,7 @@ local Qx=require("quests");task.spawn(SOx.add_dailies);pump(5);local e=Qx.find("
 local RIB=60;game.inventory.items=function() local o=oinv();if RIB>0 then o[#o+1]={id=990,name="Eldrytch Web Commendation Ribbon",stack=RIB} end;return o end
 W[#W+1]=O{id=991,name="Commendations Officer",class="Npc",_d=2}
 items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);local took=math.min(RIB,50);RIB=RIB-took;PI[288]=PI[288]+took;if RIB>0 then task.after(100,function() fire("chat.line",{text="Commendations Officer tells you, \"You have turned in the maximum number of Commendation Ribbons allowed for your rank this day.\""}) end) end;return true end) end},{__index=oitems})
-LOG={};C.S.so_window=nil;C.S.so_log=nil;task.spawn(SOx.hand_in);pump(80)
+LOG={};C.S.so_window=nil;C.S.so_log=nil;for _=1,60 do if C.job==nil then break end;pump(5) end;task.spawn(SOx.hand_in);pump(80)
 local lg=C.S.so_log and C.S.so_log[#C.S.so_log]
 ok(has("GIVE 990 TO 991") and lg and lg.gave==50 and lg.from==150 and lg.to==200,"ribbons handed in and logged, rank before and after: "..tostring(lg and (lg.gave.." "..lg.from.." "..lg.to)))
 ok(SOx.window().full==true and SOx.status:find("+50",1,true),"the Officer's limit noted: "..SOx.status)
@@ -986,3 +988,4 @@ do local QSc=require("qscript");local Tc=require("tank");local asked,acted={},{}
  local src=slurp(dir.."/qscript.lua");ok(not src:find('what = "stop" }',1,true),"no script step stops Tank (after a fight or a hunt it goes back to monitoring)")
  Tc.ask,Tc.act,Tc.mode=oask,oact,omode end
 print("pass",pass,"fail",fail)
+if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -92,7 +92,7 @@ function S.scan()
 		task.sleep(150)
 	end
 	-- The worth a look first.
-	table.sort(S.rows, function(x, y)
+	C.sort(S.rows, function(x, y)
 		if x.keep ~= y.keep then
 			return x.keep
 		end

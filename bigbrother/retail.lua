@@ -52,17 +52,8 @@ end
 
 -- Where a person stands, from places.txt (an exact name, any case), or nil.
 function RQ.person_place(name)
-	local text = files.package("places.txt") or ""
-	local at = string.find(text, "\n" .. string.lower(name) .. "\t", 1, true)
-	if at == nil then
-		return nil
-	end
-	local line = string.match(text, "^\n([^\n]*)", at)
-	local c, x, y, z = string.match(line or "", "\t(%d+) (%S+) (%S+) (%S+)\t")
-	if c == nil then
-		return nil
-	end
-	return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+	local line = require("places").lines(name)[1]
+	return line and require("places").spot(line) or nil
 end
 
 -- The person a walkthrough says to talk to before it gives any coordinates ("Talk to Jondor Torgren in

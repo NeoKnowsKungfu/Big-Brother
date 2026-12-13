@@ -128,17 +128,7 @@ end
 
 -- Where a stronghold NPC stands, from places.txt: "Commendations Officer" in your society's stronghold.
 local function place_of(name, s)
-	local text = files.package("places.txt") or ""
-	local want = string.lower(name) .. "\t"
-	for line in string.gmatch(text, "[^\n]+") do
-		if string.sub(line, 1, #want) == want and string.find(line, "in " .. s.name .. " Stronghold", 1, true) then
-			local c, x, y, z = string.match(line, "\t(%d+) (%S+) (%S+) (%S+)\t")
-			if c ~= nil then
-				return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
-			end
-		end
-	end
-	return nil
+	return require("places").place(name, "in " .. s.name .. " Stronghold")
 end
 SO.place_of = place_of
 
@@ -614,7 +604,7 @@ function SO.my_quests()
 		out[#out + 1] = { q = q, tier = it.tier, kind = SO.kind_of(q.title), who = s and SO.giver(q, s) or nil, ribbons = rib,
 			status = st, ready = ready ~= false and st ~= "Done", key = "own:" .. q.title, entry = e }
 	end
-	table.sort(out, function(a, b)
+	C.sort(out, function(a, b)
 		if a.ready ~= b.ready then
 			return a.ready
 		end
@@ -712,7 +702,7 @@ function SO.scripted_ready()
 			out[#out + 1] = { it = it, sc = sc, area = SO.AREAS[it.q.title] or 9 }
 		end
 	end
-	table.sort(out, function(a, b)
+	C.sort(out, function(a, b)
 		if a.area ~= b.area then
 			return a.area < b.area
 		end

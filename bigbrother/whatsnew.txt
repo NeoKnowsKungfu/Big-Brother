@@ -1,3 +1,12 @@
+# 2.5: built for slower PCs (Big Brother 2.5.0, Tank 0.3.0+bb76)
+- Every part of Big Brother and Tank is now tested as a slower PC would run it, on a full-size level 300 character (1,122 spells, 150 buffs on, 300 items, 600 quests): any step that would run past Pyreal's 4 ms budget fails the tests before a build goes out. What it found is fixed:
+- Long lists (your dailies and quests, Go There results, portals, scanned items, society quests) are sorted in pieces with pauses between, not in one go.
+- Places (people, officers, quest givers) are looked up in places.txt with one quick search each and remembered, not by going over its 8,000 lines.
+- Tank reads its spell book 40 spells a frame, keeps the buffs on you for a second instead of reading them again every frame, and reads them in a frame of their own.
+- After a death: Tank no longer flips between peace and magic mode, casting Meditative Trance (or another stamina or mana spell) every 3 s while it fizzles. Three failures in a row and it rests 30 s first. Heals are never held back. Starting again after a death gets a fresh 5 minutes to get ready.
+- "Cannot deposit while busy": the deposit is tried again 10 s later.
+- Collect Logs says at the top which steps were slowest and how often Pyreal cut either plugin off.
+
 # 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.11, Tank 0.3.0+bb75)
 - "A plugin may have at most 256 timers at once": reading your quest list (/myquests, hundreds of lines on a high-level character) started a timer for every line. Now it keeps one, and so do the loot editor and the settings sliders.
 - Buffing: Tank reads the buffs on you (a long list when you're fully buffed) in a frame of its own, and counts each spell it looks up, so a slower PC isn't cut off by Pyreal at the start of a force buff.

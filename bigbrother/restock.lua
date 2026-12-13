@@ -633,6 +633,14 @@ function R.waiting()
 	return waiting_was
 end
 
+-- "Cannot deposit while busy. Complete your movement and try again!": tried again 10 s later, when you may have
+-- stopped, rather than a whole bank_seconds later.
+C.on("chat.line", function(e)
+	if string.find(tostring(e.text or ""), "Cannot deposit while busy", 1, true) then
+		last_deposit = os.time() - math.max(30, C.S.bank_seconds or 90) + 10
+	end
+end)
+
 function R.tick()
 	if C.job ~= nil or not C.hunting() or not C.alive() then
 		return

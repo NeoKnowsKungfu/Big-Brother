@@ -32,7 +32,7 @@ local family_category = {}
 
 -- Spells read per frame: a character that knows every spell knows thousands, more than one
 -- frame's time allows.
-local PAGE = 100
+local PAGE = 40 -- (a page a frame: 100 was too big a read for a slower PC with a big book)
 
 -- The families the macro casts from (lower case); the others in the book are not kept, so a book
 -- of thousands costs the plugin no memory to speak of.

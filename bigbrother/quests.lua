@@ -289,15 +289,19 @@ function Q.build_list(hidden)
 		if (e.hidden == true) == (hidden == true) then
 			table.insert(shown, e)
 		end
+		-- The sort's keys, worked out once here: a sort can't pause, so its comparisons must be cheap (hundreds of
+		-- quests on a high-level character).
+		e.sort_group = e.count and 3 or e.left and (e.left <= 0 and 0 or 2) or 1
+		e.sort_name = string.lower(e.name)
 	end
-	table.sort(shown, function(a, b)
-		local x, y = a.count and 3 or a.left and (a.left <= 0 and 0 or 2) or 1, b.count and 3 or b.left and (b.left <= 0 and 0 or 2) or 1
+	C.sort(shown, function(a, b)
+		local x, y = a.sort_group, b.sort_group
 		if x ~= y then
 			return x < y
 		elseif x == 2 and a.left ~= b.left then
 			return a.left < b.left
 		end
-		return string.lower(a.name) < string.lower(b.name)
+		return a.sort_name < b.sort_name
 	end)
 	return shown
 end

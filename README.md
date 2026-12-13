@@ -51,7 +51,21 @@ texlua tests/t2.lua bigbrother .
 ```
 
 The last line reports how many checks passed and failed. Two of Tank's checks run on their own: spell families, `texlua tests/spells_family.lua`, standing your ground with Nav off, `texlua tests/stand.lua tank/engine.lua`; walking among portals (going round them, and getting out of a spot it stuck in), `texlua tests/step.lua`; travel to walled-in places and the first person a walkthrough names, `texlua tests/walled.lua`; and Pyreal's own automation in the way, `texlua tests/pyauto.lua`. The harness also checks every window against
-Pyreal's limits on nodes, depth and text.
+Pyreal's limits on nodes, depth and text. A stamina or mana spell that keeps failing: `texlua tests/recharge_fails.lua`.
+
+### Slow-PC test mode
+
+Pyreal stops a plugin step that runs past 4 ms, and a step that is fine on a fast PC can go over on a slower one.
+These runs meter every step as a slower PC would take it (Lua instructions counted, big reads from the game and
+searches of big files charged) and fail any step past the budget, with where its time went:
+
+```
+BUDGET=1 texlua tests/t2.lua bigbrother .     # all of Big Brother's checks, then a full-size level 300 character
+texlua tests/budget_tank.lua                  # Tank's start, force buff and targeting on the same character
+```
+
+`SLOW`, `NS`, `HOSTX` and `BUDGET_MS` change how slow a PC is assumed (see `tests/budget.lua`); `NEAR=0.7`
+also lists steps past 70% of the budget, and `TRACE=1` prints the stack where a step first goes over.
 
 ## Regenerating the data
 

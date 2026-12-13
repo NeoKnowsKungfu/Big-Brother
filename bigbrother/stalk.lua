@@ -91,7 +91,7 @@ local function read_places()
 	local s, d = {}, {}
 	-- A dungeon's entrance by its name, and the landblocks of people and things "in" it, to tie each to it.
 	local by_name, inside = {}, {}
-	local all = files.package("places.txt") or ""
+	local all = require("places").text()
 	for line in string.gmatch(all, "[^\n]+") do
 		C.breathe(1)
 		local name, kind, where, spot, map = string.match(line, "^[^\t]*\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")

@@ -168,17 +168,7 @@ local function lying(part, within)
 	return nil
 end
 local function npc_place(name)
-	local text = files.package("places.txt") or ""
-	local want = low(name) .. "\t"
-	for line in string.gmatch(text, "[^\n]+") do
-		if string.sub(line, 1, #want) == want then
-			local c, x, y, z = string.match(line, "\t(%d+) (%S+) (%S+) (%S+)\t")
-			if c ~= nil then
-				return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
-			end
-		end
-	end
-	return nil
+	return require("places").place(name)
 end
 QS.npc_place = npc_place
 

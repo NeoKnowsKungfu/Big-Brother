@@ -65,12 +65,36 @@ function Rp.collect()
 	local pos = p.coords
 	add("Where: " .. (pos and string.format("%.1f, %.1f", pos.y or 0, pos.x or 0) or "?") .. (p.outside == false and " (indoors)" or ""))
 	add("Busy with: " .. tostring(C.job) .. "; restock: " .. tostring(require("restock").status) .. "; bank: " .. tostring(require("restock").bank_status))
+	-- The time budget at a glance: Big Brother's three slowest steps (the full list is further down) and how
+	-- often Pyreal cut either plugin off. On a slower PC this line says where to look first.
+	do
+		local slow, overs = {}, 0
+		for name, tm in pairs(C.timing or {}) do
+			slow[#slow + 1] = { name = name, t = tm }
+			overs = overs + (tm.over or 0)
+		end
+		table.sort(slow, function(a, b) return a.t.max > b.t.max end)
+		local parts = {}
+		for i = 1, math.min(3, #slow) do
+			parts[#parts + 1] = string.format("%s %.2f ms", slow[i].name, slow[i].t.max)
+		end
+		add(string.format("Time budget: Gentle Mode %s; Big Brother cut off %d times; slowest steps: %s", C.gentle_now and "on" or "off",
+			overs, #parts > 0 and table.concat(parts, ", ") or "none timed"))
+	end
 	task.sleep(0)
 
 	head("Tank")
 	add("As Big Brother last heard: " .. show(C.tank))
 	local ok, log = T.ask("bb_log", { lines = 200 })
 	if ok and type(log) == "table" then
+		-- How often Pyreal cut Tank off in its kept lines (it says so in its log).
+		local cut = 0
+		for _, l in ipairs(log.log or {}) do
+			if string.find(tostring(l), "past its time budget", 1, true) or string.find(tostring(l), "past Pyreal's time budget", 1, true) then
+				cut = cut + 1
+			end
+		end
+		add(string.format("Tank cut off by Pyreal's time budget: %d times in the lines below", cut))
 		add(string.format("State %s; running %s; paused %s; loot profile %s; route %s; meta %s", tostring(log.state), tostring(log.running),
 			tostring(log.paused), tostring(log.profile), tostring(log.route), tostring(log.meta)))
 		add("Tank's whole kept log was also written to Tank's data folder: " .. tostring(log.file))

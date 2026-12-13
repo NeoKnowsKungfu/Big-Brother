@@ -316,7 +316,7 @@ local function send_ticks()
 				end
 			end
 		end
-		table.sort(all, function(a, b) return a.key < b.key end)
+		C.sort(all, function(a, b) return a.key < b.key end)
 		X.now_on = {}
 		for _, a in ipairs(all) do
 			X.now_on[a.t[1]] = a.on

@@ -4401,11 +4401,14 @@ local function tick()
 		elseif not ready() then
 			set_state("Getting ready")
 			nav.stop()
+			-- A recharge spell first (it needs magic stance); peace, to rest, only when there is none to cast now.
+			-- (Peace then magic each time round was the stance flipping back and forth after a death. BigBrother.)
+			if E.can("heal") and recharge_step("Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana") then
+				__acx.sleep(500)
+				return
+			end
 			if (game.player.combat_mode or 1) > 1 and E.can("combat") then
 				__acx.pawait(combat.set_mode("peace"))
-			end
-			if E.can("heal") then
-				recharge_step("Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana")
 			end
 			__acx.sleep(1000)
 			return
@@ -4727,6 +4730,11 @@ function E.start(opts)
 	end
 	E.last_opts = opts
 	E.stop_reason = nil
+	-- (A run started again after a death gets its own 5 minutes to get ready: the old clock ran on while it was
+	-- stopped, and the new run stopped at once, "not ready 5 minutes after dying". BigBrother.)
+	if E.after_death ~= nil then
+		E.after_death.since = os.clock()
+	end
 	E.running = true
 	E.paused = false
 	E.buff_only = opts ~= nil and opts.buff_only == true

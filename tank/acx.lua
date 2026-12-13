@@ -173,7 +173,13 @@ M.tight = tight
 -- one has done anything at all, so the call has the whole budget.
 function M.alone()
 	now()
-	if work > 0 then
+	-- (Anything done this entry, by the count or by Pyreal's own clock: reads the count doesn't see use it too.)
+	local used = work > 0
+	if not used and task.budget_left ~= nil then
+		local ok, left = pcall(task.budget_left)
+		used = ok and type(left) == "number" and left < 3.5
+	end
+	if used then
 		pause()
 	end
 end
@@ -211,8 +217,16 @@ end
 -- `game.player.enchantments` and `game.player.skills`: the bindings read each once an entry and keep it, so each is
 -- counted once a frame, at the size it last had.
 local ench_n, ench_frame, skills_n, skills_frame = 60, -1, 55, -1
+-- (BigBrother) The list kept for a second across entries too: on a fully buffed character it is a read near the
+-- whole budget of a slower PC, and buffing, dispelling and the buff page each ask for it every frame or so.
+local ench_list, ench_at = nil, -100
+local ENCH_TTL = 1
 function M.enchantments()
-	if now() ~= ench_frame then
+	local t = now()
+	if ench_list ~= nil and t - ench_at < ENCH_TTL and t >= ench_at then
+		return ench_list
+	end
+	if t ~= ench_frame then
 		-- (A buffed character's list is a big read, slow on a slower PC: in an entry of its own. BigBrother.)
 		M.alone()
 		heavy(ench_n)
@@ -221,8 +235,13 @@ function M.enchantments()
 	local list = game.player.enchantments
 	if type(list) == "table" then
 		ench_n = #list
+		ench_list, ench_at = list, now()
 	end
 	return list
+end
+-- A buff just cast or ended: the next look reads the list afresh.
+function M.enchantments_changed()
+	ench_list = nil
 end
 function M.skills()
 	if now() ~= skills_frame then

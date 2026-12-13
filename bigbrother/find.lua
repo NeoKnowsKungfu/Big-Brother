@@ -12,8 +12,7 @@ local SHORT = 4 / 240
 -- One line of places.txt: its name in lower case, name, kind, where, cell and offset, and map coordinates.
 local all = nil
 local function lines()
-	all = all or files.package("places.txt") or "\n"
-	return all
+	return require("places").text()
 end
 
 local function read(line)
@@ -85,6 +84,7 @@ function L.search(text, extra)
 	end
 	local data, from = lines(), 1
 	for _ = 1, LOOKS do
+		C.breathe(3)
 		local i = string.find(data, long, from, true)
 		if i == nil then
 			break
@@ -104,11 +104,12 @@ function L.search(text, extra)
 	local V = require("travel")
 	local n, e = V.coords(game.player.position)
 	for _, p in ipairs(out) do
+		C.breathe(1)
 		local a, b = V.coords(p.at)
 		p.far = n ~= nil and a ~= nil and (a - n) ^ 2 + (b - e) ^ 2 or 1e9
 		p.rank = p.score * 10 + (p.learned and 1 or ORDER[p.kind] or 9)
 	end
-	table.sort(out, function(a, b)
+	C.sort(out, function(a, b)
 		if a.rank ~= b.rank then
 			return a.rank < b.rank
 		elseif a.far ~= b.far then

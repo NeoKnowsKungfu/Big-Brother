@@ -88,7 +88,7 @@ local function save()
 	P.changed = true
 end
 local function sort()
-	table.sort(list, function(a, b) return string.lower(a.name) < string.lower(b.name) end)
+	C.sort(list, function(a, b) return string.lower(a.name) < string.lower(b.name) end)
 end
 function P.list()
 	return all()

@@ -450,6 +450,8 @@ end
 
 -- Until when the restoring spells wait, after one the character had too little mana for.
 local spell_wait = 0
+-- (BigBrother) Each recharge spell's failures in a row.
+local fails_in_row = {}
 
 -- The first way `R.order` gives that is at hand: { kind, item | spell }, or nil.
 function R.choose(vital, stance, low)
@@ -540,6 +542,23 @@ function R.step(vital, stance, low)
 		-- or a rest), rather than being tried again and again.
 		if not ok and string.find(tostring(why), "0x0401", 1, true) then
 			spell_wait = os.clock() + 15
+		end
+		-- (BigBrother) A stamina or mana spell that keeps failing (fizzling, after a death's vitae say): after three
+		-- in a row the spells wait 30 s, and the character rests meanwhile, rather than casting it every 3 s for
+		-- minutes, burning components and switching stance each time. Health is never held back.
+		if vital ~= "health" then
+			if ok then
+				fails_in_row[way.spell.id] = nil
+			else
+				local n = (fails_in_row[way.spell.id] or 0) + 1
+				fails_in_row[way.spell.id] = n
+				if n >= 3 then
+					fails_in_row[way.spell.id] = nil
+					spell_wait = os.clock() + 30
+					return false, string.format("%s: %s failed %d times in a row (%s): resting 30 s before casting again", vital,
+						way.spell.name, n, tostring(why))
+				end
+			end
 		end
 	end
 	local what = way.item and way.item.name or way.spell.name

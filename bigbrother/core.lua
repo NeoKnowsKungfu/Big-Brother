@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "2.4.11"
+C.VERSION = "2.5.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb70"
+C.TANK_VERSION = "0.3.0+bb76"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -366,6 +366,55 @@ function C.breathe(cost)
 		end
 	end
 end
+-- table.sort can't pause, and a long list (hundreds of quests on a high-level character) sorted in one go ran past
+-- the budget. C.sort sorts the same way (a stable merge sort) and pauses between pieces where it may.
+function C.sort(list, less)
+	local n = #list
+	if n < 64 then
+		table.sort(list, less)
+		return list
+	end
+	-- Runs of 32 sorted in place, then merged in passes, a pause allowed between merges.
+	local RUN = 32
+	for lo = 1, n, RUN do
+		local hi = math.min(lo + RUN - 1, n)
+		for i = lo + 1, hi do
+			local v, j = list[i], i - 1
+			while j >= lo and less(v, list[j]) do
+				list[j + 1] = list[j]
+				j = j - 1
+			end
+			list[j + 1] = v
+		end
+		C.breathe(RUN)
+	end
+	local src, dst = list, {}
+	local width = RUN
+	while width < n do
+		for lo = 1, n, 2 * width do
+			local mid, hi = math.min(lo + width, n + 1), math.min(lo + 2 * width, n + 1)
+			local i, j, k = lo, mid, lo
+			while i < mid and j < hi do
+				if less(src[j], src[i]) then
+					dst[k], j = src[j], j + 1
+				else
+					dst[k], i = src[i], i + 1
+				end
+				k = k + 1
+			end
+			while i < mid do dst[k], i, k = src[i], i + 1, k + 1 end
+			while j < hi do dst[k], j, k = src[j], j + 1, k + 1 end
+			C.breathe(math.floor((hi - lo) / 2))
+		end
+		src, dst = dst, src
+		width = width * 2
+	end
+	if src ~= list then
+		for i = 1, n do list[i] = src[i] end
+	end
+	return list
+end
+
 C.RELOAD = "/plugin reload com.cyberchrist.bigbrother"
 -- A frame's wait between big steps, each step then in an entry of its own; and which step is running, so
 -- a time budget error can say where it happened.

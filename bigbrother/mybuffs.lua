@@ -45,7 +45,7 @@ function M.profiles()
 	if not seen[C.S.buff_set] then
 		table.insert(out, C.S.buff_set)
 	end
-	table.sort(out, function(a, b) return string.lower(a) < string.lower(b) end)
+	C.sort(out, function(a, b) return string.lower(a) < string.lower(b) end)
 	return out
 end
 

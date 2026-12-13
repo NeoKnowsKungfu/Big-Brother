@@ -900,6 +900,10 @@ function B.cast(w)
 		w.tries = (w.tries or 0) + 1
 		w.cast_at = os.clock()
 		w.ended_well = true
+		-- (Its effect is looked for in a fresh read of your enchantments, not the one kept for a second.)
+		if __acx.enchantments_changed ~= nil then
+			__acx.enchantments_changed()
+		end
 		w.wait_until = os.clock() + B.SHOW_WAIT
 		if w.item ~= nil and not w.self_all then
 			-- The item's appraisal shows its enchantments.
