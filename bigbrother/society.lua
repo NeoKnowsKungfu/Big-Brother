@@ -637,10 +637,18 @@ function SO.picked_quest(shown, title)
 end
 
 -- A few words about a society quest: who gives it, where, what it asks, what it pays.
+local about_cache = {}
 function SO.about(it)
 	if it == nil then
 		return "Click a quest to read about it."
 	end
+	if about_cache[it.q.title] ~= nil then
+		return about_cache[it.q.title]
+	end
+	about_cache[it.q.title] = SO.about_now(it)
+	return about_cache[it.q.title]
+end
+function SO.about_now(it)
 	local RQ = require("retail")
 	local text = ""
 	local ok, steps = pcall(RQ.walkthrough, it.q)

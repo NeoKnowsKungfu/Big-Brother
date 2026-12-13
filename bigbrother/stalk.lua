@@ -89,21 +89,40 @@ local function read_places()
 		return
 	end
 	local s, d = {}, {}
+	-- A dungeon's entrance by its name, and the landblocks of people and things "in" it, to tie each to it.
+	local by_name, inside = {}, {}
 	local all = files.package("places.txt") or ""
 	for line in string.gmatch(all, "[^\n]+") do
 		C.breathe(1)
-		local name, kind, spot, map = string.match(line, "^[^\t]*\t([^\t]*)\t([^\t]*)\t[^\t]*\t([^\t]*)\t(.*)$")
+		local name, kind, where, spot, map = string.match(line, "^[^\t]*\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")
+		local cell = tonumber(string.match(spot or "", "^(%d+)"))
 		if kind == "Town" or kind == "Dungeon" then
-			local cell = tonumber(string.match(spot or "", "^(%d+)"))
 			local ns, ew = string.match(map or "", "^(%S+) (%S+)$")
 			ns, ew = tonumber(ns), tonumber(ew)
 			if ns ~= nil then
 				s[#s + 1] = { name = name, kind = kind, ns = ns, ew = ew }
 			end
+			local c, x, y, z = string.match(spot or "", "^(%d+) (%S+) (%S+) (%S+)$")
+			local entry = { name = name, ns = ns, ew = ew,
+				at = c and tonumber(c) % 0x10000 < 0x100 and { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) } or nil }
+			if kind == "Dungeon" and ns ~= nil then
+				by_name[string.lower(name)] = by_name[string.lower(name)] or entry
+			end
 			if kind == "Dungeon" and cell ~= nil and cell % 0x10000 >= 0x100 then
 				local b = math.floor(cell / 0x10000)
-				d[b] = d[b] or { name = name, ns = ns, ew = ew }
+				d[b] = d[b] or entry
 			end
+		elseif cell ~= nil and cell % 0x10000 >= 0x100 and where ~= nil then
+			-- "Drocogst ... in Radiant Blood Stronghold": the Stronghold is that landblock.
+			local dn = string.match(where, "^in (.+)$")
+			if dn ~= nil then
+				inside[#inside + 1] = { b = math.floor(cell / 0x10000), dn = string.lower(dn) }
+			end
+		end
+	end
+	for _, it in ipairs(inside) do
+		if d[it.b] == nil and by_name[it.dn] ~= nil then
+			d[it.b] = by_name[it.dn]
 		end
 	end
 	spots, dungeons = s, d

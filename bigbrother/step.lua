@@ -687,7 +687,33 @@ function K.clear_to(id)
 	-- (Where either isn't known, there's nothing to tell by.)
 	return t == nil or a == nil or clear(a, t, portals(id), LINE_ROOM)
 end
+-- Into the portal `id`: straight in, the way Pyreal walks (round walls), watched every 50 ms; only if another
+-- portal is about to be touched on the way does it go the careful way (K.enter_careful). Answers true once in
+-- portal space, or false and why.
 function K.enter(id)
+	local before = C.arrivals()
+	local function gone()
+		return C.teleporting and C.teleporting(before) or C.arrivals() > before
+	end
+	local o = game.world:get(id)
+	if o == nil or o.position == nil then
+		return false, "the portal is not in sight"
+	end
+	local list = portals(id)
+	local what, ok, why = watch(nav.path_to(id, { portals = false, recalls = false }), id, false)
+	if gone() or C.wait_for(gone, 2) then
+		return true, "into it"
+	elseif C.cancelled then
+		return false, "cancelled"
+	elseif what == "near" or (what == "done" and not ok and tostring(why) ~= "interrupted") then
+		nav.stop()
+		C.info("Into the portal: %s; going the careful way.", what == "near" and "another portal is in the way" or ("the walk stopped (" .. tostring(why) .. ")"))
+		return K.enter_careful(id)
+	end
+	-- Reached it without being taken (stopped at its edge): the last step, straight.
+	return K.step_in(id, list, gone)
+end
+function K.enter_careful(id)
 	local before = C.arrivals()
 	local function gone()
 		return C.teleporting and C.teleporting(before) or C.arrivals() > before
@@ -767,8 +793,8 @@ end
 -- into it, as a player clicking it does), else walked into; either way watched every 50 ms, and stopped if
 -- another portal is about to be touched. (A move to the portal alone stops at its edge without going in.)
 function K.step_in(id, list, gone)
-	local tries = { function() return act.use(id) end, function() return nav.path_to(id, { portals = false, recalls = false }) end,
-		function() return act.use(id) end }
+	local tries = { function() return nav.move_to(id, 0) end, function() return act.use(id) end,
+		function() return nav.path_to(id, { portals = false, recalls = false }) end }
 	for _, start in ipairs(tries) do
 		if gone() then
 			return true, "into it"

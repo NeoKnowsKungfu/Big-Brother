@@ -497,6 +497,47 @@ function V.by_portal(k)
 	return false, why, "stray"
 end
 
+-- Into the dungeon `dg` ({ name, at = its entrance }) whose inside is the landblock `block`: travels to the
+-- entrance, and through the portal standing there. Answers true once inside, or false and why.
+local function entrance_portal(dg)
+	local best, best_d = nil, nil
+	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 60, sort = "distance", limit = 20 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if o.position ~= nil and P.block(o.position) == P.block(dg.at) then
+			local d = math.sqrt((o.position.x - dg.at.x) ^ 2 + (o.position.y - dg.at.y) ^ 2)
+			if d < 6 and (best_d == nil or d < best_d) then
+				best, best_d = o, d
+			end
+		end
+	end
+	return best
+end
+function V.into(dg, block)
+	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
+	for try = 1, 2 do
+		if entrance_portal(dg) == nil then
+			V.to(dg.at, function() return entrance_portal(dg) ~= nil end)
+			if C.cancelled then
+				return false, "cancelled"
+			end
+		end
+		local o = entrance_portal(dg)
+		if o == nil then
+			return false, "couldn't find the portal at " .. dg.name .. "'s entrance"
+		end
+		local before = C.arrivals()
+		P.entered = nil
+		local took, why = V.through(o, before)
+		if C.cancelled then
+			return false, "cancelled"
+		elseif took and P.block(game.player.position) == block then
+			return true
+		end
+		C.info("Travel: %s; trying %s's entrance again.", tostring(took and "the portal didn't lead inside" or why), dg.name)
+	end
+	return false, "couldn't get into " .. dg.name
+end
+
 -- Travels to `place`; inside C.run. Answers true, or false and why.
 -- `stop`, when given, ends the trip early once it answers true (a person in reach, say: the trip aims at where
 -- they stand, which can't be stood on).
@@ -536,6 +577,18 @@ function V.to(goal, stop)
 		if not inside then
 			-- Never on foot: no walk gets in.
 			return false, string.format("couldn't get into %s by the %s portal (%s)", walled.name, k.name, tostring(why))
+		end
+	end
+	-- Inside a dungeon (a stronghold, say) from outside it: to its entrance, through it, then on inside. (Planned
+	-- from outside, a spot within it is no place on the map, and the way there was a long walk to nowhere.)
+	local inside = place.cell ~= nil and place.cell % 0x10000 >= 0x100 and math.floor(place.cell / 0x10000) or nil
+	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside then
+		local ok, dg = pcall(function() return require("stalk").dungeon_of(inside) end)
+		if ok and type(dg) == "table" and dg.at ~= nil then
+			local went, why = V.into(dg, inside)
+			if not went then
+				return false, why
+			end
 		end
 	end
 	local outer = R.in_trip

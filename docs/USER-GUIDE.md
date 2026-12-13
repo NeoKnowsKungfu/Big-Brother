@@ -321,7 +321,10 @@ When it uses portals it says the way in chat, for example "Travel: /mp, Ayan Baq
 - A portal it has only scanned, which shows no coordinates, is used only when its name says the town it leads
   to ("Portal to Ayan Baqur"). Going through it once teaches the rest.
 - A place inside a building counts as the building's spot on the map; a place inside a dungeon counts as the
-  dungeon's entrance.
+  dungeon's entrance. Travel to someone inside a dungeon (Drocogst in your society's Stronghold) goes to the
+  entrance, through it, and on inside.
+- Into a portal it runs straight in. Only when another portal stands in the way does it go the careful way: to a
+  spot clear of the others, then in.
 - Pyreal's arrow can't point into an area you aren't in. So for a place inside a building elsewhere, it
   points at the building from outside; for a place inside a dungeon, at its entrance.
 

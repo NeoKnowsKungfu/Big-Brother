@@ -45,5 +45,11 @@ check("the trip remembers it", R.no_recall == true)
 seen = {}
 R.walk_to(function() return { ns = 1, ew = 1 } end, function() return false end, true, "Travel")
 check("a later walk on the same trip doesn't recall at all", seen[1] == "false")
+-- A dungeon's inside is tied to its entrance by who stands "in" it: Drocogst's landblock is the Radiant Blood
+-- Stronghold, entered at Zaikhal.
+do package.loaded.stalk=nil;local oc=package.loaded.core;package.loaded.core=setmetatable({S={},spawn=function(_,f) f() end},{__index=function() return function() end end})
+ local SK=require("stalk");local d=SK.dungeon_of(0x00B9)
+ check("Drocogst's landblock is the Radiant Blood Stronghold, its entrance in Zaikhal", d and d.name=="Radiant Blood Stronghold" and d.at and d.at.cell==2156855316)
+ package.loaded.core=oc end
 print("pass", pass, "fail", fail)
 os.exit(fail == 0 and 0 or 1)
