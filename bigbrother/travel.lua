@@ -415,6 +415,56 @@ function V.learned(k)
 	return took, why
 end
 
+-- Places walled in by mountains, reached only by a portal: { name, ns, ew, r (map units), portal (a learned
+-- portal's name) }. The Graveyard's ways in are portals (on Conquest, the Subway's Graveyard portal).
+V.WALLED = {
+	{ name = "the Graveyard", ns = -65.5, ew = -46.0, r = 7, portal = "Graveyard" },
+}
+-- The walled-in place `p` lies in, or nil.
+function V.walled(p)
+	local ns, ew = reckon(p)
+	if ns == nil then
+		return nil
+	end
+	for _, w in ipairs(V.WALLED) do
+		if (ns - w.ns) ^ 2 + (ew - w.ew) ^ 2 <= w.r * w.r then
+			return w
+		end
+	end
+	return nil
+end
+
+-- The learned portal best called `word` ("Graveyard"), or nil.
+function V.portal_called(word)
+	local want, best, rank = string.lower(word), nil, nil
+	for _, k in ipairs(P.list()) do
+		local short = string.lower(P.short(k.name))
+		local full = string.lower(k.name)
+		if string.find(short, want, 1, true) or string.find(full, want, 1, true) then
+			local n = (short == want or full == want) and 0 or #short
+			if rank == nil or n < rank then
+				best, rank = k, n
+			end
+		end
+	end
+	return best
+end
+
+-- Through a learned portal, going first to where it stands when that isn't the Marketplace (the Subway, say).
+-- Inside C.run. Answers true, or false and why.
+function V.by_portal(k)
+	if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
+		V.to(k.from, function()
+			local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
+			return o ~= nil
+		end)
+		if C.cancelled then
+			return false, "cancelled"
+		end
+	end
+	return V.learned(k)
+end
+
 -- Travels to `place`; inside C.run. Answers true, or false and why.
 -- `stop`, when given, ends the trip early once it answers true (a person in reach, say: the trip aims at where
 -- they stand, which can't be stood on).
@@ -425,6 +475,29 @@ function V.to(goal, stop)
 	end
 	-- Without what only BigBrother reads.
 	local place = goal.cell ~= nil and { cell = goal.cell, x = goal.x, y = goal.y, z = goal.z } or { ns = goal.ns, ew = goal.ew }
+	-- Walled in (the Graveyard): no walk gets there, so in by its portal first.
+	local walled = V.walled(place)
+	if walled ~= nil and V.walled(game.player.position) ~= walled then
+		local k = V.portal_called(walled.portal)
+		if k == nil then
+			return false, string.format("%s is walled in and reached by its %s portal, which Big Brother hasn't learned yet (take it once, or Scan for Portals where it stands)", walled.name, walled.portal)
+		end
+		C.say("Travel: %s is walled in by mountains; going in by the %s portal.", walled.name, k.name)
+		local went, why = V.by_portal(k)
+		if not went then
+			return false, why
+		end
+	end
+	local outer = R.in_trip
+	R.in_trip, R.no_recall = true, outer and R.no_recall or nil
+	local ok, why = V.to_rest(goal, place, stop)
+	R.in_trip = outer
+	if not outer then
+		R.no_recall = nil
+	end
+	return ok, why
+end
+function V.to_rest(goal, place, stop)
 	local tried, last, strays = {}, "no way there is known", 0
 	for _ = 1, 8 do
 		if C.cancelled then
@@ -432,6 +505,10 @@ function V.to(goal, stop)
 		end
 		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
 		local ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+		if R.no_recall then
+			-- A recall on this trip already led nowhere: not another (it lands where the last one did).
+			tried.portal_recall, tried.ls_spell = true, true
+		end
 		local hubs, better = V.hubs(goal, tried)
 		local seconds = ok and type(plan) == "table" and tonumber(plan.seconds) or nil
 		-- (A recall known to land near counts as soon as it is a fifth quicker; other ways must be much quicker.)

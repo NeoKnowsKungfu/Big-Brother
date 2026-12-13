@@ -492,34 +492,14 @@ function DO.recall()
 end
 -- Through a learned portal by its name: to where it stands (another floor, the Subway), then through it.
 function DO.portal(s)
-	local P, V = require("portals"), require("travel")
-	local want, best, rank = low(s.a), nil, nil
-	for _, k in ipairs(P.list()) do
-		local short = low(P.short(k.name))
-		if string.find(short, want, 1, true) or string.find(low(k.name), want, 1, true) then
-			local n = (short == want or low(k.name) == want) and 0 or #short
-			if rank == nil or n < rank then
-				best, rank = k, n
-			end
-		end
-	end
+	local V = require("travel")
+	local best = V.portal_called(s.a)
 	if best == nil then
 		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
 	end
 	local ok, why = false, nil
 	local ran, busy = C.run("quest script: " .. best.name, function()
-		local R = require("restock")
-		if P.block(game.player.position) ~= P.block(best.from) and P.block(best.from) ~= R.MARKET then
-			-- (Not in the Marketplace: travel there first; V.learned would recall to the Marketplace.)
-			V.to(best.from, function()
-				local o = first({ class = "Portal", name = best.name, sort = "distance", within = 30 })
-				return o ~= nil
-			end)
-		end
-		if C.cancelled then
-			return "stay"
-		end
-		ok, why = V.learned(best)
+		ok, why = V.by_portal(best)
 		return "stay"
 	end)
 	if not ran then

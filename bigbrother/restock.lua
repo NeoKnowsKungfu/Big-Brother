@@ -143,6 +143,9 @@ function R.walk_to(target, there, far, label, early)
 	local why = nil
 	local before = C.arrivals()
 	local stuck = 0
+	-- On a trip (travel.lua), once a walk that recalled or took a portal still failed, no more recalls: Pyreal
+	-- would cast the same recall to the same spot again and again.
+	local no_recall = R.in_trip and R.no_recall or false
 	for try = 1, TRIES do
 		if C.cancelled then
 			return false, "cancelled"
@@ -155,7 +158,11 @@ function R.walk_to(target, there, far, label, early)
 			return true
 		end
 		local opts = far and {} or { portals = false, recalls = false }
+		if far and no_recall then
+			opts.recalls = false
+		end
 		opts.early = early and there or nil
+		local arrived = C.arrivals()
 		-- After sticking twice, Pyreal's own walk alone: Big Brother's way round portals led into the same corner.
 		opts.plain = (stuck or 0) >= 2 or nil
 		local ok, r = require("step").go(to, opts)
@@ -173,6 +180,12 @@ function R.walk_to(target, there, far, label, early)
 			return false, "a portal took you on the way", "portal"
 		end
 		why = tostring(r)
+		if far and C.arrivals() > arrived and not no_recall then
+			no_recall = true
+			if R.in_trip then
+				R.no_recall = true
+			end
+		end
 		-- Asked again at once these answer the same: once more, in case the land was still loading.
 		if (why == "no_path" or why == "no_route" or why == "no_target") and try >= 2 then
 			return false, "no way there is known from here", why

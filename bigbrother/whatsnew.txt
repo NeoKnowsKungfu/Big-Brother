@@ -1,4 +1,7 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.18, Tank 0.3.0+bb70)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.19, Tank 0.3.0+bb70)
+- Go There on a walkthrough section that starts "Talk to Jondor Torgren in Zaikhal" now goes to Jondor first, not to the coordinates further down (Investigating the Societies' Radiant Blood section sent you towards the Graveyard by land). Pressing Go There on a quest that has a script also says that Do It All does every step.
+- Travel knows the Graveyard is walled in by mountains: going anywhere inside it, Big Brother takes the Subway's Graveyard portal instead of walking around Dereth looking for a way in.
+- No more Portal Recall over and over: once a recall on a trip has led nowhere, the rest of that trip doesn't cast another (it only landed in the same spot each time).
 - Quest scripts run past monsters on the way, stopping to fight only when you're hurt (below 60%, or as set). "Fight everything on the way" stops for each. "Loot while doing quest scripts" (off by default) turns Tank's looting on or off for the script, and puts it back after. Both are on the Quests tab under Do It All.
 - Quest scripts can go through a learned portal by name. Investigating the Societies now takes the Subway's Graveyard portal to the Graveyard instead of trying to walk there (which looped: recall, walk, fight, recall again).
 - Spots where a walk got stuck are remembered for the world, so a Marketplace corner learned once stays learned after you log out. Each time a walk steers clear of one, it's remembered afresh; one nobody has come near in 60 days is forgotten.

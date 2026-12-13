@@ -50,6 +50,52 @@ function RQ.coords_in(text)
 	return out
 end
 
+-- Where a person stands, from places.txt (an exact name, any case), or nil.
+function RQ.person_place(name)
+	local text = files.package("places.txt") or ""
+	local at = string.find(text, "\n" .. string.lower(name) .. "\t", 1, true)
+	if at == nil then
+		return nil
+	end
+	local line = string.match(text, "^\n([^\n]*)", at)
+	local c, x, y, z = string.match(line or "", "\t(%d+) (%S+) (%S+) (%S+)\t")
+	if c == nil then
+		return nil
+	end
+	return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+end
+
+-- The person a walkthrough says to talk to before it gives any coordinates ("Talk to Jondor Torgren in
+-- Zaikhal."), and where they stand; or nil.
+function RQ.first_person(text)
+	text = text or ""
+	local lower = string.lower(text)
+	local coords = string.find(text, "%d+%.?%d*%s*[NnSs]%s*,?%s*%d+%.?%d*%s*[EeWw]") or math.huge
+	local best = nil
+	for _, verb in ipairs({ "talk to ", "speak to ", "speak with ", "talk with " }) do
+		local i = string.find(lower, verb, 1, true)
+		if i ~= nil and i < coords and (best == nil or i < best) then
+			best = i + #verb
+		end
+	end
+	if best == nil then
+		return nil
+	end
+	local rest = string.match(text, "^([^%.,;\n]*)", best) or ""
+	rest = string.gsub(rest, " in .*$", "")
+	rest = string.gsub(rest, " at .*$", "")
+	rest = string.gsub(rest, " on .*$", "")
+	rest = string.match(rest, "^%s*(.-)%s*$")
+	if rest == "" or #rest > 40 then
+		return nil
+	end
+	local at = RQ.person_place(rest)
+	if at == nil then
+		return nil
+	end
+	return rest, at
+end
+
 -- One line of the index as a quest.
 function RQ.read_line(line)
 	local f = split(line)
@@ -267,7 +313,9 @@ function RQ.steps(q)
 		text = (q.route ~= "" and ("Route: " .. q.route .. "\n\n") or "") .. "Rewards: " .. (q.reward ~= "" and q.reward or "not listed") }
 	for _, s in ipairs(RQ.walkthrough(q)) do
 		local places = RQ.coords_in(s.text)
-		out[#out + 1] = { title = s.title, place = places[1], text = s.text }
+		-- "Talk to Jondor Torgren in Zaikhal" before any coordinates: that person first, not the far place after.
+		local who, at = RQ.first_person(s.text)
+		out[#out + 1] = { title = s.title, place = at or places[1], who = who, text = s.text }
 	end
 	for i, s in ipairs(RQ.spots(q)) do
 		out[#out + 1] = { title = "Your spot " .. i .. ": " .. tostring(s.name), place = s.place, text = "A spot you saved for this quest." }

@@ -1331,7 +1331,7 @@ local function rq_target()
 	if st == nil or st.place == nil then
 		return nil
 	end
-	return st.place, q.title .. ": " .. st.title, SUP.rq_step == 1 and string.match(q.who, "^([^,]+)") or nil
+	return st.place, q.title .. ": " .. st.title, st.who or (SUP.rq_step == 1 and string.match(q.who, "^([^,]+)") or nil)
 end
 
 -- A retail kill task as Lazy Mode takes a daily: its giver (and where they stand), and where to hunt: a spot
@@ -1379,7 +1379,7 @@ local function guide_step()
 	if st ~= nil and st.place ~= nil then
 		local what = g.q.title .. ": " .. st.title
 		MK.arrow(st.place, what)
-		Q.travel(st.place, what, SUP.rq_step == 1 and (string.match(g.q.who, "^([^,]+)")) or nil)
+		Q.travel(st.place, what, st.who or (SUP.rq_step == 1 and (string.match(g.q.who, "^([^,]+)")) or nil))
 	elseif st ~= nil then
 		C.say("Guide Me, step %d of %d (%s): no place is known for it. Read its walkthrough, do it, then press Next Step. Save This Spot keeps where it was for next time.", SUP.rq_step, n, string.sub(st.title, 1, 60))
 	end
@@ -2870,6 +2870,11 @@ local CLICKS = {
 		end
 		MK.arrow(place, what)
 		Q.travel(place, what, who)
+		local q, st = RQ.picked, SUP.rq_steps and SUP.rq_steps[SUP.rq_step]
+		local ok, sc = pcall(function() return require("qscript").find(q.title, st and st.title or nil) end)
+		if ok and sc ~= nil then
+			C.say("This quest has a script: Do It All (Quest Script) does every step, there and back. Go There only takes you to this one.")
+		end
 	end,
 	rq_arrow = function()
 		local place, what = rq_target()

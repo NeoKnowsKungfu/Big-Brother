@@ -325,7 +325,9 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 - **Your status:** **Read Timers** (or any /myquests list, including Pyreal's own Journal) shows which you've
   done and when each is ready again.
 - **Getting there:** **Go There** travels to the quest giver (exact spots for about 400 of them) or to the
-  coordinates a step gives. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
+  coordinates a step gives; a step that says "Talk to <someone>" before any coordinates goes to that person
+  first. Go There takes you to one step only: on a quest with a script, **Do It All** does every step.
+  Places walled in by mountains (the Graveyard) are entered by their portal. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
   **Save This Spot** for steps nobody wrote down. **Clear Marks** takes the marks down.
 - **Guide Me:** for any quest, takes you to each step in turn, points the arrow and shows that step's
   walkthrough. Do what the step asks, then **Next Step** (Alt+Shift+N). Press Guide Me again to stop.

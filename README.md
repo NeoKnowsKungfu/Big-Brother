@@ -50,7 +50,7 @@ The tests run under `texlua` (part of TeX Live), which includes a Lua 5.3 interp
 texlua tests/t2.lua bigbrother .
 ```
 
-The last line reports how many checks passed and failed. Two of Tank's checks run on their own: spell families, `texlua tests/spells_family.lua`, standing your ground with Nav off, `texlua tests/stand.lua tank/engine.lua`; and walking among portals (going round them, and getting out of a spot it stuck in), `texlua tests/step.lua`. The harness also checks every window against
+The last line reports how many checks passed and failed. Two of Tank's checks run on their own: spell families, `texlua tests/spells_family.lua`, standing your ground with Nav off, `texlua tests/stand.lua tank/engine.lua`; walking among portals (going round them, and getting out of a spot it stuck in), `texlua tests/step.lua`; and travel to walled-in places and the first person a walkthrough names, `texlua tests/walled.lua`. The harness also checks every window against
 Pyreal's limits on nodes, depth and text.
 
 ## Regenerating the data
