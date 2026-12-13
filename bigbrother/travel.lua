@@ -414,7 +414,12 @@ function V.learned(k)
 	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
 	local e = P.entered
 	if took and e ~= nil and not e.unsure and e.name ~= k.name then
-		-- Looked at as it went in: the wrong one.
+		-- Looked at as it went in: the wrong one. Learned: that portal reaches further than thought, and the way
+		-- in that led to it is marked, so the next try keeps clear and comes another way.
+		pcall(function()
+			local S = require("step")
+			S.wrong(S.meters(e.at), e.name)
+		end)
 		return false, "went through " .. e.name .. ", not " .. k.name, "stray"
 	end
 	if took and k.to ~= nil then

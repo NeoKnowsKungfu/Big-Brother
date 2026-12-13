@@ -329,7 +329,9 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   first. Go There takes you to one step only: on a quest with a script, **Do It All** does every step.
   Places walled in by mountains (the Graveyard) are entered by their portal. Where portals stand in a row (the
   Subway), Big Brother lines up so the straight way in passes no other, and checks which portal it went
-  through: the wrong one, and it goes back and tries again. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
+  through: the wrong one, and it goes back and tries again. Every walk watches the way the character is really
+  heading and stops short of a portal it isn't meant to take; one that took you anyway is kept further from
+  after that, and the way into it isn't taken again. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
   **Save This Spot** for steps nobody wrote down. **Clear Marks** takes the marks down.
 - **Guide Me:** for any quest, takes you to each step in turn, points the arrow and shows that step's
   walkthrough. Do what the step asks, then **Next Step** (Alt+Shift+N). Press Guide Me again to stop.

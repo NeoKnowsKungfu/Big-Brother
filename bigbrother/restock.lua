@@ -177,6 +177,15 @@ function R.walk_to(target, there, far, label, early)
 			return true
 		end
 		if not far and C.teleporting(before) then
+			-- Learned: that portal reaches further than the walk allowed for, and the way into it is marked.
+			pcall(function()
+				local e = require("portals").entered
+				if e ~= nil and not e.unsure and e.at ~= nil then
+					local S = require("step")
+					S.wrong(S.meters(e.at), e.name)
+					C.info("A walk was taken by %s on the way; Big Brother keeps further from it now.", tostring(e.name))
+				end
+			end)
 			return false, "a portal took you on the way", "portal"
 		end
 		why = tostring(r)

@@ -194,7 +194,7 @@ C.on("session.portal_enter", function()
 	P.entered = nil
 	if C.loaded and not C.recalling then
 		local n = near_portal()
-		P.entered = n and { name = n.name, unsure = n.unsure, when = os.clock() } or nil
+		P.entered = n and { name = n.name, at = n.at, unsure = n.unsure, when = os.clock() } or nil
 	end
 	if C.loaded and not C.recalling and os.clock() - recalled_at > RECALL then
 		local p = near_portal() or (last ~= nil and os.clock() - last.seen <= FRESH and last) or nil

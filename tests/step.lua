@@ -49,7 +49,8 @@ local function enter(name,x,y,id,want,place)
  me={x=x,y=y};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false;K.bad,K.trail={},{}
  task.spawn(function() if place then ok,r=K.go(place,{portals=false}) else ok,r=K.enter(id) end;done=true end)
  local t0=now;while not done and now-t0<120 do now=now+.02
-  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s end end
+  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);local nx,ny=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s
+   if BLOCKED and BLOCKED(nx,ny) then move.since=move.since or now;if now-move.since>3 then move.done,move.ok,move.r=true,false,"stuck";move=nil end else me.x,me.y=nx,ny;move.since=nil end end end
   if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
   local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
  local good=done and took==want;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
@@ -67,6 +68,19 @@ for _,tk in ipairs({1.3,2.2}) do TAKE=tk
  subway2();enter("Subway: walking from the way in to where the Graveyard portal stands (takes "..tk.." m)",90,40,nil,nil,pos(64.5,43.4))
  subway2();enter("Subway: from the way in, into the Graveyard (takes "..tk.." m)",90,40,30,"Graveyard") end
 TAKE=1.3
+-- As the video showed it: the Mine corridor comes in from the east between the rows (walls either side), Egg Orchard
+-- right by its mouth, and portals that take you from 2.6 m. A walk aimed past Egg Orchard is stopped before it, and
+-- going into the Graveyard never takes another.
+TAKE=2.6;BLOCKED=function(x,y) return x>76 and (y<38.6 or y>41.4) end
+subway2();enter("Subway, out of the corridor: a walk aimed past Egg Orchard's edge isn't taken by it",95,40,nil,nil,pos(66,47.5))
+subway2();enter("Subway, out of the corridor: into the Graveyard, no other portal",95,40,30,"Graveyard")
+BLOCKED=nil;TAKE=1.3
+-- Taken by the wrong portal from 3.8 m: that portal's reach is learned (kept for the world) and the way is marked.
+K.reaches,K.bad={},{};K.trail={{x=10,y=10,z=0}};K.last_pos={x=13.8,y=10,z=0,when=os.clock()}
+K.wrong({x=10,y=10,z=0},"Egg Orchard");local rr=K.reach_of({x=10.2,y=10})
+local okr=rr>4 and rr<4.3 and #K.bad>=1 and K.reach_of({x=30,y=30})==2.6
+print(okr and "pass" or "FAIL","a portal that took you from further off: its reach is learned and the way marked",rr);if not okr then BAD=true end
+K.reaches,K.bad={},{}
 -- A stuck spot steered clear of has its clock start again; one left alone 60 days is forgotten.
 K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*86400}}
 local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
