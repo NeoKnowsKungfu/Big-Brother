@@ -4384,7 +4384,7 @@ local function tick()
 		if S.get("RebuffAfterDeath") then
 			-- Not back out half healed and unbuffed: ready first (below). (BigBrother.)
 			E.after_death = { since = os.clock(), buffed = false }
-			E.note("alive again: healing, resting and rebuffing before going back")
+			E.note("alive again: healing and rebuffing before going back")
 		end
 		local d = route_distance()
 		if E.corpse ~= nil then
@@ -4420,25 +4420,26 @@ local function tick()
 	-- Back from death: ready before anything else (but a monster at hand is dealt with). (BigBrother.)
 	if E.after_death ~= nil and not monster_near() then
 		local r = E.after_death
+		-- Only health is waited for, and a heal spell does that at once. Stamina and mana are not rested for:
+		-- the buffing below makes its own mana (Stamina to Mana, Revitalize) as each buff needs it. (BigBrother.)
 		local function ready()
-			return (share("health") or 1) >= 0.9 and (share("stamina") or 1) >= 0.7 and (share("mana") or 1) >= 0.7
+			return (share("health") or 1) >= 0.9
 		end
 		if os.clock() - r.since > 300 then
 			E.after_death = nil
-			E.stop("not ready 5 minutes after dying (health, stamina or mana won't come up, or buffing won't finish)")
+			E.stop("not ready 5 minutes after dying (health won't come up, or buffing won't finish)")
 			return
 		elseif buffs.forcing() then
 			set_state("Buffing")
 			__acx.sleep(300)
 			return
-		elseif (share("health") or 1) < 0.9 and can_heal() and E.can("heal") then
+		elseif not ready() and can_heal() and E.can("heal") then
 			heal_step(0.9)
 			return
 		elseif not ready() then
-			set_state("Getting ready")
+			-- No heal to cast (none known, or no mana for it): rest for health.
+			set_state("Resting for health")
 			nav.stop()
-			-- A recharge spell first (it needs magic stance); peace, to rest, only when there is none to cast now.
-			-- (Peace then magic each time round was the stance flipping back and forth after a death. BigBrother.)
 			if E.can("heal") and recharge_step("Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana") then
 				__acx.sleep(500)
 				return

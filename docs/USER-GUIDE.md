@@ -164,9 +164,9 @@ drag it, then lock it again.
   heals, rests and rebuffs, the same as corpse recovery, with **"Heal, rest and rebuff before going back after a
   death"** ticked (on by default).
 - **Corpse recovery** gets you ready first, then goes back for your body by the quickest way it knows (/ls,
-  Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals and rests until health
-  is at 90% and stamina and mana at 70% (up to 3 minutes), rebuffs everything ("Rebuff before running back", on by
-  default), and rests again.
+  Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals you to 90% with your heal
+  spell (it rests only if you have no heal to cast), rebuffs everything ("Rebuff before running back", on by
+  default), and goes. It doesn't stand around waiting for stamina and mana: buffing makes its own mana.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 

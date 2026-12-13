@@ -18,7 +18,7 @@ local function health()
 	return share("health")
 end
 -- How full health, stamina and mana must be before running back, and how long to wait for them.
-local READY_HEALTH, READY_REST, READY_WAIT = 0.9, 0.7, 180
+local READY_HEALTH, READY_WAIT = 0.9, 180
 local function say(fmt, ...)
 	D.status = string.format(fmt, ...)
 	-- The steps, in Debug mode; what came of it is said by tell().
@@ -67,16 +67,16 @@ local function risen(before)
 	return up and C.loaded and C.alive()
 end
 
--- Healed and rested before running back: Tank monitors (heals, restores and rests) until health, stamina and
--- mana are back up. Answers true, or false and why.
+-- Healed before running back: Tank monitors (a heal spell, or a rest without one) until health is back up.
+-- Stamina and mana aren't waited for: buffing makes its own mana. Answers true, or false and why.
 local function recover_vitals()
 	local function ready()
-		return share("health") >= READY_HEALTH and share("stamina") >= READY_REST and share("mana") >= READY_REST
+		return share("health") >= READY_HEALTH
 	end
 	if ready() then
 		return true
 	end
-	say("healing and resting before going back")
+	say("healing before going back")
 	T.ask("bb_do", { what = "monitor" })
 	C.wait_for(function() return ready() or C.cancelled or not C.alive() end, READY_WAIT)
 	T.ask("bb_do", { what = "stop" })
@@ -87,7 +87,6 @@ local function recover_vitals()
 	elseif share("health") < READY_HEALTH then
 		return false, string.format("health is still at %d%% after %d seconds", math.floor(share("health") * 100), READY_WAIT)
 	end
-	-- Health is up; stamina or mana short of the mark after the wait is gone on with.
 	return true
 end
 

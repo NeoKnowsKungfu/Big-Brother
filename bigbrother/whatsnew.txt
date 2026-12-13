@@ -1,3 +1,6 @@
+# 2.6.1: back out faster after a death (Big Brother 2.6.1, Tank 0.3.0+bb79)
+- After a death, Tank no longer stands at the lifestone "Getting ready" for minutes waiting for stamina and mana to come back to 70%. It heals you to 90% with your heal spell, rebuffs (buffing makes its own mana as it goes) and goes back. It rests only if you have no heal to cast ("Resting for health"). Corpse recovery does the same.
+
 # 2.6: the Tinkering Guide (Big Brother 2.6.0, Tank 0.3.0+bb78)
 - Progression has a fourth tab, Tinkering, which opens the Tinkering Guide (or type /buff tinker). It lists every salvage and what it does, plans each piece you wear step by step with your real chance (your skill, the item's and the bag's workmanship, the tinkers already on it), says where to stop, makes a shopping list against the bags you carry, and can have your loot file salvage and keep exactly the salvage the plan needs. It only advises: you apply each bag yourself.
 - Enlightenment on Conquest: level 300, not 275 (the server goes to 300), and Master of a society only from the 10th enlightenment, so the Society page no longer makes reaching Master look urgent. Past 275 the game shows no XP to the next level; the Hunt page says so instead of showing a nonsense time.
