@@ -191,9 +191,9 @@ local PAGES = {
 		box("Then try it safely",
 			ui.label{ text = "1.  Start Monitor (Home): it only heals and buffs. Check both work." },
 			ui.label{ text = "2.  Resupply (Home): watch one restock trip from start to finish, and back." },
-			ui.label{ text = "3.  Start Hunting: stay nearby for the first few fights. Lil Brother (Home) is a small window to keep open meanwhile." },
-			ui.label{ text = "4.  On a daily with a kill task, try Lazy Mode (Conquest, or Do It on Quests): it takes the task, hunts, and hands it in." },
-			ui.label{ text = "5.  If anything goes wrong, Cancel All (Home) stops everything, Tank included. Then start Monitor again to keep healing." }),
+			ui.label{ text = "3.  Start Hunting: stay nearby for the first fights. Lil Brother (Home) is a small window for meanwhile." },
+			ui.label{ text = "4.  Kill-task dailies: Lazy Mode (Conquest, or Do It on Quests) takes the task, hunts, hands it in." },
+			ui.label{ text = "5.  Anything wrong: Cancel All (Home) stops everything, Tank too. Then Start Monitor to keep healing." }),
 		box("What each tab is for",
 			ui.list{ id = "welcome_tabs", columns = { { title = "Tab", width = 12 }, { title = "What you'll find there", grow = 1 } }, height = 12, rows = {
 				{ { text = "Home", color = ACCENT }, "Health, stamina and mana; Quick Actions, Cancel All among them; this session's XP and progress; what Big Brother is doing" },
@@ -442,7 +442,7 @@ local PAGES = {
 				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes.")),
 			box("When you die",
 				ui.toggle{ id = "corpse_recovery", text = "Corpse recovery: run back, loot your body, then log out", value = C.S.corpse_recovery },
-				ui.toggle{ id = "corpse_buff", text = "Heal, rest and rebuff before going back after a death (Big Brother's corpse recovery, and Tank when it goes on by itself)", value = C.S.corpse_buff },
+				ui.toggle{ id = "corpse_buff", text = "Heal, rest and rebuff before going back after a death (corpse recovery, and Tank going on)", value = C.S.corpse_buff },
 				ui.choice{ id = "death", text = "With corpse recovery off, go", options = C.DEATHS, value = C.S.death },
 				hint("/ls takes you to the lifestone you last used (where you come back to life). The Lifestone Recall spell takes you to the lifestone it is tied to, which can be a different one."),
 				tank_row("death"),
@@ -570,12 +570,12 @@ local PAGES = {
 				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 16 } }, rows = {}, height = 5 },
 				buttons({ "so_next", "Do Next Step" }, { "so_mark", "Mark NOW Step Done" }, { "so_unmark", "Undo Marked Steps" }),
 				label("so_head", DIM),
-				ui.label{ text = "Your society quests: what your rank may do, the ones ready now first. Do All Ready does every ready one Big Brother has a script for; or click one, then Do It.", color = ACCENT },
+				ui.label{ text = "Your society quests, ready ones first. Do All Ready does every scripted one; or click one, then Do It.", color = ACCENT },
 				ui.list{ id = "so_quests", columns = { { title = "Quest", grow = 1 }, { title = "Kind", width = 8 }, { title = "Rank", width = 9 },
 					{ title = "Ribbons", width = 8 }, { title = "Status", width = 12 } }, rows = {}, height = 9 },
 				ui.list{ id = "so_about", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 4 },
 				buttons({ "so_all", "Do All Ready" }, { "so_q_do", "Do It" }, { "so_q_guide", "Walkthrough (Quests tab)" }, { "so_q_spot", "Save Kill Spot Here" }, { "cancel14", "Cancel" }),
-				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
+				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the kill tasks Lazy Mode can do, see the Promotions Officer", value = SO.on },
 				buttons({ "so_hand", "Hand In Ribbons" }, { "so_promote", "See the Promotions Officer" }, { "so_test", "Go to the Test or Initiation" }),
 				buttons({ "so_add", "Add My Society Quests to Dailies" }, { "so_log", "Show Hand-ins" }),
 				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] },
@@ -589,7 +589,7 @@ local PAGES = {
 				ui.row{ ui.choice{ id = "enl_seer", text = "Your Seer", options = EN.SEERS, value = C.S.enl_seer or EN.SEERS[1] },
 					ui.choice{ id = "enl_after", text = "After enlightening", options = EN.AFTER, value = C.S.enl_after or EN.AFTER[1] } },
 				ui.row{ ui.number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 275, step = 5 } },
-				ui.toggle{ id = "enl_auto", text = "Enlighten automatically: when you're hunting at level 275 and everything is in hand, buy the auras left, go to the Font and enlighten (can't be undone)", value = C.S.enl_auto == true },
+				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at 275 when everything is in hand: buy auras, go to the Font (can't be undone)", value = C.S.enl_auto == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
 				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
@@ -636,7 +636,7 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
-			ui.toggle{ id = "gentle", text = "Gentle Mode: smaller steps, so Pyreal doesn't cut Big Brother off on slower PCs (on by default; turns on again by itself after a time budget error)", value = C.gentle_now },
+			ui.toggle{ id = "gentle", text = "Gentle Mode: smaller steps for slower PCs (on by default; turns itself on after a time budget error)", value = C.gentle_now },
 			ui.row{ ui.toggle{ id = "debug", text = "Debug mode: print everything Big Brother and Tank do to chat", value = C.S.debug == true, grow = 1 },
 				ui.button{ id = "why_open", text = "Why? (what's in the way)" } },
 			hint("Off: Big Brother speaks only to answer you or when something goes wrong. Turn it on (and restart Pyreal) if something misbehaves, to see what happened."),
@@ -802,7 +802,27 @@ end
 -- A node's property set when it differs from what was last set (`mark` stands for a table).
 local shown = {}
 SUP.shown_ref = shown
+-- A label is as wide as its text and never wraps, and the window can't be made narrower than its widest
+-- label: text set while running (a weapon list, a status line) is cut to TEXT_MOST characters, so the window
+-- can always be resized.
+local TEXT_MOST = 140
+local function clip(v)
+	if type(v) ~= "string" or #v <= TEXT_MOST or string.find(v, "\n", 1, true) then
+		return v
+	end
+	local cut = string.sub(v, 1, TEXT_MOST - 4)
+	cut = string.match(cut, "^(.*)[%s,;|]") or cut
+	return (string.gsub(cut, "[%s,;|]+$", "")) .. " ..."
+end
+SUP.clip = clip
 local function put(w, name, id, key, value, mark)
+	local full = nil
+	if key == "text" then
+		local cut = clip(value)
+		if cut ~= value then
+			full, value = value, cut
+		end
+	end
 	local k = name .. id .. "." .. key
 	if mark == nil then
 		mark = value
@@ -818,6 +838,10 @@ local function put(w, name, id, key, value, mark)
 		end
 		shown[k] = mark
 		n[key] = value
+		-- (What was cut is still there, in the line's tooltip.)
+		if full ~= nil then
+			pcall(function() n.tooltip = full end)
+		end
 		-- Each change goes to Pyreal: a pause before the time budget runs out (where a pause can be taken).
 		C.breathe(5)
 	end

@@ -1,4 +1,5 @@
-# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.6, Tank 0.3.0+bb71)
+# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.7, Tank 0.3.0+bb71)
+- The Big Brother window can be resized again: a long line (the usual weapon list on the Hunt tab, a long status) kept it wider than the screen. The weapon list now reads "the best of 15 (Blunt Staff, Tome of Chill, Fire Staff and 12 more)", any line set while running is cut short, and the longest fixed lines were shortened.
 - Tank heals you while Big Brother has the character: on a trip, a quest script's walk or a corpse run, Tank is paused but still heals you when you're hurt (before, a paused Tank did nothing, and you could die walking).
 - Cancel and Cancel All stop Do All Ready, not only the quest under way; a death stops it (and the quest script) too, instead of it going on to the next place.
 - A portal that won't take you ("You must complete a quest to interact with that portal", or your level) stops the tries at once, with the reason, instead of bumping it again and again while monsters hit you.

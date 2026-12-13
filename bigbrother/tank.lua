@@ -334,6 +334,23 @@ function T.read()
 	return true
 end
 
+-- The usual weapon in a few words: a long "the best of" list is named by its first few and how many more.
+function T.weapon_words()
+	local w = tostring(T.weapon or "?")
+	local list = string.match(w, "^the best of (.+)$")
+	if list == nil or #w <= 80 then
+		return w
+	end
+	local names = {}
+	for n in string.gmatch(list, "[^,]+") do
+		names[#names + 1] = (string.gsub(n, "^%s+", ""))
+	end
+	if #names <= 3 then
+		return w
+	end
+	return string.format("the best of %d (%s, %s, %s and %d more)", #names, names[1], names[2], names[3], #names - 3)
+end
+
 -- Shows what was read: `set(id, key, value)` sets a node's property.
 function T.show(set)
 	if not T.known then
@@ -342,7 +359,7 @@ function T.show(set)
 	set("nav_route", "text", tostring(T.route or ""))
 	set("nav_record", "text", T.recording and "Stop Recording" or "Record")
 	set("first_words", "text", T.first_words())
-	set("hunt_weapon", "text", "Usual weapon: " .. tostring(T.weapon or "?"))
+	set("hunt_weapon", "text", "Usual weapon: " .. T.weapon_words())
 	for id, c in pairs(by_id) do
 		local v, kind = T.values[c[1]], c[3]
 		if v ~= nil then

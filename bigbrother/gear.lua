@@ -663,7 +663,7 @@ function G.open()
 			ui.choice{ id = "gb_set", text = "Armor set", options = names, value = cur }, ui.button{ id = "gb_mine_remove", text = "Remove Mine" } },
 		ui.group{ title = "Can I use it? Select an item in the game, then check it",
 			ui.row{ ui.button{ id = "gb_check_btn", text = "Check Selected Item" },
-				ui.label{ text = "Wield and activation requirements against yours, and what would get you there: skill, level, or the salvage that changes a requirement.", color = "#A8A29A", grow = 1 } },
+				ui.label{ text = "Wield and activation requirements against yours, and what gets you there (skill, level, salvage).", color = "#A8A29A", grow = 1 } },
 			ui.list{ id = "gb_check", columns = { { title = "OK", grow = 0 }, { title = "Requirement", grow = 2 }, { title = "Needs", grow = 1 },
 				{ title = "You", grow = 1 }, { title = "What to do", grow = 6 } }, rows = G.checked or {}, height = 6 } },
 		ui.group{ title = "Add your own (for anything Big Brother doesn't know yet)",
@@ -677,7 +677,7 @@ function G.open()
 			ui.row{ ui.input{ id = "gb_file", text = "Profile name", value = G.file_name(), grow = 1 },
 				ui.toggle{ id = "gb_keep", text = "Then your usual loot file's rules", value = s.keep ~= false } },
 			ui.row{ ui.button{ id = "gb_make", text = "Make Profile and Use It" }, ui.button{ id = "gb_close", text = "Close" },
-				ui.label{ text = "Keeps only what you can wield and activate, by your skill, level and Arcane Lore. Your current file is not changed.",
+				ui.label{ text = "Keeps only what you can wield and activate (skill, level, Arcane Lore). Your file isn't changed.",
 					color = "#A8A29A", grow = 1 } } },
 	}
 	win:show()

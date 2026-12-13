@@ -276,7 +276,7 @@ function S.open()
 		return
 	end
 	win = ui.window{ id = "scan", title = "Item Scan: trade bots, chests, vendors", width = 140, height = 54, resizable = true,
-		ui.label{ text = "Open a trade with a trade bot and have it put its items up (or open a chest, or a vendor), then Scan. Click an item to see everything about it below.", color = DIM },
+		ui.label{ text = "Open a trade with a bot (or a chest, or a vendor), then Scan. Click an item to see all about it below.", color = DIM },
 		ui.row{ ui.button{ id = "sc_go", text = "Scan" }, ui.button{ id = "sc_exam", text = "Examine Selected" }, ui.button{ id = "sc_select", text = "Select in Game" },
 			ui.button{ id = "sc_save", text = "Save Report" }, ui.button{ id = "sc_close", text = "Close" }, ui.label{ id = "sc_status", text = S.status, grow = 1 } },
 		ui.list{ id = "sc_list", columns = { { title = "Item", grow = 3 }, { title = "Your loot profile", grow = 3 }, { title = "Meets (Gear Builder)", grow = 4 },
