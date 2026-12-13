@@ -869,4 +869,8 @@ LOG={};QSx.start_over(ri.name);task.spawn(function() QSx.run(ri) end);pump(400)
 ok(has("USE 931") and has("TOOK Slimy Key") and has("USEON 932 933") and has("USE 933") and has("USE 934") and has("RECALL") and has("GAVE Corrupted Mana Shard TO 931") and QSx.status:find("is done",1,true),"the Radiant Blood Initiation start to end: "..QSx.status)
 game.inventory.items,game.world.find,game.world.first,items,act.use,act.use_on,C.recall=oinv,owf,ofirst,oitems,ouse,ouo,orc
 for i=#W,1,-1 do if W[i].id>=930 and W[i].id<=949 then table.remove(W,i) end end;pump(3) end
+do local was={};for _,k in ipairs(C.KEPT) do was[k]=C.S[k] end
+C.S.enl_seer="Ka'hiri";C.S.so_join="Radiant Blood";C.S.mule_full="log out";C.S.enl_history={{n=1,at=5}};C.S.enl_seen=1;C.S.so_after_enl=true;C.save()
+C.load();ok(C.S.enl_seer=="Ka'hiri" and C.S.so_join=="Radiant Blood" and C.S.mule_full=="log out" and C.S.enl_seen==1 and #C.S.enl_history==1 and C.S.so_after_enl==true,"your Seer, society, mule choice and enlightenment record are kept between logins")
+for _,k in ipairs(C.KEPT) do C.S[k]=was[k] end;C.save() end
 print("pass",pass,"fail",fail)

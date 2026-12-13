@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.3.14"
+C.VERSION = "2.3.15"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb70"
 C.TANK = "network.dereth.tank"
@@ -81,6 +81,10 @@ end
 C.RETURNS = { "lifestone", "journey", "portal recall", "lifestone recall", "town network", "stay" }
 C.DEATHS = { "off", "/ls to your lifestone", "Lifestone Recall spell", "marketplace", "logout" }
 
+-- Settings and records with no default, kept between logins as they are.
+C.KEPT = { "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
+	"so_log", "so_window", "so_promoted_try", "qs_at", "mule_decide", "mule_full", "aug_told" }
+
 local function defaults()
 	local s = {
 		restock_auto = true, vendor = "Master Raiden Stormcaller", return_by = "lifestone", walk_back = true, big_brain = false,
@@ -112,7 +116,7 @@ function C.reset_settings()
 	end
 	s.tank_set_up = true
 	-- The enlightenment record is kept, not a setting.
-	s.enl_history, s.enl_seen = C.S.enl_history, C.S.enl_seen
+	s.enl_history, s.enl_seen, s.so_society, s.so_log, s.qs_at = C.S.enl_history, C.S.enl_seen, C.S.so_society, C.S.so_log, C.S.qs_at
 	C.S = s
 	C.save()
 end
@@ -139,6 +143,15 @@ function C.load()
 	s.respawn = type(saved) == "table" and type(saved.respawn) == "table" and saved.respawn or nil
 	s.bb_fallback = type(saved) == "table" and type(saved.bb_fallback) == "table" and saved.bb_fallback or nil
 	s.bb_mode_saved = type(saved) == "table" and type(saved.bb_mode_saved) == "table" and saved.bb_mode_saved or nil
+	-- Kept as they were, with no default to stand for them (nil means "not chosen yet"). Before, these were
+	-- dropped at every login: your Seer, society, the enlightenment record, the mule choices, a script's place.
+	if type(saved) == "table" then
+		for _, k in ipairs(C.KEPT) do
+			if saved[k] ~= nil then
+				s[k] = saved[k]
+			end
+		end
+	end
 	if type(saved) == "table" then
 		for k, v in pairs(saved) do
 			if k == "items" then

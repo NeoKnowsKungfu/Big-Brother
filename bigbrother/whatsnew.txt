@@ -1,4 +1,5 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.14, Tank 0.3.0+bb70)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.15, Tank 0.3.0+bb70)
+- Fixed: some choices were forgotten at every login: Your Seer, Society to join, "Turn Society Mode on after enlightening", After enlightening, the mule choices (who decides, and what to do when every mule is full), and the enlightenment and ribbon hand-in records. They're kept now.
 - New: quest scripts. Do It All (Quest Script) on the Quests tab does a whole quest: travel, talking to the givers, hunting what it needs, looting and picking up its items, keys on doors, through the dungeon fighting what attacks, recall, and the hand-in. It carries on from where it stopped. Scripted so far: Investigating the Societies (all three ways) and the three society initiations, which Go to the Test or Initiation now uses. A script can also search a dungeon with Pyreal's own patrol. New quests are a few lines in questdata/scripts.txt.
 - Big Brother asks two new permissions: auto.loot (a quest's item from a corpse or chest) and auto.heal (Pyreal's Auto-Combat while it patrols a dungeon).
 - Fixed: Go to the Test or Initiation caused "Something went wrong (Window)" and "(Quests)" errors.
