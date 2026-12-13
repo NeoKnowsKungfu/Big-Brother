@@ -228,7 +228,7 @@ end
 local function clear(a, b, list, room)
 	for _, p in ipairs(list) do
 		local r = math.max(room, (p.reach or TOUCH) + (room - TOUCH > 0 and room - TOUCH or 0))
-		if level(a, p) and pass(a, b, p) < math.min(r, dist(a, p) - 0.05) then
+		if level(a, p) and pass(a, b, p) < math.min(r, dist(a, p) - 0.05) and K.at_height(K.z_by(a, b, p), p) then
 			return false
 		end
 	end
@@ -281,6 +281,52 @@ local function finish(a, t)
 	return { x = a.x + (t.x - a.x) * f, y = a.y + (t.y - a.y) * f, z = a.z }
 end
 
+-- The height of the line a to b where it comes nearest to p (nil where a height isn't known).
+function K.z_by(a, b, p)
+	if a.z == nil or b.z == nil then
+		return a.z
+	end
+	local dx, dy = b.x - a.x, b.y - a.y
+	local l = dx * dx + dy * dy
+	local t = l > 0 and math.max(0, math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)) or 0
+	return a.z + (b.z - a.z) * t
+end
+-- Whether a portal at `p` stands at the height the character will be at as it passes: feet within PORTAL_HIGH of
+-- the portal's foot. (A ramp or a floor above or below it passes it by.) `z` nil: can't tell, so yes.
+local PORTAL_HIGH = 1.6
+local function at_height(z, p)
+	return z == nil or p.z == nil or math.abs(z - p.z) < PORTAL_HIGH
+end
+K.at_height = at_height
+-- The portal the character is about to run into, by the way it is really moving (from `prev` to `here`, a moment
+-- apart), or nil. Looks up to `most` metres ahead (where the walk ends), and minds the height it is climbing or
+-- dropping to.
+function K.ahead(here, prev, list, most)
+	local mx, my = here.x - prev.x, here.y - prev.y
+	local moved_m = math.sqrt(mx * mx + my * my)
+	if moved_m < 0.15 then
+		return nil
+	end
+	local l = math.max(3, moved_m * 12)
+	if most ~= nil then
+		l = math.min(l, most)
+	end
+	local ux, uy = mx / moved_m, my / moved_m
+	local climb = (here.z ~= nil and prev.z ~= nil) and (here.z - prev.z) / moved_m or 0
+	for _, p in ipairs(list) do
+		local r = (p.reach or TOUCH) + 0.4
+		-- The nearest it comes, how far along that is, and how high the character will be there.
+		local along = math.max(0, math.min(l, (p.x - here.x) * ux + (p.y - here.y) * uy))
+		local cx, cy = here.x + ux * along, here.y + uy * along
+		local near = math.sqrt((cx - p.x) ^ 2 + (cy - p.y) ^ 2)
+		local z = here.z ~= nil and here.z + climb * along or nil
+		if near < r and near < dist(here, p) - 0.05 and at_height(z, p) then
+			return p
+		end
+	end
+	return nil
+end
+
 -- Awaits a movement, looking out for portals: answers "done", ok and why; or "crowd" once the goal is seen
 -- to have portals by it; or "near", the portal about to be touched and the way past it.
 local early = nil
@@ -320,7 +366,7 @@ local function watch(promise, to, look_goal)
 						for _, p in ipairs(list) do
 							-- (One it is walking away from is let be.)
 							if level(here, p) and dist(here, p) < AHEAD and pass(a, b, p) < (p.reach or TOUCH)
-								and pass(a, b, p) < dist(here, p) - 0.1 then
+								and pass(a, b, p) < dist(here, p) - 0.1 and at_height(K.z_by(a, b, p), p) then
 								found, data = "near", { portal = p, route = j.route, at = i, list = list }
 							end
 						end
@@ -335,26 +381,13 @@ local function watch(promise, to, look_goal)
 			-- What is right in front, by the way the character is really moving (a walk cuts corners its route
 			-- doesn't show): a portal about to be run into stops it, whatever the route says.
 			if found == nil and here ~= nil and seen_at ~= nil then
-				local mx, my = here.x - seen_at.x, here.y - seen_at.y
-				local moved_m = math.sqrt(mx * mx + my * my)
-				if moved_m >= 0.15 then
-					local l = math.max(3, moved_m * 12)
-					-- (Not past where the walk ends: a portal beyond its goal is never reached.)
-					local g = goal(to)
-					if g ~= nil and level(here, g) then
-						l = math.min(l, dist(here, g))
-					end
-					local ahead = { x = here.x + mx / moved_m * l, y = here.y + my / moved_m * l, z = here.z }
-					for _, p in ipairs(list) do
-						local r = (p.reach or TOUCH) + 0.4
-						if level(here, p) and dist(here, p) < l + r and pass(here, ahead, p) < r and pass(here, ahead, p) < dist(here, p) - 0.05 then
-							found = "near"
-							local route = j and j.route or { place(ahead.x, ahead.y, game.player.position) }
-							data = { portal = p, route = route, at = 1, list = list }
-							C.info("Stopped: about to walk into %s.", tostring(p.name or "a portal"))
-							break
-						end
-					end
+				local g = goal(to)
+				local p = K.ahead(here, seen_at, list, g and level(here, g) and dist(here, g) or nil)
+				if p ~= nil then
+					found = "near"
+					local route = j and j.route or { place(here.x + (here.x - seen_at.x) * 10, here.y + (here.y - seen_at.y) * 10, game.player.position) }
+					data = { portal = p, route = route, at = 1, list = list }
+					C.info("Stopped: about to walk into %s.", tostring(p.name or "a portal"))
 				end
 			end
 			seen_at = here

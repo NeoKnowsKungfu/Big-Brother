@@ -81,6 +81,14 @@ K.wrong({x=10,y=10,z=0},"Egg Orchard");local rr=K.reach_of({x=10.2,y=10})
 local okr=rr>4 and rr<4.3 and #K.bad>=1 and K.reach_of({x=30,y=30})==2.6
 print(okr and "pass" or "FAIL","a portal that took you from further off: its reach is learned and the way marked",rr);if not okr then BAD=true end
 K.reaches,K.bad={},{}
+-- Height: going up a ramp that passes over a portal on the floor below isn't "about to walk into it"; on its
+-- floor, the same line is.
+do local port={{x=10,y=10,z=0,reach=2.6,name="Abandoned Mine"}}
+ local up=K.ahead({x=8,y=10.5,z=3.0},{x=7.5,y=10.5,z=2.6},port,nil)
+ local flat=K.ahead({x=8,y=10.5,z=0},{x=7.5,y=10.5,z=0},port,nil)
+ local down=K.ahead({x=8,y=10.5,z=1.4},{x=7.5,y=10.5,z=1.7},port,nil)
+ local okh=up==nil and flat~=nil and down~=nil
+ print(okh and "pass" or "FAIL","a ramp over a portal on the floor below passes it; on its floor, or coming down to it, it stops",tostring(up),tostring(flat),tostring(down));if not okh then BAD=true end end
 -- A stuck spot steered clear of has its clock start again; one left alone 60 days is forgotten.
 K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*86400}}
 local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
