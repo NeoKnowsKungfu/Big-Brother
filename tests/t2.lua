@@ -930,4 +930,15 @@ local Tx=require("tank");local sets={};local os2=Tx.set;Tx.set=function(n,v) set
 task.spawn(function() QSx.run({name="t",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(10)
 ok(sets[1]=="EnableLooting=false" and sets[#sets]=="EnableLooting=true","no looting while a quest script runs (as chosen), and back after: "..table.concat(sets," "))
 Tx.set=os2;Tx.values.EnableLooting=ol end
+do local np=nav.path_to;local n=0;nav.path_to=function(t) return P(25,function() L("NAV to slow");return true,{} end) end
+ AT="hunt";LOG={};PLAN=function() n=n+1;if n==1 then return true,{seconds=200,legs={}} end;return true,{seconds=30,legs={}} end
+ require("quests").travel({ns=10,ew=10},"the far place");pump(90);ok(has("a quicker way from here") and has("You are at the far place"),"planned again partway, as turning round does: a much quicker way is taken")
+ nav.path_to=np;PLAN=nil end
+do local oal=game.player.allegiance
+ game.player.allegiance={name="Night Watch",members=42,followers=3,rank=4,monarch={id=1,name="Kingpin",online=true,level=275,rank=9,loyalty=300,leadership=310,passed_up=5e9},
+  patron={id=2,name="Mentor",online=false,level=250,rank=6,passed_up=2.5e6},vassals={{id=3,name="Squire",online=true,level=180,rank=2,loyalty=120,leadership=90,passed_up=12000,
+  vassals={{id=4,name="Page",online=true,level=60,rank=1}}}}}
+ pump(40);local r=N("alg_list").rows;local function cell(i,j) local c=r[i] and r[i][j];return type(c)=="table" and c.text or c end
+ ok(#r==4 and cell(1,1)=="Kingpin" and cell(1,2)=="monarch" and cell(1,7)=="5.0B" and cell(2,2)=="patron" and cell(3,1)=="Squire" and cell(3,3)=="180" and cell(4,1)=="  Page" and cell(4,2)=="sub-vassal" and N("alg_head").text:find("42 members",1,true),"the Allegiance box: monarch, patron, vassals and an opened vassal's own")
+ game.player.allegiance=oal end
 print("pass",pass,"fail",fail)

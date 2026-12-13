@@ -189,6 +189,11 @@ function R.walk_to(target, there, far, label, early)
 			return false, "a portal took you on the way", "portal"
 		end
 		why = tostring(r)
+		-- Pyreal's own automation in the way, or paused: every try would be refused the same.
+		local refused = require("pyauto").refusal(why)
+		if refused ~= nil then
+			return false, refused, why
+		end
 		if far and C.arrivals() > arrived and not no_recall then
 			no_recall = true
 			if R.in_trip then

@@ -505,6 +505,10 @@ function V.to(goal, stop)
 		-- Just through it: where it leads is not known.
 		return V.learned(goal.portal)
 	end
+	-- Pyreal's own Follow or hunt (or a walk of its) would refuse every step of the trip.
+	if not R.in_trip and not require("pyauto").clear("travel", "the trip") then
+		return false, "Pyreal's own automation is in the way"
+	end
 	-- Without what only BigBrother reads.
 	local place = goal.cell ~= nil and { cell = goal.cell, x = goal.x, y = goal.y, z = goal.z } or { ns = goal.ns, ew = goal.ew }
 	-- Walled in (the Graveyard): no walk gets there, so in by its portal first.
@@ -549,11 +553,24 @@ function V.to(goal, stop)
 	end
 	return ok, why
 end
+-- Seconds to let the land load after arriving before a way is planned (planned at once, nearby portals and short
+-- ways aren't known yet, and the first plan can be a long walk the next one isn't).
+V.SETTLE = 4
+-- How much longer than the straight line a walk may be before the other ways are tried first; and how much
+-- quicker a fresh plan, partway, must be to change to it.
+V.DETOUR, V.BETTER = 3, 0.7
 function V.to_rest(goal, place, stop)
 	local tried, last, strays = {}, "no way there is known", 0
-	for _ = 1, 8 do
+	local replans = 0
+	for _ = 1, 10 do
+		local replanned = false
 		if C.cancelled then
 			return false, "cancelled"
+		end
+		-- Just landed: the land about loads first.
+		local since = os.clock() - (C.arrived_at or -100)
+		if since < V.SETTLE then
+			task.sleep(math.floor((V.SETTLE - since) * 1000))
 		end
 		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
 		local ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
@@ -567,7 +584,16 @@ function V.to_rest(goal, place, stop)
 		local recall_first = hubs[1] == "ls_spell" or hubs[1] == "portal_recall"
 		-- Learned portals known to land there are taken as soon as they're a fifth quicker.
 		local chain_first = type(hubs[1]) == "table" and hubs[1].chain ~= nil
-		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds * 0.6) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8))) then
+		-- A portal right here (in this landblock) that leads there: taken as soon as it's quicker at all.
+		local here_chain = chain_first and hubs[1].chain[1] ~= nil and P.block(hubs[1].chain[1].from) == P.block(game.player.position)
+		-- A walk far longer than the way as the crow flies (a detour of kilometres): the other ways first.
+		local straight = V.seconds(game.player.position, place)
+		local detour = seconds ~= nil and straight ~= nil and seconds > 180 and seconds > straight * V.DETOUR
+		if detour and #hubs > 0 and better < seconds then
+			C.info("Travel: the walk (about %d minutes) is long for the distance; trying the quicker ways first.", math.ceil(seconds / 60))
+		end
+		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds * 0.6) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8)
+			or (here_chain and better < seconds * 0.95) or (detour and better < seconds))) then
 			local portals = 0
 			for _, leg in ipairs(plan.legs or {}) do
 				portals = portals + (leg.kind == "portal" and 1 or 0)
@@ -575,11 +601,46 @@ function V.to_rest(goal, place, stop)
 			C.info("Travel: about %s%s.", seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(seconds / 60)),
 				portals > 0 and string.format(", through %d portal%s", portals, portals == 1 and "" or "s") or "")
 			local arrivals = C.arrivals()
-			local there, err, raw = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, true, "Travel", stop ~= nil)
+			-- Planned again partway, as a player turning round makes it: a few seconds in, and a few seconds after
+			-- each landing on the way. A plan much quicker than what's left of this one ends the walk, and that one
+			-- is taken.
+			local replan, walking, started = false, true, os.clock()
+			if replans < 3 then
+				C.spawn("travel", function()
+					local looked_at, seen = started, C.arrivals()
+					while walking and not C.cancelled do
+						task.sleep(500)
+						if C.arrivals() ~= seen then
+							seen, looked_at = C.arrivals(), os.clock() - 6 + V.SETTLE
+						end
+						if walking and os.clock() - looked_at >= 6 then
+							looked_at = os.clock()
+							local left = seconds - (os.clock() - started)
+							local good, fresh = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+							local now_s = good and type(fresh) == "table" and tonumber(fresh.seconds) or nil
+							local hubs2, better2 = V.hubs(goal, tried)
+							if walking and ((now_s ~= nil and left > 30 and now_s < left * V.BETTER and left - now_s > 20)
+								or (#hubs2 > 0 and left > 60 and better2 < left * 0.6)) then
+								replan = true
+								C.info("Travel: a quicker way from here (about %s); changing to it.",
+									(now_s or better2) < 90 and "a minute" or string.format("%d minutes", math.ceil(math.min(now_s or math.huge, better2) / 60)))
+								nav.stop()
+								return
+							end
+						end
+					end
+				end)
+			end
+			local there, err, raw = R.walk_to(function() return place end, function() return replan or stop ~= nil and stop() == true end, true, "Travel", true)
+			walking = false
 			if stop ~= nil and stop() == true then
 				return true
 			end
-			if there then
+			if replan then
+				replans = replans + 1
+				replanned = true
+				there, raw = false, "replan"
+			elseif there then
 				return true
 			end
 			last = err
@@ -588,45 +649,50 @@ function V.to_rest(goal, place, stop)
 				strays = strays + 1
 				tried = {}
 			end
-			if raw ~= "no_path" and raw ~= "no_route" and raw ~= "too_many_replans" and raw ~= "stuck" then
+			if raw ~= "no_path" and raw ~= "no_route" and raw ~= "too_many_replans" and raw ~= "stuck" and raw ~= "replan" then
 				return false, err
 			end
 		elseif not ok then
 			last = plan == "no_path" and "no way there is known from here" or tostring(plan)
 		end
 		local hub = hubs[1]
-		if hub == nil then
+		if replanned then
+			-- (Straight to a fresh plan from here.)
+			hub = nil
+		elseif hub == nil then
 			break
 		end
-		tried[type(hub) == "table" and "chain" or hub] = true
-		local went, why, raw
-		if type(hub) == "table" and hub.chain ~= nil then
-			C.info("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
-			went = true
-			for i, k in ipairs(hub.chain) do
-				if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
-					went, why, raw = false, "the last portal didn't lead where " .. k.name .. " stands", "stray"
-					break
+		if hub ~= nil then
+			tried[type(hub) == "table" and "chain" or hub] = true
+			local went, why, raw
+			if type(hub) == "table" and hub.chain ~= nil then
+				C.info("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
+				went = true
+				for i, k in ipairs(hub.chain) do
+					if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
+						went, why, raw = false, "the last portal didn't lead where " .. k.name .. " stands", "stray"
+						break
+					end
+					went, why, raw = V.learned(k)
+					if not went or C.cancelled then
+						break
+					end
 				end
-				went, why, raw = V.learned(k)
-				if not went or C.cancelled then
-					break
-				end
+			elseif type(hub) == "table" then
+				went, why, raw = V.learned(hub)
+			else
+				went, why = HUB[hub]()
 			end
-		elseif type(hub) == "table" then
-			went, why, raw = V.learned(hub)
-		else
-			went, why = HUB[hub]()
-		end
-		if C.cancelled then
-			return false, "cancelled"
-		elseif not went then
-			C.info("Travel: %s.", tostring(why))
-			last = tostring(why)
-			if raw == "stray" and strays < 2 then
-				-- The same way again.
-				strays = strays + 1
-				tried[hub] = nil
+			if C.cancelled then
+				return false, "cancelled"
+			elseif not went then
+				C.info("Travel: %s.", tostring(why))
+				last = tostring(why)
+				if raw == "stray" and strays < 2 then
+					-- The same way again.
+					strays = strays + 1
+					tried[hub] = nil
+				end
 			end
 		end
 	end

@@ -381,6 +381,11 @@ local PAGES = {
 				ui.list{ id = "fellow_lines", columns = { { title = "What the server said", grow = 1 } }, rows = {}, height = 6 },
 				ui.toggle{ id = "fellow_auto", text = "Rejoin by itself", value = C.S.fellow_auto },
 				hint("Needs Character Options > Automatically Accept Fellowship Requests.")),
+			box("Allegiance",
+				label("alg_head", ACCENT),
+				ui.list{ id = "alg_list", columns = { { title = "Name", grow = 1 }, { title = "Who", width = 9 }, { title = "Level", width = 6 },
+					{ title = "Rank", width = 5 }, { title = "Loyalty", width = 7 }, { title = "Leadership", width = 10 }, { title = "Passed up", width = 10 } }, rows = {}, height = 6 },
+				hint("Your monarch, patron and vassals, with what Pyreal (0.5.0-preview.8 on) shows of each. A vassal's own vassals show under them once you open their branch in the game's Allegiance window (the plus beside them).")),
 			box("Members: click one to follow or set up",
 				ui.list{ id = "members", columns = { { title = "Name", grow = 1 }, "Health", "Stamina", "Mana", "Away" }, rows = {}, height = 7 }),
 			box("Follow",
@@ -652,6 +657,10 @@ local PAGES = {
 			hint("Everything saves by itself. A reset keeps your saved places, spell lists and dailies.")),
 		ui.row{ ui.button{ id = "whats_new", text = "What's New" }, ui.button{ id = "contact", text = "Bugs? Contact Me!" },
 			ui.label{ text = "Big Brother " .. C.VERSION, color = DIM, grow = 1 } },
+		box("Pyreal's own automation",
+			ui.choice{ id = "pyauto_mode", text = "When Pyreal's own Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow or a hunt is in the way",
+				options = require("pyauto").MODES, value = C.S.pyauto_mode or require("pyauto").ASK },
+			hint("Since Pyreal 0.5.0-preview.7 its own automation (the RynthAi dashboard) comes first: while one of its features is on, Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on (or its walk moves you) Big Brother's trips are too. Pyreal also turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat, and leaves it on. Big Brother finds the one in the way before Start Hunt, Start Monitor, a trip or a quest script, and while Tank runs.")),
 		box("Updates",
 			ui.row{ ui.choice{ id = "update_every", text = "Check GitHub for a newer Big Brother", options = UP.EVERY_NAMES, value = UP.every_name() },
 				ui.button{ id = "update_check2", text = "Check for Updates Now" } },
@@ -1183,6 +1192,57 @@ local function marks_of(name)
 	end
 	return out, own ~= nil
 end
+-- The Allegiance box: monarch, patron and vassals (and a vassal's own, where the game's window opened them).
+local function big(n)
+	n = tonumber(n)
+	if n == nil then
+		return "-"
+	elseif n >= 1e9 then
+		return string.format("%.1fB", n / 1e9)
+	elseif n >= 1e6 then
+		return string.format("%.1fM", n / 1e6)
+	elseif n >= 1e3 then
+		return string.format("%.0fK", n / 1e3)
+	end
+	return tostring(n)
+end
+local function refresh_allegiance()
+	local ok, al = pcall(function() return game.player.allegiance end)
+	al = ok and type(al) == "table" and al or nil
+	if al == nil then
+		set("alg_head", "text", "Not in an allegiance.")
+		set_rows("alg_list", {})
+		return
+	end
+	set("alg_head", "text", string.format("%s: %s members, %s following you, your rank %s.", tostring(al.name or "Allegiance"),
+		tostring(al.members or "?"), tostring(al.followers or 0), tostring(al.rank or "?")))
+	local rows = {}
+	local function add(p, who, depth)
+		if type(p) ~= "table" or p.name == nil then
+			return
+		end
+		rows[#rows + 1] = { { text = string.rep("  ", depth or 0) .. tostring(p.name), color = p.online == false and DIM or nil }, who,
+			p.level and tostring(p.level) or "-", p.rank and tostring(p.rank) or "-", p.loyalty and tostring(p.loyalty) or "-",
+			p.leadership and tostring(p.leadership) or "-", big(p.passed_up) }
+		for _, v in ipairs(type(p.vassals) == "table" and p.vassals or {}) do
+			C.breathe(1)
+			add(v, "sub-vassal", (depth or 0) + 1)
+		end
+	end
+	if type(al.monarch) == "table" and (type(al.patron) ~= "table" or al.monarch.id ~= al.patron.id) then
+		add({ name = al.monarch.name, online = al.monarch.online, level = al.monarch.level, rank = al.monarch.rank,
+			loyalty = al.monarch.loyalty, leadership = al.monarch.leadership, passed_up = al.monarch.passed_up }, "monarch")
+	end
+	if type(al.patron) == "table" then
+		add({ name = al.patron.name, online = al.patron.online, level = al.patron.level, rank = al.patron.rank,
+			loyalty = al.patron.loyalty, leadership = al.patron.leadership, passed_up = al.patron.passed_up }, "patron")
+	end
+	for _, v in ipairs(type(al.vassals) == "table" and al.vassals or {}) do
+		add(v, "vassal", 0)
+	end
+	set_rows("alg_list", rows)
+end
+
 local function refresh_fellow()
 	local f = game.player.fellowship
 	local rows = {}
@@ -3309,7 +3369,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -3888,6 +3948,12 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("Society", SO.tick)
+				if os.clock() - (SUP.pa_at or -100) >= 10 then
+					SUP.pa_at = os.clock()
+					try("Pyreal's automation", function()
+						require("pyauto").watch(C.tank.running and (C.tank.mode == "hunting" or C.tank.mode == "monitoring"))
+					end)
+				end
 				if not SUP.update_asking and UP.due(SUP.update_at) then
 					SUP.update_asking, SUP.update_at = true, os.time()
 					C.spawn("update", function()
@@ -3907,6 +3973,9 @@ C.spawn("main", function()
 				try("Tank's settings", refresh_tank)
 				if seen then
 					try("Fellowship page", refresh_fellow)
+					if turn % 5 == 0 then
+						try("Allegiance", refresh_allegiance)
+					end
 					try("Buffs page", refresh_buffs_page)
 					try("Metas", refresh_metas)
 					try("Weapons", refresh_arms)

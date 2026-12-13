@@ -62,7 +62,7 @@ function Undo-FirstInstaller {
 
 
 # The Pyreal these plugins were made for, and where its Windows download is.
-$PyrealVersion = '0.5.0-preview.6'
+$PyrealVersion = '0.5.0-preview.8'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'
@@ -81,7 +81,7 @@ function Get-VersionKey($v) {
     return ('{0:D4}.{1:D4}.{2:D4}.{3:D7}' -f [int]$m.Groups[1].Value, [int]$m.Groups[2].Value, [int]$m.Groups[3].Value, $rank)
 }
 
-# The version of a pyreal.exe, from its folder's name (pyreal-0.5.0-preview.6), as Pyreal's download unpacks; '' when
+# The version of a pyreal.exe, from its folder's name (pyreal-0.5.0-preview.8), as Pyreal's download unpacks; '' when
 # the folder doesn't say (Pyreal isn't started just to ask it).
 function Get-PyrealVersion($exe) {
     $dir = Split-Path -Leaf (Split-Path -Parent $exe)
@@ -325,7 +325,7 @@ try {
 
         Write-Host ''
         Write-Host 'Done. Start Pyreal and open its Plugins screen.' -ForegroundColor Green
-        Write-Host 'It should list Tank 0.3.0+bb70 and Big Brother 2.3.26. Tick both.'
+        Write-Host 'It should list Tank 0.3.0+bb70 and Big Brother 2.4.0. Tick both.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

@@ -545,6 +545,11 @@ function DO.search(s)
 			return false, "this server doesn't allow Pyreal's dungeon patrol (" .. tostring(st.sentence) .. ")"
 		end
 		say("patrolling the dungeon with Pyreal for %s.", s.a)
+		-- What was on before: Pyreal turns Auto-Heal on with Auto-Combat and leaves it on, which would stop Tank's
+		-- heals and buffs after; everything goes back as it was.
+		local PA = require("pyauto")
+		QS.before_patrol = PA.snapshot()
+		PA.ours.combat, PA.ours.combat_roam, PA.ours.vitals = true, true, true
 		local good = pcall(function()
 			automation.set("combat", true)
 			automation.set("combat_roam", true)
@@ -554,10 +559,7 @@ function DO.search(s)
 		end
 		local began = os.clock()
 		C.wait_for(function() return lying(s.a, 80) ~= nil or QS.stopping or os.clock() - began > 1800 end, 1800)
-		pcall(function()
-			automation.set("combat_roam", false)
-			automation.set("combat", false)
-		end)
+		QS.end_patrol()
 		task.sleep(1500)
 	end
 	if lying(s.a, 80) == nil then
@@ -594,6 +596,9 @@ function QS.run(sc)
 	end
 	if C.job ~= nil then
 		tell("can't start: Big Brother is busy (%s).", tostring(C.job))
+		return false
+	end
+	if not require("pyauto").clear("travel", "Do It All") then
 		return false
 	end
 	QS.running, QS.stopping = sc.name, false
@@ -646,14 +651,32 @@ function QS.run(sc)
 	QS.changed = true
 	return done
 end
+-- The patrol off, and Pyreal's features as they were before it.
+function QS.end_patrol()
+	local PA = require("pyauto")
+	pcall(function()
+		automation.set("combat_roam", false)
+		automation.set("combat", false)
+	end)
+	if QS.before_patrol ~= nil then
+		PA.restore(QS.before_patrol)
+		QS.before_patrol = nil
+	end
+	PA.ours.combat, PA.ours.combat_roam, PA.ours.vitals = nil, nil, nil
+end
 function QS.stop()
 	if QS.running ~= nil then
 		QS.stopping = true
-		pcall(function()
-			automation.set("combat_roam", false)
-			automation.set("combat", false)
-		end)
+		QS.end_patrol()
 	end
 end
+-- Pyreal's Pause or Stop All (or the player taking the patrol over) ends a patrol Big Brother runs: the script
+-- stops with it, as Cancel stops it.
+C.on("automation.lease_lost", function(e)
+	if QS.running ~= nil and QS.before_patrol ~= nil and (e.activity == "combat" or e.activity == "combat_roam") then
+		tell("Pyreal's automation stopped the patrol (%s): the script stops here.", tostring(e.reason))
+		QS.stop()
+	end
+end)
 
 return QS

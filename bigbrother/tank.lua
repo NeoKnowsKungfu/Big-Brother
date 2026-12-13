@@ -92,6 +92,9 @@ function T.hunt(on)
 		on = shown_mode() ~= "hunting"
 	end
 	if on then
+		if not require("pyauto").clear("tank", "Start Hunt") then
+			return
+		end
 		T.act("hunt")
 	else
 		-- Hunting is monitoring and fighting: Stop Hunting stops the fighting, and the healing and buffing go on.
@@ -108,6 +111,9 @@ function T.monitor(on)
 		on = shown_mode() == "stopped"
 	end
 	if on then
+		if not require("pyauto").clear("tank", "Start Monitor") then
+			return
+		end
 		T.act("monitor")
 	else
 		C.cancel()

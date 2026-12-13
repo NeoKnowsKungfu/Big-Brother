@@ -23,7 +23,7 @@ Throughout, **Good to know** points out limits and surprises.
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.0-preview.6 or newer, the setup offers to download it from Pyreal's GitHub
+3. If you have no Pyreal 0.5.0-preview.8 or newer, the setup offers to download it from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
@@ -34,7 +34,7 @@ Throughout, **Good to know** points out limits and surprises.
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.0-preview.6 or newer**. On an older Pyreal it won't load.
+- Big Brother needs **Pyreal 0.5.0-preview.8 or newer**.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -275,6 +275,9 @@ drag it, then lock it again.
 - Shows each member's health, stamina and mana, and heals fellows, with marks of its own per member.
 - **Follows** a leader while hunting (**Follow and Hunt**) or only healing (**Start Following**).
   **Stop Following**, or Cancel All, ends it.
+- **Allegiance:** your allegiance's name and size, your rank, and your monarch, patron and vassals with each
+  one's level, rank, loyalty, leadership and the experience they've passed up (offline members dimmed). A
+  vassal's own vassals show under them once you open their branch in the game's Allegiance window.
 
 ---
 
@@ -296,6 +299,16 @@ drag it, then lock it again.
 
 When it uses portals it says the way in chat, for example "Travel: /mp, Ayan Baqur Portal, then on foot
 (about 2 minutes)".
+
+**Checking the way as it goes**
+- Just after landing somewhere (a portal, a recall), it waits a few seconds for the land to load before
+  planning, so nearby portals and short ways are known.
+- Partway through a walk, and again a few seconds after each landing on the way, it plans again from where you
+  are. A way much quicker than what's left changes the trip to it ("Travel: a quicker way from here"), as
+  turning round by hand used to.
+- A walk far longer than the distance as the crow flies (a detour of kilometres) has the other ways tried first:
+  /mp and the Marketplace's portals, the Town Network, recalls.
+- A known portal right where you stand that leads there is taken as soon as it's quicker at all.
 
 **Portals**
 - Big Brother comes knowing 73 portals (every Marketplace floor, the Subway and others).
@@ -456,6 +469,14 @@ Conquest's own content, kept up to date by hand as the server changes.
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.
+- **Pyreal's own automation:** since Pyreal 0.5.0-preview.7, Pyreal's own features (the RynthAi dashboard:
+  Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow and Assist, the hunts) come first. While one is on,
+  Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on, Big
+  Brother's trips are too. Pyreal also turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat and leaves
+  it on. Before Start Hunt, Start Monitor, a trip or Do It All, Big Brother finds the one in the way and says
+  which. **When it's in the way:** "Tell me, and turn it off if I press again" (the default), or "Turn it off".
+  While Tank runs, one turned on partway (the dashboard's Run starts Auto-Heal) is said, or turned off. A
+  quest script's dungeon patrol puts Pyreal's features back as they were after.
 - **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat. Off, chat only gets
   what came of things (done, failed, and why); the steps of trips, mule runs and corpse recovery are left out.
 - **Gentle Mode** (on by default): Big Brother takes smaller steps and leaves more of Pyreal's time budget
@@ -495,10 +516,11 @@ Conquest's own content, kept up to date by hand as the server changes.
 
 | Problem | Try |
 |---|---|
-| Big Brother doesn't load | Check you're running Pyreal 0.5.0-preview.6 or newer, and that both Tank and Big Brother are ticked |
+| Big Brother doesn't load | Check you're running Pyreal 0.5.0-preview.8 or newer, and that both Tank and Big Brother are ticked |
 | "Tank isn't running" | Tick Tank on Pyreal's Plugins screen |
 | "Tank needs updating" | Install the Tank that came with this Big Brother (run the setup again) |
 | Hunt does nothing | Open the **Why?** window; or Big Brother may be busy, so press Cancel All |
+| Tank doesn't heal or buff, or a trip won't move | Pyreal's own Auto-Heal, Auto-Buff, Follow or a hunt may be on (RynthAi dashboard): Big Brother says which; see Settings > Pyreal's own automation |
 | Pyreal suspends Big Brother for its time budget (often at login) | Check **Gentle Mode** is on (Settings > Extra Settings; it is by default), then `/plugin reload com.cyberchrist.bigbrother`, and send Collect Logs if it happens again |
 | Tank keeps being stopped by Pyreal | Big Brother reloads it by itself; if it says Tank stopped hunting, send Collect Logs |
 | A mule run says "no mule found" | Log the mule in, stand by it and press **Mule Is Here** |

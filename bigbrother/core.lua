@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.3.26"
+C.VERSION = "2.4.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb70"
 C.TANK = "network.dereth.tank"
@@ -83,7 +83,7 @@ C.DEATHS = { "off", "/ls to your lifestone", "Lifestone Recall spell", "marketpl
 
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
-	"so_log", "so_window", "so_promoted_try", "so_done", "qs_at", "mule_decide", "mule_full", "aug_told" }
+	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "qs_at", "mule_decide", "mule_full", "aug_told" }
 
 local function defaults()
 	local s = {
@@ -208,8 +208,10 @@ end
 
 -- Arrivals through portal space, counted: a recall has landed when this has risen.
 local arrivals = 0
+C.arrived_at = -100
 on("session.portal_exit", function()
 	arrivals = arrivals + 1
+	C.arrived_at = os.clock()
 end)
 
 -- How many arrivals there have been; and whether the character is in portal space, or has come through
