@@ -328,8 +328,13 @@ function V.through(portal, before)
 	local function gone()
 		return C.teleporting(before)
 	end
-	if not gone() then
-		R.walk_to(function() return portal.id end, function() return gone() or (portal:distance() or 99) <= 3 end, false, "Travel")
+	if not gone() and portal.id ~= 0 then
+		-- In by a line that passes no other portal (the Subway's stand in rows).
+		local ok, why = require("step").enter(portal.id)
+		if not ok and not gone() and not C.cancelled then
+			C.info("Travel: %s; walking up to it instead.", tostring(why))
+			R.walk_to(function() return portal.id end, function() return gone() or (portal:distance() or 99) <= 3 end, false, "Travel")
+		end
 	end
 	local why = nil
 	for try = 1, USES do
@@ -342,11 +347,15 @@ function V.through(portal, before)
 		end
 		nav.stop()
 		local ok, r
-		if try % 2 == 1 then
+		local S = require("step")
+		if try % 2 == 1 and ((portal:distance() or 99) <= 2 or S.clear_to(portal.id)) then
+			-- (Only from right by it: a use from further off walks there by the client's own way, which can pass
+			-- through the portal beside it.)
 			ok, r = pawait(act.use(portal.id))
 		else
-			-- Straight into it.
-			ok, r = pawait(nav.move_to(portal.id, 0.3))
+			-- In by a line clear of the others.
+			ok, r = S.enter(portal.id)
+			r = r or "not in"
 		end
 		why = ok and why or tostring(r)
 		if ok then
@@ -401,7 +410,13 @@ function V.learned(k)
 	if o == nil and not C.teleporting(before) then
 		return false, k.name .. " is not where it was"
 	end
+	P.entered = nil
 	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
+	local e = P.entered
+	if took and e ~= nil and not e.unsure and e.name ~= k.name then
+		-- Looked at as it went in: the wrong one.
+		return false, "went through " .. e.name .. ", not " .. k.name, "stray"
+	end
 	if took and k.to ~= nil then
 		-- Where it should lead, or a portal beside it took the character.
 		local at = game.player.position
@@ -452,17 +467,29 @@ end
 
 -- Through a learned portal, going first to where it stands when that isn't the Marketplace (the Subway, say).
 -- Inside C.run. Answers true, or false and why.
+-- Taken by the wrong portal (one beside it), it goes back and tries again, up to three times.
 function V.by_portal(k)
-	if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
-		V.to(k.from, function()
-			local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
-			return o ~= nil
-		end)
-		if C.cancelled then
-			return false, "cancelled"
+	local why = nil
+	for try = 1, 3 do
+		if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
+			V.to(k.from, function()
+				local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
+				return o ~= nil
+			end)
+			if C.cancelled then
+				return false, "cancelled"
+			end
+		end
+		local ok, w, raw = V.learned(k)
+		if ok or C.cancelled or raw ~= "stray" then
+			return ok, w, raw
+		end
+		why = w
+		if try < 3 then
+			C.say("Travel: %s; going back for %s (try %d of 3).", tostring(w), k.name, try + 1)
 		end
 	end
-	return V.learned(k)
+	return false, why, "stray"
 end
 
 -- Travels to `place`; inside C.run. Answers true, or false and why.
@@ -483,9 +510,23 @@ function V.to(goal, stop)
 			return false, string.format("%s is walled in and reached by its %s portal, which Big Brother hasn't learned yet (take it once, or Scan for Portals where it stands)", walled.name, walled.portal)
 		end
 		C.say("Travel: %s is walled in by mountains; going in by the %s portal.", walled.name, k.name)
-		local went, why = V.by_portal(k)
-		if not went then
-			return false, why
+		local inside, why = false, nil
+		for try = 1, 2 do
+			local went, w = V.by_portal(k)
+			why = w
+			if C.cancelled then
+				return false, "cancelled"
+			end
+			local e = P.entered
+			if went and (V.walled(game.player.position) == walled or e ~= nil and e.name == k.name) then
+				inside = true
+				break
+			end
+			C.say("Travel: %s (try %d of 2).", tostring(why or "not inside yet"), try)
+		end
+		if not inside then
+			-- Never on foot: no walk gets in.
+			return false, string.format("couldn't get into %s by the %s portal (%s)", walled.name, k.name, tostring(why))
 		end
 	end
 	local outer = R.in_trip

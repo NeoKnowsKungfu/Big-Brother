@@ -848,7 +848,7 @@ items=setmetatable({move=function(id) return P(.3,function() for i,x in ipairs(W
  give=function(id,to) return P(.3,function() for i,x in ipairs(PACK) do if x.id==id then table.remove(PACK,i);L("GAVE "..x.name.." TO "..to) end end
   if to==902 then PACK[#PACK+1]={id=920,name="Radiant Blood Letter of Introduction"} elseif to==903 then PACK[#PACK+1]={id=921,name="Tenets of the Radiant Blood"} end;return true end) end},{__index=oitems})
 local Px,Vx=require("portals"),require("travel");local opl,olr=Px.list,Vx.learned;Px.list=function() return {{name="Graveyard",from={cell=0x01C90111,x=64,y=-76,z=-6}},{name="Portal to Graveyard Fake",from={cell=0x57560108,x=1,y=1,z=1}}} end
-Vx.learned=function(k) L("PORTAL "..k.name);return true end
+Vx.learned=function(k) L("PORTAL "..k.name);Px.entered={name=k.name};return true end
 LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
 ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
 ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil and has("PORTAL Graveyard"),"and the script is done (through the Graveyard portal)")

@@ -531,4 +531,83 @@ function K.walk(to, opts)
 	end
 end
 
+-- Into the portal `id` and no other: to a spot a few metres off it from which the straight line in passes no
+-- other portal (one in a row of them, like the Subway's), then straight in. Inside a task. Answers true once
+-- in portal space, or false and why.
+local LINE_ROOM = TOUCH + 0.4
+-- Whether the straight line from here to the portal `id` passes no other portal.
+function K.clear_to(id)
+	local o = game.world:get(id)
+	local t = o and K.meters(o.position) or nil
+	local a = me()
+	-- (Where either isn't known, there's nothing to tell by.)
+	return t == nil or a == nil or clear(a, t, portals(id), LINE_ROOM)
+end
+function K.enter(id)
+	local before = C.arrivals()
+	local function gone()
+		return C.teleporting and C.teleporting(before) or C.arrivals() > before
+	end
+	local o = game.world:get(id)
+	local t = o and K.meters(o.position) or nil
+	if t == nil then
+		return false, "the portal is not in sight"
+	end
+	local list = portals(id)
+	local a = me()
+	if a ~= nil and dist(a, t) <= 6 and level(a, t) and clear(a, t, list, LINE_ROOM) then
+		pawait(nav.move_to(id, 0.3))
+		return gone() or C.wait_for(gone, 3), "into it"
+	end
+	-- The spot to go in from: the line from it keeps clear of the others, and it keeps clear of them too.
+	local like = o.position
+	local best, best_s = nil, nil
+	for _, r in ipairs({ 4, 5, 3.4, 6 }) do
+		for k = 0, 23 do
+			local s = { x = t.x + math.cos(k * math.pi / 12) * r, y = t.y + math.sin(k * math.pi / 12) * r, z = t.z }
+			local room = math.huge
+			for _, p in ipairs(list) do
+				if level(s, p) then
+					room = math.min(room, dist(s, p), pass(s, t, p))
+				end
+			end
+			if room >= LINE_ROOM and not bad_near(s) and sight(s, t, like) then
+				local score = (a and dist(a, s) or 0) - math.min(room, 8)
+				if best_s == nil or score < best_s then
+					best, best_s = s, score
+				end
+			end
+		end
+		if best ~= nil then
+			break
+		end
+		task.sleep(0)
+	end
+	if best == nil then
+		return false, "no clear way into it: other portals stand too close"
+	end
+	local ok, why = K.walk(place(best.x, best.y, like), { portals = false, recalls = false })
+	if gone() then
+		-- Another portal took the character on the way: the caller sees which.
+		return true, "into a portal on the way"
+	end
+	if C.cancelled then
+		return false, "cancelled"
+	end
+	-- (A walk stops short of a place: the last of the way to the spot, straight.)
+	local here = me()
+	if here ~= nil and dist(here, best) > 0.6 and dist(here, best) < 4 then
+		pawait(nav.move_to(place(best.x, best.y, like), 0.4))
+		if gone() then
+			return true, "into a portal on the way"
+		end
+		here = me()
+	end
+	if here == nil or not clear(here, t, list, TOUCH) then
+		return false, "couldn't reach the spot to go in from (" .. tostring(why) .. ")"
+	end
+	pawait(nav.move_to(id, 0.3))
+	return gone() or C.wait_for(gone, 3), "into it"
+end
+
 return K

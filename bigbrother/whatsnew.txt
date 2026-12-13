@@ -1,4 +1,7 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.19, Tank 0.3.0+bb70)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.20, Tank 0.3.0+bb70)
+- Portals that stand in a row (the Subway's Graveyard, with Path of the Blind beside it): Big Brother now walks to a spot from which the straight line in passes no other portal, then steps in. It no longer "uses" a portal from a distance, which let the game walk you there its own way, through the one beside it.
+- Big Brother checks which portal it actually went through. If it was the wrong one, it says so, goes back and tries again (up to three times), instead of carrying on as if it had arrived.
+- If it can't get into the Graveyard by its portal, the trip stops and says why. It never tries to walk there overland.
 - Go There on a walkthrough section that starts "Talk to Jondor Torgren in Zaikhal" now goes to Jondor first, not to the coordinates further down (Investigating the Societies' Radiant Blood section sent you towards the Graveyard by land). Pressing Go There on a quest that has a script also says that Do It All does every step.
 - Travel knows the Graveyard is walled in by mountains: going anywhere inside it, Big Brother takes the Subway's Graveyard portal instead of walking around Dereth looking for a way in.
 - No more Portal Recall over and over: once a recall on a trip has led nowhere, the rest of that trip doesn't cast another (it only landed in the same spot each time).

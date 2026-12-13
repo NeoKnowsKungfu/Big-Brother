@@ -43,6 +43,21 @@ local function again(name,x,y,to,tries)
  local good=done and ok and not took;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
 for _,side in ipairs({1,-1}) do clear();O(2,"Hatchery","Portal",60,60);BLOCKED=function(x,y) return x>56 and x<64 and (y-60)*side>1.2 and (y-60)*side<8 end
  again("a wall on one side of the way round ("..(side>0 and "north" or "south")..")",40,60.2,pos(90,60),5) end;BLOCKED=nil
+-- The Subway's row: the Graveyard portal with Path of the Blind 4.6 m beside it, and more about. Into the Graveyard
+-- from each side, never Path of the Blind.
+local function enter(name,x,y,id,want,place)
+ me={x=x,y=y};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false;K.bad,K.trail={},{}
+ task.spawn(function() if place then ok,r=K.go(place,{portals=false}) else ok,r=K.enter(id) end;done=true end)
+ local t0=now;while not done and now-t0<120 do now=now+.02
+  if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local s=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*s,me.y+(ty-me.y)/d*s end end
+  if not took then for _,p in ipairs(PORT) do if (p.position.x-me.x)^2+(p.position.y-me.y)^2<TAKE^2 then took=p.name;arr=1;if move then move.done,move.ok,move.r=true,false,"interrupted";move=nil end end end end
+  local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
+ local good=done and took==want;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y));if not good then BAD=true end end
+local function subway() clear();O(20,"Graveyard","Portal",64.5,40);O(21,"Path of the Blind","Portal",69.1,40);O(22,"Egg Orchard","Portal",73.3,40)
+ O(23,"Insatiable Vault","Portal",69.4,33.2);O(24,"Legend of the Tusker King","Portal",73.3,33.1);O(25,"Candeth Keep Portal","Portal",57.1,37.1);O(26,"Ridge Citadel Portal","Portal",58.3,33) end
+for _,s in ipairs({{"from the east, along the row",85,40.3},{"from the south",69,26},{"from the north",69,55},{"from the west",45,40},{"standing right by Path of the Blind",69.1,42.6}}) do
+ subway();enter("into the Graveyard "..s[1],s[2],s[3],20,"Graveyard") end
+subway();enter("walking to where the Graveyard portal stands (a place, not its id): up to it, past no other",85,40.3,nil,nil,pos(64.5,40))
 -- A stuck spot steered clear of has its clock start again; one left alone 60 days is forgotten.
 K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*86400}}
 local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
