@@ -79,6 +79,13 @@ local bb = require("buffbot")
 local ROUTE_EDITS = { new = true, add = true, jump = true, pause = true, chat = true, recall = true,
 	checkpoint = true, reverse = true, points = true, save = true, portal = true, talk = true, vendor = true }
 local E = require("engine")
+
+-- A data file's path with its folders in lower case: a player's "Profiles" or "Routes" folder (Windows
+-- doesn't mind the case) is found as profiles or routes.
+local function folded(f)
+	local dirs, name = string.match(f, "^(.*/)([^/]*)$")
+	return dirs and (string.lower(dirs) .. name) or f
+end
 -- (Big Brother) Each handler of this file guarded: an error is written to Tank's log instead of reaching
 -- Pyreal, which suspends a plugin after 10 errors in a minute.
 local function on_guarded(event, fn)
@@ -751,7 +758,7 @@ local function listed(dir, ext)
 	local out, seen = { "" }, {}
 	for _, list in ipairs({ files.data_list(), files.package_list() }) do
 		for _, f in ipairs(list) do
-			local name = string.match(f, "^" .. dir .. "/(.+)$")
+			local name = string.match(folded(f), "^" .. dir .. "/(.+)$")
 			if name ~= nil and string.lower(string.sub(name, -4)) == ext and not seen[name] then
 				seen[name] = true
 				table.insert(out, name)

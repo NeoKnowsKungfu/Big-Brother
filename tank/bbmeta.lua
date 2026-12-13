@@ -5,6 +5,13 @@ local metas = require("metas")
 local metaedit = require("metaedit")
 local metalib = require("dereth.meta")
 
+-- A data file's path with its folders in lower case: a player's "Profiles" or "Routes" folder (Windows
+-- doesn't mind the case) is found as profiles or routes.
+local function folded(f)
+	local dirs, name = string.match(f, "^(.*/)([^/]*)$")
+	return dirs and (string.lower(dirs) .. name) or f
+end
+
 local B = {}
 
 -- Set by main: the engine, the settings, and main's own way to keep a setting and to start or stop the meta.
@@ -23,7 +30,7 @@ function B.list()
 	local out, seen, binned = {}, {}, {}
 	local data = files.data_list()
 	for _, f in ipairs(data) do
-		local name = string.match(f, "^deleted%-metas/([^/]+)$")
+		local name = string.match(folded(f), "^deleted%-metas/([^/]+)$")
 		if name ~= nil and #(files.data("metas/" .. name) or "keep") == 0 then
 			binned[string.lower(name)] = true
 		end
@@ -36,10 +43,10 @@ function B.list()
 		end
 	end
 	for _, f in ipairs(data) do
-		add(string.match(f, "^metas/([^/]+)$") or string.match(f, "^([^/]+)$"), true)
+		add(string.match(folded(f), "^metas/([^/]+)$") or string.match(f, "^([^/]+)$"), true)
 	end
 	for _, f in ipairs(files.package_list()) do
-		add(string.match(f, "^metas/([^/]+)$"), false)
+		add(string.match(folded(f), "^metas/([^/]+)$"), false)
 	end
 	table.sort(out, function(a, b) return string.lower(a.name) < string.lower(b.name) end)
 	return out
@@ -145,7 +152,7 @@ function DO.restore(args)
 	assert(m ~= nil and m.deleted, "choose a deleted meta first")
 	-- (The bin's own spelling of it.)
 	for _, f in ipairs(files.data_list()) do
-		local name = string.match(f, "^deleted%-metas/([^/]+)$")
+		local name = string.match(folded(f), "^deleted%-metas/([^/]+)$")
 		if name ~= nil and string.lower(name) == string.lower(m.name) then
 			files.save_data("metas/" .. m.name, files.data(f))
 			return "brought back " .. m.name
@@ -191,7 +198,7 @@ local function route_files()
 	local out, seen = {}, {}
 	for _, list in ipairs({ files.data_list(), files.package_list() }) do
 		for _, f in ipairs(list) do
-			local name = string.match(f, "^routes/(.+)$")
+			local name = string.match(folded(f), "^routes/(.+)$")
 			if name ~= nil and string.lower(string.sub(name, -4)) == ".nav" and not seen[name] then
 				seen[name] = true
 				table.insert(out, name)

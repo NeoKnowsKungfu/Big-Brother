@@ -16,6 +16,13 @@ local metaedit = require("metaedit")
 local hotkeys = require("hotkeys")
 local buffs = require("buffs")
 
+-- A data file's path with its folders in lower case: a player's "Profiles" or "Routes" folder (Windows
+-- doesn't mind the case) is found as profiles or routes.
+local function folded(f)
+	local dirs, name = string.match(f, "^(.*/)([^/]*)$")
+	return dirs and (string.lower(dirs) .. name) or f
+end
+
 local W = {}
 
 -- The route recorder: on, and where the last point it added stands.
@@ -38,7 +45,7 @@ local function files_in(dir, ext)
 			end
 		end
 		for _, f in __acx.ipairs(files.data_list()) do
-			add(string.match(f, "^" .. dir .. "/(.+)$") or f)
+			add(string.match(folded(f), "^" .. dir .. "/(.+)$") or f)
 		end
 		for _, f in __acx.ipairs(files.package_list()) do
 			local name = string.match(f, "^" .. dir .. "/(.+)$")
