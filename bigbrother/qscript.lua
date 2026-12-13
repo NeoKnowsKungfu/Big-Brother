@@ -609,6 +609,10 @@ function QS.run(sc)
 	end
 	if i > #sc.steps then
 		set_at(sc.name, 1)
+		-- Kept: a quest done once (Investigating the Societies, an initiation), for the Society path.
+		C.S.so_done = C.S.so_done or {}
+		C.S.so_done[string.match(sc.name, "^(.-) / ") or sc.name] = os.time()
+		C.save()
 		tell("%s is done.", sc.name)
 		pcall(function() ui.toast(sc.name .. " is done.", 8) end)
 		done = true

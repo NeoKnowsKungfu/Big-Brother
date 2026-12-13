@@ -852,6 +852,15 @@ Vx.learned=function(k) L("PORTAL "..k.name);Px.entered={name=k.name};return true
 LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
 ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
 ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil and has("PORTAL Graveyard"),"and the script is done (through the Graveyard portal)")
+do local SOy=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end
+ local oj=C.S.so_join;C.S.so_join="Radiant Blood";local rows,now=SOy.path();ok(rows[1].done and now==2 and rows[2].step:find("Radiant Blood Initiation",1,true) and SOy.path_words():find("Radiant Blood Initiation",1,true),"society path: Investigating done, next the Initiation")
+ game.player_int=function(k) if k==289 then return 150 end return 0 end
+ rows,now=SOy.path();ok(rows[2].done and rows[3].done and rows[4].done and now==5 and rows[5].status=="Rank 150 of 298","society path: an Adept at 150, ribbons to the Knight Test next")
+ game.player_int=function(k) if k==289 then return 298 end return 0 end
+ rows,now=SOy.path();ok(now==6 and rows[6].status=="Due now","society path: the Knight Test due")
+ game.player_int=function(k) if k==289 then return 1001 end return 0 end
+ rows,now=SOy.path();ok(now==nil and SOy.path_words():find("Master",1,true),"society path: Master, nothing left")
+ game.player_int=opi;C.S.so_join=oj end
 -- Stopped partway, it carries on from where it stopped.
 PACK={};LOG={};CORPSE=nil;for i=#W,1,-1 do if W[i].id>=900 and W[i].id<=999 then table.remove(W,i) end end;obj(901,"Jondor Torgren")
 task.spawn(function() QSx.run(sc) end);pump(200);ok(QSx.status:find("stopped at step 3",1,true) and QSx.step_of(sc.name)==3,"Jawaq not about: stops at step 3 and keeps its place: "..QSx.status);Px.list,Vx.learned=opl,olr

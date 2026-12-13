@@ -587,7 +587,10 @@ local PAGES = {
 				label("en_status", DIM),
 				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
 			box("Society",
-				label("so_head", ACCENT),
+				label("so_next_words", ACCENT),
+				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 14 } }, rows = {}, height = 6 },
+				buttons({ "so_next", "Do Next Step" }),
+				label("so_head", DIM),
 				ui.list{ id = "so_quests", columns = { { title = "Ribbon quest", grow = 1 }, { title = "Rank", width = 9 }, { title = "Ribbons", width = 7 }, { title = "Status", width = 12 } }, rows = {}, height = 7 },
 				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] } },
 				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
@@ -1134,6 +1137,15 @@ local function refresh()
 	end
 	set("en_head", "text", EN.head())
 	set("so_head", "text", SO.next_words())
+	set("so_next_words", "text", SO.path_words())
+	do
+		local rows, now = SO.path()
+		local out = {}
+		for i, r in ipairs(rows) do
+			out[#out + 1] = { (i == now and "> " or (r.done and "+ " or "  ")) .. r.step, i == now and ("NOW: " .. r.status) or r.status }
+		end
+		set_rows("so_path", out)
+	end
 	set("so_status", "text", SO.status)
 	set("so_mode", "value", SO.on)
 	do
@@ -2443,6 +2455,9 @@ local CLICKS = {
 	end,
 	so_promote = function()
 		C.spawn("society", SO.promote)
+	end,
+	so_next = function()
+		C.spawn("society", SO.do_next)
 	end,
 	so_test = function()
 		C.spawn("society", function()

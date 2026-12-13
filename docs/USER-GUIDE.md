@@ -420,6 +420,13 @@ Conquest's own content, kept up to date by hand as the server changes.
   many more to the next test, the ribbons in your pack and handed in this 20-hour window, and the ribbon quests
   your rank may do, with their timers. Enlightenment asks for Master and takes your society away; this works you
   back up.
+  - **Your way to Master:** every step from no society to Master, in order: Investigating the Societies, your
+    society's Initiation, then for each rank the ribbons up to its test and the test itself (then the Promotions
+    Officer). Done steps are marked +, the one to do now > with NOW, and your rank against the number each step
+    needs. The line above it says what to do next.
+  - **Do Next Step:** does the step marked NOW: runs its quest script where there is one (Investigating the
+    Societies and the Initiations go there and back by themselves), else takes you to who gives it; on a
+    ribbons step it turns Society Mode on and puts your society quests in Dailies.
   - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
     Save a kill spot on the kill tasks and Lazy Mode can do them.
   - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per

@@ -483,6 +483,82 @@ function SO.go_quest(title)
 	return ran
 end
 
+-- The way from no society to Master, a step a row: { step, status, what (the action Do Next Step takes) }, and
+-- which row is the one to do now.
+local function done_once(title, flag)
+	if C.S.so_done ~= nil and C.S.so_done[title] ~= nil then
+		return true
+	end
+	local ok, f = pcall(function() return require("quests").flag(flag) end)
+	return ok and f ~= nil
+end
+function SO.path()
+	local s, n = SO.mine()
+	local want = s and s.name or C.S.so_join or C.S.so_society or SO.NAMES[1]
+	local rows, now = {}, nil
+	local function add(step, status, done, what)
+		rows[#rows + 1] = { step = step, status = status, done = done, what = what }
+		if not done and now == nil then
+			now = #rows
+		end
+	end
+	n = n or 0
+	local joined = s ~= nil and n > 0
+	local looked = joined or done_once("Investigating the Societies", "JondorTurnInWait")
+	add("Investigating the Societies (Jondor Torgren, Zaikhal)", looked and "Done" or "To do", looked,
+		{ quest = "Investigating the Societies" })
+	add(string.format("Join: %s Initiation", want), joined and ("Done: " .. s.name) or "To do", joined,
+		{ quest = want .. " Initiation" })
+	for i, r in ipairs(SO.RANKS) do
+		if r.test_at ~= nil then
+			local reached = joined and n >= r.test_at
+			local here = joined and n >= r.from and n < r.test_at
+			add(string.format("%s: Commendation Ribbons to rank %d", r.title, r.test_at),
+				reached and "Done" or here and string.format("Rank %d of %d", n, r.test_at) or "-", reached, { ribbons = true })
+			local passed = joined and SO.RANKS[i + 1] ~= nil and n >= SO.RANKS[i + 1].from
+			add(string.format("%s, then the Promotions Officer", r.test), passed and "Done" or reached and "Due now" or "-", passed,
+				{ quest = r.test })
+		end
+	end
+	local master = joined and n >= SO.RANKS[#SO.RANKS].from
+	add("Master: what Enlightenment asks", master and "Done" or "-", master, nil)
+	return rows, now
+end
+
+-- The step to do now, in words.
+function SO.path_words()
+	local rows, now = SO.path()
+	local r = now and rows[now] or nil
+	if r == nil then
+		return "Society: Master. Nothing more to do for Enlightenment."
+	elseif r.what and r.what.ribbons then
+		return "Next: earn Commendation Ribbons from the society quests (the list below) and hand them in. Society Mode does the ones it can, hands in, and sees the Promotions Officer when a test is due."
+	elseif r.what and r.what.quest then
+		return "Next: " .. r.step .. ". Do Next Step does it" .. (require("qscript").find(r.what.quest, C.S.so_join or C.S.so_society) and " (a quest script, there and back)." or ": it takes you to who gives it.")
+	end
+	return "Next: " .. r.step .. "."
+end
+
+-- Does the step to do now: the quest (its script where there is one), or Society Mode for ribbons.
+function SO.do_next()
+	local rows, now = SO.path()
+	local r = now and rows[now] or nil
+	if r == nil or r.what == nil then
+		tell("you're a Master; there's nothing left to do here.")
+		return
+	end
+	if r.what.ribbons then
+		if not SO.on then
+			SO.set(true)
+		end
+		tell("Society Mode is on: it hands in ribbons, runs the society quests it can, and sees the Promotions Officer when a test is due. The ribbon quests it can't do are in Dailies.")
+		pcall(SO.add_dailies)
+		return
+	end
+	require("retail").load()
+	SO.go_quest(r.what.quest)
+end
+
 -- The one thing to do next, in words, for the window.
 function SO.next_words()
 	local s, n = SO.mine()
