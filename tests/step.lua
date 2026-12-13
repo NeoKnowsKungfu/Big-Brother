@@ -43,4 +43,9 @@ local function again(name,x,y,to,tries)
  local good=done and ok and not took;print(good and "pass" or "FAIL",name,"took",took,ok,r,string.format("%.1f s at %.1f %.1f",now-t0,me.x,me.y),table.concat(log,";"));if not good then BAD=true end end
 for _,side in ipairs({1,-1}) do clear();O(2,"Hatchery","Portal",60,60);BLOCKED=function(x,y) return x>56 and x<64 and (y-60)*side>1.2 and (y-60)*side<8 end
  again("a wall on one side of the way round ("..(side>0 and "north" or "south")..")",40,60.2,pos(90,60),5) end;BLOCKED=nil
+-- A stuck spot steered clear of has its clock start again; one left alone 60 days is forgotten.
+K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*86400}}
+local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
+local ok1=near and K.bad[1].at>=os.time()-5 and not gone
+print(ok1 and "pass" or "FAIL","a stuck spot steered clear of is kept (its clock starts again); one left 60 days is forgotten");if not ok1 then BAD=true end
 os.exit(BAD and 1 or 0)

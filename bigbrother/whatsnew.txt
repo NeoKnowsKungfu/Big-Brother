@@ -1,7 +1,7 @@
 # 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.18, Tank 0.3.0+bb70)
 - Quest scripts run past monsters on the way, stopping to fight only when you're hurt (below 60%, or as set). "Fight everything on the way" stops for each. "Loot while doing quest scripts" (off by default) turns Tank's looting on or off for the script, and puts it back after. Both are on the Quests tab under Do It All.
 - Quest scripts can go through a learned portal by name. Investigating the Societies now takes the Subway's Graveyard portal to the Graveyard instead of trying to walk there (which looped: recall, walk, fight, recall again).
-- Spots where a walk got stuck are remembered for two weeks, for the world, so a Marketplace corner learned once stays learned after you log out.
+- Spots where a walk got stuck are remembered for the world, so a Marketplace corner learned once stays learned after you log out. Each time a walk steers clear of one, it's remembered afresh; one nobody has come near in 60 days is forgotten.
 - The attack range warning says one line once the slider settles, not one for every step of a drag.
 - Fixed: "Something went wrong (Window)" while the arrow pointed somewhere from portal space.
 - Walking among portals (the Marketplace, the Subway): a walk that sticks (a door frame, a corner by a portal) no longer tries the same way into the same corner six times. It backs out the way it came, remembers where it stuck, and goes another way; stuck twice, it leaves the way to Pyreal's own walk. Going round a portal in the way is now one run instead of stop and start.

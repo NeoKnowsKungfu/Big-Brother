@@ -79,8 +79,19 @@ end
 
 -- Where a movement stuck (a door frame, a corner by a portal): not chosen again for a while, so a walk tried
 -- again goes another way rather than the same way into the same wall.
--- Kept for the world between sessions (two weeks), so the Marketplace corner learned once stays learned.
-local BAD_FOR, BAD_ROOM = 14 * 86400, 1.5
+-- Kept for the world between sessions, so the Marketplace corner learned once stays learned. A spot's clock
+-- starts again each time a walk steers clear of it, so one still in the way is never forgotten; one nobody has
+-- come near in 60 days (a player who stood in a doorway, say) drops off.
+local BAD_FOR, BAD_ROOM = 60 * 86400, 1.5
+local saved_at = -1e9
+-- A spot just steered clear of: its clock starts again (saved at most once a minute).
+local function still_bad(b)
+	b.at = os.time()
+	if os.time() - saved_at >= 60 then
+		saved_at = os.time()
+		pcall(function() store.world.bigbrother_stuck = K.bad end)
+	end
+end
 K.bad = nil
 local function bad_list()
 	if K.bad == nil then
@@ -108,6 +119,7 @@ local function bad_near(c)
 	local now = os.time()
 	for _, b in ipairs(bad_list()) do
 		if now - b.at < BAD_FOR and level(c, b) and dist(c, b) < BAD_ROOM then
+			still_bad(b)
 			return true
 		end
 	end
@@ -119,6 +131,7 @@ local function bad_on(a, b)
 	local now = os.time()
 	for _, p in ipairs(bad_list()) do
 		if now - p.at < BAD_FOR and level(a, p) and pass(a, b, p) < BAD_ROOM then
+			still_bad(p)
 			return true
 		end
 	end
