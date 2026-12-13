@@ -46,7 +46,12 @@ end
 -- Adds families to those kept at the next read of the book.
 function M.want(families)
 	for _, f in __acx.ipairs(families) do
-		wanted[string.lower(f)] = true
+		local k = string.lower(f)
+		if not wanted[k] then
+			wanted[k] = true
+			-- (A family not read yet: the next start reads the book again.)
+			M.read_at = nil
+		end
 	end
 end
 

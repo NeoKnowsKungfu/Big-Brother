@@ -1,4 +1,5 @@
-# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.9, Tank 0.3.0+bb73)
+# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.10, Tank 0.3.0+bb74)
+- Buff (casting every buff) works on a slower PC with a big spell book: the spell book read in the last 10 minutes is used again instead of being read afresh at every start (it was what Pyreal cut Tank off in, leaving the buff run doing nothing), and a run Pyreal cut off is always started again.
 - Tank no longer gets stopped by Pyreal ("over its time budget") when it starts or buffs on a slower PC with a big spell book (1,000+ spells): reading the spell book now pauses whenever Pyreal says the frame's time is nearly gone, not only after a fixed amount of work.
 - Your own loot profiles show up in the Loot file list when their folder is named "Profiles" (capital P) instead of "profiles". The same goes for "Routes" and "Metas".
 - The setup no longer comes with an extra loot profile that wasn't meant to ship. It only has the ones Tank and LootSnob come with.

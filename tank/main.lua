@@ -356,8 +356,12 @@ end
 services.offer("bb_state", function()
 	local t = E.tally
 	-- A run whose loop Pyreal ended is started again here, as it was (or stopped, if that keeps happening).
+	-- (A restart that never finished, itself cut off, doesn't hold the next one back for ever.)
+	if E.restarting and os.time() - (E.restarting_at or 0) > 30 then
+		E.restarting = false
+	end
 	if E.dead ~= nil and E.dead() and not E.restarting then
-		E.restarting = true
+		E.restarting, E.restarting_at = true, os.time()
 		E.later("the stopped run", function()
 			E.restart_said = E.restart()
 			E.restart_at = os.time()

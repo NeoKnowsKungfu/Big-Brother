@@ -4776,7 +4776,17 @@ function E.start(opts)
 		-- error in it (an overrun of the time budget too) is noted, and the loop begins all the same.
 		local set_up_ok, set_up_err = pcall(function()
 		buffs.want_settings()
-		local read, known = pcall(spells.refresh, true)
+		-- (The spell book read lately is used again: reading 1,000+ spells is the heaviest step of a start, and
+		-- a force buff or a restart comes often. BigBrother.)
+		local read, known
+		if spells.ready() and spells.read_at ~= nil and os.clock() - spells.read_at < 600 then
+			read, known = true, 0
+		else
+			read, known = pcall(spells.refresh, true)
+			if read then
+				spells.read_at = os.clock()
+			end
+		end
 		if not read then
 			E.note("could not read the spell book: %s", tostring(known))
 		elseif known > 0 then
