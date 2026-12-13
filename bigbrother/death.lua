@@ -402,8 +402,12 @@ function D.died()
 		return
 	end
 	handled_at = os.clock()
-	pcall(function() require("dafuq").died() end)
-	pcall(function() require("dafuq").add_body(game.player.position) end)
+	-- (The story is written in a task of its own: it takes a few frames.)
+	local body_at = game.player.position
+	C.spawn("dafuq", function()
+		pcall(function() require("dafuq").died() end)
+		pcall(function() require("dafuq").add_body(body_at) end)
+	end)
 	local before = C.arrivals()
 	local p = game.player.position
 	local recovering = C.job == "corpse recovery"

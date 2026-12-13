@@ -438,10 +438,15 @@ function DO.collect(s)
 		task.sleep(1500)
 		-- Their corpses, each opened once, and the item taken.
 		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", sort = "distance", within = 40 }) end)
-		for _, o in ipairs(ok and list or {}) do
+		-- Not while something is still at you: Tank fights first, the corpses wait (they last).
+		local busy = false
+		pcall(function()
+			local near = game.world:find({ monster = true, sort = "distance", within = 12 })
+			busy = near ~= nil and near[1] ~= nil
+		end)
+		for _, o in ipairs((ok and not busy) and list or {}) do
 			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then
 				looked[o.id] = true
-				T().ask("bb_do", { what = "monitor" })
 				local box = reach(o.name, o.position, 2.5)
 				if box ~= nil then
 					pawait(act.use(box.id))

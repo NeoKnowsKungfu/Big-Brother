@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.4.5"
+C.VERSION = "2.4.6"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb70"
 C.TANK = "network.dereth.tank"
@@ -225,11 +225,27 @@ function C.teleporting(before)
 end
 
 -- Does `fn` (a recall) and waits to land. Answers true, or false and why.
-local function recall(fn, seconds)
+-- When the game last said "You have been teleported too recently" (heard in travel.lua).
+C.too_recent_at = -100
+local function recall(fn, seconds, again)
 	local before = arrivals
+	local asked = os.clock()
 	local ok, why = fn()
 	if ok == false then
 		return false, why
+	end
+	-- Teleported too recently: the game wants a short wait, then the recall goes through.
+	if C.wait_for(function() return C.too_recent_at >= asked - 0.5 or arrivals > before or C.cancelled end, 2)
+		and C.too_recent_at >= asked - 0.5 and not C.cancelled then
+		if (again or 0) >= 3 then
+			return false, "the game says you teleported too recently"
+		end
+		C.info("Travel: teleported too recently; trying the recall again in a few seconds.")
+		task.sleep(6000)
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		return recall(fn, seconds, (again or 0) + 1)
 	end
 	-- Begun within so long (in portal space, or already through it), or it did not take.
 	local function landed()

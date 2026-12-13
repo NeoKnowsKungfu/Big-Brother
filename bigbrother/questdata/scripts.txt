@@ -73,8 +73,8 @@ give Corrupted Mana Shard > Arturus of the Eldrytch Web
 # Society page) picks them all up first, does them a place at a time (the Graveyard, the Direlands, the Dark Isle),
 # then hands them all in.
 
-# The Graveyard (by the Subway's Graveyard portal). The Mhoire Armory, in the Graveyard, has Pyre skeletons and
-# Wight Blade Sorcerers day and night.
+# The Graveyard (by the Subway's Graveyard portal). (Not the Mhoire Armory: its door needs a quest done first.)
+# Pyre skeletons camp in the open by the portal's landing; the Wight Barrow pit has Wight Blade Sorcerers day and night.
 @@ Shambling Archivist Destroyer
 talk @giver
 kill Shambling Archivist @ 0x482D0025 108.6 110.4 6.0
@@ -82,12 +82,12 @@ talk @giver
 
 @@ Wight Blade Sorcerer Kill Task
 talk @giver
-kill Wight Blade Sorcerer x12 @ 0x00EA0187 140.7 -107.8 -66.0
+kill Wight Blade Sorcerer x12 @ 0x472D0151 173.1 208.0 -13.6
 talk @giver
 
 @@ Undead Jaw Collection
 talk @giver
-collect Pyre Skeleton Jaw x8 from Pyre @ 0x00EA0168 120.2 -121.6 -72.0
+collect Pyre Skeleton Jaw x8 from Pyre @ 0x482E0014 65.7 88.5 11.8
 give Pyre Skeleton Jaw > @giver
 
 # The Direlands Gear Knight invasion, by the Mana Siphon at 10.2S 75.1W (the Resistance Camp is at 12.3S 75.0W).

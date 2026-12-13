@@ -804,10 +804,14 @@ function K.step_in(id, list, gone)
 		local t0 = os.clock()
 		while os.clock() - t0 < 5 do
 			task.sleep(50)
+			local refused = K.refused and K.refused(t0 - 1)
 			if gone() then
 				return true, "into it"
 			elseif C.cancelled then
 				return false, "cancelled"
+			elseif refused then
+				nav.stop()
+				return false, refused
 			end
 			local here = me()
 			if here ~= nil and prev ~= nil then

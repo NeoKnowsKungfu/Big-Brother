@@ -3542,7 +3542,7 @@ function E.resume(why)
 	if not E.running or not E.paused then
 		return false
 	end
-	E.paused = false
+	E.paused, E.bb_paused = false, false
 	E.note("resumed: %s", why)
 	E.show_status()
 	if E.on_resume then
@@ -4317,6 +4317,14 @@ local function tick()
 	-- Paused (by the player, or a meta's /vt stop): the meta runs on, the macro does nothing.
 	if E.paused then
 		E.parked = true
+		-- Paused while Big Brother walks you (a trip, a quest script): still healed when hurt, the walk
+		-- stopping for the spell. Nothing else (no fights, buffs or loot: Big Brother has the controls).
+		if E.bb_paused and recharge.low("health", "Recharge-Norm-HitP") and can_heal() and E.can("heal")
+			and not in_portal_space() and (share("health") or 1) > 0 then
+			set_state("Healing")
+			heal_step(math.max(S.share("Recharge-Norm-HitP") + 0.1, S.share("Recharge-NoTarg-HitP")))
+			return
+		end
 		set_state("Paused")
 		__acx.sleep(500)
 		return

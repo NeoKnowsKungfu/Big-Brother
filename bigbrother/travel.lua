@@ -323,6 +323,24 @@ function HUB.network()
 	return V.through(portal)
 end
 
+-- A portal that won't take you ("You must complete a quest to interact with that portal", too low or high a
+-- level): heard, so the tries at it stop at once rather than going on while monsters hit you.
+V.refused_at, V.refused_why = -100, nil
+C.on("chat.line", function(e)
+	local t = string.lower(e.text or "")
+	if string.find(t, "teleported too recently", 1, true) then
+		C.too_recent_at = os.clock()
+	elseif string.find(t, "complete a quest to interact with that portal", 1, true) then
+		V.refused_at, V.refused_why = os.clock(), "that portal needs a quest you haven't done"
+	elseif string.find(t, "not high enough level", 1, true) or string.find(t, "too high a level", 1, true) or string.find(t, "level is too", 1, true) then
+		V.refused_at, V.refused_why = os.clock(), "that portal won't take your level"
+	end
+end)
+function V.refused_since(t)
+	return V.refused_at >= t and V.refused_why or nil
+end
+pcall(function() require("step").refused = V.refused_since end)
+
 -- Goes through a portal in sight. A portal takes whoever touches it, so the walk there may be all it
 -- needs; and the client refuses to use one while the character is still moving, so that is tried again.
 -- Answers true, or false and why.
@@ -341,7 +359,11 @@ function V.through(portal, before)
 		end
 	end
 	local why = nil
+	local began = os.clock()
 	for try = 1, USES do
+		if V.refused_since(began - 1) then
+			return false, V.refused_since(began - 1), "refused"
+		end
 		-- Touched on the way, or the use just made taking hold.
 		C.wait_for(function() return gone() or C.cancelled end, try == 1 and 1.5 or 5)
 		if C.cancelled then
@@ -564,11 +586,14 @@ function V.into(dg, block)
 		end
 		local before = C.arrivals()
 		P.entered = nil
-		local took, why = V.through(o, before)
+		local took, why, raw = V.through(o, before)
 		if C.cancelled then
 			return false, "cancelled"
 		elseif took and P.block(game.player.position) == block then
 			return true
+		elseif raw == "refused" then
+			-- (Trying again won't change the game's mind.)
+			return false, string.format("%s's entrance: %s", dg.name, tostring(why))
 		end
 		C.info("Travel: %s; trying %s's entrance again.", tostring(took and "the portal didn't lead inside" or why), dg.name)
 	end

@@ -5,7 +5,16 @@ local T = {}
 
 -- Asks Tank to do something; inside a task. Answers true and what it said, or false and why.
 function T.ask(service, args)
-	local ok, v = pawait(services.call(C.TANK, service, args))
+	-- Pyreal allows a plugin 20 service calls a second: over that, a moment's wait and once more.
+	local good, p = pcall(services.call, C.TANK, service, args)
+	if not good and string.find(tostring(p), "services a second", 1, true) then
+		task.sleep(1100)
+		good, p = pcall(services.call, C.TANK, service, args)
+	end
+	if not good then
+		return false, (string.gsub(tostring(p), "^.-:%d+: ", ""))
+	end
+	local ok, v = pawait(p)
 	if ok then
 		return true, v
 	end

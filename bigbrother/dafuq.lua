@@ -160,7 +160,10 @@ function DQ.died()
 	-- The timeline: the lines, with your vitals every 5 seconds between them.
 	local timeline, last_v = {}, -100
 	local vi = 1
-	for _, l in ipairs(lines) do
+	for n, l in ipairs(lines) do
+		if n % 40 == 0 then
+			C.breathe()
+		end
 		while vi <= #vit and vit[vi].at <= l.at do
 			if vit[vi].at - last_v >= 5 then
 				last_v = vit[vi].at
@@ -178,6 +181,7 @@ function DQ.died()
 	while #d > KEEP do
 		table.remove(d)
 	end
+	C.breathe()
 	store.character.bigbrother_dafuq = d
 	DQ.changed = true
 	C.say("DAFUQ: %s. The whole story is at the bottom of the Hunt tab.", (DQ.summary(lines, vit)[1] or "you died"))

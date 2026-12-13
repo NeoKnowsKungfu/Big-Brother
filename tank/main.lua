@@ -149,6 +149,9 @@ local BIGBROTHER = { allow = { "com.cyberchrist.bigbrother" } }
 services.offer("bb_pause", function()
 	if E.running and not E.paused then
 		E.pause("Big Brother has the character")
+		-- Paused for Big Brother, not for good: heals still go on (below, in the loop), so a trip through
+		-- monsters doesn't leave you standing there unhealed. (BigBrother.)
+		E.bb_paused = true
 		-- A meta runs on through a pause: not while BigBrother walks the character.
 		E.bb_meta = metas.meta ~= nil and metas.meta:running() == true
 		metas.stop()

@@ -2248,6 +2248,7 @@ local function cancel()
 	B.queue = {}
 	if QS.running ~= nil then
 		QS.stop()
+		pcall(SO.stop_all, "cancelled")
 		C.cancel()
 		C.say("Stopping the quest script.")
 		return
@@ -2263,16 +2264,24 @@ end
 
 -- Cancel All (Home tab): everything stops. Big Brother's job, buffing, Lazy Mode, Guide Me, the arrow, and Tank:
 -- following, hunting and monitoring.
+local cancel_all_at = -100
 local function cancel_all()
 	B.queue = {}
+	-- Pressed again and again: one round of asking Tank is enough (Pyreal allows 20 service calls a second).
+	local again = os.clock() - cancel_all_at < 3
+	cancel_all_at = os.clock()
 	SUP.guiding = nil
 	pcall(function() Z.stop() end)
 	pcall(QS.stop)
+	pcall(SO.stop_all, "cancelled")
 	C.cancel()
 	MK.clear_arrow()
 	pcall(function() nav.stop() end)
 	T.expect = { mode = "stopped", till = os.clock() + 20 }
 	pcall(SUP.labels)
+	if again then
+		return
+	end
 	C.spawn("main", function()
 		C.wait_for(function() return C.job == nil end, 8)
 		T.ask("bb_do", { what = "cancel_buff" })
@@ -2534,6 +2543,8 @@ local CLICKS = {
 	end,
 	cancel12 = cancel, cancel13 = cancel, cancel14 = function()
 		SO.set(false)
+		pcall(SO.stop_all, "cancelled")
+		pcall(function() require("qscript").stop() end)
 		cancel()
 	end,
 	so_add = function()

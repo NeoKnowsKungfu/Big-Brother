@@ -462,8 +462,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   - **Do All Ready:** every ready ribbon quest Big Brother has a script for, in one go: picks them all up in
     your Stronghold, does them a place at a time, comes back and hands them all in, then hands your ribbons to the
     Commendations Officer. One that fails is said and skipped; **Do It** carries it on from where it stopped.
-    Scripted so far, with their places from the game's world data: the eight Initiate quests (the Graveyard and
-    its Mhoire Armory, the Direlands Gear Knight invasion, the Dark Isle).
+    **Cancel** or **Cancel All** stops the whole run, and so does a death. While Big Brother walks you, Tank is
+    paused but still heals you. Scripted so far, with their places from the game's world data: the eight
+    Initiate quests (the open Graveyard, the Direlands Gear Knight invasion, the Dark Isle).
   - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
     Save a kill spot on the kill tasks and Lazy Mode can do them.
   - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per

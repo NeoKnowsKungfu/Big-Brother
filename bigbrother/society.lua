@@ -721,6 +721,17 @@ function SO.scripted_ready()
 	return out
 end
 
+-- Ends a Do All Ready run (a Cancel, a death).
+function SO.stop_all(why)
+	if SO.all_running then
+		SO.all_stop = why or "cancelled"
+	end
+end
+C.on("character.death", function()
+	SO.stop_all("you died")
+	pcall(function() require("qscript").stop() end)
+end)
+
 -- Do All Ready: every ready ribbon quest with a script. First all of them picked up (their givers are all in your
 -- Stronghold), then each done, a place at a time, then all handed in, and the ribbons to the Commendations Officer.
 -- One that fails is skipped (and said) and the rest go on.
@@ -768,8 +779,10 @@ function SO.do_all()
 	end
 	tell("Do All Ready: %d quests (%s). Picking them all up first.", #list, table.concat(names, ", "))
 	local ok_pick, ok_done, failed = {}, {}, {}
+	-- Cancel (Cancel, Cancel All) or a death ends the whole run, not only the quest under way.
+	SO.all_stop = nil
 	local function stopped()
-		return C.cancelled or QS.stopping
+		return C.cancelled or QS.stopping or SO.all_stop ~= nil
 	end
 	-- 1. Picked up: each giver talked to.
 	for _, x in ipairs(list) do
@@ -821,7 +834,8 @@ function SO.do_all()
 	end
 	done_all()
 	if stopped() then
-		tell("Do All Ready stopped: %d handed in. Do All Ready again carries on.", handed)
+		tell("Do All Ready stopped (%s): %d handed in. Do All Ready again carries on.", SO.all_stop or "cancelled", handed)
+		SO.all_stop = nil
 		return
 	end
 	tell("Do All Ready: %d of %d quests handed in.%s", handed, #list, #failed > 0 and (" Not: " .. table.concat(failed, "; ") .. ".") or "")
