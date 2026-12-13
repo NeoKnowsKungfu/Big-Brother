@@ -506,6 +506,9 @@ local PAGES = {
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
 				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }),
 				label("rq_script_words", DIM),
+				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
+					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt)", value = C.S.qs_fight_all == true },
+					ui.number{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
@@ -940,7 +943,7 @@ local function lil(t, x)
 		local n1, e1 = V.coords(MK.target.place)
 		local here = game.player.position
 		local n2, e2 = here and V.coords(here)
-		local far = (n1 and n2) and string.format(", %.0f m", math.sqrt((n1 - n2) ^ 2 + (e1 - e2) ^ 2) * 240) or ""
+		local far = (n1 and e1 and n2 and e2) and string.format(", %.0f m", math.sqrt((n1 - n2) ^ 2 + (e1 - e2) ^ 2) * 240) or ""
 		arrow = "Arrow: " .. string.sub(tostring(MK.target.label), 1, 80) .. far
 	end
 	put(portable, "p.", "p_arrow", "text", arrow)
@@ -3280,7 +3283,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 

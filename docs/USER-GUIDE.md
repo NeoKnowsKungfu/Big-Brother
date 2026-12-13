@@ -338,8 +338,14 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   again carries on from there; **Start Script Over** goes back to the first step. Scripted so far: Investigating
   the Societies (all three ways) and the three society initiations. **Go to the Test or Initiation** on the
   Conquest tab uses them, and follows a recruiter on to Jondor Torgren first.
+  - **Run past monsters:** on the way, a script doesn't stop for monsters unless you're hurt (below 60%, your
+    choice under **Hurt below**), so the quests' low monsters don't slow it down. Tick **Fight everything on the
+    way** to stop for each one instead.
+  - **Loot while doing quest scripts:** off by default (those monsters drop little); Tank's own looting setting
+    comes back when the script ends.
   - A script can also search a dungeon with Pyreal's own patrol (Hunting an area) for an item whose place isn't
-    known, where the server allows that.
+    known, where the server allows that, and go through a portal Big Brother has learned by its name (the
+    Subway's Graveyard portal, say).
   - Scripts are plain text, `questdata/scripts.txt` in Big Brother's folder, a step a line. More quests are a few
     lines each; see the top of that file.
 

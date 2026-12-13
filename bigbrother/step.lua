@@ -79,19 +79,34 @@ end
 
 -- Where a movement stuck (a door frame, a corner by a portal): not chosen again for a while, so a walk tried
 -- again goes another way rather than the same way into the same wall.
-local BAD_FOR, BAD_ROOM = 600, 1.5
-K.bad = {}
+-- Kept for the world between sessions (two weeks), so the Marketplace corner learned once stays learned.
+local BAD_FOR, BAD_ROOM = 14 * 86400, 1.5
+K.bad = nil
+local function bad_list()
+	if K.bad == nil then
+		local ok, v = pcall(function() return store.world.bigbrother_stuck end)
+		K.bad = {}
+		for _, b in ipairs(ok and type(v) == "table" and v or {}) do
+			if type(b) == "table" and tonumber(b.x) and tonumber(b.y) and os.time() - (tonumber(b.at) or 0) < BAD_FOR then
+				K.bad[#K.bad + 1] = b
+			end
+		end
+	end
+	return K.bad
+end
 function K.mark_bad(p)
 	if p ~= nil then
-		table.insert(K.bad, { x = p.x, y = p.y, z = p.z, at = os.clock() })
-		while #K.bad > 30 do
-			table.remove(K.bad, 1)
+		local list = bad_list()
+		table.insert(list, { x = p.x, y = p.y, z = p.z, at = os.time() })
+		while #list > 200 do
+			table.remove(list, 1)
 		end
+		pcall(function() store.world.bigbrother_stuck = list end)
 	end
 end
 local function bad_near(c)
-	local now = os.clock()
-	for _, b in ipairs(K.bad) do
+	local now = os.time()
+	for _, b in ipairs(bad_list()) do
 		if now - b.at < BAD_FOR and level(c, b) and dist(c, b) < BAD_ROOM then
 			return true
 		end
@@ -101,8 +116,8 @@ end
 K.bad_near = bad_near
 -- Whether the line a to b passes by where a movement stuck.
 local function bad_on(a, b)
-	local now = os.clock()
-	for _, p in ipairs(K.bad) do
+	local now = os.time()
+	for _, p in ipairs(bad_list()) do
 		if now - p.at < BAD_FOR and level(a, p) and pass(a, b, p) < BAD_ROOM then
 			return true
 		end

@@ -14,6 +14,8 @@
 --   give <Item> > <NPC> [@ place]        handed to them
 --   search <Item>                        Pyreal's own dungeon patrol (Hunting an area) until it is in sight;
 --                                        then picked up. For an item whose place isn't known.
+--   portal <name>                        through a portal Big Brother has learned, by its name (the Subway's
+--                                        Graveyard portal): for a place travel can't plan a way to
 --   have <Item>                          stops the script if it isn't in the pack
 --   recall                               /ls, to your lifestone
 --   wait <seconds>
@@ -176,10 +178,19 @@ QS.npc_place = npc_place
 -- Walking, and fighting on the way ---------------------------------------------------------------------
 
 local T = function() return require("tank") end
--- A monster close enough to be fighting you.
-local function attacked()
-	return first({ monster = true, within = 6 }) ~= nil
+-- Whether to stop and fight on the way: with "fight everything on the way" (qs_fight_all), a monster close
+-- enough to be fighting you; else (the default) only once you're hurt, so the quest's low monsters are run past.
+local function hurt()
+	local h = game.player.health
+	return h ~= nil and (h.max or 0) > 0 and h.current < h.max * (tonumber(C.S.qs_hurt) or 60) / 100
 end
+local function attacked()
+	if first({ monster = true, within = 6 }) == nil then
+		return false
+	end
+	return C.S.qs_fight_all == true or hurt()
+end
+QS.attacked = attacked
 -- Tank fights what is about, until nothing is left near for a few seconds.
 local function fight(why)
 	say("fighting (%s).", why)
@@ -479,6 +490,43 @@ function DO.recall()
 	end)
 	return ok, why
 end
+-- Through a learned portal by its name: to where it stands (another floor, the Subway), then through it.
+function DO.portal(s)
+	local P, V = require("portals"), require("travel")
+	local want, best, rank = low(s.a), nil, nil
+	for _, k in ipairs(P.list()) do
+		local short = low(P.short(k.name))
+		if string.find(short, want, 1, true) or string.find(low(k.name), want, 1, true) then
+			local n = (short == want or low(k.name) == want) and 0 or #short
+			if rank == nil or n < rank then
+				best, rank = k, n
+			end
+		end
+	end
+	if best == nil then
+		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
+	end
+	local ok, why = false, nil
+	local ran, busy = C.run("quest script: " .. best.name, function()
+		local R = require("restock")
+		if P.block(game.player.position) ~= P.block(best.from) and P.block(best.from) ~= R.MARKET then
+			-- (Not in the Marketplace: travel there first; V.learned would recall to the Marketplace.)
+			V.to(best.from, function()
+				local o = first({ class = "Portal", name = best.name, sort = "distance", within = 30 })
+				return o ~= nil
+			end)
+		end
+		if C.cancelled then
+			return "stay"
+		end
+		ok, why = V.learned(best)
+		return "stay"
+	end)
+	if not ran then
+		return false, tostring(busy)
+	end
+	return ok, why
+end
 function DO.wait(s)
 	task.sleep(s.n * 1000)
 	return true
@@ -547,6 +595,10 @@ function QS.run(sc)
 		return false
 	end
 	QS.running, QS.stopping = sc.name, false
+	-- Looting while the script runs as chosen (off by default: the quests' monsters drop little); put back after.
+	local T = require("tank")
+	local looting = T.values and T.values.EnableLooting
+	pcall(T.set, "EnableLooting", C.S.qs_loot == true)
 	local i = at_of(sc.name)
 	if i > #sc.steps then
 		i = 1
@@ -580,6 +632,9 @@ function QS.run(sc)
 		tell("%s is done.", sc.name)
 		pcall(function() ui.toast(sc.name .. " is done.", 8) end)
 		done = true
+	end
+	if looting ~= nil then
+		pcall(T.set, "EnableLooting", looting)
 	end
 	QS.running, QS.stopping = nil, false
 	QS.changed = true

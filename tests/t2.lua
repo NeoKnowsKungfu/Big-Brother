@@ -825,11 +825,13 @@ local QSx=require("qscript");ok(has("USE 996") and QSx.status:find("Investigatin
 local RQy=require("retail");ok(type(RQy.picked)=="table" and RQy.picked.title=="Radiant Blood Initiation","the quest shown under Quests");QSx.start_over("Investigating the Societies / Radiant Blood");QSx.start_over("Radiant Blood Initiation")
 local e0=#(C.errors or {});N("tabs").selected=9;pump(40);N("tabs").selected=11;pump(20);ok(#(C.errors or {})==e0 and not has("Something went wrong"),"no window errors with it picked")
 ok(C.job==nil,"and stops there");W[#W]=nil;W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
-do local Tx=require("tank");local old=Tx.values.AttackDistance;Tx.values.AttackDistance=0.25;LOG={};ok(Tx.warn_range(true) and has("attack range is 60 m"),"an attack range of 60 m is warned of")
-Tx.values.AttackDistance=25/240;ok(not Tx.warn_range(true),"25 m isn't");Tx.values.AttackDistance=old
+do local Tx=require("tank");local old=Tx.values.AttackDistance;Tx.values.AttackDistance=0.25;LOG={};ok(not Tx.warn_range(true) and not has("attack range"),"set by a drag: not said at once")
+Tx.range_due=os.time();ok(Tx.warn_range(false) and has("attack range is 60 m"),"said once it settles: 60 m is warned of")
+LOG={};Tx.values.AttackDistance=50/240;for _=1,6 do Tx.warn_range(true) end;Tx.values.AttackDistance=36/240;Tx.range_due=os.time();Tx.warn_range(false);ok(#LOG==1 and has("is 36 m"),"a drag says one line, with where it ended")
+Tx.values.AttackDistance=25/240;Tx.range_due=os.time();ok(not Tx.warn_range(false),"25 m isn't");Tx.values.AttackDistance=old
 local Rpx=require("report");ok(Tx.FAR==35,"over 35 m is far") end
 do local QSx=require("qscript");local opi=game.player_int;game.player_int=function() return 0 end
-local sc=QSx.find("Investigating the Societies","Radiant Blood");ok(sc and #sc.steps==7 and sc.steps[3].op=="kill" and sc.steps[3].at.cell==0x4A2D0034 and sc.steps[5].a=="Blight Lictor's Head" and sc.steps[5].b=="Jawaq ibn Janath","the Radiant Blood way of Investigating the Societies, read")
+local sc=QSx.find("Investigating the Societies","Radiant Blood");ok(sc and #sc.steps==8 and sc.steps[2].op=="portal" and sc.steps[2].a=="Graveyard" and sc.steps[4].op=="kill" and sc.steps[4].at.cell==0x4A2D0034 and sc.steps[6].a=="Blight Lictor's Head" and sc.steps[6].b=="Jawaq ibn Janath","the Radiant Blood way of Investigating the Societies, read")
 local ri=QSx.find("Radiant Blood Initiation");ok(ri and ri.steps[1].unless=="Jondor Torgren" and ri.steps[3].op=="useon" and ri.steps[3].b=="Locked Door","the initiation, read")
 ok(QSx.parse_place("65.3S 42.3W").ns<-65,"map coordinates read")
 -- The whole Investigating the Societies, Radiant Blood way, against a pretend world.
@@ -845,12 +847,14 @@ require("tank").ask=function(svc,a) if svc=="bb_do" and a.what=="hunt" and not C
 items=setmetatable({move=function(id) return P(.3,function() for i,x in ipairs(W) do if x.id==id then table.remove(W,i);PACK[#PACK+1]={id=id,name=x.name};L("TOOK "..x.name) end end;return true end) end,
  give=function(id,to) return P(.3,function() for i,x in ipairs(PACK) do if x.id==id then table.remove(PACK,i);L("GAVE "..x.name.." TO "..to) end end
   if to==902 then PACK[#PACK+1]={id=920,name="Radiant Blood Letter of Introduction"} elseif to==903 then PACK[#PACK+1]={id=921,name="Tenets of the Radiant Blood"} end;return true end) end},{__index=oitems})
+local Px,Vx=require("portals"),require("travel");local opl,olr=Px.list,Vx.learned;Px.list=function() return {{name="Graveyard",from={cell=0x01C90111,x=64,y=-76,z=-6}},{name="Portal to Graveyard Fake",from={cell=0x57560108,x=1,y=1,z=1}}} end
+Vx.learned=function(k) L("PORTAL "..k.name);return true end
 LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
 ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
-ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil,"and the script is done")
+ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil and has("PORTAL Graveyard"),"and the script is done (through the Graveyard portal)")
 -- Stopped partway, it carries on from where it stopped.
 PACK={};LOG={};CORPSE=nil;for i=#W,1,-1 do if W[i].id>=900 and W[i].id<=999 then table.remove(W,i) end end;obj(901,"Jondor Torgren")
-task.spawn(function() QSx.run(sc) end);pump(200);ok(QSx.status:find("stopped at step 2",1,true) and QSx.step_of(sc.name)==2,"Jawaq not about: stops at step 2 and keeps its place: "..QSx.status)
+task.spawn(function() QSx.run(sc) end);pump(200);ok(QSx.status:find("stopped at step 3",1,true) and QSx.step_of(sc.name)==3,"Jawaq not about: stops at step 3 and keeps its place: "..QSx.status);Px.list,Vx.learned=opl,olr
 game.inventory.items,game.world.find,game.world.first,items,act.use=oinv,owf,ofirst,oitems,ouse;require("tank").ask=oask;game.player_int=opi
 for i=#W,1,-1 do if W[i].id>=900 and W[i].id<=999 then table.remove(W,i) end end;QSx.start_over(sc.name);pump(3) end
 do local QSx=require("qscript");local ri=QSx.find("Radiant Blood Initiation");local PACK={}
@@ -892,4 +896,13 @@ fire("ui.changed",{id="update_every",value="Every day"});pump(3);ok(C.S.update_e
 local onet=net;local n=0;net={fetch=function() n=n+1;return P(.2,function() return true,{status=200,body='[{"tag_name":"v2.0.0","draft":false}]'} end) end}
 LOG={};click("update_check2");pump(15);ok(n==1 and has("is the newest"),"Check for Updates Now asks GitHub at once");pump(5);ok(N("update_words").text:find("Last checked",1,true),"and says when: "..tostring(N("update_words").text))
 net=onet;C.S.update_every=was;C.save();N("tabs").selected=1;pump(3) end
+do local QSx=require("qscript");local oh=ME.health;MONSTER=true;C.S.qs_fight_all=false;C.S.qs_hurt=60
+ME.health={current=90,max=100};ok(not QSx.attacked(),"run past: a monster by you, and you aren't hurt: keep going")
+ME.health={current=50,max=100};ok(QSx.attacked(),"hurt (under 60%): stop and fight")
+ME.health={current=90,max=100};C.S.qs_fight_all=true;ok(QSx.attacked(),"fight everything on the way: stop and fight");C.S.qs_fight_all=false
+MONSTER=nil;ME.health=oh
+local Tx=require("tank");local sets={};local os2=Tx.set;Tx.set=function(n,v) sets[#sets+1]=n.."="..tostring(v) end;local ol=Tx.values.EnableLooting;Tx.values.EnableLooting=true;C.S.qs_loot=false
+task.spawn(function() QSx.run({name="t",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(10)
+ok(sets[1]=="EnableLooting=false" and sets[#sets]=="EnableLooting=true","no looting while a quest script runs (as chosen), and back after: "..table.concat(sets," "))
+Tx.set=os2;Tx.values.EnableLooting=ol end
 print("pass",pass,"fail",fail)

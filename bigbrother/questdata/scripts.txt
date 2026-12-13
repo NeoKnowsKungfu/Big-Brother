@@ -1,10 +1,12 @@
 # Quest scripts, for Big Brother's quest-script runner (qscript.lua says what each step does).
 # A block starts "@@ <quest title>" (or "@@ <title> / <way>" for a quest done more than one way), then a step a
 # line. Places: "0x00BA0231 202.2 -112.0 -24.0" (a cell and offset, from the ACEmulator project's world data)
-# or "65.3S 42.3W". An NPC's place comes from places.txt when none is given.
+# or "65.3S 42.3W". An NPC's place comes from places.txt when none is given. "portal <name>" goes through a
+# portal Big Brother has learned (the Graveyard is reached by the Subway's Graveyard portal).
 
 @@ Investigating the Societies / Radiant Blood
 talk Jondor Torgren
+portal Graveyard
 talk Jawaq ibn Janath
 kill Blight Lictor @ 0x4A2D0034 147.424 89.255 0.01
 loot Blight Lictor's Head from Blight Lictor
@@ -14,6 +16,7 @@ give Tenets of the Radiant Blood > Jondor Torgren
 
 @@ Investigating the Societies / Celestial Hand
 talk Jondor Torgren
+portal Graveyard
 talk Candrus Steady-Hand
 kill Blight Spirit x8 @ 0x462C0018 62.0 177.0 0.04
 talk Candrus Steady-Hand
@@ -22,6 +25,7 @@ give Principles of the Celestial Hand > Jondor Torgren
 
 @@ Investigating the Societies / Eldrytch Web
 talk Jondor Torgren
+portal Graveyard
 talk Kousu Temo
 kill Large Blight Rat @ 0x482F011F 43.67 69.36 -20.79
 loot Blight Rat Key from Large Blight Rat

@@ -393,7 +393,16 @@ T.FAR = 35
 local range_warned = false
 function T.warn_range(now)
 	local m = (tonumber(T.values.AttackDistance) or 0) * 240
-	if m > T.FAR and (now or not range_warned) then
+	if now then
+		-- Set by the player: said once the slider has settled (3 seconds), not for every step of a drag.
+		T.range_due = os.time() + 3
+		return false
+	end
+	local due = T.range_due ~= nil and os.time() >= T.range_due
+	if due then
+		T.range_due = nil
+	end
+	if m > T.FAR and (due or not range_warned) then
 		range_warned = true
 		C.say("Your attack range is %d m. Monsters that far off become targets, and one out of sight is walked to through whatever is in between, pulling more. About 25 m suits a mage (Hunting tab, Attack range).", math.floor(m + 0.5))
 		return true
