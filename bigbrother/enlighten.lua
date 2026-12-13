@@ -564,6 +564,9 @@ local function after(origin)
 		task.sleep(2000)
 		pcall(function() require("death").logout() end)
 	end
+	if C.S.so_after_enl then
+		require("society").set(true)
+	end
 	local lvl = tonumber(C.S.enl_resume) or 0
 	if lvl > 0 then
 		C.S.enl_resume_due = true

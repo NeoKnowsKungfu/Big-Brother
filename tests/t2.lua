@@ -790,4 +790,27 @@ ok(ENx.status:find("1 aura ranks bought, then stopped",1,true) and ENx.status:fi
 LOG={};click("en_go");pump(2);ok(has("Press it again within 10 seconds") and not ENx.running,"Enlighten Now asks for a second press");C.cancel();pump(3)
 C.S.enl_seen=0;PI[390]=1;ENx.note();ok(#C.S.enl_history>=1 and C.S.enl_history[#C.S.enl_history].n==1 and C.S.enl_history[#C.S.enl_history].at~=nil and ENx.head():find("Enlightenment 1.",1,true),"a new enlightenment noted, with when: "..ENx.head())
 game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level=opi,oinv,oitems,oconf,olum,olvl;W[#W]=nil;W[#W]=nil;PI[390]=0;C.S.enl_seer=nil;C.S.restock_auto=ora;N("tabs").selected=1;pump(3) end
+do local SOx=require("society");local RQx=require("retail");files.package=function(p) return slurp(dir.."/"..p) end
+local opi,oinv,oitems=game.player_int,game.inventory.items,items
+local PI={[288]=0};game.player_int=function(k) return PI[k] end
+local r,at,due=SOx.rank_of(97);ok(r.title=="Initiate" and not due,"rank 97: Initiate, no test yet")
+r,at,due=SOx.rank_of(98);ok(r.title=="Initiate" and due and r.test=="Adept Test","rank 98: the Adept Test is due")
+r=SOx.rank_of(301);ok(r.title=="Knight" and SOx.to_test(301)==297,"rank 301: Knight, 297 to the Lord Test");ok(SOx.rank_of(1001).title=="Master","1001: Master")
+ok(SOx.mine()==nil and SOx.next_words():find("Join",1,true),"not in a society: join")
+PI[288]=150;local s1,n1=SOx.mine();ok(s1.name=="Eldrytch Web" and n1==150 and C.S.so_society=="Eldrytch Web","Eldrytch Web, rank 150, remembered")
+task.spawn(RQx.load);pump(5)
+local qs=SOx.quests(150);ok(#qs==13,"an Adept may do the Initiate and Adept ribbon quests: "..#qs)
+local dd;for _,it in ipairs(qs) do if it.q.title=="Dark Isle Delivery" then dd=it.q end end
+ok(dd and SOx.giver(dd,s1)=="Aisley Swiftfoot","Dark Isle Delivery's giver in the Eldrytch Web: "..tostring(dd and SOx.giver(dd,s1)))
+ok(SOx.place_of("Commendations Officer",s1).cell==12059109,"the Eldrytch Web's Commendations Officer")
+local Qx=require("quests");task.spawn(SOx.add_dailies);pump(5);local e=Qx.find("own:Dark Isle Delivery");ok(e and e.who:find("Aisley Swiftfoot",1,true) and e.npc and e.npc.cell==12059247,"society quests added to Dailies with their giver: "..tostring(e and e.who))
+local RIB=60;game.inventory.items=function() local o=oinv();if RIB>0 then o[#o+1]={id=990,name="Eldrytch Web Commendation Ribbon",stack=RIB} end;return o end
+W[#W+1]=O{id=991,name="Commendations Officer",class="Npc",_d=2}
+items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);local took=math.min(RIB,50);RIB=RIB-took;PI[288]=PI[288]+took;if RIB>0 then task.after(100,function() fire("chat.line",{text="Commendations Officer tells you, \"You have turned in the maximum number of Commendation Ribbons allowed for your rank this day.\""}) end) end;return true end) end},{__index=oitems})
+LOG={};C.S.so_window=nil;C.S.so_log=nil;task.spawn(SOx.hand_in);pump(80)
+local lg=C.S.so_log and C.S.so_log[#C.S.so_log]
+ok(has("GIVE 990 TO 991") and lg and lg.gave==50 and lg.from==150 and lg.to==200,"ribbons handed in and logged, rank before and after: "..tostring(lg and (lg.gave.." "..lg.from.." "..lg.to)))
+ok(SOx.window().full==true and SOx.status:find("+50",1,true),"the Officer's limit noted: "..SOx.status)
+LOG={};click("so_log");pump(2);ok(has("Society hand-in") and has("rank 150 to 200 (+50)"),"Show Hand-ins")
+game.player_int,game.inventory.items,items=opi,oinv,oitems;W[#W]=nil;C.S.so_window=nil;pump(3) end
 print("pass",pass,"fail",fail)

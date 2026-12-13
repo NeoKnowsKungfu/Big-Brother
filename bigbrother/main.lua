@@ -40,6 +40,7 @@ local AU = require("augs")
 local MK = require("mk")
 local MU = require("mule")
 local EN = require("enlighten")
+local SO = require("society")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -202,7 +203,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder" },
-				{ { text = "Conquest", color = ACCENT }, "Conquest's dailies and Lazy Mode; ConQUESTS; enlightenment; the bank; your character" },
+				{ { text = "Conquest", color = ACCENT }, "Conquest's dailies and Lazy Mode; ConQUESTS; enlightenment and your society; the bank; your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -577,6 +578,16 @@ local PAGES = {
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
 				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
+			box("Society",
+				label("so_head", ACCENT),
+				ui.list{ id = "so_quests", columns = { { title = "Ribbon quest", grow = 1 }, { title = "Rank", width = 9 }, { title = "Ribbons", width = 7 }, { title = "Status", width = 12 } }, rows = {}, height = 7 },
+				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] } },
+				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
+				ui.toggle{ id = "so_after_enl", text = "Turn Society Mode on after enlightening", value = C.S.so_after_enl == true },
+				buttons({ "so_add", "Add My Society Quests to Dailies" }, { "so_hand", "Hand In Ribbons" }, { "so_promote", "See the Promotions Officer" }),
+				buttons({ "so_test", "Go to the Test or Initiation" }, { "so_log", "Show Hand-ins" }, { "cancel14", "Cancel" }),
+				label("so_status", DIM),
+				hint("Ranks: Adept's test comes due at rank 98, Knight's at 298, Lord's at 598, Master's at 998 (retail's numbers). Each hand-in is logged with the rank before and after, so Show Hand-ins tells what the server gives. The tests and the quests Lazy Mode can't do are yours to do.")),
 			box("Bank",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
@@ -1107,6 +1118,22 @@ local function refresh()
 		EN.load()
 	end
 	set("en_head", "text", EN.head())
+	set("so_head", "text", SO.next_words())
+	set("so_status", "text", SO.status)
+	set("so_mode", "value", SO.on)
+	do
+		local RQ = require("retail")
+		local _, n = SO.mine()
+		local rows = {}
+		if RQ.ready then
+			for _, it in ipairs(SO.quests(n)) do
+				local st = RQ.status(it.q)
+				local rib = string.match(it.q.reward or "", "Commendation Ribbon %(x(%d+)%)") or (it.q.title == "Commendation Ribbon Recovery" and "up to 25") or "-"
+				rows[#rows + 1] = { it.q.title, SO.RANKS[it.tier].title, rib, st }
+			end
+		end
+		set_rows("so_quests", rows)
+	end
 	set("en_status", "text", EN.status)
 	local mark = tostring(P.lines) .. #P.lines
 	if mark ~= lines_shown then
@@ -2360,7 +2387,50 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
-	cancel12 = cancel, cancel13 = cancel,
+	cancel12 = cancel, cancel13 = cancel, cancel14 = function()
+		SO.set(false)
+		cancel()
+	end,
+	so_add = function()
+		C.spawn("society", function()
+			require("retail").load()
+			SO.add_dailies()
+		end)
+	end,
+	so_hand = function()
+		C.spawn("society", SO.hand_in)
+	end,
+	so_promote = function()
+		C.spawn("society", SO.promote)
+	end,
+	so_test = function()
+		C.spawn("society", function()
+			require("retail").load()
+			local s, n = SO.mine()
+			if s == nil then
+				SO.go_quest((C.S.so_join or C.S.so_society or SO.NAMES[1]) .. " Initiation")
+			else
+				local r = SO.rank_of(n)
+				if r.test ~= nil then
+					SO.go_quest(r.test)
+				else
+					C.say("Society: you're a Master; there's no test left.")
+				end
+			end
+		end)
+	end,
+	so_log = function()
+		local log = C.S.so_log or {}
+		if #log == 0 then
+			C.say("Society: no hand-ins logged yet.")
+			return
+		end
+		for i = math.max(1, #log - 9), #log do
+			local h = log[i]
+			C.say("Society hand-in %s: %d ribbons, rank %d to %d (+%d)%s", os.date("%b %d %H:%M", h.at), h.gave or 0, h.from or 0, h.to or 0,
+				(h.to or 0) - (h.from or 0), h.said and (". " .. h.said) or "")
+		end
+	end,
 	en_buy = function()
 		C.spawn("enlighten", function()
 			AU.load()
@@ -3149,7 +3219,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -3431,6 +3501,8 @@ C.on("ui.changed", function(e)
 		C.save()
 		if id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
+		elseif id == "so_mode" then
+			SO.set(e.value == true)
 		elseif id == "enl_auto" then
 			C.say(e.value and "Enlighten automatically is on: at level 275 while hunting, with everything in hand, Big Brother buys the auras left and enlightens you. This can't be undone." or "Enlighten automatically is off.")
 		elseif id == "enl_seer" or id == "enl_resume" or id == "enl_after" then
@@ -3725,6 +3797,7 @@ C.spawn("main", function()
 				try("Fellowship", F.tick)
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
+				try("Society", SO.tick)
 				try("Window", refresh_home)
 				-- The window's pages, while it's open (and now and then while it's closed, so they're right when it opens).
 				local seen = SUP.main_open or turn % 10 == 0

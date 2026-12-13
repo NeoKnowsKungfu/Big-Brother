@@ -385,6 +385,21 @@ Conquest's own content, kept up to date by hand as the server changes.
     or log out. **Then hunt again at level** starts hunting once you reach that level (0 is off).
   - **Enlighten automatically** (off by default): while you're hunting at level 275 with everything in hand,
     Big Brother does all of the above by itself.
+- **Society:** your society (Celestial Hand, Eldrytch Web or Radiant Blood), your rank and its number, how
+  many more to the next test, the ribbons in your pack and handed in this 20-hour window, and the ribbon quests
+  your rank may do, with their timers. Enlightenment asks for Master and takes your society away; this works you
+  back up.
+  - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
+    Save a kill spot on the kill tasks and Lazy Mode can do them.
+  - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per
+    20 hours. **See the Promotions Officer** once you've done a test. **Go to the Test or Initiation** takes you
+    to the quest you need next (your society's Initiation when you aren't in one, under Society to join).
+  - **Society Mode:** hands in ribbons, sees the Promotions Officer when a test is due, and runs the ready
+    society kill tasks you've saved a kill spot for, with Lazy Mode. The tests and everything else are yours.
+    **Turn Society Mode on after enlightening** starts it after the Font.
+  - The rank numbers are retail's (tests due at 98, 298, 598 and 998; Master at 1001; 50, 100, 150 and 200
+    ribbons per 20 hours). **Show Hand-ins** lists each hand-in with the rank before and after, to check them
+    against the server.
 - **Bank and character:** your balance and the server's character commands.
 
 ---

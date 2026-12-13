@@ -398,6 +398,10 @@ function Q.unhide_all()
 	end
 	save()
 end
+-- Saves fields on a daily (its NPC and who they are, say), as the player's own buttons do.
+function Q.set_info(key, fields)
+	change({ key = key }, fields)
+end
 function Q.mark_entry_done(e)
 	change(e, { done = os.time() })
 end
