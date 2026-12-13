@@ -1,4 +1,5 @@
-# 2.5: built for slower PCs (Big Brother 2.5.0, Tank 0.3.0+bb76)
+# 2.5: built for slower PCs (Big Brother 2.5.1, Tank 0.3.0+bb77)
+- Looting fellows' kills (and others'): a corpse isn't given up on because you were moving. Tank waits for you to stop and goes for it then (it used to drop one corpse after another, several a second, "cannot reach: player_moving"). A corpse it can't reach gets two more tries 20 s apart before it's left.
 - Every part of Big Brother and Tank is now tested as a slower PC would run it, on a full-size level 300 character (1,122 spells, 150 buffs on, 300 items, 600 quests): any step that would run past Pyreal's 4 ms budget fails the tests before a build goes out. What it found is fixed:
 - Long lists (your dailies and quests, Go There results, portals, scanned items, society quests) are sorted in pieces with pauses between, not in one go.
 - Places (people, officers, quest givers) are looked up in places.txt with one quick search each and remembered, not by going over its 8,000 lines.

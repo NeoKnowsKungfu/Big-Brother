@@ -2506,12 +2506,44 @@ local function loot_step(corpse)
 	local c = corpses[corpse.id]
 	local ok, why = approach(corpse, math.max(S.metres("CorpseApproachRange-Min"), 1), monster_close)
 	if not ok then
+		-- (BigBrother) You moving the character (`player_moving`) says nothing of the corpse: the walk waits for you to
+		-- stop and is tried again, the corpse kept (it was given up on at once, and the next corpse tried, and the
+		-- next, eight in a second). Said once a corpse.
+		if why == "player_moving" then
+			c.moving_since = c.moving_since or os.clock()
+			local waited = os.clock() - c.moving_since
+			if not c.said_moving then
+				c.said_moving = true
+				E.logk("Loot", "%s: waiting for you to stop moving", corpse.name or "the corpse")
+			end
+			if waited > 15 then
+				-- Still moving after 15 s: the corpse waits 20 s, and the next one is tried meanwhile.
+				c.moving_since, c.said_moving = nil, nil
+				looted[corpse.id] = os.clock() + 20
+				E.logk("Loot", "%s: still moving after 15 s; trying it again in 20 s", corpse.name or "the corpse")
+			elseif waited > 6 and not c.stopped_once then
+				-- (A run of Tank's own left going, not yours: stopped once.)
+				c.stopped_once = true
+				nav.stop()
+			end
+			__acx.sleep(700)
+			return
+		end
+		c.moving_since = nil
 		if why ~= "stopped" and why ~= "walking" then
-			E.logk("Loot", "cannot reach %s: %s", corpse.name or "the corpse", tostring(why))
 			if why == "stuck" then
 				unstick()
 			end
-			looted[corpse.id] = true
+			-- A corpse that can't be reached now gets a break and is tried again (twice), not given up on the first
+			-- time: you may be looting it for something.
+			c.unreached = (c.unreached or 0) + 1
+			if c.unreached >= 3 then
+				E.logk("Loot", "cannot reach %s: %s (3 tries): left", corpse.name or "the corpse", tostring(why))
+				looted[corpse.id] = true
+			else
+				E.logk("Loot", "cannot reach %s: %s; trying again in 20 s", corpse.name or "the corpse", tostring(why))
+				looted[corpse.id] = os.clock() + 20
+			end
 		end
 		return
 	end
