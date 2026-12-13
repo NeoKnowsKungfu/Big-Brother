@@ -373,6 +373,14 @@ end
 local last_found = 20
 function M.find(filter, pred)
 	now()
+	-- (BigBrother) The search itself is the host's, and a crowd's is slow on a slower PC: with half the entry's time
+	-- gone already (by Pyreal's clock), it is made in a fresh one.
+	if work > 0 and task.budget_left ~= nil then
+		local ok, left = pcall(task.budget_left)
+		if ok and type(left) == "number" and left < 2 then
+			pause()
+		end
+	end
 	-- A search of a crowded place is big: a fresh entry first when this one has no room for one as big as the last.
 	M.cost(FIND + last_found)
 	work = work - FIND - last_found

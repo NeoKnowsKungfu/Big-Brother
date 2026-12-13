@@ -1,4 +1,6 @@
-# 2.5: built for slower PCs (Big Brother 2.5.2, Tank 0.3.0+bb77)
+# 2.5: built for slower PCs (Big Brother 2.5.3, Tank 0.3.0+bb78)
+- Two more of Pyreal's time-budget stops on slower PCs, from a player's log: looking over a field of corpses (each one's appraisal is now counted, and asked for over several frames) and arming at the start of a run (in a frame of its own). A search of a crowd is made in a fresh frame when half the frame is gone.
+- Stacking: an item the game won't merge (Burning Coal of two makes) is left 30 minutes instead of being tried again every minute and a half.
 - Walking to a person (a quest giver, the augmentation gem collector, a society officer, a shopkeeper): Big Brother stops beside them, about 2 m away, ready to talk, instead of running on into them. (Where people stand comes from the game's world data, which is their very spot.) This goes for every walk, Go There, quest scripts, Do It and the rest.
 - Looting fellows' kills (and others'): a corpse isn't given up on because you were moving. Tank waits for you to stop and goes for it then (it used to drop one corpse after another, several a second, "cannot reach: player_moving"). A corpse it can't reach gets two more tries 20 s apart before it's left.
 - Every part of Big Brother and Tank is now tested as a slower PC would run it, on a full-size level 300 character (1,122 spells, 150 buffs on, 300 items, 600 quests): any step that would run past Pyreal's 4 ms budget fails the tests before a build goes out. What it found is fixed:

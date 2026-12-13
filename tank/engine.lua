@@ -505,6 +505,8 @@ end
 -- The weapon the macro fights with: one already wielded, else the first melee weapon, else the
 -- first missile weapon (and its ammunition) from the pack.
 function E.arm()
+	-- (Arming reads the whole pack: in a frame of its own, not after the spell book's. BigBrother.)
+	__acx.alone()
 	local me = game.player.id
 	local weapon = nil
 	local caster = E.mage_caster()
@@ -2383,6 +2385,8 @@ local function ask_corpses()
 		if not o.appraised and looted[o.id] == nil and (own or others)
 			and (corpse_asked[o.id] == nil or os.clock() - corpse_asked[o.id] > 10) then
 			corpse_asked[o.id] = os.clock()
+			-- (A host call: counted, so a field of corpses is asked over several frames. BigBrother.)
+			__acx.cost(10)
 			act.appraise(o.id)
 		end
 	end

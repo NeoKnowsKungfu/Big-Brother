@@ -224,11 +224,14 @@ end
 -- kind, the main pack's after the side packs' order, so the one partial stack left is the
 -- top-most (which the game uses first). Items of one name that do not stack are left. One merge a
 -- step. Answers a line when it merged.
+-- (BigBrother) Kinds the server wouldn't merge (Burning Coal of two makes, say): left 30 minutes, not tried again
+-- every time round.
+local refused = {}
 function P.stack_step()
 	local kinds, order = {}, {}
 	for _, e in __acx.ipairs(in_packs()) do
 		local it = e.item
-		if (it.max_stack or 1) > 1 then
+		if (it.max_stack or 1) > 1 and not (refused[it.name or ""] ~= nil and os.clock() < refused[it.name or ""]) then
 			local k = it.name or ""
 			if kinds[k] == nil then
 				kinds[k] = {}
@@ -248,6 +251,9 @@ function P.stack_step()
 				if from.id ~= into.id then
 					local n = math.min(room, from.stack or 1)
 					local ok, why = __acx.pawait(items.merge(from.id, into.id, n))
+					if not ok then
+						refused[k] = os.clock() + 1800
+					end
 					return ok and string.format("stacked %d %s", n, k) or string.format("stacking %s: %s", k, tostring(why))
 				end
 			end
