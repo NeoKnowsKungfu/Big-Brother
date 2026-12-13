@@ -1168,7 +1168,16 @@ local function refresh()
 	set("so_mode", "value", SO.on)
 	do
 		local rows, at = {}, nil
+		local society_shown = PAGE.conquest ~= nil and win:get("tabs").selected == PAGE.conquest and (SUP.cq_tab or 1) == 1
+		if not RQ.ready and society_shown and os.clock() - (SUP.rq_kick or -100) > 5 then
+			-- The quest list loads in the background; this page starts it, rather than waiting for another to.
+			SUP.rq_kick = os.clock()
+			C.spawn("retail", RQ.load)
+		end
 		SUP.so_shown = SO.my_quests()
+		if not RQ.ready then
+			rows[1] = { { text = "Loading the quest list...", color = DIM }, "", "", "", "" }
+		end
 		for i, it in ipairs(SUP.so_shown) do
 			if SUP.so_pick ~= nil and it.q.title == SUP.so_pick then
 				at = i

@@ -1,4 +1,5 @@
-# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.2, Tank 0.3.0+bb70)
+# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.3, Tank 0.3.0+bb70)
+- The Society page's quest list could stay empty all session: the quest list's load, once cut short (by Pyreal's time budget, say), was never tried again. A load cut short now starts over, and the Society page starts it itself ("Loading the quest list..." while it reads).
 - Travel to someone inside a dungeon (Drocogst in the Radiant Blood Stronghold) goes to the dungeon's entrance, through it, and on inside. It had taken the inside for a spot far off on the map and set off on a long walk. Big Brother now knows which dungeon each of 245 insides is, from who stands in it.
 - Portals: Big Brother runs straight in, round walls as Pyreal walks, and only goes the careful way (a spot clear of the others, then in) when another portal is about to be touched on the way.
 - The Conquest tab has pages of its own: Society, Enlightenment, Dailies, ConQUESTS, and Bank and Character, each with room, instead of one long page.

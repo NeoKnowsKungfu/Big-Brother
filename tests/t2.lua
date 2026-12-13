@@ -953,4 +953,15 @@ do local SOq=require("society");local RQq=require("retail");local opi=game.playe
  fire("ui.changed",{id="daily_filter",value="Not society quests"});pump(3);r=N("dailies").rows;local none=true;for _,x in ipairs(r) do local t=type(x[1])=="table" and x[1].text or x[1];if SOq.is_society(t) then none=false end end
  ok(none,"Dailies: Show Not society quests leaves them out");fire("ui.changed",{id="daily_filter",value="Everything"});pump(3)
  game.player_int=opi end
+do local RQz=require("retail");local ol,orr,ola=RQz.list,RQz.ready,RQz.loading_at
+ RQz.ready,RQz.loading,RQz.loading_at=false,true,os.clock()-300;RQz.load()
+ ok(RQz.ready and #RQz.list>100,"a quest-list load cut short long ago is started again, not left empty all session")
+ RQz.ready,RQz.loading,RQz.loading_at=false,false,nil;SUP_CQ=nil;pump(1)
+ RQz.ready=true;RQz.list=RQz.list end
+do local RQz=require("retail");local ol=RQz.list;local ci;for i,g in ipairs(N("tabs")) do if g.title=="Conquest" then ci=i end end
+ RQz.ready,RQz.loading,RQz.list=false,false,{};N("tabs").selected=ci;pump(3)
+ local r=N("so_quests").rows;local first=r[1] and (type(r[1][1])=="table" and r[1][1].text or r[1][1]) or ""
+ pump(60);r=N("so_quests").rows
+ ok(RQz.ready and #RQz.list>100 and #r>0,"the Society page loads the quest list itself when it isn't loaded, and shows the quests ("..first..", then "..#r.." rows)")
+ N("tabs").selected=1;pump(2) end
 print("pass",pass,"fail",fail)

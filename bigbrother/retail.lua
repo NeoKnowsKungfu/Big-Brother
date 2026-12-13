@@ -119,12 +119,32 @@ function RQ.read_line(line)
 end
 
 -- Reads the index; inside a task (a little a frame).
+-- (A load cut short, by Pyreal's time budget say, leaves `loading` set: one started over a minute ago and not
+-- done is started again, rather than the list staying empty all session.)
 function RQ.load()
-	if RQ.ready or RQ.loading then
+	if RQ.ready then
+		return
+	elseif RQ.loading and os.clock() - (RQ.loading_at or -1000) < 60 then
+		-- Another task is loading it: wait for it (where waiting is allowed), so the caller finds it loaded.
+		if coroutine.isyieldable == nil or coroutine.isyieldable() then
+			pcall(C.wait_for, function() return RQ.ready or not RQ.loading end, 30)
+		end
 		return
 	end
-	RQ.loading = true
+	RQ.loading, RQ.loading_at = true, os.clock()
+	local ok, err = pcall(RQ.load_now)
+	if not ok then
+		RQ.loading = false
+		error(err, 0)
+	end
+end
+function RQ.load_now()
 	local text = files.package("questdata/index.txt") or ""
+	if text == "" then
+		-- Not readable just now: not loaded (an empty list kept as loaded would stay empty).
+		RQ.loading = false
+		return
+	end
 	local list, n = {}, 0
 	for line in string.gmatch(text, "[^\n]+") do
 		if string.sub(line, 1, 1) ~= "#" then
