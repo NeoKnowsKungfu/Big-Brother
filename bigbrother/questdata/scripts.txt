@@ -67,3 +67,53 @@ use Corrupted Mana Shard @ 0x00BA0111 10.0 -118.86 -24.0
 have Corrupted Mana Shard
 recall
 give Corrupted Mana Shard > Arturus of the Eldrytch Web
+
+# The Initiate ribbon quests. "@giver" is who gives the quest in your society's Stronghold (Drocogst, Ladice or
+# Dark Reshan for Collect Gear Knight Parts, say). Spots from the ACEmulator project's world data. Do All Ready (the
+# Society page) picks them all up first, does them a place at a time (the Graveyard, the Direlands, the Dark Isle),
+# then hands them all in.
+
+# The Graveyard (by the Subway's Graveyard portal). The Mhoire Armory, in the Graveyard, has Pyre skeletons and
+# Wight Blade Sorcerers day and night.
+@@ Shambling Archivist Destroyer
+talk @giver
+kill Shambling Archivist @ 0x482D0025 108.6 110.4 6.0
+talk @giver
+
+@@ Wight Blade Sorcerer Kill Task
+talk @giver
+kill Wight Blade Sorcerer x12 @ 0x00EA0187 140.7 -107.8 -66.0
+talk @giver
+
+@@ Undead Jaw Collection
+talk @giver
+collect Pyre Skeleton Jaw x8 from Pyre @ 0x00EA0168 120.2 -121.6 -72.0
+give Pyre Skeleton Jaw > @giver
+
+# The Direlands Gear Knight invasion, by the Mana Siphon at 10.2S 75.1W (the Resistance Camp is at 12.3S 75.0W).
+@@ Gear Knight Phalanx Kill Task
+talk @giver
+kill Phalanx x10 @ 10.2S 75.1W
+talk @giver
+
+@@ Collect Gear Knight Parts
+talk @giver
+collect Pile of Gearknight Parts x10 from Invading @ 10.2S 75.1W
+give Pile of Gearknight Parts > @giver
+
+@@ Disrupting the Mana Siphon
+talk @giver
+give Unstable Mana Stone > Mana Siphon @ 0x21720026 107.9 131.9 170.0
+talk @giver
+
+# The Dark Isle (by the Marketplace's Dark Isle portal, level 150): The Deep in its cave at 85.5N 57.2E, and Vaeshok
+# down the cave at 86.9N 59.7E.
+@@ Dark Isle Delivery
+talk @giver
+give Altered Dark Remoran Fin > The Deep @ 0xC6EA0100 174.6 60.0 -0.9
+talk @giver
+
+@@ Defeating Vaeshok
+talk @giver
+kill Vaeshok @ 0xCAEC0162 72.0 16.4 70.1
+talk @giver

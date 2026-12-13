@@ -964,4 +964,16 @@ do local RQz=require("retail");local ol=RQz.list;local ci;for i,g in ipairs(N("t
  pump(60);r=N("so_quests").rows
  ok(RQz.ready and #RQz.list>100 and #r>0,"the Society page loads the quest list itself when it isn't loaded, and shows the quests ("..first..", then "..#r.." rows)")
  N("tabs").selected=1;pump(2) end
+do local QSb=require("qscript");local SOb=require("society");local RQb=require("retail");local opi=game.player_int;game.player_int=function(k) if k==289 then return 1 end return 0 end
+ RQb.load();QSb.reload=true;package.loaded.qscript=nil;QSb=require("qscript")
+ local titles={"Shambling Archivist Destroyer","Wight Blade Sorcerer Kill Task","Undead Jaw Collection","Gear Knight Phalanx Kill Task","Collect Gear Knight Parts","Disrupting the Mana Siphon","Dark Isle Delivery","Defeating Vaeshok"}
+ local okall,bad=true,{};for _,t in ipairs(titles) do local sc=QSb.find(t,"Radiant Blood");if sc==nil or #sc.steps<3 then okall=false;bad[#bad+1]=t else for _,st in ipairs(sc.steps) do if st.op~="talk" and st.op~="kill" and st.op~="collect" and st.op~="give" then okall=false;bad[#bad+1]=t..":"..st.op end;if (st.op=="kill" or st.op=="collect" or st.op=="give") and st.at==nil and st.b~="@giver" then okall=false;bad[#bad+1]=t..":no place" end end end end
+ ok(okall,"the eight Initiate ribbon quests have scripts, every step known, every place given: "..table.concat(bad,", "))
+ local sc=QSb.find("Collect Gear Knight Parts","Radiant Blood");local r=QSb.resolve(sc,sc.steps[1]);local c=sc.steps[2];local g=QSb.resolve(sc,sc.steps[3])
+ ok(r.a=="Drocogst" and c.op=="collect" and c.a=="Pile of Gearknight Parts" and c.n==10 and c.b=="Invading" and g.b=="Drocogst","@giver is the Radiant Blood's (Drocogst); collect reads its item, count and monsters")
+ local sj=QSb.find("Undead Jaw Collection");ok(QSb.resolve(sj,sj.steps[1]).a=="Cullum of Celdon","Undead Jaw Collection's giver in the Radiant Blood: Cullum of Celdon")
+ local list=SOb.scripted_ready();local areas={};for _,x in ipairs(list) do areas[#areas+1]=x.area end
+ local inorder=true;for i=2,#areas do if areas[i]<areas[i-1] then inorder=false end end
+ ok(#list==8 and inorder and list[1].area==1 and list[#list].area==3,"Do All Ready: the eight ready ones, the Graveyard's first, the Dark Isle's last ("..#list..")")
+ game.player_int=opi end
 print("pass",pass,"fail",fail)

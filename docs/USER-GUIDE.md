@@ -300,6 +300,9 @@ drag it, then lock it again.
 When it uses portals it says the way in chat, for example "Travel: /mp, Ayan Baqur Portal, then on foot
 (about 2 minutes)".
 
+**Your allegiance mansion:** once you've gone there with /hom, Big Brother knows where it is; the portal devices
+you take there are learned like any portal, and trips use them (for example the Direlands ones).
+
 **Checking the way as it goes**
 - Just after landing somewhere (a portal, a recall), it waits a few seconds for the land to load before
   planning, so nearby portals and short ways are known.
@@ -456,6 +459,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     - **Walkthrough (Quests tab):** opens it there, with Guide Me.
     - **Save Kill Spot Here:** standing where a kill task's monsters are; then Do It and Society Mode can do it
       by themselves.
+  - **Do All Ready:** every ready ribbon quest Big Brother has a script for, in one go: picks them all up in
+    your Stronghold, does them a place at a time, comes back and hands them all in, then hands your ribbons to the
+    Commendations Officer. One that fails is said and skipped; **Do It** carries it on from where it stopped.
+    Scripted so far, with their places from the game's world data: the eight Initiate quests (the Graveyard and
+    its Mhoire Armory, the Direlands Gear Knight invasion, the Dark Isle).
   - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
     Save a kill spot on the kill tasks and Lazy Mode can do them.
   - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per

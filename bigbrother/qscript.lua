@@ -8,6 +8,9 @@
 --   go <place>                           there, fighting what attacks on the way
 --   kill <Monster> [x N] [@ place]       there, and Tank hunts it first until N of their corpses lie about
 --   loot <Item> [from <Monster or chest>] from a corpse (or chest) nearby: opened, and the item taken
+--   collect <Item> x N from <Monster> [@ place]  there, hunting what has that in its name and taking the item from
+--                                        their corpses until N are in the pack (kill also goes by part of a name)
+--   @giver, in place of an NPC: who gives the quest in your society
 --   pickup <Item> [@ place]              lying on the ground: picked up
 --   use <Object> [@ place]               used (a pedestal, a lever)
 --   useon <Item> > <Object> [@ place]    the item used on it (a key on a door)
@@ -68,6 +71,10 @@ function QS.parse_step(line)
 	elseif op == "loot" then
 		local item, from = string.match(rest, "^(.-)%s+from%s+(.+)$")
 		s.a, s.b = trim(item or rest), from and trim(from) or nil
+	elseif op == "collect" then
+		-- collect <Item> x N from <Monster words>
+		local item, n, from = string.match(rest, "^(.-)%s+x%s*(%d+)%s+from%s+(.+)$")
+		s.a, s.n, s.b = trim(item or rest), tonumber(n) or 1, trim(from or "")
 	elseif op == "kill" then
 		local m, n = string.match(rest, "^(.-)%s+x%s*(%d+)$")
 		s.a, s.n = trim(m or rest), tonumber(n) or 1
@@ -352,19 +359,24 @@ function DO.go(s)
 	end
 	return walk(s.at, nil, "there")
 end
+-- A monster whose name has `part` ("Phalanx" for every Invading ... Phalanx), nearest first; or nil.
+local function monster_like(part, within)
+	local ok, list = pcall(function() return game.world:find({ name_contains = part, monster = true, sort = "distance", within = within }) end)
+	return ok and list and list[1] or nil
+end
+QS.monster_like = monster_like
 function DO.kill(s)
 	if s.at ~= nil then
-		local ok, why = walk(s.at, function() return named(s.a, 40) ~= nil end, s.a)
-		if not ok and named(s.a, 60) == nil then
+		local ok, why = walk(s.at, function() return monster_like(s.a, 40) ~= nil end, s.a)
+		if not ok and monster_like(s.a, 60) == nil then
 			return false, why
 		end
 	end
-	local corpse = "Corpse of " .. s.a
 	local seen, count = {}, 0
 	local function corpses()
-		local ok, list = pcall(function() return game.world:find({ name = corpse, within = 120 }) end)
+		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", within = 120 }) end)
 		for _, o in ipairs(ok and list or {}) do
-			if not seen[o.id] then
+			if string.find(low(o.name), low(s.a), 1, true) and not seen[o.id] then
 				seen[o.id] = true
 				count = count + 1
 			end
@@ -395,6 +407,71 @@ function DO.kill(s)
 	end
 	return true
 end
+-- Hunts monsters whose names have `s.b` where the step says, taking `s.a` from their corpses, until the pack holds
+-- `s.n` of it (a stack counts as many). Twenty minutes at most.
+local function held(part)
+	local n = 0
+	local p = low(part)
+	for _, it in ipairs(game.inventory.items()) do
+		if string.find(low(it.name), p, 1, true) then
+			n = n + (tonumber(it.stack) or 1)
+		end
+	end
+	return n
+end
+QS.held = held
+function DO.collect(s)
+	if held(s.a) >= s.n then
+		return true
+	end
+	if s.at ~= nil then
+		local ok, why = walk(s.at, function() return monster_like(s.b, 40) ~= nil end, s.b)
+		if not ok and monster_like(s.b, 60) == nil then
+			return false, why
+		end
+	end
+	say("hunting %s for %d %s.", s.b, s.n, s.a)
+	T().ask("bb_do", { what = "target", monster = s.b, on = true })
+	T().ask("bb_do", { what = "hunt" })
+	local looked, began = {}, os.clock()
+	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
+		task.sleep(1500)
+		-- Their corpses, each opened once, and the item taken.
+		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", sort = "distance", within = 40 }) end)
+		for _, o in ipairs(ok and list or {}) do
+			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then
+				looked[o.id] = true
+				T().ask("bb_do", { what = "stop" })
+				local box = reach(o.name, o.position, 2.5)
+				if box ~= nil then
+					pawait(act.use(box.id))
+					task.sleep(1500)
+					local got, inside = pcall(function() return game.world:find({ container = box.id }) end)
+					for _, it in ipairs(got and inside or {}) do
+						if string.find(low(it.name), low(s.a), 1, true) then
+							pawait(items.move(it.id))
+							task.sleep(500)
+						end
+					end
+				end
+				if held(s.a) < s.n then
+					T().ask("bb_do", { what = "hunt" })
+				end
+				break
+			end
+		end
+		if C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then
+			T().ask("bb_do", { what = "hunt" })
+		end
+	end
+	T().ask("bb_do", { what = "stop" })
+	T().ask("bb_do", { what = "target", monster = s.b, on = false })
+	if held(s.a) < s.n then
+		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
+	end
+	return true
+end
+
 function DO.loot(s)
 	if QS.in_pack(s.a) ~= nil then
 		return true
@@ -589,7 +666,47 @@ function QS.start_over(name)
 end
 
 -- Runs a script from where it was left. In a task. Answers true once every step is done.
-function QS.run(sc)
+-- "@giver" in a step: who gives the quest being run in your society (Drocogst for the Radiant Blood's Collect Gear
+-- Knight Parts), from the quest list's "A (CH) B (EW) C (RB)".
+local function giver_of(title)
+	local ok, who = pcall(function()
+		local SO, RQ = require("society"), require("retail")
+		local s = SO.mine() or SO.called(C.S.so_join or C.S.so_society or "")
+		for _, q in ipairs(RQ.list or {}) do
+			if q.title == title then
+				return s and SO.giver(q, s) or nil
+			end
+		end
+		return nil
+	end)
+	return ok and who or nil
+end
+local function resolve(sc, s)
+	if s.a ~= "@giver" and s.b ~= "@giver" then
+		return s
+	end
+	local who = giver_of(string.match(sc.name, "^(.-) / ") or sc.name)
+	if who == nil then
+		return nil, "who gives " .. sc.name .. " in your society isn't known (join one first)"
+	end
+	local r = {}
+	for k, v in pairs(s) do
+		r[k] = v
+	end
+	if r.a == "@giver" then
+		r.a = who
+	end
+	if r.b == "@giver" then
+		r.b = who
+	end
+	r.line = string.gsub(r.line, "@giver", who)
+	return r
+end
+QS.resolve = resolve
+
+-- `from`, `upto`: steps from..upto-1 only (Do All runs every script's first step, then their middles, then their
+-- hand-ins). Nil: from where the script was left, to its end.
+function QS.run(sc, from, upto)
 	if QS.running ~= nil then
 		tell("%s is running; Cancel stops it.", QS.running)
 		return false
@@ -606,23 +723,27 @@ function QS.run(sc)
 	local T = require("tank")
 	local looting = T.values and T.values.EnableLooting
 	pcall(T.set, "EnableLooting", C.S.qs_loot == true)
-	local i = at_of(sc.name)
+	local i = from or at_of(sc.name)
 	if i > #sc.steps then
 		i = 1
 	end
+	local last = math.min(#sc.steps, (upto or (#sc.steps + 1)) - 1)
 	tell("%s, from step %d of %d.", sc.name, i, #sc.steps)
 	local done = false
-	while i <= #sc.steps do
-		local s = sc.steps[i]
-		say("%s: step %d of %d, %s", sc.name, i, #sc.steps, s.line)
-		local fn = DO[s.op]
-		local good, ok, why = false, false, "no such step: " .. s.op
+	while i <= last do
+		local s, unknown = resolve(sc, sc.steps[i])
+		local fn = s and DO[s.op]
+		local good, ok, why = false, false, unknown or ("no such step: " .. tostring(s and s.op))
+		if s ~= nil then
+			say("%s: step %d of %d, %s", sc.name, i, #sc.steps, s.line)
+		end
 		if fn ~= nil then
 			good, ok, why = pcall(fn, s)
 			if not good then
 				why, ok = tostring(ok), false
 			end
 		end
+		s = s or sc.steps[i]
 		if QS.stopping or C.cancelled then
 			tell("%s stopped at step %d (%s). Run it again to carry on from there.", sc.name, i, s.line)
 			break
@@ -634,6 +755,7 @@ function QS.run(sc)
 		i = i + 1
 		set_at(sc.name, i)
 	end
+	QS.reached = i
 	if i > #sc.steps then
 		set_at(sc.name, 1)
 		-- Kept: a quest done once (Investigating the Societies, an initiation), for the Society path.

@@ -693,6 +693,125 @@ function SO.do_quest(it)
 	SO.go_quest(it.q.title)
 end
 
+-- Where each scripted ribbon quest is done, so Do All Ready does a place's quests together.
+SO.AREAS = {
+	["Shambling Archivist Destroyer"] = 1, ["Wight Blade Sorcerer Kill Task"] = 1, ["Undead Jaw Collection"] = 1,
+	["Gear Knight Phalanx Kill Task"] = 2, ["Collect Gear Knight Parts"] = 2, ["Disrupting the Mana Siphon"] = 2,
+	["Dark Isle Delivery"] = 3, ["Defeating Vaeshok"] = 3,
+}
+SO.AREA_NAMES = { "the Graveyard", "the Direlands", "the Dark Isle" }
+
+-- The ready ribbon quests that have a script, a place at a time: { it, sc } each.
+function SO.scripted_ready()
+	local QS = require("qscript")
+	local s = SO.mine()
+	local out = {}
+	for _, it in ipairs(SO.my_quests()) do
+		local sc = QS.find(it.q.title, s and s.name)
+		if sc ~= nil and it.ready then
+			out[#out + 1] = { it = it, sc = sc, area = SO.AREAS[it.q.title] or 9 }
+		end
+	end
+	table.sort(out, function(a, b)
+		if a.area ~= b.area then
+			return a.area < b.area
+		end
+		return a.it.q.title < b.it.q.title
+	end)
+	return out
+end
+
+-- Do All Ready: every ready ribbon quest with a script. First all of them picked up (their givers are all in your
+-- Stronghold), then each done, a place at a time, then all handed in, and the ribbons to the Commendations Officer.
+-- One that fails is skipped (and said) and the rest go on.
+SO.all_running = false
+function SO.do_all()
+	if SO.all_running then
+		tell("Do All Ready is already running; Cancel stops it.")
+		return
+	end
+	local s = SO.mine()
+	if s == nil then
+		tell("join a society first.")
+		return
+	end
+	require("retail").load()
+	local QS = require("qscript")
+	local list = SO.scripted_ready()
+	if #list == 0 then
+		tell("no ribbon quest Big Brother can do is ready now.")
+		return
+	end
+	SO.all_running = true
+	local names = {}
+	for _, x in ipairs(list) do
+		names[#names + 1] = x.it.q.title
+	end
+	tell("Do All Ready: %d quests (%s). Picking them all up first.", #list, table.concat(names, ", "))
+	local ok_pick, ok_done, failed = {}, {}, {}
+	local function stopped()
+		return C.cancelled or QS.stopping
+	end
+	-- 1. Picked up: each giver talked to.
+	for _, x in ipairs(list) do
+		if stopped() then
+			break
+		end
+		QS.run(x.sc, 1, 2)
+		if QS.reached == 2 then
+			ok_pick[x] = true
+		else
+			failed[#failed + 1] = x.it.q.title .. " (couldn't pick it up)"
+		end
+	end
+	-- 2. Done, a place at a time.
+	local area = nil
+	for _, x in ipairs(list) do
+		if stopped() then
+			break
+		end
+		if ok_pick[x] then
+			if x.area ~= area then
+				area = x.area
+				tell("Do All Ready: now %s.", SO.AREA_NAMES[area] or "the rest")
+			end
+			local n = #x.sc.steps
+			QS.run(x.sc, 2, n)
+			if QS.reached == n then
+				ok_done[x] = true
+			else
+				failed[#failed + 1] = x.it.q.title .. " (stopped partway: Do It carries on from there)"
+			end
+		end
+	end
+	-- 3. Handed in: back to the Stronghold, each giver in turn.
+	local handed = 0
+	for _, x in ipairs(list) do
+		if stopped() then
+			break
+		end
+		if ok_done[x] then
+			local n = #x.sc.steps
+			QS.run(x.sc, n, n + 1)
+			if QS.reached == n + 1 then
+				handed = handed + 1
+			else
+				failed[#failed + 1] = x.it.q.title .. " (done, but not handed in: Do It hands it in)"
+			end
+		end
+	end
+	SO.all_running = false
+	if stopped() then
+		tell("Do All Ready stopped: %d handed in. Do All Ready again carries on.", handed)
+		return
+	end
+	tell("Do All Ready: %d of %d quests handed in.%s", handed, #list, #failed > 0 and (" Not: " .. table.concat(failed, "; ") .. ".") or "")
+	-- 4. The ribbons to the Commendations Officer (as many as your rank may hand in).
+	if SO.ribbons(s) > 0 then
+		SO.hand_in()
+	end
+end
+
 -- The step to do now, in words.
 function SO.path_words()
 	local rows, now = SO.path()

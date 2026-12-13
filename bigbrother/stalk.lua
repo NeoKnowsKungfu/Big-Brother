@@ -103,8 +103,9 @@ local function read_places()
 				s[#s + 1] = { name = name, kind = kind, ns = ns, ew = ew }
 			end
 			local c, x, y, z = string.match(spot or "", "^(%d+) (%S+) (%S+) (%S+)$")
+			-- (An entrance indoors is a building's, as the Mhoire Armory's in the Graveyard: kept too.)
 			local entry = { name = name, ns = ns, ew = ew,
-				at = c and tonumber(c) % 0x10000 < 0x100 and { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) } or nil }
+				at = c and { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) } or nil }
 			if kind == "Dungeon" and ns ~= nil then
 				by_name[string.lower(name)] = by_name[string.lower(name)] or entry
 			end

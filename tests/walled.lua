@@ -51,5 +51,17 @@ do package.loaded.stalk=nil;local oc=package.loaded.core;package.loaded.core=set
  local SK=require("stalk");local d=SK.dungeon_of(0x00B9)
  check("Drocogst's landblock is the Radiant Blood Stronghold, its entrance in Zaikhal", d and d.name=="Radiant Blood Stronghold" and d.at and d.at.cell==2156855316)
  package.loaded.core=oc end
+-- The Initiate quests' places: the Mhoire Armory (inside the Graveyard, entered by a door in a building there), The
+-- Deep and Vaeshok on the Dark Isle (reached by its portal), the Mana Siphon in the Direlands (walked to).
+do local oc=package.loaded.core;package.loaded.core=setmetatable({S={},spawn=function(_,f) f() end},{__index=function() return function() end end})
+ package.loaded.stalk=nil;package.loaded.travel=nil;local SK=require("stalk");local V=require("travel")
+ local d=SK.dungeon_of(0x00EA)
+ check("the Mhoire Armory's inside, entered by its door at 0x482E0140", d and d.name=="Mhoire Armory" and d.at and d.at.cell==0x482E0140)
+ local w=V.walled({cell=0x00EA0187,x=140.7,y=-107.8,z=-66})
+ check("a spot inside the Mhoire Armory is in the walled Graveyard (so in by the Graveyard portal first)", w and w.name=="the Graveyard")
+ local di=V.walled({cell=0xC6EA0100,x=174.6,y=60,z=-0.9});local va=V.walled({cell=0xCAEC0162,x=72,y=16.4,z=70.1})
+ check("The Deep and Vaeshok are on the Dark Isle (in by its portal)", di and di.name=="the Dark Isle" and va and va.name=="the Dark Isle")
+ check("the Mana Siphon (10.2S 75.1W) is walked to, not walled", V.walled({ns=-10.2,ew=-75.1})==nil)
+ package.loaded.core=oc end
 print("pass", pass, "fail", fail)
 os.exit(fail == 0 and 0 or 1)

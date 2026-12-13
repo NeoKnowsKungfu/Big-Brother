@@ -106,6 +106,10 @@ function V.chain(place)
 	if reach[R.MARKET] == nil then
 		reach[R.MARKET] = { s = RECALL + MARKET_WALK - TO_PORTAL, chain = {} }
 	end
+	local mb = V.mansion_block()
+	if mb ~= nil and reach[mb] == nil then
+		reach[mb] = { s = RECALL + MARKET_WALK - TO_PORTAL, chain = {} }
+	end
 	local ports = {}
 	for _, k in ipairs(P.list()) do
 		local to = lands(k)
@@ -158,7 +162,7 @@ end
 function V.chain_words(c)
 	local out = {}
 	if c.chain[1] ~= nil and P.block(c.chain[1].from) ~= P.block(game.player.position) then
-		out[1] = "/mp"
+		out[1] = (V.mansion_block() ~= nil and P.block(c.chain[1].from) == V.mansion_block()) and "/hom" or "/mp"
 	end
 	for _, k in ipairs(c.chain) do
 		out[#out + 1] = k.name
@@ -373,15 +377,46 @@ function V.through(portal, before)
 	return true
 end
 
--- Goes through a portal the player has shown, from the Marketplace unless it is right here.
+-- Your allegiance mansion: where /hom lands, learned the first time you (or Big Brother) go there. Its portal
+-- devices (the Direlands ones) are learned like any portal, and trips use them as they use the Marketplace's.
+function V.mansion_block()
+	local m = C.S.mansion
+	return type(m) == "table" and m.cell ~= nil and P.block(m) or nil
+end
+function V.recall_to(k)
+	if V.mansion_block() ~= nil and P.block(k.from) == V.mansion_block() then
+		C.info("Travel: recalling to your allegiance mansion first.")
+		return C.recall(function() return C.type("/hom") end), "your allegiance mansion"
+	end
+	C.info("Travel: recalling to the Marketplace first.")
+	return C.recall(function() return C.type("/mp") end), "the Marketplace"
+end
+C.on("chat.line", function(e)
+	local low = string.lower(e.text or "")
+	local me = string.lower(game.player.name or "\1")
+	if string.find(low, me, 1, true) == 1 and string.find(low, "recalling", 1, true) and string.find(low, "mansion", 1, true) then
+		C.spawn("travel", function()
+			local before = C.arrivals()
+			if C.wait_for(function() return C.arrivals() > before end, 40) then
+				task.sleep(2000)
+				local p = game.player.position
+				if p ~= nil and p.cell ~= nil then
+					C.S.mansion = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+					C.save()
+				end
+			end
+		end)
+	end
+end)
+
+-- Goes through a portal the player has shown, from the Marketplace (or your mansion) unless it is right here.
 function V.learned(k)
 	if P.block(game.player.position) ~= P.block(k.from) then
-		C.info("Travel: recalling to the Marketplace first.")
-		local ok, why = C.recall(function() return C.type("/mp") end)
+		local ok, where = V.recall_to(k)
 		if not ok then
-			return false, why
+			return false, where
 		elseif P.block(game.player.position) ~= P.block(k.from) then
-			return false, "the Marketplace is not where " .. k.name .. " was"
+			return false, where .. " is not where " .. k.name .. " was"
 		end
 	end
 	C.info("Travel: taking %s.", k.name)
@@ -439,6 +474,8 @@ end
 -- portal's name) }. The Graveyard's ways in are portals (on Conquest, the Subway's Graveyard portal).
 V.WALLED = {
 	{ name = "the Graveyard", ns = -65.5, ew = -46.0, r = 7, portal = "Graveyard" },
+	-- An island: the Marketplace's Dark Isle portal (level 150) lands at 84.7N 58.2E, by The Deep and Vaeshok's cave.
+	{ name = "the Dark Isle", ns = 83.5, ew = 62.0, r = 9, portal = "Dark Isle" },
 }
 -- The walled-in place `p` lies in, or nil.
 function V.walled(p)

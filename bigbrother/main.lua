@@ -570,11 +570,11 @@ local PAGES = {
 				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 16 } }, rows = {}, height = 5 },
 				buttons({ "so_next", "Do Next Step" }, { "so_mark", "Mark NOW Step Done" }, { "so_unmark", "Undo Marked Steps" }),
 				label("so_head", DIM),
-				ui.label{ text = "Your society quests: what your rank may do, the ones ready now first. Click one, then Do It.", color = ACCENT },
+				ui.label{ text = "Your society quests: what your rank may do, the ones ready now first. Do All Ready does every ready one Big Brother has a script for; or click one, then Do It.", color = ACCENT },
 				ui.list{ id = "so_quests", columns = { { title = "Quest", grow = 1 }, { title = "Kind", width = 8 }, { title = "Rank", width = 9 },
 					{ title = "Ribbons", width = 8 }, { title = "Status", width = 12 } }, rows = {}, height = 9 },
 				ui.list{ id = "so_about", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 4 },
-				buttons({ "so_q_do", "Do It" }, { "so_q_guide", "Walkthrough (Quests tab)" }, { "so_q_spot", "Save Kill Spot Here" }, { "cancel14", "Cancel" }),
+				buttons({ "so_all", "Do All Ready" }, { "so_q_do", "Do It" }, { "so_q_guide", "Walkthrough (Quests tab)" }, { "so_q_spot", "Save Kill Spot Here" }, { "cancel14", "Cancel" }),
 				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
 				buttons({ "so_hand", "Hand In Ribbons" }, { "so_promote", "See the Promotions Officer" }, { "so_test", "Go to the Test or Initiation" }),
 				buttons({ "so_add", "Add My Society Quests to Dailies" }, { "so_log", "Show Hand-ins" }),
@@ -2550,6 +2550,9 @@ local CLICKS = {
 	end,
 	so_next = function()
 		C.spawn("society", SO.do_next)
+	end,
+	so_all = function()
+		C.spawn("society", SO.do_all)
 	end,
 	so_q_do = function()
 		local it = SO.picked_quest(SUP.so_shown, SUP.so_pick)
