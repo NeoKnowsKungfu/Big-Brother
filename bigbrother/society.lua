@@ -504,10 +504,15 @@ function SO.path()
 	end
 	n = n or 0
 	local joined = s ~= nil and n > 0
-	local looked = joined or done_once("Investigating the Societies", "JondorTurnInWait")
+	local marked = C.S.so_done or {}
+	-- (Conquest's flags: jondorturnin, "turned one or more faction books to Jondor"; societyflag, "flagged for
+	-- access to one or more societies". Retail's: JondorTurnInWait.)
+	local looked = joined or done_once("Investigating the Societies", "jondorturnin") or done_once("Investigating the Societies", "societyflag")
+		or done_once("Investigating the Societies", "JondorTurnInWait")
 	add("Investigating the Societies (Jondor Torgren, Zaikhal)", looked and "Done" or "To do", looked,
 		{ quest = "Investigating the Societies" })
-	add(string.format("Join: %s Initiation", want), joined and ("Done: " .. s.name) or "To do", joined,
+	local inited = joined or marked[want .. " Initiation"] ~= nil
+	add(string.format("Join: %s Initiation", want), joined and ("Done: " .. s.name) or inited and "Marked done" or "To do", inited,
 		{ quest = want .. " Initiation" })
 	for i, r in ipairs(SO.RANKS) do
 		if r.test_at ~= nil then
@@ -516,13 +521,35 @@ function SO.path()
 			add(string.format("%s: Commendation Ribbons to rank %d", r.title, r.test_at),
 				reached and "Done" or here and string.format("Rank %d of %d", n, r.test_at) or "-", reached, { ribbons = true })
 			local passed = joined and SO.RANKS[i + 1] ~= nil and n >= SO.RANKS[i + 1].from
-			add(string.format("%s, then the Promotions Officer", r.test), passed and "Done" or reached and "Due now" or "-", passed,
+			local was = not passed and reached and marked[r.test] ~= nil
+			add(string.format("%s, then the Promotions Officer", r.test), passed and "Done" or was and "Marked done" or reached and "Due now" or "-", passed or was,
 				{ quest = r.test })
 		end
 	end
 	local master = joined and n >= SO.RANKS[#SO.RANKS].from
 	add("Master: what Enlightenment asks", master and "Done" or "-", master, nil)
 	return rows, now
+end
+
+-- Marks the step to do now as done (a quest Big Brother couldn't see you finish), or takes the marks away.
+function SO.mark_now()
+	local rows, now = SO.path()
+	local r = now and rows[now] or nil
+	if r == nil or r.what == nil or r.what.quest == nil then
+		tell("the step to do now (%s) is counted from your rank in the game, so it can't be marked.", r and r.step or "none")
+		return
+	end
+	C.S.so_done = C.S.so_done or {}
+	C.S.so_done[r.what.quest] = os.time()
+	C.save()
+	SO.changed = true
+	tell("%s marked done. Next: %s", r.what.quest, SO.path_words())
+end
+function SO.unmark()
+	C.S.so_done = {}
+	C.save()
+	SO.changed = true
+	tell("marks taken away: the Society steps go by what the game shows again.")
 end
 
 -- The step to do now, in words.

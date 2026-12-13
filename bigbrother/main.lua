@@ -589,7 +589,7 @@ local PAGES = {
 			box("Society",
 				label("so_next_words", ACCENT),
 				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 14 } }, rows = {}, height = 6 },
-				buttons({ "so_next", "Do Next Step" }),
+				buttons({ "so_next", "Do Next Step" }, { "so_mark", "Mark NOW Step Done" }, { "so_unmark", "Undo Marked Steps" }),
 				label("so_head", DIM),
 				ui.list{ id = "so_quests", columns = { { title = "Ribbon quest", grow = 1 }, { title = "Rank", width = 9 }, { title = "Ribbons", width = 7 }, { title = "Status", width = 12 } }, rows = {}, height = 7 },
 				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] } },
@@ -2458,6 +2458,12 @@ local CLICKS = {
 	end,
 	so_next = function()
 		C.spawn("society", SO.do_next)
+	end,
+	so_mark = function()
+		SO.mark_now()
+	end,
+	so_unmark = function()
+		SO.unmark()
 	end,
 	so_test = function()
 		C.spawn("society", function()

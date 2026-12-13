@@ -852,6 +852,13 @@ Vx.learned=function(k) L("PORTAL "..k.name);Px.entered={name=k.name};return true
 LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
 ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
 ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil and has("PORTAL Graveyard"),"and the script is done (through the Graveyard portal)")
+do local SOz=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end;local od=C.S.so_done;C.S.so_done=nil
+ local Dq=require("quests");local oflag=Dq.flag;Dq.flag=function(n) if string.lower(n)=="jondorturnin" then return {solves=4} end return nil end
+ local rows,now=SOz.path();ok(rows[1].done and now==2,"society path: Conquest's jondorturnin flag counts Investigating as done")
+ Dq.flag=function() return nil end;rows,now=SOz.path();ok(not rows[1].done and now==1,"society path: without it, Investigating is next")
+ SOz.mark_now();rows,now=SOz.path();ok(rows[1].done and rows[1].status=="Done" and now==2,"society path: Mark NOW Step Done")
+ SOz.unmark();rows,now=SOz.path();ok(now==1,"society path: Undo Marked Steps")
+ Dq.flag=oflag;game.player_int=opi;C.S.so_done=od end
 do local SOy=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end
  local oj=C.S.so_join;C.S.so_join="Radiant Blood";local rows,now=SOy.path();ok(rows[1].done and now==2 and rows[2].step:find("Radiant Blood Initiation",1,true) and SOy.path_words():find("Radiant Blood Initiation",1,true),"society path: Investigating done, next the Initiation")
  game.player_int=function(k) if k==289 then return 150 end return 0 end

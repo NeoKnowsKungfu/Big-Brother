@@ -695,10 +695,7 @@ function K.enter(id)
 	local list = portals(id)
 	local a = me()
 	if a ~= nil and dist(a, t) <= 6 and level(a, t) and clear(a, t, list, LINE_ROOM) then
-		local what = watch(nav.move_to(id, 0.3), id, false)
-		if not (what == "near" and not gone()) then
-			return gone() or C.wait_for(gone, 3), "into it"
-		end
+		return K.step_in(id, list, gone)
 	end
 	-- The spot to go in from: the line from it keeps clear of the others, and it keeps clear of them too.
 	local like = o.position
@@ -758,12 +755,45 @@ function K.enter(id)
 	if here == nil or not clear(here, t, list, TOUCH) then
 		return false, "couldn't reach the spot to go in from (" .. tostring(why) .. ")"
 	end
-	-- In, watched: if another portal is about to be touched, it stops short.
-	local what = watch(nav.move_to(id, 0.3), id, false)
-	if what == "near" and not gone() then
-		return false, "another portal stood in the way in"
+	return K.step_in(id, list, gone)
+end
+
+-- The last of the way in, from where the line to it is clear: the portal is used (the client then walks straight
+-- into it, as a player clicking it does), else walked into; either way watched every 50 ms, and stopped if
+-- another portal is about to be touched. (A move to the portal alone stops at its edge without going in.)
+function K.step_in(id, list, gone)
+	local tries = { function() return act.use(id) end, function() return nav.path_to(id, { portals = false, recalls = false }) end,
+		function() return act.use(id) end }
+	for _, start in ipairs(tries) do
+		if gone() then
+			return true, "into it"
+		end
+		pcall(start)
+		local prev = me()
+		local t0 = os.clock()
+		while os.clock() - t0 < 5 do
+			task.sleep(50)
+			if gone() then
+				return true, "into it"
+			elseif C.cancelled then
+				return false, "cancelled"
+			end
+			local here = me()
+			if here ~= nil and prev ~= nil then
+				local o = game.world:get(id)
+				local t = o and K.meters(o.position) or nil
+				local p = K.ahead(here, prev, list, t and dist(here, t) or nil)
+				if p ~= nil then
+					nav.stop()
+					C.info("Stopped: about to walk into %s.", tostring(p.name or "a portal"))
+					return false, "another portal stood in the way in"
+				end
+			end
+			prev = here
+		end
+		nav.stop()
 	end
-	return gone() or C.wait_for(gone, 3), "into it"
+	return gone() or C.wait_for(gone, 2), "the portal didn't take you"
 end
 
 return K

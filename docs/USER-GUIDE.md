@@ -427,6 +427,8 @@ Conquest's own content, kept up to date by hand as the server changes.
   - **Do Next Step:** does the step marked NOW: runs its quest script where there is one (Investigating the
     Societies and the Initiations go there and back by themselves), else takes you to who gives it; on a
     ribbons step it turns Society Mode on and puts your society quests in Dailies.
+  - **Mark NOW Step Done:** for a quest step you finished that Big Brother didn't see (done before you had it,
+    say). **Undo Marked Steps** takes the marks away. Steps counted from your rank can't be marked.
   - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
     Save a kill spot on the kill tasks and Lazy Mode can do them.
   - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per
