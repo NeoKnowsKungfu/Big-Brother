@@ -3203,6 +3203,71 @@ local function follow_step(r)
 	end
 end
 
+-- Carrying on after a death, once healed and buffed (the corpse first, with RecoverCorpse), and once only:
+--   * a route: far_step takes it back (a journey to the route), so nothing here;
+--   * following: when the leader is in sight, or its Tank says where it is, following does it. When
+--     neither (a leader who doesn't run Tank), back to where it fell, which is where the leader was;
+--   * neither: monsters within E.SEEK m of the lifestone are hunted; with none there, back to where it fell.
+-- Answers true when it did something. (BigBrother.)
+E.SEEK, E.NEAR_FELL = 120, 40
+function carry_on_step()
+	local c = E.carry_on
+	if c ~= nil and os.clock() - c.since > 600 then
+		E.carry_on, c = nil, nil
+	end
+	if c == nil or not E.can("nav") or not S.get("EnableNav") then
+		return false
+	end
+	local r = E.route
+	if r ~= nil and r.kind ~= "follow" then
+		E.carry_on = nil
+		return false
+	end
+	local fell = E.fell
+	local d = fell and E.metres_to(fell)
+	if r ~= nil then
+		local o = E.follow_target(r)
+		local heard = o == nil and E.heard_place ~= nil and E.heard_place(r.target) or nil
+		if o ~= nil or heard ~= nil then
+			E.note("after the death: %s is %s; following again", tostring(r.target), o ~= nil and "in sight" or "heard of")
+			E.carry_on = nil
+			return false
+		end
+	elseif not c.looked then
+		c.looked = true
+		if S.get("EnableCombat") and E.can("combat") then
+			local target = E.choose_target(E.SEEK)
+			if target ~= nil then
+				E.note("after the death: monsters by the lifestone (%s); hunting here", tostring(target.name))
+				E.carry_on = nil
+				fight_step(target)
+				return true
+			end
+		end
+	end
+	if fell == nil or d == nil or d <= E.NEAR_FELL then
+		if r ~= nil and fell ~= nil and d ~= nil then
+			E.note("after the death: back where you fell; %s isn't in sight, so waiting here for them", tostring(r.target))
+		end
+		E.carry_on = nil
+		return false
+	end
+	set_state("Going back")
+	E.note("after the death: %s; going back to where you fell, %d m away",
+		r ~= nil and (tostring(r.target) .. " can't be seen or heard of") or "no monsters by the lifestone", math.floor(d))
+	local ok, why
+	if d > 150 then
+		ok, why = travel(fell, "back to where you fell")
+	else
+		ok, why = walk(fell, 5, interrupt_nav)
+	end
+	if not ok and why ~= "stopped" then
+		E.note("after the death: couldn't go back (%s); hunting here", tostring(why))
+		E.carry_on = nil
+	end
+	return true
+end
+
 local stuck_at, stuck_count = nil, 0
 local function nav_step()
 	local r = E.route
@@ -3736,6 +3801,10 @@ function E.died()
 	E.note("died (%d so far)%s", E.tally.deaths,
 		p and string.format(" at %08X (%.1f, %.1f, %.1f)", p.cell or 0, p.x or 0, p.y or 0, p.z or 0) or "")
 	dead_at = os.clock()
+	-- Where it fell: gone back to after a death when there is no route to go back to, and the one it
+	-- follows can't be found. (BigBrother.)
+	E.fell = p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+	E.carry_on = nil
 	E.target = nil
 	combat.stop()
 	nav.stop()
@@ -4385,6 +4454,8 @@ local function tick()
 			-- Not back out half healed and unbuffed: ready first (below). (BigBrother.)
 			E.after_death = { since = os.clock(), buffed = false }
 			E.note("alive again: healing and rebuffing before going back")
+		else
+			E.carry_on = { since = os.clock() }
 		end
 		local d = route_distance()
 		if E.corpse ~= nil then
@@ -4458,6 +4529,7 @@ local function tick()
 		end
 		E.after_death = nil
 		E.note("ready: going back")
+		E.carry_on = { since = os.clock() }
 	end
 	-- A run started for the vendor trip alone ends with it.
 	if E.trip_only and E.trip == nil then
@@ -4594,6 +4666,10 @@ local function tick()
 	-- Away from the route (back from a death, a vendor's or a buffbot's, a client come back in
 	-- town), or told to hunt somewhere new: back by a journey.
 	if far_step() then
+		return
+	end
+	-- Back from a death with no route to go back to: the one it follows, or monsters. (BigBrother.)
+	if carry_on_step() then
 		return
 	end
 	ask_corpses()

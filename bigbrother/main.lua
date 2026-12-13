@@ -445,7 +445,7 @@ local PAGES = {
 				ui.toggle{ id = "corpse_recovery", text = "Corpse recovery: run back, loot your body, then log out", value = C.S.corpse_recovery },
 				ui.toggle{ id = "corpse_buff", text = "Heal, rest and rebuff before going back after a death (corpse recovery, and Tank going on)", value = C.S.corpse_buff },
 				ui.choice{ id = "death", text = "With corpse recovery off, go", options = C.DEATHS, value = C.S.death },
-				hint("/ls takes you to the lifestone you last used (where you come back to life). The Lifestone Recall spell takes you to the lifestone it is tied to, which can be a different one."),
+				hint("To carry on after a death, turn off Stop hunting when you die (below): once healed and buffed, Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). /ls takes you to the lifestone you last used (where you come back to life). The Lifestone Recall spell takes you to the lifestone it is tied to, which can be a different one."),
 				tank_row("death"),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),

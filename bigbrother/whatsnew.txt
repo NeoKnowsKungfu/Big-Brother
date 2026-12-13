@@ -1,3 +1,6 @@
+# 2.6.2: carrying on after a death (Big Brother 2.6.2, Tank 0.3.0+bb80)
+- With "Stop hunting when you die" off, Tank carries on once it's healed and buffed (and has your body back, with "Get your body first"): on a route it goes back to the route; following someone, it follows them again, and if it can't see them or hear of them it goes back to where you fell, where they were; with neither, it hunts the monsters around the lifestone, and if there are none it goes back to where you fell and hunts there.
+
 # 2.6.1: back out faster after a death (Big Brother 2.6.1, Tank 0.3.0+bb79)
 - After a death, Tank no longer stands at the lifestone "Getting ready" for minutes waiting for stamina and mana to come back to 70%. It heals you to 90% with your heal spell, rebuffs (buffing makes its own mana as it goes) and goes back. It rests only if you have no heal to cast ("Resting for health"). Corpse recovery does the same.
 

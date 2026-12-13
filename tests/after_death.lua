@@ -33,3 +33,36 @@ env.E.after_death = { since = T, buffed = false }; HEAL = false; V = { health = 
 step(); ok(log[1] == "STATE Resting for health", "no heal: rests for health")
 T = T + 400; step(); ok(stopped ~= nil and stopped:find("health", 1, true), "gives up after 5 minutes")
 print("after_death", "pass", pass, "fail", fail)
+
+-- Carrying on: the one followed, monsters by the lifestone, or back to where it fell.
+do
+	local a2 = src:find("E.SEEK, E.NEAR_FELL", 1, true)
+	local b2 = src:find("\nlocal stuck_at, stuck_count", a2, true)
+	local chunk = src:sub(a2, b2)
+	local notes, went, fought = {}, nil, nil
+	local SEEN, HEARD, MON, D = nil, nil, nil, 500
+	local E2 = { can = function() return true end, note = function(f, ...) notes[#notes + 1] = string.format(f, ...) end,
+		follow_target = function() return SEEN end, heard_place = function() return HEARD end,
+		metres_to = function() return D end, choose_target = function(r) return r == 120 and MON or nil end }
+	local env2 = setmetatable({ E = E2, S = { get = function() return true end }, os = { clock = function() return T end },
+		set_state = function() end, fight_step = function(t) fought = t end,
+		travel = function(w, why) went = "travel"; return true end, walk = function() went = "walk"; return true end,
+		interrupt_nav = function() end }, { __index = _G })
+	assert(load(chunk, "carry_on", "t", env2))()
+	local step2 = env2.carry_on_step
+	local function reset(route) E2.route = route; E2.fell = { cell = 1, x = 0, y = 0, z = 0 }; E2.carry_on = { since = T }; notes, went, fought = {}, nil, nil end
+	-- A route: left to far_step.
+	reset({ kind = "route", points = {} }); ok(step2() == false and E2.carry_on == nil, "a route: far_step takes it back")
+	-- Following, the leader in sight: following again.
+	reset({ kind = "follow", target = "Pal" }); SEEN = {}; ok(step2() == false and E2.carry_on == nil, "the leader in sight: follows")
+	-- Following, the leader nowhere: back to where it fell.
+	reset({ kind = "follow", target = "Pal" }); SEEN = nil; HEARD = nil; ok(step2() == true and went == "travel" and notes[1]:find("can't be seen", 1, true), "the leader not to be found: back to where it fell: " .. tostring(notes[1]))
+	D = 20; ok(step2() == false and E2.carry_on == nil, "there: waits for the leader")
+	-- No route, monsters by the lifestone: hunted there.
+	D = 500; reset(nil); MON = { name = "Mosswart" }; ok(step2() == true and fought == MON and E2.carry_on == nil, "no route: monsters by the lifestone are hunted")
+	-- No route, none: back to where it fell, on foot when near.
+	reset(nil); MON = nil; D = 100; ok(step2() == true and went == "walk", "no route, no monsters here: walks back to where it fell")
+	-- A stale one expires.
+	reset(nil); E2.carry_on.since = T - 700; ok(step2() == false and E2.carry_on == nil, "ten minutes on: forgotten")
+	print("carry_on", "pass", pass, "fail", fail)
+end

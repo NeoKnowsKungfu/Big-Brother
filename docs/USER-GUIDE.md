@@ -167,6 +167,13 @@ drag it, then lock it again.
   Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals you to 90% with your heal
   spell (it rests only if you have no heal to cast), rebuffs everything ("Rebuff before running back", on by
   default), and goes. It doesn't stand around waiting for stamina and mana: buffing makes its own mana.
+- **Carrying on after a death:** turn off **Stop hunting when you die**. Once Tank has healed, rebuffed (and got
+  your body back, with **Get your body first**), it goes back to what you were doing:
+  - **On a route:** back to the route.
+  - **Following someone:** follows them again. If it can't see them, and their Tank doesn't say where they are,
+    it goes back to where you fell, which is where they were, and waits there for them.
+  - **Neither:** hunts the monsters around the lifestone (within about 120 m). If there are none, it goes back
+    to where you fell and hunts there.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 
