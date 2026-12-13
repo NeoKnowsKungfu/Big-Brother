@@ -976,4 +976,13 @@ do local QSb=require("qscript");local SOb=require("society");local RQb=require("
  local inorder=true;for i=2,#areas do if areas[i]<areas[i-1] then inorder=false end end
  ok(#list==8 and inorder and list[1].area==1 and list[#list].area==3,"Do All Ready: the eight ready ones, the Graveyard's first, the Dark Isle's last ("..#list..")")
  game.player_int=opi end
+do local QSc=require("qscript");local Tc=require("tank");local asked,acted={},{};local oask,oact,omode=Tc.ask,Tc.act,Tc.mode
+ Tc.ask=function(svc,a) asked[#asked+1]=a.what;return true,"ok" end;Tc.act=function(w) acted[#acted+1]=w end;Tc.mode=function() return "stopped" end
+ task.spawn(function() QSc.run({name="m",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(8)
+ ok(asked[1]=="monitor" and acted[#acted]=="stop","a quest script turns Tank's monitoring on (heals, buffs) for its run, and back off after: "..table.concat(asked,",").." / "..table.concat(acted,","))
+ asked,acted={},{};Tc.mode=function() return "hunting" end
+ task.spawn(function() QSc.run({name="m2",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(8)
+ ok(#asked==0 and #acted==0,"already hunting: left as it was")
+ local src=slurp(dir.."/qscript.lua");ok(not src:find('what = "stop" }',1,true),"no script step stops Tank (after a fight or a hunt it goes back to monitoring)")
+ Tc.ask,Tc.act,Tc.mode=oask,oact,omode end
 print("pass",pass,"fail",fail)

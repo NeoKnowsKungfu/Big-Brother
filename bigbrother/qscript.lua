@@ -214,7 +214,7 @@ local function fight(why)
 			calm = nil
 		end
 	end
-	T().ask("bb_do", { what = "stop" })
+	T().ask("bb_do", { what = "monitor" })
 	task.sleep(1000)
 end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
@@ -399,7 +399,7 @@ function DO.kill(s)
 			T().ask("bb_do", { what = "hunt" })
 		end
 	end
-	T().ask("bb_do", { what = "stop" })
+	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.a, on = false })
 	task.sleep(1500)
 	if count < s.n then
@@ -441,7 +441,7 @@ function DO.collect(s)
 		for _, o in ipairs(ok and list or {}) do
 			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then
 				looked[o.id] = true
-				T().ask("bb_do", { what = "stop" })
+				T().ask("bb_do", { what = "monitor" })
 				local box = reach(o.name, o.position, 2.5)
 				if box ~= nil then
 					pawait(act.use(box.id))
@@ -464,7 +464,7 @@ function DO.collect(s)
 			T().ask("bb_do", { what = "hunt" })
 		end
 	end
-	T().ask("bb_do", { what = "stop" })
+	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.b, on = false })
 	if held(s.a) < s.n then
 		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
@@ -715,10 +715,21 @@ function QS.run(sc, from, upto)
 		tell("can't start: Big Brother is busy (%s).", tostring(C.job))
 		return false
 	end
-	if not require("pyauto").clear("travel", "Do It All") then
-		return false
+	-- Pyreal's own Follow or hunts would refuse every step; its Auto-Heal or Auto-Buff, every heal and buff of
+	-- Tank's on the way (Do All Ready asked once for all of them).
+	if not QS.no_ask then
+		local PA = require("pyauto")
+		if not PA.clear("travel", "Do It All") or not PA.clear("tank", "Do It All") then
+			return false
+		end
 	end
 	QS.running, QS.stopping = sc.name, false
+	-- Tank keeps you healed and buffed the whole way (monitoring), and goes back to as it was after.
+	local Tk = require("tank")
+	local was_stopped = Tk.mode() == "stopped"
+	if was_stopped then
+		T().ask("bb_do", { what = "monitor" })
+	end
 	-- Looting while the script runs as chosen (off by default: the quests' monsters drop little); put back after.
 	local T = require("tank")
 	local looting = T.values and T.values.EnableLooting
@@ -768,6 +779,9 @@ function QS.run(sc, from, upto)
 	end
 	if looting ~= nil then
 		pcall(T.set, "EnableLooting", looting)
+	end
+	if was_stopped and not QS.keep_monitor then
+		pcall(function() require("tank").act("stop") end)
 	end
 	QS.running, QS.stopping = nil, false
 	QS.changed = true

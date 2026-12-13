@@ -742,7 +742,26 @@ function SO.do_all()
 		tell("no ribbon quest Big Brother can do is ready now.")
 		return
 	end
+	-- Asked once for the whole run: Pyreal's own features that would stop the walking, or Tank's heals and buffs.
+	local PA = require("pyauto")
+	if not PA.clear("travel", "Do All Ready") or not PA.clear("tank", "Do All Ready") then
+		return
+	end
 	SO.all_running = true
+	-- Tank monitoring (heals and buffs) the whole run, the scripts asking nothing more.
+	local Tk = require("tank")
+	local was_stopped = Tk.mode() == "stopped"
+	if was_stopped then
+		Tk.act("monitor")
+	end
+	QS.no_ask, QS.keep_monitor = true, true
+	local function done_all()
+		QS.no_ask, QS.keep_monitor = nil, nil
+		SO.all_running = false
+		if was_stopped then
+			Tk.act("stop")
+		end
+	end
 	local names = {}
 	for _, x in ipairs(list) do
 		names[#names + 1] = x.it.q.title
@@ -800,7 +819,7 @@ function SO.do_all()
 			end
 		end
 	end
-	SO.all_running = false
+	done_all()
 	if stopped() then
 		tell("Do All Ready stopped: %d handed in. Do All Ready again carries on.", handed)
 		return

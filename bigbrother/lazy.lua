@@ -233,6 +233,11 @@ function Z.start(Q, e, again)
 	end
 	if not again then
 		Z.again = 0
+		-- Pyreal's own Auto-Heal or Auto-Buff would stop Tank's heals and buffs the whole task.
+		local PA = require("pyauto")
+		if not PA.clear("tank", "Lazy Mode") or not PA.clear("travel", "Lazy Mode") then
+			return
+		end
 	end
 	run = run + 1
 	local mine = run

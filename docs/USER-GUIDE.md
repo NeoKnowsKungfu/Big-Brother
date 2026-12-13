@@ -498,7 +498,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   it on. Before Start Hunt, Start Monitor, a trip or Do It All, Big Brother finds the one in the way and says
   which. **When it's in the way:** "Tell me, and turn it off if I press again" (the default), or "Turn it off".
   While Tank runs, one turned on partway (the dashboard's Run starts Auto-Heal) is said, or turned off. A
-  quest script's dungeon patrol puts Pyreal's features back as they were after.
+  quest script's dungeon patrol puts Pyreal's features back as they were after. While Big Brother is running
+  something you started (a quest script, Do All Ready, Lazy Mode), one of these found on is turned off at once,
+  whatever the setting, so you're never left unhealed.
+- **Quest scripts, Do All Ready and Lazy Mode** keep Tank monitoring the whole run (heals and buffs), fighting
+  when they hunt, and put it back as it was after.
 - **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat. Off, chat only gets
   what came of things (done, failed, and why); the steps of trips, mule runs and corpse recovery are left out.
 - **Gentle Mode** (on by default): Big Brother takes smaller steps and leaves more of Pyreal's time budget

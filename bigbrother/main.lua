@@ -4022,10 +4022,12 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("Society", SO.tick)
-				if os.clock() - (SUP.pa_at or -100) >= 10 then
+				if os.clock() - (SUP.pa_at or -100) >= 3 then
 					SUP.pa_at = os.clock()
 					try("Pyreal's automation", function()
-						require("pyauto").watch(C.tank.running and (C.tank.mode == "hunting" or C.tank.mode == "monitoring"))
+						local QS, Z = require("qscript"), require("lazy")
+						require("pyauto").watch(C.tank.running and (C.tank.mode == "hunting" or C.tank.mode == "monitoring"),
+							QS.running ~= nil or SO.all_running or Z.on)
 					end)
 				end
 				if not SUP.update_asking and UP.due(SUP.update_at) then

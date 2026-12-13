@@ -125,22 +125,24 @@ end
 -- While Tank runs: a feature turned on partway (the dashboard's Run starts Auto-Heal) is said once, and with
 -- "Turn it off" turned off.
 local said_at = {}
-function PA.watch(tank_running)
-	if not tank_running then
+-- `busy`: Big Brother itself is running something you started (a quest script, Do All Ready, Lazy Mode): then the
+-- ones that would leave you unhealed and unbuffed are turned off at once, whatever the setting, and said.
+function PA.watch(tank_running, busy)
+	if not tank_running and not busy then
 		return
 	end
 	local list = PA.in_the_way("tank")
 	if #list == 0 then
 		return
 	end
-	if (C.S.pyauto_mode or PA.ASK) == PA.OFF then
+	if busy or (C.S.pyauto_mode or PA.ASK) == PA.OFF then
 		local left = PA.turn_off(list)
 		if #left < #list then
 			local names = {}
 			for _, f in ipairs(list) do
 				names[#names + 1] = f.name
 			end
-			C.say("Pyreal's own %s came on while Tank runs; turned it off (it stops Tank).", table.concat(names, ", "))
+			C.say("Pyreal's own %s was on while Big Brother is running; turned it off (it stops Tank's heals, buffs and fights).", table.concat(names, ", "))
 		end
 		return
 	end
