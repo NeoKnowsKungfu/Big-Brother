@@ -38,8 +38,13 @@ function P.tick()
 			table.remove(P.history, 1)
 		end
 	end
-	P.xp = { level = game.player.level, rate = rate, earned = xp.total - start.xp, to_level = xp.to_level,
-		unassigned = xp.unassigned, seconds = rate > 0 and xp.to_level and xp.to_level / rate * 3600 or nil }
+	-- Past 275 the game has no XP to the next level (it shows infinity), though Conquest goes to 300.
+	local to = tonumber(xp.to_level)
+	if to ~= nil and (to ~= to or to >= 1e15) then
+		to = nil
+	end
+	P.xp = { level = game.player.level, rate = rate, earned = xp.total - start.xp, to_level = to,
+		unassigned = xp.unassigned, seconds = rate > 0 and to and to / rate * 3600 or nil }
 end
 
 function P.short(n)

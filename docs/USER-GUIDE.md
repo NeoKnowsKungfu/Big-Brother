@@ -385,7 +385,7 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 
 ## Progression
 
-Three tabs of their own:
+Four tabs of their own:
 
 - **Augmentations:** every XP augmentation and luminance aura, with what it does, its cost and whom to see
   (**Go There**, **Point the Arrow**). Filter by kind and group, and hide the ones you've finished.
@@ -396,6 +396,31 @@ Three tabs of their own:
 - **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,
   tinkering, set pieces, wards), checks whether you can use a selected item and what would fix it, and makes
   a loot profile for it.
+- **Tinkering:** opens the **Tinkering Guide** (also `/buff tinker`). On Conquest everyone starts with every
+  tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
+  every bag yourself, because a failed tinker destroys the item.
+
+### Tinkering Guide
+
+- **Salvage:** every kind of salvage, what it does, which skill applies it, what it goes on and whether it's an
+  imbue. Filter by Armor, Weapons, Casters, Jewelry or Imbues.
+- **Plan a Piece:** pick something you wear and press **Plan It**. Each step shows the salvage, what it does and
+  your chance, worked out from your skill, the item's workmanship, the bag's workmanship and how many tinkers
+  are already on it (Conquest allows 20; past the 10th the chance is an estimate, marked *est.*).
+  - Armor: imbue first for your lowest defense (Peridot melee, Zircon magic, Yellow Topaz missile), then Steel.
+  - Weapons: the Mixed Gem Bag gamble for Conquest's secondaries (Biting Strike, Crushing Blow, Cleave), a
+    foolproof main imbue (the rend for its damage type), then Granite once and Iron (melee), Mahogany (missile)
+    or Green Garnet (casters).
+  - **FP** means a foolproof bag: the imbue always works. The chance without one is shown beside it.
+  - **Bag workmanship** and **Stop below** (default 50%) set where the plan says to stop.
+- **Shopping List:** the bags the worthwhile steps need, against the salvage bags you carry. **Keep This
+  Salvage When Looting** adds a rule to your loot file that salvages items of those materials at the
+  workmanship you pick and keeps the bags (**Stop** removes it). The same rule is under Loot > Salvage as
+  **Salvage for my tinkering plan**.
+- **Your Gear:** every worn piece with its workmanship, tinkers, imbue and a verdict (Good to tinker, Careful,
+  Done, Hunt a better one).
+- **How It Works:** the rules in plain words, and what to look for when hunting a piece to tinker (high
+  workmanship, no tinkers yet, not imbued).
 
 **Good to know**
 - Your augmentation count is read from your character for 51 of them. For the rest, use **I Have One More**
@@ -419,8 +444,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
   which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
-  and a checklist of what the Font of Enlightenment and Rebirth asks: level 275, all 65 aura ranks (every aura
-  but the skill credits), Master of a society, 25 free slots in your main pack, and Nalicana's Test done.
+  and a checklist of what the Font of Enlightenment and Rebirth asks on Conquest: level 300 (the server goes to
+  300), all 65 aura ranks (every aura but the skill credits), 25 free slots in your main pack, and Nalicana's
+  Test done. Master of a society is needed only from your 10th enlightenment.
+  - Past level 275 the game shows no XP to the next level ("infinity"); that's the game, not a problem.
+    Big Brother's Hunt page says so instead of a time.
   - **Your Seer:** you walk with one Seer at a time. Big Brother works out the one you've bought from; choose one
     here if you haven't yet. Choosing a different one (say, after respecing from magic to melee) switches you
     on the next aura it buys, and every rank bought from the old Seer is lost. Without that choice, it always
@@ -435,12 +463,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     and auras.
   - **After enlightening:** go to your lifestone (/ls), the Marketplace, back where you were, stay at the Font,
     or log out. **Then hunt again at level** starts hunting once you reach that level (0 is off).
-  - **Enlighten automatically** (off by default): while you're hunting at level 275 with everything in hand,
+  - **Enlighten automatically** (off by default): while you're hunting at level 300 with everything in hand,
     Big Brother does all of the above by itself.
 - **Society:** your society (Celestial Hand, Eldrytch Web or Radiant Blood), your rank and its number, how
   many more to the next test, the ribbons in your pack and handed in this 20-hour window, and the ribbon quests
-  your rank may do, with their timers. Enlightenment asks for Master and takes your society away; this works you
-  back up.
+  your rank may do, with their timers. Enlightenment takes your society away, and asks for Master only from
+  your 10th; this works you back up when you want the rank.
   - **Your way to Master:** every step from no society to Master, in order: Investigating the Societies, your
     society's Initiation, then for each rank the ribbons up to its test and the test itself (then the Promotions
     Officer). Done steps are marked +, the one to do now > with NOW, and your rank against the number each step

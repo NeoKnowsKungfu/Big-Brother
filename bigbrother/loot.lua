@@ -213,6 +213,9 @@ X.GROUPS = {
 		{ "worth", "Anything worth", function(n) return { keep(at_least(n, 19)) } end, number = { 50000, 1000, 1000000, 1000 } },
 	} },
 	{ "Salvage (goes last, so nothing above is salvaged)", {
+		{ "tinksalv", "Salvage for my tinkering plan", function(n)
+			return require("tinker").loot_rules(require("tinker").wanted_mats(), n)
+		end, number = { 7, 1, 10, 1 } },
 		{ "salvage", "Salvage workmanship", function(n)
 			return { { action = 2, reqs = { { 5, { tostring(n), "167772169" } }, at_least(1, 131) } } }
 		end, number = { 8, 1, 10, 1 }, last = true },

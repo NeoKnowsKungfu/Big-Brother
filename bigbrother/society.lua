@@ -1,5 +1,5 @@
--- Society: the Celestial Hand, the Eldrytch Web or the Radiant Blood, from Initiate up to Master. Enlightenment
--- asks for Master, and takes your society away; this works you back up.
+-- Society: the Celestial Hand, the Eldrytch Web or the Radiant Blood, from Initiate up to Master. On Conquest
+-- enlightenment asks for Master only from the 10th, and takes your society away; this works you back up.
 --
 -- From the game's own data: your rank is a number on the character (Celestial Hand 287, Eldrytch Web 288, Radiant
 -- Blood 289). Handing Commendation Ribbons to the Commendations Officer raises it, as far as the rank allows in
@@ -561,7 +561,7 @@ function SO.path()
 		end
 	end
 	local master = joined and n >= SO.RANKS[#SO.RANKS].from
-	add("Master: what Enlightenment asks", master and "Done" or "-", master, nil)
+	add("Master: what Enlightenment asks from ENL 10", master and "Done" or "-", master, nil)
 	return rows, now
 end
 
@@ -841,7 +841,16 @@ function SO.path_words()
 	local r = now and rows[now] or nil
 	if r == nil then
 		return "Society: Master. Nothing more to do for Enlightenment."
-	elseif r.what and r.what.ribbons then
+	end
+	local EN = require("enlighten")
+	if not EN.needs_master() then
+		return string.format("Enlightenment doesn't ask for Master until your %dth, so there's no hurry here. When you want the rank: ", EN.MASTER_AT)
+			.. SO.path_words_step(r)
+	end
+	return SO.path_words_step(r)
+end
+function SO.path_words_step(r)
+	if r.what and r.what.ribbons then
 		return "Next: earn Commendation Ribbons from the society quests (the list below) and hand them in. Society Mode does the ones it can, hands in, and sees the Promotions Officer when a test is due."
 	elseif r.what and r.what.quest then
 		return "Next: " .. r.step .. ". Do Next Step does it" .. (require("qscript").find(r.what.quest, C.S.so_join or C.S.so_society) and " (a quest script, there and back)." or ": it takes you to who gives it.")

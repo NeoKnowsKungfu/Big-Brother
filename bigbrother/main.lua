@@ -29,6 +29,7 @@ local Z = require("lazy")
 local Y = require("arms")
 local X = require("loot")
 local GB = require("gear")
+local TW = require("tinkwin")
 local GL = require("goals")
 local SC = require("scan")
 local WY = require("why")
@@ -204,7 +205,7 @@ local PAGES = {
 				{ { text = "Hunt", color = ACCENT }, "Your weapon, and one per monster; pets; metas; priorities; Bitch Slap Mode; what to do when you die; DAFUQ: what killed you and where each body is" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
-				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder" },
+				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Tinkering Guide" },
 				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment; dailies and Lazy Mode; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
@@ -543,7 +544,11 @@ local PAGES = {
 				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
 			box("Gear Builder",
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
-					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } }) },
+					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } }),
+			box("Tinkering",
+				ui.row{ ui.button{ id = "tinker_open", text = "Open Tinkering Guide" },
+					ui.label{ text = "Every salvage and what it does, your chance at each tinker, a plan for a piece you wear.", color = DIM, grow = 1 } },
+				hint("It works out the plan, the salvage it needs (and loot rules to keep it) and which of your gear is worth tinkering. It only advises: a failed tinker destroys the piece, so you apply each bag yourself.")) },
 		}
 	end },
 	{ "conquest", "Conquest", function()
@@ -588,8 +593,8 @@ local PAGES = {
 				label("en_lum", DIM),
 				ui.row{ ui.choice{ id = "enl_seer", text = "Your Seer", options = EN.SEERS, value = C.S.enl_seer or EN.SEERS[1] },
 					ui.choice{ id = "enl_after", text = "After enlightening", options = EN.AFTER, value = C.S.enl_after or EN.AFTER[1] } },
-				ui.row{ ui.number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 275, step = 5 } },
-				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at 275 when everything is in hand: buy auras, go to the Font (can't be undone)", value = C.S.enl_auto == true },
+				ui.row{ ui.number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 300, step = 5 } },
+				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at " .. EN.LEVEL .. " when everything is in hand: buy auras, go to the Font (can't be undone)", value = C.S.enl_auto == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
 				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
@@ -1039,7 +1044,8 @@ local function refresh_home()
 	set("home_marks", "text", T.known and string.format("Heals below: health %.0f%%   stamina %.0f%%   mana %.0f%%", m["Recharge-Norm-HitP"] or 0,
 		m["Recharge-Norm-Stam"] or 0, m["Recharge-Norm-Mana"] or 0) or "Waiting for Tank")
 	set("home_stock", "text", stock)
-	local xp = x.rate and string.format("Level %s     %s XP an hour     next level in %s", tostring(x.level), P.short(x.rate), P.time(x.seconds)) or "Waiting for experience"
+	local xp = x.rate and string.format("Level %s     %s XP an hour     next level in %s", tostring(x.level), P.short(x.rate),
+		(tonumber(x.level) or 0) >= 275 and x.seconds == nil and "? (the game shows no XP to the next level past 275)" or P.time(x.seconds)) or "Waiting for experience"
 	set("home_xp", "text", xp)
 	set("xp_line", "text", xp)
 	local tally = string.format("Kills %d     Corpses %d     Kept %d     Deaths %d", t.kills or 0, t.looted or 0, t.kept or 0, t.deaths or 0)
@@ -2147,6 +2153,7 @@ end
 -- Places not on a tab, found too: { words, where, what to do }.
 local ELSEWHERE = {
 	{ "Gear Builder: what to build towards, Make Profile, Check Selected Item, can I use it", "Progression > Gear Builder", function() GB.open() end },
+	{ "Tinkering Guide: salvage, imbues, tinker chance, plan a piece, shopping list, keep salvage", "Progression > Tinkering", function() TW.open() end },
 	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Loot > Item Scan", function() SC.open() end },
 	{ "Always Loot ticks: legendary, sets, rules on top of your loot file", "Loot > Always Loot", function() open_ticks() end },
 	{ "Lil Brother: the on-screen panel", "Home > Lil Brother", function() SUP.show_lil() end },
@@ -2754,6 +2761,7 @@ local CLICKS = {
 	end,
 	lq_open = open_ticks,
 	gear_open = function() GB.open() end,
+	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
 	goal_last = function()
 		local l = GB.last_lore
@@ -3363,7 +3371,7 @@ SUP.quest_go = function() CLICKS.rq_go() end
 SUP.clicks = CLICKS
 
 C.on("ui.clicked", function(e)
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or TW.clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -3595,11 +3603,12 @@ C.on("ui.closed", function(e)
 	K.closed(e)
 	X.closed(e)
 	GB.closed(e)
+	TW.closed(e)
 	SC.closed(e)
 	WY.closed(e)
 end)
 C.on("ui.changed", function(e)
-	if K.change(e) or X.change(e) or GB.change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or TW.change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -3760,7 +3769,7 @@ C.on("ui.changed", function(e)
 		elseif id == "so_mode" then
 			SO.set(e.value == true)
 		elseif id == "enl_auto" then
-			C.say(e.value and "Enlighten automatically is on: at level 275 while hunting, with everything in hand, Big Brother buys the auras left and enlightens you. This can't be undone." or "Enlighten automatically is off.")
+			C.say(e.value and "Enlighten automatically is on: at level " .. EN.LEVEL .. " while hunting, with everything in hand, Big Brother buys the auras left and enlightens you. This can't be undone." or "Enlighten automatically is off.")
 		elseif id == "enl_seer" or id == "enl_resume" or id == "enl_after" then
 			EN.changed = true
 			if id == "enl_seer" then
@@ -3892,6 +3901,8 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		P.run("/b b")
 	elseif w == "gear" then
 		GB.open()
+	elseif w == "tinker" or w == "tinkering" then
+		TW.open()
 	elseif w == "scan" then
 		SC.open()
 	elseif w == "unfollow" then
@@ -3906,7 +3917,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		C.say("%s.", T.status())
 		C.say("Restock: %s. Bank: %s. Fellowship: %s.", R.status, R.bank_status, F.status)
 	else
-		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | gear | scan | body | spells | dailies | bank | go <name or coordinates>")
+		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
 		C.say("/buff restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
 	end
 end)
@@ -4104,6 +4115,7 @@ C.spawn("main", function()
 				end
 				try("Progression", refresh_progression)
 				try("Gear Builder", GB.tick)
+				try("Tinkering Guide", TW.tick)
 				try("Item Scan", SC.tick)
 				try("Why window", WY.tick)
 				try("Big Brother Mode", GD.tick)

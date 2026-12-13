@@ -2,9 +2,10 @@
 -- Rebirth; and the record of each time, per character.
 --
 -- From the game's own data (the Font, Nalicana, the four Seers):
---   * The Font asks for level 275, every luminance aura but the skill credits (World 10, Nalicana's eight
---     others 5 each, the Seer's two 5 each), Master of a society (rank 1001), 25 free slots in the main
---     pack, and Nalicana's Test done. Then: "Would you like to become enlightened...?"
+--   * The Font asks for level 275 in the game's data; Conquest goes to 300 and asks for 300. Every luminance
+--     aura but the skill credits (World 10, Nalicana's eight others 5 each, the Seer's two 5 each), 25 free
+--     slots in the main pack, and Nalicana's Test done. Master of a society (rank 1001): on Conquest only from
+--     the 10th enlightenment (players on the server, December 2026). Then: "Would you like to become enlightened...?"
 --   * An aura is bought by picking up its token where it lies by the Seer, handing it to the Seer, and
 --     answering Yes to "spend ... Luminance".
 --   * A Seer other than the one you walk with asks "Are you willing to be stripped of the enhancements ...":
@@ -23,7 +24,9 @@ EN.PORTAL = { cell = 0xB54A002E, x = 133.54, y = 133.52, z = 114.92 }
 EN.GATE = { cell = 0xB349001C, x = 83.0, y = 76.6, z = 63.2 }
 EN.SEERS = { "not chosen yet", "Shade of Lady Adja", "Ka'hiri", "Liam of Gelid", "Lord Tyragar" }
 EN.AFTER = { "go to your lifestone (/ls)", "go to the Marketplace", "go back where you were", "stay at the Font", "log out" }
-EN.LEVEL = 275
+EN.LEVEL = 300
+-- The enlightenment from which the Font asks for Master of a society.
+EN.MASTER_AT = 10
 
 -- The token for each aura, by the Seer who takes it.
 local TOKENS = {
@@ -52,6 +55,10 @@ function EN.count()
 end
 function EN.level()
 	return tonumber(game.player.level) or int(25) or 0
+end
+-- Whether the next enlightenment asks for Master.
+function EN.needs_master()
+	return EN.count() + 1 >= EN.MASTER_AT
 end
 function EN.master()
 	local best = math.max(int(287) or 0, int(288) or 0, int(289) or 0)
@@ -192,7 +199,11 @@ function EN.checks()
 	local ranks = EN.ranks()
 	rows[#rows + 1] = { "Luminance auras (all but Skill)", ranks and (ranks .. " of 65") or "?", ranks ~= nil and ranks >= 65 }
 	local master, rank = EN.master()
-	rows[#rows + 1] = { "Master of a society", master and "Master" or (rank > 0 and "not Master yet" or "not in a society"), master }
+	if EN.needs_master() then
+		rows[#rows + 1] = { "Master of a society", master and "Master" or (rank > 0 and "not Master yet" or "not in a society"), master }
+	else
+		rows[#rows + 1] = { "Master of a society (from ENL " .. EN.MASTER_AT .. ")", master and "Master" or "not needed yet", true }
+	end
 	local free = EN.free()
 	rows[#rows + 1] = { "25 free slots in your main pack", free and tostring(free) or "?", free ~= nil and free >= 25 }
 	local _, most = EN.luminance()
@@ -206,8 +217,8 @@ function EN.ready()
 	if lvl < EN.LEVEL then
 		return false, string.format("level %d of %d", lvl, EN.LEVEL)
 	end
-	if not EN.master() then
-		return false, "you aren't a Master of a society yet"
+	if EN.needs_master() and not EN.master() then
+		return false, "from your " .. EN.MASTER_AT .. "th enlightenment you must be a Master of a society"
 	end
 	local seer, why = EN.seer()
 	local missing = EN.missing(seer)

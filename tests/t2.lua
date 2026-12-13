@@ -738,7 +738,7 @@ LOG={};fire("map.clicked",{position={ns=10,ew=-20},button="left",modifiers={alt=
 fire("ui.changed",{id="hkey_hunt",value="alt+shift+j"});ok(C.S.hotkeys.hunt=="Alt+Shift+J","hotkey changed");fire("ui.changed",{id="hkey_monitor",value="Q"});ok(C.S.hotkeys.monitor==nil,"a key without Ctrl or Alt is refused")
 pump(8);ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
 host=nil;markers=nil;N("tabs").selected=1 end
-do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Gear Builder","Progression has three tabs: "..table.concat(t,"|"))
+do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Gear Builder|Tinkering","Progression has four tabs: "..table.concat(t,"|"))
 do local AUx=require("augs");local held,need,ranks=AUx.luminance();ok(ranks==65 and need==19000000,"the auras enlightenment needs: 65 ranks, 19 million luminance: "..tostring(ranks).." "..tostring(need)) end
 ME.luminance={earned=16000000,max=50000000};N("tabs").selected=10;pump(12);ok(tostring(N("au_lum").text):find("you hold 16.0 million; the 65 aura ranks enlightenment still needs cost 19.0 million. 3.0 million more to earn",1,true),"the luminance still to earn: "..tostring(N("au_lum").text));ME.luminance=nil
 fire("ui.selected",{id="prog_tabs",rows={2}});pump(2);ok(N("goal_rows")~=nil,"Skill Goals page") end
@@ -781,7 +781,7 @@ ENx.buying,ENx.buying_from="Specialization","Ka'hiri";ok(ENx.answer(SW)==true,"Y
 ENx.buying_from="Lord Tyragar";ok(ENx.answer(SW)==false,"No to switching to one you didn't choose");ENx.buying,ENx.buying_from=nil,nil;PI[335]=5
 C.S.enl_seer="Ka'hiri";task.spawn(AUx.load);pump(3);local miss=ENx.missing("Ka'hiri");ok(#miss==3 and miss[1].a.name=="Valor" and miss[1].cost==300000 and miss[2].a.npc=="Ka'hiri","missing: Nalicana's Valor first, then the Seer's: "..#miss)
 ok(AUx.have({kind="lum",group="Nalicana's Auras",name="World",npc="Nalicana",most=10})==10,"World counts to 10, not 5");ok(ENx.ranks()==54,"54 of 65 ranks: "..tostring(ENx.ranks()))
-ME.luminance={earned=400000,max=1000000};ME.level=275;C.cancel();pump(5);local ora=C.S.restock_auto;C.S.restock_auto=false;C.S.bank_auto=false;pump(40)
+ME.luminance={earned=400000,max=1000000};ME.level=300;C.cancel();pump(5);local ora=C.S.restock_auto;C.S.restock_auto=false;C.S.bank_auto=false;pump(40)
 W[#W+1]=O{id=880,name="Nalicana",class="Npc",_d=2};W[#W+1]=O{id=881,name="Token of the Aura of Valor",_d=3}
 local TOK=false;game.inventory.items=function() local o=oinv();if TOK then o[#o+1]={id=881,name="Token of the Aura of Valor"} end;return o end
 local said={};act.confirm=function(q,y) said[#said+1]=tostring(y);if y then PI[333]=5;ME.luminance.earned=ME.luminance.earned-300000 end;return P(.1,function() return true end) end
@@ -790,6 +790,11 @@ N("tabs").selected=11;pump(10);ok(N("en_checks") and #N("en_checks").rows==5,"th
 LOG={};click("en_buy");pump(80);ok(has("MOVE 881") and has("GIVE 881 TO 880") and PI[333]==5 and said[1]=="true","an aura bought: token picked up, handed to Nalicana, Yes to the luminance: "..table.concat(LOG," | "):sub(1,300))
 ok(ENx.status:find("1 aura ranks bought, then stopped",1,true) and ENx.status:find("Specialization costs 350000",1,true),"stops when the luminance runs out: "..ENx.status)
 LOG={};click("en_go");pump(2);ok(has("Press it again within 10 seconds") and not ENx.running,"Enlighten Now asks for a second press");C.cancel();pump(3)
+-- Conquest: level 300, and Master only from the 10th enlightenment.
+do local oc=PI[390];PI[390]=0;PI[287]=0;ME.level=299;local okk,why=ENx.ready();ok(not okk and why=="level 299 of 300","level 300 on Conquest: "..tostring(why))
+ ME.level=300;local rows=ENx.checks();ok(rows[3][3]==true and rows[3][2]=="not needed yet" and not tostring(select(2,ENx.ready())):find("Master",1,true),"no Master needed for the 1st enlightenment")
+ PI[390]=9;okk,why=ENx.ready();ok(not okk and tostring(why):find("Master",1,true) and ENx.checks()[3][3]==false,"the 10th asks for Master: "..tostring(why))
+ PI[390]=oc;PI[287]=1001 end
 C.S.enl_seen=0;PI[390]=1;ENx.note();ok(#C.S.enl_history>=1 and C.S.enl_history[#C.S.enl_history].n==1 and C.S.enl_history[#C.S.enl_history].at~=nil and ENx.head():find("Enlightenment 1.",1,true),"a new enlightenment noted, with when: "..ENx.head())
 game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level=opi,oinv,oitems,oconf,olum,olvl;W[#W]=nil;W[#W]=nil;PI[390]=0;C.S.enl_seer=nil;C.S.restock_auto=ora;N("tabs").selected=1;pump(3) end
 do local SOx=require("society");local RQx=require("retail");files.package=function(p) return slurp(dir.."/"..p) end
@@ -987,5 +992,45 @@ do local QSc=require("qscript");local Tc=require("tank");local asked,acted={},{}
  ok(#asked==0 and #acted==0,"already hunting: left as it was")
  local src=slurp(dir.."/qscript.lua");ok(not src:find('what = "stop" }',1,true),"no script step stops Tank (after a fight or a hunt it goes back to monitoring)")
  Tc.ask,Tc.act,Tc.mode=oask,oact,omode end
+-- The Tinkering Guide: the server's chance formula, a plan for worn armor and a weapon, the shopping list, the loot tick.
+do
+ local TK=require("tinker")
+ local c=TK.chance(300,TK.MATERIAL.Steel,6,10,0,false,0,0)
+ ok(math.abs(c-0.9869)<0.001,"tinker chance: Steel, skill 300, W6 piece, W10 bag, first tinker: "..c)
+ local d=TK.difficulty(TK.MATERIAL.Steel,6,10,0);ok(d==156,"its difficulty 156: "..d)
+ local ci=TK.chance(300,TK.MATERIAL.Peridot,6,10,0,true,0,0);ok(math.abs(ci-0.7685/3)<0.002,"an imbue is a third: "..ci)
+ local cs=TK.chance(300,TK.MATERIAL.Peridot,6,10,0,true,0,2);ok(math.abs(cs-(0.7685/3+0.10))<0.002,"+5% a Charmed Smith augmentation")
+ ok(TK.chance(300,TK.MATERIAL.Steel,6,10,5,false)<c and TK.chance(300,TK.MATERIAL.Steel,6,5,0,false)<c,"later tinkers and worse bags are harder")
+ local m,g=TK.attempt(12);ok(g and m==6.0,"past the 10th the multiplier is an estimate: "..m)
+ local you={["Armor Tinkering"]=350,["Weapon Tinkering"]=350,["Magic Item Tinkering"]=350,["Item Tinkering"]=350,lum=0,smith=0}
+ local steps=TK.plan({name="Chest",kind="armor",work=6,done=0,imbued=false},you,"magic",{melee=400,magic=300,missile=380},10,50)
+ ok(steps[1].salvage.name=="Zircon" and steps[1].imbue and steps[2].salvage.name=="Steel" and #steps==20,"armor: imbue the lowest defense (magic: Zircon) first, then Steel to 20: "..steps[1].salvage.name.." "..#steps)
+ local n=TK.worth_steps(steps);ok(n>=2 and n<20 and steps[n].ok and not steps[n+1].ok,"worthwhile until the chance falls below the stop: "..n)
+ local ws=TK.plan({name="Axe",kind="melee",work=5,done=2,imbued=false,element=16},you,"melee",{},10,50)
+ ok(ws[1].salvage.name=="Yellow Garnet" and ws[1].gamble and ws[1].n==3 and ws[2].salvage.name=="Red Garnet" and ws[2].foolproof and ws[3].salvage.name=="Granite" and ws[4].salvage.name=="Iron","weapon: the secondaries' gamble, a foolproof rend for its element, Granite, then Iron, from its 3rd tinker")
+ ok(steps[1].foolproof and steps[1].chance==1,"an imbue with a foolproof bag is sure")
+ local shop=TK.shopping(steps,{[TK.MATERIAL.Steel]={n=2,best=9,partial=0}})
+ ok(shop[1].salvage.name=="Zircon (foolproof)" and shop[1].need==1 and shop[2].salvage.name=="Steel" and shop[2].have==2 and shop[2].short==shop[2].need-2,"shopping list against the bags held")
+ local f=TK.facts({name="Gloves",class="Armor",ints={[28]=500,[105]=18,[170]=3,[171]=4,[179]=0}});ok(f.kind=="armor" and f.work==6 and f.done==4 and not f.imbued,"facts from an appraisal (workmanship 18/3=6)")
+ ok(TK.verdict({kind="armor",work=10,done=12,imbued=true})=="Careful","a W10 piece 12 tinkers in: careful")
+ local r=TK.loot_rules({TK.MATERIAL.Steel},8);ok(#r==2 and r[1].action==1 and r[2].action==2 and r[2].reqs[1][2][1]=="64","loot rules: keep Steel bags, salvage Steel items W8+")
+ -- The window.
+ local GBx=require("gear");GBx.worn={{name="Chest",class="Armor",ints={[28]=600,[105]=6,[171]=0,[179]=0},floats={},spells={}},{name="Axe",class="MeleeWeapon",ints={[105]=5,[171]=0,[179]=0,[45]=16},floats={},spells={}}}
+ GBx.char={skills={["Melee Defense"]={value=400,training="trained"},["Magic Defense"]={value=300,training="trained"}},fight={role="melee"}}
+ local you0=TK.you;TK.you=function() return you end
+ click("tinker_open");pump(3)
+ ok(WIN.tinker~=nil and WIN.tinker.tk_salvage~=nil and #WIN.tinker.tk_salvage.rows>60,"Tinkering Guide opens with every salvage")
+ fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});pump(3);ok(#WIN.tinker.tk_salvage.rows==11,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
+ fire("ui.clicked",{window="tinker",id="tk_plan_btn"});pump(3)
+ ok(#WIN.tinker.tk_plan.rows==20 and WIN.tinker.tk_plan.rows[1][2]=="Zircon (FP)","Plan It: the chest's 20 steps, Zircon first")
+ ok(#WIN.tinker.tk_shop.rows>=1,"the shopping list")
+ fire("ui.clicked",{window="tinker",id="tk_keep"});pump(5);ok(#require("tinker").wanted_mats()>=1 and has("salvages and keeps"),"Keep This Salvage When Looting")
+ fire("ui.changed",{window="tinker",id="tk_piece",value="2. Axe"});pump(3);fire("ui.clicked",{window="tinker",id="tk_plan_btn"})
+ for _=1,20 do pump(1);if WIN.tinker.tk_plan.rows[2] and WIN.tinker.tk_plan.rows[2][2]~="Steel" then break end end
+ ok(WIN.tinker.tk_plan.rows[2][2]=="Red Garnet (FP)","the axe's plan: its fire rend after the gamble")
+ ok(#WIN.tinker.tk_gear.rows==2,"Your Gear: both pieces with a verdict")
+ fire("ui.clicked",{window="tinker",id="tk_keep_off"});pump(3)
+ GBx.worn,GBx.char=nil,nil;TK.you=you0
+end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

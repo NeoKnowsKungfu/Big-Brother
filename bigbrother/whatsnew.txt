@@ -1,3 +1,7 @@
+# 2.6: the Tinkering Guide (Big Brother 2.6.0, Tank 0.3.0+bb78)
+- Progression has a fourth tab, Tinkering, which opens the Tinkering Guide (or type /buff tinker). It lists every salvage and what it does, plans each piece you wear step by step with your real chance (your skill, the item's and the bag's workmanship, the tinkers already on it), says where to stop, makes a shopping list against the bags you carry, and can have your loot file salvage and keep exactly the salvage the plan needs. It only advises: you apply each bag yourself.
+- Enlightenment on Conquest: level 300, not 275 (the server goes to 300), and Master of a society only from the 10th enlightenment, so the Society page no longer makes reaching Master look urgent. Past 275 the game shows no XP to the next level; the Hunt page says so instead of showing a nonsense time.
+
 # 2.5: built for slower PCs (Big Brother 2.5.3, Tank 0.3.0+bb78)
 - Two more of Pyreal's time-budget stops on slower PCs, from a player's log: looking over a field of corpses (each one's appraisal is now counted, and asked for over several frames) and arming at the start of a run (in a frame of its own). A search of a crowd is made in a fresh frame when half the frame is gone.
 - Stacking: an item the game won't merge (Burning Coal of two makes) is left 30 minutes instead of being tried again every minute and a half.
