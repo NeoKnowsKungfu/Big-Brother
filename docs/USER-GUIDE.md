@@ -69,6 +69,9 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ## Home
 
+- **A newer Big Brother:** at login and every 6 hours, Big Brother asks GitHub whether a newer release is out.
+  When one is, the top of the Home tab and the chat say so, with what to do: double-click **Update Big Brother**
+  on your desktop, close Pyreal and press **I** when its setup asks, then start Pyreal again. **Check for Updates** asks now.
 - **Bars:** health, stamina and mana.
 - **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
 - **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,

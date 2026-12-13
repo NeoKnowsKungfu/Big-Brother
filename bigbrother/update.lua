@@ -1,0 +1,110 @@
+-- Is there a newer Big Brother? Asked of GitHub's list of releases at login and every few hours; the Home tab
+-- and the chat say so, with what to do. (A plugin can't install itself: the desktop's Update Big Brother does
+-- that.)
+
+local C = require("core")
+local UP = { newest = nil, url = nil, notes = nil, status = "", changed = true }
+
+UP.REPO = "NeoKnowsKungfu/Big-Brother"
+UP.LIST = "https://api.github.com/repos/" .. UP.REPO .. "/releases?per_page=10"
+UP.PAGE = "https://github.com/" .. UP.REPO .. "/releases"
+UP.EVERY = 6 * 3600
+
+-- "v2.3.15" or "2.3.15+x" as { 2, 3, 15 }, or nil.
+function UP.parse(v)
+	local a, b, c = string.match(tostring(v or ""), "(%d+)%.(%d+)%.(%d+)")
+	if a == nil then
+		return nil
+	end
+	return { tonumber(a), tonumber(b), tonumber(c) }
+end
+-- Whether version a is newer than b.
+function UP.newer(a, b)
+	local x, y = UP.parse(a), UP.parse(b)
+	if x == nil or y == nil then
+		return false
+	end
+	for i = 1, 3 do
+		if x[i] ~= y[i] then
+			return x[i] > y[i]
+		end
+	end
+	return false
+end
+
+-- The newest release in GitHub's answer that isn't a draft (pre-releases count): its tag, page and notes.
+function UP.newest_in(body)
+	local best, url, notes = nil, nil, nil
+	local at = 1
+	while true do
+		local s, e, tag = string.find(body, '"tag_name"%s*:%s*"([^"]*)"', at)
+		if s == nil then
+			break
+		end
+		local next_at = string.find(body, '"tag_name"%s*:', e + 1) or (#body + 1)
+		local rest = string.sub(body, e + 1, next_at - 1)
+		local draft = string.find(rest, '"draft"%s*:%s*true') ~= nil
+		if not draft and UP.parse(tag) ~= nil and (best == nil or UP.newer(tag, best)) then
+			best = tag
+			-- (Its page is the html_url just before the tag, in GitHub's order.)
+			local before = string.sub(body, math.max(1, s - 4000), s)
+			local page = nil
+			for u in string.gmatch(before, '"html_url"%s*:%s*"(https://github%.com/[^"]-/releases/tag/[^"]*)"') do
+				page = u
+			end
+			url = page
+			local n = string.match(rest, '"body"%s*:%s*"(.-[^\\])"')
+			notes = n and (string.gsub(string.gsub(n, "\\r", ""), "\\n", " ")) or nil
+		end
+		at = next_at
+		C.breathe(2)
+	end
+	return best, url, notes
+end
+
+local checked = -1e9
+-- Asks GitHub. In a task. Answers the newest version, or nil and why.
+function UP.check(now)
+	if not now and os.time() - checked < UP.EVERY then
+		return UP.newest
+	end
+	checked = os.time()
+	local good, ok, r = pcall(function()
+		return pawait(net.fetch({ url = UP.LIST, headers = { ["User-Agent"] = "BigBrother-plugin", Accept = "application/vnd.github+json" } }))
+	end)
+	ok = good and ok
+	if not ok or type(r) ~= "table" or tonumber(r.status) ~= 200 or type(r.body) ~= "string" then
+		UP.status = "Couldn't check for updates" .. (ok and type(r) == "table" and r.status and (" (GitHub answered " .. tostring(r.status) .. ")") or "") .. "."
+		UP.changed = true
+		return nil, UP.status
+	end
+	local tag, url, notes = UP.newest_in(r.body)
+	UP.newest, UP.url, UP.notes = tag, url or UP.PAGE, notes
+	if tag ~= nil and UP.newer(tag, C.VERSION) then
+		UP.status = string.format("Big Brother %s is out (you have %s).", string.gsub(tag, "^v", ""), C.VERSION)
+		if UP.told ~= tag then
+			UP.told = tag
+			C.say("%s Double-click Update Big Brother on your desktop; when its setup asks, close Pyreal and press I, then start Pyreal again. What's new: %s", UP.status, UP.url or UP.PAGE)
+			pcall(function() ui.toast(UP.status .. " See the Home tab.", 10) end)
+		end
+	else
+		UP.status = string.format("Big Brother %s is the newest.", C.VERSION)
+	end
+	UP.changed = true
+	return tag
+end
+
+-- Whether a newer one is out.
+function UP.behind()
+	return UP.newest ~= nil and UP.newer(UP.newest, C.VERSION)
+end
+
+-- What the Home tab shows.
+function UP.words()
+	if UP.behind() then
+		return UP.status .. " To update: double-click Update Big Brother on your desktop; when its setup asks, close Pyreal and press I, then start Pyreal again."
+	end
+	return ""
+end
+
+return UP

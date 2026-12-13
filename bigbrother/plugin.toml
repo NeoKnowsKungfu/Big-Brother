@@ -1,6 +1,6 @@
 id = "com.cyberchrist.bigbrother"
 name = "Big Brother"
-version = "2.3.15"
+version = "2.3.16"
 api = "0.7"
 entry = "main.lua"
 description = "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."
@@ -22,7 +22,11 @@ license = "MIT"
 "auto.heal" = "Lets Pyreal's own Auto-Combat heal you while it patrols a dungeon for a quest script."
 "auto.loot" = "Takes a quest's item from a corpse or chest when a quest script asks for it."
 "session.control" = "Logs out after a death or a corpse recovery, if you choose that."
+"net.http" = "Asks GitHub whether a newer Big Brother is out, at login and every few hours, and tells you on the Home tab."
+
+[net]
+domains = ["api.github.com"]
 
 [capabilities]
 required = ["ui.window"]
-optional = ["nav.journey", "nav.path", "ui.hud", "ui.icons", "overlay.world", "overlay.arrow", "overlay.radar", "overlay.map", "map.clicks"]
+optional = ["net.http", "nav.journey", "nav.path", "ui.hud", "ui.icons", "overlay.world", "overlay.arrow", "overlay.radar", "overlay.map", "map.clicks"]

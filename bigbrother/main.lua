@@ -42,6 +42,7 @@ local MU = require("mule")
 local EN = require("enlighten")
 local SO = require("society")
 local QS = require("qscript")
+local UP = require("update")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -210,6 +211,7 @@ local PAGES = {
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
 	} end },
 	{ "home", "Home", function() return {
+		label("home_update", WARN),
 		ui.row{ ui.meter{ id = "m_health", style = "health", value = 0, max = 1, text = "", grow = 1 },
 			ui.meter{ id = "m_stamina", style = "stamina", value = 0, max = 1, text = "", grow = 1 },
 			ui.meter{ id = "m_mana", style = "mana", value = 0, max = 1, text = "", grow = 1 } },
@@ -220,7 +222,8 @@ local PAGES = {
 		box("Quick actions",
 			buttons({ "buff_refresh", "Refresh" }, { "buff_full", "Full Buff" }, { "hunt_toggle", "Start Hunting" }, { "monitor_toggle", "Start Monitor" }),
 			buttons({ "cancel_all", "Cancel All" }, { "restock_now", "Resupply" }, { "go_restock", "Supplies" }, { "go_loot", "Profiles" },
-				{ "fellow_now", "LFG" }, { "body_go2", "Recover Body" }, { "open_portable", "Lil Brother" })),
+				{ "fellow_now", "LFG" }, { "body_go2", "Recover Body" }, { "open_portable", "Lil Brother" }),
+			buttons({ "update_check", "Check for Updates" })),
 		box("This session", label("home_xp"), label("home_run")),
 		box("Supplies", label("home_stock"), label("home_marks", DIM)),
 		box("What Big Brother is doing", label("home_restock"), label("home_bank"), label("home_fellow"), label("home_buffs"), label("home_daily")),
@@ -1066,6 +1069,7 @@ local lines_shown = nil
 local function refresh()
 	pcall(SUP.show_dafuq)
 	pcall(SUP.show_mules)
+	set("home_update", "text", UP.words())
 	set("home_restock", "text", "Restock: " .. R.status)
 	set("home_bank", "text", "Bank: " .. R.bank_status)
 	set("home_fellow", "text", "Fellowship: " .. F.status)
@@ -2402,6 +2406,16 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
+	update_check = function()
+		C.spawn("update", function()
+			local tag, why = UP.check(true)
+			if why ~= nil then
+				C.say("%s", why)
+			elseif not UP.behind() then
+				C.say("%s", UP.status)
+			end
+		end)
+	end,
 	cancel12 = cancel, cancel13 = cancel, cancel14 = function()
 		SO.set(false)
 		cancel()
@@ -3836,6 +3850,13 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("Society", SO.tick)
+				if not SUP.update_asking and os.time() - (SUP.update_at or 0) >= UP.EVERY then
+					SUP.update_asking, SUP.update_at = true, os.time()
+					C.spawn("update", function()
+						pcall(UP.check)
+						SUP.update_asking = false
+					end)
+				end
 				if C.tank.controls and T.values.AttackDistance ~= nil then
 					T.warn_range(false)
 				end

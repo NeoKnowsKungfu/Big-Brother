@@ -873,4 +873,14 @@ do local was={};for _,k in ipairs(C.KEPT) do was[k]=C.S[k] end
 C.S.enl_seer="Ka'hiri";C.S.so_join="Radiant Blood";C.S.mule_full="log out";C.S.enl_history={{n=1,at=5}};C.S.enl_seen=1;C.S.so_after_enl=true;C.save()
 C.load();ok(C.S.enl_seer=="Ka'hiri" and C.S.so_join=="Radiant Blood" and C.S.mule_full=="log out" and C.S.enl_seen==1 and #C.S.enl_history==1 and C.S.so_after_enl==true,"your Seer, society, mule choice and enlightenment record are kept between logins")
 for _,k in ipairs(C.KEPT) do C.S[k]=was[k] end;C.save() end
+do local UPx=require("update")
+ok(UPx.newer("v2.3.16","2.3.15") and not UPx.newer("v2.3.15","2.3.15") and UPx.newer("2.3.10","2.3.9") and not UPx.newer("2.3.9","2.3.10"),"versions compared by number")
+local body='[{"url":"x","html_url":"https://github.com/NeoKnowsKungfu/Big-Brother/releases/tag/v9.0.1","id":1,"tag_name":"v9.0.1","name":"a","draft":false,"prerelease":true,"body":"Fixed things.\\r\\nMore."},{"html_url":"https://github.com/NeoKnowsKungfu/Big-Brother/releases/tag/v9.0.2","tag_name":"v9.0.2","draft":true},{"html_url":"https://github.com/NeoKnowsKungfu/Big-Brother/releases/tag/v2.0.0","tag_name":"v2.0.0","draft":false}]'
+local t,u,n=UPx.newest_in(body);ok(t=="v9.0.1" and u:find("v9.0.1",1,true) and n:find("Fixed things",1,true),"the newest release that isn't a draft (pre-releases count): "..tostring(t).." "..tostring(u))
+local onet=net;net={fetch=function(q) L("FETCH "..tostring(q.url));return P(.3,function() return true,{status=200,body=body} end) end}
+LOG={};task.spawn(function() UPx.check(true) end);pump(20)
+ok(has("FETCH https://api.github.com/repos/NeoKnowsKungfu/Big-Brother/releases") and has("Big Brother 9.0.1 is out") and UPx.behind(),"a newer release is told in chat")
+N("tabs").selected=2;pump(15);ok(N("home_update").text:find("9.0.1 is out",1,true) and N("home_update").text:find("Update Big Brother",1,true),"and on the Home tab: "..tostring(N("home_update").text))
+net={fetch=function() return P(.3,function() return true,{status=403,body="rate"} end) end};task.spawn(function() UPx.check(true) end);pump(10);ok(UPx.status:find("403",1,true),"GitHub refusing is said quietly")
+net=onet;UPx.newest=nil;N("tabs").selected=1;pump(3) end
 print("pass",pass,"fail",fail)
