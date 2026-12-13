@@ -135,6 +135,7 @@ end
 
 -- Awaits a movement, looking out for portals: answers "done", ok and why; or "crowd" once the goal is seen
 -- to have portals by it; or "near", the portal about to be touched and the way past it.
+local early = nil
 local function watch(promise, to, look_goal)
 	local done, ok, r = false, nil, nil
 	C.spawn("step", function()
@@ -143,6 +144,12 @@ local function watch(promise, to, look_goal)
 	end)
 	while not done do
 		task.sleep(100)
+		-- Far enough: what the walk was for is done (a person in reach, short of the spot they stand on).
+		if not done and early ~= nil and early() == true then
+			nav.stop()
+			C.wait_for(function() return done end, 3)
+			return "done", true, "there"
+		end
 		if not done then
 			local got, j = pcall(function() return nav.journey() end)
 			j = got and type(j) == "table" and j or nil
@@ -310,6 +317,18 @@ end
 -- is `to` itself or the journey's own. Inside a task. Answers true, or false and why.
 function K.go(to, opts)
 	opts = opts or {}
+	-- `opts.early`: a test that ends the walk as soon as it answers true. Not passed on to Pyreal.
+	local was = early
+	early = opts.early
+	opts.early = nil
+	local ok, a, b = pcall(K.walk, to, opts)
+	early = was
+	if not ok then
+		error(a, 0)
+	end
+	return a, b
+end
+function K.walk(to, opts)
 	-- Drops off ledges that cost some health, up to the share the Nav tab allows (0: only unhurt ones).
 	local share = (C.S and tonumber(C.S.fall_share) or 0) / 100
 	if opts.max_fall_health_share == nil and share > 0 and opts.portals ~= false then

@@ -446,7 +446,7 @@ function V.to(goal, stop)
 			C.info("Travel: about %s%s.", seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(seconds / 60)),
 				portals > 0 and string.format(", through %d portal%s", portals, portals == 1 and "" or "s") or "")
 			local arrivals = C.arrivals()
-			local there, err, raw = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, true, "Travel")
+			local there, err, raw = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, true, "Travel", stop ~= nil)
 			if stop ~= nil and stop() == true then
 				return true
 			end

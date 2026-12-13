@@ -138,7 +138,8 @@ end
 -- server taking over the character's movement (as it does about a landing), or a world not yet all
 -- loaded, ends a walk after a step or two. Answers true, or false and why.
 local TRIES = 6
-function R.walk_to(target, there, far, label)
+-- `early`: `there` also ends a walk partway, as soon as it answers true.
+function R.walk_to(target, there, far, label, early)
 	local why = nil
 	local before = C.arrivals()
 	for try = 1, TRIES do
@@ -149,7 +150,12 @@ function R.walk_to(target, there, far, label)
 		if to == nil then
 			return false, "nowhere to walk to"
 		end
-		local ok, r = require("step").go(to, far and {} or { portals = false, recalls = false })
+		if early and there() then
+			return true
+		end
+		local opts = far and {} or { portals = false, recalls = false }
+		opts.early = early and there or nil
+		local ok, r = require("step").go(to, opts)
 		if C.cancelled then
 			return false, "cancelled"
 		end

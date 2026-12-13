@@ -814,9 +814,11 @@ ok(SOx.window().full==true and SOx.status:find("+50",1,true),"the Officer's limi
 LOG={};click("so_log");pump(2);ok(has("Society hand-in") and has("rank 150 to 200 (+50)"),"Show Hand-ins")
 game.player_int,game.inventory.items,items=opi,oinv,oitems;W[#W]=nil;C.S.so_window=nil;pump(3) end
 do local SOx=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end;C.S.so_join="Radiant Blood";C.S.so_society=nil
-W[#W+1]=O{id=995,name="Ayesha of the Radiant Blood",class="Npc",_d=2}
+W[#W+1]=O{id=995,name="Ayesha of the Radiant Blood",class="Npc",_d=40}
+-- Walking at the spot she stands on never ends (it circles her): she comes in reach on the way.
+local onp=nav.path_to;nav.path_to=function(t,o) if type(t)=="table" and t.cell==2156855316 then L("NAV circling");task.after(2000,function() W[#W]._d=2 end);return P(9999,function() return true end) end;return onp(t,o) end
 local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function() fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"So you wish to join the Radiant Blood?\""}) end) end;return ou2(id) end
-LOG={};click("so_test");pump(120);act.use=ou2
-ok(has("USE 995") and SOx.status:find("talked to Ayesha of the Radiant Blood",1,true) and SOx.status:find("wish to join",1,true),"Go to the Test or Initiation talks to Ayesha: "..SOx.status)
+LOG={};click("so_test");pump(160);act.use=ou2;nav.path_to=onp
+ok(has("USE 995") and SOx.status:find("talked to Ayesha of the Radiant Blood",1,true) and SOx.status:find("wish to join",1,true),"Go to the Test or Initiation stops the walk once Ayesha is in reach and talks to her: "..SOx.status);ok(has("NAV circling") and has("NAV stop"),"the circling walk was stopped")
 ok(C.job==nil,"and stops there");W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
 print("pass",pass,"fail",fail)
