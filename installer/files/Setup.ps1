@@ -325,7 +325,7 @@ try {
 
         Write-Host ''
         Write-Host 'Done. Start Pyreal and open its Plugins screen.' -ForegroundColor Green
-        Write-Host 'It should list Tank 0.3.0+bb77 and Big Brother 2.5.1. Tick both.'
+        Write-Host 'It should list Tank 0.3.0+bb77 and Big Brother 2.5.2. Tick both.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

@@ -572,12 +572,63 @@ function K.unstick()
 	return false
 end
 
+-- A person (an NPC or a shopkeeper) standing on the spot a walk goes to: places.txt and the quest data give where
+-- people stand, and a walk to that very spot ran on into them, pushing, instead of stopping beside them to talk.
+-- Looked for once the walk is near the spot; the walk ends within TALK metres of them.
+K.TALK = 2.2
+local PEOPLE = { Npc = true, Vendor = true }
+function K.person_at(to)
+	local t = type(to) == "table" and K.meters(to) or nil
+	if t == nil then
+		return nil
+	end
+	local ok, list = pcall(function() return game.world:find({ sort = "distance", within = 60, limit = 40 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if PEOPLE[o.class] and o.id ~= game.player.id then
+			local m = K.meters(o.position)
+			if m ~= nil and dist(m, t) < 2.5 and level(m, t) then
+				return o
+			end
+		end
+	end
+	return nil
+end
+-- The test that ends a walk to `to` beside the person standing there (nil when `to` is no place).
+local function beside_person(to)
+	local t = type(to) == "table" and K.meters(to) or nil
+	if t == nil then
+		return nil
+	end
+	local person, looked = nil, -100
+	return function()
+		local here = me()
+		if here == nil or dist(here, t) > 40 then
+			return false
+		end
+		if person == nil and os.clock() - looked >= 1 then
+			looked = os.clock()
+			person = K.person_at(to)
+		end
+		if person == nil then
+			return false
+		end
+		local ok, d = pcall(function() return person:distance() end)
+		return ok and d ~= nil and d <= K.TALK
+	end
+end
+
 function K.go(to, opts)
 	opts = opts or {}
 	-- `opts.early`: a test that ends the walk as soon as it answers true. Not passed on to Pyreal.
 	local was = early
-	early = opts.early
+	local mine, near = opts.early, beside_person(to)
+	if near ~= nil and opts.to_spot ~= true then
+		early = function() return (mine ~= nil and mine() == true) or near() end
+	else
+		early = mine
+	end
 	opts.early = nil
+	opts.to_spot = nil
 	local ok, a, b = pcall(K.walk, to, opts)
 	early = was
 	if not ok then

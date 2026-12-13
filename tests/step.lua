@@ -94,4 +94,24 @@ K.bad={{x=10,y=10,z=0,at=os.time()-50*86400},{x=50,y=50,z=0,at=os.time()-61*8640
 local near=K.bad_near({x=10.5,y=10,z=0});local gone=K.bad_near({x=50,y=50,z=0})
 local ok1=near and K.bad[1].at>=os.time()-5 and not gone
 print(ok1 and "pass" or "FAIL","a stuck spot steered clear of is kept (its clock starts again); one left 60 days is forgotten");if not ok1 then BAD=true end
+-- A walk to where a person stands (places.txt gives their very spot) stops beside them, to talk, rather than running
+-- on into them; told to (to_spot), it goes to the spot itself.
+do
+ local ofind=game.world.find
+ game.world.find=function(_,f) local o={};for _,x in pairs(OBJ) do o[#o+1]=x end;return o end
+ clear();local npc=O(1,"Gem Collector","Npc",60,60);npc.distance=function(o) return math.sqrt((o.position.x-me.x)^2+(o.position.y-me.y)^2) end
+ local function walk(opts) me={x=85,y=60.1};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false
+  task.spawn(function() ok,r=K.go(pos(60,60),opts);done=true end)
+  local t0=now;while not done and now-t0<60 do now=now+.02
+   if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local st=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*st,me.y+(ty-me.y)/d*st end end
+   local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
+  return ok,math.sqrt((me.x-60)^2+(me.y-60)^2) end
+ local ok1,d1=walk({portals=false})
+ local good=ok1 and d1<=K.TALK+0.2 and d1>=1.2
+ print(good and "pass" or "FAIL","a walk to a person's spot stops beside them",ok1,string.format("%.1f m from them",d1));if not good then BAD=true end
+ local ok2,d2=walk({portals=false,to_spot=true})
+ good=ok2 and d2<1
+ print(good and "pass" or "FAIL","told to, it goes to the spot itself",ok2,string.format("%.1f m",d2));if not good then BAD=true end
+ game.world.find=ofind
+end
 os.exit(BAD and 1 or 0)
