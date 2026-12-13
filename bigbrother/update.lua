@@ -8,7 +8,47 @@ local UP = { newest = nil, url = nil, notes = nil, status = "", changed = true }
 UP.REPO = "NeoKnowsKungfu/Big-Brother"
 UP.LIST = "https://api.github.com/repos/" .. UP.REPO .. "/releases?per_page=10"
 UP.PAGE = "https://github.com/" .. UP.REPO .. "/releases"
+-- How often to ask, as the Settings tab offers it: hours, 0 at login only, -1 never.
+UP.EVERY_NAMES = { "At login only", "Every hour", "Every 3 hours", "Every 6 hours", "Every 12 hours", "Every day", "Never" }
+UP.EVERY_HOURS = { 0, 1, 3, 6, 12, 24, -1 }
 UP.EVERY = 6 * 3600
+function UP.every_name()
+	local v = C.S.update_every
+	for _, n in ipairs(UP.EVERY_NAMES) do
+		if n == v then
+			return n
+		end
+	end
+	return "Every 6 hours"
+end
+-- Seconds between asking, 0 at login only, or nil never.
+function UP.every()
+	local name = UP.every_name()
+	for i, n in ipairs(UP.EVERY_NAMES) do
+		if n == name then
+			local h = UP.EVERY_HOURS[i]
+			return h >= 0 and h * 3600 or nil
+		end
+	end
+	return UP.EVERY
+end
+-- Whether it's time to ask, the last asking at `last` (nil: not yet this session).
+function UP.due(last)
+	local every = UP.every()
+	if every == nil then
+		return false
+	elseif last == nil then
+		return true
+	end
+	return every > 0 and os.time() - last >= every
+end
+-- When it last asked and what it heard, for the Settings tab.
+function UP.last_words()
+	if UP.asked_at == nil then
+		return UP.every() == nil and "Not checking (Never)." or "Not checked yet this session."
+	end
+	return string.format("Last checked %s: %s", os.date("%H:%M", UP.asked_at), UP.status)
+end
 
 -- "v2.3.15" or "2.3.15+x" as { 2, 3, 15 }, or nil.
 function UP.parse(v)
@@ -65,10 +105,11 @@ end
 local checked = -1e9
 -- Asks GitHub. In a task. Answers the newest version, or nil and why.
 function UP.check(now)
-	if not now and os.time() - checked < UP.EVERY then
+	if not now and os.time() - checked < 60 then
 		return UP.newest
 	end
 	checked = os.time()
+	UP.asked_at = os.time()
 	local good, ok, r = pcall(function()
 		return pawait(net.fetch({ url = UP.LIST, headers = { ["User-Agent"] = "BigBrother-plugin", Accept = "application/vnd.github+json" } }))
 	end)

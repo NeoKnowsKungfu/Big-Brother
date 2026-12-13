@@ -69,7 +69,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ## Home
 
-- **A newer Big Brother:** at login and every 6 hours, Big Brother asks GitHub whether a newer release is out.
+- **A newer Big Brother:** at login and every 6 hours (or as often as you choose under Settings > Updates), Big
+  Brother asks GitHub whether a newer release is out.
   When one is, the top of the Home tab and the chat say so, with what to do: double-click **Update Big Brother**
   on your desktop, close Pyreal and press **I** when its setup asks, then start Pyreal again. **Check for Updates** asks now.
 - **Bars:** health, stamina and mana.
@@ -450,6 +451,8 @@ Conquest's own content, kept up to date by hand as the server changes.
   a quest giver, using a portal) is answered Yes. It never says Yes to an augmentation.
 - **Warnings:** low mana with nothing to restore it, a full pack, low supplies.
 - **Bugs? Contact Me!:** **Collect Logs** writes one report with everything needed to fix a problem.
+- **Updates** (at the bottom): how often Big Brother checks GitHub for a newer release (at login only, every
+  hour, 3, 6 or 12 hours, every day, or never), **Check for Updates Now**, and when it last checked.
 
 **Good to know**
 - **Stalk Me Mode** tells other players where you are. Set "who may ask" carefully, especially "anyone".

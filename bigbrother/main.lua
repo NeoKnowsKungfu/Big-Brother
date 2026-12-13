@@ -646,6 +646,11 @@ local PAGES = {
 			hint("Everything saves by itself. A reset keeps your saved places, spell lists and dailies.")),
 		ui.row{ ui.button{ id = "whats_new", text = "What's New" }, ui.button{ id = "contact", text = "Bugs? Contact Me!" },
 			ui.label{ text = "Big Brother " .. C.VERSION, color = DIM, grow = 1 } },
+		box("Updates",
+			ui.row{ ui.choice{ id = "update_every", text = "Check GitHub for a newer Big Brother", options = UP.EVERY_NAMES, value = UP.every_name() },
+				ui.button{ id = "update_check2", text = "Check for Updates Now" } },
+			label("update_words", DIM),
+			hint("A newer release shows at the top of the Home tab and in the chat, with what to do. Big Brother can't install itself: Update Big Brother on your desktop does that.")),
 	} end },
 }
 
@@ -1070,6 +1075,7 @@ local function refresh()
 	pcall(SUP.show_dafuq)
 	pcall(SUP.show_mules)
 	set("home_update", "text", UP.words())
+	set("update_words", "text", UP.last_words())
 	set("home_restock", "text", "Restock: " .. R.status)
 	set("home_bank", "text", "Bank: " .. R.bank_status)
 	set("home_fellow", "text", "Fellowship: " .. F.status)
@@ -2406,6 +2412,9 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
+	update_check2 = function()
+		SUP.clicks.update_check()
+	end,
 	update_check = function()
 		C.spawn("update", function()
 			local tag, why = UP.check(true)
@@ -3271,7 +3280,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -3850,7 +3859,7 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("Society", SO.tick)
-				if not SUP.update_asking and os.time() - (SUP.update_at or 0) >= UP.EVERY then
+				if not SUP.update_asking and UP.due(SUP.update_at) then
 					SUP.update_asking, SUP.update_at = true, os.time()
 					C.spawn("update", function()
 						pcall(UP.check)

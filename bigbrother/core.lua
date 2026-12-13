@@ -82,7 +82,7 @@ C.RETURNS = { "lifestone", "journey", "portal recall", "lifestone recall", "town
 C.DEATHS = { "off", "/ls to your lifestone", "Lifestone Recall spell", "marketplace", "logout" }
 
 -- Settings and records with no default, kept between logins as they are.
-C.KEPT = { "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
+C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
 	"so_log", "so_window", "so_promoted_try", "qs_at", "mule_decide", "mule_full", "aug_told" }
 
 local function defaults()

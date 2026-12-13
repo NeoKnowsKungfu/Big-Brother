@@ -883,4 +883,13 @@ ok(has("FETCH https://api.github.com/repos/NeoKnowsKungfu/Big-Brother/releases")
 N("tabs").selected=2;pump(15);ok(N("home_update").text:find("9.0.1 is out",1,true) and N("home_update").text:find("Update Big Brother",1,true),"and on the Home tab: "..tostring(N("home_update").text))
 net={fetch=function() return P(.3,function() return true,{status=403,body="rate"} end) end};task.spawn(function() UPx.check(true) end);pump(10);ok(UPx.status:find("403",1,true),"GitHub refusing is said quietly")
 net=onet;UPx.newest=nil;N("tabs").selected=1;pump(3) end
+do local UPx=require("update");local was=C.S.update_every
+C.S.update_every="Every 3 hours";ok(UPx.every()==3*3600 and UPx.due(nil) and not UPx.due(os.time()-3600) and UPx.due(os.time()-4*3600),"every 3 hours: at login, then each 3 hours")
+C.S.update_every="At login only";ok(UPx.due(nil) and not UPx.due(os.time()-99*3600),"at login only")
+C.S.update_every="Never";ok(not UPx.due(nil),"never")
+N("tabs").selected=12;pump(15);local ch=N("update_every");ok(ch and #ch.options==7 and N("update_check2"),"Settings > Updates: how often, and Check for Updates Now")
+fire("ui.changed",{id="update_every",value="Every day"});pump(3);ok(C.S.update_every=="Every day","the choice is kept");C.load();ok(C.S.update_every=="Every day","and kept between logins")
+local onet=net;local n=0;net={fetch=function() n=n+1;return P(.2,function() return true,{status=200,body='[{"tag_name":"v2.0.0","draft":false}]'} end) end}
+LOG={};click("update_check2");pump(15);ok(n==1 and has("is the newest"),"Check for Updates Now asks GitHub at once");pump(5);ok(N("update_words").text:find("Last checked",1,true),"and says when: "..tostring(N("update_words").text))
+net=onet;C.S.update_every=was;C.save();N("tabs").selected=1;pump(3) end
 print("pass",pass,"fail",fail)
