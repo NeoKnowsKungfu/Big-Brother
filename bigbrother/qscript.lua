@@ -314,15 +314,37 @@ function DO.talk(s)
 	if said ~= nil then
 		C.info("%s", string.sub(said, 1, 240))
 	end
-	if s.unless ~= nil then
-		for _, l in ipairs(heard) do
-			if string.find(l, s.unless, 1, true) then
-				QS.sent = s.unless
-				return false, s.a .. " sends you to " .. s.unless .. " first"
+	if s.unless ~= nil and QS.sent_away(heard, s.unless) then
+		QS.sent = s.unless
+		return false, s.a .. " sends you to " .. s.unless .. " first"
+	end
+	return true
+end
+
+-- Whether what was heard sends you to `name` first (Ayesha, before Investigating the Societies is done), rather
+-- than only mentioning them ("I see that you have aided Jondor Torgren..." once it is). Never when the quest that
+-- person gives is already done, nor when the talk moved the quest on (a stamp: "You've stamped ...").
+function QS.sent_away(heard, name)
+	local ok, done = pcall(function() return require("society").first_done(name) end)
+	if ok and done then
+		return false
+	end
+	for _, l in ipairs(heard) do
+		if string.find(l, "You've stamped", 1, true) or string.find(l, "gives you", 1, true) then
+			return false
+		end
+	end
+	for _, l in ipairs(heard) do
+		local i = string.find(l, name, 1, true)
+		if i ~= nil then
+			local before = string.lower(string.sub(l, math.max(1, i - 60), i - 1))
+			if not (string.find(before, "aided", 1, true) or string.find(before, "helped", 1, true)
+				or string.find(before, "you have", 1, true) or string.find(before, "you've", 1, true)) then
+				return true
 			end
 		end
 	end
-	return true
+	return false
 end
 function DO.go(s)
 	if s.at == nil then

@@ -458,7 +458,7 @@ function SO.go_quest(title)
 		-- Sent on first: Ayesha and the other recruiters send you to Jondor Torgren (Investigating the Societies).
 		local first = nil
 		for _, pre in ipairs(SO.FIRST) do
-			if pre.title ~= title and string.find(all, pre.word, 1, true) then
+			if pre.title ~= title and require("qscript").sent_away(words, pre.word) then
 				first = pre.title
 			end
 		end
@@ -491,6 +491,20 @@ local function done_once(title, flag)
 	end
 	local ok, f = pcall(function() return require("quests").flag(flag) end)
 	return ok and f ~= nil
+end
+-- Whether the quest a giver sends you to first (SO.FIRST: Jondor Torgren's Investigating the Societies) is done.
+function SO.first_done(word)
+	for _, pre in ipairs(SO.FIRST) do
+		if string.find(word, pre.word, 1, true) or string.find(pre.word, word, 1, true) then
+			local rows = SO.path()
+			for _, r in ipairs(rows) do
+				if r.what and r.what.quest == pre.title then
+					return r.done
+				end
+			end
+		end
+	end
+	return false
 end
 function SO.path()
 	local s, n = SO.mine()

@@ -599,10 +599,15 @@ function K.walk(to, opts)
 			if what == "near" and dodges < 5 and not stopped(before) then
 				dodges = dodges + 1
 				if not dodge(x) then
-					-- No way round it from here: stopped, not on into it. The spot is marked, so the walk tried
-					-- again comes another way.
-					-- (As a stuck walk: the caller backs out and tries again another way.)
-					return "done", false, "stuck"
+					if before == nil then
+						-- A journey that takes portals of its own (whose portals the route may not name): on as it
+						-- was going; a wrong one is seen by what it took, and learned.
+						dodges = 5
+					else
+						-- No way round it from here: stopped, not on into it (as a stuck walk: the caller backs out
+						-- and tries again another way).
+						return "done", false, "stuck"
+					end
 				end
 			elseif what ~= "near" then
 				return what, x, y

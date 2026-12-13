@@ -852,6 +852,15 @@ Vx.learned=function(k) L("PORTAL "..k.name);Px.entered={name=k.name};return true
 LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
 ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
 ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil and has("PORTAL Graveyard"),"and the script is done (through the Graveyard portal)")
+do local QSa=require("qscript");local SOa=require("society");local Dq=require("quests");local oflag=Dq.flag;local opi=game.player_int;game.player_int=function() return 0 end;local od=C.S.so_done;C.S.so_done=nil
+ local aye={'Ayesha of the Radiant Blood tells you, "I see that you have aided Jondor Torgren in Zaikhal and met with our recruiter in Ayan Baqur to receive a copy of our manifesto."','Ayesha of the Radiant Blood tells you, "If you wish to join our Society, then I have a task for you."',"You've stamped CanPickupCorruptedManaShard!"}
+ Dq.flag=function(n) if string.lower(n)=="jondorturnin" then return {solves=4} end end
+ ok(not QSa.sent_away(aye,"Jondor Torgren"),"Ayesha mentioning Jondor once Investigating is done: not sent away")
+ Dq.flag=function() return nil end
+ ok(not QSa.sent_away({aye[1]},"Jondor Torgren"),"'you have aided Jondor Torgren' is a mention, not a redirect")
+ ok(not QSa.sent_away({'Ayesha says, "You must first speak with Jondor Torgren."',"You've stamped Something!"},"Jondor Torgren"),"a stamp means the talk moved the quest on")
+ ok(QSa.sent_away({'Ayesha of the Radiant Blood tells you, "Before I can help you, you must first speak with Jondor Torgren in Zaikhal."'},"Jondor Torgren"),"a real redirect, Investigating not done: sent away")
+ Dq.flag=oflag;game.player_int=opi;C.S.so_done=od end
 do local SOz=require("society");local opi=game.player_int;game.player_int=function(k) return 0 end;local od=C.S.so_done;C.S.so_done=nil
  local Dq=require("quests");local oflag=Dq.flag;Dq.flag=function(n) if string.lower(n)=="jondorturnin" then return {solves=4} end return nil end
  local rows,now=SOz.path();ok(rows[1].done and now==2,"society path: Conquest's jondorturnin flag counts Investigating as done")
