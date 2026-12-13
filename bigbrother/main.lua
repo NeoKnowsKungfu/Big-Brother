@@ -41,6 +41,7 @@ local MK = require("mk")
 local MU = require("mule")
 local EN = require("enlighten")
 local SO = require("society")
+local QS = require("qscript")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -500,7 +501,8 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
-				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }),
+				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }),
+				label("rq_script_words", DIM),
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
@@ -1254,6 +1256,12 @@ local function rq_show_quest()
 		return
 	end
 	local status = RQ.status(q)
+	do
+		local s = SO.mine()
+		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
+		set("rq_script_words", "text", sc and string.format("Quest script: %d steps, at step %d. %s", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
+			or "No quest script for this one yet.")
+	end
 	set("rq_title", "text", q.title)
 	set("rq_facts", "text", string.format("%s   Level %s%s   Timer %s   You: %s", q.kind ~= "" and q.kind or "Quest",
 		q.level > 0 and (q.level .. "+") or "any", q.rec > q.level and (" (" .. q.rec .. "+ suggested)") or "", RQ.timer_words(q),
@@ -2121,6 +2129,12 @@ end
 
 local function cancel()
 	B.queue = {}
+	if QS.running ~= nil then
+		QS.stop()
+		C.cancel()
+		C.say("Stopping the quest script.")
+		return
+	end
 	if C.cancel() then
 		C.say("Cancelling.")
 		return
@@ -2136,6 +2150,7 @@ local function cancel_all()
 	B.queue = {}
 	SUP.guiding = nil
 	pcall(function() Z.stop() end)
+	pcall(QS.stop)
 	C.cancel()
 	MK.clear_arrow()
 	pcall(function() nav.stop() end)
@@ -2917,6 +2932,29 @@ local CLICKS = {
 		SUP.rq_step = 1
 		C.say("Guide Me: %s. Press Guide Me again to stop.", q.title)
 		guide_step()
+	end,
+	rq_script = function()
+		local q = RQ.picked
+		if q == nil then
+			C.say("Pick a quest first.")
+			return
+		end
+		local s = SO.mine()
+		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
+		if sc == nil then
+			C.say("No quest script for %s yet. Guide Me takes you through it step by step.", q.title)
+			return
+		end
+		C.spawn("qscript", function() SO.go_quest(q.title) end)
+	end,
+	rq_restart = function()
+		local q = RQ.picked
+		local s = SO.mine()
+		local sc = q and QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
+		if sc ~= nil then
+			QS.start_over(sc.name)
+			C.say("%s will start from its first step.", sc.name)
+		end
 	end,
 	rq_lazy = function()
 		local q = RQ.picked

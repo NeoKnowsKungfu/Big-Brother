@@ -396,6 +396,31 @@ function SO.go_quest(title)
 	if who == nil and not string.find(q.who or "", "(", 1, true) and (q.who or "") ~= "" then
 		who = string.match(q.who, "^%s*(.-)%s*$")
 	end
+	-- A script does the whole quest (to the dungeon and back to hand it in).
+	local QS = require("qscript")
+	local way = s and s.name or C.S.so_join or SO.NAMES[1]
+	local sc = QS.find(title, way)
+	if sc ~= nil then
+		QS.sent = nil
+		local done = QS.run(sc)
+		if not done and QS.sent ~= nil then
+			-- Sent elsewhere first (to Jondor Torgren): that quest's script, then this one from its start.
+			local word = QS.sent
+			QS.sent = nil
+			for _, pre in ipairs(SO.FIRST) do
+				local sc2 = string.find(word, pre.word, 1, true) and QS.find(pre.title, way) or nil
+				if sc2 ~= nil then
+					tell("%s first: Big Brother does that, then the %s.", pre.title, title)
+					QS.start_over(sc.name)
+					if QS.run(sc2) then
+						return QS.run(sc)
+					end
+					return false
+				end
+			end
+		end
+		return done
+	end
 	local at = q.place or (who and s and place_of(who, s)) or nil
 	if at == nil then
 		tell("no place is known for the %s: see its walkthrough under Quests.", title)

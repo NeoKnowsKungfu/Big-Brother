@@ -328,6 +328,17 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 - **Do It (Lazy Mode):** runs a kill task by itself (167 of them): gets it from the giver, hunts where the
   walkthrough says (or at a spot you saved) until the game counts it done, and hands it in.
 
+- **Do It All (Quest Script):** for a quest with a script, Big Brother does the whole thing: travels, talks to
+  the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
+  dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
+  again carries on from there; **Start Script Over** goes back to the first step. Scripted so far: Investigating
+  the Societies (all three ways) and the three society initiations. **Go to the Test or Initiation** on the
+  Conquest tab uses them, and follows a recruiter on to Jondor Torgren first.
+  - A script can also search a dungeon with Pyreal's own patrol (Hunting an area) for an item whose place isn't
+    known, where the server allows that.
+  - Scripts are plain text, `questdata/scripts.txt` in Big Brother's folder, a step a line. More quests are a few
+    lines each; see the top of that file.
+
 **Good to know**
 - Big Brother hides the long /myquests list from your chat; Debug mode shows it.
 - Lazy Mode only runs kill tasks. Other quests are pointed to Guide Me.

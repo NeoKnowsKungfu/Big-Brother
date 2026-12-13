@@ -1,0 +1,598 @@
+-- Quest scripts: a quest done step by step, to the dungeon and through it and back to hand in. The scripts are
+-- in questdata/scripts.txt, a step a line, so another quest is a few lines there, not code.
+--
+-- Steps (an NPC's place comes from places.txt when none is given; `@ place` is "0x00BA0231 202.2 -112.0 -24.0",
+-- a cell and offset, or "65.3S 42.3W"):
+--   talk <NPC> [! <words>] [@ place]     to them, and a word; with `! words`, the script stops there when
+--                                        they say those words (a quest giver who sends you elsewhere first)
+--   go <place>                           there, fighting what attacks on the way
+--   kill <Monster> [x N] [@ place]       there, and Tank hunts it first until N of their corpses lie about
+--   loot <Item> [from <Monster or chest>] from a corpse (or chest) nearby: opened, and the item taken
+--   pickup <Item> [@ place]              lying on the ground: picked up
+--   use <Object> [@ place]               used (a pedestal, a lever)
+--   useon <Item> > <Object> [@ place]    the item used on it (a key on a door)
+--   give <Item> > <NPC> [@ place]        handed to them
+--   search <Item>                        Pyreal's own dungeon patrol (Hunting an area) until it is in sight;
+--                                        then picked up. For an item whose place isn't known.
+--   have <Item>                          stops the script if it isn't in the pack
+--   recall                               /ls, to your lifestone
+--   wait <seconds>
+-- Items are matched by part of their name ("Letter of Introduction" finds "Radiant Blood Letter of Introduction").
+-- Where a script is up to is kept, so it carries on from there; Start Over goes back to its first step.
+
+local C = require("core")
+local QS = { status = "", running = nil, changed = true }
+
+local function low(s)
+	return string.lower(s or "")
+end
+local function trim(s)
+	return (string.match(s or "", "^%s*(.-)%s*$"))
+end
+
+-- The scripts: by name, { name, steps = { { op, a, b, at, n } } }.
+local scripts = nil
+function QS.parse_place(text)
+	text = trim(text)
+	local c, x, y, z = string.match(text, "^(0x%x+)%s+(%S+)%s+(%S+)%s+(%S+)$")
+	if c == nil then
+		c, x, y, z = string.match(text, "^(%d+)%s+(%S+)%s+(%S+)%s+(%S+)$")
+	end
+	if c ~= nil then
+		return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+	end
+	local list = require("retail").coords_in(text)
+	return list[1]
+end
+function QS.parse_step(line)
+	line = trim(string.gsub(line, "%s+#.*$", ""))
+	if line == "" or string.sub(line, 1, 1) == "#" then
+		return nil
+	end
+	local op, rest = string.match(line, "^(%a+)%s*(.*)$")
+	if op == nil then
+		return nil
+	end
+	op = low(op)
+	local at = nil
+	local body, where = string.match(rest, "^(.-)%s+@%s+(.+)$")
+	if body ~= nil then
+		rest, at = body, QS.parse_place(where)
+	end
+	local s = { op = op, at = at, line = line }
+	if op == "useon" or op == "give" then
+		s.a, s.b = string.match(rest, "^(.-)%s*>%s*(.+)$")
+		s.a, s.b = trim(s.a), trim(s.b)
+	elseif op == "loot" then
+		local item, from = string.match(rest, "^(.-)%s+from%s+(.+)$")
+		s.a, s.b = trim(item or rest), from and trim(from) or nil
+	elseif op == "kill" then
+		local m, n = string.match(rest, "^(.-)%s+x%s*(%d+)$")
+		s.a, s.n = trim(m or rest), tonumber(n) or 1
+	elseif op == "go" then
+		s.at = QS.parse_place(rest)
+	elseif op == "wait" then
+		s.n = tonumber(rest) or 1
+	elseif op == "talk" then
+		local who, unless = string.match(rest, "^(.-)%s*!%s*(.+)$")
+		s.a, s.unless = trim(who or rest), unless and trim(unless) or nil
+	else
+		s.a = trim(rest)
+	end
+	return s
+end
+function QS.load(text)
+	text = text or files.package("questdata/scripts.txt") or ""
+	local out, cur = {}, nil
+	for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+		local name = string.match(line, "^@@%s*(.-)%s*$")
+		if name ~= nil then
+			cur = { name = name, steps = {} }
+			out[name] = cur
+		elseif cur ~= nil then
+			local s = QS.parse_step(line)
+			if s ~= nil then
+				cur.steps[#cur.steps + 1] = s
+			end
+		end
+	end
+	scripts = out
+	return out
+end
+-- The script for a quest: "Radiant Blood Initiation", or "Investigating the Societies / Radiant Blood" for a
+-- quest of more than one way (`way`).
+function QS.find(title, way)
+	scripts = scripts or QS.load()
+	if way ~= nil and scripts[title .. " / " .. way] ~= nil then
+		return scripts[title .. " / " .. way]
+	end
+	return scripts[title]
+end
+function QS.all()
+	scripts = scripts or QS.load()
+	return scripts
+end
+
+-- What the step is, in words, for the window.
+function QS.words(s)
+	return s.line
+end
+
+local function say(fmt, ...)
+	QS.status = string.format(fmt, ...)
+	C.info("Quest script: %s", QS.status)
+	QS.changed = true
+end
+local function tell(fmt, ...)
+	QS.status = string.format(fmt, ...)
+	C.say("Quest script: %s", QS.status)
+	QS.changed = true
+end
+
+-- The world and the pack ---------------------------------------------------------------------------
+
+local function first(q)
+	local ok, o = pcall(function() return game.world:first(q) end)
+	return ok and o or nil
+end
+local function named(name, within)
+	return first({ name = name, sort = "distance", within = within })
+end
+function QS.in_pack(part)
+	local p = low(part)
+	for _, it in ipairs(game.inventory.items()) do
+		if string.find(low(it.name), p, 1, true) then
+			return it
+		end
+	end
+	return nil
+end
+-- An item lying in the world (not in a pack or a corpse) whose name has `part`.
+local function lying(part, within)
+	local p = low(part)
+	local ok, list = pcall(function() return game.world:find({ name_contains = part, sort = "distance", within = within or 80, limit = 10 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if string.find(low(o.name), p, 1, true) and (o.container == nil or o.container == 0) and o.class ~= "Npc" then
+			return o
+		end
+	end
+	return nil
+end
+local function npc_place(name)
+	local text = files.package("places.txt") or ""
+	local want = low(name) .. "\t"
+	for line in string.gmatch(text, "[^\n]+") do
+		if string.sub(line, 1, #want) == want then
+			local c, x, y, z = string.match(line, "\t(%d+) (%S+) (%S+) (%S+)\t")
+			if c ~= nil then
+				return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+			end
+		end
+	end
+	return nil
+end
+QS.npc_place = npc_place
+
+-- Walking, and fighting on the way ---------------------------------------------------------------------
+
+local T = function() return require("tank") end
+-- A monster close enough to be fighting you.
+local function attacked()
+	return first({ monster = true, within = 6 }) ~= nil
+end
+-- Tank fights what is about, until nothing is left near for a few seconds.
+local function fight(why)
+	say("fighting (%s).", why)
+	T().ask("bb_do", { what = "hunt" })
+	local calm, began = nil, os.clock()
+	while not QS.stopping and os.clock() - began < 180 do
+		task.sleep(1000)
+		if first({ monster = true, within = 15 }) == nil then
+			calm = calm or os.clock()
+			if os.clock() - calm > 3 then
+				break
+			end
+		else
+			calm = nil
+		end
+	end
+	T().ask("bb_do", { what = "stop" })
+	task.sleep(1000)
+end
+-- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
+-- again. Answers true, or false and why.
+local function walk(place, there, what)
+	local V = require("travel")
+	for _ = 1, 25 do
+		if QS.stopping then
+			return false, "stopped"
+		end
+		if there ~= nil and there() then
+			return true
+		end
+		local met = false
+		local ran, ok, why = false, false, nil
+		ran, why = C.run("quest script: " .. what, function()
+			ok, why = V.to(place, function()
+				if there ~= nil and there() then
+					return true
+				end
+				if attacked() then
+					met = true
+					return true
+				end
+				return false
+			end)
+			return "stay"
+		end)
+		if not ran then
+			return false, tostring(why)
+		end
+		if C.cancelled or QS.stopping then
+			return false, "stopped"
+		end
+		if met and not (there ~= nil and there()) then
+			fight("on the way to " .. what)
+		elseif there == nil or there() then
+			return ok ~= false, why
+		elseif not ok then
+			return false, tostring(why)
+		else
+			return true
+		end
+	end
+	return false, "too many fights on the way"
+end
+-- Up to an object by name (within 3 m), from `at` or its place.
+local function reach(name, at, most)
+	most = most or 3
+	local near = function()
+		local o = named(name, 60)
+		return o ~= nil and (o:distance() or 99) <= most
+	end
+	if near() then
+		return named(name, 60)
+	end
+	local place = at or npc_place(name)
+	if place == nil then
+		local o = named(name, 200)
+		if o == nil then
+			return nil, "where " .. name .. " is isn't known"
+		end
+		place = o.position
+	end
+	local ok, why = walk(place, near, name)
+	if not ok and not near() then
+		return nil, why or ("couldn't reach " .. name)
+	end
+	local o = named(name, 60)
+	if o == nil then
+		return nil, name .. " isn't in sight"
+	end
+	if (o:distance() or 99) > most then
+		require("restock").walk_to(function() return o.id end, function() return (o:distance() or 99) <= most end, false, "Quest")
+	end
+	return o
+end
+
+local heard, listening = {}, false
+C.on("chat.line", function(e)
+	if listening then
+		heard[#heard + 1] = tostring(e.text or "")
+	end
+end)
+
+-- The steps ------------------------------------------------------------------------------------------
+
+local DO = {}
+function DO.talk(s)
+	local o, why = reach(s.a, s.at, 3)
+	if o == nil then
+		return false, why
+	end
+	heard, listening = {}, true
+	pawait(act.use(o.id))
+	task.sleep(4000)
+	listening = false
+	local said = nil
+	for _, l in ipairs(heard) do
+		if string.find(l, s.a, 1, true) == 1 then
+			said = l
+		end
+	end
+	if said ~= nil then
+		C.info("%s", string.sub(said, 1, 240))
+	end
+	if s.unless ~= nil then
+		for _, l in ipairs(heard) do
+			if string.find(l, s.unless, 1, true) then
+				QS.sent = s.unless
+				return false, s.a .. " sends you to " .. s.unless .. " first"
+			end
+		end
+	end
+	return true
+end
+function DO.go(s)
+	if s.at == nil then
+		return false, "no place in: " .. s.line
+	end
+	return walk(s.at, nil, "there")
+end
+function DO.kill(s)
+	if s.at ~= nil then
+		local ok, why = walk(s.at, function() return named(s.a, 40) ~= nil end, s.a)
+		if not ok and named(s.a, 60) == nil then
+			return false, why
+		end
+	end
+	local corpse = "Corpse of " .. s.a
+	local seen, count = {}, 0
+	local function corpses()
+		local ok, list = pcall(function() return game.world:find({ name = corpse, within = 120 }) end)
+		for _, o in ipairs(ok and list or {}) do
+			if not seen[o.id] then
+				seen[o.id] = true
+				count = count + 1
+			end
+		end
+	end
+	-- (Corpses already lying about aren't ours.)
+	corpses()
+	count = 0
+	say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
+	T().ask("bb_do", { what = "target", monster = s.a, on = true })
+	T().ask("bb_do", { what = "hunt" })
+	local began = os.clock()
+	while not QS.stopping and count < s.n do
+		task.sleep(1000)
+		corpses()
+		if os.clock() - began > 1800 then
+			break
+		end
+		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
+			T().ask("bb_do", { what = "hunt" })
+		end
+	end
+	T().ask("bb_do", { what = "stop" })
+	T().ask("bb_do", { what = "target", monster = s.a, on = false })
+	task.sleep(1500)
+	if count < s.n then
+		return false, string.format("%d of %d %s killed in half an hour", count, s.n, s.a)
+	end
+	return true
+end
+function DO.loot(s)
+	if QS.in_pack(s.a) ~= nil then
+		return true
+	end
+	local from = s.b
+	local names = from and { "Corpse of " .. from, from } or nil
+	for _ = 1, 6 do
+		local box = nil
+		if names ~= nil then
+			for _, n in ipairs(names) do
+				box = box or named(n, 60)
+			end
+		else
+			box = first({ name_contains = "Corpse of", sort = "distance", within = 60 })
+		end
+		if box == nil then
+			return false, "no " .. tostring(from or "corpse") .. " nearby to loot " .. s.a .. " from"
+		end
+		local o, why = reach(box.name, box.position, 2.5)
+		if o == nil then
+			return false, why
+		end
+		pawait(act.use(o.id))
+		task.sleep(2000)
+		local ok, list = pcall(function() return game.world:find({ container = o.id }) end)
+		for _, it in ipairs(ok and list or {}) do
+			if string.find(low(it.name), low(s.a), 1, true) then
+				pawait(items.move(it.id))
+				C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 10)
+				break
+			end
+		end
+		if QS.in_pack(s.a) ~= nil then
+			return true
+		end
+		if names == nil then
+			return false, s.a .. " wasn't on the nearest corpse"
+		end
+		task.sleep(1000)
+	end
+	return false, "couldn't take " .. s.a
+end
+function DO.pickup(s)
+	if QS.in_pack(s.a) ~= nil then
+		return true
+	end
+	if lying(s.a, 60) == nil and s.at ~= nil then
+		local ok, why = walk(s.at, function() local o = lying(s.a, 60); return o ~= nil and (o:distance() or 99) <= 15 end, s.a)
+		if not ok and lying(s.a, 60) == nil then
+			return false, why
+		end
+	end
+	local o = nil
+	C.wait_for(function()
+		o = lying(s.a, 80)
+		return o ~= nil or QS.stopping
+	end, 60)
+	if o == nil then
+		return false, s.a .. " isn't lying here (someone may have taken it: it comes back a while later)"
+	end
+	pawait(items.move(o.id))
+	C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 20)
+	return QS.in_pack(s.a) ~= nil, "couldn't pick up " .. s.a
+end
+function DO.use(s)
+	local o, why = reach(s.a, s.at, 3)
+	if o == nil then
+		return false, why
+	end
+	pawait(act.use(o.id))
+	task.sleep(2500)
+	return true
+end
+function DO.useon(s)
+	local it = QS.in_pack(s.a)
+	if it == nil then
+		return false, "no " .. s.a .. " in your pack"
+	end
+	local o, why = reach(s.b, s.at, 3)
+	if o == nil then
+		return false, why
+	end
+	local ok, err = pawait(act.use_on(it.id, o.id))
+	task.sleep(2000)
+	return ok ~= false, tostring(err)
+end
+function DO.give(s)
+	local it = QS.in_pack(s.a)
+	if it == nil then
+		return false, "no " .. s.a .. " in your pack"
+	end
+	local o, why = reach(s.b, s.at, 3)
+	if o == nil then
+		return false, why
+	end
+	heard, listening = {}, true
+	local ok, err = pawait(items.give(it.id, o.id))
+	task.sleep(3000)
+	listening = false
+	for _, l in ipairs(heard) do
+		if string.find(l, s.b, 1, true) == 1 then
+			C.info("%s", string.sub(l, 1, 240))
+		end
+	end
+	return ok ~= false, tostring(err)
+end
+function DO.have(s)
+	return QS.in_pack(s.a) ~= nil, "no " .. s.a .. " in your pack"
+end
+function DO.recall()
+	local ok, why = false, nil
+	C.run("quest script: recall", function()
+		ok, why = C.recall(function() return C.type("/ls") end)
+		return "stay"
+	end)
+	return ok, why
+end
+function DO.wait(s)
+	task.sleep(s.n * 1000)
+	return true
+end
+-- Pyreal's dungeon patrol until the item is in sight.
+function DO.search(s)
+	if QS.in_pack(s.a) ~= nil then
+		return true
+	end
+	if lying(s.a, 80) == nil then
+		local st = nil
+		pcall(function() st = automation.state("combat_roam") end)
+		if st ~= nil and st.gate == "not_allowed" then
+			return false, "this server doesn't allow Pyreal's dungeon patrol (" .. tostring(st.sentence) .. ")"
+		end
+		say("patrolling the dungeon with Pyreal for %s.", s.a)
+		local good = pcall(function()
+			automation.set("combat", true)
+			automation.set("combat_roam", true)
+		end)
+		if not good then
+			return false, "Pyreal's dungeon patrol wouldn't start"
+		end
+		local began = os.clock()
+		C.wait_for(function() return lying(s.a, 80) ~= nil or QS.stopping or os.clock() - began > 1800 end, 1800)
+		pcall(function()
+			automation.set("combat_roam", false)
+			automation.set("combat", false)
+		end)
+		task.sleep(1500)
+	end
+	if lying(s.a, 80) == nil then
+		return false, s.a .. " wasn't found"
+	end
+	return DO.pickup({ a = s.a })
+end
+QS.DO = DO
+
+-- Running --------------------------------------------------------------------------------------------
+
+local function at_of(name)
+	C.S.qs_at = C.S.qs_at or {}
+	return tonumber(C.S.qs_at[name]) or 1
+end
+local function set_at(name, i)
+	C.S.qs_at = C.S.qs_at or {}
+	C.S.qs_at[name] = i
+	C.save()
+end
+function QS.step_of(name)
+	return at_of(name)
+end
+function QS.start_over(name)
+	set_at(name, 1)
+	QS.changed = true
+end
+
+-- Runs a script from where it was left. In a task. Answers true once every step is done.
+function QS.run(sc)
+	if QS.running ~= nil then
+		tell("%s is running; Cancel stops it.", QS.running)
+		return false
+	end
+	if C.job ~= nil then
+		tell("can't start: Big Brother is busy (%s).", tostring(C.job))
+		return false
+	end
+	QS.running, QS.stopping = sc.name, false
+	local i = at_of(sc.name)
+	if i > #sc.steps then
+		i = 1
+	end
+	tell("%s, from step %d of %d.", sc.name, i, #sc.steps)
+	local done = false
+	while i <= #sc.steps do
+		local s = sc.steps[i]
+		say("%s: step %d of %d, %s", sc.name, i, #sc.steps, s.line)
+		local fn = DO[s.op]
+		local good, ok, why = false, false, "no such step: " .. s.op
+		if fn ~= nil then
+			good, ok, why = pcall(fn, s)
+			if not good then
+				why, ok = tostring(ok), false
+			end
+		end
+		if QS.stopping or C.cancelled then
+			tell("%s stopped at step %d (%s). Run it again to carry on from there.", sc.name, i, s.line)
+			break
+		end
+		if not ok then
+			tell("%s stopped at step %d (%s): %s. Run it again to carry on from there.", sc.name, i, s.line, tostring(why))
+			break
+		end
+		i = i + 1
+		set_at(sc.name, i)
+	end
+	if i > #sc.steps then
+		set_at(sc.name, 1)
+		tell("%s is done.", sc.name)
+		pcall(function() ui.toast(sc.name .. " is done.", 8) end)
+		done = true
+	end
+	QS.running, QS.stopping = nil, false
+	QS.changed = true
+	return done
+end
+function QS.stop()
+	if QS.running ~= nil then
+		QS.stopping = true
+		pcall(function()
+			automation.set("combat_roam", false)
+			automation.set("combat", false)
+		end)
+	end
+end
+
+return QS

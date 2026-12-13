@@ -821,11 +821,52 @@ W[#W+1]=O{id=996,name="Jondor Torgren",class="Npc",_d=2}
 local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function() fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"So you wish to join the Radiant Blood?\""});fire("chat.line",{text="Ayesha of the Radiant Blood tells you, \"Go to Jondor Torgren in Zaikhal.\""}) end) end;return ou2(id) end
 LOG={};click("so_test");pump(160);act.use=ou2;nav.path_to=onp
 ok(has("USE 995"),"Go to the Test or Initiation stops the walk once Ayesha is in reach and talks to her");ok(has("NAV circling") and has("NAV stop"),"the circling walk was stopped")
-ok(has("USE 996") and SOx.status:find("talked to Jondor Torgren for the Investigating the Societies",1,true),"sent to Jondor first: on to him: "..SOx.status)
-local RQy=require("retail");ok(type(RQy.picked)=="table" and RQy.picked.title=="Investigating the Societies","its walkthrough shown under Quests")
+local QSx=require("qscript");ok(has("USE 996") and QSx.status:find("Investigating the Societies / Radiant Blood stopped at step 2",1,true),"sent to Jondor first: his script runs (talks to him, then stops where Jawaq isn't in sight): "..QSx.status)
+local RQy=require("retail");ok(type(RQy.picked)=="table" and RQy.picked.title=="Radiant Blood Initiation","the quest shown under Quests");QSx.start_over("Investigating the Societies / Radiant Blood");QSx.start_over("Radiant Blood Initiation")
 local e0=#(C.errors or {});N("tabs").selected=9;pump(40);N("tabs").selected=11;pump(20);ok(#(C.errors or {})==e0 and not has("Something went wrong"),"no window errors with it picked")
 ok(C.job==nil,"and stops there");W[#W]=nil;W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
 do local Tx=require("tank");local old=Tx.values.AttackDistance;Tx.values.AttackDistance=0.25;LOG={};ok(Tx.warn_range(true) and has("attack range is 60 m"),"an attack range of 60 m is warned of")
 Tx.values.AttackDistance=25/240;ok(not Tx.warn_range(true),"25 m isn't");Tx.values.AttackDistance=old
 local Rpx=require("report");ok(Tx.FAR==35,"over 35 m is far") end
+do local QSx=require("qscript");local opi=game.player_int;game.player_int=function() return 0 end
+local sc=QSx.find("Investigating the Societies","Radiant Blood");ok(sc and #sc.steps==7 and sc.steps[3].op=="kill" and sc.steps[3].at.cell==0x4A2D0034 and sc.steps[5].a=="Blight Lictor's Head" and sc.steps[5].b=="Jawaq ibn Janath","the Radiant Blood way of Investigating the Societies, read")
+local ri=QSx.find("Radiant Blood Initiation");ok(ri and ri.steps[1].unless=="Jondor Torgren" and ri.steps[3].op=="useon" and ri.steps[3].b=="Locked Door","the initiation, read")
+ok(QSx.parse_place("65.3S 42.3W").ns<-65,"map coordinates read")
+-- The whole Investigating the Societies, Radiant Blood way, against a pretend world.
+local PACK={};local CORPSE=nil
+local function obj(id,name,extra) local o=O{id=id,name=name,class="Npc",_d=2};for k,v in pairs(extra or {}) do o[k]=v end;W[#W+1]=o;return o end
+obj(901,"Jondor Torgren");obj(902,"Jawaq ibn Janath");obj(903,"Vierana du Canamorra")
+local oinv,owf,ofirst,oitems,ouse=game.inventory.items,game.world.find,game.world.first,items,act.use
+game.inventory.items=function() local o={};for _,it in ipairs(PACK) do o[#o+1]=it end;return o end
+game.world.find=function(_,f) local o={};for _,x in ipairs(W) do if (not f.name or x.name==f.name) and (not f.container or x.container==f.container) and (not f.name_contains or x.name:find(f.name_contains,1,true)) and (f.container or not x.container) then o[#o+1]=x end end;return o end
+game.world.first=function(w,f) if f.monster then return nil end;local l=game.world.find(w,f);return l[1] end
+local hunting=false;local oask=require("tank").ask
+require("tank").ask=function(svc,a) if svc=="bb_do" and a.what=="hunt" and not CORPSE then L("HUNT");task.after(3000,function() CORPSE=obj(910,"Corpse of Blight Lictor");W[#W+1]=O{id=911,name="Blight Lictor's Head",container=910} end) elseif svc=="bb_do" and a.what=="target" then L("TARGET "..tostring(a.monster).." "..tostring(a.on)) end;return true,"ok" end
+items=setmetatable({move=function(id) return P(.3,function() for i,x in ipairs(W) do if x.id==id then table.remove(W,i);PACK[#PACK+1]={id=id,name=x.name};L("TOOK "..x.name) end end;return true end) end,
+ give=function(id,to) return P(.3,function() for i,x in ipairs(PACK) do if x.id==id then table.remove(PACK,i);L("GAVE "..x.name.." TO "..to) end end
+  if to==902 then PACK[#PACK+1]={id=920,name="Radiant Blood Letter of Introduction"} elseif to==903 then PACK[#PACK+1]={id=921,name="Tenets of the Radiant Blood"} end;return true end) end},{__index=oitems})
+LOG={};QSx.start_over(sc.name);task.spawn(function() QSx.run(sc) end);pump(600)
+ok(has("TARGET Blight Lictor true") and has("HUNT") and has("TOOK Blight Lictor's Head") and has("GAVE Blight Lictor's Head TO 902") and has("GAVE Radiant Blood Letter of Introduction TO 903") and has("GAVE Tenets of the Radiant Blood TO 901"),"Investigating the Societies done start to end: "..QSx.status)
+ok(QSx.status:find("is done",1,true) and QSx.step_of(sc.name)==1 and QSx.running==nil,"and the script is done")
+-- Stopped partway, it carries on from where it stopped.
+PACK={};LOG={};CORPSE=nil;for i=#W,1,-1 do if W[i].id>=900 and W[i].id<=999 then table.remove(W,i) end end;obj(901,"Jondor Torgren")
+task.spawn(function() QSx.run(sc) end);pump(200);ok(QSx.status:find("stopped at step 2",1,true) and QSx.step_of(sc.name)==2,"Jawaq not about: stops at step 2 and keeps its place: "..QSx.status)
+game.inventory.items,game.world.find,game.world.first,items,act.use=oinv,owf,ofirst,oitems,ouse;require("tank").ask=oask;game.player_int=opi
+for i=#W,1,-1 do if W[i].id>=900 and W[i].id<=999 then table.remove(W,i) end end;QSx.start_over(sc.name);pump(3) end
+do local QSx=require("qscript");local ri=QSx.find("Radiant Blood Initiation");local PACK={}
+local function obj(id,name,extra) local o=O{id=id,name=name,class="Npc",_d=2};for k,v in pairs(extra or {}) do o[k]=v end;W[#W+1]=o;return o end
+obj(931,"Ayesha of the Radiant Blood");obj(932,"Slimy Key",{class="Key"});obj(933,"Locked Door",{class="Door"});obj(934,"Corrupted Mana Shard")
+local oinv,owf,ofirst,oitems,ouse,ouo,orc=game.inventory.items,game.world.find,game.world.first,items,act.use,act.use_on,C.recall
+game.inventory.items=function() local o={};for _,it in ipairs(PACK) do o[#o+1]=it end;return o end
+game.world.find=function(_,f) local o={};for _,x in ipairs(W) do if (not f.name or x.name==f.name) and (not f.container or x.container==f.container) and (not f.name_contains or x.name:find(f.name_contains,1,true)) and (f.container or not x.container) then o[#o+1]=x end end;return o end
+game.world.first=function(w,f) if f.monster then return nil end;local l=game.world.find(w,f);return l[1] end
+items=setmetatable({move=function(id) return P(.3,function() for i,x in ipairs(W) do if x.id==id then table.remove(W,i);PACK[#PACK+1]={id=id,name=x.name};L("TOOK "..x.name) end end;return true end) end,
+ give=function(id,to) return P(.3,function() for i,x in ipairs(PACK) do if x.id==id then table.remove(PACK,i);L("GAVE "..x.name.." TO "..to) end end;return true end) end},{__index=oitems})
+act.use=function(id) return P(.3,function() L("USE "..id);if id==934 then PACK[#PACK+1]={id=940,name="Corrupted Mana Shard"} end;return true end) end
+act.use_on=function(a,b) return P(.3,function() L("USEON "..a.." "..b);return true end) end
+C.recall=function() L("RECALL");return true end
+LOG={};QSx.start_over(ri.name);task.spawn(function() QSx.run(ri) end);pump(400)
+ok(has("USE 931") and has("TOOK Slimy Key") and has("USEON 932 933") and has("USE 933") and has("USE 934") and has("RECALL") and has("GAVE Corrupted Mana Shard TO 931") and QSx.status:find("is done",1,true),"the Radiant Blood Initiation start to end: "..QSx.status)
+game.inventory.items,game.world.find,game.world.first,items,act.use,act.use_on,C.recall=oinv,owf,ofirst,oitems,ouse,ouo,orc
+for i=#W,1,-1 do if W[i].id>=930 and W[i].id<=949 then table.remove(W,i) end end;pump(3) end
 print("pass",pass,"fail",fail)

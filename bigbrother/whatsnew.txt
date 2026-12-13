@@ -1,4 +1,6 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.13, Tank 0.3.0+bb70)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.14, Tank 0.3.0+bb70)
+- New: quest scripts. Do It All (Quest Script) on the Quests tab does a whole quest: travel, talking to the givers, hunting what it needs, looting and picking up its items, keys on doors, through the dungeon fighting what attacks, recall, and the hand-in. It carries on from where it stopped. Scripted so far: Investigating the Societies (all three ways) and the three society initiations, which Go to the Test or Initiation now uses. A script can also search a dungeon with Pyreal's own patrol. New quests are a few lines in questdata/scripts.txt.
+- Big Brother asks two new permissions: auto.loot (a quest's item from a corpse or chest) and auto.heal (Pyreal's Auto-Combat while it patrols a dungeon).
 - Fixed: Go to the Test or Initiation caused "Something went wrong (Window)" and "(Quests)" errors.
 - When a society recruiter sends you to Jondor Torgren first, Big Brother goes on to him for Investigating the Societies. The quest it goes to is shown under Quests, with its walkthrough and Guide Me.
 - Fixed: with Nav off, Tank still walked to monsters far off or out of sight, through the packs between. Now it stands its ground and only fights what it can reach from where it stands.

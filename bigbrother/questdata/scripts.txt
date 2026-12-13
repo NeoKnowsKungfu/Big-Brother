@@ -1,0 +1,65 @@
+# Quest scripts, for Big Brother's quest-script runner (qscript.lua says what each step does).
+# A block starts "@@ <quest title>" (or "@@ <title> / <way>" for a quest done more than one way), then a step a
+# line. Places: "0x00BA0231 202.2 -112.0 -24.0" (a cell and offset, from the ACEmulator project's world data)
+# or "65.3S 42.3W". An NPC's place comes from places.txt when none is given.
+
+@@ Investigating the Societies / Radiant Blood
+talk Jondor Torgren
+talk Jawaq ibn Janath
+kill Blight Lictor @ 0x4A2D0034 147.424 89.255 0.01
+loot Blight Lictor's Head from Blight Lictor
+give Blight Lictor's Head > Jawaq ibn Janath
+give Letter of Introduction > Vierana du Canamorra
+give Tenets of the Radiant Blood > Jondor Torgren
+
+@@ Investigating the Societies / Celestial Hand
+talk Jondor Torgren
+talk Candrus Steady-Hand
+kill Blight Spirit x8 @ 0x462C0018 62.0 177.0 0.04
+talk Candrus Steady-Hand
+give Letter of Introduction > Joku Shunja
+give Principles of the Celestial Hand > Jondor Torgren
+
+@@ Investigating the Societies / Eldrytch Web
+talk Jondor Torgren
+talk Kousu Temo
+kill Large Blight Rat @ 0x482F011F 43.67 69.36 -20.79
+loot Blight Rat Key from Large Blight Rat
+useon Blight Rat Key > Blight Rat Chest @ 0x482F0111 36.0 70.0 -10.4
+loot Scepter of Menilesh from Blight Rat Chest
+give Scepter of Menilesh > Kousu Temo
+give Letter of Introduction > Qurakh al-Taal
+give Canon of the Eldrytch Web > Jondor Torgren
+
+# The three initiations go through the Corrupted Catacombs (23.9S 54.1E): the Slimy Key lies on the floor deep
+# inside, it opens the Locked Door, and the Corrupted Mana Shard behind it gives the shard to one who was sent.
+# The shard turns to dust after an hour.
+@@ Radiant Blood Initiation
+talk Ayesha of the Radiant Blood ! Jondor Torgren
+pickup Slimy Key @ 0x00BA0231 202.213 -112.048 -23.976
+useon Slimy Key > Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Corrupted Mana Shard @ 0x00BA0111 10.0 -118.86 -24.0
+have Corrupted Mana Shard
+recall
+give Corrupted Mana Shard > Ayesha of the Radiant Blood
+
+@@ Celestial Hand Initiation
+talk Kirina of the Celestial Hand ! Jondor Torgren
+pickup Slimy Key @ 0x00BA0231 202.213 -112.048 -23.976
+useon Slimy Key > Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Corrupted Mana Shard @ 0x00BA0111 10.0 -118.86 -24.0
+have Corrupted Mana Shard
+recall
+give Corrupted Mana Shard > Kirina of the Celestial Hand
+
+@@ Eldrytch Web Initiation
+talk Arturus of the Eldrytch Web ! Jondor Torgren
+pickup Slimy Key @ 0x00BA0231 202.213 -112.048 -23.976
+useon Slimy Key > Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Locked Door @ 0x00BA010E 10.0 -104.935 -24.0
+use Corrupted Mana Shard @ 0x00BA0111 10.0 -118.86 -24.0
+have Corrupted Mana Shard
+recall
+give Corrupted Mana Shard > Arturus of the Eldrytch Web

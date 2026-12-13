@@ -1,6 +1,6 @@
 id = "com.cyberchrist.bigbrother"
 name = "Big Brother"
-version = "2.3.13"
+version = "2.3.14"
 api = "0.7"
 entry = "main.lua"
 description = "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."
@@ -18,7 +18,9 @@ license = "MIT"
 "auto.craft" = "Salvages your junk with your Ust on a mule run."
 "auto.support" = "Buffs players who ask."
 "auto.buff" = "Gets its mana back while buffing players, and casts a recall if you choose one."
-"auto.combat" = "Takes the magic stance to cast."
+"auto.combat" = "Takes the magic stance to cast, and turns on Pyreal's own dungeon patrol when a quest script searches a dungeon."
+"auto.heal" = "Lets Pyreal's own Auto-Combat heal you while it patrols a dungeon for a quest script."
+"auto.loot" = "Takes a quest's item from a corpse or chest when a quest script asks for it."
 "session.control" = "Logs out after a death or a corpse recovery, if you choose that."
 
 [capabilities]
