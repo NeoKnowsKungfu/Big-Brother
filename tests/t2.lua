@@ -941,4 +941,16 @@ do local oal=game.player.allegiance
  pump(40);local r=N("alg_list").rows;local function cell(i,j) local c=r[i] and r[i][j];return type(c)=="table" and c.text or c end
  ok(#r==4 and cell(1,1)=="Kingpin" and cell(1,2)=="monarch" and cell(1,7)=="5.0B" and cell(2,2)=="patron" and cell(3,1)=="Squire" and cell(3,3)=="180" and cell(4,1)=="  Page" and cell(4,2)=="sub-vassal" and N("alg_head").text:find("42 members",1,true),"the Allegiance box: monarch, patron, vassals and an opened vassal's own")
  game.player.allegiance=oal end
+do local SOq=require("society");local RQq=require("retail");local opi=game.player_int;game.player_int=function(k) if k==289 then return 150 end return 0 end
+ RQq.load();pump(5)
+ ok(SOq.kind_of("Gear Knight Phalanx Kill Task")=="Kill" and SOq.kind_of("Dark Isle Delivery")=="Deliver" and SOq.kind_of("Black Coral Collection")=="Collect","society quests: their kind in a word")
+ local L=SOq.my_quests();local sorted=true;for i=2,#L do if L[i-1].ready==false and L[i].ready==true then sorted=false end end
+ ok(#L>=13 and sorted and L[1].who~=nil and SOq.is_society(L[1].q.title) and not SOq.is_society("Crater Village dragons"),"society quests: an Adept's 13, the ready ones first, with who gives each ("..#L..")")
+ ok(SOq.about(L[1]):find(L[1].q.title,1,true) and SOq.about(L[1]):find("Radiant Blood Stronghold",1,true),"society quests: About it says what and where")
+ SOq.add_dailies();fire("ui.changed",{id="daily_filter",value="Society quests"});pump(3)
+ local r=N("dailies").rows;local allsoc=#r>0;for _,x in ipairs(r) do local t=type(x[1])=="table" and x[1].text or x[1];if not SOq.is_society(t:gsub("  %[.*$","")) then allsoc=false end end
+ ok(allsoc,"Dailies: Show Society quests lists only them ("..#r..")")
+ fire("ui.changed",{id="daily_filter",value="Not society quests"});pump(3);r=N("dailies").rows;local none=true;for _,x in ipairs(r) do local t=type(x[1])=="table" and x[1].text or x[1];if SOq.is_society(t) then none=false end end
+ ok(none,"Dailies: Show Not society quests leaves them out");fire("ui.changed",{id="daily_filter",value="Everything"});pump(3)
+ game.player_int=opi end
 print("pass",pass,"fail",fail)

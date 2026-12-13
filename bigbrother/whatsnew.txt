@@ -1,4 +1,7 @@
-# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.0, Tank 0.3.0+bb70)
+# 2.4: for Pyreal 0.5.0-preview.8 (Big Brother 2.4.1, Tank 0.3.0+bb70)
+- The Conquest tab has pages of its own: Society, Enlightenment, Dailies, ConQUESTS, and Bank and Character, each with room, instead of one long page.
+- Society page: your society quests in a list of their own, the ready ones first, with each one's kind (Kill, Collect, Deliver, Boss, Errand), rank, ribbons and timer. Click one to read who gives it, where, what it asks and pays; Do It runs it (its script, Lazy Mode for a kill task with its spot saved, or to who gives it); Walkthrough opens it under Quests; Save Kill Spot Here sets a kill task up for Do It and Society Mode.
+- Dailies: Show picks everything, society quests only, or everything but them.
 - Needs Pyreal 0.5.0-preview.8 or newer (the setup offers to download it).
 - Pyreal's own automation comes first since preview.7: while its Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow or a hunt is on, Tank's heals, buffs, looting or fights (and Big Brother's trips, for Follow and the hunts) are refused, and preview.8 turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat and leaves it on. Big Brother now finds the one in the way before Start Hunt, Start Monitor, a trip or Do It All, and says which; press again to turn it off and go on, or set Settings > Pyreal's own automation to "Turn it off". While Tank runs, one turned on partway is said (or turned off).
 - A quest script's dungeon patrol puts Pyreal's features back as they were after: preview.8 left Auto-Heal on, which would have stopped Tank's heals and buffs. Pyreal's own Pause or Stop All stops the script with the patrol.

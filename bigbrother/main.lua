@@ -205,7 +205,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder" },
-				{ { text = "Conquest", color = ACCENT }, "Conquest's dailies and Lazy Mode; ConQUESTS; enlightenment and your society; the bank; your character" },
+				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment; dailies and Lazy Mode; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -562,24 +562,26 @@ local PAGES = {
 		for _, c in ipairs(R.CURRENCIES) do
 			table.insert(names, c[1])
 		end
+		-- Pages of their own: tabs inside the tab.
 		return {
-			box("Dailies",
-				ui.row{ ui.label{ id = "daily_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "daily_read", text = "Read Timers" } },
-				ui.list{ id = "dailies", columns = { { title = "Daily", grow = 1 }, { title = "When", width = 13 }, { title = "Who", width = 34 } },
-					rows = {}, height = 8 },
-				buttons({ "daily_npc", "Go to NPC" }, { "daily_spot", "Go Hunt" }, { "daily_done", "Mark Done" }, { "daily_hide", "Hide" },
-					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
-				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
-				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
-					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
-				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
-				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
-			box("ConQUESTS",
-				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
-					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
-				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 8 },
-				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
-				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It (Lazy Mode)" }, { "guide_add", "Add to Dailies" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
+			ui.tabs{ id = "cq_tabs", selected = SUP.cq_tab or 1, grow = 1,
+			box("Society",
+				label("so_next_words", ACCENT),
+				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 16 } }, rows = {}, height = 5 },
+				buttons({ "so_next", "Do Next Step" }, { "so_mark", "Mark NOW Step Done" }, { "so_unmark", "Undo Marked Steps" }),
+				label("so_head", DIM),
+				ui.label{ text = "Your society quests: what your rank may do, the ones ready now first. Click one, then Do It.", color = ACCENT },
+				ui.list{ id = "so_quests", columns = { { title = "Quest", grow = 1 }, { title = "Kind", width = 8 }, { title = "Rank", width = 9 },
+					{ title = "Ribbons", width = 8 }, { title = "Status", width = 12 } }, rows = {}, height = 9 },
+				ui.list{ id = "so_about", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 4 },
+				buttons({ "so_q_do", "Do It" }, { "so_q_guide", "Walkthrough (Quests tab)" }, { "so_q_spot", "Save Kill Spot Here" }, { "cancel14", "Cancel" }),
+				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
+				buttons({ "so_hand", "Hand In Ribbons" }, { "so_promote", "See the Promotions Officer" }, { "so_test", "Go to the Test or Initiation" }),
+				buttons({ "so_add", "Add My Society Quests to Dailies" }, { "so_log", "Show Hand-ins" }),
+				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] },
+					ui.toggle{ id = "so_after_enl", text = "Turn Society Mode on after enlightening", value = C.S.so_after_enl == true } },
+				label("so_status", DIM),
+				hint("Do It runs a quest's script where there is one, a kill task with its kill spot saved by Lazy Mode, and otherwise takes you to who gives it and talks to them; its walkthrough is then under Quests (Guide Me). Save Kill Spot Here, standing where a kill task's monsters are, lets Do It and Society Mode do it by themselves. Ranks: Adept's test comes due at rank 98, Knight's at 298, Lord's at 598, Master's at 998 (retail's numbers); each hand-in is logged (Show Hand-ins) so they can be checked against Conquest's.")),
 			box("Enlightenment",
 				label("en_head", ACCENT),
 				ui.list{ id = "en_checks", columns = { { title = "The Font asks", grow = 1 }, { title = "You", width = 16 }, { title = "", width = 6 } }, rows = {}, height = 5 },
@@ -591,20 +593,26 @@ local PAGES = {
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
 				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. To reach the Font it needs Access to the Viridian Rise done (ConQUESTS lists it).")),
-			box("Society",
-				label("so_next_words", ACCENT),
-				ui.list{ id = "so_path", columns = { { title = "Your way to Master", grow = 1 }, { title = "Status", width = 14 } }, rows = {}, height = 6 },
-				buttons({ "so_next", "Do Next Step" }, { "so_mark", "Mark NOW Step Done" }, { "so_unmark", "Undo Marked Steps" }),
-				label("so_head", DIM),
-				ui.list{ id = "so_quests", columns = { { title = "Ribbon quest", grow = 1 }, { title = "Rank", width = 9 }, { title = "Ribbons", width = 7 }, { title = "Status", width = 12 } }, rows = {}, height = 7 },
-				ui.row{ ui.choice{ id = "so_join", text = "Society to join", options = SO.NAMES, value = C.S.so_join or C.S.so_society or SO.NAMES[1] } },
-				ui.toggle{ id = "so_mode", text = "Society Mode: hand in ribbons, run the society kill tasks Lazy Mode can do, and see the Promotions Officer when a test is due", value = SO.on },
-				ui.toggle{ id = "so_after_enl", text = "Turn Society Mode on after enlightening", value = C.S.so_after_enl == true },
-				buttons({ "so_add", "Add My Society Quests to Dailies" }, { "so_hand", "Hand In Ribbons" }, { "so_promote", "See the Promotions Officer" }),
-				buttons({ "so_test", "Go to the Test or Initiation" }, { "so_log", "Show Hand-ins" }, { "cancel14", "Cancel" }),
-				label("so_status", DIM),
-				hint("Ranks: Adept's test comes due at rank 98, Knight's at 298, Lord's at 598, Master's at 998 (retail's numbers). Each hand-in is logged with the rank before and after, so Show Hand-ins tells what the server gives. The tests and the quests Lazy Mode can't do are yours to do.")),
-			box("Bank",
+			box("Dailies",
+				ui.row{ ui.label{ id = "daily_status", text = "", color = DIM, grow = 1 },
+					ui.choice{ id = "daily_filter", text = "Show", options = { "Everything", "Society quests", "Not society quests" }, value = SUP.daily_filter or "Everything" },
+					ui.button{ id = "daily_read", text = "Read Timers" } },
+				ui.list{ id = "dailies", columns = { { title = "Daily", grow = 1 }, { title = "When", width = 13 }, { title = "Who", width = 34 } },
+					rows = {}, height = 14 },
+				buttons({ "daily_npc", "Go to NPC" }, { "daily_spot", "Go Hunt" }, { "daily_done", "Mark Done" }, { "daily_hide", "Hide" },
+					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
+				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
+				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
+					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
+				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
+				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
+			box("ConQUESTS",
+				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
+					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
+				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 14 },
+				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
+				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It (Lazy Mode)" }, { "guide_add", "Add to Dailies" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
+			box("Bank and Character",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
 				ui.row{ ui.choice{ id = "currency", text = "", options = names, value = currency }, ui.input{ id = "bank_amount", text = "How many", value = "", grow = 1 },
@@ -612,10 +620,11 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "bank_auto", text = "Deposit by itself while hunting", value = C.S.bank_auto },
 					ui.number{ id = "bank_seconds", text = "every (seconds)", value = C.S.bank_seconds, min = 30, max = 900, step = 15 } },
 				ui.row{ ui.toggle{ id = "bank_stack", text = "And stack items of the same name (peas, tapers, scarabs...)", value = C.S.bank_stack },
-					ui.button{ id = "bank_stack_now", text = "Stack Now" } }),
-			box("Character", ui.row(character), ui.row(more)),
-			box("What the server said", label("prog_status", DIM),
+					ui.button{ id = "bank_stack_now", text = "Stack Now" } },
+				ui.label{ text = "Character", color = ACCENT }, ui.row(character), ui.row(more),
+				ui.label{ text = "What the server said", color = ACCENT }, label("prog_status", DIM),
 				ui.list{ id = "prog_lines", columns = { { title = "Line", grow = 1 } }, rows = {}, height = 9 }),
+			},
 		}
 	end },
 	{ "settings", "Settings", function() return {
@@ -1158,17 +1167,23 @@ local function refresh()
 	set("so_status", "text", SO.status)
 	set("so_mode", "value", SO.on)
 	do
-		local RQ = require("retail")
-		local _, n = SO.mine()
-		local rows = {}
-		if RQ.ready then
-			for _, it in ipairs(SO.quests(n)) do
-				local st = RQ.status(it.q)
-				local rib = string.match(it.q.reward or "", "Commendation Ribbon %(x(%d+)%)") or (it.q.title == "Commendation Ribbon Recovery" and "up to 25") or "-"
-				rows[#rows + 1] = { it.q.title, SO.RANKS[it.tier].title, rib, st }
+		local rows, at = {}, nil
+		SUP.so_shown = SO.my_quests()
+		for i, it in ipairs(SUP.so_shown) do
+			if SUP.so_pick ~= nil and it.q.title == SUP.so_pick then
+				at = i
 			end
+			local spot = it.entry ~= nil and it.entry.spot ~= nil and it.kind == "Kill"
+			rows[#rows + 1] = { { text = it.q.title .. (spot and "  [spot]" or ""), color = it.ready and GOOD or DIM }, it.kind,
+				SO.RANKS[it.tier].title, it.ribbons, it.status }
 		end
 		set_rows("so_quests", rows)
+		if at ~= nil then
+			set("so_quests", "selected", at)
+		end
+		local it = at and SUP.so_shown[at] or nil
+		local about = SO.about(it)
+		set_rows("so_about", { { about } })
 	end
 	set("en_status", "text", EN.status)
 	local mark = tostring(P.lines) .. #P.lines
@@ -1275,7 +1290,15 @@ end
 local function refresh_dailies()
 	local rows, at = {}, nil
 	Q.shown = {}
-	local list = Q.list()
+	local all = Q.list()
+	local list = {}
+	local filter = SUP.daily_filter or "Everything"
+	for _, e in ipairs(all) do
+		local soc = SO.is_society(string.match(e.key or "", "^own:(.*)$") or e.name or "")
+		if filter == "Everything" or (filter == "Society quests") == soc then
+			list[#list + 1] = e
+		end
+	end
 	for i, e in ipairs(list) do
 		C.breathe(1)
 		Q.shown[i] = e.key
@@ -2519,6 +2542,33 @@ local CLICKS = {
 	so_next = function()
 		C.spawn("society", SO.do_next)
 	end,
+	so_q_do = function()
+		local it = SO.picked_quest(SUP.so_shown, SUP.so_pick)
+		C.spawn("society", function() SO.do_quest(it) end)
+	end,
+	so_q_guide = function()
+		local it = SO.picked_quest(SUP.so_shown, SUP.so_pick)
+		if it == nil then
+			C.say("Society: pick a quest in the list first.")
+			return
+		end
+		RQ.picked, SUP.rq_step, RQ.changed = it.q, 1, true
+		page("quests")
+		pcall(rq_show_quest)
+	end,
+	so_q_spot = function()
+		local it = SO.picked_quest(SUP.so_shown, SUP.so_pick)
+		if it == nil then
+			C.say("Society: pick a quest in the list first.")
+			return
+		end
+		if Q.find(it.key) == nil then
+			pcall(SO.add_dailies)
+		end
+		Q.chosen = it.key
+		Q.set_spot()
+		SO.changed = true
+	end,
 	so_mark = function()
 		SO.mark_now()
 	end,
@@ -3349,6 +3399,15 @@ C.on("ui.selected", function(e)
 	elseif e.id == "dailies" then
 		Q.chosen = Q.shown and Q.shown[row or 0]
 		shown["main.dailies.selected"] = row
+	elseif e.id == "so_quests" then
+		local it = SUP.so_shown and SUP.so_shown[row or 0]
+		SUP.so_pick = it and it.q.title or nil
+		shown["main.so_quests.selected"] = row
+		set_rows("so_about", { { SO.about(it) } })
+	elseif e.id == "cq_tabs" then
+		SUP.cq_tab = row
+		shown["main.cq_tabs.selected"] = row
+
 	elseif e.id == "rq_list" then
 		RQ.picked, SUP.rq_step = SUP.rq_shown[row or 0], 1
 		shown["main.rq_list.selected"] = row
@@ -3564,6 +3623,9 @@ C.on("ui.changed", function(e)
 	elseif id == "lazy_words" then
 		C.S.lazy_words = e.value or ""
 		C.save()
+	elseif id == "daily_filter" then
+		SUP.daily_filter = e.value
+		pcall(refresh_dailies)
 	elseif id == "guide_kind" or id == "guide_can" then
 		G[string.sub(id, 7)] = e.value
 		refresh_guide()

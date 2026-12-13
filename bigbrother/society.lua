@@ -153,6 +153,36 @@ function SO.giver(q, s)
 	return nil
 end
 
+-- Whether a quest is one of the society's ribbon quests (any rank's), by title.
+local all_titles = nil
+function SO.is_society(title)
+	if all_titles == nil then
+		all_titles = {}
+		for _, tier in ipairs(SO.QUESTS) do
+			for _, t in ipairs(tier) do
+				all_titles[t] = true
+			end
+		end
+	end
+	return all_titles[title] == true
+end
+-- What kind of quest a title is, in a word.
+function SO.kind_of(title)
+	local t = string.lower(title)
+	if string.find(t, "kill task", 1, true) then
+		return "Kill"
+	elseif string.find(t, "collect", 1, true) or string.find(t, "recovery", 1, true) then
+		return "Collect"
+	elseif string.find(t, "deliver", 1, true) then
+		return "Deliver"
+	elseif string.find(t, "defeating", 1, true) or string.find(t, "destroyer", 1, true) or string.find(t, "queen", 1, true) then
+		return "Boss"
+	elseif string.find(t, "scouting", 1, true) or string.find(t, "report", 1, true) or string.find(t, "tracing", 1, true) then
+		return "Errand"
+	end
+	return "Quest"
+end
+
 -- The ribbon quests your rank may do, as the quest index has them: { q, tier } each.
 function SO.quests(n)
 	local RQ = require("retail")
@@ -564,6 +594,95 @@ function SO.unmark()
 	C.save()
 	SO.changed = true
 	tell("marks taken away: the Society steps go by what the game shows again.")
+end
+
+-- Your society quests for the window: { q, tier, kind, who, ribbons, status, ready, key }, the ready ones first,
+-- then by rank.
+function SO.my_quests()
+	local RQ = require("retail")
+	local Q = require("quests")
+	local s, n = SO.mine()
+	local out = {}
+	if not RQ.ready then
+		return out
+	end
+	for _, it in ipairs(SO.quests(n)) do
+		local q = it.q
+		local st, ready = RQ.status(q)
+		local rib = string.match(q.reward or "", "Commendation Ribbon %(x(%d+)%)") or (q.title == "Commendation Ribbon Recovery" and "up to 25") or "-"
+		local e = Q.find("own:" .. q.title)
+		out[#out + 1] = { q = q, tier = it.tier, kind = SO.kind_of(q.title), who = s and SO.giver(q, s) or nil, ribbons = rib,
+			status = st, ready = ready ~= false and st ~= "Done", key = "own:" .. q.title, entry = e }
+	end
+	table.sort(out, function(a, b)
+		if a.ready ~= b.ready then
+			return a.ready
+		end
+		if a.tier ~= b.tier then
+			return a.tier < b.tier
+		end
+		return a.q.title < b.q.title
+	end)
+	return out
+end
+
+-- The quest picked in the list, by its title (the list's order changes as quests come ready).
+function SO.picked_quest(shown, title)
+	for _, it in ipairs(shown or {}) do
+		if it.q.title == title then
+			return it
+		end
+	end
+	return nil
+end
+
+-- A few words about a society quest: who gives it, where, what it asks, what it pays.
+function SO.about(it)
+	if it == nil then
+		return "Click a quest to read about it."
+	end
+	local RQ = require("retail")
+	local text = ""
+	local ok, steps = pcall(RQ.walkthrough, it.q)
+	if ok and type(steps) == "table" then
+		for _, st in ipairs(steps) do
+			text = text .. (st.text or "") .. " "
+			if #text > 500 then
+				break
+			end
+		end
+	end
+	text = string.gsub(text, "%s+", " ")
+	if #text > 500 then
+		text = string.sub(text, 1, 497) .. "..."
+	end
+	local s = SO.mine()
+	return string.format("%s (%s, %s rank). From %s%s. Pays: %s. %s", it.q.title, it.kind, SO.RANKS[it.tier].title,
+		it.who or "your society's stronghold", s and (" in the " .. s.name .. " Stronghold") or "",
+		it.q.reward ~= "" and it.q.reward or "ribbons", text)
+end
+
+-- Does one society quest: its script where there is one; a kill task with a kill spot saved, by Lazy Mode;
+-- else to who gives it, talks to them, and its walkthrough under Quests (Guide Me).
+function SO.do_quest(it)
+	if it == nil then
+		tell("pick a quest in the list first.")
+		return
+	end
+	local Q = require("quests")
+	local s = SO.mine()
+	local QS = require("qscript")
+	local e = Q.find(it.key)
+	if QS.find(it.q.title, s and s.name) == nil and e ~= nil and e.spot ~= nil and e.npc ~= nil and it.kind == "Kill" then
+		say("doing %s with Lazy Mode.", it.q.title)
+		require("lazy").start(Q, e)
+		return
+	end
+	if e == nil then
+		pcall(SO.add_dailies)
+	end
+	require("retail").load()
+	SO.go_quest(it.q.title)
 end
 
 -- The step to do now, in words.

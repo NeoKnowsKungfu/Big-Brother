@@ -400,11 +400,13 @@ Three tabs of their own:
 
 ## Conquest
 
-Conquest's own content, kept up to date by hand as the server changes.
+Conquest's own content, kept up to date by hand as the server changes. The tab has pages of its own, each a
+tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and **Bank and Character**.
 
 - **Dailies and timers:** tracks Conquest's timed quests and stipends from /myquests (kill tasks, Edric Thane,
   Ice Giants, Bellas gems, treasure maps, the Anti Parazi and Monroe stipends and more), shows what's ready
-  next, and pops up when one becomes ready.
+  next, and pops up when one becomes ready. **Show** picks Everything, Society quests only, or everything but
+  them.
 - **Lazy Mode:** for a kill task, it talks to the NPC, puts the task's monsters first, hunts at the kill spot
   until the game's own count says done, hands it in, and tells you. It ignores chat, and goes back to hunting
   if the NPC says the task isn't finished.
@@ -442,6 +444,15 @@ Conquest's own content, kept up to date by hand as the server changes.
     ribbons step it turns Society Mode on and puts your society quests in Dailies.
   - **Mark NOW Step Done:** for a quest step you finished that Big Brother didn't see (done before you had it,
     say). **Undo Marked Steps** takes the marks away. Steps counted from your rank can't be marked.
+  - **Your society quests:** every ribbon quest your rank may do, the ones ready now first (in green), each
+    with its kind (Kill, Collect, Deliver, Boss, Errand), the rank that may first do it, the ribbons it pays and
+    its timer. "[spot]" marks a kill task with its kill spot saved. Click one: **About it** says who gives it
+    and where, what it asks and what it pays.
+    - **Do It:** runs the quest's script where there is one; a kill task with its kill spot saved, by Lazy
+      Mode; otherwise it takes you to who gives the quest and talks to them, and the walkthrough is under Quests.
+    - **Walkthrough (Quests tab):** opens it there, with Guide Me.
+    - **Save Kill Spot Here:** standing where a kill task's monsters are; then Do It and Society Mode can do it
+      by themselves.
   - **Add My Society Quests to Dailies:** each goes in with who gives it in your stronghold and where they stand.
     Save a kill spot on the kill tasks and Lazy Mode can do them.
   - **Hand In Ribbons:** to your stronghold's Commendations Officer, as many as your rank may hand in per
