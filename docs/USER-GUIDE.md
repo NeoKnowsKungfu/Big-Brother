@@ -418,6 +418,10 @@ Four tabs of their own:
   - Weapons: the Mixed Gem Bag gamble for Conquest's secondaries (Biting Strike, Crushing Blow, Cleave), a
     foolproof main imbue (the rend for its damage type), then Granite once and Iron (melee), Mahogany (missile)
     or Green Garnet (casters).
+  - Nether (void) damage: Void Rending is Onyx, a Conquest secondary with no foolproof bag, so the plan gives a
+    foolproof main imbue first and then Onyx, marked as a gamble.
+  - Wands: the rend for the wand's element (it works on war spells of that element), or Black Opal. Never
+    Sunstone: Armor Rending does nothing for spells.
   - **FP** means a foolproof bag: the imbue always works. The chance without one is shown beside it.
   - **Bag workmanship** and **Stop below** (default 50%) set where the plan says to stop.
 - **Shopping List:** the bags the worthwhile steps need, against the salvage bags you carry. **Keep This

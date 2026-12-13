@@ -102,7 +102,7 @@ function W.plan_rows()
 	local rows = {}
 	for _, s in ipairs(W.steps or {}) do
 		local chance = s.foolproof and string.format("100%% (%s without)", pct(s.raw)) or pct(s.chance) .. (s.guessed and " (est.)" or "")
-		rows[#rows + 1] = { tostring(s.n), s.gamble and "Mixed Gem Bag" or s.salvage.name .. (s.foolproof and " (FP)" or ""), s.gamble and "Biting Strike, Crushing Blow, Cleave" or s.salvage.does,
+		rows[#rows + 1] = { tostring(s.n), s.mixed and "Mixed Gem Bag" or s.salvage.name .. (s.foolproof and " (FP)" or ""), s.mixed and "Biting Strike, Crushing Blow, Cleave" or s.salvage.does,
 			{ text = chance, color = s.ok and GOOD or BAD }, s.why or "" }
 	end
 	return rows

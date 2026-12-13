@@ -72,7 +72,7 @@ TK.SALVAGE = {
 	{ M.YellowGarnet, "Yellow Garnet", W, "weapon", "Imbue (secondary): Biting Strike", "second", true },
 	{ M.Turquoise, "Turquoise", W, "weapon", "Imbue (secondary): Crushing Blow", "second", true },
 	{ M.WhiteQuartz, "White Quartz", W, "weapon", "Imbue (secondary): Cleave, or Arrow Split on a bow", "second", true },
-	{ M.Onyx, "Onyx", W, "weapon", "Imbue: Void (Nether) Rending", "main", true },
+	{ M.Onyx, "Onyx", W, "weapon", "Imbue (secondary): Void Rending (nether damage, void magic too)", "second", true },
 	-- Weapons: tinks
 	{ M.Iron, "Iron", W, "melee", "Maximum damage +1" },
 	{ M.Granite, "Granite", W, "melee", "Variance 20% less (steadier hits)" },
@@ -144,7 +144,9 @@ TK.RULES = {
 	"Imbues succeed a third as often as a tinker would (at most about 33%, +5% for each Charmed Smith augmentation).",
 	"Foolproof salvage always works. Do imbues first, with foolproof bags if you can: an imbue is also a tinker.",
 	"Armor takes one imbue (Peridot, Zircon or Yellow Topaz). A weapon takes one main imbue (a rend, Sunstone, Black Opal,",
-	"  Fire Opal, Onyx) and on Conquest any of the secondaries (Yellow Garnet, Turquoise, White Quartz).",
+	"  Fire Opal) and on Conquest any of the secondaries (Yellow Garnet, Turquoise, White Quartz, Onyx for Void Rending).",
+	"A rend on a wand works on war spells of its element; Onyx on a void wand works on void spells. Sunstone (Armor",
+	"  Rending) does nothing for spells.",
 	"Conquest's Mixed Gem Bag tries the three secondaries at once; follow a good one with a foolproof main imbue.",
 	"Your skill counts its buffs: cast your tinkering buffs (or a Divine Craftsman's Crystal) before tinkering.",
 }
@@ -248,7 +250,7 @@ function TK.plan(f, you, role, defense, bag_w, stop)
 		done = done + 1
 		local fp = imbue and FOOLPROOF[e.mat] == true
 		steps[#steps + 1] = { n = done, salvage = e, why = why, imbue = imbue, chance = fp and 1 or c, raw = c, guessed = guessed and not fp,
-			foolproof = fp, gamble = gamble == true, ok = fp or (not gamble and c * 100 >= (stop or 50)) }
+			foolproof = fp, gamble = gamble == true, mixed = gamble == true and name == "Yellow Garnet", ok = fp or (not gamble and c * 100 >= (stop or 50)) }
 		return true
 	end
 	local kind = f.kind
@@ -278,11 +280,15 @@ function TK.plan(f, you, role, defense, bag_w, stop)
 			end
 			local rend = f.element and REND_FOR[f.element] or nil
 			if rend ~= nil and FOOLPROOF[TK.salvage(rend).mat] then
-				add(rend, "Main imbue, foolproof: the rend for its own damage type", true)
+				add(rend, "Main imbue, foolproof: the rend for its own damage type" .. (kind == "caster" and " (its war spells)" or ""), true)
 			elseif kind == "caster" then
-				add("Sunstone", "Main imbue, foolproof: Armor Rending", true)
+				-- (Armor Rending does nothing for spells.)
+				add("Black Opal", "Main imbue, foolproof: Critical Strike (works on spells)", true)
 			else
 				add(role == "melee" and "Fire Opal" or "Black Opal", "Main imbue, foolproof", true)
+			end
+			if rend == "Onyx" then
+				add("Onyx", "Gamble (Conquest): Void Rending for its nether damage. No foolproof bag; if it fails the item is gone", true, true)
 			end
 		end
 		local main = kind == "melee" and "Iron" or kind == "missile" and "Mahogany" or "Green Garnet"
@@ -344,7 +350,7 @@ function TK.shopping(steps, held)
 	local need, order = {}, {}
 	for i = 1, TK.worth_steps(steps) do
 		local e = steps[i].salvage
-		if steps[i].gamble then
+		if steps[i].mixed then
 			e = { mat = -1, name = "Mixed Gem Bag (gamble)", skill = e.skill }
 		elseif steps[i].foolproof then
 			e = { mat = -e.mat, name = e.name .. " (foolproof)", skill = e.skill, foolproof = e.mat }
