@@ -821,4 +821,7 @@ local ou2=act.use;act.use=function(id) if id==995 then task.after(300,function()
 LOG={};click("so_test");pump(160);act.use=ou2;nav.path_to=onp
 ok(has("USE 995") and SOx.status:find("talked to Ayesha of the Radiant Blood",1,true) and SOx.status:find("wish to join",1,true),"Go to the Test or Initiation stops the walk once Ayesha is in reach and talks to her: "..SOx.status);ok(has("NAV circling") and has("NAV stop"),"the circling walk was stopped")
 ok(C.job==nil,"and stops there");W[#W]=nil;game.player_int=opi;C.S.so_join=nil;pump(3) end
+do local Tx=require("tank");local old=Tx.values.AttackDistance;Tx.values.AttackDistance=0.25;LOG={};ok(Tx.warn_range(true) and has("attack range is 60 m"),"an attack range of 60 m is warned of")
+Tx.values.AttackDistance=25/240;ok(not Tx.warn_range(true),"25 m isn't");Tx.values.AttackDistance=old
+local Rpx=require("report");ok(Tx.FAR==35,"over 35 m is far") end
 print("pass",pass,"fail",fail)

@@ -18,7 +18,7 @@ C.on("chat.line", function(e)
 end)
 
 -- A value in a line: tables shortly.
-local function show(v, depth)
+local function show(v, depth, whole)
 	depth = depth or 0
 	if type(v) ~= "table" then
 		return tostring(v)
@@ -37,14 +37,14 @@ local function show(v, depth)
 	table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
 	local parts = {}
 	for i, k in ipairs(keys) do
-		if i > 40 then
+		if i > 40 and not whole then
 			parts[#parts + 1] = "... " .. (#keys - 40) .. " more"
 			break
 		end
 		parts[#parts + 1] = tostring(k) .. "=" .. show(v[k], depth + 1)
 	end
 	local s = "{" .. table.concat(parts, ", ") .. "}"
-	return #s > 600 and (string.sub(s, 1, 600) .. "...}") or s
+	return (#s > 600 and not whole) and (string.sub(s, 1, 600) .. "...}") or s
 end
 
 -- Writes the report; inside a task. Answers what to tell the player.
@@ -77,7 +77,12 @@ function Rp.collect()
 	else
 		add("Tank did not answer: " .. tostring(log))
 	end
-	add("Tank's settings as Big Brother shows them: " .. show(T.values))
+	-- All of them: a cut-off list hid the setting that mattered.
+	add("Tank's settings as Big Brother shows them: " .. show(T.values, 0, true))
+	local far = (tonumber(T.values.AttackDistance) or 0) * 240
+	if far > T.FAR then
+		add(string.format("Watch out: attack range %d m (over %d m pulls: far monsters are targets, and walked to when out of sight).", math.floor(far + 0.5), T.FAR))
+	end
 	task.sleep(0)
 
 	head("Big Brother's settings")

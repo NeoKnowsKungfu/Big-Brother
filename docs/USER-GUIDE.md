@@ -145,6 +145,10 @@ drag it, then lock it again.
   metas.
 - **Pets:** Summon pets, and the summoning mastery Tank summons for (Primalist, Necromancer or Naturalist),
   with "pick up only essences of my mastery, from level" right beside it.
+- **Attack range and Run at monsters within:** any monster inside the attack range is a target, and one out of
+  sight is walked to, through whatever stands between. About 25 m suits a mage; Big Brother warns you when it's
+  over 35 m (the slider stops at 60). With **Nav** off, Tank stands its ground: it only fights what it can reach
+  from where it stands.
 - **Big Brother Mode:** after close calls or deaths it makes Tank safer: heal earlier, pull fewer, stay near
   a fellow, or move to a safer spot. Your own settings come back when you turn it off, or after 45 calm
   minutes.

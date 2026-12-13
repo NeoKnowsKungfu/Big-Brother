@@ -346,6 +346,11 @@ local function engage_distance()
 	return d
 end
 
+-- How far off a monster is attacked from where the character stands.
+function E.attack_reach()
+	return math.max(S.metres("AttackDistance"), MELEE)
+end
+
 -- The monster to fight within `range` (the engage distance when not given) that is not being
 -- left alone: the highest priority, of those one in a straight line of sight before one behind a
 -- wall (a bolt or an arrow would hit the wall, and it is reached the long way round), and then
@@ -383,6 +388,13 @@ function E.choose_target(range)
 		-- The monster list: priority -1 is left alone, and a higher priority is fought first.
 		local row = monsters.match(o, E.meta_state)
 		local p = row.priority or 1
+		-- Navigation off: the character stands its ground, so only a monster it can fight from where it stands
+		-- (in reach and in a straight line of sight, or right beside it) is one to choose. Before, one far off or
+		-- behind a wall was chosen and walked to, through whatever stood between. (BigBrother.)
+		local stands = d ~= nil and not S.get("EnableNav") and not (E.route ~= nil and E.route.kind == "follow")
+		if stands and d > MELEE + 1 and (d > E.attack_reach() or not in_sight(o)) then
+			free = false
+		end
 		if d ~= nil and d >= min and level and free and not ghosts[o.id] and p >= 0 then
 			local seen = in_sight(o)
 			-- In a fellow of the Tank's own (VI2's), a monster one of them has made vulnerable is
@@ -2035,6 +2047,12 @@ local function fight_step(target)
 		or (d > MELEE and in_the_way(target) ~= nil) then
 		if close then
 			E.target.walked_up = true
+		end
+		-- Navigation off: not walked to (it was chosen while in reach, and has moved off or behind a wall): left
+		-- for one that can be fought from here. (BigBrother.)
+		if not S.get("EnableNav") and not close and not (E.route ~= nil and E.route.kind == "follow") then
+			E.target = nil
+			return
 		end
 		local ok, why = approach(target, math.max(reach - 1, MELEE), E.slap ~= nil and E.slap.id == target.id and E.slap_stop or nil, true)
 		-- Interrupted (the server moved the character, say) is tried again at the next step.

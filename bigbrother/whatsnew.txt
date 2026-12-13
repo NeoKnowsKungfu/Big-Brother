@@ -1,4 +1,8 @@
-# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.11, Tank 0.3.0+bb69)
+# 2.3: Mules, Gentle Mode by default, Enlightenment and Society (Big Brother 2.3.12, Tank 0.3.0+bb70)
+- Fixed: with Nav off, Tank still walked to monsters far off or out of sight, through the packs between. Now it stands its ground and only fights what it can reach from where it stands.
+- An attack range over 35 m pulls: monsters that far off become targets, and one out of sight is walked to. Big Brother now says so (once a session, and when you set one), Collect Logs flags it, and the Attack range slider stops at 60 m. About 25 m suits a mage.
+- Big Brother Mode lowers the attack range to 30 m at its second level, not only at its last.
+- Collect Logs lists every one of Tank's settings; the list was cut short.
 - Fixed, properly this time: a trip to an NPC still ran circles round them, because the walk itself only ended on the spot they stand on. Walks now end the moment the NPC is in reach, then Big Brother talks to them.
 - Fixed: Go to the Test or Initiation ran circles round the NPC instead of talking to them. It now stops beside them, talks to them, and shows what they said. The same fix stops any quest trip to a person from circling them.
 - Conquest tab, Society: your society and rank, how far to the next test, ribbons in your pack and handed in this window, and the ribbon quests your rank may do with their timers. Add My Society Quests to Dailies puts them in Dailies with who gives each in your stronghold. Hand In Ribbons, See the Promotions Officer, and Go to the Test or Initiation. Society Mode does the hand-ins and promotions, and runs the society kill tasks you've saved a kill spot for with Lazy Mode. "Turn Society Mode on after enlightening" works you back up to Master.

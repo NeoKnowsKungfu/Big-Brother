@@ -3798,6 +3798,9 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("Society", SO.tick)
+				if C.tank.controls and T.values.AttackDistance ~= nil then
+					T.warn_range(false)
+				end
 				try("Window", refresh_home)
 				-- The window's pages, while it's open (and now and then while it's closed, so they're right when it opens).
 				local seen = SUP.main_open or turn % 10 == 0

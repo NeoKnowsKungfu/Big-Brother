@@ -165,7 +165,7 @@ end
 -- distance, kept in map units of 240 meters and shown in meters; `range`, one with a slider and a box to type in.
 T.PAGES = {
 	hunt = {
-		{ "AttackDistance", "Attack range (m)", "range", 1, 100, 1 },
+		{ "AttackDistance", "Attack range (m)", "range", 1, 60, 1 },
 		{ "ApproachDistance", "Run at monsters within (m)", "range", 0, 150, 1 },
 		{ "UseArcs", "Arcs instead of bolts", "toggle" },
 	},
@@ -386,6 +386,20 @@ end
 
 -- The player changed control `id`. Answers whether it is one of these, and another control that shows the same
 -- thing, with its value.
+-- An attack range past this many meters pulls: monsters that far off are targets, and one out of sight is
+-- walked to, through whatever stands between.
+T.FAR = 35
+-- Says so, once a session (or whenever the player sets one that far).
+local range_warned = false
+function T.warn_range(now)
+	local m = (tonumber(T.values.AttackDistance) or 0) * 240
+	if m > T.FAR and (now or not range_warned) then
+		range_warned = true
+		C.say("Your attack range is %d m. Monsters that far off become targets, and one out of sight is walked to through whatever is in between, pulling more. About 25 m suits a mage (Hunting tab, Attack range).", math.floor(m + 0.5))
+		return true
+	end
+	return false
+end
 function T.change(id, value)
 	local service, args
 	local also, as = nil, nil
@@ -411,6 +425,9 @@ function T.change(id, value)
 		end
 		service, args = "bb_set", { name = c[1], value = value }
 		T.values[c[1]] = value
+		if c[1] == "AttackDistance" then
+			T.warn_range(true)
+		end
 	else
 		local d = string.match(id, "^d_(%a+)$")
 		if d == nil then

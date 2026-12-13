@@ -14,8 +14,8 @@ local DEATH_WINDOW = 60 * 60
 -- Each level: what it asks of Tank. Fractions of the range as Tank keeps them (meters / 240).
 local LEVELS = {
 	{ calls = 2, set = { ["Recharge-Norm-HitP"] = 65, ["Recharge-NoTarg-HitP"] = 90 }, words = "heal earlier (at 65% in a fight)" },
-	{ calls = 3, set = { ["Recharge-Norm-HitP"] = 75, ["Recharge-NoTarg-HitP"] = 95, ApproachDistance = 10 / 240 },
-		words = "heal at 75% and run at monsters only within 10 m, so fewer come at once" },
+	{ calls = 3, set = { ["Recharge-Norm-HitP"] = 75, ["Recharge-NoTarg-HitP"] = 95, ApproachDistance = 10 / 240, AttackDistance = 30 / 240 },
+		words = "heal at 75%, run at monsters only within 10 m and attack only within 30 m, so fewer come at once" },
 	{ calls = 5, set = { ["Recharge-Norm-HitP"] = 85, ["Recharge-NoTarg-HitP"] = 100, ApproachDistance = 5 / 240, AttackDistance = 20 / 240 },
 		words = "heal at 85%, pull only what's within 5 m, and fight from at most 20 m" },
 }
