@@ -655,12 +655,7 @@ local function flush()
 end
 local function edited()
 	dirty = dirty + 1
-	local mine = dirty
-	task.after(500, function()
-		if dirty == mine then
-			flush()
-		end
-	end)
+	C.soon("loot edit", 500, flush)
 end
 
 function X.refresh_editor()
@@ -805,12 +800,7 @@ function X.change(e)
 	if id == "le_find" then
 		E.find, E.from = v or "", 1
 		finding = finding + 1
-		local mine = finding
-		task.after(500, function()
-			if mine == finding then
-				list()
-			end
-		end)
+		C.soon("loot find", 500, list)
 		return true
 	elseif E.rule == nil then
 		return true

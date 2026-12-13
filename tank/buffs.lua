@@ -278,6 +278,10 @@ local level_of = {}
 local function spell_level(id)
 	local l = level_of[id]
 	if l == nil then
+		-- (A host read: counted, so a long list of new effects pauses where the frame runs short.)
+		if __acx.cost ~= nil then
+			__acx.cost(5)
+		end
 		local sp = magic.spell(id)
 		l = sp and sp.level or 0
 		level_of[id] = l

@@ -3483,12 +3483,9 @@ local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_h
 local settling = 0
 local function settle()
 	settling = settling + 1
-	local mine = settling
-	task.after(500, function()
-		if mine == settling then
-			C.save()
-			T.changed = true
-		end
+	C.soon("settings save", 500, function()
+		C.save()
+		T.changed = true
 	end)
 end
 

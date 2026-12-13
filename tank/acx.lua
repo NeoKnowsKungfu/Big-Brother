@@ -213,6 +213,8 @@ end
 local ench_n, ench_frame, skills_n, skills_frame = 60, -1, 55, -1
 function M.enchantments()
 	if now() ~= ench_frame then
+		-- (A buffed character's list is a big read, slow on a slower PC: in an entry of its own. BigBrother.)
+		M.alone()
 		heavy(ench_n)
 		ench_frame = now()
 	end

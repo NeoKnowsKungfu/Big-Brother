@@ -91,13 +91,7 @@ local save_due = 0
 local function save_soon()
 	lists = {}
 	Q.changed = true
-	save_due = save_due + 1
-	local mine = save_due
-	task.after(1500, function()
-		if mine == save_due then
-			pcall(save)
-		end
-	end)
+	C.soon("quests save", 1500, save)
 end
 
 -- What /myquests last said of a quest name (lower case): { last, delta, solves }, or nil; and when it was read.

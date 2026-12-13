@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.4.10"
+C.VERSION = "2.4.11"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb70"
 C.TANK = "network.dereth.tank"
@@ -448,6 +448,35 @@ function C.on(event, fn, where)
 	on(event, C.guard(where, fn))
 end
 -- A task, guarded.
+-- `fn` once things have been quiet for `ms`: called again and again (a line of a long list each), it keeps one
+-- timer, not one a call. (Pyreal allows a plugin 256 timers at once; a /myquests list of hundreds of lines,
+-- each starting its own, ran out of them.)
+local soon_due, soon_fn, soon_on = {}, {}, {}
+function C.soon(key, ms, fn)
+	soon_due[key], soon_fn[key] = os.clock() + ms / 1000, fn
+	if soon_on[key] then
+		return
+	end
+	soon_on[key] = true
+	local function check()
+		local left = (soon_due[key] or 0) - os.clock()
+		if left > 0 then
+			task.after(math.max(50, math.floor(left * 1000)), check)
+			return
+		end
+		soon_on[key] = nil
+		local f = soon_fn[key]
+		soon_fn[key] = nil
+		if f ~= nil then
+			local ok, err = pcall(f)
+			if not ok then
+				C.info("%s: %s", tostring(key), tostring(err))
+			end
+		end
+	end
+	task.after(ms, check)
+end
+
 function C.spawn(where, fn, ...)
 	return task.spawn(C.guard(where, fn), ...)
 end
