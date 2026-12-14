@@ -417,6 +417,12 @@ Four tabs of their own:
 - **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,
   tinkering, set pieces, wards), checks whether you can use a selected item and what would fix it, and makes
   a loot profile for it.
+  - **Legendary cantrips:** every Legendary cantrip you wear and what it's on, and the ones you still want. **Show**
+    picks: still looking for (wanted, not worn), wanted, worn, or every one. Pick one and press **Want It** or
+    **Don't Want It**; **Back to My Build's** resets the list to your build's (what you fight with and its
+    attributes, your trained defenses, your specialized skills, the seven wards). Wanted ones are looked for by the
+    loot profile you make (Make Profile and Use It). Any Legendary cantrip you wear that Big Brother doesn't list
+    yet is added to the list by itself.
 - **Tinkering:** opens the **Tinkering Guide** (also `/buff tinker`). On Conquest everyone starts with every
   tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
   every bag yourself, because a failed tinker destroys the item.

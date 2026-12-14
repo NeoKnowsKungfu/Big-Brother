@@ -1,3 +1,6 @@
+# 2.9: Legendary cantrips in the Gear Builder (Big Brother 2.9.0, Tank 0.3.0+bb83)
+- The Gear Builder lists your Legendary cantrips: every one you wear and what it's on, and the ones you're still looking for. Want It or Don't Want It on any one puts it in or takes it out of the loot profile you make; Back to My Build's resets the list. The seven wards are listed one by one (before: one line for all seven).
+
 # 2.8: Skill Goals from the item, scrolls read, mules by kind (Big Brother 2.8.0, Tank 0.3.0+bb83)
 - Skill Goals: Check Selected Item right there (no trip to the Gear Builder): the first skill number the item asks that you don't reach comes in, and the rest are said. Reach is typed (408, not 408 clicks). A Base switch for "Wield requires base ..." lines, where buffs and cantrips don't count.
 - Skill Goals says what each way gives: training +5, specializing +5 more (and 18 more points to buy), the skill buff by level, its cantrip by level (and the best you wear), attribute buffs, Jack of All Trades, enlightenment.

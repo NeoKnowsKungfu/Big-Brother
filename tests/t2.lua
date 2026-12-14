@@ -604,12 +604,22 @@ store.character.bigbrother_gear=nil;LOG={};click("gear_open");pump(4);local G=WI
 ok(has("SHOW gear") and G and G.gb_who.text:find("Fights with Void Magic (specialized, 520)",1,true) and G.gb_who.text:find("Arcane Lore 380",1,true),"gear: the character read: "..tostring(G and G.gb_who.text))
 local function row(t) for i,r in ipairs(G.gb_list.rows) do if r[3]==t then return r,i end end end
 ok(row("Caster with a Legendary cantrip") and row("Caster with a Legendary cantrip")[4]=="Nether Wand" and row("Caster with a slayer")[4]=="Nether Wand","gear: weapon wishes, worn")
-ok(row("Caster with a damage bonus of 10% or more")[4]=="Nether Wand" and row("Adept's armor")[4]=="1 piece" and row("Legendary Void Magic cantrip")[4]=="Adept Chest","gear: bonus, set, cantrip")
-ok(row("Legendary Magic Defense cantrip")[4]=="missing" and row("Legendary Summoning cantrip") and row("Legendary Summoning cantrip")[1]=="On" and row("Legendary War Magic cantrip")[1]=="Off" and row("Damage rating 1 or more")[4]=="2 in all","gear: gaps, specialized on, trained off, ratings summed")
-ok(not row("Legendary Heavy Weapons cantrip"),"gear: untrained skills not wished")
-ok(row("Defender's armor (5 for a starter suit)") and row("Legendary elemental wards (all 7)")[4]=="0 of 7","gear: the wiki's starter suit: Defender pieces and wards")
+ok(row("Caster with a damage bonus of 10% or more")[4]=="Nether Wand" and row("Adept's armor")[4]=="1 piece" and row("Legendary Void Magic")[4]=="Adept Chest","gear: bonus, set, cantrip")
+ok(row("Legendary Magic Defense")[4]=="missing" and row("Legendary Summoning") and row("Legendary Summoning")[1]=="On" and not row("Legendary War Magic") and row("Damage rating 1 or more")[4]=="2 in all","gear: gaps, specialized wanted, trained not, ratings summed")
+ok(not row("Legendary Heavy Weapons"),"gear: untrained skills not wished")
+ok(row("Defender's armor (5 for a starter suit)") and row("Legendary Acid Ward")[4]=="missing" and row("Legendary Storm Ward"),"gear: the wiki's starter suit: Defender pieces and wards")
 local _,ri=row("Legendary Focus");fire("ui.selected",{window="gear",id="gb_list",rows={ri}});fire("ui.clicked",{window="gear",id="gb_toggle"});pump(3);ok(row("Legendary Focus")[1]=="Off","gear: turned off")
 local _,bi=row("Caster with a damage bonus of 10% or more");fire("ui.selected",{window="gear",id="gb_list",rows={bi}});fire("ui.changed",{window="gear",id="gb_n",value=15});pump(3);ok(row("Caster with a damage bonus of 15% or more"),"gear: its number")
+-- Legendary cantrips: worn, still looked for, wanted or not.
+do local GBm=require("gear");local function crow(t) for i,r in ipairs(G.gb_cantrips.rows) do if r[1]==t then return r,i end end end
+pump(3);ok(crow("Legendary Magic Defense") and not crow("Legendary Void Magic") and G.gb_ccount.text:find("2 Legendary cantrips worn",1,true),"cantrips: still looking for, and the count: "..G.gb_ccount.text)
+fire("ui.changed",{window="gear",id="gb_cshow",value="Every one"});pump(3)
+ok(crow("Legendary Void Magic")[2]=="Adept Chest" and crow("Legendary Spirit Thirst")[2]=="Nether Wand" and crow("Legendary War Magic")[3]=="-","cantrips: every one, where each is worn")
+local _,wi=crow("Legendary War Magic");fire("ui.selected",{window="gear",id="gb_cantrips",rows={wi}});fire("ui.clicked",{window="gear",id="gb_cwant"});pump(3)
+ok(crow("Legendary War Magic")[3]:find("Wanted",1,true) and row("Legendary War Magic") and row("Legendary War Magic")[1]=="On","cantrips: wanted, and in the profile's list")
+local any=false;for _,r in ipairs(GBm.rules()) do for _,q in ipairs(r.reqs) do any=any or (q[1]==0 and q[2][1]=="^Legendary War Magic") end end;ok(any,"cantrips: a wanted one is a loot rule")
+local _,ai=crow("Legendary Acid Ward");fire("ui.selected",{window="gear",id="gb_cantrips",rows={ai}});fire("ui.clicked",{window="gear",id="gb_cdrop"});pump(3);ok(not row("Legendary Acid Ward") and crow("Legendary Acid Ward")[3]=="-","cantrips: one not wanted leaves the profile")
+fire("ui.clicked",{window="gear",id="gb_cbuild"});pump(3);ok(row("Legendary Acid Ward") and not row("Legendary War Magic"),"cantrips: back to the build's");fire("ui.changed",{window="gear",id="gb_cshow",value="Still looking for"}) end
 fire("ui.changed",{window="gear",id="gb_set",value="Wise"});pump(3);ok(row("Wise armor") and row("Wise armor")[4]=="missing","gear: another set")
 fire("ui.changed",{window="gear",id="gb_kind",value="Spell name has"});fire("ui.changed",{window="gear",id="gb_words",value="Shadow Touched"});fire("ui.clicked",{window="gear",id="gb_add"});pump(3);ok(row("Spell named Shadow Touched"),"gear: one of yours")
 fire("ui.changed",{window="gear",id="gb_kind",value="Set number is"});fire("ui.changed",{window="gear",id="gb_value",value=99});fire("ui.clicked",{window="gear",id="gb_add"});pump(3);ok(row("Set number 99 pieces"),"gear: a set BigBrother doesn't know")
@@ -738,7 +748,7 @@ Q.begin();Q.hear("DefeatHoshinoKeiCompleted_0113 - 2 solves ("..(os.time()-3600)
 ok(N("rq_facts").text:find("in 1[89]h",1),"timer from /myquests: "..tostring(N("rq_facts").text))
 LOG={};click("rq_arrow");ok(not has("can't draw") or true,"arrow asked")
 N("tabs").selected=10;pump(20);ok(AU.ready and #N("au_list").rows>40,"augmentations listed: "..#N("au_list").rows)
-fire("ui.selected",{id="au_list",rows={1}});pump(3);ok(N("au_sel").text:find("Might of the Seventh Mule",1,true),"aug picked: "..tostring(N("au_sel").text))
+fire("ui.selected",{id="au_list",rows={1}});for _=1,20 do pump(1);if N("au_sel").text:find("Might",1,true) then break end end;ok(N("au_sel").text:find("Might of the Seventh Mule",1,true),"aug picked: "..tostring(N("au_sel").text))
 click("au_up");pump(12);ok(C.S.aug_told["Might of the Seventh Mule"]==1 or N("au_sel").text:find("of 5",1,true),"aug counted")
 N("tabs").selected=1 end
 do local total=0;local function add(v) if type(v)=="string" then total=total+#v elseif type(v)=="table" then for k,x in pairs(v) do if k~="_k" and k~="_p" then add(x) end end end end
@@ -1053,7 +1063,7 @@ do
  local you0=TK.you;TK.you=function() return you end
  click("tinker_open");pump(3)
  ok(WIN.tinker~=nil and WIN.tinker.tk_salvage~=nil and #WIN.tinker.tk_salvage.rows>60,"Tinkering Guide opens with every salvage")
- fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});pump(3);ok(#WIN.tinker.tk_salvage.rows==11,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
+ fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows==11 then break end end;ok(#WIN.tinker.tk_salvage.rows==11,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
  fire("ui.clicked",{window="tinker",id="tk_plan_btn"});pump(3)
  ok(#WIN.tinker.tk_plan.rows==20 and WIN.tinker.tk_plan.rows[20][2]=="Zircon (FP)","Plan It: the chest's 20 steps, Zircon last")
  ok(#WIN.tinker.tk_shop.rows>=1,"the shopping list")

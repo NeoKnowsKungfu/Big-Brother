@@ -26,6 +26,26 @@ local CANTRIP = {
 	["Magic Defense"] = "Magic Resistance",
 }
 G.CANTRIP = CANTRIP
+-- Every Legendary cantrip worth looking for: { what it's called after "Legendary ", the words its spells start with,
+-- the skill or attribute it's for (to suggest it), where it's found }.
+G.CATALOG = {
+	{ "Strength", "Strength", attr = "Strength" }, { "Endurance", "Endurance", attr = "Endurance" },
+	{ "Coordination", "Coordination", attr = "Coordination" }, { "Quickness", "Quickness", attr = "Quickness" },
+	{ "Focus", "Focus", attr = "Focus" }, { "Willpower", "Willpower", attr = "Willpower" },
+}
+for skill, words in pairs(CANTRIP) do
+	G.CATALOG[#G.CATALOG + 1] = { skill, words, skill = skill }
+end
+for _, w in ipairs({ "Acid", "Bludgeoning", "Flame", "Frost", "Piercing", "Slashing", "Storm" }) do
+	G.CATALOG[#G.CATALOG + 1] = { w .. " Ward", w .. " Ward", ward = true }
+end
+for _, x in ipairs({ { "Armor", "Armor$" }, { "Health Gain", "Health Gain" }, { "Stamina Gain", "Stamina Gain" }, { "Mana Gain", "Mana Gain" },
+	{ "Blood Thirst", "Blood Thirst", "weapon" }, { "Spirit Thirst", "Spirit Thirst", "weapon" }, { "Heart Thirst", "Heart Thirst", "weapon" },
+	{ "Swift Hunter", "Swift Hunter", "weapon" }, { "Defender", "Defender", "weapon" }, { "Hermetic Link", "Hermetic Link", "weapon" },
+	{ "Leadership", "Leadership" }, { "Fealty", "Fealty" }, { "Jumping", "Jumping" }, { "Sprint", "Sprint" } }) do
+	G.CATALOG[#G.CATALOG + 1] = { x[1], x[2], where = x[3] }
+end
+table.sort(G.CATALOG, function(a, b) return a[1] < b[1] end)
 -- Skills that help whatever the build, when trained.
 local SUPPORT = { "Life Magic", "Creature Enchantment", "Item Enchantment", "Summoning", "Mana Conversion", "Arcane Lore", "Dual Wield", "Shield",
 	"Sneak Attack", "Recklessness", "Dirty Fighting", "Healing" }
@@ -138,6 +158,119 @@ end
 -- What to build towards ------------------------------------------------------------------------------
 
 -- Each wish: { id, group, text (with %d for its number), on, where ("weapon", "wear" or "any"), reqs(n), n, why }.
+-- The catalog, and any other Legendary cantrip worn that it doesn't name.
+function G.catalog_all()
+	local out, words = {}, {}
+	for _, e in ipairs(G.CATALOG) do
+		out[#out + 1] = e
+	end
+	for _, it in ipairs(G.worn or {}) do
+		for _, sp in ipairs(it.spells) do
+			local rest = string.match(sp, "^Legendary (.+)$")
+			if rest ~= nil then
+				local known = false
+				for _, e in ipairs(out) do
+					known = known or string.find(sp, "^Legendary " .. e[2]) ~= nil
+				end
+				if not known and not words[rest] then
+					words[rest] = true
+					out[#out + 1] = { rest, (string.gsub(rest, "[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")) }
+				end
+			end
+		end
+	end
+	return out
+end
+-- The ones your build would want: what you fight with and its attributes, your trained defenses, your specialized
+-- skills, and the seven wards.
+function G.build_wants()
+	local c, want = G.char, {}
+	if c == nil then
+		return want
+	end
+	local f = c.fight
+	for _, e in ipairs(G.CATALOG) do
+		local sk = e.skill and c.skills[e.skill]
+		if e.ward then
+			want[e[1]] = true
+		elseif f ~= nil and (e.skill == f.name or (e.attr and (function()
+			for _, a in ipairs(ATTRS[f.name] or {}) do
+				if a == e.attr then
+					return true
+				end
+			end
+			return false
+		end)())) then
+			want[e[1]] = true
+		elseif sk ~= nil and (sk.training == "specialized" or (sk.training == "trained" and (e.skill == "Melee Defense"
+			or e.skill == "Missile Defense" or e.skill == "Magic Defense"))) then
+			want[e[1]] = true
+		end
+	end
+	return want
+end
+-- The cantrips you want, by name: your own list once you've changed it, your build's until then.
+function G.wants()
+	local s = saved()
+	if type(s.cwant) == "table" then
+		return s.cwant
+	end
+	return G.build_wants()
+end
+function G.set_want(name, on)
+	local s = saved()
+	if type(s.cwant) ~= "table" then
+		s.cwant = G.build_wants()
+	end
+	s.cwant[name] = on and true or nil
+	save()
+	G.changed = true
+end
+-- Where each cantrip is worn: { name = { item, ... } }.
+function G.worn_cantrips()
+	local out = {}
+	for _, e in ipairs(G.catalog_all()) do
+		for _, it in ipairs(G.worn or {}) do
+			for _, sp in ipairs(it.spells) do
+				if string.find(sp, "^Legendary " .. e[2]) ~= nil then
+					out[e[1]] = out[e[1]] or {}
+					table.insert(out[e[1]], it.name)
+					break
+				end
+			end
+		end
+	end
+	return out
+end
+G.CSHOW = { "Still looking for", "Wanted", "Worn", "Every one" }
+G.cshow = G.CSHOW[1]
+-- The Legendary Cantrips list's rows, and the names behind them.
+function G.cantrip_rows()
+	local rows, names = {}, {}
+	if G.worn == nil then
+		return { { "", "Press Read Character and Gear first", "" } }, names
+	end
+	local want, worn = G.wants(), G.worn_cantrips()
+	local n_worn, n_look = 0, 0
+	for _, e in ipairs(G.catalog_all()) do
+		local w, on = worn[e[1]], want[e[1]] == true
+		n_worn = n_worn + (w and 1 or 0)
+		n_look = n_look + ((on and not w) and 1 or 0)
+		local show = G.cshow == "Every one" or (G.cshow == "Worn" and w ~= nil) or (G.cshow == "Wanted" and on)
+			or (G.cshow == "Still looking for" and on and w == nil)
+		if show then
+			rows[#rows + 1] = { "Legendary " .. e[1], w and table.concat(w, ", ") or "not worn",
+				on and (w and "Wanted (you have one)" or "Wanted: in your loot profile") or "-" }
+			names[#rows] = e[1]
+		end
+	end
+	G.cantrip_counts = { worn = n_worn, looking = n_look }
+	if #rows == 0 then
+		rows[1] = { "", G.cshow == "Still looking for" and "Nothing: every one you want is worn" or "None", "" }
+	end
+	return rows, names
+end
+
 local function wishes()
 	local c, s = G.char, saved()
 	local out = {}
@@ -185,39 +318,12 @@ local function wishes()
 		add({ id = "set_def", group = "Armor set", text = "Defender's armor (5 for a starter suit)", where = "wear",
 			reqs = function() return { exactly(DEFENDER, 265), class(2) } end, why = "the wiki's starter suit: 5 Defender pieces with a 4-piece class set" })
 	end
-	add({ id = "wards", group = "Cantrips", text = "Legendary elemental wards (all 7)", where = "any", distinct = 7,
-		reqs = function() return { spell("^Legendary .*Ward$") } end, why = "the wiki's starter suit has all 7 wards, mostly on jewelry" })
-	local function cantrip(skill, group, on, why)
-		local words = CANTRIP[skill]
-		if words ~= nil then
-			add({ id = "c_" .. string.gsub(skill, "%W", ""), group = group, text = "Legendary " .. skill .. " cantrip", where = "any", on = on,
-				reqs = function() return { spell("^Legendary .*" .. words) } end, why = why })
-		end
-	end
-	if f ~= nil then
-		cantrip(f.name, "Cantrips", true, "raises " .. f.name .. ", what you fight with")
-		for _, a in ipairs(ATTRS[f.name] or {}) do
-			add({ id = "a_" .. a, group = "Cantrips", text = "Legendary " .. a, where = "any",
-				reqs = function() return { spell("^Legendary " .. a) } end, why = f.name .. " leans on " .. a })
-		end
-	end
-	for _, d in ipairs(DEFENSE) do
-		local sk = c.skills[d]
-		if sk ~= nil and sk.training ~= "untrained" then
-			cantrip(d, "Cantrips", true, "your " .. string.lower(d))
-		end
-	end
-	local others = {}
-	for _, x in ipairs(FIGHT) do
-		others[#others + 1] = x[1]
-	end
-	for _, n in ipairs(SUPPORT) do
-		others[#others + 1] = n
-	end
-	for _, n in ipairs(others) do
-		local sk = c.skills[n]
-		if sk ~= nil and sk.training ~= "untrained" and (f == nil or f.name ~= n) then
-			cantrip(n, "Cantrips", sk.training == "specialized", "you have " .. n .. " " .. sk.training)
+	-- The Legendary cantrips you want (the Legendary Cantrips list): each looked for by the loot profile.
+	local want = G.wants()
+	for _, e in ipairs(G.catalog_all()) do
+		if want[e[1]] then
+			add({ id = "cw_" .. string.gsub(e[1], "%W", ""), group = "Cantrips", text = "Legendary " .. e[1], where = e.where or "any",
+				reqs = function() return { spell("^Legendary " .. e[2]) } end, why = "on your Legendary cantrips list" })
 		end
 	end
 	for _, r in ipairs({ { 370, "Damage rating" }, { 374, "Crit damage rating" }, { 371, "Damage resist rating" }, { 375, "Crit damage resist rating" } }) do
@@ -643,6 +749,11 @@ function G.refresh()
 	node("gb_status").text = G.status
 	node("gb_list").rows = G.list()
 	node("gb_check").rows = G.checked or {}
+	local crows, cnames = G.cantrip_rows()
+	node("gb_cantrips").rows = crows
+	G.cnames = cnames
+	local cc = G.cantrip_counts
+	node("gb_ccount").text = cc and string.format("%d Legendary cantrips worn; %d wanted that you don't wear yet.", cc.worn, cc.looking) or ""
 	G.changed = false
 end
 
@@ -660,13 +771,21 @@ function G.open()
 	if s.set == nil and G.char ~= nil and G.char.fight ~= nil then
 		cur = N.SETS[SET_FOR[G.char.fight.role]] or cur
 	end
-	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 58, resizable = true,
+	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 74, resizable = true,
 		ui.label{ id = "gb_who", text = G.summary(), color = "#8FC7F0" },
 		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.label{ id = "gb_status", text = G.status, grow = 1 } },
 		ui.list{ id = "gb_list", columns = { { title = "", grow = 0 }, { title = "Kind", grow = 1 }, { title = "Building towards", grow = 3 },
 			{ title = "You wear now", grow = 2 }, { title = "Why", grow = 3 } }, rows = G.list(), height = 16 },
 		ui.row{ ui.button{ id = "gb_toggle", text = "Turn On/Off" }, ui.number{ id = "gb_n", text = "Its number", value = 1, min = 0, max = 100000, step = 1 },
 			ui.choice{ id = "gb_set", text = "Armor set", options = names, value = cur }, ui.button{ id = "gb_mine_remove", text = "Remove Mine" } },
+		ui.group{ title = "Legendary cantrips: what you wear, and what you're still looking for",
+			ui.row{ ui.choice{ id = "gb_cshow", text = "Show", options = G.CSHOW, value = G.cshow },
+				ui.label{ id = "gb_ccount", text = "", color = "#8FC7F0", grow = 1 } },
+			ui.list{ id = "gb_cantrips", columns = { { title = "Cantrip", grow = 2 }, { title = "Worn on", grow = 3 }, { title = "Loot profile", grow = 2 } },
+				rows = {}, height = 8 },
+			ui.row{ ui.button{ id = "gb_cwant", text = "Want It" }, ui.button{ id = "gb_cdrop", text = "Don't Want It" },
+				ui.button{ id = "gb_cbuild", text = "Back to My Build's" },
+				ui.label{ text = "Wanted ones go in the profile you make below (Make Profile and Use It).", color = "#A8A29A", grow = 1 } } },
 		ui.group{ title = "Can I use it? Select an item in the game, then check it",
 			ui.row{ ui.button{ id = "gb_check_btn", text = "Check Selected Item" },
 				ui.label{ text = "Wield and activation requirements against yours, and what gets you there (skill, level, salvage).", color = "#A8A29A", grow = 1 } },
@@ -717,6 +836,21 @@ function G.clicked(e)
 		C.spawn("gear", G.read)
 	elseif id == "gb_check_btn" then
 		C.spawn("gear", G.check_selected)
+	elseif id == "gb_cwant" or id == "gb_cdrop" then
+		local name = G.cnames and G.cnames[G.cpicked or 0]
+		if name == nil then
+			C.say("Gear Builder: pick a cantrip in the list first.")
+		else
+			G.set_want(name, id == "gb_cwant")
+			G.cpicked = nil
+			C.say("Gear Builder: Legendary %s %s. Make Profile and Use It to put it in your loot profile.", name,
+				id == "gb_cwant" and "is wanted" or "is no longer wanted")
+		end
+	elseif id == "gb_cbuild" then
+		s.cwant = nil
+		save()
+		G.changed = true
+		C.say("Gear Builder: your Legendary cantrips list is your build's again.")
 	elseif id == "gb_toggle" then
 		local w = picked()
 		if w == nil then
@@ -816,6 +950,11 @@ function G.change(e)
 	end
 	local s = saved()
 	local id, v = e.id, e.value
+	if id == "gb_cshow" then
+		G.cshow, G.cpicked = v, nil
+		G.changed = true
+		return true
+	end
 	if id == "gb_n" then
 		local w = picked()
 		if w ~= nil and w.n ~= nil then
@@ -860,7 +999,9 @@ function G.selected(e)
 	if e.window ~= "gear" then
 		return false
 	end
-	if e.id == "gb_list" then
+	if e.id == "gb_cantrips" then
+		G.cpicked = e.rows and e.rows[1]
+	elseif e.id == "gb_list" then
 		G.picked = e.rows and e.rows[1]
 		local w = picked()
 		if w ~= nil and w.n ~= nil and win ~= nil then
