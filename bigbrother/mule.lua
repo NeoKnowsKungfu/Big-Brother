@@ -12,6 +12,92 @@ MU.DECIDE = { "both", "Big Brother's marks", "the loot profile" }
 MU.WHEN_FULL = { "stop looting, keep hunting", "marketplace", "marketplace, log out", "stop", "recall", "vendor", "keep" }
 MU.status = "Mule: no run yet"
 
+-- Kinds of item a mule can be given only of: { name, the item classes }. A mule with none takes everything.
+MU.KINDS = {
+	{ "Jewelry", { Jewelry = true } },
+	{ "Weapons", { MeleeWeapon = true, MissileWeapon = true } },
+	{ "Wands, staves and orbs", { WandStaffOrb = true } },
+	{ "Armor", { Armor = true } },
+	{ "Clothing", { Clothing = true } },
+	{ "Salvage", { Salvage = true } },
+	{ "Gems", { Gem = true } },
+	{ "Scrolls", { Scroll = true } },
+	{ "Keys", { Key = true } },
+	{ "Mana stones", { ManaStone = true } },
+}
+MU.KIND_NAMES = {}
+for _, k in ipairs(MU.KINDS) do
+	MU.KIND_NAMES[#MU.KIND_NAMES + 1] = k[1]
+end
+-- The kind an item is, or nil (one no kind names: the mules that take everything have it).
+function MU.kind_of(it)
+	for _, k in ipairs(MU.KINDS) do
+		if k[2][it.class or ""] then
+			return k[1]
+		end
+	end
+	return nil
+end
+local function takes_kind(m, kind)
+	for _, k in ipairs(m.takes or {}) do
+		if k == kind then
+			return true
+		end
+	end
+	return false
+end
+-- What a mule takes, in words.
+function MU.takes_words(m)
+	return (m.takes == nil or #m.takes == 0) and "everything" or table.concat(m.takes, ", ")
+end
+-- Whether mule `m` is given `it`: one that takes its kind; one that takes everything, the rest (and, as the run
+-- comes to it after them, what the others couldn't hold).
+function MU.gets(m, it)
+	if m.takes == nil or #m.takes == 0 then
+		return true
+	end
+	local kind = MU.kind_of(it)
+	return kind ~= nil and takes_kind(m, kind)
+end
+-- The mules in the order a run visits them: those that take only some kinds first, then the rest, each in list order.
+function MU.visit_order()
+	local first, rest = {}, {}
+	for _, m in ipairs(MU.list()) do
+		if m.takes ~= nil and #m.takes > 0 then
+			first[#first + 1] = m
+		else
+			rest[#rest + 1] = m
+		end
+	end
+	for _, m in ipairs(rest) do
+		first[#first + 1] = m
+	end
+	return first
+end
+-- Mule `i` takes `kind` too, or no longer if it did (nil: everything again). Answers true, or false and why.
+function MU.set_takes(i, kind)
+	local m = MU.list()
+	if m[i] == nil then
+		return false, "pick a mule in the list first"
+	end
+	if kind == nil then
+		m[i].takes = nil
+	elseif takes_kind(m[i], kind) then
+		local out = {}
+		for _, k in ipairs(m[i].takes) do
+			if k ~= kind then
+				out[#out + 1] = k
+			end
+		end
+		m[i].takes = #out > 0 and out or nil
+	else
+		m[i].takes = m[i].takes or {}
+		m[i].takes[#m[i].takes + 1] = kind
+	end
+	keep_list(m)
+	return true, string.format("%s takes %s", m[i].name, MU.takes_words(m[i]))
+end
+
 -- Never given or salvaged by the loot profile's say (a mark of yours still counts): what you use to play.
 local NEVER = { Container = true, Money = true, SpellComponent = true, HealingKit = true, Lockpick = true, Food = true,
 	Foci = true, TradeNote = true }
@@ -299,15 +385,25 @@ function MU.run(reason, full_pack)
 		local origin = plain(p)
 		local V, R = require("travel"), require("restock")
 		local todo, given, cant, tried, met = plan.give, 0, {}, {}, {}
-		for _, m in ipairs(MU.list()) do
+		local all = MU.list()
+		for _, m in ipairs(MU.visit_order()) do
 			if C.cancelled then
 				return "stay"
 			elseif #todo == 0 then
 				break
 			end
+			-- What of what's left this mule is given.
+			local mine, others = {}, {}
+			for _, it in ipairs(todo) do
+				if MU.gets(m, it) then
+					mine[#mine + 1] = it
+				else
+					others[#others + 1] = it
+				end
+			end
 			-- Conquest lets one character per IP out of the Marketplace, so mules wait there: always met there.
-			local mule = in_sight(m.name)
-			if mule == nil then
+			local mule = #mine > 0 and in_sight(m.name) or nil
+			if mule == nil and #mine > 0 then
 				local here = game.player.position
 				if here == nil or here.cell == nil or math.floor(here.cell / 0x10000) ~= R.MARKET then
 					C.info("Mule: to the Marketplace for %s.", m.name)
@@ -329,7 +425,7 @@ function MU.run(reason, full_pack)
 				m.at = plain(mule.position) or m.at
 				keep_list(MU.list())
 				R.walk_to(function() return mule.id end, function() return (mule:distance() or 99) <= 3 end, false, "Mule")
-				local went, left, refused = give_all(todo, mule)
+				local went, left, refused = give_all(mine, mule)
 				given = given + went
 				if went > 0 then
 					met[#met + 1] = mule.name
@@ -340,8 +436,25 @@ function MU.run(reason, full_pack)
 				if #refused > 0 then
 					tried[#tried + 1] = m.name .. " (full: refused " .. #refused .. ")"
 				end
-				todo = refused
+				for _, it in ipairs(refused) do
+					others[#others + 1] = it
+				end
+				todo = others
 			end
+		end
+		-- Left with no mule that takes them.
+		local nobody = {}
+		for _, it in ipairs(todo) do
+			local any = false
+			for _, m in ipairs(all) do
+				any = any or MU.gets(m, it)
+			end
+			if not any then
+				nobody[#nobody + 1] = tostring(it.name)
+			end
+		end
+		if #nobody > 0 then
+			tried[#tried + 1] = string.format("no mule takes %s (give one Everything, or that kind)", table.concat(nobody, ", "))
 		end
 		local any_full = string.find(table.concat(tried, ","), "full:", 1, true) ~= nil
 		if given == 0 and not any_full then

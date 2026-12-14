@@ -2674,6 +2674,9 @@ function take_from(corpse, c)
 						end
 					elseif hit.action == "read" then
 						table.insert(to_use, item)
+					elseif item.class == "Scroll" and S.get("ReadUnknownScrolls") and learnable(item) then
+						-- Kept by a rule, and one you can learn: read, as one left behind would be. (BigBrother.)
+						table.insert(to_use, item)
 					end
 					if E.on_loot then
 						E.on_loot(item.name, hit.name)
@@ -4253,6 +4256,34 @@ local function salvage_step()
 	return line ~= nil
 end
 
+-- Scrolls in the pack the character can learn, read: ones picked up by hand, bought, traded, or kept by a loot
+-- rule. Looked at every 30 seconds while there is nothing to do; each scroll looked at once. (BigBrother.)
+E.scroll_seen = {}
+function E.scroll_step()
+	local scroll_seen = E.scroll_seen
+	if not S.get("ReadUnknownScrolls") or (E.scroll_at ~= nil and os.clock() - E.scroll_at < 30) then
+		return false
+	end
+	for _, it in __acx.ipairs(__acx.items()) do
+		if it.class == "Scroll" and not scroll_seen[it.id] and it.container ~= nil and it.container ~= 0
+			and (it.wielder == nil or it.wielder == 0) then
+			scroll_seen[it.id] = true
+			if not it.appraised and (it:did(SPELL) or 0) == 0 then
+				__acx.pawait(act.appraise(it.id))
+			end
+			if learnable(it) then
+				set_state("Reading")
+				local ok, why = __acx.pawait(act.use(it.id))
+				E.tally.scrolls = (E.tally.scrolls or 0) + 1
+				E.logk("Loot", ok and "read %s (it was in your pack)" or "could not read %s: %s", it.name, tostring(why))
+				return true
+			end
+		end
+	end
+	E.scroll_at = os.clock()
+	return false
+end
+
 -- The pack kept, one step at a time, looked at every five seconds while there is nothing to do:
 -- salvage bags combined by the profile's ranges (CombineSalvage), stacks merged (AutoStack), the
 -- main pack crammed into the side packs (AutoCram). Answers true when it did something.
@@ -4773,6 +4804,9 @@ local function tick()
 		return
 	end
 	if E.can("craft") and pack_step() then
+		return
+	end
+	if E.can("craft") and E.scroll_step() then
 		return
 	end
 	if needs_rest() then

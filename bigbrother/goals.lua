@@ -2,7 +2,9 @@
 -- character has now, and every way there is to close the gap, each marked as had or not.
 
 local C = require("core")
-local K = { skill = "Arcane Lore", target = nil }
+-- base: the goal is the skill's base (a "Wield requires base ..." line), which buffs and cantrips don't raise.
+-- item: the item the goal came from, and what for.
+local K = { skill = "Arcane Lore", target = nil, base = false, item = nil }
 
 -- How a skill comes from attributes (retail formulas): each { attribute, share }.
 local FORMULA = {
@@ -16,6 +18,13 @@ local ATTR = { focus = "Focus", self = "Self", strength = "Strength", endurance 
 local BUFF = { ["Arcane Lore"] = "Arcane Enlightenment" }
 -- An attribute incantation, and a Legendary cantrip, as Conquest's read (the bracelet's: +45 Strength; Legendary +35).
 local INCANTATION, LEGENDARY = 45, 35
+-- Training and specializing a skill: +5 each (retail's 5 for trained, 10 for specialized); a specialized skill takes
+-- 18 more points from experience (226 ranks, to a trained one's 208), each costing less.
+local TRAIN, SPEC, SPEC_RANKS = 5, 5, 18
+-- Skill buffs by level (retail's): level 8, the Incantation, the most.
+local BUFF_LEVELS = { [8] = 45, [7] = 40, [6] = 35, [5] = 30 }
+-- Cantrips by level. Legendary is Conquest's, read in game; the others are retail's, and may be more here.
+local CANTRIPS = { { "Legendary", LEGENDARY }, { "Epic", 15 }, { "Major", 10 }, { "Minor", 5 } }
 
 local function skills()
 	local out = {}
@@ -69,12 +78,21 @@ function K.rows()
 	local training = sk and sk.training or "untrained"
 	local target = K.target or now
 	local short = target - now
-	local rows, quick = {}, 0
+	local rows, quick, quick_base = {}, 0, 0
 	local function row(way, gives, status)
 		rows[#rows + 1] = { way, gives, status }
 	end
-	row("Training", training == "specialized" and "done" or "specialize it at the Shrine of Knowledge (Marketplace). Out of specialized credits? The Spirit Keeper's Totem of Specialized Skill raises the limit (125 coins, then luminance)",
-		training == "specialized" and "Specialized" or training == "trained" and "Trained" or "Untrained: train it first")
+	-- What each step up in training gives.
+	if training == "untrained" then
+		row("Train it", string.format("+%d, and experience can raise it from then on", TRAIN), "Untrained")
+		row("Then specialize it", string.format("+%d more (+%d in all), and %d more points experience can buy, each cheaper", SPEC, TRAIN + SPEC, SPEC_RANKS), "-")
+		quick_base = quick_base + TRAIN + SPEC
+	elseif training == "trained" then
+		row("Specialize it", string.format("+%d, and %d more points experience can buy, each cheaper. The Shrine of Knowledge (Marketplace); out of specialized credits? The Spirit Keeper's Totem of Specialized Skill raises the limit (125 coins, then luminance)", SPEC, SPEC_RANKS), "Trained")
+		quick_base = quick_base + SPEC
+	else
+		row("Training", "specialized: the most it goes", "Specialized")
+	end
 	local xp = game.player.xp
 	row("Experience: hold quests until you enlighten", "Ice Giant task 1.75B, Oubliette 1.1B, Falatacot 500M, Darshmaul 450M... (ConQUESTS lists them)", "-")
 	row("Quest bonus", "a permanent XP multiplier: run cheap quests; /bonus shows yours", "-")
@@ -92,28 +110,38 @@ function K.rows()
 			quick = quick + gives
 		end
 	end
-	if BUFF[name] ~= nil then
-		local on = enchanted(BUFF[name])
-		row(BUFF[name] .. " buff", "the level 8 is the largest single boost", on and "On" or "Not on")
-	else
-		row("Its buff", "the level 8 skill buff (a buffbot or your own Creature Enchantment)", "-")
+	local bname = BUFF[name] or (name .. " Mastery")
+	local on = enchanted(bname)
+	row(bname .. " buff", string.format("level 8 (Incantation) +%d; level 7 +%d, level 6 +%d", BUFF_LEVELS[8], BUFF_LEVELS[7], BUFF_LEVELS[6]),
+		on and "On" or "Not on")
+	if not on then
+		quick = quick + BUFF_LEVELS[8]
 	end
 	local GB = require("gear")
 	local words = GB.CANTRIP[name]
 	if words ~= nil then
-		local worn = nil
+		-- The best of it worn now.
+		local best = nil
 		if GB.worn ~= nil then
-			worn = false
+			best = 0
 			for _, it in ipairs(GB.worn) do
 				for _, sp in ipairs(it.spells) do
-					worn = worn or string.find(sp, "^Legendary .*" .. words) ~= nil
+					for _, c in ipairs(CANTRIPS) do
+						if string.find(sp, "^" .. c[1] .. " .-" .. words) ~= nil then
+							best = math.max(best, c[2])
+						end
+					end
 				end
 			end
 		end
-		row("Legendary " .. name .. " cantrip in your gear", string.format("+%d", LEGENDARY),
-			worn == nil and "Read Character in the Gear Builder to see" or worn and "Worn" or "Not worn")
-		if worn == false then
-			quick = quick + LEGENDARY
+		local parts = {}
+		for _, c in ipairs(CANTRIPS) do
+			parts[#parts + 1] = string.format("%s +%d", c[1], c[2])
+		end
+		row(name .. " cantrip in your gear (" .. words .. ")", table.concat(parts, ", ") .. " (only the best one counts; Epic and below are retail's)",
+			best == nil and "Read Character in the Gear Builder to see" or best == 0 and "None worn" or string.format("+%d worn", best))
+		if best ~= nil and best < LEGENDARY then
+			quick = quick + LEGENDARY - best
 		end
 	end
 	for _, f in ipairs(FORMULA[name] or {}) do
@@ -126,6 +154,7 @@ function K.rows()
 	row("Jack of All Trades augmentation", "+5 to all skills", jack and "Have it" or "Not yet")
 	if not jack then
 		quick = quick + 5
+		quick_base = quick_base + 5
 	end
 	local enl = require("progress").values["Enlightenment"]
 	-- Conquest's wiki: by ENL 100, +100 to all skills and to all six attributes, for every character on the account.
@@ -135,12 +164,22 @@ function K.rows()
 		row("Trapped Virindi Essence (Gearcrafting)", "+8 to +40 Arcane Lore, by its gem and metal", "-")
 		row("Or pick easier items", "jewelry with more spells asks more Arcane Lore", "Gear Builder: Check Selected Item")
 	end
+	-- A base goal: buffs and cantrips don't count.
+	if K.base then
+		now = base
+		short = target - now
+		quick = quick_base
+	end
+	local what = K.base and (name .. " (base)") or name
+	local from = K.item and string.format(" (to %s %s)", K.item.what, K.item.name) or ""
 	local head
 	if K.target == nil or short <= 0 then
-		head = string.format("%s: %d now (base %d)%s.", name, now, base, K.target and string.format(", at or above %d", target) or "")
+		head = string.format("%s: %d now%s%s.", what, now, K.base and "" or string.format(" (base %d)", base),
+			K.target and string.format(", at or above %d%s", target, from) or "")
 	else
-		head = string.format("%s: %d now, %d wanted: %d short. Boosts below you don't have yet add about +%d%s.", name, now, target, short, quick,
-			quick >= short and " (enough)" or "; the rest is experience, enlightenment and attributes")
+		head = string.format("%s: %d now, %d wanted%s: %d short. %s about +%d%s.", what, now, target, from, short,
+			K.base and "A base goal: buffs and cantrips don't count. Training, specializing and Jack of All Trades below add" or "Boosts below you don't have yet add",
+			quick, quick >= short and " (enough)" or "; the rest is experience, enlightenment and attributes")
 	end
 	return head, rows
 end

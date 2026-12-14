@@ -1,3 +1,9 @@
+# 2.8: Skill Goals from the item, scrolls read, mules by kind (Big Brother 2.8.0, Tank 0.3.0+bb83)
+- Skill Goals: Check Selected Item right there (no trip to the Gear Builder): the first skill number the item asks that you don't reach comes in, and the rest are said. Reach is typed (408, not 408 clicks). A Base switch for "Wield requires base ..." lines, where buffs and cantrips don't count.
+- Skill Goals says what each way gives: training +5, specializing +5 more (and 18 more points to buy), the skill buff by level, its cantrip by level (and the best you wear), attribute buffs, Jack of All Trades, enlightenment.
+- Scrolls are read: ones in your pack you can learn (picked up by hand, bought, traded) while Tank has nothing to do, and ones a loot rule keeps (before, only scrolls the profile didn't keep were read).
+- Mules can take only some kinds of item: jewelry to one, weapons to another. A mule that takes everything gets the rest, and what a full one couldn't hold.
+
 # 2.7: one choice for when you die (Big Brother 2.7.0, Tank 0.3.0+bb82)
 - Hunt > When you die is now one choice, After you die: keep hunting; get my body, then keep hunting; stop hunting where you come back; Lifestone Recall spell; /ls; the Marketplace (/mp); /hom to your mansion; get my body, then log out; or log out. Tank's own "Stop hunting when you die" and "Get your body first" follow it, so they no longer argue with it. Your old settings carry over.
 - With Clutch of the Miser (or whenever the game says you don't need to recover your corpse), there's no body: getting it is skipped.

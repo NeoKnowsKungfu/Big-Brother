@@ -253,6 +253,10 @@ drag it, then lock it again.
 - **Your mules wait in the Marketplace** (Conquest lets one character per IP out of it). Big Brother goes by /mp,
   looks for the mule where it lands, then where it last saw it in the Marketplace.
 - **Mule Is Here:** stand by a mule that waits on another floor and press it, so Big Brother knows where to look.
+- **Mules for some kinds only:** pick a mule in the list, pick a **Kind** (Jewelry, Weapons, Wands, Armor,
+  Clothing, Salvage, Gems, Scrolls, Keys, Mana stones) and press **Picked Mule Takes This Kind**. Do it again for
+  more kinds, or on a kind it has to take it off; **Takes Everything** puts it back. Those mules are visited first;
+  a mule that takes everything gets the rest, and anything a full or logged-out kind-mule couldn't take.
 - **A full mule** is passed over and the next one gets the rest. When every mule is full and your pack is full
   too, **"When your pack is full and every mule is full too"** decides what happens, with the full-pack choices.
 - **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule) or **Mark Selected
@@ -402,6 +406,14 @@ Four tabs of their own:
   and how much more you need to earn.
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
   how to get there.
+  - **Check Selected Item:** select an item (in your pack, on a corpse, on the ground) and press it: the first skill
+    number it asks that you don't reach comes in, and the rest are said in chat. No trip to the Gear Builder.
+  - **Reach:** type the number (like 408).
+  - **Base:** for a "Wield requires base ..." line. Buffs and cantrips don't raise a base, so they don't count.
+  - What each way gives: training (+5), specializing (+5 more, and 18 more points experience can buy, each
+    cheaper), the skill's buff by level (level 8 +45), its cantrip by level (Legendary +35 here; Epic, Major and
+    Minor are retail's +15, +10, +5 and may be more on Conquest), the attribute buffs and cantrips, Jack of All
+    Trades, and enlightenment.
 - **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,
   tinkering, set pieces, wards), checks whether you can use a selected item and what would fix it, and makes
   a loot profile for it.

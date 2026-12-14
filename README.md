@@ -51,7 +51,7 @@ texlua tests/t2.lua bigbrother .
 ```
 
 The last line reports how many checks passed and failed. Two of Tank's checks run on their own: spell families, `texlua tests/spells_family.lua`, standing your ground with Nav off, `texlua tests/stand.lua tank/engine.lua`; walking among portals (going round them, and getting out of a spot it stuck in), `texlua tests/step.lua`; travel to walled-in places and the first person a walkthrough names, `texlua tests/walled.lua`; and Pyreal's own automation in the way, `texlua tests/pyauto.lua`. The harness also checks every window against
-Pyreal's limits on nodes, depth and text. A stamina or mana spell that keeps failing: `texlua tests/recharge_fails.lua`. Back from a death (heal, rebuff, go; no resting for stamina or mana): `texlua tests/after_death.lua`.
+Pyreal's limits on nodes, depth and text. Scrolls in the pack read: `texlua tests/pack_scrolls.lua`. A stamina or mana spell that keeps failing: `texlua tests/recharge_fails.lua`. Back from a death (heal, rebuff, go; no resting for stamina or mana): `texlua tests/after_death.lua`.
 
 ### Slow-PC test mode
 

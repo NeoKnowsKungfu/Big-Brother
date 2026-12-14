@@ -418,13 +418,18 @@ C.S.mule_decide="both";C.S.marks={["906"]="keep"}
 items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);return true end) end,salvage=function(ids) return P(.2,function() L("SALVAGE "..table.concat(ids,","));return true end) end},{__index=oitems})
 LOG={};click("mule_run");pump(160);ok(has("SALVAGE 902") and has("GIVE 901 TO 950") and has("GIVE 906 TO 950") and not has("GIVE 905") and not has("GIVE 904") and MUx.status:find("gave 2 items to MyMule",1,true),"a mule run: junk salvaged, keeps given: "..table.concat(LOG," | "):sub(1,400))
 W[n]=nil;LOG={};click("mule_run");pump(160);ok(MUx.status:find("no mule found",1,true) and MUx.status:find("Packrat",1,true),"no mule there is said: "..MUx.status)
-local before=AT;W[n]=O{id=951,name="Packrat",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2};pump(8);ok(N("mules").rows[1][2]:find("Marketplace",1,true),"mules are met in the Marketplace")
+local before=AT;W[n]=O{id=951,name="Packrat",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2};pump(8);ok(N("mules").rows[1][3]:find("Marketplace",1,true),"mules are met in the Marketplace")
 C.S.marks={["906"]="keep"};C.S.mule_decide="Big Brother's marks";LOG={};click("mule_run");pump(120);ok(has("/mp") and has("GIVE 906 TO 951") and MUx.status:find("gave 1 items to Packrat",1,true),"by /mp to the mule in the Marketplace, then back: "..table.concat(LOG," | "):sub(1,300))
 W[n+1]=O{id=950,name="MyMule",class="Player",at="mp",position={cell=0x57560130,x=5,y=5,z=0},_d=2}
 local full={[951]=true};items=setmetatable({give=function(id,to) return P(.2,function() if full[to] then L("REFUSED "..id.." BY "..to);return false,"Packrat is too encumbered to take that." end L("GIVE "..id.." TO "..to);return true end) end,salvage=function(ids) return P(.2,function() return true end) end},{__index=oitems})
 C.S.marks={["906"]="keep",["901"]="keep"};LOG={};click("mule_run");pump(160);ok(has("REFUSED 906 BY 951") and has("GIVE 906 TO 950") and has("GIVE 901 TO 950") and MUx.status:find("gave 2 items to MyMule",1,true),"a full mule is passed over for the next: "..MUx.status)
 full[950]=true;C.S.marks={["906"]="keep"};C.S.mule_full="stop looting, keep hunting";local fo;local oa2=Tk.ask;Tk.ask=function(s,a) if s=="bb_do" and a.what=="full_once" then fo=a.choice;return true,"ok" end return oa2(s,a) end
 LOG={};local res;task.spawn(function() res=MUx.run("your pack is full",true) end);pump(200);ok(MUx.status:find("refused by every mule",1,true) and fo=="stop looting, keep hunting" and MUx.resume==true and has("Your mules are full too"),"every mule full: what you chose for that, then back to hunting: "..MUx.status);Tk.ask=oa2
+-- A mule for jewelry only: it gets the ring, the one for everything the wand.
+full[950]=nil;full[951]=nil;fire("ui.selected",{id="mules",rows={1}});fire("ui.changed",{id="mule_kind",value="Jewelry"});LOG={};click("mule_takes");pump(8)
+ok(MUx.list()[1].takes and MUx.list()[1].takes[1]=="Jewelry" and N("mules").rows[1][2]=="Jewelry" and N("mules").rows[2][2]=="everything","a mule takes jewelry only: "..table.concat(LOG," | "):sub(1,200))
+C.S.marks={["906"]="keep",["901"]="keep"};C.S.mule_decide="Big Brother's marks";LOG={};click("mule_run");pump(160);ok(has("GIVE 906 TO 951") and has("GIVE 901 TO 950") and not has("GIVE 901 TO 951"),"the ring to the jewelry mule, the wand to the other: "..MUx.status)
+click("mule_everything");ok(MUx.list()[1].takes==nil,"Takes Everything again")
 W[n+1]=nil
 game.inventory.items,game.selection,Tk.ask,items=oinv,osel,oask,oitems;pcall(function() store.world.bigbrother_mules=nil end);C.S.marks={} end
 do local real=store.character;local writes=0;store.character=setmetatable({},{__index=real,__newindex=function(_,k,v) if k=="bigbrother_quests" then writes=writes+1 end;real[k]=v end})
@@ -631,11 +636,20 @@ ok(ck("Wield: Strength")[1]=="Yes" and ck("Tinkered")[3]=="4 of 20","check: attr
 AP2[901].ints[176]=7;AP2[901].ints[115]=280;table.insert(ME.skills,{id=7,name="Missile Defense",training="untrained",current=100});fire("ui.clicked",{window="gear",id="gb_read"});pump(3);fire("ui.clicked",{window="gear",id="gb_check_btn"});pump(3);CK=G.gb_check.rows
 ok(ck("Activate: Missile Defense")[5]:find("Copper salvage",1,true) and ck("Activate: Missile Defense")[5]:find("Melee Defense instead, and yours is 300",1,true),"check: Copper swaps to your Melee Defense")
 local rules=GB.rules();local any=false;for _,r in ipairs(rules) do for _,q in ipairs(r.reqs) do any=any or (q[1]==2 and q[2][2]=="272") end end;ok(any,"gear: second wield requirement kept to")
-LOG={};click("goal_last");ME.enchantments={{name="Incantation of Focus Self"}};pump(5);ok(has("Skill Goals: Arcane Lore 400, for Big Wand") and N("goal_head").text:find("380 now, 400 wanted: 20 short",1,true),"goals: from the checked item: "..N("goal_head").text)
+LOG={};click("goal_last");ME.enchantments={{name="Incantation of Focus Self"}};pump(5);ok(has("Skill Goals: Void Magic 550, to wield Big Wand. It also asks Arcane Lore 400, Missile Defense 280.") and N("goal_head").text:find("520 now, 550 wanted (to wield Big Wand): 30 short",1,true),"goals: the first number the item asks you don't reach: "..N("goal_head").text)
+-- Check Selected Item from Skill Goals itself.
+SEL={id=901,name="Big Wand",class="WandStaffOrb"};LOG={};click("goal_check");pump(6);ok(has("Skill Goals: Void Magic 550, to wield Big Wand") and N("goal_target").value=="550","goals: Check Selected Item here, no Gear Builder trip");SEL=nil
+-- Typed, not arrowed; Arcane Lore.
+fire("ui.changed",{id="goal_skill",value="Arcane Lore"});fire("ui.changed",{id="goal_target",value="400"});pump(5);ok(N("goal_head").text:find("380 now, 400 wanted: 20 short",1,true),"goals: a typed number: "..N("goal_head").text)
 local GR=N("goal_rows").rows;local function gr(w) for _,r in ipairs(GR) do if r[1]==w then return r end end end
 ok(gr("Raise Focus")[2]=="every 3 Focus is +1" and gr("Raise Focus")[3]=="Focus 250 (base 200)" and gr("Focus buff (Incantation of Focus Self)")[3]=="On","goals: focus and its buff")
-ok(gr("Arcane Enlightenment buff")[3]=="Not on" and gr("Legendary Arcane Lore cantrip in your gear")[3]=="Not worn" and gr("Jack of All Trades augmentation")[3]=="Not yet" and gr("Trapped Virindi Essence (Gearcrafting)"),"goals: the other ways")
-ok(N("goal_head").text:find("about +40",1,true),"goals: quick wins added up")
+local function grf(w) for _,r in ipairs(GR) do if r[1]:find(w,1,true) then return r end end end
+ok(gr("Arcane Enlightenment buff")[3]=="Not on" and gr("Arcane Enlightenment buff")[2]:find("+45",1,true) and grf("Arcane Lore cantrip in your gear")[3]=="None worn" and grf("Arcane Lore cantrip in your gear")[2]:find("Legendary +35, Epic +15",1,true) and gr("Jack of All Trades augmentation")[3]=="Not yet" and gr("Trapped Virindi Essence (Gearcrafting)"),"goals: buff, cantrip levels, the other ways")
+ok(N("goal_head").text:find("about +",1,true),"goals: quick wins added up")
+-- Training rows: an untrained skill, and a base goal.
+do local sk;for _,x in ipairs(ME.skills) do if x.name=="Arcane Lore" then sk=x end end;local tr=sk.training;sk.training="trained";fire("ui.changed",{id="goal_target",value="400"});pump(5);GR=N("goal_rows").rows
+ok(grf("Specialize it") and grf("Specialize it")[2]:find("+5, and 18 more points",1,true),"goals: specializing, what it gives");fire("ui.changed",{id="goal_base",value=true});pump(5)
+ok(N("goal_head").text:find("Arcane Lore (base)",1,true) and N("goal_head").text:find("buffs and cantrips don't count",1,true),"goals: a base goal: "..N("goal_head").text);fire("ui.changed",{id="goal_base",value=false});sk.training=tr end
 fire("ui.changed",{id="goal_skill",value="Void Magic"});pump(5);ok(N("goal_head").text:find("Void Magic: 520 now",1,true)~=nil,"goals: another skill");ME.enchantments=nil
 local otr=trade;trade={info=function() return {partner_name="Bot Bob",theirs={901,802}} end};local w1,w2=#W+1,#W+2;W[w1]=O{id=901,name="Big Wand",class="WandStaffOrb"};W[w2]=O{id=802,name="Nether Wand",class="WandStaffOrb"}
 LOG={};click("scan_open");fire("ui.clicked",{window="scan",id="sc_go"});pump(12);local SW=WIN.scan;local sr=SW.sc_list.rows

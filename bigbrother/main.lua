@@ -356,15 +356,17 @@ local PAGES = {
 		table.insert(page, box("Mules: what you keep to a mule, your junk salvaged",
 			ui.row{ ui.input{ id = "mule_name", text = "Mule's name", value = "", grow = 1 }, ui.button{ id = "mule_add", text = "Add" },
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
-			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
+			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Takes", width = 26 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
 			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
+			ui.row{ ui.choice{ id = "mule_kind", text = "Kind", options = MU.KIND_NAMES, value = SUP.mule_kind or MU.KIND_NAMES[1] },
+				ui.button{ id = "mule_takes", text = "Picked Mule Takes This Kind" }, ui.button{ id = "mule_everything", text = "Takes Everything" } },
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
 				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
 			ui.row{ ui.label{ id = "mule_status", text = MU.status, color = DIM, grow = 1 }, ui.button{ id = "mule_run", text = "Mule Run Now" },
 				ui.button{ id = "cancel12", text = "Cancel" } },
-			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: pick it, pick a Kind, and press Picked Mule Takes This Kind (again to take it off). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -536,8 +538,10 @@ local PAGES = {
 			box("Skill Goals",
 				ui.label{ text = "What it takes to reach a number in a skill: buffs, cantrips, augmentations and gear.", color = DIM },
 				ui.row{ ui.choice{ id = "goal_skill", text = "Skill", options = GL.names(), value = GL.skill },
-					ui.number{ id = "goal_target", text = "Reach", value = GL.target or 0, min = 0, max = 2000, step = 1 },
-					ui.button{ id = "goal_last", text = "Use Last Checked Item" } },
+					ui.input{ id = "goal_target", text = "Reach", value = GL.target and tostring(GL.target) or "", placeholder = "type a number, like 408", width = 12 },
+					ui.toggle{ id = "goal_base", text = "Base", value = GL.base } },
+				ui.row{ ui.button{ id = "goal_check", text = "Check Selected Item" }, ui.button{ id = "goal_last", text = "Use Last Checked Item" },
+					ui.label{ text = "Select an item (in your pack, on a corpse, on the ground), then Check: its skill numbers come here.", color = DIM, grow = 1 } },
 				label("goal_head", ACCENT),
 				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
 			box("Gear Builder",
@@ -1110,10 +1114,10 @@ function SUP.show_mules()
 				local okw, w = pcall(function() return require("stalk").where(m.at) end)
 				where = okw and tostring(w) or "known"
 			end
-			rows[#rows + 1] = { m.name, where }
+			rows[#rows + 1] = { m.name, MU.takes_words(m), where }
 		end
 		if #rows == 0 then
-			rows[1] = { "", { text = "No mules yet: type a name and press Add, or select your mule and press Add Selected.", color = DIM } }
+			rows[1] = { "", "", { text = "No mules yet: type a name and press Add, or select your mule and press Add Selected.", color = DIM } }
 		end
 		set_rows("mules", rows)
 		local keep, junk = MU.marked()
@@ -2534,6 +2538,43 @@ local function edit_buff(how)
 end
 local reset_asked = -100
 
+-- Skill Goals from the item last checked: the first skill number it asks that you don't reach (or the first).
+local function goal_from_item()
+	local l = GB.last_needs
+	if l == nil and GB.last_lore ~= nil then
+		l = { name = GB.last_lore.name, list = { { skill = "Arcane Lore", need = GB.last_lore.lore, base = false, what = "activate", ok = false } } }
+	end
+	if l == nil then
+		C.say("Select an item and press Check Selected Item (here, or in the Gear Builder).")
+		return
+	end
+	if #l.list == 0 then
+		C.say("Skill Goals: %s asks no skill number.", tostring(l.name))
+		return
+	end
+	local pick = l.list[1]
+	for _, n in ipairs(l.list) do
+		if not n.ok then
+			pick = n
+			break
+		end
+	end
+	GL.skill, GL.target, GL.base, GL.item = pick.skill, pick.need, pick.base, { name = tostring(l.name), what = pick.what }
+	set("goal_skill", "options", GL.names())
+	set("goal_skill", "value", GL.skill)
+	set("goal_target", "value", tostring(GL.target))
+	set("goal_base", "value", GL.base)
+	SUP.goals_at = -100
+	local others = {}
+	for _, n in ipairs(l.list) do
+		if n ~= pick then
+			others[#others + 1] = string.format("%s%s %d%s", n.base and "base " or "", n.skill, n.need, n.ok and " (you have it)" or "")
+		end
+	end
+	C.say("Skill Goals: %s%s %d, to %s %s.%s", GL.base and "base " or "", GL.skill, GL.target, pick.what, tostring(l.name),
+		#others > 0 and (" It also asks " .. table.concat(others, ", ") .. ".") or "")
+end
+
 local CLICKS = {
 	hunt_toggle = hunt, hunt_toggle2 = hunt, p_hunt = hunt,
 	monitor_toggle = monitor, monitor_toggle2 = monitor, p_monitor = monitor,
@@ -2579,6 +2620,8 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
+	mule_takes = function() C.say("Mules: %s.", select(2, MU.set_takes(SUP.mule_i or 0, SUP.mule_kind or MU.KIND_NAMES[1]))) end,
+	mule_everything = function() C.say("Mules: %s.", select(2, MU.set_takes(SUP.mule_i or 0, nil))) end,
 	update_check2 = function()
 		SUP.clicks.update_check()
 	end,
@@ -2784,16 +2827,17 @@ local CLICKS = {
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
 	goal_last = function()
-		local l = GB.last_lore
-		if l == nil then
-			C.say("Check an item first: Gear Builder, Check Selected Item.")
-			return
-		end
-		GL.skill, GL.target = "Arcane Lore", l.lore
-		set("goal_skill", "value", "Arcane Lore")
-		set("goal_target", "value", l.lore)
-		SUP.goals_at = -100
-		C.say("Skill Goals: Arcane Lore %d, for %s.", l.lore, tostring(l.name))
+		goal_from_item()
+	end,
+	goal_check = function()
+		C.spawn("goals", function()
+			GB.check_selected()
+			if GB.last_needs == nil or game.selection() == nil or GB.last_needs.name ~= game.selection().name then
+				C.say("Skill Goals: %s", GB.status or "select an item first")
+				return
+			end
+			goal_from_item()
+		end)
 	end,
 	lq_close = function()
 		if SUP.ticks ~= nil then
@@ -3682,13 +3726,23 @@ C.on("ui.changed", function(e)
 	elseif id == "search_q" then
 		shown["main.search_q.value"] = e.value
 		find_setting(e.value)
+	elseif id == "mule_kind" then
+		SUP.mule_kind = e.value
+		shown["main.mule_kind.value"] = e.value
 	elseif id == "goal_skill" then
 		GL.skill = e.value
 		shown["main.goal_skill.value"] = e.value
 		SUP.goals_at = -100
 	elseif id == "goal_target" then
-		GL.target = (e.value or 0) > 0 and e.value or nil
+		-- Typed: the number in it, whatever else is typed round it.
+		local n = tonumber(string.match(tostring(e.value or ""), "%d+") or "")
+		GL.target = n ~= nil and n > 0 and n or nil
+		GL.item = nil
 		shown["main.goal_target.value"] = e.value
+		SUP.goals_at = -100
+	elseif id == "goal_base" then
+		GL.base = e.value == true
+		shown["main.goal_base.value"] = e.value
 		SUP.goals_at = -100
 	elseif id == "lazy_leash" then
 		C.S.lazy_leash = e.value

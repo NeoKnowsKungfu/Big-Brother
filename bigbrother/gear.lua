@@ -479,6 +479,8 @@ function G.check(a, name)
 	local c = G.char
 	local ints = a.ints or {}
 	local out = {}
+	-- The skill numbers it asks, for Skill Goals: { skill, need, base, what, ok }.
+	local needs = {}
 	local function line(what, needs, have, ok, advice)
 		out[#out + 1] = { what, tostring(needs), tostring(have), ok, ok and "" or advice }
 	end
@@ -491,6 +493,7 @@ function G.check(a, name)
 				local have = sk and (kind == 2 and sk.base or sk.value) or 0
 				line("Wield: " .. (kind == 2 and "base " or "") .. sname, d, have, have >= d, raise_tip(sname, d - have, kind == 2) ..
 					". No salvage lowers a wield requirement")
+				needs[#needs + 1] = { skill = sname, need = d, base = kind == 2, what = "wield", ok = have >= d }
 			elseif kind == 3 or kind == 4 then
 				local an = ATTR_NAMES[sid] or ("attribute " .. tostring(sid))
 				local at = c.attrs[string.lower(an)]
@@ -521,6 +524,7 @@ function G.check(a, name)
 	local lore = ints[109]
 	G.last_lore = lore ~= nil and lore > 0 and { lore = lore, name = name } or G.last_lore
 	if lore ~= nil and lore > 0 then
+		needs[#needs + 1] = { skill = "Arcane Lore", need = lore, base = false, what = "activate", ok = c.arcane >= lore }
 		line("Activate: Arcane Lore", lore, c.arcane, c.arcane >= lore, string.format(
 			"raise Arcane Lore by %d: %s, Arcane Enlightenment buffs, a Legendary Arcane Prowess cantrip in your gear, or a Trapped Virindi Essence (Gearcrafting, +8 to +40). No salvage lowers it",
 			lore - c.arcane, (c.skills["Arcane Lore"] and c.skills["Arcane Lore"].training ~= "untrained") and "specialize it or add experience" or "train or specialize it"))
@@ -550,6 +554,7 @@ function G.check(a, name)
 			end
 		end
 		line("Activate: " .. sname, need, have, have >= need, advice)
+		needs[#needs + 1] = { skill = sname, need = need, base = false, what = "activate", ok = have >= need }
 	end
 	for _, p in ipairs({ { 258, 257, ATTR_NAMES, "attrs" }, { 260, 259, VITAL_NAMES, "vitals" } }) do
 		local n, id = ints[p[1]], ints[p[2]]
@@ -567,6 +572,7 @@ function G.check(a, name)
 	if #out == 0 then
 		line("Requirements", "none", "", true, "")
 	end
+	G.last_needs = { name = name, list = needs }
 	return out
 end
 
