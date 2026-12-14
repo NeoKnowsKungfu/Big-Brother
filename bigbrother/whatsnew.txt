@@ -1,3 +1,6 @@
+# 2.11.2: full salvage bags (Big Brother 2.11.2, Tank 0.3.0+bb91)
+- Collecting salvage in the Tinkering Guide also turns on Combine salvage bags, and gives your loot file combine ranges (workmanship 1-6, 7, 8, 9, 10) where it has none for that material, so partial bags are poured into full ones without mixing high workmanship with low. It tells you when there's no Ust in your pack.
+
 # 2.11.1: plan what you aren't wearing (Big Brother 2.11.1)
 - Tinkering Guide, Plan a Piece: Plan Selected Item plans the item you select in the game (in your pack, in a trade window, on the ground), and Read My Packs lists every weapon, wand and armor in your packs, there and in Your Gear. Plan that looted wand before buying its Onyx.
 

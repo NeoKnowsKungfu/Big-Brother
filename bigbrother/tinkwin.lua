@@ -344,6 +344,7 @@ function W.clicked(e)
 			LX.numbers.tinksalv = TK.loot_w or 7
 			LX.set_tick("tinksalv", true)
 			C.say("Tinkering: your loot file now salvages and keeps %d kind%s of salvage for the plan.", #mats, #mats == 1 and "" or "s")
+			W.combine_for(mats)
 		end
 		W.changed = true
 	elseif id == "tk_salv_keep" then
@@ -384,6 +385,47 @@ function W.change(e)
 	end
 	W.changed = true
 	return true
+end
+
+-- Salvage collected is combined into full bags (a tinker takes a full one): Tank's Combine salvage bags turned on,
+-- the loot file given ranges for the material where it has none, and an Ust looked for (Tank pours bags together
+-- with it). Says only what it changed or what's missing.
+function W.combine_for(mats)
+	local T = require("tank")
+	C.spawn("tinker combine", function()
+		local said = {}
+		if T.values.CombineSalvage ~= true then
+			T.set("CombineSalvage", true)
+			said[#said + 1] = "Combine salvage bags turned on (Loot tab, Your pack)"
+		end
+		-- (After the loot tick's own save: the file may be being read again.)
+		task.sleep(2500)
+		local ok, r
+		for _ = 1, 5 do
+			ok, r = T.ask("bb_loot", { what = "combine", mats = mats })
+			if ok or not string.find(tostring(r), "being read", 1, true) then
+				break
+			end
+			task.sleep(1500)
+		end
+		if ok and r == "made" then
+			said[#said + 1] = "your loot file now combines bags by workmanship 1-6, 7, 8, 9 and 10 (it had no ranges)"
+		elseif ok and r == "added" then
+			said[#said + 1] = "your loot file now has combine ranges for it (1-6, 7, 8, 9, 10)"
+		elseif not ok then
+			said[#said + 1] = "couldn't add combine ranges to your loot file: " .. tostring(r)
+		end
+		local ust = false
+		for _, it in ipairs(game.inventory.items()) do
+			ust = ust or it.name == "Ust"
+		end
+		if not ust then
+			said[#said + 1] = "no Ust in your pack: Tank needs one to salvage and to combine bags"
+		end
+		if #said > 0 then
+			C.say("Tinkering: %s.", table.concat(said, "; "))
+		end
+	end)
 end
 
 -- A salvage clicked on the Salvage page.
@@ -427,6 +469,9 @@ function W.collect(on)
 		LX.numbers.tinksalv = TK.loot_w or 7
 		LX.set_tick("tinksalv", #mats > 0)
 		W.changed = true
+		if on then
+			W.combine_for({ e.mat })
+		end
 	end
 	if not on or W.into ~= W.INTO[2] then
 		if on and tostring(T.values.LootProfile or "") == "" then

@@ -440,6 +440,119 @@ function B.info()
 	end
 	return out
 end
+-- Salvage combining (VTank's SalvageCombine block, after the rules): which workmanships Tank pours together.
+-- The block, as lines: "SalvageCombine", its length (each line's characters and two for its end), then the
+-- version (1), the ranges for any material, how many materials have their own, each material and its ranges,
+-- and whatever a newer VTank adds after.
+local COMBINE = "SalvageCombine"
+B.COMBINE_RANGES = "1-6,7,8,9,10"
+local function split_lines(text)
+	local out = {}
+	for l in string.gmatch(text, "([^\n]*)\n") do
+		out[#out + 1] = (string.gsub(l, "\r$", ""))
+	end
+	local last = string.match(text, "([^\n]+)$")
+	if last ~= nil then
+		out[#out + 1] = (string.gsub(last, "\r$", ""))
+	end
+	return out
+end
+-- The tail's combine block: { at (its first line), upto (its last), default, mats = { {mat, ranges} }, more = {lines} },
+-- or nil.
+local function combine_of(lines)
+	for i, l in ipairs(lines) do
+		if l == COMBINE then
+			local len = tonumber(lines[i + 1])
+			if len == nil then
+				return nil
+			end
+			local j, used = i + 2, 0
+			local body = {}
+			while used < len and j <= #lines do
+				body[#body + 1] = lines[j]
+				used = used + #lines[j] + 2
+				j = j + 1
+			end
+			local c = { at = i, upto = j - 1, default = body[2] or "", mats = {}, more = {} }
+			local n = tonumber(body[3]) or 0
+			for k = 1, n do
+				c.mats[k] = { tonumber(body[2 + 2 * k]), body[3 + 2 * k] or "" }
+			end
+			for k = 4 + 2 * n, #body do
+				c.more[#c.more + 1] = body[k]
+			end
+			return c
+		end
+	end
+	return nil
+end
+local function combine_lines(c)
+	local body = { "1", c.default, tostring(#c.mats) }
+	for _, m in ipairs(c.mats) do
+		body[#body + 1] = tostring(m[1])
+		body[#body + 1] = m[2]
+	end
+	for _, l in ipairs(c.more) do
+		body[#body + 1] = l
+	end
+	local len = 0
+	for _, l in ipairs(body) do
+		len = len + #l + 2
+	end
+	table.insert(body, 1, tostring(len))
+	table.insert(body, 1, COMBINE)
+	return body
+end
+-- Bags of each of `args.mats` (material numbers) combined: ranges added where the loot file has none for them
+-- (a combine block made when it has none). Answers what was done.
+function DO.combine(args)
+	local w = ready()
+	local nl = string.find(w.base or "", "\r\n", 1, true) and "\r\n" or "\n"
+	local lines = split_lines(w.doc.tail or "")
+	local c = combine_of(lines)
+	local made = c == nil
+	if made then
+		c = { at = #lines + 1, upto = #lines, default = B.COMBINE_RANGES, mats = {}, more = { "0" } }
+	end
+	local added = {}
+	if not made then
+		local any = string.match(c.default, "%d") ~= nil
+		for _, mat in ipairs(args.mats or {}) do
+			local own = nil
+			for _, m in ipairs(c.mats) do
+				if m[1] == mat then
+					own = m
+				end
+			end
+			-- A material's own ranges win over the default: empty ones would keep it from ever combining.
+			if own ~= nil and string.match(own[2], "%d") == nil then
+				own[2] = B.COMBINE_RANGES
+				added[#added + 1] = mat
+			elseif own == nil and not any then
+				c.mats[#c.mats + 1] = { mat, B.COMBINE_RANGES }
+				added[#added + 1] = mat
+			end
+		end
+	end
+	if not made and #added == 0 then
+		return "already"
+	end
+	local out = {}
+	for i = 1, c.at - 1 do
+		out[#out + 1] = lines[i]
+	end
+	for _, l in ipairs(combine_lines(c)) do
+		out[#out + 1] = l
+	end
+	for i = c.upto + 1, #lines do
+		out[#out + 1] = lines[i]
+	end
+	w.doc.tail = table.concat(out, nl) .. nl
+	changed(w)
+	DO.save()
+	return made and "made" or "added"
+end
+
 function B.act(args)
 	local fn = DO[args.what]
 	assert(fn ~= nil, "nothing to do")

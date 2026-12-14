@@ -494,6 +494,10 @@ Four tabs of their own:
   **Into** picks the loot file in use, or a new loot file named in the box below (a copy of the one in use,
   with this salvage added; or a new file of just this salvage when none is in use). **Stop Collecting It**
   takes it out again. What's collected adds to the Shopping List's salvage rather than replacing it.
+- **Full bags:** a tinker takes a full bag, so collecting salvage (either button) also turns on Tank's
+  **Combine salvage bags** (Loot tab, Your pack), and gives your loot file combine ranges where it has none for
+  that material: workmanship 1-6, 7, 8, 9 and 10, so a W10 bag is never poured into a W6 one. Tank needs an
+  **Ust** in your pack to salvage and to combine; Big Brother says so when there isn't one.
 - **Your Gear:** every worn piece with its workmanship, tinkers, imbue, a wand's OD and a verdict (Good to
   tinker, Careful, Finished, Hunt a better one).
 - **OD (over damage), wands only:** the wand's damage bonus vs monsters plus its Spirit Thirst (Minor 1, Major 3,

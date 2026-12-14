@@ -1113,7 +1113,7 @@ do
  fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("click a salvage"),"asks for a salvage first")
  fire("ui.selected",{window="tinker",id="tk_salvage",rows={oi}});pump(3);ok(WIN.tinker.tk_salv_picked.text=="Picked: Onyx","Onyx picked: "..WIN.tinker.tk_salv_picked.text)
  LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("no loot file is in use"),"no loot file in use: says to make a new one")
- Tt.values.LootProfile="Mine.utl";LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(3);local w=require("tinker").wanted_mats();ok(#w==1 and w[1]==32 and has("Onyx is collected when looting"),"Onyx collected in the loot file in use")
+ Tt.values.LootProfile="Mine.utl";Tt.values.CombineSalvage=false;LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(3);for _=1,30 do pump(1);if has("no Ust") then break end end;ok(has("Combine salvage bags turned on") and has("no Ust in your pack") and S.get("CombineSalvage")==true,"collecting: bags combined, and an Ust asked for");local w=require("tinker").wanted_mats();ok(#w==1 and w[1]==32 and has("Onyx is collected when looting"),"Onyx collected in the loot file in use")
  LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_drop"});pump(3);ok(#require("tinker").wanted_mats()==0 and has("no longer collected"),"and no longer")
  Tt.values.LootProfile=lp
  GBx.worn,GBx.char=nil,nil;TK.you=you0
