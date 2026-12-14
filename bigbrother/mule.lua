@@ -38,6 +38,17 @@ function MU.kind_of(it)
 	end
 	return nil
 end
+-- Your mules, kept for the world (every character of yours there shares them): { name, at = place or nil }.
+-- (Above everything that changes them: set_takes wrote with a keep_list declared below it, which was nothing, so
+-- what a mule takes never got saved.)
+function MU.list()
+	local ok, m = pcall(function() return store.world.bigbrother_mules end)
+	return ok and type(m) == "table" and m or {}
+end
+local function keep_list(m)
+	pcall(function() store.world.bigbrother_mules = m end)
+	MU.changed = true
+end
 local function takes_kind(m, kind)
 	for _, k in ipairs(m.takes or {}) do
 		if k == kind then
@@ -124,16 +135,6 @@ local function plain(p)
 	return p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x or 0, y = p.y or 0, z = p.z or 0 } or nil
 end
 
--- Your mules, kept for the world (every character of yours there shares them): { name, at = place or nil }.
-function MU.list()
-	local ok, m = pcall(function() return store.world.bigbrother_mules end)
-	return ok and type(m) == "table" and m or {}
-end
-local function keep_list(m)
-	pcall(function() store.world.bigbrother_mules = m end)
-	MU.changed = true
-end
-
 -- Adds a mule by name (and where it stands, when known). Answers true, or false and why.
 function MU.add(name, at)
 	name = trim(name)
@@ -141,16 +142,18 @@ function MU.add(name, at)
 		return false, "type your mule's name, or select your mule in the game and press Add Selected"
 	end
 	local m = MU.list()
-	for _, x in ipairs(m) do
+	for i, x in ipairs(m) do
 		if string.lower(x.name) == string.lower(name) then
 			x.at = plain(at) or x.at
 			keep_list(m)
+			MU.last_added = i
 			return true, x.name .. " is on the list already" .. (at and "; where it stands is noted" or "")
 		end
 	end
 	m[#m + 1] = { name = name, at = plain(at) }
 	keep_list(m)
-	return true, "added " .. name .. ". Big Brother looks for it in the Marketplace"
+	MU.last_added = #m
+	return true, "added " .. name .. " (picked: tick what it takes below, or leave them all for everything). Big Brother looks for it in the Marketplace"
 end
 
 -- The player selected in the game, added with where it stands.

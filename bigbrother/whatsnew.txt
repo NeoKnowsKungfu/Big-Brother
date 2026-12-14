@@ -1,3 +1,6 @@
+# 2.13.1: what a mule takes is kept (Big Brother 2.13.1)
+- Ticking what a mule takes (Loot tab, Mules) now sticks: the ticks were lost, and the mule stayed on "everything". A mule you add is picked for you, so its ticks are its own straight away, and the line under the list says which mule is picked and what it takes.
+
 # 2.13: DAFUQ suggests how to get out in time (Big Brother 2.13.0)
 - DAFUQ looks at your health second by second in your last three deaths and says what Get out of a fight I'm losing should be set to (or to turn it on): the health you still had a recall's time before the end, and how many dips. Use the Suggestion (Hunt tab, DAFUQ) sets it. Deaths too fast for any recall are told apart, and Big Brother Mode is suggested when it's off. In chat when you die, in the DAFUQ box, and in reports.
 

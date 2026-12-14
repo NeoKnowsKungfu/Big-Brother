@@ -431,13 +431,14 @@ C.S.marks={["906"]="keep",["901"]="keep"};LOG={};click("mule_run");pump(160);ok(
 full[950]=true;C.S.marks={["906"]="keep"};C.S.mule_full="stop looting, keep hunting";local fo;local oa2=Tk.ask;Tk.ask=function(s,a) if s=="bb_do" and a.what=="full_once" then fo=a.choice;return true,"ok" end return oa2(s,a) end
 LOG={};local res;task.spawn(function() res=MUx.run("your pack is full",true) end);pump(200);ok(MUx.status:find("refused by every mule",1,true) and fo=="stop looting, keep hunting" and MUx.resume==true and has("Your mules are full too"),"every mule full: what you chose for that, then back to hunting: "..MUx.status);Tk.ask=oa2
 -- A mule for jewelry only: it gets the ring, the one for everything the wand.
-full[950]=nil;full[951]=nil;fire("ui.selected",{id="mules",rows={1}});pump(8);ok(N("mule_picked").text:find("Picked: Packrat (takes everything)",1,true) and N("mules").selected==1,"the mule picked is said, and stays picked: "..tostring(N("mule_picked").text))
+full[950]=nil;full[951]=nil;fire("ui.selected",{id="mules",rows={1}});pump(8);ok(N("mule_picked").text:find("Picked: Packrat, which takes everything",1,true) and N("mules").selected==1,"the mule picked is said, and stays picked: "..tostring(N("mule_picked").text))
 fire("ui.selected",{id="mules",rows={}});LOG={};fire("ui.changed",{id="mule_k1",value=true});pump(8)
 ok(MUx.list()[1].takes and MUx.list()[1].takes[1]=="Jewelry" and N("mules").rows[1][2]=="Jewelry" and N("mules").rows[2][2]=="everything","a mule takes jewelry only: "..table.concat(LOG," | "):sub(1,200))
 C.S.marks={["906"]="keep",["901"]="keep"};C.S.mule_decide="Big Brother's marks";LOG={};click("mule_run");pump(160);ok(has("GIVE 906 TO 951") and has("GIVE 901 TO 950") and not has("GIVE 901 TO 951"),"the ring to the jewelry mule, the wand to the other: "..MUx.status)
 fire("ui.changed",{id="mule_k3",value=true});pump(8);ok(N("mules").rows[1][2]=="Jewelry, Wands, staves and orbs" and N("mule_k1").value==true and N("mule_k3").value==true,"more than one kind: "..tostring(N("mules").rows[1][2]))
 fire("ui.changed",{id="mule_k1",value=false});pump(8);ok(N("mules").rows[1][2]=="Wands, staves and orbs" and N("mule_k1").value==false,"a kind unticked")
-click("mule_everything");ok(MUx.list()[1].takes==nil,"Takes Everything again")
+click("mule_everything");ok(MUx.list()[1].takes==nil,"Takes Everything again");local okk,_,said=pcall(MUx.set_kind,1,"Armor",true);ok(okk and said:find("takes Armor",1,true),"setting what a mule takes doesn't fail (it saves): "..tostring(said));MUx.set_takes(1,nil)
+ local n0=#MUx.list();fire("ui.changed",{id="mule_name",value="New Mule"});click("mule_add");pump(4);ok(#MUx.list()==n0+1 and N("mule_picked").text:find("Picked: New Mule",1,true),"a mule added is the one picked: "..tostring(N("mule_picked").text));MUx.remove(#MUx.list())
 W[n+1]=nil
 game.inventory.items,game.selection,Tk.ask,items=oinv,osel,oask,oitems;pcall(function() store.world.bigbrother_mules=nil end);C.S.marks={} end
 do local real=store.character;local writes=0;store.character=setmetatable({},{__index=real,__newindex=function(_,k,v) if k=="bigbrother_quests" then writes=writes+1 end;real[k]=v end})

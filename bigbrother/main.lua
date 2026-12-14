@@ -359,7 +359,7 @@ local PAGES = {
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
 			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Takes", width = 26 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
 			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
-			ui.row{ label("mule_picked", ACCENT), ui.button{ id = "mule_everything", text = "Takes Everything" } },
+			ui.row{ label("mule_picked", ACCENT), ui.button{ id = "mule_everything", text = "Take Everything (untick all)" } },
 			(function()
 				-- A switch for each kind, for the mule picked: tick as many as it should take.
 				local rows, row = {}, {}
@@ -370,7 +370,7 @@ local PAGES = {
 						row = {}
 					end
 				end
-				return ui.group{ title = "What the picked mule takes (none ticked: everything)", table.unpack(rows) }
+				return ui.group{ title = "What the picked mule takes: tick each kind (none ticked: everything)", table.unpack(rows) }
 			end)(),
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
@@ -1164,7 +1164,7 @@ function SUP.show_mules()
 		if m ~= nil then
 			set("mules", "selected", SUP.mule_i)
 		end
-		set("mule_picked", "text", m and string.format("Picked: %s (takes %s)", m.name, MU.takes_words(m)) or "Click a mule in the list to pick it.")
+		set("mule_picked", "text", m and string.format("Picked: %s, which takes %s. Changes are saved as you tick.", m.name, MU.takes_words(m)) or "Click a mule in the list to pick it, then tick what it takes.")
 		for i, k in ipairs(MU.KIND_NAMES) do
 			set("mule_k" .. i, "value", m ~= nil and MU.takes(m, k) or false)
 		end
@@ -2666,9 +2666,17 @@ local CLICKS = {
 		if ok then
 			typed.mule_name = ""
 			set("mule_name", "value", "", "")
+			-- The mule just added is the one picked: its ticks below are its own.
+			SUP.mule_i, MU.changed = MU.last_added, true
 		end
 	end,
-	mule_add_sel = function() C.say("Mules: %s.", select(2, MU.add_selected())) end,
+	mule_add_sel = function()
+		local ok, said = MU.add_selected()
+		C.say("Mules: %s.", said)
+		if ok then
+			SUP.mule_i, MU.changed = MU.last_added, true
+		end
+	end,
 	mule_here = function() C.say("Mules: %s.", select(2, MU.here(SUP.mule_i or 0))) end,
 	mule_remove = function()
 		C.say("Mules: %s.", select(2, MU.remove(SUP.mule_i or 0)))

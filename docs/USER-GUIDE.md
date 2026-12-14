@@ -296,10 +296,11 @@ drag it, then lock it again.
 - **Your mules wait in the Marketplace** (Conquest lets one character per IP out of it). Big Brother goes by /mp,
   looks for the mule where it lands, then where it last saw it in the Marketplace.
 - **Mule Is Here:** stand by a mule that waits on another floor and press it, so Big Brother knows where to look.
-- **Mules for some kinds only:** click a mule in the list (the line under it says which is picked), then tick
-  the kinds it takes: Jewelry, Weapons, Wands, staves and orbs, Armor, Clothing, Salvage, Gems, Scrolls, Keys,
-  Mana stones. Tick as many as you like (Weapons and Wands together, say); none ticked, or **Takes Everything**,
-  means everything. Those mules are visited first; a mule that takes everything gets the rest, and anything a
+- **Mules for some kinds only:** click a mule in the list (a mule you just added is picked for you; the line
+  under the list says which is picked), then tick the kinds it takes: Jewelry, Weapons, Wands, staves and orbs,
+  Armor, Clothing, Salvage, Gems, Scrolls, Keys, Mana stones. Each tick is saved as you make it, and the list's
+  Takes column shows it. Tick as many as you like (Weapons and Wands together, say); none ticked, or **Take
+  Everything (untick all)**, means everything. Those mules are visited first; a mule that takes everything gets the rest, and anything a
   full or logged-out kind-mule couldn't take.
 - **A full mule** is passed over and the next one gets the rest. When every mule is full and your pack is full
   too, **"When your pack is full and every mule is full too"** decides what happens, with the full-pack choices.
