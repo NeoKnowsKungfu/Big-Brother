@@ -854,8 +854,11 @@ local function put(w, name, id, key, value, mark)
 		if not got or n == nil then
 			return
 		end
+		-- (A handle to a node no longer in the window errors when set: left alone too.)
+		if not pcall(function() n[key] = value end) then
+			return
+		end
 		shown[k] = mark
-		n[key] = value
 		-- (What was cut is still there, in the line's tooltip.)
 		if full ~= nil then
 			pcall(function() n.tooltip = full end)

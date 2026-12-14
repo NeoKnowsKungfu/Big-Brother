@@ -181,6 +181,8 @@ drag it, then lock it again.
   - **Following someone:** them. If it can't see them, and their Tank doesn't say where they are, it goes back to
     where you fell, which is where they were, and waits there for them.
   - **Neither:** the monsters around the lifestone (within about 120 m). If there are none, back to where you fell.
+  - **Hunting standing in one spot** (navigation off): back to the spot you started hunting at, and on hunting
+    there.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 

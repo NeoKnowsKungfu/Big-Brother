@@ -3226,8 +3226,35 @@ function carry_on_step()
 	if c ~= nil and os.clock() - c.since > 600 then
 		E.carry_on, c = nil, nil
 	end
-	if c == nil or not E.can("nav") or not S.get("EnableNav") then
+	if c == nil or not E.can("nav") then
 		return false
+	end
+	-- Hunting standing in one spot (navigation off): back to that spot, the one you started hunting at (or where
+	-- you fell), and on standing there.
+	if not S.get("EnableNav") then
+		local spot = E.stand_spot or E.fell
+		local ds = spot and E.metres_to(spot)
+		if spot == nil or ds == nil or ds <= 4 then
+			if spot ~= nil and ds ~= nil then
+				E.note("after the death: back at your spot")
+			end
+			E.carry_on = nil
+			return false
+		end
+		set_state("Going back")
+		E.note("after the death: back to the spot you were hunting at, %d m away", math.floor(ds))
+		local ok, why
+		if ds > 150 then
+			ok, why = travel(spot, "back to your hunting spot")
+		end
+		if ds <= 150 or ok then
+			ok, why = walk(spot, 2, interrupt_nav)
+		end
+		if not ok and why ~= "stopped" then
+			E.note("after the death: couldn't get back to your spot (%s)", tostring(why))
+			E.carry_on = nil
+		end
+		return true
 	end
 	local r = E.route
 	if r ~= nil and r.kind ~= "follow" then
@@ -4897,6 +4924,12 @@ function E.start(opts)
 	E.btrip_only = opts ~= nil and opts.btrip_only == true
 	-- A run for an errand (a force buff, the vendor trip) neither arms, nor travels to its route.
 	local errand = E.buff_only or E.trip_only or E.btrip_only
+	-- Hunting standing still (navigation off): the spot you started at, gone back to after a death. Not when the
+	-- start is the death's own (a run started again on the way back). (BigBrother.)
+	if not errand and E.carry_on == nil and E.after_death == nil then
+		local p = game.player.position
+		E.stand_spot = not S.get("EnableNav") and p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+	end
 	if not E.trip_only then
 		E.trip = nil
 	end
