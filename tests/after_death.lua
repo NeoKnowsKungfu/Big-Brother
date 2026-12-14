@@ -43,10 +43,10 @@ do
 	local SEEN, HEARD, MON, D = nil, nil, nil, 500
 	local E2 = { can = function() return true end, note = function(f, ...) notes[#notes + 1] = string.format(f, ...) end,
 		follow_target = function() return SEEN end, heard_place = function() return HEARD end,
-		metres_to = function() return D end, choose_target = function(r) return r == 120 and MON or nil end }
+		metres_to = function(p) LAST_TO = p; return D end, global_of = function(p) return p.x, p.y end, choose_target = function(r) return r == 120 and MON or nil end }
 	local NAV = true
 	MON_ON_WAY = false
-	local env2 = setmetatable({ E = E2, S = { get = function(k) if k == "EnableNav" then return NAV end return true end }, os = { clock = function() return T end },
+	local env2 = setmetatable({ E = E2, S = { get = function(k) if k == "EnableNav" then return NAV end return true end, metres = function() return 36 end }, os = { clock = function() return T end },
 		set_state = function() end, fight_step = function(t) fought = t end,
 		travel = function(w, why) went = "travel"; return true end, walk = function() went = "walk"; return true end,
 		interrupt_nav = function() return MON_ON_WAY end }, { __index = _G })
@@ -71,6 +71,11 @@ do
 	ok(step2() == true and went == "walk" and notes[1]:find("back to the spot you were hunting at, 100 m",1,true), "standing still: walks back to the spot")
 	D = 300; went = nil; ok(step2() == true and went == "walk", "far: a journey, then the last steps on foot")
 	D = 2; ok(step2() == false and E2.carry_on == nil, "there: stands and hunts")
+	-- Started hunting at the lifestone, fought 100 m off, died there: back to where it fell, not the lifestone.
+	reset(nil); E2.stand_spot = { cell = 2, x = 0, y = 0, z = 0 }; E2.fell = { cell = 1, x = 100, y = 0, z = 0 }; D = 100
+	ok(step2() == true and went == "walk" and LAST_TO == E2.fell, "drawn far from the start: back to where it fell")
+	reset(nil); E2.stand_spot = { cell = 2, x = 0, y = 0, z = 0 }; E2.fell = { cell = 1, x = 20, y = 0, z = 0 }; D = 100
+	ok(step2() == true and LAST_TO == E2.stand_spot, "fell near the start: back to the start")
 	-- A monster on the way back: left to the fight (no walking on), and the way back kept for after.
 	reset(nil); D = 100; MON_ON_WAY = true; ok(step2() == false and went == nil and E2.carry_on ~= nil, "standing still: a monster on the way is fought first, the way back kept")
 	NAV = true; reset(nil); ok(step2() == false and went == nil and E2.carry_on ~= nil, "back to where it fell: a monster on the way is fought first")

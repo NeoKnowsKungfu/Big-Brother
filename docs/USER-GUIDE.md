@@ -199,7 +199,8 @@ drag it, then lock it again.
     where you fell, which is where they were, and waits there for them.
   - **Neither:** the monsters around the lifestone (within about 120 m). If there are none, back to where you fell.
   - **Hunting standing in one spot** (navigation off): back to the spot you started hunting at, and on hunting
-    there.
+    there. If the fighting had drawn you well away from that spot (say you pressed Start at the lifestone and
+    hunted 100 m off), back to where you fell instead, since that's where you were hunting.
 - **Hunting where you stand:** on the Nav tab, Hunting route, set **Route** to **none (hunt where you stand)**, or
   untick **Walk the route while hunting**.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the

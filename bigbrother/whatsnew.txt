@@ -1,3 +1,6 @@
+# 2.10.1: back to where you were hunting (Big Brother 2.10.1, Tank 0.3.0+bb89)
+- Keep hunting, hunting without a route: if the fighting had drawn you well away from where you pressed Start Hunting (Start at the lifestone, then hunting 100 m off), Tank now goes back to where you fell after a death, not to where you pressed Start, which could be the lifestone itself.
+
 # 2.10: Monsters and every Tank setting in Big Brother; running without AutoRun (Big Brother 2.10.0, Tank 0.3.0+bb88)
 - Tank runs like a player now: the forward key held and steered as it goes, instead of tapping AutoRun on and off. No "AutoRun ON / AutoRun OFF" in chat, no stop to turn at every bend, walks run into each other, and a monster that moves is run at where it is now.
 - Hunt tab, Monsters: Tank's whole monster list. For each monster (and for Everything else): priority (or leave it alone), attack or debuff only, rings when several are close, streaks instead of bolts, damage type, weapon, extra vuln and its debuffs.

@@ -3315,6 +3315,17 @@ function carry_on_step()
 	-- you fell), and on standing there.
 	if not S.get("EnableNav") then
 		local spot = E.stand_spot or E.fell
+		-- Fights draw you away from where you pressed Start (monsters run at, corpses walked to): fallen far from
+		-- that spot, it's where you fell that you were hunting, and that's gone back to. (Started at the
+		-- lifestone and hunted 100 m off: back to the 100 m, not to the lifestone.)
+		if E.stand_spot ~= nil and E.fell ~= nil then
+			local ax, ay = E.global_of(E.stand_spot)
+			local bx, by = E.global_of(E.fell)
+			local far = math.max(40, S.metres("AttackDistance") + 10)
+			if ax ~= nil and bx ~= nil and math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2) > far then
+				spot = E.fell
+			end
+		end
 		local ds = spot and E.metres_to(spot)
 		if spot == nil or ds == nil or ds <= 4 then
 			if spot ~= nil and ds ~= nil then
