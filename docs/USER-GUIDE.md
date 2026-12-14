@@ -173,9 +173,9 @@ drag it, then lock it again.
   - **Log out.**
 - **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,
   the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
-- **Heal and rebuff before going back out** (on by default): Tank heals you to 90% with your heal spell (it rests
-  only with no heal to cast), rebuffs everything, and goes. It doesn't wait for stamina and mana: buffing makes its
-  own mana. Turn it off and Tank goes straight back out with whatever buffs survived.
+- **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no
+  heal to cast) and casts every buff, and only then goes back out. There's no switch for it: going back
+  unbuffed only gets you killed again.
 - **Keeping on hunting** goes back to:
   - **On a route:** the route.
   - **Following someone:** them. If it can't see them, and their Tank doesn't say where they are, it goes back to

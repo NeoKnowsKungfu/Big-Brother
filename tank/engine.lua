@@ -4516,13 +4516,10 @@ local function tick()
 			give_in(string.format("died %d times", E.tally.deaths))
 			return
 		end
-		if S.get("RebuffAfterDeath") then
-			-- Not back out half healed and unbuffed: ready first (below). (BigBrother.)
-			E.after_death = { since = os.clock(), buffed = false }
-			E.note("alive again: healing and rebuffing before going back")
-		else
-			E.carry_on = { since = os.clock() }
-		end
+		-- Never back out half healed and unbuffed: ready first (below), whatever RebuffAfterDeath says. Going back
+		-- unbuffed only got the character killed again. (BigBrother.)
+		E.after_death = { since = os.clock(), buffed = false }
+		E.note("alive again: healing and rebuffing before going back")
 		local d = route_distance()
 		if E.corpse ~= nil then
 			E.note("alive again: back for the corpse first")

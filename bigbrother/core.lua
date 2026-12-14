@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "2.9.6"
+C.VERSION = "2.9.7"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb85"
+C.TANK_VERSION = "0.3.0+bb86"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -178,6 +178,8 @@ function C.load()
 	end
 	-- The old two settings (corpse recovery, then a choice with "off") become the one choice. "off" left it to
 	-- Tank's own Stop hunting when you die, which is read from Tank later (death_from_tank).
+	-- Always ready before going back out after a death: the switch for it is gone (off, it only got you killed again).
+	s.corpse_buff = true
 	if s.corpse_recovery == true then
 		s.death, s.corpse_recovery = C.DEATH_BODY_OUT, false
 	end

@@ -456,8 +456,7 @@ local PAGES = {
 				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
-				ui.toggle{ id = "corpse_buff", text = "Heal and rebuff before going back out (keep hunting, and getting your body)", value = C.S.corpse_buff },
-				hint("Keep hunting: once healed and buffed, Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
+				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: then Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
 			box("DAFUQ: what just killed me",
@@ -2047,8 +2046,9 @@ local settings_at = 0
 T.want({ "RebuffAfterDeath", "StopMacroOnDeath", "RecoverCorpse" })
 local function refresh_tank()
 	-- Tank gets ready after a death as Big Brother's corpse recovery does, by the same tick.
-	if T.values.RebuffAfterDeath ~= nil and T.values.RebuffAfterDeath ~= (C.S.corpse_buff ~= false) then
-		T.set("RebuffAfterDeath", C.S.corpse_buff ~= false)
+	-- Always ready (healed and buffed) after a death before going back out.
+	if T.values.RebuffAfterDeath == false then
+		T.set("RebuffAfterDeath", true)
 	end
 	-- The old "off" left it to Tank's own two switches: the choice they amount to, read once.
 	if C.S.death_from_tank and T.values.StopMacroOnDeath ~= nil and T.values.RecoverCorpse ~= nil then

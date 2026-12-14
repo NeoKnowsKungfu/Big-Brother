@@ -1,3 +1,6 @@
+# 2.9.7: always buffed before going back out (Big Brother 2.9.7, Tank 0.3.0+bb86)
+- After a death Tank always heals you and casts every buff before it goes back out, whatever you chose. The switch for it (off for some, after the When you die change) is gone: going back out unbuffed only got you killed again.
+
 # 2.9.6: "none" for a route (Big Brother 2.9.6, Tank 0.3.0+bb85)
 - Nav tab, Hunting route: the Route choice has "none (hunt where you stand)". Tank's message about a far route now says where that is, and only shows when Tank really walks routes (Walk the route while hunting on). Find a Setting knows "hunt where you stand".
 

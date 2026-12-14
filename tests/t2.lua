@@ -1031,6 +1031,8 @@ do local QSc=require("qscript");local Tc=require("tank");local asked,acted={},{}
  ok(#asked==0 and #acted==0,"already hunting: left as it was")
  local src=slurp(dir.."/qscript.lua");ok(not src:find('what = "stop" }',1,true),"no script step stops Tank (after a fight or a hunt it goes back to monitoring)")
  Tc.ask,Tc.act,Tc.mode=oask,oact,omode end
+-- Always healed and buffed after a death before going back out: Tank's switch is put back on.
+do C.S.corpse_buff=false;C.load();ok(C.S.corpse_buff==true and N("corpse_buff")==nil,"rebuffing after a death can't be turned off (no switch; an old off is put back on)") end
 -- Route: none, to hunt where you stand; and Find knows it.
 do local Tk=require("tank");local was=S.get("Route");pump(6);local opts=N("t_Route") and N("t_Route").options or {}
 ok(opts[1]==Tk.NO_ROUTE,"the route choice offers none: "..tostring(opts[1]))
