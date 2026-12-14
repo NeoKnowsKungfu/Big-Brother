@@ -703,3 +703,101 @@ services.offer("bb_debuff", function(args)
 	return true
 end, BIGBROTHER)
 
+
+-- (Big Brother 2.9.8: the whole monster list, copied from tank/main.lua.)
+-- The usual wand by name once some monster has a weapon of its own, or the one last taken up would stay for
+-- everything: the wand held now (not `except`). Answers words to add.
+function E.keep_usual(except)
+	local usual = ""
+	if S.get("CasterWeapon") == "" and S.get("Weapon") == "" and #S.list("Weapons") == 0 then
+		for _, it in ipairs(game.inventory.items()) do
+			if it.class == "WandStaffOrb" and it.wielder == game.player.id and it.id ~= except then
+				keep({ name = "CasterWeapon", value = it.name })
+				keep({ name = "BBCasterId", value = it.id })
+				usual = "; everything else with " .. it.name
+			end
+		end
+		if usual == "" then
+			usual = ". Now select your usual wand and press Use Selected Wand, for everything else"
+		end
+	end
+	return usual
+end
+
+-- The monster list (VTank's, as Tank's Monsters page shows it): every row, the default first.
+services.offer("bb_monsters", function()
+	local out = {}
+	for _, r in ipairs(monsters.rows()) do
+		local d = {}
+		for k, on in pairs(r.debuffs or {}) do
+			d[k] = on == true
+		end
+		table.insert(out, { name = r.name, default = r.name == monsters.DEFAULT, priority = r.priority or 1,
+			attack = r.attack ~= false, ring = r.ring == true, streak = r.streak == true, damage = r.damage or "auto",
+			weapon = r.weapon or "", id = r.weapon_id, exvuln = r.exvuln or "none", debuffs = d, task = r.bb_target == true })
+	end
+	return out
+end, BIGBROTHER)
+-- A row of the monster list set (made, after the default's way, when new), or taken out.
+services.offer("bb_monster", function(args)
+	local name = string.match(tostring(args.name or ""), "^%s*(.-)%s*$")
+	if args.remove then
+		assert(name ~= monsters.DEFAULT, "everything else can't be taken out")
+		assert(monsters.remove(name), "no row for " .. name)
+		return name .. " is fought as everything else"
+	end
+	assert(name == monsters.DEFAULT or #name >= 3, "type at least three letters of the monster's name")
+	-- Only what the player changed is sent: a new row is fought as everything else in every other way (and
+	-- follows its debuffs, the Hunt tab's Cast on every monster first, until its own are set).
+	local f = type(args.fields) == "table" and args.fields or {}
+	local fields = {}
+	local new = monsters.find(name) == nil
+	if new then
+		for k, v in pairs(monsters.find(monsters.DEFAULT) or {}) do
+			if k ~= "name" then
+				fields[k] = v
+			end
+		end
+		local d = {}
+		for k, v in pairs(type(fields.debuffs) == "table" and fields.debuffs or {}) do
+			d[k] = v
+		end
+		fields.debuffs, fields.bb, fields.part = d, name ~= monsters.DEFAULT, true
+	end
+	local pr = tonumber(f.priority)
+	if pr ~= nil then
+		fields.priority = math.max(-1, math.min(5, math.floor(pr)))
+	end
+	for _, k in ipairs({ "attack", "ring", "streak" }) do
+		if f[k] ~= nil then
+			fields[k] = f[k] == true
+		end
+	end
+	if type(f.damage) == "string" then
+		fields.damage = string.lower(f.damage)
+	end
+	if type(f.exvuln) == "string" then
+		fields.exvuln = string.lower(f.exvuln)
+	end
+	if type(f.weapon) == "string" then
+		fields.weapon, fields.weapon_id = f.weapon, f.weapon ~= "" and tonumber(f.id) or nil
+	end
+	if type(f.debuffs) == "table" then
+		local d = {}
+		for k, on in pairs(f.debuffs) do
+			if k == "vuln" or spells.DEBUFFS[k] ~= nil then
+				d[k] = on == true
+			end
+		end
+		fields.debuffs = d
+		-- Its own debuffs now: no longer following everything else's.
+		fields.bb = false
+	end
+	monsters.set(name, fields)
+	local more = ""
+	if (fields.weapon or "") ~= "" and name ~= monsters.DEFAULT then
+		more = E.keep_usual(fields.weapon_id)
+	end
+	refresh()
+	return (name == monsters.DEFAULT and "everything else" or name) .. " saved" .. more
+end, BIGBROTHER)

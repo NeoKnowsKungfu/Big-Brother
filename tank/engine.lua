@@ -597,19 +597,74 @@ end
 
 -- Walk to `where` (an object or a place) within `range`, stopping early when `interrupt()` says
 -- something more pressing has come up. Answers ok, why.
+--
+-- (BigBrother.) With the forward key and steering on the run (`nav.move_along`), as a player runs,
+-- not the run lock (`nav.move_to`): no "AutoRun ON / AutoRun OFF" in chat, no stop to turn in place
+-- at every bend, and walks one after another run on without stopping. An object that moves (a
+-- monster, the one followed) is run at where it is now: the way is set again whenever it has moved
+-- a metre and a half from where it was aimed at. Without move_along (no journeys), the run lock.
+E.RETARGET = 1.5
 local function walk(where, range, interrupt)
-	local p = nav.move_to(where, range)
-	local watch = nil
-	if interrupt ~= nil then
-		watch = task.every(300, function()
-			if interrupt() then
-				nav.stop()
-			end
-		end)
+	local object = type(where) == "table" and where.id ~= nil
+	if nav.move_along == nil or not host.has("nav.journey") then
+		local p = nav.move_to(where, range)
+		local watch = nil
+		if interrupt ~= nil then
+			watch = task.every(300, function()
+				if interrupt() then
+					nav.stop()
+				end
+			end)
+		end
+		local ok, why = __acx.pawait(p)
+		if watch ~= nil then
+			task.cancel(watch)
+		end
+		return ok, why
 	end
-	local ok, why = __acx.pawait(p)
-	if watch ~= nil then
-		task.cancel(watch)
+	local function place_now()
+		if not object then
+			return where
+		end
+		local o = game.world:get(where.id)
+		return o and o.position
+	end
+	local at = place_now()
+	if at == nil then
+		return false, "target_gone"
+	end
+	local opts = { range = range }
+	local p = nav.move_along({ at }, opts)
+	local gone = false
+	local watch = task.every(300, function()
+		if interrupt ~= nil and interrupt() then
+			nav.stop()
+			return
+		end
+		if object then
+			local now = place_now()
+			if now == nil then
+				gone = true
+				nav.stop()
+				return
+			end
+			local ax, ay = E.global_of(at)
+			local bx, by = E.global_of(now)
+			if ax ~= nil and bx ~= nil and math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2) > E.RETARGET then
+				-- Run on at where it is now: the new movement replaces the one under way, the forward key held on.
+				at = now
+				p = nav.move_along({ at }, opts)
+			end
+		end
+	end)
+	local ok, why
+	repeat
+		local mine = p
+		ok, why = __acx.pawait(mine)
+	until ok or why ~= "replaced" or p == mine
+	task.cancel(watch)
+	if gone then
+		return false, "target_gone"
 	end
 	return ok, why
 end
@@ -746,9 +801,8 @@ local function unstick()
 	local away = (h + 180 + 70 * stuck_side) % 360
 	E.note("stuck: backing off toward %d degrees", math.floor(away))
 	__acx.pawait(nav.face(away))
-	nav.autorun(true)
-	__acx.sleep(1500)
-	nav.autorun(false)
+	-- The forward key held a moment (not the run lock: no AutoRun in chat).
+	__acx.pawait(nav.motion("forward", 1500))
 	__acx.sleep(300)
 end
 
@@ -2578,6 +2632,15 @@ local function loot_step(corpse)
 		local opened = ok and wait_for(function()
 			return game.inventory.open_container == corpse.id
 		end, 2)
+		if not opened and E.no_right_at ~= nil and os.clock() - E.no_right_at < 3 then
+			-- (BigBrother.) Not the character's to loot yet (another's kill): left for two minutes, then given up
+			-- on the second time, not opened again and again.
+			E.no_right_at = nil
+			c.refused = (c.refused or 0) + 1
+			looted[corpse.id] = c.refused >= 2 and true or os.clock() + 120
+			E.logk("Loot", "%s: not yours to loot yet%s", corpse.name or "the corpse", c.refused >= 2 and "; left" or "; left for 2 minutes")
+			return
+		end
 		if not opened then
 			c.opens = c.opens + 1
 			if c.opens >= S.get("BlacklistCorpseOpenAttemptCount") then
@@ -3920,6 +3983,10 @@ end
 
 -- What the game says of the corpse: nothing in it, or (outdoors) where it lies.
 function E.corpse_line(text)
+	-- (BigBrother.) Another's kill not open to the character yet: left alone a while, below.
+	if string.find(text, "do not yet have the right to loot", 1, true) then
+		E.no_right_at = os.clock()
+	end
 	if E.corpse == nil then
 		return
 	end

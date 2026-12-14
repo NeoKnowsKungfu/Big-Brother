@@ -1,3 +1,9 @@
+# 2.10: Monsters and every Tank setting in Big Brother; running without AutoRun (Big Brother 2.10.0, Tank 0.3.0+bb88)
+- Tank runs like a player now: the forward key held and steered as it goes, instead of tapping AutoRun on and off. No "AutoRun ON / AutoRun OFF" in chat, no stop to turn at every bend, walks run into each other, and a monster that moves is run at where it is now.
+- Hunt tab, Monsters: Tank's whole monster list. For each monster (and for Everything else): priority (or leave it alone), attack or debuff only, rings when several are close, streaks instead of bolts, damage type, weapon, extra vuln and its debuffs.
+- Every Other Tank Setting (Hunt tab, and Settings): everything Tank's own window has that Big Brother's tabs didn't, so you never need Tank's window.
+- Another player's kill you aren't allowed to loot yet ("You do not yet have the right to loot") is left alone for two minutes, then given up on, instead of opened again and again.
+
 # 2.9.8: fights its way back (Big Brother 2.9.8, Tank 0.3.0+bb87)
 - Going back after a death (to your spot, where you fell, or your route), Tank fights monsters on the way, loots the kills and heals, then goes on. Before, a monster stopped the walk and Tank started walking again without fighting, over and over, and a long trip by portal or recall didn't stop for monsters at all.
 

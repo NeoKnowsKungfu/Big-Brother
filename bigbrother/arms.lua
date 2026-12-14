@@ -1,11 +1,63 @@
--- A weapon for some monsters, another for the rest: the weapons carried, and which monster each is for. Tank
--- keeps the list and does the changing.
+-- How each monster is fought: Tank's monster list (VTank's), all of it, here. A row's priority, whether it's
+-- attacked or only debuffed, rings and streaks, its damage type, its weapon (one carried, or the usual one), the
+-- extra vulnerability and the debuffs cast on it. Tank keeps the list and does the fighting.
 
 local C = require("core")
 local T = require("tank")
 local Y = { rows = {}, carried = {}, picked = nil, monster = "", weapon = nil, changed = true }
 
-local NONE = "No weapons found"
+-- The row every monster without one of its own is fought by.
+Y.EVERYTHING = "Everything else"
+local DEFAULT = "<DEFAULT>"
+Y.USUAL = "Your usual weapon"
+Y.PRIORITY = { { -1, "Leave it alone" }, { 0, "0 (last)" }, { 1, "1" }, { 2, "2" }, { 3, "3" }, { 4, "4 (first)" }, { 5, "5 (kill task)" } }
+Y.DAMAGE = { "auto", "fire", "lightning", "cold", "acid", "slash", "pierce", "blunt", "nether", "drain", "harm", "fists", "random" }
+Y.EXVULN = { "none", "auto", "fire", "lightning", "cold", "acid", "slash", "pierce", "blunt" }
+-- The debuffs a row switches: the vulnerability, then the rest as the Hunt tab names them.
+Y.DEBUFFS = { { "vuln", "Elemental vuln" } }
+for _, d in ipairs(T.DEBUFFS) do
+	if d[1] ~= "vuln" then
+		Y.DEBUFFS[#Y.DEBUFFS + 1] = d
+	end
+end
+-- What the editor shows: the picked row's (a new name: everything else's), or what was changed since; and what
+-- the player changed (only that is saved: the rest stays as the row, or everything else, has it).
+Y.edit = { priority = 1, attack = true, ring = false, streak = false, damage = "auto", exvuln = "none", debuffs = {} }
+Y.dirty = {}
+function Y.changed_field(k, v)
+	if k == "debuffs" then
+		Y.edit.debuffs = Y.edit.debuffs or {}
+		Y.edit.debuffs[v[1]] = v[2]
+	else
+		Y.edit[k] = v
+	end
+	Y.dirty[k] = true
+end
+
+function Y.priority_words(n)
+	for _, p in ipairs(Y.PRIORITY) do
+		if p[1] == n then
+			return p[2]
+		end
+	end
+	return tostring(n)
+end
+function Y.priority_labels()
+	local out = {}
+	for i, p in ipairs(Y.PRIORITY) do
+		out[i] = p[2]
+	end
+	return out
+end
+function Y.priority_of(words)
+	for _, p in ipairs(Y.PRIORITY) do
+		if p[2] == words then
+			return p[1]
+		end
+	end
+	return 1
+end
+
 local MOST = 60
 -- An item's imbued effects, and the creature it slays.
 local IMBUED, SLAYER = 179, 166
@@ -72,9 +124,6 @@ function Y.look()
 		end
 	end
 	Y.carried = list
-	if Y.by(Y.weapon) == nil then
-		Y.weapon = list[1] and list[1].id
-	end
 end
 
 function Y.by(id)
@@ -86,17 +135,19 @@ function Y.by(id)
 	return nil
 end
 function Y.labels()
-	local out = {}
-	for i, w in ipairs(Y.carried) do
-		out[i] = w.label
+	local out = { Y.USUAL }
+	for _, w in ipairs(Y.carried) do
+		out[#out + 1] = w.label
 	end
-	return #out > 0 and out or { NONE }
+	return out
 end
 function Y.label()
 	local w = Y.by(Y.weapon)
-	return w and w.label or Y.labels()[1]
+	return w and w.label or Y.USUAL
 end
 function Y.choose(label)
+	Y.dirty.weapon = true
+	Y.weapon = nil
 	for _, w in ipairs(Y.carried) do
 		if w.label == label then
 			Y.weapon = w.id
@@ -106,57 +157,142 @@ end
 
 -- Tank's list; inside a task.
 function Y.read()
-	local ok, v = T.ask("bb_weapons", {})
+	local ok, v = T.ask("bb_monsters", {})
 	if ok and type(v) == "table" then
 		Y.rows = v
 	end
 	Y.look()
 	Y.changed = true
 end
+-- A row's weapon as carried, or nil.
+local function carried(r)
+	local w = Y.by(r.id)
+	for _, c in ipairs(Y.carried) do
+		if w == nil and string.lower(c.name) == string.lower(r.weapon or "") then
+			w = c
+		end
+	end
+	return w
+end
+local function debuff_words(d)
+	local out = {}
+	for _, x in ipairs(Y.DEBUFFS) do
+		if d[x[1]] then
+			out[#out + 1] = x[1] == "vuln" and "Vuln" or x[2]
+		end
+	end
+	return table.concat(out, ", ")
+end
 function Y.table(bad)
 	local out = {}
 	for i, r in ipairs(Y.rows) do
-		local w = Y.by(r.id)
-		for _, c in ipairs(Y.carried) do
-			if w == nil and string.lower(c.name) == string.lower(r.weapon) then
-				w = c
-			end
+		local w = carried(r)
+		local does = r.attack and "attack" or "debuff only"
+		if r.ring then
+			does = does .. ", rings"
 		end
-		out[i] = { r.monster, w and w.label or { text = r.weapon .. " (not carried)", color = bad } }
+		if r.streak then
+			does = does .. ", streaks"
+		end
+		local weapon = (r.weapon or "") == "" and "usual" or w and w.label or { text = r.weapon .. " (not carried)", color = bad }
+		out[i] = { r.default and Y.EVERYTHING or r.name, Y.priority_words(r.priority), does, r.damage, weapon, debuff_words(r.debuffs or {}) }
 	end
 	return out
 end
 function Y.pick(row)
 	local r = Y.rows[row or 0]
-	Y.picked = r and r.monster
+	Y.picked = r and (r.default and DEFAULT or r.name)
 	if r ~= nil then
-		Y.monster = r.monster
-		Y.weapon = Y.by(r.id) and r.id or Y.weapon
+		Y.monster = r.default and Y.EVERYTHING or r.name
+		local w = carried(r)
+		Y.weapon = w and w.id or nil
+		local d = {}
+		for k, on in pairs(r.debuffs or {}) do
+			d[k] = on
+		end
+		Y.edit = { priority = r.priority, attack = r.attack, ring = r.ring, streak = r.streak, damage = r.damage,
+			exvuln = r.exvuln or "none", debuffs = d }
+		Y.dirty = {}
 		Y.changed = true
 	end
 end
-
-local function act_on(args)
-	T.act("weapon", args, function(said)
-		C.say("%s.", (string.gsub(tostring(said), "^%l", string.upper)))
-		Y.read()
-	end)
+-- A name with no row: shown as everything else is fought, the usual weapon.
+function Y.as_new()
+	for i, r in ipairs(Y.rows) do
+		if r.default then
+			local name = Y.monster
+			Y.pick(i)
+			Y.monster = name
+		end
+	end
+	Y.picked, Y.weapon, Y.dirty = nil, nil, {}
+	Y.changed = true
 end
-function Y.save()
-	local w = Y.by(Y.weapon)
-	if string.match(Y.monster, "%S") == nil then
-		C.say("Type the monster's name, or select one in the game and press From Selected.")
-	elseif w == nil then
-		C.say("Choose a weapon you are carrying.")
-	else
-		act_on({ how = "set", monster = Y.monster, weapon = w.name, id = w.id })
+-- The name typed: its row shown when it has one, else (leaving a row) everything else's ways.
+function Y.typed(name)
+	Y.monster = name or ""
+	local low = string.lower(string.match(Y.monster, "^%s*(.-)%s*$"))
+	for i, r in ipairs(Y.rows) do
+		if (r.default and low == string.lower(Y.EVERYTHING)) or (not r.default and string.lower(r.name) == low) then
+			Y.pick(i)
+			Y.monster = name
+			return
+		end
+	end
+	if Y.picked ~= nil then
+		Y.as_new()
 	end
 end
+
+local function ask(args)
+	C.spawn("tank", function()
+		local ok, said = T.ask("bb_monster", args)
+		if ok then
+			C.say("%s.", (string.gsub(tostring(said), "^%l", string.upper)))
+		else
+			C.say("%s.", tostring(said))
+		end
+		Y.read()
+		C.ask_tank()
+		T.changed = true
+	end)
+end
+local function name_typed()
+	local name = string.match(Y.monster or "", "^%s*(.-)%s*$")
+	if string.lower(name) == string.lower(Y.EVERYTHING) then
+		return DEFAULT
+	end
+	return name
+end
+function Y.save()
+	local name = name_typed()
+	if string.match(name, "%S") == nil then
+		C.say("Type the monster's name, or select one in the game and press From Selected.")
+		return
+	end
+	local w = Y.by(Y.weapon)
+	local fields = {}
+	for k in pairs(Y.dirty) do
+		fields[k] = Y.edit[k]
+	end
+	if Y.dirty.weapon then
+		fields.weapon, fields.id = w and w.name or "", w and w.id
+	end
+	ask({ name = name, fields = fields })
+	Y.dirty = {}
+end
 function Y.remove()
-	if Y.picked == nil then
+	local name = name_typed()
+	if string.match(name, "%S") == nil then
+		name = Y.picked
+	end
+	if name == DEFAULT then
+		C.say("Everything else can't be taken out: it's how every monster without a row of its own is fought.")
+	elseif string.match(name or "", "%S") == nil then
 		C.say("Click one in the list first.")
 	else
-		act_on({ how = "remove", monster = Y.picked })
+		ask({ name = name, remove = true })
+		Y.picked = nil
 	end
 end
 function Y.from_selected()
@@ -165,7 +301,7 @@ function Y.from_selected()
 		C.say("Select a monster in the game first.")
 		return
 	end
-	Y.monster = o.name
+	Y.typed(o.name)
 	Y.changed = true
 end
 

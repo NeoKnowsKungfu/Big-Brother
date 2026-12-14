@@ -266,6 +266,104 @@ T.PAGES = {
 	fellow = {
 		{ "DoHelp", "Support your fellows", "toggle" },
 	},
+	-- The rest of Tank's own settings, so nothing needs Tank's window. `pick`: a number setting shown by words,
+	-- its options { value, words }.
+	fight_more = {
+		{ "EnableCombat", "Fight at all", "toggle" },
+		{ "AttackPower", "Power (%)", "number", 0, 100, 10 },
+		{ "AutoAttackPower", "Power by damage type", "toggle" },
+		{ "UseRecklessness", "Recklessness", "toggle" },
+		{ "DefaultMeleeAttackHeight", "Melee height", "pick", { { 1, "high" }, { 2, "medium" }, { 3, "low" } } },
+		{ "ArcRange", "Arcs from (m)", "m", 0, 60, 1 },
+		{ "RingDistance", "Ring range (m)", "m", 1, 30, 1 },
+		{ "MinimumRingTargets", "Ring at (monsters)", "number", 1, 20, 1 },
+		{ "SwitchWandsToDebuff", "Take up the debuff wand to debuff", "toggle" },
+		{ "DebuffEachFirst", "Debuff first", "pick", { { 1, "the target" }, { 2, "by its priority" }, { 3, "all of them" } } },
+		{ "DebuffPrecastSeconds", "Recast debuffs with (seconds) left", "number", 0, 600, 5 },
+		{ "TargetLock", "Attack the one you select first", "toggle" },
+		{ "TargetSelectMethod", "Pick targets", "pick", { { 1, "nearest" }, { 2, "least turning" }, { 3, "turning, then nearest" } } },
+		{ "TargetSelectAngleRange", "By turning, within (m)", "m", 0, 60, 1 },
+		{ "DoJiggle", "Dodge spells", "toggle" },
+		{ "BreakableTurn", "Look again after turning", "toggle" },
+		{ "GiveUpSeconds", "Give up on one after (seconds)", "number", 10, 600, 10 },
+		{ "BlacklistMonsterAttemptCount", "Failed attacks before leaving one", "number", 1, 100, 1 },
+		{ "DeleteGhostMonsters", "Find ghosts by casts that never begin", "toggle" },
+		{ "GhostMonsterSpellAttemptCount", "after (casts)", "number", 1, 50, 1 },
+		{ "DeleteGhostMonstersByHPTracker", "Find ghosts by health that never moves", "toggle" },
+		{ "GhostDeleteHPTrackerSeconds", "for (seconds)", "number", 5, 600, 5 },
+		{ "IdlePeaceMode", "Peace mode when idle", "toggle" },
+		{ "Weapon", "Melee or missile weapon (name)", "text" },
+		{ "CasterWeapon", "Wand (name)", "text" },
+		{ "Ammo", "Ammo (name)", "text" },
+		{ "Offhand", "Shield or offhand (name)", "text" },
+	},
+	pets_more = {
+		{ "PetRangeMode", "Pet range", "pick", { { 0, "attack range" }, { 1, "custom" } } },
+		{ "PetCustomRange", "Custom pet range (m)", "m", 1, 60, 1 },
+	},
+	nav_more = {
+		{ "NavJourneys", "Travel by portals and recalls", "toggle" },
+		{ "JourneyToRouteMetres", "Travel to a route farther than (m)", "number", 50, 100000, 50 },
+		{ "NavCloseStopRange", "Arrived (and following) within (m)", "m", 1, 10, 0.5 },
+		{ "FollowAroundCorners", "Follow around corners", "toggle" },
+		{ "OpenDoors", "Open doors", "toggle" },
+		{ "DoorOpenRange", "Doors within (m) of the way", "m", 0.5, 10, 0.5 },
+		{ "DoorIDRange", "Look at locks within (m)", "m", 1, 60, 1 },
+		{ "DoorLockpickDiffExcessThreshold", "Pick locks beaten by", "number", -100, 500, 5 },
+		{ "StuckTries", "Tries at getting unstuck", "number", 0, 10, 1 },
+	},
+	loot_more = {
+		{ "LootAllCorpses", "Loot others' kills", "toggle" },
+		{ "LootOnlyRareCorpses", "Only corpses with a rare", "toggle" },
+		{ "CorpseApproachRange-Min", "Walk to within (m)", "m", 0.5, 10, 0.5 },
+		{ "AutoStack", "Stack", "toggle" },
+		{ "AutoCram", "Cram into side packs", "toggle" },
+		{ "MinFreeSlots", "Pack full below (free slots)", "number", 0, 50, 1 },
+		{ "CorpseOpenTimeoutSeconds", "Open again after (seconds)", "number", 1, 120, 1 },
+		{ "BlacklistCorpseOpenAttemptCount", "Tries at opening", "number", 1, 100, 1 },
+		{ "BlacklistCorpseOpenTimeoutSeconds", "then leave it (seconds)", "number", 10, 3600, 10 },
+		{ "CorpseItemAppearanceTimeoutSeconds", "Wait for items (seconds)", "number", 1, 60, 1 },
+		{ "CorpseItemIDTimeoutSeconds", "Wait for appraisals (seconds)", "number", 1, 60, 1 },
+		{ "CorpseLootItemMaxAttempts", "Tries at an item", "number", 1, 100, 1 },
+		{ "CorpseCacheTimeoutMinutes", "Remember corpses (minutes)", "number", 1, 60, 1 },
+	},
+	vitals_more = {
+		{ "Recharge-NoTarg-HitP", "With nothing to fight, top health up to %", "slider", 0, 100, 5 },
+		{ "UseHealingKits", "Healing kits", "toggle" },
+		{ "UseKitsInMagicMode", "Kits in the magic stance", "toggle" },
+		{ "GoToPeaceModeToUseKits", "Peace mode for kits", "toggle" },
+		{ "RechargeBoostTimeSeconds", "Recharge boost (seconds)", "number", 0, 600, 5 },
+		{ "RechargeBoostAmount", "Boost by (points)", "number", 0, 1000, 10 },
+		{ "ClearLevelBoostFlagOnCast", "Boost ends at another spell", "toggle" },
+		{ "RefillWornMana", "Refill worn items' mana", "toggle" },
+		{ "ManaChargesWhenOff", "Refill while stopped too", "toggle" },
+		{ "RefillWornMana-Item-ManaPercent", "Refill items under (%)", "number", 0, 100, 5 },
+		{ "ManaStoneLootCount", "Mana stones to keep", "number", 0, 20, 1 },
+		{ "ManaTankMinimumMana", "Drain items with (mana)", "number", 0, 10000, 100 },
+		{ "UseDispelItems", "Dispel items when vulned", "toggle" },
+		{ "CastDispelSelf", "Dispel spell when vulned", "toggle" },
+		{ "UseHealersHeart", "Healer's Heart", "toggle" },
+		{ "JumpOutWandCasting", "Jump out of the heart's cast", "toggle" },
+		{ "HelperDistanceHitP", "Heal fellows within (m)", "m", 1, 60, 1 },
+		{ "HelperDistanceStam", "Stamina to fellows within (m)", "m", 1, 60, 1 },
+		{ "HelperDistanceMana", "Mana to fellows within (m)", "m", 1, 60, 1 },
+		{ "AutoFellowManagement", "Run the fellowship (xp tells)", "toggle" },
+		{ "PeerFellow", "Your own fellow on this computer", "text" },
+	},
+	buffs_more = {
+		{ "BlacklistedSpellComps", "Never use these components", "text" },
+	},
+	vendor = {
+		{ "VendorSell", "Sell by the loot file's Sell rules", "toggle" },
+		{ "VendorBuy", "Buy Tank's buy list", "toggle" },
+		{ "Vendor", "Vendor", "text" },
+	},
+	stop = {
+		{ "StopAfterDeaths", "Stop after (deaths, 0 is never)", "number", 0, 100, 1 },
+		{ "StopAfterMinutes", "Stop after (minutes, 0 is never)", "number", 0, 1440, 15 },
+		{ "StartOnLogin", "Start hunting at login", "toggle" },
+		{ "MiniRemote", "Remote control by tells (F, CF, FC, C, lock)", "toggle" },
+	},
 }
 T.DEBUFFS = { { "corrosion", "Corrosion" }, { "corruption", "Corruption" }, { "destructive", "Destructive" },
 	{ "festering", "Festering" }, { "weaken", "Weakening" }, { "imperil", "Imperil" }, { "vuln", "Vuln" } }
@@ -312,6 +410,12 @@ function T.nodes(page)
 			table.insert(out, ui.input{ id = id, text = c[2], value = "", grow = 1 })
 		elseif kind == "choice" then
 			table.insert(out, ui.choice{ id = id, text = c[2], options = c[4], value = c[4][1] })
+		elseif kind == "pick" then
+			local words = {}
+			for i, o in ipairs(c[4]) do
+				words[i] = o[2]
+			end
+			table.insert(out, ui.choice{ id = id, text = c[2], options = words, value = words[1] })
 		else
 			table.insert(out, ui.choice{ id = id, text = c[2], options = { "" }, value = "" })
 		end
@@ -363,7 +467,15 @@ function T.show(set)
 	for id, c in pairs(by_id) do
 		local v, kind = T.values[c[1]], c[3]
 		if v ~= nil then
-			if kind == "m" or kind == "range" then
+			if kind == "pick" then
+				local w = tostring(v)
+				for _, o in ipairs(c[4]) do
+					if o[1] == v then
+						w = o[2]
+					end
+				end
+				v = w
+			elseif kind == "m" or kind == "range" then
 				v = math.max(c[4], math.min(c[5], math.floor(v * 240 * 10 + 0.5) / 10))
 			elseif kind == "number" or kind == "slider" then
 				v = math.max(c[4], math.min(c[5], v))
@@ -474,6 +586,13 @@ function T.change(id, value)
 		end
 		if c[3] == "routes" and value == T.NO_ROUTE then
 			value = ""
+		end
+		if c[3] == "pick" then
+			for _, o in ipairs(c[4]) do
+				if o[2] == value then
+					value = o[1]
+				end
+			end
 		end
 		service, args = "bb_set", { name = c[1], value = value }
 		T.values[c[1]] = value

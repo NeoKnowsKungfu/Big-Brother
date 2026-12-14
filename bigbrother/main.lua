@@ -33,6 +33,7 @@ local TW = require("tinkwin")
 local GL = require("goals")
 local SC = require("scan")
 local WY = require("why")
+local TMORE = require("tankmore")
 local SK = require("stalk")
 local WD = require("watchdog")
 local DQ = require("dafuq")
@@ -202,12 +203,12 @@ local PAGES = {
 				{ { text = "Supplies", color = ACCENT }, "What to restock and from which vendor; how to come back (Big Brain Mode)" },
 				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot; Item Scan for trade bots; Mules: your keeps to a mule, your junk salvaged" },
 				{ { text = "Fellow", color = ACCENT }, "LFG and rejoining; following someone; healing your fellows" },
-				{ { text = "Hunt", color = ACCENT }, "Your weapon, and one per monster; pets; metas; priorities; Bitch Slap Mode; what to do when you die; DAFUQ: what killed you and where each body is" },
+				{ { text = "Hunt", color = ACCENT }, "Your weapon; Monsters: how each is fought (priority, rings, streaks, damage, weapon, debuffs); Every Other Tank Setting; pets; metas; Bitch Slap Mode; when you die; DAFUQ" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Tinkering Guide" },
 				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment; dailies and Lazy Mode; ConQUESTS; the bank and your character" },
-				{ { text = "Settings", color = ACCENT }, "Vitals and resting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
+				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
 	} end },
@@ -426,13 +427,28 @@ local PAGES = {
 			box("Fighting",
 				ui.row{ ui.label{ id = "hunt_weapon", text = "Usual weapon: ?", grow = 1 }, ui.button{ id = "wand", text = "Use Selected Wand" } },
 				tank("hunt"),
-				ui.row{ ui.button{ id = "slap", text = "Bitch Slap Mode: Off" }, ui.label{ text = "Hit from out of range? Run it down, kill it, run back.", color = DIM, grow = 1 } }),
-			box("A different weapon for some monsters",
-				ui.list{ id = "arms", columns = { { title = "Monster", grow = 1 }, { title = "Weapon", grow = 2 } }, rows = {}, height = 5 },
+				ui.row{ ui.button{ id = "slap", text = "Bitch Slap Mode: Off" }, ui.label{ text = "Hit from out of range? Run it down, kill it, run back.", color = DIM, grow = 1 } },
+				ui.row{ ui.button{ id = "tank_more", text = "Every Other Tank Setting" }, ui.label{ text = "Rings, power, targeting, ghosts, doors, kits, stopping... all of Tank's, so you never need its window.", color = DIM, grow = 1 } }),
+			box("Monsters: how each one is fought",
+				ui.list{ id = "arms", columns = { { title = "Monster", grow = 2 }, { title = "Priority", width = 12 }, { title = "Does", width = 20 },
+					{ title = "Damage", width = 9 }, { title = "Weapon", grow = 2 }, { title = "Debuffs", grow = 2 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "arm_monster", text = "Monster", value = "", placeholder = "Hell Bovine", grow = 1 }, ui.button{ id = "arm_take", text = "From Selected" } },
-				ui.row{ ui.choice{ id = "arm_weapon", text = "Weapon", options = { "-" }, value = "-", grow = 1 }, ui.button{ id = "arm_save", text = "Save" },
-					ui.button{ id = "arm_remove", text = "Remove" } },
-				hint("Part of a name works: Bovine covers every kind. Everything else is fought with the wand above.")),
+				ui.row{ ui.choice{ id = "mon_priority", text = "Priority", options = Y.priority_labels(), value = "1" },
+					ui.choice{ id = "mon_damage", text = "Damage", options = Y.DAMAGE, value = "auto" },
+					ui.choice{ id = "mon_exvuln", text = "Extra vuln", options = Y.EXVULN, value = "none" } },
+				ui.row{ ui.toggle{ id = "mon_attack", text = "Attack it (off: debuff only)", value = true },
+					ui.toggle{ id = "mon_ring", text = "Rings when several are close", value = false },
+					ui.toggle{ id = "mon_streak", text = "Streaks instead of bolts", value = false } },
+				ui.row{ ui.choice{ id = "arm_weapon", text = "Weapon", options = { Y.USUAL }, value = Y.USUAL, grow = 1 } },
+				{ list = (function()
+					local r1, r2 = { ui.label{ text = "Debuffs:", width = 9 } }, { ui.label{ text = "", width = 9 } }
+					for i, d in ipairs(Y.DEBUFFS) do
+						table.insert(i <= 4 and r1 or r2, ui.toggle{ id = "md_" .. d[1], text = d[2], value = false })
+					end
+					return { ui.row(r1), ui.row(r2) }
+				end)() },
+				buttons({ "arm_save", "Save" }, { "arm_remove", "Remove" }),
+				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: a ring spell when enough are close (Ring at, More fighting options). Streaks: streak spells in place of bolts. Damage: auto picks the best element. Extra vuln: an element's vulnerability cast as well.")),
 			box("What comes first (the higher slider wins)", tank("first"), label("first_words", ACCENT),
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
 			box("Cast on every monster first", ui.row(d1), ui.row(d2)),
@@ -647,6 +663,7 @@ local PAGES = {
 	{ "settings", "Settings", function() return {
 		box("Your vitals", tank("vitals")),
 		box("Resting", tank("rest")),
+		box("Tank", ui.row{ ui.button{ id = "tank_more2", text = "Every Other Tank Setting" }, ui.label{ text = "Everything Tank's own window has, here in Big Brother.", color = DIM, grow = 1 } }),
 		box("Fellowship", ui.number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
 		box("Hotkeys", hotkey_rows(),
 			hint("Each key runs a Big Brother command, as if you typed it after /buff, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
@@ -1672,6 +1689,23 @@ local function refresh_arms()
 		shown.arm_monster = Y.monster
 		win:get("arm_monster").value = Y.monster
 	end
+	-- The editor: the picked row's ways (or as changed since).
+	local e = Y.edit
+	local function put(id, v)
+		if shown["main." .. id .. ".value"] ~= v then
+			shown["main." .. id .. ".value"] = v
+			win:get(id).value = v
+		end
+	end
+	put("mon_priority", Y.priority_words(e.priority))
+	put("mon_damage", e.damage or "auto")
+	put("mon_exvuln", e.exvuln or "none")
+	put("mon_attack", e.attack ~= false)
+	put("mon_ring", e.ring == true)
+	put("mon_streak", e.streak == true)
+	for _, d in ipairs(Y.DEBUFFS) do
+		put("md_" .. d[1], (e.debuffs or {})[d[1]] == true)
+	end
 	local options, label = Y.labels(), Y.label()
 	local mark = table.concat(options, "\n")
 	local node = win:get("arm_weapon")
@@ -2615,6 +2649,7 @@ local CLICKS = {
 	p_compact = function() SUP.toggle_compact() end,
 	p_next = function() SUP.quest_next() end,
 	why_open = function() WY.open() end,
+	tank_more = function() TMORE.open() end, tank_more2 = function() TMORE.open() end,
 	mule_add = function()
 		local ok, said = MU.add(typed.mule_name)
 		C.say("Mules: %s.", said)
@@ -3698,6 +3733,7 @@ C.on("ui.closed", function(e)
 	TW.closed(e)
 	SC.closed(e)
 	WY.closed(e)
+	TMORE.closed(e)
 end)
 C.on("ui.changed", function(e)
 	if K.change(e) or X.change(e) or GB.change(e) or TW.change(e) then
@@ -3833,11 +3869,18 @@ C.on("ui.changed", function(e)
 		shown[SUP.tp .. id .. ".value"] = e.value
 		X.set_tick(string.sub(id, 4), e.value == true)
 	elseif id == "arm_monster" then
-		Y.monster = e.value or ""
+		Y.typed(e.value or "")
 		shown.arm_monster = Y.monster
 	elseif id == "arm_weapon" then
 		Y.choose(e.value)
 		arm_label = e.value
+	elseif id == "mon_priority" or id == "mon_damage" or id == "mon_exvuln" or id == "mon_attack" or id == "mon_ring" or id == "mon_streak" then
+		shown["main." .. id .. ".value"] = e.value
+		local k = string.sub(id, 5)
+		Y.changed_field(k, k == "priority" and Y.priority_of(e.value) or e.value)
+	elseif string.find(id, "^md_") then
+		shown["main." .. id .. ".value"] = e.value
+		Y.changed_field("debuffs", { string.sub(id, 4), e.value == true })
 	elseif id == "meta_state" then
 		meta_state = e.value
 	elseif id == "route_kind" then
@@ -3857,6 +3900,9 @@ C.on("ui.changed", function(e)
 		settle()
 	elseif changed_tank(id, e.value) then
 		shown["main." .. id .. ".value"] = e.value
+		if e.window == "tankmore" then
+			TMORE.mark(id, e.value)
+		end
 		set("first_words", "text", T.first_words())
 		if id == "t_LootPriorityBoost" or id == "t_BBLoot" or id == "t_BBFight" then
 			task.after(1000, function() T.changed = true end)
@@ -4227,6 +4273,7 @@ C.spawn("main", function()
 				try("Tinkering Guide", TW.tick)
 				try("Item Scan", SC.tick)
 				try("Why window", WY.tick)
+				try("Every other Tank setting", TMORE.tick)
 				try("Big Brother Mode", GD.tick)
 				set("bbm_status", "text", GD.status)
 				if os.clock() - SUP.goals_at > 3 then
