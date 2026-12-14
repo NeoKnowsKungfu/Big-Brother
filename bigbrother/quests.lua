@@ -18,8 +18,26 @@ Q.KNOWN = {
 	-- "apstipendtimer" is not taken for the other.)
 	{ key = "stipend1", name = "Stipend: Anti Parazi (6 days)", words = { "apstipend", "parazi" }, hours = 144, who = "Anti Parazi, Marketplace 2nd floor", market = true, person = "Parazi" },
 	{ key = "stipend2", name = "Stipend: Monroe (4 days)", words = { "stipendtimer", "monroe" }, hours = 96, who = "Monroe, Marketplace 2nd floor", market = true, person = "Monroe" },
-	{ key = "bellasgem", name = "Sir Bellas: blank aug gem", words = { "augmentationblankgem" }, hours = 44, who = "Sir Bellas" },
-	{ key = "lumgem", name = "Augmentation gem turn-in (luminance)", words = { "blankaugluminance" }, hours = 164, who = "" },
+	-- (Where people stand: the ACEmulator project's world data, as places.txt; retail quests from the Asheron's Call
+	-- Community Wiki.) Sir Bellas is killed, not talked to: `boss`, what his corpse gives.
+	{ key = "bellasgem", name = "Sir Bellas: blank aug gem", words = { "augmentationblankgem" }, hours = 44,
+		who = "Sir Bellas, at the end of the Augmentation Realm Main Level (kill him: the gem is on his corpse)",
+		portal = "Augmentation Realm Main Level", npc = { cell = 0x00560124, x = 150.01, y = -9.32, z = -34.30 }, person = "Sir Bellas",
+		boss = "Blank Augmentation Gem" },
+	{ key = "lumgem", name = "Augmentation gem turn-in (luminance)", words = { "blankaugluminance" }, hours = 164,
+		who = "Nalicana, Asheron's Castle 21.1N 69.3E", npc = { cell = 0xD6990007, x = 4.18, y = 146.61, z = 374.01 }, person = "Nalicana" },
+	{ key = "jawaq", name = "Jawaq head turn-in", words = { "jawaqhead" }, hours = 20,
+		who = "Jawaq ibn Janath, 65.3S 42.3W", npc = { cell = 0x4A2D0027, x = 98.53, y = 162.53, z = 8.01 }, person = "Jawaq" },
+	-- The Curator of Torment (the Rynthid plains): Morgethais's encampment is where it starts; the inner sanctum, the
+	-- shard and the tentacle weapons are on the way through.
+	{ key = "curator", name = "Curator of Torment", words = { "rtwcompleted" }, hours = 20,
+		who = "Morgethais, encampment by the Rynthid plains 61.6S 63.3W", npc = { cell = 0x30320014, x = 50.39, y = 76.54, z = 132.01 }, person = "Morgethais" },
+	{ key = "torment", name = "Torment: inner sanctum", words = { "tormentinnersanctum" }, hours = 20,
+		who = "Curator of Torment's dungeon; starts by Morgethais 61.6S 63.3W", npc = { cell = 0x30320014, x = 50.39, y = 76.54, z = 132.01 }, person = "Morgethais" },
+	{ key = "tormentshard", name = "Torment: shard pickup", words = { "tormentshardpickup" }, hours = 20,
+		who = "Curator of Torment's dungeon; starts by Morgethais 61.6S 63.3W", npc = { cell = 0x30320014, x = 50.39, y = 76.54, z = 132.01 }, person = "Morgethais" },
+	{ key = "tentacle", name = "Tentacle weapon pickup", words = { "tentacleweaponpickup" }, hours = 20,
+		who = "Curator of Torment's dungeon; starts by Morgethais 61.6S 63.3W", npc = { cell = 0x30320014, x = 50.39, y = 76.54, z = 132.01 }, person = "Morgethais" },
 	{ key = "treasuremaps", name = "Treasure maps (two a day)", words = { "treasuremap" }, hours = 20, who = "Maps from monsters; shovel from Tindallion", market = true, person = "Tindallion" },
 	{ key = "deathtemple", name = "Death Temple Run (level 100+)", words = { "deathtemple" }, hours = 20, who = "Yaraq" },
 	{ key = "shadowfang", name = "Shadowfang kill task (ENL 5+)", words = { "shadowfang" }, hours = 20, who = "Shadowfang Dungeon" },
@@ -250,7 +268,7 @@ function Q.build_list(hidden)
 	local function entry(key, name, k)
 		local i = D.info[key] or {}
 		local e = { key = key, name = name, who = i.who or k and k.who or "", npc = i.npc or k and k.npc,
-			spot = i.spot or k and k.spot, route = i.route, portal = k and k.portal, person = k and k.person, market = k and k.market, saved = i.npc ~= nil,
+			spot = i.spot or k and k.spot, route = i.route, portal = k and k.portal, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
 			hidden = i.hidden, done = i.done, hours = k and k.hours or 20 }
 		by[key] = e
 		table.insert(out, e)
@@ -654,6 +672,15 @@ function Q.go_entry(e, where)
 	local place = e[where]
 	if where == "npc" and Q.visit(e) then
 		return e
+	end
+	-- Where the person stands, from the world's data (not the Marketplace's own people: theirs aren't retail's).
+	if place == nil and where == "npc" and not e.market then
+		local RQ = require("retail")
+		for _, n in ipairs({ e.person or "", string.match(e.who or "", "^([^,]+)") or "" }) do
+			if place == nil and n ~= "" then
+				place = RQ.person_place(n)
+			end
+		end
 	end
 	if place == nil then
 		C.say(where == "npc" and "Big Brother doesn't know where that NPC is yet. Go there once, click them in the game, and press Save Selected NPC. Any portal you take on the way is learned too."

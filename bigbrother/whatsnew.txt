@@ -1,3 +1,9 @@
+# 2.12: dailies that know where to go; pets in the Monsters list (Big Brother 2.12.0, Tank 0.3.0+bb92)
+- Sir Bellas's blank aug gem: Big Brother goes there by the Marketplace's Augmentation Realm Main Level portal to the end of the dungeon, and Lazy Mode fights him, keeps the gem (a new Always loot tick: Blank augmentation gems) and stops once it's in your pack.
+- More dailies know where their people stand: Nalicana's luminance gem, Jawaq's head turn-in, and the Curator of Torment with its inner sanctum, shard and tentacle weapons (Morgethais). Any other with no place saved is looked up in the world's data before Big Brother asks you to save it.
+- Monsters list: a Pet column (the pet summoned for each monster, or none).
+- Bug reports say why no pet is being summoned, every 10 seconds while summoning is on.
+
 # 2.11.2: full salvage bags (Big Brother 2.11.2, Tank 0.3.0+bb91)
 - Collecting salvage in the Tinkering Guide also turns on Combine salvage bags, and gives your loot file combine ranges (workmanship 1-6, 7, 8, 9, 10) where it has none for that material, so partial bags are poured into full ones without mixing high workmanship with low. It tells you when there's no Ust in your pack.
 

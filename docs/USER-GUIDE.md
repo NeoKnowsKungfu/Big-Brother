@@ -526,6 +526,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Lazy Mode:** for a kill task, it talks to the NPC, puts the task's monsters first, hunts at the kill spot
   until the game's own count says done, hands it in, and tells you. It ignores chat, and goes back to hunting
   if the NPC says the task isn't finished.
+- **Where the dailies are:** Big Brother knows where more dailies' people stand: Sir Bellas (through the
+  Marketplace's Augmentation Realm Main Level portal, to the end of the dungeon), Nalicana, Jawaq ibn Janath and
+  Morgethais (the Curator of Torment, its inner sanctum, shard and tentacle weapons). For any other with no
+  place saved, it looks the person up in the world's data. The Conquest-only people it can't know yet: walk to
+  them once, click them, and press Save Selected NPC.
+- **Sir Bellas in Lazy Mode** is a fight, not a talk: it goes to him, fights him first, keeps the blank gem
+  whatever the loot file says (Loot > Always loot > Blank augmentation gems), and stops once the gem is in your
+  pack.
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
   which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),

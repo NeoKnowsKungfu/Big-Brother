@@ -227,6 +227,66 @@ local function finish(mine, fmt, ...)
 	end
 end
 
+-- How many of `name` the character carries.
+local function carried(name)
+	local n = 0
+	for _, it in ipairs(game.inventory.items()) do
+		if it.name == name then
+			n = n + math.max(1, it.stack or 1)
+		end
+	end
+	return n
+end
+-- A daily that is a boss killed for what his corpse gives (Sir Bellas's blank gem): to him, the boss fought first,
+-- the loot file told to keep it, and done once it is in the pack.
+function Z.boss(Q, e, mine)
+	local T = require("tank")
+	local had = carried(e.boss)
+	Z.say("Going to %s", e.person or e.name)
+	if not trip(function() return Q.go_entry(e, "npc") end) then
+		finish(mine, "Lazy Mode stopped: no place is known for %s.", e.person or e.name)
+		return
+	end
+	if stopped(mine) then
+		return
+	end
+	-- Kept when looted, whatever the loot file says.
+	local LX = require("loot")
+	if not LX.tick("auggem") and e.boss == "Blank Augmentation Gem" then
+		LX.set_tick("auggem", true)
+	end
+	if e.person ~= nil then
+		-- (Fought first; untargeted when Lazy Mode ends, as a task's monsters are.)
+		Z.task = { monster = e.person, many = e.person }
+		T.ask("bb_do", { what = "target", monster = e.person, on = true })
+	end
+	T.ask("bb_do", { what = "hunt" })
+	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
+	local began, off_since = os.clock(), nil
+	while not stopped(mine) do
+		task.sleep(1000)
+		if carried(e.boss) > had then
+			T.ask("bb_do", { what = "stop" })
+			finish(mine, "Lazy Mode: %s done. %s is in your pack.", e.name, e.boss)
+			return
+		end
+		if C.tank.mode ~= "hunting" and C.job == nil then
+			off_since = off_since or os.clock()
+			if os.clock() - off_since > 15 then
+				finish(mine, "Lazy Mode stopped: hunting stopped (%s).", tostring(C.tank.why or "Tank stopped"))
+				return
+			end
+		else
+			off_since = nil
+		end
+		if os.clock() - began > 45 * 60 then
+			T.ask("bb_do", { what = "stop" })
+			finish(mine, "Lazy Mode stopped: 45 minutes and no %s.", e.boss)
+			return
+		end
+	end
+end
+
 function Z.start(Q, e, again)
 	if e == nil then
 		return
@@ -247,6 +307,10 @@ function Z.start(Q, e, again)
 	C.say("Lazy Mode on for %s. Press Lazy Mode again to stop.", e.name)
 	C.spawn("lazy", function()
 		local T = require("tank")
+		if e.boss ~= nil then
+			Z.boss(Q, e, mine)
+			return
+		end
 		-- 1. The task.
 		Z.say("Going to get the task")
 		local said, why = talk(Q, e, mine)

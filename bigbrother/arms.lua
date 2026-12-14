@@ -13,6 +13,8 @@ Y.USUAL = "Your usual weapon"
 Y.PRIORITY = { { -1, "Leave it alone" }, { 0, "0 (last)" }, { 1, "1" }, { 2, "2" }, { 3, "3" }, { 4, "4 (first)" }, { 5, "5 (kill task)" } }
 Y.DAMAGE = { "auto", "fire", "lightning", "cold", "acid", "slash", "pierce", "blunt", "nether", "drain", "harm", "fists", "random" }
 Y.EXVULN = { "none", "auto", "fire", "lightning", "cold", "acid", "slash", "pierce", "blunt" }
+-- The pet summoned for it (VTank's PetDmg): pauto as Tank picks, none for no pet.
+Y.PETDMG = { "pauto", "auto", "none", "fire", "lightning", "cold", "acid", "slash", "pierce", "blunt", "nether" }
 -- The debuffs a row switches: the vulnerability, then the rest as the Hunt tab names them.
 Y.DEBUFFS = { { "vuln", "Elemental vuln" } }
 for _, d in ipairs(T.DEBUFFS) do
@@ -22,7 +24,7 @@ for _, d in ipairs(T.DEBUFFS) do
 end
 -- What the editor shows: the picked row's (a new name: everything else's), or what was changed since; and what
 -- the player changed (only that is saved: the rest stays as the row, or everything else, has it).
-Y.edit = { priority = 1, attack = true, ring = false, streak = false, damage = "auto", exvuln = "none", debuffs = {} }
+Y.edit = { priority = 1, attack = true, ring = false, streak = false, damage = "auto", exvuln = "none", petdmg = "pauto", debuffs = {} }
 Y.dirty = {}
 function Y.changed_field(k, v)
 	if k == "debuffs" then
@@ -194,6 +196,11 @@ function Y.table(bad)
 		if r.streak then
 			does = does .. ", streaks"
 		end
+		if (r.petdmg or "pauto") == "none" then
+			does = does .. ", no pet"
+		elseif (r.petdmg or "pauto") ~= "pauto" then
+			does = does .. ", " .. r.petdmg .. " pet"
+		end
 		local weapon = (r.weapon or "") == "" and "usual" or w and w.label or { text = r.weapon .. " (not carried)", color = bad }
 		out[i] = { r.default and Y.EVERYTHING or r.name, Y.priority_words(r.priority), does, r.damage, weapon, debuff_words(r.debuffs or {}) }
 	end
@@ -211,7 +218,7 @@ function Y.pick(row)
 			d[k] = on
 		end
 		Y.edit = { priority = r.priority, attack = r.attack, ring = r.ring, streak = r.streak, damage = r.damage,
-			exvuln = r.exvuln or "none", debuffs = d }
+			exvuln = r.exvuln or "none", petdmg = r.petdmg or "pauto", debuffs = d }
 		Y.dirty = {}
 		Y.changed = true
 	end

@@ -53,7 +53,7 @@ G.LIST = {
 	{ kind = Q, key = "bloodstone", name = "Bloodstone Investigation", words = { "bloodstoneinvest" }, hours = 20, reward = "100K lum, 25 MMD" },
 	{ kind = Q, key = "pincers", name = "Olthoi pincers and Tusker tusks", words = {}, hours = 20, reward = "XP, coins, MMD", market = true, who = "Marketplace, main floor",
 		note = "Turn them in on the Marketplace's main floor, or at Redspire and Oolutanga's Refuge. The dungeons are in the Facility Hub. Once per IP address." },
-	{ kind = Q, name = "Sir Bellas: blank augmentation gem", note = "Every 2 days. The Luminance Augmentation Gem is every 7." },
+	{ kind = Q, name = "Sir Bellas: blank augmentation gem", note = "Every 2 days. Kill Sir Bellas at the end of the Augmentation Realm Main Level (its Marketplace portal; level 125) and loot the blank gem from his corpse. Lazy Mode does it all. The Luminance Augmentation Gem is every 7." },
 
 	{ kind = B, key = "uberbellas", name = "Sir Bellas, Uber", words = { "uberbellas", "bellasuber" }, hours = 116, level = 180, enl = 2, who = "Fehyin, Hebian-To",
 		npc = { ns = -38.9, ew = 82.6 }, person = "Fehyin", note = "Fiun Ambassador Fehyin in Hebian-To. At most 6 players. Every 5 days; the consolation prize has its own timer." },

@@ -435,7 +435,8 @@ local PAGES = {
 				ui.row{ ui.input{ id = "arm_monster", text = "Monster", value = "", placeholder = "Hell Bovine", grow = 1 }, ui.button{ id = "arm_take", text = "From Selected" } },
 				ui.row{ ui.choice{ id = "mon_priority", text = "Priority", options = Y.priority_labels(), value = "1" },
 					ui.choice{ id = "mon_damage", text = "Damage", options = Y.DAMAGE, value = "auto" },
-					ui.choice{ id = "mon_exvuln", text = "Extra vuln", options = Y.EXVULN, value = "none" } },
+					ui.choice{ id = "mon_exvuln", text = "Extra vuln", options = Y.EXVULN, value = "none" },
+					ui.choice{ id = "mon_petdmg", text = "Pet", options = Y.PETDMG, value = "pauto" } },
 				ui.row{ ui.toggle{ id = "mon_attack", text = "Attack it (off: debuff only)", value = true },
 					ui.toggle{ id = "mon_ring", text = "Rings when several are close", value = false },
 					ui.toggle{ id = "mon_streak", text = "Streaks instead of bolts", value = false } },
@@ -448,7 +449,7 @@ local PAGES = {
 					return { ui.row(r1), ui.row(r2) }
 				end)() },
 				buttons({ "arm_save", "Save" }, { "arm_remove", "Remove" }),
-				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: a ring spell when enough are close (Ring at, More fighting options). Streaks: streak spells in place of bolts. Damage: auto picks the best element. Extra vuln: an element's vulnerability cast as well.")),
+				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: a ring spell when enough are close (Ring at, More fighting options). Streaks: streak spells in place of bolts. Damage: auto picks the best element. Extra vuln: an element's vulnerability cast as well. Pet: the pet summoned for it (pauto: Tank picks; none: no pet for it).")),
 			box("What comes first (the higher slider wins)", tank("first"), label("first_words", ACCENT),
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
 			box("Cast on every monster first", ui.row(d1), ui.row(d2)),
@@ -1704,6 +1705,7 @@ local function refresh_arms()
 	put("mon_priority", Y.priority_words(e.priority))
 	put("mon_damage", e.damage or "auto")
 	put("mon_exvuln", e.exvuln or "none")
+	put("mon_petdmg", e.petdmg or "pauto")
 	put("mon_attack", e.attack ~= false)
 	put("mon_ring", e.ring == true)
 	put("mon_streak", e.streak == true)
@@ -3878,7 +3880,7 @@ C.on("ui.changed", function(e)
 	elseif id == "arm_weapon" then
 		Y.choose(e.value)
 		arm_label = e.value
-	elseif id == "mon_priority" or id == "mon_damage" or id == "mon_exvuln" or id == "mon_attack" or id == "mon_ring" or id == "mon_streak" then
+	elseif id == "mon_priority" or id == "mon_damage" or id == "mon_exvuln" or id == "mon_petdmg" or id == "mon_attack" or id == "mon_ring" or id == "mon_streak" then
 		shown["main." .. id .. ".value"] = e.value
 		local k = string.sub(id, 5)
 		Y.changed_field(k, k == "priority" and Y.priority_of(e.value) or e.value)

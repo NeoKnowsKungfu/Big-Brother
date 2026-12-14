@@ -207,6 +207,7 @@ X.GROUPS = {
 		{ "scroll8", "Level 8 scrolls", function() return { keep(named("Incantation"), class(42)) } end },
 		{ "legkey", "Legendary keys", function() return { keep(named("Legendary Key")) } end },
 		{ "keys", "All keys", function() return { keep(class(13)) } end },
+		{ "auggem", "Blank augmentation gems", function() return { keep(named("^Blank Augmentation Gem$")) } end },
 		{ "maps", "Treasure maps", function() return { keep(named("Treasure Map")) } end },
 		{ "notes", "Trade notes", function() return { keep(class(15)) } end },
 		{ "money", "Pyreals", function() return { keep(class(7)) } end },

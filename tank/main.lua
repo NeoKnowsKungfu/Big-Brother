@@ -406,7 +406,18 @@ services.offer("bb_state", function()
 			E.bb_why = ok and words or nil
 		end)
 	end
-	return { version = E.version, pet_mastery = tostring(S.get("PetMastery") or ""), no_mana_way = E.no_mana_way == true, restarting = E.restarting == true, restart_said = (os.time() - (E.restart_at or -100) < 10) and E.restart_said or nil, stop_reason = (not E.running) and E.stop_reason or nil, mode = mode(), running = E.running == true, paused = E.paused == true, parked = E.parked == true, corpse = E.corpse ~= nil, recovered = t.recovered or 0, state = tostring(E.state),
+	-- Why no pet is summoned now (VTank's /vt testpet), every 10 seconds while summoning is on: for the report.
+	if S.get("SummonPets") and E.test_pet ~= nil and os.clock() - (E.pet_why_at or -100) >= 10 then
+		E.pet_why_at = os.clock()
+		task.spawn(function()
+			local ok, why, it, element, monster = pcall(E.test_pet)
+			E.pet_why = not ok and ("couldn't tell: " .. tostring(why)) or why
+				or string.format("would summon from %s (%s) for %s", tostring(it and it.name), tostring(element), tostring(monster and monster.name))
+		end)
+	elseif not S.get("SummonPets") then
+		E.pet_why = "Summon pets is off"
+	end
+	return { version = E.version, pet_why = E.pet_why, pet_mastery = tostring(S.get("PetMastery") or ""), no_mana_way = E.no_mana_way == true, restarting = E.restarting == true, restart_said = (os.time() - (E.restart_at or -100) < 10) and E.restart_said or nil, stop_reason = (not E.running) and E.stop_reason or nil, mode = mode(), running = E.running == true, paused = E.paused == true, parked = E.parked == true, corpse = E.corpse ~= nil, recovered = t.recovered or 0, state = tostring(E.state),
 		target = E.target and E.target.name or nil, kills = t.kills, looted = t.looted, kept = t.kept, deaths = t.deaths,
 		why = E.why_stopped, why_not = E.bb_why, loot_off = E.loot_off_full == true,
 		following = following() and tostring(E.route.target) or nil }
@@ -850,7 +861,7 @@ services.offer("bb_monsters", function()
 		end
 		table.insert(out, { name = r.name, default = r.name == monsters.DEFAULT, priority = r.priority or 1,
 			attack = r.attack ~= false, ring = r.ring == true, streak = r.streak == true, damage = r.damage or "auto",
-			weapon = r.weapon or "", id = r.weapon_id, exvuln = r.exvuln or "none", debuffs = d, task = r.bb_target == true })
+			weapon = r.weapon or "", id = r.weapon_id, exvuln = r.exvuln or "none", petdmg = r.petdmg or "pauto", debuffs = d, task = r.bb_target == true })
 	end
 	return out
 end, BIGBROTHER)
@@ -894,6 +905,9 @@ services.offer("bb_monster", function(args)
 	end
 	if type(f.exvuln) == "string" then
 		fields.exvuln = string.lower(f.exvuln)
+	end
+	if type(f.petdmg) == "string" then
+		fields.petdmg = string.lower(f.petdmg)
 	end
 	if type(f.weapon) == "string" then
 		fields.weapon, fields.weapon_id = f.weapon, f.weapon ~= "" and tonumber(f.id) or nil

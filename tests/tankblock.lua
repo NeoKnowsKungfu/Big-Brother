@@ -747,7 +747,7 @@ services.offer("bb_monsters", function()
 		end
 		table.insert(out, { name = r.name, default = r.name == monsters.DEFAULT, priority = r.priority or 1,
 			attack = r.attack ~= false, ring = r.ring == true, streak = r.streak == true, damage = r.damage or "auto",
-			weapon = r.weapon or "", id = r.weapon_id, exvuln = r.exvuln or "none", debuffs = d, task = r.bb_target == true })
+			weapon = r.weapon or "", id = r.weapon_id, exvuln = r.exvuln or "none", petdmg = r.petdmg or "pauto", debuffs = d, task = r.bb_target == true })
 	end
 	return out
 end, BIGBROTHER)
@@ -791,6 +791,9 @@ services.offer("bb_monster", function(args)
 	end
 	if type(f.exvuln) == "string" then
 		fields.exvuln = string.lower(f.exvuln)
+	end
+	if type(f.petdmg) == "string" then
+		fields.petdmg = string.lower(f.petdmg)
 	end
 	if type(f.weapon) == "string" then
 		fields.weapon, fields.weapon_id = f.weapon, f.weapon ~= "" and tonumber(f.id) or nil

@@ -319,6 +319,10 @@ click("follow_start");ok(E.route and E.route.target=="Pal","follow the member");
 -- slider sends once
 do local n,old=0,SRV.bb_set;SRV.bb_set=function(a) n=n+1;return old(a) end;for v=1,60 do fire("ui.changed",{id="t_Recharge-Norm-HitP",value=v}) end;pump(3);ok(n==1 and S.saved["Recharge-Norm-HitP"]==60,"a dragged slider sends once ("..n..")");SRV.bb_set=old end
 -- dailies
+do local Qs=require("quests");local b;for _,k in ipairs(Qs.KNOWN) do if k.key=="bellasgem" then b=k end end;ok(b and b.boss=="Blank Augmentation Gem" and b.portal=="Augmentation Realm Main Level" and b.npc.cell==0x00560124,"Sir Bellas: a boss in the Augmentation Realm, by its Marketplace portal")
+ rest();LOG={};Qs.go_entry({name="Somebody's task",who="Jawaq ibn Janath, somewhere"},"npc");pump(3);ok(has("Travelling to") and not has("doesn't know where"),"no place saved: where they stand, from the world's data");click("cancel_all");pump(10)
+ LOG={};Qs.go_entry({name="Market task",who="Monroe, Marketplace 2nd floor",market=nil,npc=nil,person=nil,portal=nil},"npc");pump(2);ok(has("Travelling to"),"a name places.txt knows")
+ click("cancel_all");pump(10);LOG={};Qs.go_entry({name="Unknown",who="Nobody Atall"},"npc");pump(2);ok(has("doesn't know where that NPC is yet"),"and one nobody knows: asks for it") end
 local Qs=require("quests");MYQ={'darshmaulkilled - 4 solves ('..(os.time()-3600*5)..')"Kill the warlord" -1 72000','icegianttask - 2 solves ('..(os.time()-80000)..')"Ice" -1 72000','somethingdaily - 1 solves ('..(os.time()-100)..')"" -1 72000','onceonly - 1 solves (1700000000)"x" 1 72000','pickup - 3 solves ('..os.time()..')"" -1 0'}
 click("daily_read");pump(15);local rows=N("dailies").rows;local function row(n) for i,r in ipairs(rows) do if r[1].text==n then return r,i end end end
 ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill task"))==1,"ready first");ok(row("Aimaru Fort: Darshmaul")[2]:find("in 14h 5",1,true) or row("Aimaru Fort: Darshmaul")[2]:find("in 15h",1,true),"timer");ok(row("somethingdaily") and not row("onceonly") and not row("pickup"),"others by their timers");ok(Qs.status:find("3 timers"),"status")
@@ -457,7 +461,7 @@ fire("ui.selected",{window="main",id="arms",rows={2}});pump(3);ok(N("arm_monster
 fire("ui.selected",{window="main",id="arms",rows={2}});click("arm_remove");pump(4);ok(#N("arms").rows==1,"all gone")
 -- the whole row: streaks, priority, debuffs of its own; everything else can't be removed
 fire("ui.selected",{window="main",id="arms",rows={1}});pump(3);ok(N("arm_monster").value=="Everything else","everything else picked");fire("ui.changed",{window="main",id="mon_streak",value=true});click("arm_save");pump(4);ok(monsters.find(monsters.DEFAULT).streak==true and N("arms").rows[1][3]:find("streaks"),"streaks for everything: "..tostring(N("arms").rows[1][3]));click("arm_remove");pump(3);ok(has("can't be taken out") and monsters.find(monsters.DEFAULT)~=nil,"everything else stays")
-fire("ui.changed",{window="main",id="arm_monster",value="Drudge Ravener"});pump(2);ok(N("mon_streak").value==true,"a new name shows everything else's ways");fire("ui.changed",{window="main",id="mon_priority",value="Leave it alone"});fire("ui.changed",{window="main",id="md_imperil",value=true});click("arm_save");pump(4);local dr=monsters.find("Drudge Ravener");ok(dr and dr.priority==-1 and dr.streak==true and dr.debuffs.imperil==true and dr.debuffs.corrosion==true and dr.bb==false,"a new row: its changes, the rest as everything else")
+fire("ui.changed",{window="main",id="arm_monster",value="Drudge Ravener"});pump(2);ok(N("mon_streak").value==true,"a new name shows everything else's ways");fire("ui.changed",{window="main",id="mon_priority",value="Leave it alone"});fire("ui.changed",{window="main",id="md_imperil",value=true});fire("ui.changed",{window="main",id="mon_petdmg",value="none"});click("arm_save");pump(4);local dr=monsters.find("Drudge Ravener");ok(dr and dr.petdmg=="none","its pet: none");ok(dr and dr.priority==-1 and dr.streak==true and dr.debuffs.imperil==true and dr.debuffs.corrosion==true and dr.bb==false,"a new row: its changes, the rest as everything else")
 fire("ui.changed",{window="main",id="d_imperil",value=false});pump(3);ok(monsters.find("Drudge Ravener").debuffs.imperil==true,"its own debuffs stay its own");monsters.remove("Drudge Ravener");monsters.set(monsters.DEFAULT,{streak=false})
 S.defaults.TargetSelectMethod=3;S.values.TargetSelectMethod=3;require("tank").want({"TargetSelectMethod"});pump(6);LOG={};click("tank_more");pump(6);local tm=WIN and WIN.tankmore;ok(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value=="turning, then nearest" and tm.t_RingDistance and tm.t_StuckTries and tm.t_StopAfterDeaths,"every other Tank setting, in a window of its own, a number setting shown in words: "..tostring(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value));fire("ui.changed",{window="tankmore",id="t_TargetSelectMethod",value="nearest"});pump(4);ok(S.get("TargetSelectMethod")==1,"set from there: "..tostring(S.get("TargetSelectMethod")));game.inventory.items,game.selection=oi,os2;tabs.selected=oldtab;ok(#errs==0,"no errors "..tostring(errs[1])) end
 -- metas
@@ -1097,7 +1101,7 @@ do
  -- Plan a piece not worn: the selected item (appraised), and what's in the packs
  do local oap,osel,oinv=act.appraise,game.selection,game.inventory.items
   act.appraise=function(id) return P(.1,function() if id==601 then return true,{ints={[105]=6,[171]=0,[179]=0,[45]=1024},floats={[152]=1.2},spells={}} elseif id==602 then return true,{ints={[28]=500,[105]=7,[171]=2,[179]=0},floats={}} end;return false,"timeout" end) end
-  game.selection=function() return nil end;fire("ui.clicked",{window="tinker",id="tk_sel"});pump(3);ok(WIN.tinker.tk_note.text:find("Select the item"),"nothing selected: says to select one")
+  game.selection=function() return nil end;fire("ui.clicked",{window="tinker",id="tk_sel"});for _=1,20 do pump(1);if (WIN.tinker.tk_note.text or ""):find("Select the item") then break end end;ok(WIN.tinker.tk_note.text:find("Select the item"),"nothing selected: says to select one")
   game.selection=function() return {id=601,name="Looted Nether Wand",class="WandStaffOrb"} end;fire("ui.clicked",{window="tinker",id="tk_sel"});for _=1,20 do pump(1);if #WIN.tinker.tk_plan.rows>0 and WIN.tinker.tk_note.text:find("Looted") then break end end
   ok(WIN.tinker.tk_piece.options[1]=="1. Looted Nether Wand (selected)" and WIN.tinker.tk_note.text:find("^Looted Nether Wand") and #WIN.tinker.tk_plan.rows>0,"Plan Selected Item: a wand in the pack planned: "..WIN.tinker.tk_note.text)
   local onyx=false;for _,r in ipairs(WIN.tinker.tk_plan.rows) do onyx=onyx or r[2]=="Onyx (FP)" end;ok(onyx,"its plan ends with Onyx, foolproof")
@@ -1109,13 +1113,13 @@ do
  -- The Salvage page: a salvage picked and collected when looting (Onyx, for void wands)
  fire("ui.changed",{window="tinker",id="tk_filter",value="Everything"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows>60 then break end end
  local oi;for i,r in ipairs(WIN.tinker.tk_salvage.rows) do if r[1]:find("^Onyx") then oi=i end end
- local Tt=require("tank");local lp=Tt.values.LootProfile;Tt.values.LootProfile="";LOG={}
+ local Tt=require("tank");local lp,slp=Tt.values.LootProfile,S.values.LootProfile;Tt.values.LootProfile="";S.values.LootProfile="";LOG={}
  fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("click a salvage"),"asks for a salvage first")
  fire("ui.selected",{window="tinker",id="tk_salvage",rows={oi}});pump(3);ok(WIN.tinker.tk_salv_picked.text=="Picked: Onyx","Onyx picked: "..WIN.tinker.tk_salv_picked.text)
  LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("no loot file is in use"),"no loot file in use: says to make a new one")
- Tt.values.LootProfile="Mine.utl";Tt.values.CombineSalvage=false;LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(3);for _=1,30 do pump(1);if has("no Ust") then break end end;ok(has("Combine salvage bags turned on") and has("no Ust in your pack") and S.get("CombineSalvage")==true,"collecting: bags combined, and an Ust asked for");local w=require("tinker").wanted_mats();ok(#w==1 and w[1]==32 and has("Onyx is collected when looting"),"Onyx collected in the loot file in use")
+ Tt.values.LootProfile="Mine.utl";S.values.LootProfile="Mine.utl";Tt.values.CombineSalvage=false;LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(3);for _=1,30 do pump(1);if has("no Ust") then break end end;ok(has("Combine salvage bags turned on") and has("no Ust in your pack") and S.get("CombineSalvage")==true,"collecting: bags combined, and an Ust asked for");local w=require("tinker").wanted_mats();ok(#w==1 and w[1]==32 and has("Onyx is collected when looting"),"Onyx collected in the loot file in use")
  LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_drop"});pump(3);ok(#require("tinker").wanted_mats()==0 and has("no longer collected"),"and no longer")
- Tt.values.LootProfile=lp
+ Tt.values.LootProfile=lp;S.values.LootProfile=slp
  GBx.worn,GBx.char=nil,nil;TK.you=you0
 end
 print("pass",pass,"fail",fail)
