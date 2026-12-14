@@ -358,8 +358,14 @@ end
 -- higher priority comes, or it has gone out of sight and one of its priority is in sight; with
 -- TargetLock, the monster the player selects is fought first, unless one of higher priority is
 -- about.
+-- Back from a death and not yet buffed: only a monster right at hand (one attacking you at the lifestone) is
+-- fought. Nothing is run at until every buff is on. (BigBrother.)
+E.AFTER_DEATH_NEAR = 12
 function E.choose_target(range)
 	range = range or engage_distance()
+	if E.after_death ~= nil then
+		range = math.min(range, E.AFTER_DEATH_NEAR)
+	end
 	local min = S.metres("AttackMinimumDistance")
 	local current = nil
 	if E.target ~= nil then

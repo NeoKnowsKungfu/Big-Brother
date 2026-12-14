@@ -195,7 +195,8 @@ drag it, then lock it again.
   the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
 - **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no
   heal to cast) and casts every buff, and only then goes back out. There's no switch for it: going back
-  unbuffed only gets you killed again.
+  unbuffed only gets you killed again. Until every buff is on it only fights a monster right at hand (within 12 m), never one
+  further out, however far your attack range reaches.
 - **Fights on the way back:** walking or travelling back (to your spot, where you fell, or your route), Tank
   fights any monster that comes at it, loots the kill and heals as it does while hunting, then goes on.
 - **Keeping on hunting** goes back to:

@@ -1,3 +1,6 @@
+# 2.12.1: buffed before it fights after a death (Big Brother 2.12.1, Tank 0.3.0+bb93)
+- After a death, until every buff is on, Tank only fights a monster right at hand (within 12 m: one attacking you at the lifestone). Before, with monsters within attack range of the lifestone, it counted them as "a monster at hand", put off the buffing and ran out up to your full attack range (58 m) to fight unbuffed.
+
 # 2.12: dailies that know where to go; pets in the Monsters list (Big Brother 2.12.0, Tank 0.3.0+bb92)
 - Sir Bellas's blank aug gem: Big Brother goes there by the Marketplace's Augmentation Realm Main Level portal to the end of the dungeon, and Lazy Mode fights him, keeps the gem (a new Always loot tick: Blank augmentation gems) and stops once it's in your pack.
 - More dailies know where their people stand: Nalicana's luminance gem, Jawaq's head turn-in, and the Curator of Torment with its inner sanctum, shard and tentacle weapons (Morgethais). Any other with no place saved is looked up in the world's data before Big Brother asks you to save it.
