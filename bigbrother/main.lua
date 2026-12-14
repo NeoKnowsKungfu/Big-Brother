@@ -486,7 +486,7 @@ local PAGES = {
 				ui.list{ id = "dafuq_list", columns = { { title = "Time", width = 9 }, { title = "What happened", grow = 1 } }, rows = {}, height = 14 },
 				ui.row{ ui.button{ id = "body_to", text = "Go to Body" }, ui.button{ id = "body_arrow", text = "Point the Arrow" }, ui.button{ id = "body_marks", text = "Mark All Bodies" },
 					ui.button{ id = "dafuq_print", text = "Print to Chat" }, ui.button{ id = "dafuq_save", text = "Save to File" } },
-				hint("Each death also shows where its body is, indoors too, and whether you've opened it yet. When you die, Big Brother keeps the last 45 seconds of combat and game text with your health, stamina and mana, and sums up who hit you and how hard. The last five deaths are kept, and Collect Logs includes them.")),
+				hint("Each death also shows where its body is, indoors too, and whether you've opened it yet. When you die, Big Brother keeps the last 45 seconds of combat and game text with your health, stamina and mana, and sums up who hit you and how hard. The last five deaths are kept (the whole story for the last two), and Collect Logs includes them.")),
 		}
 	end },
 	{ "nav", "Nav", function() return {
@@ -3042,9 +3042,16 @@ local CLICKS = {
 			C.say("The list of releases is missing.")
 			return
 		end
-		local rows = {}
+		local rows, size = {}, 0
 		for line in string.gmatch(text, "[^\r\n]+") do
 			local head = string.match(line, "^#%s*(.+)$")
+			-- A window holds 64 KB of text: the newest releases, as many as fit with room to spare.
+			size = size + #line
+			if head ~= nil and size > 44000 then
+				rows[#rows + 1] = { "" }
+				rows[#rows + 1] = { { text = "Older releases: on the GitHub releases page, and in whatsnew.txt in Big Brother's folder.", color = DIM } }
+				break
+			end
 			if head ~= nil then
 				if #rows > 0 then
 					rows[#rows + 1] = { "" }
