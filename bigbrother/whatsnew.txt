@@ -1,3 +1,6 @@
+# 2.9.3: mules take as many kinds as you tick (Big Brother 2.9.3, Tank 0.3.0+bb83)
+- Mules: a tick box for each kind of item, for the mule picked. Tick as many as it should take (Weapons and Wands together, say); none ticked means everything.
+
 # 2.9.2: picking a mule (Big Brother 2.9.2, Tank 0.3.0+bb83)
 - Mules: the mule you click in the list stays picked (the list is written again as each mule's place updates, and that dropped your pick, so "Picked Mule Takes This Kind" said to pick one). A line under the list says which mule is picked and what it takes.
 

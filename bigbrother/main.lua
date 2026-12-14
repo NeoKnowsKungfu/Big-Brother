@@ -358,16 +358,26 @@ local PAGES = {
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
 			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Takes", width = 26 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
 			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
-			label("mule_picked", ACCENT),
-			ui.row{ ui.choice{ id = "mule_kind", text = "Kind", options = MU.KIND_NAMES, value = SUP.mule_kind or MU.KIND_NAMES[1] },
-				ui.button{ id = "mule_takes", text = "Picked Mule Takes This Kind" }, ui.button{ id = "mule_everything", text = "Takes Everything" } },
+			ui.row{ label("mule_picked", ACCENT), ui.button{ id = "mule_everything", text = "Takes Everything" } },
+			(function()
+				-- A switch for each kind, for the mule picked: tick as many as it should take.
+				local rows, row = {}, {}
+				for i, k in ipairs(MU.KIND_NAMES) do
+					row[#row + 1] = ui.toggle{ id = "mule_k" .. i, text = k, value = false }
+					if #row == 5 or i == #MU.KIND_NAMES then
+						rows[#rows + 1] = ui.row(row)
+						row = {}
+					end
+				end
+				return ui.group{ title = "What the picked mule takes (none ticked: everything)", table.unpack(rows) }
+			end)(),
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
 				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
 			ui.row{ ui.label{ id = "mule_status", text = MU.status, color = DIM, grow = 1 }, ui.button{ id = "mule_run", text = "Mule Run Now" },
 				ui.button{ id = "cancel12", text = "Cancel" } },
-			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: pick it, pick a Kind, and press Picked Mule Takes This Kind (again to take it off). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -1127,6 +1137,9 @@ function SUP.show_mules()
 			set("mules", "selected", SUP.mule_i)
 		end
 		set("mule_picked", "text", m and string.format("Picked: %s (takes %s)", m.name, MU.takes_words(m)) or "Click a mule in the list to pick it.")
+		for i, k in ipairs(MU.KIND_NAMES) do
+			set("mule_k" .. i, "value", m ~= nil and MU.takes(m, k) or false)
+		end
 		local keep, junk = MU.marked()
 		set("mule_marks", "text", string.format("Marked: %d Keep, %d Junk", keep, junk))
 	end
@@ -2627,7 +2640,6 @@ local CLICKS = {
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
-	mule_takes = function() C.say("Mules: %s.", select(2, MU.set_takes(SUP.mule_i or 0, SUP.mule_kind or MU.KIND_NAMES[1]))) end,
 	mule_everything = function() C.say("Mules: %s.", select(2, MU.set_takes(SUP.mule_i or 0, nil))) end,
 	update_check2 = function()
 		SUP.clicks.update_check()
@@ -3737,9 +3749,14 @@ C.on("ui.changed", function(e)
 	elseif id == "search_q" then
 		shown["main.search_q.value"] = e.value
 		find_setting(e.value)
-	elseif id == "mule_kind" then
-		SUP.mule_kind = e.value
-		shown["main.mule_kind.value"] = e.value
+	elseif string.match(id, "^mule_k%d+$") then
+		local kind = MU.KIND_NAMES[tonumber(string.match(id, "%d+"))]
+		local ok, said = MU.set_kind(SUP.mule_i or 0, kind, e.value == true)
+		shown["main." .. id .. ".value"] = e.value
+		C.say("Mules: %s.", said)
+		if not ok then
+			set(id, "value", false)
+		end
 	elseif id == "goal_skill" then
 		GL.skill = e.value
 		shown["main.goal_skill.value"] = e.value

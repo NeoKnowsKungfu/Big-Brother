@@ -74,6 +74,21 @@ function MU.visit_order()
 	end
 	return first
 end
+-- Whether mule `m` takes `kind` (not counting "everything").
+function MU.takes(m, kind)
+	return takes_kind(m, kind)
+end
+-- Mule `i` takes `kind` (on) or not; answers like set_takes.
+function MU.set_kind(i, kind, on)
+	local m = MU.list()[i]
+	if m == nil then
+		return false, "pick a mule in the list first"
+	end
+	if takes_kind(m, kind) == (on == true) then
+		return true, string.format("%s takes %s", m.name, MU.takes_words(m))
+	end
+	return MU.set_takes(i, kind)
+end
 -- Mule `i` takes `kind` too, or no longer if it did (nil: everything again). Answers true, or false and why.
 function MU.set_takes(i, kind)
 	local m = MU.list()
