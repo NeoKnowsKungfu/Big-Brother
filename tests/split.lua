@@ -1,6 +1,6 @@
 ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and arg[0] and arg[0]:match("^tests/") and ".") or ".."
 -- Every profile cut into parts and put together again must be the original rules, in order.
-__acx={cost=function()end,sleep=function()end};package.preload["dereth.loot"]=function() return {load=function(t) LOADS=(LOADS or 0)+1;return {t=t,classify=function(_,it) for n in t:gmatch("[^\n]+") do if n:find(it.k,1,true) then return {name=n} end end end,needs_appraisal=function() return false end,salvage_combine=function() return t:find("SalvageCombine")~=nil end} end} end
+__acx={cost=function()end,sleep=function()end,ipairs=ipairs};package.preload["dereth.loot"]=function() return {load=function(t) LOADS=(LOADS or 0)+1;return {t=t,classify=function(_,it) for n in t:gmatch("[^\n]+") do if n:find(it.k,1,true) then return {name=n} end end end,needs_appraisal=function() return false end,salvage_combine=function() return t:find("SalvageCombine")~=nil end} end} end
 local T={};task={spawn=function(f) T[#T+1]=f end}
 package.path=ROOT.."/tank/?.lua;"..package.path
 local M=require("lootfile")

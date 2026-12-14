@@ -798,7 +798,7 @@ end
 -- The families of some spells by their names, where the spell book holds them: { name = family }.
 function B.families(list)
 	local out = {}
-	for _, name in ipairs(list) do
+	for _, name in __acx.ipairs(list) do
 		out[name] = spells.family_of(name)
 	end
 	return out

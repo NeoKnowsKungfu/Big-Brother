@@ -1,3 +1,6 @@
+# 2.12.5: every Tank loop minds the time (Big Brother 2.12.5, Tank 0.3.0+bb96)
+- The last of Tank's loops that didn't (the loot file's editing, the metas Big Brother builds, spells, Tank's services and window) now go through Tank's time-budget layer too: each looks at Pyreal's clock as it goes and waits for the next frame when the time is nearly up.
+
 # 2.12.4: loot files read within the time limit (Big Brother 2.12.4, Tank 0.3.0+bb94)
 - Reading your loot file (for the Loot tab, the loot ticks, the salvage you collect) pauses whenever Pyreal's time is nearly up, not only every 25 rules. A big loot file on a busy PC went over Pyreal's limit while being read and couldn't be changed ("this file can't be read: ... time budget").
 

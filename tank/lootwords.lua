@@ -1,3 +1,4 @@
+__acx = __acx or require("acx")
 -- A loot rule's conditions, named for people: what each kind is, what it is filled in with, and how it reads.
 -- The same file is in Tank and in BigBrother.
 
@@ -48,7 +49,7 @@ N.SETS = { [13] = "Soldier's", [14] = "Adept's", [15] = "Archer's", [16] = "Defe
 	[29] = "Lightning Proof", [30] = "Dedication" }
 
 function N.of(list, number)
-	for _, x in ipairs(list) do
+	for _, x in __acx.ipairs(list) do
 		if x[1] == number then
 			return x[2]
 		end
@@ -56,7 +57,7 @@ function N.of(list, number)
 	return nil
 end
 function N.number(list, name)
-	for _, x in ipairs(list) do
+	for _, x in __acx.ipairs(list) do
 		if x[2] == name then
 			return x[1]
 		end
@@ -65,13 +66,13 @@ function N.number(list, name)
 end
 function N.names(list)
 	local out = {}
-	for i, x in ipairs(list) do
+	for i, x in __acx.ipairs(list) do
 		out[i] = x[2]
 	end
 	return out
 end
 function N.kind(number)
-	for _, k in ipairs(N.KINDS) do
+	for _, k in __acx.ipairs(N.KINDS) do
 		if k[1] == number then
 			return k
 		end
@@ -79,7 +80,7 @@ function N.kind(number)
 	return nil
 end
 function N.kind_named(name)
-	for _, k in ipairs(N.KINDS) do
+	for _, k in __acx.ipairs(N.KINDS) do
 		if k[2] == name then
 			return k
 		end

@@ -1,3 +1,4 @@
+__acx = __acx or require("acx")
 -- BigBrother's editing of the loot file in use: its rules read, changed, saved, and read afresh while Tank runs.
 -- Added for BigBrother.
 
@@ -71,7 +72,7 @@ local function sync(w)
 	end
 end
 local function is_on(r)
-	for _, q in ipairs(r.reqs) do
+	for _, q in __acx.ipairs(r.reqs) do
 		if q[1] == 9999 and q[2][1] == "true" then
 			return false
 		end
@@ -83,7 +84,7 @@ local function does(r)
 end
 local function when(r)
 	local out = {}
-	for _, q in ipairs(r.reqs) do
+	for _, q in __acx.ipairs(r.reqs) do
 		if q[1] ~= 9999 then
 			out[#out + 1] = N.words(q)
 		end
@@ -102,10 +103,10 @@ local function entry(r)
 	end
 	local out = { name = line(r.name), expr = line(r.expr), priority = string.match(tostring(r.priority or "0"), "^%-?%d+$") or "0",
 		action = math.floor(tonumber(r.action) or 1), count = math.floor(tonumber(r.count) or 1), reqs = {} }
-	for _, q in ipairs(r.reqs or {}) do
+	for _, q in __acx.ipairs(r.reqs or {}) do
 		local kind, b = math.floor(assert(tonumber(q[1]), "not a condition")), {}
 		local k = N.kind(kind)
-		for i, s in ipairs(q[2] or {}) do
+		for i, s in __acx.ipairs(q[2] or {}) do
 			s = line(s)
 			local f = k ~= nil and k[3][i] or nil
 			if f ~= nil and f[2] ~= "text" then
@@ -129,7 +130,7 @@ end
 local function use(w, text, doc)
 	local name = w.name
 	local copy = { rules = {}, tail = doc.tail }
-	for i, e in ipairs(doc.rules) do
+	for i, e in __acx.ipairs(doc.rules) do
 		copy.rules[i] = e
 	end
 	local function show(profile, why)
@@ -153,7 +154,7 @@ local function write(w, text)
 	if not w.kept then
 		w.kept = true
 		local there = false
-		for _, f in ipairs(files.data_list()) do
+		for _, f in __acx.ipairs(files.data_list()) do
 			there = there or f == first
 		end
 		if not there then
@@ -172,7 +173,7 @@ function DO.list(args)
 	local w = ready()
 	local find, from = string.lower(tostring(args.find or "")), math.max(1, math.floor(tonumber(args.from) or 1))
 	local out, total = {}, 0
-	for i, e in ipairs(w.doc.rules) do
+	for i, e in __acx.ipairs(w.doc.rules) do
 		if find == "" or string.find(string.lower(e.text), find, 1, true) then
 			total = total + 1
 			if total >= from and #out < MOST then
@@ -234,7 +235,7 @@ function DO.switch(args)
 	local r = lootfile.rule(rule_at(w, args.i, args.text).text)
 	local off = is_on(r)
 	local reqs = {}
-	for _, q in ipairs(r.reqs) do
+	for _, q in __acx.ipairs(r.reqs) do
 		if q[1] ~= 9999 then
 			reqs[#reqs + 1] = q
 		end
@@ -252,14 +253,14 @@ end
 function DO.ticks(args)
 	local w = ready()
 	sync(w)
-	for _, t in ipairs(args.sets) do
+	for _, t in __acx.ipairs(args.sets) do
 		local title = MARK .. tostring(t.title)
 		for i = #w.doc.rules, 1, -1 do
 			if w.doc.rules[i].name == title then
 				table.remove(w.doc.rules, i)
 			end
 		end
-		for n, r in ipairs(t.rules or {}) do
+		for n, r in __acx.ipairs(t.rules or {}) do
 			r.name = title
 			table.insert(w.doc.rules, t.last and #w.doc.rules + 1 or n, entry(r))
 		end
@@ -342,7 +343,7 @@ function DO.create(args)
 			assert(there == nil or args.replace == true or ours, name .. " is already there and was not made by the Gear Builder: pick another name")
 			task.sleep(0)
 			local doc = { rules = {}, tail = "" }
-			for i, r in ipairs(args.rules) do
+			for i, r in __acx.ipairs(args.rules) do
 				doc.rules[#doc.rules + 1] = entry(r)
 				if i % 4 == 0 then
 					task.sleep(0)
@@ -359,7 +360,7 @@ function DO.create(args)
 				doc.tail = w.doc.tail or ""
 				if args.keep then
 					-- (The file rebuilt keeps its usual rules, not its old gear ones.)
-					for _, e in ipairs(w.doc.rules) do
+					for _, e in __acx.ipairs(w.doc.rules) do
 						if w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] " then
 							doc.rules[#doc.rules + 1] = e
 						end
@@ -407,7 +408,7 @@ end
 function DO.classify(args)
 	assert(B.E.profile ~= nil, "no loot file is in use")
 	local out = {}
-	for i, id in ipairs(args.ids or {}) do
+	for i, id in __acx.ipairs(args.ids or {}) do
 		local o = game.world:get(id)
 		if o ~= nil then
 			local hit = B.E.profile:classify(o)
@@ -431,7 +432,7 @@ function B.info()
 	local out = { name = w.name, busy = w.busy, why = w.why, note = w.note, changes = w.changes or 0, undo = w.undo ~= nil, ticks = {} }
 	if w.doc ~= nil then
 		out.count = #w.doc.rules
-		for _, e in ipairs(w.doc.rules) do
+		for _, e in __acx.ipairs(w.doc.rules) do
 			if string.sub(e.name, 1, #MARK) == MARK and #out.ticks < 80 then
 				local r = lootfile.rule(e.text)
 				out.ticks[#out.ticks + 1] = { string.sub(e.name, #MARK + 1), is_on(r), r.reqs[1] and r.reqs[1][2][1] or "", r.action == 10 and r.count or nil }
@@ -460,7 +461,7 @@ end
 -- The tail's combine block: { at (its first line), upto (its last), default, mats = { {mat, ranges} }, more = {lines} },
 -- or nil.
 local function combine_of(lines)
-	for i, l in ipairs(lines) do
+	for i, l in __acx.ipairs(lines) do
 		if l == COMBINE then
 			local len = tonumber(lines[i + 1])
 			if len == nil then
@@ -488,15 +489,15 @@ local function combine_of(lines)
 end
 local function combine_lines(c)
 	local body = { "1", c.default, tostring(#c.mats) }
-	for _, m in ipairs(c.mats) do
+	for _, m in __acx.ipairs(c.mats) do
 		body[#body + 1] = tostring(m[1])
 		body[#body + 1] = m[2]
 	end
-	for _, l in ipairs(c.more) do
+	for _, l in __acx.ipairs(c.more) do
 		body[#body + 1] = l
 	end
 	local len = 0
-	for _, l in ipairs(body) do
+	for _, l in __acx.ipairs(body) do
 		len = len + #l + 2
 	end
 	table.insert(body, 1, tostring(len))
@@ -517,9 +518,9 @@ function DO.combine(args)
 	local added = {}
 	if not made then
 		local any = string.match(c.default, "%d") ~= nil
-		for _, mat in ipairs(args.mats or {}) do
+		for _, mat in __acx.ipairs(args.mats or {}) do
 			local own = nil
-			for _, m in ipairs(c.mats) do
+			for _, m in __acx.ipairs(c.mats) do
 				if m[1] == mat then
 					own = m
 				end
@@ -541,7 +542,7 @@ function DO.combine(args)
 	for i = 1, c.at - 1 do
 		out[#out + 1] = lines[i]
 	end
-	for _, l in ipairs(combine_lines(c)) do
+	for _, l in __acx.ipairs(combine_lines(c)) do
 		out[#out + 1] = l
 	end
 	for i = c.upto + 1, #lines do

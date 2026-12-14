@@ -87,7 +87,7 @@ end
 function P.mastery_by_name(name)
 	name = string.lower(name or "")
 	for id, words in pairs(P.CREATURES) do
-		for _, w in ipairs(words) do
+		for _, w in __acx.ipairs(words) do
 			if string.find(name, w, 1, true) ~= nil then
 				return id
 			end

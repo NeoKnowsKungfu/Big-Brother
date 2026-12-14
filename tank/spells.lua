@@ -197,10 +197,10 @@ function M.refresh(in_task)
 					__acx.sleep(0)
 				end
 				local template = nil
-				for _, name in ipairs({ key .. " i", "incantation of " .. key }) do
+				for _, name in __acx.ipairs({ key .. " i", "incantation of " .. key }) do
 					local ok, found = pcall(magic.find, name)
 					if ok and type(found) == "table" then
-						for _, sp in ipairs(found) do
+						for _, sp in __acx.ipairs(found) do
 							if template == nil and sp.category ~= nil and sp.description ~= nil then
 								template = sp
 							end
@@ -265,7 +265,7 @@ function M.family_of(name)
 		return (M.family(name))
 	end
 	for key, list in pairs(by_family or {}) do
-		for _, sp in ipairs(list) do
+		for _, sp in __acx.ipairs(list) do
 			if string.lower(sp.name) == low then
 				return key
 			end

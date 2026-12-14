@@ -1,3 +1,4 @@
+__acx = __acx or require("acx")
 -- BigBrother's work on the metas: the list of them, one used, made, copied, deleted or brought back, and the
 -- meta editor (metaedit.lua) worked from BigBrother's window. Added for BigBrother.
 
@@ -29,7 +30,7 @@ end
 function B.list()
 	local out, seen, binned = {}, {}, {}
 	local data = files.data_list()
-	for _, f in ipairs(data) do
+	for _, f in __acx.ipairs(data) do
 		local name = string.match(folded(f), "^deleted%-metas/([^/]+)$")
 		if name ~= nil and #(files.data("metas/" .. name) or "keep") == 0 then
 			binned[string.lower(name)] = true
@@ -42,10 +43,10 @@ function B.list()
 			table.insert(out, { name = name, yours = yours, deleted = binned[low] == true })
 		end
 	end
-	for _, f in ipairs(data) do
+	for _, f in __acx.ipairs(data) do
 		add(string.match(folded(f), "^metas/([^/]+)$") or string.match(f, "^([^/]+)$"), true)
 	end
-	for _, f in ipairs(files.package_list()) do
+	for _, f in __acx.ipairs(files.package_list()) do
 		add(string.match(folded(f), "^metas/([^/]+)$"), false)
 	end
 	table.sort(out, function(a, b) return string.lower(a.name) < string.lower(b.name) end)
@@ -53,7 +54,7 @@ function B.list()
 end
 
 local function find(name)
-	for _, m in ipairs(B.list()) do
+	for _, m in __acx.ipairs(B.list()) do
 		if string.lower(m.name) == string.lower(tostring(name or "")) then
 			return m
 		end
@@ -151,7 +152,7 @@ function DO.restore(args)
 	local m = find(args.name)
 	assert(m ~= nil and m.deleted, "choose a deleted meta first")
 	-- (The bin's own spelling of it.)
-	for _, f in ipairs(files.data_list()) do
+	for _, f in __acx.ipairs(files.data_list()) do
 		local name = string.match(folded(f), "^deleted%-metas/([^/]+)$")
 		if name ~= nil and string.lower(name) == string.lower(m.name) then
 			files.save_data("metas/" .. m.name, files.data(f))
@@ -196,8 +197,8 @@ end })
 
 local function route_files()
 	local out, seen = {}, {}
-	for _, list in ipairs({ files.data_list(), files.package_list() }) do
-		for _, f in ipairs(list) do
+	for _, list in __acx.ipairs({ files.data_list(), files.package_list() }) do
+		for _, f in __acx.ipairs(list) do
 			local name = string.match(folded(f), "^routes/(.+)$")
 			if name ~= nil and string.lower(string.sub(name, -4)) == ".nav" and not seen[name] then
 				seen[name] = true
@@ -211,7 +212,7 @@ end
 -- The rules of `state` ("" for all): { number, state, if, then } each, and how many there are in all.
 local function rules(state)
 	local out, total = {}, 0
-	for i, r in ipairs(metas.file.rules) do
+	for i, r in __acx.ipairs(metas.file.rules) do
 		if state == "" or tostring(r.state) == state then
 			total = total + 1
 			if #out < MOST_RULES then

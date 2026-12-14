@@ -1,5 +1,5 @@
 ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and arg[0] and arg[0]:match("^tests/") and ".") or ".."
-__acx={cost=function()end,sleep=function()end};local LOADS=0;package.preload["dereth.loot"]=function() return {load=function(t) LOADS=LOADS+1;if LOADS>64 then error("a plugin may read at most 64") end;return {t=t} end} end
+__acx={cost=function()end,sleep=function()end,ipairs=ipairs};local LOADS=0;package.preload["dereth.loot"]=function() return {load=function(t) LOADS=LOADS+1;if LOADS>64 then error("a plugin may read at most 64") end;return {t=t} end} end
 task={spawn=function(f) f() end};package.path=ROOT.."/tank/?.lua;"..package.path;local M=require("lootfile")
 local f=io.open(ROOT.."/tank/profiles/LootSnobV4-Pyreal041.utl","rb");if f==nil then print("pieces: skipped (LootSnobV4 is not in this repository)");return end;local t=f:read("a");f:close()
 local function whole(p) local n,b=0,{};for _,x in ipairs(p.parts) do local k,body=x.t:match("^UTL\r\n1\r\n(%d+)\r\n(.*)$");n=n+math.tointeger(tonumber(k));b[#b+1]=body end return "UTL\r\n1\r\n"..n.."\r\n"..table.concat(b) end

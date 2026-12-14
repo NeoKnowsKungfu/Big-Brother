@@ -213,7 +213,7 @@ services.offer("bb_setup", function(args)
 	if type(args.debuffs) == "table" and #args.debuffs > 0 then
 		local row = monsters.find(monsters.DEFAULT)
 		local d = row and row.debuffs or {}
-		for _, k in ipairs(args.debuffs) do
+		for _, k in __acx.ipairs(args.debuffs) do
 			d[k] = true
 		end
 		monsters.set(monsters.DEFAULT, { debuffs = d })
@@ -335,7 +335,7 @@ local function following()
 end
 local function release()
 	if held ~= nil then
-		for _, k in ipairs(MONITOR_OFF) do
+		for _, k in __acx.ipairs(MONITOR_OFF) do
 			S.values[k] = held[k]
 		end
 		if not following() then
@@ -348,7 +348,7 @@ local function release()
 end
 -- What monitoring switches off, switched off.
 local function quiet()
-	for _, k in ipairs(MONITOR_OFF) do
+	for _, k in __acx.ipairs(MONITOR_OFF) do
 		S.values[k] = false
 	end
 	if following() then
@@ -360,7 +360,7 @@ end
 local function hold()
 	if held == nil then
 		held = { route = not following() and E.route or nil }
-		for _, k in ipairs(MONITOR_OFF) do
+		for _, k in __acx.ipairs(MONITOR_OFF) do
 			held[k] = S.values[k]
 		end
 		quiet()
@@ -434,7 +434,7 @@ local function keep(args)
 	-- Saved with what monitoring put by, not with what it switched off.
 	local was = held
 	if was ~= nil then
-		for _, k in ipairs(MONITOR_OFF) do
+		for _, k in __acx.ipairs(MONITOR_OFF) do
 			S.values[k] = was[k]
 		end
 	end
@@ -463,7 +463,7 @@ local function keep(args)
 		end)
 	end
 	if was ~= nil then
-		for _, k in ipairs(MONITOR_OFF) do
+		for _, k in __acx.ipairs(MONITOR_OFF) do
 			was[k] = S.values[k]
 		end
 		quiet()
@@ -540,7 +540,7 @@ end
 function E.keep_usual(except)
 	local usual = ""
 	if S.get("CasterWeapon") == "" and S.get("Weapon") == "" and #S.list("Weapons") == 0 then
-		for _, it in ipairs(game.inventory.items()) do
+		for _, it in __acx.ipairs(game.inventory.items()) do
 			if it.class == "WandStaffOrb" and it.wielder == game.player.id and it.id ~= except then
 				keep({ name = "CasterWeapon", value = it.name })
 				keep({ name = "BBCasterId", value = it.id })
@@ -804,8 +804,8 @@ end, BIGBROTHER)
 -- Settings, read and kept: the named ones, the files to choose from and the default debuffs.
 local function listed(dir, ext)
 	local out, seen = { "" }, {}
-	for _, list in ipairs({ files.data_list(), files.package_list() }) do
-		for _, f in ipairs(list) do
+	for _, list in __acx.ipairs({ files.data_list(), files.package_list() }) do
+		for _, f in __acx.ipairs(list) do
 			local name = string.match(folded(f), "^" .. dir .. "/(.+)$")
 			if name ~= nil and string.lower(string.sub(name, -4)) == ext and not seen[name] then
 				seen[name] = true
@@ -818,7 +818,7 @@ end
 services.offer("bb_settings", function(args)
 	mode()
 	local values = {}
-	for _, name in ipairs(args.names) do
+	for _, name in __acx.ipairs(args.names) do
 		local v = S.get(name)
 		if held ~= nil and held[name] ~= nil then
 			v = held[name]
@@ -844,7 +844,7 @@ services.offer("bb_set", keep, BIGBROTHER)
 -- The monsters with a weapon of their own.
 services.offer("bb_weapons", function()
 	local out = {}
-	for _, r in ipairs(monsters.rows()) do
+	for _, r in __acx.ipairs(monsters.rows()) do
 		if r.name ~= monsters.DEFAULT and (r.weapon or "") ~= "" then
 			table.insert(out, { monster = r.name, weapon = r.weapon, id = r.weapon_id })
 		end
@@ -854,7 +854,7 @@ end, BIGBROTHER)
 -- The monster list (VTank's, as Tank's Monsters page shows it): every row, the default first.
 services.offer("bb_monsters", function()
 	local out = {}
-	for _, r in ipairs(monsters.rows()) do
+	for _, r in __acx.ipairs(monsters.rows()) do
 		local d = {}
 		for k, on in pairs(r.debuffs or {}) do
 			d[k] = on == true
@@ -895,7 +895,7 @@ services.offer("bb_monster", function(args)
 	if pr ~= nil then
 		fields.priority = math.max(-1, math.min(5, math.floor(pr)))
 	end
-	for _, k in ipairs({ "attack", "ring", "streak" }) do
+	for _, k in __acx.ipairs({ "attack", "ring", "streak" }) do
 		if f[k] ~= nil then
 			fields[k] = f[k] == true
 		end
@@ -1001,7 +1001,7 @@ end, BIGBROTHER)
 -- A buff left out (`never`), put back (`cast`), added to the set (`add`) or taken off it (`remove`).
 local function without(list, name)
 	local out = {}
-	for _, n in ipairs(list) do
+	for _, n in __acx.ipairs(list) do
 		if string.lower(n) ~= string.lower(name) then
 			table.insert(out, n)
 		end
@@ -1017,7 +1017,7 @@ local function put_list(setting, name, on)
 end
 -- A protection or bane family: its element letter, and which of the profile's sets ("Prots" or "Banes") has it.
 local function element_of(family)
-	for _, which in ipairs({ "Prots", "Banes" }) do
+	for _, which in __acx.ipairs({ "Prots", "Banes" }) do
 		for letter, f in pairs(which == "Prots" and buffs.PROTS or buffs.BANES) do
 			if string.lower(f) == string.lower(family) then
 				return letter, which
@@ -1029,7 +1029,7 @@ end
 -- Turns an element of the profile's protections or banes on or off.
 local function set_element(which, letter, on)
 	local now, out = buffs.profile_letters(which), ""
-	for _, l in ipairs({ "S", "P", "B", "F", "C", "A", "L" }) do
+	for _, l in __acx.ipairs({ "S", "P", "B", "F", "C", "A", "L" }) do
 		local want = string.find(now, l, 1, true) ~= nil
 		if l == letter then
 			want = on
@@ -1126,7 +1126,7 @@ services.offer("bb_debuff", function(args)
 	d[args.name] = args.on == true
 	monsters.set(monsters.DEFAULT, { debuffs = d })
 	-- Those with a weapon of their own are debuffed as the rest are.
-	for _, r in ipairs(monsters.rows()) do
+	for _, r in __acx.ipairs(monsters.rows()) do
 		if r.bb then
 			local own = r.debuffs or {}
 			own[args.name] = args.on == true
@@ -1193,7 +1193,7 @@ local function watch_bb(text)
 	end
 	local now = os.time()
 	local recent = {}
-	for _, t in ipairs(reloads) do
+	for _, t in __acx.ipairs(reloads) do
 		if now - t < 600 then
 			recent[#recent + 1] = t
 		end

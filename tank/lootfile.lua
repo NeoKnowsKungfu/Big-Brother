@@ -22,7 +22,7 @@ local LINES = { [0] = 1, [6] = 1, [7] = 1, [8] = 1, [9] = 3, [10] = 1, [14] = 5,
 -- What a rule costs the host to read, and its patterns, of its kinds and the lines of each.
 local function weigh(kinds, bodies)
 	local add, pats = 2 + #kinds, {}
-	for i, k in ipairs(kinds) do
+	for i, k in __acx.ipairs(kinds) do
 		local b = bodies[i]
 		if k == 0 or k == 1 or k == 9 then
 			table.insert(pats, b[1] or "")
@@ -63,7 +63,7 @@ function M.rule(text)
 	if r.action == 10 then
 		r.count = tonumber(line()) or 0
 	end
-	for _, k in ipairs(kinds) do
+	for _, k in __acx.ipairs(kinds) do
 		local len, lines, b = assert(tonumber(line()), "no length"), LINES[k], {}
 		if lines == nil then
 			local skipped = 0
@@ -85,20 +85,20 @@ end
 -- And its text again.
 function M.rule_text(r)
 	local head, out = { r.priority or "0", tostring(r.action) }, { r.name, r.expr or "" }
-	for _, q in ipairs(r.reqs) do
+	for _, q in __acx.ipairs(r.reqs) do
 		table.insert(head, string.format("%d", q[1]))
 	end
 	table.insert(out, table.concat(head, ";"))
 	if r.action == 10 then
 		table.insert(out, string.format("%d", r.count or 0))
 	end
-	for _, q in ipairs(r.reqs) do
+	for _, q in __acx.ipairs(r.reqs) do
 		local len = 0
-		for _, l in ipairs(q[2]) do
+		for _, l in __acx.ipairs(q[2]) do
 			len = len + #l + 2
 		end
 		table.insert(out, tostring(len))
-		for _, l in ipairs(q[2]) do
+		for _, l in __acx.ipairs(q[2]) do
 			table.insert(out, l)
 		end
 	end
@@ -109,7 +109,7 @@ end
 function M.entry(text)
 	local r = M.rule(text)
 	local kinds, bodies = {}, {}
-	for i, q in ipairs(r.reqs) do
+	for i, q in __acx.ipairs(r.reqs) do
 		kinds[i], bodies[i] = q[1], q[2]
 	end
 	local cost, pats = weigh(kinds, bodies)
@@ -164,7 +164,7 @@ function M.parse(text, rest)
 		if action == 10 then
 			line()
 		end
-		for j, k in ipairs(kinds) do
+		for j, k in __acx.ipairs(kinds) do
 			local len = whole()
 			local lines, b = LINES[k], {}
 			if lines == nil then
@@ -197,7 +197,7 @@ end
 -- The whole text of a parsed profile.
 function M.text(doc)
 	local out = { "UTL\r\n1\r\n" .. #doc.rules .. "\r\n" }
-	for i, r in ipairs(doc.rules) do
+	for i, r in __acx.ipairs(doc.rules) do
 		out[i + 1] = r.text
 	end
 	out[#out + 1] = doc.tail
@@ -235,7 +235,7 @@ function M.pieces(doc)
 	local i, ended = 1, false
 	while i <= #doc.rules do
 		local best = nil
-		for _, p in ipairs(known[doc.rules[i].text] or {}) do
+		for _, p in __acx.ipairs(known[doc.rules[i].text] or {}) do
 			if (best == nil or #p.rules > #best.rules) and same(p, doc, i) then
 				best = p
 			end
@@ -248,7 +248,7 @@ function M.pieces(doc)
 		else
 			local r = doc.rules[i]
 			local add = r.cost
-			for _, p in ipairs(r.pats) do
+			for _, p in __acx.ipairs(r.pats) do
 				if not seen[p] then
 					add = add + 25 + 2 * #p
 				end
@@ -256,13 +256,13 @@ function M.pieces(doc)
 			if cost + add > M.PART and #out < MOST_PARTS - 1 and #rules > 0 then
 				close("")
 				add = r.cost
-				for _, p in ipairs(r.pats) do
+				for _, p in __acx.ipairs(r.pats) do
 					add = add + 25 + 2 * #p
 				end
 			end
 			table.insert(rules, r.text)
 			cost = cost + add
-			for _, p in ipairs(r.pats) do
+			for _, p in __acx.ipairs(r.pats) do
 				seen[p] = true
 			end
 			i = i + 1
@@ -271,7 +271,7 @@ function M.pieces(doc)
 	if not ended then
 		close(doc.tail)
 	end
-	for _, p in ipairs(out) do
+	for _, p in __acx.ipairs(out) do
 		p.text = p.profile == nil and "UTL\r\n1\r\n" .. #p.rules .. "\r\n" .. table.concat(p.rules) .. p.tail or nil
 	end
 	return out
@@ -284,7 +284,7 @@ function M.split(text, rest)
 		return nil
 	end
 	local out = {}
-	for i, p in ipairs(M.pieces(doc)) do
+	for i, p in __acx.ipairs(M.pieces(doc)) do
 		out[i] = p.text or "UTL\r\n1\r\n" .. #p.rules .. "\r\n" .. table.concat(p.rules) .. p.tail
 	end
 	return out, #doc.rules
@@ -304,7 +304,7 @@ local P = {}
 P.__index = P
 local ASK = 120
 function P:classify(item)
-	for _, p in ipairs(self.parts) do
+	for _, p in __acx.ipairs(self.parts) do
 		__acx.cost(ASK)
 		local hit = p:classify(item)
 		if hit ~= nil then
@@ -315,7 +315,7 @@ function P:classify(item)
 end
 P.match = P.classify
 function P:needs_appraisal(item)
-	for i, p in ipairs(self.parts) do
+	for i, p in __acx.ipairs(self.parts) do
 		__acx.cost(ASK)
 		if p:needs_appraisal(item) then
 			return true
@@ -380,7 +380,7 @@ function M.load(text, done, doc)
 					pieces = { { rules = {}, tail = "", text = text } }
 				end
 				local parts = {}
-				for _, p in ipairs(pieces) do
+				for _, p in __acx.ipairs(pieces) do
 					if p.profile == nil then
 						-- Each in an entry of its own.
 						__acx.sleep(0)
@@ -404,7 +404,7 @@ function M.load(text, done, doc)
 				end
 				local w = r.waiting
 				r.waiting = nil
-				for _, fn in ipairs(w) do
+				for _, fn in __acx.ipairs(w) do
 					fn(r.profile, r.error)
 				end
 				if r.error ~= nil then
