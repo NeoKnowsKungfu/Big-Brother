@@ -5030,8 +5030,9 @@ function E.start(opts)
 		if d ~= nil and not E.route_done and not errand then
 			E.note("the route's nearest waypoint is %d m away", math.floor(d))
 			-- Said in chat too: a player who meant to hunt where they stand sees why Tank walks off. (BigBrother.)
-			if d > 60 and not E.buff_only then
-				pcall(chat.print, string.format("[Tank] Your route %s is %d m from here, so Tank is walking to it. To hunt right where you stand, set Route to none (Hunt tab).",
+			-- (Only when it walks routes: with navigation off it stands and hunts where it is.)
+			if d > 60 and not E.buff_only and S.get("EnableNav") then
+				pcall(chat.print, string.format("[Tank] Your route %s is %d m from here, so Tank is walking to it. To hunt right where you stand: Big Brother's Nav tab, Hunting route, set Route to \"none\" (or untick Walk the route while hunting).",
 					tostring(S.get("Route")), math.floor(d)))
 			end
 		end

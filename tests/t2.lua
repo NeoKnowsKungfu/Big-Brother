@@ -1031,6 +1031,12 @@ do local QSc=require("qscript");local Tc=require("tank");local asked,acted={},{}
  ok(#asked==0 and #acted==0,"already hunting: left as it was")
  local src=slurp(dir.."/qscript.lua");ok(not src:find('what = "stop" }',1,true),"no script step stops Tank (after a fight or a hunt it goes back to monitoring)")
  Tc.ask,Tc.act,Tc.mode=oask,oact,omode end
+-- Route: none, to hunt where you stand; and Find knows it.
+do local Tk=require("tank");local was=S.get("Route");pump(6);local opts=N("t_Route") and N("t_Route").options or {}
+ok(opts[1]==Tk.NO_ROUTE,"the route choice offers none: "..tostring(opts[1]))
+fire("ui.changed",{id="t_Route",value=Tk.NO_ROUTE});pump(6);ok(S.get("Route")=="" and N("t_Route").value==Tk.NO_ROUTE,"none: no route, shown as none: "..tostring(S.get("Route")))
+fire("ui.changed",{id="t_Route",value=was});pump(4)
+fire("ui.changed",{id="search_q",value="hunt where you stand"});pump(4);ok(N("search_results").rows[1] and tostring(N("search_results").rows[1][2]):find("Route: none",1,true),"Find: hunt where you stand") end
 -- The Tinkering Guide: the server's chance formula, a plan for worn armor and a weapon, the shopping list, the loot tick.
 do
  local TK=require("tinker")
@@ -1071,7 +1077,7 @@ do
  click("tinker_open");pump(3)
  ok(WIN.tinker~=nil and WIN.tinker.tk_salvage~=nil and #WIN.tinker.tk_salvage.rows>60,"Tinkering Guide opens with every salvage")
  fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows==11 then break end end;ok(#WIN.tinker.tk_salvage.rows==11,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
- fire("ui.clicked",{window="tinker",id="tk_plan_btn"});pump(3)
+ fire("ui.clicked",{window="tinker",id="tk_plan_btn"});for _=1,20 do pump(1);if #WIN.tinker.tk_plan.rows==20 and #WIN.tinker.tk_shop.rows>=1 then break end end
  ok(#WIN.tinker.tk_plan.rows==20 and WIN.tinker.tk_plan.rows[20][2]=="Zircon (FP)","Plan It: the chest's 20 steps, Zircon last")
  ok(#WIN.tinker.tk_shop.rows>=1,"the shopping list")
  fire("ui.clicked",{window="tinker",id="tk_keep"});pump(5);ok(#require("tinker").wanted_mats()>=1 and has("salvages and keeps"),"Keep This Salvage When Looting")

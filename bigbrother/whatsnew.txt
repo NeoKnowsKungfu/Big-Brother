@@ -1,3 +1,6 @@
+# 2.9.6: "none" for a route (Big Brother 2.9.6, Tank 0.3.0+bb85)
+- Nav tab, Hunting route: the Route choice has "none (hunt where you stand)". Tank's message about a far route now says where that is, and only shows when Tank really walks routes (Walk the route while hunting on). Find a Setting knows "hunt where you stand".
+
 # 2.9.5: back to your spot after a death (Big Brother 2.9.5, Tank 0.3.0+bb84)
 - Keep hunting, when you hunt standing in one spot (navigation off): after a death Tank goes back to the spot you started hunting at, and hunts there again. Before, it stood at the lifestone.
 - Fixed "Something went wrong (Tank's settings)" at login, left from the When you die box's change.

@@ -369,6 +369,13 @@ function T.show(set)
 				v = math.max(c[4], math.min(c[5], v))
 			elseif kind == "profiles" or kind == "routes" then
 				local options, found = {}, false
+				-- A route can be none: hunting where you stand.
+				if kind == "routes" then
+					options[1] = T.NO_ROUTE
+					if v == "" then
+						v, found = T.NO_ROUTE, true
+					end
+				end
 				for _, o in ipairs(T[kind] or {}) do
 					table.insert(options, o)
 					found = found or o == v
@@ -441,6 +448,7 @@ function T.warn_range(now)
 	end
 	return false
 end
+T.NO_ROUTE = "none (hunt where you stand)"
 function T.change(id, value)
 	local service, args
 	local also, as = nil, nil
@@ -463,6 +471,9 @@ function T.change(id, value)
 		end
 		if c[3] == "m" or c[3] == "range" then
 			value = value / 240
+		end
+		if c[3] == "routes" and value == T.NO_ROUTE then
+			value = ""
 		end
 		service, args = "bb_set", { name = c[1], value = value }
 		T.values[c[1]] = value

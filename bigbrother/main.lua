@@ -2202,6 +2202,7 @@ local ELSEWHERE = {
 	{ "Gear Builder: what to build towards, Make Profile, Check Selected Item, can I use it", "Progression > Gear Builder", function() GB.open() end },
 	{ "Tinkering Guide: salvage, imbues, tinker chance, plan a piece, shopping list, keep salvage", "Progression > Tinkering", function() TW.open() end },
 	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Loot > Item Scan", function() SC.open() end },
+	{ "Hunt where you stand: Route none, no route, stand still, don't walk", "Nav > Hunting route (Route: none)", function() SUP.page("nav"); C.say("Find: on the Nav tab, Hunting route: set Route to \"none (hunt where you stand)\", or untick Walk the route while hunting.") end },
 	{ "Always Loot ticks: legendary, sets, rules on top of your loot file", "Loot > Always Loot", function() open_ticks() end },
 	{ "Lil Brother: the on-screen panel", "Home > Lil Brother", function() SUP.show_lil() end },
 	{ "Why? Why isn't it hunting? Debug", "Settings > Extra Settings", function() WY.open() end },
@@ -2382,6 +2383,7 @@ local function page(name)
 	win:show()
 	SUP.main_open = true
 end
+SUP.page = page
 local function go(name)
 	return function() page(name) end
 end
