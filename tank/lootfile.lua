@@ -116,6 +116,15 @@ function M.entry(text)
 	return { text = text, name = r.name, cost = cost, pats = pats }
 end
 
+-- Whether the entry under way has little of Pyreal's time budget left (task.budget_left, in ms).
+local function nearly_out()
+	if task == nil or task.budget_left == nil then
+		return false
+	end
+	local ok, left = pcall(task.budget_left)
+	return ok and type(left) == "number" and left < 2
+end
+
 -- A profile's text as { rules, tail }: each rule an entry, and what follows them; or nil when it is not laid
 -- out as expected. `rest()` is called now and then, to wait a frame.
 function M.parse(text, rest)
@@ -176,7 +185,9 @@ function M.parse(text, rest)
 		end
 		local cost, pats = weigh(kinds, bodies)
 		rules[i] = { text = raw, name = name, cost = cost, pats = pats }
-		if i % 25 == 0 and rest ~= nil then
+		-- (A pause every 25 rules, and whenever the entry is nearly out of time: a big file on a slower PC ran
+		-- past Pyreal's budget between two pauses. BigBrother.)
+		if rest ~= nil and (i % 25 == 0 or nearly_out()) then
 			rest()
 		end
 	end

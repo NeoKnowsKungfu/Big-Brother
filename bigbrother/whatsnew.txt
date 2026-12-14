@@ -1,3 +1,6 @@
+# 2.12.4: loot files read within the time limit (Big Brother 2.12.4, Tank 0.3.0+bb94)
+- Reading your loot file (for the Loot tab, the loot ticks, the salvage you collect) pauses whenever Pyreal's time is nearly up, not only every 25 rules. A big loot file on a busy PC went over Pyreal's limit while being read and couldn't be changed ("this file can't be read: ... time budget").
+
 # 2.12.3: lighter on a death (Big Brother 2.12.3)
 - What happens when you die (DAFUQ's story of it, the body noted, your settings saved) is now spread over frames, with every write in a frame of its own; it came within a hair of Pyreal's time limit on a death. DAFUQ keeps the whole timeline for your last 2 deaths, and the summary and body for the 3 before.
 - What's New opens again: the list had grown past what one window holds; it shows the newest releases, and says where the older ones are.

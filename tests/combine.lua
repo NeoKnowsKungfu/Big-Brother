@@ -52,4 +52,12 @@ local found = false
 for k = 6, #lines - 1, 2 do if lines[k] == "99" and lines[k + 1] == "1-6,7,8,9,10" then found = true end end
 ok(found, "the new material's ranges")
 ok(#lf.parse(t).rules == #lf.parse(TEXT[FILE]).rules, "the rules unchanged")
+-- 4. A big file on a slower PC: the reading pauses whenever the entry is nearly out of time, not only every 25 rules.
+do
+	local rests, n = 0, #lf.parse(read("LootSnobV4-Pyreal041.utl")).rules
+	task.budget_left = function() return 1 end
+	lf.parse(read("LootSnobV4-Pyreal041.utl"), function() rests = rests + 1 end)
+	task.budget_left = nil
+	ok(rests == n, "nearly out of time: a pause after every rule (" .. rests .. " of " .. n .. ")")
+end
 print("combine", "pass", pass, "fail", fail)
