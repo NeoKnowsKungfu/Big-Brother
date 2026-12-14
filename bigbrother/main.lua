@@ -467,9 +467,13 @@ local PAGES = {
 				ui.toggle{ id = "bb_mode", text = "Big Brother Mode: watch how close to death you get, and play safer when it's often", value = C.S.bb_mode == true },
 				ui.toggle{ id = "bb_stick", text = "When it gets rough, stick with the nearest fellow and hunt with them", value = C.S.bb_stick ~= false },
 				ui.toggle{ id = "bb_move", text = "After dying twice in one place within the hour, go to my fallback spot instead", value = C.S.bb_move ~= false },
+				ui.toggle{ id = "bb_escape", text = "Get out of a fight I'm losing: recall to safety, heal and rebuff, then go back as after a death", value = C.S.bb_escape == true },
+				ui.row{ ui.slider{ id = "bb_escape_pct", text = "When health drops below %", value = C.S.bb_escape_pct or 35, min = 10, max = 80, step = 5, grow = 1 },
+					ui.number{ id = "bb_escape_times", text = "this many times in 2 minutes", value = C.S.bb_escape_times or 2, min = 1, max = 10, step = 1 } },
+				ui.choice{ id = "bb_escape_how", text = "Get out by", options = GD.ESCAPES, value = C.S.bb_escape_how or GD.ESCAPES[1] },
 				ui.row{ ui.label{ id = "bbm_fallback", text = "", color = DIM, grow = 1 }, ui.button{ id = "bb_fallback_here", text = "Save Fallback Spot Here" } },
 				label("bbm_status", DIM),
-				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes.")),
+				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes. Getting out works on its own, Big Brother Mode on or off: once your health has dropped that low that many times in two minutes while hunting, it recalls, heals, casts every buff, and goes back to the fight as if you'd died (your route, who you follow, or where you were hunting).")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
 				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: then Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
@@ -3527,7 +3531,7 @@ C.on("ui.clicked", function(e)
 end)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or TW.selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -3612,7 +3616,7 @@ end)
 -- Controls whose id is the setting they change.
 local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
-	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
+	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
 -- Saved, and Tank told, once a slider stops moving.
 local settling = 0

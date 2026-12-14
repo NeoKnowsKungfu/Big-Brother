@@ -14,6 +14,10 @@ local ON_WORDS = { armor = "Armor", weapon = "Weapons", melee = "Melee weapons",
 	trinket = "Trinkets", any = "Anything", none = "-" }
 
 local win = nil
+-- Where the Salvage page's pick goes: the loot file in use, or a new one (a copy of it, or a new file when none is in use).
+W.INTO = { "the loot file in use", "a new loot file (named below)" }
+W.into = W.INTO[1]
+W.new_name = ""
 local function node(id)
 	return win ~= nil and win:get(id) or nil
 end
@@ -26,6 +30,7 @@ end
 function W.salvage_rows()
 	local you = TK.you()
 	local rows = {}
+	W.salv_shown = {}
 	for _, s in ipairs(TK.SALVAGE) do
 		local e = TK.salvage(s[1])
 		local want = FILTER_ON[W.filter]
@@ -35,6 +40,7 @@ function W.salvage_rows()
 				chance = pct((TK.chance(you[e.skill] or 0, e.mat, 6, 10, 0, e.imbue ~= nil, you.lum, you.smith)))
 			end
 			rows[#rows + 1] = { e.name .. (e.conquest and " *" or ""), e.skill ~= "" and e.skill or "-", ON_WORDS[e.on] or e.on, e.does, chance }
+			W.salv_shown[#rows] = e
 		end
 	end
 	return rows
@@ -148,6 +154,12 @@ function W.refresh()
 		names[#names + 1] = (TK.salvage(m) or { name = "?" }).name
 	end
 	node("tk_keep_now").text = #names > 0 and ("Kept when looting: " .. table.concat(names, ", ")) or "No salvage kept for tinkering yet."
+	local file = tostring(require("tank").values.LootProfile or "")
+	node("tk_salv_now").text = (#names > 0 and ("Collected when looting: " .. table.concat(names, ", ")) or "No salvage collected for tinkering yet.")
+		.. (file ~= "" and (". Loot file in use: " .. file) or ". No loot file in use: pick a new one's name.")
+	local e = W.salv_pick
+	node("tk_salv_picked").text = e == nil and "Click a salvage above to collect it when looting."
+		or (e.mat > 0 and ("Picked: " .. e.name) or ("Picked: " .. e.name .. " (it's bought as a foolproof bag, not salvaged)"))
 	local you = TK.you()
 	node("tk_you").text = string.format("Your skills now: Armor %d, Weapon %d, Magic Item %d, Item %d tinkering%s%s.", you["Armor Tinkering"],
 		you["Weapon Tinkering"], you["Magic Item Tinkering"], you["Item Tinkering"], you.lum > 0 and string.format("; +%d craft (luminance)", you.lum) or "",
@@ -171,7 +183,14 @@ function W.open()
 				ui.row{ ui.choice{ id = "tk_filter", text = "Show", options = FILTERS, value = W.filter },
 					ui.label{ text = "Chance: your first tinker on a workmanship 6 piece with a workmanship 10 bag. * Conquest's own.", color = DIM, grow = 1 } },
 				ui.list{ id = "tk_salvage", columns = { { title = "Salvage", width = 18 }, { title = "Skill", width = 20 }, { title = "Goes on", width = 13 },
-					{ title = "Does", grow = 1 }, { title = "Chance", width = 7 } }, rows = {}, height = 16 } },
+					{ title = "Does", grow = 1 }, { title = "Chance", width = 7 } }, rows = {}, height = 14 },
+				ui.label{ id = "tk_salv_picked", text = "Click a salvage above to collect it when looting.", color = ACCENT },
+				ui.row{ ui.number{ id = "tk_salv_w", text = "Salvage items of workmanship at least", value = TK.loot_w or 7, min = 1, max = 10, step = 1 },
+					ui.choice{ id = "tk_salv_to", text = "Into", options = W.INTO, value = W.into } },
+				ui.row{ ui.input{ id = "tk_salv_name", text = "New loot file's name", value = "", placeholder = "Void Wand Salvage", grow = 1 } },
+				ui.row{ ui.button{ id = "tk_salv_keep", text = "Collect This Salvage When Looting" }, ui.button{ id = "tk_salv_drop", text = "Stop Collecting It" } },
+				ui.label{ id = "tk_salv_now", text = "", color = DIM },
+				ui.label{ text = "Items of that material are salvaged as they're looted (your Ust makes the bags), and bags of it are kept.", color = DIM } },
 			ui.group{ title = "Plan a Piece",
 				ui.row{ ui.choice{ id = "tk_piece", text = "Piece", options = piece_names(), value = piece_names()[1], grow = 1 },
 					ui.button{ id = "tk_read", text = "Read My Gear" } },
@@ -231,6 +250,16 @@ function W.clicked(e)
 		if #mats == 0 then
 			C.say("Tinkering: plan a piece first; the salvage its plan needs is what gets kept.")
 		else
+			-- Added to what's collected already (Onyx picked on the Salvage page stays).
+			for _, m in ipairs(TK.wanted_mats()) do
+				local have = false
+				for _, x in ipairs(mats) do
+					have = have or x == m
+				end
+				if not have then
+					mats[#mats + 1] = m
+				end
+			end
 			TK.set_wanted(mats)
 			local LX = require("loot")
 			LX.numbers.tinksalv = TK.loot_w or 7
@@ -238,6 +267,10 @@ function W.clicked(e)
 			C.say("Tinkering: your loot file now salvages and keeps %d kind%s of salvage for the plan.", #mats, #mats == 1 and "" or "s")
 		end
 		W.changed = true
+	elseif id == "tk_salv_keep" then
+		W.collect(true)
+	elseif id == "tk_salv_drop" then
+		W.collect(false)
 	elseif id == "tk_keep_off" then
 		TK.set_wanted({})
 		require("loot").set_tick("tinksalv", false)
@@ -260,13 +293,112 @@ function W.change(e)
 		TK.bag_w = tonumber(e.value) or TK.bag_w
 	elseif e.id == "tk_stop" then
 		TK.stop = tonumber(e.value) or TK.stop
-	elseif e.id == "tk_loot_w" then
+	elseif e.id == "tk_loot_w" or e.id == "tk_salv_w" then
 		TK.loot_w = tonumber(e.value) or 7
+	elseif e.id == "tk_salv_to" then
+		W.into = e.value
+	elseif e.id == "tk_salv_name" then
+		W.new_name = tostring(e.value or "")
+		return true
 	else
 		return false
 	end
 	W.changed = true
 	return true
+end
+
+-- A salvage clicked on the Salvage page.
+function W.selected(e)
+	if e.window ~= "tinker" or e.id ~= "tk_salvage" then
+		return false
+	end
+	W.salv_pick = (W.salv_shown or {})[e.rows and e.rows[1] or 0]
+	W.changed = true
+	return true
+end
+
+-- The materials wanted, with `mat` added or taken out.
+local function with(mat, on)
+	local out = {}
+	for _, m in ipairs(TK.wanted_mats()) do
+		if m ~= mat then
+			out[#out + 1] = m
+		end
+	end
+	if on then
+		out[#out + 1] = mat
+	end
+	return out
+end
+
+-- The picked salvage collected when looting (or no longer): its rules in the loot file in use, or in a new one.
+function W.collect(on)
+	local e = W.salv_pick
+	if e == nil then
+		C.say("Tinkering: click a salvage in the list first.")
+		return
+	elseif e.mat <= 0 then
+		C.say("Tinkering: %s comes as a foolproof bag you buy; there's no salvage of it to collect.", e.name)
+		return
+	end
+	local LX, T = require("loot"), require("tank")
+	local function put()
+		local mats = with(e.mat, on)
+		TK.set_wanted(mats)
+		LX.numbers.tinksalv = TK.loot_w or 7
+		LX.set_tick("tinksalv", #mats > 0)
+		W.changed = true
+	end
+	if not on or W.into ~= W.INTO[2] then
+		if on and tostring(T.values.LootProfile or "") == "" then
+			C.say("Tinkering: no loot file is in use. Choose \"%s\" and type its name, or pick a loot file on the Loot tab.", W.INTO[2])
+			return
+		end
+		put()
+		C.say("Tinkering: %s %s, workmanship %d and up (loot file %s).", e.name, on and "is collected when looting" or "is no longer collected",
+			TK.loot_w or 7, tostring(T.values.LootProfile))
+		return
+	end
+	local name = string.match(W.new_name or "", "^%s*(.-)%s*$")
+	if name == "" then
+		C.say("Tinkering: type the new loot file's name first.")
+		return
+	end
+	C.spawn("tinker", function()
+		local ok, said
+		if tostring(T.values.LootProfile or "") ~= "" then
+			-- A copy of the file in use, then used: everything it keeps, and this salvage too.
+			ok, said = T.ask("bb_loot", { what = "save_as", to = name })
+		else
+			local rules = TK.loot_rules({ e.mat }, TK.loot_w or 7)
+			for _, r in ipairs(rules) do
+				-- (Named as the loot tick's own, so the tick's rules take their place.)
+				r.name = "[BB] Salvage for my tinkering plan"
+			end
+			ok, said = T.ask("bb_loot", { what = "create", to = name, rules = rules })
+			if ok then
+				ok, said = false, "Tank did not finish making it"
+				for _ = 1, 120 do
+					task.sleep(500)
+					local asked, st = T.ask("bb_loot", { what = "made" })
+					if asked and type(st) == "table" and st.done then
+						ok, said = st.ok, st.said
+						break
+					end
+				end
+			end
+		end
+		if not ok then
+			C.say("Tinkering: couldn't make %s: %s.", name, tostring(said))
+			return
+		end
+		C.ask_tank()
+		T.changed = true
+		-- (The new file is read by Tank before the rules go in.)
+		task.sleep(1500)
+		put()
+		C.say("Tinkering: now using loot file %s, and %s is collected in it, workmanship %d and up.", name, e.name, TK.loot_w or 7)
+	end)
 end
 
 function W.closed(e)

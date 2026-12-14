@@ -176,6 +176,11 @@ drag it, then lock it again.
 - **Big Brother Mode:** after close calls or deaths it makes Tank safer: heal earlier, pull fewer, stay near
   a fellow, or move to a safer spot. Your own settings come back when you turn it off, or after 45 calm
   minutes.
+- **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
+  your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
+  hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.
+  Then Tank heals you, casts every buff and goes back as it does after a death: to your route, to whoever you
+  follow, or to where you were hunting.
 
 **When you die**
 - **After you die** is one choice:
@@ -482,6 +487,11 @@ Four tabs of their own:
   Salvage When Looting** adds a rule to your loot file that salvages items of those materials at the
   workmanship you pick and keeps the bags (**Stop** removes it). The same rule is under Loot > Salvage as
   **Salvage for my tinkering plan**.
+- **Salvage page: collect one salvage.** Click a salvage (Onyx, say), pick its workmanship, and press **Collect
+  This Salvage When Looting**: items of that material are salvaged as they're looted and bags of it are kept.
+  **Into** picks the loot file in use, or a new loot file named in the box below (a copy of the one in use,
+  with this salvage added; or a new file of just this salvage when none is in use). **Stop Collecting It**
+  takes it out again. What's collected adds to the Shopping List's salvage rather than replacing it.
 - **Your Gear:** every worn piece with its workmanship, tinkers, imbue, a wand's OD and a verdict (Good to
   tinker, Careful, Finished, Hunt a better one).
 - **OD (over damage), wands only:** the wand's damage bonus vs monsters plus its Spirit Thirst (Minor 1, Major 3,

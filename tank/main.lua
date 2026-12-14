@@ -180,6 +180,19 @@ services.offer("bb_pause", function()
 	end
 	return false
 end, BIGBROTHER)
+-- Big Brother got the character out of a fight going badly (Big Brother Mode): as after a death, healed and
+-- every buff cast, then back (the route, the one followed, or where it was hunting: `at`).
+services.offer("bb_escaped", function(args)
+	local p = type(args) == "table" and args.at or nil
+	if type(p) == "table" and p.cell ~= nil then
+		E.fell = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+	end
+	E.target = nil
+	E.carry_on = nil
+	E.after_death = { since = os.clock(), buffed = false }
+	E.note("out of a fight going badly: healing and rebuffing, then going back")
+	return true
+end, BIGBROTHER)
 services.offer("bb_resume", function()
 	local done = E.resume("Big Brother is done") == true
 	if E.bb_meta and done then

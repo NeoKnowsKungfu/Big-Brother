@@ -21,6 +21,10 @@ local LEVELS = {
 }
 
 local calls, deaths = {}, {}
+-- Getting out of a fight going badly: how, the dips under the mark (seconds), and whether one is under way.
+GD.ESCAPES = { "/ls", "Lifestone Recall spell", "Portal Recall spell" }
+local ESCAPE_WINDOW = 120
+local dips, dipped, escaping = {}, false, false
 local last_call, below = -1e9, false
 
 local function now()
@@ -108,8 +112,67 @@ function GD.died(p)
 	end
 end
 
--- Every second or so while it is on.
+-- Out of a fight going badly: recalled, then Tank heals, buffs and goes back as after a death.
+local function escape()
+	escaping = true
+	local where = game.player.position
+	local how = C.S.bb_escape_how or GD.ESCAPES[1]
+	C.say("Big Brother Mode: this fight is going badly (health under %d%% %d times in 2 minutes). Getting out by %s.",
+		C.S.bb_escape_pct or 35, #dips, how)
+	C.spawn("guardian", function()
+		local ran, busy = C.run("getting out of a losing fight", function()
+			local R = require("restock")
+			local ok, why
+			if how == "Lifestone Recall spell" then
+				ok, why = R.cast_recall(R.LIFESTONE_RECALL)
+			elseif how == "Portal Recall spell" then
+				ok, why = R.cast_recall(R.PORTAL_RECALL)
+			else
+				ok, why = C.recall(function() return C.type("/ls") end, 25)
+			end
+			if not ok then
+				C.say("Big Brother Mode: couldn't get out (%s). Hunting on.", tostring(why))
+				return
+			end
+			local told, said = T.ask("bb_escaped", { at = where and { cell = where.cell, x = where.x, y = where.y, z = where.z } or nil })
+			if told then
+				C.info("Big Brother Mode: out. Healing and rebuffing, then back to it.")
+			else
+				C.say("Big Brother Mode: out, but Tank didn't answer (%s).", tostring(said))
+			end
+		end)
+		if not ran then
+			C.info("Big Brother Mode: couldn't get out now: %s.", tostring(busy))
+		end
+		dips, dipped, escaping = {}, false, false
+	end)
+end
+-- Health dipping under the mark while hunting, counted; enough of them in two minutes, out.
+local function watch_escape(frac)
+	if not C.S.bb_escape or escaping or not C.alive() or C.tank.mode ~= "hunting" then
+		dipped = false
+		return
+	end
+	local mark = (C.S.bb_escape_pct or 35) / 100
+	if frac < mark and not dipped then
+		dipped = true
+		dips = recent(dips, ESCAPE_WINDOW)
+		dips[#dips + 1] = now()
+		if #dips >= (C.S.bb_escape_times or 2) and C.job == nil then
+			escape()
+		end
+	elseif frac >= mark + 0.15 then
+		dipped = false
+	end
+end
+GD.watch_escape = watch_escape
+
+-- Every second or so.
 function GD.tick()
+	do
+		local h = game.player.health
+		watch_escape(h and h.max and h.max > 0 and (h.current or 0) / h.max or 1)
+	end
 	if not C.S.bb_mode then
 		GD.status = "Off"
 		return

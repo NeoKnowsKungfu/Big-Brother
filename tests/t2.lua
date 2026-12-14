@@ -156,6 +156,7 @@ rest();C.S.death="off";die();pump(20);ok(not has("TANK stop") and not has("LOGOU
 rest();C.S.death="logout";pump(5);ME.health.current=0;pump(4);task.after(3000,function() ME.health.current=100;fire("session.portal_exit") end);pump(30);ok(cnt("LOGOUT")==1,"a death seen by health alone, once")
 do local n=0;local old=session.logout;session.logout=function() n=n+1;if n<3 then return P(.1,function() return false,"timeout" end) end;return old() end;rest();die();pump(60);ok(has("LOGOUT") and n==3,"log out tried again");session.logout=function() error("session.logout needs a character in the world") end;rest();die();pump(60);ok(has("could not log out"),"says when it can't");session.logout=old end
 rest();C.S.death="lifestone";INV["Prismatic Taper"]=0;CMD("restock");pump(12);die();pump(60);ok(has("CMD /ls") and not has("TANK resume"),"death mid-trip");INV["Prismatic Taper"]=2000
+rest();C.S.death="keep hunting";C.S.bb_escape=true;C.S.bb_escape_times=2;C.S.bb_escape_pct=35;pump(3);ME.health.current=20;pump(3);ME.health.current=95;pump(3);ok(not has("going badly"),"one dip: hunting on");ME.health.current=20;pump(3);ME.health.current=95;pump(20);ok(has("going badly") and has("CMD /ls") and E.after_death~=nil and E.fell~=nil and has("TANK resume"),"two dips in 2 minutes: out by /ls, then Tank heals, rebuffs and goes back");C.S.bb_escape=false;E.after_death=nil;E.fell=nil;E.carry_on=nil
 rest();C.S.death="/ls to your lifestone";LOG={};die();pump(40);ok(has("CMD /ls") and not has("CAST 1635"),"death: /ls")
 rest();C.S.death="Lifestone Recall spell";LOG={};die();pump(8);fire("session.portal_enter");fire("session.portal_exit");pump(40);ok(has("CAST 1635") and not has("CMD /ls"),"death: the Lifestone Recall spell")
 rest();C.S.death="off"
@@ -1093,6 +1094,16 @@ do
  ok(WIN.tinker.tk_plan.rows[1][2]=="Granite" and WIN.tinker.tk_plan.rows[20][2]=="Fire Opal (FP)","the axe's plan: Granite first, Fire Opal last")
  ok(#WIN.tinker.tk_gear.rows==2,"Your Gear: both pieces with a verdict")
  fire("ui.clicked",{window="tinker",id="tk_keep_off"});pump(3)
+ -- The Salvage page: a salvage picked and collected when looting (Onyx, for void wands)
+ fire("ui.changed",{window="tinker",id="tk_filter",value="Everything"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows>60 then break end end
+ local oi;for i,r in ipairs(WIN.tinker.tk_salvage.rows) do if r[1]:find("^Onyx") then oi=i end end
+ local Tt=require("tank");local lp=Tt.values.LootProfile;Tt.values.LootProfile="";LOG={}
+ fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("click a salvage"),"asks for a salvage first")
+ fire("ui.selected",{window="tinker",id="tk_salvage",rows={oi}});pump(3);ok(WIN.tinker.tk_salv_picked.text=="Picked: Onyx","Onyx picked: "..WIN.tinker.tk_salv_picked.text)
+ LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(2);ok(has("no loot file is in use"),"no loot file in use: says to make a new one")
+ Tt.values.LootProfile="Mine.utl";LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_keep"});pump(3);local w=require("tinker").wanted_mats();ok(#w==1 and w[1]==32 and has("Onyx is collected when looting"),"Onyx collected in the loot file in use")
+ LOG={};fire("ui.clicked",{window="tinker",id="tk_salv_drop"});pump(3);ok(#require("tinker").wanted_mats()==0 and has("no longer collected"),"and no longer")
+ Tt.values.LootProfile=lp
  GBx.worn,GBx.char=nil,nil;TK.you=you0
 end
 print("pass",pass,"fail",fail)

@@ -1,3 +1,7 @@
+# 2.11: collect any salvage; get out of a losing fight (Big Brother 2.11.0, Tank 0.3.0+bb90)
+- Tinkering Guide, Salvage page: click a salvage (Onyx for void wands, say) and Collect This Salvage When Looting puts it in your loot file in use, or in a new loot file you name. Items of it are salvaged when looted, and the bags kept. Stop Collecting It takes it out.
+- Big Brother Mode box: Get out of a fight I'm losing. When your health drops below the mark you set that many times within 2 minutes, Big Brother recalls (/ls, the Lifestone Recall spell or the Portal Recall spell), then Tank heals you, casts every buff and goes back to hunting as after a death. Works with Big Brother Mode on or off.
+
 # 2.10.1: back to where you were hunting (Big Brother 2.10.1, Tank 0.3.0+bb89)
 - Keep hunting, hunting without a route: if the fighting had drawn you well away from where you pressed Start Hunting (Start at the lifestone, then hunting 100 m off), Tank now goes back to where you fell after a death, not to where you pressed Start, which could be the lifestone itself.
 
