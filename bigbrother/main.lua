@@ -442,11 +442,9 @@ local PAGES = {
 				label("bbm_status", DIM),
 				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes.")),
 			box("When you die",
-				ui.toggle{ id = "corpse_recovery", text = "Corpse recovery: run back, loot your body, then log out", value = C.S.corpse_recovery },
-				ui.toggle{ id = "corpse_buff", text = "Heal, rest and rebuff before going back after a death (corpse recovery, and Tank going on)", value = C.S.corpse_buff },
-				ui.choice{ id = "death", text = "With corpse recovery off, go", options = C.DEATHS, value = C.S.death },
-				hint("To carry on after a death, turn off Stop hunting when you die (below): once healed and buffed, Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). /ls takes you to the lifestone you last used (where you come back to life). The Lifestone Recall spell takes you to the lifestone it is tied to, which can be a different one."),
-				tank_row("death"),
+				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
+				ui.toggle{ id = "corpse_buff", text = "Heal and rebuff before going back out (keep hunting, and getting your body)", value = C.S.corpse_buff },
+				hint("Keep hunting: once healed and buffed, Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
 			box("DAFUQ: what just killed me",
@@ -2005,9 +2003,9 @@ local function refresh_welcome()
 		row("5. A loot profile (Loot)", (v.LootProfile or "") ~= "", tostring(v.LootProfile), "Choose one on Loot, or Make Profile and Use It in the Gear Builder"),
 		row("6. Supplies", C.S.restock_auto and items > 0, items .. " items kept stocked" .. (C.S.big_brain and ", Big Brain Mode on" or ""),
 			"Tick what to restock on Supplies; turn on Big Brain Mode to come back by itself"),
-		row("7. When you die (Hunt)", (C.S.corpse_recovery or C.S.death ~= "off") and C.S.ls_tie ~= nil,
-			(C.S.corpse_recovery and "corpse recovery" or C.S.death) .. ", Lifestone Recall spot known",
-			(C.S.corpse_recovery or C.S.death ~= "off") and "Cast Lifestone Recall once (or press My Lifestone Recall Comes Here on Hunt) so the way back can use it"
+		row("7. When you die (Hunt)", C.S.death ~= C.DEATH_STOP and C.S.ls_tie ~= nil,
+			C.S.death .. ", Lifestone Recall spot known",
+			C.S.death ~= C.DEATH_STOP and "Cast Lifestone Recall once (or press My Lifestone Recall Comes Here on Hunt) so the way back can use it"
 				or "Nothing set: choose on Hunt"),
 		row("8. Portals (Nav)", portals >= 20, portals .. " portals known" .. (portals < 20 and ": scan more" or ""),
 			"Big Brother comes knowing the Marketplace's and the Subway's portals. For others, Scan Portals (Nav) where they stand, or take each once: Go There and Big Brain Mode use them"),
@@ -2019,11 +2017,33 @@ end
 
 -- Tank's settings on the pages, read again now and then in case they were changed in Tank's window.
 local settings_at = 0
-T.want({ "RebuffAfterDeath" })
+T.want({ "RebuffAfterDeath", "StopMacroOnDeath", "RecoverCorpse" })
 local function refresh_tank()
 	-- Tank gets ready after a death as Big Brother's corpse recovery does, by the same tick.
 	if T.values.RebuffAfterDeath ~= nil and T.values.RebuffAfterDeath ~= (C.S.corpse_buff ~= false) then
 		T.set("RebuffAfterDeath", C.S.corpse_buff ~= false)
+	end
+	-- The old "off" left it to Tank's own two switches: the choice they amount to, read once.
+	if C.S.death_from_tank and T.values.StopMacroOnDeath ~= nil and T.values.RecoverCorpse ~= nil then
+		C.S.death_from_tank = nil
+		if T.values.StopMacroOnDeath == false then
+			C.S.death = T.values.RecoverCorpse and C.DEATH_BODY_KEEP or C.DEATH_KEEP
+		end
+		C.save()
+		pcall(set, "death", "value", C.S.death)
+	end
+	-- Tank's two switches follow the one choice: once a login, and again when it's changed. (Not while monitoring:
+	-- Tank's hunting settings are put by then.)
+	if not C.S.death_from_tank and not C.death_synced and C.tank.mode ~= "monitoring" then
+		C.death_synced = true
+		local stop = not C.death_keeps_hunting(C.S.death)
+		local body = C.S.death == C.DEATH_BODY_KEEP
+		if T.values.StopMacroOnDeath ~= nil and T.values.StopMacroOnDeath ~= stop then
+			T.set("StopMacroOnDeath", stop)
+		end
+		if T.values.RecoverCorpse ~= nil and T.values.RecoverCorpse ~= body then
+			T.set("RecoverCorpse", body)
+		end
 	end
 	if not C.tank.controls or not (T.changed or os.clock() >= settings_at) then
 		return
@@ -3766,6 +3786,8 @@ C.on("ui.changed", function(e)
 		C.save()
 		if id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
+		elseif id == "death" then
+			C.death_synced = false
 		elseif id == "so_mode" then
 			SO.set(e.value == true)
 		elseif id == "enl_auto" then

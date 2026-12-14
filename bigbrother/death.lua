@@ -419,8 +419,10 @@ function D.died()
 		C.S.body_deaths = recovering and (C.S.body_deaths or 0) + 1 or 0
 		C.save()
 	end
-	local fetch, how = C.S.corpse_recovery, C.S.death
-	if not fetch and how == "off" then
+	local how = C.S.death
+	local fetch = how == C.DEATH_BODY_OUT
+	-- Keep hunting (with the body first, or not), or stop where you come back: Tank does it itself.
+	if C.death_keeps_hunting(how) or how == C.DEATH_STOP or how == "off" then
 		return
 	end
 	C.spawn("death", function()
@@ -472,7 +474,7 @@ function D.died()
 				end
 			end
 		else
-			ok, why = C.type(how == "marketplace" and "/mp" or "/ls")
+			ok, why = C.type(how == "marketplace" and "/mp" or how == "/hom to your mansion" and "/hom" or "/ls")
 		end
 		if not ok then
 			C.say("Could not recall: %s", tostring(why))

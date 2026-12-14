@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "2.6.5"
+C.VERSION = "2.7.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb81"
+C.TANK_VERSION = "0.3.0+bb82"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -79,7 +79,17 @@ function C.all_items()
 end
 
 C.RETURNS = { "lifestone", "journey", "portal recall", "lifestone recall", "town network", "stay" }
-C.DEATHS = { "off", "/ls to your lifestone", "Lifestone Recall spell", "marketplace", "logout" }
+-- After a death: one choice. The first three Tank does itself (it heals, rebuffs and carries on, or stops); the rest
+-- Big Brother does, and hunting stops. ("get my body" with nothing left behind, as with Clutch of the Miser, skips the
+-- body.)
+C.DEATH_KEEP, C.DEATH_BODY_KEEP, C.DEATH_STOP, C.DEATH_BODY_OUT = "keep hunting", "get my body, then keep hunting",
+	"stop hunting, stay where I come back", "get my body, then log out"
+C.DEATHS = { C.DEATH_KEEP, C.DEATH_BODY_KEEP, C.DEATH_STOP, "Lifestone Recall spell", "/ls to your lifestone", "marketplace",
+	"/hom to your mansion", C.DEATH_BODY_OUT, "logout" }
+-- Which of them Tank carries on hunting after.
+function C.death_keeps_hunting(how)
+	return how == C.DEATH_KEEP or how == C.DEATH_BODY_KEEP
+end
 
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
@@ -93,7 +103,7 @@ local function defaults()
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "",
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
-		enl_auto = false, enl_resume = 0, qs_loot = false, qs_fight_all = false, qs_hurt = 60, death = "off", restock_ask = true, toasts = true, fall_share = 0, map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, fellow_delay = 10,
+		enl_auto = false, enl_resume = 0, qs_loot = false, qs_fight_all = false, qs_hurt = 60, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, fall_share = 0, map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, fellow_delay = 10,
 		support = { health = true, stamina = true, mana = true }, member_marks = {}, follow_distance = 3, places = {}, items = {}, extra_items = {}, vendors = {}, item_count = 0,
 	}
 	for _, i in ipairs(C.ITEMS) do
@@ -165,6 +175,14 @@ function C.load()
 				s[k] = v
 			end
 		end
+	end
+	-- The old two settings (corpse recovery, then a choice with "off") become the one choice. "off" left it to
+	-- Tank's own Stop hunting when you die, which is read from Tank later (death_from_tank).
+	if s.corpse_recovery == true then
+		s.death, s.corpse_recovery = C.DEATH_BODY_OUT, false
+	end
+	if s.death == "off" then
+		s.death, s.death_from_tank = C.DEATH_STOP, true
 	end
 	-- A death choice that is no longer offered goes back to the default.
 	local known = false

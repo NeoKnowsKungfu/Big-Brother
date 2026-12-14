@@ -1,3 +1,10 @@
+# 2.7: one choice for when you die (Big Brother 2.7.0, Tank 0.3.0+bb82)
+- Hunt > When you die is now one choice, After you die: keep hunting; get my body, then keep hunting; stop hunting where you come back; Lifestone Recall spell; /ls; the Marketplace (/mp); /hom to your mansion; get my body, then log out; or log out. Tank's own "Stop hunting when you die" and "Get your body first" follow it, so they no longer argue with it. Your old settings carry over.
+- With Clutch of the Miser (or whenever the game says you don't need to recover your corpse), there's no body: getting it is skipped.
+- "Heal and rebuff before going back out" sits right under the choice, and covers keeping on hunting too.
+- A meta's settings (like turning looting off in one of its states) last only while it runs: they're no longer saved for good when some other setting is saved.
+- When you start hunting with a route that's far off, Tank says so in chat (and that Route: none hunts right where you stand), instead of quietly walking off.
+
 # 2.6.5: a tester's log (Big Brother 2.6.5, Tank 0.3.0+bb81)
 - A monster Tank can't kill is given up on again: taken up again after a heal, its clock no longer starts over, so after a minute (or 30 s without its health moving) it's left alone. (A tester fought one Infected Rat for 10 minutes, 170 casts, and died.)
 - On a slow computer, what Tank learns about its time budget is kept across reloads, so it isn't cut off again after every one.

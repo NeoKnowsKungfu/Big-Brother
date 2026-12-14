@@ -385,9 +385,11 @@ for k, v in pairs(S.defaults) do
 end
 
 -- The character's settings over the defaults.
+S.run_only = {}
 function S.load()
 	local saved = store.character.tank_settings or {}
 	S.extra = {}
+	S.run_only = {}
 	for k, v in pairs(S.defaults) do
 		S.values[k] = v
 	end
@@ -400,9 +402,17 @@ function S.load()
 end
 
 function S.save()
+	local before = store.character.tank_settings or {}
 	local out = {}
 	for k, v in pairs(S.values) do
-		if v ~= S.defaults[k] then
+		if S.run_only[k] then
+			-- What was saved before stays saved.
+			for bk, bv in pairs(before) do
+				if S.name(bk) == k then
+					out[k] = bv
+				end
+			end
+		elseif v ~= S.defaults[k] then
 			out[k] = v
 		end
 	end
@@ -468,7 +478,12 @@ function S.set(name, value, save)
 	end
 	S.values[n] = value
 	if save ~= false then
+		S.run_only[n] = nil
 		S.save()
+	else
+		-- For this run only (a meta's "set option", monitoring): never written by a later save of something else.
+		-- (BigBrother: a meta's EnableLooting = false stayed off for good once any other setting was saved.)
+		S.run_only[n] = true
 	end
 	return true
 end

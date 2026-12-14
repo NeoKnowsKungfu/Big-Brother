@@ -158,22 +158,24 @@ drag it, then lock it again.
   minutes.
 
 **When you die**
-- **With corpse recovery off,** Big Brother can stop, /ls to your lifestone, cast Lifestone Recall, go to
-  the Marketplace, or log out.
-- **When Tank goes on by itself after a death** (corpse recovery off, "Stop hunting when you die" off), it first
-  heals, rests and rebuffs, the same as corpse recovery, with **"Heal, rest and rebuff before going back after a
-  death"** ticked (on by default).
-- **Corpse recovery** gets you ready first, then goes back for your body by the quickest way it knows (/ls,
-  Lifestone Recall, portals or walking), loots it, and logs out. Getting ready: Tank heals you to 90% with your heal
-  spell (it rests only if you have no heal to cast), rebuffs everything ("Rebuff before running back", on by
-  default), and goes. It doesn't stand around waiting for stamina and mana: buffing makes its own mana.
-- **Carrying on after a death:** turn off **Stop hunting when you die**. Once Tank has healed, rebuffed (and got
-  your body back, with **Get your body first**), it goes back to what you were doing:
-  - **On a route:** back to the route.
-  - **Following someone:** follows them again. If it can't see them, and their Tank doesn't say where they are,
-    it goes back to where you fell, which is where they were, and waits there for them.
-  - **Neither:** hunts the monsters around the lifestone (within about 120 m). If there are none, it goes back
-    to where you fell and hunts there.
+- **After you die** is one choice:
+  - **Keep hunting:** Tank gets ready and goes back to what you were doing (below).
+  - **Get my body, then keep hunting:** the same, with your body first.
+  - **Stop hunting, stay where I come back.**
+  - **Lifestone Recall spell, /ls, Marketplace (/mp), /hom to your mansion:** recall there; hunting stops.
+  - **Get my body, then log out:** back for your body by the quickest way it knows (/ls, Lifestone Recall,
+    portals or walking), loot it, log out.
+  - **Log out.**
+- **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,
+  the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
+- **Heal and rebuff before going back out** (on by default): Tank heals you to 90% with your heal spell (it rests
+  only with no heal to cast), rebuffs everything, and goes. It doesn't wait for stamina and mana: buffing makes its
+  own mana. Turn it off and Tank goes straight back out with whatever buffs survived.
+- **Keeping on hunting** goes back to:
+  - **On a route:** the route.
+  - **Following someone:** them. If it can't see them, and their Tank doesn't say where they are, it goes back to
+    where you fell, which is where they were, and waits there for them.
+  - **Neither:** the monsters around the lifestone (within about 120 m). If there are none, back to where you fell.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 

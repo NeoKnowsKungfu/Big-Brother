@@ -159,8 +159,16 @@ rest();C.S.death="lifestone";INV["Prismatic Taper"]=0;CMD("restock");pump(12);di
 rest();C.S.death="/ls to your lifestone";LOG={};die();pump(40);ok(has("CMD /ls") and not has("CAST 1635"),"death: /ls")
 rest();C.S.death="Lifestone Recall spell";LOG={};die();pump(8);fire("session.portal_enter");fire("session.portal_exit");pump(40);ok(has("CAST 1635") and not has("CMD /ls"),"death: the Lifestone Recall spell")
 rest();C.S.death="off"
+-- One choice after a death: /hom; keep hunting is Tank's own; Tank's switches follow; a meta's "set option" isn't saved.
+rest();C.S.death="/hom to your mansion";LOG={};die();pump(40);ok(has("CMD /hom"),"death: /hom")
+rest();C.S.death=C.DEATH_KEEP;LOG={};die();pump(20);ok(not has("TANK stop") and not has("CMD /ls") and not has("CMD /mp") and not has("CMD /hom") and not has("LOGOUT"),"death: keep hunting is left to Tank")
+C.death_synced=false;C.tank.mode="stopped";pump(8);ok(S.get("StopMacroOnDeath")==false and S.get("RecoverCorpse")==false,"keep hunting: Tank's switches follow")
+C.S.death=C.DEATH_BODY_KEEP;C.death_synced=false;pump(8);ok(S.get("StopMacroOnDeath")==false and S.get("RecoverCorpse")==true,"get my body, then keep hunting: both")
+C.S.death=C.DEATH_STOP;C.death_synced=false;pump(8);ok(S.get("StopMacroOnDeath")==true and S.get("RecoverCorpse")==false,"stop: both")
+do local was=S.get("EnableLooting");S.set("EnableLooting",true);S.set("EnableLooting",false,false);S.set("DoHelp",not S.get("DoHelp"));local saved=store.character.tank_settings or {};ok(saved.EnableLooting==nil and S.get("EnableLooting")==false,"a setting for this run only isn't saved with another");S.set("DoHelp",not S.get("DoHelp"));S.set("EnableLooting",was) end
+rest();C.S.death="off"
 -- corpse recovery
-C.S.corpse_recovery=true;C.S.death="off"
+C.S.death=C.DEATH_BODY_OUT
 local np=nav.path_to;local function road(f) nav.path_to=function(t,o) return P(3,function() L("NAV body");return f(t) end) end end
 road(function() AT="hunt";return true,{} end)
 rest();die();task.after(60000,function() buffs.force=nil;if E.buff_only then E.stop("the force buff is done") end end);pump(70);ok(has("corpse recovery is on") and has("buffonly=true") and has("running back to your body") and has("TANK corpse") and idx("buffonly=true")<idx("running back") and E.corpse and E.corpse.at.cell==77 and not S.get("EnableLooting") and S.get("EnableCombat") and E.route==nil,"buffs, runs back, hands to Tank");ok(not has("LOGOUT"),"not yet");E.corpse=nil;E.tally.recovered=1;pump(20);ok(has("got everything back") and has("LOGOUT") and C.S.body==nil and C.S.death_report:find("got everything"),"looted, then logs out")
@@ -181,11 +189,11 @@ rest();C.S.body={cell=77,x=1,y=2,z=3};CMD("body");pump(8);CMD("cancel");pump(20)
 rest();C.S.body={cell=77,x=1,y=2,z=3};MPFAIL=1;CMD("body");pump(10);E.corpse=nil;E.tally.recovered=1;pump(60);ok(cnt("CMD /mp")==2 and AT=="mp","recall tried again");MPFAIL=0
 -- the game's own word on it
 W[3]=nil;CORPSE="34.1S, 80.7E";rest();C.S.body_done="";road(function(t) AT="hunt";W[3]=O{id=88,name="Corpse of Mad",at="hunt",position={cell=91,x=5,y=6,z=7},_d=20};return true,{} end);AT="mp";CMD("body");pump(25);ok(has("CMD /corpse") and has("game says your body is at 34.1S 80.7E") and E.corpse and E.corpse.at.cell==91,"asks the game, then the body itself");E.corpse=nil;E.tally.recovered=1;W[3]=nil;pump(30);ok(has("got everything back") and AT=="mp" and C.S.body_done=="34.1S 80.7E","got it")
-rest();LOG={};CMD("body");pump(8);ok(has("already got back") and C.job==nil,"not the same one twice");C.S.corpse_recovery=false;die();pump(10);ok(C.S.body_done=="","a new death is a new body")
+rest();LOG={};CMD("body");pump(8);ok(has("already got back") and C.job==nil,"not the same one twice");C.S.death=C.DEATH_STOP;die();pump(10);ok(C.S.body_done=="","a new death is a new body")
 rest();C.S.body_done="";AT="mp";road(function() AT="hunt";return true,{} end);CMD("body");pump(60);ok(has("not where the game said") and AT=="mp","nothing there: the Marketplace")
 rest();fire("chat.line",{kind="tell",text="The last time you died outside, your corpse was located at (1N, 1E)."});store.character.tank_corpse={at={cell=77,x=1,y=1,z=1},died=os.time()-600};CMD("body");pump(15);ok(has("Tank knows") and E.corpse and E.corpse.at.cell==77 and not has("CMD /corpse"),"Tank's note first");E.corpse=nil;pump(20);store.character.tank_corpse=nil;CORPSE=nil
 rest();LOG={};task.spawn(D and D.logout or require("death").logout);pump(3);ok(has("LOGOUT"),"log out still works")
-C.S.corpse_recovery=false;C.S.death_report="";nav.path_to=np;rest();C.S.corpse_buff=true;E.running=true;S.load();pump(3)
+C.S.death=C.DEATH_STOP;C.S.death_report="";nav.path_to=np;rest();C.S.corpse_buff=true;E.running=true;S.load();pump(3)
 -- progress, moved, ui
 LOG={};fire("ui.clicked",{id="prog_bank"});pump(10);ok(Pg.values.Pyreals=="1,234,567" and #Pg.lines>=1,"bank figures")
 ME.xp={total=1000+5000000,to_level=1000000};pump(60);ok(Pg.xp.rate>0 and Pg.time(Pg.xp.seconds)~="?","xp")
