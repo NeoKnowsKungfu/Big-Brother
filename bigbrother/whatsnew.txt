@@ -1,3 +1,6 @@
+# 2.12.2: lighter on a death (Big Brother 2.12.2)
+- What happens when you die (DAFUQ's story of it, the body noted, your settings saved) is now spread over frames, with every write in a frame of its own; it came within a hair of Pyreal's time limit on a death. DAFUQ keeps the whole timeline for your last 2 deaths, and the summary and body for the 3 before.
+
 # 2.12.1: buffed before it fights after a death (Big Brother 2.12.1, Tank 0.3.0+bb93)
 - After a death, until every buff is on, Tank only fights a monster right at hand (within 12 m: one attacking you at the lifestone). Before, with monsters within attack range of the lifestone, it counted them as "a monster at hand", put off the buffing and ran out up to your full attack range (58 m) to fight unbuffed.
 

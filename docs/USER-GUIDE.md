@@ -213,8 +213,9 @@ drag it, then lock it again.
   lifestone you last used, which can be a different one.
 
 **DAFUQ: what just killed me**
-- For your last five deaths it keeps the last 45 seconds of combat and game text, with your health, stamina
-  and mana. It sums up who hit you and how hard, the biggest hits, and heals, resists and fizzles.
+- For your last five deaths it sums up who hit you and how hard, the biggest hits, and heals, resists and
+  fizzles. For the last two it also keeps the whole 45 seconds of combat and game text, with your health,
+  stamina and mana.
 - **Where each death's body is:** coordinates and the nearest town outdoors, or the dungeon indoors, and
   whether you've opened it yet.
 - **Go to Body**, **Point the Arrow** and **Mark All Bodies** (map, radar and world).

@@ -417,7 +417,11 @@ function D.died()
 		C.S.body = { cell = p.cell, x = p.x, y = p.y, z = p.z }
 		C.S.body_done = ""
 		C.S.body_deaths = recovering and (C.S.body_deaths or 0) + 1 or 0
-		C.save()
+		-- (Saved in a frame of its own: the whole settings are written, and this frame has had the rest.)
+		C.spawn("death", function()
+			C.breathe(math.huge)
+			C.save()
+		end)
 	end
 	local how = C.S.death
 	local fetch = how == C.DEATH_BODY_OUT

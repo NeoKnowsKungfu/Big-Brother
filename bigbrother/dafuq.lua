@@ -8,6 +8,13 @@ local DQ = {}
 local WINDOW = 45      -- seconds before the death that are kept
 local KEEP = 5         -- deaths kept
 local MOST = 400       -- lines held while playing
+local FULL = 2         -- deaths that keep their whole timeline
+
+-- What's kept, written to the character's store in a frame of its own (a fresh slice of the time budget). In a task.
+function DQ.write(d)
+	C.breathe(math.huge)
+	store.character.bigbrother_dafuq = d
+end
 
 local held = {}        -- { at = os.time(), clock = "21:41:07", kind, text }
 local vitals = {}      -- { at, h, s, m } a second
@@ -81,7 +88,11 @@ end
 function DQ.summary(lines, vit)
 	local by, order, biggest, total = {}, {}, {}, 0
 	local heals, nomana, busy, resisted, fizzled = 0, 0, 0, 0, 0
-	for _, l in ipairs(lines) do
+	for i, l in ipairs(lines) do
+		-- (A few hundred lines of patterns: a slower PC's frame is filled well before the end.)
+		if i % 10 == 0 then
+			C.breathe()
+		end
 		local who, n = DQ.hit(l.text)
 		if who ~= nil then
 			if by[who] == nil then
@@ -161,7 +172,7 @@ function DQ.died()
 	local timeline, last_v = {}, -100
 	local vi = 1
 	for n, l in ipairs(lines) do
-		if n % 40 == 0 then
+		if n % 10 == 0 then
 			C.breathe()
 		end
 		while vi <= #vit and vit[vi].at <= l.at do
@@ -176,15 +187,20 @@ function DQ.died()
 	while #timeline > 120 do
 		table.remove(timeline, 1)
 	end
+	local summary = DQ.summary(lines, vit)
 	local d = deaths()
-	table.insert(d, 1, { when = os.date("%Y-%m-%d %H:%M:%S"), summary = DQ.summary(lines, vit), lines = timeline })
+	table.insert(d, 1, { when = os.date("%Y-%m-%d %H:%M:%S"), summary = summary, lines = timeline })
 	while #d > KEEP do
 		table.remove(d)
 	end
-	C.breathe()
-	store.character.bigbrother_dafuq = d
+	-- Only the newest deaths keep their whole timeline; the older ones their summary and body. (What's kept is
+	-- written whole each time: five deaths of 120 lines each were too much to write in one frame.)
+	for i = FULL + 1, #d do
+		d[i].lines = nil
+	end
+	DQ.write(d)
 	DQ.changed = true
-	C.say("DAFUQ: %s. The whole story is at the bottom of the Hunt tab.", (DQ.summary(lines, vit)[1] or "you died"))
+	C.say("DAFUQ: %s. The whole story is at the bottom of the Hunt tab.", (summary[1] or "you died"))
 end
 
 -- A death as text lines, for chat, a file or Collect Logs.
@@ -227,13 +243,12 @@ function DQ.add_body(p)
 		return
 	end
 	d.body = { at = { cell = p.cell, x = p.x or 0, y = p.y or 0, z = p.z or 0 }, where = "" }
-	store.character.bigbrother_dafuq = deaths()
 	DQ.changed = true
 	local body = d.body
 	C.spawn("dafuq", function()
 		local ok, words = pcall(function() return require("stalk").where(p) end)
 		body.where = ok and tostring(words) or ""
-		store.character.bigbrother_dafuq = deaths()
+		DQ.write(deaths())
 		DQ.changed = true
 	end)
 end
@@ -276,8 +291,10 @@ C.on("inventory.container_opened", function(e)
 	local i = DQ.body_at(o.position)
 	if i ~= nil then
 		deaths()[i].body.opened = true
-		store.character.bigbrother_dafuq = deaths()
 		DQ.changed = true
+		C.spawn("dafuq", function()
+			DQ.write(deaths())
+		end)
 	end
 end)
 
