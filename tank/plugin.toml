@@ -1,6 +1,6 @@
 id = "network.dereth.tank"
 name = "Tank"
-version = "0.3.0+bb80"
+version = "0.3.0+bb81"
 api = "0.7"
 entry = "main.lua"
 contexts = ["world"]

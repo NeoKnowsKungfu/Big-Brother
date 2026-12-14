@@ -204,6 +204,15 @@ end
 function M.limit()
 	return LIMIT
 end
+-- A limit learned before (kept in the data folder across reloads, so a slow PC isn't cut off again at each one).
+-- (BigBrother.)
+function M.set_limit(n)
+	n = tonumber(n)
+	if n ~= nil then
+		LIMIT = math.max(LIMIT_FLOOR, math.min(700, math.floor(n)))
+	end
+	return LIMIT
+end
 
 -- Work of about `n` units to come: in a fresh entry when this one has no room for it. (BigBrother: lootfile.lua.)
 function M.cost(n)

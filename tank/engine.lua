@@ -1826,7 +1826,7 @@ function E.acx_spell_type(o, row)
 	if w ~= nil and w.class == "WandStaffOrb" then
 		kind = __acx.spell_type(o, facts_of(w), __acx.bits_of(known_types()), E.acx_vulns(o))
 		if kind ~= nil and (kept == nil or kept.kind ~= kind) then
-			E.logk("CastInfo", "%s: %s, its weakest to %s", tostring(o.name), kind, tostring(w.name))
+			E.logk("CastInfo", "%s: %s, its weakest to %s", tostring(o.name or (E.target and E.target.name) or "the monster"), kind, tostring(w.name))
 		end
 	end
 	if E.acx_cast == nil or (E.acx_cast_n or 0) > 200 then
@@ -2008,11 +2008,18 @@ end
 local function fight_step(target)
 	set_state(E.slap ~= nil and E.slap.id == target.id and "Bitch slapping" or "Fighting")
 	if E.target == nil or E.target.id ~= target.id then
-		E.target = { id = target.id, name = target.name, since = os.clock() }
-		E.note("target %s (%.1f m)", target.name, target:distance() or -1)
+		-- The same monster taken up again soon after (a heal between, a cast that lost it): its clock and its
+		-- health tracker go on, so one that can't be killed is given up on, not fought for ever. (BigBrother.)
+		local was = attacked[target.id]
+		local again = was ~= nil and was.since ~= nil and os.clock() - was.at < 30
+		E.target = { id = target.id, name = target.name, since = again and was.since or os.clock(),
+			hp = again and was.hp or nil, hp_at = again and was.hp_at or nil }
+		E.note("target %s (%.1f m)%s", target.name, target:distance() or -1,
+			again and string.format(", again (%d s on it)", math.floor(os.clock() - was.since)) or "")
 	end
 	local row = monsters.match(target, E.meta_state)
-	attacked[target.id] = { name = target.name, at = os.clock(), place = target.position }
+	attacked[target.id] = { name = target.name, at = os.clock(), place = target.position, since = E.target.since,
+		hp = E.target.hp, hp_at = E.target.hp_at }
 	if os.clock() - E.target.since > S.get("GiveUpSeconds") then
 		combat.stop()
 		blacklist(target.id, target.name, string.format("not killed in %d s", S.get("GiveUpSeconds")))
@@ -2025,6 +2032,7 @@ local function fight_step(target)
 		local f = h and h.fraction
 		if E.target.hp_at == nil or f ~= E.target.hp then
 			E.target.hp, E.target.hp_at = f, os.clock()
+			attacked[target.id].hp, attacked[target.id].hp_at = f, E.target.hp_at
 		elseif os.clock() - E.target.hp_at > S.get("GhostDeleteHPTrackerSeconds") then
 			combat.stop()
 			ghost(target.id, target.name,
@@ -4881,10 +4889,18 @@ function E.start(opts)
 		local x = game.player[v]
 		return x and x.max or 0
 	end
-	E.note("started%s: level %s, health %d stamina %d mana %d (%s); route %s; loot profile %s",
+	-- The time budget learned on this computer, from before a reload. (BigBrother.)
+	if not E.limit_read and __acx.set_limit ~= nil then
+		E.limit_read = true
+		local saved = tonumber(files.data("acx-limit.txt") or "")
+		if saved ~= nil then
+			__acx.set_limit(saved)
+		end
+	end
+	E.note("started%s: level %s, health %d stamina %d mana %d (%s); route %s; loot profile %s; meta %s",
 		E.buff_only and " for a force buff" or E.trip_only and " for the vendor trip" or "", tostring(game.player.level), max("health"), max("stamina"), max("mana"),
 		E.vitals_text(), S.get("Route") ~= "" and S.get("Route") or "none",
-		S.get("LootProfile") ~= "" and S.get("LootProfile") or "none")
+		S.get("LootProfile") ~= "" and S.get("LootProfile") or "none", E.meta_words and E.meta_words() or "?")
 	E.run_gen = E.run_gen + 1
 	local my_gen = E.run_gen
 	loop = task.spawn(function()
@@ -4966,16 +4982,29 @@ function E.start(opts)
 			if not ok then
 				E.note("error: %s", tostring(err))
 				if string.find(tostring(err), "time budget", 1, true) and __acx.tighten ~= nil then
-					E.note("past Pyreal's time budget: Tank now does less in each frame (%d)", __acx.tighten())
+					local limit = __acx.tighten()
+					E.note("past Pyreal's time budget: Tank now does less in each frame (%d)", limit)
+					-- Kept, so a reload (Big Brother's, after a cut-off) doesn't start from the top again. (BigBrother.)
+					pcall(files.save_data, "acx-limit.txt", tostring(limit))
 				end
 				-- ACX: errors also kept whole in the data folder (tank-errors.txt, the last 200)
 				pcall(function()
-					E.err_lines = E.err_lines or {}
+					local file = "tank-errors-" .. string.gsub(tostring(game.player.name), "[^%w]", "") .. ".txt"
+					if E.err_lines == nil then
+						-- The file's earlier errors (from before a reload) kept, not written over. (BigBrother.)
+						E.err_lines = {}
+						for line in string.gmatch(files.data(file) or "", "[^\n]+") do
+							if string.match(line, "^%d%d%d%d%-") then
+								E.err_lines[#E.err_lines + 1] = line
+							elseif #E.err_lines > 0 then
+								E.err_lines[#E.err_lines] = E.err_lines[#E.err_lines] .. "\n" .. line
+							end
+						end
+					end
 					table.insert(E.err_lines, string.format("%s %s %s", os.date("%Y-%m-%d %H:%M:%S"),
 						tostring(game.player.name), tostring(err)))
 					while #E.err_lines > 200 do table.remove(E.err_lines, 1) end
-					files.save_data("tank-errors-" .. string.gsub(tostring(game.player.name), "[^%w]", "") .. ".txt",
-						table.concat(E.err_lines, "\n") .. "\n")
+					files.save_data(file, table.concat(E.err_lines, "\n") .. "\n")
 				end)
 				__acx.sleep(1000)
 			end

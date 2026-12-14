@@ -1,3 +1,9 @@
+# 2.6.5: a tester's log (Big Brother 2.6.5, Tank 0.3.0+bb81)
+- A monster Tank can't kill is given up on again: taken up again after a heal, its clock no longer starts over, so after a minute (or 30 s without its health moving) it's left alone. (A tester fought one Infected Rat for 10 minutes, 170 casts, and died.)
+- On a slow computer, what Tank learns about its time budget is kept across reloads, so it isn't cut off again after every one.
+- Tank's error file keeps the errors from before a reload instead of starting over.
+- Each run's first line in Tank's log now says the meta: which one, and whether it's running, off, or chosen but not loaded. A monster that died mid-cast no longer shows as "nil" in the log.
+
 # 2.6.4: tinkering the Conquest way (Big Brother 2.6.4, Tank 0.3.0+bb80)
 - Tinkering Guide, from Bad Magik's chart: tinker first and put the foolproof imbues last (each imbue counts as a tinker, so done first it makes every tinker after it harder). Weapons and war wands: 16 tinkers, then Biting Strike, Crushing Blow, Cleave (or Arrow Split) and a main imbue (Crippling Blow, or a rend). Void wands: 17 Green Garnet, then Biting Strike, Crushing Blow and Onyx (Void Rending, their main imbue). Armor: Steel, then its imbue. No more Mixed Gem Bag gamble: every imbue comes foolproof.
 - Wands' OD (over damage): damage bonus plus Spirit Thirst over +18%. Your Gear shows it and says to hunt a better one under OD5; Loot > Weapons > "Wand of OD at least" keeps OD5+ wands (or whatever you set).

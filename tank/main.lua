@@ -105,6 +105,20 @@ E.command = metas.command
 -- The meta is checked whenever the macro decides what to do; a resumed run starts its "seconds in
 -- state" again.
 E.before_tick = metas.decide
+-- The meta in words, for the run's first line in the log: which, and whether it runs. (BigBrother.)
+E.meta_words = function()
+	local chosen = S.get("Meta")
+	if chosen == nil or chosen == "" then
+		return "none chosen"
+	end
+	if metas.meta == nil or metas.name ~= chosen then
+		return chosen .. " (chosen, but not loaded)"
+	end
+	if not S.get("EnableMeta") then
+		return chosen .. " (off: Run the meta while hunting is off)"
+	end
+	return string.format("%s (%s, state %s)", chosen, metas.meta:running() and "running" or "not running", tostring(metas.meta.state))
+end
 E.on_resume = metas.resumed
 E.on_stop = function()
 	metas.stop()
@@ -556,6 +570,8 @@ function DO.hunt()
 		whole_run()
 		S.set("EnableCombat", true)
 		E.resume("from Big Brother")
+		-- (A pause for Big Brother ends here too: the meta isn't held back afterwards.)
+		E.bb_meta = nil
 		metas.start()
 	else
 		start()
