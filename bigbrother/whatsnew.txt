@@ -1,3 +1,7 @@
+# 2.9.1: Pyreal 0.5.0 (Big Brother 2.9.1, Tank 0.3.0+bb83)
+- Checked against Pyreal 0.5.0: nothing a plugin uses changed from 0.5.0-preview.8, so Big Brother and Tank run on it as they are.
+- Pyreal's Plugins page now shows Big Brother's real version (it had said 2.5.3 since then).
+
 # 2.9: Legendary cantrips in the Gear Builder (Big Brother 2.9.0, Tank 0.3.0+bb83)
 - The Gear Builder lists your Legendary cantrips: every one you wear and what it's on, and the ones you're still looking for. Want It or Don't Want It on any one puts it in or takes it out of the loot profile you make; Back to My Build's resets the list. The seven wards are listed one by one (before: one line for all seven).
 
