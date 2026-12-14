@@ -1,3 +1,6 @@
+# 2.11.1: plan what you aren't wearing (Big Brother 2.11.1)
+- Tinkering Guide, Plan a Piece: Plan Selected Item plans the item you select in the game (in your pack, in a trade window, on the ground), and Read My Packs lists every weapon, wand and armor in your packs, there and in Your Gear. Plan that looted wand before buying its Onyx.
+
 # 2.11: collect any salvage; get out of a losing fight (Big Brother 2.11.0, Tank 0.3.0+bb90)
 - Tinkering Guide, Salvage page: click a salvage (Onyx for void wands, say) and Collect This Salvage When Looting puts it in your loot file in use, or in a new loot file you name. Items of it are salvaged when looted, and the bags kept. Stop Collecting It takes it out.
 - Big Brother Mode box: Get out of a fight I'm losing. When your health drops below the mark you set that many times within 2 minutes, Big Brother recalls (/ls, the Lifestone Recall spell or the Portal Recall spell), then Tank heals you, casts every buff and goes back to hunting as after a death. Works with Big Brother Mode on or off.

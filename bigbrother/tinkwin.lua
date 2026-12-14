@@ -46,24 +46,37 @@ function W.salvage_rows()
 	return rows
 end
 
--- The pieces you wear, as the Gear Builder read them.
+-- What can be planned: the pieces you wear (as the Gear Builder read them), the weapons, wands and armor in your
+-- packs (Read My Packs), and items you selected (Plan Selected Item: a trade window's, the ground's, anyone's).
+-- Each { facts, where = "worn" | "pack" | "selected" }.
+W.pack, W.chosen = {}, {}
+local function tinkerable(kind)
+	return kind == "armor" or kind == "melee" or kind == "missile" or kind == "caster"
+end
 local function pieces()
 	local out = {}
-	for _, it in ipairs(GB.worn or {}) do
-		local f = TK.facts(it)
-		if f.kind == "armor" or f.kind == "melee" or f.kind == "missile" or f.kind == "caster" then
-			out[#out + 1] = f
+	local function add(list, where)
+		for _, it in ipairs(list or {}) do
+			local f = TK.facts(it)
+			if tinkerable(f.kind) then
+				f.where = where
+				out[#out + 1] = f
+			end
 		end
 	end
+	add(W.chosen, "selected")
+	add(GB.worn, "worn")
+	add(W.pack, "pack")
 	return out
 end
+local WHERE = { worn = "worn", pack = "in your pack", selected = "selected" }
 local function piece_names()
 	local names = {}
 	for i, f in ipairs(pieces()) do
-		names[#names + 1] = string.format("%d. %s", i, f.name)
+		names[#names + 1] = string.format("%d. %s (%s)", i, f.name, WHERE[f.where] or f.where)
 	end
 	if #names == 0 then
-		names[1] = "(press Read My Gear)"
+		names[1] = "(press Read My Gear, Read My Packs, or select an item and Plan Selected Item)"
 	end
 	return names
 end
@@ -81,7 +94,7 @@ end
 function W.plan()
 	local f = pieces()[W.picked or 1]
 	if f == nil then
-		W.steps, W.note = {}, "Read your gear first (Read My Gear), then pick a piece."
+		W.steps, W.note = {}, "Read your gear or packs first (Read My Gear, Read My Packs), or select an item in the game and press Plan Selected Item."
 		W.changed = true
 		return
 	end
@@ -132,7 +145,7 @@ function W.gear_rows()
 	local rows = {}
 	for _, f in ipairs(pieces()) do
 		local verdict, why = TK.verdict(f)
-		rows[#rows + 1] = { f.name, f.kind or "?", f.work and string.format("%.1f", f.work) or "?", string.format("%d / 20", f.done),
+		rows[#rows + 1] = { f.name .. (f.where ~= "worn" and (" (" .. (WHERE[f.where] or f.where) .. ")") or ""), f.kind or "?", f.work and string.format("%.1f", f.work) or "?", string.format("%d / 20", f.done),
 			f.imbued and "yes" or "no", f.od and ("OD" .. f.od) or "", { text = verdict, color = verdict == "Good to tinker" and GOOD or verdict == "Careful" and BAD or DIM }, why }
 	end
 	return rows
@@ -146,8 +159,13 @@ function W.refresh()
 	node("tk_plan").rows = W.plan_rows()
 	node("tk_shop").rows = W.shop_rows()
 	node("tk_gear").rows = W.gear_rows()
-	node("tk_note").text = W.note or "Pick a piece you wear, then Plan It."
-	node("tk_piece").options = piece_names()
+	node("tk_note").text = W.note or "Pick a piece, then Plan It. Or select any item in the game and press Plan Selected Item."
+	local names = piece_names()
+	node("tk_piece").options = names
+	local v = names[W.picked or 1] or names[1]
+	if node("tk_piece").value ~= v then
+		node("tk_piece").value = v
+	end
 	local mats = TK.wanted_mats()
 	local names = {}
 	for _, m in ipairs(mats) do
@@ -192,8 +210,10 @@ function W.open()
 				ui.label{ id = "tk_salv_now", text = "", color = DIM },
 				ui.label{ text = "Items of that material are salvaged as they're looted (your Ust makes the bags), and bags of it are kept.", color = DIM } },
 			ui.group{ title = "Plan a Piece",
-				ui.row{ ui.choice{ id = "tk_piece", text = "Piece", options = piece_names(), value = piece_names()[1], grow = 1 },
-					ui.button{ id = "tk_read", text = "Read My Gear" } },
+				ui.row{ ui.choice{ id = "tk_piece", text = "Piece", options = piece_names(), value = piece_names()[1], grow = 1 } },
+				ui.row{ ui.button{ id = "tk_sel", text = "Plan Selected Item" }, ui.button{ id = "tk_read", text = "Read My Gear" },
+					ui.button{ id = "tk_packs", text = "Read My Packs" },
+					ui.label{ text = "Selected: any item you click (pack, trade window, ground).", color = DIM, grow = 1 } },
 				ui.row{ ui.number{ id = "tk_bag", text = "Your bags' workmanship", value = TK.bag_w, min = 1, max = 10, step = 1 },
 					ui.number{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
 					ui.button{ id = "tk_plan_btn", text = "Plan It" } },
@@ -211,7 +231,8 @@ function W.open()
 				ui.label{ text = "Loot rules: items of these materials are salvaged (your Ust makes the bags), and bags of them are kept.", color = DIM } },
 			ui.group{ title = "Your Gear",
 				ui.row{ ui.button{ id = "tk_read2", text = "Read My Gear" },
-					ui.label{ text = "Which of what you wear is worth tinkering. Lower workmanship is easier to tinker.", color = DIM, grow = 1 } },
+					ui.button{ id = "tk_packs2", text = "Read My Packs" },
+					ui.label{ text = "Which of what you wear (and what's in your packs, once read) is worth tinkering. Lower workmanship is easier to tinker.", color = DIM, grow = 1 } },
 				ui.list{ id = "tk_gear", columns = { { title = "Piece", width = 26 }, { title = "Kind", width = 8 }, { title = "Work", width = 5 },
 					{ title = "Tinkers", width = 8 }, { title = "Imbued", width = 7 }, { title = "OD", width = 5 }, { title = "Verdict", width = 15 }, { title = "Why", grow = 1 } }, rows = {}, height = 14 } },
 			ui.group(rules) },
@@ -230,6 +251,60 @@ local function read_gear()
 	end)
 end
 
+-- An item appraised: { name, class, ints, floats }, or nil and why. Inside a task.
+local function appraised(id, name, class)
+	local ok, a = pawait(act.appraise(id))
+	if not ok or type(a) ~= "table" then
+		return nil, tostring(a)
+	end
+	return { id = id, name = name or "?", class = class, ints = a.ints or {}, floats = a.floats or {} }
+end
+-- The weapons, wands and armor in your packs (not worn), appraised. Inside a task.
+function W.read_packs()
+	local me = game.player.id
+	local out = {}
+	for _, it in ipairs(game.inventory.items()) do
+		if (it.wielder == nil or it.wielder ~= me) and tinkerable(TK.facts({ class = it.class, ints = { [28] = 1 } }).kind) then
+			local a = appraised(it.id, it.name, it.class)
+			if a ~= nil then
+				out[#out + 1] = a
+			end
+		end
+	end
+	W.pack = out
+	W.note = string.format("%d weapon%s, wand%s and armor in your packs read. Pick one under Piece.", #out, #out == 1 and "" or "s", #out == 1 and "" or "s")
+	W.changed = true
+end
+-- The item selected in the game (in your pack, on the ground, in a trade window), planned. Inside a task.
+function W.plan_selected()
+	local o = game.selection()
+	if o == nil then
+		W.note = "Select the item in the game first (click it in your pack, a trade window, or on the ground)."
+		W.changed = true
+		return
+	end
+	local a, why = appraised(o.id, o.name, o.class)
+	if a == nil then
+		W.note = "Couldn't examine " .. tostring(o.name) .. ": " .. tostring(why)
+		W.changed = true
+		return
+	end
+	if not tinkerable(TK.facts(a).kind) then
+		W.note = tostring(o.name) .. " isn't a weapon, wand or armor: nothing to tinker."
+		W.changed = true
+		return
+	end
+	-- The newest selected first, and planned at once.
+	for i = #W.chosen, 1, -1 do
+		if W.chosen[i].id == o.id then
+			table.remove(W.chosen, i)
+		end
+	end
+	table.insert(W.chosen, 1, a)
+	W.picked = 1
+	W.plan()
+end
+
 function W.clicked(e)
 	if e.window ~= "tinker" then
 		return false
@@ -237,6 +312,10 @@ function W.clicked(e)
 	local id = e.id
 	if id == "tk_read" or id == "tk_read2" then
 		read_gear()
+	elseif id == "tk_sel" then
+		C.spawn("tinker", W.plan_selected)
+	elseif id == "tk_packs" or id == "tk_packs2" then
+		C.spawn("tinker", W.read_packs)
 	elseif id == "tk_plan_btn" then
 		C.spawn("tinker", W.plan)
 	elseif id == "tk_keep" then

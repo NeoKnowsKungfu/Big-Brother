@@ -1094,6 +1094,18 @@ do
  ok(WIN.tinker.tk_plan.rows[1][2]=="Granite" and WIN.tinker.tk_plan.rows[20][2]=="Fire Opal (FP)","the axe's plan: Granite first, Fire Opal last")
  ok(#WIN.tinker.tk_gear.rows==2,"Your Gear: both pieces with a verdict")
  fire("ui.clicked",{window="tinker",id="tk_keep_off"});pump(3)
+ -- Plan a piece not worn: the selected item (appraised), and what's in the packs
+ do local oap,osel,oinv=act.appraise,game.selection,game.inventory.items
+  act.appraise=function(id) return P(.1,function() if id==601 then return true,{ints={[105]=6,[171]=0,[179]=0,[45]=1024},floats={[152]=1.2},spells={}} elseif id==602 then return true,{ints={[28]=500,[105]=7,[171]=2,[179]=0},floats={}} end;return false,"timeout" end) end
+  game.selection=function() return nil end;fire("ui.clicked",{window="tinker",id="tk_sel"});pump(3);ok(WIN.tinker.tk_note.text:find("Select the item"),"nothing selected: says to select one")
+  game.selection=function() return {id=601,name="Looted Nether Wand",class="WandStaffOrb"} end;fire("ui.clicked",{window="tinker",id="tk_sel"});for _=1,20 do pump(1);if #WIN.tinker.tk_plan.rows>0 and WIN.tinker.tk_note.text:find("Looted") then break end end
+  ok(WIN.tinker.tk_piece.options[1]=="1. Looted Nether Wand (selected)" and WIN.tinker.tk_note.text:find("^Looted Nether Wand") and #WIN.tinker.tk_plan.rows>0,"Plan Selected Item: a wand in the pack planned: "..WIN.tinker.tk_note.text)
+  local onyx=false;for _,r in ipairs(WIN.tinker.tk_plan.rows) do onyx=onyx or r[2]=="Onyx (FP)" end;ok(onyx,"its plan ends with Onyx, foolproof")
+  game.inventory.items=function() return {{id=602,name="Pack Coat",class="Armor"},{id=603,name="Ust",class="Misc"},{id=604,name="Worn Robe",class="Armor",wielder=1}} end
+  fire("ui.clicked",{window="tinker",id="tk_packs"});for _=1,20 do pump(1);if #WIN.tinker.tk_piece.options>=4 then break end end
+  local o=WIN.tinker.tk_piece.options;ok(#o==4 and o[4]=="4. Pack Coat (in your pack)" and o[2]=="2. Chest (worn)","Read My Packs: the pack's armor too: "..table.concat(o,"|"))
+  local g=false;for _,r in ipairs(WIN.tinker.tk_gear.rows) do g=g or r[1]=="Pack Coat (in your pack)" end;ok(g,"and in Your Gear")
+  act.appraise,game.selection,game.inventory.items=oap,osel,oinv;local TW=require("tinkwin");TW.pack,TW.chosen,TW.picked={},{},1 end
  -- The Salvage page: a salvage picked and collected when looting (Onyx, for void wands)
  fire("ui.changed",{window="tinker",id="tk_filter",value="Everything"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows>60 then break end end
  local oi;for i,r in ipairs(WIN.tinker.tk_salvage.rows) do if r[1]:find("^Onyx") then oi=i end end

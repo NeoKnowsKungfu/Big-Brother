@@ -468,7 +468,9 @@ Four tabs of their own:
 
 - **Salvage:** every kind of salvage, what it does, which skill applies it, what it goes on and whether it's an
   imbue. Filter by Armor, Weapons, Casters, Jewelry or Imbues.
-- **Plan a Piece:** pick something you wear and press **Plan It**. Each step shows the salvage, what it does and
+- **Plan a Piece:** pick something you wear and press **Plan It**. Not worn? Select it in the game (in your
+  pack, in a trade window, on the ground) and press **Plan Selected Item**, or press **Read My Packs** to list
+  every weapon, wand and armor in your packs (they show in Your Gear too). Each step shows the salvage, what it does and
   your chance, worked out from your skill, the item's workmanship, the bag's workmanship and how many tinkers
   are already on it (Conquest allows 20; past the 10th the chance is an estimate, marked *est.*).
   - Conquest's way: **tinker first, foolproof imbues last.** Every imbue comes as a foolproof bag, which always
