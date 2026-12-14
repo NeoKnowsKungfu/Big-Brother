@@ -1,3 +1,6 @@
+# 2.9.2: picking a mule (Big Brother 2.9.2, Tank 0.3.0+bb83)
+- Mules: the mule you click in the list stays picked (the list is written again as each mule's place updates, and that dropped your pick, so "Picked Mule Takes This Kind" said to pick one). A line under the list says which mule is picked and what it takes.
+
 # 2.9.1: Pyreal 0.5.0 (Big Brother 2.9.1, Tank 0.3.0+bb83)
 - Checked against Pyreal 0.5.0: nothing a plugin uses changed from 0.5.0-preview.8, so Big Brother and Tank run on it as they are.
 - Pyreal's Plugins page now shows Big Brother's real version (it had said 2.5.3 since then).

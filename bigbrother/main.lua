@@ -358,6 +358,7 @@ local PAGES = {
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
 			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Takes", width = 26 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
 			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
+			label("mule_picked", ACCENT),
 			ui.row{ ui.choice{ id = "mule_kind", text = "Kind", options = MU.KIND_NAMES, value = SUP.mule_kind or MU.KIND_NAMES[1] },
 				ui.button{ id = "mule_takes", text = "Picked Mule Takes This Kind" }, ui.button{ id = "mule_everything", text = "Takes Everything" } },
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
@@ -1120,6 +1121,12 @@ function SUP.show_mules()
 			rows[1] = { "", "", { text = "No mules yet: type a name and press Add, or select your mule and press Add Selected.", color = DIM } }
 		end
 		set_rows("mules", rows)
+		-- The mule picked stays picked when the list is written again (where each was seen changes).
+		local m = MU.list()[SUP.mule_i or 0]
+		if m ~= nil then
+			set("mules", "selected", SUP.mule_i)
+		end
+		set("mule_picked", "text", m and string.format("Picked: %s (takes %s)", m.name, MU.takes_words(m)) or "Click a mule in the list to pick it.")
 		local keep, junk = MU.marked()
 		set("mule_marks", "text", string.format("Marked: %d Keep, %d Junk", keep, junk))
 	end
@@ -3496,7 +3503,11 @@ C.on("ui.selected", function(e)
 			C.say("Find: \"%s\" is on the %s tab%s.", f.text, f.page == "restock" and "Supplies" or (f.page:gsub("^%l", string.upper)), f.box and (", in " .. f.box) or "")
 		end
 	elseif e.id == "mules" then
-		SUP.mule_i = row
+		-- (A list written again can clear its selection: that isn't you un-picking the mule.)
+		if row ~= nil then
+			SUP.mule_i = row
+			MU.changed = true
+		end
 	elseif e.id == "vendors" then
 		SUP.vendor = row
 	elseif e.id == "places" then

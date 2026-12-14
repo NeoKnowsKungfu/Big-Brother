@@ -426,7 +426,8 @@ C.S.marks={["906"]="keep",["901"]="keep"};LOG={};click("mule_run");pump(160);ok(
 full[950]=true;C.S.marks={["906"]="keep"};C.S.mule_full="stop looting, keep hunting";local fo;local oa2=Tk.ask;Tk.ask=function(s,a) if s=="bb_do" and a.what=="full_once" then fo=a.choice;return true,"ok" end return oa2(s,a) end
 LOG={};local res;task.spawn(function() res=MUx.run("your pack is full",true) end);pump(200);ok(MUx.status:find("refused by every mule",1,true) and fo=="stop looting, keep hunting" and MUx.resume==true and has("Your mules are full too"),"every mule full: what you chose for that, then back to hunting: "..MUx.status);Tk.ask=oa2
 -- A mule for jewelry only: it gets the ring, the one for everything the wand.
-full[950]=nil;full[951]=nil;fire("ui.selected",{id="mules",rows={1}});fire("ui.changed",{id="mule_kind",value="Jewelry"});LOG={};click("mule_takes");pump(8)
+full[950]=nil;full[951]=nil;fire("ui.selected",{id="mules",rows={1}});pump(8);ok(N("mule_picked").text:find("Picked: Packrat (takes everything)",1,true) and N("mules").selected==1,"the mule picked is said, and stays picked: "..tostring(N("mule_picked").text))
+fire("ui.selected",{id="mules",rows={}});fire("ui.changed",{id="mule_kind",value="Jewelry"});LOG={};click("mule_takes");pump(8)
 ok(MUx.list()[1].takes and MUx.list()[1].takes[1]=="Jewelry" and N("mules").rows[1][2]=="Jewelry" and N("mules").rows[2][2]=="everything","a mule takes jewelry only: "..table.concat(LOG," | "):sub(1,200))
 C.S.marks={["906"]="keep",["901"]="keep"};C.S.mule_decide="Big Brother's marks";LOG={};click("mule_run");pump(160);ok(has("GIVE 906 TO 951") and has("GIVE 901 TO 950") and not has("GIVE 901 TO 951"),"the ring to the jewelry mule, the wand to the other: "..MUx.status)
 click("mule_everything");ok(MUx.list()[1].takes==nil,"Takes Everything again")
