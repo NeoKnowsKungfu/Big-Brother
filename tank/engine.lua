@@ -676,7 +676,9 @@ end
 -- Answers ok, why. Without the host's journeys, or with them switched off, answers false. Where
 -- only a drop off a ledge leads on (the client's journeys leave a drop to the player), one the body
 -- steps down without falling is taken: walked to, stepped off, and the journey made again.
-local function travel(where, why)
+-- `interrupt()`, when given, stops the journey when something more pressing comes up (a monster
+-- on the way), as walk's does: answered false, "stopped".
+local function travel(where, why, interrupt)
 	if not S.get("NavJourneys") or not host.has("nav.journey") then
 		return false, "no journeys"
 	end
@@ -697,7 +699,19 @@ local function travel(where, why)
 			E.note("learned: %s %s", e.kind, tostring(e.name or e.recall))
 		end,
 	}
+	local watch = interrupt ~= nil and task.every(300, function()
+		if interrupt() then
+			nav.stop()
+		end
+	end) or nil
 	local ok, r = __acx.pawait(nav.path_to(in_dungeon(where), opts))
+	if watch ~= nil then
+		task.cancel(watch)
+		if not ok and r == "stopped" and interrupt() then
+			E.note("journey: stopped for what's on the way (a monster, a corpse, a heal)")
+			return false, "stopped"
+		end
+	end
 	local downs = 0
 	while not ok and downs < STEP_DOWNS do
 		local h, stand, land = drop_of(r)
@@ -3229,6 +3243,11 @@ function carry_on_step()
 	if c == nil or not E.can("nav") then
 		return false
 	end
+	-- A monster on the way (or a kill to loot, or a heal due) is dealt with as when hunting, and
+	-- the way back taken up again after: left to the steps below this one.
+	if interrupt_nav() then
+		return false
+	end
 	-- Hunting standing in one spot (navigation off): back to that spot, the one you started hunting at (or where
 	-- you fell), and on standing there.
 	if not S.get("EnableNav") then
@@ -3245,7 +3264,7 @@ function carry_on_step()
 		E.note("after the death: back to the spot you were hunting at, %d m away", math.floor(ds))
 		local ok, why
 		if ds > 150 then
-			ok, why = travel(spot, "back to your hunting spot")
+			ok, why = travel(spot, "back to your hunting spot", interrupt_nav)
 		end
 		if ds <= 150 or ok then
 			ok, why = walk(spot, 2, interrupt_nav)
@@ -3295,7 +3314,7 @@ function carry_on_step()
 		r ~= nil and (tostring(r.target) .. " can't be seen or heard of") or "no monsters by the lifestone", math.floor(d))
 	local ok, why
 	if d > 150 then
-		ok, why = travel(fell, "back to where you fell")
+		ok, why = travel(fell, "back to where you fell", interrupt_nav)
 	else
 		ok, why = walk(fell, 5, interrupt_nav)
 	end
@@ -3796,6 +3815,10 @@ function far_step()
 		far_fails, hunt_tried = 0, false
 		return false
 	end
+	-- A monster on the way is fought (a kill looted, a heal cast) before going on.
+	if interrupt_nav() then
+		return false
+	end
 	set_state("Travelling")
 	-- Told to hunt somewhere: there. Far from the route: to the hunting place, else (none, or still
 	-- far once there) to the route's nearest waypoint.
@@ -3810,7 +3833,11 @@ function far_step()
 	E.hunt_due = false
 	local ok, r = false, "no place to go"
 	if where ~= nil then
-		ok, r = travel(where, why)
+		ok, r = travel(where, why, interrupt_nav)
+	end
+	if not ok and r == "stopped" then
+		E.hunt_due = hunt_now
+		return true
 	end
 	if ok then
 		far_fails = 0

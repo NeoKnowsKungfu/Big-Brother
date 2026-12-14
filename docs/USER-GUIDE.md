@@ -176,6 +176,8 @@ drag it, then lock it again.
 - **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no
   heal to cast) and casts every buff, and only then goes back out. There's no switch for it: going back
   unbuffed only gets you killed again.
+- **Fights on the way back:** walking or travelling back (to your spot, where you fell, or your route), Tank
+  fights any monster that comes at it, loots the kill and heals as it does while hunting, then goes on.
 - **Keeping on hunting** goes back to:
   - **On a route:** the route.
   - **Following someone:** them. If it can't see them, and their Tank doesn't say where they are, it goes back to

@@ -45,10 +45,11 @@ do
 		follow_target = function() return SEEN end, heard_place = function() return HEARD end,
 		metres_to = function() return D end, choose_target = function(r) return r == 120 and MON or nil end }
 	local NAV = true
+	MON_ON_WAY = false
 	local env2 = setmetatable({ E = E2, S = { get = function(k) if k == "EnableNav" then return NAV end return true end }, os = { clock = function() return T end },
 		set_state = function() end, fight_step = function(t) fought = t end,
 		travel = function(w, why) went = "travel"; return true end, walk = function() went = "walk"; return true end,
-		interrupt_nav = function() end }, { __index = _G })
+		interrupt_nav = function() return MON_ON_WAY end }, { __index = _G })
 	assert(load(chunk, "carry_on", "t", env2))()
 	local step2 = env2.carry_on_step
 	local function reset(route) E2.route = route; E2.fell = { cell = 1, x = 0, y = 0, z = 0 }; E2.carry_on = { since = T }; notes, went, fought = {}, nil, nil end
@@ -70,6 +71,9 @@ do
 	ok(step2() == true and went == "walk" and notes[1]:find("back to the spot you were hunting at, 100 m",1,true), "standing still: walks back to the spot")
 	D = 300; went = nil; ok(step2() == true and went == "walk", "far: a journey, then the last steps on foot")
 	D = 2; ok(step2() == false and E2.carry_on == nil, "there: stands and hunts")
-	NAV = true
+	-- A monster on the way back: left to the fight (no walking on), and the way back kept for after.
+	reset(nil); D = 100; MON_ON_WAY = true; ok(step2() == false and went == nil and E2.carry_on ~= nil, "standing still: a monster on the way is fought first, the way back kept")
+	NAV = true; reset(nil); ok(step2() == false and went == nil and E2.carry_on ~= nil, "back to where it fell: a monster on the way is fought first")
+	MON_ON_WAY = false; ok(step2() == true and went == "walk", "the monster dead: on back")
 	print("carry_on", "pass", pass, "fail", fail)
 end
