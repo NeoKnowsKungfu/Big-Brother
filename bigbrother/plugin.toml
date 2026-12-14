@@ -1,6 +1,6 @@
 id = "com.cyberchrist.bigbrother"
 name = "Big Brother"
-version = "2.9.3"
+version = "2.9.4"
 api = "0.7"
 entry = "main.lua"
 description = "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."

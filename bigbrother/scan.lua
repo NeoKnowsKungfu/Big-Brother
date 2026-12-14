@@ -52,6 +52,12 @@ function S.scan()
 	S.running, S.rows, S.found, S.where = true, {}, 0, where
 	local GB = require("gear")
 	GB.read_char()
+	-- What you wear, to put each item's Legendary cantrips and slot against.
+	if GB.worn == nil then
+		S.status = "Reading what you wear first..."
+		S.changed = true
+		pcall(GB.read_worn)
+	end
 	for i, id in ipairs(ids) do
 		if C.cancelled then
 			break
@@ -81,8 +87,11 @@ function S.scan()
 					blocked[#blocked + 1] = l[1] .. " " .. l[2]
 				end
 			end
+			local L = GB.legendaries(it)
+			local legs, slot = GB.legend_words(L)
 			local row = { name = it.name, loot = kept and loot or "no", wishes = #wishes > 0 and table.concat(wishes, "; ") or "",
-				usable = #blocked == 0 and "Yes" or ("No: " .. table.concat(blocked, ", ")), keep = kept or #wishes > 0, id = id,
+				legs = legs, slot = slot, n_leg = #L.list, n_new = L.new,
+				usable = #blocked == 0 and "Yes" or ("No: " .. table.concat(blocked, ", ")), keep = kept or #wishes > 0 or L.new > 0 or #L.list >= 2, id = id,
 				a = a, it = it, lines = lines, wished = wishes, said = loot, icon = o.icon }
 			if row.keep then
 				S.found = S.found + 1
@@ -95,6 +104,9 @@ function S.scan()
 	C.sort(S.rows, function(x, y)
 		if x.keep ~= y.keep then
 			return x.keep
+		end
+		if x.n_leg ~= y.n_leg then
+			return x.n_leg > y.n_leg
 		end
 		return #x.wishes > #y.wishes
 	end)
@@ -148,6 +160,8 @@ function S.describe(r)
 	end
 	row("Your loot profile", r.said or "?", r.loot ~= "no" and GOODC or nil)
 	row("Meets (Gear Builder)", r.wishes ~= "" and r.wishes or "-")
+	row("Legendary cantrips", r.legs or "-")
+	row("You wear in that slot now", r.slot or "-")
 	row("You can use it", r.usable, r.usable == "Yes" and GOODC or BADC)
 	head("Properties")
 	local ints, floats = a.ints or {}, a.floats or {}
@@ -253,8 +267,8 @@ end
 function S.text()
 	local out = { "Item Scan of " .. tostring(S.where) .. ", " .. os.date("%Y-%m-%d %H:%M"), "" }
 	for _, r in ipairs(S.rows) do
-		out[#out + 1] = string.format("%s%s\n   Loot profile: %s\n   Building towards: %s\n   You can use it: %s", r.keep and "* " or "  ", r.name, r.loot,
-			r.wishes ~= "" and r.wishes or "-", r.usable)
+		out[#out + 1] = string.format("%s%s\n   Loot profile: %s\n   Building towards: %s\n   Legendary cantrips: %s\n   You wear in that slot now: %s\n   You can use it: %s",
+			r.keep and "* " or "  ", r.name, r.loot, r.wishes ~= "" and r.wishes or "-", r.legs or "-", r.slot or "-", r.usable)
 	end
 	return table.concat(out, "\n")
 end
@@ -266,7 +280,7 @@ local GOOD, DIM = "#7CD992", "#A8A29A"
 local function rows()
 	local out = {}
 	for i, r in ipairs(S.rows) do
-		out[i] = { { text = r.name, color = r.keep and GOOD or nil, icon = r.icon }, r.loot, r.wishes, r.usable }
+		out[i] = { { text = r.name, color = r.keep and GOOD or nil, icon = r.icon }, r.loot, r.wishes, r.legs or "", r.slot or "", r.usable }
 	end
 	return out
 end
@@ -275,12 +289,12 @@ function S.open()
 		win:show()
 		return
 	end
-	win = ui.window{ id = "scan", title = "Item Scan: trade bots, chests, vendors", width = 140, height = 54, resizable = true,
+	win = ui.window{ id = "scan", title = "Item Scan: trade bots, chests, vendors", width = 170, height = 54, resizable = true,
 		ui.label{ text = "Open a trade with a bot (or a chest, or a vendor), then Scan. Click an item to see all about it below.", color = DIM },
 		ui.row{ ui.button{ id = "sc_go", text = "Scan" }, ui.button{ id = "sc_exam", text = "Examine Selected" }, ui.button{ id = "sc_select", text = "Select in Game" },
 			ui.button{ id = "sc_save", text = "Save Report" }, ui.button{ id = "sc_close", text = "Close" }, ui.label{ id = "sc_status", text = S.status, grow = 1 } },
-		ui.list{ id = "sc_list", columns = { { title = "Item", grow = 3 }, { title = "Your loot profile", grow = 3 }, { title = "Meets (Gear Builder)", grow = 4 },
-			{ title = "You can use it", grow = 3 } }, rows = rows(), height = 16 },
+		ui.list{ id = "sc_list", columns = { { title = "Item", grow = 3 }, { title = "Your loot profile", grow = 2 }, { title = "Meets (Gear Builder)", grow = 3 },
+			{ title = "Legendary cantrips", grow = 4 }, { title = "You wear in that slot now", grow = 3 }, { title = "You can use it", grow = 2 } }, rows = rows(), height = 16 },
 		ui.list{ id = "sc_detail", columns = { { title = "Examine", width = 34 }, { title = "", grow = 1 } }, rows = S.detail or {}, height = 22 },
 	}
 	win:show()

@@ -62,7 +62,7 @@ function Undo-FirstInstaller {
 
 
 # The Pyreal these plugins were made for, and where its Windows download is.
-$PyrealVersion = '0.5.0-preview.8'
+$PyrealVersion = '0.5.0'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'
@@ -298,6 +298,27 @@ try {
         Unblock-File -LiteralPath $Hints
         Good 'The portal map'
 
+        # Tank's folders for your own loot profiles, routes and metas, made ready, with a shortcut on the desktop,
+        # so there's no hunting for where they go. (Tank comes with its own; these are for yours.)
+        try {
+            $tankData = Join-Path $Root 'plugin-data\network.dereth.tank'
+            foreach ($sub in 'profiles', 'routes', 'metas') {
+                New-Item -ItemType Directory -Path (Join-Path $tankData $sub) -Force | Out-Null
+            }
+            $note = Join-Path $tankData 'Put your files here.txt'
+            if (-not (Test-Path -LiteralPath $note)) {
+                [IO.File]::WriteAllText($note, "Your own files for Tank (and Big Brother) go in these folders:`r`n`r`n  profiles   loot profiles (.utl)`r`n  routes     routes (.nav)`r`n  metas      metas (.met)`r`n`r`nThen pick them in Big Brother (Loot, Nav and Hunt tabs). Tank's own come with it.`r`n", $Utf8)
+            }
+            $sh  = New-Object -ComObject WScript.Shell
+            $lnk = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Tank Files.lnk'))
+            $lnk.TargetPath = $tankData
+            $lnk.Description = 'Where your own loot profiles, routes and metas for Tank go'
+            $lnk.Save()
+            Good 'Tank''s folders for your loot profiles, routes and metas, with a shortcut on your desktop'
+        } catch {
+            Warn ('Tank''s folders could not be made: ' + $_.Exception.Message)
+        }
+
         # The updater: checks GitHub for a newer Big Brother and runs its setup. A shortcut on the desktop.
         try {
             $mine = Join-Path $env:LOCALAPPDATA 'Big Brother Setup'
@@ -324,8 +345,8 @@ try {
         foreach ($id in $Ids) { if ($ids2 -notcontains $id) { throw "$id did not make it onto the plugin list." } }
 
         Write-Host ''
-        Write-Host 'Done. Start Pyreal and open its Plugins screen.' -ForegroundColor Green
-        Write-Host 'It should list Tank 0.3.0+bb83 and Big Brother 2.9.3. Tick both.'
+        Write-Host 'Done. Start Pyreal and log in: Big Brother opens its window and sets Tank up for you.' -ForegroundColor Green
+        Write-Host 'Pyreal''s Plugins screen should list Tank 0.3.0+bb83 and Big Brother 2.9.4, ticked the first time Pyreal sees them. If either is not, tick it.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

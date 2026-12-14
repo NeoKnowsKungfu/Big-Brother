@@ -23,18 +23,23 @@ Throughout, **Good to know** points out limits and surprises.
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.0-preview.8 or newer, the setup offers to download it from Pyreal's GitHub
+3. If you have no Pyreal 0.5.0 or newer, the setup offers to download it from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
-4. Start Pyreal, tick **Tank** and **Big Brother** in the plugin list, and follow the Welcome tab.
-5. **Updating later:** the setup puts **Update Big Brother** on your desktop. Double-click it: it checks GitHub
+4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
+   sees them (if either isn't, tick it). Big Brother opens and sets Tank up for you (a loot profile, your
+   debuffs, pets); then follow the Welcome tab.
+5. **Your own files:** the setup makes Tank's folders for your own loot profiles, routes and metas, and puts
+   **Tank Files** on your desktop to open them. Drop your .utl, .nav and .met files in `profiles`, `routes`
+   and `metas` there, then pick them in Big Brother.
+6. **Updating later:** the setup puts **Update Big Brother** on your desktop. Double-click it: it checks GitHub
    for a newer version, downloads its setup, checks it against GitHub's checksum, and starts it. Close Pyreal and
    press **I**.
 
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.0-preview.8 or newer**.
+- Big Brother needs **Pyreal 0.5.0 or newer**.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -245,7 +250,11 @@ drag it, then lock it again.
 - **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep
   hunting with looting off until there's room.
 - **Item Scan:** reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
-  what matches your loot profile.
+  what matches your loot profile and the Gear Builder. For each item, its **Legendary cantrips**, each marked
+  "new to you" or "you wear one: (where)", and "[not on your list]" for one you haven't asked for; a wand's
+  **OD**; and **what you wear in that slot now**, with its Legendaries, so you can see a swap (an item with two
+  Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
+  or more, are sorted to the top.
 
 **Mules: what you keep to a mule, your junk salvaged**
 - **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing

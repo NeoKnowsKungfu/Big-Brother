@@ -242,6 +242,87 @@ function G.worn_cantrips()
 	end
 	return out
 end
+-- An item's Legendary cantrips against what you wear, its OD (a wand), and what you wear in its slot now, for
+-- Item Scan: { list = { { name, worn = { item names } or nil, wanted }, ... }, new = count not worn, od, slot = { { name,
+-- legendaries } } or nil (nil: its slot unknown) }. `it` is { class, ints, floats, spells (names) }.
+function G.legendaries(it)
+	local out = { list = {}, new = 0 }
+	local want = G.wants()
+	local worn_by = {}
+	for _, w in ipairs(G.worn or {}) do
+		for _, sp in ipairs(w.spells) do
+			if string.find(sp, "^Legendary ") then
+				worn_by[sp] = worn_by[sp] or {}
+				table.insert(worn_by[sp], w.name)
+			end
+		end
+	end
+	local function wanted(sp)
+		for _, e in ipairs(G.catalog_all()) do
+			if want[e[1]] and string.find(sp, "^Legendary " .. e[2]) ~= nil then
+				return true
+			end
+		end
+		return false
+	end
+	for _, sp in ipairs(it.spells or {}) do
+		local rest = string.match(sp, "^Legendary (.+)$")
+		if rest ~= nil then
+			local w = worn_by[sp]
+			out.list[#out.list + 1] = { name = rest, worn = w, wanted = wanted(sp) }
+			if w == nil then
+				out.new = out.new + 1
+			end
+		end
+	end
+	local ok, od = pcall(function() return require("tinker").od(it) end)
+	out.od = ok and od or nil
+	-- Its slot: where it can be worn (ValidLocations), against where each worn item is (CurrentWieldedLocation).
+	local can = tonumber((it.ints or {})[9])
+	if can ~= nil and can ~= 0 and G.worn ~= nil then
+		out.slot = {}
+		for _, w in ipairs(G.worn) do
+			local at = tonumber(w.ints[10])
+			if at ~= nil and at ~= 0 and bit32.band(at, can) ~= 0 then
+				local legs = {}
+				for _, sp in ipairs(w.spells) do
+					local rest = string.match(sp, "^Legendary (.+)$")
+					if rest ~= nil then
+						legs[#legs + 1] = rest
+					end
+				end
+				out.slot[#out.slot + 1] = { name = w.name, legendaries = legs }
+			end
+		end
+	end
+	return out
+end
+-- The same in words: the Legendaries column, and the In That Slot Now one.
+function G.legend_words(L)
+	local parts = {}
+	for _, l in ipairs(L.list) do
+		parts[#parts + 1] = l.name .. (l.worn and (" (you wear one: " .. table.concat(l.worn, ", ") .. ")") or " (new to you)")
+			.. (l.wanted and "" or " [not on your list]")
+	end
+	local legs = #L.list == 0 and "none" or string.format("%d: %s", #L.list, table.concat(parts, "; "))
+	if L.od ~= nil then
+		legs = string.format("OD%d%s. %s", L.od, L.od >= 5 and " (worth tinkering)" or "", legs)
+	end
+	local slot
+	if L.slot == nil then
+		slot = "-"
+	elseif #L.slot == 0 then
+		slot = "nothing worn there"
+	else
+		local p = {}
+		for _, w in ipairs(L.slot) do
+			p[#p + 1] = w.name .. (#w.legendaries > 0 and (" (" .. table.concat(w.legendaries, ", ") .. ")") or " (no Legendary)")
+		end
+		slot = table.concat(p, "; ")
+	end
+	return legs, slot
+end
+
 G.CSHOW = { "Still looking for", "Wanted", "Worn", "Every one" }
 G.cshow = G.CSHOW[1]
 -- The Legendary Cantrips list's rows, and the names behind them.

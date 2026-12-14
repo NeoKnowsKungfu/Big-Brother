@@ -1,3 +1,7 @@
+# 2.9.4: Item Scan for swaps; an easier first install (Big Brother 2.9.4, Tank 0.3.0+bb83)
+- Item Scan: each item's Legendary cantrips, each "new to you" or "you wear one" (and where), a wand's OD, and what you wear in that slot now with its Legendaries, so a better piece or a swap shows. Items with a Legendary you don't wear, or two or more, come first.
+- Setup: offers Pyreal 0.5.0 to anyone without it, makes Tank's folders for your own loot profiles, routes and metas, and puts a Tank Files shortcut on your desktop.
+
 # 2.9.3: mules take as many kinds as you tick (Big Brother 2.9.3, Tank 0.3.0+bb83)
 - Mules: a tick box for each kind of item, for the mule picked. Tick as many as it should take (Weapons and Wands together, say); none ticked means everything.
 

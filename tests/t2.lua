@@ -667,8 +667,12 @@ fire("ui.changed",{id="goal_skill",value="Void Magic"});pump(5);ok(N("goal_head"
 local otr=trade;trade={info=function() return {partner_name="Bot Bob",theirs={901,802}} end};local w1,w2=#W+1,#W+2;W[w1]=O{id=901,name="Big Wand",class="WandStaffOrb"};W[w2]=O{id=802,name="Nether Wand",class="WandStaffOrb"}
 LOG={};click("scan_open");fire("ui.clicked",{window="scan",id="sc_go"});pump(12);local SW=WIN.scan;local sr=SW.sc_list.rows
 ok(has("SHOW scan") and #sr==2 and SW.sc_status.text:find("the trade with Bot Bob: 2 items",1,true),"scan: the trade's items: "..SW.sc_status.text)
-local nw;for _,r in ipairs(sr) do if r[1].text=="Nether Wand" then nw=r end end;ok(nw and nw[3]:find("Caster with a slayer",1,true) and nw[4]=="Yes","scan: wishes met and usable")
-local bw;for _,r in ipairs(sr) do if r[1].text=="Big Wand" then bw=r end end;ok(bw and bw[4]:find("No: Wield: Void Magic",1,true),"scan: what stops you")
+local nw;for _,r in ipairs(sr) do if r[1].text=="Nether Wand" then nw=r end end;ok(nw and nw[3]:find("Caster with a slayer",1,true) and nw[6]=="Yes","scan: wishes met and usable")
+ok(nw[4]:find("OD1",1,true) and nw[4]:find("1: Spirit Thirst (you wear one: Nether Wand)",1,true),"scan: the wand's OD and its Legendary, worn already: "..tostring(nw[4]))
+local bw;for _,r in ipairs(sr) do if r[1].text=="Big Wand" then bw=r end end;ok(bw and bw[6]:find("No: Wield: Void Magic",1,true),"scan: what stops you")
+do local GBm=require("gear");local ow=GBm.worn;GBm.worn={{name="Old Ring",ints={[10]=0x40000},floats={},spells={"Legendary Focus"}},{name="Chest",ints={[10]=0x200},floats={},spells={"Legendary Acid Ward"}}}
+local L=GBm.legendaries({class="Jewelry",ints={[9]=0xC0000},floats={},spells={"Legendary Focus","Legendary Willpower","Minor Strength"}});local legs,slot=GBm.legend_words(L)
+ok(#L.list==2 and L.new==1 and legs:find("2: Focus (you wear one: Old Ring); Willpower (new to you)",1,true) and slot=="Old Ring (Focus)","scan: two Legendaries on a ring, one new, against the ring you wear: "..legs.." / "..slot);GBm.worn=ow end
 fire("ui.selected",{window="scan",id="sc_list",rows={1}});pump(3);local DT=SW.sc_detail.rows;local function dt(w) for _,r in ipairs(DT) do local c=type(r[1])=="table" and r[1].text or r[1];if c==w then return r end end end
 ok(dt("Properties") and dt("Requirements") and dt("Every other number the game sent") and dt("Your loot profile"),"scan: examine a row: "..#DT)
 local osel2=game.selection;game.selection=function() return {id=802,name="Nether Wand"} end;fire("ui.clicked",{window="scan",id="sc_exam"});pump(3);DT=SW.sc_detail.rows;ok(dt("Damage type") and (dt("Damage type")[2]=="Nether" or (type(dt("Damage type")[2])=="table" and dt("Damage type")[2].text=="Nether")) and dt("Caster damage bonus"),"scan: examine the selected item");game.selection=osel2
