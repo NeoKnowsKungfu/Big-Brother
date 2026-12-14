@@ -486,6 +486,7 @@ local PAGES = {
 				ui.list{ id = "dafuq_list", columns = { { title = "Time", width = 9 }, { title = "What happened", grow = 1 } }, rows = {}, height = 14 },
 				ui.row{ ui.button{ id = "body_to", text = "Go to Body" }, ui.button{ id = "body_arrow", text = "Point the Arrow" }, ui.button{ id = "body_marks", text = "Mark All Bodies" },
 					ui.button{ id = "dafuq_print", text = "Print to Chat" }, ui.button{ id = "dafuq_save", text = "Save to File" } },
+				ui.row{ ui.label{ id = "dafuq_tip", text = "", color = WARN, grow = 1 }, ui.button{ id = "dafuq_apply", text = "Use the Suggestion" } },
 				hint("Each death also shows where its body is, indoors too, and whether you've opened it yet. When you die, Big Brother keeps the last 45 seconds of combat and game text with your health, stamina and mana, and sums up who hit you and how hard. The last five deaths are kept (the whole story for the last two), and Collect Logs includes them.")),
 		}
 	end },
@@ -1108,6 +1109,9 @@ function SUP.show_dafuq()
 	end
 	SUP.dq_i = math.max(1, math.min(#all, SUP.dq_i))
 	local d = all[SUP.dq_i]
+	-- (The suggestion follows your settings as you change them: a few dozen numbers a death, cheap.)
+	local tip = DQ.advice()
+	set("dafuq_tip", "text", tip and ("Suggestion: " .. tip.text) or "")
 	local key = tostring(#all) .. d.when .. SUP.dq_i
 	if key == SUP.dq_shown and not DQ.changed then
 		return
@@ -2840,6 +2844,21 @@ local CLICKS = {
 		else
 			C.say(any and "Marked %d bodies (on the map, only those outdoors). Clear Marks on the Quests tab takes them down." or "Pyreal can't draw marks here.", n)
 		end
+	end,
+	dafuq_apply = function()
+		local tip = DQ.advice()
+		if tip == nil or tip.pct == nil then
+			C.say("DAFUQ: nothing to set from your last deaths%s", tip and (": " .. tip.text) or ".")
+			return
+		end
+		C.S.bb_escape, C.S.bb_escape_pct, C.S.bb_escape_times = true, tip.pct, tip.times
+		C.save()
+		set("bb_escape", "value", true)
+		set("bb_escape_pct", "value", tip.pct)
+		set("bb_escape_times", "value", tip.times)
+		DQ.changed = true
+		pcall(SUP.show_dafuq)
+		C.say("Get out of a fight I'm losing: on, at %d%%, %d time%s in 2 minutes (%s).", tip.pct, tip.times, tip.times == 1 and "" or "s", C.S.bb_escape_how or "/ls")
 	end,
 	dafuq_newer = function() SUP.dq_i = SUP.dq_i - 1; pcall(SUP.show_dafuq) end,
 	dafuq_older = function() SUP.dq_i = SUP.dq_i + 1; pcall(SUP.show_dafuq) end,

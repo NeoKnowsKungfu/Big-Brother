@@ -743,6 +743,18 @@ local n=#W+1;W[n]=O{id=96,name="Corpse of "..ME.name,class="Corpse",position={ce
 ok(DQ.deaths()[1].body.opened and DQ.text(1)[2]:find("you opened it",1,true),"dafuq: opening the body marks it")
 local ofar=DQ.deaths()[1].body;ofar.opened=nil;W[n]=O{id=97,name="Corpse of "..ME.name,class="Corpse",position={cell=bd.at.cell+0x10000,x=0,y=0,z=0}};fire("inventory.container_opened",{id=97});W[n]=nil;ok(not ofar.opened,"dafuq: another body elsewhere isn't this one")
 LOG={};click("body_marks");ok(has("No unopened bodies known") or has("Marked 1 bodies") or has("can't draw marks"),"dafuq: mark all bodies: "..table.concat(LOG," | "):sub(1,200))
+do local all=DQ.deaths();local saved={};for k,v in ipairs(all) do saved[k]=v end
+ local function hp(t) local o={} for _,x in ipairs(t) do o[#o+1]=x end return o end
+ -- a slow fall: 100 for a while, a dip to 50 and back, then down over 12 seconds
+ local slow=hp({100,100,100,90,70,40,60,80,100,100,95,85,75,65,55,45,40,35,30,22,15,8,0})
+ for k=#all,1,-1 do all[k]=nil end;all[1]={when="x",summary={},hp=slow};C.S.bb_escape=false;C.S.bb_mode=false
+ local t=DQ.advice();ok(t and t.pct==45 and t.times==2 and t.text:find("turn on Get out of a fight",1,true) and t.text:find("Big Brother Mode",1,true),"dafuq advice: escape off: turn it on at a mark that leaves time: "..tostring(t and t.text))
+ C.S.bb_escape,C.S.bb_escape_pct,C.S.bb_escape_times=true,10,5;t=DQ.advice();ok(t and t.pct==45 and t.text:find("wouldn't have caught",1,true),"dafuq advice: set too low: a new value: "..tostring(t and t.text))
+ DQ.changed=true;pump(3);ok(N("dafuq_tip").text:find("^Suggestion:"),"dafuq advice: shown on the Hunt tab");LOG={};click("dafuq_apply");ok(C.S.bb_escape_pct==45 and C.S.bb_escape_times==2 and N("bb_escape_pct").value==45 and has("on, at 45"),"dafuq advice: used")
+ C.S.bb_mode=true;t=DQ.advice();ok(t==nil,"dafuq advice: nothing more to say once it would catch it: "..tostring(t and t.text))
+ all[2]={when="y",summary={},hp=hp({100,100,100,100,100,100,100,100,60,20,0})};C.S.bb_escape=false;t=DQ.advice();ok(t and t.pct==45 and t.text:find("1 of them went from full to dead",1,true),"dafuq advice: a too-fast death among them doesn't set the mark: "..tostring(t and t.text));all[2]=nil
+ all[1].hp=hp({100,100,100,100,100,100,100,100,60,20,0});t=DQ.advice();ok(t and t.pct==nil and t.text:find("too fast for any recall",1,true),"dafuq advice: full to dead in seconds: fight closer: "..tostring(t and t.text))
+ for k=#all,1,-1 do all[k]=nil end;for k,v in ipairs(saved) do all[k]=v end;C.S.bb_escape,C.S.bb_mode=false,false end
 local ok_go=pcall(function() fire("ui.clicked",{id="body_to"});pump(2);C.cancel();pump(5) end);ok(ok_go,"dafuq: go to body runs") end
 LOG={};click("bb_reload");pump(2);ok(has("CMD /plugin reload com.cyberchrist.bigbrother"),"reload big brother");fire("ui.changed",{id="search_q",value="zzzqqq"});pump(12);ok(N("search_results").rows[1][1]:find("Nothing found",1,true),"find: nothing");fire("ui.changed",{id="search_q",value="big brain"});pump(12);local bb=false;for _,r in ipairs(N("search_results").rows) do bb=bb or (type(r[1])=="string" and r[1]:find("Big Brain Mode",1,true)~=nil) end;ok(bb,"find: big brain");fire("ui.changed",{id="search_q",value="attack range"});pump(12);local ar=false;for _,r in ipairs(N("search_results").rows) do ar=ar or (r[1]=="Attack range (m)" and r[2]:find("^Hunt")~=nil) end;ok(ar,"find: Tank's controls too");files.package=ofp4 end
 do files.save_data=function(p,t) DISK[p]=t;return true end;LOG={};click("contact");click("collect_logs");pump(8);local f;for k,v in pairs(DISK) do if k:find("^big%-brother%-report%-") then f=v end end

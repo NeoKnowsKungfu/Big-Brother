@@ -188,8 +188,13 @@ function DQ.died()
 		table.remove(timeline, 1)
 	end
 	local summary = DQ.summary(lines, vit)
+	-- Your health a second, oldest first, for the advice (a few dozen numbers: kept for every death).
+	local hp = {}
+	for _, v in ipairs(vit) do
+		hp[#hp + 1] = v.h
+	end
 	local d = deaths()
-	table.insert(d, 1, { when = os.date("%Y-%m-%d %H:%M:%S"), summary = summary, lines = timeline })
+	table.insert(d, 1, { when = os.date("%Y-%m-%d %H:%M:%S"), summary = summary, lines = timeline, hp = hp })
 	while #d > KEEP do
 		table.remove(d)
 	end
@@ -201,6 +206,93 @@ function DQ.died()
 	DQ.write(d)
 	DQ.changed = true
 	C.say("DAFUQ: %s. The whole story is at the bottom of the Hunt tab.", (summary[1] or "you died"))
+	local tip = DQ.advice()
+	if tip ~= nil then
+		C.say("DAFUQ: %s", tip.text)
+	end
+end
+
+-- Advice from the last deaths: what "Get out of a fight I'm losing" (Hunt tab, Big Brother Mode box) should be set
+-- to, to have caught them, or that it can't, and Big Brother Mode if it's off. From each death's health a
+-- second: the health a recall's time (LEAD seconds) before the end is the mark that leaves time to get out, and the
+-- dips under it are how many times to ask for. Answers { text, pct, times } (pct nil: nothing to set), or nil
+-- when there's nothing to say.
+DQ.LEAD = 6
+DQ.LOOK = 3
+local function dips(hp, mark, upto)
+	local n, under = 0, false
+	for i = 1, upto do
+		local h = hp[i]
+		if h ~= nil and h < mark and not under then
+			n, under = n + 1, true
+		elseif h ~= nil and h >= mark + 15 then
+			under = false
+		end
+	end
+	return n
+end
+function DQ.advice()
+	local all = deaths()
+	local need, fast, used, many, quick = 0, 0, 0, 0, 0
+	for i = 1, math.min(DQ.LOOK, #all) do
+		local hp = all[i].hp
+		if type(hp) == "table" and #hp > DQ.LEAD then
+			used = used + 1
+			local at = hp[#hp - DQ.LEAD] or 100
+			-- (A death from full in a few seconds no mark could catch: told of, but it doesn't set the mark.)
+			if at >= 90 then
+				quick = quick + 1
+			else
+				need = math.max(need, at)
+			end
+			-- Full to dead: the seconds since health was last 95% or more.
+			local secs = 0
+			for j = #hp, 1, -1 do
+				if hp[j] >= 95 then
+					break
+				end
+				secs = secs + 1
+			end
+			fast = math.max(fast, secs)
+		end
+	end
+	if used == 0 then
+		return nil
+	end
+	local S = C.S
+	local also = not S.bb_mode and " Big Brother Mode (same box) also heals earlier and pulls fewer when you keep dying in one place." or ""
+	local deaths_words = used == 1 and "your last death" or string.format("your last %d deaths", used)
+	if quick == used then
+		return { text = string.format("in %s you went from full health to dead in about %d seconds: too fast for any recall to get you out. Fight closer (a shorter Attack range pulls fewer at once).%s", deaths_words, fast, also) }
+	end
+	-- The mark: rounded up to the next 5, kept between 20% and 70%.
+	local pct = math.max(20, math.min(70, 5 * math.ceil((need + 1) / 5)))
+	-- More than one dip under the mark before the end, in any of them: twice (a single spike won't send you home).
+	for i = 1, math.min(DQ.LOOK, #all) do
+		local hp = all[i].hp
+		if type(hp) == "table" and #hp > DQ.LEAD and dips(hp, pct, #hp - DQ.LEAD) >= 2 then
+			many = many + 1
+		end
+	end
+	local times = many > 0 and 2 or 1
+	local too = quick > 0 and string.format(" (%d of them went from full to dead too fast for any recall: a shorter Attack range helps there.)", quick) or ""
+	if S.bb_escape then
+		-- Would what's set have got out in time, each death?
+		local caught = true
+		for i = 1, math.min(DQ.LOOK, #all) do
+			local hp = all[i].hp
+			if type(hp) == "table" and #hp > DQ.LEAD and (hp[#hp - DQ.LEAD] or 100) < 90 then
+				caught = caught and dips(hp, S.bb_escape_pct or 35, #hp - DQ.LEAD) >= (S.bb_escape_times or 2)
+			end
+		end
+		if caught then
+			return also ~= "" and { text = string.sub(also, 2) } or nil
+		end
+		return { pct = pct, times = times, text = string.format("Get out of a fight is set to %d%%, %d time%s: that wouldn't have caught %s. %d%%, %d time%s would have, with time to recall (Hunt tab, DAFUQ: Use the Suggestion).%s%s",
+			S.bb_escape_pct or 35, S.bb_escape_times or 2, (S.bb_escape_times or 2) == 1 and "" or "s", deaths_words, pct, times, times == 1 and "" or "s", too, also) }
+	end
+	return { pct = pct, times = times, text = string.format("turn on Get out of a fight I'm losing (Hunt tab, Big Brother Mode box) at %d%%, %d time%s: in %s your health was still about %d%% %d seconds before the end, time enough to recall (Hunt tab, DAFUQ: Use the Suggestion).%s%s",
+		pct, times, times == 1 and "" or "s", deaths_words, need, DQ.LEAD, too, also) }
 end
 
 -- A death as text lines, for chat, a file or Collect Logs.
@@ -212,6 +304,10 @@ function DQ.text(i)
 	local out = { "DAFUQ: died " .. d.when, DQ.body_words(d) }
 	for _, l in ipairs(d.summary or {}) do
 		out[#out + 1] = l
+	end
+	local tip = (i or 1) == 1 and DQ.advice() or nil
+	if tip ~= nil then
+		out[#out + 1] = "Suggestion: " .. tip.text
 	end
 	out[#out + 1] = ""
 	for _, l in ipairs(d.lines or {}) do

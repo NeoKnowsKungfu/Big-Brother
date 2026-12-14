@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.12.5"
+C.VERSION = "2.13.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb96"
 C.TANK = "network.dereth.tank"

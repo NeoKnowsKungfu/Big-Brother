@@ -219,7 +219,12 @@ drag it, then lock it again.
 - **Where each death's body is:** coordinates and the nearest town outdoors, or the dungeon indoors, and
   whether you've opened it yet.
 - **Go to Body**, **Point the Arrow** and **Mark All Bodies** (map, radar and world).
-- **Print to Chat** and **Save to File**. Collect Logs includes them too.
+- **Print to Chat** and **Save to File**.
+- **Suggestion:** from your health second by second in your last three deaths, DAFUQ says whether **Get out of
+  a fight I'm losing** would have saved you, and what to set it to if not: the health you still had about 6
+  seconds (a recall's time) before the end, and twice if your health dipped that low more than once. **Use the
+  Suggestion** sets it. A death that went from full health to dead faster than any recall is told apart (a
+  shorter Attack range helps there), and Big Brother Mode is suggested when it's off. Collect Logs includes them too.
 
 **Good to know**
 - If Big Brother can't get you ready (buffing is off or fails, or your health won't come up), it **doesn't run

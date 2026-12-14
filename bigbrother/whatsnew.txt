@@ -1,3 +1,6 @@
+# 2.13: DAFUQ suggests how to get out in time (Big Brother 2.13.0)
+- DAFUQ looks at your health second by second in your last three deaths and says what Get out of a fight I'm losing should be set to (or to turn it on): the health you still had a recall's time before the end, and how many dips. Use the Suggestion (Hunt tab, DAFUQ) sets it. Deaths too fast for any recall are told apart, and Big Brother Mode is suggested when it's off. In chat when you die, in the DAFUQ box, and in reports.
+
 # 2.12.5: every Tank loop minds the time (Big Brother 2.12.5, Tank 0.3.0+bb96)
 - The last of Tank's loops that didn't (the loot file's editing, the metas Big Brother builds, spells, Tank's services and window) now go through Tank's time-budget layer too: each looks at Pyreal's clock as it goes and waits for the next frame when the time is nearly up.
 
