@@ -2086,7 +2086,7 @@ local function fight_step(target)
 		-- health tracker go on, so one that can't be killed is given up on, not fought for ever. (BigBrother.)
 		local was = attacked[target.id]
 		local again = was ~= nil and was.since ~= nil and os.clock() - was.at < 30
-		E.target = { id = target.id, name = target.name, since = again and was.since or os.clock(),
+		E.target = { id = target.id, name = target.name or "a monster", since = again and was.since or os.clock(),
 			hp = again and was.hp or nil, hp_at = again and was.hp_at or nil }
 		E.note("target %s (%.1f m)%s", target.name, target:distance() or -1,
 			again and string.format(", again (%d s on it)", math.floor(os.clock() - was.since)) or "")

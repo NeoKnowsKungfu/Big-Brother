@@ -1668,7 +1668,7 @@ local function tank_command(args, words)
 	elseif w == "cancelforcebuff" then
 		chat.print("[Tank] " .. buffs.cancel_force())
 	elseif w == "status" or w == nil then
-		chat.print(string.format("[Tank] %s%s%s. %s", E.state, E.target and (" on " .. E.target.name) or "",
+		chat.print(string.format("[Tank] %s%s%s. %s", tostring(E.state), E.target and (" on " .. tostring(E.target.name or "a monster")) or "",
 			metas.meta and (", meta " .. tostring(metas.name) .. " in " .. tostring(metas.meta.state)) or "", E.tally_text()))
 	elseif w == "log" then
 		local n = tonumber(words[2]) or 10

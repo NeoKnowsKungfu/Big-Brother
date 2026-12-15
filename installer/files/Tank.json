@@ -1,1 +1,35 @@
-{"id": "network.dereth.tank", "source": "file", "release": {"name": "Tank", "version": "0.3.0+bb98", "api": "0.7", "sha256": "93c2229533e4b005d322084f44aae36a2cc47b53168b944fdbf0df93693b42df", "permissions": ["act.interactive", "auto.buff", "auto.combat", "auto.craft", "auto.heal", "auto.loot", "auto.nav", "auto.social", "auto.support", "auto.trade", "auto.vendor", "chat.send", "messages", "peers.local"], "domains": [], "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.", "authors": ["Dereth"], "homepage": "", "released": "", "notes": "", "size": 299965}}
+{
+  "id": "network.dereth.tank",
+  "source": "file",
+  "release": {
+    "name": "Tank",
+    "version": "0.3.0+bb99",
+    "api": "0.7",
+    "sha256": "603aa4671ac4c13076d69db7537248328abc59d897f8b7b7785dbfeb65f35554",
+    "permissions": [
+      "act.interactive",
+      "auto.buff",
+      "auto.combat",
+      "auto.craft",
+      "auto.heal",
+      "auto.loot",
+      "auto.nav",
+      "auto.social",
+      "auto.support",
+      "auto.trade",
+      "auto.vendor",
+      "chat.send",
+      "messages",
+      "peers.local"
+    ],
+    "domains": [],
+    "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
+    "authors": [
+      "Dereth"
+    ],
+    "homepage": "",
+    "released": "",
+    "notes": "",
+    "size": 299985
+  }
+}

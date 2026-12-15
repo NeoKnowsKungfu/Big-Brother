@@ -1,1 +1,38 @@
-{"id": "com.cyberchrist.bigbrother", "source": "file", "release": {"name": "Big Brother", "version": "2.13.5", "api": "0.7", "sha256": "f9846cb7525fc0e7c13acd4266681ea5e9a496a6a59b01e87dfc4125453ef98c", "permissions": ["act.interactive", "auto.buff", "auto.combat", "auto.craft", "auto.heal", "auto.loot", "auto.nav", "auto.support", "auto.trade", "auto.vendor", "chat.filter", "chat.send", "net.http", "plugins.call", "session.control"], "domains": ["api.github.com"], "description": "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.", "authors": ["CyberChrist"], "homepage": "", "released": "", "notes": "", "size": 1055342}}
+{
+  "id": "com.cyberchrist.bigbrother",
+  "source": "file",
+  "release": {
+    "name": "Big Brother",
+    "version": "2.13.6",
+    "api": "0.7",
+    "sha256": "b759335a0a75a236608842617e006812429d169824fc4513e4dacad5fe09723e",
+    "permissions": [
+      "act.interactive",
+      "auto.buff",
+      "auto.combat",
+      "auto.craft",
+      "auto.heal",
+      "auto.loot",
+      "auto.nav",
+      "auto.support",
+      "auto.trade",
+      "auto.vendor",
+      "chat.filter",
+      "chat.send",
+      "net.http",
+      "plugins.call",
+      "session.control"
+    ],
+    "domains": [
+      "api.github.com"
+    ],
+    "description": "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
+    "authors": [
+      "CyberChrist"
+    ],
+    "homepage": "",
+    "released": "",
+    "notes": "",
+    "size": 1055483
+  }
+}

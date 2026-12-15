@@ -1,3 +1,6 @@
+# 2.13.6: no more "window:1057" errors (Big Brother 2.13.6, Tank 0.3.0+bb99)
+- Tank's window no longer fails with "attempt to concatenate string with nil" when it targets a monster whose name the game hasn't sent yet (or one that just vanished). It shows "a monster" until the name arrives. Tank's /tank status line had the same fault and is fixed too.
+
 # 2.13.5: your weapons stay with you (Big Brother 2.13.5)
 - A mule run never gives away or salvages what you fight with, even while it's in your pack: Tank's usual weapon, wand, offhand and ammo, and every weapon in the Monsters list (Tank takes them up and puts them away as it fights). Before, only what you were wearing or wielding at that moment was safe.
 - Mark Selected Mine (Loot tab, Mules): an item you keep on you, never given or salvaged, whatever the loot profile says. A run says which of your things it kept back.

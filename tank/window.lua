@@ -1054,7 +1054,7 @@ function W.refresh(E)
 		return
 	end
 	win:get("run_meta").text = m and string.format("Meta %s, in state %s", tostring(metas.name), tostring(m.state)) or "No meta"
-	win:get("state").text = E.state .. (E.target and (" " .. E.target.name) or "")
+	win:get("state").text = tostring(E.state) .. (E.target and (" " .. tostring(E.target.name or "a monster")) or "")
 	win:get("vitals").text = E.vitals_text()
 	local t = E.tally
 	win:get("tally").text = string.format("Kills %d  Deaths %d  Looted %d  Kept %d  Stuck %d  Buffs %d", t.kills,
