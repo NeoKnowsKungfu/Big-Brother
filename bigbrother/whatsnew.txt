@@ -1,3 +1,7 @@
+# 2.13.7: enlighten with /enl (Big Brother 2.13.7)
+- Enlighten Now (and Enlighten automatically) types /enl and answers Yes to its cost, as Conquest does it: no trip to the Font. It goes to the Font only if /enl asks nothing, in case later enlightenments still need it.
+- The Enlightenment checklist shows what /enl costs (1,000,000 luminance and 100 Conquest Coins for the 1st) and counts that luminance before it starts. If the server says no after Yes (short of coins, say), Big Brother stops and says why.
+
 # 2.13.6: no more "window:1057" errors (Big Brother 2.13.6, Tank 0.3.0+bb99)
 - Tank's window no longer fails with "attempt to concatenate string with nil" when it targets a monster whose name the game hasn't sent yet (or one that just vanished). It shows "a monster" until the name arrives. Tank's /tank status line had the same fault and is fixed too.
 

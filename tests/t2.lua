@@ -853,7 +853,7 @@ W[#W+1]=O{id=880,name="Nalicana",class="Npc",_d=2};W[#W+1]=O{id=881,name="Token 
 local TOK=false;game.inventory.items=function() local o=oinv();if TOK then o[#o+1]={id=881,name="Token of the Aura of Valor"} end;return o end
 local said={};act.confirm=function(q,y) said[#said+1]=tostring(y);if y then PI[333]=5;ME.luminance.earned=ME.luminance.earned-300000 end;return P(.1,function() return true end) end
 items=setmetatable({move=function(id) return P(.2,function() L("MOVE "..id);TOK=true;return true end) end,give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);TOK=false;task.after(300,function() fire("game.confirm",{question=9,type="yes_no",after="give",text="Do you wish to spend 300,000 Luminance to increase your Aura of Valor?"}) end);return true end) end},{__index=oitems})
-N("tabs").selected=11;pump(10);ok(N("en_checks") and #N("en_checks").rows==5,"the Font's five checks listed")
+N("tabs").selected=11;pump(10);ok(N("en_checks") and #N("en_checks").rows==6,"the six checks listed, /enl's cost among them")
 LOG={};click("en_buy");pump(80);ok(has("MOVE 881") and has("GIVE 881 TO 880") and PI[333]==5 and said[1]=="true","an aura bought: token picked up, handed to Nalicana, Yes to the luminance: "..table.concat(LOG," | "):sub(1,300))
 ok(ENx.status:find("1 aura ranks bought, then stopped",1,true) and ENx.status:find("Specialization costs 350000",1,true),"stops when the luminance runs out: "..ENx.status)
 LOG={};click("en_go");pump(2);ok(has("Press it again within 10 seconds") and not ENx.running,"Enlighten Now asks for a second press");C.cancel();pump(3)
@@ -862,6 +862,24 @@ do local oc=PI[390];PI[390]=0;PI[287]=0;ME.level=299;local okk,why=ENx.ready();o
  ME.level=300;local rows=ENx.checks();ok(rows[3][3]==true and rows[3][2]=="not needed yet" and not tostring(select(2,ENx.ready())):find("Master",1,true),"no Master needed for the 1st enlightenment")
  PI[390]=9;okk,why=ENx.ready();ok(not okk and tostring(why):find("Master",1,true) and ENx.checks()[3][3]==false,"the 10th asks for Master: "..tostring(why))
  PI[390]=oc;PI[287]=1001 end
+-- Conquest's /enl: a Yes/No with the cost, no trip to the Font; the Font only when /enl asks nothing.
+do local Q1="Enlightening to level 1 will cost:\n- 1,000,000 Luminance\n- 100 Conquest Coins\n\nAre you sure you want to enlighten?"
+ C.S.enl_cost=nil;ok(ENx.answer(Q1)==false,"/enl's question: No unless Big Brother means to enlighten")
+ local c=C.S.enl_cost;ok(c and c.level==1 and c.lum==1000000 and c.coins==100,"/enl's cost read: "..tostring(c and c.lum).." "..tostring(c and c.coins))
+ ENx.armed=true;ok(ENx.answer(Q1)==true,"armed: Yes to /enl");ENx.armed=false
+ PI[390]=0;local cr=ENx.checks();ok(cr[6][1]:find("/enl: 1.0M luminance, 100 Conquest Coins",1,true),"the /enl cost shown: "..tostring(cr[6][1]))
+ ME.luminance={earned=5000000,max=50000000};local okk,why=ENx.ready();ok(not okk and tostring(why):find("/enl",1,true),"not enough luminance for /enl: "..tostring(why))
+ local ocmd,ocf=chat.command,act.confirm;local MODE="yes";local typed={}
+ chat.command=function(l) typed[#typed+1]=l;if l=="/enl" then
+   if MODE=="yes" or MODE=="short" then task.after(400,function() fire("game.confirm",{question=77,type="yes_no",text=Q1}) end) end
+   if MODE=="unknown" then task.after(300,function() fire("chat.line",{text="Unknown command: enl",kind="system"}) end) end
+  end;return true end
+ act.confirm=function(q,y) if q==77 and y then if MODE=="yes" then task.after(500,function() PI[390]=PI[390]+1 end) else task.after(300,function() fire("chat.line",{text="You do not have enough Conquest Coins.",kind="system"}) end) end end;return P(.1,function() return true end) end
+ local r1,r2;task.spawn(function() r1,r2=ENx.use_enl() end);pump(20);ok(r1==true and PI[390]==1 and typed[1]=="/enl","/enl and Yes: enlightened, no Font: "..tostring(r1).." "..tostring(r2))
+ MODE="short";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(40);ok(r1==false and tostring(r2):find("Conquest Coins",1,true),"/enl asked, the server said no: stops, says why: "..tostring(r2))
+ MODE="none";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(20);ok(r1==nil and r2=="/enl asked nothing" and not ENx.armed,"/enl asks nothing: the Font is the way: "..tostring(r2))
+ MODE="unknown";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(20);ok(r1==nil,"/enl unknown: the Font is the way")
+ chat.command,act.confirm=ocmd,ocf;C.S.enl_cost=nil;PI[390]=0;ME.luminance={earned=400000,max=1000000} end
 C.S.enl_seen=0;PI[390]=1;ENx.note();ok(#C.S.enl_history>=1 and C.S.enl_history[#C.S.enl_history].n==1 and C.S.enl_history[#C.S.enl_history].at~=nil and ENx.head():find("Enlightenment 1.",1,true),"a new enlightenment noted, with when: "..ENx.head())
 game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level=opi,oinv,oitems,oconf,olum,olvl;W[#W]=nil;W[#W]=nil;PI[390]=0;C.S.enl_seer=nil;C.S.restock_auto=ora;N("tabs").selected=1;pump(3) end
 do local SOx=require("society");local RQx=require("retail");files.package=function(p) return slurp(dir.."/"..p) end

@@ -6,6 +6,10 @@
 --     aura but the skill credits (World 10, Nalicana's eight others 5 each, the Seer's two 5 each), 25 free
 --     slots in the main pack, and Nalicana's Test done. Master of a society (rank 1001): on Conquest only from
 --     the 10th enlightenment (players on the server, December 2026). Then: "Would you like to become enlightened...?"
+--   * Conquest, at least for the first ten (players, December 2026): no trip to the Font. Typing /enl asks
+--     "Enlightening to level 1 will cost: - 1,000,000 Luminance - 100 Conquest Coins. Are you sure you want
+--     to enlighten?" and Yes enlightens there and then. Big Brother tries /enl first and goes to the Font only
+--     when /enl asks nothing (later levels may still need the Font).
 --   * An aura is bought by picking up its token where it lies by the Seer, handing it to the Seer, and
 --     answering Yes to "spend ... Luminance".
 --   * A Seer other than the one you walk with asks "Are you willing to be stripped of the enhancements ...":
@@ -27,6 +31,8 @@ EN.AFTER = { "go to your lifestone (/ls)", "go to the Marketplace", "go back whe
 EN.LEVEL = 300
 -- The enlightenment from which the Font asks for Master of a society.
 EN.MASTER_AT = 10
+-- What /enl asked for the 1st enlightenment (Conquest's dialog); each one /enl asks is kept in C.S.enl_cost.
+EN.FIRST_COST = { level = 1, lum = 1000000, coins = 100 }
 
 -- The token for each aura, by the Seer who takes it.
 local TOKENS = {
@@ -192,6 +198,33 @@ function EN.ranks()
 end
 
 -- The Font's checks, as rows: { what, you, ok }.
+-- "1,000,000" as 1000000.
+local function num(v)
+	return tonumber((string.gsub(v or "", "[^%d]", "")))
+end
+-- Reads /enl's question: the level and what it costs. Answers { level, lum, coins } or nil.
+function EN.read_cost(text)
+	local low = string.lower(text or "")
+	local lvl = tonumber(string.match(low, "enlightening to level%s*(%d+)"))
+	if lvl == nil then
+		return nil
+	end
+	return { level = lvl, lum = num(string.match(low, "([%d,]+)%s*luminance")) or 0,
+		coins = num(string.match(low, "([%d,]+)%s*conquest coins?")) or 0 }
+end
+-- What the next enlightenment costs by /enl, when known (the 1st, or the one /enl last asked for this level).
+function EN.cost()
+	local next_level = EN.count() + 1
+	local seen = C.S.enl_cost
+	if type(seen) == "table" and tonumber(seen.level) == next_level then
+		return seen
+	end
+	if next_level == EN.FIRST_COST.level then
+		return EN.FIRST_COST
+	end
+	return nil
+end
+
 function EN.checks()
 	local rows = {}
 	local lvl = EN.level()
@@ -208,6 +241,14 @@ function EN.checks()
 	rows[#rows + 1] = { "25 free slots in your main pack", free and tostring(free) or "?", free ~= nil and free >= 25 }
 	local _, most = EN.luminance()
 	rows[#rows + 1] = { "Nalicana's Test (earns luminance)", most and most > 0 and "done" or "not done", most ~= nil and most > 0 }
+	local cost = EN.cost()
+	if cost ~= nil then
+		local held = EN.luminance()
+		rows[#rows + 1] = { string.format("/enl: %s luminance, %d Conquest Coins", EN.millions(cost.lum), cost.coins or 0),
+			held and EN.millions(held) or "?", held ~= nil and held >= (cost.lum or 0) }
+	else
+		rows[#rows + 1] = { "/enl's cost (shown when it asks)", "not known yet", true }
+	end
 	return rows
 end
 
@@ -232,6 +273,11 @@ function EN.ready()
 	local held = EN.luminance()
 	if need > 0 and (held or 0) < need then
 		return false, string.format("the auras left cost %s luminance; you hold %s", EN.millions(need), held and EN.millions(held) or "?")
+	end
+	local cost = EN.cost()
+	if cost ~= nil and (cost.lum or 0) > 0 and (held or 0) < need + cost.lum then
+		return false, string.format("%s luminance for the auras left and /enl (%s); you hold %s", EN.millions(need + cost.lum),
+			EN.millions(cost.lum), held and EN.millions(held) or "?")
 	end
 	return true
 end
@@ -313,6 +359,16 @@ function EN.answer(text)
 	if string.find(low, "become enlightened", 1, true) then
 		return EN.armed == true
 	end
+	-- Conquest's /enl: "Enlightening to level N will cost: ... Are you sure you want to enlighten?"
+	if string.find(low, "want to enlighten", 1, true) or string.find(low, "enlightening to level", 1, true) then
+		local cost = EN.read_cost(text)
+		if cost ~= nil then
+			C.S.enl_cost = cost
+			EN.changed = true
+		end
+		EN.asked = os.clock()
+		return EN.armed == true
+	end
 	if string.find(low, "luminance", 1, true) and (string.find(low, "spend", 1, true) or string.find(low, "cost is", 1, true)) then
 		return EN.buying ~= nil
 	end
@@ -328,7 +384,8 @@ C.on("chat.line", function(e)
 	local low = string.lower(t)
 	for _, w in ipairs({ "you do not have enough luminance", "maxxed out", "refuses your gesture", "come back when you are ready",
 		"you must ", "already reached the highest level", "statue seems to be recharging", "statue remains inert",
-		"you have become enlightened", "missing a power source", "you must wait" }) do
+		"you have become enlightened", "missing a power source", "you must wait", "not enough", "you need ",
+		"unknown command", "font of enlightenment" }) do
 		if string.find(low, w, 1, true) then
 			heard[#heard + 1] = { w = w, text = t, at = os.clock() }
 		end
@@ -539,6 +596,40 @@ local function to_temple()
 	return false, "couldn't get to the Temple of the Font portal"
 end
 
+-- Conquest's way: /enl, and Yes to what it asks. Inside C.run. Answers true; false and why when it asked and
+-- didn't enlighten (or the server said no); nil when /enl asked nothing, so the Font is the way.
+local REFUSED = { "you must ", "already reached the highest level", "not enough", "you do not have enough luminance", "you need " }
+local function use_enl()
+	local before, at = EN.count(), os.clock()
+	EN.armed, EN.asked = true, nil
+	local ok, why = C.type("/enl")
+	if not ok then
+		EN.armed = false
+		return nil, why
+	end
+	C.wait_for(function()
+		return EN.asked ~= nil or EN.count() > before or C.cancelled or heard_since(at, REFUSED) ~= nil
+			or heard_since(at, { "unknown command", "font of enlightenment" }) ~= nil
+	end, 8)
+	if EN.asked == nil and EN.count() <= before then
+		EN.armed = false
+		local no = heard_since(at, REFUSED)
+		if no ~= nil and heard_since(at, { "font of enlightenment" }) == nil then
+			return false, no
+		end
+		return nil, "/enl asked nothing"
+	end
+	C.wait_for(function()
+		return EN.count() > before or C.cancelled or heard_since(at, REFUSED) ~= nil
+	end, 25)
+	EN.armed = false
+	if EN.count() > before then
+		return true
+	end
+	return false, heard_since(at, REFUSED) or "/enl didn't enlighten you (Conquest Coins short?)"
+end
+EN.use_enl = use_enl
+
 -- Uses the Font. Inside C.run. Answers true, or false and why.
 local function use_font()
 	local font = nil
@@ -640,15 +731,26 @@ function EN.run(reason)
 			tell("not ready: %s.", err)
 			return "stay"
 		end
-		ok, err = to_temple()
-		if not ok then
-			tell("%s.", tostring(err))
+		say("asking /enl (Conquest's way, no trip to the Font).")
+		ok, err = use_enl()
+		if C.cancelled then
 			return "stay"
 		end
-		ok, err = use_font()
-		if not ok then
+		if ok == false then
 			tell("%s.", tostring(err))
 			return "stay"
+		elseif ok == nil then
+			say("/enl asked nothing; going to the Font instead.")
+			ok, err = to_temple()
+			if not ok then
+				tell("%s.", tostring(err))
+				return "stay"
+			end
+			ok, err = use_font()
+			if not ok then
+				tell("%s.", tostring(err))
+				return "stay"
+			end
 		end
 		done = true
 		EN.note()

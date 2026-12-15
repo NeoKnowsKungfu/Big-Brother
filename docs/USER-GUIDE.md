@@ -550,9 +550,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
   which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
-  and a checklist of what the Font of Enlightenment and Rebirth asks on Conquest: level 300 (the server goes to
-  300), all 65 aura ranks (every aura but the skill credits), 25 free slots in your main pack, and Nalicana's
-  Test done. Master of a society is needed only from your 10th enlightenment.
+  and a checklist of what enlightening asks on Conquest: level 300 (the server goes to 300), all 65 aura ranks
+  (every aura but the skill credits), 25 free slots in your main pack, Nalicana's Test done, and what /enl
+  costs (1,000,000 luminance and 100 Conquest Coins for the 1st; Big Brother keeps what /enl asks each time).
+  Master of a society is needed only from your 10th enlightenment.
   - Past level 275 the game shows no XP to the next level ("infinity"); that's the game, not a problem.
     Big Brother's Hunt page says so instead of a time.
   - **Your Seer:** you walk with one Seer at a time. Big Brother works out the one you've bought from; choose one
@@ -563,9 +564,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     Seer, picks up the aura's token where it lies, hands it over and answers Yes to spending the luminance,
     Nalicana's first. Then it goes back where you were.
   - **Enlighten Now** (press it twice): makes room with your mules if the pack is short of 25 free slots, buys
-    the auras left, travels to the Temple of the Font portal by the Deru Tree on the Viridian Rise (by the
-    Ancient Statue at the Menhir Ring when there's no other way in; you need Access to the Viridian Rise done),
-    uses the Font, and answers Yes. **This can't be undone:** you go back to level 1 without your luminance
+    the auras left, then types **/enl** and answers Yes to its cost, the way Conquest does it: no trip to the
+    Font. Only if /enl asks nothing (later enlightenments may still need the Font) does it travel to the Temple
+    of the Font portal by the Deru Tree on the Viridian Rise (by the Ancient Statue at the Menhir Ring when
+    there's no other way in; you need Access to the Viridian Rise done), use the Font, and answer Yes. If /enl
+    asks but the server says no (short of Conquest Coins, say), it stops and tells you why. **This can't be undone:** you go back to level 1 without your luminance
     and auras.
   - **After enlightening:** go to your lifestone (/ls), the Marketplace, back where you were, stay at the Font,
     or log out. **Then hunt again at level** starts hunting once you reach that level (0 is off).
