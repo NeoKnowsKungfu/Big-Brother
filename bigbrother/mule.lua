@@ -219,17 +219,19 @@ function MU.mark_selected(kind)
 	m[key] = kind
 	C.save()
 	MU.changed = true
-	return true, string.format("%s marked %s", tostring(o.name), kind == "keep" and "Keep (goes to your mule)" or "Junk (salvaged)")
+	return true, string.format("%s marked %s", tostring(o.name), kind == "keep" and "Keep (goes to your mule)" or kind == "mine" and "Mine (never given or salvaged)" or "Junk (salvaged)")
 end
 -- Marks on items still carried, and how many of each.
 function MU.marked()
-	local m, keep, junk, here = marks(), 0, 0, {}
+	local m, keep, junk, here, mine = marks(), 0, 0, {}, 0
 	for _, it in ipairs(game.inventory.items()) do
 		local k = m[tostring(it.id)]
 		if k ~= nil then
 			here[tostring(it.id)] = k
 			if k == "keep" then
 				keep = keep + 1
+			elseif k == "mine" then
+				mine = mine + 1
 			else
 				junk = junk + 1
 			end
@@ -245,7 +247,37 @@ function MU.marked()
 	if gone then
 		C.save()
 	end
-	return keep, junk
+	return keep, junk, mine
+end
+
+-- What you fight with, carried and not wielded right now, is never given or salvaged: Tank's usual weapon, wand,
+-- offhand and ammo (by name), and each weapon the Monsters list names (by name and by the very item). Tank takes
+-- them up and puts them away as it fights, so one is often in your pack. Inside a task. Answers
+-- { names = { [lower name] = true }, ids = { [id] = true } }.
+function MU.tools()
+	local T = require("tank")
+	local names, ids = {}, {}
+	local function name(n)
+		if type(n) == "string" and n ~= "" then
+			names[string.lower(n)] = true
+		end
+	end
+	for _, k in ipairs({ "CasterWeapon", "Weapon", "Offhand", "Ammo" }) do
+		name(T.values[k])
+	end
+	if tonumber(T.values.BBCasterId) then
+		ids[tonumber(T.values.BBCasterId)] = true
+	end
+	local ok, rows = T.ask("bb_monsters", {})
+	if ok and type(rows) == "table" then
+		for _, r in ipairs(rows) do
+			name(r.weapon)
+			if tonumber(r.id) then
+				ids[tonumber(r.id)] = true
+			end
+		end
+	end
+	return { names = names, ids = ids }
 end
 
 -- What a run would do: { give = { item, ... }, salvage = { item, ... } }. Inside a task (the profile is Tank's).
@@ -259,11 +291,20 @@ function MU.plan()
 	end
 	local m = marks()
 	local give, salvage, ask = {}, {}, {}
+	local tools = MU.tools()
+	MU.kept_back = {}
 	for _, it in ipairs(game.inventory.items()) do
 		local worn = (it.wielder or 0) ~= 0
-		local mark = use_marks and m[tostring(it.id)] or nil
+		local mark = m[tostring(it.id)]
+		local tool = tools.ids[it.id] or tools.names[string.lower(it.name or "")]
+		if mark ~= "mine" and not use_marks then
+			mark = nil
+		end
 		if worn then
 			-- Never what you wear or wield.
+		elseif mark == "mine" or tool then
+			-- Never what you fight with, nor what you marked Mine, whatever a mark or the loot profile says.
+			MU.kept_back[#MU.kept_back + 1] = it.name
 		elseif mark == "keep" then
 			give[#give + 1] = it
 		elseif mark == "junk" then
@@ -380,6 +421,10 @@ function MU.run(reason, full_pack)
 	local ran, busy = C.run("the mule run", function()
 		say("starting (%s)", reason)
 		local plan = MU.plan()
+		if #(MU.kept_back or {}) > 0 then
+			C.say("Mule: kept on you (you fight with %s, or marked %s Mine): %s.", #MU.kept_back == 1 and "it" or "them",
+				#MU.kept_back == 1 and "it" or "them", table.concat(MU.kept_back, ", "))
+		end
 		if #plan.give == 0 and #plan.salvage == 0 then
 			say("nothing to give or salvage")
 			result = true

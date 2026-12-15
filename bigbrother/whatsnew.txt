@@ -1,3 +1,7 @@
+# 2.13.5: your weapons stay with you (Big Brother 2.13.5)
+- A mule run never gives away or salvages what you fight with, even while it's in your pack: Tank's usual weapon, wand, offhand and ammo, and every weapon in the Monsters list (Tank takes them up and puts them away as it fights). Before, only what you were wearing or wielding at that moment was safe.
+- Mark Selected Mine (Loot tab, Mules): an item you keep on you, never given or salvaged, whatever the loot profile says. A run says which of your things it kept back.
+
 # 2.13.4: mule runs ask the loot profile, for real (Big Brother 2.13.4, Tank 0.3.0+bb98)
 - Fixed "Mule: the loot profile couldn't be asked (task.sleep can only be called inside task.spawn)" for good: the question itself paused every 20 items in a way Pyreal refuses there, so with more than 20 items in your pack it always failed. 2.13.3 fixed a different spot.
 

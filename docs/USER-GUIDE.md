@@ -304,8 +304,13 @@ drag it, then lock it again.
   full or logged-out kind-mule couldn't take.
 - **A full mule** is passed over and the next one gets the rest. When every mule is full and your pack is full
   too, **"When your pack is full and every mule is full too"** decides what happens, with the full-pack choices.
-- **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule) or **Mark Selected
-  Junk** (salvaged). The same button again takes the mark off.
+- **Marks:** select an item in your pack and press **Mark Selected Keep** (goes to your mule), **Mark Selected
+  Junk** (salvaged) or **Mark Selected Mine** (never given or salvaged, whatever the loot profile says). The same
+  button again takes the mark off.
+- **Never given or salvaged:** what you wear or wield; what you fight with, even while it's in your pack (Tank's
+  usual weapon, wand, offhand and ammo, and every weapon in the Monsters list on the Hunt tab, which Tank takes up
+  and puts away as it fights); anything marked Mine; and components, kits, food, money, trade notes, essences,
+  your Ust and what you restock. A run says which of your weapons it kept back.
 - **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage
   rules are salvaged), or both.
 - **Mule Now** (by the mule list, or `/buff mule`): any time, full pack or not. It salvages the junk where you stand with your Ust, goes by /mp to the first

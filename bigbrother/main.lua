@@ -378,8 +378,8 @@ local PAGES = {
 			ui.choice{ id = "mule_decide", text = "What goes, and what's junk, by", options = MU.DECIDE, value = C.S.mule_decide or MU.DECIDE[1] },
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
-				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
-			hint("Mule Now makes a mule run whenever you like, full pack or not. Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+				ui.button{ id = "mule_mine", text = "Mark Selected Mine" }, ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
+			hint("Never given or salvaged: what you wear or wield, what you fight with (Tank's usual weapon, wand, offhand and ammo, and every weapon in the Monsters list, Hunt tab), and anything you Mark Selected Mine. Mule Now makes a mule run whenever you like, full pack or not. Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -1169,8 +1169,8 @@ function SUP.show_mules()
 		for i, k in ipairs(MU.KIND_NAMES) do
 			set("mule_k" .. i, "value", m ~= nil and MU.takes(m, k) or false)
 		end
-		local keep, junk = MU.marked()
-		set("mule_marks", "text", string.format("Marked: %d Keep, %d Junk", keep, junk))
+		local keep, junk, mine = MU.marked()
+		set("mule_marks", "text", string.format("Marked: %d Keep, %d Junk, %d Mine", keep, junk, mine))
 	end
 	set("mule_status", "text", MU.status)
 end
@@ -2697,6 +2697,7 @@ local CLICKS = {
 	end,
 	mule_keep = function() C.say("%s.", select(2, MU.mark_selected("keep"))) end,
 	mule_junk = function() C.say("%s.", select(2, MU.mark_selected("junk"))) end,
+	mule_mine = function() C.say("%s.", select(2, MU.mark_selected("mine"))) end,
 	mule_unmark = function() C.say("%s.", select(2, MU.mark_selected(nil))) end,
 	mule_run = function() C.spawn("mule", MU.run, "you asked") end,
 	mule_everything = function() C.say("Mules: %s.", select(2, MU.set_takes(SUP.mule_i or 0, nil))) end,
