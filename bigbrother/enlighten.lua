@@ -452,7 +452,7 @@ C.on("chat.line", function(e)
 	for _, w in ipairs({ "you do not have enough luminance", "maxxed out", "refuses your gesture", "come back when you are ready",
 		"you must ", "already reached the highest level", "statue seems to be recharging", "statue remains inert",
 		"you have become enlightened", "missing a power source", "you must wait", "not enough", "you need ",
-		"unknown command", "font of enlightenment" }) do
+		"unknown command", "font of enlightenment", "cannot enlighten while teleporting", "cannot enlighten while inside", "cannot enlighten while in combat", "peace mode" }) do
 		if string.find(low, w, 1, true) then
 			heard[#heard + 1] = { w = w, text = t, at = os.clock() }
 		end
@@ -666,8 +666,38 @@ end
 -- Conquest's way: /enl, and Yes to what it asks. Inside C.run. Answers true; false and why when it asked and
 -- didn't enlighten (or the server said no); nil when /enl asked nothing, so the Font is the way.
 local REFUSED = { "you must ", "already reached the highest level", "not enough", "you do not have enough luminance", "you need " }
-local function use_enl()
-	local before, at = EN.count(), os.clock()
+-- "Cannot enlighten while teleporting or busy. Complete your movement and try again.": a jump clears it.
+local BUSY = { "cannot enlighten while teleporting", "cannot enlighten while in combat", "peace mode" }
+-- "Cannot enlighten while inside a dungeon. Find an exit or recall to begin your enlightenment." (The
+-- Marketplace counts.) A lifestone recall clears it.
+local DUNGEON = { "cannot enlighten while inside" }
+-- Out of any dungeon or the Marketplace, by your lifestone (in a task). Answers true when outside.
+function EN.outside()
+	local R = require("restock")
+	if not R.indoors() then
+		return true
+	end
+	say("you're inside (a dungeon or the Marketplace), and /enl won't work there: recalling to your lifestone.")
+	C.recall(function() return C.type("/ls") end)
+	task.sleep(2000)
+	return not R.indoors()
+end
+-- Peace mode (the server won't enlighten one in combat mode), a jump in place, and the landing (in a task).
+function EN.peace()
+	local mode = tonumber(game.player.combat_mode) or 1
+	if mode > 1 then
+		pcall(function() pawait(combat.set_mode("peace")) end)
+		task.sleep(800)
+	end
+end
+function EN.hop()
+	EN.peace()
+	pcall(function() nav.stop() end)
+	local ok = pcall(function() pawait(nav.jump({ ms = 0 })) end)
+	task.sleep(ok and 1500 or 500)
+end
+local function enl_once(before)
+	local at = os.clock()
 	EN.armed, EN.asked = true, nil
 	local ok, why = C.type("/enl")
 	if not ok then
@@ -676,8 +706,17 @@ local function use_enl()
 	end
 	C.wait_for(function()
 		return EN.asked ~= nil or EN.count() > before or C.cancelled or heard_since(at, REFUSED) ~= nil
+			or heard_since(at, BUSY) ~= nil or heard_since(at, DUNGEON) ~= nil
 			or heard_since(at, { "unknown command", "font of enlightenment" }) ~= nil
 	end, 8)
+	if heard_since(at, BUSY) ~= nil then
+		EN.armed = false
+		return "busy"
+	end
+	if heard_since(at, DUNGEON) ~= nil then
+		EN.armed = false
+		return "dungeon"
+	end
 	if EN.asked == nil and EN.count() <= before then
 		EN.armed = false
 		local no = heard_since(at, REFUSED)
@@ -687,13 +726,49 @@ local function use_enl()
 		return nil, "/enl asked nothing"
 	end
 	C.wait_for(function()
-		return EN.count() > before or C.cancelled or heard_since(at, REFUSED) ~= nil
+		return EN.count() > before or C.cancelled or heard_since(at, REFUSED) ~= nil or heard_since(at, BUSY) ~= nil
+			or heard_since(at, DUNGEON) ~= nil
 	end, 25)
 	EN.armed = false
 	if EN.count() > before then
 		return true
 	end
+	if heard_since(at, BUSY) ~= nil then
+		return "busy"
+	end
+	if heard_since(at, DUNGEON) ~= nil then
+		return "dungeon"
+	end
 	return false, heard_since(at, REFUSED) or "/enl didn't enlighten you (Conquest Coins short?)"
+end
+-- Jumps first (the server won't enlighten one it counts as moving), and again after each "busy", 3 tries.
+local function use_enl()
+	local before = EN.count()
+	local recalled = false
+	if not EN.outside() then
+		return false, "still inside after recalling to your lifestone; /enl works only outside dungeons and the Marketplace"
+	end
+	for try = 1, 4 do
+		EN.hop()
+		if C.cancelled then
+			return false, "cancelled"
+		end
+		local ok, why = enl_once(before)
+		if ok == "dungeon" then
+			if recalled then
+				return false, "the server says you're inside a dungeon, even after recalling to your lifestone"
+			end
+			recalled = true
+			say("the server says you're inside a dungeon; recalling to your lifestone and asking again.")
+			C.recall(function() return C.type("/ls") end)
+			task.sleep(2000)
+		elseif ok ~= "busy" then
+			return ok, why
+		else
+			say("the server says you're busy, moving or in combat mode; peace mode, a jump, and asking again (%d of 4).", try)
+		end
+	end
+	return false, "the server kept saying you're busy, moving or in combat mode; go to peace mode, jump, then press Enlighten Now again"
 end
 EN.use_enl = use_enl
 

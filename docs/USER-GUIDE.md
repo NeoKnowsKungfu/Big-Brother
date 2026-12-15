@@ -566,7 +566,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     Nalicana's first. Then it goes back where you were.
   - **Enlighten Now** (press it twice): makes room with your mules if the pack is short of 25 free slots, buys
     the auras left, then types **/enl** and answers Yes to its cost, the way Conquest does it: no trip to the
-    Font. Only if /enl asks nothing (later enlightenments may still need the Font) does it travel to the Temple
+    Font. The server enlightens only one standing still, outside and in peace mode, so first Big Brother
+    recalls to your lifestone if you're in a dungeon or the Marketplace, goes to peace mode and jumps, and
+    does those again if the server still says busy, moving or inside. Only if /enl asks nothing (later enlightenments may still need the Font) does it travel to the Temple
     of the Font portal by the Deru Tree on the Viridian Rise (by the Ancient Statue at the Menhir Ring when
     there's no other way in; you need Access to the Viridian Rise done), use the Font, and answer Yes. If /enl
     asks but the server says no (short of Conquest Coins, say), it stops and tells you why. **This can't be undone:** you go back to level 1 without your luminance

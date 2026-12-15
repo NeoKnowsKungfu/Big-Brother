@@ -890,6 +890,16 @@ do local Q1="Enlightening to level 1 will cost:\n- 1,000,000 Luminance\n- 100 Co
  MODE="short";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(40);ok(r1==false and tostring(r2):find("Conquest Coins",1,true),"/enl asked, the server said no: stops, says why: "..tostring(r2))
  MODE="none";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(20);ok(r1==nil and r2=="/enl asked nothing" and not ENx.armed,"/enl asks nothing: the Font is the way: "..tostring(r2))
  MODE="unknown";r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(20);ok(r1==nil,"/enl unknown: the Font is the way")
+ -- The server wants you still (a jump clears "busy") and outside (a lifestone recall clears "inside a dungeon").
+ local ojump=nav.jump;local JUMPS=0;nav.jump=function() JUMPS=JUMPS+1;return P(.2,function() return true end) end
+ local BUSYN=1;local base=chat.command;chat.command=function(l)
+   if l=="/enl" and BUSYN>0 then BUSYN=BUSYN-1;typed[#typed+1]=l;task.after(300,function() fire("chat.line",{text="Cannot enlighten while teleporting or busy. Complete your movement and try again. Neener neener.",kind="system"}) end);return true end
+   return base(l) end
+ local ocm,oset=ME.combat_mode,combat.set_mode;ME.combat_mode=2;local MODES={};combat.set_mode=function(m) MODES[#MODES+1]=m;ME.combat_mode=(m=="peace") and 1 or 2;return P(.2,function() return true end) end
+ MODE="yes";PI[390]=0;JUMPS=0;r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(40);ok(r1==true and PI[390]==1 and JUMPS==2 and MODES[1]=="peace" and ME.combat_mode==1,"busy: jumps and asks again, then enlightens: "..tostring(r1).." "..tostring(r2).." jumps "..JUMPS)
+ local opos=POS;POS={cell=0x01D90108,x=1,y=2,z=3};typed={};chat.command=function(l) typed[#typed+1]=l;if l=="/ls" then task.after(2000,function() POS={cell=0xA9B4001F,x=1,y=2,z=3};fire("session.portal_exit") end);return true end;return base(l) end
+ PI[390]=0;r1,r2=nil,nil;task.spawn(function() r1,r2=ENx.use_enl() end);pump(80);ok(r1==true and typed[1]=="/ls" and PI[390]==1,"inside: recalls to the lifestone first, then /enl: "..tostring(r1).." "..tostring(r2).." "..table.concat(typed,","))
+ POS=opos;chat.command=base;nav.jump=ojump;ME.combat_mode,combat.set_mode=ocm,oset
  chat.command,act.confirm=ocmd,ocf;C.S.enl_cost=nil;PI[390]=0;ME.luminance={earned=400000,max=1000000} end
 C.S.enl_seen=0;PI[390]=1;ENx.note();ok(#C.S.enl_history>=1 and C.S.enl_history[#C.S.enl_history].n==1 and C.S.enl_history[#C.S.enl_history].at~=nil and ENx.head():find("Enlightenment 1.",1,true),"a new enlightenment noted, with when: "..ENx.head())
 game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level=opi,oinv,oitems,oconf,olum,olvl;W[#W]=nil;W[#W]=nil;PI[390]=0;C.S.enl_seer=nil;C.S.restock_auto=ora;N("tabs").selected=1;pump(3) end

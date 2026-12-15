@@ -1,3 +1,6 @@
+# 2.13.9: /enl the way the server wants it (Big Brother 2.13.9)
+- Before /enl, Big Brother recalls to your lifestone if you're in a dungeon or the Marketplace ("Cannot enlighten while inside a dungeon"), goes to peace mode, and jumps ("Cannot enlighten while teleporting or busy"). If the server still says busy, moving, in combat or inside, it does those again and asks again.
+
 # 2.13.8: the bank counts for /enl (Big Brother 2.13.8)
 - Enlighten Now reads your Conquest bank (/b b) first, so luminance and Conquest Coins kept there count. Before, it counted only luminance on you and stopped with "you hold 0" while millions sat in the bank.
 
