@@ -130,6 +130,8 @@ local function fresh()
 	work = 0
 end
 
+-- Coroutines where task.sleep is refused (weak: forgotten with them).
+local no_task = setmetatable({}, { __mode = "k" })
 local function pause()
 	if not coroutine.isyieldable() then
 		-- a handler, or inside a sort: no pause is possible, and the count runs on
@@ -139,12 +141,23 @@ local function pause()
 		end
 		return
 	end
+	-- A coroutine that can wait but isn't a task (a service another plugin called, say): task.sleep refuses
+	-- it ("can only be called inside task.spawn"). No pause there either, and it isn't tried again. (BigBrother:
+	-- the loot file's service failed once its loops paced.)
+	local co = coroutine.running()
+	if no_task[co] then
+		S.stuck = S.stuck + 1
+		return
+	end
 	S.pauses = S.pauses + 1
 	if work > S.max then
 		S.max = work
 	end
-	work = 0
-	real_sleep(0)
+	if not pcall(real_sleep, 0) then
+		no_task[co] = true
+		S.stuck = S.stuck + 1
+		return
+	end
 	work = 0
 end
 

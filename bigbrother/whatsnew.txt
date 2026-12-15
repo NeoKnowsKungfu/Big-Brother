@@ -1,3 +1,6 @@
+# 2.13.3: mule runs ask the loot profile again (Big Brother 2.13.3, Tank 0.3.0+bb97)
+- Fixed "Mule: the loot profile couldn't be asked (task.sleep can only be called inside task.spawn)". Since 2.12.5 Tank's loops wait for the next frame when time is short, but a loop run for Big Brother (asking the loot profile what goes to the mule) can't wait that way: there it now runs on instead, as before.
+
 # 2.13.2: Mule Now, by the mule list (Big Brother 2.13.2)
 - Loot tab, Mules: Mule Now (was Mule Run Now, at the bottom of the box) is up by the mule list with Cancel and what the run is doing, for a mule run whenever you like, full pack or not.
 
