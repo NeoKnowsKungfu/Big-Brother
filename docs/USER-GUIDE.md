@@ -308,7 +308,7 @@ drag it, then lock it again.
   Junk** (salvaged). The same button again takes the mark off.
 - **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage
   rules are salvaged), or both.
-- **Mule Run Now** (or `/buff mule`): salvages the junk where you stand with your Ust, goes by /mp to the first
+- **Mule Now** (by the mule list, or `/buff mule`): any time, full pack or not. It salvages the junk where you stand with your Ust, goes by /mp to the first
   mule on the list that's logged in, gives it what you keep, and comes back.
 - **When your pack is full → mule** (Hunt tab) makes the run by itself whenever your pack fills, then goes back
   to hunting.

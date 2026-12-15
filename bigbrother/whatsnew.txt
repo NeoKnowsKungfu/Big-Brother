@@ -1,3 +1,6 @@
+# 2.13.2: Mule Now, by the mule list (Big Brother 2.13.2)
+- Loot tab, Mules: Mule Now (was Mule Run Now, at the bottom of the box) is up by the mule list with Cancel and what the run is doing, for a mule run whenever you like, full pack or not.
+
 # 2.13.1: what a mule takes is kept (Big Brother 2.13.1)
 - Ticking what a mule takes (Loot tab, Mules) now sticks: the ticks were lost, and the mule stayed on "everything". A mule you add is picked for you, so its ticks are its own straight away, and the line under the list says which mule is picked and what it takes.
 

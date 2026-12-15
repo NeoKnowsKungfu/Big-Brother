@@ -358,7 +358,10 @@ local PAGES = {
 			ui.row{ ui.input{ id = "mule_name", text = "Mule's name", value = "", grow = 1 }, ui.button{ id = "mule_add", text = "Add" },
 				ui.button{ id = "mule_add_sel", text = "Add Selected" } },
 			ui.list{ id = "mules", columns = { { title = "Mule", width = 22 }, { title = "Takes", width = 26 }, { title = "Last seen in the Marketplace", grow = 1 } }, rows = {}, height = 4 },
-			buttons({ "mule_here", "Mule Is Here" }, { "mule_up", "Try First" }, { "mule_remove", "Remove" }),
+			-- (Mule Now up here by the list, where it's seen, and its status with it.)
+			ui.row{ ui.button{ id = "mule_run", text = "Mule Now" }, ui.button{ id = "cancel12", text = "Cancel" },
+				ui.button{ id = "mule_here", text = "Mule Is Here" }, ui.button{ id = "mule_up", text = "Try First" }, ui.button{ id = "mule_remove", text = "Remove" } },
+			ui.label{ id = "mule_status", text = MU.status, color = DIM },
 			ui.row{ label("mule_picked", ACCENT), ui.button{ id = "mule_everything", text = "Take Everything (untick all)" } },
 			(function()
 				-- A switch for each kind, for the mule picked: tick as many as it should take.
@@ -376,9 +379,7 @@ local PAGES = {
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
 				ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
-			ui.row{ ui.label{ id = "mule_status", text = MU.status, color = DIM, grow = 1 }, ui.button{ id = "mule_run", text = "Mule Run Now" },
-				ui.button{ id = "cancel12", text = "Cancel" } },
-			hint("Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+			hint("Mule Now makes a mule run whenever you like, full pack or not. Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
