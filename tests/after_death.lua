@@ -5,11 +5,13 @@ local a = src:find("-- Back from death: ready before anything else", 1, true)
 local b = src:find("E.note(\"ready: going back\")", a, true)
 local body = src:sub(a, b + #"E.note(\"ready: going back\")") .. "\n\tend\n"
 local T, V, log, heals, forced, HEAL, stopped = 0, {}, {}, 0, false, true, nil
+local NEAR, FOUGHT = nil, nil
 local env = setmetatable({
-	E = { after_death = { since = 0, buffed = false }, can = function() return true end, note = function(f, ...) log[#log + 1] = string.format(f, ...) end,
+	E = { after_death = { since = 0, buffed = false }, can = function() return true end, choose_target = function() return NEAR end, note = function(f, ...) log[#log + 1] = string.format(f, ...) end,
 		stop = function(w) stopped = w end },
 	os = { clock = function() return T end },
-	monster_near = function() return false end,
+	monster_near = function() return NEAR ~= nil end,
+	fight_step = function(t) FOUGHT = t end,
 	share = function(v) return V[v] end,
 	can_heal = function() return HEAL end,
 	heal_step = function() heals = heals + 1; V.health = 1 end,
@@ -32,6 +34,14 @@ forced = false; step(); ok(env.E.after_death == nil and log[#log] == "ready: goi
 env.E.after_death = { since = T, buffed = false }; HEAL = false; V = { health = 0.5, stamina = 1, mana = 1 }; log = {}
 step(); ok(log[1] == "STATE Resting for health", "no heal: rests for health")
 T = T + 400; step(); ok(stopped ~= nil and stopped:find("health", 1, true), "gives up after 5 minutes")
+-- A Hell Bovine at hand while unbuffed: fought where you stand, and nothing past this step runs (the loot,
+-- the way back): the step returns, and the readying goes on once it is dead.
+env.E.after_death = { since = T, buffed = false }; HEAL = true; V = { health = 1, stamina = 1, mana = 1 }; forced = false; log = {}
+NEAR = { id = 9, name = "Hell Bovine" }; local done = false
+local step3 = assert(load("return function() " .. body .. " DONE() end", "after_death3", "t", env))()
+env.DONE = function() done = true end
+step3(); ok(FOUGHT == NEAR and not done and not forced and env.E.after_death ~= nil, "a monster at hand: fought there, nothing else (no loot, no going back), still not ready")
+NEAR = nil; FOUGHT = nil; step3(); ok(forced and FOUGHT == nil, "it's dead: buffing next")
 print("after_death", "pass", pass, "fail", fail)
 
 -- Carrying on: the one followed, monsters by the lifestone, or back to where it fell.

@@ -4663,7 +4663,21 @@ local function tick()
 		return
 	end
 	-- Back from death: ready before anything else (but a monster at hand is dealt with). (BigBrother.)
-	if E.after_death ~= nil and not monster_near() then
+	-- A monster at hand (12 m, E.AFTER_DEATH_NEAR) is fought where you stand, and that is all: no corpse looted, no
+	-- way back walked, nothing further off run at, until every buff is on. Before, a monster at hand skipped
+	-- this whole step, and the rest of the loop looted and went back unbuffed.
+	if E.after_death ~= nil then
+		local at_hand = S.get("EnableCombat") and E.choose_target() or nil
+		if at_hand ~= nil then
+			if E.can("combat") then
+				fight_step(at_hand)
+			else
+				__acx.sleep(300)
+			end
+			return
+		end
+	end
+	if E.after_death ~= nil then
 		local r = E.after_death
 		-- Only health is waited for, and a heal spell does that at once. Stamina and mana are not rested for:
 		-- the buffing below makes its own mana (Stamina to Mana, Revitalize) as each buff needs it. (BigBrother.)

@@ -1,3 +1,6 @@
+# 2.13.11: rebuffed before anything after a death (Big Brother 2.13.11, Tank 0.3.0+bb101)
+- Back from a death, Tank fights only a monster right at hand (within 12 m), where you stand, until every buff is on. Before, a monster that close skipped the whole "heal and rebuff first" step, and Tank went on to loot corpses and head back to your spot unbuffed. It happened most when hunting by the lifestone.
+
 # 2.13.10: Tank steadier after enlightening (Big Brother 2.13.10, Tank 0.3.0+bb100)
 - Tank no longer fails on every corpse with "world.object_created handler: engine:2363: attempt to concatenate string with nil" once it has fought a monster whose name hadn't arrived yet. Those errors came in bursts of 30 or more, and the corpses they hit weren't counted as kills.
 - Tank no longer crashes with "Big Brother's monitor: ... ran past its time budget". When Big Brother hands Tank back the character, the route and loot profile already in use are kept and read again a moment later, in steps, instead of all at once.
