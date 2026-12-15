@@ -2092,7 +2092,7 @@ local function fight_step(target)
 			again and string.format(", again (%d s on it)", math.floor(os.clock() - was.since)) or "")
 	end
 	local row = monsters.match(target, E.meta_state)
-	attacked[target.id] = { name = target.name, at = os.clock(), place = target.position, since = E.target.since,
+	attacked[target.id] = { name = E.target.name, at = os.clock(), place = target.position, since = E.target.since,
 		hp = E.target.hp, hp_at = E.target.hp_at }
 	if os.clock() - E.target.since > S.get("GiveUpSeconds") then
 		combat.stop()
@@ -2348,7 +2348,7 @@ function E.object_created(id)
 		corpses[id] = { name = name, at = os.clock(), opens = 0, items = {} }
 	end
 	for i, k in __acx.ipairs(pending_kills) do
-		if name == "Corpse of " .. k.name and os.clock() - k.at < 15 then
+		if k.name ~= nil and name == "Corpse of " .. k.name and os.clock() - k.at < 15 then
 			table.remove(pending_kills, i)
 			kill(k.name)
 			return
@@ -2360,7 +2360,7 @@ function E.object_created(id)
 	-- alone for an hour while it attacked.
 	local pick, pick_gap, twins = nil, nil, 0
 	for mid, a in pairs(attacked) do
-		if name == "Corpse of " .. a.name and os.clock() - a.at < 20 then
+		if a.name ~= nil and name == "Corpse of " .. a.name and os.clock() - a.at < 20 then
 			twins = twins + 1
 			local m = game.world:get(mid)
 			local gap = E.acx_gap(o.position, m and m.position or a.place)
@@ -5243,19 +5243,34 @@ end
 -- A file by name: from the player's data folder (in `dir`, or at its top), else from the
 -- plugin's own folder `dir`.
 function E.read_file(dir, name)
-	return files.data(dir .. "/" .. name) or files.data(name) or files.package(dir .. "/" .. name)
+	local text = files.data(dir .. "/" .. name)
+	if text ~= nil then
+		return text
+	end
+	__acx.breathe()
+	text = files.data(name)
+	if text ~= nil then
+		return text
+	end
+	__acx.breathe()
+	return files.package(dir .. "/" .. name)
 end
 
-function E.load_files()
+function E.load_files_now(keep)
 	-- A route made or changed in the game stays until it is saved or another is chosen.
 	local edited = E.route_edited and E.route or nil
-	E.route, E.profile = nil, nil
+	if not keep then
+		E.route, E.profile = nil, nil
+	end
 	local r = S.get("Route")
 	if edited ~= nil then
 		E.route = edited
-	elseif r ~= "" then
+	elseif r == "" then
+		E.route, E.loaded_route = nil, nil
+	else
 		local text = E.read_file("routes", r)
 		if text == nil then
+			E.route, E.loaded_route = nil, nil
 			E.note("no route routes/%s", r)
 		else
 			local ok, route = pcall(navlib.load, text)
@@ -5268,16 +5283,20 @@ function E.load_files()
 			elseif why ~= nil then
 				E.note("route %s: %s", r, why)
 			else
-				E.route = route
-				E.note("route %s: %s", r, route_words(route))
+				if not (keep and E.loaded_route == r) then
+					E.note("route %s: %s", r, route_words(route))
+				end
+				E.route, E.loaded_route = route, r
 			end
 		end
 	end
-	if E.on_load_meta then
+	if E.on_load_meta and not keep then
 		E.on_load_meta(S.get("Meta"))
 	end
 	local l = S.get("LootProfile")
-	if l ~= "" then
+	if l == "" then
+		E.profile, E.loaded_profile = nil, nil
+	else
 		local text = E.read_file("profiles", l)
 		if text == nil then
 			E.note("no loot profile profiles/%s", l)
@@ -5289,7 +5308,7 @@ function E.load_files()
 				end
 				if profile ~= nil then
 					if E.profile ~= profile then
-						E.profile = profile
+						E.profile, E.loaded_profile = profile, l
 						if E.profile_noted ~= profile then
 							E.profile_noted = profile
 							E.note("loot profile %s: %d rules", l, profile.count)
@@ -5304,4 +5323,32 @@ function E.load_files()
 	end
 end
 
+
+-- Settings and files read again (a start, a mode Big Brother asks for). When the route and the loot profile
+-- named are the ones already read, they are kept, and read again in a task of its own that pauses between
+-- the reads: a request from Big Brother can't pause, and reading both there ran past Pyreal's time budget
+-- ("Big Brother's monitor: ... in data < read_file < load_files"). (BigBrother.)
+function E.load_files()
+	local r, l = S.get("Route"), S.get("LootProfile")
+	local route_kept = E.route_edited or (r == "" and E.route == nil) or (r ~= "" and E.route ~= nil and E.loaded_route == r)
+	local profile_kept = (l == "" and E.profile == nil) or (l ~= "" and E.profile ~= nil and E.loaded_profile == l)
+	if not (route_kept and profile_kept) then
+		return E.load_files_now(false)
+	end
+	if E.on_load_meta then
+		E.on_load_meta(S.get("Meta"))
+	end
+	if E.reloading then
+		return
+	end
+	E.reloading = true
+	task.spawn(function()
+		__acx.sleep(0)
+		local ok, why = pcall(E.load_files_now, true)
+		E.reloading = false
+		if not ok then
+			E.note("reading the route and loot profile again: %s", tostring(why))
+		end
+	end)
+end
 return E
