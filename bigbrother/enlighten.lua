@@ -225,6 +225,60 @@ function EN.cost()
 	return nil
 end
 
+-- The Conquest bank (/b b), read before enlightening: luminance and Conquest Coins kept there count too.
+EN.bank = nil
+local reading_bank = false
+C.on("chat.line", function(e)
+	if not reading_bank then
+		return
+	end
+	for line in string.gmatch(e.text or "", "[^\r\n]+") do
+		local low = string.lower(line)
+		if string.find(low, "[bank]", 1, true) then
+			local lum = string.match(low, "^%s*%[bank%]%s*luminance:%s*([%d,]+)")
+			local coins = string.match(low, "^%s*%[bank%]%s*conquest coins[^:]*:%s*([%d,]+)")
+			EN.bank = EN.bank or {}
+			if lum ~= nil then
+				EN.bank.lum = num(lum)
+			end
+			if coins ~= nil then
+				EN.bank.coins = num(coins)
+			end
+			EN.bank.at = os.clock()
+		end
+	end
+end)
+-- Types /b b and waits for the answer (in a task). Answers EN.bank, or nil when the bank didn't answer.
+function EN.read_bank()
+	local at = os.clock()
+	reading_bank = true
+	EN.bank = nil
+	if C.type("/b b") then
+		C.wait_for(function()
+			return (EN.bank ~= nil and EN.bank.lum ~= nil and EN.bank.coins ~= nil) or C.cancelled
+		end, 6)
+		task.sleep(300)
+	end
+	reading_bank = false
+	if EN.bank ~= nil and (EN.bank.at or 0) >= at then
+		return EN.bank
+	end
+	EN.bank = nil
+	return nil
+end
+-- Luminance on you, and in the bank when it was read in the last 10 minutes.
+local function bank_fresh()
+	return EN.bank ~= nil and os.clock() - (EN.bank.at or -1e9) < 600 and EN.bank or nil
+end
+function EN.all_luminance()
+	local held = EN.luminance()
+	local b = bank_fresh()
+	if b ~= nil and b.lum ~= nil then
+		return (held or 0) + b.lum, held, b.lum
+	end
+	return held, held, nil
+end
+
 function EN.checks()
 	local rows = {}
 	local lvl = EN.level()
@@ -243,9 +297,13 @@ function EN.checks()
 	rows[#rows + 1] = { "Nalicana's Test (earns luminance)", most and most > 0 and "done" or "not done", most ~= nil and most > 0 }
 	local cost = EN.cost()
 	if cost ~= nil then
-		local held = EN.luminance()
+		local all, _, banked = EN.all_luminance()
+		local b = bank_fresh()
+		local coins = b and b.coins
+		local you = (all and EN.millions(all) or "?") .. (coins and (", " .. coins .. " coins") or "")
 		rows[#rows + 1] = { string.format("/enl: %s luminance, %d Conquest Coins", EN.millions(cost.lum), cost.coins or 0),
-			held and EN.millions(held) or "?", held ~= nil and held >= (cost.lum or 0) }
+			banked == nil and (you .. " (bank not read)") or you,
+			banked == nil or ((all or 0) >= (cost.lum or 0) and (coins == nil or coins >= (cost.coins or 0))) }
 	else
 		rows[#rows + 1] = { "/enl's cost (shown when it asks)", "not known yet", true }
 	end
@@ -274,10 +332,19 @@ function EN.ready()
 	if need > 0 and (held or 0) < need then
 		return false, string.format("the auras left cost %s luminance; you hold %s", EN.millions(need), held and EN.millions(held) or "?")
 	end
+	-- /enl's cost: counted with the bank only when the bank was read (luminance kept there counts); without it,
+	-- the server decides.
 	local cost = EN.cost()
-	if cost ~= nil and (cost.lum or 0) > 0 and (held or 0) < need + cost.lum then
-		return false, string.format("%s luminance for the auras left and /enl (%s); you hold %s", EN.millions(need + cost.lum),
-			EN.millions(cost.lum), held and EN.millions(held) or "?")
+	local b = bank_fresh()
+	if cost ~= nil and b ~= nil then
+		local all = EN.all_luminance()
+		if (cost.lum or 0) > 0 and (all or 0) < need + cost.lum then
+			return false, string.format("%s luminance for the auras left and /enl (%s); you hold %s, the bank included",
+				EN.millions(need + cost.lum), EN.millions(cost.lum), EN.millions(all or 0))
+		end
+		if b.coins ~= nil and (cost.coins or 0) > b.coins then
+			return false, string.format("/enl costs %d Conquest Coins; the bank has %d", cost.coins, b.coins)
+		end
 	end
 	return true
 end
@@ -725,6 +792,12 @@ function EN.run(reason)
 		end
 		if bought > 0 then
 			say("all 65 aura ranks bought (%d now).", bought)
+		end
+		if EN.cost() ~= nil then
+			say("reading the bank (/b b) for luminance and Conquest Coins.")
+			if EN.read_bank() == nil then
+				say("the bank didn't answer; /enl will say if anything is short.")
+			end
 		end
 		local ok, err = EN.ready()
 		if not ok then

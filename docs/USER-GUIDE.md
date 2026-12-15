@@ -553,6 +553,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   and a checklist of what enlightening asks on Conquest: level 300 (the server goes to 300), all 65 aura ranks
   (every aura but the skill credits), 25 free slots in your main pack, Nalicana's Test done, and what /enl
   costs (1,000,000 luminance and 100 Conquest Coins for the 1st; Big Brother keeps what /enl asks each time).
+  Before enlightening it reads your Conquest bank (/b b), so luminance and coins kept there count.
   Master of a society is needed only from your 10th enlightenment.
   - Past level 275 the game shows no XP to the next level ("infinity"); that's the game, not a problem.
     Big Brother's Hunt page says so instead of a time.

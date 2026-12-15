@@ -868,7 +868,18 @@ do local Q1="Enlightening to level 1 will cost:\n- 1,000,000 Luminance\n- 100 Co
  local c=C.S.enl_cost;ok(c and c.level==1 and c.lum==1000000 and c.coins==100,"/enl's cost read: "..tostring(c and c.lum).." "..tostring(c and c.coins))
  ENx.armed=true;ok(ENx.answer(Q1)==true,"armed: Yes to /enl");ENx.armed=false
  PI[390]=0;local cr=ENx.checks();ok(cr[6][1]:find("/enl: 1.0M luminance, 100 Conquest Coins",1,true),"the /enl cost shown: "..tostring(cr[6][1]))
- ME.luminance={earned=5000000,max=50000000};local okk,why=ENx.ready();ok(not okk and tostring(why):find("/enl",1,true),"not enough luminance for /enl: "..tostring(why))
+ ME.luminance={earned=5000000,max=50000000};ENx.bank={lum=0,coins=200,at=os.clock()};local okk,why=ENx.ready();ok(not okk and tostring(why):find("/enl",1,true),"not enough luminance for /enl: "..tostring(why));ENx.bank=nil
+ -- Luminance kept in the Conquest bank counts (read with /b b before enlightening).
+ do local ocmd=chat.command;local BANKTXT="[BANK] Your balances:\n[BANK] Pyreals: 200,667,747\n[BANK] Luminance: 9,075,484\n[BANK] Daily Transfer: 0 / 8,000,000\n[BANK] Daily Receive: 0 / 12,500,000\n[BANK] Event Tokens [Dragon Coins] (non-transferable): 0\n[BANK] Conquest Coins (non-transferable): 200\n[BANK] Soul Fragments (non-transferable): 0\n[BANK] Legendary Keys: 103"
+  chat.command=function(l) if l=="/b b" then task.after(300,function() fire("chat.line",{text=BANKTXT,kind="system"}) end) end;return true end
+  ME.luminance={earned=0,max=50000000};local b;task.spawn(function() b=ENx.read_bank() end);pump(20)
+  ok(b and b.lum==9075484 and b.coins==200,"the bank read: "..tostring(b and b.lum).." "..tostring(b and b.coins))
+  local hold=PI and nil;local saveneed=ENx.missing;ENx.missing=function() return {} end
+  local ok2,why2=ENx.ready();ok(ok2,"0 on you, 9.1M in the bank: ready for /enl: "..tostring(why2))
+  ok(ENx.checks()[6][3]==true and tostring(ENx.checks()[6][2]):find("9.1M, 200 coins",1,true),"the /enl row counts the bank: "..tostring(ENx.checks()[6][2]))
+  ENx.bank.coins=50;ok2,why2=ENx.ready();ok(not ok2 and tostring(why2):find("100 Conquest Coins; the bank has 50",1,true),"coins short: "..tostring(why2))
+  ENx.bank=nil;ok2=ENx.ready();ok(ok2,"bank not read: the server decides")
+  ENx.missing=saveneed;chat.command=ocmd end
  local ocmd,ocf=chat.command,act.confirm;local MODE="yes";local typed={}
  chat.command=function(l) typed[#typed+1]=l;if l=="/enl" then
    if MODE=="yes" or MODE=="short" then task.after(400,function() fire("game.confirm",{question=77,type="yes_no",text=Q1}) end) end

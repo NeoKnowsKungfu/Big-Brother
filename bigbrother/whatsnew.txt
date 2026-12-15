@@ -1,3 +1,6 @@
+# 2.13.8: the bank counts for /enl (Big Brother 2.13.8)
+- Enlighten Now reads your Conquest bank (/b b) first, so luminance and Conquest Coins kept there count. Before, it counted only luminance on you and stopped with "you hold 0" while millions sat in the bank.
+
 # 2.13.7: enlighten with /enl (Big Brother 2.13.7)
 - Enlighten Now (and Enlighten automatically) types /enl and answers Yes to its cost, as Conquest does it: no trip to the Font. It goes to the Font only if /enl asks nothing, in case later enlightenments still need it.
 - The Enlightenment checklist shows what /enl costs (1,000,000 luminance and 100 Conquest Coins for the 1st) and counts that luminance before it starts. If the server says no after Yes (short of coins, say), Big Brother stops and says why.
