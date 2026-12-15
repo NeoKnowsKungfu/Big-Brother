@@ -416,9 +416,8 @@ function DO.classify(args)
 				out[tostring(id)] = hit.action
 			end
 		end
-		if i % 20 == 0 then
-			task.sleep(0)
-		end
+		-- (No task.sleep here: this runs as a service Big Brother calls, where Pyreal refuses it, and with a pack
+		-- of more than 20 items the whole question failed. __acx.ipairs paces it where pacing is possible.)
 	end
 	return out
 end

@@ -60,4 +60,19 @@ do
 	task.budget_left = nil
 	ok(rests == n, "nearly out of time: a pause after every rule (" .. rests .. " of " .. n .. ")")
 end
+-- 5. What goes to the mule, asked as a service (where task.sleep is refused), for a full pack.
+do
+	local osleep = task.sleep
+	task.sleep = function() error("task.sleep can only be called inside task.spawn") end
+	__acx = __acx or require("acx")
+	game = { world = { get = function(_, id) return { id = id, name = "Item " .. id } end } }
+	B.E.profile = { classify = function(_, o) return o.id % 2 == 0 and { action = "keep" } or nil end }
+	local ids = {}
+	for i = 1, 98 do ids[i] = i end
+	local okc, out = pcall(B.act, { what = "classify", ids = ids })
+	local n = 0
+	for _ in pairs(type(out) == "table" and out or {}) do n = n + 1 end
+	ok(okc and n == 49, "a full pack classified as a service: " .. tostring(okc and n or out))
+	task.sleep = osleep
+end
 print("combine", "pass", pass, "fail", fail)

@@ -1,3 +1,6 @@
+# 2.13.4: mule runs ask the loot profile, for real (Big Brother 2.13.4, Tank 0.3.0+bb98)
+- Fixed "Mule: the loot profile couldn't be asked (task.sleep can only be called inside task.spawn)" for good: the question itself paused every 20 items in a way Pyreal refuses there, so with more than 20 items in your pack it always failed. 2.13.3 fixed a different spot.
+
 # 2.13.3: mule runs ask the loot profile again (Big Brother 2.13.3, Tank 0.3.0+bb97)
 - Fixed "Mule: the loot profile couldn't be asked (task.sleep can only be called inside task.spawn)". Since 2.12.5 Tank's loops wait for the next frame when time is short, but a loop run for Big Brother (asking the loot profile what goes to the mule) can't wait that way: there it now runs on instead, as before.
 
