@@ -649,10 +649,18 @@ function V.to(goal, stop)
 	-- Inside a dungeon (a stronghold, say) from outside it: to its entrance, through it, then on inside. (Planned
 	-- from outside, a spot within it is no place on the map, and the way there was a long walk to nowhere.)
 	local inside = place.cell ~= nil and place.cell % 0x10000 >= 0x100 and math.floor(place.cell / 0x10000) or nil
-	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside then
+	-- (Never into a dungeon while already on the way into one: an entrance listed inside another dungeon that
+	-- led back to the same one sent a trip round and round, "going in by its entrance" each time.)
+	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside and V.entering == nil
+		and not require("stalk").is_building(inside) then
 		local ok, dg = pcall(function() return require("stalk").dungeon_of(inside) end)
 		if ok and type(dg) == "table" and dg.at ~= nil then
-			local went, why = V.into(dg, inside)
+			V.entering = dg.name
+			local good, went, why = pcall(V.into, dg, inside)
+			V.entering = nil
+			if not good then
+				error(went, 0)
+			end
 			if not went then
 				return false, why
 			end

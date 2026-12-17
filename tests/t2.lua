@@ -157,6 +157,23 @@ rest();C.S.death="logout";pump(5);ME.health.current=0;pump(4);task.after(3000,fu
 do local n=0;local old=session.logout;session.logout=function() n=n+1;if n<3 then return P(.1,function() return false,"timeout" end) end;return old() end;rest();die();pump(60);ok(has("LOGOUT") and n==3,"log out tried again");session.logout=function() error("session.logout needs a character in the world") end;rest();die();pump(60);ok(has("could not log out"),"says when it can't");session.logout=old end
 rest();C.S.death="lifestone";INV["Prismatic Taper"]=0;CMD("restock");pump(12);die();pump(60);ok(has("CMD /ls") and not has("TANK resume"),"death mid-trip");INV["Prismatic Taper"]=2000
 rest();C.S.death="keep hunting";C.S.bb_escape=true;C.S.bb_escape_times=2;C.S.bb_escape_pct=35;pump(3);ME.health.current=20;pump(3);ME.health.current=95;pump(3);ok(not has("going badly"),"one dip: hunting on");ME.health.current=20;pump(3);ME.health.current=95;pump(20);ok(has("going badly") and has("CMD /ls") and E.after_death~=nil and E.fell~=nil and has("TANK resume"),"two dips in 2 minutes: out by /ls, then Tank heals, rebuffs and goes back");C.S.bb_escape=false;E.after_death=nil;E.fell=nil;E.carry_on=nil
+-- From a log: a trip to Erik Festus said "that's inside Colossus Foundry; going in by its entrance" over and over:
+-- Ayan Baqur's block (a building there holds a Foundry portal) was taken for the Foundry. Now: a town's buildings
+-- are no dungeon, and a trip is never into a dungeon while already going into one.
+do local SK=require("stalk");local V=require("travel");pump(3)
+ ok(SK.is_building(math.floor(288620871/0x10000)),"Ayan Baqur's block (Erik Festus, in a building there): a town's buildings")
+ local dg=SK.dungeon_of(math.floor(1414988034/0x10000));ok(dg and dg.name=="Colossus Foundry","inside the Foundry is still the Foundry")
+ local oi,ort,calls,deep=V.into,V.to_rest,0,0;local depth=0
+ V.into=function(...) calls=calls+1;depth=depth+1;deep=math.max(deep,depth);local r={pcall(oi,...)};depth=depth-1;return select(2,table.unpack(r)) end
+ V.to_rest=function() return false,"walked (test)" end
+ local d0=SK.dungeon_of(math.floor(629211498/0x10000))
+ calls=0;C.spawn("t",function() C.run("t",function() V.to({cell=288620871,x=134.84,y=135.57,z=38.01}) end) end);pump(20)
+ ok(calls==0 and cnt("going in by its entrance")==0,"to Erik Festus: walked in, no dungeon entrance: "..calls)
+ local inner={cell=1414988034,x=130,y=-40,z=-6};local done
+ C.spawn("t",function() C.run("t",function() done={V.to(inner)} end) end);pump(40)
+ ok(deep<=1,"never into a dungeon while already going into one: "..deep.." deep, "..calls.." calls")
+ ok(cnt("going in by its entrance")<=1,"said once: "..cnt("going in by its entrance"))
+ ok(C.job==nil,"the trip ends");V.into,V.to_rest=oi,ort end
 -- From a log: /ls typed while a heal was still being cast, refused ("You're too busy!"), and the recall waited for
 -- with Tank paused until Cancel. Now: asked again; and a recall that never begins is given up in seconds.
 do local base=chat.command;local n=0;chat.command=function(l) if l=="/ls" then L("CMD /ls");n=n+1
@@ -343,6 +360,15 @@ ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill tas
 ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 15 coins, 35 MMD","home count, and what the ready ones pay");ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
 local _,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");pump(20);ok(has("Travelling to Vovran") and has("You are at Vovran") and C.job==nil,"go to npc")
 _,i=row("somethingdaily");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");ok(has("doesn't know where that NPC is yet"),"no npc yet");W[2].position={cell=9,x=1,y=1,z=1};SEL=W[2];click("daily_set_npc");click("daily_set_spot");S.set("Route","a.nav");pump(14);click("daily_set_route");pump(3);S.set("Route","");pump(14);LOG={};click("daily_npc");pump(20);ok(has("You are at Pal"),"saved npc");click("daily_spot");pump(20);ok(S.saved.Route=="a.nav","route set with the spot");S.set("Route","")
+-- Save Where I Stand: a quest's place found elsewhere than the data says (Sir Bellas' entrance, in the
+-- Marketplace's lower level): Go to NPC comes there, not by the data's portal.
+do local Qq=require("quests");pump(3);local idx;for i,r in ipairs(N("dailies").rows) do if tostring(r[1].text or r[1]):find("Sir Bellas",1,true) then idx=i end end
+ ok(idx~=nil,"Sir Bellas' daily is listed")
+ if idx then fire("ui.selected",{id="dailies",rows={idx}});local opos=POS;POS={cell=0x01C90117,x=60,y=-80,z=-6}
+  click("daily_set_here");ok(has("it's where you stand now"),"saved")
+  local ot,got=Qq.travel,nil;Qq.travel=function(place,...) got=place end;click("daily_npc");pump(2);Qq.travel=ot
+  ok(got and got.cell==0x01C90117 and got.x==60,"Go to NPC: to where you stood, not by the portal: "..tostring(got and got.cell))
+  POS=opos;pump(12) end end
 fire("ui.changed",{id="daily_name",value="My Own"});click("daily_add");pump(3);rows=N("dailies").rows;ok(row("My Own"),"own daily");click("daily_done");pump(3);rows=N("dailies").rows;ok(row("My Own")[2]:find("in 19h") or row("My Own")[2]:find("in 20h"),"marked done");click("daily_hide");pump(3);rows=N("dailies").rows;ok(not row("My Own"),"hidden");click("daily_unhide");pump(3);rows=N("dailies").rows;ok(row("My Own"),"shown again")
 MYQ={"You have 3 quests: a, b"};click("daily_read");pump(12);ok(Qs.status:find("can't read"),"strange answer said");rows=N("dailies").rows;ok(row("somethingdaily"),"timers kept")
 -- travel
@@ -570,7 +596,7 @@ PLAN=function() if AT=="crater" then return true,{seconds=20,legs={}} end;return
 AT="hunt";POS=nil;LOG={};require("quests").travel({ns=64.6,ew=31.5},"Alessia");pump(40);ok(has("CMD /mp") and has("USE 81") and has("You are at Alessia"),"travel by a scanned portal")
 AT="hunt";POS=nil;pump(2);fire("ui.changed",{id="coords",value="egg orchard"});pump(2);LOG={};fire("ui.selected",{id="found",rows={1}});click("coords_go");pump(40);ok(has("USE 82") and has("You are at Egg Orchard"),"one without coordinates is gone through")
 do local Qq=require("quests");local ff=game.world.find;local n=#W+1;game.world.find=function(_,f) if f.class then return ff(_,f) end;local o={};for _,x in ipairs(W) do if f.name_contains and x.name:lower():find(f.name_contains:lower(),1,true) and (not x.at or x.at==AT) then o[#o+1]=x end end return o end
-local Gd=require("guide");local function gpick(n) pump(11);for i,g in ipairs(Gd.shown()) do if g.name==n then fire("ui.selected",{id="guide",rows={i}});return end end error(n) end;gpick("Crater Village dragons");click("guide_add");pump(3);local dl=0;for _,r in ipairs(N("dailies").rows) do if r[1].text=="Crater Village dragons" then dl=dl+1 end;assert(r[1].text~="Hive Queen Assault") end;ok(dl==1 and Qq.chosen=="cratervillage","added from the guide, and only it");for _,k in ipairs(Po.list()) do if k.name=="Crater" then k.to={cell=0xC6A90010,x=30,y=40,z=5} end end;AT="hunt";POS=nil;LOG={};act.use=function(id) return P(.2,function() L("USE "..id);fire("session.portal_enter");task.after(800,function() AT="crater";POS={cell=0xC6A90010,x=30,y=40,z=5};fire("session.portal_exit") end);return true end) end
+local Gd=require("guide");local function gpick(n) pump(11);for i,g in ipairs(Gd.shown()) do if g.name==n then fire("ui.selected",{id="guide",rows={i}});return end end error(n) end;gpick("Crater Village dragons");click("guide_add");pump(3);local dl=0;for _,r in ipairs(N("dailies").rows) do if r[1].text=="Crater Village dragons" then dl=dl+1 end;assert(r[1].text~="Hive Queen Assault") end;ok(dl==1 and Qq.chosen=="cratervillage","added from the guide, and only it: "..dl.." "..tostring(Qq.chosen));for _,k in ipairs(Po.list()) do if k.name=="Crater" then k.to={cell=0xC6A90010,x=30,y=40,z=5} end end;AT="hunt";POS=nil;LOG={};act.use=function(id) return P(.2,function() L("USE "..id);fire("session.portal_enter");task.after(800,function() AT="crater";POS={cell=0xC6A90010,x=30,y=40,z=5};fire("session.portal_exit") end);return true end) end
 W[n]=O{id=96,name="Rorf",class="Player",at="crater",position={cell=1,x=1,y=1,z=1},_d=1};LOG={};click("daily_npc");pump(80);ok(has("USE 81") and has("Looking around") and has("not in sight here") and Qq.find("cratervillage").npc==nil and C.job==nil,"no person there; a player of the name is not them")
 W[n]=O{id=95,name="Rorf Legget",class="Npc",at="crater",position={cell=0xC6A90010,x=60,y=60,z=5},_d=2};AT="hunt";POS=nil;LOG={};click("daily_npc");pump(60);ok(has("CMD /mp") and has("USE 81") and has("Found Rorf Legget") and has("You are at Rorf") and not has("Looking around") and Qq.find("cratervillage").npc.x==60,"daily by its portal")
 AT="hunt";POS=nil;LOG={};click("daily_npc");pump(60);ok(has("USE 81") and has("You are at Rorf Legget") and not has("Found"),"and by the saved place after")

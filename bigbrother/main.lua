@@ -642,7 +642,7 @@ local PAGES = {
 					rows = {}, height = 14 },
 				buttons({ "daily_npc", "Go to NPC" }, { "daily_spot", "Go Hunt" }, { "daily_done", "Mark Done" }, { "daily_hide", "Hide" },
 					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
-				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
+				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_here", "Save Where I Stand" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
 				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
 					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
@@ -3472,7 +3472,7 @@ local CLICKS = {
 		end
 	end,
 	daily_done = Q.mark_done, daily_hide = Q.hide, daily_unhide = Q.unhide_all,
-	daily_set_npc = Q.set_npc, daily_set_spot = Q.set_spot,
+	daily_set_npc = Q.set_npc, daily_set_spot = Q.set_spot, daily_set_here = Q.set_here,
 	daily_set_route = function() Q.set_route(T.values.Route or "") end,
 	guide_go = function()
 		if picked_guide == nil then

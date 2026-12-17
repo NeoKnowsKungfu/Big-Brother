@@ -91,6 +91,8 @@ local function read_places()
 	local s, d = {}, {}
 	-- A dungeon's entrance by its name, and the landblocks of people and things "in" it, to tie each to it.
 	local by_name, inside = {}, {}
+	-- Landblocks with places indoors that are on the map (Erik Festus, 59.8S 87.8W): a town's buildings.
+	local building = {}
 	local all = require("places").text()
 	for line in string.gmatch(all, "[^\n]+") do
 		C.breathe(1)
@@ -113,6 +115,8 @@ local function read_places()
 				local b = math.floor(cell / 0x10000)
 				d[b] = d[b] or entry
 			end
+		elseif cell ~= nil and cell % 0x10000 >= 0x100 and string.match(map or "", "^%-?%d") then
+			building[math.floor(cell / 0x10000)] = true
 		elseif cell ~= nil and cell % 0x10000 >= 0x100 and where ~= nil then
 			-- "Drocogst ... in Radiant Blood Stronghold": the Stronghold is that landblock.
 			local dn = string.match(where, "^in (.+)$")
@@ -126,11 +130,17 @@ local function read_places()
 			d[it.b] = by_name[it.dn]
 		end
 	end
-	spots, dungeons = s, d
+	spots, dungeons, SK.buildings = s, d, building
 end
 
 -- The dungeon a landblock holds ({ name, ns, ew } of its entrance), false when it holds none, or nil while the
 -- places are still being read.
+-- Whether a landblock's indoor places are a town's buildings (walked into, not entered by a portal). Ayan Baqur's
+-- block has a building with a portal into Colossus Foundry, and Erik Festus in another: every trip to him set off
+-- to "go in by Colossus Foundry's entrance", round and round. (BigBrother.)
+function SK.is_building(block)
+	return SK.buildings ~= nil and SK.buildings[block] == true
+end
 function SK.dungeon_of(block)
 	if dungeons == nil then
 		return nil

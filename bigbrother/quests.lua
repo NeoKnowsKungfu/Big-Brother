@@ -268,7 +268,7 @@ function Q.build_list(hidden)
 	local function entry(key, name, k)
 		local i = D.info[key] or {}
 		local e = { key = key, name = name, who = i.who or k and k.who or "", npc = i.npc or k and k.npc,
-			spot = i.spot or k and k.spot, route = i.route, portal = k and k.portal, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
+			spot = i.spot or k and k.spot, route = i.route, portal = not i.here and k and k.portal or nil, here = i.here, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
 			hidden = i.hidden, done = i.done, hours = k and k.hours or 20 }
 		by[key] = e
 		table.insert(out, e)
@@ -442,6 +442,15 @@ function Q.set_npc()
 	end
 	change(e, { npc = Q.place(o.position), who = tostring(o.name) })
 	C.say("%s: see %s.", e.name, tostring(o.name))
+end
+-- Where you stand is where the quest is (its entrance, found somewhere other than where the data said: Sir Bellas'
+-- in the Marketplace's lower level, say). Go There then travels here, whatever the data says. (BigBrother.)
+function Q.set_here()
+	local e = picked()
+	if e ~= nil and game.player.position ~= nil then
+		change(e, { npc = Q.place(game.player.position), here = true })
+		C.say("%s: it's where you stand now. Go There comes here from now on.", e.name)
+	end
 end
 function Q.set_spot()
 	local e = picked()
@@ -632,7 +641,7 @@ function Q.visit_guide(g)
 	local e = g.key ~= nil and Q.find(g.key) or nil
 	-- What the player has saved of it comes first.
 	local i = g.key ~= nil and D.info[g.key] or nil
-	if i ~= nil and i.npc ~= nil and g.portal == nil then
+	if i ~= nil and i.npc ~= nil and (g.portal == nil or i.here) then
 		Q.travel(i.npc, i.who or g.name, i.who and string.match(i.who, "^([^,]+)"))
 	elseif not Q.visit(g) then
 		local place = g.npc or e and e.npc
@@ -656,7 +665,7 @@ end
 function Q.forget_place(key)
 	local i = D.info[key]
 	if i ~= nil and (i.npc ~= nil or i.who ~= nil) then
-		i.npc, i.who = nil, nil
+		i.npc, i.who, i.here = nil, nil, nil
 		save()
 	end
 end

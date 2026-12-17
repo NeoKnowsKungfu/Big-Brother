@@ -19,7 +19,7 @@ local env = setmetatable({
 	nav = { stop = function() end }, recharge_step = function() return false end,
 	game = { player = { combat_mode = 1 } }, combat = {},
 	__acx = { sleep = function(ms) T = T + ms / 1000 end, pawait = function() end },
-	buffs = { forcing = function() return forced end, forget_levels = function() end, start_force = function() forced = true end },
+	buffs = { forcing = function() return forced end, forget_levels = function() end, start_force = function(m) forced = true; FORCE_MARGIN = m end },
 	S = { get = function() return true end },
 }, { __index = _G })
 local step = assert(load("return function() " .. body .. " end", "after_death", "t", env))()
@@ -33,6 +33,7 @@ forced = false; step(); ok(env.E.after_death == nil and log[#log] == "ready: goi
 -- No heal to cast: rest for health only.
 env.E.after_death = { since = T, buffed = false }; HEAL = false; V = { health = 0.5, stamina = 1, mana = 1 }; log = {}
 step(); ok(log[1] == "STATE Resting for health", "no heal: rests for health")
+ok(FORCE_MARGIN ~= nil and FORCE_MARGIN >= 60, "after a death: only buffs missing or nearly out are cast (a buff kept through death by an augmentation isn't): " .. tostring(FORCE_MARGIN))
 T = T + 400; step(); ok(stopped ~= nil and stopped:find("health", 1, true), "gives up after 5 minutes")
 -- A Hell Bovine at hand while unbuffed: fought where you stand, and nothing past this step runs (the loot,
 -- the way back): the step returns, and the readying goes on once it is dead.

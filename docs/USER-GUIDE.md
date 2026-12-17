@@ -195,7 +195,8 @@ drag it, then lock it again.
 - **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,
   the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
 - **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no
-  heal to cast) and casts every buff, and only then goes back out. There's no switch for it: going back
+  heal to cast) and casts every buff the death took (one kept by an augmentation isn't cast again, nor one with
+  plenty of time left), and only then goes back out. There's no switch for it: going back
   unbuffed only gets you killed again. Until every buff is on it only fights a monster right at hand (within 12 m), where
   you stand, never one further out, however far your attack range reaches, and it loots nothing and doesn't head back.
 - **Fights on the way back:** walking or travelling back (to your spot, where you fell, or your route), Tank
@@ -549,7 +550,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Marketplace's Augmentation Realm Main Level portal, to the end of the dungeon), Nalicana, Jawaq ibn Janath and
   Morgethais (the Curator of Torment, its inner sanctum, shard and tentacle weapons). For any other with no
   place saved, it looks the person up in the world's data. The Conquest-only people it can't know yet: walk to
-  them once, click them, and press Save Selected NPC.
+  them once, click them, and press Save Selected NPC. Found a quest's place somewhere other than where Big
+  Brother thought (an entrance in the Marketplace's lower level, say)? Stand there and press **Save Where I
+  Stand**: Go to NPC comes there from then on.
 - **Sir Bellas in Lazy Mode** is a fight, not a talk: it goes to him, fights him first, keeps the blank gem
   whatever the loot file says (Loot > Always loot > Blank augmentation gems), and stops once the gem is in your
   pack.

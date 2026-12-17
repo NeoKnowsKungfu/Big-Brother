@@ -333,8 +333,8 @@ local skipped = {}
 B.force = nil
 
 -- Start a force buff; answers the line to log.
-function B.start_force()
-	B.force = { done = {}, cast = 0 }
+function B.start_force(margin)
+	B.force = { done = {}, cast = 0, margin = margin }
 	B.step = nil
 	B.note("buff levels: up to %d, %s, training wheels %s", S.get("MaxSpellLevel"), B.opts.trust and "whatever your skill" or "as your skill allows",
 		B.opts.wheels and "after " .. B.opts.tries .. " fails" or "off")

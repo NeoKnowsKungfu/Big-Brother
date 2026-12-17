@@ -1,3 +1,8 @@
+# 2.14.3: trips that go round in circles; buffs kept through death (Big Brother 2.14.3, Tank 0.3.0+bb105)
+- Fixed: a trip to someone in a town's building (Erik Festus, in Ayan Baqur) kept saying "that's inside Colossus Foundry; going in by its entrance", round and round, and wouldn't end even with Cancel All. A building holding a dungeon's portal is no longer taken for the dungeon, and a trip never sets off into a dungeon while already going into one.
+- After a death, Tank casts only the buffs the death took (or ones nearly out). With the augmentation that keeps buffs through death, those aren't cast again.
+- New on the Dailies box: Save Where I Stand. Found a quest's place somewhere other than where Big Brother thought? Stand there and press it; Go to NPC comes there from then on.
+
 # 2.14.2: getting out of a losing fight no longer freezes you (Big Brother 2.14.2, Tank 0.3.0+bb104)
 - Getting out of a fight: when /ls is refused ("You're too busy!", a heal still being cast), it's typed again a second later. Before, the refusal went unheard and Big Brother waited for a recall that never came, with Tank paused and not healing, until you pressed Cancel All.
 - A recall that hasn't begun within 8 seconds is given up, and Tank takes over again at once (healing first).

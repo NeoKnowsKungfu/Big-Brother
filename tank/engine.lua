@@ -4734,9 +4734,11 @@ local function tick()
 			return
 		elseif not r.buffed and S.get("EnableBuffing") then
 			r.buffed = true
-			E.note("ready to buff: casting every buff before going back")
+			-- Only what the death took, or what's nearly out (RebuffTimeRemainingSeconds): with an augmentation that
+			-- keeps buffs through a death, those kept aren't cast again. (BigBrother.)
+			E.note("ready to buff: casting what's missing or nearly out before going back")
 			buffs.forget_levels()
-			buffs.start_force()
+			buffs.start_force(math.max(60, tonumber(S.get("RebuffTimeRemainingSeconds")) or 300))
 			return
 		end
 		E.after_death = nil
