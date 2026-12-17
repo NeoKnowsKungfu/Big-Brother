@@ -250,7 +250,8 @@ T.PAGES = {
 	},
 	vitals = {
 		{ "Recharge-Norm-HitP", "Heal below %", "slider", 0, 100, 5 },
-		{ "FastHealBelow", "Below this health %, heal with level VI spells: they cast quicker (0 is off)", "slider", 0, 100, 5 },
+		{ "FastHealBelow", "Below this health % (or falling fast towards it), heal with level VI spells: they cast quicker (0 is off)", "slider", 0, 100, 5 },
+		{ "StaminaToHealthAbove", "With stamina at or above this %, heal with Stamina to Health first, saving mana (0 is off)", "slider", 0, 100, 5 },
 		{ "Recharge-Norm-Stam", "Stamina below %", "slider", 0, 100, 5 },
 		{ "Recharge-Norm-Mana", "Mana below %", "slider", 0, 100, 5 },
 	},

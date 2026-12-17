@@ -1,3 +1,7 @@
+# 2.14.1: quicker heals when it counts; Stamina to Health (Big Brother 2.14.1, Tank 0.3.0+bb103)
+- "Below this health %, heal with level VI spells" now counts where your health is headed, not just where it is: a heal picked while you're dropping fast is the quick one. Before, a level 8 heal could be picked at 80% and land at 45%, with the mark at 50%.
+- New (Tank's settings, Vitals): "With stamina at or above this %, heal with Stamina to Health first". Spare stamina goes to health and your mana is kept. 0 is off.
+
 # 2.14.0: Never Loot; a tidier Loot tab (Big Brother 2.14.0, Tank 0.3.0+bb102)
 - Never Loot (Loot tab, beside Always Loot): tick Legendary cantrips of no use to you, kinds of weapon, or words in a name, and they're never picked up, whatever your loot profile or Always Loot says. An item whose Legendaries are all ticked ones is left; one that also has a Legendary you want is kept.
 - Item Scan moved to the Progression tab, by the Gear Builder.

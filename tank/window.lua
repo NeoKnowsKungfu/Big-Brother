@@ -141,6 +141,7 @@ W.PAGES = {
 	{ "Vitals", {
 		{ "Recharge-Norm-HitP", "Heal at (%)", "number", { 0, 100, 5 } },
 		{ "FastHealBelow", "Below this health (%), heal with level VI: quicker (0 is off)", "number", { 0, 100, 5 } },
+		{ "StaminaToHealthAbove", "Stamina to Health first, with stamina at (%) (0 is off)", "number", { 0, 100, 5 } },
 		{ "Recharge-NoTarg-HitP", "Top up to (%)", "number", { 0, 100, 5 } },
 		{ "Recharge-Norm-Stam", "Tired below (%)", "number", { 0, 100, 5 } },
 		{ "Recharge-NoTarg-Stam", "Rest stamina to (%)", "number", { 0, 100, 5 } },

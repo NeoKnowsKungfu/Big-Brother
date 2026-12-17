@@ -167,6 +167,8 @@ S.defaults = {
 	-- Stamina to Health and Mana to Health are cast when they give this many times the health a
 	-- mana of a heal gives (counting the stamina or mana they cost to get back).
 	StaminaToHealthMultiplier = 1.5,
+	-- (BigBrother) With at least this much stamina (percent), Stamina to Health is cast first for health. 0 is off.
+	StaminaToHealthAbove = 0,
 	ManaToHealthMultiplier = 2,
 	-- Helping fellows (VTank's DoHelp): a fellow (of the fellowship, or of the Tank's own fellow
 	-- on this machine, PeerFellow) under a helper mark and within its distance is healed, given

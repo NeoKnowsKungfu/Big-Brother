@@ -163,7 +163,42 @@ end
 
 -- Whether `vital` is under the mark the setting `setting` names (a percent of its maximum), the
 -- mark raised by RechargeBoostAmount points while the boost lasts (a full vital is never low).
+-- (BigBrother) Health of the last few seconds, as { at, percent }: a heal chosen while health crashes is chosen
+-- for where health will be when it lands, not where it was when it was picked.
+R.seen = {}
+function R.note_health()
+	local h = game.player.health
+	if h == nil or (h.max or 0) <= 0 or h.current == nil then
+		return
+	end
+	local now = os.clock()
+	local last = R.seen[#R.seen]
+	if last == nil or now - last[1] >= 0.25 then
+		R.seen[#R.seen + 1] = { now, h.current / h.max * 100 }
+	end
+	while #R.seen > 0 and now - R.seen[1][1] > 3 do
+		table.remove(R.seen, 1)
+	end
+end
+-- Health percent, and where it is headed `ahead` seconds on at the fall of the last 3 seconds (never higher).
+function R.health_pct(ahead)
+	local h = game.player.health
+	if h == nil or (h.max or 0) <= 0 or h.current == nil then
+		return nil, nil
+	end
+	local pct = h.current / h.max * 100
+	local first = R.seen[1]
+	local headed = pct
+	if first ~= nil and os.clock() - first[1] >= 0.5 and first[2] > pct then
+		headed = pct - (first[2] - pct) / (os.clock() - first[1]) * (ahead or 2)
+	end
+	return pct, headed
+end
+
 function R.low(vital, setting)
+	if vital == "health" then
+		R.note_health()
+	end
 	local v = game.player[vital]
 	if v == nil or v.max == nil or v.max == 0 or v.current == nil then
 		return false
@@ -306,9 +341,12 @@ local function spell(vital)
 	-- Cast when mana is low, so held to the hunting margin, as VTank holds them.
 	local top = S.get("MaxSpellLevel")
 	if vital == "health" and (S.get("FastHealBelow") or 0) > 0 then
-		-- Near death, a level VI (or lower) heal: quicker to cast than the higher levels.
-		local h = game.player.health
-		if h ~= nil and (h.max or 0) > 0 and h.current / h.max * 100 < S.get("FastHealBelow") then
+		-- Near death, a level VI (or lower) heal: quicker to cast than the higher levels. (BigBrother) Judged by
+		-- where health is headed over the next 2 seconds (a cast's time) as well as where it is: in a log, a level
+		-- 8 heal picked at 80% landed at 45%, with the mark at 50%.
+		R.note_health()
+		local pct, headed = R.health_pct(2)
+		if pct ~= nil and math.min(pct, headed) < S.get("FastHealBelow") then
 			top = math.min(top or 6, 6)
 		end
 	end
@@ -406,6 +444,14 @@ function R.order(vital, stance, low)
 	local function add(kind)
 		table.insert(out, kind)
 	end
+	-- (BigBrother) StaminaToHealthAbove: with that much stamina (a percent; 0 is off), Stamina to Health comes
+	-- first, whatever it gives against a heal: the stamina is there to spend, and the mana is kept.
+	if vital == "health" and (S.get("StaminaToHealthAbove") or 0) > 0 then
+		local st = game.player.stamina
+		if st ~= nil and (st.max or 0) > 0 and st.current ~= nil and st.current / st.max * 100 >= S.get("StaminaToHealthAbove") then
+			add("s2h!")
+		end
+	end
 	if vital == "health" then
 		if magic_stance then
 			if low then
@@ -468,11 +514,16 @@ function R.choose(vital, stance, low)
 			end
 		else
 			-- A caster's own spell of the kind first: the caster pays its mana.
-			local wand, wand_spell = wand_for(kind, vital)
+			local wand, wand_spell = wand_for(kind == "s2h!" and "s2h" or kind, vital)
 			if wand ~= nil then
 				return { kind = "wand", item = wand, spell = wand_spell }
 			end
-			if kind == "s2h" or kind == "m2h" then
+			if kind == "s2h!" then
+				local sp = os.clock() >= spell_wait and spells.best(R.S2H, S.get("MaxSpellLevel"), S.get("SpellDiffExcessThreshold-Hunt")) or nil
+				if sp ~= nil then
+					return { kind = "s2h", spell = sp }
+				end
+			elseif kind == "s2h" or kind == "m2h" then
 				local sp = os.clock() >= spell_wait and transfer(kind) or nil
 				if sp ~= nil then
 					return { kind = kind, spell = sp }

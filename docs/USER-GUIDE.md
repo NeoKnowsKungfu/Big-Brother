@@ -631,7 +631,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 ## Settings and safety nets
 
 - **Vitals:** when to heal, restore stamina and mana, and rest. **Below this health %, heal with level VI spells** makes Tank use a
-  quicker-casting level VI heal when you're close to death (0 is off).
+  quicker-casting level VI heal when you're close to death, or falling fast towards that mark (0 is off).
+  **With stamina at or above this %, heal with Stamina to Health first** spends spare stamina on health and saves
+  your mana (70% is a good start; 0 is off).
 - **Hotkeys:** see [above](#lil-brother-hotkeys-and-commands).
 - **Pop-up messages:** on by default.
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
