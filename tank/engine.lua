@@ -1442,6 +1442,29 @@ local function wanted_debuffs(row, o)
 	return wanted
 end
 
+-- How far each spell reaches, as learned: a cast the game refused as out of range (0x0550, "Out of Range!") at
+-- some distance marks the spell as reaching less than that. Some debuffs reach much less than the others
+-- (Incantation of Destructive Curse failed on every monster at 17-29 m that Corrosion reached), and were cast,
+-- and failed, on every fight. Kept for the session; by spell id. (BigBrother.)
+E.reach = {}
+function E.within_reach(s, o)
+	local r = E.reach[s.id]
+	local d = r and o and o:distance()
+	return r == nil or d == nil or d <= r
+end
+function E.learn_reach(s, o, why)
+	if string.find(tostring(why), "0x0550", 1, true) then
+		local d = o and o:distance()
+		if d ~= nil and d > 2 then
+			local r = math.max(2, d - 2)
+			if E.reach[s.id] == nil or r < E.reach[s.id] then
+				E.reach[s.id] = r
+				E.note("%s reaches less than %d m: cast only on monsters closer than that", s.name, math.floor(d))
+			end
+		end
+	end
+end
+
 -- The first debuff `o`'s row wants that is due on it, as the spell to cast, or nil.
 local function due_debuff(o, row)
 	local on = debuffed[o.id] or {}
@@ -1449,7 +1472,7 @@ local function due_debuff(o, row)
 		local s = spells.best(fam, S.get("MaxSpellLevel"), S.get("SpellDiffExcessThreshold-Hunt"))
 		-- A debuff a fellow of the Tank's own has put on it is not cast again (VI2's fellows do not
 		-- double a vulnerability).
-		if s ~= nil and debuff_due(on[fam]) and not fellows.peer_debuffed(o.id, fam) then
+		if s ~= nil and debuff_due(on[fam]) and not fellows.peer_debuffed(o.id, fam) and E.within_reach(s, o) then
 			return s, fam
 		end
 	end
@@ -1498,6 +1521,7 @@ local function debuff_step(o, row)
 		mana_wait = os.clock() + 3
 	else
 		E.logk("CastInfo", "%s on %s: %s", s.name, o.name, tostring(why))
+		E.learn_reach(s, o, why)
 		-- Not retried at once: a resisted or fizzled debuff waits a little.
 		on[fam] = { retry = os.clock() + 5 }
 	end

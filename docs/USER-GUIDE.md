@@ -260,7 +260,7 @@ drag it, then lock it again.
 - **Pay from the bank:** uses /autobank so you don't carry pyreals.
 - **Coming back:** by lifestone, Marketplace or walking. **Big Brain Mode** works out the quickest way back,
   such as Portal Recall to the hunting spot.
-- **Bank:** deposits automatically every so often, then stacks items of the same name (peas, tapers,
+- **Bank:** deposits automatically every so often (between fights, never in the middle of one), then stacks items of the same name (peas, tapers,
   scarabs). **Stack Now** does it at once.
 
 **Good to know**
@@ -283,12 +283,11 @@ drag it, then lock it again.
   level you choose up to 600, and caps how many you carry.
 - **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep
   hunting with looting off until there's room.
-- **Item Scan:** reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
-  what matches your loot profile and the Gear Builder. For each item, its **Legendary cantrips**, each marked
-  "new to you" or "you wear one: (where)", and "[not on your list]" for one you haven't asked for; a wand's
-  **OD**; and **what you wear in that slot now**, with its Legendaries, so you can see a swap (an item with two
-  Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
-  or more, are sorted to the top.
+- **Never Loot:** ticks for what's never picked up, whatever your loot profile or Always Loot says. Three kinds:
+  **Legendary cantrips** of no use to you (Strength on a mage, say), **weapon kinds** (swords, axes, bows,
+  casters...), and **words in a name** ("Lorica, Gauntlets"). Its rules sit at the very top of your loot file.
+  A cantrip tick leaves an item whose Legendaries are *all* ticked ones; an item that also has a Legendary you
+  didn't tick is kept, since it has something you want.
 
 **Mules: what you keep to a mule, your junk salvaged**
 - **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing
@@ -473,6 +472,12 @@ Four tabs of their own:
     attributes, your trained defenses, your specialized skills, the seven wards). Wanted ones are looked for by the
     loot profile you make (Make Profile and Use It). Any Legendary cantrip you wear that Big Brother doesn't list
     yet is added to the list by itself.
+- **Item Scan** (by Open Gear Builder): reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
+  what matches your loot profile and the Gear Builder. For each item, its **Legendary cantrips**, each marked
+  "new to you" or "you wear one: (where)", and "[not on your list]" for one you haven't asked for; a wand's
+  **OD**; and **what you wear in that slot now**, with its Legendaries, so you can see a swap (an item with two
+  Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
+  or more, are sorted to the top.
 - **Tinkering:** opens the **Tinkering Guide** (also `/buff tinker`). On Conquest everyone starts with every
   tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
   every bag yourself, because a failed tinker destroys the item.

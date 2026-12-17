@@ -121,7 +121,7 @@ INV["Elite K'nath Essence (200)"]=1;JOIN=true;pump(20);ok(has("SETUP LootSnobV4-
 C.S.debug=true;ok(C.loaded,"settings loaded");ok(C.S.death=="marketplace" and C.S.fellow_keyword=="Caulcano" and C.S.fellow_auto and C.S.return_by=="lifestone","saved values")
 ok(C.S.items.taper.low==301 and C.S.items.taper.target==1001 and C.S.items.mana.on and C.S.items.charge.on and not C.S.items.lead.on,"saved items");ok(#C.S.buffs.magic==5 and C.S.buff_profile=="magic" and not C.S.buff_answer,"saved buffs")
 pump(60);ok(has("CMD /tell Bad Magik, xp") and ME.fellowship and F.status=="In Caulcano","fellowship");ok(not has("X, xp"),"full one skipped")
-pump(100);ok(cnt("CMD /b d")>=1,"auto deposit");ok(not has("CMD /mp"),"no needless trip")
+pump(100);ok(cnt("CMD /b d")==0,"no deposit in the middle of a fight");E.state="Looting";pump(100);ok(cnt("CMD /b d")>=1,"auto deposit between fights");E.state="Fighting";ok(not has("CMD /mp"),"no needless trip")
 -- restock
 LOG={};INV["Prismatic Taper"]=300;INV["Massive Mana Charge"]=5;pump(90)
 ok(has("TANK pause") and idx("TANK pause")<idx("CMD /mp") and idx("CMD /mp")<idx("BUY") and idx("BUY")<idx("CMD /ls") and idx("CMD /ls")<idx("NAV to 77") and idx("NAV to 77")<idx("TANK resume"),"trip order");ok(INV["Prismatic Taper"]==1001 and INV["Massive Mana Charge"]==10,"amounts");ok(not VENDOR_OPEN and BM==true,"bank mode on")
@@ -388,6 +388,26 @@ fire("ui.changed",{window="loot_ticks",id="lqc_summon",value="Necromancer"});fir
 local X=require("loot");task.spawn(X.read);pump(2);ok(X.choices.summon=="Necromancer" and X.numbers.summon==180,"read back: "..tostring(X.choices.summon).." "..tostring(X.numbers.summon))
 fire("ui.changed",{window="loot_ticks",id="lqc_summon",value="my mastery"});game.player_int=function() return 0 end;LOG={};tick("summon",false);pump(4);tick("summon",true);pump(6);ok(has("Pick it on the Hunt tab"),"no mastery: asks for one")
 tick("summon",false);tick("essmax",false);pump(6);ok(file()==orig3,"all off again");game.player_int=opi;click("lq_close");pump(2) end
+-- Never Loot: its own window; on top of the file; read back; cantrips left only when all of an item's Legendaries are ticked.
+do local function file() return DISK["profiles/My.utl"] end;local X=require("loot");local orig4=file()
+ click("nv_open");ok(has("SHOW loot_never") and WIN.loot_never.nvc_1,"never loot opens in its own window")
+ local cat=X.never_catalog();local function ci(name) for i,e in ipairs(cat) do if e[1]==name then return i end end end
+ local function nv(id,v) fire("ui.changed",{window="loot_never",id=id,value=v}) end
+ fire("ui.changed",{window="loot_ticks",id="lq_leg2",value=true});nv("nvc_"..ci("Strength"),true);nv("nvc_"..ci("Healing"),true);nv("nvw_2",true);nv("nv_names","Lorica, Gauntlets");pump(8)
+ local f=file();local a1,a2=f:find("[BB] Never: these Legendaries",1,true),f:find("[BB] 2+ Legendaries",1,true)
+ ok(a1 and a2 and a1<a2,"never rules above Always Loot's: "..tostring(a1).." "..tostring(a2))
+ ok(f:find("[BB] Never: these weapons",1,true) and f:find("[BB] Never: names with",1,true) and f:find("(Lorica|Gauntlets)",1,true),"weapon kinds and names written")
+ ok(N("nv_summary").text:find("Legendary Healing, Strength",1,true) and N("nv_summary").text:find("Swords",1,true) and N("nv_summary").text:find("Lorica, Gauntlets",1,true),"summary on the tab: "..N("nv_summary").text)
+ X.never={cantrips={},weapons={},names=""};task.spawn(X.read);pump(2);ok(X.never.cantrips.Strength and X.never.cantrips.Healing and X.never.weapons[2] and X.never.names=="Lorica, Gauntlets","read back from the file")
+ -- First match, as Tank's rules go: the never rules decide an item's fate.
+ local function rx(p,str) local pre,alts=p:match("^(%^?[^%(]*)%((.*)%)$");for alt in (alts.."|"):gmatch("([^|]*)|") do if str:find("^"..pre:gsub("^%^","")..alt:gsub("%$$","")) then return true end end return false end
+ local function fate(spells) for _,set in ipairs(X.never_sets()) do for _,r in ipairs(set.rules) do local all=true;for _,q in ipairs(r.reqs) do if q[1]==0 then local any=false;for _,sp in ipairs(spells) do if rx(q[2][1],sp) then any=true end end;all=all and any else all=false end end;if all and #r.reqs>0 then return r.action==1 and "keep" or "leave" end end end return "on down the file" end
+ ok(fate({"Legendary Strength"})=="leave","only a useless Legendary: left")
+ ok(fate({"Legendary Strength","Legendary Healing Prowess"})=="leave","two useless ones: left (2+ Legendaries doesn't keep it)")
+ ok(fate({"Legendary Strength","Legendary Void Magic Aptitude"})=="keep","a useless one and a wanted one: kept")
+ ok(fate({"Legendary Void Magic Aptitude"})=="on down the file","none ticked: the rest of the file decides")
+ nv("nvc_"..ci("Strength"),false);nv("nvc_"..ci("Healing"),false);nv("nvw_2",false);nv("nv_names","");fire("ui.changed",{window="loot_ticks",id="lq_leg2",value=false});pump(8)
+ ok(file()==orig4,"all off again");click("nv_close");pump(2);ok(not has("ERR"),"no errors") end
 do local n=0;local om=items and items.merge;LOG={};fire("ui.clicked",{id="bank_stack_now"});pump(4);ok(has("Stacking items of the same name"),"stack now asks Tank") end
 -- the editor
 local function ln(id) return WIN.loot and WIN.loot[id] end;local function lf(n,e) e.window="loot";fire(n,e);pump(3) end;LOG={};click("loot_edit");pump(5);ok(has("SHOW loot") and #ln("le_rules").rows==2 and ln("le_rules").rows[1][4].text=="name has Sword;  Value >= 5000" and ln("le_rules").rows[2][3]=="Salvage","editor: "..tostring(ln("le_rules").rows[1] and ln("le_rules").rows[1][4].text))

@@ -641,12 +641,25 @@ C.on("chat.line", function(e)
 	end
 end)
 
+-- Whether Tank is between fights: not fighting, healing or debuffing, and you're not hurt.
+function R.between_fights()
+	local st = tostring(C.tank.state or "")
+	if st == "Fighting" or st == "Healing" or st == "Buffing" then
+		return false
+	end
+	local h = game.player.health
+	return not (h and h.max and h.max > 0 and (h.current or 0) / h.max < 0.9)
+end
+
 function R.tick()
 	if C.job ~= nil or not C.hunting() or not C.alive() then
 		return
 	end
 	local now = os.time()
-	if C.S.bank_auto and now - last_deposit >= math.max(30, C.S.bank_seconds) then
+	-- Not in the middle of a fight: the server refuses it then ("Cannot deposit while busy"), and it was typed
+	-- three times in the fight a death report showed. It waits until Tank is between fights.
+	local every = math.max(30, C.S.bank_seconds)
+	if C.S.bank_auto and now - last_deposit >= every and (R.between_fights() or now - last_deposit >= every * 5) then
 		last_deposit = now
 		R.deposit()
 	end

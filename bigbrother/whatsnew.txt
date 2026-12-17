@@ -1,3 +1,10 @@
+# 2.14.0: Never Loot; a tidier Loot tab (Big Brother 2.14.0, Tank 0.3.0+bb102)
+- Never Loot (Loot tab, beside Always Loot): tick Legendary cantrips of no use to you, kinds of weapon, or words in a name, and they're never picked up, whatever your loot profile or Always Loot says. An item whose Legendaries are all ticked ones is left; one that also has a Legendary you want is kept.
+- Item Scan moved to the Progression tab, by the Gear Builder.
+- The Mules help on the Loot tab is cut to three short lines.
+- Tank learns how far a debuff reaches: one the game refuses as out of range (Incantation of Destructive Curse failed on nearly every fight) isn't cast again on monsters that far off, only on closer ones.
+- The bank's automatic deposit waits until you're between fights, instead of being typed in the middle of one.
+
 # 2.13.11: rebuffed before anything after a death (Big Brother 2.13.11, Tank 0.3.0+bb101)
 - Back from a death, Tank fights only a monster right at hand (within 12 m), where you stand, until every buff is on. Before, a monster that close skipped the whole "heal and rebuff first" step, and Tank went on to loot corpses and head back to your spot unbuffed. It happened most when hunting by the lifestone.
 

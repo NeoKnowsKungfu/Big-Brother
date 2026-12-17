@@ -223,6 +223,132 @@ X.GROUPS = {
 		end, number = { 8, 1, 10, 1 }, last = true },
 	} },
 }
+-- Never Loot ------------------------------------------------------------------------------------------
+-- What's never picked up, whatever else says to: Legendary cantrips of no use to you, kinds of weapon, and words
+-- in a name. Put at the very top of the loot file, above every Always Loot tick, so nothing below keeps them.
+-- A cantrip ticked: an item whose Legendaries are all ticked ones is left. One that also has a Legendary you
+-- didn't tick is kept (it has something you want; the patterns can't say "only these", so it's kept rather than
+-- judged by the rules below).
+-- The weapon kinds, by the game's WeaponType (property 353).
+X.NEVER_WEAPONS = { { 2, "Swords" }, { 3, "Axes" }, { 4, "Maces" }, { 5, "Spears" }, { 6, "Daggers" }, { 7, "Staves" },
+	{ 1, "Unarmed (cestus, knuckles)" }, { 11, "Two-handed" }, { 8, "Bows" }, { 9, "Crossbows" }, { 10, "Thrown (atlatls, darts)" },
+	{ 12, "Casters (wands, staves, orbs)" } }
+X.NEVER_TITLES = { cantrips = "Never: these Legendaries", weapons = "Never: these weapons", names = "Never: names with" }
+X.never = { cantrips = {}, weapons = {}, names = "" }
+-- The Legendary cantrips there are to tick: what follows "Legendary " in each, and the words its spells start with.
+function X.never_catalog()
+	return require("gear").CATALOG
+end
+local function esc(w)
+	return (string.gsub(w, "[%^%$%(%)%%%.%[%]%*%+%-%?|\\]", "\\%0"))
+end
+-- The pattern of the ticked cantrips' spells, and of every other known one; or nil with none ticked.
+function X.never_patterns()
+	local no, yes = {}, {}
+	for _, e in ipairs(X.never_catalog()) do
+		local words = string.gsub(e[2], "%$$", "")
+		if X.never.cantrips[e[1]] then
+			no[#no + 1] = words
+		else
+			yes[#yes + 1] = words
+		end
+	end
+	if #no == 0 then
+		return nil
+	end
+	return "^Legendary (" .. table.concat(no, "|") .. ")", #yes > 0 and ("^Legendary (" .. table.concat(yes, "|") .. ")") or nil
+end
+-- The words typed, as a pattern: "Lorica, Gauntlets" -> "(Lorica|Gauntlets)".
+function X.never_names_pattern(s)
+	local out = {}
+	for w in string.gmatch(tostring(s or ""), "[^,;|]+") do
+		w = string.gsub(w, "^%s*(.-)%s*$", "%1")
+		if w ~= "" then
+			out[#out + 1] = esc(w)
+		end
+	end
+	return #out > 0 and ("(" .. table.concat(out, "|") .. ")") or nil
+end
+-- The three sets of rules, last in a send so they land on top.
+function X.never_sets()
+	local sets = {}
+	local no, yes = X.never_patterns()
+	local r = {}
+	if no ~= nil then
+		if yes ~= nil then
+			r[#r + 1] = keep(spell(no), spell(yes))
+		end
+		r[#r + 1] = leave(spell(no))
+	end
+	sets[#sets + 1] = { title = X.NEVER_TITLES.cantrips, rules = r }
+	local w = {}
+	for _, k in ipairs(X.NEVER_WEAPONS) do
+		if X.never.weapons[k[1]] then
+			w[#w + 1] = leave(exactly(k[1], 353))
+		end
+	end
+	sets[#sets + 1] = { title = X.NEVER_TITLES.weapons, rules = w }
+	local n = X.never_names_pattern(X.never.names)
+	sets[#sets + 1] = { title = X.NEVER_TITLES.names, rules = n and { leave(named(n)) } or {} }
+	return sets
+end
+-- What the file says is never looted: read back from its rules (Tank's word on the file).
+function X.read_never()
+	if X.never_waiting then
+		return
+	end
+	local nv = { cantrips = {}, weapons = {}, names = "" }
+	for _, t in ipairs(X.info and X.info.ticks or {}) do
+		if t[1] == X.NEVER_TITLES.cantrips then
+			local inner = string.match(tostring(t[3]), "^%^Legendary %((.*)%)$")
+			if inner ~= nil then
+				local set = {}
+				for w in string.gmatch(inner, "[^|]+") do
+					set[w] = true
+				end
+				for _, e in ipairs(X.never_catalog()) do
+					if set[(string.gsub(e[2], "%$$", ""))] then
+						nv.cantrips[e[1]] = true
+					end
+				end
+			end
+		elseif t[1] == X.NEVER_TITLES.weapons then
+			local k = tonumber(t[3])
+			if k ~= nil then
+				nv.weapons[k] = true
+			end
+		elseif t[1] == X.NEVER_TITLES.names then
+			local inner = string.match(tostring(t[3]), "^%((.*)%)$")
+			if inner ~= nil then
+				nv.names = string.gsub(string.gsub(inner, "|", ", "), "\\(.)", "%1")
+			end
+		end
+	end
+	X.never = nv
+end
+-- In words, for the Loot tab.
+function X.never_summary()
+	local parts = {}
+	local c = {}
+	for _, e in ipairs(X.never_catalog()) do
+		if X.never.cantrips[e[1]] then
+			c[#c + 1] = e[1]
+		end
+	end
+	if #c > 0 then
+		parts[#parts + 1] = "Legendary " .. table.concat(c, ", ")
+	end
+	for _, k in ipairs(X.NEVER_WEAPONS) do
+		if X.never.weapons[k[1]] then
+			parts[#parts + 1] = k[2]
+		end
+	end
+	if (X.never.names or "") ~= "" then
+		parts[#parts + 1] = "names with " .. X.never.names
+	end
+	return #parts == 0 and "Nothing: your loot file and Always Loot decide." or ("Never picked up: " .. table.concat(parts, "; "))
+end
+
 local TICKS = {}
 X.numbers, X.words, X.choices = {}, {}, {}
 for _, g in ipairs(X.GROUPS) do
@@ -249,6 +375,7 @@ local waiting, sending = {}, false
 function X.read()
 	local ok, v = T.ask("bb_loot_info", {})
 	X.info = ok and type(v) == "table" and v or { why = tostring(v) }
+	X.read_never()
 	X.changed = true
 end
 
@@ -330,6 +457,11 @@ local function send_ticks()
 			local t = a.t
 			sets[#sets + 1] = { title = t.title, rules = a.on and t[3](X.numbers[t[1]], X.words[t[1]], X.choices[t[1]]) or {}, last = t.last }
 		end
+		-- Never Loot last: put on top of everything.
+		for _, nv in ipairs(X.never_sets()) do
+			sets[#sets + 1] = nv
+		end
+		X.never_waiting = false
 		local ok, said = T.ask("bb_loot", { what = "ticks", sets = sets })
 		for id, on in pairs(sent) do
 			if waiting[id] == on then
@@ -342,10 +474,24 @@ local function send_ticks()
 		end
 		X.read()
 		X.refresh_editor()
-		if next(waiting) ~= nil then
+		if next(waiting) ~= nil or X.never_waiting then
 			send_ticks()
 		end
 	end)
+end
+-- A Never Loot change: `what` "cantrip" (a catalog name), "weapon" (a WeaponType) or "names" (the words).
+function X.set_never(what, key, v)
+	if what == "cantrip" then
+		X.never.cantrips[key] = v == true or nil
+	elseif what == "weapon" then
+		X.never.weapons[key] = v == true or nil
+	else
+		X.never.names = tostring(v or "")
+	end
+	X.never_waiting = true
+	X.ticked_at = os.clock()
+	X.changed = true
+	send_ticks()
 end
 function X.set_tick(id, on)
 	waiting[id] = on

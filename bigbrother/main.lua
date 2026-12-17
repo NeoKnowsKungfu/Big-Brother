@@ -201,7 +201,7 @@ local PAGES = {
 				{ { text = "Home", color = ACCENT }, "Health, stamina and mana; Quick Actions, Cancel All among them; this session's XP and progress; what Big Brother is doing" },
 				{ { text = "Buffs", color = ACCENT }, "Your own buffs and buff profiles; buffing other players who ask" },
 				{ { text = "Supplies", color = ACCENT }, "What to restock and from which vendor; how to come back (Big Brain Mode)" },
-				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot; Item Scan for trade bots; Mules: your keeps to a mule, your junk salvaged, on full bags or Mule Now; your weapons and anything you Mark Mine stay with you" },
+				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot and Never Loot; Mules: your keeps to a mule, your junk salvaged, on full bags or Mule Now; your weapons and anything you Mark Mine stay with you" },
 				{ { text = "Fellow", color = ACCENT }, "LFG and rejoining; following someone; healing your fellows" },
 				{ { text = "Hunt", color = ACCENT }, "Your weapon; Monsters: how each is fought (priority, rings, streaks, damage, weapon, debuffs); Every Other Tank Setting; pets; metas; Bitch Slap Mode; when you die; DAFUQ" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
@@ -346,12 +346,9 @@ local PAGES = {
 			box("Your loot file", label("loot_file", ACCENT),
 				buttons({ "loot_edit", "Edit Rules" }, { "loot_test", "Test Selected Item" }, { "loot_undo", "Undo Last Save" }),
 				ui.row{ ui.input{ id = "loot_name", text = "Save a copy as", value = "", grow = 1 }, ui.button{ id = "loot_as", text = "Save Copy and Use It" } }),
-			box("Item Scan",
-				ui.row{ ui.button{ id = "scan_open", text = "Item Scan (trade bots)" },
-					ui.label{ text = "Gear Builder is on the Progression tab.", color = DIM, grow = 1 } }),
-			box("Always loot (overrides your loot file)", label("lq_summary", DIM),
-				ui.row{ ui.button{ id = "lq_open", text = "Open Always Loot" },
-					ui.label{ text = "Each tick adds a rule to the top of your loot file and saves it.", color = DIM, grow = 1 } }),
+			box("Always and never loot (both override your loot file)",
+				ui.row{ ui.button{ id = "lq_open", text = "Open Always Loot" }, label("lq_summary", DIM) },
+				ui.row{ ui.button{ id = "nv_open", text = "Open Never Loot" }, label("nv_summary", DIM) }),
 		}
 		table.insert(page, box("Your pack", tank("pack")))
 		table.insert(page, box("Mules: what you keep to a mule, your junk salvaged",
@@ -379,7 +376,9 @@ local PAGES = {
 			ui.choice{ id = "mule_full", text = "When your pack is full and every mule is full too", options = MU.WHEN_FULL, value = C.S.mule_full or MU.WHEN_FULL[1] },
 			ui.row{ ui.button{ id = "mule_keep", text = "Mark Selected Keep" }, ui.button{ id = "mule_junk", text = "Mark Selected Junk" },
 				ui.button{ id = "mule_mine", text = "Mark Selected Mine" }, ui.button{ id = "mule_unmark", text = "Clear Mark" }, label("mule_marks", DIM) },
-			hint("Never given or salvaged: what you wear or wield, what you fight with (Tank's usual weapon, wand, offhand and ammo, and every weapon in the Monsters list, Hunt tab), and anything you Mark Selected Mine. Mule Now makes a mule run whenever you like, full pack or not. Your mules wait in the Marketplace (Conquest lets one character per IP out of it). A mule run salvages your junk where you stand (with your Ust), goes by /mp to the first mule on the list that's logged in, gives it what you keep, and comes back. Mule Is Here notes where in the Marketplace a mule stands, for one on another floor. A mule can take only some kinds of item: click it in the list, then tick the kinds it takes (as many as you like: Weapons and Wands together, say). Those mules are visited first; a mule that takes everything gets the rest, and what a full or logged-out one couldn't take. A mule that's full is passed over for the next; when every one is, the last choice above says what to do. With the loot profile: its Keep rules go to the mule and its Salvage rules are salvaged; what you wear, components, kits, food, pyreals, trade notes, essences and what you restock never go. Your marks always count. Choose \"mule\" under When your pack is full (Hunt tab) to make the run whenever your pack fills.")))
+			hint("Mule Now, or a full pack (Hunt tab: When your pack is full, mule): your junk is salvaged where you stand, then you go by /mp to the first mule logged in, give it what you keep, and come back."),
+			hint("Your loot profile decides what goes (its Keep rules) and what's junk (its Salvage rules); your marks beat it. Never given: what you wear, what you fight with, anything marked Mine, and supplies."),
+			hint("A mule can take only some kinds: click it, tick the kinds. Those go first; a mule that takes everything gets the rest. A full mule is skipped. Mule Is Here notes where one stands in the Marketplace.")))
 		return page
 	end },
 	{ "fellow", "Fellow", function()
@@ -579,7 +578,9 @@ local PAGES = {
 				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
 			box("Gear Builder",
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
-					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } }),
+					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } },
+				ui.row{ ui.button{ id = "scan_open", text = "Item Scan (trade bots)" },
+					ui.label{ text = "Looks through a trade bot's, a chest's or a vendor's items for what your build wants.", color = DIM, grow = 1 } }),
 			box("Tinkering",
 				ui.row{ ui.button{ id = "tinker_open", text = "Open Tinkering Guide" },
 					ui.label{ text = "Every salvage and what it does, your chance at each tinker, a plan for a piece you wear.", color = DIM, grow = 1 } },
@@ -1664,6 +1665,19 @@ local function refresh_loot()
 	end
 	local said = #on == 0 and "Nothing ticked: only your loot file decides." or (#on .. " ticked: " .. table.concat(on, ", "))
 	set("lq_summary", "text", #said > 150 and (string.sub(said, 1, 147) .. "...") or said)
+	do
+		local nv = X.never_summary()
+		set("nv_summary", "text", #nv > 150 and (string.sub(nv, 1, 147) .. "...") or nv)
+		if SUP.never ~= nil then
+			for i, e in ipairs(X.never_catalog()) do
+				put(SUP.never, SUP.np, "nvc_" .. i, "value", X.never.cantrips[e[1]] == true)
+			end
+			for _, k in ipairs(X.NEVER_WEAPONS) do
+				put(SUP.never, SUP.np, "nvw_" .. k[1], "value", X.never.weapons[k[1]] == true)
+			end
+			put(SUP.never, SUP.np, "nv_names", "value", X.never.names or "")
+		end
+	end
 	set("pet_mastery", "value", X.choices.summon or "my mastery")
 	set("pet_loot", "value", X.tick("summon"))
 	set("pet_from", "value", math.max(15, math.min(600, X.numbers.summon or 150)))
@@ -1873,6 +1887,51 @@ local function open_ticks()
 	SUP.tp = "lt" .. tostring(os.clock()) .. "."
 	SUP.ticks = ui.window(w)
 	SUP.ticks:show()
+	X.changed = true
+end
+-- The Never Loot ticks, in their own window.
+function SUP.open_never()
+	if SUP.never ~= nil then
+		SUP.never:show()
+		return
+	end
+	local w = { id = "loot_never", title = "Never Loot: never picked up, whatever else says", width = 100, height = 40, resizable = true }
+	for _, l in ipairs(require("guide").wrap("Tick what you never want picked up. These go on top of your loot file, above Always Loot.", HINT_WIDTH)) do
+		table.insert(w, ui.label{ text = l, color = ACCENT })
+	end
+	local function grid(title, items)
+		local b, row = { title = title }, {}
+		for _, it in ipairs(items) do
+			row[#row + 1] = ui.toggle{ id = it[1], text = it[2], value = it[3] }
+			if #row == 4 then
+				table.insert(b, ui.row(row))
+				row = {}
+			end
+		end
+		if #row > 0 then
+			table.insert(b, ui.row(row))
+		end
+		table.insert(w, ui.group(b))
+	end
+	local c = {}
+	for i, e in ipairs(X.never_catalog()) do
+		c[#c + 1] = { "nvc_" .. i, e[1], X.never.cantrips[e[1]] == true }
+	end
+	grid("Legendary cantrips of no use to you", c)
+	local wp = {}
+	for _, k in ipairs(X.NEVER_WEAPONS) do
+		wp[#wp + 1] = { "nvw_" .. k[1], k[2], X.never.weapons[k[1]] == true }
+	end
+	grid("Weapons of these kinds", wp)
+	table.insert(w, ui.group{ title = "Names with these words",
+		ui.input{ id = "nv_names", text = "", value = X.never.names or "", placeholder = "Lorica, Gauntlets, Cloak", grow = 1 } })
+	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item whose Legendaries are all ticked ones is left. One that also has a Legendary you didn't tick is kept.", HINT_WIDTH)) do
+		table.insert(w, ui.label{ text = l, color = DIM })
+	end
+	table.insert(w, ui.button{ id = "nv_close", text = "Close" })
+	SUP.np = "nv" .. tostring(os.clock()) .. "."
+	SUP.never = ui.window(w)
+	SUP.never:show()
 	X.changed = true
 end
 local function open_editor()
@@ -2246,7 +2305,8 @@ end
 local ELSEWHERE = {
 	{ "Gear Builder: what to build towards, Make Profile, Check Selected Item, can I use it", "Progression > Gear Builder", function() GB.open() end },
 	{ "Tinkering Guide: salvage, imbues, tinker chance, plan a piece, shopping list, keep salvage", "Progression > Tinkering", function() TW.open() end },
-	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Loot > Item Scan", function() SC.open() end },
+	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Progression > Gear Builder", function() SC.open() end },
+	{ "Never Loot: cantrips, weapon types, names never picked up", "Loot > Never Loot", function() SUP.open_never() end },
 	{ "Hunt where you stand: Route none, no route, stand still, don't walk", "Nav > Hunting route (Route: none)", function() SUP.page("nav"); C.say("Find: on the Nav tab, Hunting route: set Route to \"none (hunt where you stand)\", or untick Walk the route while hunting.") end },
 	{ "Always Loot ticks: legendary, sets, rules on top of your loot file", "Loot > Always Loot", function() open_ticks() end },
 	{ "Lil Brother: the on-screen panel", "Home > Lil Brother", function() SUP.show_lil() end },
@@ -2917,6 +2977,13 @@ local CLICKS = {
 		C.say("Saved: your Lifestone Recall spell comes here. Corpse recovery and travel will cast it when it's the quicker way.")
 	end,
 	lq_open = open_ticks,
+	nv_open = function() SUP.open_never() end,
+	nv_close = function()
+		if SUP.never ~= nil then
+			SUP.never:close()
+			SUP.never = nil
+		end
+	end,
 	gear_open = function() GB.open() end,
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
@@ -3768,6 +3835,8 @@ C.on("ui.closed", function(e)
 		editor = nil
 	elseif e.window == "loot_ticks" then
 		SUP.ticks = nil
+	elseif e.window == "loot_never" then
+		SUP.never = nil
 	end
 	K.closed(e)
 	X.closed(e)
@@ -3898,6 +3967,18 @@ C.on("ui.changed", function(e)
 	elseif id == "pet_from" then
 		shown["main.pet_from.value"] = e.value
 		X.set_number("summon", e.value)
+	elseif string.find(id, "^nvc_") then
+		shown[SUP.np .. id .. ".value"] = e.value
+		local e2 = X.never_catalog()[tonumber(string.sub(id, 5))]
+		if e2 ~= nil then
+			X.set_never("cantrip", e2[1], e.value == true)
+		end
+	elseif string.find(id, "^nvw_") then
+		shown[SUP.np .. id .. ".value"] = e.value
+		X.set_never("weapon", tonumber(string.sub(id, 5)), e.value == true)
+	elseif id == "nv_names" then
+		shown[SUP.np .. id .. ".value"] = e.value
+		X.set_never("names", nil, e.value or "")
 	elseif string.find(id, "^lqc_") then
 		shown[SUP.tp .. id .. ".value"] = e.value
 		X.set_choice(string.sub(id, 5), e.value)
