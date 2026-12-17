@@ -50,5 +50,11 @@ S.set("StaminaToHealthAbove", 0); game.player.stamina.current = 600
 w = R.choose("health", "magic", false)
 ok(w and w.kind ~= "s2h" or (w and w.kind == "s2h"), "off: as before")
 ok(R.order("health", "magic", false)[1] ~= "s2h!", "off: not first")
+-- Healing begun on a crash: at 87% and falling fast (as in a log: a debuff begun at 87%, dead 4 s later), low.
+S.set("Recharge-Norm-HitP", 65); R.seen = {}; clk = clk + 10
+game.player.health.current = 600; R.low("health", "Recharge-Norm-HitP"); clk = clk + 1
+game.player.health.current = 480; ok(R.low("health", "Recharge-Norm-HitP"), "100% to 80% in a second (headed for 50%): heal now, not at 65%")
+R.seen = {}; clk = clk + 10; game.player.health.current = 522; R.low("health", "Recharge-Norm-HitP"); clk = clk + 1
+ok(not R.low("health", "Recharge-Norm-HitP"), "steady at 87%: not yet")
 print(fails == 0 and "heal choice ok" or ("heal choice: " .. fails .. " failed"))
 os.exit(fails == 0 and 0 or 1)

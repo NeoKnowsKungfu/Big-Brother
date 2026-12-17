@@ -330,6 +330,11 @@ C.on("chat.line", function(e)
 	local t = string.lower(e.text or "")
 	if string.find(t, "teleported too recently", 1, true) then
 		C.too_recent_at = os.clock()
+	elseif string.find(t, "you're too busy", 1, true) or string.find(t, "you can only move or use one item at a time", 1, true) then
+		C.busy_at = os.clock()
+	elseif string.find(t, " is recalling to ", 1, true) and game.player.name ~= nil
+		and string.sub(t, 1, #game.player.name + 15) == string.lower(game.player.name) .. " is recalling to" then
+		C.recalling_at = os.clock()
 	elseif string.find(t, "complete a quest to interact with that portal", 1, true) then
 		V.refused_at, V.refused_why = os.clock(), "that portal needs a quest you haven't done"
 	elseif string.find(t, "not high enough level", 1, true) or string.find(t, "too high a level", 1, true) or string.find(t, "level is too", 1, true) then

@@ -157,6 +157,20 @@ rest();C.S.death="logout";pump(5);ME.health.current=0;pump(4);task.after(3000,fu
 do local n=0;local old=session.logout;session.logout=function() n=n+1;if n<3 then return P(.1,function() return false,"timeout" end) end;return old() end;rest();die();pump(60);ok(has("LOGOUT") and n==3,"log out tried again");session.logout=function() error("session.logout needs a character in the world") end;rest();die();pump(60);ok(has("could not log out"),"says when it can't");session.logout=old end
 rest();C.S.death="lifestone";INV["Prismatic Taper"]=0;CMD("restock");pump(12);die();pump(60);ok(has("CMD /ls") and not has("TANK resume"),"death mid-trip");INV["Prismatic Taper"]=2000
 rest();C.S.death="keep hunting";C.S.bb_escape=true;C.S.bb_escape_times=2;C.S.bb_escape_pct=35;pump(3);ME.health.current=20;pump(3);ME.health.current=95;pump(3);ok(not has("going badly"),"one dip: hunting on");ME.health.current=20;pump(3);ME.health.current=95;pump(20);ok(has("going badly") and has("CMD /ls") and E.after_death~=nil and E.fell~=nil and has("TANK resume"),"two dips in 2 minutes: out by /ls, then Tank heals, rebuffs and goes back");C.S.bb_escape=false;E.after_death=nil;E.fell=nil;E.carry_on=nil
+-- From a log: /ls typed while a heal was still being cast, refused ("You're too busy!"), and the recall waited for
+-- with Tank paused until Cancel. Now: asked again; and a recall that never begins is given up in seconds.
+do local base=chat.command;local n=0;chat.command=function(l) if l=="/ls" then L("CMD /ls");n=n+1
+   if n==1 then task.after(300,function() fire("chat.line",{text="You're too busy!",kind="error"}) end)
+   else task.after(300,function() fire("chat.line",{text="Mad is recalling to the lifestone.",kind="recall"}) end);task.after(4000,function() AT="ls";fire("session.portal_exit") end) end
+   return true end;return base(l) end
+ rest();E.after_death=nil;E.fell=nil;C.S.bb_escape=true;C.S.bb_escape_times=2;C.S.bb_escape_pct=35;LOG={};ME.health.current=20;pump(3);ME.health.current=95;pump(3);ME.health.current=20;pump(3);ME.health.current=95;pump(25)
+ ok(has("going badly") and cnt("CMD /ls")==2 and E.after_death~=nil and has("TANK resume"),"/ls refused as busy: typed again, out, Tank heals and goes back: "..cnt("CMD /ls"))
+ E.after_death=nil;E.fell=nil;E.carry_on=nil
+ chat.command=function(l) if l=="/ls" then L("CMD /ls");return true end;return base(l) end
+ rest();LOG={};ME.health.current=20;pump(3);ME.health.current=95;pump(3);ME.health.current=20;pump(3);ME.health.current=95
+ local t0=now;pump(16);ok(has("couldn't get out") and has("TANK resume") and C.job==nil,"a recall that never begins: given up within seconds, hunting on (Tank heals): "..tostring(C.job))
+ ok(not has("Hunting is left paused"),"not left paused")
+ chat.command=base;C.S.bb_escape=false;E.after_death=nil;E.fell=nil;E.carry_on=nil end
 rest();C.S.death="/ls to your lifestone";LOG={};die();pump(40);ok(has("CMD /ls") and not has("CAST 1635"),"death: /ls")
 rest();C.S.death="Lifestone Recall spell";LOG={};die();pump(8);fire("session.portal_enter");fire("session.portal_exit");pump(40);ok(has("CAST 1635") and not has("CMD /ls"),"death: the Lifestone Recall spell")
 rest();C.S.death="off"

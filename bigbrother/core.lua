@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "2.14.1"
+C.VERSION = "2.14.2"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb103"
+C.TANK_VERSION = "0.3.0+bb104"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -247,12 +247,34 @@ end
 -- Does `fn` (a recall) and waits to land. Answers true, or false and why.
 -- When the game last said "You have been teleported too recently" (heard in travel.lua).
 C.too_recent_at = -100
+-- When the game last said "You're too busy!" (or "You can only move or use one item at a time"), and when it last
+-- said you're recalling ("Madoshi is recalling to the lifestone"): heard in travel.lua.
+C.busy_at, C.recalling_at = -100, -100
 local function recall(fn, seconds, again)
 	local before = arrivals
 	local asked = os.clock()
 	local ok, why = fn()
 	if ok == false then
 		return false, why
+	end
+	-- Refused as busy (a heal still being cast when /ls was typed): asked again a second later, a few times. In a
+	-- log the refusal went unheard, and a recall that never began was waited for with Tank paused. (BigBrother.)
+	for try = 1, 6 do
+		C.wait_for(function()
+			return C.busy_at >= asked - 0.2 or C.recalling_at >= asked - 0.2 or arrivals > before or C.cancelled
+		end, 1.5)
+		if C.cancelled or C.busy_at < asked - 0.2 or C.recalling_at >= asked - 0.2 or arrivals > before then
+			break
+		end
+		if try == 6 then
+			return false, "the game kept saying you're too busy"
+		end
+		task.sleep(1000)
+		asked = os.clock()
+		ok, why = fn()
+		if ok == false then
+			return false, why
+		end
 	end
 	-- Teleported too recently: the game wants a short wait, then the recall goes through.
 	if C.wait_for(function() return C.too_recent_at >= asked - 0.5 or arrivals > before or C.cancelled end, 2)
@@ -272,6 +294,9 @@ local function recall(fn, seconds, again)
 		return arrivals > before or C.cancelled
 	end
 	local function portal()
+		if C.recalling_at >= asked - 0.2 then
+			return true
+		end
 		local good, info = pcall(session.info)
 		return good and type(info) == "table" and info.portal_space == true
 	end

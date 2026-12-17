@@ -180,7 +180,8 @@ drag it, then lock it again.
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.
   Then Tank heals you, casts every buff and goes back as it does after a death: to your route, to whoever you
-  follow, or to where you were hunting.
+  follow, or to where you were hunting. If the game says you're too busy, the recall is asked again; if it
+  hasn't begun within 8 seconds, Big Brother gives up and Tank carries on (healing first).
 
 **When you die**
 - **After you die** is one choice:

@@ -1,3 +1,8 @@
+# 2.14.2: getting out of a losing fight no longer freezes you (Big Brother 2.14.2, Tank 0.3.0+bb104)
+- Getting out of a fight: when /ls is refused ("You're too busy!", a heal still being cast), it's typed again a second later. Before, the refusal went unheard and Big Brother waited for a recall that never came, with Tank paused and not healing, until you pressed Cancel All.
+- A recall that hasn't begun within 8 seconds is given up, and Tank takes over again at once (healing first).
+- Tank heals for where your health is headed, not only where it is: dropping fast towards your heal mark, it heals now instead of starting a debuff.
+
 # 2.14.1: quicker heals when it counts; Stamina to Health (Big Brother 2.14.1, Tank 0.3.0+bb103)
 - "Below this health %, heal with level VI spells" now counts where your health is headed, not just where it is: a heal picked while you're dropping fast is the quick one. Before, a level 8 heal could be picked at 80% and land at 45%, with the mark at 50%.
 - New (Tank's settings, Vitals): "With stamina at or above this %, heal with Stamina to Health first". Spare stamina goes to health and your mana is kept. 0 is off.

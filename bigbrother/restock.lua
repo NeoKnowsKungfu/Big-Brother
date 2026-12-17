@@ -370,10 +370,10 @@ end
 local cast_recall
 R.PORTAL_RECALL, R.LIFESTONE_RECALL = PORTAL_RECALL, LIFESTONE_RECALL
 -- Cast through R, so travel can too.
-function R.cast_recall(spell)
-	return cast_recall(spell)
+function R.cast_recall(spell, seconds)
+	return cast_recall(spell, seconds)
 end
-function cast_recall(spell)
+function cast_recall(spell, seconds)
 	return C.recall(function()
 		local fight = require("dereth.combat")
 		local ok, why = fight.ready_magic({})
@@ -381,7 +381,7 @@ function cast_recall(spell)
 			return false, why
 		end
 		return pawait(magic.cast(spell))
-	end)
+	end, seconds)
 end
 
 -- How long a walk after a Portal Recall may be, seconds, and still the way back.

@@ -207,6 +207,14 @@ function R.low(vital, setting)
 	if R.boosted() then
 		mark = math.min(mark + S.get("RechargeBoostAmount"), v.max)
 	end
+	-- (BigBrother) Health crashing: healed for where it's headed in a second and a half, not where it is. In a log
+	-- a debuff was begun at 87% and health was 17% before the next heal could land.
+	if vital == "health" then
+		local _, headed = R.health_pct(1.5)
+		if headed ~= nil and headed / 100 * v.max < mark then
+			return true
+		end
+	end
 	return v.current < mark
 end
 

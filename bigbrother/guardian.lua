@@ -124,11 +124,13 @@ local function escape()
 			local R = require("restock")
 			local ok, why
 			if how == "Lifestone Recall spell" then
-				ok, why = R.cast_recall(R.LIFESTONE_RECALL)
+				ok, why = R.cast_recall(R.LIFESTONE_RECALL, 8)
 			elseif how == "Portal Recall spell" then
-				ok, why = R.cast_recall(R.PORTAL_RECALL)
+				ok, why = R.cast_recall(R.PORTAL_RECALL, 8)
 			else
-				ok, why = C.recall(function() return C.type("/ls") end, 25)
+				-- Begun within 8 s or given up: Tank is paused meanwhile, and a recall that won't begin mustn't leave
+				-- you standing in the fight unhealed (in a log it waited 25 s until Cancel was pressed).
+				ok, why = C.recall(function() return C.type("/ls") end, 8)
 			end
 			if not ok then
 				C.say("Big Brother Mode: couldn't get out (%s). Hunting on.", tostring(why))
