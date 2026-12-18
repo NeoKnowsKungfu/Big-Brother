@@ -6,6 +6,10 @@
 --     aura but the skill credits (World 10, Nalicana's eight others 5 each, the Seer's two 5 each), 25 free
 --     slots in the main pack, and Nalicana's Test done. Master of a society (rank 1001): on Conquest only from
 --     the 10th enlightenment (players on the server, December 2026). Then: "Would you like to become enlightened...?"
+--   * Conquest's own rules (its wiki, conquestac.fandom.com, from the patch notes): level 300, no vitae penalty,
+--     25 free pack slots, outdoors, out of combat; the luminance auras (all but the skill credits) only after
+--     ENL 10; Master of a society only after ENL 30; at most 100. Each costs 100 Conquest Coins and 1,000,000
+--     banked luminance times the level enlightened to (ENL 2: 200 coins, 2M).
 --   * Conquest, at least for the first ten (players, December 2026): no trip to the Font. Typing /enl asks
 --     "Enlightening to level 1 will cost: - 1,000,000 Luminance - 100 Conquest Coins. Are you sure you want
 --     to enlighten?" and Yes enlightens there and then. Big Brother tries /enl first and goes to the Font only
@@ -29,8 +33,11 @@ EN.GATE = { cell = 0xB349001C, x = 83.0, y = 76.6, z = 63.2 }
 EN.SEERS = { "not chosen yet", "Shade of Lady Adja", "Ka'hiri", "Liam of Gelid", "Lord Tyragar" }
 EN.AFTER = { "go to your lifestone (/ls)", "go to the Marketplace", "go back where you were", "stay at the Font", "log out" }
 EN.LEVEL = 300
--- The enlightenment from which the Font asks for Master of a society.
-EN.MASTER_AT = 10
+-- The enlightenment from which Master of a society is asked for (Conquest: "required after ENL 30"), and from
+-- which the auras are ("required after ENL 10"); the most there are.
+EN.MASTER_AT = 31
+EN.AURAS_AT = 11
+EN.MOST = 100
 -- What /enl asked for the 1st enlightenment (Conquest's dialog); each one /enl asks is kept in C.S.enl_cost.
 EN.FIRST_COST = { level = 1, lum = 1000000, coins = 100 }
 
@@ -65,6 +72,19 @@ end
 -- Whether the next enlightenment asks for Master.
 function EN.needs_master()
 	return EN.count() + 1 >= EN.MASTER_AT
+end
+-- Whether the next enlightenment asks for the auras.
+function EN.needs_auras()
+	return EN.count() + 1 >= EN.AURAS_AT
+end
+-- Whether a vitae penalty is on you (Conquest won't enlighten you with one).
+function EN.vitae()
+	for _, e in ipairs(game.player.enchantments or {}) do
+		if string.find(string.lower(e.name or ""), "vitae", 1, true) then
+			return true
+		end
+	end
+	return false
 end
 function EN.master()
 	local best = math.max(int(287) or 0, int(288) or 0, int(289) or 0)
@@ -219,10 +239,8 @@ function EN.cost()
 	if type(seen) == "table" and tonumber(seen.level) == next_level then
 		return seen
 	end
-	if next_level == EN.FIRST_COST.level then
-		return EN.FIRST_COST
-	end
-	return nil
+	-- Conquest's formula: 100 coins and 1M luminance times the level enlightened to.
+	return { level = next_level, lum = 1000000 * next_level, coins = 100 * next_level }
 end
 
 -- The Conquest bank (/b b), read before enlightening: luminance and Conquest Coins kept there count too.
@@ -284,7 +302,11 @@ function EN.checks()
 	local lvl = EN.level()
 	rows[#rows + 1] = { "Level " .. EN.LEVEL, tostring(lvl), lvl >= EN.LEVEL }
 	local ranks = EN.ranks()
-	rows[#rows + 1] = { "Luminance auras (all but Skill)", ranks and (ranks .. " of 65") or "?", ranks ~= nil and ranks >= 65 }
+	if EN.needs_auras() then
+		rows[#rows + 1] = { "Luminance auras (all but Skill)", ranks and (ranks .. " of 65") or "?", ranks ~= nil and ranks >= 65 }
+	else
+		rows[#rows + 1] = { "Luminance auras (from ENL " .. EN.AURAS_AT .. ")", ranks and (ranks .. " of 65; not needed yet") or "not needed yet", true }
+	end
 	local master, rank = EN.master()
 	if EN.needs_master() then
 		rows[#rows + 1] = { "Master of a society", master and "Master" or (rank > 0 and "not Master yet" or "not in a society"), master }
@@ -293,8 +315,8 @@ function EN.checks()
 	end
 	local free = EN.free()
 	rows[#rows + 1] = { "25 free slots in your main pack", free and tostring(free) or "?", free ~= nil and free >= 25 }
-	local _, most = EN.luminance()
-	rows[#rows + 1] = { "Nalicana's Test (earns luminance)", most and most > 0 and "done" or "not done", most ~= nil and most > 0 }
+	local v = EN.vitae()
+	rows[#rows + 1] = { "No vitae penalty", v and "vitae on you" or "none", not v }
 	local cost = EN.cost()
 	if cost ~= nil then
 		local all, _, banked = EN.all_luminance()
@@ -316,11 +338,17 @@ function EN.ready()
 	if lvl < EN.LEVEL then
 		return false, string.format("level %d of %d", lvl, EN.LEVEL)
 	end
+	if EN.count() >= EN.MOST then
+		return false, string.format("%d enlightenments is the most there are", EN.MOST)
+	end
 	if EN.needs_master() and not EN.master() then
-		return false, "from your " .. EN.MASTER_AT .. "th enlightenment you must be a Master of a society"
+		return false, "from your " .. EN.MASTER_AT .. "st enlightenment you must be a Master of a society"
+	end
+	if EN.vitae() then
+		return false, "you have a vitae penalty; it must be gone first"
 	end
 	local seer, why = EN.seer()
-	local missing = EN.missing(seer)
+	local missing = EN.needs_auras() and EN.missing(seer) or {}
 	if seer == nil and #missing > 0 then
 		return false, why
 	end
@@ -857,7 +885,11 @@ function EN.run(reason)
 	end
 	local ran, busy = C.run("enlightening", function()
 		tell("starting (%s).", reason)
-		local bought, why = EN.buy_all()
+		-- The auras only from ENL 11 (Conquest): before that, none bought and no luminance spent on them.
+		local bought, why = 0, nil
+		if EN.needs_auras() then
+			bought, why = EN.buy_all()
+		end
 		if C.cancelled then
 			return "stay"
 		end

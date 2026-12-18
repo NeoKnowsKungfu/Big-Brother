@@ -357,7 +357,7 @@ do local Qs=require("quests");local b;for _,k in ipairs(Qs.KNOWN) do if k.key=="
 local Qs=require("quests");MYQ={'darshmaulkilled - 4 solves ('..(os.time()-3600*5)..')"Kill the warlord" -1 72000','icegianttask - 2 solves ('..(os.time()-80000)..')"Ice" -1 72000','somethingdaily - 1 solves ('..(os.time()-100)..')"" -1 72000','onceonly - 1 solves (1700000000)"x" 1 72000','pickup - 3 solves ('..os.time()..')"" -1 0'}
 click("daily_read");pump(15);local rows=N("dailies").rows;local function row(n) for i,r in ipairs(rows) do if r[1].text==n then return r,i end end end
 ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill task"))==1,"ready first");ok(row("Aimaru Fort: Darshmaul")[2]:find("in 14h 5",1,true) or row("Aimaru Fort: Darshmaul")[2]:find("in 15h",1,true),"timer");ok(row("somethingdaily") and not row("onceonly") and not row("pickup"),"others by their timers");ok(Qs.status:find("3 timers"),"status")
-ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 15 coins, 35 MMD","home count, and what the ready ones pay");ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
+ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 115 coins, 35 MMD, 3.0B XP","home count (John Loop's 100 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
 local _,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");pump(20);ok(has("Travelling to Vovran") and has("You are at Vovran") and C.job==nil,"go to npc")
 _,i=row("somethingdaily");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");ok(has("doesn't know where that NPC is yet"),"no npc yet");W[2].position={cell=9,x=1,y=1,z=1};SEL=W[2];click("daily_set_npc");click("daily_set_spot");S.set("Route","a.nav");pump(14);click("daily_set_route");pump(3);S.set("Route","");pump(14);LOG={};click("daily_npc");pump(20);ok(has("You are at Pal"),"saved npc");click("daily_spot");pump(20);ok(S.saved.Route=="a.nav","route set with the spot");S.set("Route","")
 -- Save Where I Stand: a quest's place found elsewhere than the data says (Sir Bellas' entrance, in the
@@ -919,8 +919,9 @@ ok(ENx.status:find("1 aura ranks bought, then stopped",1,true) and ENx.status:fi
 LOG={};click("en_go");pump(2);ok(has("Press it again within 10 seconds") and not ENx.running,"Enlighten Now asks for a second press");C.cancel();pump(3)
 -- Conquest: level 300, and Master only from the 10th enlightenment.
 do local oc=PI[390];PI[390]=0;PI[287]=0;ME.level=299;local okk,why=ENx.ready();ok(not okk and why=="level 299 of 300","level 300 on Conquest: "..tostring(why))
- ME.level=300;local rows=ENx.checks();ok(rows[3][3]==true and rows[3][2]=="not needed yet" and not tostring(select(2,ENx.ready())):find("Master",1,true),"no Master needed for the 1st enlightenment")
- PI[390]=9;okk,why=ENx.ready();ok(not okk and tostring(why):find("Master",1,true) and ENx.checks()[3][3]==false,"the 10th asks for Master: "..tostring(why))
+ ME.level=300;local rows=ENx.checks();ok(rows[3][3]==true and rows[3][2]=="not needed yet" and not tostring((select(2,ENx.ready()))):find("Master",1,true),"no Master needed for the 1st enlightenment")
+ PI[390]=9;okk,why=ENx.ready();ok(not tostring(why):find("Master",1,true) and ENx.checks()[3][3]==true,"Conquest: the 10th doesn't ask for Master: "..tostring(why))
+ PI[390]=30;okk,why=ENx.ready();ok(not okk and tostring(why):find("Master",1,true) and ENx.checks()[3][3]==false,"the 31st asks for Master: "..tostring(why))
  PI[390]=oc;PI[287]=1001 end
 -- Conquest's /enl: a Yes/No with the cost, no trip to the Font; the Font only when /enl asks nothing.
 do local Q1="Enlightening to level 1 will cost:\n- 1,000,000 Luminance\n- 100 Conquest Coins\n\nAre you sure you want to enlighten?"
@@ -928,7 +929,12 @@ do local Q1="Enlightening to level 1 will cost:\n- 1,000,000 Luminance\n- 100 Co
  local c=C.S.enl_cost;ok(c and c.level==1 and c.lum==1000000 and c.coins==100,"/enl's cost read: "..tostring(c and c.lum).." "..tostring(c and c.coins))
  ENx.armed=true;ok(ENx.answer(Q1)==true,"armed: Yes to /enl");ENx.armed=false
  PI[390]=0;local cr=ENx.checks();ok(cr[6][1]:find("/enl: 1.0M luminance, 100 Conquest Coins",1,true),"the /enl cost shown: "..tostring(cr[6][1]))
- ME.luminance={earned=5000000,max=50000000};ENx.bank={lum=0,coins=200,at=os.clock()};local okk,why=ENx.ready();ok(not okk and tostring(why):find("/enl",1,true),"not enough luminance for /enl: "..tostring(why));ENx.bank=nil
+ ME.luminance={earned=500000,max=50000000};ENx.bank={lum=0,coins=200,at=os.clock()};local okk,why=ENx.ready();ok(not okk and tostring(why):find("/enl",1,true),"not enough luminance for /enl: "..tostring(why));ENx.bank=nil
+ -- Conquest's rules (its wiki): no auras before ENL 11; the cost by formula; no vitae.
+ do PI[390]=1;local c=ENx.cost();ok(c.level==2 and c.lum==2000000 and c.coins==200,"ENL 2 costs 200 coins and 2M: "..tostring(c.coins))
+  ok(ENx.needs_auras()==false and ENx.checks()[2][3]==true,"ENL 2: no auras needed")
+  PI[390]=10;ok(ENx.needs_auras()==true,"ENL 11: the auras")
+  PI[390]=1;ME.enchantments={{name="Vitae"}};okk,why=ENx.ready();ok(not okk and tostring(why):find("vitae",1,true),"vitae: not yet: "..tostring(why));ME.enchantments=nil;PI[390]=0 end
  -- Luminance kept in the Conquest bank counts (read with /b b before enlightening).
  do local ocmd=chat.command;local BANKTXT="[BANK] Your balances:\n[BANK] Pyreals: 200,667,747\n[BANK] Luminance: 9,075,484\n[BANK] Daily Transfer: 0 / 8,000,000\n[BANK] Daily Receive: 0 / 12,500,000\n[BANK] Event Tokens [Dragon Coins] (non-transferable): 0\n[BANK] Conquest Coins (non-transferable): 200\n[BANK] Soul Fragments (non-transferable): 0\n[BANK] Legendary Keys: 103"
   chat.command=function(l) if l=="/b b" then task.after(300,function() fire("chat.line",{text=BANKTXT,kind="system"}) end) end;return true end

@@ -559,11 +559,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
   which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
-  and a checklist of what enlightening asks on Conquest: level 300 (the server goes to 300), all 65 aura ranks
-  (every aura but the skill credits), 25 free slots in your main pack, Nalicana's Test done, and what /enl
-  costs (1,000,000 luminance and 100 Conquest Coins for the 1st; Big Brother keeps what /enl asks each time).
+  and a checklist of what enlightening asks on Conquest: level 300 (the server goes to 300), the luminance
+  auras from ENL 11, Master of a society from ENL 31, no vitae penalty, 25 free slots in your main pack, and
+  what /enl costs.
   Before enlightening it reads your Conquest bank (/b b), so luminance and coins kept there count.
-  Master of a society is needed only from your 10th enlightenment.
+  On Conquest the auras are needed only from ENL 11, Master of a society only from ENL 31, no vitae penalty,
+  and each costs 100 Conquest Coins and 1M luminance times the level you go to (ENL 2: 200 coins, 2M).
   - Past level 275 the game shows no XP to the next level ("infinity"); that's the game, not a problem.
     Big Brother's Hunt page says so instead of a time.
   - **Your Seer:** you walk with one Seer at a time. Big Brother works out the one you've bought from; choose one

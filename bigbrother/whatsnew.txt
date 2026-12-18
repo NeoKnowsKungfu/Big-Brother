@@ -1,3 +1,7 @@
+# 2.14.4: enlightenment by Conquest's rules; John Loop (Big Brother 2.14.4)
+- Enlightenment follows Conquest's own rules (its wiki): the luminance auras only from ENL 11 (none bought, and no luminance spent on them, before), Master of a society only from ENL 31, no vitae penalty, and each costs 100 Conquest Coins and 1M luminance times the level you go to (ENL 2: 200 coins and 2M), known ahead for every level.
+- John Loop (100 coins, up to 3B XP) is on the Dailies list with its 20-hour timer. Save where it's handed in the first time (Save Selected NPC or Save Where I Stand) and Go to NPC takes you there after.
+
 # 2.14.3: trips that go round in circles; buffs kept through death (Big Brother 2.14.3, Tank 0.3.0+bb105)
 - Fixed: a trip to someone in a town's building (Erik Festus, in Ayan Baqur) kept saying "that's inside Colossus Foundry; going in by its entrance", round and round, and wouldn't end even with Cancel All. A building holding a dungeon's portal is no longer taken for the dungeon, and a trip never sets off into a dungeon while already going into one.
 - After a death, Tank casts only the buffs the death took (or ones nearly out). With the augmentation that keeps buffs through death, those aren't cast again.
