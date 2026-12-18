@@ -179,6 +179,64 @@ C.on("chat.line", function(e)
 	end
 end)
 
+-- Pyreal 0.5.2's own reading of the quest flags (capability quests.flags, plugin API 0.10): it asks the server,
+-- keeps the answer out of the chat itself, and gives each flag whole. Used where the host has it; the chat reading
+-- above stays for an older Pyreal, and for the player's own /myquests.
+function Q.host_flags()
+	local ok, has = pcall(function() return host.has("quests.flags") end)
+	return ok and has == true and quests ~= nil and quests.flags ~= nil
+end
+-- The flags the host gives (`quests.flags()`), taken in as a /myquests list.
+function Q.take_flags(f)
+	if type(f) ~= "table" or f.state ~= "shared" or type(f.flags) ~= "table" then
+		return false
+	end
+	Q.begin()
+	for name, fl in pairs(f.flags) do
+		C.breathe(1)
+		local n = string.lower(tostring(fl.name or name))
+		local q = { solves = tonumber(fl.solves) or 0, last = tonumber(fl.last_solved) or 0, text = tostring(fl.message or ""),
+			most = tonumber(fl.max_solves) or -1, delta = tonumber(fl.delay) or 0 }
+		heard = heard + 1
+		D.all = D.all or {}
+		D.all[n] = { last = q.last, delta = q.delta, solves = q.solves }
+		if q.delta >= SHORTEST and q.delta <= LONGEST and q.most ~= 1 then
+			D.timers[n] = { last = q.last, delta = q.delta, solves = q.solves, text = string.sub(q.text, 1, 60) }
+		elseif q.delta == 0 and q.most > 1 and (string.find(n, "kill", 1, true) or string.find(n, "legendaryquestcounter", 1, true)) then
+			D.counts = D.counts or {}
+			D.counts[n] = { n = q.solves, most = q.most, text = string.sub(q.text, 1, 60), at = os.time() }
+		end
+	end
+	Q.finish()
+	return true
+end
+-- Asks for the flags: by the host where it can, else typed (answers false, and the caller types /myquests).
+function Q.refresh()
+	if not Q.host_flags() then
+		return false
+	end
+	local ok, why = pcall(quests.refresh_flags)
+	if not ok then
+		Q.status = tostring(why)
+		return false
+	end
+	Q.status = "Reading..."
+	return true
+end
+pcall(function()
+	C.on("quests.flags_changed", function()
+		local ok, f = pcall(quests.flags)
+		if ok and type(f) == "table" then
+			if f.state == "shared" then
+				C.spawn("quests", function() Q.take_flags(f) end)
+			else
+				Q.status = "The server doesn't share its quest list (" .. tostring(f.why) .. ")"
+				Q.changed = true
+			end
+		end
+	end)
+end)
+
 function Q.begin()
 	Q.reading = true
 	heard, unread = 0, 0

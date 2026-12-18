@@ -62,7 +62,7 @@ function Undo-FirstInstaller {
 
 
 # The Pyreal these plugins were made for, and where its Windows download is.
-$PyrealVersion = '0.5.0'
+$PyrealVersion = '0.5.2'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'
@@ -346,7 +346,7 @@ try {
 
         Write-Host ''
         Write-Host 'Done. Start Pyreal and log in: Big Brother opens its window and sets Tank up for you.' -ForegroundColor Green
-        Write-Host 'Pyreal''s Plugins screen should list Tank 0.3.0+bb105 and Big Brother 2.14.4, ticked the first time Pyreal sees them. If either is not, tick it.'
+        Write-Host 'Pyreal''s Plugins screen should list Tank 0.3.0+bb105 and Big Brother 2.15.0, ticked the first time Pyreal sees them. If either is not, tick it.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

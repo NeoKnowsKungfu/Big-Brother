@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.14.4"
+C.VERSION = "2.15.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb105"
 C.TANK = "network.dereth.tank"
@@ -616,10 +616,14 @@ end
 C.job = nil
 C.cancelled = false
 
-function C.cancel()
+-- `why` "death" when a death ends the job: Tank, if the job paused it, is handed back at once (its own after-death
+-- step heals, rebuffs and goes back; your After you die choice still applies once you're back). Before, a death in
+-- the middle of getting out of a fight left hunting paused until Start Hunting was pressed. (BigBrother.)
+function C.cancel(why)
 	if C.job == nil then
 		return false
 	end
+	C.cancel_why = why
 	C.cancelled = true
 	nav.stop()
 	return true
@@ -661,9 +665,10 @@ function C.run(name, fn)
 		C.say("%s stopped on an error: %s", name, tostring(answer))
 	end
 	local cancelled = C.cancelled
-	C.job, C.cancelled = nil, false
+	local by_death = cancelled and C.cancel_why == "death"
+	C.job, C.cancelled, C.cancel_why = nil, false, nil
 	if paused then
-		if ok and answer ~= "stay" and not cancelled then
+		if (ok and answer ~= "stay" and not cancelled) or by_death then
 			local resumed = pawait(services.call(C.TANK, "bb_resume"))
 			if not resumed then
 				C.say("Tank did not answer: press Start Hunting to carry on.")

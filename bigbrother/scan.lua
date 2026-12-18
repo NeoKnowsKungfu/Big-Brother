@@ -110,7 +110,14 @@ function S.scan()
 		end
 		return #x.wishes > #y.wishes
 	end)
-	S.status = string.format("%s: %d items, %d worth a look (your loot profile keeps it, or it meets what you're building).", where, #S.rows, S.found)
+	-- Kept for Outfit Suggestions (a trade with a mule: under the mule's name).
+	local items = {}
+	for _, r in ipairs(S.rows) do
+		items[#items + 1] = r.it
+	end
+	local okk, kept = pcall(function() return require("outfit").from_scan(where, items) end)
+	S.status = string.format("%s: %d items, %d worth a look (your loot profile keeps it, or it meets what you're building).%s", where, #S.rows, S.found,
+		(okk and (kept or 0) > 0) and string.format(" %d kept for Outfit Suggestions.", kept) or "")
 	C.say("Item Scan: %s", S.status)
 	S.running = false
 	S.changed = true

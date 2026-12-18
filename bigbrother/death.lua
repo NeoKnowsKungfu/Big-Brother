@@ -411,7 +411,7 @@ function D.died()
 	local p = game.player.position
 	local recovering = C.job == "corpse recovery"
 	D.tie_tried = false
-	C.cancel()
+	C.cancel("death")
 	pcall(function() require("guardian").died(p) end)
 	if p ~= nil and p.cell ~= nil then
 		C.S.body = { cell = p.cell, x = p.x, y = p.y, z = p.z }

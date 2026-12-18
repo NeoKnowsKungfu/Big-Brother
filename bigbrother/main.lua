@@ -32,6 +32,7 @@ local GB = require("gear")
 local TW = require("tinkwin")
 local GL = require("goals")
 local SC = require("scan")
+local OF = require("outfit")
 local WY = require("why")
 local TMORE = require("tankmore")
 local SK = require("stalk")
@@ -206,7 +207,7 @@ local PAGES = {
 				{ { text = "Hunt", color = ACCENT }, "Your weapon; Monsters: how each is fought (priority, rings, streaks, damage, weapon, debuffs); Every Other Tank Setting; pets; metas; Bitch Slap Mode; when you die; DAFUQ" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
-				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Tinkering Guide" },
+				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; Outfit Suggestions (your gear, packs and mules' for the most wanted Legendary cantrips); the Tinkering Guide" },
 				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies and Lazy Mode; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
@@ -580,7 +581,9 @@ local PAGES = {
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
 					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } },
 				ui.row{ ui.button{ id = "scan_open", text = "Item Scan (trade bots)" },
-					ui.label{ text = "Looks through a trade bot's, a chest's or a vendor's items for what your build wants.", color = DIM, grow = 1 } }),
+					ui.label{ text = "Looks through a trade bot's, a chest's or a vendor's items for what your build wants.", color = DIM, grow = 1 } },
+				ui.row{ ui.button{ id = "outfit_open", text = "Outfit Suggestions" },
+					ui.label{ text = "Your gear, packs and mules' put together for the most wanted Legendary cantrips, and what's worth tinkering 14+ times.", color = DIM, grow = 1 } }),
 			box("Tinkering",
 				ui.row{ ui.button{ id = "tinker_open", text = "Open Tinkering Guide" },
 					ui.label{ text = "Every salvage and what it does, your chance at each tinker, a plan for a piece you wear.", color = DIM, grow = 1 } },
@@ -2306,6 +2309,7 @@ local ELSEWHERE = {
 	{ "Gear Builder: what to build towards, Make Profile, Check Selected Item, can I use it", "Progression > Gear Builder", function() GB.open() end },
 	{ "Tinkering Guide: salvage, imbues, tinker chance, plan a piece, shopping list, keep salvage", "Progression > Tinkering", function() TW.open() end },
 	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Progression > Gear Builder", function() SC.open() end },
+	{ "Outfit Suggestions: best gear from worn, packs and mules; pieces worth tinkering", "Progression > Gear Builder", function() OF.open() end },
 	{ "Never Loot: cantrips, weapon types, names never picked up", "Loot > Never Loot", function() SUP.open_never() end },
 	{ "Hunt where you stand: Route none, no route, stand still, don't walk", "Nav > Hunting route (Route: none)", function() SUP.page("nav"); C.say("Find: on the Nav tab, Hunting route: set Route to \"none (hunt where you stand)\", or untick Walk the route while hunting.") end },
 	{ "Always Loot ticks: legendary, sets, rules on top of your loot file", "Loot > Always Loot", function() open_ticks() end },
@@ -2987,6 +2991,7 @@ local CLICKS = {
 	gear_open = function() GB.open() end,
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
+	outfit_open = function() OF.open() end,
 	goal_last = function()
 		goal_from_item()
 	end,
@@ -3603,7 +3608,7 @@ SUP.quest_go = function() CLICKS.rq_go() end
 SUP.clicks = CLICKS
 
 C.on("ui.clicked", function(e)
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or TW.clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or TW.clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -3636,7 +3641,7 @@ C.on("ui.clicked", function(e)
 end)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or TW.selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or TW.selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -3843,11 +3848,12 @@ C.on("ui.closed", function(e)
 	GB.closed(e)
 	TW.closed(e)
 	SC.closed(e)
+	OF.closed(e)
 	WY.closed(e)
 	TMORE.closed(e)
 end)
 C.on("ui.changed", function(e)
-	if K.change(e) or X.change(e) or GB.change(e) or TW.change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or TW.change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -4183,6 +4189,8 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		TW.open()
 	elseif w == "scan" then
 		SC.open()
+	elseif w == "outfit" then
+		OF.open()
 	elseif w == "unfollow" then
 		T.act("unfollow")
 	elseif w == "status" or w == "components" then
@@ -4395,6 +4403,7 @@ C.spawn("main", function()
 				try("Gear Builder", GB.tick)
 				try("Tinkering Guide", TW.tick)
 				try("Item Scan", SC.tick)
+				try("Outfit Suggestions", OF.tick)
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)
 				try("Big Brother Mode", GD.tick)

@@ -187,6 +187,11 @@ do local base=chat.command;local n=0;chat.command=function(l) if l=="/ls" then L
  rest();LOG={};ME.health.current=20;pump(3);ME.health.current=95;pump(3);ME.health.current=20;pump(3);ME.health.current=95
  local t0=now;pump(16);ok(has("couldn't get out") and has("TANK resume") and C.job==nil,"a recall that never begins: given up within seconds, hunting on (Tank heals): "..tostring(C.job))
  ok(not has("Hunting is left paused"),"not left paused")
+ -- From a log: you die while being got out (the recall not begun yet): hunting was left paused until Start Hunting.
+ chat.command=function(l) if l=="/ls" then L("CMD /ls");return true end;return base(l) end
+ rest();E.after_death=nil;C.S.death="keep hunting";LOG={};ME.health.current=20;pump(3);ME.health.current=95;pump(3);ME.health.current=20;pump(3);ME.health.current=95;pump(4)
+ ok(has("going badly") and C.job~=nil,"getting out, the recall not begun")
+ die();pump(20);ok(has("TANK resume") and not has("Hunting is left paused"),"a death during it: Tank handed back, not left paused")
  chat.command=base;C.S.bb_escape=false;E.after_death=nil;E.fell=nil;E.carry_on=nil end
 rest();C.S.death="/ls to your lifestone";LOG={};die();pump(40);ok(has("CMD /ls") and not has("CAST 1635"),"death: /ls")
 rest();C.S.death="Lifestone Recall spell";LOG={};die();pump(8);fire("session.portal_enter");fire("session.portal_exit");pump(40);ok(has("CAST 1635") and not has("CMD /ls"),"death: the Lifestone Recall spell")
@@ -371,6 +376,14 @@ do local Qq=require("quests");pump(3);local idx;for i,r in ipairs(N("dailies").r
   POS=opos;pump(12) end end
 fire("ui.changed",{id="daily_name",value="My Own"});click("daily_add");pump(3);rows=N("dailies").rows;ok(row("My Own"),"own daily");click("daily_done");pump(3);rows=N("dailies").rows;ok(row("My Own")[2]:find("in 19h") or row("My Own")[2]:find("in 20h"),"marked done");click("daily_hide");pump(3);rows=N("dailies").rows;ok(not row("My Own"),"hidden");click("daily_unhide");pump(3);rows=N("dailies").rows;ok(row("My Own"),"shown again")
 MYQ={"You have 3 quests: a, b"};click("daily_read");pump(12);ok(Qs.status:find("can't read"),"strange answer said");rows=N("dailies").rows;ok(row("somethingdaily"),"timers kept")
+-- Pyreal 0.5.2 reads the quest flags itself (quests.flags): asked by the host, not typed; the answer taken in.
+do local oh,oq=host,quests;local asked=0;host={has=function(c) return c=="quests.flags" end}
+ quests={refresh_flags=function() asked=asked+1 end,flags=function() return {state="shared",read_at=os.time(),flags={johnloop={name="JohnLoop",solves=3,last_solved=os.time()-3600,message="John Loop",max_solves=-1,delay=72000}}} end}
+ LOG={};click("daily_read");pump(2);ok(asked==1 and not has("CMD /myquests"),"Pyreal reads /myquests: asked, not typed")
+ fire("quests.flags_changed",{});pump(4);ok(Qs.flag("johnloop") and Qs.flag("johnloop").delta==72000,"the flags taken in: John Loop's timer")
+ local rr;for _,r in ipairs(N("dailies").rows) do if tostring(r[1].text):find("John Loop",1,true) then rr=r end end;ok(rr~=nil and not tostring(rr[2].text or rr[2]):find("READY",1,true),"John Loop not ready (done an hour ago): "..tostring(rr and (rr[2].text or rr[2])))
+ quests.flags=function() return {state="unavailable",why="not_enabled"} end;fire("quests.flags_changed",{});pump(2);ok(Qs.status:find("doesn't share",1,true),"a server that doesn't share: said")
+ host,quests=oh,oq;LOG={};click("daily_read");pump(2);ok(has("CMD /myquests"),"an older Pyreal: typed as before") ;pump(12) end
 -- travel
 local Tv=require("travel");ok(Tv.town({ns=-33.4,ew=72.8})=="Portal to Shoushi","town");ok(math.abs(Tv.coords({cell=0xDA55001D,x=84.8,y=99})+33.5)<.1 and Tv.coords({cell=0x00070100,x=1,y=1})==nil,"coords")
 _,i=row("Aimaru Fort: Darshmaul");rows=N("dailies").rows;_,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}})
@@ -755,6 +768,30 @@ local osel2=game.selection;game.selection=function() return {id=802,name="Nether
 local SV2={};local osd=files.save_data;files.save_data=function(n,t) SV2[n]=t;return true end;fire("ui.clicked",{window="scan",id="sc_save"});local f;for k,v in pairs(SV2) do f=v end;ok(f and f:find("Item Scan of the trade with Bot Bob",1,true) and f:find("Building towards:",1,true),"scan: report saved");files.save_data=osd
 fire("ui.clicked",{window="scan",id="sc_close"});trade=otr;W[w2]=nil;W[w1]=nil
 game.selection,game.player_int=osel,opi;ME.attributes=nil
+do local OFm=require("outfit");local GBm=require("gear");pcall(function() store.world.bigbrother_outfit=nil end);local oinv2=game.inventory.items
+game.inventory.items=function() return {{id=811,name="Old Ring",class="Jewelry",wielder=1},{id=812,name="Good Ring",class="Jewelry"},{id=813,name="Void Coat",class="Armor"},{id=814,name="Rock",class="Misc"}} end
+AP2[811]={ints={[9]=0xC0000},floats={},spells={5101}};AP2[812]={ints={[9]=0xC0000},floats={},spells={5102,5001,5105}};AP2[813]={ints={[9]=0x200+0x800+0x1000,[105]=5,[28]=600},floats={},spells={5103,5104}}
+local osp=magic.spell;magic.spell=function(id) return ({[5101]={name="Legendary Focus"},[5102]={name="Legendary Willpower"},[5103]={name="Legendary Magic Resistance"},[5104]={name="Legendary Acid Ward"},[5105]={name="Legendary Storm Ward"}})[id] or osp(id) end
+ME.skills[#ME.skills+1]={name="Armor Tinkering",training="specialized",current=1000};GBm.last_needs={name="Kept"}
+LOG={};click("outfit_open");pump(3);local OW=WIN.outfit;ok(has("SHOW outfit") and OW and OW.of_rows,"outfit: the window")
+fire("ui.clicked",{window="outfit",id="of_read"});pump(15);local bk=store.world.bigbrother_outfit;local mine=bk and bk.from[game.player.name]
+ok(mine and #mine.list==3 and mine.list[1].worn==true and not mine.list[2].worn and OW.of_status.text:find("3 pieces with Legendary cantrips kept (of 3",1,true),"outfit: worn and packs read, the rock left out: "..tostring(mine and #mine.list).." "..OW.of_status.text)
+local function ent(n,cl,ints,sp) return OFm.entry({name=n,class=cl,ints=ints,floats={},spells=sp}) end
+OFm.put("Mule Mo",{ent("Mule Gloves","Armor",{[9]=0x20,[105]=10,[171]=12,[28]=500},{"Legendary Flame Ward","Legendary Willpower"}),ent("Mule Sword","MeleeWeapon",{[9]=0x100000},{"Legendary Focus","Legendary Willpower"}),ent("Plain Hat","Armor",{[9]=0x1},{"Minor Focus"})},"Item Scan")
+ok(#store.world.bigbrother_outfit.from["Mule Mo"].list==2,"outfit: a piece with no Legendary isn't kept")
+fire("ui.clicked",{window="outfit",id="of_go"});pump(6);local R=OW.of_rows.rows;local function rr(n) for _,r in ipairs(R) do if r[2].text==n then return r end end end
+ok(rr("Good Ring") and rr("Good Ring")[4]:find("Willpower",1,true) and rr("Good Ring")[4]:find("Void Magic",1,true) and rr("Good Ring")[2].color,"outfit: the pack ring with two wanted cantrips, shown as not worn: "..tostring(rr("Good Ring") and rr("Good Ring")[4]))
+ok(rr("Old Ring") and rr("Old Ring")[3]=="worn" and rr("Old Ring")[1]~=rr("Good Ring")[1],"outfit: both rings, one on each hand: "..tostring(rr("Old Ring") and rr("Old Ring")[1]))
+ok(rr("Void Coat") and rr("Void Coat")[1]=="Chest, Upper arms, Lower arms" and rr("Mule Gloves") and rr("Mule Gloves")[3]=="Mule Mo" and rr("Mule Gloves")[4]:find("^Flame Ward") and rr("Mule Gloves")[4]:find("twice",1,true),"outfit: coat and the mule's gloves (its Willpower already had)")
+ok(not rr("Mule Sword"),"outfit: a melee sword isn't suggested to a mage")
+local TR=OW.of_tinks.rows;local function tr(n) for _,r in ipairs(TR) do if r[1].text==n then return r end end end
+ok(tr("Void Coat") and tr("Void Coat")[6]:find("^Tinker it: good to") and tr("Void Coat")[1].color and TR[1][1].text=="Void Coat","outfit: the coat tinkers to the aim, first: "..tostring(tr("Void Coat") and tr("Void Coat")[6]))
+ok(tr("Mule Gloves") and tr("Mule Gloves")[5]:find("^12 of 20 done") and tr("Mule Sword") and tr("Mule Sword")[6]:find("^Can't use: not your kind of weapon"),"outfit: the gloves' tinkers, the sword can't be used: "..tostring(tr("Mule Gloves") and tr("Mule Gloves")[6]))
+ok(tr("Good Ring") and tr("Good Ring")[5]=="- (not tinkered)" and tr("Good Ring")[6]=="Keep it as it is" and not tr("Old Ring"),"outfit: jewelry isn't tinkered; one cantrip isn't a candidate")
+ok(GBm.last_needs and GBm.last_needs.name=="Kept","outfit: Skill Goals' last checked item left alone")
+fire("ui.changed",{window="outfit",id="of_aim",value=20});pump(1);fire("ui.clicked",{window="outfit",id="of_go"});pump(6);TR=OW.of_tinks.rows;ok(tr("Void Coat") and not tr("Void Coat")[6]:find("^Tinker it") and store.world.bigbrother_outfit.aim==20,"outfit: a higher aim: "..tostring(tr("Void Coat") and tr("Void Coat")[6]))
+local SR=OW.of_src.rows;local mi;for i,r in ipairs(SR) do if r[1]=="Mule Mo" then mi=i end end;fire("ui.selected",{window="outfit",id="of_src",rows={mi}});fire("ui.clicked",{window="outfit",id="of_forget"});pump(3);ok(store.world.bigbrother_outfit.from["Mule Mo"]==nil and has("forgot what Mule Mo held"),"outfit: a source forgotten")
+fire("ui.clicked",{window="outfit",id="of_close"});table.remove(ME.skills);game.inventory.items=oinv2;magic.spell=osp;pcall(function() store.world.bigbrother_outfit=nil end) end
 fire("ui.clicked",{window="gear",id="gb_close"});game.inventory.items,act.appraise,magic.spell=oi,oa,os_;ME.skills=nil end
 do local T=require("tank");T.weapon=nil;local oi=game.inventory.items;game.inventory.items=function() return {} end;if C.hunting() then click("hunt_toggle");pump(4) end;LOG={};click("hunt_toggle");pump(3)
 ok(has("Not hunting yet: no weapon") and not C.hunting(),"hunt now: no weapon, not hunting")

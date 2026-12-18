@@ -105,6 +105,11 @@ end)
 
 -- Types `command` and shows what the server answers.
 function P.run(command)
+	-- /myquests: read by Pyreal itself where it can (0.5.2 and later), the list kept out of the chat by it.
+	if command == "/myquests" and require("quests").refresh() then
+		P.status = "Asked for your quest list (by Pyreal)"
+		return
+	end
 	P.lines = {}
 	hearing = hearing + 1
 	local ok, why = C.type(command)

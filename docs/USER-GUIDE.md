@@ -23,7 +23,7 @@ Throughout, **Good to know** points out limits and surprises.
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.0 or newer, the setup offers to download it from Pyreal's GitHub
+3. If you have no Pyreal 0.5.2 or newer, the setup offers to download it from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -39,7 +39,7 @@ Throughout, **Good to know** points out limits and surprises.
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.0 or newer**.
+- Big Brother needs **Pyreal 0.5.2 or newer**.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -406,7 +406,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 - **Find and filter:** by quest, NPC, item or reward; by your level, ready now, not done yet, kill tasks,
   group, solo, society, flagging, luminance or augmentation gems. Retired quests can be hidden.
 - **Your status:** **Read Timers** (or any /myquests list, including Pyreal's own Journal) shows which you've
-  done and when each is ready again.
+  done and when each is ready again. On Pyreal 0.5.2 Read Timers asks Pyreal for the list instead of typing
+  /myquests, and your timers update by themselves whenever the server sends a new list.
 - **Getting there:** **Go There** travels to the quest giver (exact spots for about 400 of them) or to the
   coordinates a step gives; a step that says "Talk to <someone>" before any coordinates goes to that person
   first. Go There takes you to one step only: on a quest with a script, **Do It All** does every step.
@@ -479,7 +480,23 @@ Four tabs of their own:
   "new to you" or "you wear one: (where)", and "[not on your list]" for one you haven't asked for; a wand's
   **OD**; and **what you wear in that slot now**, with its Legendaries, so you can see a swap (an item with two
   Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
-  or more, are sorted to the top.
+  or more, are sorted to the top. Pieces with a Legendary cantrip are also kept for **Outfit Suggestions**: in a
+  trade, under the name of whoever offered them (a mule).
+- **Outfit Suggestions** (by Open Gear Builder): puts together every piece Big Brother has read for the outfit
+  with the most of the Legendary cantrips your build wants (the Gear Builder's list), and lists the pieces worth
+  tinkering.
+  - **Read My Gear and Packs** reads what this character wears and carries. Log in on each mule and press it
+    there too: it's kept for every character on the server, so your mules' pieces show on your main. Or open a
+    trade with a mule, have it offer its gear, and press Item Scan's Scan.
+  - **Suggest:** slot by slot, the piece that adds the most wanted cantrips you don't have yet (a cantrip twice
+    does nothing), the further it tinkers breaking ties. Pieces you don't wear now are green. Weapons are only
+    your kind (a caster for a mage), and nothing you can't wield or activate is suggested. Underneath: the
+    cantrips still missing.
+  - **Tinkering candidates:** every piece with 2 or more wanted cantrips. **Tinker aim** (14 to start; Conquest
+    allows 20) sets what counts: "Tinker it: good to N" when tinkering stays above the Tinkering Guide's stop
+    chance at your skill for at least that many tinkers, counting the ones it has. Jewelry and clothing aren't
+    tinkered.
+  - **Read From** lists every character and place read, with when; **Forget It** drops one.
 - **Tinkering:** opens the **Tinkering Guide** (also `/buff tinker`). On Conquest everyone starts with every
   tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
   every bag yourself, because a failed tinker destroys the item.
