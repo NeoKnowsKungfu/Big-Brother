@@ -2861,6 +2861,10 @@ local function heal_step(to)
 			E.note("healed %d%% -> %d%% (%s)", math.floor(before * 100), math.floor((share("health") or 0) * 100), line)
 		else
 			E.note("heal failed: %s", line)
+			-- A component missing (0x0400): no heal spell works until you restock (BigBrother goes for it).
+			if string.find(tostring(line), "0x0400", 1, true) then
+				E.no_comps_at = os.clock()
+			end
 			__acx.sleep(1000)
 		end
 	end
@@ -3805,6 +3809,10 @@ function E.resume(why)
 		return false
 	end
 	E.paused, E.bb_paused = false, false
+	-- Back from Big Brother's errand (a restock trip): the 5 minutes to be ready after a death start again.
+	if E.after_death ~= nil then
+		E.after_death.since = os.clock()
+	end
 	E.note("resumed: %s", why)
 	E.show_status()
 	if E.on_resume then
@@ -4710,7 +4718,11 @@ local function tick()
 		end
 		if os.clock() - r.since > 300 then
 			E.after_death = nil
-			E.stop("not ready 5 minutes after dying (health won't come up, or buffing won't finish)")
+			if os.clock() - (E.no_comps_at or -1000) < 60 then
+				E.stop("out of spell components after dying: no heal or buff can be cast until you restock")
+			else
+				E.stop("not ready 5 minutes after dying (health won't come up, or buffing won't finish)")
+			end
 			return
 		elseif buffs.forcing() then
 			set_state("Buffing")

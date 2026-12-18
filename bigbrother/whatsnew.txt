@@ -1,3 +1,7 @@
+# 2.15.1: out of components, a trip goes (Big Brother 2.15.1, Tank 0.3.0+bb106)
+- Fixed: left hunting overnight with Ask Me First on, you ran out of Prismatic Tapers while "Restock due" waited for Resupply Now, died, and sat at the lifestone: every heal failed for want of a component, and Tank gave up 5 minutes later. Once you're out (none left, or the game says a spell's components are missing) the restock trip goes by itself, dungeon or not, and hunting carries on after.
+- After a death, a restock trip no longer eats into Tank's 5 minutes to be ready: they start again when it's back. If Tank does give up, it says "out of spell components" when that's why.
+
 # 2.15.0: Outfit Suggestions; back to hunting after dying while getting out; Pyreal 0.5.2 (Big Brother 2.15.0)
 - Fixed: dying while Big Brother was getting you out of a losing fight (/ls, a recall) left hunting paused ("couldn't get out (cancelled)... Hunting is left paused"), so After You Die never ran. A death now hands Tank back, and After You Die takes over as set.
 - New: Outfit Suggestions (Progression > Gear Builder). It puts your worn gear, your packs and your mules' packs together for the most Legendary cantrips your build wants, and lists every piece with 2 or more of them that's worth tinkering to your aim (14 to start; Conquest allows 20). Read My Gear and Packs on each mule (it's kept for every character on the server), or Item Scan a trade with a mule.

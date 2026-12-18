@@ -35,6 +35,9 @@ env.E.after_death = { since = T, buffed = false }; HEAL = false; V = { health = 
 step(); ok(log[1] == "STATE Resting for health", "no heal: rests for health")
 ok(FORCE_MARGIN ~= nil and FORCE_MARGIN >= 60, "after a death: only buffs missing or nearly out are cast (a buff kept through death by an augmentation isn't): " .. tostring(FORCE_MARGIN))
 T = T + 400; step(); ok(stopped ~= nil and stopped:find("health", 1, true), "gives up after 5 minutes")
+-- Out of components (every heal failing 0x0400): said as that, not as health that won't come up.
+env.E.after_death = { since = T, buffed = false }; env.E.no_comps_at = T + 390; stopped = nil
+T = T + 400; step(); ok(stopped ~= nil and stopped:find("out of spell components", 1, true), "out of components: said so: " .. tostring(stopped)); env.E.no_comps_at = nil
 -- A Hell Bovine at hand while unbuffed: fought where you stand, and nothing past this step runs (the loot,
 -- the way back): the step returns, and the readying goes on once it is dead.
 env.E.after_death = { since = T, buffed = false }; HEAL = true; V = { health = 1, stamina = 1, mana = 1 }; forced = false; log = {}

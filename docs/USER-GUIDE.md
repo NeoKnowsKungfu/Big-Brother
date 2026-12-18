@@ -256,6 +256,8 @@ drag it, then lock it again.
   and a Target for each, typed or set with the -10 and +10 buttons.
 - **Ask me first** (on by default): when something drops to Low while hunting, Big Brother pops up
   "Restock due" (again every 10 minutes) and goes only when you press **Resupply Now** (Alt+Shift+R).
+  Once you're **out** (none left, or the game says "You don't have all the components for this spell"), it
+  goes by itself anyway, dungeon or not: nothing can be cast without them, so waiting only ends in a death.
 - **Resupply Now** fills everything up to its Target, and doesn't make the trip when everything is full.
 - **Vendors:** a default vendor, plus any NPC you add by selecting it; each item remembers which vendor
   sells it.
@@ -266,8 +268,10 @@ drag it, then lock it again.
   scarabs). **Stack Now** does it at once.
 
 **Good to know**
-- In a dungeon Big Brother **always** asks before a trip, so it never pulls you out of one by itself. With
+- In a dungeon Big Brother **always** asks before a trip, unless you're out of components. With
   "Ask me first" off, trips go by themselves outdoors only.
+- After a death, Tank waits up to 5 minutes for you to be healed and buffed; a restock trip in that time starts
+  the 5 minutes again. If it still gives up, it says why: "out of spell components" when that's the reason.
 - A trip that fails is retried 5 minutes later, and the Supplies tab says why nothing is going.
 
 ---

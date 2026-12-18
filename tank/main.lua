@@ -417,7 +417,7 @@ services.offer("bb_state", function()
 	elseif not S.get("SummonPets") then
 		E.pet_why = "Summon pets is off"
 	end
-	return { version = E.version, pet_why = E.pet_why, pet_mastery = tostring(S.get("PetMastery") or ""), no_mana_way = E.no_mana_way == true, restarting = E.restarting == true, restart_said = (os.time() - (E.restart_at or -100) < 10) and E.restart_said or nil, stop_reason = (not E.running) and E.stop_reason or nil, mode = mode(), running = E.running == true, paused = E.paused == true, parked = E.parked == true, corpse = E.corpse ~= nil, recovered = t.recovered or 0, state = tostring(E.state),
+	return { version = E.version, pet_why = E.pet_why, pet_mastery = tostring(S.get("PetMastery") or ""), no_mana_way = E.no_mana_way == true, no_comps = os.clock() - (E.no_comps_at or -1000) < 60, restarting = E.restarting == true, restart_said = (os.time() - (E.restart_at or -100) < 10) and E.restart_said or nil, stop_reason = (not E.running) and E.stop_reason or nil, mode = mode(), running = E.running == true, paused = E.paused == true, parked = E.parked == true, corpse = E.corpse ~= nil, recovered = t.recovered or 0, state = tostring(E.state),
 		target = E.target and E.target.name or nil, kills = t.kills, looted = t.looted, kept = t.kept, deaths = t.deaths,
 		why = E.why_stopped, why_not = E.bb_why, loot_off = E.loot_off_full == true,
 		following = following() and tostring(E.route.target) or nil }
