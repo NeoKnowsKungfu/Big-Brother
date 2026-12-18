@@ -481,6 +481,10 @@ function R.trip(reason)
 		return true
 	end
 	R.topup = asked
+	-- Tank stopped by its own give-up after a death (not ready within 5 minutes: out of components, say): once
+	-- you're restocked, it hunts again, as After You Die (keep hunting) meant. A stop of yours stays a stop.
+	local tk = C.ask_tank() or {}
+	local again = not tk.running and string.find(tostring(tk.why or ""), "after dying", 1, true) ~= nil
 	local ran, why = C.run("the restock trip", function()
 		step("Restock: starting (" .. reason .. ").")
 		if C.cancelled then
@@ -542,6 +546,10 @@ function R.trip(reason)
 	end
 	failures = done and 0 or failures + 1
 	next_try = os.time() + (done and AFTER or AFTER_FAILURE)
+	if done and again and not C.ask_tank().running then
+		C.say("Restock done: hunting again (Tank had stopped after your death: %s).", tostring(tk.why))
+		require("tank").hunt(true)
+	end
 	if not done then
 		C.toast("Restock: the trip didn't work (%s). Trying again at %s; Resupply Now goes at once.", tostring(R.status), os.date("%H:%M", next_try))
 	end
@@ -636,32 +644,10 @@ end
 -- "Cannot deposit while busy. Complete your movement and try again!": tried again 10 s later, when you may have
 -- stopped, rather than a whole bank_seconds later.
 C.on("chat.line", function(e)
-	if string.find(tostring(e.text or ""), "You don't have all the components for this spell", 1, true) then
-		R.no_comps_at = os.time()
-	end
 	if string.find(tostring(e.text or ""), "Cannot deposit while busy", 1, true) then
 		last_deposit = os.time() - math.max(30, C.S.bank_seconds or 90) + 10
 	end
 end)
-
--- Out of something wanted: none left, or the game just said a spell's components are missing (or Tank did).
--- No spell can be cast then, so waiting for Resupply Now can only end in a death (and Tank giving up at the
--- lifestone): the trip goes even with Ask me first on.
-function R.out(want, counts)
-	if #want == 0 then
-		return false
-	end
-	if os.time() - (R.no_comps_at or -1000) < 120 or (C.tank and C.tank.no_comps) then
-		return true
-	end
-	counts = counts or R.counts()
-	for _, w in ipairs(want) do
-		if (counts[w.name] or 0) <= 0 then
-			return true
-		end
-	end
-	return false
-end
 
 -- Whether Tank is between fights: not fighting, healing or debuffing, and you're not hurt.
 function R.between_fights()
@@ -689,11 +675,7 @@ function R.tick()
 		last_check = now
 		local want = R.needed()
 		if #want > 0 then
-			local out = R.out(want)
-			if out and R.asking() then
-				C.toast("Out of %s (spells can't be cast without it): going to restock now, though you asked to be asked first.", want[1].name)
-			end
-			if R.asking() and not out then
+			if R.asking() then
 				-- Not gone by itself: you're told (again every 10 minutes) and choose when.
 				if now - (R.asked_at or 0) >= 600 then
 					R.asked_at = now

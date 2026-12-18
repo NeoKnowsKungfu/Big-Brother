@@ -346,7 +346,7 @@ try {
 
         Write-Host ''
         Write-Host 'Done. Start Pyreal and log in: Big Brother opens its window and sets Tank up for you.' -ForegroundColor Green
-        Write-Host 'Pyreal''s Plugins screen should list Tank 0.3.0+bb106 and Big Brother 2.15.1, ticked the first time Pyreal sees them. If either is not, tick it.'
+        Write-Host 'Pyreal''s Plugins screen should list Tank 0.3.0+bb106 and Big Brother 2.15.2, ticked the first time Pyreal sees them. If either is not, tick it.'
         Write-Host 'If you still have Big Brother Migration, it is no longer used: you can remove it.'
         $code = 0
     }

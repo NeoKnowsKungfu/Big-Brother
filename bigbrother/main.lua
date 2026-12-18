@@ -323,7 +323,7 @@ local PAGES = {
 				label("restock_status", DIM),
 				buttons({ "restock_now2", "Resupply Now" }, { "cancel3", "Cancel" }),
 				ui.toggle{ id = "restock_auto", text = "Restock by itself while hunting", value = C.S.restock_auto },
-				ui.toggle{ id = "restock_ask", text = "Ask me first: say when a trip is due, and go when I press Resupply Now (always asks in a dungeon; goes anyway once you're out)", value = C.S.restock_ask ~= false },
+				ui.toggle{ id = "restock_ask", text = "Ask me first: say when a trip is due, and go when I press Resupply Now (always asks in a dungeon)", value = C.S.restock_ask ~= false },
 				ui.toggle{ id = "vendor_bank", text = "Pay from the bank (/autobank)", value = C.S.vendor_bank }),
 			box("What to restock: bought at or under Low, up to Target", { list = items },
 				ui.row{ ui.input{ id = "new_item", text = "Add an item", value = "", placeholder = "its exact name, like Mana Stone", grow = 1 },

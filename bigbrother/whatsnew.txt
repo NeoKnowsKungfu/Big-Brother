@@ -1,3 +1,7 @@
+# 2.15.2: Resupply Now gets you hunting again after a death (Big Brother 2.15.2, Tank 0.3.0+bb106)
+- Fixed: when Tank had given up at the lifestone after a death ("not ready 5 minutes after dying"), Resupply Now made the trip and came back, but hunting stayed stopped. It hunts again once the trip is back. A stop of yours stays a stop.
+- Ask Me First is followed again even when you're out of components (2.15.1 went by itself then): no trip goes until you press Resupply Now.
+
 # 2.15.1: out of components, a trip goes (Big Brother 2.15.1, Tank 0.3.0+bb106)
 - Fixed: left hunting overnight with Ask Me First on, you ran out of Prismatic Tapers while "Restock due" waited for Resupply Now, died, and sat at the lifestone: every heal failed for want of a component, and Tank gave up 5 minutes later. Once you're out (none left, or the game says a spell's components are missing) the restock trip goes by itself, dungeon or not, and hunting carries on after.
 - Fixed: Outfit Suggestions kept nothing ("0 pieces with Legendary cantrips kept"): which slots an item fits isn't in its appraisal, and is now read from the item itself. Item Scan's "what you wear in that slot now" had the same gap and is fixed too.
