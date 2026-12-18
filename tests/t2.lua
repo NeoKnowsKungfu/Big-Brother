@@ -769,8 +769,9 @@ local SV2={};local osd=files.save_data;files.save_data=function(n,t) SV2[n]=t;re
 fire("ui.clicked",{window="scan",id="sc_close"});trade=otr;W[w2]=nil;W[w1]=nil
 game.selection,game.player_int=osel,opi;ME.attributes=nil
 do local OFm=require("outfit");local GBm=require("gear");pcall(function() store.world.bigbrother_outfit=nil end);local oinv2=game.inventory.items
-game.inventory.items=function() return {{id=811,name="Old Ring",class="Jewelry",wielder=1},{id=812,name="Good Ring",class="Jewelry"},{id=813,name="Void Coat",class="Armor"},{id=814,name="Rock",class="Misc"}} end
-AP2[811]={ints={[9]=0xC0000},floats={},spells={5101}};AP2[812]={ints={[9]=0xC0000},floats={},spells={5102,5001,5105}};AP2[813]={ints={[9]=0x200+0x800+0x1000,[105]=5,[28]=600},floats={},spells={5103,5104}}
+local function slotted(t,m) t.int=function(_,k) if k==0x0D00000E then return m end end;return t end
+game.inventory.items=function() return {slotted({id=811,name="Old Ring",class="Jewelry",wielder=1,slot=0x40000},0xC0000),slotted({id=812,name="Good Ring",class="Jewelry"},0xC0000),slotted({id=813,name="Void Coat",class="Armor"},0x200+0x800+0x1000),{id=814,name="Rock",class="Misc"}} end
+AP2[811]={ints={},floats={},spells={5101}};AP2[812]={ints={},floats={},spells={5102,5001,5105}};AP2[813]={ints={[105]=5,[28]=600},floats={},spells={5103,5104}}
 local osp=magic.spell;magic.spell=function(id) return ({[5101]={name="Legendary Focus"},[5102]={name="Legendary Willpower"},[5103]={name="Legendary Magic Resistance"},[5104]={name="Legendary Acid Ward"},[5105]={name="Legendary Storm Ward"}})[id] or osp(id) end
 ME.skills[#ME.skills+1]={name="Armor Tinkering",training="specialized",current=1000};GBm.last_needs={name="Kept"}
 LOG={};click("outfit_open");pump(3);local OW=WIN.outfit;ok(has("SHOW outfit") and OW and OW.of_rows,"outfit: the window")

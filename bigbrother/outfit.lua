@@ -142,7 +142,7 @@ local function appraised(o)
 			names[#names + 1] = sp.name
 		end
 	end
-	return { name = o.name or "?", class = o.class, class_id = o.class_id, ints = a.ints or {}, floats = a.floats or {}, spells = names }
+	return { name = o.name or "?", class = o.class, class_id = o.class_id, ints = C.slots(o, a.ints), floats = a.floats or {}, spells = names }
 end
 
 -- Everything this character wears and carries, kept under its name; inside a task.

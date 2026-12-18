@@ -451,7 +451,7 @@ function G.read_worn()
 					names[#names + 1] = sp.name
 				end
 			end
-			out[#out + 1] = { name = it.name or "?", class = it.class, class_id = it.class_id, ints = ok and a and a.ints or {},
+			out[#out + 1] = { name = it.name or "?", class = it.class, class_id = it.class_id, ints = C.slots(it, ok and a and a.ints or {}),
 				floats = ok and a and a.floats or {}, spells = names }
 		end
 	end

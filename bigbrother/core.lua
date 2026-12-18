@@ -589,6 +589,26 @@ end
 C.tank = { here = false, running = false, paused = false, mode = "stopped", state = "", can_pause = false }
 
 -- Whether Tank is out hunting now.
+-- An appraisal's ints with the item's slots added: where it can go (ValidLocations, 9) and where it is worn
+-- (10). An appraisal never carries them; Pyreal answers them from the item's public description, as
+-- obj:int(0x0D00000E), and obj.slot.
+function C.slots(o, ints)
+	ints = ints or {}
+	if ints[9] == nil then
+		local ok, v = pcall(function() return o:int(0x0D00000E) end)
+		if ok and tonumber(v) ~= nil and tonumber(v) ~= 0 then
+			ints[9] = tonumber(v)
+		end
+	end
+	if ints[10] == nil then
+		local ok, v = pcall(function() return o.slot end)
+		if ok and tonumber(v) ~= nil then
+			ints[10] = tonumber(v)
+		end
+	end
+	return ints
+end
+
 function C.hunting()
 	return C.tank.mode == "hunting" and not C.tank.paused
 end

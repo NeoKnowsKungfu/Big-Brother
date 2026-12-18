@@ -74,7 +74,7 @@ function S.scan()
 					names[#names + 1] = sp.name
 				end
 			end
-			local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = a.ints or {}, floats = a.floats or {}, spells = names }
+			local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = C.slots(o, a.ints), floats = a.floats or {}, spells = names }
 			local tok, said = T.ask("bb_loot", { what = "test", id = id })
 			local loot = tok and tostring(said) or "?"
 			loot = string.gsub(loot, "^.-: ", "")
@@ -253,7 +253,7 @@ function S.examine_selected()
 			names[#names + 1] = sp.name
 		end
 	end
-	local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = a.ints or {}, floats = a.floats or {}, spells = names }
+	local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = C.slots(o, a.ints), floats = a.floats or {}, spells = names }
 	local tok, said = T.ask("bb_loot", { what = "test", id = o.id })
 	local loot = string.gsub(tok and tostring(said) or "?", "^.-: ", "")
 	local lines = GB.check(a, it.name)
