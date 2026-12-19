@@ -97,12 +97,40 @@ local function decimal(v, k) return { 5, { string.format("%.4f", v), tostring(k)
 
 -- The character -------------------------------------------------------------------------------------
 
+-- Your buffed numbers: the highest each skill, attribute and maximum vital has been seen, kept for the
+-- character. Whether you can use a piece is always judged buffed, though you may not be buffed right now
+-- (base requirements still go by base, as in the game). (Read once per character: Pyreal hands back copies.)
+local buffed, buffed_for = nil, nil
+local function buffed_book()
+	local who = game.player and game.player.name
+	if buffed == nil or buffed_for ~= who then
+		local ok, b = pcall(function() return store.character.bigbrother_buffed end)
+		buffed = (ok and type(b) == "table") and b or {}
+		buffed.skills, buffed.attrs, buffed.vitals = buffed.skills or {}, buffed.attrs or {}, buffed.vitals or {}
+		buffed_for = who
+	end
+	return buffed
+end
+-- The higher of now and the best seen; a new best is kept. Answers the number to judge by.
+local function at_best(part, name, now)
+	now = tonumber(now) or 0
+	local b = buffed_book()
+	local best = tonumber(b[part][name]) or 0
+	if now > best then
+		b[part][name] = now
+		b.dirty = true
+		return now
+	end
+	return best
+end
+
 function G.read_char()
 	local skills = {}
 	local by_id = {}
 	for _, sk in ipairs(game.player.skills or {}) do
 		if sk.name ~= nil then
-			skills[sk.name] = { value = sk.current or sk.base or 0, base = sk.base or sk.current or 0, training = sk.training or "untrained", id = sk.id }
+			local now = sk.current or sk.base or 0
+			skills[sk.name] = { value = at_best("skills", sk.name, now), now = now, base = sk.base or sk.current or 0, training = sk.training or "untrained", id = sk.id }
 			if sk.id ~= nil then
 				by_id[sk.id] = sk.name
 			end
@@ -122,11 +150,18 @@ function G.read_char()
 	local attrs = {}
 	-- By name, as the host gives them (strength ... self; health, stamina, mana).
 	for _, a in ipairs(game.player.attributes or {}) do
-		attrs[string.lower(tostring(a.name or a.id))] = a
+		local n = string.lower(tostring(a.name or a.id))
+		attrs[n] = { current = at_best("attrs", n, a.current), now = a.current, base = a.base }
 	end
 	local vitals = {}
 	for _, v in ipairs(game.player.vital_stats or {}) do
-		vitals[string.lower(tostring(v.name or v.id))] = v
+		local n = string.lower(tostring(v.name or v.id))
+		vitals[n] = { current = at_best("vitals", n, v.current), now = v.current, base = v.base }
+	end
+	local b = buffed_book()
+	if b.dirty then
+		b.dirty = nil
+		pcall(function() store.character.bigbrother_buffed = b end)
 	end
 	local ok, heritage = pcall(game.player_int, 188)
 	local al = game.player.allegiance

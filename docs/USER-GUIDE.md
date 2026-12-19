@@ -501,7 +501,8 @@ Four tabs of their own:
     Legendaries, slot, name, where, tinkers left, tinkers done, armor level, ratings, lowest needs, value, loot
     profile keeps first, can use first. **Reverse** turns the order round. **Clear** shows everything again.
   - Columns: the piece, where it is, its slot, every cantrip by tier, its stats, the loot profile's word, whether
-    you can use it, its tinkers and its value. Click one for all of it: other spells, requirements against your
+    you can use it (always judged buffed: by the highest each skill, attribute and vital has been seen, though you
+    may not be buffed right now; a base requirement goes by base, as in the game), its tinkers and its value. Click one for all of it: other spells, requirements against your
     skills, and more. **Select in Game** for one on this character; **Save Report** writes what's shown to a
     file; **Forget This Place** drops a mule or trade picked in Where.
   - **Suggest Outfit** builds the outfit (below) from this same list.

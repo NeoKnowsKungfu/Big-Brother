@@ -1,3 +1,6 @@
+# 2.17.3: "You can use it" judged buffed (Big Brother 2.17.3, Tank 0.3.0+bb106)
+- "You can use it" (Loot Sifter, Item Scan, Gear Builder, Outfit Suggestions) is always judged by your buffed skills, attributes and vitals: the highest each has been seen, though you may not be buffed right now (after a death, say). A base requirement still goes by base, as in the game.
+
 # 2.17.2: Loot Sifter: opens without stopping Big Brother; more ways to sort (Big Brother 2.17.2, Tank 0.3.0+bb106)
 - Fixed: the first Loot Sifter of a session could stop Big Brother ("over its time budget"): all the saved gear was read at once as the window opened. Each character's and mule's gear is now saved apart and read a piece at a time, and the Sifter's sorting and filtering work in small steps.
 - The Sifter sorts by most wanted cantrips, most cantrips, most Legendaries, slot, name, where, tinkers left, tinkers done, armor level, ratings, lowest needs, value, loot profile keeps first or can use first, with Reverse to turn any of them round.
