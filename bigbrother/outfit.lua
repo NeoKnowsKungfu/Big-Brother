@@ -26,27 +26,67 @@ local ROLE_KIND = { magic = "caster", melee = "melee", missile = "missile" }
 O.AIM = 14
 
 -- Pyreal hands back a copy at every read of a store: the book is read once and kept here, changed here, and
--- written back whole.
+-- written back. Each character's or place's pieces are a store value of their own (a night's loot and a few
+-- mules read as one would take longer than a step may), with an index of their names.
+local function key_of(name)
+	return "bigbrother_outfit_" .. string.gsub(string.lower(tostring(name)), "[^%w]", "_")
+end
 local function book()
 	if O.data ~= nil then
 		return O.data
 	end
+	C.breathe(math.huge)
 	local ok, s = pcall(function() return store.world.bigbrother_outfit end)
 	if not ok then
 		return nil
 	end
 	if type(s) ~= "table" then
-		s = { from = {}, aim = O.AIM }
+		s = { aim = O.AIM }
 	end
-	s.from = s.from or {}
-	O.data = s
-	return s
+	local data = { aim = s.aim, from = {} }
+	if type(s.from) == "table" then
+		-- Kept whole before 2.17.2: written apart at the next change.
+		data.from = s.from
+		O.migrate = true
+	else
+		for _, name in ipairs(s.names or {}) do
+			C.breathe(math.huge)
+			local okv, v = pcall(function() return store.world[key_of(name)] end)
+			if okv and type(v) == "table" then
+				data.from[name] = v
+			end
+		end
+	end
+	O.data = data
+	return data
 end
-local function keep()
-	if O.data ~= nil then
-		local data = O.data
-		pcall(function() store.world.bigbrother_outfit = data end)
+O.book = book
+-- Written back: the index, and the one place changed (all of them once, after an older save).
+local function keep(which)
+	local d = O.data
+	if d == nil then
+		return
 	end
+	local function put(name)
+		C.breathe(math.huge)
+		local v = d.from[name]
+		pcall(function() store.world[key_of(name)] = v end)
+	end
+	if O.migrate then
+		O.migrate = false
+		for name in pairs(d.from) do
+			put(name)
+		end
+	elseif which ~= nil then
+		put(which)
+	end
+	local names = {}
+	for name in pairs(d.from) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	C.breathe(math.huge)
+	pcall(function() store.world.bigbrother_outfit = { aim = d.aim, names = names } end)
 end
 function O.aim()
 	local s = book()
@@ -211,7 +251,7 @@ function O.put(from, list, how)
 		return
 	end
 	s.from[from] = { at = os.time(), how = how, list = list }
-	keep()
+	keep(from)
 	O.changed = true
 	pcall(function() require("sifter").stale() end)
 end
@@ -228,7 +268,7 @@ function O.forget(from)
 	local s = book()
 	if s ~= nil and s.from[from] ~= nil then
 		s.from[from] = nil
-		keep()
+		keep(from)
 		O.changed = true
 		return true
 	end
@@ -333,7 +373,7 @@ function O.add(e)
 		src.list[#src.list + 1] = e
 	end
 	src.at = os.time()
-	keep()
+	keep(game.player.name or "?")
 	O.changed = true
 	pcall(function() require("sifter").stale() end)
 end
@@ -342,7 +382,7 @@ function O.drop(id)
 	for i, x in ipairs(src and src.list or {}) do
 		if x.id == id then
 			table.remove(src.list, i)
-			keep()
+			keep(game.player.name or "?")
 			pcall(function() require("sifter").stale() end)
 			return true
 		end
@@ -378,12 +418,17 @@ C.on("inventory.item_added", function(e)
 		C.spawn("outfit", worker)
 	end
 end)
+-- (Many things leave your packs: components, salvage. Only a list already read is looked at, in a task.)
 C.on("inventory.item_removed", function(e)
-	if e.id ~= nil then
-		O.drop(e.id)
+	if e.id ~= nil and O.data ~= nil then
+		local id = e.id
+		C.spawn("outfit", function() O.drop(id) end)
 	end
 end)
 C.on("inventory.item_moved", function(e)
+	if O.data == nil then
+		return
+	end
 	local src = mine_list(false)
 	for _, x in ipairs(src and src.list or {}) do
 		if x.id ~= nil and x.id == e.id then
@@ -391,7 +436,7 @@ C.on("inventory.item_moved", function(e)
 			local worn = o ~= nil and o.wielder ~= nil and o.wielder == game.player.id or nil
 			if x.worn ~= worn then
 				x.worn = worn
-				keep()
+				keep(game.player.name or "?")
 				pcall(function() require("sifter").stale() end)
 			end
 			return
@@ -727,6 +772,9 @@ end
 local win = nil
 local DIM = "#A8A29A"
 local function src_rows()
+	if O.data == nil then
+		return {}
+	end
 	local out = {}
 	for _, s in ipairs(O.sources()) do
 		out[#out + 1] = { s.name, tostring(s.n), s.how or "", s.at and os.date("%b %d %H:%M", s.at) or "" }

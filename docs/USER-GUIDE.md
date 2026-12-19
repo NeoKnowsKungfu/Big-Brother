@@ -497,8 +497,9 @@ Four tabs of their own:
   - **Find:** any words, all of which must be there: a cantrip ("legendary void", "storm ward"), a spell, a
     stat ("d2", "soldier"), a slot ("ring"), a place ("Mule Mo"). **Only what my loot profile keeps** narrows
     it to those (pieces read before 2.17 need a Scan My Gear for that). **Where** (everywhere, worn, a mule),
-    **Kind** (armor, clothing, jewelry, weapons) and **Sort** (most wanted cantrips, name, where, slot, tinkers
-    left, value). **Clear** shows everything again.
+    **Kind** (armor, clothing, jewelry, weapons) and **Sort**: most wanted cantrips, most cantrips, most
+    Legendaries, slot, name, where, tinkers left, tinkers done, armor level, ratings, lowest needs, value, loot
+    profile keeps first, can use first. **Reverse** turns the order round. **Clear** shows everything again.
   - Columns: the piece, where it is, its slot, every cantrip by tier, its stats, the loot profile's word, whether
     you can use it, its tinkers and its value. Click one for all of it: other spells, requirements against your
     skills, and more. **Select in Game** for one on this character; **Save Report** writes what's shown to a

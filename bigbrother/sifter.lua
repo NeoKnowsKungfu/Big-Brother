@@ -7,7 +7,8 @@ local O = require("outfit")
 local F = { q = "", only_loot = false, from = "Everywhere", kind = "Any kind", sort = "Most wanted cantrips", pool = nil, shown = {},
 	detail = {}, changed = true, status = "Press Scan My Gear (and once on each mule). Everything read is listed; sift it with the boxes above." }
 F.KINDS = { "Any kind", "Armor", "Clothing", "Jewelry", "Weapons" }
-F.SORTS = { "Most wanted cantrips", "Name", "Where", "Slot", "Tinkers left", "Value" }
+F.SORTS = { "Most wanted cantrips", "Most cantrips", "Most Legendaries", "Slot", "Name", "Where", "Tinkers left", "Tinkers done", "Armor level",
+	"Ratings", "Lowest needs", "Value", "Loot profile keeps first", "Can use first" }
 local KIND_OF = { Armor = "Armor", Clothing = "Clothing", Jewelry = "Jewelry", MeleeWeapon = "Weapons", MissileWeapon = "Weapons", WandStaffOrb = "Weapons" }
 local GOOD, BAD, HEAD, DIM = "#7CD992", "#F0736A", "#8FC7F0", "#A8A29A"
 
@@ -41,12 +42,38 @@ local function loot_words(e)
 	return k and ("keeps: " .. e.loot) or "leaves it"
 end
 
+-- What each sort orders by: a number (most first) or words (A to Z).
+local function count_tier(p, t)
+	local n = 0
+	for _, c in ipairs(p.e.cants or {}) do
+		n = n + ((t == nil or c.t == t) and 1 or 0)
+	end
+	return n
+end
+F.KEYS = {
+	["Most wanted cantrips"] = function(p) return wanted_sum(p) * 100 + count_tier(p) end,
+	["Most cantrips"] = function(p) local n = 0; for _, c in ipairs(p.e.cants or {}) do n = n + c.t end; return count_tier(p) * 100 + n end,
+	["Most Legendaries"] = function(p) return count_tier(p, 4) * 100 + count_tier(p) end,
+	["Slot"] = function(p) return string.format("%010d", p.e.mask or 0) end,
+	["Name"] = function(p) return string.lower(p.e.name) end,
+	["Where"] = function(p) return string.lower(p.from) end,
+	["Tinkers left"] = function(p) return p.reach and (p.reach - (p.e.done or 0)) or -1 end,
+	["Tinkers done"] = function(p) return p.e.done or 0 end,
+	["Armor level"] = function(p) return (p.e.st or {}).al or 0 end,
+	["Ratings"] = function(p) local st, n = p.e.st or {}, 0; for _, k in ipairs({ "d", "dr", "c", "cr", "cd", "cdr", "heal", "hp" }) do n = n + (st[k] or 0) end; return n end,
+	["Lowest needs"] = function(p) local st = p.e.st or {}; return -math.max(st.lore or 0, st.wield or 0) end,
+	["Value"] = function(p) return (p.e.st or {}).value or 0 end,
+	["Loot profile keeps first"] = function(p) local k = O.kept(p.e); return (k == true and 2 or k == nil and 1 or 0) * 1000 + wanted_sum(p) end,
+	["Can use first"] = function(p) return (p.ok and 1000 or 0) + wanted_sum(p) end,
+}
+
 -- Everything read, worked out once (each piece's wanted cantrips, whether you can use it, its tinkers); in a task.
 function F.rebuild()
 	F.status = "Sorting through everything read..."
 	F.changed = true
 	local ok, pool = pcall(O.pool)
 	F.pool = ok and pool or {}
+	F.refresh_from()
 	for _, p in ipairs(F.pool) do
 		local e = p.e
 		-- Every word a search can find, in lower case.
@@ -65,6 +92,7 @@ function F.sift()
 	end
 	local out, unknown = {}, 0
 	for _, p in ipairs(F.pool or {}) do
+		C.breathe(1)
 		local okp = true
 		if F.only_loot then
 			local k = O.kept(p.e)
@@ -91,45 +119,23 @@ function F.sift()
 			out[#out + 1] = p
 		end
 	end
-	local by = F.sort
+	local key = F.KEYS[F.sort] or F.KEYS[F.SORTS[1]]
+	for _, p in ipairs(out) do
+		p.sk = key(p)
+	end
+	local rev = F.reverse == true
 	C.sort(out, function(a, b)
-		if by == "Name" then
-			return a.e.name < b.e.name
-		elseif by == "Where" then
-			if a.from ~= b.from then
-				return a.from < b.from
-			end
-			return a.e.name < b.e.name
-		elseif by == "Slot" then
-			if a.e.mask ~= b.e.mask then
-				return a.e.mask < b.e.mask
-			end
-			return a.e.name < b.e.name
-		elseif by == "Tinkers left" then
-			local ta, tb = a.reach and (a.reach - (a.e.done or 0)) or -1, b.reach and (b.reach - (b.e.done or 0)) or -1
-			if ta ~= tb then
-				return ta > tb
-			end
-			return a.e.name < b.e.name
-		elseif by == "Value" then
-			local va, vb = (a.e.st or {}).value or 0, (b.e.st or {}).value or 0
-			if va ~= vb then
-				return va > vb
-			end
-			return a.e.name < b.e.name
-		end
-		local wa, wb = wanted_sum(a), wanted_sum(b)
-		if wa ~= wb then
-			return wa > wb
-		end
-		if #a.e.cants ~= #b.e.cants then
-			return #a.e.cants > #b.e.cants
+		if a.sk ~= b.sk then
+			-- Numbers: most first; words: A to Z. Reverse turns either round.
+			local first = type(a.sk) == "number" and a.sk > b.sk or type(a.sk) ~= "number" and tostring(a.sk) < tostring(b.sk)
+			return first ~= rev
 		end
 		return a.e.name < b.e.name
 	end)
 	F.shown = out
 	F.picked = nil
 	F.detail = {}
+	F.built = F.rows()
 	local total = #(F.pool or {})
 	F.status = string.format("Showing %d of %d pieces read.%s", #out, total,
 		(F.only_loot and unknown > 0) and string.format(" %d read before the loot profile was asked: Scan My Gear again for them.", unknown) or "")
@@ -140,6 +146,7 @@ end
 function F.rows()
 	local out = {}
 	for i, p in ipairs(F.shown) do
+		C.breathe(2)
 		local e, k = p.e, O.kept(p.e)
 		out[i] = { { text = e.name, color = k and GOOD or nil }, p.from, O.slot_words(e.mask), O.cant_words(e.cants), O.brief(e.st),
 			k == nil and "?" or (k and "keeps" or "leaves"), p.ok and "Yes" or ("No: " .. p.why), O.tink_words(p), value_words((e.st or {}).value) }
@@ -200,10 +207,13 @@ end
 -- The window ------------------------------------------------------------------------------------------------
 local win = nil
 F.tick = function() end
+-- (The places come from the saved list, read in a task: the window opens without it.)
 local function from_options()
 	local out = { "Everywhere", "Worn" }
-	for _, s in ipairs(O.sources()) do
-		out[#out + 1] = s.name
+	if O.data ~= nil then
+		for _, s in ipairs(O.sources()) do
+			out[#out + 1] = s.name
+		end
 	end
 	return out
 end
@@ -221,10 +231,11 @@ function F.open()
 			ui.toggle{ id = "sf_loot", text = "Only what my loot profile keeps", value = F.only_loot },
 			ui.choice{ id = "sf_from", text = "Where", options = from_options(), value = F.from },
 			ui.choice{ id = "sf_kind", text = "Kind", options = F.KINDS, value = F.kind },
-			ui.choice{ id = "sf_sort", text = "Sort", options = F.SORTS, value = F.sort }, ui.button{ id = "sf_clear", text = "Clear" } },
+			ui.choice{ id = "sf_sort", text = "Sort", options = F.SORTS, value = F.sort }, ui.toggle{ id = "sf_rev", text = "Reverse", value = F.reverse == true },
+			ui.button{ id = "sf_clear", text = "Clear" } },
 		ui.list{ id = "sf_list", columns = { { title = "Piece", grow = 3 }, { title = "Where", grow = 1 }, { title = "Slot", grow = 2 }, { title = "Cantrips", grow = 5 },
 			{ title = "Stats", grow = 4 }, { title = "Loot profile", grow = 1 }, { title = "You can use it", grow = 2 }, { title = "Tinkers", grow = 3 }, { title = "Value", grow = 1 } },
-			rows = F.rows(), height = 22 },
+			rows = F.built or {}, height = 22 },
 		ui.list{ id = "sf_detail", columns = { { title = "Examine", width = 30 }, { title = "", grow = 1 } }, rows = F.detail, height = 14 },
 	}
 	win:show()
@@ -233,11 +244,12 @@ function F.open()
 	end
 	F.changed = true
 end
-local function refresh_from()
+function F.refresh_from()
 	if win ~= nil then
 		pcall(function() win:get("sf_from").options = from_options() end)
 	end
 end
+local refresh_from = F.refresh_from
 function F.clicked(e)
 	if e.window ~= "sifter" then
 		return false
@@ -288,7 +300,7 @@ function F.clicked(e)
 			win:get("sf_from").value = F.from
 			win:get("sf_kind").value = F.kind
 		end)
-		F.sift()
+		C.spawn("sifter", F.sift)
 	elseif e.id == "sf_close" then
 		win:close()
 		win = nil
@@ -324,11 +336,13 @@ function F.change(e)
 		F.kind = tostring(e.value or "Any kind")
 	elseif e.id == "sf_sort" then
 		F.sort = tostring(e.value or F.SORTS[1])
+	elseif e.id == "sf_rev" then
+		F.reverse = e.value == true
 	else
 		return true
 	end
 	if F.pool ~= nil then
-		F.sift()
+		C.spawn("sifter", F.sift)
 	end
 	return true
 end
@@ -341,7 +355,7 @@ function F.tick()
 	if win ~= nil and F.changed then
 		F.changed = false
 		win:get("sf_status").text = F.status
-		win:get("sf_list").rows = F.rows()
+		win:get("sf_list").rows = F.built or {}
 		win:get("sf_detail").rows = F.detail
 	end
 end

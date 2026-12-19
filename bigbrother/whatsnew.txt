@@ -1,3 +1,7 @@
+# 2.17.2: Loot Sifter: opens without stopping Big Brother; more ways to sort (Big Brother 2.17.2, Tank 0.3.0+bb106)
+- Fixed: the first Loot Sifter of a session could stop Big Brother ("over its time budget"): all the saved gear was read at once as the window opened. Each character's and mule's gear is now saved apart and read a piece at a time, and the Sifter's sorting and filtering work in small steps.
+- The Sifter sorts by most wanted cantrips, most cantrips, most Legendaries, slot, name, where, tinkers left, tinkers done, armor level, ratings, lowest needs, value, loot profile keeps first or can use first, with Reverse to turn any of them round.
+
 # 2.17.1: Loot Sifter on the Home tab (Big Brother 2.17.1, Tank 0.3.0+bb106)
 - Home > Quick actions: Loot Sifter in place of Supplies (the Supplies tab is still one click away at the top).
 

@@ -782,11 +782,11 @@ local osp=magic.spell;magic.spell=function(id) return ({[5101]={name="Legendary 
 ME.skills[#ME.skills+1]={name="Armor Tinkering",training="specialized",current=1000};GBm.last_needs={name="Kept"}
 LOG={};click("gear_open");pump(2);fire("ui.clicked",{window="gear",id="gb_outfit"});pump(25);local OW=WIN.outfit;ok(has("SHOW outfit") and OW and OW.of_rows,"outfit: Suggest My Outfit in the Gear Builder opens it")
 ok(#OW.of_rows.rows>=2,"outfit: one press reads your gear and suggests (kept though every store read is a copy): "..tostring(#OW.of_rows.rows).." "..OW.of_status.text)
-local bk=store.world.bigbrother_outfit;local mine=bk and bk.from[game.player.name]
+local function SV(n) return store.world["bigbrother_outfit_"..(string.gsub(string.lower(n),"[^%w]","_"))] end;local mine=SV(game.player.name)
 ok(mine and #mine.list==3 and mine.list[1].worn==true and not mine.list[2].worn,"outfit: worn and packs read, the rock left out: "..tostring(mine and #mine.list).." "..OW.of_status.text)
 local function ent(n,cl,ints,sp) return OFm.entry({name=n,class=cl,ints=ints,floats={},spells=sp}) end
 OFm.put("Mule Mo",{ent("Mule Gloves","Armor",{[9]=0x20,[105]=10,[171]=12,[28]=500},{"Legendary Flame Ward","Legendary Willpower"}),ent("Mule Sword","MeleeWeapon",{[9]=0x100000},{"Legendary Focus","Legendary Willpower"}),ent("Plain Hat","Armor",{[9]=0x1},{"Minor Focus"})},"Item Scan")
-ok(#store.world.bigbrother_outfit.from["Mule Mo"].list==3,"outfit: a piece with only a Minor cantrip is kept too")
+ok(#SV("Mule Mo").list==3,"outfit: a piece with only a Minor cantrip is kept too");OFm.data=nil;ok(#OFm.book().from["Mule Mo"].list==3 and #OFm.book().from[game.player.name].list==3,"outfit: each place saved apart, read back whole")
 fire("ui.clicked",{window="outfit",id="of_go"});pump(6);local R=OW.of_rows.rows;local function rr(n) for _,r in ipairs(R) do if r[2].text==n then return r end end end
 ok(rr("Good Ring") and rr("Good Ring")[4]:find("Willpower",1,true) and rr("Good Ring")[4]:find("Void Magic",1,true) and rr("Good Ring")[2].color,"outfit: the pack ring with two wanted cantrips, shown as not worn: "..tostring(rr("Good Ring") and rr("Good Ring")[4]))
 ok(rr("Old Ring") and rr("Old Ring")[3]=="worn" and rr("Old Ring")[1]~=rr("Good Ring")[1],"outfit: both rings, one on each hand: "..tostring(rr("Old Ring") and rr("Old Ring")[1]))
@@ -798,7 +798,7 @@ ok(tr("Mule Gloves") and tr("Mule Gloves")[5]:find("^12 of 20 done") and tr("Mul
 ok(tr("Good Ring") and tr("Good Ring")[5]=="- (not tinkered)" and tr("Good Ring")[6]=="Keep it as it is" and not tr("Old Ring"),"outfit: jewelry isn't tinkered; one cantrip isn't a candidate")
 ok(GBm.last_needs and GBm.last_needs.name=="Kept","outfit: Skill Goals' last checked item left alone")
 fire("ui.changed",{window="outfit",id="of_aim",value=20});pump(1);fire("ui.clicked",{window="outfit",id="of_go"});pump(6);TR=OW.of_tinks.rows;ok(tr("Void Coat") and not tr("Void Coat")[6]:find("^Tinker it") and store.world.bigbrother_outfit.aim==20,"outfit: a higher aim: "..tostring(tr("Void Coat") and tr("Void Coat")[6]))
-local SR=OW.of_src.rows;local mi;for i,r in ipairs(SR) do if r[1]=="Mule Mo" then mi=i end end;fire("ui.selected",{window="outfit",id="of_src",rows={mi}});fire("ui.clicked",{window="outfit",id="of_forget"});pump(3);ok(store.world.bigbrother_outfit.from["Mule Mo"]==nil and has("forgot what Mule Mo held"),"outfit: a source forgotten")
+local SR=OW.of_src.rows;local mi;for i,r in ipairs(SR) do if r[1]=="Mule Mo" then mi=i end end;fire("ui.selected",{window="outfit",id="of_src",rows={mi}});fire("ui.clicked",{window="outfit",id="of_forget"});pump(3);ok(SV("Mule Mo")==nil and has("forgot what Mule Mo held"),"outfit: a source forgotten")
 OFm.put("Mule Mo",{ent("Epic Hat","Armor",{[9]=0x1,[28]=300},{"Epic Frost Ward"}),ent("Legend Hat","Armor",{[9]=0x1,[28]=300},{"Legendary Frost Ward"}),ent("Rated Hat","Armor",{[9]=0x1,[28]=300,[370]=3},{})},"Item Scan")
 fire("ui.clicked",{window="outfit",id="of_go"});pump(6);R=OW.of_rows.rows
 ok(rr("Legend Hat") and rr("Legend Hat")[1]=="Head" and rr("Legend Hat")[4]=="Legendary: Frost Ward" and rr("Legend Hat")[5]:find("AL 300",1,true),"outfit: the Legendary beats the Epic of the same cantrip; its stats shown")
@@ -808,7 +808,7 @@ OFm.forget("Mule Mo")
 LOG={};click("scan_open");pump(2);fire("ui.clicked",{window="scan",id="sc_mine"});pump(15);local SL=WIN.scan.sc_list.rows;local function sr2(n) for _,r in ipairs(SL) do if r[1].text==n then return r end end end
 ok(#SL==3 and SL[1][1].text=="Old Ring" and SL[1][2]=="worn" and sr2("Good Ring")[2]=="pack","Scan My Gear: everything worn and carried (no rock), worn first")
 ok(sr2("Good Ring")[3]=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and sr2("Void Coat")[4]:find("AL 600",1,true),"Scan My Gear: every cantrip and the stats: "..tostring(sr2("Good Ring")[3]).." / "..tostring(sr2("Void Coat")[4]))
-ok(#store.world.bigbrother_outfit.from[game.player.name].list==3,"Scan My Gear: kept for Outfit Suggestions too")
+ok(#SV(game.player.name).list==3,"Scan My Gear: kept for Outfit Suggestions too")
 fire("ui.clicked",{window="scan",id="sc_close"});pump(1)
 do local Tk2=require("tank");local oa=Tk2.ask;Tk2.ask=function(sv,ar) if sv=="bb_loot" and ar.what=="test" then return true,(ar.id==812 and "Mads: keep (Rings)" or "Mads: left (no rule)") end return oa(sv,ar) end
 OFm.put("Mule Mo",{ent("Mule Gloves","Armor",{[9]=0x20,[105]=10,[171]=12,[28]=500,[19]=25000},{"Legendary Flame Ward","Legendary Willpower","Blood Drinker VI"}),ent("Mule Sword","MeleeWeapon",{[9]=0x100000},{"Legendary Focus"})},"Item Scan")
@@ -823,6 +823,10 @@ fire("ui.changed",{window="sifter",id="sf_q",value=""});pump(1);fire("ui.changed
 fire("ui.changed",{window="sifter",id="sf_loot",value=false});pump(1);fire("ui.changed",{window="sifter",id="sf_from",value="Mule Mo"});pump(1);ok(#SW.sf_list.rows==2,"sifter: one place")
 fire("ui.changed",{window="sifter",id="sf_from",value="Everywhere"});pump(1);fire("ui.changed",{window="sifter",id="sf_kind",value="Jewelry"});pump(1);ok(#SW.sf_list.rows==2 and SW.sf_list.rows[1][3]:find("ring",1,true),"sifter: one kind")
 fire("ui.changed",{window="sifter",id="sf_kind",value="Any kind"});pump(1);fire("ui.changed",{window="sifter",id="sf_sort",value="Value"});pump(1);ok(SW.sf_list.rows[1][1].text=="Mule Gloves","sifter: sorted by value")
+fire("ui.changed",{window="sifter",id="sf_sort",value="Armor level"});pump(1);ok(SW.sf_list.rows[1][1].text=="Void Coat","sifter: sorted by armor level")
+fire("ui.changed",{window="sifter",id="sf_sort",value="Tinkers done"});pump(1);ok(SW.sf_list.rows[1][1].text=="Mule Gloves","sifter: sorted by tinkers done")
+fire("ui.changed",{window="sifter",id="sf_sort",value="Name"});pump(1);local first=SW.sf_list.rows[1][1].text;fire("ui.changed",{window="sifter",id="sf_rev",value=true});pump(1);ok(first=="Good Ring" and SW.sf_list.rows[1][1].text=="Void Coat","sifter: by name, and reversed: "..first.." / "..SW.sf_list.rows[1][1].text);fire("ui.changed",{window="sifter",id="sf_rev",value=false});pump(1)
+fire("ui.changed",{window="sifter",id="sf_sort",value="Most Legendaries"});pump(1);ok(SW.sf_list.rows[1][1].text=="Good Ring","sifter: most Legendaries first")
 fire("ui.changed",{window="sifter",id="sf_sort",value="Most wanted cantrips"});pump(1);local gi;for i,r in ipairs(SW.sf_list.rows) do if r[1].text=="Good Ring" then gi=i end end;fire("ui.selected",{window="sifter",id="sf_list",rows={gi}});pump(1)
 local DD=SW.sf_detail.rows;local function dd(k) for _,r in ipairs(DD) do if r[1]==k then return type(r[2])=="table" and r[2].text or r[2] end end end
 ok(dd("Cantrips")=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and dd("Where")=="your packs" and tostring(dd("Your loot profile")):find("^keeps"),"sifter: all of one piece: "..tostring(dd("Cantrips")).." / "..tostring(dd("Where")))
@@ -832,12 +836,18 @@ fire("ui.clicked",{window="sifter",id="sf_clear"});pump(1);ok(#SW.sf_list.rows==
 LOG={};fire("ui.clicked",{window="sifter",id="sf_suggest"});pump(8);ok(has("SHOW outfit") and #WIN.outfit.of_rows.rows>=2,"sifter: Suggest Outfit from the same list")
 fire("ui.clicked",{window="sifter",id="sf_close"});OFm.forget("Mule Mo")
 local ogw=game.world.get;game.world.get=function(self,id) if id==815 then return {id=815,name="New Amulet",class="Jewelry",int=function(_,k) if k==0x0D00000E then return 0x8000 end end} end return ogw(self,id) end;AP2[815]={ints={},floats={},spells={5105}}
-local function mine_has(n) for _,x in ipairs(store.world.bigbrother_outfit.from[game.player.name].list) do if x.name==n then return x end end end
+local function mine_has(n) for _,x in ipairs(SV(game.player.name).list) do if x.name==n then return x end end end
 C.S.sift_auto=false;fire("inventory.item_added",{id=815,container=1});pump(5);ok(not mine_has("New Amulet"),"auto-scan off: a pickup isn't read")
 C.S.sift_auto=true;fire("inventory.item_added",{id=815,container=1});pump(5);local na=mine_has("New Amulet");ok(na and na.cants[1].n=="Storm Ward" and na.loot=="left (no rule)","auto-scan on: a piece picked up is read and listed, with the loot profile's word")
-fire("inventory.item_added",{id=815,container=1});pump(5);local cnt=0;for _,x in ipairs(store.world.bigbrother_outfit.from[game.player.name].list) do if x.id==815 then cnt=cnt+1 end end;ok(cnt==1,"auto-scan: the same piece isn't listed twice")
+fire("inventory.item_added",{id=815,container=1});pump(5);local cnt=0;for _,x in ipairs(SV(game.player.name).list) do if x.id==815 then cnt=cnt+1 end end;ok(cnt==1,"auto-scan: the same piece isn't listed twice")
 fire("inventory.item_removed",{id=815});pump(1);ok(not mine_has("New Amulet"),"auto-scan: sold or given away, it leaves the list");C.S.sift_auto=false;game.world.get=ogw
 Tk2.ask=oa end
+-- A big list (a night's loot and three mules): opening the Sifter and finding words stay in the time budget.
+do local big={};for m=1,4 do local l={};for i=1,100 do l[i]=ent("Piece "..m.."-"..i,i%2==0 and "Armor" or "Jewelry",{[9]=i%2==0 and 0x200 or 0xC0000,[28]=300+i,[105]=6,[19]=1000*i,[370]=i%4},{"Legendary Willpower","Epic Focus","Major Storm Ward","Minor Acid Ward","Blood Drinker VI"}) end;big["Mule "..m]={at=os.time(),how="Item Scan",list=l} end
+OFm.data=nil;local nm={};for k,v in pairs(big) do nm[#nm+1]=k;store.world[("bigbrother_outfit_"..string.gsub(string.lower(k),"[^%w]","_"))]=v end;store.world.bigbrother_outfit={names=nm,aim=14};local SFm=require("sifter");SFm.pool=nil;fire("ui.clicked",{window="sifter",id="sf_close"});pump(1)
+click("sifter_open");pump(80);ok(#WIN.sifter.sf_list.rows==400,"sifter: 400 pieces listed: "..#WIN.sifter.sf_list.rows)
+fire("ui.changed",{window="sifter",id="sf_q",value="piece 3-17 "});pump(20);ok(#WIN.sifter.sf_list.rows==1,"sifter: a word search over 400: "..#WIN.sifter.sf_list.rows)
+fire("ui.clicked",{window="sifter",id="sf_close"});pump(1);OFm.data=nil;store.world.bigbrother_outfit=nil;SFm.pool=nil end
 fire("ui.clicked",{window="outfit",id="of_close"});table.remove(ME.skills);game.inventory.items=oinv2;magic.spell=osp;store.world=oworld;OFm.data=nil;pcall(function() store.world.bigbrother_outfit=nil end) end
 fire("ui.clicked",{window="gear",id="gb_close"});game.inventory.items,act.appraise,magic.spell=oi,oa,os_;ME.skills=nil end
 do local T=require("tank");T.weapon=nil;local oi=game.inventory.items;game.inventory.items=function() return {} end;if C.hunting() then click("hunt_toggle");pump(4) end;LOG={};click("hunt_toggle");pump(3)
