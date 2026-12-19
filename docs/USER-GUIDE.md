@@ -478,24 +478,30 @@ Four tabs of their own:
     attributes, your trained defenses, your specialized skills, the seven wards). Wanted ones are looked for by the
     loot profile you make (Make Profile and Use It). Any Legendary cantrip you wear that Big Brother doesn't list
     yet is added to the list by itself.
-- **Item Scan** (by Open Gear Builder): reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
+- **Item Scan** (by Open Gear Builder): **Scan My Gear** lists everything you wear and carry, worn first: every
+  cantrip by tier, the stats that matter (ratings, armor level, a caster's bonuses, set, Arcane Lore and wield
+  needs), your loot profile's verdict and whether you can use it. Click a piece for all its numbers; **Save
+  Report** writes the list to a file. **Scan** reads a trade bot's offer, an open chest or a vendor, examines each item in full, and shows
   what matches your loot profile and the Gear Builder. For each item, its **Legendary cantrips**, each marked
   "new to you" or "you wear one: (where)", and "[not on your list]" for one you haven't asked for; a wand's
   **OD**; and **what you wear in that slot now**, with its Legendaries, so you can see a swap (an item with two
   Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
-  or more, are sorted to the top. Pieces with a Legendary cantrip are also kept for **Outfit Suggestions**: in a
-  trade, under the name of whoever offered them (a mule).
-- **Outfit Suggestions** (by Open Gear Builder): puts together every piece Big Brother has read for the outfit
-  with the most of the Legendary cantrips your build wants (the Gear Builder's list), and lists the pieces worth
+  or more, are sorted to the top. Everything scanned is also kept for **Outfit Suggestions**: your own gear under
+  your name, a trade under the name of whoever offered it (a mule).
+- **Outfit Suggestions** (by Open Gear Builder): puts together every piece Big Brother has read (worn, your packs,
+  your mules') into the outfit worth most, with the next best choices for each slot, and lists the pieces worth
   tinkering.
   - **Read My Gear and Packs** reads what this character wears and carries. Log in on each mule and press it
     there too: it's kept for every character on the server, so your mules' pieces show on your main. Or open a
     trade with a mule, have it offer its gear, and press Item Scan's Scan.
-  - **Suggest:** slot by slot, the piece that adds the most wanted cantrips you don't have yet (a cantrip twice
-    does nothing), the further it tinkers breaking ties. Pieces you don't wear now are green. Weapons are only
-    your kind (a caster for a mage), and nothing you can't wield or activate is suggested. Underneath: the
-    cantrips still missing.
-  - **Tinkering candidates:** every piece with 2 or more wanted cantrips. **Tinker aim** (14 to start; Conquest
+  - **Suggest:** slot by slot, the piece worth most. The cantrips your build wants (the Gear Builder's list)
+    count first, by tier (a Legendary over an Epic over a Major over a Minor; a cantrip you'd already have at
+    that tier does nothing). Then ratings (D, DR, C, CR, CD, CDR), armor level, a caster's damage and defense
+    bonuses, other cantrips, how far it tinkers, and lower Arcane Lore and wield needs. Every slot is filled,
+    even with no wanted cantrip. **Stats** shows each piece's numbers; **Other choices**, the next best two for
+    that slot. Pieces you don't wear now are green. Weapons are only your kind (a caster for a mage), and nothing
+    you can't wield or activate is suggested. Underneath: the wanted cantrips not at Legendary yet.
+  - **Tinkering candidates:** every piece with 2 or more wanted Legendary cantrips. **Tinker aim** (14 to start; Conquest
     allows 20) sets what counts: "Tinker it: good to N" when tinkering stays above the Tinkering Guide's stop
     chance at your skill for at least that many tinkers, counting the ones it has. Jewelry and clothing aren't
     tinkered.

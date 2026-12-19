@@ -756,9 +756,9 @@ fire("ui.changed",{id="goal_skill",value="Void Magic"});pump(5);ok(N("goal_head"
 local otr=trade;trade={info=function() return {partner_name="Bot Bob",theirs={901,802}} end};local w1,w2=#W+1,#W+2;W[w1]=O{id=901,name="Big Wand",class="WandStaffOrb"};W[w2]=O{id=802,name="Nether Wand",class="WandStaffOrb"}
 LOG={};click("scan_open");fire("ui.clicked",{window="scan",id="sc_go"});pump(12);local SW=WIN.scan;local sr=SW.sc_list.rows
 ok(has("SHOW scan") and #sr==2 and SW.sc_status.text:find("the trade with Bot Bob: 2 items",1,true),"scan: the trade's items: "..SW.sc_status.text)
-local nw;for _,r in ipairs(sr) do if r[1].text=="Nether Wand" then nw=r end end;ok(nw and nw[3]:find("Caster with a slayer",1,true) and nw[6]=="Yes","scan: wishes met and usable")
-ok(nw[4]:find("OD1",1,true) and nw[4]:find("1: Spirit Thirst (you wear one: Nether Wand)",1,true),"scan: the wand's OD and its Legendary, worn already: "..tostring(nw[4]))
-local bw;for _,r in ipairs(sr) do if r[1].text=="Big Wand" then bw=r end end;ok(bw and bw[6]:find("No: Wield: Void Magic",1,true),"scan: what stops you")
+local nw;for _,r in ipairs(sr) do if r[1].text=="Nether Wand" then nw=r end end;ok(nw and nw[6]:find("Caster with a slayer",1,true) and nw[9]=="Yes","scan: wishes met and usable")
+ok(nw[7]:find("OD1",1,true) and nw[7]:find("1: Spirit Thirst (you wear one: Nether Wand)",1,true) and nw[3]:find("Legendary: Spirit Thirst",1,true),"scan: the wand's OD and its Legendary, worn already: "..tostring(nw[7]).." / "..tostring(nw[3]))
+local bw;for _,r in ipairs(sr) do if r[1].text=="Big Wand" then bw=r end end;ok(bw and bw[9]:find("No: Wield: Void Magic",1,true),"scan: what stops you")
 do local GBm=require("gear");local ow=GBm.worn;GBm.worn={{name="Old Ring",ints={[10]=0x40000},floats={},spells={"Legendary Focus"}},{name="Chest",ints={[10]=0x200},floats={},spells={"Legendary Acid Ward"}}}
 local L=GBm.legendaries({class="Jewelry",ints={[9]=0xC0000},floats={},spells={"Legendary Focus","Legendary Willpower","Minor Strength"}});local legs,slot=GBm.legend_words(L)
 ok(#L.list==2 and L.new==1 and legs:find("2: Focus (you wear one: Old Ring); Willpower (new to you)",1,true) and slot=="Old Ring (Focus)","scan: two Legendaries on a ring, one new, against the ring you wear: "..legs.." / "..slot);GBm.worn=ow end
@@ -776,14 +776,14 @@ local osp=magic.spell;magic.spell=function(id) return ({[5101]={name="Legendary 
 ME.skills[#ME.skills+1]={name="Armor Tinkering",training="specialized",current=1000};GBm.last_needs={name="Kept"}
 LOG={};click("outfit_open");pump(3);local OW=WIN.outfit;ok(has("SHOW outfit") and OW and OW.of_rows,"outfit: the window")
 fire("ui.clicked",{window="outfit",id="of_read"});pump(15);local bk=store.world.bigbrother_outfit;local mine=bk and bk.from[game.player.name]
-ok(mine and #mine.list==3 and mine.list[1].worn==true and not mine.list[2].worn and OW.of_status.text:find("3 pieces with Legendary cantrips kept (of 3",1,true),"outfit: worn and packs read, the rock left out: "..tostring(mine and #mine.list).." "..OW.of_status.text)
+ok(mine and #mine.list==3 and mine.list[1].worn==true and not mine.list[2].worn and OW.of_status.text:find("3 pieces read",1,true),"outfit: worn and packs read, the rock left out: "..tostring(mine and #mine.list).." "..OW.of_status.text)
 local function ent(n,cl,ints,sp) return OFm.entry({name=n,class=cl,ints=ints,floats={},spells=sp}) end
 OFm.put("Mule Mo",{ent("Mule Gloves","Armor",{[9]=0x20,[105]=10,[171]=12,[28]=500},{"Legendary Flame Ward","Legendary Willpower"}),ent("Mule Sword","MeleeWeapon",{[9]=0x100000},{"Legendary Focus","Legendary Willpower"}),ent("Plain Hat","Armor",{[9]=0x1},{"Minor Focus"})},"Item Scan")
-ok(#store.world.bigbrother_outfit.from["Mule Mo"].list==2,"outfit: a piece with no Legendary isn't kept")
+ok(#store.world.bigbrother_outfit.from["Mule Mo"].list==3,"outfit: a piece with only a Minor cantrip is kept too")
 fire("ui.clicked",{window="outfit",id="of_go"});pump(6);local R=OW.of_rows.rows;local function rr(n) for _,r in ipairs(R) do if r[2].text==n then return r end end end
 ok(rr("Good Ring") and rr("Good Ring")[4]:find("Willpower",1,true) and rr("Good Ring")[4]:find("Void Magic",1,true) and rr("Good Ring")[2].color,"outfit: the pack ring with two wanted cantrips, shown as not worn: "..tostring(rr("Good Ring") and rr("Good Ring")[4]))
 ok(rr("Old Ring") and rr("Old Ring")[3]=="worn" and rr("Old Ring")[1]~=rr("Good Ring")[1],"outfit: both rings, one on each hand: "..tostring(rr("Old Ring") and rr("Old Ring")[1]))
-ok(rr("Void Coat") and rr("Void Coat")[1]=="Chest, Upper arms, Lower arms" and rr("Mule Gloves") and rr("Mule Gloves")[3]=="Mule Mo" and rr("Mule Gloves")[4]:find("^Flame Ward") and rr("Mule Gloves")[4]:find("twice",1,true),"outfit: coat and the mule's gloves (its Willpower already had)")
+ok(rr("Void Coat") and rr("Void Coat")[1]=="Chest, Upper arms, Lower arms" and rr("Mule Gloves") and rr("Mule Gloves")[3]=="Mule Mo" and rr("Mule Gloves")[4]=="Legendary: Flame Ward","outfit: coat and the mule's gloves (its Willpower already had): "..tostring(rr("Mule Gloves") and rr("Mule Gloves")[4]))
 ok(not rr("Mule Sword"),"outfit: a melee sword isn't suggested to a mage")
 local TR=OW.of_tinks.rows;local function tr(n) for _,r in ipairs(TR) do if r[1].text==n then return r end end end
 ok(tr("Void Coat") and tr("Void Coat")[6]:find("^Tinker it: good to") and tr("Void Coat")[1].color and TR[1][1].text=="Void Coat","outfit: the coat tinkers to the aim, first: "..tostring(tr("Void Coat") and tr("Void Coat")[6]))
@@ -792,6 +792,17 @@ ok(tr("Good Ring") and tr("Good Ring")[5]=="- (not tinkered)" and tr("Good Ring"
 ok(GBm.last_needs and GBm.last_needs.name=="Kept","outfit: Skill Goals' last checked item left alone")
 fire("ui.changed",{window="outfit",id="of_aim",value=20});pump(1);fire("ui.clicked",{window="outfit",id="of_go"});pump(6);TR=OW.of_tinks.rows;ok(tr("Void Coat") and not tr("Void Coat")[6]:find("^Tinker it") and store.world.bigbrother_outfit.aim==20,"outfit: a higher aim: "..tostring(tr("Void Coat") and tr("Void Coat")[6]))
 local SR=OW.of_src.rows;local mi;for i,r in ipairs(SR) do if r[1]=="Mule Mo" then mi=i end end;fire("ui.selected",{window="outfit",id="of_src",rows={mi}});fire("ui.clicked",{window="outfit",id="of_forget"});pump(3);ok(store.world.bigbrother_outfit.from["Mule Mo"]==nil and has("forgot what Mule Mo held"),"outfit: a source forgotten")
+OFm.put("Mule Mo",{ent("Epic Hat","Armor",{[9]=0x1,[28]=300},{"Epic Frost Ward"}),ent("Legend Hat","Armor",{[9]=0x1,[28]=300},{"Legendary Frost Ward"}),ent("Rated Hat","Armor",{[9]=0x1,[28]=300,[370]=3},{})},"Item Scan")
+fire("ui.clicked",{window="outfit",id="of_go"});pump(6);R=OW.of_rows.rows
+ok(rr("Legend Hat") and rr("Legend Hat")[1]=="Head" and rr("Legend Hat")[4]=="Legendary: Frost Ward" and rr("Legend Hat")[5]:find("AL 300",1,true),"outfit: the Legendary beats the Epic of the same cantrip; its stats shown")
+ok(rr("Legend Hat")[7]=="Epic Hat (Mule Mo); Rated Hat (Mule Mo)" and not rr("Epic Hat") and not rr("Rated Hat"),"outfit: the next best for the slot: "..tostring(rr("Legend Hat")[7]))
+ok(OFm.brief({d=3,cdr=1,al=620,emod=1.17,lore=300}):find("^D3 CDR1, AL 620, %+17%% damage, Lore 300"),"outfit: stats in brief: "..OFm.brief({d=3,cdr=1,al=620,emod=1.17,lore=300}))
+OFm.forget("Mule Mo")
+LOG={};click("scan_open");pump(2);fire("ui.clicked",{window="scan",id="sc_mine"});pump(15);local SL=WIN.scan.sc_list.rows;local function sr2(n) for _,r in ipairs(SL) do if r[1].text==n then return r end end end
+ok(#SL==3 and SL[1][1].text=="Old Ring" and SL[1][2]=="worn" and sr2("Good Ring")[2]=="pack","Scan My Gear: everything worn and carried (no rock), worn first")
+ok(sr2("Good Ring")[3]=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and sr2("Void Coat")[4]:find("AL 600",1,true),"Scan My Gear: every cantrip and the stats: "..tostring(sr2("Good Ring")[3]).." / "..tostring(sr2("Void Coat")[4]))
+ok(#store.world.bigbrother_outfit.from[game.player.name].list==3,"Scan My Gear: kept for Outfit Suggestions too")
+fire("ui.clicked",{window="scan",id="sc_close"});pump(1)
 fire("ui.clicked",{window="outfit",id="of_close"});table.remove(ME.skills);game.inventory.items=oinv2;magic.spell=osp;pcall(function() store.world.bigbrother_outfit=nil end) end
 fire("ui.clicked",{window="gear",id="gb_close"});game.inventory.items,act.appraise,magic.spell=oi,oa,os_;ME.skills=nil end
 do local T=require("tank");T.weapon=nil;local oi=game.inventory.items;game.inventory.items=function() return {} end;if C.hunting() then click("hunt_toggle");pump(4) end;LOG={};click("hunt_toggle");pump(3)

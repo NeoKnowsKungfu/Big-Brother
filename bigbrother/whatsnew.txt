@@ -1,3 +1,7 @@
+# 2.16.0: Scan My Gear; Outfit Suggestions weighs everything (Big Brother 2.16.0, Tank 0.3.0+bb106)
+- New: Item Scan's Scan My Gear lists everything you wear and carry, worn first, with every cantrip by tier and the stats that matter (ratings, armor level, a caster's bonuses, set, Arcane Lore and wield needs). Click a piece for all of it; Save Report writes the list to a file. It also refreshes what Outfit Suggestions knows of your gear.
+- Outfit Suggestions reads every piece you wear and carry, not only those with a Legendary. It fills every slot with the piece worth most: wanted cantrips by tier first, then ratings, armor level, caster bonuses, other cantrips, tinkering and lower needs. Each slot shows the piece's stats and the next best two choices.
+
 # 2.15.2: Resupply Now gets you hunting again after a death (Big Brother 2.15.2, Tank 0.3.0+bb106)
 - Fixed: when Tank had given up at the lifestone after a death ("not ready 5 minutes after dying"), Resupply Now made the trip and came back, but hunting stayed stopped. It hunts again once the trip is back. A stop of yours stays a stop.
 - Ask Me First is followed again even when you're out of components (2.15.1 went by itself then): no trip goes until you press Resupply Now.
