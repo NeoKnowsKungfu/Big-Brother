@@ -282,7 +282,7 @@ INV["Prismatic Taper"]=0;AT="hunt";CMD("restock");pump(8);CMD("stop");pump(60);o
 -- resume after pause
 click("hunt_toggle");E.pause();pump(3);ok(N("hunt_toggle").text=="Resume Hunting","resume label");click("hunt_toggle");ok(not E.paused,"resumes");click("hunt_toggle");pump(3);click("monitor_toggle");pump(3)
 -- navigation, pages, portable
-LOG={};click("open_portable");ok(has("SHOW portable"),"portable");click("go_restock");ok(N("tabs")[N("tabs").selected].title=="Supplies","components page");click("go_loot");ok(N("tabs")[N("tabs").selected].title=="Loot","profiles page");click("p_dashboard");ok(N("tabs")[N("tabs").selected].title=="Home","dashboard")
+LOG={};click("open_portable");ok(has("SHOW portable"),"portable");click("go_restock");ok(N("tabs")[N("tabs").selected].title=="Supplies","components page");click("go_loot");ok(N("tabs")[N("tabs").selected].title=="Loot","profiles page");click("p_dashboard");ok(N("tabs")[N("tabs").selected].title=="Home","dashboard");LOG={};click("sifter_home");pump(2);ok(has("SHOW sifter") and N("sifter_home") and not N("go_restock"),"Home: Loot Sifter in Quick actions, Supplies gone");pcall(function() WIN.sifter.sf_close=nil end);fire("ui.clicked",{window="sifter",id="sf_close"})
 ok(N("m_health").text=="Health 100/100" and N("m_mana").max==100 and N("home_stock").text:find("Pack space 22",1,true),"home lines")
 -- wand
 do local old=game.selection;game.selection=function() return {name="Shovel",class="MeleeWeapon"} end;LOG={};click("wand");ok(has("select your wand"),"shovel refused as wand")
@@ -976,7 +976,7 @@ R3.reset();R3.asked_at=nil;AT="hunt";LOG={};CMD("hunt start");pump(130);ok(has("
 LOG={};pump(40);ok(not has("Restock due"),"not asked again within 10 minutes")
 C.S.restock_ask=false;local oldpos=POS;POS={cell=0x01D90108,x=1,y=2,z=3};R3.asked_at=nil;LOG={};pump(40);ok(has("never leaves a dungeon by itself") and not has("CMD /mp"),"in a dungeon it always asks");POS=oldpos;C.cancel();pump(5)
 local oat=C.ask_tank;local WHY="not ready 5 minutes after dying (health won't come up, or buffing won't finish)";local RUN=false;C.ask_tank=function() C.tank={here=true,running=RUN,mode=RUN and "hunting" or "stopped",why=(not RUN) and WHY or nil,controls=true,can_pause=true};return C.tank end
-local oauto=C.S.restock_auto;C.S.restock_auto=false;C.cancel();pump(5);POS=oldpos;R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(has("Restock done: hunting again") and has("Tank: hunting"),"Resupply Now after Tank gave up after a death: hunting again: "..table.concat(LOG," | "):sub(-300))
+local oauto=C.S.restock_auto;C.S.restock_auto=false;for _=1,3 do C.cancel();pump(5) end;POS=oldpos;R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(has("Restock done: hunting again") and has("Tank: hunting"),"Resupply Now after Tank gave up after a death: hunting again: "..table.concat(LOG," | "):sub(-300))
 WHY="you stopped it";R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(not has("hunting again") and not has("Tank: hunting"),"a stop of yours stays a stop");C.ask_tank=oat;pump(5);C.S.restock_auto=oauto
 C.S.restock_ask=false end
 do local ENx=require("enlighten");local AUx=require("augs");files.package=function(p) return slurp(dir.."/"..p) end

@@ -1,3 +1,6 @@
+# 2.17.1: Loot Sifter on the Home tab (Big Brother 2.17.1, Tank 0.3.0+bb106)
+- Home > Quick actions: Loot Sifter in place of Supplies (the Supplies tab is still one click away at the top).
+
 # 2.17.0: the Loot Sifter; gear scanned as it's picked up (Big Brother 2.17.0, Tank 0.3.0+bb106)
 - New: the Loot Sifter (Progression > Gear Builder). Every piece read (worn, your packs, your mules', a trade's) in one list, all of it, not only what your loot profile keeps. Find any words (a cantrip, a spell, a stat, a slot, a mule's name); Only What My Loot Profile Keeps; by where, kind; sorted by most wanted cantrips, name, where, slot, tinkers left or value. Click one for all of it. Save Report writes what's shown to a file. Suggest Outfit builds from this same list.
 - New setting (Settings > Extra Settings): Scan gear as it's picked up. Every piece of armor, clothing, jewelry or weapon you loot is read and listed as it lands in your packs; one sold, given away or dropped leaves the list.

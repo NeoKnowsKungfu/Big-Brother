@@ -225,7 +225,7 @@ local PAGES = {
 			hint("Click a result to go there.")),
 		box("Quick actions",
 			buttons({ "buff_refresh", "Refresh" }, { "buff_full", "Full Buff" }, { "hunt_toggle", "Start Hunting" }, { "monitor_toggle", "Start Monitor" }),
-			buttons({ "cancel_all", "Cancel All" }, { "restock_now", "Resupply" }, { "go_restock", "Supplies" }, { "go_loot", "Profiles" },
+			buttons({ "cancel_all", "Cancel All" }, { "restock_now", "Resupply" }, { "sifter_home", "Loot Sifter" }, { "go_loot", "Profiles" },
 				{ "fellow_now", "LFG" }, { "body_go2", "Recover Body" }, { "open_portable", "Lil Brother" }),
 			buttons({ "update_check", "Check for Updates" })),
 		box("This session", label("home_xp"), label("home_run")),
@@ -2996,6 +2996,7 @@ local CLICKS = {
 	scan_open = function() SC.open() end,
 	outfit_open = function() OF.open() end,
 	sifter_open = function() SF.open() end,
+	sifter_home = function() SF.open() end,
 	goal_last = function()
 		goal_from_item()
 	end,

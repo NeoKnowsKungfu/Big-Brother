@@ -81,7 +81,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - **Bars:** health, stamina and mana.
 - **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
 - **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,
-  Resupply, Supplies, Profiles, LFG, Recover Body and Lil Brother.
+  Resupply, Loot Sifter, Profiles, LFG, Recover Body and Lil Brother.
 - **What Big Brother is doing:** restock, bank, fellowship and buffing status, and the next daily.
 - **Find a Setting:** type a word ("brain", "lifestone", "loot") to list every matching setting and button
   and the tab it's on. Click a result to go there.
