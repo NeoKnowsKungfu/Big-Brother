@@ -66,12 +66,19 @@ local ELEMENT_RENDS, NETHER_REND, STRIKES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x
 local MARK = "[Gear] "
 
 -- Saved for the character: what was turned off, the numbers, the set, the player's own wishes, the file's name.
+-- Pyreal hands back a copy at every read of a store: read once per character, changed here, written back whole.
+local held, held_for = nil, nil
 local function saved()
+	local who = game.player and game.player.name
+	if held ~= nil and held_for == who then
+		return held
+	end
 	local s = store.character.bigbrother_gear
 	if type(s) ~= "table" then
 		s = { off = {}, on = {}, n = {}, set = nil, mine = {}, file = nil, keep = true, made = {} }
 		store.character.bigbrother_gear = s
 	end
+	held, held_for = s, who
 	return s
 end
 local function save()
@@ -854,7 +861,9 @@ function G.open()
 	end
 	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 74, resizable = true,
 		ui.label{ id = "gb_who", text = G.summary(), color = "#8FC7F0" },
-		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.label{ id = "gb_status", text = G.status, grow = 1 } },
+		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.button{ id = "gb_outfit", text = "Suggest My Outfit" },
+			ui.label{ id = "gb_status", text = G.status, grow = 1 } },
+		ui.label{ text = "Suggest My Outfit: reads everything you wear and carry (and what your mules hold) and picks the best piece for each slot for what this list wants.", color = "#A8A29A" },
 		ui.list{ id = "gb_list", columns = { { title = "", grow = 0 }, { title = "Kind", grow = 1 }, { title = "Building towards", grow = 3 },
 			{ title = "You wear now", grow = 2 }, { title = "Why", grow = 3 } }, rows = G.list(), height = 16 },
 		ui.row{ ui.button{ id = "gb_toggle", text = "Turn On/Off" }, ui.number{ id = "gb_n", text = "Its number", value = 1, min = 0, max = 100000, step = 1 },
@@ -915,6 +924,10 @@ function G.clicked(e)
 	local id = e.id
 	if id == "gb_read" then
 		C.spawn("gear", G.read)
+	elseif id == "gb_outfit" then
+		local OF = require("outfit")
+		OF.open()
+		C.spawn("outfit", OF.all)
 	elseif id == "gb_check_btn" then
 		C.spawn("gear", G.check_selected)
 	elseif id == "gb_cwant" or id == "gb_cdrop" then

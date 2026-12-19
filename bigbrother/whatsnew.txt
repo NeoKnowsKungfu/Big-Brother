@@ -1,3 +1,7 @@
+# 2.16.1: Outfit Suggestions in the Gear Builder, and it keeps what it reads (Big Brother 2.16.1, Tank 0.3.0+bb106)
+- Fixed: Outfit Suggestions said "Nothing read yet" right after reading your gear. Pyreal hands a plugin a copy of its saved data at every read, and what was read went into a copy that was never written back. Fixed the same way in two other places that lost changes: the Gear Builder's choices (turned on or off, numbers, set, your own wishes) and DAFUQ's note of where your body lies ("Body: not known").
+- The Gear Builder has Suggest My Outfit: one press reads everything you wear and carry (what you looted overnight included) and suggests the best piece for each slot from that and what your mules hold. In Outfit Suggestions the same is Read My Gear and Suggest.
+
 # 2.16.0: Scan My Gear; Outfit Suggestions weighs everything (Big Brother 2.16.0, Tank 0.3.0+bb106)
 - New: Item Scan's Scan My Gear lists everything you wear and carry, worn first, with every cantrip by tier and the stats that matter (ratings, armor level, a caster's bonuses, set, Arcane Lore and wield needs). Click a piece for all of it; Save Report writes the list to a file. It also refreshes what Outfit Suggestions knows of your gear.
 - Outfit Suggestions reads every piece you wear and carry, not only those with a Legendary. It fills every slot with the piece worth most: wanted cantrips by tier first, then ratings, armor level, caster bonuses, other cantrips, tinkering and lower needs. Each slot shows the piece's stats and the next best two choices.

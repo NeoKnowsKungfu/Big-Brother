@@ -5,7 +5,7 @@
 -- Kept in store.world, so a mule's packs read on the mule show when you're back on your main.
 
 local C = require("core")
-local O = { status = "Press Read My Gear and Packs (on each mule too), or scan a trade, then Suggest.", rows = {}, tinks = {},
+local O = { status = "Press Read My Gear and Suggest. Your mules: press it once on each (it's kept for every character on the server).", rows = {}, tinks = {},
 	changed = true, running = false }
 
 -- The wield and activation numbers kept with each item, so it is checked against whoever asks (G.check reads them).
@@ -25,20 +25,28 @@ local GEAR = { Armor = true, Clothing = true, Jewelry = true, MeleeWeapon = true
 local ROLE_KIND = { magic = "caster", melee = "melee", missile = "missile" }
 O.AIM = 14
 
+-- Pyreal hands back a copy at every read of a store: the book is read once and kept here, changed here, and
+-- written back whole.
 local function book()
+	if O.data ~= nil then
+		return O.data
+	end
 	local ok, s = pcall(function() return store.world.bigbrother_outfit end)
 	if not ok then
 		return nil
 	end
 	if type(s) ~= "table" then
 		s = { from = {}, aim = O.AIM }
-		store.world.bigbrother_outfit = s
 	end
 	s.from = s.from or {}
+	O.data = s
 	return s
 end
 local function keep()
-	pcall(function() store.world.bigbrother_outfit = book() end)
+	if O.data ~= nil then
+		local data = O.data
+		pcall(function() store.world.bigbrother_outfit = data end)
+	end
 end
 function O.aim()
 	local s = book()
@@ -264,6 +272,12 @@ function O.read_mine()
 	O.running = false
 	O.changed = true
 	C.say("Outfit: %s", O.status)
+end
+
+-- Everything you wear and carry read anew (what you looted since included), then the outfit; inside a task.
+function O.all()
+	O.read_mine()
+	O.work()
 end
 
 -- Item Scan's items, kept under where they came from (a mule's name, in a trade with it).
@@ -558,7 +572,7 @@ function O.work()
 	local pool = O.pool()
 	if #pool == 0 then
 		O.rows, O.tinks = {}, {}
-		O.status = "Nothing read yet: press Read My Gear and Packs here and on each mule, or Item Scan a trade with a mule."
+		O.status = "No armor, clothing, jewelry or weapons found in what you wear and carry."
 		O.changed = true
 		return
 	end
@@ -610,7 +624,7 @@ function O.open()
 	end
 	win = ui.window{ id = "outfit", title = "Outfit Suggestions", width = 170, height = 72, resizable = true,
 		ui.label{ text = "Everything you wear and carry (and your mules') put together: the wanted cantrips first (the Gear Builder's list, best tier wins), then ratings, armor level, tinkering and lower needs. Green: not worn now.", color = DIM },
-		ui.row{ ui.button{ id = "of_read", text = "Read My Gear and Packs" }, ui.button{ id = "of_go", text = "Suggest" },
+		ui.row{ ui.button{ id = "of_go", text = "Read My Gear and Suggest" },
 			ui.number{ id = "of_aim", text = "Tinker aim", value = O.aim(), min = 1, max = 20, step = 1 },
 			ui.button{ id = "of_close", text = "Close" }, ui.label{ id = "of_status", text = O.status, grow = 1 } },
 		ui.label{ text = "The outfit, slot by slot, with the next best choices for each", color = "#8FC7F0" },
@@ -619,7 +633,7 @@ function O.open()
 		ui.label{ text = "Tinkering candidates: every piece with 2 or more wanted Legendary cantrips, those that tinker to your aim first", color = "#8FC7F0" },
 		ui.list{ id = "of_tinks", columns = { { title = "Piece", grow = 3 }, { title = "From", grow = 1 }, { title = "Slot", grow = 2 },
 			{ title = "Wanted cantrips", grow = 4 }, { title = "Tinkers", grow = 3 }, { title = "Advice", grow = 3 } }, rows = O.tinks, height = 10 },
-		ui.label{ text = "Read from (log in on a mule and press Read My Gear and Packs there; or Item Scan a trade with it)", color = "#8FC7F0" },
+		ui.label{ text = "Read from (your mules: log in on each and press Read My Gear and Suggest there once; or Item Scan a trade with it)", color = "#8FC7F0" },
 		ui.row{ ui.list{ id = "of_src", columns = { { title = "Character or place", grow = 3 }, { title = "Pieces", grow = 1 }, { title = "How", grow = 2 },
 			{ title = "When", grow = 2 } }, rows = src_rows(), height = 5, grow = 1 }, ui.button{ id = "of_forget", text = "Forget It" } },
 		ui.label{ text = "Tinkers: worth to N is how far tinkering keeps above the Tinkering Guide's stop chance at your skill (Conquest allows 20).", color = DIM },
@@ -631,10 +645,8 @@ function O.clicked(e)
 	if e.window ~= "outfit" then
 		return false
 	end
-	if e.id == "of_read" then
-		C.spawn("outfit", O.read_mine)
-	elseif e.id == "of_go" then
-		C.spawn("outfit", O.work)
+	if e.id == "of_go" then
+		C.spawn("outfit", O.all)
 	elseif e.id == "of_forget" then
 		local name = O.src_names and O.src_names[O.src_picked or 0]
 		if name == nil then

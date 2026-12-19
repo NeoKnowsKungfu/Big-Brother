@@ -491,7 +491,8 @@ Four tabs of their own:
 - **Outfit Suggestions** (by Open Gear Builder): puts together every piece Big Brother has read (worn, your packs,
   your mules') into the outfit worth most, with the next best choices for each slot, and lists the pieces worth
   tinkering.
-  - **Read My Gear and Packs** reads what this character wears and carries. Log in on each mule and press it
+  - **Suggest My Outfit** (Gear Builder) or **Read My Gear and Suggest** reads what this character wears and
+    carries right then (what you looted overnight included) and suggests. Log in on each mule and press it
     there too: it's kept for every character on the server, so your mules' pieces show on your main. Or open a
     trade with a mule, have it offer its gear, and press Item Scan's Scan.
   - **Suggest:** slot by slot, the piece worth most. The cantrips your build wants (the Gear Builder's list)

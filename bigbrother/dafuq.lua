@@ -11,8 +11,11 @@ local MOST = 400       -- lines held while playing
 local FULL = 2         -- deaths that keep their whole timeline
 
 -- What's kept, written to the character's store in a frame of its own (a fresh slice of the time budget). In a task.
+-- (Pyreal hands back a copy at every read of a store: the deaths are read once per character and kept here.)
+local mem, mem_for = nil, nil
 function DQ.write(d)
 	C.breathe(math.huge)
+	mem, mem_for = d, game.player and game.player.name
 	store.character.bigbrother_dafuq = d
 end
 
@@ -149,8 +152,13 @@ function DQ.summary(lines, vit)
 end
 
 local function deaths()
-	local d = store.character.bigbrother_dafuq
-	return type(d) == "table" and d or {}
+	local who = game.player and game.player.name
+	if mem ~= nil and mem_for == who then
+		return mem
+	end
+	local ok, d = pcall(function() return store.character.bigbrother_dafuq end)
+	mem, mem_for = (ok and type(d) == "table") and d or {}, who
+	return mem
 end
 DQ.deaths = deaths
 

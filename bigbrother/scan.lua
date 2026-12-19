@@ -144,7 +144,7 @@ function S.scan(mine)
 	end
 	local okk, kept = pcall(function()
 		if mine then
-			-- Your own gear: what Read My Gear and Packs keeps for Outfit Suggestions.
+			-- Your own gear: what Read My Gear and Suggest keeps for Outfit Suggestions.
 			local OF, list = require("outfit"), {}
 			for _, r in ipairs(S.rows) do
 				local e = OF.entry(r.it, r.worn)
