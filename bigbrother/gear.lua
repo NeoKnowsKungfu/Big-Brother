@@ -861,7 +861,7 @@ function G.open()
 	end
 	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 74, resizable = true,
 		ui.label{ id = "gb_who", text = G.summary(), color = "#8FC7F0" },
-		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.button{ id = "gb_outfit", text = "Suggest My Outfit" },
+		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.button{ id = "gb_outfit", text = "Suggest My Outfit" }, ui.button{ id = "gb_sifter", text = "Loot Sifter" },
 			ui.label{ id = "gb_status", text = G.status, grow = 1 } },
 		ui.label{ text = "Suggest My Outfit: reads everything you wear and carry (and what your mules hold) and picks the best piece for each slot for what this list wants.", color = "#A8A29A" },
 		ui.list{ id = "gb_list", columns = { { title = "", grow = 0 }, { title = "Kind", grow = 1 }, { title = "Building towards", grow = 3 },
@@ -924,6 +924,8 @@ function G.clicked(e)
 	local id = e.id
 	if id == "gb_read" then
 		C.spawn("gear", G.read)
+	elseif id == "gb_sifter" then
+		require("sifter").open()
 	elseif id == "gb_outfit" then
 		local OF = require("outfit")
 		OF.open()

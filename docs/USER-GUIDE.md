@@ -488,7 +488,23 @@ Four tabs of their own:
   Legendaries, or one for a slot you've been waiting to change). Items with a Legendary you don't wear, or two
   or more, are sorted to the top. Everything scanned is also kept for **Outfit Suggestions**: your own gear under
   your name, a trade under the name of whoever offered it (a mule).
-- **Outfit Suggestions** (by Open Gear Builder): puts together every piece Big Brother has read (worn, your packs,
+- **Loot Sifter** (Progression > Gear Builder, or the Gear Builder's own button): every piece Big Brother has
+  read, in one list: what you wear, your packs, each mule's (log in on it and press **Scan My Gear** once) and a
+  trade's (Item Scan). All of it is shown, not only what your loot profile keeps.
+  - **Scan My Gear** reads everything this character wears and carries. With **Scan gear as it's picked up**
+    on (Settings > Extra Settings), each piece you loot is read as it lands in your packs, and one you sell,
+    give away or drop leaves the list, so the list is ready in the morning without a scan.
+  - **Find:** any words, all of which must be there: a cantrip ("legendary void", "storm ward"), a spell, a
+    stat ("d2", "soldier"), a slot ("ring"), a place ("Mule Mo"). **Only what my loot profile keeps** narrows
+    it to those (pieces read before 2.17 need a Scan My Gear for that). **Where** (everywhere, worn, a mule),
+    **Kind** (armor, clothing, jewelry, weapons) and **Sort** (most wanted cantrips, name, where, slot, tinkers
+    left, value). **Clear** shows everything again.
+  - Columns: the piece, where it is, its slot, every cantrip by tier, its stats, the loot profile's word, whether
+    you can use it, its tinkers and its value. Click one for all of it: other spells, requirements against your
+    skills, and more. **Select in Game** for one on this character; **Save Report** writes what's shown to a
+    file; **Forget This Place** drops a mule or trade picked in Where.
+  - **Suggest Outfit** builds the outfit (below) from this same list.
+- **Outfit Suggestions** (the Gear Builder's Suggest My Outfit, or the Loot Sifter's Suggest Outfit): puts together every piece Big Brother has read (worn, your packs,
   your mules') into the outfit worth most, with the next best choices for each slot, and lists the pieces worth
   tinkering.
   - **Suggest My Outfit** (Gear Builder) or **Read My Gear and Suggest** reads what this character wears and
@@ -668,6 +684,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   your mana (70% is a good start; 0 is off).
 - **Hotkeys:** see [above](#lil-brother-hotkeys-and-commands).
 - **Pop-up messages:** on by default.
+- **Scan gear as it's picked up:** off by default. On, every piece of armor, clothing, jewelry or weapon that
+  lands in your packs is read for the Loot Sifter (a moment each, between other things).
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.

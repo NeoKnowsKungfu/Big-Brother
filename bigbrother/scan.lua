@@ -96,6 +96,7 @@ function S.scan(mine)
 			local loot = tok and tostring(said) or "?"
 			loot = string.gsub(loot, "^.-: ", "")
 			local kept = tok and not string.find(loot, "^left") and loot ~= "?"
+			it.loot, it.id = tok and loot or nil, id
 			local wishes = GB.matches(it)
 			local lines = GB.check(a, it.name)
 			local blocked = {}

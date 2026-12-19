@@ -810,6 +810,34 @@ ok(#SL==3 and SL[1][1].text=="Old Ring" and SL[1][2]=="worn" and sr2("Good Ring"
 ok(sr2("Good Ring")[3]=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and sr2("Void Coat")[4]:find("AL 600",1,true),"Scan My Gear: every cantrip and the stats: "..tostring(sr2("Good Ring")[3]).." / "..tostring(sr2("Void Coat")[4]))
 ok(#store.world.bigbrother_outfit.from[game.player.name].list==3,"Scan My Gear: kept for Outfit Suggestions too")
 fire("ui.clicked",{window="scan",id="sc_close"});pump(1)
+do local Tk2=require("tank");local oa=Tk2.ask;Tk2.ask=function(sv,ar) if sv=="bb_loot" and ar.what=="test" then return true,(ar.id==812 and "Mads: keep (Rings)" or "Mads: left (no rule)") end return oa(sv,ar) end
+OFm.put("Mule Mo",{ent("Mule Gloves","Armor",{[9]=0x20,[105]=10,[171]=12,[28]=500,[19]=25000},{"Legendary Flame Ward","Legendary Willpower","Blood Drinker VI"}),ent("Mule Sword","MeleeWeapon",{[9]=0x100000},{"Legendary Focus"})},"Item Scan")
+LOG={};click("sifter_open");pump(10);local SW=WIN.sifter;fire("ui.clicked",{window="sifter",id="sf_scan"});pump(25);local L=SW.sf_list.rows
+local function lr(n) for _,r in ipairs(SW.sf_list.rows) do if r[1].text==n then return r end end end
+ok(#L==5 and SW.sf_status.text:find("Showing 5 of 5",1,true),"sifter: everything read, not only what the loot profile keeps: "..#L.." "..SW.sf_status.text)
+ok(lr("Good Ring")[6]=="keeps" and lr("Good Ring")[1].color and lr("Void Coat")[6]=="leaves" and lr("Mule Gloves")[6]=="?","sifter: the loot profile's word on each")
+ok(lr("Mule Gloves")[2]=="Mule Mo" and lr("Mule Gloves")[9]=="25K" and lr("Mule Sword")[7]:find("^No: not your kind",1,false),"sifter: where, value, can use")
+fire("ui.changed",{window="sifter",id="sf_q",value="storm"});pump(1);local nm={};for _,r in ipairs(SW.sf_list.rows) do nm[#nm+1]=r[1].text.."="..r[4] end;local SFm=require("sifter");ok(#SW.sf_list.rows==1 and SW.sf_list.rows[1][1].text=="Good Ring","sifter: find a cantrip by a word: q="..tostring(SFm.q).." shown="..#SFm.shown.." pool="..tostring(SFm.pool and #SFm.pool).." "..table.concat(nm," | "))
+fire("ui.changed",{window="sifter",id="sf_q",value="blood drinker"});pump(1);ok(#SW.sf_list.rows==1 and SW.sf_list.rows[1][1].text=="Mule Gloves","sifter: find any spell")
+fire("ui.changed",{window="sifter",id="sf_q",value=""});pump(1);fire("ui.changed",{window="sifter",id="sf_loot",value=true});pump(1);ok(#SW.sf_list.rows==1 and SW.sf_list.rows[1][1].text=="Good Ring" and SW.sf_status.text:find("2 read before",1,true),"sifter: only what the loot profile keeps: "..SW.sf_status.text)
+fire("ui.changed",{window="sifter",id="sf_loot",value=false});pump(1);fire("ui.changed",{window="sifter",id="sf_from",value="Mule Mo"});pump(1);ok(#SW.sf_list.rows==2,"sifter: one place")
+fire("ui.changed",{window="sifter",id="sf_from",value="Everywhere"});pump(1);fire("ui.changed",{window="sifter",id="sf_kind",value="Jewelry"});pump(1);ok(#SW.sf_list.rows==2 and SW.sf_list.rows[1][3]:find("ring",1,true),"sifter: one kind")
+fire("ui.changed",{window="sifter",id="sf_kind",value="Any kind"});pump(1);fire("ui.changed",{window="sifter",id="sf_sort",value="Value"});pump(1);ok(SW.sf_list.rows[1][1].text=="Mule Gloves","sifter: sorted by value")
+fire("ui.changed",{window="sifter",id="sf_sort",value="Most wanted cantrips"});pump(1);local gi;for i,r in ipairs(SW.sf_list.rows) do if r[1].text=="Good Ring" then gi=i end end;fire("ui.selected",{window="sifter",id="sf_list",rows={gi}});pump(1)
+local DD=SW.sf_detail.rows;local function dd(k) for _,r in ipairs(DD) do if r[1]==k then return type(r[2])=="table" and r[2].text or r[2] end end end
+ok(dd("Cantrips")=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and dd("Where")=="your packs" and tostring(dd("Your loot profile")):find("^keeps"),"sifter: all of one piece: "..tostring(dd("Cantrips")).." / "..tostring(dd("Where")))
+LOG={};fire("ui.clicked",{window="sifter",id="sf_select"});ok(not has("isn't on this character"),"sifter: select one of yours")
+DISK={};local osv=files.save_data;files.save_data=function(n,t) DISK[n]=t;return true end;fire("ui.clicked",{window="sifter",id="sf_save"});local rep;for k,v in pairs(DISK) do if k:find("^loot%-sifter") then rep=v end end;files.save_data=osv;ok(rep and rep:find("Mule Gloves (Mule Mo, Hands)",1,true) and rep:find("Other spells: Blood Drinker VI",1,true),"sifter: report saved")
+fire("ui.clicked",{window="sifter",id="sf_clear"});pump(1);ok(#SW.sf_list.rows==5,"sifter: Clear shows everything again")
+LOG={};fire("ui.clicked",{window="sifter",id="sf_suggest"});pump(8);ok(has("SHOW outfit") and #WIN.outfit.of_rows.rows>=2,"sifter: Suggest Outfit from the same list")
+fire("ui.clicked",{window="sifter",id="sf_close"});OFm.forget("Mule Mo")
+local ogw=game.world.get;game.world.get=function(self,id) if id==815 then return {id=815,name="New Amulet",class="Jewelry",int=function(_,k) if k==0x0D00000E then return 0x8000 end end} end return ogw(self,id) end;AP2[815]={ints={},floats={},spells={5105}}
+local function mine_has(n) for _,x in ipairs(store.world.bigbrother_outfit.from[game.player.name].list) do if x.name==n then return x end end end
+C.S.sift_auto=false;fire("inventory.item_added",{id=815,container=1});pump(5);ok(not mine_has("New Amulet"),"auto-scan off: a pickup isn't read")
+C.S.sift_auto=true;fire("inventory.item_added",{id=815,container=1});pump(5);local na=mine_has("New Amulet");ok(na and na.cants[1].n=="Storm Ward" and na.loot=="left (no rule)","auto-scan on: a piece picked up is read and listed, with the loot profile's word")
+fire("inventory.item_added",{id=815,container=1});pump(5);local cnt=0;for _,x in ipairs(store.world.bigbrother_outfit.from[game.player.name].list) do if x.id==815 then cnt=cnt+1 end end;ok(cnt==1,"auto-scan: the same piece isn't listed twice")
+fire("inventory.item_removed",{id=815});pump(1);ok(not mine_has("New Amulet"),"auto-scan: sold or given away, it leaves the list");C.S.sift_auto=false;game.world.get=ogw
+Tk2.ask=oa end
 fire("ui.clicked",{window="outfit",id="of_close"});table.remove(ME.skills);game.inventory.items=oinv2;magic.spell=osp;store.world=oworld;OFm.data=nil;pcall(function() store.world.bigbrother_outfit=nil end) end
 fire("ui.clicked",{window="gear",id="gb_close"});game.inventory.items,act.appraise,magic.spell=oi,oa,os_;ME.skills=nil end
 do local T=require("tank");T.weapon=nil;local oi=game.inventory.items;game.inventory.items=function() return {} end;if C.hunting() then click("hunt_toggle");pump(4) end;LOG={};click("hunt_toggle");pump(3)
@@ -948,8 +976,8 @@ R3.reset();R3.asked_at=nil;AT="hunt";LOG={};CMD("hunt start");pump(130);ok(has("
 LOG={};pump(40);ok(not has("Restock due"),"not asked again within 10 minutes")
 C.S.restock_ask=false;local oldpos=POS;POS={cell=0x01D90108,x=1,y=2,z=3};R3.asked_at=nil;LOG={};pump(40);ok(has("never leaves a dungeon by itself") and not has("CMD /mp"),"in a dungeon it always asks");POS=oldpos;C.cancel();pump(5)
 local oat=C.ask_tank;local WHY="not ready 5 minutes after dying (health won't come up, or buffing won't finish)";local RUN=false;C.ask_tank=function() C.tank={here=true,running=RUN,mode=RUN and "hunting" or "stopped",why=(not RUN) and WHY or nil,controls=true,can_pause=true};return C.tank end
-POS=oldpos;R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(has("Restock done: hunting again") and has("Tank: hunting"),"Resupply Now after Tank gave up after a death: hunting again: "..table.concat(LOG," | "):sub(-300))
-WHY="you stopped it";R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(not has("hunting again") and not has("Tank: hunting"),"a stop of yours stays a stop");C.ask_tank=oat;pump(5)
+local oauto=C.S.restock_auto;C.S.restock_auto=false;C.cancel();pump(5);POS=oldpos;R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(has("Restock done: hunting again") and has("Tank: hunting"),"Resupply Now after Tank gave up after a death: hunting again: "..table.concat(LOG," | "):sub(-300))
+WHY="you stopped it";R3.reset();LOG={};C.spawn("restock",R3.trip,"you asked");pump(60);ok(not has("hunting again") and not has("Tank: hunting"),"a stop of yours stays a stop");C.ask_tank=oat;pump(5);C.S.restock_auto=oauto
 C.S.restock_ask=false end
 do local ENx=require("enlighten");local AUx=require("augs");files.package=function(p) return slurp(dir.."/"..p) end
 local opi,oinv,oitems,oconf,olum,olvl=game.player_int,game.inventory.items,items,act.confirm,ME.luminance,ME.level

@@ -190,8 +190,18 @@ function O.entry(it, worn)
 			req[tostring(k)] = v
 		end
 	end
-	return { name = it.name or "?", class = it.class, mask = mask, cants = O.cantrips(it.spells), st = O.stats(it), kind = f.kind, done = f.done,
-		work = f.work, imbued = f.imbued, element = f.element, od = f.od, req = req, worn = worn and true or nil }
+	-- The spells that aren't cantrips, by name (a weapon's or a piece's cast-on spells), for the Sifter.
+	local other = {}
+	for _, sp in ipairs(it.spells or {}) do
+		local w = string.match(tostring(sp), "^(%a+) ")
+		if TIER[w or ""] == nil then
+			other[#other + 1] = sp
+		end
+	end
+	local st = O.stats(it)
+	st.value = tonumber((it.ints or {})[19])
+	return { name = it.name or "?", class = it.class, mask = mask, cants = O.cantrips(it.spells), spells = other, st = st, kind = f.kind, done = f.done,
+		work = f.work, imbued = f.imbued, element = f.element, od = f.od, req = req, worn = worn and true or nil, loot = it.loot, id = it.id }
 end
 
 -- What one source holds, kept (replacing what it held before).
@@ -203,6 +213,7 @@ function O.put(from, list, how)
 	s.from[from] = { at = os.time(), how = how, list = list }
 	keep()
 	O.changed = true
+	pcall(function() require("sifter").stale() end)
 end
 function O.sources()
 	local s = book()
@@ -237,7 +248,19 @@ local function appraised(o)
 			names[#names + 1] = sp.name
 		end
 	end
-	return { name = o.name or "?", class = o.class, class_id = o.class_id, ints = C.slots(o, a.ints), floats = a.floats or {}, spells = names }
+	local it = { name = o.name or "?", class = o.class, class_id = o.class_id, ints = C.slots(o, a.ints), floats = a.floats or {}, spells = names, id = o.id }
+	-- What your loot profile does with it (Tank's own test), for the Loot Sifter's filter.
+	local tok, said = require("tank").ask("bb_loot", { what = "test", id = o.id })
+	it.loot = tok and string.gsub(tostring(said), "^.-: ", "") or nil
+	return it
+end
+-- Whether your loot profile keeps it, as Tank said it: true, false, or nil when not known.
+function O.kept(e)
+	local l = e and e.loot
+	if l == nil or l == "?" or l == "" then
+		return nil
+	end
+	return not string.find(l, "^left") and l ~= "no"
 end
 
 -- Everything this character wears and carries, kept under its name; inside a task.
@@ -279,6 +302,102 @@ function O.all()
 	O.read_mine()
 	O.work()
 end
+
+-- Auto-scan (Settings): a piece of gear you pick up is read and added to your own list; one you sell, give away
+-- or drop leaves it; one you put on or take off is marked so.
+O.queue = {}
+local function mine_list(make)
+	local s = book()
+	local who = game.player and game.player.name or "?"
+	if s == nil then
+		return nil
+	end
+	if s.from[who] == nil and make then
+		s.from[who] = { at = os.time(), how = "worn and packs", list = {} }
+	end
+	return s.from[who]
+end
+function O.add(e)
+	local src = mine_list(true)
+	if src == nil or e == nil then
+		return
+	end
+	for i, x in ipairs(src.list) do
+		if x.id ~= nil and x.id == e.id then
+			src.list[i] = e
+			e = nil
+			break
+		end
+	end
+	if e ~= nil then
+		src.list[#src.list + 1] = e
+	end
+	src.at = os.time()
+	keep()
+	O.changed = true
+	pcall(function() require("sifter").stale() end)
+end
+function O.drop(id)
+	local src = mine_list(false)
+	for i, x in ipairs(src and src.list or {}) do
+		if x.id == id then
+			table.remove(src.list, i)
+			keep()
+			pcall(function() require("sifter").stale() end)
+			return true
+		end
+	end
+	return false
+end
+local function worker()
+	while #O.queue > 0 do
+		local id = table.remove(O.queue, 1)
+		local o = game.world:get(id)
+		if o ~= nil and GEAR[o.class or ""] then
+			local item = appraised(o)
+			local e = item and O.entry(item, o.wielder ~= nil and o.wielder == game.player.id)
+			if e ~= nil then
+				O.add(e)
+			end
+		end
+		task.sleep(300)
+	end
+	O.working = false
+end
+C.on("inventory.item_added", function(e)
+	if C.S == nil or C.S.sift_auto ~= true or e.id == nil then
+		return
+	end
+	local o = game.world:get(e.id)
+	if o == nil or not GEAR[o.class or ""] then
+		return
+	end
+	O.queue[#O.queue + 1] = e.id
+	if not O.working then
+		O.working = true
+		C.spawn("outfit", worker)
+	end
+end)
+C.on("inventory.item_removed", function(e)
+	if e.id ~= nil then
+		O.drop(e.id)
+	end
+end)
+C.on("inventory.item_moved", function(e)
+	local src = mine_list(false)
+	for _, x in ipairs(src and src.list or {}) do
+		if x.id ~= nil and x.id == e.id then
+			local o = game.world:get(e.id)
+			local worn = o ~= nil and o.wielder ~= nil and o.wielder == game.player.id or nil
+			if x.worn ~= worn then
+				x.worn = worn
+				keep()
+				pcall(function() require("sifter").stale() end)
+			end
+			return
+		end
+	end
+end)
 
 -- Item Scan's items, kept under where they came from (a mule's name, in a trade with it).
 function O.from_scan(where, items)
@@ -540,6 +659,7 @@ local function tink_words(p)
 	local od = e.od and string.format(", OD%d", e.od) or ""
 	return string.format("%d of 20 done; worth to %d%s%s", e.done or 0, p.reach, w, od)
 end
+O.tink_words = tink_words
 local function verdict(p, aim)
 	if not p.ok then
 		return "Can't use: " .. p.why
