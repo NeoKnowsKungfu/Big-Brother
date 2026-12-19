@@ -291,6 +291,27 @@ function Z.start(Q, e, again)
 	if e == nil then
 		return
 	end
+	-- The John Loop is thirty quests, not one task: its own runner does every scripted one off its timer.
+	-- A daily with a quest script of its own (a boss and a hand-in, not a kill count): the script does it.
+	local QS = require("qscript")
+	local sc = QS.find(e.name or "")
+	if sc ~= nil and e.boss == nil then
+		if QS.running ~= nil then
+			QS.stop()
+		else
+			C.spawn("lazy", function() QS.run(sc) end)
+		end
+		return
+	end
+	if e.key == "johnloop" then
+		local J = require("johnloop")
+		if J.running then
+			J.stop()
+		else
+			C.spawn("john", J.run)
+		end
+		return
+	end
 	if not again then
 		Z.again = 0
 		-- Pyreal's own Auto-Heal or Auto-Buff would stop Tank's heals and buffs the whole task.

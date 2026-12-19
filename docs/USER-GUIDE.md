@@ -590,7 +590,17 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   them.
 - **Lazy Mode:** for a kill task, it talks to the NPC, puts the task's monsters first, hunts at the kill spot
   until the game's own count says done, hands it in, and tells you. It ignores chat, and goes back to hunting
-  if the NPC says the task isn't finished.
+  if the NPC says the task isn't finished. A daily with a quest script of its own is run by the script instead:
+  **Aimaru Fort: Darshmaul** (Vovran of the Web in Shoushi, Darshmaul killed at Aimaru Fort, his finger handed in).
+- **The John Loop** (Lazy Mode on it): John in Arwic rewards 30 different Legendary quests. Big Brother runs
+  every Legendary quest it has a script for, one after another, skipping any still on its own timer: **Ninja
+  Academy**, **Foundry of Izexi** and **Janthef's Release** so far. Your count towards 30 is the server's own
+  (from Pyreal's quest list), told as it goes; at 30 it goes back to John for the reward. A quest that stops
+  part-way (a death, a door that won't open) stops the loop where you are: its step is in Quests, and Do It All
+  there carries on from it. Lazy Mode again stops the loop.
+- **Hell Bovines kill task:** its timer is shown by name. Its task giver at the Secret Cow Level is Conquest's
+  own: walk to them once, click them, press Save Selected NPC, and Save Spot Here where you hunt; then Lazy Mode
+  runs it like any kill task.
 - **Where the dailies are:** Big Brother knows where more dailies' people stand: Sir Bellas (through the
   Marketplace's Augmentation Realm Main Level portal, to the end of the dungeon), Nalicana, Jawaq ibn Janath and
   Morgethais (the Curator of Torment, its inner sanctum, shard and tentacle weapons). For any other with no

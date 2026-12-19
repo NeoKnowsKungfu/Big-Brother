@@ -117,3 +117,75 @@ talk @giver
 talk @giver
 kill Vaeshok @ 0xCAEC0162 72.0 16.4 70.1
 talk @giver
+
+# The John Loop (Legendary Quests): John in Arwic rewards 30 different Legendary quests. Each script below is one
+# of them, from the ACEmulator project's world data (who stands where, what drops what) and the Asheron's Call
+# Community Wiki's walkthroughs. The John Loop (Dailies: Lazy Mode on it) runs every one that's off its timer.
+@@ Legendary Quests
+talk John
+
+# Darviss stands in Hoshino Town #2's house (78.1N 42.2W), the Academy's portal right behind him. Each of the three
+# sections ends at a door: its two assassins killed, the Gatekeeper leaps out; his key opens the door. The Master
+# is in the last room, and Darviss waits there for his sword.
+@@ Ninja Academy
+talk Darviss @ 0x4AE1011A 131.90 13.55 57.51
+use Nanjou Shou-jen Academy @ 0x4AE10118 131.97 6.75 57.44
+kill Spectral Sapphire Assassin x2 @ 0x57660276 337.73 -30.00 0.01
+kill Spectral Sapphire Gatekeeper @ 0x57660276 337.73 -30.00 0.01
+loot Sapphire Door Key from Spectral Sapphire Gatekeeper
+useon Sapphire Door Key > Sapphire Door @ 0x57660272 334.75 -30.00 0.06
+use Sapphire Door @ 0x57660272 334.75 -30.00 0.06
+kill Spectral Emerald Assassin x2 @ 0x576601B8 150.00 -57.70 -11.99
+kill Spectral Emerald Gatekeeper @ 0x576601B8 150.00 -57.70 -11.99
+loot Emerald Door Key from Spectral Emerald Gatekeeper
+useon Emerald Door Key > Emerald Door @ 0x576601B7 150.00 -54.75 -11.95
+use Emerald Door @ 0x576601B7 150.00 -54.75 -11.95
+kill Spectral Ruby Assassin x2 @ 0x57660159 107.75 -120.00 -24.00
+kill Spectral Ruby Gatekeeper @ 0x57660159 107.75 -120.00 -24.00
+loot Ruby Door Key from Spectral Ruby Gatekeeper
+useon Ruby Door Key > Ruby Door @ 0x5766014B 104.75 -120.00 -23.95
+use Ruby Door @ 0x5766014B 104.75 -120.00 -23.95
+kill Spectral Nanjou Master @ 0x57660106 40.01 -130.07 -35.99
+loot Spectral Nanjou Master's Sword from Spectral Nanjou Master
+give Spectral Nanjou Master's Sword > Darviss @ 0x57660102 15.40 -130.01 -35.99
+recall
+
+# Fahneph, behind the tent at the Neftet encampment (22.2S 6.2E); the Foundry at 19.4S 6.7E. The drop is at the
+# far end: the Conveying Crystal's door first, then the Abducting Crystal's, then Izexi (and the legendary chests
+# in the room beside him).
+@@ Foundry of Izexi Quest
+talk Fahneph @ 0x8763000E 28.80 122.66 8.01
+use Foundry of Izexi @ 0x87670032 159.40 35.54 16.90
+kill Conveying Crystal @ 0x58560341 100.01 -191.87 -12.00
+kill Abducting Crystal @ 0x585601DD 139.99 -82.29 -24.00
+kill Izexi @ 0x5856011E 160.05 -17.42 -29.99
+loot Ancient Falatacot Symbol from Izexi
+recall
+give Ancient Falatacot Symbol > Fahneph @ 0x8763000E 28.80 122.66 8.01
+
+# Nekshla at the Neftet encampment; the Desert Dwelling at 21.0S 7.6E (not a safe drop, and trapped: be healed).
+# Janthef's first stand calls three weapons, one with the Chipped Key; his second, one weapon whose death brings a
+# Whirlwind Golem with the Cracked Key. At the end he's killed, and his Spirit gives the reward.
+@@ Janthef's Release
+talk Nekshla @ 0x8763000E 26.70 122.99 8.06
+use Desert Dwelling @ 0x8865003A 187.60 40.08 7.94
+talk Janthef @ 0x586301D4 80.00 -30.00 -29.94
+collect Chipped Key x1 from Ensorcelled Weapon @ 0x586301D4 80.00 -30.00 -29.94
+useon Chipped Key > Door @ 0x586301D2 80.00 -5.25 -30.00
+use Door @ 0x586301D2 80.00 -5.25 -30.00
+talk Janthef @ 0x5863016F 161.54 -89.97 -83.94
+kill Ensorcelled Weapon @ 0x5863016F 161.54 -89.97 -83.94
+collect Cracked Key x1 from Whirlwind Golem @ 0x5863016F 161.54 -89.97 -83.94
+useon Cracked Key > Door @ 0x58630171 174.75 -90.00 -84.00
+use Door @ 0x58630171 174.75 -90.00 -84.00
+kill Janthef @ 0x58630107 119.84 -89.99 -137.94
+talk Spirit of Janthef @ 0x58630107 119.84 -89.99 -137.94
+recall
+
+# Conquest's daily at Aimaru Fort (34.1S 80.7E): Vovran of the Web in Shoushi (33.4S 72.8E) sends you to kill
+# Darshmaul the Brutal, and takes his finger (the Conquest wiki: "Assault on Aimaru (AKA Darshmaul's Finger)";
+# fingers held until after you enlighten are worth 450M XP each).
+@@ Aimaru Fort: Darshmaul
+talk Vovran @ 33.4S 72.8E
+collect Darshmaul's Finger x1 from Darshmaul @ 34.1S 80.7E
+give Darshmaul's Finger > Vovran @ 33.4S 72.8E

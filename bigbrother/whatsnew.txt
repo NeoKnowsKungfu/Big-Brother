@@ -1,3 +1,8 @@
+# 2.18.0: the John Loop, by itself (Big Brother 2.18.0, Tank 0.3.0+bb106)
+- New: Lazy Mode on the John Loop (Conquest tab, Dailies) runs every Legendary quest Big Brother has a script for, one after another, skipping any still on its own timer, and tells your count towards John's 30 (the server's own, from Pyreal's quest list). At 30 it goes back to John in Arwic for the reward. Scripted so far: Ninja Academy, Foundry of Izexi and Janthef's Release (each also under Quests: Do It All).
+- New: Lazy Mode on Aimaru Fort: Darshmaul: Vovran of the Web in Shoushi, Darshmaul killed at Aimaru Fort, his finger handed in.
+- Hell Bovines kill task is known among the dailies by its server name. Save its task giver once (Save Selected NPC) and your spot (Save Spot Here), and Lazy Mode runs it.
+
 # 2.17.3: "You can use it" judged buffed (Big Brother 2.17.3, Tank 0.3.0+bb106)
 - "You can use it" (Loot Sifter, Item Scan, Gear Builder, Outfit Suggestions) is always judged by your buffed skills, attributes and vitals: the highest each has been seen, though you may not be buffed right now (after a death, say). A base requirement still goes by base, as in the game.
 

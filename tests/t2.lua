@@ -1343,5 +1343,24 @@ do
  Tt.values.LootProfile=lp;S.values.LootProfile=slp
  GBx.worn,GBx.char=nil,nil;TK.you=you0
 end
+-- The John Loop: the Legendary scripts parse, and the runner does those off their timers, skips the rest, and goes
+-- back to John at 30.
+do local QSj=require("qscript");local Jj=require("johnloop");local Dq=require("quests")
+local ALL=QSj.load(files.package("questdata/scripts.txt"));local bad={}
+for _,t in ipairs({"Legendary Quests","Ninja Academy","Foundry of Izexi Quest","Janthef's Release","Aimaru Fort: Darshmaul"}) do local sc=ALL[t];if sc==nil then bad[#bad+1]=t.." missing" else for _,st in ipairs(sc.steps) do if QSj.DO[st.op]==nil then bad[#bad+1]=t..": "..st.line end;if (st.op=="kill" or st.op=="use" or st.op=="useon") and st.at==nil then bad[#bad+1]=t..": no place: "..st.line end end end end
+ok(#bad==0,"John Loop scripts: every step known and placed: "..table.concat(bad," | "))
+local ofl,orun,ofind=Dq.flag,QSj.run,QSj.find;local FL={legendaryquestcounter_0913={solves=12,last=os.time()-100,delta=0},foundryofizexicompleted_1212={solves=3,last=os.time()-3600,delta=72000}}
+Dq.flag=function(n) return FL[string.lower(n)] end;local RAN={};QSj.run=function(sc) RAN[#RAN+1]=sc.name;if sc.name~="Legendary Quests" then FL.legendaryquestcounter_0913.solves=FL.legendaryquestcounter_0913.solves+1 end;return true end
+LOG={};C.spawn("john",Jj.run);pump(30);local r=table.concat(RAN,",")
+ok(r=="Ninja Academy,Janthef's Release" and Jj.status:find("skipped Foundry of Izexi Quest (on its timer)",1,true) and Jj.status:find("14 of 30",1,true),"John Loop: the ready ones run, one on its timer skipped, the count told: "..r.." / "..Jj.status)
+FL.legendaryquestcounter_0913.solves=29;FL.foundryofizexicompleted_1212=nil;RAN={};C.spawn("john",Jj.run);pump(30);r=table.concat(RAN,",")
+ok(r:find("Legendary Quests$") and Jj.status:find("back to John",1,true),"John Loop: at 30, back to John: "..r)
+FL.legendaryquestcounter_0913.solves=5;RAN={};QSj.run=function(sc) RAN[#RAN+1]=sc.name;return sc.name~="Ninja Academy" end;C.spawn("john",Jj.run);pump(30);r=table.concat(RAN,",")
+ok(r=="Ninja Academy" and Jj.status:find("stopped at Ninja Academy",1,true),"John Loop: a quest stopped part-way stops the loop: "..r)
+local Zj=require("lazy");local RAN2={};QSj.run=function(sc) RAN2[#RAN2+1]=sc.name;return true end;Zj.start(Dq,{key="aimaru",name="Aimaru Fort: Darshmaul"});pump(5)
+ok(RAN2[1]=="Aimaru Fort: Darshmaul","Lazy Mode on a daily with a script runs the script: "..table.concat(RAN2,","))
+RAN2={};C.spawn("john",function() end);Zj.start(Dq,{key="johnloop",name="John Loop (100 coins)"});pump(30);ok(RAN2[1]=="Legendary Quests" or RAN2[1]=="Ninja Academy","Lazy Mode on the John Loop runs the loop: "..table.concat(RAN2,","))
+local hb;for _,k in ipairs(Dq.KNOWN) do if k.key=="hellbovines" then hb=k end end;ok(hb and hb.words[1]=="hellbovine","Hell Bovines kill task known by its server name")
+Dq.flag,QSj.run,QSj.find=ofl,orun,ofind end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

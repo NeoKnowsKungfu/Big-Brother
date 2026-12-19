@@ -52,6 +52,10 @@ Q.KNOWN = {
 	-- handed in isn't in any data Big Brother has: saved the first time (Save Selected NPC, or Save Where I Stand).
 	{ key = "johnloop", name = "John Loop (100 coins)", words = { "johnloop" }, hours = 20,
 		who = "a chain of quests; Whispers Beneath the Earth can stand in for the Oubliette of Mhoire" },
+	-- The Secret Cow Level (the northwest Direlands; Conquest's own, so in no data Big Brother has): the task giver is
+	-- saved the first time (Save Selected NPC), the hunting spot with Save Spot Here; then Lazy Mode does it.
+	{ key = "hellbovines", name = "Hell Bovines kill task", words = { "hellbovine" }, hours = 20,
+		who = "the Secret Cow Level, northwest Direlands (save the task giver once: Save Selected NPC)" },
 	{ key = "ubertusker", name = "Uber Tusker Arena (ENL 2+, group)", words = { "ubertusker", "jhango" }, hours = 116,
 		who = "Jhango, Throne of the Tusker King" },
 }
