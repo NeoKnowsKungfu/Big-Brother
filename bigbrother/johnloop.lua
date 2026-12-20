@@ -17,7 +17,7 @@ J.COUNTER, J.NEED = "legendaryquestcounter_0913", 30
 
 local function say(fmt, ...)
 	J.status = string.format(fmt, ...)
-	C.say("John Loop: %s", J.status)
+	C.say("%s: %s", J.label == "the Facility Hub" and "Facility Hub" or "John Loop", J.status)
 	J.changed = true
 end
 
@@ -53,8 +53,10 @@ local function fresh()
 	end
 end
 
--- In a task: John, then every scripted quest off its timer, then John again if the count reaches 30.
-function J.run()
+-- A chain of scripted quests run one after another, in a task. opts: label; start (script run first, while
+-- `counter` is 0 or not known); counter and need (the server's count, John at 30); once (a quest done once is
+-- never done again: the Facility Hub's wardens reward once); level (the warden's own: skipped below it).
+function J.chain(opts, list)
 	if J.running then
 		say("already running.")
 		return
@@ -64,58 +66,94 @@ function J.run()
 		say("a quest script is running (%s); Cancel stops it.", QS.running)
 		return
 	end
-	-- Pyreal's own Follow or hunts would refuse every step: asked once for the whole loop.
+	-- Pyreal's own Follow or hunts would refuse every step: asked once for the whole chain.
 	local PA = require("pyauto")
-	if not PA.clear("travel", "the John Loop") or not PA.clear("tank", "the John Loop") then
+	if not PA.clear("travel", opts.label) or not PA.clear("tank", opts.label) then
 		return
 	end
-	J.running, J.stopping = true, false
+	local Q = require("quests")
+	J.running, J.stopping, J.label = true, false, opts.label
 	QS.no_ask, QS.keep_monitor = true, true
 	fresh()
-	local had = J.count()
-	say("starting%s.", had ~= nil and string.format(" (%d of %d done)", had, J.NEED) or "")
+	local had = opts.counter and J.count() or nil
+	say("starting%s.", had ~= nil and string.format(" (%d of %d done)", had, opts.need) or "")
 	local done, skipped, failed = {}, {}, nil
-	local john = QS.find("Legendary Quests")
-	if john ~= nil and (had == nil or had == 0) then
-		QS.run(john, 1)
+	local first = opts.start and QS.find(opts.start) or nil
+	if first ~= nil and (had == nil or had == 0) then
+		QS.run(first, 1)
 	end
-	for _, q in ipairs(J.list()) do
+	local level = tonumber(game.player and game.player.level) or 999
+	for _, q in ipairs(list) do
 		if J.stopping or C.cancelled then
 			break
 		end
-		if not q.scripted then
-			skipped[#skipped + 1] = q.title .. " (no script)"
-		elseif not q.ready then
-			skipped[#skipped + 1] = q.title .. " (on its timer)"
+		local sc = QS.find(q[1])
+		local f = Q.flag(q[2])
+		if sc == nil then
+			skipped[#skipped + 1] = q[1] .. " (no script)"
+		elseif opts.once and f ~= nil and (tonumber(f.solves) or 0) > 0 then
+			skipped[#skipped + 1] = q[1] .. " (done)"
+		elseif not opts.once and not J.ready(q[2]) then
+			skipped[#skipped + 1] = q[1] .. " (on its timer)"
+		elseif q.level ~= nil and level < q.level then
+			skipped[#skipped + 1] = string.format("%s (level %d+)", q[1], q.level)
 		else
-			say("%s.", q.title)
-			if QS.run(QS.find(q.title)) then
-				done[#done + 1] = q.title
+			say("%s.", q[1])
+			if QS.run(sc) then
+				done[#done + 1] = q[1]
 			else
-				-- Stopped part-way (a death, a door that wouldn't open): the loop stops too, wherever you are.
-				failed = q.title
+				-- Stopped part-way (a death, a door that wouldn't open): the chain stops too, wherever you are.
+				failed = q[1]
 				break
 			end
 		end
 	end
 	QS.no_ask, QS.keep_monitor = false, false
 	fresh()
-	local n = J.count()
 	local line = string.format("%d done (%s)%s%s.", #done, #done > 0 and table.concat(done, ", ") or "none",
 		#skipped > 0 and ("; skipped " .. table.concat(skipped, ", ")) or "", failed and ("; stopped at " .. failed .. ": see its step in Quests") or "")
-	if n ~= nil and n >= J.NEED and not failed and not J.stopping then
-		say("%s %d of %d: back to John for the reward.", line, n, J.NEED)
-		if john ~= nil then
-			QS.run(john, 1)
+	local n = opts.counter and J.count() or nil
+	if opts.counter and n ~= nil and n >= opts.need and not failed and not J.stopping then
+		say("%s %d of %d: back to John for the reward.", line, n, opts.need)
+		if first ~= nil then
+			QS.run(first, 1)
 		end
+	elseif opts.counter then
+		say("%s %s of %d towards John (the rest by hand).", line, n ~= nil and tostring(n) or "?", opts.need)
 	else
-		say("%s %s of %d towards John (the rest by hand).", line, n ~= nil and tostring(n) or "?", J.NEED)
+		say("%s", line)
 	end
 	pcall(function() require("tank").act("stop") end)
-	pcall(function() ui.toast("John Loop: " .. J.status, 10) end)
+	pcall(function() ui.toast(opts.label .. ": " .. J.status, 10) end)
 	J.running = false
 	J.changed = true
 end
+
+-- In a task: John, then every scripted Legendary quest off its timer, then John again if the count reaches 30.
+function J.run()
+	J.chain({ label = "the John Loop", start = "Legendary Quests", counter = true, need = J.NEED }, J.QUESTS)
+end
+
+-- The Facility Hub's wardens (by the Steward, through the Town Network's portal): each sets a task once per
+-- character, and rewards it once (its flag stamped). Every scripted one not yet done, and that you're the
+-- warden's level for, in turn. Their tasks, places and drops are the ACEmulator project's world data.
+J.HUB = {
+	{ "Facility Hub: Mosswart Camp", "fachubmosswartcamp", level = 10 },
+	{ "Facility Hub: Hunter's Leap", "fachubhuntersleap", level = 20 },
+	{ "Facility Hub: Dangerous Cave", "fachubdangerouscatacombs", level = 20 },
+	{ "Facility Hub: Fledgemaster's Camp", "fachubfledgemasterscamp", level = 25 },
+	{ "Facility Hub: Catacombs of the Forgotten", "fachubcatacombs", level = 25 },
+	{ "Facility Hub: Mountain Sewer", "fachubmountainsewer", level = 30 },
+	{ "Facility Hub: Suntik", "fachubsuntik", level = 35 },
+	{ "Facility Hub: Banderling Camp", "fachubbanderlingcamp", level = 35 },
+	{ "Facility Hub: Skeleton Fort", "fachubskeletonfort", level = 35 },
+	{ "Facility Hub: Castle of Baron Nuvillus", "fachubcastle", level = 40 },
+	{ "Facility Hub: Bellig Tower Base", "fachubbellig", level = 40 },
+}
+function J.hub()
+	J.chain({ label = "the Facility Hub", once = true }, J.HUB)
+end
+
 function J.stop()
 	if J.running then
 		J.stopping = true

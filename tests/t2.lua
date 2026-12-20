@@ -1360,6 +1360,13 @@ ok(r=="Ninja Academy" and Jj.status:find("stopped at Ninja Academy",1,true),"Joh
 local Zj=require("lazy");local RAN2={};QSj.run=function(sc) RAN2[#RAN2+1]=sc.name;return true end;Zj.start(Dq,{key="aimaru",name="Aimaru Fort: Darshmaul"});pump(5)
 ok(RAN2[1]=="Aimaru Fort: Darshmaul","Lazy Mode on a daily with a script runs the script: "..table.concat(RAN2,","))
 RAN2={};C.spawn("john",function() end);Zj.start(Dq,{key="johnloop",name="John Loop (100 coins)"});pump(30);ok(RAN2[1]=="Legendary Quests" or RAN2[1]=="Ninja Academy","Lazy Mode on the John Loop runs the loop: "..table.concat(RAN2,","))
+-- The Facility Hub: every warden's script parses and is placed; done ones and ones above your level are skipped.
+local bad2={};for _,q in ipairs(Jj.HUB) do local sc=ALL[q[1]];if sc==nil then bad2[#bad2+1]=q[1].." missing" else for _,st in ipairs(sc.steps) do if QSj.DO[st.op]==nil then bad2[#bad2+1]=q[1]..": "..st.line end;if st.op~="loot" and st.at==nil then bad2[#bad2+1]=q[1]..": no place: "..st.line end end end end
+ok(#bad2==0 and #Jj.HUB==11,"Facility Hub scripts: every step known and placed: "..table.concat(bad2," | "))
+FL={fachubmosswartcamp={solves=1,last=os.time()-9999,delta=0}};Dq.flag=function(n) return FL[string.lower(n)] end;local olv=game.player.level;game.player.level=30
+local RAN3={};QSj.run=function(sc) RAN3[#RAN3+1]=sc.name;return true end;C.spawn("john",Jj.hub);pump(30);local r3=table.concat(RAN3,",")
+ok(not r3:find("Mosswart Camp",1,true) and r3:find("Hunter's Leap",1,true) and r3:find("Mountain Sewer",1,true) and not r3:find("Suntik",1,true) and Jj.status:find("Mosswart Camp (done)",1,true) and Jj.status:find("Suntik (level 35+)",1,true),"Facility Hub: done ones and higher-level ones skipped: "..r3.." / "..Jj.status:sub(1,300))
+game.player.level=olv
 local hb;for _,k in ipairs(Dq.KNOWN) do if k.key=="hellbovines" then hb=k end end;ok(hb and hb.words[1]=="hellbovine","Hell Bovines kill task known by its server name")
 Dq.flag,QSj.run,QSj.find=ofl,orun,ofind end
 print("pass",pass,"fail",fail)

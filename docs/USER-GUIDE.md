@@ -598,6 +598,15 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (from Pyreal's quest list), told as it goes; at 30 it goes back to John for the reward. A quest that stops
   part-way (a death, a door that won't open) stops the loop where you are: its step is in Quests, and Do It All
   there carries on from it. Lazy Mode again stops the loop.
+- **The Facility Hub** (Quests: pick Facility Hub Quests, then Do It All): the Hub's wardens each set a task once
+  per character. Big Brother does every one it has a script for that you haven't done (the warden's own flag)
+  and are the warden's level for: talks to the warden, goes, gets the piece he wants to see (and has it mended or
+  traded where the task says), and shows it to him. Scripted: Mosswart Camp (Ice Tachi), Hunter's Leap (Lilitha's
+  Bow), Dangerous Cave (Tibri's Fire Spear), Fledgemaster's Camp (Ruschk Hunter Leggings), Catacombs of the
+  Forgotten (Mi Krau-Li's Jitte), Mountain Sewer (Ancient Arbalest), Suntik (Acid Axe), Banderling Camp (Quarter
+  Staff of Fire), Skeleton Fort (Axe Head Helm), Castle of Baron Nuvillus (Crown of Bone) and Bellig Tower Base
+  (Hammer of Lightning). The rest (Colier, Glenden Wood, Eastham, Dryreach and the others with keys, rescues or
+  several dungeons) are by hand for now. Each is also under Quests as its own script. Do It All again stops it.
 - **Hell Bovines kill task:** its timer is shown by name. Its task giver at the Secret Cow Level is Conquest's
   own: walk to them once, click them, press Save Selected NPC, and Save Spot Here where you hunt; then Lazy Mode
   runs it like any kill task.

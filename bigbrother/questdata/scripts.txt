@@ -189,3 +189,83 @@ recall
 talk Vovran @ 33.4S 72.8E
 collect Darshmaul's Finger x1 from Darshmaul @ 34.1S 80.7E
 give Darshmaul's Finger > Vovran @ 33.4S 72.8E
+
+# The Facility Hub (through the Town Network's portal, or your Facility Hub gem): the Steward sends you to the
+# wardens, each by the portal to his task; each rewards his task once. Facility Hub Quests (Quests: Do It All) runs
+# every one below not yet done, and that you're the warden's level for. Places, drops and the wardens' own words
+# are the ACEmulator project's world data; the routes, the Asheron's Call Community Wiki's walkthroughs.
+@@ Facility Hub Quests
+talk Steward @ 0x8A0201C8 60.85 -67.30 0.01
+
+# 10+: the Mosswart Mucker near the camp (27.5S 71.0E) carries the Ice Tachi.
+@@ Facility Hub: Mosswart Camp
+talk Warden @ 0x8A0201DD 76.25 -71.54 0.01
+collect Ice Tachi x1 from Mosswart Mucker @ 0xBB6C0000 88.21 180.52 6.01
+give Ice Tachi > Warden @ 0x8A0201DD 76.25 -71.54 0.01
+
+# 20+: Lilitha's Broken Bow in the Hunter's Leap; Eldrista the Adventurer, near its door, mends it.
+@@ Facility Hub: Hunter's Leap
+talk Warden @ 0x8A0201FF 106.15 -71.37 0.01
+pickup Lilitha's Broken Bow @ 0x01C60111 21.99 -53.23 -5.90
+give Lilitha's Broken Bow > Eldrista the Adventurer @ 0xA9AC0105 37.02 14.64 78.01
+give Lilitha's Bow > Warden @ 0x8A0201FF 106.15 -71.37 0.01
+
+# 20+: Tibri's Fire Spear lies in the rat room of A Cave (southwest of Cragstone, 24.2N 43.2E).
+@@ Facility Hub: Dangerous Cave
+talk Mosswart Warden @ 0x8A0201FF 113.87 -68.39 0.01
+pickup Tibri's Fire Spear @ 0x018B0109 67.62 -109.17 -17.83
+give Tibri's Fire Spear > Mosswart Warden @ 0x8A0201FF 113.87 -68.39 0.01
+
+# 25+: a Ruschk Fledgemaster's tusk (their camps, 77.5N 59.8W) to Seneschal Dalmour outside Sanamar, whose
+# Ruschk Hunter Leggings the warden wants to see.
+@@ Facility Hub: Fledgemaster's Camp
+talk Warden @ 0x8A0201F7 106.09 -51.81 0.01
+collect Fledgemaster's Tusk x1 from Ruschk Fledgemaster @ 77.5N 59.8W
+give Fledgemaster's Tusk > Seneschal Dalmour @ 0x33D80100 37.42 109.17 58.01
+give Ruschk Hunter Leggings > Warden @ 0x8A0201F7 106.09 -51.81 0.01
+
+# 25+: Mi Krau-Li's Jitte, left in the Catacombs of the Forgotten (17.3N 32.8E).
+@@ Facility Hub: Catacombs of the Forgotten
+talk Warden @ 0x8A0201F7 113.84 -48.32 0.01
+pickup Mi Krau-Li's Jitte @ 0x02E601E6 79.87 -408.53 -11.97
+give Mi Krau-Li's Jitte > Warden @ 0x8A0201F7 113.84 -48.32 0.01
+
+# 30+: the Ancient Arbalest, deep in the Mountain Sewer (down the ramp, through the gate, the hall to the right).
+@@ Facility Hub: Mountain Sewer
+talk Warden @ 0x8A0201B0 43.97 -68.74 0.01
+pickup Ancient Arbalest @ 0x01910151 116.55 -6.53 -59.99
+give Ancient Arbalest > Warden @ 0x8A0201B0 43.97 -68.74 0.01
+
+# 35+: the Acid Axe beside the dead blacksmith in Suntik (16.2N 4.3E; it comes back in 5 minutes).
+@@ Facility Hub: Suntik
+talk Warden @ 0x8A0201A7 36.31 -51.56 0.01
+pickup Acid Axe @ 0x84930113 156.64 137.13 223.21
+give Acid Axe > Warden @ 0x8A0201A7 36.31 -51.56 0.01
+
+# 35+: one of the Banderling Bandits at their camp northwest of Edelbar (43.9N 25.1E) has the Quarter Staff of Fire.
+@@ Facility Hub: Banderling Camp
+talk Warden @ 0x8A0201A7 38.70 -46.33 0.01
+collect Quarter Staff of Fire x1 from Banderling @ 43.9N 25.1E
+give Quarter Staff of Fire > Warden @ 0x8A0201A7 38.70 -46.33 0.01
+
+# 35+: Jacob's Axe in the Hard-Headed Skeleton at the Skeleton Fort (32.5N 66.1E), back to Jacob Durstan in Arwic,
+# whose Axe Head Helm the warden wants to see.
+@@ Facility Hub: Skeleton Fort
+talk Warden @ 0x8A0201A7 43.91 -48.71 0.01
+kill Hard-Headed Skeleton @ 0xD2A8002F 123.33 146.81 20.01
+loot Jacob's Axe from Hard-Headed Skeleton
+give Jacob's Axe > Jacob Durstan @ 0xC6A9001C 88.29 86.72 42.01
+give Axe Head Helm > Warden @ 0x8A0201A7 43.91 -48.71 0.01
+
+# 40+: the Baron Nuvillus, at the top of his castle (24.2S 76.8E), wears the Crown of Bone.
+@@ Facility Hub: Castle of Baron Nuvillus
+talk Warden @ 0x8A02018D 11.13 -73.92 0.01
+kill Baron Nuvillus @ 0xDF610120 93.62 18.06 28.51
+loot Crown of Bone from Baron Nuvillus
+give Crown of Bone > Warden @ 0x8A02018D 11.13 -73.92 0.01
+
+# 40+: up the Bellig Tower Base to the Revenant's library (the History Shelf beside him): his Hammer of Lightning.
+@@ Facility Hub: Bellig Tower Base
+talk Warden @ 0x8A02018D 13.95 -68.47 0.01
+collect Hammer of Lightning x1 from Revenant @ 0x01D401FA 57.40 -30.41 78.01
+give Hammer of Lightning > Warden @ 0x8A02018D 13.95 -68.47 0.01

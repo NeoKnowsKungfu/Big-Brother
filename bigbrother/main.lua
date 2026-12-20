@@ -3398,6 +3398,16 @@ local CLICKS = {
 			C.say("Pick a quest first.")
 			return
 		end
+		-- The Facility Hub's wardens: every scripted task not yet done, in turn (its runner, like the John Loop).
+		if q.title == "Facility Hub Quests" then
+			local J = require("johnloop")
+			if J.running then
+				J.stop()
+			else
+				C.spawn("john", J.hub)
+			end
+			return
+		end
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		if sc == nil then
