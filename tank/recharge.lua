@@ -358,7 +358,11 @@ local function spell(vital)
 			top = math.min(top or 6, 6)
 		end
 	end
-	return spells.best(R.SPELLS[vital], top, S.get("SpellDiffExcessThreshold-Hunt"))
+	local sp = spells.best(R.SPELLS[vital], top, S.get("SpellDiffExcessThreshold-Hunt"))
+	if sp ~= nil and vital == "mana" and not R.trance_worth(sp) then
+		return nil
+	end
+	return sp
 end
 
 -- What a restoring spell gives, from its description: the average of "Restores A-B points", or for
@@ -383,6 +387,26 @@ local function said(id)
 		told[id] = t
 	end
 	return t
+end
+
+-- (BigBrother) Whether Stamina to Mana is worth casting now: it drains a share of what stamina is left, so with
+-- little stamina it gives a few points, less than the spell costs, and mana never climbs. A log showed Meditative
+-- Trance cast again and again for 21, 10, 9 ... 4 mana. It must give more than it costs, and at least 5% of
+-- the character's mana; otherwise Revitalize or a rest comes first.
+function R.trance_worth(sp)
+	local st, mn = game.player.stamina, game.player.mana
+	if st == nil or st.current == nil or mn == nil or (mn.max or 0) <= 0 then
+		return true
+	end
+	local t = said(sp.id)
+	if (t.share or 0) <= 0 or t.pct == nil then
+		return true
+	end
+	local gain = st.current * t.share * t.pct / 100
+	if t.max ~= nil then
+		gain = math.min(gain, t.max)
+	end
+	return gain > (t.mana or 0) and gain >= mn.max * 0.05
 end
 
 -- Health a mana spends, for a heal spell, and for Stamina to Health and Mana to Health as VTank

@@ -1,3 +1,6 @@
+# 2.19.1: no more Meditative Trance loop (Big Brother 2.19.1, Tank 0.3.0+bb107)
+- Fixed: with almost no stamina left, Tank cast Stamina to Mana (Meditative Trance) over and over for a few points of mana each time, less than the spell costs, and never rested. It now casts it only when it gives more mana than it costs (and at least 5% of your mana); otherwise it uses Revitalize or rests.
+
 # 2.19.0: the Facility Hub, by itself (Big Brother 2.19.0, Tank 0.3.0+bb106)
 - New: Quests > Facility Hub Quests > Do It All does the Hub's wardens' tasks you haven't done and are the level for, one after another: talks to the warden, goes, gets what he wants to see (mended or traded where the task says), and shows it to him. Eleven so far: Mosswart Camp, Hunter's Leap, Dangerous Cave, Fledgemaster's Camp, Catacombs of the Forgotten, Mountain Sewer, Suntik, Banderling Camp, Skeleton Fort, Castle of Baron Nuvillus and Bellig Tower Base.
 

@@ -703,6 +703,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   quicker-casting level VI heal when you're close to death, or falling fast towards that mark (0 is off).
   **With stamina at or above this %, heal with Stamina to Health first** spends spare stamina on health and saves
   your mana (70% is a good start; 0 is off).
+  Stamina to Mana is cast only when it gives more mana than it costs; with your stamina nearly gone, Tank
+  uses Revitalize or rests instead.
 - **Hotkeys:** see [above](#lil-brother-hotkeys-and-commands).
 - **Pop-up messages:** on by default.
 - **Scan gear as it's picked up:** off by default. On, every piece of armor, clothing, jewelry or weapon that
