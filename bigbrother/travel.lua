@@ -580,8 +580,7 @@ local function entrance_portal(dg)
 end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
-	-- Inside already, however you got there: a portal elsewhere can lead straight in (the Facility Hub's Tusker Abode
-	-- portal lands inside it). Going on for the outside entrance recalled you away from there.
+	-- Inside already, however you got there: inside by any way at all is in.
 	local function inside()
 		return P.block(game.player.position) == block
 	end
@@ -708,8 +707,7 @@ function V.to_rest(goal, place, stop)
 		if C.cancelled then
 			return false, "cancelled"
 		end
-		-- Each round, done already? (After a portal or a recall it went straight on to plan again: through the
-		-- Facility Hub's Tusker Abode portal, inside Tusker Abode, it recalled to the Marketplace, then the lifestone.)
+		-- Each round, done already? (After a portal or a recall it went straight on to plan again.)
 		if stop ~= nil and stop() == true then
 			return true
 		end
@@ -717,9 +715,27 @@ function V.to_rest(goal, place, stop)
 		local since = os.clock() - (C.arrived_at or -100)
 		if since < V.SETTLE then
 			task.sleep(math.floor((V.SETTLE - since) * 1000))
+			-- (And again once it has: the entrance portal in sight only once the land about is loaded.)
+			if stop ~= nil and stop() == true then
+				return true
+			end
 		end
 		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
 		local ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
+		-- before anything else. Taken at once for "no way", it recalled you to the Marketplace from 20 m outside
+		-- Tusker Abode's entrance, where the Facility Hub's portal had put you.
+		local near = V.seconds(game.player.position, place)
+		local tries = 0
+		while not (ok and type(plan) == "table" and tonumber(plan.seconds) ~= nil) and near ~= nil and near < 120 and tries < 3
+			and not C.cancelled do
+			tries = tries + 1
+			task.sleep(2000)
+			if stop ~= nil and stop() == true then
+				return true
+			end
+			ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+		end
 		if R.no_recall then
 			-- A recall on this trip already led nowhere: not another (it lands where the last one did).
 			tried.portal_recall, tried.ls_spell = true, true

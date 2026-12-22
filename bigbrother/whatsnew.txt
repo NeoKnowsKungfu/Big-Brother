@@ -1,5 +1,8 @@
-# 2.24.5: a portal straight into a dungeon counts (Big Brother 2.24.5, Tank 0.3.0+bb110)
-- Fixed: the Facility Hub's Tusker Abode portal (and others like it) lands you inside the dungeon. Big Brother went on for its outside entrance anyway, recalled to the Marketplace, then to the lifestone, then stopped saying you weren't in Tusker Abode. Now being inside, however you got there, is being there. A trip that's done after a portal or a recall no longer plans on (no more recalls away from where it should be).
+# 2.24.6: no more recalls away from right outside a dungeon (Big Brother 2.24.6, Tank 0.3.0+bb110)
+- Fixed: the Facility Hub's portals drop you right outside a dungeon's entrance. Just off one, with the land still loading, Pyreal's planner can find no way yet, and Big Brother took that as "no way there": it recalled to the Marketplace, then to the lifestone, then stopped saying you weren't in Tusker Abode. Now, with the goal close by, it asks again for a few seconds (and checks for the entrance portal in sight once the land has loaded) before anything else.
+
+# 2.24.5: being inside counts (Big Brother 2.24.5, Tank 0.3.0+bb110)
+- Fixed: going into a dungeon, Big Brother only counted getting in by its entrance portal; inside by any other way, it went on looking for the entrance. Now being inside, however you got there, is being there. A trip that's done after a portal or a recall no longer plans on.
 
 # 2.24.4: each corpse looted, not the same one over and over (Big Brother 2.24.4, Tank 0.3.0+bb110)
 - Fixed: after a fight, Big Brother opened the same corpse over and over and left the rest. It went to each corpse by its name, and every one is "Corpse of Tusker Crimsonback": the game gave back the nearest of that name each time, the one already opened. Now each corpse is gone to by its own id.
