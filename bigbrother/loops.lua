@@ -254,6 +254,77 @@ function L.run_body(lp, why, was_mode, from)
 	L.changed = true
 end
 
+-- The quests of a loop whose items are in your pack: { { name, sc, from } }, `from` the step after collecting
+-- (the hand-in). A quest is in when every item its collect steps want is held.
+function L.held_quests(lp)
+	local QS = require("qscript")
+	local out = {}
+	for _, name in ipairs(lp.items or {}) do
+		local sc = QS.find(name)
+		if sc ~= nil then
+			local all, first_give, any = true, nil, false
+			for i, st in ipairs(sc.steps or {}) do
+				if st.op == "collect" then
+					any = true
+					if QS.held(st.a) < (st.n or 1) then
+						all = false
+					end
+				elseif st.op == "give" and first_give == nil then
+					first_give = i
+				end
+			end
+			if any and all and first_give ~= nil then
+				out[#out + 1] = { name = name, sc = sc, from = first_give }
+			end
+		end
+	end
+	return out
+end
+-- Turn In What I Have: straight to the NPCs with what's in your pack (a tusk or pincer collected, then off to an
+-- event), each handed in; nothing hunted. Then back where you were.
+function L.turn_in(lp)
+	local QS = require("qscript")
+	L.running, L.stop_asked = lp.name .. " (turning in)", false
+	local ok, err = pcall(function()
+		task.sleep(0)
+		local list = L.held_quests(lp)
+		if #list == 0 then
+			L.say("%s: nothing of it in your pack to turn in.", lp.name)
+			return
+		end
+		local back = game.player.position
+		L.say("%s: turning in %d: %s.", lp.name, #list, table.concat((function()
+			local n = {}
+			for _, q in ipairs(list) do
+				n[#n + 1] = q.name
+			end
+			return n
+		end)(), ", "))
+		local done = 0
+		for i, q in ipairs(list) do
+			if L.stop_asked then
+				break
+			end
+			C.breathe(math.huge)
+			L.status = string.format("turning in %d of %d: %s", i, #list, q.name)
+			L.changed = true
+			local good, res = pcall(QS.run, q.sc, q.from)
+			if good and res == true then
+				done = done + 1
+			end
+		end
+		if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
+			pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
+		end
+		L.say("%s: %d of %d turned in.", lp.name, done, #list)
+	end)
+	L.running, L.status = nil, nil
+	L.changed = true
+	if not ok then
+		C.say("Loops: turning in stopped: %s", tostring(err))
+	end
+end
+
 function L.stop()
 	if L.running == nil or L.stop_asked then
 		return

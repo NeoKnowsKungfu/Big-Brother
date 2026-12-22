@@ -1,3 +1,7 @@
+# 2.25.0: Turn In What I Have (Big Brother 2.25.0, Tank 0.3.0+bb110)
+- New: Turn In What I Have (Conquest > Custom loops): every tusk or pincer of the selected loop that's in your pack is taken straight to its NPC and handed in (nothing hunted), then back where you were.
+- A loop started at (or carrying on from) a quest whose item you already carry goes straight to its hand-in, then on with the loop.
+
 # 2.24.7: each tusk dungeon by its own Facility Hub portal (Big Brother 2.24.7, Tank 0.3.0+bb110)
 - Fixed: Big Brother only uses portals it has learned (been through), so for Tusker Lacuna it took the hub's Tusker Abode portal (learned, its drop the nearest known) and walked on from there. Now, for the tusk and pincer dungeons, it goes to the Facility Hub and takes the portal named as the dungeon (learning it), which drops you right at the entrance. Only with no portal of that name there does it go the other way.
 

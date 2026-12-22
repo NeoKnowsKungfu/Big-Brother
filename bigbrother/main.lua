@@ -661,8 +661,9 @@ local PAGES = {
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
+				buttons({ "lp_turnin", "Turn In What I Have" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
-				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). Inside a dungeon, a step patrols it with Pyreal's own dungeon patrol. One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. A loop stopped partway (Stop, a death, a logout, a server restart) carries on at the quest it stopped in; Start at picks any quest to begin from. Select a loop to edit it; Save makes a new one when the name is new.")),
+				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). Inside a dungeon, a step patrols it with Pyreal's own dungeon patrol. One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. A loop stopped partway (Stop, a death, a logout, a server restart) carries on at the quest it stopped in; Start at picks any quest to begin from (one whose item is in your pack goes straight to its hand-in). Turn In What I Have hands in every tusk or pincer of the loop you carry, and nothing else. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -3664,6 +3665,24 @@ local CLICKS = {
 		C.save()
 		LP.changed = true
 		C.say("Loops: %s removed.", lp.name or "?")
+	end,
+	lp_turnin = function()
+		if LP.running ~= nil then
+			C.say("Loops: %s is running; stop it first.", LP.running)
+			return
+		end
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select one first.")
+			return
+		end
+		local no = LP.busy()
+		if no ~= nil then
+			C.say("Loops: can't turn in now: %s.", no)
+			return
+		end
+		LP.running = lp.name .. " (turning in)"
+		C.spawn("loop", function() LP.turn_in(lp) end)
 	end,
 	lp_run = function()
 		if LP.running ~= nil then

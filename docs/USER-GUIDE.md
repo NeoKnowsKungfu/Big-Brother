@@ -640,6 +640,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next
   starts at the first again.
+  Carrying a tusk or pincer already (collected, then off to something else)? **Turn In What I Have** takes each
+  one of the selected loop you carry straight to its NPC and hands it in, nothing hunted, then back where you
+  were. Or Start at that quest and Run Now: its collecting is done at once, and it goes on to the hand-in and the
+  rest of the loop.
   A tusk or pincer drops only from the few monsters placed for it, at the far end of the dungeon by its Surface
   portal (in a few dungeons, at several spots far apart): a collect step goes straight there (fighting whatever
   comes at you on the way), hunts only those about their spots, going round the spots in turn, loots their bodies

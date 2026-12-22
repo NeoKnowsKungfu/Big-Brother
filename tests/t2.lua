@@ -1592,5 +1592,15 @@ local mine={name="Tusker Lacuna",from={cell=0x8A020130,x=60,y=-40,z=-12},to={cel
 Pp.list=function() return {abode,mine} end;thr,bp=nil,nil;task.spawn(function() r=V.by_hub(dg,0x5949) end);pump(4)
 ok(r==true and bp==mine,"hub: learned, it's taken by name")
 Pp.list,V.through,V.by_portal,game.world.first,V.to,POS=ol,othr,obp,ofi,oto,opos end end
+-- Turn In What I Have: a pincer collected, then off to an event: straight to its NPC, nothing hunted
+do local LPt=require("loops");local QSt=require("qscript");local orun=QSt.run;local runs={}
+QSt.run=function(sc,from) runs[#runs+1]={sc.name,from};return true end
+INV["Harvester Pincer"]=1;local lp={name="Coin run",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"}}
+local hq=LPt.held_quests(lp);ok(#hq==1 and hq[1].name=="Pincer: Harvester Pincer" and hq[1].from==2,"turn in: the pincer carried is found, its hand-in the step")
+LOG={};LPt.running="x";task.spawn(function() LPt.turn_in(lp) end);pump(10)
+ok(#runs==1 and runs[1][1]=="Pincer: Harvester Pincer" and runs[1][2]==2 and has("1 of 1 turned in") and LPt.running==nil,"turn in: straight to the hand-in (step 2), nothing collected or hunted")
+INV["Harvester Pincer"]=nil;runs={};LOG={};task.spawn(function() LPt.turn_in(lp) end);pump(6)
+ok(#runs==0 and has("nothing of it in your pack"),"turn in: nothing carried, nothing done")
+QSt.run=orun end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
