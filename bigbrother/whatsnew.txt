@@ -1,3 +1,7 @@
+# 2.24.2: tusks and pincers hunted where they drop (Big Brother 2.24.2, Tank 0.3.0+bb110)
+- Fixed: a tusk or pincer drops only from the few monsters placed for it, at the far end of the dungeon by its Surface portal (Tusker Lodge: 4 male tuskers with tusks, 53 without). Big Brother patrolled the whole dungeon killing the ordinary ones. Now it goes straight to where the ones with the item spawn (fighting whatever comes at it on the way), hunts only within 30 m of there, loots their bodies in one go, and waits there for them to spawn again.
+- Kill steps (where any of that name counts) still patrol the dungeon with Pyreal.
+
 # 2.24.1: corpses looted in one go after a fight (Big Brother 2.24.1, Tank 0.3.0+bb110)
 - Fixed: during a dungeon patrol, Big Brother looted one corpse, patrolled on a few steps, ran back for the next, and so on. Now, once the fight about you is over, it loots every corpse of the step's monster in the area in one go (nearest first), then patrols on.
 

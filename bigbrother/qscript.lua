@@ -533,7 +533,35 @@ function QS.patrol_check(part)
 	return true
 end
 local SEEK_AFTER = 6
-local function seeker(part, home)
+-- Metres between two places in the same landblock (a dungeon's), or a great many in different ones.
+function QS.dist(a, b)
+	if a == nil or b == nil or a.cell == nil or b.cell == nil or math.floor(a.cell / 0x10000) ~= math.floor(b.cell / 0x10000) then
+		return math.huge
+	end
+	return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + ((a.z or 0) - (b.z or 0)) ^ 2)
+end
+-- Whether a step's place is a spot inside a dungeon: there the item drops only from the few monsters placed there
+-- (Tusker Lodge's 4 male tuskers with tusks stand by its Surface portal; its 53 others carry none), so the step
+-- hunts there, not the whole dungeon.
+function QS.dungeon_spot(at)
+	if at == nil or at.cell == nil or at.cell % 0x10000 < 0x100 then
+		return false
+	end
+	local ok, b = pcall(function() return require("stalk").is_building(math.floor(at.cell / 0x10000)) end)
+	return not (ok and b)
+end
+-- The nearest monster named `part` within `radius` of `home`, or nil.
+local function near_home(part, home, radius)
+	local ok, list = pcall(function() return game.world:find({ name_contains = part, monster = true, sort = "distance", within = 500 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if name_has(o.name, part) and QS.dist(o.position, home) <= radius then
+			return o
+		end
+	end
+	return nil
+end
+QS.near_home = near_home
+local function seeker(part, home, radius)
 	local busy_at = os.clock()
 	return function()
 		local st = C.ask_tank()
@@ -547,6 +575,24 @@ local function seeker(part, home)
 			return
 		end
 		busy_at = os.clock()
+		if radius ~= nil and home ~= nil then
+			-- Only the ones at the spot; none there, back to it to wait for them.
+			local m = near_home(part, home, radius)
+			if m ~= nil and (m:distance() or 0) > 12 then
+				tell("going to the %s %d m off, at the spot.", m.name, math.floor(m:distance() or 0))
+				QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
+			elseif m == nil and QS.dist(game.player.position, home) > 10 then
+				tell("back to the spot to wait for the %s.", part)
+				QS.walk(home, function() return QS.dist(game.player.position, home) <= 6 end, part)
+			else
+				return
+			end
+			busy_at = os.clock()
+			if not QS.stopping then
+				T().ask("bb_do", { what = "hunt" })
+			end
+			return
+		end
 		local m = monster_like(part, 500)
 		if m ~= nil and (m:distance() or 0) > 12 then
 			tell("Tank has nothing in sight: going to the %s %d m off.", m.name, math.floor(m:distance() or 0))
@@ -645,7 +691,19 @@ function DO.collect(s)
 	if held(s.a) >= s.n then
 		return true
 	end
-	if s.at ~= nil and not QS.inside_of(s.at) then
+	local spot = QS.dungeon_spot(s.at)
+	if spot then
+		-- Straight to where the ones with the item stand (fighting whatever comes at you on the way).
+		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
+		if not ok and not (QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 30) then
+			if not QS.in_place(s.at) then
+				local here = "somewhere else"
+				pcall(function() here = require("stalk").where() end)
+				return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.b, here)
+			end
+			return false, why
+		end
+	elseif s.at ~= nil and not QS.inside_of(s.at) then
 		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and monster_like(s.b, 40) ~= nil end, s.b)
 		if not ok and not (QS.in_place(s.at) and monster_like(s.b, 60) ~= nil) then
 			return false, why
@@ -656,15 +714,19 @@ function DO.collect(s)
 		pcall(function() here = require("stalk").where() end)
 		return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.b, here)
 	end
-	local patrol = QS.in_dungeon() and QS.patrol_on(s.b) == true
-	if not patrol then
+	local patrol = not spot and QS.in_dungeon() and QS.patrol_on(s.b) == true
+	if spot then
+		tell("hunting %s for %d %s where the ones with it spawn.", s.b, s.n, s.a)
+		T().ask("bb_do", { what = "target", monster = s.b, on = true })
+		T().ask("bb_do", { what = "hunt" })
+	elseif not patrol then
 		tell("hunting %s for %d %s.", s.b, s.n, s.a)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
 		T().ask("bb_do", { what = "hunt" })
 	end
 	local looked, began = {}, os.clock()
 	local patrol_looked = nil
-	local seek = seeker(s.b, s.at)
+	local seek = seeker(s.b, s.at, spot and 30 or nil)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
 		task.sleep(1500)
 		if patrol and os.clock() - (patrol_looked or began) > 10 then

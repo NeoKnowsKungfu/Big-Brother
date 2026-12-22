@@ -1495,8 +1495,8 @@ do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,requ
 automation={state=function() return {gate="allowed"} end,set=function(k,v) set[k]=v end}
 QSp.walk=function() walked=true;return true end;require("tank").ask=function() return true,"ok" end
 POS={cell=0x57480110,x=40,y=-60,z=-24};local done=false
-task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
-pump(4);ok(set.combat==true and set.combat_roam==true and not walked,"dungeon: a collect step patrols with Pyreal at once (no walk to the spawn spot first)")
+task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="kill"});done=true end)
+pump(4);ok(set.combat==true and set.combat_roam==true and not walked,"dungeon: a kill step patrols with Pyreal at once (any of them counts; no walk to a spawn spot first)")
 QSp.stopping=true;pump(4);ok(done and set.combat_roam==false,"dungeon: the patrol ends with the step");QSp.stopping=false
 automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
 do local QSf=require("qscript");local of=game.world.find;local list={O{id=4501,name="Mad's Elemental"}}
@@ -1508,12 +1508,12 @@ do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,requ
 automation={state=function() return {gate="allowed",on=roam_on,reason="the player took it over"} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end return {ok=true} end}
 QSp.walk=function() return true end;require("tank").ask=function(s,a) if s=="bb_do" and a.what=="hunt" then hunts=hunts+1 end return true,"ok" end
 POS={cell=0x57480110,x=40,y=-60,z=-24};LOG={};local done=false
-task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="kill"});done=true end)
 pump(4);ok(has("wouldn't start its dungeon patrol (denied_by_world)") and hunts>=1,"dungeon: Pyreal refusing the patrol is said, and Tank hunts instead")
 QSp.stopping=true;pump(4);QSp.stopping=false
 -- and the patrol going off partway
 automation={state=function() return {gate="allowed",on=roam_on,reason="the player took it over"} end,set=function() return {ok=true} end};hunts=0;LOG={};done=false
-task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="kill"});done=true end)
 pump(4);ok(hunts==0 and has("patrolling the dungeon with Pyreal"),"dungeon: the patrol on, said");roam_on=false;pump(15);ok(has("patrol went off (the player took it over)") and hunts>=1,"dungeon: the patrol gone off partway: said, Tank hunts")
 QSp.stopping=true;pump(4);QSp.stopping=false
 automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
@@ -1532,15 +1532,30 @@ POS,QSn.walk=opos,ow end
 -- After a fight, every corpse about is looted in one go, then on with the patrol (not one, patrol, back for the next)
 do local QSc=require("qscript");local oa,opos,ot,of,ofi,ou=automation,POS,require("tank").ask,game.world.find,game.world.first,act.use
 local ons,offs,opened=0,0,{};automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" then if v then ons=ons+1 else offs=offs+1 end end return {ok=true} end}
-require("tank").ask=function() return true,"ok" end;POS={cell=0x57490110,x=40,y=-60,z=-24}
+require("tank").ask=function() return true,"ok" end;POS={cell=0x5749027E,x=42,y=-10,z=30}
 local cs={};for i=1,3 do local c=O{id=4700+i,name="Corpse of Male Tusker"};c.position={cell=0x57490110,x=40+i,y=-60,z=-24};c.distance=function() return 1 end;cs[i]=c end
 game.world.find=function(_,f) if f.name_contains=="Corpse of" then return cs end if f.monster then return {} end return {} end
 game.world.first=function(_,f) if f.name then for _,c in ipairs(cs) do if c.name==f.name and not opened[c.id] then return c end end end return nil end
 act.use=function(id) opened[id]=true;return P(0.1,function() return true end) end
 task.spawn(function() QSc.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end)
 pump(25);local n=0;for _ in pairs(opened) do n=n+1 end
-ok(n==3 and ons==2 and offs>=1,"corpses: all three looted in one go, the patrol off once and on again once: opened "..n..", patrol on "..ons.."x")
+ok(n==3 and ons==0,"corpses: all three at the spot looted in one go (no patrol for an item that drops at one spot): opened "..n..", patrol on "..ons.."x")
 QSc.stopping=true;pump(4);QSc.stopping=false
 automation,POS,require("tank").ask,game.world.find,game.world.first,act.use=oa,opos,ot,of,ofi,ou end
+-- A tusk drops only from the few placed at one spot (by the Surface portal): straight there, and only those hunted
+do local QSs=require("qscript");local oa,ow,opos,ot,of,oat=automation,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank
+local roam,walks=false,{};automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" and v then roam=true end return {ok=true} end}
+QSs.walk=function(at,there) walks[#walks+1]=at;POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end
+require("tank").ask=function() return true,"ok" end;require("core").ask_tank=function() return {state="Idle",mode="hunting",running=true} end
+local spot={cell=0x5749027E,x=42.25,y=-10.45,z=30.01}
+local far=O{id=4801,name="Male Tusker"};far.position={cell=0x57490110,x=150,y=-120,z=0};far.distance=function() return 120 end
+game.world.find=function(_,f) if f.monster and f.name_contains then return {far} end return {} end
+POS={cell=0x57490210,x=10,y=-150,z=0};LOG={}
+task.spawn(function() QSs.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at=spot,line="collect"}) end);pump(4)
+ok(walks[1]==spot and not roam and has("where the ones with it spawn"),"spot: straight to where the tusk ones spawn, no patrol of the whole dungeon")
+POS={cell=0x57490110,x=140,y=-110,z=0};walks={};now=now+10;pump(12)
+ok(walks[1]==spot and #walks>=1,"spot: an ordinary Male Tusker 120 m off isn't gone after; back to the spot to wait")
+QSs.stopping=true;pump(4);QSs.stopping=false
+automation,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank=oa,ow,opos,ot,of,oat end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
