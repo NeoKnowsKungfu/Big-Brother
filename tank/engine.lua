@@ -382,10 +382,13 @@ function E.choose_target(range)
 	local me = game.player.position
 	for _, o in __acx.ipairs(__acx.find({ monster = true, within = range })) do
 		local d = o:distance()
-		-- A monster on another floor (well above or below) is not one to run at.
+		-- A monster on another floor (well above or below) is not one to run at. Floors are inside buildings and
+		-- dungeons only (a cell of 0x100 and up): outside, a monster on the shore while you stand in the water, or
+		-- up a slope, is not on another floor, and was left alone as it hit you. (BigBrother.)
 		local p = o.position
-		local level = me == nil or p == nil or me.z == nil or p.z == nil or p.cell == nil
+		local level = me == nil or p == nil or me.z == nil or p.z == nil or p.cell == nil or me.cell == nil
 			or bit32.rshift(p.cell, 16) ~= bit32.rshift(me.cell, 16) or math.abs(p.z - me.z) <= FLOOR
+			or (p.cell % 0x10000 < 0x100 and me.cell % 0x10000 < 0x100)
 		-- One right beside the character is fought whatever it was left for: it is attacking.
 		-- (Once only: one that keeps failing from beside the character is out of reach after all,
 		-- on a ledge or behind a rail. Never a ghost.)
@@ -2939,7 +2942,8 @@ function E.why_not()
 			low = low + 1
 		elseif is_ignored(o.id) or ghosts[o.id] then
 			left = left + 1
-		elseif me ~= nil and p ~= nil and me.z ~= nil and p.z ~= nil and bit32.rshift(p.cell, 16) == bit32.rshift(me.cell, 16) and math.abs(p.z - me.z) > FLOOR then
+		elseif me ~= nil and p ~= nil and me.z ~= nil and p.z ~= nil and p.cell ~= nil and me.cell ~= nil and bit32.rshift(p.cell, 16) == bit32.rshift(me.cell, 16) and math.abs(p.z - me.z) > FLOOR
+			and not (p.cell % 0x10000 < 0x100 and me.cell % 0x10000 < 0x100) then
 			floor = floor + 1
 		elseif near == nil or d < near then
 			near = d

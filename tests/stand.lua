@@ -34,4 +34,14 @@ ok(E.choose_target(60) ~= nil, "nav off: one right beside you is fought")
 V.EnableNav = true
 mons = { M(1, 50, true), M(2, 18, false) }
 ok(E.choose_target(60) ~= nil, "nav on: as before")
+-- Outside there are no floors: you in the water, a monster on the shore 5 m above, right beside you, is fought.
+V.EnableNav = false
+env.game.player.position = { cell = 0x4AE10021, z = 52 }
+mons = { { id = 5, name = "Dragon Worshipper", position = { cell = 0x4AE10021, z = 57.5 }, distance = function() return 1.6 end, _seen = true } }
+ok(E.choose_target(60) ~= nil and E.choose_target(60).id == 5, "outside: a monster 5 m up the shore from you in the water is fought")
+-- Inside, another floor is still another floor.
+env.game.player.position = { cell = 0x4AE10121, z = 52 }
+mons = { { id = 6, name = "Upstairs", position = { cell = 0x4AE10125, z = 58 }, distance = function() return 6 end, _seen = true } }
+V.EnableNav = true
+ok(E.choose_target(60) == nil, "inside: one on the floor above is still left")
 print("pass", pass, "fail", fail)
