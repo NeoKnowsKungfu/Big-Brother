@@ -336,6 +336,31 @@ local function walk(place, there, what)
 	return false, "too many fights on the way"
 end
 QS.walk = walk
+-- Up to this object (by its id, within `most` m): the object, or nil when it's gone or out of reach.
+function QS.to_object(o, most)
+	local id = o.id
+	local function get()
+		local ok, x = pcall(function() return game.world:get(id) end)
+		return ok and x or nil
+	end
+	local function d()
+		local x = get()
+		return x ~= nil and (x:distance() or 99) or 99
+	end
+	if get() == nil then
+		return nil
+	end
+	if d() > most then
+		QS.walk(o.position, function() return d() <= most + 2 end, o.name)
+		if d() > most and get() ~= nil then
+			require("restock").walk_to(function() return id end, function() return d() <= most end, false, "Quest")
+		end
+	end
+	if d() > most then
+		return nil
+	end
+	return get()
+end
 -- Up to an object by name (within 3 m), from `at` or its place.
 local function reach(name, at, most)
 	most = most or 3
@@ -813,7 +838,9 @@ function DO.collect(s)
 					break
 				end
 				looked[o.id] = true
-				local box = reach(o.name, o.position, 2.5)
+				-- This corpse, by its id: by its name it was the nearest of that name every time (all "Corpse of
+				-- Tusker Crimsonback"), the one already opened, over and over, and the rest left.
+				local box = QS.to_object(o, 2.5)
 				if box ~= nil then
 					pawait(act.use(box.id))
 					task.sleep(1500)

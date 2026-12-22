@@ -1535,13 +1535,14 @@ local ons,offs,opened=0,0,{};automation={state=function() return {gate="allowed"
 require("tank").ask=function() return true,"ok" end;POS={cell=0x5749027E,x=42,y=-10,z=30}
 local cs={};for i=1,3 do local c=O{id=4700+i,name="Corpse of Male Tusker"};c.position={cell=0x57490110,x=40+i,y=-60,z=-24};c.distance=function() return 1 end;cs[i]=c end
 game.world.find=function(_,f) if f.name_contains=="Corpse of" then return cs end if f.monster then return {} end return {} end
-game.world.first=function(_,f) if f.name then for _,c in ipairs(cs) do if c.name==f.name and not opened[c.id] then return c end end end return nil end
+game.world.first=function(_,f) if f.name then for _,c in ipairs(cs) do if c.name==f.name then return c end end end return nil end
+local og=game.world.get;game.world.get=function(_,id) for _,c in ipairs(cs) do if c.id==id then return c end end return og(_,id) end
 act.use=function(id) opened[id]=true;return P(0.1,function() return true end) end
 task.spawn(function() QSc.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end)
 pump(25);local n=0;for _ in pairs(opened) do n=n+1 end
-ok(n==3 and ons==0,"corpses: all three at the spot looted in one go (no patrol for an item that drops at one spot): opened "..n..", patrol on "..ons.."x")
+ok(n==3 and ons==0,"corpses: all three at the spot looted in one go, each its own (by name it was the nearest one every time): opened "..n..", patrol on "..ons.."x")
 QSc.stopping=true;pump(4);QSc.stopping=false
-automation,POS,require("tank").ask,game.world.find,game.world.first,act.use=oa,opos,ot,of,ofi,ou end
+automation,POS,require("tank").ask,game.world.find,game.world.first,act.use,game.world.get=oa,opos,ot,of,ofi,ou,og end
 -- A tusk drops only from the few placed at one spot (by the Surface portal): straight there, and only those hunted
 do local QSs=require("qscript");local oa,ow,opos,ot,of,oat=automation,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank
 local roam,walks=false,{};automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" and v then roam=true end return {ok=true} end}

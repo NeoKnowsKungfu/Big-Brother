@@ -1,3 +1,6 @@
+# 2.24.4: each corpse looted, not the same one over and over (Big Brother 2.24.4, Tank 0.3.0+bb110)
+- Fixed: after a fight, Big Brother opened the same corpse over and over and left the rest. It went to each corpse by its name, and every one is "Corpse of Tusker Crimsonback": the game gave back the nearest of that name each time, the one already opened. Now each corpse is gone to by its own id.
+
 # 2.24.3: every spot the item's monsters stand (Big Brother 2.24.3, Tank 0.3.0+bb110)
 - Fixed: in some dungeons the monsters with the tusk or pincer stand far apart (Tusker Crimsonback's four over 139 m, Goldenback's and Devastator's over 150 m), and 2.24.2 hunted 30 m about one of them. Big Brother now knows every spot they're placed (from the game's own data) and goes round them in turn: those about a spot are hunted, and with none there it goes on to the next.
 
