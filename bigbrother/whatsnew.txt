@@ -1,3 +1,6 @@
+# 2.24.7: each tusk dungeon by its own Facility Hub portal (Big Brother 2.24.7, Tank 0.3.0+bb110)
+- Fixed: Big Brother only uses portals it has learned (been through), so for Tusker Lacuna it took the hub's Tusker Abode portal (learned, its drop the nearest known) and walked on from there. Now, for the tusk and pincer dungeons, it goes to the Facility Hub and takes the portal named as the dungeon (learning it), which drops you right at the entrance. Only with no portal of that name there does it go the other way.
+
 # 2.24.6: no more recalls away from right outside a dungeon (Big Brother 2.24.6, Tank 0.3.0+bb110)
 - Fixed: the Facility Hub's portals drop you right outside a dungeon's entrance. Just off one, with the land still loading, Pyreal's planner can find no way yet, and Big Brother took that as "no way there": it recalled to the Marketplace, then to the lifestone, then stopped saying you weren't in Tusker Abode. Now, with the goal close by, it asks again for a few seconds (and checks for the entrance portal in sight once the land has loaded) before anything else.
 

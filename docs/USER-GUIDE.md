@@ -651,7 +651,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   until the step is done, and puts Pyreal's settings back as they were. Outside dungeons, Tank hunts as before.
   If Pyreal won't start its patrol, or it goes off partway, Big Brother says why in chat and Tank hunts instead.
   Each tusk and pincer is in a dungeon of its own (Male Tusker in Tusker Lodge, Crimsonback in Tusker Cave...): a
-  step goes in by that dungeon's entrance, and never hunts in another one. If it ends up in the wrong place, it
+  step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
+  you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back

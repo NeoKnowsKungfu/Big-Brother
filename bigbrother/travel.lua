@@ -578,8 +578,81 @@ local function entrance_portal(dg)
 	end
 	return best
 end
+-- The Facility Hub (its landblock) and the dungeons it has a portal of the dungeon's own name to, each dropping you
+-- right outside the entrance. Not yet taken, such a portal wasn't known: Tusker Lacuna's trip took the hub's
+-- Tusker Abode portal (learned, its drop the nearest known) and walked on from there.
+V.HUB_BLOCK = 0x8A02
+V.HUB_DUNGEONS = {}
+for _, n in ipairs({ "Tusker Abode", "Tusker Armory", "Tusker Barracks", "Tusker Burrow", "Tusker Cave", "Tusker Cavern",
+	"Tusker Habitat", "Tusker Holding", "Tusker Honeycombs", "Tusker Lacuna", "Tusker Lodge", "Tusker Pits",
+	"Tusker Quarters", "Tusker Tunnels", "Abandoned Tumerok Site", "The Dark Lair", "An Olthoi Soldier Nest",
+	"Ancient Empyrean Grotto", "Lair of the Eviscerators" }) do
+	V.HUB_DUNGEONS[string.lower(n)] = true
+end
+-- A learned portal named just as the dungeon is, other than its own entrance: { from, to, name } or nil.
+local function named_portal(dg, block)
+	for _, k in ipairs(P.list()) do
+		-- (Not its own entrance, outside it, nor its way out, inside it.)
+		if string.lower(k.name or "") == string.lower(dg.name) and k.from ~= nil and P.block(k.from) ~= P.block(dg.at)
+			and P.block(k.from) ~= block then
+			return k
+		end
+	end
+	return nil
+end
+-- Through the Facility Hub's portal named as the dungeon (learned or seen there): true when it was taken.
+function V.by_hub(dg, block)
+	if not V.HUB_DUNGEONS[string.lower(dg.name)] then
+		return false
+	end
+	local k = named_portal(dg, block)
+	if k ~= nil then
+		C.say("Travel: by the %s portal.", k.name)
+		local ok = V.by_portal(k)
+		return ok == true
+	end
+	-- Not taken yet: to the hub, and the portal of that name there.
+	local spot = nil
+	for _, l in ipairs(P.list()) do
+		if l.from ~= nil and P.block(l.from) == V.HUB_BLOCK then
+			spot = l.from
+			break
+		elseif l.to ~= nil and P.block(l.to) == V.HUB_BLOCK then
+			spot = spot or l.to
+		end
+	end
+	local function seen()
+		local ok, o = pcall(function() return game.world:first({ class = "Portal", name = dg.name, sort = "distance", within = 150 }) end)
+		return ok and o or nil
+	end
+	if seen() == nil then
+		if spot == nil then
+			return false
+		end
+		C.say("Travel: to the Facility Hub for its %s portal.", dg.name)
+		V.to(spot, function() return seen() ~= nil end)
+		if C.cancelled then
+			return false
+		end
+	end
+	local o = seen()
+	if o == nil then
+		C.say("Travel: no %s portal in sight in the Facility Hub; going the other way.", dg.name)
+		return false
+	end
+	local before = C.arrivals()
+	local took = V.through(o, before)
+	return took == true
+end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
+	-- The Facility Hub's portal of the dungeon's name first, where there is one (it drops you at the entrance).
+	if P.block(game.player.position) ~= block and entrance_portal(dg) == nil then
+		pcall(V.by_hub, dg, block)
+		if C.cancelled then
+			return false, "cancelled"
+		end
+	end
 	-- Inside already, however you got there: inside by any way at all is in.
 	local function inside()
 		return P.block(game.player.position) == block

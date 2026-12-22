@@ -1579,5 +1579,18 @@ require("core").arrived_at=os.clock()-10;POS={cell=0xF67B0024,x=10,y=95,z=0};loc
 local r;task.spawn(function() r=V.to_rest(ent,ent,function() return os.clock()-t0>3 end) end);pump(12)
 ok(r==true and plans>=2,"travel: no way planned just off a portal next to the goal: asked again (the entrance in sight then), not given up or recalled: "..tostring(r).." plans "..plans)
 nav.plan,V.hubs,POS=op,oh,opos;require("core").arrived_at=oarr end
+-- Each tusk dungeon by the Facility Hub's portal of its own name (Tusker Lacuna's trip took the learned Tusker Abode one)
+do local V=require("travel");local Pp=require("portals");ok(V.by_hub~=nil,"hub: dungeons by the Facility Hub's portal of their own name")
+if V.by_hub then local ol,othr,obp,ofi,oto,opos=Pp.list,V.through,V.by_portal,game.world.first,V.to,POS;local thr,bp=nil,nil
+local abode={name="Tusker Abode",from={cell=0x8A020120,x=70,y=-40,z=-12},to={cell=0xF67B0024,x=20,y=90,z=0}}
+Pp.list=function() return {abode} end;V.through=function(o) thr=o;return true end;V.by_portal=function(k) bp=k;return true end;V.to=function() return true end
+local lac=O{id=4901,name="Tusker Lacuna",class="Portal"};game.world.first=function(_,f) if f.class=="Portal" and f.name=="Tusker Lacuna" then return lac end return ofi(_,f) end
+POS={cell=0x8A020118,x=71,y=-31,z=-12};local dg={name="Tusker Lacuna",at={cell=0xF0740000,x=164.06,y=12.5,z=32.72}}
+local r;task.spawn(function() r=V.by_hub(dg,0x5949) end);pump(4)
+ok(r==true and thr==lac and bp==nil,"hub: Tusker Lacuna's own portal there taken (learning it), not the Abode one")
+local mine={name="Tusker Lacuna",from={cell=0x8A020130,x=60,y=-40,z=-12},to={cell=0xF0740024,x=150,y=10,z=30}}
+Pp.list=function() return {abode,mine} end;thr,bp=nil,nil;task.spawn(function() r=V.by_hub(dg,0x5949) end);pump(4)
+ok(r==true and bp==mine,"hub: learned, it's taken by name")
+Pp.list,V.through,V.by_portal,game.world.first,V.to,POS=ol,othr,obp,ofi,oto,opos end end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
