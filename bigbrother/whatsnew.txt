@@ -1,3 +1,8 @@
+# 2.23.2: quest scripts read a little at a time; Darsh by your lifestone (Big Brother 2.23.2, Tank 0.3.0+bb110)
+- Fixed: reading the quest scripts (now 350 lines and more) in one go ran past Pyreal's time budget, and Pyreal stopped Big Brother when a loop started. They're read at start-up, a slice at a time.
+- Changed: the Darsh callout goes by your lifestone, right outside Aimaru Fort: recall, Darshmaul's finger from his body, then to Vovran. (Its steps are yours to change.)
+- Fixed: callouts now listen to General, Conquest's global chat ("Global" is no channel there); added to yours.
+
 # 2.23.1: loops start in small steps (Big Brother 2.23.1, Tank 0.3.0+bb110)
 - Fixed: Run Now started the whole loop inside the button's click (saving, then the first quest's start), past Pyreal's time budget, and Pyreal cut it off. It now starts a step at a time. A loop cut off anyway is said to have stopped and no longer shows as running (it did, and Stop only said "stopped" again).
 

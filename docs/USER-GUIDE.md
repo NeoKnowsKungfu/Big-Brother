@@ -635,9 +635,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set
-  **Channels to listen to** (Global, Allegiance, Fellowship to start). Each callout has a name, its words
+  **Channels to listen to** (General, Conquest's global chat, Allegiance and Fellowship to start). Each callout has a name, its words
   (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
-  Save. With no steps of its own the daily is done as Lazy Mode does it (Darshmaul has a script; others need
+  Save. Darsh goes by your lifestone (right outside Aimaru Fort): `recall`, his finger from his body, then to
+  Vovran. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.

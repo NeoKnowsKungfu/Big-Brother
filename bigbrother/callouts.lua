@@ -8,9 +8,13 @@ CO.log = {}
 CO.busy = nil -- the callout being answered
 CO.changed = true
 
+-- Darsh down: recall to your lifestone (right outside Aimaru Fort), his finger from his body, then to Vovran.
+local DARSH = "recall; loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E; give Darshmaul's Finger > Vovran @ 33.4S 72.8E"
+CO.DARSH = DARSH
+
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
 CO.DEFAULTS = {
-	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = "", on = true },
+	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = DARSH, on = true },
 	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = "", on = true },
 	{ name = "Books", words = "books", daily = "thuun", steps = "", on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
@@ -26,7 +30,7 @@ end
 function CO.cfg()
 	local c = C.S.callouts
 	if type(c) ~= "table" then
-		c = { on = false, channels = "Global, Allegiance, Fellowship", rules = {} }
+		c = { on = false, channels = "General, Allegiance, Fellowship", rules = {} }
 		for _, r in ipairs(CO.DEFAULTS) do
 			local n = {}
 			for k, v in pairs(r) do
@@ -37,6 +41,23 @@ function CO.cfg()
 		C.S.callouts = c
 	end
 	c.rules = c.rules or {}
+	-- (2.23.2: Conquest's global chat is General; "Global" is no channel there.)
+	if not c.general then
+		c.general = true
+		local ch = string.lower(c.channels or "")
+		if not string.find(ch, "general", 1, true) then
+			c.channels = "General" .. ((c.channels or "") ~= "" and (", " .. c.channels) or "")
+		end
+	end
+	-- (2.23.2: a Darsh callout still with no steps of its own gets the lifestone way.)
+	if not c.darsh_ls then
+		c.darsh_ls = true
+		for _, r in ipairs(c.rules) do
+			if r.daily == "aimaru" and (r.steps or "") == "" then
+				r.steps = DARSH
+			end
+		end
+	end
 	return c
 end
 

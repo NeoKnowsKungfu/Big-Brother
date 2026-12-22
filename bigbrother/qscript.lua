@@ -94,6 +94,10 @@ function QS.load(text)
 	text = text or files.package("questdata/scripts.txt") or ""
 	local out, cur = {}, nil
 	for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+		-- A line at a time, a fresh slice when this one is used up: read all at once (350 lines and more) it ran
+		-- past Pyreal's time budget, and Pyreal stopped Big Brother. (In a handler that can't wait, it can't
+		-- yield: the scripts are read at start-up, in a task, so that is never the first read.)
+		C.breathe(2)
 		local name = string.match(line, "^@@%s*(.-)%s*$")
 		if name ~= nil then
 			cur = { name = name, steps = {} }
@@ -861,6 +865,14 @@ C.on("automation.lease_lost", function(e)
 	if QS.running ~= nil and QS.before_patrol ~= nil and (e.activity == "combat" or e.activity == "combat_roam") then
 		tell("Pyreal's automation stopped the patrol (%s): the script stops here.", tostring(e.reason))
 		QS.stop()
+	end
+end)
+
+-- Read at start-up, in a task of their own and a slice at a time, so no click or loop reads them all at once.
+C.spawn("quest scripts", function()
+	task.sleep(2000)
+	if scripts == nil then
+		scripts = QS.load()
 	end
 end)
 

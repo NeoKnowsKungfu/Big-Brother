@@ -664,7 +664,7 @@ local PAGES = {
 				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
-				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "Global, Allegiance, Fellowship" },
+				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
 				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily", width = 26 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
