@@ -2154,14 +2154,23 @@ local function fight_step(target)
 	-- first, as a wall is.
 	local reach = math.max(S.metres("AttackDistance"), MELEE)
 	local close = d <= MELEE + 1
+	-- Someone in the way stops a charge, not a spell: with a caster in hand it is cast over them. Before, your own
+	-- pet beside a dragon 3 m off had Tank choose the dragon and drop it ten times a second, never casting.
+	-- (BigBrother.)
+	local held_now = wielded_weapon()
+	local casting = held_now ~= nil and held_now.class == "WandStaffOrb"
 	if d > reach or (not in_sight(target) and not (close and E.target.walked_up))
-		or (d > MELEE and in_the_way(target) ~= nil) then
+		or (d > MELEE and not casting and in_the_way(target) ~= nil) then
 		if close then
 			E.target.walked_up = true
 		end
 		-- Navigation off: not walked to (it was chosen while in reach, and has moved off or behind a wall): left
-		-- for one that can be fought from here. (BigBrother.)
+		-- for one that can be fought from here, and left 10 s so the next choice isn't this one again at once
+		-- (which held Tank on it, never attacking). (BigBrother.)
 		if not S.get("EnableNav") and not close and not (E.route ~= nil and E.route.kind == "follow") then
+			ignored[target.id] = os.clock() + 10
+			E.note("%s can't be fought from where you stand (%s): another for now", target.name or "a monster",
+				d > reach and "out of reach" or not in_sight(target) and "not in sight" or "someone in the way")
 			E.target = nil
 			return
 		end

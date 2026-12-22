@@ -3,9 +3,9 @@
   "source": "file",
   "release": {
     "name": "Tank",
-    "version": "0.3.0+bb109",
+    "version": "0.3.0+bb110",
     "api": "0.7",
-    "sha256": "9927a86868dfe2310f736108f42521f8b01c34996262507e225fab7c7a08243e",
+    "sha256": "a09125430c367c2210beadb92e5b62fc1e16309496b893a4f6e85b0f193ad3e8",
     "permissions": [
       "act.interactive",
       "auto.buff",
@@ -30,6 +30,6 @@
     "homepage": "",
     "released": "",
     "notes": "",
-    "size": 305246
+    "size": 305470
   }
 }

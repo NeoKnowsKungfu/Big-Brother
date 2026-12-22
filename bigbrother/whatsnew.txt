@@ -1,3 +1,6 @@
+# 2.22.2: Tank casts with your pet in the line (Big Brother 2.22.2, Tank 0.3.0+bb110)
+- Fixed: with navigation off and your pet (or anyone) standing between you and a monster a few metres off, Tank chose the monster and dropped it ten times a second, saying "Fighting" and never casting. Someone in the way now only stops a melee charge: with a caster in hand Tank casts. A monster that really can't be fought from where you stand is left 10 s, with the reason in Tank's log, and another is chosen.
+
 # 2.22.1: no more ignoring monsters up the shore (Big Brother 2.22.1, Tank 0.3.0+bb109)
 - Fixed: outside, Tank took a monster more than 4 m above or below you (on the shore while you stood in the water, up a slope) for one on another floor and left it alone, even while it hit you ("The only monsters near are on another level"). Floors are now only counted inside buildings and dungeons.
 
