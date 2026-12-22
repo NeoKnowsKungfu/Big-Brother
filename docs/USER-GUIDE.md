@@ -640,6 +640,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
   buffs. Big Brother loots the item from the monster's corpse (the patrol paused while it does), then patrols on
   until the step is done, and puts Pyreal's settings back as they were. Outside dungeons, Tank hunts as before.
+  If Pyreal won't start its patrol, or it goes off partway, Big Brother says why in chat and Tank hunts instead.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set

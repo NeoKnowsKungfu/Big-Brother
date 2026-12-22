@@ -1,3 +1,8 @@
+# 2.23.7: a refused or dropped dungeon patrol no longer leaves you standing (Big Brother 2.23.7, Tank 0.3.0+bb110)
+- Fixed: when Pyreal refused to start its dungeon patrol, Big Brother didn't notice (Pyreal answers a refusal rather than raising an error) and waited with nothing hunting. Now it says why in chat and Tank hunts instead, going after the monsters the step wants.
+- Fixed: if Pyreal's patrol goes off partway, Big Brother says why and Tank takes over.
+- The quest steps now say in chat what they're doing (patrolling, hunting, walking to a monster), so you can see it.
+
 # 2.23.6: quests patrol the dungeon with Pyreal (Big Brother 2.23.6, Tank 0.3.0+bb110)
 - Fixed: in the tusk and pincer dungeons (and every kill or collect step in a dungeon) Big Brother stood at the portal's drop for minutes, then went after one monster and stopped. Now, as soon as you're through the portal, Pyreal's own dungeon patrol roams the dungeon and fights what it meets (Tank heals and buffs), as the search step always has. Big Brother loots the item from the corpse, patrols on until the step is done, and puts Pyreal's settings back after.
 - Fixed: your own pet ("Madoshi's Elemental") no longer counts as a monster at you, which held quest steps back (from walking on, and from opening corpses).

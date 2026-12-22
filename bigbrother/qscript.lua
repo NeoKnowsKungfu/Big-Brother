@@ -434,13 +434,12 @@ function QS.inside_of(at)
 	return at ~= nil and at.cell ~= nil and p ~= nil and p.cell ~= nil and QS.in_dungeon()
 		and math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000)
 end
-function QS.patrol_on(why)
+function QS.patrol_on(why_for)
 	local st = nil
 	pcall(function() st = automation.state("combat_roam") end)
 	if st ~= nil and st.gate == "not_allowed" then
 		return false, "this server doesn't allow Pyreal's dungeon patrol (" .. tostring(st.sentence) .. ")"
 	end
-	say("patrolling the dungeon with Pyreal for %s.", why)
 	-- Tank looks after heals and buffs; Pyreal fights and roams. What was on before goes back after: Pyreal turns
 	-- Auto-Heal on with Auto-Combat and leaves it on, which would stop Tank's heals and buffs.
 	T().ask("bb_do", { what = "monitor" })
@@ -449,13 +448,37 @@ function QS.patrol_on(why)
 		QS.before_patrol = PA.snapshot()
 	end
 	PA.ours.combat, PA.ours.combat_roam, PA.ours.vitals = true, true, true
-	local good = pcall(function()
-		automation.set("combat", true)
-		automation.set("combat_roam", true)
-	end)
-	if not good then
+	-- (automation.set answers { ok, why } rather than failing: a refusal not looked at left you standing there.)
+	local why = nil
+	for _, key in ipairs({ "combat", "combat_roam" }) do
+		local good, r = pcall(function() return automation.set(key, true) end)
+		if not good then
+			why = tostring(r)
+		elseif type(r) == "table" and r.ok == false then
+			why = tostring(r.why or "refused")
+		end
+		if why ~= nil then
+			break
+		end
+	end
+	if why ~= nil then
 		QS.end_patrol()
-		return false, "Pyreal's dungeon patrol wouldn't start"
+		C.say("Quest script: Pyreal wouldn't start its dungeon patrol (%s); Tank hunts instead.", why)
+		return false, why
+	end
+	C.say("Quest script: patrolling the dungeon with Pyreal for %s.", why_for)
+	return true
+end
+-- Whether Pyreal's patrol is still on; when it isn't, why (said once), and Tank hunts instead.
+function QS.patrol_check(part)
+	local st = nil
+	pcall(function() st = automation.state("combat_roam") end)
+	if type(st) == "table" and st.on == false then
+		C.say("Quest script: Pyreal's dungeon patrol went off (%s); Tank hunts %s instead.", tostring(st.reason or st.sentence or st.state or "no reason given"), part)
+		QS.end_patrol()
+		T().ask("bb_do", { what = "target", monster = part, on = true })
+		T().ask("bb_do", { what = "hunt" })
+		return false
 	end
 	return true
 end
@@ -476,10 +499,10 @@ local function seeker(part, home)
 		busy_at = os.clock()
 		local m = monster_like(part, 500)
 		if m ~= nil and (m:distance() or 0) > 12 then
-			say("Tank has nothing in sight: going to the %s %d m off.", m.name, math.floor(m:distance() or 0))
+			tell("Tank has nothing in sight: going to the %s %d m off.", m.name, math.floor(m:distance() or 0))
 			QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
 		elseif m == nil and home ~= nil and home.cell ~= nil then
-			say("no %s in sight: going to where they spawn.", part)
+			tell("no %s in sight: going to where they spawn.", part)
 			QS.walk(home, function() return monster_like(part, 30) ~= nil end, part)
 		else
 			return
@@ -519,10 +542,15 @@ function DO.kill(s)
 		T().ask("bb_do", { what = "hunt" })
 	end
 	local began = os.clock()
+	local patrol_looked = nil
 	local seek = seeker(s.a, s.at)
 	while not QS.stopping and count < s.n do
 		task.sleep(1000)
 		corpses()
+		if count < s.n and patrol and os.clock() - (patrol_looked or began) > 10 then
+			patrol_looked = os.clock()
+			patrol = QS.patrol_check(s.a)
+		end
 		if count < s.n and not patrol then
 			seek()
 		end
@@ -570,14 +598,19 @@ function DO.collect(s)
 	end
 	local patrol = QS.in_dungeon() and QS.patrol_on(s.b) == true
 	if not patrol then
-		say("hunting %s for %d %s.", s.b, s.n, s.a)
+		tell("hunting %s for %d %s.", s.b, s.n, s.a)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
 		T().ask("bb_do", { what = "hunt" })
 	end
 	local looked, began = {}, os.clock()
+	local patrol_looked = nil
 	local seek = seeker(s.b, s.at)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
 		task.sleep(1500)
+		if patrol and os.clock() - (patrol_looked or began) > 10 then
+			patrol_looked = os.clock()
+			patrol = QS.patrol_check(s.b)
+		end
 		if not patrol then
 			seek()
 		end

@@ -1487,5 +1487,19 @@ do local QSf=require("qscript");local of=game.world.find;local list={O{id=4501,n
 game.world.find=function(_,f) if f.monster then return list end return {} end
 ok(QSf.foe_near(12)==nil,"your own pet isn't a monster at you (a step waited on it)")
 list[2]=O{id=4502,name="Female Tusker"};ok(QSf.foe_near(12)~=nil and QSf.foe_near(12).name=="Female Tusker","a monster beside your pet is");game.world.find=of end
+-- Pyreal refusing its patrol ({ ok = false, why }, not an error): said, and Tank hunts instead of standing there
+do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local hunts,roam_on=0,true
+automation={state=function() return {gate="allowed",on=roam_on,reason="the player took it over"} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end return {ok=true} end}
+QSp.walk=function() return true end;require("tank").ask=function(s,a) if s=="bb_do" and a.what=="hunt" then hunts=hunts+1 end return true,"ok" end
+POS={cell=0x57480110,x=40,y=-60,z=-24};LOG={};local done=false
+task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+pump(4);ok(has("wouldn't start its dungeon patrol (denied_by_world)") and hunts>=1,"dungeon: Pyreal refusing the patrol is said, and Tank hunts instead")
+QSp.stopping=true;pump(4);QSp.stopping=false
+-- and the patrol going off partway
+automation={state=function() return {gate="allowed",on=roam_on,reason="the player took it over"} end,set=function() return {ok=true} end};hunts=0;LOG={};done=false
+task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+pump(4);ok(hunts==0 and has("patrolling the dungeon with Pyreal"),"dungeon: the patrol on, said");roam_on=false;pump(15);ok(has("patrol went off (the player took it over)") and hunts>=1,"dungeon: the patrol gone off partway: said, Tank hunts")
+QSp.stopping=true;pump(4);QSp.stopping=false
+automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
