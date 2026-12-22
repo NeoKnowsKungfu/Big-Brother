@@ -150,6 +150,19 @@ local function first(q)
 	local ok, o = pcall(function() return game.world:first(q) end)
 	return ok and o or nil
 end
+-- A monster within `within` that isn't one of your own pets ("Madoshi's Elemental" counted as a monster at you, and
+-- a step waited on it).
+local function foe_near(within)
+	local me = low(tostring(game.player.name or "")) .. "'s "
+	local ok, list = pcall(function() return game.world:find({ monster = true, sort = "distance", within = within }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me then
+			return o
+		end
+	end
+	return nil
+end
+QS.foe_near = foe_near
 local function named(name, within)
 	return first({ name = name, sort = "distance", within = within })
 end
@@ -453,7 +466,7 @@ local function seeker(part, home)
 		local st = C.ask_tank()
 		local state = tostring(st and st.state or "")
 		if state == "Fighting" or state == "Bitch slapping" or state == "Looting" or state == "Healing"
-			or state == "Dispelling" or state == "Buffing" or state == "Recharging" or first({ monster = true, within = 8 }) ~= nil then
+			or state == "Dispelling" or state == "Buffing" or state == "Recharging" or foe_near(8) ~= nil then
 			busy_at = os.clock()
 			return
 		end
@@ -573,8 +586,7 @@ function DO.collect(s)
 		-- Not while something is still at you: Tank fights first, the corpses wait (they last).
 		local busy = false
 		pcall(function()
-			local near = game.world:find({ monster = true, sort = "distance", within = 12 })
-			busy = near ~= nil and near[1] ~= nil
+			busy = foe_near(12) ~= nil
 		end)
 		for _, o in ipairs((ok and not busy) and list or {}) do
 			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then

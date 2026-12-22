@@ -1483,5 +1483,9 @@ task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Fem
 pump(4);ok(set.combat==true and set.combat_roam==true and not walked,"dungeon: a collect step patrols with Pyreal at once (no walk to the spawn spot first)")
 QSp.stopping=true;pump(4);ok(done and set.combat_roam==false,"dungeon: the patrol ends with the step");QSp.stopping=false
 automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
+do local QSf=require("qscript");local of=game.world.find;local list={O{id=4501,name="Mad's Elemental"}}
+game.world.find=function(_,f) if f.monster then return list end return {} end
+ok(QSf.foe_near(12)==nil,"your own pet isn't a monster at you (a step waited on it)")
+list[2]=O{id=4502,name="Female Tusker"};ok(QSf.foe_near(12)~=nil and QSf.foe_near(12).name=="Female Tusker","a monster beside your pet is");game.world.find=of end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -1,5 +1,6 @@
 # 2.23.6: quests patrol the dungeon with Pyreal (Big Brother 2.23.6, Tank 0.3.0+bb110)
 - Fixed: in the tusk and pincer dungeons (and every kill or collect step in a dungeon) Big Brother stood at the portal's drop for minutes, then went after one monster and stopped. Now, as soon as you're through the portal, Pyreal's own dungeon patrol roams the dungeon and fights what it meets (Tank heals and buffs), as the search step always has. Big Brother loots the item from the corpse, patrols on until the step is done, and puts Pyreal's settings back after.
+- Fixed: your own pet ("Madoshi's Elemental") no longer counts as a monster at you, which held quest steps back (from walking on, and from opening corpses).
 
 # 2.23.5: quest steps go after their monsters in dungeons (Big Brother 2.23.5, Tank 0.3.0+bb110)
 - Fixed: the tusk and pincer quests (and every kill or collect step) stood still inside the dungeon. Tank only fights what it can see from where you stand, and nothing walked you to the monsters. Now, whenever Tank has had nothing to fight for a few seconds, Big Brother walks you to the nearest monster the step wants (or to where they spawn), and hunting picks up again there.
