@@ -659,9 +659,10 @@ local PAGES = {
 				ui.list{ id = "lp_list", columns = { { title = "On", width = 4 }, { title = "Loop", width = 26 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
+				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
-				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). Inside a dungeon, a step patrols it with Pyreal's own dungeon patrol. One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. Select a loop to edit it; Save makes a new one when the name is new.")),
+				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). Inside a dungeon, a step patrols it with Pyreal's own dungeon patrol. One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. A loop stopped partway (Stop, a death, a logout, a server restart) carries on at the quest it stopped in; Start at picks any quest to begin from. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -1247,6 +1248,15 @@ local function refresh()
 					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
 		end
 		set_rows("lp_list", #rows > 0 and rows or { { "", "No loops yet", "", "", "" } })
+		-- Start at: where the selected loop left off, kept up to date as it runs.
+		local picked = LP.cfg().list[SUP.lp_pick or 0]
+		if picked ~= nil then
+			local opts = LP.start_options(picked)
+			set("lp_from", "options", opts, table.concat(opts, "\n"))
+			if SUP.lp_from == nil then
+				set("lp_from", "value", opts[1])
+			end
+		end
 		set("lp_run", "text", LP.running ~= nil and "Stop Loop" or "Run Now")
 		set("lp_status", "text", LP.running ~= nil and ("Running " .. LP.running .. (LP.status and (": " .. LP.status) or "")) or "")
 	end
@@ -3672,7 +3682,9 @@ local CLICKS = {
 		end
 		LP.running = lp.name
 		local was = C.tank.mode
-		C.spawn("loop", function() LP.run(lp, nil, was) end)
+		local from = LP.option_index(SUP.lp_from)
+		SUP.lp_from = nil
+		C.spawn("loop", function() LP.run(lp, nil, was, from) end)
 	end,
 	cl_save = function()
 		local name = (string.gsub(typed.cl_name or "", "^%s*(.-)%s*$", "%1"))
@@ -3948,6 +3960,10 @@ C.on("ui.selected", function(e)
 			set("lp_items", "value", typed.lp_items)
 			set("lp_hours", "value", typed.lp_hours)
 		end
+		local opts = LP.start_options(lp)
+		SUP.lp_from = nil
+		set("lp_from", "options", opts, table.concat(opts, "\n"))
+		set("lp_from", "value", opts[1])
 	elseif e.id == "cl_list" then
 		SUP.cl_pick = row
 		shown["main.cl_list.selected"] = row
@@ -4243,6 +4259,8 @@ on_changed = function(e)
 		if id == "coords" then
 			look()
 		end
+	elseif id == "lp_from" then
+		SUP.lp_from = e.value
 	elseif id == "buff_set" then
 		M.load(e.value)
 		M.shown_set = nil

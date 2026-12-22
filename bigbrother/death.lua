@@ -411,6 +411,8 @@ function D.died()
 	local p = game.player.position
 	local recovering = C.job == "corpse recovery"
 	D.tie_tried = false
+	-- (When, for a loop partway: the quest you died in is where it carries on.)
+	C.died_at = os.clock()
 	C.cancel("death")
 	pcall(function() require("guardian").died(p) end)
 	if p ~= nil and p.cell ~= nil then

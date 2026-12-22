@@ -1448,6 +1448,22 @@ ran={};LPx.checked_at=-1000;LPx.tick();pump(5);ok(#ran==0,"loops: not again unti
 local osave=C.save;C.save=function() C.save=osave;error("plugin exceeded its time budget",0) end;lp.last=nil;LOG={}
 LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(10);C.save=osave
 ok(LPx.running==nil and has("Test loop stopped"),"loops: cut off, it ends (not left running)")
+-- Stopped partway (or a death, a logout, a server restart): the next run carries on at the quest it stopped in;
+-- Start at picks any quest to begin from.
+lp.items={"Tusk: Female Tusker Tusk","Tusk: Male Tusker Tusk","Pincer: Gardener Pincer"};lp.at=nil;ran={}
+QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusker Tusk" then LPx.stop_asked=true;return false end return true end
+LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
+ok(#ran==2 and lp.at==2 and LPx.running==nil and has("carries on from 2, Tusk: Male Tusker Tusk"),"loops: stopped in quest 2, it's where it carries on: at="..tostring(lp.at))
+local opts=LPx.start_options(lp);ok(opts[1]:find("Where it left off (2: Tusk: Male Tusker Tusk)",1,true)~=nil and opts[4]=="3: Pincer: Gardener Pincer","loops: Start at offers where it left off, then each quest: "..tostring(opts[1]))
+ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;return true end
+LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
+ok(ran[1]=="Tusk: Male Tusker Tusk" and #ran==2 and has("carrying on from 2 of 3") and lp.at==nil,"loops: run again, quest 1 (done) isn't done again; the round done, the next starts at the first: "..table.concat(ran,","))
+ran={};LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped",LPx.option_index("3: Pincer: Gardener Pincer")) end);pump(20)
+ok(#ran==1 and ran[1]=="Pincer: Gardener Pincer","loops: Start at 3 starts there: "..table.concat(ran,","))
+ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusker Tusk" then C.died_at=os.clock();return false end return true end
+LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
+ok(#ran==2 and lp.at==2 and has("you died during Tusk: Male Tusker Tusk"),"loops: a death in quest 2 stops the loop there, to carry on from it: "..table.concat(ran,",").." at="..tostring(lp.at))
+C.died_at=nil;lp.at=nil
 QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
 -- Every number can be typed as well as stepped: its box beside it sets it (in range, to its step), and stepping writes the box.
 do local ob=C.S.bank_seconds

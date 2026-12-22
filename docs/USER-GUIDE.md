@@ -636,6 +636,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Refuge) and Olthoi pincer quest (7, to Behdo Yii in Redspire), about 70 coins a day on Conquest. It's off until
   you turn it on. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
+  A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
+  the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
+  it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next
+  starts at the first again.
   Inside a dungeon, every kill and collect step uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
   area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
   buffs. Big Brother loots the item from the monster's corpse (the patrol paused while it does), then patrols on

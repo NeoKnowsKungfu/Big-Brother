@@ -109,9 +109,9 @@ end
 
 -- Runs loop `lp` once, in a task: each item in turn, then back where you were, hunting again if you were.
 -- (A cut-off anywhere in it still ends the loop: it's said, and the loop no longer shows as running.)
-function L.run(lp, why, was_mode)
+function L.run(lp, why, was_mode, from)
 	L.running, L.stop_asked = lp.name, false
-	local ok, err = pcall(L.run_body, lp, why, was_mode)
+	local ok, err = pcall(L.run_body, lp, why, was_mode, from)
 	if not ok then
 		L.running, L.status = nil, nil
 		L.changed = true
@@ -119,27 +119,76 @@ function L.run(lp, why, was_mode)
 		error(err, 0)
 	end
 end
-function L.run_body(lp, why, was_mode)
+-- Where a run starts: `from` (an item's number, chosen under Start at), else where the last run left off (lp.at,
+-- kept in your settings: a Stop, a death, a logout or a server restart partway carries on there), else the first.
+function L.start_at(lp, from)
+	local n = #(lp.items or {})
+	from = tonumber(from)
+	if from ~= nil and from >= 1 and from <= n then
+		return math.floor(from)
+	end
+	local at = tonumber(lp.at)
+	if at ~= nil and at >= 1 and at <= n then
+		return math.floor(at)
+	end
+	return 1
+end
+-- Start at's choices for a loop: where it left off (when partway), then each item by its number.
+L.LEFT_OFF = "Where it left off"
+function L.start_options(lp)
+	local out = {}
+	local at = tonumber(lp and lp.at)
+	if lp ~= nil and at ~= nil and at > 1 and at <= #(lp.items or {}) then
+		out[#out + 1] = string.format("%s (%d: %s)", L.LEFT_OFF, at, lp.items[at])
+	else
+		out[#out + 1] = "The first"
+	end
+	for i, name in ipairs(lp and lp.items or {}) do
+		out[#out + 1] = string.format("%d: %s", i, name)
+	end
+	return out
+end
+-- The item number a Start at choice means (nil: where it left off, or the first).
+function L.option_index(text)
+	return tonumber(string.match(tostring(text or ""), "^(%d+): "))
+end
+function L.run_body(lp, why, was_mode, from)
 	local Q, Z, QS, T = require("quests"), require("lazy"), require("qscript"), require("tank")
 	-- Each part in a slice of its own: the button's click (or the minute's check) has had its time, and saving and
 	-- each quest's start are big. Run Now ran it all in the click and Pyreal cut it off.
 	task.sleep(0)
-	lp.last = os.time()
+	local start = L.start_at(lp, from)
+	-- (A fresh round starts the interval again; carrying on partway doesn't.)
+	if start == 1 then
+		lp.last = os.time()
+	end
+	lp.at = start
 	C.save()
 	C.breathe(math.huge)
 	L.changed = true
 	local back = game.player.position
 	local was = was_mode or C.tank.mode
-	L.say("%s (%s): %d to do.", lp.name, why or "Run Now", #(lp.items or {}))
+	if start > 1 then
+		L.say("%s (%s): carrying on from %d of %d, %s.", lp.name, why or "Run Now", start, #(lp.items or {}), tostring(lp.items[start]))
+	else
+		L.say("%s (%s): %d to do.", lp.name, why or "Run Now", #(lp.items or {}))
+	end
 	if was == "hunting" then
 		pcall(function() T.ask("bb_do", { what = "monitor" }) end)
 		task.sleep(1500)
 	end
 	local done, skipped = 0, {}
-	for i, name in ipairs(lp.items or {}) do
+	local finished = true
+	local items = lp.items or {}
+	for i = start, #items do
+		local name = items[i]
 		if L.stop_asked then
+			finished = false
 			break
 		end
+		lp.at = i
+		C.save()
+		local item_began = os.clock()
 		C.breathe(math.huge)
 		L.status = string.format("%d of %d: %s", i, #lp.items, name)
 		L.changed = true
@@ -166,11 +215,30 @@ function L.run_body(lp, why, was_mode)
 		else
 			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
 		end
-		if ok then
+		local died = C.died_at ~= nil and C.died_at >= item_began
+		if died then
+			-- (Dead partway: the loop stops, and this quest is where it carries on.)
+			L.say("%s: you died during %s; the loop stops here and carries on from it next time.", lp.name, name)
+			finished = false
+			-- (No walk back or hunting after: what happens after a death is Death's and Tank's.)
+			L.stop_asked = true
+			break
+		elseif ok then
 			done = done + 1
+		elseif L.stop_asked or C.cancelled then
+			-- (Stopped partway through it: it's where the next run carries on.)
+			finished = false
+			break
 		elseif how ~= nil and not (how == "daily" and it.ready == false) then
 			skipped[#skipped + 1] = name
 		end
+		lp.at = i + 1
+		C.save()
+	end
+	-- The whole round done: the next starts at the first.
+	if finished then
+		lp.at = nil
+		C.save()
 	end
 	C.breathe(math.huge)
 	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
@@ -179,8 +247,9 @@ function L.run_body(lp, why, was_mode)
 	if was == "hunting" and not L.stop_asked then
 		pcall(function() T.hunt(true) end)
 	end
-	L.say("%s: %d of %d done%s.", lp.name, done, #(lp.items or {}),
-		#skipped > 0 and ("; not done: " .. table.concat(skipped, ", ")) or "")
+	L.say("%s: %d of %d done%s%s.", lp.name, done, #(lp.items or {}) - start + 1,
+		#skipped > 0 and ("; not done: " .. table.concat(skipped, ", ")) or "",
+		(not finished and lp.at ~= nil) and string.format("; it carries on from %d, %s, next time", lp.at, tostring(lp.items[lp.at])) or "")
 	L.running, L.status = nil, nil
 	L.changed = true
 end
