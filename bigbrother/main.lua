@@ -3522,7 +3522,7 @@ local CLICKS = {
 	au_down = function() if AU.picked ~= nil then AU.tell(AU.picked, -1) end end,
 	daily_npc = function() Q.go("npc") end,
 	daily_spot = function()
-		local e = Q.go("spot")
+		local e = Q.go("spot", true)
 		if e ~= nil and e.route ~= nil then
 			T.set("Route", e.route)
 			C.say("Tank's route is now %s.", e.route)

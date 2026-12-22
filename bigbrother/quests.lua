@@ -604,8 +604,10 @@ end
 
 -- Travels to `place` (and up to the person `who`); Tank is left paused at the end. `journey`, when given, is
 -- what does the travelling.
-function Q.travel(place, what, who, journey)
+-- `hunt`: once there, hunting starts (Go Hunt); else the trip leaves Tank as it is, paused if the trip paused it.
+function Q.travel(place, what, who, journey, hunt)
 	local V = require("travel")
+	local arrived = false
 	-- The arrow points where the trip goes, for as long as it isn't pointed elsewhere.
 	pcall(function() require("mk").arrow(place, what) end)
 	C.spawn("quests", function()
@@ -641,10 +643,24 @@ function Q.travel(place, what, who, journey)
 				error(ok, 0)
 			end
 			C.say(ok and "You are at %s." or "Did not reach %s: %s.", what, tostring(err))
+			arrived = ok and not C.cancelled
+			-- Go Hunt: Tank, paused for the trip, carries on as the trip ends.
+			if hunt and arrived then
+				return nil
+			end
 			return "stay"
 		end)
 		if not ran then
 			C.say("%s.", tostring(why))
+		end
+		-- Go Hunt: hunting at the kill spot, whatever Tank was doing before. Before, Tank was left as it was
+		-- (stopped, or paused for the trip), so you stood at the spot doing nothing. (BigBrother.)
+		if hunt and arrived and C.in_world() then
+			local T = require("tank")
+			if T.mode() ~= "hunting" then
+				pcall(T.hunt, true)
+			end
+			C.say("Hunting here.")
 		end
 	end)
 end
@@ -736,11 +752,11 @@ function Q.forget_place(key)
 	end
 end
 
-function Q.go(where)
-	return Q.go_entry(picked(), where)
+function Q.go(where, hunt)
+	return Q.go_entry(picked(), where, hunt)
 end
 -- The same for a daily given. Answers it when a trip began.
-function Q.go_entry(e, where)
+function Q.go_entry(e, where, hunt)
 	if e == nil then
 		return
 	end
@@ -763,7 +779,7 @@ function Q.go_entry(e, where)
 		return
 	end
 	Q.travel(place, where == "npc" and (e.who ~= "" and e.who or e.name) or e.name,
-		where == "npc" and string.match(e.who, "^([^,]+)") or nil)
+		where == "npc" and string.match(e.who, "^([^,]+)") or nil, nil, hunt == true and where == "spot")
 	return e
 end
 

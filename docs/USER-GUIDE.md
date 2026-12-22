@@ -594,7 +594,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Dailies and timers:** tracks Conquest's timed quests and stipends from /myquests (kill tasks, Edric Thane,
   Ice Giants, Bellas gems, treasure maps, the Anti Parazi and Monroe stipends and more), shows what's ready
   next, and pops up when one becomes ready. **Show** picks Everything, Society quests only, or everything but
-  them.
+  them. **Go to NPC** takes you to the daily's giver; **Go Hunt** takes you to its kill spot and starts hunting
+  there.
 - **Lazy Mode:** for a kill task, it talks to the NPC, puts the task's monsters first, hunts at the kill spot
   until the game's own count says done, hands it in, and tells you. It ignores chat, and goes back to hunting
   if the NPC says the task isn't finished. A daily with a quest script of its own is run by the script instead:

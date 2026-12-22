@@ -1,3 +1,6 @@
+# 2.22.3: Go Hunt hunts (Big Brother 2.22.3, Tank 0.3.0+bb110)
+- Fixed: Conquest > Dailies > Go Hunt took you to the kill spot and left Tank as it was (stopped, or paused for the trip), so you stood there doing nothing. Once there, it now starts hunting.
+
 # 2.22.2: Tank casts with your pet in the line (Big Brother 2.22.2, Tank 0.3.0+bb110)
 - Fixed: with navigation off and your pet (or anyone) standing between you and a monster a few metres off, Tank chose the monster and dropped it ten times a second, saying "Fighting" and never casting. Someone in the way now only stops a melee charge: with a caster in hand Tank casts. A monster that really can't be fought from where you stand is left 10 s, with the reason in Tank's log, and another is chosen.
 
