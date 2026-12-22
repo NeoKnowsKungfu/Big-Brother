@@ -108,11 +108,25 @@ local function idle_for(seconds)
 end
 
 -- Runs loop `lp` once, in a task: each item in turn, then back where you were, hunting again if you were.
+-- (A cut-off anywhere in it still ends the loop: it's said, and the loop no longer shows as running.)
 function L.run(lp, why, was_mode)
-	local Q, Z, QS, T = require("quests"), require("lazy"), require("qscript"), require("tank")
 	L.running, L.stop_asked = lp.name, false
+	local ok, err = pcall(L.run_body, lp, why, was_mode)
+	if not ok then
+		L.running, L.status = nil, nil
+		L.changed = true
+		C.say("Loops: %s stopped: %s", lp.name, tostring(err))
+		error(err, 0)
+	end
+end
+function L.run_body(lp, why, was_mode)
+	local Q, Z, QS, T = require("quests"), require("lazy"), require("qscript"), require("tank")
+	-- Each part in a slice of its own: the button's click (or the minute's check) has had its time, and saving and
+	-- each quest's start are big. Run Now ran it all in the click and Pyreal cut it off.
+	task.sleep(0)
 	lp.last = os.time()
 	C.save()
+	C.breathe(math.huge)
 	L.changed = true
 	local back = game.player.position
 	local was = was_mode or C.tank.mode
@@ -126,9 +140,11 @@ function L.run(lp, why, was_mode)
 		if L.stop_asked then
 			break
 		end
+		C.breathe(math.huge)
 		L.status = string.format("%d of %d: %s", i, #lp.items, name)
 		L.changed = true
 		local how, it = L.resolve(name)
+		C.breathe(math.huge)
 		local ok = false
 		if how == "script" then
 			QS.fight_all = lp.fight_all
@@ -156,6 +172,7 @@ function L.run(lp, why, was_mode)
 			skipped[#skipped + 1] = name
 		end
 	end
+	C.breathe(math.huge)
 	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 		pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
 	end

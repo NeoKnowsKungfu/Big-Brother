@@ -1,3 +1,6 @@
+# 2.23.1: loops start in small steps (Big Brother 2.23.1, Tank 0.3.0+bb110)
+- Fixed: Run Now started the whole loop inside the button's click (saving, then the first quest's start), past Pyreal's time budget, and Pyreal cut it off. It now starts a step at a time. A loop cut off anyway is said to have stopped and no longer shows as running (it did, and Stop only said "stopped" again).
+
 # 2.23.0: Custom loops; tusks and pincers (Big Brother 2.23.0, Tank 0.3.0+bb110)
 - New: Conquest > Custom loops. Pick quests and dailies, in order, and how often (every N hours): turned on, the loop runs when due, even mid-hunt, then takes you back hunting. Run Now runs one at once.
 - New: quest scripts for every Tusker tusk (14) and Olthoi pincer (7) quest: into the monster's dungeon, its tusk or pincer taken, handed to Brighteyes or Behdo Yii. "Coin run: tusks and pincers" is a loop of all 21 (about 70 coins a day on Conquest), off until you turn it on.

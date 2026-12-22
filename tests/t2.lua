@@ -1438,6 +1438,10 @@ LPx.checked_at=-1000;LPx.tick();pump(40)
 ok(#ran==2 and ran[1]=="Tusk: Female Tusker Tusk" and hunted==1 and LPx.running==nil,"loops: due, run in turn, hunting again after: "..table.concat(ran,",").." hunted="..hunted.." running="..tostring(LPx.running))
 ok(has("1 of 3 done") and has("Pincer: Gardener Pincer") and has("No such quest"),"loops: what wasn't done said")
 ran={};LPx.checked_at=-1000;LPx.tick();pump(5);ok(#ran==0,"loops: not again until it's due")
+-- Cut off part way (Pyreal's time budget): the loop is said to have stopped, and no longer shows as running.
+local osave=C.save;C.save=function() C.save=osave;error("plugin exceeded its time budget",0) end;lp.last=nil;LOG={}
+LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(10);C.save=osave
+ok(LPx.running==nil and has("Test loop stopped"),"loops: cut off, it ends (not left running)")
 QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

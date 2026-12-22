@@ -176,8 +176,10 @@ function CO.answer(r, why)
 	local Q, Z, QS = require("quests"), require("lazy"), require("qscript")
 	local T = require("tank")
 	CO.busy = r.name
+	task.sleep(0)
 	r.last = os.time()
 	C.save()
+	C.breathe(math.huge)
 	local back = game.player.position
 	local was = C.tank.mode
 	CO.say("%s (%s): going.", r.name, why or "Run It Now")
