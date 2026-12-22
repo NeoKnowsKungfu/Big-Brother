@@ -1474,5 +1474,14 @@ state="Idle";now=now+7;seek();ok(walked==tusk.position and hunts==1,"dungeon: Ta
 walked=nil;tusk.distance=function() return 5 end;now=now+7;seek();ok(walked==nil,"dungeon: one close by is Tank's to fight")
 game.world.find=function() return {} end;now=now+7;seek();ok(walked~=nil and walked.x==102.5,"dungeon: none known: to where they spawn") end
 Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask=oa,of,ofi,ow,ot end
+-- In a dungeon (just through its portal): Pyreal's own patrol roams and fights at once, no walk to a spawn spot first
+do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false
+automation={state=function() return {gate="allowed"} end,set=function(k,v) set[k]=v end}
+QSp.walk=function() walked=true;return true end;require("tank").ask=function() return true,"ok" end
+POS={cell=0x57480110,x=40,y=-60,z=-24};local done=false
+task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+pump(4);ok(set.combat==true and set.combat_roam==true and not walked,"dungeon: a collect step patrols with Pyreal at once (no walk to the spawn spot first)")
+QSp.stopping=true;pump(4);ok(done and set.combat_roam==false,"dungeon: the patrol ends with the step");QSp.stopping=false
+automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

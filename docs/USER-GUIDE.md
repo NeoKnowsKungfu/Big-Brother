@@ -636,9 +636,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Refuge) and Olthoi pincer quest (7, to Behdo Yii in Redspire), about 70 coins a day on Conquest. It's off until
   you turn it on. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
-  Inside a dungeon, Tank only fights what it can see from where you stand. So whenever Tank has had nothing to
-  fight for a few seconds, Big Brother walks you to the nearest monster the step wants (or, with none in sight,
-  to where they spawn), and hunting picks up again there. The same goes for every kill and collect step.
+  Inside a dungeon, every kill and collect step uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
+  area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
+  buffs. Big Brother loots the item from the monster's corpse (the patrol paused while it does), then patrols on
+  until the step is done, and puts Pyreal's settings back as they were. Outside dungeons, Tank hunts as before.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set

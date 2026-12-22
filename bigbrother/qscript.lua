@@ -405,6 +405,47 @@ QS.monster_like = monster_like
 -- Tank only fights what it can see from where you stand: in a dungeon the monsters a step wants are round corners
 -- and down halls, and it stood there. While Tank has had nothing to fight for a few seconds, Big Brother walks you
 -- to the nearest one (or, with none known, back to where they spawn, `home`), and hunting takes up again there.
+-- In a dungeon: Pyreal's own patrol (Auto-Combat with Hunting an area) roams it and fights what it meets, the way
+-- the search step always has. Answers true once on; false and why when it can't be (the server refuses it).
+function QS.in_dungeon()
+	local p = game.player.position
+	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100 then
+		return false
+	end
+	local ok, b = pcall(function() return require("stalk").is_building(math.floor(p.cell / 0x10000)) end)
+	return not (ok and b)
+end
+-- Already inside the dungeon `at` is in (just through its portal): the patrol finds them from here.
+function QS.inside_of(at)
+	local p = game.player.position
+	return at ~= nil and at.cell ~= nil and p ~= nil and p.cell ~= nil and QS.in_dungeon()
+		and math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000)
+end
+function QS.patrol_on(why)
+	local st = nil
+	pcall(function() st = automation.state("combat_roam") end)
+	if st ~= nil and st.gate == "not_allowed" then
+		return false, "this server doesn't allow Pyreal's dungeon patrol (" .. tostring(st.sentence) .. ")"
+	end
+	say("patrolling the dungeon with Pyreal for %s.", why)
+	-- Tank looks after heals and buffs; Pyreal fights and roams. What was on before goes back after: Pyreal turns
+	-- Auto-Heal on with Auto-Combat and leaves it on, which would stop Tank's heals and buffs.
+	T().ask("bb_do", { what = "monitor" })
+	local PA = require("pyauto")
+	if QS.before_patrol == nil then
+		QS.before_patrol = PA.snapshot()
+	end
+	PA.ours.combat, PA.ours.combat_roam, PA.ours.vitals = true, true, true
+	local good = pcall(function()
+		automation.set("combat", true)
+		automation.set("combat_roam", true)
+	end)
+	if not good then
+		QS.end_patrol()
+		return false, "Pyreal's dungeon patrol wouldn't start"
+	end
+	return true
+end
 local SEEK_AFTER = 6
 local function seeker(part, home)
 	local busy_at = os.clock()
@@ -438,7 +479,7 @@ local function seeker(part, home)
 end
 QS.seeker = seeker
 function DO.kill(s)
-	if s.at ~= nil then
+	if s.at ~= nil and not QS.inside_of(s.at) then
 		local ok, why = walk(s.at, function() return monster_like(s.a, 40) ~= nil end, s.a)
 		if not ok and monster_like(s.a, 60) == nil then
 			return false, why
@@ -458,23 +499,29 @@ function DO.kill(s)
 	corpses()
 	count = 0
 	QS.hunting = true
-	say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
-	T().ask("bb_do", { what = "target", monster = s.a, on = true })
-	T().ask("bb_do", { what = "hunt" })
+	local patrol = QS.in_dungeon() and QS.patrol_on(s.a) == true
+	if not patrol then
+		say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
+		T().ask("bb_do", { what = "target", monster = s.a, on = true })
+		T().ask("bb_do", { what = "hunt" })
+	end
 	local began = os.clock()
 	local seek = seeker(s.a, s.at)
 	while not QS.stopping and count < s.n do
 		task.sleep(1000)
 		corpses()
-		if count < s.n then
+		if count < s.n and not patrol then
 			seek()
 		end
 		if os.clock() - began > 1800 then
 			break
 		end
-		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
+		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
 			T().ask("bb_do", { what = "hunt" })
 		end
+	end
+	if patrol then
+		QS.end_patrol()
 	end
 	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.a, on = false })
@@ -502,20 +549,25 @@ function DO.collect(s)
 	if held(s.a) >= s.n then
 		return true
 	end
-	if s.at ~= nil then
+	if s.at ~= nil and not QS.inside_of(s.at) then
 		local ok, why = walk(s.at, function() return monster_like(s.b, 40) ~= nil end, s.b)
 		if not ok and monster_like(s.b, 60) == nil then
 			return false, why
 		end
 	end
-	say("hunting %s for %d %s.", s.b, s.n, s.a)
-	T().ask("bb_do", { what = "target", monster = s.b, on = true })
-	T().ask("bb_do", { what = "hunt" })
+	local patrol = QS.in_dungeon() and QS.patrol_on(s.b) == true
+	if not patrol then
+		say("hunting %s for %d %s.", s.b, s.n, s.a)
+		T().ask("bb_do", { what = "target", monster = s.b, on = true })
+		T().ask("bb_do", { what = "hunt" })
+	end
 	local looked, began = {}, os.clock()
 	local seek = seeker(s.b, s.at)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
 		task.sleep(1500)
-		seek()
+		if not patrol then
+			seek()
+		end
 		-- Their corpses, each opened once, and the item taken.
 		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", sort = "distance", within = 40 }) end)
 		-- Not while something is still at you: Tank fights first, the corpses wait (they last).
@@ -527,6 +579,11 @@ function DO.collect(s)
 		for _, o in ipairs((ok and not busy) and list or {}) do
 			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then
 				looked[o.id] = true
+				-- (The patrol off while the corpse is walked to and opened: it would walk off with you.)
+				if patrol then
+					QS.end_patrol()
+					task.sleep(1000)
+				end
 				local box = reach(o.name, o.position, 2.5)
 				if box ~= nil then
 					pawait(act.use(box.id))
@@ -540,14 +597,22 @@ function DO.collect(s)
 					end
 				end
 				if held(s.a) < s.n then
-					T().ask("bb_do", { what = "hunt" })
+					if patrol then
+						patrol = QS.patrol_on(s.b) == true
+					end
+					if not patrol then
+						T().ask("bb_do", { what = "hunt" })
+					end
 				end
 				break
 			end
 		end
-		if C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then
+		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then
 			T().ask("bb_do", { what = "hunt" })
 		end
+	end
+	if patrol then
+		QS.end_patrol()
 	end
 	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.b, on = false })
@@ -706,23 +771,9 @@ function DO.search(s)
 		return true
 	end
 	if lying(s.a, 80) == nil then
-		local st = nil
-		pcall(function() st = automation.state("combat_roam") end)
-		if st ~= nil and st.gate == "not_allowed" then
-			return false, "this server doesn't allow Pyreal's dungeon patrol (" .. tostring(st.sentence) .. ")"
-		end
-		say("patrolling the dungeon with Pyreal for %s.", s.a)
-		-- What was on before: Pyreal turns Auto-Heal on with Auto-Combat and leaves it on, which would stop Tank's
-		-- heals and buffs after; everything goes back as it was.
-		local PA = require("pyauto")
-		QS.before_patrol = PA.snapshot()
-		PA.ours.combat, PA.ours.combat_roam, PA.ours.vitals = true, true, true
-		local good = pcall(function()
-			automation.set("combat", true)
-			automation.set("combat_roam", true)
-		end)
-		if not good then
-			return false, "Pyreal's dungeon patrol wouldn't start"
+		local on, why = QS.patrol_on(s.a)
+		if not on then
+			return false, why
 		end
 		local began = os.clock()
 		C.wait_for(function() return lying(s.a, 80) ~= nil or QS.stopping or os.clock() - began > 1800 end, 1800)
