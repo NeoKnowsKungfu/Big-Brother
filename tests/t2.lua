@@ -1424,5 +1424,20 @@ LOG={};fire("chat.line",{text=G("Global","Darsh is down again"),kind="channel"})
 ok(#started==1 and has("not answered"),"callouts: not again while its daily is on its timer")
 c.on=false;LOG={};fire("chat.line",{text=G("Global","Books"),kind="channel"});pump(5);ok(#started==1 and not has("Callouts"),"callouts: off, nothing heard")
 Qc.find,Zc.start,Tc.hunt=of,ostart,ohunt;C.tank.mode="stopped";C.S.callouts=nil end
+-- Custom loops: picked quests run in turn, on the hours chosen, then back to hunting; the coin run's quests all known.
+do local LPx=require("loops");local QSl=require("qscript");local Tl=require("tank")
+C.S.loops=nil;local c=LPx.cfg();local cr=c.list[1]
+local miss={};for _,n in ipairs(cr.items) do if LPx.resolve(n)==nil then miss[#miss+1]=n end end
+ok(#cr.items==21 and #miss==0 and not cr.on,"loops: the coin run (14 tusks, 7 pincers) all quest scripts, off to start: "..table.concat(miss,", "))
+local sc=QSl.find("Tusk: Female Tusker Tusk");ok(sc and #sc.steps==2 and sc.steps[1].op=="collect" and sc.steps[2].op=="give","loops: a tusk script collects and hands in")
+local orun,ohunt=QSl.run,Tl.hunt;local ran,hunted={},0
+QSl.run=function(s) ran[#ran+1]=s.name;return s.name~="Pincer: Gardener Pincer" end;Tl.hunt=function() hunted=hunted+1 end
+local lp={name="Test loop",items={"Tusk: Female Tusker Tusk","Pincer: Gardener Pincer","No such quest"},hours=2,on=true,last=os.time()-3*3600}
+c.list={lp};C.tank.mode="hunting";LOG={}
+LPx.checked_at=-1000;LPx.tick();pump(40)
+ok(#ran==2 and ran[1]=="Tusk: Female Tusker Tusk" and hunted==1 and LPx.running==nil,"loops: due, run in turn, hunting again after: "..table.concat(ran,",").." hunted="..hunted.." running="..tostring(LPx.running))
+ok(has("1 of 3 done") and has("Pincer: Gardener Pincer") and has("No such quest"),"loops: what wasn't done said")
+ran={};LPx.checked_at=-1000;LPx.tick();pump(5);ok(#ran==0,"loops: not again until it's due")
+QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -47,6 +47,7 @@ local EN = require("enlighten")
 local SO = require("society")
 local QS = require("qscript")
 local CO = require("callouts")
+local LP = require("loops")
 local UP = require("update")
 C.on_tank = function(st)
 	WD.seen(st)
@@ -64,7 +65,7 @@ local win, portable
 -- Which tab each page is on, set as the window is built.
 local PAGE = {}
 -- What the player has typed or picked and not yet used.
-local typed = { cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
+local typed = { lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
@@ -210,7 +211,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Loot Sifter (all your gear and your mules' in one list to search and filter) and Outfit Suggestions; the Tinkering Guide" },
-				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Callouts; ConQUESTS; the bank and your character" },
+				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Custom loops (the tusk and pincer coin run); Callouts; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -654,6 +655,13 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
+			box("Custom loops",
+				ui.list{ id = "lp_list", columns = { { title = "On", width = 4 }, { title = "Loop", width = 26 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
+				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
+				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
+				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
+				ui.label{ id = "lp_status", text = "", color = DIM },
+				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "Global, Allegiance, Fellowship" },
@@ -1223,6 +1231,20 @@ local function refresh()
 		set("daily_fight_note", "text", ce == nil and "Select a daily to choose for it." or v == nil
 			and ("For " .. ce.name .. ": as Quests' setting (" .. (C.S.qs_fight_all == true and "on" or "off") .. ") until you choose.")
 			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
+	end
+	if LP.changed or (SUP.lp_at or 0) + 10 < os.clock() then
+		LP.changed = false
+		SUP.lp_at = os.clock()
+		local rows = {}
+		for _, lp in ipairs(LP.cfg().list) do
+			local at = LP.next_at(lp)
+			rows[#rows + 1] = { lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), tostring(lp.hours or 20) .. " h",
+				LP.running == lp.name and "running" or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
+					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
+		end
+		set_rows("lp_list", #rows > 0 and rows or { { "", "No loops yet", "", "", "" } })
+		set("lp_run", "text", LP.running ~= nil and "Stop Loop" or "Run Now")
+		set("lp_status", "text", LP.running ~= nil and ("Running " .. LP.running .. (LP.status and (": " .. LP.status) or "")) or "")
 	end
 	if CO.changed then
 		CO.changed = false
@@ -3557,6 +3579,97 @@ local CLICKS = {
 		draft.shown_place = draft.place_words
 		open_editor()
 	end,
+	lp_save = function()
+		local name = (string.gsub(typed.lp_name or "", "^%s*(.-)%s*$", "%1"))
+		if name == "" then
+			C.say("Loops: give it a name first.")
+			return
+		end
+		local items = LP.parse(typed.lp_items)
+		if #items == 0 then
+			C.say("Loops: put at least one quest or daily in it (; between).")
+			return
+		end
+		local bad = {}
+		for _, it in ipairs(items) do
+			if LP.resolve(it) == nil then
+				bad[#bad + 1] = it
+			end
+		end
+		local c = LP.cfg()
+		local lp = nil
+		for _, x in ipairs(c.list) do
+			if string.lower(x.name or "") == string.lower(name) then
+				lp = x
+			end
+		end
+		local made = lp == nil
+		lp = lp or { on = false }
+		lp.name, lp.items = name, items
+		lp.hours = math.max(0.25, tonumber(typed.lp_hours) or lp.hours or 20)
+		if made then
+			c.list[#c.list + 1] = lp
+		end
+		C.save()
+		LP.changed = true
+		C.say("Loops: %s %s: %d quests, every %s hours (%s).%s", name, made and "added" or "saved", #items, tostring(lp.hours),
+			lp.on and "on" or "off: press On/Off to run it on its own",
+			#bad > 0 and (" Not found (no quest script or daily by that name): " .. table.concat(bad, ", ")) or "")
+	end,
+	lp_add_daily = function()
+		local d = Q.chosen ~= nil and Q.find(Q.chosen) or nil
+		if d == nil then
+			C.say("Loops: select a daily in Dailies above first.")
+			return
+		end
+		local cur = typed.lp_items or ""
+		typed.lp_items = cur == "" and d.name or (cur .. "; " .. d.name)
+		set("lp_items", "value", typed.lp_items)
+	end,
+	lp_flip = function()
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select one first.")
+			return
+		end
+		lp.on = not lp.on
+		C.save()
+		LP.changed = true
+		C.say("Loops: %s is %s.", lp.name, lp.on and string.format("on: every %s hours%s", tostring(lp.hours or 20),
+			LP.next_at(lp) <= os.time() and ", due now" or ", next " .. os.date("%m/%d %H:%M", LP.next_at(lp))) or "off")
+	end,
+	lp_remove = function()
+		local c = LP.cfg()
+		local lp = c.list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select one first.")
+			return
+		end
+		table.remove(c.list, SUP.lp_pick)
+		SUP.lp_pick = nil
+		C.save()
+		LP.changed = true
+		C.say("Loops: %s removed.", lp.name or "?")
+	end,
+	lp_run = function()
+		if LP.running ~= nil then
+			LP.stop()
+			return
+		end
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select one first.")
+			return
+		end
+		local no = LP.busy()
+		if no ~= nil then
+			C.say("Loops: %s can't run now: %s.", lp.name, no)
+			return
+		end
+		LP.running = lp.name
+		local was = C.tank.mode
+		C.spawn("loop", function() LP.run(lp, nil, was) end)
+	end,
 	cl_save = function()
 		local name = (string.gsub(typed.cl_name or "", "^%s*(.-)%s*$", "%1"))
 		if name == "" then
@@ -3821,6 +3934,16 @@ C.on("ui.selected", function(e)
 	elseif e.id == "metas" then
 		K.pick(row)
 		shown["main.metas.selected"] = row
+	elseif e.id == "lp_list" then
+		SUP.lp_pick = row
+		shown["main.lp_list.selected"] = row
+		local lp = LP.cfg().list[row or 0]
+		if lp ~= nil then
+			typed.lp_name, typed.lp_items, typed.lp_hours = lp.name or "", table.concat(lp.items or {}, "; "), tostring(lp.hours or 20)
+			set("lp_name", "value", typed.lp_name)
+			set("lp_items", "value", typed.lp_items)
+			set("lp_hours", "value", typed.lp_hours)
+		end
 	elseif e.id == "cl_list" then
 		SUP.cl_pick = row
 		shown["main.cl_list.selected"] = row
@@ -4081,6 +4204,9 @@ C.on("ui.changed", function(e)
 	elseif id == "cl_channels" then
 		CO.cfg().channels = e.value or ""
 		C.save()
+	elseif id == "lp_name" or id == "lp_items" or id == "lp_hours" then
+		typed[id] = e.value or ""
+		shown["main." .. id .. ".value"] = e.value
 	elseif id == "cl_name" or id == "cl_words" or id == "cl_steps" then
 		typed[id] = e.value or ""
 		shown["main." .. id .. ".value"] = e.value
@@ -4569,6 +4695,7 @@ C.spawn("main", function()
 				try("Item Scan", SC.tick)
 				try("Outfit Suggestions", OF.tick)
 				try("Loot Sifter", SF.tick)
+				try("Loops", LP.tick)
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)
 				try("Big Brother Mode", GD.tick)

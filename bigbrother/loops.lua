@@ -1,0 +1,209 @@
+-- Custom loops: quests and dailies you pick, run one after another on an interval you choose (every N hours),
+-- or at once with Run Now. Each is a quest script by its title, or a daily of Conquest > Dailies by its name; one
+-- that can't be done (on its timer, refused, nowhere known) is left and the next done. When a loop comes due while
+-- you hunt, Big Brother goes at once and brings you back after, hunting again. (BigBrother.)
+local C = require("core")
+
+local L = {}
+L.changed = true
+L.running = nil -- the loop being run
+L.stop_asked = false
+
+local TUSKS = { "Female Tusker Tusk", "Male Tusker Tusk", "Tusker Crimsonback Tusk", "Goldenback Tusker Tusk",
+	"Tusker Redeemer Tusk", "Tusker Liberator Tusk", "Tusker Slave Tusk", "Tusker Guard Tusk", "Silver Tusker Tusk",
+	"Armored Tusker Tusk", "Rampager Tusk", "Plated Tusker Tusk", "Assailer Tusk", "Devastator Tusk" }
+local PINCERS = { "Harvester Pincer", "Gardener Pincer", "Soldier Pincer", "Legionary Pincer", "Eviscerator Pincer",
+	"Hive Eviscerator Pincer", "Hive Warrior Pincer" }
+
+-- The loop Big Brother starts you with: every tusk and pincer quest (about 70 coins a day on Conquest).
+function L.coin_run()
+	local items = {}
+	for _, t in ipairs(TUSKS) do
+		items[#items + 1] = "Tusk: " .. t
+	end
+	for _, p in ipairs(PINCERS) do
+		items[#items + 1] = "Pincer: " .. p
+	end
+	return { name = "Coin run: tusks and pincers", items = items, hours = 20, on = false }
+end
+
+function L.cfg()
+	local c = C.S.loops
+	if type(c) ~= "table" then
+		c = { list = { L.coin_run() } }
+		C.S.loops = c
+	end
+	c.list = c.list or {}
+	return c
+end
+
+function L.say(fmt, ...)
+	C.say("Loops: " .. fmt, ...)
+	L.changed = true
+end
+
+-- Its items from text: one a line, or ; between.
+function L.parse(text)
+	local out = {}
+	for part in string.gmatch(tostring(text or ""), "[^;\n]+") do
+		part = string.gsub(part, "^%s*(.-)%s*$", "%1")
+		if part ~= "" then
+			out[#out + 1] = part
+		end
+	end
+	return out
+end
+
+-- How an item is done: "script", the script; "daily", the daily; or nil and why not.
+function L.resolve(name)
+	local QS, Q = require("qscript"), require("quests")
+	local sc = QS.find(name)
+	if sc ~= nil then
+		return "script", sc
+	end
+	local low = string.lower(name)
+	for _, e in ipairs(Q.list(false)) do
+		if e.count == nil and (string.lower(e.name or "") == low or string.lower(tostring(e.key)) == low) then
+			return "daily", e
+		end
+	end
+	return nil, "no quest script or daily by that name"
+end
+
+-- When a loop is next due (os.time), or nil when it is off.
+function L.next_at(lp)
+	if not lp.on then
+		return nil
+	end
+	return (lp.last or 0) + math.floor((tonumber(lp.hours) or 20) * 3600)
+end
+
+local function busy()
+	local Z, QS, J, CO = require("lazy"), require("qscript"), require("johnloop"), require("callouts")
+	if Z.on or Z.all_on or QS.running ~= nil or J.running or CO.busy ~= nil or L.running ~= nil then
+		return "Lazy Mode, a quest script, a callout or another loop is running"
+	end
+	if C.job ~= nil then
+		return "busy with " .. tostring(C.job)
+	end
+	local h = game.player.health
+	if not C.in_world() or (h ~= nil and (h.current or 1) <= 0) then
+		return "not in the world, or dead"
+	end
+	return nil
+end
+L.busy = busy
+
+local function idle_for(seconds)
+	local Z, QS, J = require("lazy"), require("qscript"), require("johnloop")
+	local idle = 0
+	while idle < seconds and not L.stop_asked do
+		task.sleep(1000)
+		if Z.on or QS.running ~= nil or J.running or C.job ~= nil then
+			idle = 0
+		else
+			idle = idle + 1
+		end
+	end
+end
+
+-- Runs loop `lp` once, in a task: each item in turn, then back where you were, hunting again if you were.
+function L.run(lp, why, was_mode)
+	local Q, Z, QS, T = require("quests"), require("lazy"), require("qscript"), require("tank")
+	L.running, L.stop_asked = lp.name, false
+	lp.last = os.time()
+	C.save()
+	L.changed = true
+	local back = game.player.position
+	local was = was_mode or C.tank.mode
+	L.say("%s (%s): %d to do.", lp.name, why or "Run Now", #(lp.items or {}))
+	if was == "hunting" then
+		pcall(function() T.ask("bb_do", { what = "monitor" }) end)
+		task.sleep(1500)
+	end
+	local done, skipped = 0, {}
+	for i, name in ipairs(lp.items or {}) do
+		if L.stop_asked then
+			break
+		end
+		L.status = string.format("%d of %d: %s", i, #lp.items, name)
+		L.changed = true
+		local how, it = L.resolve(name)
+		local ok = false
+		if how == "script" then
+			QS.fight_all = lp.fight_all
+			local good, res = pcall(QS.run, it, 1)
+			QS.fight_all = nil
+			ok = good and res == true
+		elseif how == "daily" then
+			if it.ready == false then
+				skipped[#skipped + 1] = name .. " (on its timer)"
+			else
+				QS.fight_all = Z.fight_for(it)
+				Z.start(Q, it)
+				task.sleep(2000)
+				idle_for(5)
+				QS.fight_all = nil
+				local now = Q.find(it.key)
+				ok = now ~= nil and not now.ready
+			end
+		else
+			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
+		end
+		if ok then
+			done = done + 1
+		elseif how ~= nil and not (how == "daily" and it.ready == false) then
+			skipped[#skipped + 1] = name
+		end
+	end
+	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
+		pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
+	end
+	if was == "hunting" and not L.stop_asked then
+		pcall(function() T.hunt(true) end)
+	end
+	L.say("%s: %d of %d done%s.", lp.name, done, #(lp.items or {}),
+		#skipped > 0 and ("; not done: " .. table.concat(skipped, ", ")) or "")
+	L.running, L.status = nil, nil
+	L.changed = true
+end
+
+function L.stop()
+	if L.running == nil then
+		return
+	end
+	L.stop_asked = true
+	pcall(function() require("lazy").stop() end)
+	pcall(function()
+		local QS = require("qscript")
+		if QS.running ~= nil then
+			QS.stop()
+		end
+	end)
+	L.say("%s stopped.", L.running)
+end
+
+-- Called every refresh; at most once a minute: a loop that's on and due is run (one at a time), unless Big Brother
+-- is busy (tried again a minute later).
+L.checked_at = -1000
+function L.tick()
+	if os.clock() - L.checked_at < 60 then
+		return
+	end
+	L.checked_at = os.clock()
+	local c = C.S.loops
+	if type(c) ~= "table" then
+		return
+	end
+	for _, lp in ipairs(c.list or {}) do
+		local at = L.next_at(lp)
+		if at ~= nil and os.time() >= at and busy() == nil then
+			L.running = lp.name
+			local was = C.tank.mode
+			C.spawn("loop", function() L.run(lp, "due", was) end)
+			return
+		end
+	end
+end
+
+return L

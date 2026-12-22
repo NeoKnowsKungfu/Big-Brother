@@ -1,3 +1,7 @@
+# 2.23.0: Custom loops; tusks and pincers (Big Brother 2.23.0, Tank 0.3.0+bb110)
+- New: Conquest > Custom loops. Pick quests and dailies, in order, and how often (every N hours): turned on, the loop runs when due, even mid-hunt, then takes you back hunting. Run Now runs one at once.
+- New: quest scripts for every Tusker tusk (14) and Olthoi pincer (7) quest: into the monster's dungeon, its tusk or pincer taken, handed to Brighteyes or Behdo Yii. "Coin run: tusks and pincers" is a loop of all 21 (about 70 coins a day on Conquest), off until you turn it on.
+
 # 2.22.3: Go Hunt hunts (Big Brother 2.22.3, Tank 0.3.0+bb110)
 - Fixed: Conquest > Dailies > Go Hunt took you to the kill spot and left Tank as it was (stopped, or paused for the trip), so you stood there doing nothing. Once there, it now starts hunting.
 

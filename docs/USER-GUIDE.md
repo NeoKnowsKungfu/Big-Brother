@@ -623,6 +623,15 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   or places for most of them, so set each up once: type its name under New daily and press Add (one daily per
   giver), then by the giver Save Selected NPC, and where its monsters are Save Kill Spot Here. ConQUESTS lists
   them with what they pay.
+- **Custom loops** (Conquest tab, below Dailies): quests and dailies you pick, run one after another, every so
+  many hours. Each is a quest script by its title (the Quests tab lists them) or a daily by its name in Dailies
+  (**Add Selected Daily** adds the one selected). One that can't be done (on its timer, refused) is left and the
+  next done. Turned on (**On/Off**), a loop runs when it's due, going at once even mid-hunt, and brings you back
+  after, hunting again; **Run Now** runs the selected one at once (press it again to stop). Big Brother starts
+  you with **Coin run: tusks and pincers**: every Tusker tusk quest (14, handed to Brighteyes in Oolutanga's
+  Refuge) and Olthoi pincer quest (7, to Behdo Yii in Redspire), about 70 coins a day on Conquest. It's off until
+  you turn it on. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
+  Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set

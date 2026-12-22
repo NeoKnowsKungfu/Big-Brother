@@ -132,7 +132,7 @@ function CO.blocked(r)
 		return "already answering " .. CO.busy
 	end
 	local Z, QS, J = require("lazy"), require("qscript"), require("johnloop")
-	if Z.on or Z.all_on or QS.running ~= nil or J.running then
+	if Z.on or Z.all_on or QS.running ~= nil or J.running or require("loops").running ~= nil then
 		return "Lazy Mode or a quest script is running"
 	end
 	if C.job ~= nil then

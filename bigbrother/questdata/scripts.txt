@@ -269,3 +269,91 @@ give Crown of Bone > Warden @ 0x8A02018D 11.13 -73.92 0.01
 talk Warden @ 0x8A02018D 13.95 -68.47 0.01
 collect Hammer of Lightning x1 from Revenant @ 0x01D401FA 57.40 -30.41 78.01
 give Hammer of Lightning > Warden @ 0x8A02018D 13.95 -68.47 0.01
+
+# Tusker tusks and Olthoi pincers (Conquest: daily, coins). Each: the monster killed in its dungeon and its tusk or
+# pincer taken, then handed in (Brighteyes in Oolutanga's Refuge, Behdo Yii in Redspire). Places from the ACEmulator
+# project's world data; the dungeons from the Asheron's Call Community Wiki's Tusker Tusks and Olthoi Pincers pages.
+
+@@ Tusk: Female Tusker Tusk
+collect Female Tusker Tusk x1 from Female Tusker @ 0x57480106 102.503 -149.504 -23.989
+give Female Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Male Tusker Tusk
+collect Male Tusker Tusk x1 from Male Tusker @ 0x5749027E 42.252 -10.4489 30.0121
+give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Tusker Crimsonback Tusk
+collect Tusker Crimsonback Tusk x1 from Tusker Crimsonback @ 0x5B4601FF 2.60869 -68.5928 0.0121
+give Tusker Crimsonback Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Goldenback Tusker Tusk
+collect Goldenback Tusker Tusk x1 from Goldenback Tusker @ 0x5C430101 12.8545 -82.0361 -23.9879
+give Goldenback Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Tusker Redeemer Tusk
+collect Tusker Redeemer Tusk x1 from Tusker Redeemer @ 0x5C450140 29.2534 -70.1142 -11.9901
+give Tusker Redeemer Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Tusker Liberator Tusk
+collect Tusker Liberator Tusk x1 from Tusker Liberator @ 0x5B47019A 3.63503 -83.2752 6.0099
+give Tusker Liberator Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Tusker Slave Tusk
+collect Tusker Slave Tusk x1 from Tusker Slave @ 0x5B4A0109 108.27 -148.72 -23.989
+give Tusker Slave Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Tusker Guard Tusk
+collect Tusker Guard Tusk x1 from Tusker Guard @ 0x5A480101 50 -10 -11.989
+give Tusker Guard Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Silver Tusker Tusk
+collect Silver Tusker Tusk x1 from Silver Tusker @ 0x5A4A019A 91.5035 -86.9963 -41.9868
+give Silver Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Armored Tusker Tusk
+collect Armored Tusker Tusk x1 from Armored Tusker @ 0x5948010D 59.8876 -21.0756 -11.9868
+give Armored Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Rampager Tusk
+collect Rampager Tusk x1 from Rampager @ 0x5B480141 33.6043 -84.5357 -11.945
+give Rampager Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Plated Tusker Tusk
+collect Plated Tusker Tusk x1 from Plated Tusker @ 0x5D450101 31.7969 -113.049 -35.9868
+give Plated Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Assailer Tusk
+collect Assailer Tusk x1 from Assailer @ 0x5A490100 63.6857 -44.2533 -17.945
+give Assailer Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Tusk: Devastator Tusk
+collect Devastator Tusk x1 from Devastator @ 0x59490103 10.2684 -89.9007 -23.9857
+give Devastator Tusk > Brighteyes, the Tailor @ 0xF682011C 175.994 30.9674 63.605
+
+@@ Pincer: Harvester Pincer
+collect Harvester Pincer x1 from Olthoi Harvester @ 0x02840103 254.932 -135.605 -23.995
+give Harvester Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Gardener Pincer
+collect Gardener Pincer x1 from Olthoi Gardener @ 0x02830133 110.177 -133.734 -17.995
+give Gardener Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Soldier Pincer
+collect Soldier Pincer x1 from Olthoi Soldier @ 0x02820162 81.1799 -121.443 -11.995
+give Soldier Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Legionary Pincer
+collect Legionary Pincer x1 from Olthoi Legionary @ 0x027C015E 224.651 -171.823 -5.995
+give Legionary Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Eviscerator Pincer
+collect Eviscerator Pincer x1 from Olthoi Eviscerator @ 0x027D011E 170.507 -581.957 -35.995
+give Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Hive Eviscerator Pincer
+collect Hive Eviscerator Pincer x1 from Olthoi Hive Eviscerator @ 0x586D01A6 119.12 -359.86 -18.02
+give Hive Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Hive Warrior Pincer
+collect Hive Warrior Pincer x1 from Olthoi Hive Warrior @ 0x586E0109 190.00 -200.01 -47.94
+give Hive Warrior Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
