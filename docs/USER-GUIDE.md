@@ -642,7 +642,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   starts at the first again.
   Inside a dungeon, every kill and collect step uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
   area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
-  buffs. Big Brother loots the item from the monster's corpse (the patrol paused while it does), then patrols on
+  buffs. Once a fight is over, Big Brother loots every corpse of the step's monster in the area in one go (the
+  patrol paused while it does), then patrols on
   until the step is done, and puts Pyreal's settings back as they were. Outside dungeons, Tank hunts as before.
   If Pyreal won't start its patrol, or it goes off partway, Big Brother says why in chat and Tank hunts instead.
   Each tusk and pincer is in a dungeon of its own (Male Tusker in Tusker Lodge, Crimsonback in Tusker Cave...): a

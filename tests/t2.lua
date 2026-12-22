@@ -1529,5 +1529,18 @@ local opos,ow=POS,QSn.walk;POS={cell=0x57480110,x=40,y=-60,z=-24};QSn.walk=funct
 task.spawn(function() r,why=QSn.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end);pump(6)
 ok(r==false and tostring(why):find("not in Tusker Lodge",1,true)~=nil,"wrong dungeon (in Tusker Burrow for the Male Tusker step): not hunted there, said: "..tostring(why))
 POS,QSn.walk=opos,ow end
+-- After a fight, every corpse about is looted in one go, then on with the patrol (not one, patrol, back for the next)
+do local QSc=require("qscript");local oa,opos,ot,of,ofi,ou=automation,POS,require("tank").ask,game.world.find,game.world.first,act.use
+local ons,offs,opened=0,0,{};automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" then if v then ons=ons+1 else offs=offs+1 end end return {ok=true} end}
+require("tank").ask=function() return true,"ok" end;POS={cell=0x57490110,x=40,y=-60,z=-24}
+local cs={};for i=1,3 do local c=O{id=4700+i,name="Corpse of Male Tusker"};c.position={cell=0x57490110,x=40+i,y=-60,z=-24};c.distance=function() return 1 end;cs[i]=c end
+game.world.find=function(_,f) if f.name_contains=="Corpse of" then return cs end if f.monster then return {} end return {} end
+game.world.first=function(_,f) if f.name then for _,c in ipairs(cs) do if c.name==f.name and not opened[c.id] then return c end end end return nil end
+act.use=function(id) opened[id]=true;return P(0.1,function() return true end) end
+task.spawn(function() QSc.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end)
+pump(25);local n=0;for _ in pairs(opened) do n=n+1 end
+ok(n==3 and ons==2 and offs>=1,"corpses: all three looted in one go, the patrol off once and on again once: opened "..n..", patrol on "..ons.."x")
+QSc.stopping=true;pump(4);QSc.stopping=false
+automation,POS,require("tank").ask,game.world.find,game.world.first,act.use=oa,opos,ot,of,ofi,ou end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

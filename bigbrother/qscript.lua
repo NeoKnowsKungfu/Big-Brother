@@ -674,21 +674,28 @@ function DO.collect(s)
 		if not patrol then
 			seek()
 		end
-		-- Their corpses, each opened once, and the item taken.
+		-- Their corpses, each opened once, and the item taken: once the fight about you is over, every one in the area
+		-- in one go (nearest first), and only then on with the patrol. (One a pass, it patrolled on a few steps, ran
+		-- back for one, patrolled on, ran back for the next...)
 		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", sort = "distance", within = 40 }) end)
-		-- Not while something is still at you: Tank fights first, the corpses wait (they last).
-		local busy = false
-		pcall(function()
-			busy = foe_near(12) ~= nil
-		end)
-		for _, o in ipairs((ok and not busy) and list or {}) do
+		local todo = {}
+		for _, o in ipairs(ok and list or {}) do
 			if not looked[o.id] and name_has(o.name, s.b) then
-				looked[o.id] = true
-				-- (The patrol off while the corpse is walked to and opened: it would walk off with you.)
-				if patrol then
-					QS.end_patrol()
-					task.sleep(1000)
+				todo[#todo + 1] = o
+			end
+		end
+		-- Not while something is still at you: the fight first, the corpses wait (they last).
+		if #todo > 0 and foe_near(20) == nil then
+			-- (The patrol off while the corpses are walked to and opened: it would walk off with you.)
+			if patrol then
+				QS.end_patrol()
+				task.sleep(1000)
+			end
+			for _, o in ipairs(todo) do
+				if QS.stopping or held(s.a) >= s.n or foe_near(12) ~= nil then
+					break
 				end
+				looked[o.id] = true
 				local box = reach(o.name, o.position, 2.5)
 				if box ~= nil then
 					pawait(act.use(box.id))
@@ -701,15 +708,14 @@ function DO.collect(s)
 						end
 					end
 				end
-				if held(s.a) < s.n then
-					if patrol then
-						patrol = QS.patrol_on(s.b, true) == true
-					end
-					if not patrol then
-						T().ask("bb_do", { what = "hunt" })
-					end
+			end
+			if held(s.a) < s.n and not QS.stopping then
+				if patrol then
+					patrol = QS.patrol_on(s.b, true) == true
 				end
-				break
+				if not patrol then
+					T().ask("bb_do", { what = "hunt" })
+				end
 			end
 		end
 		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then

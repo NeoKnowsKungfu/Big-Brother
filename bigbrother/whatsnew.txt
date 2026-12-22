@@ -1,3 +1,6 @@
+# 2.24.1: corpses looted in one go after a fight (Big Brother 2.24.1, Tank 0.3.0+bb110)
+- Fixed: during a dungeon patrol, Big Brother looted one corpse, patrolled on a few steps, ran back for the next, and so on. Now, once the fight about you is over, it loots every corpse of the step's monster in the area in one go (nearest first), then patrols on.
+
 # 2.24.0: loops carry on where they stopped; Start at (Big Brother 2.24.0, Tank 0.3.0+bb110)
 - New: a custom loop remembers where it is. Stopped partway (Stop, a death, a logout, a server restart), the next run carries on at the quest it stopped in, not the first (quests already done aren't done again). A whole round done, the next starts at the first.
 - New: Start at (Conquest > Custom loops, below the quests): where the selected loop left off, or any quest in it to start from. Then Run Now.
