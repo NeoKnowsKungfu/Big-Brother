@@ -1,3 +1,6 @@
+# 2.20.2: quest scripts fight back (Big Brother 2.20.2, Tank 0.3.0+bb108)
+- Fixed: a quest script (the John Loop's Ninja Academy among them) didn't fight back while a step stood still, talking to someone or using a portal, and counted only monsters within 6 m, so archers and mages could kill you. Once you're hurt (below your Hurt below), Tank now fights any monster within 35 m, during those steps too, then goes on.
+
 # 2.20.1: Tank uses Pyreal's weakness table (Big Brother 2.20.1, Tank 0.3.0+bb108)
 - Changed: Tank's weapon and damage-type choice now uses Pyreal 0.5.5's weakness table, which counts the armor a monster always wears (a Cultist's robe, a Master of Breath's). For 4,358 creatures Tank's figures are now Pyreal's; the few Pyreal doesn't list keep Tank's own. Spells ignore armor, so a mage's choices barely move.
 

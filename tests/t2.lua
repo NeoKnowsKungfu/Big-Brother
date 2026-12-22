@@ -1202,6 +1202,15 @@ do local QSx=require("qscript");local oh=ME.health;MONSTER=true;C.S.qs_fight_all
 ME.health={current=90,max=100};ok(not QSx.attacked(),"run past: a monster by you, and you aren't hurt: keep going")
 ME.health={current=50,max=100};ok(QSx.attacked(),"hurt (under 60%): stop and fight")
 ME.health={current=90,max=100};C.S.qs_fight_all=true;ok(QSx.attacked(),"fight everything on the way: stop and fight");C.S.qs_fight_all=false
+-- An archer or mage 20 m off: hurt, it's fought (the Ninja Academy's portal); not hurt, run past as before.
+local of=game.world.first;game.world.first=function(w,f) if f.monster then return (f.within or 999)>=20 and O{id=9} or nil end return of(w,f) end
+ME.health={current=50,max=100};ok(QSx.attacked(),"hurt by a monster 20 m off: fight");ME.health={current=90,max=100};C.S.qs_fight_all=true;ok(not QSx.attacked(),"fight everything on the way: only one close by");C.S.qs_fight_all=false
+-- Standing still in a step (talking, waiting): hurt with monsters about, Tank fights, and goes back to watching after.
+local Ty=require("tank");local asks={};local oa=Ty.ask;Ty.ask=function(_,a) asks[#asks+1]=a.what;return true end
+ME.health={current=40,max=100};task.spawn(function() QSx.run({name="stand",steps={{op="wait",n=4,line="wait 4"}}}) end);pump(4)
+ok(table.concat(asks,","):find("hunt",1,true) and QSx.fighting,"hurt while a step stands still: Tank fights: "..table.concat(asks,","))
+game.world.first=of;MONSTER=false;ME.health={current=90,max=100};pump(12);ok(not QSx.fighting and asks[#asks]=="monitor","the fight over, back to watching: "..table.concat(asks,","))
+QSx.stop();pump(5);Ty.ask=oa
 MONSTER=nil;ME.health=oh
 local Tx=require("tank");local sets={};local os2=Tx.set;Tx.set=function(n,v) sets[#sets+1]=n.."="..tostring(v) end;local ol=Tx.values.EnableLooting;Tx.values.EnableLooting=true;C.S.qs_loot=false
 task.spawn(function() QSx.run({name="t",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(10)

@@ -181,15 +181,27 @@ local function hurt()
 	local h = game.player.health
 	return h ~= nil and (h.max or 0) > 0 and h.current < h.max * (tonumber(C.S.qs_hurt) or 60) / 100
 end
+-- Hurt counts any monster in casting or bow range (35 m): archers and mages hit from well past 6 m, and the
+-- Spectral ones at the Ninja Academy's portal killed you while you stood there.
 local function attacked()
-	if first({ monster = true, within = 6 }) == nil then
-		return false
+	if C.S.qs_fight_all == true and first({ monster = true, within = 6 }) ~= nil then
+		return true
 	end
-	return C.S.qs_fight_all == true or hurt()
+	return hurt() and first({ monster = true, within = 35 }) ~= nil
 end
 QS.attacked = attacked
--- Tank fights what is about, until nothing is left near for a few seconds.
+-- Tank fights what is about, until nothing is left near for a few seconds. One fight at a time: a step that
+-- meets one already going waits for it to end.
+QS.fighting = false
 local function fight(why)
+	if QS.fighting then
+		local began = os.clock()
+		while QS.fighting and not QS.stopping and os.clock() - began < 200 do
+			task.sleep(1000)
+		end
+		return
+	end
+	QS.fighting = true
 	say("fighting (%s).", why)
 	T().ask("bb_do", { what = "hunt" })
 	local calm, began = nil, os.clock()
@@ -206,6 +218,7 @@ local function fight(why)
 	end
 	T().ask("bb_do", { what = "monitor" })
 	task.sleep(1000)
+	QS.fighting = false
 end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
 -- again. Answers true, or false and why.
@@ -375,6 +388,7 @@ function DO.kill(s)
 	-- (Corpses already lying about aren't ours.)
 	corpses()
 	count = 0
+	QS.hunting = true
 	say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
 	T().ask("bb_do", { what = "target", monster = s.a, on = true })
 	T().ask("bb_do", { what = "hunt" })
@@ -392,6 +406,7 @@ function DO.kill(s)
 	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.a, on = false })
 	task.sleep(1500)
+	QS.hunting = false
 	if count < s.n then
 		return false, string.format("%d of %d %s killed in half an hour", count, s.n, s.a)
 	end
@@ -719,6 +734,18 @@ function QS.run(sc, from, upto)
 		end
 	end
 	QS.running, QS.stopping = sc.name, false
+	QS.fighting, QS.hunting = false, false
+	-- Steps that stand still (talking, using a portal, waiting) are guarded too: hurt, with a monster about, Tank
+	-- fights. Walks and kill steps see to their own.
+	local mine = sc.name
+	C.spawn("quest script guard", function()
+		while QS.running == mine do
+			task.sleep(1000)
+			if QS.running == mine and not QS.stopping and C.job == nil and not QS.fighting and not QS.hunting and attacked() then
+				fight("attacked during a step")
+			end
+		end
+	end)
 	-- Tank keeps you healed and buffed the whole way (monitoring), and goes back to as it was after.
 	local Tk = require("tank")
 	local was_stopped = Tk.mode() == "stopped"

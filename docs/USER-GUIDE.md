@@ -434,7 +434,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   Conquest tab uses them, and follows a recruiter on to Jondor Torgren first.
   - **Run past monsters:** on the way, a script doesn't stop for monsters unless you're hurt (below 60%, your
     choice under **Hurt below**), so the quests' low monsters don't slow it down. Tick **Fight everything on the
-    way** to stop for each one instead.
+    way** to stop for each one instead. Once you're hurt, any monster within 35 m counts (archers and mages too),
+    and it also fights while a step stands still: talking to someone, using a portal, waiting.
   - **Loot while doing quest scripts:** off by default (those monsters drop little); Tank's own looting setting
     comes back when the script ends.
   - A script can also search a dungeon with Pyreal's own patrol (Hunting an area) for an item whose place isn't
