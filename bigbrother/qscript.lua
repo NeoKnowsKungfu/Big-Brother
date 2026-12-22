@@ -20,7 +20,9 @@
 --   portal <name>                        through a portal Big Brother has learned, by its name (the Subway's
 --                                        Graveyard portal): for a place travel can't plan a way to
 --   have <Item>                          stops the script if it isn't in the pack
---   recall                               /ls, to your lifestone
+--   recall                               /ls, to the lifestone you're attuned to (where you come back to life)
+--   recall spell                         the Lifestone Recall spell, to where you linked a lifestone (its own
+--                                        place: not /ls)
 --   wait <seconds>
 -- Items are matched by part of their name ("Letter of Introduction" finds "Radiant Blood Letter of Introduction").
 -- Where a script is up to is kept, so it carries on from there; Start Over goes back to its first step.
@@ -622,10 +624,15 @@ end
 function DO.have(s)
 	return QS.in_pack(s.a) ~= nil, "no " .. s.a .. " in your pack"
 end
-function DO.recall()
+function DO.recall(s)
 	local ok, why = false, nil
-	C.run("quest script: recall", function()
-		ok, why = C.recall(function() return C.type("/ls") end)
+	local spell = s ~= nil and string.find(low(s.a or s.line or ""), "spell", 1, true) ~= nil
+	C.run(spell and "quest script: Lifestone Recall" or "quest script: recall", function()
+		if spell then
+			ok, why = require("travel").ls_spell()
+		else
+			ok, why = C.recall(function() return C.type("/ls") end)
+		end
 		return "stay"
 	end)
 	return ok, why

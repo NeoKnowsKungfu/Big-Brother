@@ -1,3 +1,7 @@
+# 2.23.3: numbers typed; Darsh by the Lifestone Recall spell (Big Brother 2.23.3, Tank 0.3.0+bb110)
+- New: every number in Big Brother's windows has a box beside it to type the number in, as well as the arrows or the slider.
+- Fixed: the Darsh callout goes by the Lifestone Recall spell (to where you linked, right outside Aimaru Fort), not /ls (the lifestone you're attuned to, your cows). In quest steps, "recall" is /ls and "recall spell" the spell. Your Darsh callout was changed.
+
 # 2.23.2: quest scripts read a little at a time; Darsh by your lifestone (Big Brother 2.23.2, Tank 0.3.0+bb110)
 - Fixed: reading the quest scripts (now 350 lines and more) in one go ran past Pyreal's time budget, and Pyreal stopped Big Brother when a loop started. They're read at start-up, a slice at a time.
 - Changed: the Darsh callout goes by your lifestone, right outside Aimaru Fort: recall, Darshmaul's finger from his body, then to Vovran. (Its steps are yours to change.)

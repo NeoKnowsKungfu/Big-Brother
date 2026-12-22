@@ -19,6 +19,10 @@ Throughout, **Good to know** points out limits and surprises.
 
 ---
 
+
+**Numbers:** every number in Big Brother's windows can be typed in the box beside it, as well as stepped with
+its arrows or slid. A typed number takes once it's within the setting's range (snapped to its step).
+
 ## Installing
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
@@ -637,8 +641,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set
   **Channels to listen to** (General, Conquest's global chat, Allegiance and Fellowship to start). Each callout has a name, its words
   (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
-  Save. Darsh goes by your lifestone (right outside Aimaru Fort): `recall`, his finger from his body, then to
-  Vovran. With no steps of its own the daily is done as Lazy Mode does it (others need
+  Save. Darsh goes by the **Lifestone Recall spell** (to where you linked, right outside Aimaru Fort; not
+  /ls, which takes you to the lifestone you're attuned to): `recall spell`, his finger from his body, then to
+  Vovran. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.

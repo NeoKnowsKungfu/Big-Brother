@@ -303,6 +303,8 @@ function HUB.ls_spell()
 	end
 	return ok, why
 end
+-- (For quest scripts' "recall spell": the Lifestone Recall spell, to where you linked; never /ls.)
+V.ls_spell = HUB.ls_spell
 local function network_portal()
 	return game.world:first({ name_contains = "Town Network", class = "Portal", sort = "distance" })
 end

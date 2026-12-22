@@ -907,6 +907,10 @@ local function put(w, name, id, key, value, mark)
 		if not pcall(function() n[key] = value end) then
 			return
 		end
+		-- A number's typed box shows what the control was set to.
+		if key == "value" and C.NUM[id] ~= nil then
+			pcall(function() w:get(id .. "_typed").value = C.num_text(value) end)
+		end
 		shown[k] = mark
 		-- (What was cut is still there, in the line's tooltip.)
 		if full ~= nil then
@@ -4115,7 +4119,11 @@ C.on("ui.closed", function(e)
 	WY.closed(e)
 	TMORE.closed(e)
 end)
-C.on("ui.changed", function(e)
+local on_changed
+on_changed = function(e)
+	if C.typed_number(e, on_changed) then
+		return
+	end
 	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) then
 		return
 	end
@@ -4382,7 +4390,8 @@ C.on("ui.changed", function(e)
 			counts_at = 0
 		end
 	end
-end)
+end
+C.on("ui.changed", on_changed)
 
 -- /buff --------------------------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.23.2"
+C.VERSION = "2.23.3"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb110"
 C.TANK = "network.dereth.tank"
@@ -697,6 +697,71 @@ function C.run(name, fn)
 			C.say("Hunting is left paused. Press Start Hunting when you want to carry on.")
 		end
 	end
+	return true
+end
+
+-- Every number in Big Brother's windows can be typed as well as stepped or slid: each ui.number and ui.slider
+-- gets a box beside it (its id .. "_typed"). A number typed there, within the control's range, sets the control
+-- (snapped to its step) and is handled as if stepped to; stepping or sliding writes the box. (BigBrother.)
+C.NUM, C.WINS = {}, {}
+function C.num_text(v)
+	v = tonumber(v)
+	if v == nil then
+		return ""
+	end
+	return v == math.floor(v) and string.format("%d", v) or string.format("%g", v)
+end
+if type(ui) == "table" and ui.number ~= nil and not C.num_wrapped then
+	C.num_wrapped = true
+	local raw_window, raw_number, raw_slider = ui.window, ui.number, ui.slider
+	ui.window = function(spec)
+		local h = raw_window(spec)
+		if type(spec) == "table" and spec.id ~= nil then
+			C.WINS[spec.id] = h
+		end
+		return h
+	end
+	local function pair(raw)
+		return function(spec)
+			local ctl = raw(spec)
+			if type(spec) ~= "table" or spec.id == nil then
+				return ctl
+			end
+			C.NUM[spec.id] = { min = tonumber(spec.min), max = tonumber(spec.max), step = tonumber(spec.step) }
+			return ui.row{ grow = spec.grow, ctl, ui.input{ id = spec.id .. "_typed", text = "", value = C.num_text(spec.value), width = 8 } }
+		end
+	end
+	ui.number, ui.slider = pair(raw_number), pair(raw_slider)
+end
+-- A ui.changed of a typed box: the number set on its control, and `again` (the window's handler) called as if the
+-- control had changed. Answers true when it was a typed box. A changed control writes its box.
+function C.typed_number(e, again)
+	local id = tostring(e.id or "")
+	local base = string.match(id, "^(.+)_typed$")
+	local r = base and C.NUM[base]
+	if r == nil then
+		local mine = C.NUM[id]
+		if mine ~= nil and e.value ~= nil and not e.typed then
+			local w = C.WINS[e.window or ""]
+			pcall(function() w:get(id .. "_typed").value = C.num_text(e.value) end)
+		end
+		return false
+	end
+	local v = tonumber((string.gsub(tostring(e.value or ""), "[%s,]", "")))
+	-- (Typing goes a key at a time: what isn't a number yet, or is out of range, waits for more.)
+	if v == nil or (r.min ~= nil and v < r.min) or (r.max ~= nil and v > r.max) then
+		return true
+	end
+	if r.step ~= nil and r.step > 0 then
+		local from = r.min or 0
+		v = from + math.floor((v - from) / r.step + 0.5) * r.step
+		if r.max ~= nil and v > r.max then
+			v = r.max
+		end
+	end
+	local w = C.WINS[e.window or ""]
+	pcall(function() w:get(base).value = v end)
+	again({ window = e.window, id = base, value = v, typed = true })
 	return true
 end
 

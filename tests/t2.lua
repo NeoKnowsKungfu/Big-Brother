@@ -1407,7 +1407,9 @@ fire("ui.changed",{id="daily_fight",value=false});pump(3);ok(C.S.daily_fight.joh
 C.S.daily_fight=nil;Qd.chosen=oc;Qd.find=of end
 -- Callouts: a daily called on a channel you listen to is answered at once; then back, and hunting again.
 do local CO=require("callouts");local Qc=require("quests");local Zc=require("lazy");local Tc=require("tank")
-C.S.callouts={on=false,channels="Global",rules={{name="Darsh",words="darsh",daily="aimaru",steps="",on=true}}};ok(CO.cfg().rules[1].steps==CO.DARSH and CO.script(CO.cfg().rules[1]).steps[1].op=="recall" and #CO.script(CO.cfg().rules[1]).steps==3,"callouts: Darsh goes by your lifestone (saved one too)")
+C.S.callouts={on=false,channels="Global",rules={{name="Darsh",words="darsh",daily="aimaru",steps="recall; loot X from Y",on=true}}};ok(CO.cfg().rules[1].steps==CO.DARSH and CO.script(CO.cfg().rules[1]).steps[1].op=="recall" and #CO.script(CO.cfg().rules[1]).steps==3,"callouts: Darsh goes by the Lifestone Recall spell (2.23.2's /ls one changed too)")
+do local QSd=require("qscript");local V=require("travel");local ols=V.ls_spell;local typed0={};local spelled=0;V.ls_spell=function() spelled=spelled+1;return true end
+local st=QSd.parse_step("recall spell");task.spawn(function() QSd.DO.recall(st) end);pump(5);ok(spelled==1,"recall spell: the Lifestone Recall spell, not /ls");V.ls_spell=ols end
 C.S.callouts=nil;local c=CO.cfg();c.rules[1].steps="";ok(#c.rules==4 and not c.on,"callouts: four to start with (Darsh, FO down, Books, Ice Giants), off until turned on")
 local G=function(w,t) return "["..w.."] <Tell:IIDString:1:Bob>Bob<\\Tell> says, \""..t.."\"" end
 ok(CO.match(G("General","Darsh down at Aimaru!"))~=nil and CO.match(G("General","Darsh down at Aimaru!")).name=="Darsh","callouts: Darsh heard on General")
@@ -1444,5 +1446,13 @@ local osave=C.save;C.save=function() C.save=osave;error("plugin exceeded its tim
 LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(10);C.save=osave
 ok(LPx.running==nil and has("Test loop stopped"),"loops: cut off, it ends (not left running)")
 QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
+-- Every number can be typed as well as stepped: its box beside it sets it (in range, to its step), and stepping writes the box.
+do local ob=C.S.bank_seconds
+ok(N("bank_seconds_typed")~=nil and N("qs_hurt_typed")~=nil and N("follow_distance_typed")~=nil,"typed numbers: a box beside each number and slider")
+fire("ui.changed",{window="main",id="bank_seconds_typed",value="120"});pump(2);ok(C.S.bank_seconds==120 and N("bank_seconds").value==120,"typed numbers: 120 typed, set: "..tostring(C.S.bank_seconds))
+fire("ui.changed",{window="main",id="bank_seconds_typed",value="5000"});pump(2);ok(C.S.bank_seconds==120,"typed numbers: out of range waits")
+fire("ui.changed",{window="main",id="bank_seconds_typed",value="1"});pump(2);ok(C.S.bank_seconds==120,"typed numbers: a key at a time (1 of 100) waits")
+fire("ui.changed",{window="main",id="bank_seconds",value=135});pump(2);ok(N("bank_seconds_typed").value=="135","typed numbers: stepped, the box shows it")
+C.S.bank_seconds=ob end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

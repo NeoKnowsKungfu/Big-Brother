@@ -8,8 +8,9 @@ CO.log = {}
 CO.busy = nil -- the callout being answered
 CO.changed = true
 
--- Darsh down: recall to your lifestone (right outside Aimaru Fort), his finger from his body, then to Vovran.
-local DARSH = "recall; loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E; give Darshmaul's Finger > Vovran @ 33.4S 72.8E"
+-- Darsh down: the Lifestone Recall spell (to where you linked, right outside Aimaru Fort; not /ls, your attuned
+-- lifestone), his finger from his body, then to Vovran.
+local DARSH = "recall spell; loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E; give Darshmaul's Finger > Vovran @ 33.4S 72.8E"
 CO.DARSH = DARSH
 
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
@@ -49,11 +50,11 @@ function CO.cfg()
 			c.channels = "General" .. ((c.channels or "") ~= "" and (", " .. c.channels) or "")
 		end
 	end
-	-- (2.23.2: a Darsh callout still with no steps of its own gets the lifestone way.)
-	if not c.darsh_ls then
-		c.darsh_ls = true
+	-- (A Darsh callout with no steps of its own, or 2.23.2's /ls ones, gets the Lifestone Recall spell's way.)
+	if not c.darsh_spell then
+		c.darsh_spell = true
 		for _, r in ipairs(c.rules) do
-			if r.daily == "aimaru" and (r.steps or "") == "" then
+			if r.daily == "aimaru" and ((r.steps or "") == "" or string.sub(r.steps, 1, 8) == "recall; ") then
 				r.steps = DARSH
 			end
 		end
