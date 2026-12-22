@@ -547,7 +547,7 @@ local PAGES = {
 				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }),
 				label("rq_script_words", DIM),
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
-					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt)", value = C.S.qs_fight_all == true },
+					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
 					ui.number{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
@@ -650,6 +650,8 @@ local PAGES = {
 				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.button{ id = "lazy_all", text = "Do All Ready" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
 					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
+				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
+					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
@@ -1204,6 +1206,14 @@ local function refresh()
 	set("lazy_all", "text", Z.all_on and "Do All Ready: On" or "Do All Ready")
 	set("lazy_status", "text", (Z.all_on and Z.all_status and ("Do All Ready, " .. Z.all_status .. (Z.on and (": " .. Z.status) or ""))) or (Z.on and Z.status)
 		or "Talks to the NPC, hunts until the task is done, hands it in. Do All Ready does every ready one it can by itself.")
+	do
+		local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
+		local v = ce ~= nil and Z.fight_for(ce) or nil
+		set("daily_fight", "value", ce ~= nil and (v == true or (v == nil and C.S.qs_fight_all == true)))
+		set("daily_fight_note", "text", ce == nil and "Select a daily to choose for it." or v == nil
+			and ("For " .. ce.name .. ": as Quests' setting (" .. (C.S.qs_fight_all == true and "on" or "off") .. ") until you choose.")
+			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
+	end
 	set("death_status", "text", D.status ~= "" and D.status or C.S.body ~= nil and "Your last body's place is known" or "Recover Body asks the game where you last died")
 	local function at(p)
 		if p == nil then
@@ -3954,6 +3964,17 @@ C.on("ui.changed", function(e)
 	elseif id == "lazy_leash" then
 		C.S.lazy_leash = e.value
 		C.save()
+	elseif id == "daily_fight" then
+		local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
+		if ce == nil then
+			C.say("Select a daily first; Fight everything on the way is chosen for each one.")
+		else
+			C.S.daily_fight = type(C.S.daily_fight) == "table" and C.S.daily_fight or {}
+			C.S.daily_fight[ce.key] = e.value == true
+			C.save()
+			C.say("%s: %s", ce.name, e.value == true and "fights everything on the way." or "runs past monsters, fighting only when hurt.")
+		end
+		shown["main.daily_fight.value"] = nil
 	elseif id == "lazy_words" then
 		C.S.lazy_words = e.value or ""
 		C.save()

@@ -159,22 +159,49 @@ C.on("chat.line", function(e)
 end)
 
 -- Runs `start` (which begins one of BigBrother's trips) and waits for that trip to end. Answers whether it began.
+-- A trip (to the giver or the kill spot); a monster that comes at you on the way is fought as quest scripts do
+-- (Fight everything on the way, chosen for this daily), and the trip taken up again.
 local function trip(start)
-	for _ = 1, 60 do
-		if C.job == nil then
-			break
+	local QS = require("qscript")
+	for _ = 1, 10 do
+		for _ = 1, 60 do
+			if C.job == nil then
+				break
+			end
+			task.sleep(1000)
 		end
-		task.sleep(1000)
-	end
-	local began = start()
-	if began == nil then
-		return false
-	end
-	C.wait_for(function() return C.job ~= nil end, 3)
-	while C.job ~= nil do
-		task.sleep(500)
+		local began = start()
+		if began == nil then
+			return false
+		end
+		C.wait_for(function() return C.job ~= nil end, 3)
+		local met = false
+		while C.job ~= nil do
+			task.sleep(500)
+			if not met and Z.on and QS.attacked() then
+				met = true
+				C.cancel("a fight on the way")
+			end
+		end
+		if not met then
+			return true
+		end
+		QS.fight("on the way")
+		if not Z.on then
+			return true
+		end
 	end
 	return true
+end
+
+-- "Fight everything on the way" for a daily: true or false as chosen for it (Conquest > Dailies), else nil
+-- (Quests' own setting).
+function Z.fight_for(e)
+	local t = C.S.daily_fight
+	if e == nil or type(t) ~= "table" then
+		return nil
+	end
+	return t[e.key]
 end
 
 local function stopped(mine)
@@ -219,6 +246,7 @@ end
 
 local function finish(mine, fmt, ...)
 	if run == mine then
+		require("qscript").fight_all = nil
 		untarget()
 		Z.on = false
 		hunting_since = nil
@@ -299,7 +327,11 @@ function Z.start(Q, e, again)
 		if QS.running ~= nil then
 			QS.stop()
 		else
-			C.spawn("lazy", function() QS.run(sc) end)
+			C.spawn("lazy", function()
+				QS.fight_all = Z.fight_for(e)
+				QS.run(sc)
+				QS.fight_all = nil
+			end)
 		end
 		return
 	end
@@ -308,10 +340,15 @@ function Z.start(Q, e, again)
 		if J.running then
 			J.stop()
 		else
-			C.spawn("john", J.run)
+			C.spawn("john", function()
+				QS.fight_all = Z.fight_for(e)
+				J.run()
+				QS.fight_all = nil
+			end)
 		end
 		return
 	end
+	QS.fight_all = Z.fight_for(e)
 	if not again then
 		Z.again = 0
 		-- Pyreal's own Auto-Heal or Auto-Buff would stop Tank's heals and buffs the whole task.

@@ -1388,5 +1388,21 @@ Za.start=function(Q,e) ORDER[#ORDER+1]=e.key;Za.on=true;C.spawn("fake",function(
 Za.all(Qa);pump(80);ok(table.concat(ORDER,",")=="a,d" and not Za.all_on and has("Do All Ready finished: 2 of 2 done"),"Do All Ready: the ready ones done in turn: "..table.concat(ORDER,","))
 L[1].ready,L[4].ready=false,false;LOG={};Za.all(Qa);pump(10);ok(has("Nothing ready that Lazy Mode can do by itself") and not Za.all_on,"Do All Ready: nothing to do said")
 Za.start=os_start end
+-- Fight everything on the way, chosen per daily (Conquest > Dailies): the selected daily keeps its own choice, and
+-- Lazy Mode runs its script with it; on, an archer hitting you from 20 m is fought though you aren't hurt.
+do local Qd=require("quests");local QSd=require("qscript");local Zd=require("lazy")
+local oc=Qd.chosen;local of=Qd.find;Qd.find=function(k) if k=="johnloop" then return {key="johnloop",name="John Loop (150 coins)"} end return of(k) end
+Qd.chosen="johnloop";C.S.qs_fight_all=false;C.S.daily_fight=nil;pump(3)
+ok(N("daily_fight").value==false and N("daily_fight_note").text:find("as Quests' setting",1,true),"per daily: unchosen, Quests' setting shown: "..tostring(N("daily_fight_note").text))
+fire("ui.changed",{id="daily_fight",value=true});pump(3)
+ok(C.S.daily_fight and C.S.daily_fight.johnloop==true and N("daily_fight").value==true and Zd.fight_for({key="johnloop"})==true,"per daily: turned on for the John Loop alone")
+ok(Zd.fight_for({key="darshmaul"})==nil,"per daily: another daily keeps Quests' setting")
+local og=game.world.first;local oh=ME.health;game.world.first=function(w,f) if f.monster then return (f.within or 999)>=20 and O{id=9} or nil end return og(w,f) end
+QSd.fight_all=true;ME.health={current=95,max=100};QSd.attacked();now=now+1;ME.health={current=90,max=100}
+ok(QSd.attacked(),"fight everything on the way (this daily): an archer 20 m off hitting you is fought, not hurt yet")
+QSd.fight_all=false;ME.health={current=85,max=100};ok(not QSd.attacked(),"run past (this daily): the same archer is run past until you're hurt")
+QSd.fight_all=nil;game.world.first=og;ME.health=oh
+fire("ui.changed",{id="daily_fight",value=false});pump(3);ok(C.S.daily_fight.johnloop==false,"per daily: and off again")
+C.S.daily_fight=nil;Qd.chosen=oc;Qd.find=of end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

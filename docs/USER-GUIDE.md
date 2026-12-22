@@ -436,6 +436,11 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     choice under **Hurt below**), so the quests' low monsters don't slow it down. Tick **Fight everything on the
     way** to stop for each one instead. Once you're hurt, any monster within 35 m counts (archers and mages too),
     and it also fights while a step stands still: talking to someone, using a portal, waiting.
+  - **Per daily:** at the bottom of Conquest > Dailies, select a daily and tick or untick **Fight everything on
+    the way (the selected daily)**. Lazy Mode and Do All Ready use that daily's choice: for its quest script
+    (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and
+    kill spot. A daily you haven't chosen for follows this Quests setting. On, a monster close by is fought, and
+    so is one in range while your health is going down (an archer or a mage hitting you).
   - **Loot while doing quest scripts:** off by default (those monsters drop little); Tank's own looting setting
     comes back when the script ends.
   - A script can also search a dungeon with Pyreal's own patrol (Hunting an area) for an item whose place isn't

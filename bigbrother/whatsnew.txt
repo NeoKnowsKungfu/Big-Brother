@@ -1,3 +1,8 @@
+# 2.21.0: Fight everything on the way, per daily (Big Brother 2.21.0, Tank 0.3.0+bb108)
+- New: Conquest > Dailies > Fight everything on the way (the selected daily): each daily keeps its own choice, which Lazy Mode and Do All Ready use for its quest script (the John Loop's scripts follow the John Loop's) and its kill task walks. A daily you haven't chosen for follows Quests' own setting.
+- Fight everything on the way now also fights an archer or a mage hitting you from range (it counted only monsters within 6 m).
+- Kill task walks in Lazy Mode now fight what comes at them, as quest scripts do (before, Tank only healed on them).
+
 # 2.20.2: quest scripts fight back (Big Brother 2.20.2, Tank 0.3.0+bb108)
 - Fixed: a quest script (the John Loop's Ninja Academy among them) didn't fight back while a step stood still, talking to someone or using a portal, and counted only monsters within 6 m, so archers and mages could kill you. Once you're hurt (below your Hurt below), Tank now fights any monster within 35 m, during those steps too, then goes on.
 

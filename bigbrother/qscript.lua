@@ -183,9 +183,35 @@ local function hurt()
 end
 -- Hurt counts any monster in casting or bow range (35 m): archers and mages hit from well past 6 m, and the
 -- Spectral ones at the Ninja Academy's portal killed you while you stood there.
+-- "Fight everything on the way" is chosen per daily (Conquest > Dailies), else Quests' own setting: QS.fight_all,
+-- set by Lazy Mode for the daily it runs, is true, false, or nil for Quests' setting. On, a monster close by is
+-- fought, and so is one in range while your health is going down (an archer or a mage hitting you).
+QS.fight_all = nil
+local function fight_all()
+	if QS.fight_all ~= nil then
+		return QS.fight_all
+	end
+	return C.S.qs_fight_all == true
+end
+local was = {}
+local function losing()
+	local h = game.player.health
+	if h == nil or h.current == nil then
+		return false
+	end
+	local now = os.clock()
+	while #was > 0 and now - was[1].t > 4 do
+		table.remove(was, 1)
+	end
+	was[#was + 1] = { t = now, v = h.current }
+	return h.current < was[1].v
+end
 local function attacked()
-	if C.S.qs_fight_all == true and first({ monster = true, within = 6 }) ~= nil then
-		return true
+	local down = losing()
+	if fight_all() then
+		if first({ monster = true, within = 6 }) ~= nil or (down and first({ monster = true, within = 35 }) ~= nil) then
+			return true
+		end
 	end
 	return hurt() and first({ monster = true, within = 35 }) ~= nil
 end
@@ -220,6 +246,7 @@ local function fight(why)
 	task.sleep(1000)
 	QS.fighting = false
 end
+QS.fight = function(why) fight(why) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
 -- again. Answers true, or false and why.
 local function walk(place, there, what)
