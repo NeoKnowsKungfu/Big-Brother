@@ -209,7 +209,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Loot Sifter (all your gear and your mules' in one list to search and filter) and Outfit Suggestions; the Tinkering Guide" },
-				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies and Lazy Mode; ConQUESTS; the bank and your character" },
+				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -647,7 +647,7 @@ local PAGES = {
 				buttons({ "daily_npc", "Go to NPC" }, { "daily_spot", "Go Hunt" }, { "daily_done", "Mark Done" }, { "daily_hide", "Hide" },
 					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
 				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_here", "Save Where I Stand" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
-				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
+				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.button{ id = "lazy_all", text = "Do All Ready" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
 					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
@@ -1201,7 +1201,9 @@ local function refresh()
 		win:get("fellow_lines").rows = #F.lines > 0 and F.lines or { { F.lines_at and "Nothing yet..." or "Press List Groups to see the open fellowships." } }
 	end
 	set("lazy", "text", Z.on and "Lazy Mode: On" or "Lazy Mode: Off")
-	set("lazy_status", "text", Z.on and Z.status or "Talks to the NPC, hunts until the task is done, hands it in.")
+	set("lazy_all", "text", Z.all_on and "Do All Ready: On" or "Do All Ready")
+	set("lazy_status", "text", (Z.all_on and Z.all_status and ("Do All Ready, " .. Z.all_status .. (Z.on and (": " .. Z.status) or ""))) or (Z.on and Z.status)
+		or "Talks to the NPC, hunts until the task is done, hands it in. Do All Ready does every ready one it can by itself.")
 	set("death_status", "text", D.status ~= "" and D.status or C.S.body ~= nil and "Your last body's place is known" or "Recover Body asks the game where you last died")
 	local function at(p)
 		if p == nil then
@@ -3519,6 +3521,9 @@ local CLICKS = {
 		fill_editor(picked_guide)
 		draft.shown_place = draft.place_words
 		open_editor()
+	end,
+	lazy_all = function()
+		Z.all(Q)
 	end,
 	lazy = function()
 		if Z.on then

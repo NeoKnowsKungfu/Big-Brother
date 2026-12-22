@@ -365,7 +365,7 @@ do local Qs=require("quests");local b;for _,k in ipairs(Qs.KNOWN) do if k.key=="
 local Qs=require("quests");MYQ={'darshmaulkilled - 4 solves ('..(os.time()-3600*5)..')"Kill the warlord" -1 72000','icegianttask - 2 solves ('..(os.time()-80000)..')"Ice" -1 72000','somethingdaily - 1 solves ('..(os.time()-100)..')"" -1 72000','onceonly - 1 solves (1700000000)"x" 1 72000','pickup - 3 solves ('..os.time()..')"" -1 0'}
 click("daily_read");pump(15);local rows=N("dailies").rows;local function row(n) for i,r in ipairs(rows) do if r[1].text==n then return r,i end end end
 ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill task"))==1,"ready first");ok(row("Aimaru Fort: Darshmaul")[2]:find("in 14h 5",1,true) or row("Aimaru Fort: Darshmaul")[2]:find("in 15h",1,true),"timer");ok(row("somethingdaily") and not row("onceonly") and not row("pickup"),"others by their timers");ok(Qs.status:find("3 timers"),"status")
-ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 115 coins, 35 MMD, 3.0B XP","home count (John Loop's 100 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
+ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 165 coins, 35 MMD, 3.0B XP","home count (John Loop's 150 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
 local _,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");pump(20);ok(has("Travelling to Vovran") and has("You are at Vovran") and C.job==nil,"go to npc")
 _,i=row("somethingdaily");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");ok(has("doesn't know where that NPC is yet"),"no npc yet");W[2].position={cell=9,x=1,y=1,z=1};SEL=W[2];click("daily_set_npc");click("daily_set_spot");S.set("Route","a.nav");pump(14);click("daily_set_route");pump(3);S.set("Route","");pump(14);LOG={};click("daily_npc");pump(20);ok(has("You are at Pal"),"saved npc");click("daily_spot");pump(20);ok(S.saved.Route=="a.nav","route set with the spot");S.set("Route","")
 -- Save Where I Stand: a quest's place found elsewhere than the data says (Sir Bellas' entrance, in the
@@ -1369,5 +1369,15 @@ ok(not r3:find("Mosswart Camp",1,true) and r3:find("Hunter's Leap",1,true) and r
 game.player.level=olv
 local hb;for _,k in ipairs(Dq.KNOWN) do if k.key=="hellbovines" then hb=k end end;ok(hb and hb.words[1]=="hellbovine","Hell Bovines kill task known by its server name")
 Dq.flag,QSj.run,QSj.find=ofl,orun,ofind end
+-- Do All Ready: the ready dailies Lazy Mode can do by itself, one after another; the rest left.
+do local Za=require("lazy");local os_start=Za.start;local ORDER={}
+local L={{key="a",name="Coin KT A",ready=true,npc={ns=1,ew=1},spot={ns=1,ew=2},who="Emissary A"},{key="b",name="Coin KT B",ready=true,npc={ns=1,ew=1},who="Emissary B"},
+	{key="c",name="Coin KT C",ready=false,npc={ns=1,ew=1},spot={ns=1,ew=2},who="Emissary C"},{key="d",name="Coin KT D",ready=true,npc={ns=2,ew=2},spot={ns=2,ew=3},person="Emissary D"},{key="k",name="kills",ready=true,count="5 / 10"}}
+local Qa={list=function() return L end,find=function(k) for _,e in ipairs(L) do if e.key==k then return e end end end}
+ok(Za.alone(L[1]) and not Za.alone(L[2]) and Za.alone(L[4]) and not Za.alone(L[5]),"Do All Ready: a task with its giver and kill spot saved can be done alone; one with no spot, or a count, can't")
+Za.start=function(Q,e) ORDER[#ORDER+1]=e.key;Za.on=true;C.spawn("fake",function() task.sleep(3000);e.ready=false;Za.on=false end) end
+Za.all(Qa);pump(80);ok(table.concat(ORDER,",")=="a,d" and not Za.all_on and has("Do All Ready finished: 2 of 2 done"),"Do All Ready: the ready ones done in turn: "..table.concat(ORDER,","))
+L[1].ready,L[4].ready=false,false;LOG={};Za.all(Qa);pump(10);ok(has("Nothing ready that Lazy Mode can do by itself") and not Za.all_on,"Do All Ready: nothing to do said")
+Za.start=os_start end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

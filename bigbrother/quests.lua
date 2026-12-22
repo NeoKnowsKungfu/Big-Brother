@@ -48,9 +48,9 @@ Q.KNOWN = {
 	{ key = "dragons", name = "Dragon culling", words = { "dragoncull", "alessia" }, hours = 20,
 		-- `person`: a word of their name, to look for where the place is only near.
 		who = "Alessia Renault, crater near Arwic 34.0N 56.5E", npc = { ns = 34.0, ew = 56.5 }, person = "Alessia" },
-	-- John Loop: 100 Conquest Coins and up to 3B XP (Conquest's patch notes, May 2026), every 20 hours. Where it's
+	-- John Loop: 150 Conquest Coins (raised from 100 in July 2026) and up to 3B XP, every 20 hours. Where it's
 	-- handed in isn't in any data Big Brother has: saved the first time (Save Selected NPC, or Save Where I Stand).
-	{ key = "johnloop", name = "John Loop (100 coins)", words = { "johnloop" }, hours = 20,
+	{ key = "johnloop", name = "John Loop (150 coins)", words = { "johnloop" }, hours = 20,
 		who = "a chain of quests; Whispers Beneath the Earth can stand in for the Oubliette of Mhoire" },
 	-- The Secret Cow Level (the northwest Direlands; Conquest's own, so in no data Big Brother has): the task giver is
 	-- saved the first time (Save Selected NPC), the hunting spot with Save Spot Here; then Lazy Mode does it.

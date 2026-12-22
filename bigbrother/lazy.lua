@@ -456,6 +456,95 @@ function Z.start(Q, e, again)
 	end)
 end
 
+-- Whether Lazy Mode can do a daily by itself: it has a script, or it is a task with its giver's place and a kill spot
+-- saved (a boss: his place). Counts (kills toward a task) are not dailies of their own.
+function Z.alone(e)
+	if e == nil or e.count ~= nil then
+		return false
+	end
+	if e.key == "johnloop" or require("qscript").find(e.name or "") ~= nil then
+		return true
+	end
+	return e.npc ~= nil and (e.spot ~= nil or e.boss ~= nil) and (e.person ~= nil or (e.who or "") ~= "")
+end
+
+-- Do All Ready: every ready daily Lazy Mode can do by itself, one after another (coin kill tasks among them). A
+-- daily Lazy Mode stops on (refused, hunting stopped) is left and the next one done.
+Z.all_on = false
+function Z.all(Q)
+	if Z.all_on then
+		Z.all_on = false
+		Z.stop()
+		local QS = require("qscript")
+		if QS.running ~= nil then
+			QS.stop()
+		end
+		local J = require("johnloop")
+		if J.running then
+			J.stop()
+		end
+		C.say("Do All Ready off.")
+		Z.changed = true
+		return
+	end
+	Z.all_on = true
+	Z.changed = true
+	C.spawn("lazyall", function()
+		local todo = {}
+		for _, e in ipairs(Q.list(false)) do
+			C.breathe(2)
+			if e.ready and Z.alone(e) then
+				todo[#todo + 1] = e
+			end
+		end
+		if #todo == 0 then
+			Z.all_on = false
+			Z.changed = true
+			C.say("Nothing ready that Lazy Mode can do by itself. For a kill task, select its giver and press Save Selected NPC, then stand where its monsters are and press Save Kill Spot Here.")
+			return
+		end
+		C.say("Do All Ready: %d dailies (%s). Press Do All Ready again to stop.", #todo, table.concat((function()
+			local n = {}
+			for _, e in ipairs(todo) do
+				n[#n + 1] = e.name
+			end
+			return n
+		end)(), ", "))
+		local QS, J = require("qscript"), require("johnloop")
+		local done = 0
+		for i, e in ipairs(todo) do
+			if not Z.all_on then
+				break
+			end
+			Z.all_status = string.format("%d of %d: %s", i, #todo, e.name)
+			Z.changed = true
+			Z.start(Q, e)
+			task.sleep(2000)
+			-- Over once nothing of it has run for 5 s (Lazy Mode goes back to hunting by itself when told the task
+			-- isn't done yet, after a moment off).
+			local idle = 0
+			while Z.all_on and idle < 5 do
+				task.sleep(1000)
+				if Z.on or QS.running ~= nil or J.running or C.job ~= nil then
+					idle = 0
+				else
+					idle = idle + 1
+				end
+			end
+			local now = Q.find(e.key)
+			if now ~= nil and not now.ready then
+				done = done + 1
+			end
+		end
+		local was = Z.all_on
+		Z.all_on, Z.all_status = false, nil
+		Z.changed = true
+		if was then
+			C.say("Do All Ready finished: %d of %d done.", done, #todo)
+		end
+	end)
+end
+
 function Z.stop()
 	if Z.on then
 		untarget()

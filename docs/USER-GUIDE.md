@@ -607,6 +607,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Staff of Fire), Skeleton Fort (Axe Head Helm), Castle of Baron Nuvillus (Crown of Bone) and Bellig Tower Base
   (Hammer of Lightning). The rest (Colier, Glenden Wood, Eastham, Dryreach and the others with keys, rescues or
   several dungeons) are by hand for now. Each is also under Quests as its own script. Do It All again stops it.
+- **Do All Ready** (beside Lazy Mode): every ready daily Lazy Mode can do by itself, one after another: those
+  with a script, and kill tasks with their giver saved (Save Selected NPC) and a kill spot saved (Save Kill Spot
+  Here). One Lazy Mode stops on (the giver refuses, hunting stops) is left and the next one done. Press it again
+  to stop. This is how the **coin kill tasks** run: Viridian Rise (3, every 4 hours, 10 coins each), the Fort of
+  Despair camp (5 a day), Hoshino, Frozen Valley, Rynthid Plains, Neftet and Tou-Tou. The wiki names no givers
+  or places for most of them, so set each up once: type its name under New daily and press Add (one daily per
+  giver), then by the giver Save Selected NPC, and where its monsters are Save Kill Spot Here. ConQUESTS lists
+  them with what they pay.
 - **Hell Bovines kill task:** its timer is shown by name. Its task giver at the Secret Cow Level is Conquest's
   own: walk to them once, click them, press Save Selected NPC, and Save Spot Here where you hunt; then Lazy Mode
   runs it like any kill task.

@@ -1,3 +1,8 @@
+# 2.20.0: Do All Ready for the coin kill tasks (Big Brother 2.20.0, Tank 0.3.0+bb107)
+- New: Conquest > Dailies > Do All Ready, beside Lazy Mode, does every ready daily Lazy Mode can do by itself, one after another: those with a script, and kill tasks with their giver and kill spot saved. Press it again to stop.
+- New: ConQUESTS lists the kill tasks that pay Conquest Coins: Viridian Rise (3, every 4 hours, 10 coins each), the Fort of Despair camp (5 a day), Hoshino, Frozen Valley, Rynthid Plains, Neftet and Tou-Tou. Set each giver up once (New daily, Save Selected NPC, Save Kill Spot Here) and Do All Ready runs them.
+- The John Loop pays 150 coins (raised from 100 in July); the Dailies and ConQUESTS say so.
+
 # 2.19.2: Pyreal 0.5.5 (Big Brother 2.19.2, Tank 0.3.0+bb107)
 - The setup now installs Pyreal 0.5.5 and offers it when yours is older. Pyreal 0.5.3 to 0.5.5 add nothing new for plugins (the plugin API is unchanged), but their fixes help Tank as it is: walks keep clear of known traps, a stuck busy hourglass ends by itself, and a meta's watchdog counts walking indoors.
 
