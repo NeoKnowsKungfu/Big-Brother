@@ -622,6 +622,18 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   or places for most of them, so set each up once: type its name under New daily and press Add (one daily per
   giver), then by the giver Save Selected NPC, and where its monsters are Save Kill Spot Here. ConQUESTS lists
   them with what they pay.
+- **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
+  "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
+  to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set
+  **Channels to listen to** (Global, Allegiance, Fellowship to start). Each callout has a name, its words
+  (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
+  Save. With no steps of its own the daily is done as Lazy Mode does it (Darshmaul has a script; others need
+  their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
+  script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
+  **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.
+  It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
+  or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
+  Fight everything on the way choice is used.
 - **Hell Bovines kill task:** its timer is shown by name. Its task giver at the Secret Cow Level is Conquest's
   own: walk to them once, click them, press Save Selected NPC, and Save Spot Here where you hunt; then Lazy Mode
   runs it like any kill task.

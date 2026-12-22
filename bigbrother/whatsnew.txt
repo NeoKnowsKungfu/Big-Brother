@@ -1,3 +1,6 @@
+# 2.22.0: Callouts (Big Brother 2.22.0, Tank 0.3.0+bb108)
+- New: Conquest > Callouts. When someone calls a daily on Global, Allegiance or Fellowship ("Darsh", "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily (its own steps, or as Lazy Mode does it), takes you back to where you were and hunts again. Off until you tick Answer callouts in chat; words, channels, steps and the daily of each are yours to change.
+
 # 2.21.0: Fight everything on the way, per daily (Big Brother 2.21.0, Tank 0.3.0+bb108)
 - New: Conquest > Dailies > Fight everything on the way (the selected daily): each daily keeps its own choice, which Lazy Mode and Do All Ready use for its quest script (the John Loop's scripts follow the John Loop's) and its kill task walks. A daily you haven't chosen for follows Quests' own setting.
 - Fight everything on the way now also fights an archer or a mage hitting you from range (it counted only monsters within 6 m).

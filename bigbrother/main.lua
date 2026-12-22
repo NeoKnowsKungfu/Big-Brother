@@ -46,6 +46,7 @@ local MU = require("mule")
 local EN = require("enlighten")
 local SO = require("society")
 local QS = require("qscript")
+local CO = require("callouts")
 local UP = require("update")
 C.on_tank = function(st)
 	WD.seen(st)
@@ -63,7 +64,7 @@ local win, portable
 -- Which tab each page is on, set as the window is built.
 local PAGE = {}
 -- What the player has typed or picked and not yet used.
-local typed = { mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
+local typed = { cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
@@ -209,7 +210,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Loot Sifter (all your gear and your mules' in one list to search and filter) and Outfit Suggestions; the Tinkering Guide" },
-				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); ConQUESTS; the bank and your character" },
+				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Callouts; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -653,6 +654,15 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
+			box("Callouts",
+				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
+				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "Global, Allegiance, Fellowship" },
+				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily", width = 26 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
+				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
+				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
+				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }),
+				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
+				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
@@ -1213,6 +1223,21 @@ local function refresh()
 		set("daily_fight_note", "text", ce == nil and "Select a daily to choose for it." or v == nil
 			and ("For " .. ce.name .. ": as Quests' setting (" .. (C.S.qs_fight_all == true and "on" or "off") .. ") until you choose.")
 			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
+	end
+	if CO.changed then
+		CO.changed = false
+		local rows = {}
+		for _, r in ipairs(CO.cfg().rules) do
+			local e = Q.find(r.daily or "")
+			rows[#rows + 1] = { r.on ~= false and "On" or "Off", r.name or "", r.words or "", e and e.name or tostring(r.daily or ""),
+				r.last and os.date("%H:%M", r.last) or "" }
+		end
+		set_rows("cl_list", #rows > 0 and rows or { { "", "No callouts yet", "", "", "" } })
+		local lines = {}
+		for _, l in ipairs(CO.log) do
+			lines[#lines + 1] = { l }
+		end
+		set_rows("cl_log", #lines > 0 and lines or { { CO.cfg().on and "Listening." or "Off: tick Answer callouts in chat to listen." } })
 	end
 	set("death_status", "text", D.status ~= "" and D.status or C.S.body ~= nil and "Your last body's place is known" or "Recover Body asks the game where you last died")
 	local function at(p)
@@ -3532,6 +3557,80 @@ local CLICKS = {
 		draft.shown_place = draft.place_words
 		open_editor()
 	end,
+	cl_save = function()
+		local name = (string.gsub(typed.cl_name or "", "^%s*(.-)%s*$", "%1"))
+		if name == "" then
+			C.say("Callouts: give it a name first.")
+			return
+		end
+		local c = CO.cfg()
+		local r = nil
+		for _, x in ipairs(c.rules) do
+			if string.lower(x.name or "") == string.lower(name) then
+				r = x
+			end
+		end
+		local made = r == nil
+		r = r or { on = true }
+		r.name, r.words, r.steps = name, typed.cl_words or "", typed.cl_steps or ""
+		if Q.chosen ~= nil then
+			r.daily = Q.chosen
+		end
+		if made then
+			c.rules[#c.rules + 1] = r
+		end
+		C.save()
+		CO.changed = true
+		local d = Q.find(r.daily or "")
+		C.say("Callouts: %s %s (daily: %s).", name, made and "added" or "saved", d and d.name or "none: select one in Dailies and Save again")
+	end,
+	cl_flip = function()
+		local r = CO.cfg().rules[SUP.cl_pick or 0]
+		if r == nil then
+			C.say("Callouts: select one first.")
+			return
+		end
+		r.on = r.on == false
+		C.save()
+		CO.changed = true
+	end,
+	cl_remove = function()
+		local c = CO.cfg()
+		local r = c.rules[SUP.cl_pick or 0]
+		if r == nil then
+			C.say("Callouts: select one first.")
+			return
+		end
+		table.remove(c.rules, SUP.cl_pick)
+		SUP.cl_pick = nil
+		C.save()
+		CO.changed = true
+		C.say("Callouts: %s removed.", r.name or "?")
+	end,
+	cl_here = function()
+		local p = game.player.position
+		if p == nil or p.cell == nil then
+			return
+		end
+		local step = string.format("go 0x%08X %.2f %.2f %.2f", p.cell, p.x or 0, p.y or 0, p.z or 0)
+		local cur = typed.cl_steps or ""
+		typed.cl_steps = cur == "" and step or (cur .. "; " .. step)
+		set("cl_steps", "value", typed.cl_steps)
+	end,
+	cl_test = function()
+		local r = CO.cfg().rules[SUP.cl_pick or 0]
+		if r == nil then
+			C.say("Callouts: select one first.")
+			return
+		end
+		local no = CO.blocked(r)
+		if no ~= nil and not string.find(no, "minutes ago", 1, true) and not string.find(no, "timer", 1, true) then
+			C.say("Callouts: %s can't go now: %s.", r.name, no)
+			return
+		end
+		CO.busy = r.name
+		C.spawn("callout", function() CO.answer(r) end)
+	end,
 	lazy_all = function()
 		Z.all(Q)
 	end,
@@ -3722,6 +3821,16 @@ C.on("ui.selected", function(e)
 	elseif e.id == "metas" then
 		K.pick(row)
 		shown["main.metas.selected"] = row
+	elseif e.id == "cl_list" then
+		SUP.cl_pick = row
+		shown["main.cl_list.selected"] = row
+		local r = CO.cfg().rules[row or 0]
+		if r ~= nil then
+			typed.cl_name, typed.cl_words, typed.cl_steps = r.name or "", r.words or "", r.steps or ""
+			set("cl_name", "value", typed.cl_name)
+			set("cl_words", "value", typed.cl_words)
+			set("cl_steps", "value", typed.cl_steps)
+		end
 	elseif e.id == "dailies" then
 		Q.chosen = Q.shown and Q.shown[row or 0]
 		shown["main.dailies.selected"] = row
@@ -3964,6 +4073,17 @@ C.on("ui.changed", function(e)
 	elseif id == "lazy_leash" then
 		C.S.lazy_leash = e.value
 		C.save()
+	elseif id == "cl_on" then
+		CO.cfg().on = e.value == true
+		C.save()
+		CO.changed = true
+		C.say("Callouts: %s.", e.value == true and "listening to " .. tostring(CO.cfg().channels) or "off")
+	elseif id == "cl_channels" then
+		CO.cfg().channels = e.value or ""
+		C.save()
+	elseif id == "cl_name" or id == "cl_words" or id == "cl_steps" then
+		typed[id] = e.value or ""
+		shown["main." .. id .. ".value"] = e.value
 	elseif id == "daily_fight" then
 		local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
 		if ce == nil then

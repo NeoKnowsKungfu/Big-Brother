@@ -1404,5 +1404,24 @@ QSd.fight_all=false;ME.health={current=85,max=100};ok(not QSd.attacked(),"run pa
 QSd.fight_all=nil;game.world.first=og;ME.health=oh
 fire("ui.changed",{id="daily_fight",value=false});pump(3);ok(C.S.daily_fight.johnloop==false,"per daily: and off again")
 C.S.daily_fight=nil;Qd.chosen=oc;Qd.find=of end
+-- Callouts: a daily called on a channel you listen to is answered at once; then back, and hunting again.
+do local CO=require("callouts");local Qc=require("quests");local Zc=require("lazy");local Tc=require("tank")
+C.S.callouts=nil;local c=CO.cfg();ok(#c.rules==4 and not c.on,"callouts: four to start with (Darsh, FO down, Books, Ice Giants), off until turned on")
+local G=function(w,t) return "["..w.."] <Tell:IIDString:1:Bob>Bob<\\Tell> says, \""..t.."\"" end
+ok(CO.match(G("Global","Darsh down at Aimaru!"))~=nil and CO.match(G("Global","Darsh down at Aimaru!")).name=="Darsh","callouts: Darsh heard on Global")
+ok(CO.match(G("Trade","Darsh down"))==nil,"callouts: not on a channel you don't listen to")
+ok(CO.match(G("Allegiance","FO down")).name=="FO down" and CO.match(G("Global","selling notebooks"))==nil and CO.match(G("Global","books up")).name=="Books","callouts: whole words only")
+local of,ostart,ohunt=Qc.find,Zc.start,Tc.hunt;local started,hunted={},0
+local E={key="aimaru",name="Aimaru Fort: Darshmaul",ready=true}
+Qc.find=function(k) if k=="aimaru" then return E end return of(k) end
+Zc.start=function(Q,e) started[#started+1]=e.key;Zc.on=true;C.spawn("fake",function() task.sleep(2000);E.ready=false;Zc.on=false end) end
+Tc.hunt=function() hunted=hunted+1 end
+C.tank.mode="hunting";c.on=true;LOG={}
+fire("chat.line",{text=G("Global","Darsh is down"),kind="channel"});pump(40)
+ok(started[1]=="aimaru" and hunted==1 and CO.busy==nil and has("Darsh: done"),"callouts: heard, the daily done, hunting again after: "..table.concat(started,","))
+LOG={};fire("chat.line",{text=G("Global","Darsh is down again"),kind="channel"});pump(5)
+ok(#started==1 and has("not answered"),"callouts: not again while its daily is on its timer")
+c.on=false;LOG={};fire("chat.line",{text=G("Global","Books"),kind="channel"});pump(5);ok(#started==1 and not has("Callouts"),"callouts: off, nothing heard")
+Qc.find,Zc.start,Tc.hunt=of,ostart,ohunt;C.tank.mode="stopped";C.S.callouts=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
