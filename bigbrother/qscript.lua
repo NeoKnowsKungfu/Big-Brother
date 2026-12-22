@@ -550,12 +550,49 @@ function QS.dungeon_spot(at)
 	local ok, b = pcall(function() return require("stalk").is_building(math.floor(at.cell / 0x10000)) end)
 	return not (ok and b)
 end
--- The nearest monster named `part` within `radius` of `home`, or nil.
-local function near_home(part, home, radius)
+-- Every spot the monsters an item drops from are placed (questdata/spots.txt, from the game's data), by name: in
+-- some dungeons they stand far apart (Tusker Crimsonback's four over 139 m), so the step goes round them all.
+local SPOTS = nil
+function QS.spots_for(part, at)
+	if SPOTS == nil then
+		SPOTS = {}
+		local ok, text = pcall(function() return files.package("questdata/spots.txt") end)
+		for line in string.gmatch(ok and text or "", "[^\n]+") do
+			C.breathe(1)
+			local name, rest = string.match(line, "^([^#\t][^\t]*)\t(.+)$")
+			if name ~= nil then
+				local list = {}
+				for c, x, y, z in string.gmatch(rest, "(0x%x+) (%S+) (%S+) ([^;%s]+)") do
+					list[#list + 1] = { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+				end
+				SPOTS[low(name)] = list
+			end
+		end
+	end
+	local out = {}
+	for _, p in ipairs(SPOTS[low(part or "")] or {}) do
+		if at == nil or at.cell == nil or math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000) then
+			out[#out + 1] = p
+		end
+	end
+	if #out == 0 and at ~= nil then
+		out[1] = at
+	end
+	return out
+end
+-- The nearest monster named `part` within `radius` of any of `homes` (a list of spots, or one), or nil.
+local function near_home(part, homes, radius)
+	if homes ~= nil and homes.cell ~= nil then
+		homes = { homes }
+	end
 	local ok, list = pcall(function() return game.world:find({ name_contains = part, monster = true, sort = "distance", within = 500 }) end)
 	for _, o in ipairs(ok and list or {}) do
-		if name_has(o.name, part) and QS.dist(o.position, home) <= radius then
-			return o
+		if name_has(o.name, part) then
+			for _, h in ipairs(homes or {}) do
+				if QS.dist(o.position, h) <= radius then
+					return o
+				end
+			end
 		end
 	end
 	return nil
@@ -576,14 +613,30 @@ local function seeker(part, home, radius)
 		end
 		busy_at = os.clock()
 		if radius ~= nil and home ~= nil then
-			-- Only the ones at the spot; none there, back to it to wait for them.
-			local m = near_home(part, home, radius)
+			-- Only the ones at their spots; none there, on to the next spot (round them in turn) to wait for them.
+			local homes = home.cell ~= nil and { home } or home
+			local m = near_home(part, homes, radius)
 			if m ~= nil and (m:distance() or 0) > 12 then
-				tell("going to the %s %d m off, at the spot.", m.name, math.floor(m:distance() or 0))
+				tell("going to the %s %d m off, at its spot.", m.name, math.floor(m:distance() or 0))
 				QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
-			elseif m == nil and QS.dist(game.player.position, home) > 10 then
-				tell("back to the spot to wait for the %s.", part)
-				QS.walk(home, function() return QS.dist(game.player.position, home) <= 6 end, part)
+			elseif m == nil then
+				-- The spot after the nearest (with one spot, it: back there to wait).
+				local near_i, near_d = 1, math.huge
+				for i, h in ipairs(homes) do
+					local d = QS.dist(game.player.position, h)
+					if d < near_d then
+						near_i, near_d = i, d
+					end
+				end
+				local to = homes[near_i]
+				if near_d <= 10 then
+					if #homes == 1 then
+						return
+					end
+					to = homes[near_i % #homes + 1]
+				end
+				tell(#homes > 1 and "no %s at this spot: on to the next of its %d." or "back to the spot to wait for the %s.", part, #homes)
+				QS.walk(to, function() return QS.dist(game.player.position, to) <= 6 or near_home(part, homes, radius) ~= nil end, part)
 			else
 				return
 			end
@@ -692,6 +745,7 @@ function DO.collect(s)
 		return true
 	end
 	local spot = QS.dungeon_spot(s.at)
+	local spots = spot and QS.spots_for(s.b, s.at) or nil
 	if spot then
 		-- Straight to where the ones with the item stand (fighting whatever comes at you on the way).
 		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
@@ -726,7 +780,8 @@ function DO.collect(s)
 	end
 	local looked, began = {}, os.clock()
 	local patrol_looked = nil
-	local seek = seeker(s.b, s.at, spot and 30 or nil)
+	-- (Round its spots, 20 m about each; one spot alone, 30 m about it.)
+	local seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
 		task.sleep(1500)
 		if patrol and os.clock() - (patrol_looked or began) > 10 then

@@ -1554,7 +1554,12 @@ POS={cell=0x57490210,x=10,y=-150,z=0};LOG={}
 task.spawn(function() QSs.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at=spot,line="collect"}) end);pump(4)
 ok(walks[1]==spot and not roam and has("where the ones with it spawn"),"spot: straight to where the tusk ones spawn, no patrol of the whole dungeon")
 POS={cell=0x57490110,x=140,y=-110,z=0};walks={};now=now+10;pump(12)
-ok(walks[1]==spot and #walks>=1,"spot: an ordinary Male Tusker 120 m off isn't gone after; back to the spot to wait")
+ok(walks[1]~=nil and walks[1]~=far.position and QSs.dist(walks[1],spot)<=20,"spot: an ordinary Male Tusker 120 m off isn't gone after; back to the spots to wait")
+local cr=QSs.spots_for("Tusker Crimsonback",{cell=0x5B4601FF,x=0,y=0,z=0});local wide=0;for _,a in ipairs(cr) do for _,b in ipairs(cr) do wide=math.max(wide,QSs.dist(a,b)) end end
+ok(#cr==4 and wide>100,"spots: Tusker Crimsonback's four tusk ones, over 100 m apart, all known: "..#cr..", "..math.floor(wide).." m")
+-- at one spot with none about: on to the next of them
+POS={cell=cr[1].cell,x=cr[1].x,y=cr[1].y,z=cr[1].z};walks={};local seek=QSs.seeker("Tusker Crimsonback",cr,20);seek();now=now+10;seek()
+ok(walks[1]~=nil and QSs.dist(walks[1],cr[1])>1 and (walks[1]==cr[2] or walks[1]==cr[3] or walks[1]==cr[4]),"spots: none at this one, on to the next")
 QSs.stopping=true;pump(4);QSs.stopping=false
 automation,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank=oa,ow,opos,ot,of,oat end
 print("pass",pass,"fail",fail)

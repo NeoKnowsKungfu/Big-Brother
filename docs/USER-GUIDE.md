@@ -641,8 +641,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next
   starts at the first again.
   A tusk or pincer drops only from the few monsters placed for it, at the far end of the dungeon by its Surface
-  portal: a collect step goes straight there (fighting whatever comes at you on the way), hunts only within 30 m
-  of there, loots their bodies in one go, and waits there for them to spawn again until the item drops.
+  portal (in a few dungeons, at several spots far apart): a collect step goes straight there (fighting whatever
+  comes at you on the way), hunts only those about their spots, going round the spots in turn, loots their bodies
+  in one go, and waits for them to spawn again until the item drops.
   Inside a dungeon, every kill step (and a collect step with no spot) uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
   area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
   buffs. Once a fight is over, Big Brother loots every corpse of the step's monster in the area in one go (the
