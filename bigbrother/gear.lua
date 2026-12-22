@@ -894,14 +894,14 @@ function G.open()
 	if s.set == nil and G.char ~= nil and G.char.fight ~= nil then
 		cur = N.SETS[SET_FOR[G.char.fight.role]] or cur
 	end
-	win = ui.window{ id = "gear", title = "Gear Builder", width = 130, height = 74, resizable = true,
+	win = C.ui_window{ id = "gear", title = "Gear Builder", width = 130, height = 74, resizable = true,
 		ui.label{ id = "gb_who", text = G.summary(), color = "#8FC7F0" },
 		ui.row{ ui.button{ id = "gb_read", text = "Read Character and Gear" }, ui.button{ id = "gb_outfit", text = "Suggest My Outfit" }, ui.button{ id = "gb_sifter", text = "Loot Sifter" },
 			ui.label{ id = "gb_status", text = G.status, grow = 1 } },
 		ui.label{ text = "Suggest My Outfit: reads everything you wear and carry (and what your mules hold) and picks the best piece for each slot for what this list wants.", color = "#A8A29A" },
 		ui.list{ id = "gb_list", columns = { { title = "", grow = 0 }, { title = "Kind", grow = 1 }, { title = "Building towards", grow = 3 },
 			{ title = "You wear now", grow = 2 }, { title = "Why", grow = 3 } }, rows = G.list(), height = 16 },
-		ui.row{ ui.button{ id = "gb_toggle", text = "Turn On/Off" }, ui.number{ id = "gb_n", text = "Its number", value = 1, min = 0, max = 100000, step = 1 },
+		ui.row{ ui.button{ id = "gb_toggle", text = "Turn On/Off" }, C.ui_number{ id = "gb_n", text = "Its number", value = 1, min = 0, max = 100000, step = 1 },
 			ui.choice{ id = "gb_set", text = "Armor set", options = names, value = cur }, ui.button{ id = "gb_mine_remove", text = "Remove Mine" } },
 		ui.group{ title = "Legendary cantrips: what you wear, and what you're still looking for",
 			ui.row{ ui.choice{ id = "gb_cshow", text = "Show", options = G.CSHOW, value = G.cshow },
@@ -919,8 +919,8 @@ function G.open()
 		ui.group{ title = "Add your own (for anything Big Brother doesn't know yet)",
 			ui.row{ ui.choice{ id = "gb_kind", text = "", options = KINDS, value = typed.kind },
 				ui.input{ id = "gb_words", text = "Words", value = "", placeholder = "Legendary Void, Shadow, ...", grow = 1 },
-				ui.number{ id = "gb_key", text = "Property", value = typed.key, min = 1, max = 999999999, step = 1 },
-				ui.number{ id = "gb_value", text = "At least / set", value = typed.n, min = 0, max = 100000000, step = 1 } },
+				C.ui_number{ id = "gb_key", text = "Property", value = typed.key, min = 1, max = 999999999, step = 1 },
+				C.ui_number{ id = "gb_value", text = "At least / set", value = typed.n, min = 0, max = 100000000, step = 1 } },
 			ui.row{ ui.choice{ id = "gb_where", text = "On", options = WHERES, value = typed.where }, ui.button{ id = "gb_add", text = "Add" },
 				ui.label{ text = "Property numbers: see Edit Rules' list, e.g. 370 damage rating, 28 armor level.", color = "#A8A29A", grow = 1 } } },
 		ui.group{ title = "Make a loot profile of what is turned on",

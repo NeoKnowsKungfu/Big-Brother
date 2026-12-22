@@ -342,7 +342,7 @@ function S.open()
 		win:show()
 		return
 	end
-	win = ui.window{ id = "scan", title = "Item Scan: your gear, trade bots, chests, vendors", width = 190, height = 54, resizable = true,
+	win = C.ui_window{ id = "scan", title = "Item Scan: your gear, trade bots, chests, vendors", width = 190, height = 54, resizable = true,
 		ui.label{ text = "Scan My Gear: everything you wear and carry. Scan: a trade bot's items (open a trade), a chest or a vendor. Click an item to see all about it below; Save Report writes the list to a file.", color = DIM },
 		ui.row{ ui.button{ id = "sc_mine", text = "Scan My Gear" }, ui.button{ id = "sc_go", text = "Scan" }, ui.button{ id = "sc_exam", text = "Examine Selected" }, ui.button{ id = "sc_select", text = "Select in Game" },
 			ui.button{ id = "sc_save", text = "Save Report" }, ui.button{ id = "sc_close", text = "Close" }, ui.label{ id = "sc_status", text = S.status, grow = 1 } },

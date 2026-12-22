@@ -222,7 +222,7 @@ function F.open()
 		win:show()
 		return
 	end
-	win = ui.window{ id = "sifter", title = "Loot Sifter", width = 190, height = 76, resizable = true,
+	win = C.ui_window{ id = "sifter", title = "Loot Sifter", width = 190, height = 76, resizable = true,
 		ui.label{ text = "Every piece read: what you wear, your packs, each mule's (log in on it and Scan My Gear once) and a trade's (Item Scan). Sift it below; click one for all of it. Suggest Outfit builds from this list.", color = DIM },
 		ui.row{ ui.button{ id = "sf_scan", text = "Scan My Gear" }, ui.button{ id = "sf_suggest", text = "Suggest Outfit" }, ui.button{ id = "sf_select", text = "Select in Game" },
 			ui.button{ id = "sf_save", text = "Save Report" }, ui.button{ id = "sf_forget", text = "Forget This Place" }, ui.button{ id = "sf_close", text = "Close" },

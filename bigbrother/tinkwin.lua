@@ -194,7 +194,7 @@ function W.open()
 	for _, r in ipairs(TK.RULES) do
 		rules[#rules + 1] = ui.label{ text = r, color = DIM }
 	end
-	win = ui.window{ id = "tinker", title = "Tinkering Guide", width = 132, height = 46, resizable = true,
+	win = C.ui_window{ id = "tinker", title = "Tinkering Guide", width = 132, height = 46, resizable = true,
 		ui.label{ id = "tk_you", text = "", color = ACCENT },
 		ui.tabs{ id = "tk_tabs", selected = 1, grow = 1,
 			ui.group{ title = "Salvage",
@@ -203,7 +203,7 @@ function W.open()
 				ui.list{ id = "tk_salvage", columns = { { title = "Salvage", width = 18 }, { title = "Skill", width = 20 }, { title = "Goes on", width = 13 },
 					{ title = "Does", grow = 1 }, { title = "Chance", width = 7 } }, rows = {}, height = 14 },
 				ui.label{ id = "tk_salv_picked", text = "Click a salvage above to collect it when looting.", color = ACCENT },
-				ui.row{ ui.number{ id = "tk_salv_w", text = "Salvage items of workmanship at least", value = TK.loot_w or 7, min = 1, max = 10, step = 1 },
+				ui.row{ C.ui_number{ id = "tk_salv_w", text = "Salvage items of workmanship at least", value = TK.loot_w or 7, min = 1, max = 10, step = 1 },
 					ui.choice{ id = "tk_salv_to", text = "Into", options = W.INTO, value = W.into } },
 				ui.row{ ui.input{ id = "tk_salv_name", text = "New loot file's name", value = "", placeholder = "Void Wand Salvage", grow = 1 } },
 				ui.row{ ui.button{ id = "tk_salv_keep", text = "Collect This Salvage When Looting" }, ui.button{ id = "tk_salv_drop", text = "Stop Collecting It" } },
@@ -214,8 +214,8 @@ function W.open()
 				ui.row{ ui.button{ id = "tk_sel", text = "Plan Selected Item" }, ui.button{ id = "tk_read", text = "Read My Gear" },
 					ui.button{ id = "tk_packs", text = "Read My Packs" },
 					ui.label{ text = "Selected: any item you click (pack, trade window, ground).", color = DIM, grow = 1 } },
-				ui.row{ ui.number{ id = "tk_bag", text = "Your bags' workmanship", value = TK.bag_w, min = 1, max = 10, step = 1 },
-					ui.number{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
+				ui.row{ C.ui_number{ id = "tk_bag", text = "Your bags' workmanship", value = TK.bag_w, min = 1, max = 10, step = 1 },
+					C.ui_number{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
 					ui.button{ id = "tk_plan_btn", text = "Plan It" } },
 				ui.label{ id = "tk_note", text = "", color = ACCENT },
 				ui.list{ id = "tk_plan", columns = { { title = "#", width = 3 }, { title = "Salvage", width = 16 }, { title = "Does", width = 26 },
@@ -225,7 +225,7 @@ function W.open()
 				ui.label{ text = "The salvage the plan's worthwhile tinkers need, against the full bags you carry.", color = DIM },
 				ui.list{ id = "tk_shop", columns = { { title = "Salvage", width = 18 }, { title = "Skill", width = 20 }, { title = "Bags", width = 6 },
 					{ title = "You have", width = 18 }, { title = "Still need", grow = 1 } }, rows = {}, height = 8 },
-				ui.row{ ui.number{ id = "tk_loot_w", text = "Salvage items of workmanship at least", value = 7, min = 1, max = 10, step = 1 },
+				ui.row{ C.ui_number{ id = "tk_loot_w", text = "Salvage items of workmanship at least", value = 7, min = 1, max = 10, step = 1 },
 					ui.button{ id = "tk_keep", text = "Keep This Salvage When Looting" }, ui.button{ id = "tk_keep_off", text = "Stop" } },
 				ui.label{ id = "tk_keep_now", text = "", color = ACCENT },
 				ui.label{ text = "Loot rules: items of these materials are salvaged (your Ust makes the bags), and bags of them are kept.", color = DIM } },

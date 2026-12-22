@@ -264,7 +264,7 @@ local PAGES = {
 				tank("level"),
 				ui.toggle{ id = "buff_trust", text = "Always try the highest level you know, even if your skill is low for it", value = C.S.buff_trust },
 				ui.row{ ui.toggle{ id = "buff_wheels", text = "Training wheels: drop a level when a buff keeps failing", value = C.S.buff_wheels },
-					ui.number{ id = "buff_tries", text = "after (fails)", value = C.S.buff_tries, min = 1, max = 15, step = 1 } }),
+					C.ui_number{ id = "buff_tries", text = "after (fails)", value = C.S.buff_tries, min = 1, max = 15, step = 1 } }),
 			box("Protections and armor",
 				elements("Protections", "Prots"), elements("Armor banes", "Banes"),
 				tank_row("gear"),
@@ -390,7 +390,7 @@ local PAGES = {
 		for _, v in ipairs(VITALS) do
 			table.insert(marks, ui.row{
 				ui.toggle{ id = "support_" .. v[1], text = v[2], value = C.S.support[v[1]] },
-				ui.slider{ id = "mark_" .. v[1], text = "below %", value = 0, min = 0, max = 100, step = 1, grow = 1 } })
+				C.ui_slider{ id = "mark_" .. v[1], text = "below %", value = 0, min = 0, max = 100, step = 1, grow = 1 } })
 		end
 		return {
 			box("LFG",
@@ -411,7 +411,7 @@ local PAGES = {
 				ui.row{ ui.label{ id = "follow_who", text = "Click a member above", grow = 1 },
 					ui.button{ id = "follow_start", text = "Start Following" }, ui.button{ id = "unfollow", text = "Stop Following" } },
 				ui.row{ ui.label{ id = "follow_now", text = "", color = WARN, grow = 1 }, ui.button{ id = "follow_hunt", text = "Follow and Hunt" } },
-				ui.slider{ id = "follow_distance", text = "Keep within (m)", value = C.S.follow_distance, min = 2, max = 15, step = 1 }),
+				C.ui_slider{ id = "follow_distance", text = "Keep within (m)", value = C.S.follow_distance, min = 2, max = 15, step = 1 }),
 			box("Support",
 				tank("fellow"),
 				ui.row{ ui.label{ id = "mark_who", text = "Thresholds for everyone", color = ACCENT, grow = 1 },
@@ -460,7 +460,7 @@ local PAGES = {
 			box("Pets", tank("pets"),
 				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.choices.summon or "my mastery" } },
 				ui.row{ ui.toggle{ id = "pet_loot", text = "Pick up only essences of my mastery", value = X.tick("summon") },
-					ui.number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
+					C.ui_number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
 				hint("Tank summons only from essences of this mastery. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
 			box("Metas",
 				label("meta_status", ACCENT),
@@ -473,8 +473,8 @@ local PAGES = {
 				ui.toggle{ id = "bb_stick", text = "When it gets rough, stick with the nearest fellow and hunt with them", value = C.S.bb_stick ~= false },
 				ui.toggle{ id = "bb_move", text = "After dying twice in one place within the hour, go to my fallback spot instead", value = C.S.bb_move ~= false },
 				ui.toggle{ id = "bb_escape", text = "Get out of a fight I'm losing: recall to safety, heal and rebuff, then go back as after a death", value = C.S.bb_escape == true },
-				ui.row{ ui.slider{ id = "bb_escape_pct", text = "When health drops below %", value = C.S.bb_escape_pct or 35, min = 10, max = 80, step = 5, grow = 1 },
-					ui.number{ id = "bb_escape_times", text = "this many times in 2 minutes", value = C.S.bb_escape_times or 2, min = 1, max = 10, step = 1 } },
+				ui.row{ C.ui_slider{ id = "bb_escape_pct", text = "When health drops below %", value = C.S.bb_escape_pct or 35, min = 10, max = 80, step = 5, grow = 1 },
+					C.ui_number{ id = "bb_escape_times", text = "this many times in 2 minutes", value = C.S.bb_escape_times or 2, min = 1, max = 10, step = 1 } },
 				ui.choice{ id = "bb_escape_how", text = "Get out by", options = GD.ESCAPES, value = C.S.bb_escape_how or GD.ESCAPES[1] },
 				ui.row{ ui.label{ id = "bbm_fallback", text = "", color = DIM, grow = 1 }, ui.button{ id = "bb_fallback_here", text = "Save Fallback Spot Here" } },
 				label("bbm_status", DIM),
@@ -511,7 +511,7 @@ local PAGES = {
 		box("Waypoint",
 			ui.toggle{ id = "auto_waypoint", text = "Attempt to route to a set waypoint automatically", value = C.S.auto_waypoint },
 			ui.toggle{ id = "map_click", text = "On the game's map: Ctrl+click travels there, Alt+click points the arrow there", value = C.S.map_click ~= false },
-			ui.number{ id = "fall_share", text = "Trips may jump down ledges that cost up to this much health (%)", value = C.S.fall_share or 0, min = 0, max = 50, step = 5 },
+			C.ui_number{ id = "fall_share", text = "Trips may jump down ledges that cost up to this much health (%)", value = C.S.fall_share or 0, min = 0, max = 50, step = 5 },
 			ui.row{ ui.label{ id = "way_set", text = "", grow = 1 }, ui.button{ id = "way_go", text = "Go to Waypoint" } },
 			ui.row{ ui.label{ id = "way_told", text = "", grow = 1 }, ui.button{ id = "way_told_go", text = "Go There" } },
 			buttons({ "cancel7", "Cancel Travel" })),
@@ -550,7 +550,7 @@ local PAGES = {
 				label("rq_script_words", DIM),
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
-					ui.number{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
+					C.ui_number{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
@@ -635,7 +635,7 @@ local PAGES = {
 				label("en_lum", DIM),
 				ui.row{ ui.choice{ id = "enl_seer", text = "Your Seer", options = EN.SEERS, value = C.S.enl_seer or EN.SEERS[1] },
 					ui.choice{ id = "enl_after", text = "After enlightening", options = EN.AFTER, value = C.S.enl_after or EN.AFTER[1] } },
-				ui.row{ ui.number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 300, step = 5 } },
+				ui.row{ C.ui_number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 300, step = 5 } },
 				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at " .. EN.LEVEL .. " when everything is in hand: buy auras, then /enl (or the Font) (can't be undone)", value = C.S.enl_auto == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
@@ -650,7 +650,7 @@ local PAGES = {
 					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
 				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_here", "Save Where I Stand" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
 				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.button{ id = "lazy_all", text = "Do All Ready" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
-					ui.number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
+					C.ui_number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
@@ -683,7 +683,7 @@ local PAGES = {
 				ui.row{ ui.choice{ id = "currency", text = "", options = names, value = currency }, ui.input{ id = "bank_amount", text = "How many", value = "", grow = 1 },
 					ui.button{ id = "bank_deposit", text = "Deposit" }, ui.button{ id = "bank_withdraw", text = "Withdraw" } },
 				ui.row{ ui.toggle{ id = "bank_auto", text = "Deposit by itself while hunting", value = C.S.bank_auto },
-					ui.number{ id = "bank_seconds", text = "every (seconds)", value = C.S.bank_seconds, min = 30, max = 900, step = 15 } },
+					C.ui_number{ id = "bank_seconds", text = "every (seconds)", value = C.S.bank_seconds, min = 30, max = 900, step = 15 } },
 				ui.row{ ui.toggle{ id = "bank_stack", text = "And stack items of the same name (peas, tapers, scarabs...)", value = C.S.bank_stack },
 					ui.button{ id = "bank_stack_now", text = "Stack Now" } },
 				ui.label{ text = "Character", color = ACCENT }, ui.row(character), ui.row(more),
@@ -696,7 +696,7 @@ local PAGES = {
 		box("Your vitals", tank("vitals")),
 		box("Resting", tank("rest")),
 		box("Tank", ui.row{ ui.button{ id = "tank_more2", text = "Every Other Tank Setting" }, ui.label{ text = "Everything Tank's own window has, here in Big Brother.", color = DIM, grow = 1 } }),
-		box("Fellowship", ui.number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
+		box("Fellowship", C.ui_number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
 		box("Hotkeys", hotkey_rows(),
 			hint("Each key runs a Big Brother command, as if you typed it after /buff, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
 		box("Extra Settings",
@@ -789,7 +789,7 @@ local function build()
 	local w = { id = "main", title = "Big Brother", width = 106, height = 38, resizable = true, minimize = true,
 		ui.label{ id = "head", text = "", color = DIM }, ui.tabs(tabs) }
 	rest()
-	win = ui.window(w)
+	win = C.ui_window(w)
 	PAGE = at
 	rest()
 	SUP.declare_lil()
@@ -833,7 +833,7 @@ function SUP.declare_lil()
 		for _, n in ipairs(nodes) do
 			t[#t + 1] = n
 		end
-		portable = ui.window(t)
+		portable = C.ui_window(t)
 	end
 	SUP.lil_hud = hud
 	-- What was shown in the old one is set again.
@@ -1923,12 +1923,12 @@ local function open_ticks()
 		for _, t in ipairs(g[2]) do
 			local tick = ui.toggle{ id = "lq_" .. t[1], text = t[2], value = X.tick(t[1]) }
 			if t.number ~= nil and t.choice == nil then
-				table.insert(b, ui.row{ tick, ui.number{ id = "lqn_" .. t[1], text = t.says or "at least", value = math.max(t.number[2], math.min(t.number[3], X.numbers[t[1]])),
+				table.insert(b, ui.row{ tick, C.ui_number{ id = "lqn_" .. t[1], text = t.says or "at least", value = math.max(t.number[2], math.min(t.number[3], X.numbers[t[1]])),
 					min = t.number[2], max = t.number[3], step = t.number[4] } })
 			elseif t.choice ~= nil then
 				local row2 = { tick, ui.choice{ id = "lqc_" .. t[1], text = t[1] == "summon" and "Mastery" or "", options = t.choice, value = X.choices[t[1]] or t.choice[1] } }
 				if t.number ~= nil then
-					row2[#row2 + 1] = ui.number{ id = "lqn_" .. t[1], text = t.says or "at least", value = math.max(t.number[2], math.min(t.number[3], X.numbers[t[1]])),
+					row2[#row2 + 1] = C.ui_number{ id = "lqn_" .. t[1], text = t.says or "at least", value = math.max(t.number[2], math.min(t.number[3], X.numbers[t[1]])),
 						min = t.number[2], max = t.number[3], step = t.number[4] }
 				end
 				table.insert(b, ui.row(row2))
@@ -1953,7 +1953,7 @@ local function open_ticks()
 	table.insert(w, ui.button{ id = "lq_close", text = "Close" })
 	-- Shown afresh: what was set in an earlier one is forgotten.
 	SUP.tp = "lt" .. tostring(os.clock()) .. "."
-	SUP.ticks = ui.window(w)
+	SUP.ticks = C.ui_window(w)
 	SUP.ticks:show()
 	X.changed = true
 end
@@ -1998,7 +1998,7 @@ function SUP.open_never()
 	end
 	table.insert(w, ui.button{ id = "nv_close", text = "Close" })
 	SUP.np = "nv" .. tostring(os.clock()) .. "."
-	SUP.never = ui.window(w)
+	SUP.never = C.ui_window(w)
 	SUP.never:show()
 	X.changed = true
 end
@@ -2009,12 +2009,12 @@ local function open_editor()
 		ui.row{ ui.input{ id = "ge_place", text = "Where", value = draft.place_words or "", placeholder = "34.0N 56.5E, or Marketplace", grow = 1 },
 			ui.input{ id = "ge_portal", text = "Portal from the Marketplace", value = draft.portal or "", placeholder = "a word from its name, like crater", grow = 1 } },
 		ui.label{ id = "ge_portal_hint", text = portal_hint(), color = DIM },
-		ui.row{ ui.number{ id = "ge_level", text = "Level", value = math.max(0, math.min(999, tonumber(draft.level) or 0)), min = 0, max = 999, step = 5 },
-			ui.number{ id = "ge_enl", text = "ENL", value = math.max(0, math.min(100, tonumber(draft.enl) or 0)), min = 0, max = 100, step = 1 },
+		ui.row{ C.ui_number{ id = "ge_level", text = "Level", value = math.max(0, math.min(999, tonumber(draft.level) or 0)), min = 0, max = 999, step = 5 },
+			C.ui_number{ id = "ge_enl", text = "ENL", value = math.max(0, math.min(100, tonumber(draft.enl) or 0)), min = 0, max = 100, step = 1 },
 			ui.input{ id = "ge_reward", text = "Pays", value = draft.reward or "", grow = 1 } },
 		ui.input{ id = "ge_note", text = "About it", value = draft.note or "" },
 		buttons({ "ge_save", "Save Entry" }, { "ge_new", "Save as New" }, { "ge_delete", "Delete" }, { "ge_reset", "Back to the Wiki's" }, { "ge_back", "Bring Back Deleted" }, { "ge_close", "Close" }) }
-	editor = ui.window(w)
+	editor = C.ui_window(w)
 	editor:show()
 end
 local function editor_set(id, v)
@@ -3230,11 +3230,11 @@ local CLICKS = {
 				rows[#rows + 1] = { (string.gsub(line, "^%- ", "   • ")) }
 			end
 		end
-		ui.window{ id = "whatsnew", title = "What's New in Big Brother " .. C.VERSION, width = 100, height = 40, resizable = true,
+		C.ui_window{ id = "whatsnew", title = "What's New in Big Brother " .. C.VERSION, width = 100, height = 40, resizable = true,
 			ui.list{ id = "wn_list", columns = { { title = "The major releases, newest first (with Tank " .. C.TANK_VERSION .. ")", grow = 1 } }, rows = rows, grow = 1 } }:show()
 	end,
 	contact = function()
-		ui.window{ id = "contact", title = "Bugs? Contact Me!", width = 80, height = 20, resizable = true,
+		C.ui_window{ id = "contact", title = "Bugs? Contact Me!", width = 80, height = 20, resizable = true,
 			ui.label{ text = "Big Brother " .. C.VERSION .. ", with Tank " .. C.TANK_VERSION .. ". Made by CyberChrist.", color = ACCENT },
 			ui.label{ text = "Found a bug, or have an idea? Message CyberChrist on Discord." },
 			ui.label{ text = "1.  Turn on Debug mode (Settings > Extra Settings), then make it happen again if you can.", color = DIM },

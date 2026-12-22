@@ -83,7 +83,7 @@ commands={add=function(n,h,f) CMD=function(s) local w={};for x in s:gmatch("%S+"
 -- ui: the documented kinds and properties, checked
 local ok_p={window="title width height resizable minimize min_width min_height max_width max_height",hud="anchor width gap align justify",textbox="value editable height width",hotkey="command text key",meter="value max style text width",slider="text value min max step enabled width",chart="width height series min max style",group="title",row="gap",tabs="selected",separator="",label="text color width",button="text enabled width",toggle="text value enabled",list="columns rows selected height width",number="text value min max step enabled",choice="text options value enabled",input="text value placeholder enabled width"}
 local nodes={}
-ui=setmetatable({},{__index=function(_,k) assert(ok_p[k],"no ui."..k);return function(t) assert(type(t)=="table") 
+ui=setmetatable({},{__newindex=function(_,k) error("ui is read-only (Pyreal's tables are): "..tostring(k),2) end,__index=function(_,k) assert(ok_p[k],"no ui."..k);return function(t) assert(type(t)=="table") 
  for p,v in pairs(t) do if type(p)=="string" then assert(p=="id" or p=="grow" or (" "..ok_p[k].." "):find(" "..p.." ",1,true),k.." has no "..p) else assert(type(v)=="table" and v._k,"child of "..k) end end
  if k=="choice" then local f;for _,o in ipairs(t.options) do f=f or o==t.value end;assert(f,"choice value "..tostring(t.value)) end
  if k=="tabs" then for _,g in ipairs(t) do assert(g._k=="group") end end

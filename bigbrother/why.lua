@@ -131,7 +131,7 @@ function Y.open()
 		return
 	end
 	Y.check()
-	win = ui.window{ id = "why", title = "Debug: why is Big Brother doing this?", width = 130, height = 30, resizable = true,
+	win = C.ui_window{ id = "why", title = "Debug: why is Big Brother doing this?", width = 130, height = 30, resizable = true,
 		ui.label{ id = "why_head", text = Y.head, color = "#8FC7F0" },
 		ui.list{ id = "why_list", columns = { { title = "", width = 4 }, { title = "Check", width = 28 }, { title = "Now", grow = 2 }, { title = "What to do", grow = 3 } },
 			rows = shown(), height = 20 },

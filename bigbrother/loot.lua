@@ -646,7 +646,7 @@ local function draw()
 		end
 		local top = { ui.input{ id = "le_name", text = "Name", value = string.sub(E.rule.name, 1, 200), grow = 1 }, ui.choice{ id = "le_does", text = "", options = actions, value = does } }
 		if E.rule.action == 10 then
-			table.insert(top, ui.number{ id = "le_count", text = "", value = math.max(0, math.min(9999, E.rule.count or 1)), min = 0, max = 9999, step = 1 })
+			table.insert(top, C.ui_number{ id = "le_count", text = "", value = math.max(0, math.min(9999, E.rule.count or 1)), min = 0, max = 9999, step = 1 })
 		end
 		local list = conds()
 		local g = { title = "Rule " .. tostring(E.i) .. ": an item must meet every condition", ui.row(top),
@@ -689,7 +689,7 @@ local function draw()
 		end
 		table.insert(w, ui.group(g))
 	end
-	win = ui.window(w)
+	win = C.ui_window(w)
 end
 local function redraw()
 	if open then

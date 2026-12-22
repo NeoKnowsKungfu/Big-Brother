@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.23.3"
+C.VERSION = "2.23.4"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb110"
 C.TANK = "network.dereth.tank"
@@ -711,28 +711,26 @@ function C.num_text(v)
 	end
 	return v == math.floor(v) and string.format("%d", v) or string.format("%g", v)
 end
-if type(ui) == "table" and ui.number ~= nil and not C.num_wrapped then
-	C.num_wrapped = true
-	local raw_window, raw_number, raw_slider = ui.window, ui.number, ui.slider
-	ui.window = function(spec)
-		local h = raw_window(spec)
-		if type(spec) == "table" and spec.id ~= nil then
-			C.WINS[spec.id] = h
-		end
-		return h
+-- (Pyreal's tables are read-only: ui itself can't be changed, so Big Brother's windows call these instead.
+-- 2.23.3 wrote into ui, and Big Brother failed to load.)
+function C.ui_window(spec)
+	local h = ui.window(spec)
+	if type(spec) == "table" and spec.id ~= nil then
+		C.WINS[spec.id] = h
 	end
-	local function pair(raw)
-		return function(spec)
-			local ctl = raw(spec)
-			if type(spec) ~= "table" or spec.id == nil then
-				return ctl
-			end
-			C.NUM[spec.id] = { min = tonumber(spec.min), max = tonumber(spec.max), step = tonumber(spec.step) }
-			return ui.row{ grow = spec.grow, ctl, ui.input{ id = spec.id .. "_typed", text = "", value = C.num_text(spec.value), width = 8 } }
-		end
-	end
-	ui.number, ui.slider = pair(raw_number), pair(raw_slider)
+	return h
 end
+local function pair(kind)
+	return function(spec)
+		local ctl = ui[kind](spec)
+		if type(spec) ~= "table" or spec.id == nil then
+			return ctl
+		end
+		C.NUM[spec.id] = { min = tonumber(spec.min), max = tonumber(spec.max), step = tonumber(spec.step) }
+		return ui.row{ grow = spec.grow, ctl, ui.input{ id = spec.id .. "_typed", text = "", value = C.num_text(spec.value), width = 8 } }
+	end
+end
+C.ui_number, C.ui_slider = pair("number"), pair("slider")
 -- A ui.changed of a typed box: the number set on its control, and `again` (the window's handler) called as if the
 -- control had changed. Answers true when it was a typed box. A changed control writes its box.
 function C.typed_number(e, again)

@@ -1,3 +1,6 @@
+# 2.23.4: Big Brother loads again (Big Brother 2.23.4, Tank 0.3.0+bb110)
+- Fixed: 2.23.3 stopped while loading ("attempt to modify a readonly table" at core:717). The typed number boxes changed Pyreal's own ui table, which Pyreal doesn't allow; Big Brother's windows now add the boxes themselves.
+
 # 2.23.3: numbers typed; Darsh by the Lifestone Recall spell (Big Brother 2.23.3, Tank 0.3.0+bb110)
 - New: every number in Big Brother's windows has a box beside it to type the number in, as well as the arrows or the slider.
 - Fixed: the Darsh callout goes by the Lifestone Recall spell (to where you linked, right outside Aimaru Fort), not /ls (the lifestone you're attuned to, your cows). In quest steps, "recall" is /ls and "recall spell" the spell. Your Darsh callout was changed.

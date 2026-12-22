@@ -790,10 +790,10 @@ function O.open()
 		win:show()
 		return
 	end
-	win = ui.window{ id = "outfit", title = "Outfit Suggestions", width = 170, height = 72, resizable = true,
+	win = C.ui_window{ id = "outfit", title = "Outfit Suggestions", width = 170, height = 72, resizable = true,
 		ui.label{ text = "Everything you wear and carry (and your mules') put together: the wanted cantrips first (the Gear Builder's list, best tier wins), then ratings, armor level, tinkering and lower needs. Green: not worn now.", color = DIM },
 		ui.row{ ui.button{ id = "of_go", text = "Read My Gear and Suggest" },
-			ui.number{ id = "of_aim", text = "Tinker aim", value = O.aim(), min = 1, max = 20, step = 1 },
+			C.ui_number{ id = "of_aim", text = "Tinker aim", value = O.aim(), min = 1, max = 20, step = 1 },
 			ui.button{ id = "of_close", text = "Close" }, ui.label{ id = "of_status", text = O.status, grow = 1 } },
 		ui.label{ text = "The outfit, slot by slot, with the next best choices for each", color = "#8FC7F0" },
 		ui.list{ id = "of_rows", columns = { { title = "Slot", grow = 2 }, { title = "Piece", grow = 3 }, { title = "From", grow = 1 },

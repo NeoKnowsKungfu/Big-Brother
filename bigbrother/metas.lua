@@ -154,7 +154,7 @@ local function draw()
 		table.insert(edit, node(n))
 	end
 	table.insert(w, ui.group(edit))
-	win = ui.window(w)
+	win = C.ui_window(w)
 end
 
 -- What was done in the editor, sent to Tank in order; what is typed, once the typing stops.

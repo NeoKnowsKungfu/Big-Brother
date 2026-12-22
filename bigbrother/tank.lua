@@ -401,12 +401,12 @@ function T.nodes(page)
 		if kind == "toggle" then
 			table.insert(out, ui.toggle{ id = id, text = c[2], value = false })
 		elseif kind == "range" then
-			table.insert(out, ui.row{ ui.slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 },
+			table.insert(out, ui.row{ C.ui_slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 },
 				ui.input{ id = "tb_" .. c[1], text = "", value = "", width = 8 } })
 		elseif kind == "slider" then
-			table.insert(out, ui.slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 })
+			table.insert(out, C.ui_slider{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6], grow = 1 })
 		elseif kind == "number" or kind == "m" then
-			table.insert(out, ui.number{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6] })
+			table.insert(out, C.ui_number{ id = id, text = c[2], value = c[4], min = c[4], max = c[5], step = c[6] })
 		elseif kind == "text" then
 			table.insert(out, ui.input{ id = id, text = c[2], value = "", grow = 1 })
 		elseif kind == "choice" then

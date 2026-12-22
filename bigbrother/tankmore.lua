@@ -2,6 +2,7 @@
 -- window is never needed. The controls are the Hunt tab's kind (tank.lua's pages): changed here, sent to Tank the
 -- same way; shown from Tank's values as Big Brother last read them.
 
+local C = require("core")
 local T = require("tank")
 local TM = {}
 
@@ -52,7 +53,7 @@ function TM.open()
 	end
 	pages.id, pages.grow = "tm_tabs", 1
 	shown = {}
-	win = ui.window{ id = "tankmore", title = "Every Other Tank Setting", width = 90, height = 40, resizable = true,
+	win = C.ui_window{ id = "tankmore", title = "Every Other Tank Setting", width = 90, height = 40, resizable = true,
 		ui.tabs(pages),
 		ui.label{ text = "Changes go to Tank at once, as on Big Brother's tabs.", color = DIM } }
 	T.show(set)
