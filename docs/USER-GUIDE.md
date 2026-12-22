@@ -157,7 +157,8 @@ drag it, then lock it again.
   - **Priority:** higher is fought first; **Leave it alone** never fights it.
   - **Attack it** (off: debuff only), **Rings when several are close**, **Streaks instead of bolts**.
   - **Damage** (auto picks the best element), **Extra vuln**, **Weapon** (one you carry, or your usual one),
-    and the **debuffs** cast on it.
+    and the **debuffs** cast on it. Auto goes by Pyreal's weakness table: each monster's resistances and armor,
+    the armor it always wears included.
   - **Everything else** is how every monster without a row is fought; it can be changed but not removed.
 - **Every Other Tank Setting** (a button on the Hunt tab, and on Settings): every setting Tank's own window has
   that the tabs don't (ring range and count, power, recklessness, targeting, ghosts, doors, unsticking,

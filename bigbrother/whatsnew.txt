@@ -1,3 +1,6 @@
+# 2.20.1: Tank uses Pyreal's weakness table (Big Brother 2.20.1, Tank 0.3.0+bb108)
+- Changed: Tank's weapon and damage-type choice now uses Pyreal 0.5.5's weakness table, which counts the armor a monster always wears (a Cultist's robe, a Master of Breath's). For 4,358 creatures Tank's figures are now Pyreal's; the few Pyreal doesn't list keep Tank's own. Spells ignore armor, so a mage's choices barely move.
+
 # 2.20.0: Do All Ready for the coin kill tasks (Big Brother 2.20.0, Tank 0.3.0+bb107)
 - New: Conquest > Dailies > Do All Ready, beside Lazy Mode, does every ready daily Lazy Mode can do by itself, one after another: those with a script, and kill tasks with their giver and kill spot saved. Press it again to stop.
 - New: ConQUESTS lists the kill tasks that pay Conquest Coins: Viridian Rise (3, every 4 hours, 10 coins each), the Fort of Despair camp (5 a day), Hoshino, Frozen Valley, Rynthid Plains, Neftet and Tou-Tou. Set each giver up once (New daily, Save Selected NPC, Save Kill Spot Here) and Do All Ready runs them.
