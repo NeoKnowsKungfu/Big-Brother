@@ -186,7 +186,7 @@ function L.run_body(lp, why, was_mode)
 end
 
 function L.stop()
-	if L.running == nil then
+	if L.running == nil or L.stop_asked then
 		return
 	end
 	L.stop_asked = true

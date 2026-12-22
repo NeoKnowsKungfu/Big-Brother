@@ -1,3 +1,8 @@
+# 2.23.5: quest steps go after their monsters in dungeons (Big Brother 2.23.5, Tank 0.3.0+bb110)
+- Fixed: the tusk and pincer quests (and every kill or collect step) stood still inside the dungeon. Tank only fights what it can see from where you stand, and nothing walked you to the monsters. Now, whenever Tank has had nothing to fight for a few seconds, Big Brother walks you to the nearest monster the step wants (or to where they spawn), and hunting picks up again there.
+- Fixed: a quest step's walk no longer says "Hunting is left paused. Press Start Hunting": the step starts hunting itself.
+- Fixed: Stop on a loop says "stopped" once.
+
 # 2.23.4: Big Brother loads again (Big Brother 2.23.4, Tank 0.3.0+bb110)
 - Fixed: 2.23.3 stopped while loading ("attempt to modify a readonly table" at core:717). The typed number boxes changed Pyreal's own ui table, which Pyreal doesn't allow; Big Brother's windows now add the boxes themselves.
 

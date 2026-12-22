@@ -1457,5 +1457,22 @@ fire("ui.changed",{window="main",id="bank_seconds_typed",value="5000"});pump(2);
 fire("ui.changed",{window="main",id="bank_seconds_typed",value="1"});pump(2);ok(C.S.bank_seconds==120,"typed numbers: a key at a time (1 of 100) waits")
 fire("ui.changed",{window="main",id="bank_seconds",value=135});pump(2);ok(N("bank_seconds_typed").value=="135","typed numbers: stepped, the box shows it")
 C.S.bank_seconds=ob end
+-- In a dungeon, Tank fights only what it sees: with nothing in sight, Big Brother walks to the monster the step wants
+do local QSs=require("qscript");local Cs=require("core");local oa,of,ofi,ow,ot=Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask
+local state,walked,hunts="Idle",nil,0
+Cs.ask_tank=function() Cs.tank={here=true,running=true,mode="hunting",state=state};return Cs.tank end
+local tusk=O{id=4401,name="Female Tusker"};tusk.position={cell=0x57480106,x=120,y=-150,z=-24};tusk.distance=function() return 30 end
+game.world.find=function(_,f) if f.monster and f.name_contains and ("Female Tusker"):find(f.name_contains,1,true) and (f.within or 999)>=30 then return {tusk} end return {} end
+game.world.first=function(w,f) if f.monster then return nil end return ofi(w,f) end
+require("tank").ask=function(s,a) if s=="bb_do" and a.what=="hunt" then hunts=hunts+1 end return true,"ok" end
+ok(QSs.seeker~=nil,"dungeon: quest steps go after the monsters they want")
+if QSs.seeker then QSs.walk=function(at) walked=at;return true end
+local seek=QSs.seeker("Female Tusker",{cell=0x57480106,x=102.5,y=-149.5,z=-24})
+seek();now=now+3;seek();ok(walked==nil,"dungeon: Tank given a few seconds first")
+state="Fighting";now=now+4;seek();ok(walked==nil,"dungeon: not while Tank is fighting")
+state="Idle";now=now+7;seek();ok(walked==tusk.position and hunts==1,"dungeon: Tank idle, a Female Tusker 30 m off round a corner: walked to it, hunting again")
+walked=nil;tusk.distance=function() return 5 end;now=now+7;seek();ok(walked==nil,"dungeon: one close by is Tank's to fight")
+game.world.find=function() return {} end;now=now+7;seek();ok(walked~=nil and walked.x==102.5,"dungeon: none known: to where they spawn") end
+Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask=oa,of,ofi,ow,ot end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

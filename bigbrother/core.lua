@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.23.4"
+C.VERSION = "2.23.5"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb110"
 C.TANK = "network.dereth.tank"
@@ -688,7 +688,10 @@ function C.run(name, fn)
 	local by_death = cancelled and C.cancel_why == "death"
 	C.job, C.cancelled, C.cancel_why = nil, false, nil
 	if paused then
-		if (ok and answer ~= "stay" and not cancelled) or by_death then
+		-- ("hold": left paused for a caller that hunts next itself (a quest step), so nothing's said.)
+		if answer == "hold" and not by_death then
+			-- (Nothing to say: whoever asked takes it from here.)
+		elseif (ok and answer ~= "stay" and not cancelled) or by_death then
 			local resumed = pawait(services.call(C.TANK, "bb_resume"))
 			if not resumed then
 				C.say("Tank did not answer: press Start Hunting to carry on.")

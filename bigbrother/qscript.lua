@@ -277,7 +277,7 @@ local function walk(place, there, what)
 				end
 				return false
 			end)
-			return "stay"
+			return "hold"
 		end)
 		if not ran then
 			return false, tostring(why)
@@ -297,6 +297,7 @@ local function walk(place, there, what)
 	end
 	return false, "too many fights on the way"
 end
+QS.walk = walk
 -- Up to an object by name (within 3 m), from `at` or its place.
 local function reach(name, at, most)
 	most = most or 3
@@ -401,6 +402,41 @@ local function monster_like(part, within)
 	return ok and list and list[1] or nil
 end
 QS.monster_like = monster_like
+-- Tank only fights what it can see from where you stand: in a dungeon the monsters a step wants are round corners
+-- and down halls, and it stood there. While Tank has had nothing to fight for a few seconds, Big Brother walks you
+-- to the nearest one (or, with none known, back to where they spawn, `home`), and hunting takes up again there.
+local SEEK_AFTER = 6
+local function seeker(part, home)
+	local busy_at = os.clock()
+	return function()
+		local st = C.ask_tank()
+		local state = tostring(st and st.state or "")
+		if state == "Fighting" or state == "Bitch slapping" or state == "Looting" or state == "Healing"
+			or state == "Dispelling" or state == "Buffing" or state == "Recharging" or first({ monster = true, within = 8 }) ~= nil then
+			busy_at = os.clock()
+			return
+		end
+		if os.clock() - busy_at < SEEK_AFTER or QS.stopping then
+			return
+		end
+		busy_at = os.clock()
+		local m = monster_like(part, 500)
+		if m ~= nil and (m:distance() or 0) > 12 then
+			say("Tank has nothing in sight: going to the %s %d m off.", m.name, math.floor(m:distance() or 0))
+			QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
+		elseif m == nil and home ~= nil and home.cell ~= nil then
+			say("no %s in sight: going to where they spawn.", part)
+			QS.walk(home, function() return monster_like(part, 30) ~= nil end, part)
+		else
+			return
+		end
+		busy_at = os.clock()
+		if not QS.stopping then
+			T().ask("bb_do", { what = "hunt" })
+		end
+	end
+end
+QS.seeker = seeker
 function DO.kill(s)
 	if s.at ~= nil then
 		local ok, why = walk(s.at, function() return monster_like(s.a, 40) ~= nil end, s.a)
@@ -426,9 +462,13 @@ function DO.kill(s)
 	T().ask("bb_do", { what = "target", monster = s.a, on = true })
 	T().ask("bb_do", { what = "hunt" })
 	local began = os.clock()
+	local seek = seeker(s.a, s.at)
 	while not QS.stopping and count < s.n do
 		task.sleep(1000)
 		corpses()
+		if count < s.n then
+			seek()
+		end
 		if os.clock() - began > 1800 then
 			break
 		end
@@ -472,8 +512,10 @@ function DO.collect(s)
 	T().ask("bb_do", { what = "target", monster = s.b, on = true })
 	T().ask("bb_do", { what = "hunt" })
 	local looked, began = {}, os.clock()
+	local seek = seeker(s.b, s.at)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
 		task.sleep(1500)
+		seek()
 		-- Their corpses, each opened once, and the item taken.
 		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", sort = "distance", within = 40 }) end)
 		-- Not while something is still at you: Tank fights first, the corpses wait (they last).
