@@ -130,6 +130,18 @@ local function read_places()
 			d[it.b] = by_name[it.dn]
 		end
 	end
+	-- Each dungeon's inside from the game's portals (Tusker Lodge is 0x5749). Without it a trip into a dungeon never
+	-- entered went by the learned portal whose drop looked nearest: the Male Tusker step went back into Tusker
+	-- Burrow (0x5748, next to it by number).
+	local okd, dtext = pcall(function() return files.package("dungeonblocks.txt") end)
+	for line in string.gmatch(okd and dtext or "", "[^\n]+") do
+		C.breathe(1)
+		local hex, dn = string.match(line, "^(%x%x%x%x)\t(.+)$")
+		local b = hex and tonumber(hex, 16) or nil
+		if b ~= nil and d[b] == nil and by_name[string.lower(dn)] ~= nil then
+			d[b] = by_name[string.lower(dn)]
+		end
+	end
 	spots, dungeons, SK.buildings = s, d, building
 end
 

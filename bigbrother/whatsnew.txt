@@ -1,3 +1,9 @@
+# 2.23.8: each tusk and pincer in its own dungeon; Male Tusker isn't Female Tusker (Big Brother 2.23.8, Tank 0.3.0+bb110)
+- Fixed: the Male Tusker step went back into Tusker Burrow (the Female Tuskers' dungeon) instead of Tusker Lodge. Big Brother didn't know where the tusk and pincer dungeons are inside, so it took the learned portal whose drop looked nearest. It now knows 275 dungeons' insides from the game's own portals (every tusk and pincer dungeon among them) and goes in by the right entrance.
+- Fixed: "Male Tusker" matched "Female Tusker" (and her corpse and tusk), so female tuskers were hunted and looted for the male tusk. Monsters, corpses and items now match by whole name.
+- New: a step whose monsters are in a dungeon never hunts anywhere else. In the wrong place, it stops and says where it is and where it should be.
+- "Patrolling the dungeon" is said once a step, not each time a corpse is looted.
+
 # 2.23.7: a refused or dropped dungeon patrol no longer leaves you standing (Big Brother 2.23.7, Tank 0.3.0+bb110)
 - Fixed: when Pyreal refused to start its dungeon patrol, Big Brother didn't notice (Pyreal answers a refusal rather than raising an error) and waited with nothing hunting. Now it says why in chat and Tank hunts instead, going after the monsters the step wants.
 - Fixed: if Pyreal's patrol goes off partway, Big Brother says why and Tank takes over.

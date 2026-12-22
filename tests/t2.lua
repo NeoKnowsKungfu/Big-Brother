@@ -1501,5 +1501,17 @@ task.spawn(function() QSp.DO.collect({op="collect",a="Female Tusker Tusk",b="Fem
 pump(4);ok(hunts==0 and has("patrolling the dungeon with Pyreal"),"dungeon: the patrol on, said");roam_on=false;pump(15);ok(has("patrol went off (the player took it over)") and hunts>=1,"dungeon: the patrol gone off partway: said, Tank hunts")
 QSp.stopping=true;pump(4);QSp.stopping=false
 automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
+-- Male Tusker is not Female Tusker; Tusker Lodge is its own dungeon; a step never hunts in the wrong one
+do local QSn=require("qscript");local SKn=require("stalk")
+ok(QSn.name_has("Male Tusker","Male Tusker") and QSn.name_has("Corpse of Male Tusker","male tusker") and not QSn.name_has("Female Tusker","Male Tusker") and not QSn.name_has("Corpse of Female Tusker","Male Tusker") and not QSn.name_has("Female Tusker Tusk","Male Tusker Tusk"),"names: Male Tusker isn't in Female Tusker (or its corpse, or its tusk)")
+local of=game.world.find;game.world.find=function(_,f) if f.monster then return {O{id=4601,name="Female Tusker"}} end return {} end
+ok(QSn.monster_like("Male Tusker",60)==nil and QSn.monster_like("Female Tusker",60)~=nil,"names: a female tusker isn't taken for a male one");game.world.find=of
+local dg=nil;for _=1,200 do dg=SKn.dungeon_of(0x5749);if dg~=nil then break end;pump(1) end
+ok(type(dg)=="table" and dg.name=="Tusker Lodge" and dg.at~=nil,"dungeons: Tusker Lodge is 0x5749's, with its entrance: "..tostring(type(dg)=="table" and dg.name))
+ok(type(SKn.dungeon_of(0x5748))=="table" and SKn.dungeon_of(0x5748).name=="Tusker Burrow" and SKn.dungeon_of(0x027D).name=="Lair of the Eviscerators","dungeons: Tusker Burrow and the pincer lairs known too")
+local opos,ow=POS,QSn.walk;POS={cell=0x57480110,x=40,y=-60,z=-24};QSn.walk=function() return true end;local r,why
+task.spawn(function() r,why=QSn.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end);pump(6)
+ok(r==false and tostring(why):find("not in Tusker Lodge",1,true)~=nil,"wrong dungeon (in Tusker Burrow for the Male Tusker step): not hunted there, said: "..tostring(why))
+POS,QSn.walk=opos,ow end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -1,0 +1,276 @@
+# A dungeon's inside (landblock, hex) and its name in places.txt, from the game's portals (ACE world data).
+0004	Northern Power Forge
+0005	Southern Power Forge
+0006	Western Power Forge
+0008	Defiled Temple Lower Wing
+0009	Defiled Temple Upper Wing
+000A	Defiled Temple Asylum
+0010	War Room
+0015	Banished Assembly
+0016	Ravaged Cathedral
+0017	Vile Sanctuary
+0100	Murk Warrens
+0101	Murk Warrens
+0102	Murk Warrens
+0103	Black Spawn Den
+0104	Black Spawn Den
+0105	Black Spawn Den
+0141	Enkindled Souls
+0143	Phyntos Menace
+0145	Bone Lair
+0147	Mount Naipenset Caverns
+014E	Smugglers Hideaway
+0154	Stone Cathedral
+0157	Under-Cove Crypt
+0161	Empyrean Garrison
+0162	Cave of Alabree
+0163	Holtburg Redoubt
+0175	Muggy Font
+0176	Humid Font
+0177	Mossy Cave
+0178	Dark Mosswart Halls
+017A	Banderling Hovel
+017B	Watery Grotto
+017D	Hidden Entrance
+0181	Dungeon Nye
+0182	Desert Mine
+0185	Daiklos Dungeon
+0187	A Ruin
+0188	Mines of Despair
+0189	Grievous Vault
+018C	Crater Lair
+018D	Olthoi Tunnels
+0190	Old Mine
+0192	Mountain Halls
+0193	Knath Lair
+0198	Steamy Font
+019A	Crater Caves Dungeon
+019B	Lightless Catacombs
+019C	Swamp Temple
+019E	Drudge Hideout
+019F	Tumerok Post
+01A0	Tumerok Dungeon
+01A1	Tumerok Base
+01A2	Swamp Temple
+01A4	Mite Tunnels
+01A5	Inner Dungeon
+01A6	Disaster Maze
+01A7	Crater Pathway
+01AA	Lair of Death
+01AB	Forking Trail
+01AD	Dungeon Gallery Tower
+01AE	Colier Mine
+01AF	Lakeside Lair
+01B0	Seaside Lair
+01B2	Web Maze
+01B3	Dungeon Fern
+01B4	Golem Burial Ground
+01B6	Dungeon Muddy
+01B7	Braid Mansion Ruin
+01B8	A Ruin
+01B9	A Ruin
+01BA	Dungeon of Tatters
+01BB	Thief Trail
+01BC	Tumerok Chamber
+01BD	Cave
+01BF	Tumerok Outpost
+01C0	Small Complex
+01C1	Tumerok Mine
+01C2	Underground Passage
+01C3	Trialos
+01C7	Lugian Outpost
+01C8	Lugian Post
+01CA	Hebian-to Sewers
+01CC	Halls of the Helm
+01CD	Rithwic Crypt
+01CF	Eastham Sewer
+01D1	Balmy Font
+01D2	Mountain Keep
+01D5	Syliph Tower
+01D6	Alfreth Dungeon
+01D8	A Drudge Nest
+01D9	A Red Rat Lair
+01DA	A Ruin
+01DB	Moss Chamber
+01DC	A Drudge Nest
+01DD	A Rat Nest
+01DE	A Ruin
+01DF	A Mosswart Nest
+01E0	Banderling Ruin
+01E2	Bandit Castle Prison
+01E3	Glenden Wood Dungeon
+01E4	North Glenden Prison
+01E5	Green Mire Grave
+01E6	Small Icecave
+01E7	A Small Cave
+01EC	Defiled Temple Middle Wing
+01F1	Cave
+01F6	Holtburg Dungeon
+01FA	Crypt of Ashen Tears
+0278	Vile-Smelling Refuse
+0279	Vile-Smelling Refuse
+027A	Vile-Smelling Refuse
+027B	Vile-Smelling Refuse
+027C	Ancient Empyrean Grotto
+027D	Lair of the Eviscerators
+027E	Martinate Holding
+0280	Vile-Smelling Refuse
+0282	An Olthoi Soldier Nest
+0283	The Dark Lair
+0284	Abandoned Tumerok Site
+0286	Tumerok Cave
+028F	Swamp Gardens
+0290	Stable Rift
+0291	Singularity Bore
+0292	Tumerok Cavern
+029B	Gredaline Consulate
+029C	Linvak Tukal Entryway
+029D	Mnemosyne Collection Site
+029E	Aerbax Laboratory
+02A0	Sand Shallow
+02A3	Moss Chamber
+02A4	South Tumerok Vanguard Outpost
+02AD	Empyrean Cloister
+02AE	Chakron Gate
+02B1	Upper Shade Stronghold
+02B3	Moars Laboratory
+02B4	A Mosswart Hideout
+02B5	Moarsmen Spawning Grounds
+02B6	Idol Spawning Grounds
+02BC	Mosswart Nest
+02BD	Small Ruin
+02BE	Small Temple
+02BF	Small Temple
+02C0	Small Temple
+02C1	Mud Cave
+02C2	Moarsmen Muck
+02C3	Slithis Pit
+02C4	Moarsmen Hideout
+02C8	Banderling Conquest Dungeon
+02E2	Arena
+02E3	Arena
+02EC	Coral Tunnels
+02F3	Halls of Metos
+02F4	Halls of Metos
+02F5	Halls of Metos
+02F6	Sclavus Cathedral
+02F7	Sclavus Cathedral
+02F8	Burun Cathedral
+02FB	Olthoi Horde Nest
+02FC	Olthoi Horde Nest
+02FD	Olthoi Horde Nest
+039C	Hollow Lair near Lytelthorpe
+039F	Singular Obsidian Repository
+03A0	Singular Chorizite Repository
+03A1	Singular Pyreal Repository
+03A2	Southern Infiltrator Keep
+03A3	Northern Infiltrator Keep
+03A4	The Asteliary
+2118	Surface
+2D8A	Surface
+5269	Wedding Trials Dungeon
+526C	Entrance to Portal Space
+526E	Empyrean Acid Propylaeum
+5270	Empyrean Fire Propylaeum
+5272	Empyrean Ice Propylaeum
+5274	Empyrean Lightning Propylaeum
+536B	Convergent Median
+536C	Malignant Tabernacle
+536E	Venemous Nidus
+545B	Arcanum Research Facility
+545E	Fathomless Chasm
+5643	Gromnie Clan Training Camp
+5644	Mask Clan Training Camp
+5646	An Archive
+5647	Tower Base Dungeon
+5648	Surface
+5649	Dark Tree Crystal Mine
+564A	Spirit Cell
+564B	Crystal Mine Extreme
+564C	Crystal Mine High
+564D	Crystal Mine Mid
+564E	Crystal Mine Low
+564F	Crystal Mine New Isparians
+5653	Citadel Library
+5743	Frost Guardian Lair
+5744	Proving Grounds Low
+5746	Lightning Ziggurat
+5748	Tusker Burrow
+5749	Tusker Lodge
+5772	Olthoi Brood Hive
+5773	Olthoi Brood Hive
+5774	Secret Putiputi Place
+5777	Falcon Clan Training Camp
+5778	Serpent Clan Training Camp
+5779	Shreth Clan Training Camp
+577A	Reedshark Clan Training Camp
+5843	Fire Guardian Lair
+5844	Proving Grounds Mid
+5846	Acid Ziggurat
+5848	Tusker Freehold
+5849	Tusker Assault
+584B	Olthoi Brood Hive
+584C	Olthoi Brood Hive
+5943	Acid Guardian Lair
+5944	Proving Grounds High
+5946	Fire Ziggurat
+5948	Tusker Armory
+5949	Tusker Lacuna
+594A	Chapel of Mowen
+594D	Ancient Temple
+5A43	Lightning Guardian Lair
+5A44	Proving Grounds Extreme
+5A46	Frost Ziggurat
+5A48	Tusker Barracks
+5A49	Tusker Honeycombs
+5A4A	Tusker Pits
+5B43	Olthoi Arcade
+5B45	Virindi Complex
+5B46	Tusker Cave
+5B47	Tusker Habitat
+5B48	Tusker Holding
+5B49	Plated Rifts
+5B4A	Tusker Quarters
+5C43	Tusker Cavern
+5C44	Tusker Encampments
+5C45	Tusker Abode
+5C46	Tusker Gauntlet
+5C47	Tusker Grotto
+5C48	Rampage Bluff
+5C49	Tusker Retreat
+5C4A	Tusker Temple
+5D43	Tusker Temple
+5D44	Tusker Temple
+5D45	Tusker Tunnels
+5D46	Vengeance Caverns
+5D49	Olthoi Arcade
+5D4A	Olthoi Chasm
+5E48	Olthoi Brood Hive
+5E49	Olthoi Brood Hive
+5E4A	Olthoi Brood Hive
+5E4B	Olthoi Brood Hive
+5F47	Elemental Caverns
+5F48	Hidden Cavern
+6044	Behind the Waterfall
+6045	Caul Asylum
+6049	Renegade Garrison
+604A	Sclavus Temple
+6143	Basement
+6145	Matron Hive West
+6146	Matron Hive East
+6149	Crystal Mine
+614A	Lair of the Ancient Queen
+6248	Renegade Fortress
+6346	Matron Hive South
+6347	Matron Hive North
+634C	Tainted Grotto
+6448	Mount Ingot
+6678	Olthoi Warrior Nest
+6679	Crumbling Empyrean Mansion
+667A	Mutilator Tunnels
+67DE	Surface
+709D	Surface
+90D0	Surface
+93CB	Surface
+AA87	Surface
+C721	Surface

@@ -3,9 +3,9 @@
   "source": "file",
   "release": {
     "name": "Big Brother",
-    "version": "2.23.7",
+    "version": "2.23.8",
     "api": "0.7",
-    "sha256": "648a3b2ddfdd19798afbf201fe0cc867d252409a4dcb8f7fc28d41512ab383a9",
+    "sha256": "b7490a5456f6a8bbaa711f0b15920cb36df3c5f0df90d87361b9d9850023f1f8",
     "permissions": [
       "act.interactive",
       "auto.buff",
@@ -33,6 +33,6 @@
     "homepage": "",
     "released": "",
     "notes": "",
-    "size": 1107490
+    "size": 1111274
   }
 }

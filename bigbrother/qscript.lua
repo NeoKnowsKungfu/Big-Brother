@@ -144,6 +144,31 @@ local function tell(fmt, ...)
 	QS.changed = true
 end
 
+
+-- Whether `name` has `part` as whole words: "Male Tusker" is in "Male Tusker" and "Corpse of Male Tusker", not in
+-- "Female Tusker" (the male tusk step hunted, looted and counted female tuskers).
+local function is_letter(ch)
+	return ch ~= "" and string.find(ch, "[%w']") ~= nil
+end
+local function name_has(name, part)
+	local n, p = low(tostring(name or "")), low(tostring(part or ""))
+	if p == "" then
+		return false
+	end
+	local from = 1
+	while true do
+		local i, j = string.find(n, p, from, true)
+		if i == nil then
+			return false
+		end
+		if not is_letter(string.sub(n, i - 1, i - 1)) and not is_letter(string.sub(n, j + 1, j + 1)) then
+			return true
+		end
+		from = i + 1
+	end
+end
+QS.name_has = name_has
+
 -- The world and the pack ---------------------------------------------------------------------------
 
 local function first(q)
@@ -169,7 +194,7 @@ end
 function QS.in_pack(part)
 	local p = low(part)
 	for _, it in ipairs(game.inventory.items()) do
-		if string.find(low(it.name), p, 1, true) then
+		if name_has(it.name, p) then
 			return it
 		end
 	end
@@ -180,7 +205,7 @@ local function lying(part, within)
 	local p = low(part)
 	local ok, list = pcall(function() return game.world:find({ name_contains = part, sort = "distance", within = within or 80, limit = 10 }) end)
 	for _, o in ipairs(ok and list or {}) do
-		if string.find(low(o.name), p, 1, true) and (o.container == nil or o.container == 0) and o.class ~= "Npc" then
+		if name_has(o.name, p) and (o.container == nil or o.container == 0) and o.class ~= "Npc" then
 			return o
 		end
 	end
@@ -412,7 +437,12 @@ end
 -- A monster whose name has `part` ("Phalanx" for every Invading ... Phalanx), nearest first; or nil.
 local function monster_like(part, within)
 	local ok, list = pcall(function() return game.world:find({ name_contains = part, monster = true, sort = "distance", within = within }) end)
-	return ok and list and list[1] or nil
+	for _, o in ipairs(ok and list or {}) do
+		if name_has(o.name, part) then
+			return o
+		end
+	end
+	return nil
 end
 QS.monster_like = monster_like
 -- Tank only fights what it can see from where you stand: in a dungeon the monsters a step wants are round corners
@@ -428,13 +458,31 @@ function QS.in_dungeon()
 	local ok, b = pcall(function() return require("stalk").is_building(math.floor(p.cell / 0x10000)) end)
 	return not (ok and b)
 end
+-- Whether you're where a step's monsters are: for a spot inside a dungeon, in that dungeon (its landblock). Never
+-- hunting the wrong one: Tusker Burrow's female tuskers were taken for the Male Tusker step's.
+function QS.in_place(at)
+	if at == nil or at.cell == nil or at.cell % 0x10000 < 0x100 then
+		return true
+	end
+	local b = math.floor(at.cell / 0x10000)
+	local okb, building = pcall(function() return require("stalk").is_building(b) end)
+	if okb and building then
+		return true
+	end
+	local p = game.player.position
+	return p ~= nil and p.cell ~= nil and math.floor(p.cell / 0x10000) == b
+end
+function QS.place_name(at)
+	local ok, dg = pcall(function() return require("stalk").dungeon_of(math.floor(at.cell / 0x10000)) end)
+	return ok and type(dg) == "table" and dg.name or "the step's dungeon"
+end
 -- Already inside the dungeon `at` is in (just through its portal): the patrol finds them from here.
 function QS.inside_of(at)
 	local p = game.player.position
 	return at ~= nil and at.cell ~= nil and p ~= nil and p.cell ~= nil and QS.in_dungeon()
 		and math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000)
 end
-function QS.patrol_on(why_for)
+function QS.patrol_on(why_for, again)
 	local st = nil
 	pcall(function() st = automation.state("combat_roam") end)
 	if st ~= nil and st.gate == "not_allowed" then
@@ -466,7 +514,9 @@ function QS.patrol_on(why_for)
 		C.say("Quest script: Pyreal wouldn't start its dungeon patrol (%s); Tank hunts instead.", why)
 		return false, why
 	end
-	C.say("Quest script: patrolling the dungeon with Pyreal for %s.", why_for)
+	if not again then
+		C.say("Quest script: patrolling the dungeon with Pyreal for %s.", why_for)
+	end
 	return true
 end
 -- Whether Pyreal's patrol is still on; when it isn't, why (said once), and Tank hunts instead.
@@ -516,16 +566,21 @@ end
 QS.seeker = seeker
 function DO.kill(s)
 	if s.at ~= nil and not QS.inside_of(s.at) then
-		local ok, why = walk(s.at, function() return monster_like(s.a, 40) ~= nil end, s.a)
-		if not ok and monster_like(s.a, 60) == nil then
+		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and monster_like(s.a, 40) ~= nil end, s.a)
+		if not ok and not (QS.in_place(s.at) and monster_like(s.a, 60) ~= nil) then
 			return false, why
 		end
+	end
+	if s.at ~= nil and not QS.in_place(s.at) then
+		local here = "somewhere else"
+		pcall(function() here = require("stalk").where() end)
+		return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.a, here)
 	end
 	local seen, count = {}, 0
 	local function corpses()
 		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of", within = 120 }) end)
 		for _, o in ipairs(ok and list or {}) do
-			if string.find(low(o.name), low(s.a), 1, true) and not seen[o.id] then
+			if name_has(o.name, s.a) and not seen[o.id] then
 				seen[o.id] = true
 				count = count + 1
 			end
@@ -579,7 +634,7 @@ local function held(part)
 	local n = 0
 	local p = low(part)
 	for _, it in ipairs(game.inventory.items()) do
-		if string.find(low(it.name), p, 1, true) then
+		if name_has(it.name, p) then
 			n = n + (tonumber(it.stack) or 1)
 		end
 	end
@@ -591,10 +646,15 @@ function DO.collect(s)
 		return true
 	end
 	if s.at ~= nil and not QS.inside_of(s.at) then
-		local ok, why = walk(s.at, function() return monster_like(s.b, 40) ~= nil end, s.b)
-		if not ok and monster_like(s.b, 60) == nil then
+		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and monster_like(s.b, 40) ~= nil end, s.b)
+		if not ok and not (QS.in_place(s.at) and monster_like(s.b, 60) ~= nil) then
 			return false, why
 		end
+	end
+	if s.at ~= nil and not QS.in_place(s.at) then
+		local here = "somewhere else"
+		pcall(function() here = require("stalk").where() end)
+		return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.b, here)
 	end
 	local patrol = QS.in_dungeon() and QS.patrol_on(s.b) == true
 	if not patrol then
@@ -622,7 +682,7 @@ function DO.collect(s)
 			busy = foe_near(12) ~= nil
 		end)
 		for _, o in ipairs((ok and not busy) and list or {}) do
-			if not looked[o.id] and string.find(low(o.name), low(s.b), 1, true) then
+			if not looked[o.id] and name_has(o.name, s.b) then
 				looked[o.id] = true
 				-- (The patrol off while the corpse is walked to and opened: it would walk off with you.)
 				if patrol then
@@ -635,7 +695,7 @@ function DO.collect(s)
 					task.sleep(1500)
 					local got, inside = pcall(function() return game.world:find({ container = box.id }) end)
 					for _, it in ipairs(got and inside or {}) do
-						if string.find(low(it.name), low(s.a), 1, true) then
+						if name_has(it.name, s.a) then
 							pawait(items.move(it.id))
 							task.sleep(500)
 						end
@@ -643,7 +703,7 @@ function DO.collect(s)
 				end
 				if held(s.a) < s.n then
 					if patrol then
-						patrol = QS.patrol_on(s.b) == true
+						patrol = QS.patrol_on(s.b, true) == true
 					end
 					if not patrol then
 						T().ask("bb_do", { what = "hunt" })
@@ -693,7 +753,7 @@ function DO.loot(s)
 		task.sleep(2000)
 		local ok, list = pcall(function() return game.world:find({ container = o.id }) end)
 		for _, it in ipairs(ok and list or {}) do
-			if string.find(low(it.name), low(s.a), 1, true) then
+			if name_has(it.name, s.a) then
 				pawait(items.move(it.id))
 				C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 10)
 				break
