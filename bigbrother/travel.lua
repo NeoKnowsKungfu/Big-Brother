@@ -580,11 +580,22 @@ local function entrance_portal(dg)
 end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
+	-- Inside already, however you got there: a portal elsewhere can lead straight in (the Facility Hub's Tusker Abode
+	-- portal lands inside it). Going on for the outside entrance recalled you away from there.
+	local function inside()
+		return P.block(game.player.position) == block
+	end
 	for try = 1, 2 do
+		if inside() then
+			return true
+		end
 		if entrance_portal(dg) == nil then
-			V.to(dg.at, function() return entrance_portal(dg) ~= nil end)
+			V.to(dg.at, function() return inside() or entrance_portal(dg) ~= nil end)
 			if C.cancelled then
 				return false, "cancelled"
+			end
+			if inside() then
+				return true
 			end
 		end
 		local o = entrance_portal(dg)
@@ -696,6 +707,11 @@ function V.to_rest(goal, place, stop)
 		local replanned = false
 		if C.cancelled then
 			return false, "cancelled"
+		end
+		-- Each round, done already? (After a portal or a recall it went straight on to plan again: through the
+		-- Facility Hub's Tusker Abode portal, inside Tusker Abode, it recalled to the Marketplace, then the lifestone.)
+		if stop ~= nil and stop() == true then
+			return true
 		end
 		-- Just landed: the land about loads first.
 		local since = os.clock() - (C.arrived_at or -100)

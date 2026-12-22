@@ -1563,5 +1563,14 @@ POS={cell=cr[1].cell,x=cr[1].x,y=cr[1].y,z=cr[1].z};walks={};local seek=QSs.seek
 ok(walks[1]~=nil and QSs.dist(walks[1],cr[1])>1 and (walks[1]==cr[2] or walks[1]==cr[3] or walks[1]==cr[4]),"spots: none at this one, on to the next")
 QSs.stopping=true;pump(4);QSs.stopping=false
 automation,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank=oa,ow,opos,ot,of,oat end
+-- A portal elsewhere that leads straight inside (the Facility Hub's Tusker Abode portal): inside is inside, not on to
+-- the outside entrance (it recalled to the Marketplace, then the lifestone, then said you weren't there)
+do local V=require("travel");local ot,opos,op=V.to,POS,nav.plan;local plans=0
+V.to=function(goal,stop) POS={cell=0x5C450384,x=325.98,y=-99.59,z=0.005};return false,"the walk went elsewhere" end
+POS={cell=0x8A020118,x=71,y=-31,z=-12};local r,why;task.spawn(function() r,why=V.into({name="Tusker Abode",at={cell=0x5C3F0024,x=10,y=80,z=0}},0x5C45) end);pump(6)
+ok(r==true,"dungeons: through a portal that leads straight inside, it's in (not on to the outside entrance): "..tostring(r).." "..tostring(why))
+V.to=ot;nav.plan=function(...) plans=plans+1;return op(...) end;local r2;task.spawn(function() r2=V.to_rest({cell=0x5C450140,x=29,y=-70,z=-12},{cell=0x5C450140,x=29,y=-70,z=-12},function() return true end) end);pump(6)
+ok(r2==true and plans==0,"travel: done already (after a portal or a recall), no more planning or recalls: plans "..plans)
+nav.plan,POS=op,opos end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
