@@ -68,7 +68,16 @@ chat={print=function(t) L("SAY "..t) end,command=function(l) L("CMD "..l)
  elseif l=="/corpse" then task.after(100,function() fire("chat.line",{kind="default",text=CORPSE and ("The last time you died outside, your corpse was located at ("..CORPSE..").\n") or "We're sorry, but we have no record of your last outside corpse location.\n"}) end)
  elseif l=="/myquests" then task.after(500,function() for _,x in ipairs(MYQ or {}) do fire("chat.line",{text=x,kind="system"}) end end) end end}
 nav={plan=function(t) return P(.1,function() L("PLAN "..AT);if PLAN then return PLAN(t) end;return true,{seconds=60,legs={{kind="walk"}}} end) end,stop=function() L("NAV stop") end,path_to=function(t) return P(3,function() L("NAV to "..tostring(type(t)=="table" and t.cell or t));if NAVFAIL then return false,NAVFAIL end;if (NAVBREAK or 0)>0 then NAVBREAK=NAVBREAK-1;return false,"interrupted" end;if type(t)=="table" and t.cell==77 then AT="hunt" end;if t==50 then W[1]._d=2 end;return true,{} end) end}
-act={use=function(id) return P(.5,function() L("USE "..id);if id==50 and AT=="mp" then VENDOR_OPEN=true end;return true end) end}
+-- Using a container as ACE does: an unopened one opens (its contents come), the open one closes (2026-12-23: Big Brother
+-- opened a corpse Tank's looting had already opened, so closed it, and never saw the tusk). Every act.use set in a test
+-- goes through this.
+local WRAPPED=setmetatable({},{__mode="k"})
+act=setmetatable({},{__newindex=function(t,k,v) if k=="use" and not WRAPPED[v] then local inner=v;local w=function(id) local o=game.world:get(id);local box=(CONTAINERS and CONTAINERS[id]) or (o and tostring(o.name):find("^Corpse"))
+ if box and not USING then if game.inventory.open_container==id then game.inventory.open_container=nil;L("CLOSE box "..id) else game.inventory.open_container=id end end
+ local was=USING;USING=true;local a,b=inner(id);USING=was;return a,b end
+ WRAPPED[w]=true;rawset(t,"_use",w) elseif k=="use" then rawset(t,"_use",v) else rawset(t,k,v) end end,
+ __index=function(t,k) if k=="use" then return rawget(t,"_use") end end})
+act.use=function(id) return P(.5,function() L("USE "..id);if id==50 and AT=="mp" then VENDOR_OPEN=true end;return true end) end
 vendor={info=function() return VENDOR_OPEN and {id=50,stock={{id=500,name="Prismatic Taper",price=10},{id=501,name="Platinum Scarab",price=100},{id=502,name="Mana Scarab",price=50},{id=503,name="Massive Mana Charge",price=1000}}} or nil end,close=function() VENDOR_OPEN=false end,
  buy=function(o) return P(.5,function() L("BUY "..#o);if BROKE>0 then return false,"refused (0x1)" end;local nm={[500]="Prismatic Taper",[501]="Platinum Scarab",[502]="Mana Scarab",[503]="Massive Mana Charge"};for _,x in ipairs(o) do INV[nm[x.id]]=(INV[nm[x.id]] or 0)+x.count end;return true end) end}
 CASTFAIL={};magic={known=function(a,b) local all={};for i,n in ipairs{"Calming Gaze","Adja's Boon","Harlune's Boon","Hieromancer's Boon","Celcynd's Boon","Void Magic Mastery Other VII","Meditative Trance","Corrosion VII","Incantation of Corruption"} do all[i]={id=i,name=n} end;local o={};for i=a,math.min(#all,a+b-1) do o[#o+1]=all[i] end;return o end,
@@ -1505,6 +1514,29 @@ clear=true;now=now+10;ok(cw~=nil and cw(),"dungeon: in sight: there, Tank's to f
 walked=nil;now=now+20;seek2();now=now+7;seek2();ok(walked==nil,"dungeon: one close by and in sight is Tank's to fight")
 nav.sight=osight end
 Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask=oa,of,ofi,ow,ot end
+-- The log of 23 Dec, 04:16: a Tusker Liberator's corpse with the tusk, already open (Tank's looting had opened it), and
+-- a tusker the other side of a wall 10 m off. The step stood idle: it waited for that tusker to be gone, and opening an
+-- open corpse closes it (ACE), so the tusk was never seen.
+do local QSs=require("qscript");local Cs=require("core")
+local of,ofi,oinv,oitems,oask,oat,osight,owalk,oto=game.world.find,game.world.first,game.inventory.items,items,require("tank").ask,Cs.ask_tank,nav.sight,QSs.walk,QSs.to_object
+local pack={};local body=O{id=7301,name="Corpse of Tusker Liberator",_d=2};body.position={cell=0x5B47019A,x=4,y=-83,z=6}
+local tusk={id=7302,name="Tusker Liberator Tusk",container=7301};local guard=O{id=7303,name="Tusker Guard",_d=10};guard.position={cell=0x5B47019B,x=4,y=-93,z=6}
+local inside={tusk}
+game.world.find=function(_,f) if f.container then return f.container==7301 and game.inventory.open_container==7301 and inside or {} end
+ if f.monster then return {guard} end;if f.name_contains and ("Corpse of Tusker Liberator"):find(f.name_contains,1,true) then return {body} end;return {} end
+game.world.first=function() return nil end
+game.world.get=function(_,id) if id==7301 then return body end;if id==7303 then return guard end end
+game.inventory.items=function() return pack end
+items=setmetatable({move=function(id) return P(.3,function() if id==7302 then inside={};pack[#pack+1]={id=7302,name="Tusker Liberator Tusk"};L("TOOK tusk") end;return true end) end},{__index=oitems})
+require("tank").ask=function() return true,"ok" end;Cs.ask_tank=function() Cs.tank={here=true,running=true,mode="hunting",state="Idle"};return Cs.tank end
+nav.sight=function(o) return o.id~=7303 end;QSs.walk=function() return true end;QSs.to_object=function(o) return o end
+game.inventory.open_container=7301;LOG={};local r
+task.spawn(function() r=QSs.DO.collect({op="collect",a="Tusker Liberator Tusk",b="Tusker Liberator",n=1,line="collect"}) end);pump(20)
+ok(r==true and #pack==1,"tusk: taken from the corpse Tank's looting had opened, a tusker behind a wall 10 m off: "..tostring(r).." "..#pack)
+ok(not has("CLOSE box 7301"),"tusk: an open corpse isn't used again (that closes it)")
+QSs.stopping=true;pump(3);QSs.stopping=false;game.inventory.open_container=nil
+game.world.find,game.world.first,game.inventory.items,items,require("tank").ask,Cs.ask_tank,nav.sight,QSs.walk,QSs.to_object=of,ofi,oinv,oitems,oask,oat,osight,owalk,oto
+game.world.get=function(_,id) for _,o in ipairs(W) do if o.id==id then return o end end end end
 -- In a dungeon (just through its portal): Pyreal's own patrol roams and fights at once, no walk to a spawn spot first
 do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false
 automation={state=function() return {gate="allowed"} end,set=function(k,v) set[k]=v end}

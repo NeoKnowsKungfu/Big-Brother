@@ -496,6 +496,45 @@ local function seen_like(part, within)
 	return nil
 end
 QS.seen_like = seen_like
+-- A monster at you: within `within` m, not one of your pets, and in sight (one behind a wall or on the floor below isn't
+-- fighting you, and Tank won't fight it: waited on, the corpses were never opened).
+local function foe_at_hand(within)
+	local me = low(tostring(game.player.name or "")) .. "'s "
+	local ok, list = pcall(function() return game.world:find({ monster = true, sort = "distance", within = within }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me and in_sight(o) then
+			return o
+		end
+	end
+	return nil
+end
+QS.foe_at_hand = foe_at_hand
+-- Opens a corpse (by its id) and answers its contents once they have come, or nil. One already open (Tank's looting
+-- opened it, or you did) is not used again: using an open corpse closes it, and its contents were never seen.
+local function open_box(id)
+	if game.inventory.open_container ~= id then
+		pawait(act.use(id))
+		if not C.wait_for(function() return game.inventory.open_container == id or QS.stopping end, 6) or QS.stopping then
+			return nil
+		end
+	end
+	task.sleep(700)
+	local got, inside = pcall(function() return game.world:find({ container = id }) end)
+	return got and inside or {}
+end
+QS.open_box = open_box
+-- Takes every `part` item out of an open corpse: how many were taken.
+local function take_from(inside, part)
+	local n = 0
+	for _, it in ipairs(inside or {}) do
+		if name_has(it.name, part) then
+			pawait(items.move(it.id))
+			C.wait_for(function() return QS.in_pack(part) ~= nil end, 5)
+			n = n + 1
+		end
+	end
+	return n
+end
 -- Whether `o` is one Tank fights from here: close and in sight.
 local function at_hand(o, within)
 	return (o:distance() or 0) <= within and in_sight(o)
@@ -745,7 +784,7 @@ local function seeker(part, home, radius)
 		local st = C.ask_tank()
 		local state = tostring(st and st.state or "")
 		if state == "Fighting" or state == "Bitch slapping" or state == "Looting" or state == "Healing"
-			or state == "Dispelling" or state == "Buffing" or state == "Recharging" or foe_near(8) ~= nil then
+			or state == "Dispelling" or state == "Buffing" or state == "Recharging" or foe_at_hand(8) ~= nil then
 			busy_at = os.clock()
 			return
 		end
@@ -951,30 +990,26 @@ function DO.collect(s)
 			end
 		end
 		-- Not while something is still at you: the fight first, the corpses wait (they last).
-		if #todo > 0 and foe_near(20) == nil then
+		if #todo > 0 and foe_at_hand(20) == nil then
 			-- (The patrol off while the corpses are walked to and opened: it would walk off with you.)
 			if patrol then
 				QS.end_patrol()
 				task.sleep(1000)
 			end
 			for _, o in ipairs(todo) do
-				if QS.stopping or held(s.a) >= s.n or foe_near(12) ~= nil then
+				if QS.stopping or held(s.a) >= s.n or foe_at_hand(12) ~= nil then
 					break
 				end
-				looked[o.id] = true
 				-- This corpse, by its id: by its name it was the nearest of that name every time (all "Corpse of
 				-- Tusker Crimsonback"), the one already opened, over and over, and the rest left.
 				local box = QS.to_object(o, 2.5)
-				if box ~= nil then
-					pawait(act.use(box.id))
-					task.sleep(1500)
-					local got, inside = pcall(function() return game.world:find({ container = box.id }) end)
-					for _, it in ipairs(got and inside or {}) do
-						if name_has(it.name, s.a) then
-							pawait(items.move(it.id))
-							task.sleep(500)
-						end
-					end
+				local inside = box ~= nil and open_box(box.id) or nil
+				-- Done with only once its contents were seen (a corpse not reached or not opened is tried again).
+				if inside ~= nil then
+					looked[o.id] = true
+					take_from(inside, s.a)
+				else
+					looked[o.id] = (looked[o.id] == nil) and false or true
 				end
 			end
 			if held(s.a) < s.n and not QS.stopping then
@@ -1023,16 +1058,7 @@ function DO.loot(s)
 		if o == nil then
 			return false, why
 		end
-		pawait(act.use(o.id))
-		task.sleep(2000)
-		local ok, list = pcall(function() return game.world:find({ container = o.id }) end)
-		for _, it in ipairs(ok and list or {}) do
-			if name_has(it.name, s.a) then
-				pawait(items.move(it.id))
-				C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 10)
-				break
-			end
-		end
+		take_from(open_box(o.id), s.a)
 		if QS.in_pack(s.a) ~= nil then
 			return true
 		end
