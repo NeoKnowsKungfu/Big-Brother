@@ -1858,6 +1858,21 @@ task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end
 ok(hubs_tried,"travel: and that walk failing, the other ways (out and in by the entrance) are tried, not given up")
 V.hubs=ohubs;Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
 
+-- The Abandoned Mine's room of portals (23 Dec 05:21): Big Brother's own way into the Augmentation Realm went through
+-- Path of the Blind. Pyreal's journey goes first now: it walks to the portal and uses it.
+do local V=require("travel");local St=require("step");local opos,ont,oe=POS,nav.path_to,St.enter;local entered=false
+local k={name="Augmentation Realm Main Level",from={cell=0x01C90117,x=65.01,y=-83.64,z=-6.06},to={cell=0x00560121,x=129.22,y=-210.09,z=-6}}
+POS={cell=0x01C9012D,x=72.9,y=-30.2,z=0};St.enter=function() entered=true;return false,"no" end
+nav.path_to=function(t,o) return P(3,function() L("JOURNEY "..tostring(t.cell).." recalls="..tostring(o and o.recalls));if t.cell==0x00560121 then POS={cell=0x00560121,x=129,y=-210,z=-6};fire("session.portal_exit") end;return true,{} end) end
+local r,why;LOG={};task.spawn(function() r,why=V.learned(k) end);pump(20)
+ok(r==true and not entered and has("JOURNEY "..tostring(0x00560121).." recalls=false"),"travel: through the Augmentation Realm portal by Pyreal's own journey (no recalls), not Big Brother's walk: "..tostring(r).." "..tostring(why))
+-- The journey taken by another portal: a stray, said so, not counted as there.
+POS={cell=0x01C9012D,x=72.9,y=-30.2,z=0}
+nav.path_to=function(t,o) return P(3,function() POS={cell=0x482F0040,x=22,y=83,z=3};fire("session.portal_exit");return false,"no_path" end) end
+r,why=nil;task.spawn(function() r,why=V.learned(k) end);pump(20)
+ok(r==false and tostring(why):find("another portal",1,true),"travel: Pyreal's journey taken by another portal: a stray, not there: "..tostring(why))
+POS,nav.path_to,St.enter=opos,ont,oe end
+
 -- RynthAI as the hunting engine (3.0.0): Big Brother drives Pyreal's own automation as it drove Tank.
 do local R=require("rynth");local Tt=require("tank");local oauto,opos=automation,POS;local on,opts={},{}
 click("cancel_all");pump(10)

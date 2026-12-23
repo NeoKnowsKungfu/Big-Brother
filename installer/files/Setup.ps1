@@ -319,6 +319,56 @@ try {
             Warn ('Tank''s folders could not be made: ' + $_.Exception.Message)
         }
 
+        # RynthAI (Pyreal's own automation, Big Brother's hunting engine) loads loot profiles and routes from the
+        # RynthSuite folder, one folder per server (made when a character first logs in). Tank's (those it comes with
+        # and your own) are copied there, so Big Brother's Loot file and Route work with RynthAI too. A file already
+        # there is never written over.
+        try {
+            $suites = @()
+            if ($env:PYREAL_RYNTHSUITE_DIR) { $suites += $env:PYREAL_RYNTHSUITE_DIR }
+            $suites += (Join-Path (Split-Path $Root -Parent) 'RynthSuite')
+            $suites += (Join-Path $Root 'RynthSuite')
+            $suite = $suites | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+            $servers = @()
+            if ($suite) {
+                $servers = Get-ChildItem -LiteralPath $suite -Directory | Where-Object {
+                    (Test-Path -LiteralPath (Join-Path $_.FullName 'Character')) -or (Test-Path -LiteralPath (Join-Path $_.FullName 'Loot')) }
+            }
+            if ($servers.Count -eq 0) {
+                Warn 'RynthAI''s folder isn''t made yet (it is at your first login with this Pyreal): run this setup again after logging in once, to copy your loot profiles and routes for RynthAI.'
+            } else {
+                Add-Type -AssemblyName System.IO.Compression.FileSystem
+                $copied = 0
+                foreach ($srv in $servers) {
+                    foreach ($pair in @(@('profiles', 'Loot', '.utl'), @('routes', 'Nav', '.nav'))) {
+                        $dest = Join-Path $srv.FullName $pair[1]
+                        New-Item -ItemType Directory -Path $dest -Force | Out-Null
+                        # Your own, from Tank's folder.
+                        $own = Join-Path $Root ('plugin-data\network.dereth.tank\' + $pair[0])
+                        if (Test-Path -LiteralPath $own) {
+                            foreach ($f in Get-ChildItem -LiteralPath $own -File -Filter ('*' + $pair[2])) {
+                                $to = Join-Path $dest $f.Name
+                                if (-not (Test-Path -LiteralPath $to)) { Copy-Item -LiteralPath $f.FullName -Destination $to; $copied++ }
+                            }
+                        }
+                        # Those Tank comes with.
+                        $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $PSScriptRoot 'Tank.zip'))
+                        try {
+                            foreach ($e in $zip.Entries) {
+                                if ($e.FullName -like ($pair[0] + '/*' + $pair[2])) {
+                                    $to = Join-Path $dest $e.Name
+                                    if (-not (Test-Path -LiteralPath $to)) { [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $to); $copied++ }
+                                }
+                            }
+                        } finally { $zip.Dispose() }
+                    }
+                }
+                Good ("Loot profiles and routes for RynthAI: $copied copied (" + (($servers | ForEach-Object { $_.Name }) -join ', ') + ')')
+            }
+        } catch {
+            Warn ('Loot profiles and routes could not be copied for RynthAI: ' + $_.Exception.Message)
+        }
+
         # The updater: checks GitHub for a newer Big Brother and runs its setup. A shortcut on the desktop.
         try {
             $mine = Join-Path $env:LOCALAPPDATA 'Big Brother Setup'

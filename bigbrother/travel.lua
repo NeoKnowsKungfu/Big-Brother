@@ -527,6 +527,39 @@ C.on("chat.line", function(e)
 end)
 
 -- Goes through a portal the player has shown, from the Marketplace (or your mansion) unless it is right here.
+-- Through learned portal `k` by Pyreal's own journey (nav.path_to to where it leads, no recalls): true once there;
+-- "stray" and why when another portal took you elsewhere; nil (and why) when it couldn't, to try Big Brother's way.
+function V.journey_through(k, before)
+	if k.to == nil or k.to.cell == nil or nav == nil or nav.path_to == nil then
+		return nil
+	end
+	local done = false
+	C.spawn("travel", function()
+		while not done do
+			task.sleep(200)
+			if C.cancelled then
+				pcall(function() nav.stop() end)
+				return
+			end
+		end
+	end)
+	local good, ok, r = pcall(function() return pawait(nav.path_to(k.to, { recalls = false })) end)
+	done = true
+	if C.cancelled then
+		return nil, "cancelled"
+	end
+	local at = game.player.position
+	local there = at ~= nil and P.block(at) == P.block(k.to)
+		and (k.to.cell % 0x10000 >= 0x100 or (walk(at, k.to) or math.huge) < 200 * PER_METRE)
+	if there then
+		return true
+	end
+	if C.arrivals() > before then
+		return "stray", "Pyreal's way took another portal, not " .. k.name
+	end
+	C.info("Travel: Pyreal's way into %s didn't get there (%s); going in Big Brother's way.", k.name, tostring(good and r or ok))
+	return nil, tostring(good and r or ok)
+end
 function V.learned(k)
 	if P.block(game.player.position) ~= P.block(k.from) then
 		local ok, where = V.recall_to(k)
@@ -538,6 +571,16 @@ function V.learned(k)
 	end
 	C.info("Travel: taking %s.", k.name)
 	local before = C.arrivals()
+	-- Pyreal's own way first: its journey walks to the portal and uses it, round the others (a room of portals
+	-- in rows: the Abandoned Mine's, where Big Brother's own way in went through Path of the Blind and Graveyard
+	-- on the way to the Augmentation Realm). Big Brother's careful way in is what's left if it doesn't get there.
+	local by, bwhy = V.journey_through(k, before)
+	if by == true then
+		return true, "into it"
+	elseif by == "stray" then
+		return false, bwhy, "stray"
+	end
+	before = C.arrivals()
 	local function portal()
 		for _, o in ipairs(game.world:find({ class = "Portal", name = k.name, sort = "distance", limit = 20 })) do
 			if P.same(o.position, k.from) then

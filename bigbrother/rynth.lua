@@ -290,7 +290,7 @@ function R.load_route(file)
 	if ok then
 		R.route_loaded = file
 	else
-		C.say("RynthAI's route: %s (its routes are in Pyreal's Nav folder). Hunting where you stand instead.", tostring(said))
+		C.say("RynthAI's route: %s Run Big Brother's Setup again (it copies your routes into RynthAI's RynthSuite\\<server>\\Nav folder), or put %s.nav there yourself. Hunting where you stand meanwhile.", tostring(said), name)
 	end
 	return ok
 end
@@ -305,7 +305,7 @@ function R.loot_profile(file)
 	local okw, said = word("/vt loot load " .. name)
 	local failed = not okw
 	if failed then
-		C.say("RynthAI's looting: %s (its loot profiles are in Pyreal's loot folder).", tostring(said))
+		C.say("RynthAI's looting: %s Run Big Brother's Setup again (it copies your loot profiles into RynthAI's RynthSuite\\<server>\\Loot folder), or put %s.utl there yourself.", tostring(said), name)
 		return false, tostring(said)
 	end
 	return true

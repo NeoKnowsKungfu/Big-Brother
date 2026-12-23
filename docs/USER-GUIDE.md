@@ -160,8 +160,10 @@ drag it, then lock it again.
   you change in RynthAI's own window comes back into Big Brother. You never have to open RynthAI's window, but
   you can. While Big Brother moves you (a trip, a corpse, a hand-in), RynthAI's fighting and looting pause and
   its heals and buffs go on. Choose **Tank** to hunt with Tank as before; on a server that doesn't allow
-  RynthAI's fighting, Tank hunts whatever is chosen. RynthAI's loot profiles and routes live in Pyreal's loot
-  and Nav folders: one Big Brother can't find there is said in chat.
+  RynthAI's fighting, Tank hunts whatever is chosen. RynthAI's loot profiles and routes live in its RynthSuite
+  folder (RynthSuite\<server>\Loot and Nav, beside Pyreal's settings folder). The setup copies Tank's there (yours
+  and those it comes with) for each server you've logged into with this Pyreal, never writing over a file; run it
+  again after your first login with a new Pyreal. One Big Brother can't find there is said in chat.
 - **Hunt Now checks:** before hunting, Big Brother checks you have a weapon, buffs, supplies and pack space,
   and tells you what's missing. Press Hunt again within 10 seconds to hunt anyway.
 - **Why? window:** every reason Tank is or isn't hunting right now, each with its fix (also under Settings >
