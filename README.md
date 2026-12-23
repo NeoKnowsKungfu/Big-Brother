@@ -1,11 +1,13 @@
 # Big Brother
 
 Big Brother is a plugin for [Pyreal](https://github.com/jacobjohnston/pyreal), the Asheron's Call
-client, made for the Conquest server. It puts everything in one window. Through the **Tank** plugin
-(included here) it hunts, loots, heals and buffs. On its own it handles restocking, banking,
-rejoining your fellowship, buffing other players, recovering from a death, quests and progression.
+client, made for the Conquest server. It puts everything in one window. It hunts, loots, heals and
+buffs through **RynthAI**, Pyreal's own automation, or through the **Tank** plugin (included here) if
+you prefer it: you choose the hunting engine on the Hunt tab, and Big Brother controls either one.
+On its own it handles restocking, banking, rejoining your fellowship, buffing other players,
+recovering from a death, travel, quests, dailies, custom loops and progression.
 
-It needs **Pyreal 0.5.0-preview.8** or newer.
+It needs **Pyreal 0.5.6**.
 
 ## Download and install
 
