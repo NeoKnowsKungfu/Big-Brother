@@ -231,17 +231,25 @@ end
 -- The ways to a better place to start from, the quickest first: names of HUB's, or portals the player has
 -- shown. `tried` holds those already used. Answers them, and the seconds the best is reckoned at.
 local GUESS = { network = 500, lifestone = 600 }
+-- Whether you're inside the dungeon (not a building) that `place` is in.
+function V.inside_goal(place)
+	local here = P.block(game.player.position)
+	local p0 = game.player.position
+	if here ~= nil and place ~= nil and place.cell ~= nil and here == P.block(place) and p0 ~= nil and p0.cell ~= nil and p0.cell % 0x10000 >= 0x100 then
+		local okb, building = pcall(function() return require("stalk").is_building(here) end)
+		return not (okb and building)
+	end
+	return false
+end
 function V.hubs(place, tried)
 	local out, better = {}, math.huge
 	-- Inside the dungeon you're going to: walked, nothing else. Out by its Surface portal and back in by the
 	-- entrance looked quicker (the drop "30 seconds" from anywhere inside), and a tusk's step ran out of the dungeon.
-	local here = P.block(game.player.position)
-	local p0 = game.player.position
-	if here ~= nil and place.cell ~= nil and here == P.block(place) and p0 ~= nil and p0.cell ~= nil and p0.cell % 0x10000 >= 0x100 then
-		local okb, building = pcall(function() return require("stalk").is_building(here) end)
-		if not (okb and building) then
-			return {}, math.huge
-		end
+	-- Only once walking there has failed (no way planned from where you stand: logged in deep in the Augmentation
+	-- Realm, Sir Bellas's trip gave up, "no way there is known from here") are the other ways tried: /mp and in by
+	-- the entrance, whose drop a way is planned from.
+	if V.inside_goal(place) and not tried.inside_failed then
+		return {}, math.huge
 	end
 	local function add(key, seconds, guess)
 		if not tried[type(key) == "table" and "chain" or key] and (seconds or guess) ~= nil then
@@ -973,6 +981,21 @@ function V.to_rest(goal, place, stop)
 			last = plan == "no_path" and "no way there is known from here" or tostring(plan)
 		end
 		local hub = hubs[1]
+		if not replanned and hub == nil and not tried.inside_failed and V.inside_goal(place) then
+			-- Inside the dungeon and no way planned there (or the walk failed): straight there by the client's own
+			-- route; failing that, the other ways next round (out and in by the entrance).
+			C.info("Travel: no way planned inside the dungeon from here; walking there directly.")
+			local there = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, false, "Travel")
+			if there or (stop ~= nil and stop() == true) then
+				return true
+			end
+			if C.cancelled then
+				return false, "cancelled"
+			end
+			C.info("Travel: couldn't walk there inside the dungeon; going out and in by its entrance.")
+			tried.inside_failed = true
+			replanned = true
+		end
 		if replanned then
 			-- (Straight to a fresh plan from here.)
 			hub = nil

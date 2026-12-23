@@ -1811,8 +1811,20 @@ do local Z=require("lazy");local Q=require("quests");local og,oask=Q.go_entry,re
 local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
 Q.go_entry=function(e) Q.last_trip={what="x",arrived=false};return e end
 require("tank").ask=function(svc,a) if svc=="bb_do" and a.what=="hunt" then hunts=hunts+1 end;return true,"ok" end
+local opos=POS;POS={cell=0x01C90111,x=64,y=-76,z=-6}
 LOG={};Z.start(Q,b);pump(20)
-ok(hunts==0 and not Z.on and has("didn't reach"),"Lazy Mode: Sir Bellas not reached, no hunting where you ended up")
+ok(hunts==0 and not Z.on and has("didn't reach"),"Lazy Mode: Sir Bellas not reached (you're in the Graveyard): no hunting where you ended up")
+if Z.on then Z.stop() end;pump(3)
+-- Setup 235's regression: in Bellas's dungeon, travel says it didn't reach him (a boss isn't "got up to" like an NPC).
+-- That's there: he's fought, as before.
+POS={cell=0x00560120,x=140,y=-12,z=-34};hunts=0;LOG={};Z.start(Q,b);pump(20)
+ok(hunts>=1 and Z.on and tostring(Z.status):find("Fighting Sir Bellas",1,true),"Lazy Mode: in Sir Bellas's dungeon, travel saying \"not reached\" doesn't stop it: he's fought")
+local QSb=require("qscript");local owk,oat2=QSb.walk,C.ask_tank;local towards=nil
+QSb.walk=function(at) towards=at;return true end;C.ask_tank=function() C.tank={here=true,running=true,mode="hunting",state="Idle"};return C.tank end
+now=(now or 0)+30;pump(30)
+ok((towards~=nil and towards.cell==b.npc.cell) or has("NAV to "..b.npc.cell),"Lazy Mode: Sir Bellas not in sight, Tank idle: walked on to where he stands")
+QSb.walk,C.ask_tank=owk,oat2
+Z.stop();pump(3);POS=opos
 Q.go_entry,require("tank").ask=og,oask;if Z.on then Z.stop() end;pump(3)
 local V=require("travel");local St=require("step");local Rr=require("restock");local oe,ow,oarr,otel=St.enter,Rr.walk_to,C.arrivals,C.teleporting;local walked=false
 St.enter=function() return false,"another portal stood in the way to the spot" end;Rr.walk_to=function() walked=true end
@@ -1820,6 +1832,20 @@ local portal=O{id=7701,name="Augmentation Realm Main Level",_d=6};portal.positio
 local r;task.spawn(function() r=V.through(portal) end);pump(40)
 ok(not walked,"travel: another portal in the way: no plain walk up to it (it went through the Graveyard)")
 St.enter,Rr.walk_to=oe,ow;click("cancel_all");pump(5) end
+
+-- Logged in deep in the Augmentation Realm (23 Dec 04:52): no way planned from there to Sir Bellas, and travel gave
+-- up ("no way there is known from here"). Walked straight there; failing that, out and in by the entrance.
+do local V=require("travel");local Rr=require("restock");local ow,opl,opos,ohubs=Rr.walk_to,PLAN,POS,nil;local walks,r,why=0
+POS={cell=0x00560110,x=60,y=-150,z=-6};PLAN=function() return false,"no_path" end
+local bell={cell=0x00560124,x=150.01,y=-9.32,z=-34.30}
+Rr.walk_to=function() walks=walks+1;return true end
+task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end);pump(30)
+ok(r==true and walks>=1,"travel: inside the dungeon, no way planned: walked straight to Sir Bellas: "..tostring(r).." "..tostring(why))
+local hubs_tried=false;ohubs=V.hubs;V.hubs=function(place,tried) if tried.inside_failed then hubs_tried=true end;return ohubs(place,tried) end
+Rr.walk_to=function() walks=walks+1;return false,"stuck","stuck" end;r=nil
+task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end);pump(60)
+ok(hubs_tried,"travel: and that walk failing, the other ways (out and in by the entrance) are tried, not given up")
+V.hubs=ohubs;Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
 
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

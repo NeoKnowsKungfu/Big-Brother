@@ -198,6 +198,27 @@ local function trip(start)
 	return true
 end
 
+-- Whether you're where a trip was going, whatever travel said: in its dungeon (Sir Bellas's trip walks to him and
+-- then can't "get up to" a boss as to an NPC, so it says it didn't reach him while you stand in his dungeon: 3.0.0
+-- Setup 235 stopped there), within 150 m of it outside, or with `person` in sight. Not in the Graveyard instead.
+function Z.there(place, person)
+	local QS = require("qscript")
+	if person ~= nil and person ~= "" and QS.monster_like ~= nil then
+		local ok, o = pcall(function() return game.world:first({ name_contains = person, within = 80 }) end)
+		if ok and o ~= nil then
+			return true
+		end
+	end
+	if place == nil or place.cell == nil then
+		return true
+	end
+	if QS.dungeon_spot(place) then
+		return QS.inside_of(place)
+	end
+	local p = game.player.position
+	return p ~= nil and QS.dist(p, place) <= 150
+end
+
 -- "Fight everything on the way" for a daily: true or false as chosen for it (Conquest > Dailies), else nil
 -- (Quests' own setting).
 function Z.fight_for(e)
@@ -289,7 +310,7 @@ function Z.boss(Q, e, mine)
 	local T = require("tank")
 	local had = carried(e.boss)
 	Z.say("Going to %s", e.person or e.name)
-	if not trip(function() return Q.go_entry(e, "npc") end) then
+	if not trip(function() return Q.go_entry(e, "npc") end) and not stopped(mine) and not Z.there(e.npc, e.person) then
 		finish(mine, "Lazy Mode stopped: didn't reach %s (see Travel above), so not fighting where you are.", e.person or e.name)
 		return
 	end
@@ -309,8 +330,17 @@ function Z.boss(Q, e, mine)
 	T.ask("bb_do", { what = "hunt" })
 	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
 	local began, off_since = os.clock(), nil
+	-- Tank fights only what it sees: with nothing to fight for a few seconds, you're walked on to where the boss stands
+	-- (anywhere short of him in his dungeon, you stood).
+	local seek = nil
+	if e.person ~= nil and e.npc ~= nil and e.npc.cell ~= nil then
+		seek = require("qscript").seeker(e.person, { e.npc }, 60)
+	end
 	while not stopped(mine) do
 		task.sleep(1000)
+		if seek ~= nil and carried(e.boss) <= had then
+			pcall(seek)
+		end
 		if carried(e.boss) > had then
 			T.ask("bb_do", { what = "stop" })
 			finish(mine, "Lazy Mode: %s done. %s is in your pack.", e.name, e.boss)
@@ -417,7 +447,7 @@ function Z.start(Q, e, again)
 		-- 2. Out to hunt.
 		if e.spot ~= nil then
 			Z.say("Going to the hunting spot")
-			if not trip(function() return Q.go_entry(e, "spot") end) and not stopped(mine) then
+			if not trip(function() return Q.go_entry(e, "spot") end) and not stopped(mine) and not Z.there(e.spot) then
 				finish(mine, "Lazy Mode stopped: didn't reach the hunting spot for %s.", e.name)
 				return
 			end
