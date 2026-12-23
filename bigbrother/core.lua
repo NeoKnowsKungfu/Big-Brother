@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "2.26.0"
+C.VERSION = "3.0.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb111"
 C.TANK = "network.dereth.tank"
@@ -703,9 +703,10 @@ function C.run(name, fn)
 	return true
 end
 
--- Every number in Big Brother's windows can be typed as well as stepped or slid: each ui.number and ui.slider
--- gets a box beside it (its id .. "_typed"). A number typed there, within the control's range, sets the control
--- (snapped to its step) and is handled as if stepped to; stepping or sliding writes the box. (BigBrother.)
+-- Numbers in Big Brother's windows, as the Supplies tab has them: a box to type in, with a step down and a step up
+-- either side ("-5 [ 120 ] +5"), and a label before. One so big that steps make no sense (an id) is a box alone.
+-- Sliders stay sliders (a share, a distance): one is read at a glance. (2.23.3 put a second box beside every
+-- control, which looked odd.) The box is id .. "_typed"; the steps id .. "_dn" and id .. "_up".
 C.NUM, C.WINS = {}, {}
 function C.num_text(v)
 	v = tonumber(v)
@@ -714,8 +715,7 @@ function C.num_text(v)
 	end
 	return v == math.floor(v) and string.format("%d", v) or string.format("%g", v)
 end
--- (Pyreal's tables are read-only: ui itself can't be changed, so Big Brother's windows call these instead.
--- 2.23.3 wrote into ui, and Big Brother failed to load.)
+-- (Pyreal's tables are read-only: ui itself can't be changed, so Big Brother's windows call these instead.)
 function C.ui_window(spec)
 	local h = ui.window(spec)
 	if type(spec) == "table" and spec.id ~= nil then
@@ -723,29 +723,76 @@ function C.ui_window(spec)
 	end
 	return h
 end
-local function pair(kind)
-	return function(spec)
-		local ctl = ui[kind](spec)
-		if type(spec) ~= "table" or spec.id == nil then
-			return ctl
-		end
-		C.NUM[spec.id] = { min = tonumber(spec.min), max = tonumber(spec.max), step = tonumber(spec.step) }
-		return ui.row{ grow = spec.grow, ctl, ui.input{ id = spec.id .. "_typed", text = "", value = C.num_text(spec.value), width = 8 } }
+function C.ui_number(spec)
+	if type(spec) ~= "table" or spec.id == nil then
+		return ui.number(spec)
 	end
+	local id, step = spec.id, tonumber(spec.step) or 1
+	local lo, hi = tonumber(spec.min), tonumber(spec.max)
+	C.NUM[id] = { min = lo, max = hi, step = step, value = tonumber(spec.value) }
+	local box = ui.input{ id = id .. "_typed", text = "", value = C.num_text(spec.value), width = spec.width or 7 }
+	local parts = { grow = spec.grow }
+	if spec.text ~= nil and spec.text ~= "" then
+		parts[#parts + 1] = ui.label{ text = spec.text }
+	end
+	if lo ~= nil and hi ~= nil and (hi - lo) / step > 2000 then
+		parts[#parts + 1] = box
+	else
+		parts[#parts + 1] = ui.button{ id = id .. "_dn", text = "-" .. C.num_text(step) }
+		parts[#parts + 1] = box
+		parts[#parts + 1] = ui.button{ id = id .. "_up", text = "+" .. C.num_text(step) }
+	end
+	return ui.row(parts)
 end
-C.ui_number, C.ui_slider = pair("number"), pair("slider")
--- A ui.changed of a typed box: the number set on its control, and `again` (the window's handler) called as if the
--- control had changed. Answers true when it was a typed box. A changed control writes its box.
+function C.ui_slider(spec)
+	return ui.slider(spec)
+end
+-- Writes a number's box (and remembers it): `v` shown in the window `win`.
+function C.num_show(win, id, v)
+	local r = C.NUM[id]
+	if r ~= nil then
+		r.value = v
+	end
+	local w = C.WINS[win or "main"]
+	pcall(function() w:get(id .. "_typed").value = C.num_text(v) end)
+end
+local function fit(r, v)
+	if r.step ~= nil and r.step > 0 then
+		local from = r.min or 0
+		v = from + math.floor((v - from) / r.step + 0.5) * r.step
+	end
+	if r.max ~= nil and v > r.max then
+		v = r.max
+	end
+	if r.min ~= nil and v < r.min then
+		v = r.min
+	end
+	return v
+end
+-- A step button pressed: the number stepped, shown, and `again` (the window's ui.changed handler) called as if it
+-- had changed. Answers true when it was one.
+function C.num_step(e, again)
+	local id = tostring(e.id or "")
+	local base, way = string.match(id, "^(.+)_(dn)$")
+	if base == nil then
+		base, way = string.match(id, "^(.+)_(up)$")
+	end
+	local r = base and C.NUM[base]
+	if r == nil then
+		return false
+	end
+	local v = fit(r, (tonumber(r.value) or r.min or 0) + (way == "up" and 1 or -1) * (r.step or 1))
+	C.num_show(e.window, base, v)
+	again({ window = e.window, id = base, value = v, typed = true })
+	return true
+end
+-- A typed box changed: the number handled as if the control had changed, once it's a number in range. Answers
+-- true when it was a typed box.
 function C.typed_number(e, again)
 	local id = tostring(e.id or "")
 	local base = string.match(id, "^(.+)_typed$")
 	local r = base and C.NUM[base]
 	if r == nil then
-		local mine = C.NUM[id]
-		if mine ~= nil and e.value ~= nil and not e.typed then
-			local w = C.WINS[e.window or ""]
-			pcall(function() w:get(id .. "_typed").value = C.num_text(e.value) end)
-		end
 		return false
 	end
 	local v = tonumber((string.gsub(tostring(e.value or ""), "[%s,]", "")))
@@ -753,15 +800,8 @@ function C.typed_number(e, again)
 	if v == nil or (r.min ~= nil and v < r.min) or (r.max ~= nil and v > r.max) then
 		return true
 	end
-	if r.step ~= nil and r.step > 0 then
-		local from = r.min or 0
-		v = from + math.floor((v - from) / r.step + 0.5) * r.step
-		if r.max ~= nil and v > r.max then
-			v = r.max
-		end
-	end
-	local w = C.WINS[e.window or ""]
-	pcall(function() w:get(base).value = v end)
+	v = fit(r, v)
+	r.value = v
 	again({ window = e.window, id = base, value = v, typed = true })
 	return true
 end

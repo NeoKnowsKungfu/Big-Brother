@@ -215,7 +215,7 @@ function W.open()
 					ui.button{ id = "tk_packs", text = "Read My Packs" },
 					ui.label{ text = "Selected: any item you click (pack, trade window, ground).", color = DIM, grow = 1 } },
 				ui.row{ C.ui_number{ id = "tk_bag", text = "Your bags' workmanship", value = TK.bag_w, min = 1, max = 10, step = 1 },
-					C.ui_number{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
+					C.ui_slider{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
 					ui.button{ id = "tk_plan_btn", text = "Plan It" } },
 				ui.label{ id = "tk_note", text = "", color = ACCENT },
 				ui.list{ id = "tk_plan", columns = { { title = "#", width = 3 }, { title = "Salvage", width = 16 }, { title = "Does", width = 26 },

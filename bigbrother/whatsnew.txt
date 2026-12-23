@@ -1,3 +1,10 @@
+# 3.0.0: the coin run handed in at the Marketplace; numbers like the Supplies tab; snappier clicks (Big Brother 3.0.0, Tank 0.3.0+bb111)
+- New: the coin run collects every tusk and pincer back to back, then makes one trip to the Marketplace's back room (off the main floor to the SW) and hands them all in: tusks to its Brighteyes, the Tailor, pincers to Black Market Behdo. A switch under Custom loops (on by default) turns this off for a loop. Turn In What I Have goes to the Marketplace too. Big Brother remembers where they stand once it has seen them.
+- Changed: numbers work like the Supplies tab's: type it in its box, or use the buttons either side (-5 and +5, say). Shares and distances are sliders, with no extra box beside them.
+- Fixed: a button's work runs just after the click, in a slice of its own, so a heavy one no longer runs past Pyreal's time budget ("ui.clicked in main").
+- Fixed: the guide editor filled its Level and ENL fields again.
+- The Welcome tab, rewritten: plainer wording, and a "New lately, and how to use it" list. Clearer wording on the Pyreal automation, Allegiance and loop hints, and the tusk and pincer daily.
+
 # 2.26.0: back to what you were after enlightening; Pyreal 0.5.6 (Big Brother 2.26.0, Tank 0.3.0+bb111)
 - New: After enlightening (Conquest > Enlightenment box). Big Brother notes your gear and skills from level 275 (the last note before /enl is what comes back). At the level you choose under "Then at level" (say 180), it puts your gear back on (armor and jewelry first, then the weapon, then the shield), goes to the Shrine of Knowledge in the Marketplace and, with a gem bought for 1 MMD each, trains and then specializes your skills, recalls to your lifestone (/ls) and hunts. All of it runs by itself, while you're away.
 - New: gear sets. Save What I Wear as a Set keeps what you wear under a name; Put this gear on chooses one (or what you wore when you enlightened). Pyreal 0.5.6's own Equipment Sets are kept for its own windows, out of a plugin's reach, so Big Brother keeps its own.

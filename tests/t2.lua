@@ -15,7 +15,7 @@ local function P(dt,f) local p={state="pending"};task.after(dt*1000,function() l
 function pawait(p) if p.state=="pending" then p.co=coroutine.running();coroutine.yield() end;return p.state=="completed",p.value end
 function await(p) local ok,v=pawait(p);if not ok then error(v) end;return v end
 H={};function on(n,f) H[n]=H[n] or {};table.insert(H[n],f) end
-function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="on "..n.." "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,e or {}) end end
+function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.id and WIN[e.window or "main"] and WIN[e.window or "main"][e.id.."_typed"] then WIN[e.window or "main"][e.id.."_typed"].value=tostring(e.value) end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="on "..n.." "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,e or {}) end end
 LOG={};local function L(s) LOG[#LOG+1]=s end
 function has(s) for _,l in ipairs(LOG) do if l:find(s,1,true) then return true end end end
 function idx(s) for i,l in ipairs(LOG) do if l:find(s,1,true) then return i end end return 0 end
@@ -226,7 +226,7 @@ rest();road(function() AT="hunt";return true,{} end);die();pump(22);ok(E.corpse,
 rest();die();pump(12);CMD("cancel");pump(40);ok(has("recovery cancelled") and not has("LOGOUT"),"cancel: not logged out")
 rest();die();pump(22);ok(E.corpse,"first");now=now+20;die();pump(22);ok(E.corpse and C.S.body_deaths==1 and not has("LOGOUT"),"died again: tries again");now=now+20;die();pump(40);ok(has("died 2 times") and has("LOGOUT"),"then gives up")
 rest();die();fire("chat.line",{kind="system",text="You do not need to recover your corpse."});pump(30);ok(has("nothing was left") and has("LOGOUT") and not has("NAV body"),"nothing left")
-rest();LOG={};fire("ui.clicked",{id="body_go"});pump(5);ok(has("game knows where your body is"),"no body");C.S.body={cell=77,x=1,y=2,z=3};C.job="a trip";fire("ui.clicked",{id="body_go"});ok(has("Busy with a trip"),"busy");C.job=nil;fire("ui.clicked",{id="body_go"});pump(20);ok(E.corpse,"by the button");E.corpse=nil;E.tally.recovered=1;pump(20);ok(not has("LOGOUT") and has("CMD /mp") and AT=="mp" and C.S.body==nil and C.job==nil and has("got everything back; recalling"),"button: loots, then the Marketplace")
+rest();LOG={};fire("ui.clicked",{id="body_go"});pump(5);ok(has("game knows where your body is"),"no body");C.S.body={cell=77,x=1,y=2,z=3};C.job="a trip";fire("ui.clicked",{id="body_go"});pump(1);ok(has("Busy with a trip"),"busy");C.job=nil;fire("ui.clicked",{id="body_go"});pump(20);ok(E.corpse,"by the button");E.corpse=nil;E.tally.recovered=1;pump(20);ok(not has("LOGOUT") and has("CMD /mp") and AT=="mp" and C.S.body==nil and C.job==nil and has("got everything back; recalling"),"button: loots, then the Marketplace")
 rest();C.S.body={cell=77,x=1,y=2,z=3};fire("ui.clicked",{id="body_go2"});pump(20);E.corpse=nil;pump(20);ok(has("did not get your body back (your body was not found") and AT=="mp" and not has("LOGOUT") and C.S.body,"not found: the Marketplace, place kept")
 rest();C.S.body={cell=77,x=1,y=2,z=3};CMD("body");pump(8);CMD("cancel");pump(20);ok(has("recovery cancelled") and not has("CMD /mp"),"button cancelled")
 rest();C.S.body={cell=77,x=1,y=2,z=3};MPFAIL=1;CMD("body");pump(10);E.corpse=nil;E.tally.recovered=1;pump(60);ok(cnt("CMD /mp")==2 and AT=="mp","recall tried again");MPFAIL=0
@@ -241,7 +241,7 @@ C.S.death=C.DEATH_STOP;C.S.death_report="";nav.path_to=np;rest();C.S.corpse_buff
 LOG={};fire("ui.clicked",{id="prog_bank"});pump(10);ok(Pg.values.Pyreals=="1,234,567" and #Pg.lines>=1,"bank figures")
 ME.xp={total=1000+5000000,to_level=1000000};pump(60);ok(Pg.xp.rate>0 and Pg.time(Pg.xp.seconds)~="?","xp")
 TANK.paused=false;E.stop("x");pump(3)
-local function N(id,w) return WIN[w or "main"][id] end
+local function N(id,w) local W0=WIN[w or "main"];local n=W0 and W0[id];if n==nil and W0 and W0[id.."_typed"]~=nil then local b=W0[id.."_typed"];return setmetatable({},{__index=function(_,k) if k=="value" then return tonumber(b.value) end return b[k] end}) end return n end
 local function click(id) fire("ui.clicked",{id=id});pump(4) end
 -- stopped -> hunt -> stop
 LOG={};ok(N("hunt_toggle").text=="Start Hunting" and N("monitor_toggle").text=="Start Monitor","labels stopped")
@@ -418,13 +418,13 @@ LOG={};click("my_never");ok(has("Click a buff"),"pick first");fire("ui.selected"
 pump(14);fire("ui.changed",{id="el_Prots_F",value=false});pump(14);ok(S.saved.BuffProfile_Prots=="Custom" and S.saved["BuffProfile-Prots"]=="SPBCAL" and N("el_Prots_F").value==false and N("el_Prots_A").value==true and N("el_Banes_F").value==true,"elements")
 ok(C.S.buff_sets.Default["BuffProfile-Prots"]=="SPBCAL" and C.S.buff_sets.Default.AddedBuffs=="Leadership Mastery Self","kept in the profile")
 fire("ui.changed",{id="set_name",value="Raid"});click("set_new");pump(14);ok(C.S.buff_set=="Raid" and N("buff_set").value=="Raid","new profile");fire("ui.changed",{id="t_MaxSpellLevel",value=7});fire("ui.changed",{id="el_Prots_F",value=true});pump(14);ok(C.S.buff_sets.Raid.MaxSpellLevel==7 and C.S.buff_sets.Default.MaxSpellLevel==8,"each its own")
-fire("ui.changed",{id="buff_set",value="Default"});pump(14);ok(C.S.buff_set=="Default" and S.get("MaxSpellLevel")==8 and S.get("BuffProfile-Prots")=="SPBCAL" and C.S.buff_sets.Raid.MaxSpellLevel==7 and N("t_MaxSpellLevel").value==8 and N("el_Prots_F").value==false,"switch")
+fire("ui.changed",{id="buff_set",value="Default"});pump(14);ok(C.S.buff_set=="Default" and S.get("MaxSpellLevel")==8 and S.get("BuffProfile-Prots")=="SPBCAL" and C.S.buff_sets.Raid.MaxSpellLevel==7 and tonumber(N("t_MaxSpellLevel_typed").value)==8 and N("el_Prots_F").value==false,"switch")
 fire("ui.changed",{id="buff_set",value="Mad's Void"});pump(14);ok(S.saved.BuffSpells and S.saved.BuffSpells:find("Strength Self",1,true),"old profile used");fire("ui.changed",{id="buff_set",value="Raid"});pump(14);ok((S.saved.BuffSpells or "")=="","and left");click("set_delete");pump(14);ok(C.S.buff_sets.Raid==nil and C.S.buff_set=="Default" and S.get("MaxSpellLevel")==8,"deleted");TANK.bb=false;LOG={};fire("ui.changed",{id="buff_set",value="Mad's Void"});pump(6);ok(C.S.buff_set=="Default" and has("needs updating"),"a switch that fails stays");TANK.bb=true;pump(14)
 SEL={name="Old Boots",id=99};click("no_buff");ok(S.saved.NoBuffItems=="Old Boots","never buff item");fire("ui.changed",{id="t_BuffbotRequest",value="buff me"});pump(3);ok(S.saved.BuffbotRequest=="buff me","text setting");SEL=W[2];S.saved={};S.load();pump(14);click("p_dashboard")
 game.world.find=function() return {} end;files.package=function(n) return n=="places.txt" and PLACES or nil end
 -- the loot file
 do local tabs=N("tabs");local oldtab=tabs.selected;for i,g in ipairs(tabs) do if g.title=="Loot" then tabs.selected=i end end;S.set("LootProfile","My.utl");pump(8);ok(N("loot_file").text=="My.utl: 2 rules","file read: "..N("loot_file").text)
-local function file() return DISK["profiles/My.utl"] end;local orig=file();local function tick(id,v) fire("ui.changed",{window="loot_ticks",id="lq_"..id,value=v}) end;click("lq_open");ok(has("SHOW loot_ticks") and WIN.loot_ticks.lq_leg1,"always loot opens in its own window");local function LT(id) return WIN.loot_ticks[id] end
+local function file() return DISK["profiles/My.utl"] end;local orig=file();local function tick(id,v) fire("ui.changed",{window="loot_ticks",id="lq_"..id,value=v}) end;click("lq_open");ok(has("SHOW loot_ticks") and WIN.loot_ticks.lq_leg1,"always loot opens in its own window");local function LT(id) return N(id,"loot_ticks") end
 tick("leg1",true);tick("set",true);pump(4);ok(file():find("^UTL\r\n1\r\n4\r\n%[BB%] ") and file():find("^Legendary \r\n",1,true) and file():sub(-#"Two\r\n\r\n0;2;7\r\n3\r\n4\r\n")=="Two\r\n\r\n0;2;7\r\n3\r\n4\r\n","ticked rules at the top");ok(E.profile and E.profile.count==4 and N("loot_file").text:find("Tank is using all 4 rules"),"in use at once: "..N("loot_file").text);ok(DISK["loot-backups/original My.utl"]==orig,"the original kept");ok(LT("lq_leg1").value and LT("lq_set").value and not LT("lq_leg2").value,"ticks shown");ok(N("lq_summary").text:find("2 ticked: Any Legendary, Any set",1,true),"summary on the tab: "..N("lq_summary").text)
 fire("ui.changed",{window="loot_ticks",id="lqn_al",value=650});pump(4);ok(not file():find("650"),"a number alone does nothing");tick("al",true);tick("salvage",true);pump(4);ok(file():find("650\r\n28",1,true) and file():find("%[BB%] Salvage workmanship\r\n\r\n0;2;5;3\r\n[^;]*$"),"its number, and salvage last");fire("ui.changed",{window="loot_ticks",id="lqn_al",value=700});pump(4);ok(file():find("700\r\n28",1,true) and not file():find("650\r\n28",1,true) and LT("lqn_al").value==700,"the number follows")
 tick("nether",true);fire("ui.changed",{window="loot_ticks",id="lqn_nether",value=18});pump(4);ok(file():find("1.18\r\n152",1,true) and LT("lqn_nether").value==18,"nether wands");tick("nether",false);tick("al",false);tick("salvage",false);tick("set",false);pump(4);ok(file():find("^UTL\r\n1\r\n3\r\n"),"unticked");tick("rare",true);pump(4);ok(select(2,file():gsub("%[BB%] Rares",""))==2,"one tick of two rules");tick("rare",false);tick("leg1",false);pump(4);ok(file()==orig,"all off: the file as it was")
@@ -549,7 +549,7 @@ fire("ui.selected",{window="main",id="arms",rows={2}});click("arm_remove");pump(
 fire("ui.selected",{window="main",id="arms",rows={1}});pump(3);ok(N("arm_monster").value=="Everything else","everything else picked");fire("ui.changed",{window="main",id="mon_streak",value=true});click("arm_save");pump(4);ok(monsters.find(monsters.DEFAULT).streak==true and N("arms").rows[1][3]:find("streaks"),"streaks for everything: "..tostring(N("arms").rows[1][3]));click("arm_remove");pump(3);ok(has("can't be taken out") and monsters.find(monsters.DEFAULT)~=nil,"everything else stays")
 fire("ui.changed",{window="main",id="arm_monster",value="Drudge Ravener"});pump(2);ok(N("mon_streak").value==true,"a new name shows everything else's ways");fire("ui.changed",{window="main",id="mon_priority",value="Leave it alone"});fire("ui.changed",{window="main",id="md_imperil",value=true});fire("ui.changed",{window="main",id="mon_petdmg",value="none"});click("arm_save");pump(4);local dr=monsters.find("Drudge Ravener");ok(dr and dr.petdmg=="none","its pet: none");ok(dr and dr.priority==-1 and dr.streak==true and dr.debuffs.imperil==true and dr.debuffs.corrosion==true and dr.bb==false,"a new row: its changes, the rest as everything else")
 fire("ui.changed",{window="main",id="d_imperil",value=false});pump(3);ok(monsters.find("Drudge Ravener").debuffs.imperil==true,"its own debuffs stay its own");monsters.remove("Drudge Ravener");monsters.set(monsters.DEFAULT,{streak=false})
-S.defaults.TargetSelectMethod=3;S.values.TargetSelectMethod=3;require("tank").want({"TargetSelectMethod"});pump(6);LOG={};click("tank_more");pump(6);local tm=WIN and WIN.tankmore;ok(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value=="turning, then nearest" and tm.t_RingDistance and tm.t_StuckTries and tm.t_StopAfterDeaths,"every other Tank setting, in a window of its own, a number setting shown in words: "..tostring(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value));fire("ui.changed",{window="tankmore",id="t_TargetSelectMethod",value="nearest"});pump(4);ok(S.get("TargetSelectMethod")==1,"set from there: "..tostring(S.get("TargetSelectMethod")));game.inventory.items,game.selection=oi,os2;tabs.selected=oldtab;ok(#errs==0,"no errors "..tostring(errs[1])) end
+S.defaults.TargetSelectMethod=3;S.values.TargetSelectMethod=3;require("tank").want({"TargetSelectMethod"});pump(6);LOG={};click("tank_more");pump(6);local tm=WIN and WIN.tankmore;ok(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value=="turning, then nearest" and (tm.t_RingDistance or tm.t_RingDistance_typed) and tm.t_StuckTries_typed and tm.t_StopAfterDeaths_typed,"every other Tank setting, in a window of its own, a number setting shown in words: "..tostring(tm and tm.t_TargetSelectMethod and tm.t_TargetSelectMethod.value));fire("ui.changed",{window="tankmore",id="t_TargetSelectMethod",value="nearest"});pump(4);ok(S.get("TargetSelectMethod")==1,"set from there: "..tostring(S.get("TargetSelectMethod")));game.inventory.items,game.selection=oi,os2;tabs.selected=oldtab;ok(#errs==0,"no errors "..tostring(errs[1])) end
 -- metas
 do LOG={};E.running=false;E.paused=false;C.job=nil;metas.stop();local function sel(n) pump(5);for i,r in ipairs(N("metas").rows) do if r[1].text==n then fire("ui.selected",{window="main",id="metas",rows={i}});return r end end error("no meta "..n) end
 local function mn(id) return WIN.metas and WIN.metas[id] end
@@ -626,7 +626,7 @@ AT="hunt";LOG={};gpick("Dragon culling");click("guide_go");pump(30);ok(went and 
 AT="hunt";LOG={};gpick("Dragon culling");click("guide_go");pump(30);ok(has("You are at Alessia Renault") and not has("Found"),"saved place after")
 W[n]=O{id=94,name="Pippin",class="Npc",at="mp2",position={cell=0x57560110,x=6,y=6,z=5},_d=2};AT="hunt";POS=nil;LOG={};gpick("Pippin");click("guide_go");pump(30);ok(has("CMD /mp") and has("You are at Pippin"),"a marketplace person");W[n]=nil;AT="hunt";POS=nil;LOG={};click("guide_go");pump(30);ok(has("You are at Pippin") and not has("CMD /mp"),"remembered where Pippin stands")
 LOG={};gpick("Hive Queen Assault");click("guide_go");ok(has("No place is known"),"no place");LOG={};gpick("Hoshino Death Valley");click("guide_go");pump(20);ok(went.ew==-42.2 and has("You are at Hoshino"),"hunting place");click("guide_add");ok(has("is in your dailies"),"any entry can be a daily")
-fire("ui.changed",{id="guide_kind",value="Boss fights"});local gr=N("guide").rows;ok(#gr==6 and gr[1][2]=="Lvl 180, ENL 2","by kind");game.player_int=function(k) return k==390 and 3 or nil end;ME.level=200;fire("ui.changed",{id="guide_can",value=true});ok(#N("guide").rows==3,"only what I can: "..#N("guide").rows);fire("ui.changed",{id="guide_can",value=false});fire("ui.changed",{id="guide_kind",value="Everything"});ME.level=228;gpick("Temple of Riches");local ab=N("guide_note").rows;ok(ab[1][1]=="You need ENL 10 for this." and #ab>=2,"about");gpick("Whispers Beneath the Earth");for _,l in ipairs(N("guide_note").rows) do assert(#l[1]<=84) end
+fire("ui.changed",{id="guide_kind",value="Boss fights"});local gr=N("guide").rows;ok(#gr==6 and gr[1][2]=="Lvl 180, ENL 2","by kind");game.player_int=function(k) return k==390 and 3 or nil end;ME.level=200;fire("ui.changed",{id="guide_can",value=true});ok(#N("guide").rows==3,"only what I can: "..#N("guide").rows);fire("ui.changed",{id="guide_can",value=false});fire("ui.changed",{id="guide_kind",value="Everything"});ME.level=228;gpick("Temple of Riches");local ab=N("guide_note").rows;print("DBG3",ab[1] and ab[1][1],#ab);ok(ab[1][1]=="You need ENL 10 for this." and #ab>=2,"about");gpick("Whispers Beneath the Earth");for _,l in ipairs(N("guide_note").rows) do assert(#l[1]<=84) end
 LOG={};click("prog_fi");ok(has("/fi"),"fix invisible");nav.path_to,act.use,PLAN=np2,op2,pl2;W[n]=nil;game.world.find=ff end
 nav.path_to,act.use,C.type,act.appraise=op,ou,om,oap;game.world.find=of;PLAN=nil;AT="hunt";POS=nil;for i=1,5 do W[keepn+i]=nil end;while #Po.list()>0 do Po.remove(Po.list()[1]) end
 -- missing spells
@@ -772,7 +772,7 @@ ok(#L.list==2 and L.new==1 and legs:find("2: Focus (you wear one: Old Ring); Wil
 fire("ui.selected",{window="scan",id="sc_list",rows={1}});pump(3);local DT=SW.sc_detail.rows;local function dt(w) for _,r in ipairs(DT) do local c=type(r[1])=="table" and r[1].text or r[1];if c==w then return r end end end
 ok(dt("Properties") and dt("Requirements") and dt("Every other number the game sent") and dt("Your loot profile"),"scan: examine a row: "..#DT)
 local osel2=game.selection;game.selection=function() return {id=802,name="Nether Wand"} end;fire("ui.clicked",{window="scan",id="sc_exam"});pump(3);DT=SW.sc_detail.rows;ok(dt("Damage type") and (dt("Damage type")[2]=="Nether" or (type(dt("Damage type")[2])=="table" and dt("Damage type")[2].text=="Nether")) and dt("Caster damage bonus"),"scan: examine the selected item");game.selection=osel2
-local SV2={};local osd=files.save_data;files.save_data=function(n,t) SV2[n]=t;return true end;fire("ui.clicked",{window="scan",id="sc_save"});local f;for k,v in pairs(SV2) do f=v end;ok(f and f:find("Item Scan of the trade with Bot Bob",1,true) and f:find("Building towards:",1,true),"scan: report saved");files.save_data=osd
+local SV2={};local osd=files.save_data;files.save_data=function(n,t) SV2[n]=t;return true end;fire("ui.clicked",{window="scan",id="sc_save"});pump(2);local f;for k,v in pairs(SV2) do f=v end;ok(f and f:find("Item Scan of the trade with Bot Bob",1,true) and f:find("Building towards:",1,true),"scan: report saved");files.save_data=osd
 fire("ui.clicked",{window="scan",id="sc_close"});trade=otr;W[w2]=nil;W[w1]=nil
 game.selection,game.player_int=osel,opi;ME.attributes=nil
 do local OFm=require("outfit");local GBm=require("gear");pcall(function() store.world.bigbrother_outfit=nil end);OFm.data=nil;local oinv2=game.inventory.items
@@ -835,7 +835,7 @@ fire("ui.changed",{window="sifter",id="sf_sort",value="Most wanted cantrips"});p
 local DD=SW.sf_detail.rows;local function dd(k) for _,r in ipairs(DD) do if r[1]==k then return type(r[2])=="table" and r[2].text or r[2] end end end
 ok(dd("Cantrips")=="Legendary: Willpower, Void Magic Aptitude, Storm Ward" and dd("Where")=="your packs" and tostring(dd("Your loot profile")):find("^keeps"),"sifter: all of one piece: "..tostring(dd("Cantrips")).." / "..tostring(dd("Where")))
 LOG={};fire("ui.clicked",{window="sifter",id="sf_select"});ok(not has("isn't on this character"),"sifter: select one of yours")
-DISK={};local osv=files.save_data;files.save_data=function(n,t) DISK[n]=t;return true end;fire("ui.clicked",{window="sifter",id="sf_save"});local rep;for k,v in pairs(DISK) do if k:find("^loot%-sifter") then rep=v end end;files.save_data=osv;ok(rep and rep:find("Mule Gloves (Mule Mo, Hands)",1,true) and rep:find("Other spells: Blood Drinker VI",1,true),"sifter: report saved")
+DISK={};local osv=files.save_data;files.save_data=function(n,t) DISK[n]=t;return true end;fire("ui.clicked",{window="sifter",id="sf_save"});pump(2);local rep;for k,v in pairs(DISK) do if k:find("^loot%-sifter") then rep=v end end;files.save_data=osv;ok(rep and rep:find("Mule Gloves (Mule Mo, Hands)",1,true) and rep:find("Other spells: Blood Drinker VI",1,true),"sifter: report saved")
 fire("ui.clicked",{window="sifter",id="sf_clear"});pump(1);ok(#SW.sf_list.rows==5,"sifter: Clear shows everything again")
 LOG={};fire("ui.clicked",{window="sifter",id="sf_suggest"});pump(8);ok(has("SHOW outfit") and #WIN.outfit.of_rows.rows>=2,"sifter: Suggest Outfit from the same list")
 fire("ui.clicked",{window="sifter",id="sf_close"});OFm.forget("Mule Mo")
@@ -1438,7 +1438,7 @@ ok(#cr.items==21 and #miss==0 and not cr.on,"loops: the coin run (14 tusks, 7 pi
 local sc=QSl.find("Tusk: Female Tusker Tusk");ok(sc and #sc.steps==2 and sc.steps[1].op=="collect" and sc.steps[2].op=="give","loops: a tusk script collects and hands in")
 local orun,ohunt=QSl.run,Tl.hunt;local ran,hunted={},0
 QSl.run=function(s) ran[#ran+1]=s.name;return s.name~="Pincer: Gardener Pincer" end;Tl.hunt=function() hunted=hunted+1 end
-local lp={name="Test loop",items={"Tusk: Female Tusker Tusk","Pincer: Gardener Pincer","No such quest"},hours=2,on=true,last=os.time()-3*3600}
+local lp={name="Test loop",items={"Tusk: Female Tusker Tusk","Pincer: Gardener Pincer","No such quest"},hours=2,on=true,last=os.time()-3*3600,market=false}
 c.list={lp};C.tank.mode="hunting";LOG={}
 LPx.checked_at=-1000;LPx.tick();pump(40)
 ok(#ran==2 and ran[1]=="Tusk: Female Tusker Tusk" and hunted==1 and LPx.running==nil,"loops: due, run in turn, hunting again after: "..table.concat(ran,",").." hunted="..hunted.." running="..tostring(LPx.running))
@@ -1467,11 +1467,13 @@ C.died_at=nil;lp.at=nil
 QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
 -- Every number can be typed as well as stepped: its box beside it sets it (in range, to its step), and stepping writes the box.
 do local ob=C.S.bank_seconds
-ok(N("bank_seconds_typed")~=nil and N("qs_hurt_typed")~=nil and N("follow_distance_typed")~=nil,"typed numbers: a box beside each number and slider")
+ok(N("bank_seconds_typed")~=nil and N("bank_seconds_dn")~=nil and N("bank_seconds_up")~=nil and N("follow_distance")~=nil and N("follow_distance_typed")==nil,"numbers as the Supplies tab has them: a box with -15 and +15 either side; a slider stays a slider, no box beside it")
+click("bank_seconds_up");pump(2);ok(C.S.bank_seconds==(ob or 90)+15 and N("bank_seconds_typed").value==tostring((ob or 90)+15),"numbers: +15 steps it up, the box shows it: "..tostring(C.S.bank_seconds))
+click("bank_seconds_dn");pump(2);ok(C.S.bank_seconds==(ob or 90),"numbers: -15 steps it back")
 fire("ui.changed",{window="main",id="bank_seconds_typed",value="120"});pump(2);ok(C.S.bank_seconds==120 and N("bank_seconds").value==120,"typed numbers: 120 typed, set: "..tostring(C.S.bank_seconds))
 fire("ui.changed",{window="main",id="bank_seconds_typed",value="5000"});pump(2);ok(C.S.bank_seconds==120,"typed numbers: out of range waits")
 fire("ui.changed",{window="main",id="bank_seconds_typed",value="1"});pump(2);ok(C.S.bank_seconds==120,"typed numbers: a key at a time (1 of 100) waits")
-fire("ui.changed",{window="main",id="bank_seconds",value=135});pump(2);ok(N("bank_seconds_typed").value=="135","typed numbers: stepped, the box shows it")
+
 C.S.bank_seconds=ob end
 -- In a dungeon, Tank fights only what it sees: with nothing in sight, Big Brother walks to the monster the step wants
 do local QSs=require("qscript");local Cs=require("core");local oa,of,ofi,ow,ot=Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask
@@ -1595,7 +1597,7 @@ Pp.list,V.through,V.by_portal,game.world.first,V.to,POS=ol,othr,obp,ofi,oto,opos
 -- Turn In What I Have: a pincer collected, then off to an event: straight to its NPC, nothing hunted
 do local LPt=require("loops");local QSt=require("qscript");local orun=QSt.run;local runs={}
 QSt.run=function(sc,from) runs[#runs+1]={sc.name,from};return true end
-INV["Harvester Pincer"]=1;local lp={name="Coin run",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"}}
+INV["Harvester Pincer"]=1;local lp={name="Coin run",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"},market=false}
 local hq=LPt.held_quests(lp);ok(#hq==1 and hq[1].name=="Pincer: Harvester Pincer" and hq[1].from==2,"turn in: the pincer carried is found, its hand-in the step")
 LOG={};LPt.running="x";task.spawn(function() LPt.turn_in(lp) end);pump(10)
 ok(#runs==1 and runs[1][1]=="Pincer: Harvester Pincer" and runs[1][2]==2 and has("1 of 1 turned in") and LPt.running==nil,"turn in: straight to the hand-in (step 2), nothing collected or hunted")
@@ -1633,5 +1635,29 @@ ok(RBt.gem_for(stock,"War Magic",false).id==701 and RBt.gem_for(stock,"War Magic
 local ran=false;local orun=RBt.run;RBt.run=function() ran=true end;Ct.S.enl_resume=180;Ct.S.enl_resume_due=true;Ct.job=nil;require("enlighten").tick();pump(3)
 ok(ran and Ct.S.enl_resume_due==nil,"after enlightening: level 180 reached, it runs");RBt.run=orun;Ct.S.enl_resume=0
 game.inventory.items,ME.level,ME.skills,items,vendor,Rt.reach_vendor,Ct.recall,Tt.act,act.use,game.player=oinv,olvl,osk,oitm,ovend,orv,orec,oact,ouse,opl;Ct.S.enl_kit=nil end
+-- Tusks and pincers collected back to back, then all handed in at once at the Marketplace: its Brighteyes the tusks,
+-- Black Market Behdo the pincers (one /mp, no trip to Oolutanga's Refuge or Redspire)
+do local LPm=require("loops");local QSm=require("qscript");local Cm=require("core");local orun,ogive,orec,ofi,opl=QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player
+local runs,gives,mp={},{},0;local HELD={}
+local inmp=false;game.player=setmetatable({},{__index=function(_,k) if k=="position" then return inmp and {cell=0x57560130,x=1,y=1,z=0} or {cell=0x7D64001D,x=1,y=1,z=0} end return ME[k] end})
+QSm.run=function(sc,from,upto) runs[#runs+1]={sc.name,from or 1,upto};if upto~=nil then local st=sc.steps[upto];INV[st.a]=1 end return upto==nil end
+QSm.DO.give=function(s) gives[#gives+1]=s.b.."<"..s.a;INV[s.a]=nil;return true end
+Cm.recall=function(f) mp=mp+1;inmp=true;return true end
+local npcs={["Brighteyes, the Tailor"]=O{id=5101,name="Brighteyes, the Tailor"},["Black Market Behdo"]=O{id=5102,name="Black Market Behdo"}}
+for _,o in pairs(npcs) do o.position={cell=0x57560150,x=10,y=-10,z=0} end
+game.world.first=function(w,f) if f.name and npcs[f.name] and inmp then return npcs[f.name] end return ofi(w,f) end
+local lp={name="Coin run",items={"Tusk: Female Tusker Tusk","Tusk: Male Tusker Tusk","Pincer: Harvester Pincer"}};LOG={};LPm.running="Coin run"
+task.spawn(function() LPm.run(lp,nil,"stopped") end);pump(40)
+local up=0;for _,r in ipairs(runs) do if r[3]~=nil then up=up+1 end end
+ok(up==3 and #runs==3,"marketplace: each quest collected only (no hand-in trip after each): "..#runs)
+ok(mp==1 and #gives==3 and gives[1]:find("Brighteyes",1,true) and gives[3]=="Black Market Behdo<Harvester Pincer","marketplace: one /mp, then all three handed in there: "..table.concat(gives,"; "))
+ok(has("3 of 3 handed in at the Marketplace") and Cm.S.npc_at and Cm.S.npc_at["Black Market Behdo"]~=nil,"marketplace: said, and where Behdo stands kept")
+-- Turn In What I Have: the Marketplace too
+runs,gives,mp={},{},0;inmp=false;INV["Harvester Pincer"]=1;LOG={};task.spawn(function() LPm.turn_in(lp) end);pump(20)
+ok(mp==1 and #gives==1 and gives[1]=="Black Market Behdo<Harvester Pincer" and #runs==0,"turn in: the pincer carried, to Black Market Behdo at the Marketplace: "..table.concat(gives,"; "))
+QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,opl;INV["Harvester Pincer"]=nil;INV["Female Tusker Tusk"]=nil;INV["Male Tusker Tusk"]=nil end
+-- A click's work runs in a slice of its own, not inside the click (Pyreal's 4 ms: "ui.clicked in main" ran 3.97 ms)
+do local Cc=require("core");local ob=Cc.S.bank_seconds;local nv=Cc.NUM.bank_seconds.value;fire("ui.clicked",{window="main",id="bank_seconds_up"});local same=Cc.S.bank_seconds==ob;pump(2)
+ok(same and Cc.S.bank_seconds==nv+15,"clicks: the work after the click, in a slice of its own");Cc.S.bank_seconds=ob end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

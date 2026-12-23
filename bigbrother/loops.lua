@@ -180,6 +180,7 @@ function L.run_body(lp, why, was_mode, from)
 	local done, skipped = 0, {}
 	local finished = true
 	local items = lp.items or {}
+	local to_hand = {}
 	for i = start, #items do
 		local name = items[i]
 		if L.stop_asked then
@@ -195,7 +196,21 @@ function L.run_body(lp, why, was_mode, from)
 		local how, it = L.resolve(name)
 		C.breathe(math.huge)
 		local ok = false
-		if how == "script" then
+		local give_i, npc = nil, nil
+		if how == "script" and lp.market ~= false then
+			give_i, npc = L.market_step(it)
+		end
+		if how == "script" and give_i ~= nil then
+			-- Collected now, handed in with the rest at the Marketplace at the end (one trip for them all).
+			QS.fight_all = lp.fight_all
+			local good = pcall(QS.run, it, 1, give_i)
+			QS.fight_all = nil
+			local st = it.steps[give_i]
+			if good and QS.held(st.a) >= (st.n or 1) then
+				ok = true
+				to_hand[#to_hand + 1] = { name = name, sc = it, from = give_i, item = st.a, n = st.n or 1, npc = npc }
+			end
+		elseif how == "script" then
 			QS.fight_all = lp.fight_all
 			local good, res = pcall(QS.run, it, 1)
 			QS.fight_all = nil
@@ -241,6 +256,14 @@ function L.run_body(lp, why, was_mode, from)
 		C.save()
 	end
 	C.breathe(math.huge)
+	-- Everything collected handed in at once, in the Marketplace. (Not after a death: Death's first.)
+	if #to_hand > 0 and not L.stop_asked and not C.cancelled then
+		L.status = string.format("handing in %d at the Marketplace", #to_hand)
+		L.changed = true
+		L.market_hand_in(to_hand, lp.name)
+	elseif #to_hand > 0 then
+		L.say("%s: %d collected and in your pack, not handed in yet (Turn In What I Have).", lp.name, #to_hand)
+	end
 	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 		pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
 	end
@@ -252,6 +275,88 @@ function L.run_body(lp, why, was_mode, from)
 		(not finished and lp.at ~= nil) and string.format("; it carries on from %d, %s, next time", lp.at, tostring(lp.items[lp.at])) or "")
 	L.running, L.status = nil, nil
 	L.changed = true
+end
+
+-- The Marketplace's own hand-ins, by whom a quest's script gives to (Conquest's Marketplace, its back room off the
+-- main floor to the SW, as its wiki has it): the tusks to its Brighteyes, the pincers to Black Market Behdo.
+L.MARKET_NPC = { ["brighteyes, the tailor"] = "Brighteyes, the Tailor", ["behdo yii"] = "Black Market Behdo" }
+L.MARKET = 0x5756
+-- A script whose last step hands in to one of them: the hand-in's step and who takes it there; or nil.
+function L.market_step(sc)
+	local steps = sc and sc.steps or {}
+	local last = steps[#steps]
+	if last ~= nil and last.op == "give" and last.b ~= nil then
+		local npc = L.MARKET_NPC[string.lower(last.b)]
+		if npc ~= nil then
+			return #steps, npc
+		end
+	end
+	return nil
+end
+-- Where a Marketplace NPC stands, once seen (kept, C.S.npc_at). In the Marketplace, everyone in it is in sight.
+local function npc_object(name)
+	local ok, o = pcall(function() return game.world:first({ name = name, sort = "distance" }) end)
+	return ok and o or nil
+end
+function L.npc_at(name)
+	local o = npc_object(name)
+	if o ~= nil and o.position ~= nil and math.floor((o.position.cell or 0) / 0x10000) == L.MARKET then
+		C.S.npc_at = C.S.npc_at or {}
+		local p = o.position
+		C.S.npc_at[name] = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+	end
+	return C.S.npc_at and C.S.npc_at[name] or nil
+end
+-- Hands each in at the Marketplace (/mp first); one that can't be is handed in where its script says. Answers how
+-- many were handed in.
+function L.market_hand_in(list, who)
+	local QS = require("qscript")
+	local here = game.player.position
+	if here == nil or math.floor((here.cell or 0) / 0x10000) ~= L.MARKET then
+		L.say("%s: to the Marketplace to hand in %d.", who or "Loops", #list)
+		C.recall(function() return C.type("/mp") end)
+		task.sleep(1500)
+	end
+	local given, other = 0, {}
+	for _, q in ipairs(list) do
+		if L.stop_asked or C.cancelled then
+			break
+		end
+		C.breathe(math.huge)
+		if QS.held(q.item) >= (q.n or 1) then
+			local at = nil
+			C.wait_for(function()
+				at = L.npc_at(q.npc)
+				return at ~= nil or C.cancelled
+			end, 8)
+			local ok, why = false, nil
+			if at ~= nil then
+				L.status = string.format("handing %s to %s", q.item, q.npc)
+				L.changed = true
+				ok, why = QS.DO.give({ op = "give", a = q.item, b = q.npc, at = at, n = q.n, line = "give " .. q.item .. " > " .. q.npc })
+			else
+				why = q.npc .. " isn't in sight in the Marketplace"
+			end
+			if ok and QS.held(q.item) < (q.n or 1) then
+				given = given + 1
+			else
+				other[#other + 1] = q
+				C.info("Loops: %s at the Marketplace: %s; handing it in where its quest says instead.", q.item, tostring(why))
+			end
+		end
+	end
+	-- Those the Marketplace didn't take: where their scripts say.
+	for _, q in ipairs(other) do
+		if L.stop_asked or C.cancelled then
+			break
+		end
+		local good, res = pcall(QS.run, q.sc, q.from)
+		if good and res == true then
+			given = given + 1
+		end
+	end
+	L.say("%s: %d of %d handed in%s.", who or "Loops", given, #list, #other > 0 and string.format(" (%d of them where their quests say)", #other) or " at the Marketplace")
+	return given
 end
 
 -- The quests of a loop whose items are in your pack: { { name, sc, from } }, `from` the step after collecting
@@ -301,17 +406,30 @@ function L.turn_in(lp)
 			return n
 		end)(), ", "))
 		local done = 0
+		local market = {}
 		for i, q in ipairs(list) do
 			if L.stop_asked then
 				break
 			end
 			C.breathe(math.huge)
-			L.status = string.format("turning in %d of %d: %s", i, #list, q.name)
-			L.changed = true
-			local good, res = pcall(QS.run, q.sc, q.from)
-			if good and res == true then
-				done = done + 1
+			local give_i, npc = nil, nil
+			if lp.market ~= false then
+				give_i, npc = L.market_step(q.sc)
 			end
+			if give_i ~= nil then
+				local st = q.sc.steps[give_i]
+				market[#market + 1] = { name = q.name, sc = q.sc, from = give_i, item = st.a, n = st.n or 1, npc = npc }
+			else
+				L.status = string.format("turning in %d of %d: %s", i, #list, q.name)
+				L.changed = true
+				local good, res = pcall(QS.run, q.sc, q.from)
+				if good and res == true then
+					done = done + 1
+				end
+			end
+		end
+		if #market > 0 and not L.stop_asked then
+			done = done + L.market_hand_in(market, lp.name)
 		end
 		if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 			pcall(QS.DO.go, { op = "go", at = back, line = "go back" })

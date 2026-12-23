@@ -190,32 +190,40 @@ end
 
 local PAGES = {
 	{ "welcome", "Welcome", function() return {
-		wrapped("Welcome to Big Brother. This one window runs everything, Tank included. It's a lot at first, so set it up in this order.", ACCENT),
-		box("First-time setup: green is done, yellow is next",
+		wrapped("Welcome to Big Brother. This one window runs your character: Tank's hunting and healing, plus restocking, banking, quests, loops and more. There's a lot here, so set it up in this order and you'll be hunting in a few minutes.", ACCENT),
+		box("Set it up: green is done, yellow is next",
 			ui.list{ id = "welcome_list", columns = { { title = "Step", width = 30 }, { title = "Where you are, and what to do", grow = 1 } }, rows = {}, height = 12 },
 			buttons({ "w_hunt", "Hunt" }, { "w_loot", "Loot" }, { "w_gear", "Gear Builder" }, { "w_supplies", "Supplies" }, { "w_nav", "Nav" },
 				{ "w_conquest", "Conquest" }, { "w_fellow", "Fellow" }, { "w_settings", "Settings" })),
-		box("Then try it safely",
-			ui.label{ text = "1.  Start Monitor (Home): it only heals and buffs. Check both work." },
-			ui.label{ text = "2.  Resupply (Home): watch one restock trip from start to finish, and back." },
-			ui.label{ text = "3.  Start Hunting: stay nearby for the first fights. Lil Brother (Home) is a small window for meanwhile." },
-			ui.label{ text = "4.  Kill-task dailies: Lazy Mode (Conquest, or Do It on Quests) takes the task, hunts, hands it in." },
-			ui.label{ text = "5.  Anything wrong: Cancel All (Home) stops everything, Tank too. Then Start Monitor to keep healing." }),
+		box("Then try it out, one step at a time",
+			ui.label{ text = "1.  Press Start Monitor (Home). Big Brother only heals and buffs you. Make sure both happen." },
+			ui.label{ text = "2.  Press Resupply (Home) and watch one restock trip, there and back." },
+			ui.label{ text = "3.  Press Start Hunting and stay close for the first few fights. Lil Brother (Home) is a small window to keep open meanwhile." },
+			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
+		box("New lately, and how to use it",
+			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 8, rows = {
+				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
+				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
+				{ { text = "After enlightening", color = ACCENT }, "Conquest > Enlightenment. Set Then at level (say 180). Big Brother puts your gear back on, trains and specializes your skills at the Shrine of Knowledge, then goes back to your lifestone and hunts." },
+				{ { text = "Callouts", color = ACCENT }, "Conquest > Callouts. When someone calls out Darsh, Books, FO down or Ice Giants in chat, Big Brother goes, gets the item, hands it in and comes back to hunting." },
+				{ { text = "Dailies", color = ACCENT }, "Conquest > Dailies. Do All Ready runs every daily that's off its timer, the coin kill tasks included." },
+				{ { text = "Numbers", color = ACCENT }, "Type a number in its box, or use the buttons either side of it, as on the Supplies tab. Sliders are for shares and distances." },
+			} }),
 		box("What each tab is for",
 			ui.list{ id = "welcome_tabs", columns = { { title = "Tab", width = 12 }, { title = "What you'll find there", grow = 1 } }, height = 12, rows = {
-				{ { text = "Home", color = ACCENT }, "Health, stamina and mana; Quick Actions, Cancel All among them; this session's XP and progress; what Big Brother is doing" },
+				{ { text = "Home", color = ACCENT }, "Your health, stamina and mana; the main buttons (Cancel All among them); this session's XP; what Big Brother is doing right now" },
 				{ { text = "Buffs", color = ACCENT }, "Your own buffs and buff profiles; buffing other players who ask" },
-				{ { text = "Supplies", color = ACCENT }, "What to restock and from which vendor; how to come back (Big Brain Mode)" },
-				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot and Never Loot; Mules: your keeps to a mule, your junk salvaged, on full bags or Mule Now; your weapons and anything you Mark Mine stay with you" },
-				{ { text = "Fellow", color = ACCENT }, "LFG and rejoining; following someone; healing your fellows" },
-				{ { text = "Hunt", color = ACCENT }, "Your weapon; Monsters: how each is fought (priority, rings, streaks, damage, weapon, debuffs); Every Other Tank Setting; pets; metas; Bitch Slap Mode; when you die; DAFUQ" },
-				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
-				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
-				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Loot Sifter (all your gear and your mules' in one list to search and filter) and Outfit Suggestions; the Tinkering Guide" },
-				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted) and putting your gear and skills back after it; dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Custom loops (the tusk and pincer coin run); Callouts; ConQUESTS; the bank and your character" },
-				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
+				{ { text = "Supplies", color = ACCENT }, "What to restock, how much, and from which vendor; how to get back afterwards" },
+				{ { text = "Loot", color = ACCENT }, "Your loot profile; Always Loot and Never Loot; mules, to take your keeps and salvage your junk" },
+				{ { text = "Fellow", color = ACCENT }, "Joining fellowships (LFG) and getting back in; following someone; healing your fellows" },
+				{ { text = "Hunt", color = ACCENT }, "Your weapon; how each monster is fought; pets; metas; Bitch Slap Mode; what to do when you die (DAFUQ)" },
+				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows; Ctrl+click the game's map to travel there" },
+				{ { text = "Quests", color = ACCENT }, "Every quest: walkthroughs, your timers, Go There; Do It runs kill tasks for you" },
+				{ { text = "Progression", color = ACCENT }, "Augmentations and auras; Skill Goals; the Gear Builder; the Loot Sifter and Outfit Suggestions; the Tinkering Guide" },
+				{ { text = "Conquest", color = ACCENT }, "Your society; enlightenment, and putting things back after it; dailies and Do All Ready; Custom loops (the coin run); Callouts; ConQUESTS; the bank" },
+				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); What's New; Bugs? Contact Me!" },
 			} }),
-		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
+		hint("You can hide this tab under Settings > Extra Settings. The User Guide on GitHub (NeoKnowsKungfu/Big-Brother) explains every feature. Questions or bugs: CyberChrist on Discord."),
 	} end },
 	{ "home", "Home", function() return {
 		label("home_update", WARN),
@@ -405,7 +413,7 @@ local PAGES = {
 				label("alg_head", ACCENT),
 				ui.list{ id = "alg_list", columns = { { title = "Name", grow = 1 }, { title = "Who", width = 9 }, { title = "Level", width = 6 },
 					{ title = "Rank", width = 5 }, { title = "Loyalty", width = 7 }, { title = "Leadership", width = 10 }, { title = "Passed up", width = 10 } }, rows = {}, height = 6 },
-				hint("Your monarch, patron and vassals, with what Pyreal (0.5.0-preview.8 on) shows of each. A vassal's own vassals show under them once you open their branch in the game's Allegiance window (the plus beside them).")),
+				hint("Your monarch, patron and vassals, with what Pyreal shows of each. A vassal's own vassals appear under them once you open their branch in the game's Allegiance window (the plus sign beside them).")),
 			box("Members: click one to follow or set up",
 				ui.list{ id = "members", columns = { { title = "Name", grow = 1 }, "Health", "Stamina", "Mana", "Away" }, rows = {}, height = 7 }),
 			box("Follow",
@@ -512,7 +520,7 @@ local PAGES = {
 		box("Waypoint",
 			ui.toggle{ id = "auto_waypoint", text = "Attempt to route to a set waypoint automatically", value = C.S.auto_waypoint },
 			ui.toggle{ id = "map_click", text = "On the game's map: Ctrl+click travels there, Alt+click points the arrow there", value = C.S.map_click ~= false },
-			C.ui_number{ id = "fall_share", text = "Trips may jump down ledges that cost up to this much health (%)", value = C.S.fall_share or 0, min = 0, max = 50, step = 5 },
+			C.ui_slider{ id = "fall_share", text = "Trips may jump down ledges that cost up to this much health (%)", value = C.S.fall_share or 0, min = 0, max = 50, step = 5 },
 			ui.row{ ui.label{ id = "way_set", text = "", grow = 1 }, ui.button{ id = "way_go", text = "Go to Waypoint" } },
 			ui.row{ ui.label{ id = "way_told", text = "", grow = 1 }, ui.button{ id = "way_told_go", text = "Go There" } },
 			buttons({ "cancel7", "Cancel Travel" })),
@@ -551,7 +559,7 @@ local PAGES = {
 				label("rq_script_words", DIM),
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
-					C.ui_number{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
+					C.ui_slider{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
@@ -671,10 +679,11 @@ local PAGES = {
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
+				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
-				hint("A loop runs its quests and dailies one after another: a quest script by its title (the Quests tab lists them; each tusk and pincer is one, \"Tusk: ...\" and \"Pincer: ...\"), or a daily by its name in Dailies above (Lazy Mode does it). Inside a dungeon, a step patrols it with Pyreal's own dungeon patrol. One that can't be done (on its timer, refused) is left and the next done. Turned on, a loop runs every so many hours, going at once even mid-hunt, and brings you back after, hunting again. \"Coin run: tusks and pincers\" is every tusk and pincer quest (about 70 coins a day on Conquest); it's off until you turn it on. A loop stopped partway (Stop, a death, a logout, a server restart) carries on at the quest it stopped in; Start at picks any quest to begin from (one whose item is in your pack goes straight to its hand-in). Turn In What I Have hands in every tusk or pincer of the loop you carry, and nothing else. Select a loop to edit it; Save makes a new one when the name is new.")),
+				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -749,7 +758,7 @@ local PAGES = {
 		box("Pyreal's own automation",
 			ui.choice{ id = "pyauto_mode", text = "When Pyreal's own Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow or a hunt is in the way",
 				options = require("pyauto").MODES, value = C.S.pyauto_mode or require("pyauto").ASK },
-			hint("Since Pyreal 0.5.0-preview.7 its own automation (the RynthAi dashboard) comes first: while one of its features is on, Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on (or its walk moves you) Big Brother's trips are too. Pyreal also turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat, and leaves it on. Big Brother finds the one in the way before Start Hunt, Start Monitor, a trip or a quest script, and while Tank runs.")),
+			hint("Pyreal's own automation (RynthSuite) always comes first. While one of its features is on, Tank can't heal, buff, loot or fight in that area, and while its Follow or a hunt is on, Big Brother can't travel. Pyreal also turns Auto-Heal on along with Auto-Buff, Auto-Loot or Auto-Combat, and leaves it on. So before Start Hunting, Start Monitor, a trip or a quest script (and while Tank runs), Big Brother finds whichever one is in the way and deals with it as set here.")),
 		box("Updates",
 			ui.row{ ui.choice{ id = "update_every", text = "Check GitHub for a newer Big Brother", options = UP.EVERY_NAMES, value = UP.every_name() },
 				ui.button{ id = "update_check2", text = "Check for Updates Now" } },
@@ -908,6 +917,15 @@ local function put(w, name, id, key, value, mark)
 		mark = value
 	end
 	if shown[k] ~= mark then
+		-- A number (C.ui_number) is shown in its typed box.
+		if key == "value" and C.NUM[id] ~= nil then
+			C.NUM[id].value = tonumber(value)
+			if w ~= nil then
+				pcall(function() w:get(id .. "_typed").value = C.num_text(value) end)
+			end
+			shown[k] = mark
+			return
+		end
 		-- (A node the window doesn't have now, as in compact Lil Brother, is left alone.)
 		local got, n = false, nil
 		if w ~= nil then
@@ -919,10 +937,6 @@ local function put(w, name, id, key, value, mark)
 		-- (A handle to a node no longer in the window errors when set: left alone too.)
 		if not pcall(function() n[key] = value end) then
 			return
-		end
-		-- A number's typed box shows what the control was set to.
-		if key == "value" and C.NUM[id] ~= nil then
-			pcall(function() w:get(id .. "_typed").value = C.num_text(value) end)
 		end
 		shown[k] = mark
 		-- (What was cut is still there, in the line's tooltip.)
@@ -2041,6 +2055,11 @@ local function open_editor()
 	editor:show()
 end
 local function editor_set(id, v)
+	if editor ~= nil and C.NUM[id] ~= nil then
+		C.NUM[id].value = tonumber(v)
+		pcall(function() editor:get(id .. "_typed").value = C.num_text(v) end)
+		return
+	end
 	if editor ~= nil then
 		local n = editor:get(id)
 		if n ~= nil then
@@ -3926,7 +3945,13 @@ SUP.quest_next = function() CLICKS.rq_next() end
 SUP.quest_go = function() CLICKS.rq_go() end
 SUP.clicks = CLICKS
 
-C.on("ui.clicked", function(e)
+-- (Below: what a change in a window does. Declared here: a number's steps hand their change to it.)
+local on_changed
+local function clicked(e)
+	-- A number's step down or up: handled as the number changing (C.ui_number).
+	if C.num_step(e, on_changed) then
+		return
+	end
 	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) then
 		return
 	end
@@ -3957,6 +3982,14 @@ C.on("ui.clicked", function(e)
 			end
 		end
 	end
+end
+-- A click's work in a slice of its own, started at once after: done in the click, a heavy one (a page drawn, a
+-- list read) ran past Pyreal's 4 ms ("ui.clicked in main"). The click's 30 seconds of permission go with it.
+C.on("ui.clicked", function(e)
+	C.spawn("click", function()
+		task.sleep(0)
+		clicked(e)
+	end)
 end)
 
 C.on("ui.selected", function(e)
@@ -4020,6 +4053,7 @@ C.on("ui.selected", function(e)
 			set("lp_name", "value", typed.lp_name)
 			set("lp_items", "value", typed.lp_items)
 			set("lp_hours", "value", typed.lp_hours)
+			set("lp_market", "value", lp.market ~= false)
 		end
 		local opts = LP.start_options(lp)
 		SUP.lp_from = nil
@@ -4200,7 +4234,6 @@ C.on("ui.closed", function(e)
 	WY.closed(e)
 	TMORE.closed(e)
 end)
-local on_changed
 on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
@@ -4326,6 +4359,12 @@ on_changed = function(e)
 		end
 	elseif id == "lp_from" then
 		SUP.lp_from = e.value
+	elseif id == "lp_market" then
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp ~= nil then
+			lp.market = e.value == true
+			C.save()
+		end
 	elseif id == "buff_set" then
 		M.load(e.value)
 		M.shown_set = nil

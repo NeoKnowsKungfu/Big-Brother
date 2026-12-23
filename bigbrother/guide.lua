@@ -66,8 +66,8 @@ G.LIST = {
 	{ kind = Q, key = "dericost", name = "Halt Dericost Ritual", words = { "dericostritual" }, hours = 20, reward = "140K lum, 25 MMD, 5 keys", note = "The keys are legendary keys." },
 	{ kind = Q, key = "foothold", name = "Rynthid Foothold", words = { "rynthidfoothold" }, hours = 20, reward = "115K lum", note = "Also the Rynthid recall quest." },
 	{ kind = Q, key = "bloodstone", name = "Bloodstone Investigation", words = { "bloodstoneinvest" }, hours = 20, reward = "100K lum, 25 MMD" },
-	{ kind = Q, key = "pincers", name = "Olthoi pincers and Tusker tusks", words = {}, hours = 20, reward = "XP, coins, MMD", market = true, who = "Marketplace, main floor",
-		note = "Turn them in on the Marketplace's main floor, or at Redspire and Oolutanga's Refuge. The dungeons are in the Facility Hub. Once per IP address." },
+	{ kind = Q, key = "pincers", name = "Olthoi pincers and Tusker tusks", words = {}, hours = 20, reward = "XP, coins, MMD", market = true, who = "Black Market Behdo and Brighteyes, the Tailor, the Marketplace's back room",
+		note = "Pincers go to Black Market Behdo and tusks to Brighteyes, the Tailor, in the Marketplace's back room (off the main floor to the SW). Behdo Yii in Redspire and Brighteyes in Oolutanga's Refuge take them too. Each dungeon has a portal in the Facility Hub. Once per IP address. Custom loops > Coin run does them all." },
 	{ kind = Q, name = "Sir Bellas: blank augmentation gem", note = "Every 2 days. Kill Sir Bellas at the end of the Augmentation Realm Main Level (its Marketplace portal; level 125) and loot the blank gem from his corpse. Lazy Mode does it all. The Luminance Augmentation Gem is every 7." },
 
 	{ kind = B, key = "uberbellas", name = "Sir Bellas, Uber", words = { "uberbellas", "bellasuber" }, hours = 116, level = 180, enl = 2, who = "Fehyin, Hebian-To",

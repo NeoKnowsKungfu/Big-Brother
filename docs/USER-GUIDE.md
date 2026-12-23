@@ -20,8 +20,9 @@ Throughout, **Good to know** points out limits and surprises.
 ---
 
 
-**Numbers:** every number in Big Brother's windows can be typed in the box beside it, as well as stepped with
-its arrows or slid. A typed number takes once it's within the setting's range (snapped to its step).
+**Numbers:** a number in Big Brother's windows works like the ones on the Supplies tab: type it in its box, or
+use the buttons either side of it (-5 and +5, say). A typed number takes once it's within the setting's range.
+Shares and distances (a health percentage, how far to keep from someone) are sliders.
 
 ## Installing
 
@@ -632,17 +633,20 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (**Add Selected Daily** adds the one selected). One that can't be done (on its timer, refused) is left and the
   next done. Turned on (**On/Off**), a loop runs when it's due, going at once even mid-hunt, and brings you back
   after, hunting again; **Run Now** runs the selected one at once (press it again to stop). Big Brother starts
-  you with **Coin run: tusks and pincers**: every Tusker tusk quest (14, handed to Brighteyes in Oolutanga's
-  Refuge) and Olthoi pincer quest (7, to Behdo Yii in Redspire), about 70 coins a day on Conquest. It's off until
-  you turn it on. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
+  you with **Coin run: tusks and pincers**: every Tusker tusk quest (14) and Olthoi pincer quest (7), about 70
+  coins a day on Conquest. It's off until you turn it on. With **Collect every tusk and pincer first, then hand
+  them all in at the Marketplace** on (it is, unless you turn it off for a loop), Big Brother collects them back to
+  back, then makes one trip (/mp) to the Marketplace's back room, off the main floor to the SW: the tusks to its
+  **Brighteyes, the Tailor**, the pincers to **Black Market Behdo**. One the Marketplace won't take is handed in
+  where its quest says (Brighteyes in Oolutanga's Refuge, Behdo Yii in Redspire). Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next
   starts at the first again.
   Carrying a tusk or pincer already (collected, then off to something else)? **Turn In What I Have** takes each
-  one of the selected loop you carry straight to its NPC and hands it in, nothing hunted, then back where you
-  were. Or Start at that quest and Run Now: its collecting is done at once, and it goes on to the hand-in and the
+  one of the selected loop you carry to the Marketplace (or its quest's NPC) and hands it in, nothing hunted,
+  then back where you were. Or Start at that quest and Run Now: its collecting is done at once, and it goes on to the hand-in and the
   rest of the loop.
   A tusk or pincer drops only from the few monsters placed for it, at the far end of the dungeon by its Surface
   portal (in a few dungeons, at several spots far apart): a collect step goes straight there (fighting whatever
