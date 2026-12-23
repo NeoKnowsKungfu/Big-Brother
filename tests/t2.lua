@@ -1873,6 +1873,32 @@ local r2;task.spawn(function() r2=V.to_rest(bell,bell,function() return require(
 ok(r2==true and not has("CMD /mp") and not has("CMD /ls"),"travel: a round begun in portal space waits to land: inside Sir Bellas's dungeon, done (no /mp)")
 POS,nav.path_to,session.info=opos,ont,osi end
 
+-- The 07:41 report: at 06:55 the Augmentation Realm's portal put you in the Insatiable Vault (0x0096), and Big Brother
+-- wrote that over where the portal leads. Every trip to Sir Bellas after planned another way (/mp, Trade Depot, a
+-- 20 minute walk) and gave up. The portals as they were in that report:
+do local Pp=require("portals");local V=require("travel");local of,ofd,opos,ostore,olv,opl,olev=game.world.first,game.world.find,POS,store.world.bigbrother_portals,V.learned,PLAN,ME.level
+ME.level=187
+store.world.bigbrother_portals={Pp.parse("Augmentation Realm Main Level|29950423,65.01,-83.64,-6.06|9831201,70.00,-40.00,0.01|125|"),Pp.parse("Abandoned Mine|1465254236,102.45,-60.88,-0.06|29950509,72.90,-30.20,0.01||")}
+Pp.reload();local aug;for _,k in ipairs(Pp.list()) do if k.name=="Augmentation Realm Main Level" then aug=k end end
+ok(aug and aug.to and aug.to.cell==5636705 and Pp.repaired==1,"portals: the Augmentation Realm portal's landing, written over with the Insatiable Vault's, is put back (Sir Bellas's dungeon, 0x0056): "..tostring(aug and aug.to and aug.to.cell))
+-- And not written over again: through it, landed in another dungeon.
+local portal={id=0x7001,name="Augmentation Realm Main Level",class="Portal",position={cell=29950423,x=65.01,y=-83.64,z=-6.06},distance=function() return 1 end}
+game.world.first=function(self,f) if type(f)=="table" and f.class=="Portal" then return portal end return of(self,f) end
+game.world.find=function(self,f) if type(f)=="table" and f.class=="Portal" then return {portal} end return ofd(self,f) end
+POS={cell=29950423,x=65,y=-82.6,z=-6.06};pump(2);fire("session.portal_enter");POS={cell=9831201,x=70,y=-40,z=0.01};fire("session.portal_exit");pump(4)
+ok(aug.to.cell==5636705,"portals: a portal that lands you in another dungeon doesn't change where it's known to lead: "..tostring(aug.to.cell))
+game.world.first,game.world.find=of,ofd
+-- And the trip, put in the Insatiable Vault: back the same way (/mp, Abandoned Mine, Augmentation Realm), not off by the
+-- Town Network and your lifestone (the way taken was never cleared to try again).
+local tries,LV=0,{};PLAN=function() return false,"no_path" end
+V.learned=function(k) LV[#LV+1]=k.name;if k.name=="Abandoned Mine" then POS={cell=29950509,x=72.9,y=-30.2,z=0.01};return true end
+  tries=tries+1;if tries==1 then POS={cell=9831201,x=70,y=-40,z=0.01};return false,V.landed_wrong(k),"stray" end;POS={cell=5636705,x=129.22,y=-210.09,z=-6};return true end
+POS={cell=0x5756013A,x=95,y=-60,z=0};local bell={cell=0x00560124,x=150.01,y=-9.32,z=-34.30};LOG={};local r,why
+task.spawn(function() r,why=V.to_rest(bell,bell,function() return math.floor(POS.cell/0x10000)==0x0056 end) end);pump(60)
+ok(r==true and tries==2 and not has("CMD /ls") and not has("CMD /mp") and not has("Town Network") and has("going back to try again"),"travel: put in the Insatiable Vault by the Augmentation Realm's portal: the same way again, and in (no Town Network, no /ls): "..tostring(r).." "..tostring(why).." "..table.concat(LV,", "))
+ok(has("came out in Insatiable Vault"),"travel: and says where the portal put you")
+V.learned,PLAN,POS,ME.level=olv,opl,opos,olev;store.world.bigbrother_portals=ostore;Pp.reload();click("cancel_all");pump(5) end
+
 -- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
 -- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
 do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false

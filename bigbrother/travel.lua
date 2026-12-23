@@ -559,10 +559,17 @@ function V.journey_through(k, before)
 		return true
 	end
 	if C.arrivals() > before then
-		return "stray", "Pyreal's way took another portal, not " .. k.name
+		return "stray", V.landed_wrong(k)
 	end
 	C.info("Travel: Pyreal's way into %s didn't get there (%s); going in Big Brother's way.", k.name, tostring(good and r or ok))
 	return nil, tostring(good and r or ok)
+end
+-- Why a trip through `k` didn't get where it leads, saying where you are when that's a known dungeon.
+function V.landed_wrong(k)
+	local b = P.block(game.player.position)
+	local ok, d = pcall(function() return require("stalk").dungeon_of(b) end)
+	local name = ok and type(d) == "table" and d.name or nil
+	return "you came out " .. (name and ("in " .. name) or "somewhere else") .. ", not where " .. k.name .. " leads (another portal took you, or it sent you there)"
 end
 function V.learned(k)
 	if P.block(game.player.position) ~= P.block(k.from) then
@@ -628,7 +635,7 @@ function V.learned(k)
 		local strayed = k.to.cell ~= nil and k.to.cell % 0x10000 >= 0x100 and P.block(at) ~= P.block(k.to)
 			or s == nil and V.coords(k.to) ~= nil and V.coords(at) == nil or s ~= nil and s > 400 * PER_METRE
 		if strayed then
-			return false, "another portal took you, not " .. k.name, "stray"
+			return false, V.landed_wrong(k), "stray"
 		end
 	end
 	return took, why
@@ -1077,12 +1084,16 @@ function V.to_rest(goal, place, stop)
 			if C.cancelled then
 				return false, "cancelled"
 			elseif not went then
-				C.info("Travel: %s.", tostring(why))
 				last = tostring(why)
 				if raw == "stray" and strays < 2 then
-					-- The same way again.
+					-- The same way again. (Marked by its key, "chain" for a chain of portals: cleared by the hub itself,
+					-- it never was, and a trip the Augmentation Realm's portal put in the Insatiable Vault went off by the
+					-- Town Network and your lifestone instead.)
 					strays = strays + 1
-					tried[hub] = nil
+					tried[type(hub) == "table" and "chain" or hub] = nil
+					C.say("Travel: %s; going back to try again.", tostring(why))
+				else
+					C.info("Travel: %s.", tostring(why))
 				end
 			end
 		end

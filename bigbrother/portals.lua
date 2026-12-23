@@ -63,12 +63,38 @@ local function seeded(l)
 	return added
 end
 
+-- Where the portals Big Brother comes with lead, put back over what was learned of them when that says another
+-- dungeon: a landing kept from somewhere else (the Augmentation Realm's portal "led" to the Insatiable Vault, and
+-- every trip to Sir Bellas after went another way, and nowhere).
+local function repaired(l)
+	local text = nil
+	pcall(function() text = files.package(SEED) end)
+	local fixed = 0
+	for line in string.gmatch(text or "", "[^\r\n]+") do
+		local k = P.parse(line)
+		if k ~= nil and k.to ~= nil then
+			for _, o in ipairs(l) do
+				if o.name == k.name and P.block(o.from) == P.block(k.from)
+					and (o.to == nil or o.to.cell == nil or P.block(o.to) ~= P.block(k.to)) then
+					o.to = k.to
+					fixed = fixed + 1
+				end
+			end
+		end
+	end
+	if fixed > 0 then
+		pcall(function() store.world.bigbrother_portals = l end)
+	end
+	return fixed
+end
+
 local list = nil
 local function all()
 	if list == nil then
 		local ok, saved = pcall(function() return store.world.bigbrother_portals end)
 		list = ok and type(saved) == "table" and saved or {}
 		P.seeded = seeded(list)
+		P.repaired = repaired(list)
 	end
 	return list
 end
@@ -222,6 +248,13 @@ C.on("session.portal_exit", function()
 		local k = known(p.name, p.at)
 		if p.unsure then
 			-- Two stood side by side: which it was is not certain.
+			return
+		elseif k ~= nil and k.to ~= nil and k.to.cell ~= nil and P.block(k.to) ~= P.block(to)
+			and (k.to.cell % 0x10000 >= 0x100 or to.cell % 0x10000 >= 0x100) then
+			-- Into another dungeon than it leads to: a portal's way doesn't change, so what's known is kept. (Written
+			-- over, the Augmentation Realm's portal "led" to the Insatiable Vault, and no trip to Sir Bellas took it again.)
+			P.strayed = { name = p.name, to = to, when = os.clock() }
+			C.info("Portals: %s put you somewhere it doesn't lead; what's known of it is kept.", p.name)
 			return
 		elseif k ~= nil then
 			-- Where it leads is brought up to date.

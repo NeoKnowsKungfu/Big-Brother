@@ -9,6 +9,7 @@
 0015	Banished Assembly
 0016	Ravaged Cathedral
 0017	Vile Sanctuary
+0096	Insatiable Vault
 0100	Murk Warrens
 0101	Murk Warrens
 0102	Murk Warrens
