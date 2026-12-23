@@ -578,33 +578,119 @@ end
 -- Every spot the monsters an item drops from are placed (questdata/spots.txt, from the game's data), by name: in
 -- some dungeons they stand far apart (Tusker Crimsonback's four over 139 m), so the step goes round them all.
 local SPOTS = nil
-function QS.spots_for(part, at)
-	if SPOTS == nil then
-		SPOTS = {}
-		local ok, text = pcall(function() return files.package("questdata/spots.txt") end)
-		for line in string.gmatch(ok and text or "", "[^\n]+") do
-			C.breathe(1)
-			local name, rest = string.match(line, "^([^#\t][^\t]*)\t(.+)$")
-			if name ~= nil then
-				local list = {}
-				for c, x, y, z in string.gmatch(rest, "(0x%x+) (%S+) (%S+) ([^;%s]+)") do
-					list[#list + 1] = { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
-				end
-				SPOTS[low(name)] = list
+-- Spots you saved yourself (Quests tab, Add a Spot Here): C.S.my_spots[key] = { { cell, x, y, z } }, the same keys.
+function QS.my_spots(key)
+	C.S.my_spots = C.S.my_spots or {}
+	return C.S.my_spots[low(key)] or {}
+end
+function QS.add_spot(key, p)
+	if p == nil or p.cell == nil then
+		return false
+	end
+	C.S.my_spots = C.S.my_spots or {}
+	local list = C.S.my_spots[low(key)] or {}
+	list[#list + 1] = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+	C.S.my_spots[low(key)] = list
+	C.save()
+	return #list
+end
+function QS.clear_spots(key)
+	C.S.my_spots = C.S.my_spots or {}
+	local n = #(C.S.my_spots[low(key)] or {})
+	C.S.my_spots[low(key)] = nil
+	C.save()
+	return n
+end
+-- The key a step's spots are kept by: "Monster > Item" for a collect step, the monster for a kill.
+function QS.spot_key(part, item)
+	return item ~= nil and (part .. " > " .. item) or part
+end
+local function load_spots()
+	if SPOTS ~= nil then
+		return
+	end
+	SPOTS = {}
+	local ok, text = pcall(function() return files.package("questdata/spots.txt") end)
+	for line in string.gmatch(ok and text or "", "[^\n]+") do
+		C.breathe(1)
+		local name, rest = string.match(line, "^([^#\t][^\t]*)\t(.+)$")
+		if name ~= nil then
+			local list = {}
+			for c, x, y, z in string.gmatch(rest, "(0x%x+) (%S+) (%S+) ([^;%s]+)") do
+				list[#list + 1] = { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
+			end
+			SPOTS[low(name)] = list
+		end
+	end
+end
+-- Where a step's monsters stand: from the game's data (questdata/spots.txt) and your own, in the step's place
+-- (its landblock). `known` says whether any were found; with none, the step's own spot.
+function QS.spots_for(part, at, item)
+	load_spots()
+	local out = {}
+	local function take(list)
+		for _, p in ipairs(list or {}) do
+			if at == nil or at.cell == nil or math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000) then
+				out[#out + 1] = p
 			end
 		end
 	end
-	local out = {}
-	for _, p in ipairs(SPOTS[low(part or "")] or {}) do
-		if at == nil or at.cell == nil or math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000) then
-			out[#out + 1] = p
-		end
+	if item ~= nil then
+		take(SPOTS[low(part .. " > " .. item)])
+		take(QS.my_spots(part .. " > " .. item))
 	end
-	if #out == 0 and at ~= nil then
+	if #out == 0 then
+		take(SPOTS[low(part or "")])
+		take(QS.my_spots(part or ""))
+	end
+	local known = #out > 0
+	if not known and at ~= nil then
 		out[1] = at
 	end
+	return out, known
+end
+-- Every hunting step of every script, for Where the monsters stand: { { label, key, part, item, at } }, by label.
+function QS.hunt_steps()
+	local out, seen = {}, {}
+	for name, sc in pairs(QS.all()) do
+		for _, st in ipairs(sc.steps or {}) do
+			local part, item = nil, nil
+			if st.op == "collect" then
+				part, item = st.b, st.a
+			elseif st.op == "kill" then
+				part = st.a
+			end
+			if part ~= nil then
+				local key = QS.spot_key(part, item)
+				if not seen[low(key)] then
+					seen[low(key)] = true
+					out[#out + 1] = { label = (item and (part .. " for the " .. item) or part) .. "  (" .. name .. ")", key = key, part = part, item = item, at = st.at }
+				end
+			end
+		end
+	end
+	table.sort(out, function(a, b) return a.label < b.label end)
 	return out
 end
+-- What's known of a step's spots, in words.
+function QS.spot_words(h)
+	if h == nil then
+		return "Pick a step."
+	end
+	load_spots()
+	local data = 0
+	for _, p in ipairs(SPOTS[low(h.key)] or {}) do
+		if h.at == nil or h.at.cell == nil or math.floor(p.cell / 0x10000) == math.floor(h.at.cell / 0x10000) then
+			data = data + 1
+		end
+	end
+	local mine = #QS.my_spots(h.key)
+	if data + mine == 0 then
+		return "No spots known: Big Brother hunts where the step says, and a dungeon is patrolled. Stand where they spawn and press Add a Spot Here."
+	end
+	return string.format("%d spot%s from the game's data, %d of yours. Big Brother goes straight there and hunts round them.", data, data == 1 and "" or "s", mine)
+end
+
 -- The nearest monster named `part` within `radius` of any of `homes` (a list of spots, or one), or nil.
 local function near_home(part, homes, radius)
 	if homes ~= nil and homes.cell ~= nil then
@@ -714,15 +800,22 @@ function DO.kill(s)
 	corpses()
 	count = 0
 	QS.hunting = true
-	local patrol = QS.in_dungeon() and QS.patrol_on(s.a) == true
-	if not patrol then
+	-- Where they're placed known (the game's data, or spots you saved): straight round those, as a tusk's. A boss
+	-- stands in one place; patrolling the whole dungeon for it was the long way round.
+	local kspots, known = QS.spots_for(s.a, s.at)
+	local patrol = not known and QS.in_dungeon() and QS.patrol_on(s.a) == true
+	if known then
+		tell("hunting %s%s where they stand (%d spot%s).", s.a, s.n > 1 and (" (" .. s.n .. ")") or "", #kspots, #kspots == 1 and "" or "s")
+		T().ask("bb_do", { what = "target", monster = s.a, on = true })
+		T().ask("bb_do", { what = "hunt" })
+	elseif not patrol then
 		say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
 		T().ask("bb_do", { what = "target", monster = s.a, on = true })
 		T().ask("bb_do", { what = "hunt" })
 	end
 	local began = os.clock()
 	local patrol_looked = nil
-	local seek = seeker(s.a, s.at)
+	local seek = known and seeker(s.a, kspots, #kspots > 1 and 20 or 30) or seeker(s.a, s.at)
 	while not QS.stopping and count < s.n do
 		task.sleep(1000)
 		corpses()
@@ -770,7 +863,7 @@ function DO.collect(s)
 		return true
 	end
 	local spot = QS.dungeon_spot(s.at)
-	local spots = spot and QS.spots_for(s.b, s.at) or nil
+	local spots = spot and QS.spots_for(s.b, s.at, s.a) or nil
 	if spot then
 		-- Straight to where the ones with the item stand (fighting whatever comes at you on the way).
 		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)

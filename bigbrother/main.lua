@@ -201,8 +201,9 @@ local PAGES = {
 			ui.label{ text = "3.  Press Start Hunting and stay close for the first few fights. Lil Brother (Home) is a small window to keep open meanwhile." },
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
-			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 8, rows = {
+			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 9, rows = {
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
+				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
 				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
 				{ { text = "After enlightening", color = ACCENT }, "Conquest > Enlightenment. Set Then at level (say 180). Big Brother puts your gear back on, trains and specializes your skills at the Shrine of Knowledge, then goes back to your lifestone and hunts." },
 				{ { text = "Callouts", color = ACCENT }, "Conquest > Callouts. When someone calls out Darsh, Books, FO down or Ice Giants in chat, Big Brother goes, gets the item, hands it in and comes back to hunting." },
@@ -563,6 +564,11 @@ local PAGES = {
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
+			box("Where the monsters stand",
+				ui.choice{ id = "qsp_step", text = "Step", options = SUP.qsp_names or { "(loading)" }, value = SUP.qsp_pick or "(loading)", grow = 1 },
+				label("qsp_info", DIM),
+				buttons({ "qsp_add", "Add a Spot Here" }, { "qsp_clear", "Clear My Spots" }),
+				hint("A quest's item often drops only from a few monsters placed for it, and a boss stands in one place. Big Brother goes straight to those spots (from the game's own data) instead of searching. For a step it has none for, stand where they spawn and press Add a Spot Here; add more for monsters spread about. Your spots are used with the game's.")),
 		}
 	end },
 	{ "progression", "Progression", function()
@@ -3551,6 +3557,26 @@ local CLICKS = {
 		end
 		C.spawn("qscript", function() SO.go_quest(q.title) end)
 	end,
+	qsp_add = function()
+		local h = SUP.qsp_by and SUP.qsp_by[SUP.qsp_pick or ""]
+		if h == nil then
+			C.say("Pick a step under Where the monsters stand first.")
+			return
+		end
+		local n = QS.add_spot(h.key, game.player.position)
+		if n then
+			C.say("A spot for %s saved here (%d of yours).", h.key, n)
+		end
+		set("qsp_info", "text", QS.spot_words(h))
+	end,
+	qsp_clear = function()
+		local h = SUP.qsp_by and SUP.qsp_by[SUP.qsp_pick or ""]
+		if h == nil then
+			return
+		end
+		C.say("%d of your spots for %s cleared.", QS.clear_spots(h.key), h.key)
+		set("qsp_info", "text", QS.spot_words(h))
+	end,
 	rq_restart = function()
 		local q = RQ.picked
 		local s = SO.mine()
@@ -4357,6 +4383,9 @@ on_changed = function(e)
 		if id == "coords" then
 			look()
 		end
+	elseif id == "qsp_step" then
+		SUP.qsp_pick = e.value
+		set("qsp_info", "text", QS.spot_words(SUP.qsp_by and SUP.qsp_by[e.value]))
 	elseif id == "lp_from" then
 		SUP.lp_from = e.value
 	elseif id == "lp_market" then
@@ -4772,6 +4801,21 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("After enlightening", RB.tick)
+				if SUP.qsp_names == nil then
+					try("Spots list", function()
+						local list = QS.hunt_steps()
+						local names, by = {}, {}
+						for _, h in ipairs(list) do
+							names[#names + 1] = h.label
+							by[h.label] = h
+						end
+						SUP.qsp_by, SUP.qsp_names = by, names
+						SUP.qsp_pick = SUP.qsp_pick or names[1]
+						set("qsp_step", "options", names, table.concat(names, "\n"))
+						set("qsp_step", "value", SUP.qsp_pick)
+						set("qsp_info", "text", QS.spot_words(by[SUP.qsp_pick or ""]))
+					end)
+				end
 				try("Society", SO.tick)
 				if os.clock() - (SUP.pa_at or -100) >= 3 then
 					SUP.pa_at = os.clock()

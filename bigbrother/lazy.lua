@@ -416,8 +416,24 @@ function Z.start(Q, e, again)
 		Z.say("Hunting until the task is done")
 		local off_since, away_since = nil, nil
 		local S = require("step")
+		-- With nothing in sight for a few seconds, to the nearest of the task's monsters about the kill spot (or about
+		-- where the game's data places them), as the tusk and pincer quests do; none about, back to the spot.
+		local seek = nil
+		if Z.task ~= nil and Z.task.monster ~= nil then
+			local QS = require("qscript")
+			local home = Q.find(e.key) and Q.find(e.key).spot or e.spot
+			local spots, known = QS.spots_for(Z.task.monster, home)
+			if known then
+				seek = QS.seeker(Z.task.monster, spots, #spots > 1 and 20 or 30)
+			elseif home ~= nil and home.cell ~= nil then
+				seek = QS.seeker(Z.task.monster, { home }, C.S.lazy_leash or 60)
+			end
+		end
 		while not stopped(mine) and Z.done_line == nil do
 			task.sleep(1000)
+			if seek ~= nil and C.job == nil and C.tank.mode == "hunting" then
+				pcall(seek)
+			end
 			-- Kept near the kill spot: walked back to it once well away for a while.
 			local spot = Q.find(e.key) and Q.find(e.key).spot or e.spot
 			local a, b = S.meters(game.player.position), S.meters(spot)

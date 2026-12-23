@@ -1558,7 +1558,7 @@ task.spawn(function() QSs.DO.collect({op="collect",a="Male Tusker Tusk",b="Male 
 ok(walks[1]==spot and not roam and has("where the ones with it spawn"),"spot: straight to where the tusk ones spawn, no patrol of the whole dungeon")
 POS={cell=0x57490110,x=140,y=-110,z=0};walks={};now=now+10;pump(12)
 ok(walks[1]~=nil and walks[1]~=far.position and QSs.dist(walks[1],spot)<=20,"spot: an ordinary Male Tusker 120 m off isn't gone after; back to the spots to wait")
-local cr=QSs.spots_for("Tusker Crimsonback",{cell=0x5B4601FF,x=0,y=0,z=0});local wide=0;for _,a in ipairs(cr) do for _,b in ipairs(cr) do wide=math.max(wide,QSs.dist(a,b)) end end
+local cr=QSs.spots_for("Tusker Crimsonback",{cell=0x5B4601FF,x=0,y=0,z=0},"Tusker Crimsonback Tusk");local wide=0;for _,a in ipairs(cr) do for _,b in ipairs(cr) do wide=math.max(wide,QSs.dist(a,b)) end end
 ok(#cr==4 and wide>100,"spots: Tusker Crimsonback's four tusk ones, over 100 m apart, all known: "..#cr..", "..math.floor(wide).." m")
 -- at one spot with none about: on to the next of them
 POS={cell=cr[1].cell,x=cr[1].x,y=cr[1].y,z=cr[1].z};walks={};local seek=QSs.seeker("Tusker Crimsonback",cr,20);seek();now=now+10;seek()
@@ -1659,5 +1659,29 @@ QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,o
 -- A click's work runs in a slice of its own, not inside the click (Pyreal's 4 ms: "ui.clicked in main" ran 3.97 ms)
 do local Cc=require("core");local ob=Cc.S.bank_seconds;local nv=Cc.NUM.bank_seconds.value;fire("ui.clicked",{window="main",id="bank_seconds_up"});local same=Cc.S.bank_seconds==ob;pump(2)
 ok(same and Cc.S.bank_seconds==nv+15,"clicks: the work after the click, in a slice of its own");Cc.S.bank_seconds=ob end
+-- What the tusks taught, for every quest with the game's data: a boss or a key's carrier gone to where it stands,
+-- not the whole dungeon patrolled; the key's one carrier apart from the 12 Ensorcelled Weapons of the kill task;
+-- and spots you save yourself where the data has none
+do local QSk=require("qscript");local Ck=require("core")
+local one,k1=QSk.spots_for("Izexi",{cell=0x5856011E,x=0,y=0,z=0});ok(k1 and #one==1,"spots: Izexi, a boss, where it stands: "..#one)
+local key,k2=QSk.spots_for("Ensorcelled Weapon",{cell=0x586301D4,x=0,y=0,z=0},"Chipped Key");local all=QSk.spots_for("Ensorcelled Weapon",{cell=0x5863016F,x=0,y=0,z=0})
+ok(k2 and #key==1 and #all>=10,"spots: the Chipped Key's one carrier, apart from the kill task's "..#all)
+local none,k3=QSk.spots_for("Hill Giant",{cell=0x12340001,x=5,y=6,z=0});ok(not k3 and #none==1 and none[1].x==5,"spots: none known, the step's own place")
+Ck.S.my_spots=nil;QSk.add_spot("Hill Giant",{cell=0x12340001,x=50,y=60,z=0});QSk.add_spot("Hill Giant",{cell=0x12340002,x=90,y=60,z=0})
+local mine,k4=QSk.spots_for("Hill Giant",{cell=0x12340001,x=5,y=6,z=0});ok(k4 and #mine==2,"spots: yours saved where the data has none: "..#mine)
+ok(QSk.clear_spots("Hill Giant")==2 and not select(2,QSk.spots_for("Hill Giant",{cell=0x12340001})),"spots: yours cleared")
+-- a kill step with known spots: hunted there, not patrolled
+local oa,ow,opos,ot=automation,QSk.walk,POS,require("tank").ask;local roam=false
+automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" and v then roam=true end return {ok=true} end}
+QSk.walk=function() return true end;require("tank").ask=function() return true,"ok" end;POS={cell=0x5856011E,x=160,y=-17,z=-30};LOG={}
+task.spawn(function() QSk.DO.kill({op="kill",a="Izexi",n=1,at={cell=0x5856011E,x=160.05,y=-17.42,z=-29.99},line="kill Izexi"}) end);pump(4)
+ok(not roam and has("hunting Izexi where they stand (1 spot)"),"spots: a kill step hunts where its monster stands, no patrol of the whole dungeon")
+QSk.stopping=true;pump(4);QSk.stopping=false;automation,QSk.walk,POS,require("tank").ask=oa,ow,opos,ot end
+-- Where the monsters stand (Quests tab): every hunting step listed; a spot added where you stand where data is missing
+do local Cq=require("core");pump(30);local opts=N("qsp_step") and N("qsp_step").options or {}
+local pick=nil;for _,o in ipairs(type(opts)=="table" and opts or {}) do if o:find("Pyre for the Pyre Skeleton Jaw",1,true) then pick=o end end
+ok(type(opts)=="table" and #opts>=40 and pick~=nil,"spots window: every hunting step listed: "..tostring(type(opts)=="table" and #opts))
+if pick then fire("ui.changed",{id="qsp_step",value=pick});pump(2);ok(tostring(N("qsp_info").text):find("from the game's data",1,true)~=nil,"spots window: what's known said: "..tostring(N("qsp_info").text))
+local opos=POS;POS={cell=0x482E0014,x=70,y=90,z=12};Cq.S.my_spots=nil;click("qsp_add");pump(2);ok(#require("qscript").my_spots("Pyre > Pyre Skeleton Jaw")==1 and tostring(N("qsp_info").text):find("1 of yours",1,true)~=nil,"spots window: Add a Spot Here saves where you stand");click("qsp_clear");pump(2);POS=opos end end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

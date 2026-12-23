@@ -652,6 +652,13 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   portal (in a few dungeons, at several spots far apart): a collect step goes straight there (fighting whatever
   comes at you on the way), hunts only those about their spots, going round the spots in turn, loots their bodies
   in one go, and waits for them to spawn again until the item drops.
+- **Where the monsters stand** (Quests tab): the same for every quest script, not just tusks and pincers. A
+  quest's item often drops only from a few monsters placed for it, and a boss stands in one place, so each collect
+  and kill step goes straight to where the game's data places them (46 monsters so far) and hunts round there,
+  instead of searching the whole dungeon. The box lists every hunting step and how many spots are known. For one
+  with none (or to add more), stand where they spawn and press **Add a Spot Here**; **Clear My Spots** removes yours.
+  Lazy Mode's kill tasks use the same: with nothing in sight, Big Brother goes to the nearest of the task's monsters
+  about the kill spot, and back to the spot when none are about.
   Inside a dungeon, every kill step (and a collect step with no spot) uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
   area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
   buffs. Once a fight is over, Big Brother loots every corpse of the step's monster in the area in one go (the
