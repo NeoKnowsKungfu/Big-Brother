@@ -605,7 +605,12 @@ end
 -- Travels to `place` (and up to the person `who`); Tank is left paused at the end. `journey`, when given, is
 -- what does the travelling.
 -- `hunt`: once there, hunting starts (Go Hunt); else the trip leaves Tank as it is, paused if the trip paused it.
-function Q.travel(place, what, who, journey, hunt)
+-- `stop`, when given: the trip ends as soon as it answers true (Lazy Mode: inside the boss's dungeon, where Pyreal's
+-- patrol takes over).
+function Q.travel(place, what, who, journey, hunt, stop)
+	-- (One given to go_entry holds for whichever way it travels: by a portal it knows of, or straight there.)
+	stop = stop or Q.trip_stop
+	Q.trip_stop = nil
 	local V = require("travel")
 	local arrived = false
 	-- How the last trip ended (Lazy Mode reads it: a trip that didn't get there isn't hunted at).
@@ -631,11 +636,17 @@ function Q.travel(place, what, who, journey, hunt)
 			-- Going to a person: the trip ends once they are in reach, not on the spot they stand on.
 			local good, ok, err
 			if journey == nil and who ~= nil then
-				good, ok, err = pcall(V.to, place, V.near(who))
+				local near = V.near(who)
+				good, ok, err = pcall(V.to, place, function() return (stop ~= nil and stop() == true) or near() end)
+			elseif journey == nil and stop ~= nil then
+				good, ok, err = pcall(V.to, place, stop)
 			else
 				good, ok, err = pcall(journey or V.to, place)
 			end
-			if good and who ~= nil and not C.cancelled then
+			if good and stop ~= nil and stop() == true then
+				-- Where the trip was for: in.
+				ok = true
+			elseif good and who ~= nil and not C.cancelled then
 				-- Up to the person; one behind a counter is reached from the front of it.
 				local near, reached = pcall(V.up_to, who)
 				ok = ok or near and reached
@@ -759,10 +770,11 @@ function Q.go(where, hunt)
 	return Q.go_entry(picked(), where, hunt)
 end
 -- The same for a daily given. Answers it when a trip began.
-function Q.go_entry(e, where, hunt)
+function Q.go_entry(e, where, hunt, stop)
 	if e == nil then
 		return
 	end
+	Q.trip_stop = stop
 	local place = e[where]
 	if where == "npc" and Q.visit(e) then
 		return e
@@ -782,7 +794,7 @@ function Q.go_entry(e, where, hunt)
 		return
 	end
 	Q.travel(place, where == "npc" and (e.who ~= "" and e.who or e.name) or e.name,
-		where == "npc" and string.match(e.who, "^([^,]+)") or nil, nil, hunt == true and where == "spot")
+		where == "npc" and string.match(e.who, "^([^,]+)") or nil, nil, hunt == true and where == "spot", stop)
 	return e
 end
 

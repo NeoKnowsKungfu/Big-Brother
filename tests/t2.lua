@@ -1852,11 +1852,22 @@ local bell={cell=0x00560124,x=150.01,y=-9.32,z=-34.30}
 Rr.walk_to=function() walks=walks+1;return true end
 task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end);pump(30)
 ok(r==true and walks>=1,"travel: inside the dungeon, no way planned: walked straight to Sir Bellas: "..tostring(r).." "..tostring(why))
-local hubs_tried=false;ohubs=V.hubs;V.hubs=function(place,tried) if tried.inside_failed then hubs_tried=true end;return ohubs(place,tried) end
-Rr.walk_to=function() walks=walks+1;return false,"stuck","stuck" end;r=nil
+LOG={};Rr.walk_to=function() walks=walks+1;return false,"stuck","stuck" end;r=nil
 task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end);pump(60)
-ok(hubs_tried,"travel: and that walk failing, the other ways (out and in by the entrance) are tried, not given up")
-V.hubs=ohubs;Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
+ok(r==false and not has("CMD /mp") and not has("CMD /ls"),"travel: and that walk failing inside the dungeon: no recall out (the 05:55 video: /mp from inside the Augmentation Realm); the patrol takes it from there: "..tostring(why))
+Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
+
+-- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
+-- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
+do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
+POS={cell=0x57560108,x=10,y=10,z=0}
+V.to=function(place,stop) POS={cell=0x00560121,x=129,y=-210,z=-6};gave=stop;if stop~=nil and stop() then return true end;return false,"no way there is known from here" end
+LOG={};Z.start(Q,b);pump(25)
+ok((gave~=nil and gave()==true) or has("You are at Sir Bellas"),"Lazy Mode: Sir Bellas's trip ends once you're inside his dungeon")
+ok(Z.on and aset.combat_roam==true and not has("CMD /mp") and not has("didn't reach"),"Lazy Mode: inside the Augmentation Realm, Pyreal's patrol takes over (no /mp out again)")
+Z.stop();pump(3);V.to,POS,automation=ovto,opos,oauto end
 
 -- The Abandoned Mine's room of portals (23 Dec 05:21): Big Brother's own way into the Augmentation Realm went through
 -- Path of the Blind. Pyreal's journey goes first now: it walks to the portal and uses it.

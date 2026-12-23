@@ -245,10 +245,9 @@ function V.hubs(place, tried)
 	local out, better = {}, math.huge
 	-- Inside the dungeon you're going to: walked, nothing else. Out by its Surface portal and back in by the
 	-- entrance looked quicker (the drop "30 seconds" from anywhere inside), and a tusk's step ran out of the dungeon.
-	-- Only once walking there has failed (no way planned from where you stand: logged in deep in the Augmentation
-	-- Realm, Sir Bellas's trip gave up, "no way there is known from here") are the other ways tried: /mp and in by
-	-- the entrance, whose drop a way is planned from.
-	if V.inside_goal(place) and not tried.inside_failed then
+	-- Never out and back in, even when no walk there can be planned: you're in the dungeon, and Pyreal's patrol (or
+	-- the step) takes it from there. (Out and in recalled you to the Marketplace from inside the Augmentation Realm.)
+	if V.inside_goal(place) then
 		return {}, math.huge
 	end
 	local function add(key, seconds, guess)
@@ -1035,9 +1034,9 @@ function V.to_rest(goal, place, stop)
 			if C.cancelled then
 				return false, "cancelled"
 			end
-			C.info("Travel: couldn't walk there inside the dungeon; going out and in by its entrance.")
-			tried.inside_failed = true
-			replanned = true
+			-- Never out and back in (that recalled you to the Marketplace from inside the Augmentation Realm): you're in
+			-- the dungeon; Pyreal's patrol, or the step, takes it from here.
+			return false, "no way planned to that spot inside the dungeon (you're in it)"
 		end
 		if replanned then
 			-- (Straight to a fresh plan from here.)

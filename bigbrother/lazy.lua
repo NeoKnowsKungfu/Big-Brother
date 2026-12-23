@@ -341,7 +341,9 @@ function Z.boss(Q, e, mine)
 	Z.say("Going to %s", e.person or e.name)
 	local QSx = require("qscript")
 	local inside = e.npc ~= nil and QSx.inside_of(e.npc)
-	if not inside and not trip(function() return Q.go_entry(e, "npc") end) and not stopped(mine) and not Z.there(e.npc, e.person) then
+	-- A boss in a dungeon: the trip ends as soon as you're inside it; Pyreal's patrol finds him from there.
+	local in_dungeon = e.npc ~= nil and QSx.dungeon_spot(e.npc) and function() return QSx.inside_of(e.npc) end or nil
+	if not inside and not trip(function() return Q.go_entry(e, "npc", nil, in_dungeon) end) and not stopped(mine) and not Z.there(e.npc, e.person) then
 		finish(mine, "Lazy Mode stopped: didn't reach %s (see Travel above), so not fighting where you are.", e.person or e.name)
 		return
 	end
@@ -503,7 +505,12 @@ function Z.start(Q, e, again)
 		-- 2. Out to hunt.
 		if e.spot ~= nil then
 			Z.say("Going to the hunting spot")
-			if not trip(function() return Q.go_entry(e, "spot") end) and not stopped(mine) and not Z.there(e.spot) then
+			-- A kill spot in a dungeon: in it is there; Pyreal's patrol hunts it from where you come in.
+			local QSk = require("qscript")
+			local in_dungeon = e.spot.cell ~= nil and QSk.dungeon_spot(e.spot) and function() return QSk.inside_of(e.spot) end or nil
+			if QSk.dungeon_spot(e.spot) and QSk.inside_of(e.spot) then
+				-- (Inside already.)
+			elseif not trip(function() return Q.go_entry(e, "spot", nil, in_dungeon) end) and not stopped(mine) and not Z.there(e.spot) then
 				finish(mine, "Lazy Mode stopped: didn't reach the hunting spot for %s.", e.name)
 				return
 			end
