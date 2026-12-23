@@ -51,6 +51,7 @@ local CO = require("callouts")
 local LP = require("loops")
 local UP = require("update")
 local ST = require("stance")
+local SU = require("summon")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -475,10 +476,10 @@ local PAGES = {
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
 			box("Cast on every monster first", ui.row(d1), ui.row(d2)),
 			box("Pets", tank("pets"),
-				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.choices.summon or "my mastery" } },
+				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.summon_choice() } },
 				ui.row{ ui.toggle{ id = "pet_loot", text = "Pick up only essences of my mastery", value = X.tick("summon") },
 					C.ui_number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
-				hint("Tank summons only from essences of this mastery. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
+				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
 			box("Metas",
 				label("meta_status", ACCENT),
 				ui.list{ id = "metas", columns = { { title = "Meta", grow = 1 }, { title = "From", width = 12 }, { title = "Now", width = 12 } }, rows = {}, height = 6 },
@@ -1805,7 +1806,7 @@ local function refresh_loot()
 			put(SUP.never, SUP.np, "nv_names", "value", X.never.names or "")
 		end
 	end
-	set("pet_mastery", "value", X.choices.summon or "my mastery")
+	set("pet_mastery", "value", X.summon_choice())
 	set("pet_loot", "value", X.tick("summon"))
 	set("pet_from", "value", math.max(15, math.min(600, X.numbers.summon or 150)))
 	if SUP.ticks ~= nil then

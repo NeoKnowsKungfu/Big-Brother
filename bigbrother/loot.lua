@@ -70,6 +70,7 @@ local function mastery_of(choice)
 	end
 	return X.MASTERIES[choice] and choice or nil
 end
+X.mastery_of = mastery_of
 -- A pattern for any whole number at least n (up to 9999), n itself first: "215|21[6-9]|2[2-9][0-9]|[3-9][0-9][0-9]|[1-9][0-9][0-9][0-9]".
 function X.at_least(n)
 	n = math.max(0, math.floor(tonumber(n) or 0))
@@ -499,8 +500,16 @@ function X.set_tick(id, on)
 	send_ticks()
 end
 -- The mastery Tank should summon for: the one picked for Summoning, or "" (the character's own).
+-- The Mastery picked (Hunt tab, Pets), as kept in Big Brother's settings; "my mastery" until one is picked.
+function X.summon_choice()
+	local kept = C.S and C.S.pet_mastery or nil
+	if kept ~= nil and kept ~= "" then
+		X.choices.summon = kept
+	end
+	return X.choices.summon or "my mastery"
+end
 function X.pet_mastery()
-	local c = X.choices.summon
+	local c = X.summon_choice()
 	return (c ~= nil and X.MASTERIES[c] ~= nil) and c or ""
 end
 -- Tells Tank the mastery, when Tank's differs (`st`, Tank's state).
@@ -513,6 +522,9 @@ function X.set_choice(id, s)
 	local on = X.tick(id)
 	X.choices[id] = s
 	if id == "summon" then
+		-- Kept in Big Brother's own settings: told only to Tank, it was lost whenever Tank wasn't running (RynthAI hunting).
+		C.S.pet_mastery = s
+		C.save()
 		T.set("PetMastery", X.pet_mastery())
 	end
 	if on then

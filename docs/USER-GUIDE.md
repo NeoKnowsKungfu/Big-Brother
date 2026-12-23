@@ -193,8 +193,11 @@ drag it, then lock it again.
   tapping AutoRun on and off: no "AutoRun ON/OFF" in chat, no stopping to turn at every bend, and a monster on
   the move is run at where it is now.
 - **Metas:** choose, edit and run metas (Hunt tab, Metas).
-- **Pets:** Summon pets, and the summoning mastery Tank summons for (Primalist, Necromancer or Naturalist),
-  with "pick up only essences of my mastery, from level" right beside it.
+- **Pets:** Summon pets, and your summoning mastery (Primalist, Necromancer or Naturalist), kept in Big Brother's
+  settings, with "pick up only essences of my mastery, from level" right beside it. With RynthAI hunting, Big
+  Brother summons the pets itself (RynthAI only summons from essences listed in its own Items window, which a
+  plugin can't fill): an essence of your mastery your Summoning skill uses, the highest level first, once enough
+  monsters (Monsters for a pet) are in sight within the pet range and no pet of yours is out. With Tank, Tank does.
 - **Attack range and Run at monsters within:** any monster inside the attack range is a target, and one out of
   sight is walked to, through whatever stands between. About 25 m suits a mage; Big Brother warns you when it's
   over 35 m (the slider stops at 60). With **Nav** off, Tank stands its ground: it only fights what it can reach

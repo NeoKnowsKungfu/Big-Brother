@@ -1998,6 +1998,27 @@ R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="False","combat mode: RynthAI
 C.S.keep_combat=false;R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="True","combat mode: off: your own setting sent");C.S.keep_combat=nil
 C.S.engine=R.TANK;automation=oa end
 
+-- 13:26: the Mastery picked under Pets wasn't kept (told only to Tank, not running with RynthAI), and RynthAI summoned
+-- nothing (no essence listed in its Items window, which a plugin can't fill). Kept now, and Big Brother summons.
+do local X=require("loot");local SU=require("summon");local R=require("rynth");local T=require("tank");local QS=require("qscript")
+local ofind,oitems,ouse,osight,ostate,otv,oskills=game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills
+X.set_choice("summon","Naturalist");X.choices.summon="my mastery"
+ok(C.S.pet_mastery=="Naturalist" and X.summon_choice()=="Naturalist","pets: the Mastery picked is kept in Big Brother's own settings: "..tostring(C.S.pet_mastery))
+C.S.engine=nil;R.mode,R.paused="hunting",false;automation={state=function() return {gate="allowed",on=true} end,set=function() return {ok=true} end}
+T.values={SummonPets=true,PetMonsterDensity=1,PetRangeMode=0,AttackDistance=25/240};ME.skills={{name="Summoning",current=400}}
+local pet=false;local uses={}
+local wrong={id=7101,name="Caustic Elemental Essence (200)",int=function() return nil end}
+local right={id=7102,name="Caustic Grievver Essence (200)",int=function() return nil end}
+game.inventory.items=function() return {wrong,right} end
+local mon=O{id=7201,name="Hell Bovine"};mon.position={cell=0x7D64001D,x=10,y=10,z=0}
+game.world.find=function(self,f) if type(f)=="table" and f.monster then return {mon} end;if pet then return {O{id=7301,name="Mad's Grievver"}} end;return {} end
+QS.in_sight=function() return true end
+act.use=function(id) if id==right.id or id==wrong.id then uses[#uses+1]=id end;return P(.1,function() if id==right.id then pet=true end;return true end) end
+C.job=nil;pump(SU.EVERY*2+2)
+ok(#uses>=1 and uses[1]==right.id,"pets: RynthAI hunting, Summon pets on, a monster in range: Big Brother summons from an essence of your mastery (not another's): "..table.concat(uses,","))
+local n=#uses;pump(SU.AGAIN+SU.EVERY*2);ok(#uses==n,"pets: with your pet out, none summoned again: "..table.concat(uses,",").." out="..tostring(SU.pet_out()).." name="..tostring(game.player.name))
+game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills=ofind,oitems,ouse,osight,ostate,otv,oskills;C.S.engine=R.TANK;C.S.pet_mastery=nil;X.choices.summon="my mastery" end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end
