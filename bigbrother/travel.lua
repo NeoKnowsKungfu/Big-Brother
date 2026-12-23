@@ -141,7 +141,18 @@ function V.chain(place)
 				end
 				chain[#chain + 1] = p.k
 				-- From where it lands to the place.
-				local after = (goal ~= nil and p.lands == goal) and 30 or walk_far(p.to, place)
+				-- (Landing in the place's own landblock: the walk from where it lands, not a flat half minute; in a
+				-- dungeon the drop can be the far end from where you're going.)
+				local after = nil
+				if goal ~= nil and p.lands == goal then
+					if p.to.cell ~= nil and place.cell ~= nil and p.to.x ~= nil and place.x ~= nil then
+						after = 10 + math.sqrt((p.to.x - place.x) ^ 2 + (p.to.y - place.y) ^ 2 + ((p.to.z or 0) - (place.z or 0)) ^ 2) * PER_METRE
+					else
+						after = 30
+					end
+				else
+					after = walk_far(p.to, place)
+				end
 				if after ~= nil and (best == nil or s + after < best.seconds) then
 					best = { chain = chain, seconds = s + after }
 				end
@@ -222,6 +233,16 @@ end
 local GUESS = { network = 500, lifestone = 600 }
 function V.hubs(place, tried)
 	local out, better = {}, math.huge
+	-- Inside the dungeon you're going to: walked, nothing else. Out by its Surface portal and back in by the
+	-- entrance looked quicker (the drop "30 seconds" from anywhere inside), and a tusk's step ran out of the dungeon.
+	local here = P.block(game.player.position)
+	local p0 = game.player.position
+	if here ~= nil and place.cell ~= nil and here == P.block(place) and p0 ~= nil and p0.cell ~= nil and p0.cell % 0x10000 >= 0x100 then
+		local okb, building = pcall(function() return require("stalk").is_building(here) end)
+		if not (okb and building) then
+			return {}, math.huge
+		end
+	end
 	local function add(key, seconds, guess)
 		if not tried[type(key) == "table" and "chain" or key] and (seconds or guess) ~= nil then
 			table.insert(out, { key = key, seconds = seconds or guess })
@@ -415,6 +436,16 @@ function V.through(portal, before)
 			return false, "cancelled"
 		elseif gone() then
 			break
+		end
+		-- "You have been teleported too recently": the portal waited out where you stand and used again, not given
+		-- up on (given up, the trip recalled to the Marketplace and your lifestone and the quest was skipped).
+		if C.too_recent_at >= began - 1 then
+			C.info("Travel: teleported too recently; waiting to use %s again.", tostring(portal.name))
+			C.wait_for(function() return C.cancelled end, 12)
+			C.too_recent_at = -100
+			if C.cancelled then
+				return false, "cancelled"
+			end
 		end
 		nav.stop()
 		local ok, r

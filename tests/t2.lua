@@ -1716,6 +1716,20 @@ for _,g in ipairs({{"John",{cell=3332964372,x=70.69,y=80.52,z=42.01}},{"the Faci
 local hubs,better=V.hubs(g[2],{});local first=hubs[1];local words=type(first)=="table" and V.chain_words(first) or tostring(first)
 ok(better<own*0.6 and (first=="network" or (type(first)=="table" and words:find("^/mp")~=nil)),"travel: to "..g[1]..", /mp and the Town Network first ("..words..", "..math.floor(better).." s), not the run")
 end
+-- Inside the dungeon you're going to: walked (a tusk step went out by Surface, then recalled away and skipped)
+game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=0x57480210,x=148.38,y=-2.82,z=0.01} elseif k=="level" then return 184 end return ME[k] end})
+local hubs2,better2=V.hubs({cell=0x57480106,x=102.5,y=-149.5,z=-24},{});local o2={};for i,h in ipairs(hubs2) do o2[i]=type(h)=="table" and V.chain_words(h) or h end
+ok(#hubs2==0,"travel: inside Tusker Burrow, to the Female Tusker spot: walked, not out by the Surface portal and back in: "..table.concat(o2," | "))
 Pr.list,game.player=ol,opl end
+-- "Teleported too recently" at a portal: waited out and used again, not given up on
+do local V=require("travel");local Cp=require("core");local oarr,ouse,oenter,otel=Cp.arrivals,act.use,require("step").enter,Cp.teleporting
+local uses,arrived=0,0;Cp.arrivals=function() return arrived end;Cp.teleporting=function(b) return arrived>(b or 0) end
+local portal=O{id=5301,name="Tusker Burrow",class="Portal"};portal.distance=function() return 1 end
+require("step").enter=function() return false,"no line" end
+act.use=function() uses=uses+1;if uses==1 then Cp.too_recent_at=os.clock() else arrived=arrived+1 end return P(0.1,function() return true end) end
+local r;task.spawn(function() r=V.through(portal,0) end);pump(40)
+ok(r==true and uses>=2,"travel: a portal refused as too recent is waited out and used again: "..tostring(r).." after "..uses.." uses")
+Cp.arrivals,act.use,require("step").enter,Cp.teleporting=oarr,ouse,oenter,otel end
+
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
