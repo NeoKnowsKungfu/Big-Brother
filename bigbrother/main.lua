@@ -201,7 +201,8 @@ local PAGES = {
 			ui.label{ text = "3.  Press Start Hunting and stay close for the first few fights. Lil Brother (Home) is a small window to keep open meanwhile." },
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
-			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 10, rows = {
+			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
+				{ { text = "RynthAI hunts", color = ACCENT }, "Hunt tab, Hunting engine. RynthAI (Pyreal's own automation) hunts, patrols dungeons, loots, buffs and heals, and Big Brother sets it up from its own tabs. Prefer Tank? Choose it there." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
 				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
 				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
@@ -437,7 +438,10 @@ local PAGES = {
 			table.insert(i <= 4 and d1 or d2, ui.toggle{ id = "d_" .. d[1], text = d[2], value = false })
 		end
 		return {
-			box("Now", label("hunt_status"), ui.row{ ui.label{ id = "hunt_why", text = "", color = WARN, grow = 1 }, ui.button{ id = "why_hunt", text = "Why Isn't It Hunting?" } }, label("hunt_tally", DIM),
+			box("Now", ui.row{ ui.choice{ id = "engine", text = "Hunting engine", options = require("rynth").ENGINES,
+					value = C.S.engine == require("rynth").TANK and require("rynth").TANK or require("rynth").RYNTH },
+					ui.label{ id = "engine_note", text = "", color = DIM, grow = 1 } },
+				label("hunt_status"), ui.row{ ui.label{ id = "hunt_why", text = "", color = WARN, grow = 1 }, ui.button{ id = "why_hunt", text = "Why Isn't It Hunting?" } }, label("hunt_tally", DIM),
 				buttons({ "hunt_toggle2", "Start Hunting" }, { "monitor_toggle2", "Start Monitor" })),
 			box("Fighting",
 				ui.row{ ui.label{ id = "hunt_weapon", text = "Usual weapon: ?", grow = 1 }, ui.button{ id = "wand", text = "Use Selected Wand" } },
@@ -1160,6 +1164,12 @@ local function refresh_home()
 	set("follow_now", "text", t.following == nil and "" or t.mode == "monitoring" and "Following and healing, not fighting. Press Follow and Hunt to fight."
 		or t.mode == "hunting" and (t.why_not and ("Hunting. " .. t.why_not) or "Following and hunting") or "")
 	set("hunt_status", "color", color)
+	do
+		local R = require("rynth")
+		set("engine_note", "text", R.on() and "RynthAI hunts, loots, buffs and heals; Big Brother sets it up from these tabs (its own window is there if you want it)."
+			or C.S.engine ~= R.TANK and "RynthAI isn't available here (the server doesn't allow its fighting), so Tank hunts."
+			or "Tank hunts, loots, buffs and heals, as Big Brother sets it up.")
+	end
 	SUP.labels()
 	if portable ~= nil then
 		lil(t, x)
@@ -2301,6 +2311,29 @@ local function refresh_tank()
 	T.changed = false
 	settings_at = os.clock() + 10
 	if T.read() then
+		-- RynthAI as the engine: Big Brother's settings into it once a login; then anything changed in RynthAI's own
+		-- window shown here (and kept in step with Tank).
+		local R = require("rynth")
+		if R.on() then
+			if not C.rynth_synced then
+				C.rynth_synced = true
+				R.put_all(T.values)
+				if T.values.LootProfile ~= nil and T.values.LootProfile ~= "" then
+					R.loot_profile(T.values.LootProfile)
+				end
+			else
+				local back = R.read_back(T.values)
+				local said = {}
+				for name, v in pairs(back) do
+					T.set(name, v)
+					said[#said + 1] = name
+				end
+				if #said > 0 then
+					table.sort(said)
+					C.info("Picked up from RynthAI's window: %s.", table.concat(said, ", "))
+				end
+			end
+		end
 		task.sleep(1)
 		T.show(set)
 		T.send_fellows()
@@ -4538,6 +4571,9 @@ on_changed = function(e)
 	elseif id == "follow_distance" then
 		C.S.follow_distance = e.value
 		settle()
+	elseif id == "engine" then
+		C.spawn("engine", function() require("rynth").choose(e.value) end)
+		T.changed = true
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()

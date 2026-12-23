@@ -613,8 +613,20 @@ function C.hunting()
 	return C.tank.mode == "hunting" and not C.tank.paused
 end
 
+-- A call to the hunting engine: Tank's service, or RynthAI answering it when RynthAI is the engine (rynth.lua).
+-- Answers ok and the value, as pawait does.
+function C.tank_call(service, args)
+	local okR, R = pcall(require, "rynth")
+	if okR and R.on() then
+		local ok, v = R.call(service, args)
+		if ok ~= nil then
+			return ok, v
+		end
+	end
+	return pawait(services.call(C.TANK, service, args))
+end
 function C.ask_tank()
-	local ok, st = pawait(services.call(C.TANK, "bb_state"))
+	local ok, st = C.tank_call("bb_state")
 	if ok and type(st) == "table" then
 		st.here, st.can_pause = true, true
 		-- A Tank from before BigBrother's controls says no mode.
@@ -626,7 +638,7 @@ function C.ask_tank()
 		end
 		return st
 	end
-	local ok2, running = pawait(services.call(C.TANK, "running"))
+	local ok2, running = C.tank_call("running")
 	C.tank = { here = ok2, running = ok2 and running == true, paused = false, mode = ok2 and running == true and "hunting" or "stopped",
 		state = "", can_pause = false }
 	return C.tank
@@ -675,7 +687,7 @@ function C.run(name, fn)
 			C.job = nil
 			return false, "this copy of Tank can't be paused by Big Brother: install the Tank that came with it"
 		end
-		local ok, did = pawait(services.call(C.TANK, "bb_pause"))
+		local ok, did = C.tank_call("bb_pause")
 		paused = ok and did == true
 		if not paused then
 			C.job = nil
@@ -703,7 +715,7 @@ function C.run(name, fn)
 		if answer == "hold" and not by_death then
 			-- (Nothing to say: whoever asked takes it from here.)
 		elseif (ok and answer ~= "stay" and not cancelled) or by_death then
-			local resumed = pawait(services.call(C.TANK, "bb_resume"))
+			local resumed = C.tank_call("bb_resume")
 			if not resumed then
 				C.say("Tank did not answer: press Start Hunting to carry on.")
 			end

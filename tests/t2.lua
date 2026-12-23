@@ -105,7 +105,7 @@ ui=setmetatable({},{__newindex=function(_,k) error("ui is read-only (Pyreal's ta
   return setmetatable({},{__index={get=function(_,id) WIN=WIN or {};WIN[t.id]=ids;return assert(ids[id],"no node "..id) end,show=function() if ANSWERING or EVENTCO[coroutine.running() or 0] then L("SHOW "..t.id) else L("SHOW-REFUSED "..t.id.." (not while answering the player: Pyreal keeps it closed)") end end,close=function() L("CLOSE "..t.id) end},__tostring=function()return"w"end}) end
  return setmetatable(t,{__newindex=function(tt,key,v) if type(key)=="number" then error('a row has no property "'..key..'"') end;rawset(tt,key,v) end}) end end})
 local mods={["dereth.combat"]={ready_magic=function() ME.combat_mode=8;return true,nil end,take_up=function() return true end}}
-function require(n) if not mods[n] then mods[n]=assert(loadfile(dir.."/"..n..".lua"))() end;return mods[n] end
+function require(n) if package.loaded[n]~=nil and not mods[n] then return package.loaded[n] end;if not mods[n] then mods[n]=assert(loadfile(dir.."/"..n..".lua"))() end;return mods[n] end
 do -- Tank's metas, over a stand-in for the client's meta reader
  DISK={["metas/My Hunt.met"]="MET|Default,always,none|Fight,never,none"};PKG={["metas/built.met"]="MET|Default,always,none"}
  local ob,op2=files.data_list,files.package_list
@@ -1857,6 +1857,53 @@ Rr.walk_to=function() walks=walks+1;return false,"stuck","stuck" end;r=nil
 task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end);pump(60)
 ok(hubs_tried,"travel: and that walk failing, the other ways (out and in by the entrance) are tried, not given up")
 V.hubs=ohubs;Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
+
+-- RynthAI as the hunting engine (3.0.0): Big Brother drives Pyreal's own automation as it drove Tank.
+do local R=require("rynth");local Tt=require("tank");local oauto,opos=automation,POS;local on,opts={},{}
+click("cancel_all");pump(10)
+automation={state=function(k) if k==nil then return {} end;return {key=k,name=k,gate="allowed",on=on[k]==true,settings=(k=="combat" and {range=RANGE_M}) or nil} end,
+ set=function(k,v) on[k]=v and true or false;L("RA "..k.."="..tostring(v));return {ok=true} end,
+ set_option=function(n,v) opts[n]=v;L("RAOPT "..n.."="..tostring(v));return {ok=true} end}
+C.S.engine=nil;C.rynth_synced=nil
+ok(R.on() and R.name()=="RynthAI","engine: RynthAI by default when Pyreal's automation is there")
+POS={cell=0xA9B40019,x=80,y=60,z=10};E.running=false;LOG={};click("hunt_toggle2");pump(10)
+ok(on.combat and on.vitals and on.self_buff and on.loot and not on.combat_roam and not E.running,"engine: Start Hunting outdoors: RynthAI fights, loots, buffs and heals; Tank isn't started")
+ok(C.tank.mode=="hunting" and Tt.mode()=="hunting" and Tt.hunt_label()=="Stop Hunting","engine: the buttons show RynthAI hunting")
+-- A trip of Big Brother's: RynthAI's moving features off meanwhile, heals and buffs on, and back after.
+local during=nil;task.spawn(function() C.run("a trip",function() during={combat=on.combat,loot=on.loot,vitals=on.vitals};return nil end) end);pump(10)
+ok(during and during.combat==false and during.loot==false and during.vitals==true and on.combat and on.loot,"engine: paused for Big Brother's trip (RynthAI's fighting and looting off, heals on), and back on after")
+-- In a dungeon: RynthAI patrols it.
+POS={cell=0x5C450140,x=29,y=-70,z=-12};LOG={};Tt.ask("bb_do",{what="hunt"});ok(on.combat_roam==true,"engine: in a dungeon, RynthAI patrols its rooms")
+-- Monitor, then stop.
+Tt.ask("bb_do",{what="monitor"});ok(not on.combat and not on.combat_roam and on.vitals and on.self_buff,"engine: monitoring: heals and buffs only")
+Tt.ask("bb_do",{what="stop"});ok(not on.vitals and not on.self_buff and not on.combat,"engine: stopped: everything Big Brother turned on is off")
+-- A route chosen on the Hunt tab: loaded into RynthAI (/vt nav load), and it hunts along it.
+local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end}
+POS={cell=0xA9B40019,x=80,y=60,z=10};Tt.values.Route="Cows.nav";R.route_loaded=nil;Tt.ask("bb_do",{what="hunt"})
+ok(words[#words]=="/vt nav load Cows" and on.combat_route==true and not on.combat_roam,"engine: the Hunt tab's route loaded into RynthAI and hunted along")
+Tt.values.Route="";Tt.ask("bb_do",{what="stop"});ok(not on.combat_route,"engine: stopped: off the route")
+R.loot_profile("Madoshi-Gear.utl");ok(words[#words]=="/vt loot load Madoshi-Gear","engine: the loot file loaded into RynthAI's Auto-Loot")
+package.loaded["dereth.botwords"]=nil
+-- A feature the player turned on stays theirs.
+on.follow=true;Tt.ask("bb_do",{what="stop"});ok(on.follow==true,"engine: the player's own Follow left alone")
+on.follow=nil
+-- Settings: the Hunt tab's into RynthAI.
+opts={};Tt.change("t_AttackDistance",25);pump(6);ok(opts.AttackDistance~=nil and math.abs(tonumber(opts.AttackDistance)-25/240)<1e-6,"engine: Attack range set in Big Brother goes into RynthAI: "..tostring(opts.AttackDistance))
+ok(not has("Tank isn't running"),"engine: no Tank complaints while RynthAI hunts")
+-- And back: changed in RynthAI's own window, shown in Big Brother.
+RANGE_M=30;Tt.values.AttackDistance=25/240;R.sent={};local back=R.read_back(Tt.values)
+ok(back.AttackDistance~=nil and math.abs(back.AttackDistance-30/240)<1e-6,"engine: Attack range changed in RynthAI's window comes back into Big Brother")
+RANGE_M=nil
+-- RynthAI turned off by the player while hunting: hunting stops, said why.
+Tt.ask("bb_do",{what="hunt"});on.combat=false;require("pyauto").ours.combat=nil;C.ask_tank();ok(C.tank.mode=="monitoring" and tostring(C.tank.why):find("turned off",1,true),"engine: Auto-Combat turned off in RynthAI's window: Big Brother sees hunting stopped")
+Tt.ask("bb_do",{what="stop"})
+-- Tank chosen: Tank hunts again.
+LOG={};R.choose(R.TANK);pump(5);ok(not R.on() and C.S.engine==R.TANK,"engine: Tank chosen")
+LOG={};click("hunt_toggle2");pump(10);ok(E.running and not on.combat,"engine: with Tank chosen, Tank hunts (RynthAI left off)")
+click("cancel_all");pump(10)
+-- A server that doesn't allow RynthAI's fighting: Tank, whatever was chosen.
+C.S.engine=nil;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")
+automation,POS=oauto,opos;C.S.engine=R.TANK end
 
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

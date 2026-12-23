@@ -1,0 +1,392 @@
+-- RynthAI as Big Brother's hunting engine (3.0.0): Pyreal's own automation (RynthAi's features, ported whole into
+-- Pyreal: Auto-Combat with spell combat and ranges, dungeon patrols and outdoor hunts, Auto-Loot with .utl loot
+-- profiles, Auto-Buff, Auto-Heal) does the hunting, and Big Brother drives it: every Start Hunting, Lazy Mode, loop,
+-- quest step and callout. Tank stays for whoever chooses it (Hunt tab, Hunting engine).
+--
+-- Big Brother talks to its engine as it always talked to Tank (C.tank_call: bb_state, bb_pause, bb_resume, bb_do
+-- hunt / monitor / stop / target): with RynthAI chosen, those are answered here, by switching RynthAI's features.
+-- What only Tank has (its loot rule editor, its metas) still goes to Tank when it is running.
+--
+-- Big Brother is in control: its Hunt tab's settings are written into RynthAI's (automation.set_option takes Tank's
+-- own VTank names and values), and what you change in RynthAI's own window is shown back in Big Brother.
+
+local C = require("core")
+local R = { mode = "stopped", paused = false }
+
+R.TANK, R.RYNTH = "Tank", "RynthAI (Pyreal)"
+R.ENGINES = { R.RYNTH, R.TANK }
+
+local function state_of(key)
+	local ok, st = pcall(function() return automation.state(key) end)
+	return ok and type(st) == "table" and st or nil
+end
+
+-- Whether Pyreal's automation is there, and the server lets it fight.
+function R.available()
+	if automation == nil or automation.state == nil or automation.set == nil then
+		return false
+	end
+	local st = state_of("combat")
+	return st ~= nil and st.gate ~= "not_allowed"
+end
+
+-- Whether RynthAI is the engine: chosen (the default) and available. A server that refuses it: Tank.
+function R.on()
+	return C.S.engine ~= R.TANK and R.available()
+end
+function R.name()
+	return R.on() and "RynthAI" or "Tank"
+end
+
+-- The features Big Brother switches, and which are wanted for each mode. (Hunting a route and Follow are left to
+-- the player and to Tank's own route and follow.)
+R.KEYS = { "vitals", "self_buff", "loot", "combat", "combat_roam", "combat_route" }
+local MOVES = { combat = true, combat_roam = true, combat_route = true, loot = true }
+local function in_dungeon()
+	local ok, inside = pcall(function() return require("qscript").in_dungeon() end)
+	return ok and inside == true
+end
+-- Whether corpses are looted while hunting: the Loot tab's Loot corpses (Tank's EnableLooting, as Big Brother
+-- shows it), on unless turned off.
+local function looting()
+	local ok, T = pcall(require, "tank")
+	return not (ok and T.values ~= nil and T.values.EnableLooting == false)
+end
+-- The hunting route chosen on the Hunt tab (Tank's Route), or nil for none.
+local function route()
+	local ok, T = pcall(require, "tank")
+	local r = ok and T.values ~= nil and T.values.Route or nil
+	return (type(r) == "string" and r ~= "") and r or nil
+end
+function R.wanted()
+	local w = {}
+	if R.mode == "monitoring" or R.mode == "hunting" then
+		w.vitals, w.self_buff = true, true
+	end
+	if R.mode == "hunting" then
+		w.combat = true
+		w.loot = looting()
+		-- In a dungeon, RynthAI patrols its rooms and finds the monsters; outside, it fights what comes within its
+		-- range where you hunt.
+		w.combat_roam = in_dungeon()
+		-- Outside, a route chosen on the Hunt tab: RynthAI hunts along it (Hunting a route).
+		w.combat_route = not w.combat_roam and route() ~= nil and R.route_loaded == route()
+	end
+	if R.paused then
+		for k in pairs(MOVES) do
+			w[k] = nil
+		end
+	end
+	return w
+end
+
+-- Switches one feature, as ours (Pyreal's-own-automation warnings leave it alone). Answers ok, why.
+local function set(key, on)
+	local PA = require("pyauto")
+	local good, r = pcall(function() return automation.set(key, on) end)
+	if not good then
+		return false, tostring(r)
+	elseif type(r) == "table" and r.ok == false then
+		return false, tostring(r.why or "refused")
+	end
+	PA.ours[key] = on or nil
+	return true
+end
+
+-- RynthAI's features as the mode wants them. Answers nil, or why one wouldn't come on.
+function R.apply()
+	local w = R.wanted()
+	local refused = nil
+	for _, key in ipairs(R.KEYS) do
+		local st = state_of(key)
+		local is_on = st ~= nil and st.on == true
+		local want = w[key] == true
+		if want ~= is_on then
+			-- Only ours are turned off: one the player turned on stays theirs.
+			if want or require("pyauto").ours[key] then
+				local ok, why = set(key, want)
+				if not ok and want then
+					refused = refused or string.format("%s: %s", st and st.name or key, why)
+				end
+			end
+		end
+	end
+	if refused ~= nil then
+		C.say("RynthAI wouldn't start %s.", refused)
+	end
+	return refused
+end
+
+-- What RynthAI is doing, in words: its fight's line, else its patrol's, else the mode.
+local function doing()
+	for _, key in ipairs({ "combat", "combat_roam", "loot", "vitals", "self_buff" }) do
+		local st = state_of(key)
+		if st ~= nil and st.on == true then
+			local d = st.doing or st.state
+			if type(d) == "string" and d ~= "" then
+				return d
+			end
+		end
+	end
+	return R.paused and "Paused" or R.mode == "hunting" and "Hunting" or R.mode == "monitoring" and "Monitoring" or "Idle"
+end
+
+-- Big Brother's view of its engine, as Tank's bb_state gives it.
+function R.status()
+	-- The player turned RynthAI's fighting off in its own window while hunting: hunting has stopped.
+	if R.mode == "hunting" and not R.paused then
+		local st = state_of("combat")
+		if st ~= nil and st.on == false and not require("pyauto").ours.combat then
+			R.mode, R.why = "monitoring", "RynthAI's Auto-Combat was turned off"
+		end
+	end
+	return { here = true, can_pause = true, controls = true, running = R.mode ~= "stopped", mode = R.mode,
+		paused = R.paused, parked = true, state = doing(), why = R.why, version = R.RYNTH, engine = "rynthai",
+		kills = 0, deaths = 0 }
+end
+
+-- The Tank services Big Brother calls, answered by RynthAI: ok and what Tank would have said. `nil` for one this
+-- doesn't answer (it goes to Tank).
+local DO = {}
+function DO.hunt()
+	R.mode, R.paused, R.why = "hunting", false, nil
+	if route() ~= nil and R.route_loaded ~= route() and not in_dungeon() then
+		R.load_route(route())
+	end
+	local refused = R.apply()
+	if refused ~= nil then
+		return false, "RynthAI wouldn't start " .. refused
+	end
+	return true, in_dungeon() and "RynthAI is patrolling the dungeon and fighting" or "RynthAI is hunting"
+end
+function DO.monitor()
+	R.mode, R.paused, R.why = "monitoring", false, nil
+	R.apply()
+	return true, "RynthAI is healing and buffing"
+end
+function DO.stop()
+	R.mode, R.paused = "stopped", false
+	R.apply()
+	return true, "RynthAI stopped"
+end
+-- RynthAI fights every monster by its own rules (priorities in its Monsters list): one asked for first is simply
+-- fought as it comes.
+function DO.target()
+	return true, "RynthAI fights by its own monster rules"
+end
+function DO.cancel_buff()
+	return true, "nothing to cancel"
+end
+function DO.unfollow()
+	local st = state_of("follow")
+	if st ~= nil and st.on == true and require("pyauto").ours.follow then
+		set("follow", false)
+	end
+	return true, "not following"
+end
+
+function R.call(service, args)
+	if service == "bb_state" then
+		return true, R.status()
+	elseif service == "running" then
+		return true, R.mode ~= "stopped"
+	elseif service == "bb_pause" then
+		-- Big Brother moves you (a trip, a corpse): RynthAI's moving features off meanwhile (Pyreal refuses a
+		-- plugin's movement while its automation moves you). Heals and buffs go on.
+		if R.mode == "stopped" then
+			return true, false
+		end
+		R.paused = true
+		R.apply()
+		return true, true
+	elseif service == "bb_resume" then
+		R.paused = false
+		R.apply()
+		return true, true
+	elseif service == "bb_do" and type(args) == "table" and DO[args.what] ~= nil then
+		return DO[args.what](args)
+	end
+	return nil
+end
+
+-- Settings ------------------------------------------------------------------------------------------------------
+
+-- Tank's settings (VTank's names) RynthAI has too: written into RynthAI as Tank's values are (VTank's units; Pyreal
+-- reads them), each time one is changed in Big Brother, and all of them when RynthAI is chosen.
+R.SHARED = { "AttackDistance", "ApproachDistance", "SummonPets", "PetMonsterDensity", "PetCustomRange", "AutoAttackPower",
+	"IdlePeaceMode", "CastDispelSelf", "UseDispelItems", "DefaultMeleeAttackHeight", "LootPriorityBoost", "LootFellowCorpses",
+	"LootAllCorpses", "CombineSalvage", "ReadUnknownScrolls", "CorpseApproachRange-Max", "NavCloseStopRange", "OpenDoors",
+	"NavPriorityBoost", "Recharge-Norm-HitP", "Recharge-Norm-Stam", "Recharge-Norm-Mana", "Recharge-NoTarg-HitP",
+	"Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana", "RebuffTimeRemainingSeconds", "IdleBuffTopoff" }
+local SHARED = {}
+for _, n in ipairs(R.SHARED) do
+	SHARED[string.lower(n)] = n
+end
+function R.shared(name)
+	return SHARED[string.lower(tostring(name or ""))] ~= nil
+end
+
+local function value_text(v)
+	if type(v) == "boolean" then
+		return v and "True" or "False"
+	end
+	return tostring(v)
+end
+-- One setting into RynthAI. Answers ok, why.
+function R.put(name, value)
+	if not R.on() then
+		return false, "RynthAI isn't the engine"
+	end
+	if string.lower(tostring(name)) == "lootprofile" then
+		return R.loot_profile(value)
+	elseif string.lower(tostring(name)) == "route" then
+		R.route_loaded = nil
+		if value ~= nil and value ~= "" then
+			R.load_route(value)
+		end
+		R.apply()
+		return true
+	elseif string.lower(tostring(name)) == "enablelooting" then
+		R.apply()
+		return true
+	elseif not R.shared(name) then
+		return false, tostring(name) .. " is Tank's own"
+	end
+	local good, r = pcall(function() return automation.set_option(name, value_text(value)) end)
+	if not good then
+		return false, tostring(r)
+	elseif type(r) == "table" and r.ok == false then
+		return false, tostring(r.why or "refused")
+	end
+	R.sent = R.sent or {}
+	R.sent[name] = value
+	return true
+end
+-- Every shared one, from Big Brother's values (`values`: Tank's, as the Hunt tab shows them).
+function R.put_all(values)
+	local n = 0
+	for _, name in ipairs(R.SHARED) do
+		if values ~= nil and values[name] ~= nil and R.put(name, values[name]) then
+			n = n + 1
+		end
+	end
+	return n
+end
+
+-- A bot's command word for RynthAI (/vt loot load, /vt nav load): answers ok, and what was said when it failed.
+local function word(line)
+	local ok, B = pcall(require, "dereth.botwords")
+	if not ok or B == nil or B.run == nil then
+		return false, "this Pyreal can't take " .. line
+	end
+	local said, failed = nil, false
+	pcall(B.run, line, { note = function(text, bad) said, failed = text, bad end })
+	return not failed, said
+end
+-- The hunting route into RynthAI (/vt nav load): from Pyreal's Nav folder.
+function R.load_route(file)
+	local name = string.gsub(tostring(file or ""), "%.nav$", "")
+	local ok, said = word("/vt nav load " .. name)
+	if ok then
+		R.route_loaded = file
+	else
+		C.say("RynthAI's route: %s (its routes are in Pyreal's Nav folder). Hunting where you stand instead.", tostring(said))
+	end
+	return ok
+end
+
+-- The loot profile: RynthAI's Auto-Loot loads the .utl of that name from Pyreal's loot folder (/vt loot load).
+function R.loot_profile(file)
+	file = tostring(file or "")
+	if file == "" then
+		return true
+	end
+	local name = string.gsub(file, "%.utl$", "")
+	local okw, said = word("/vt loot load " .. name)
+	local failed = not okw
+	if failed then
+		C.say("RynthAI's looting: %s (its loot profiles are in Pyreal's loot folder).", tostring(said))
+		return false, tostring(said)
+	end
+	return true
+end
+
+-- What you changed in RynthAI's own window, back into Big Brother: RynthAI's settings as it shows them (Pyreal's
+-- units: metres, percents, yes/no), each to Tank's name and units. Answers { name = value } of those that differ.
+local BACK = {
+	{ "combat", "range", "AttackDistance", "metres" },
+	{ "combat", "approach", "ApproachDistance", "metres" },
+	{ "combat", "summon", "SummonPets", "bool" },
+	{ "combat", "pet_monsters", "PetMonsterDensity", "count" },
+	{ "vitals", "health_below", "Recharge-Norm-HitP", "count" },
+	{ "vitals", "stamina_below", "Recharge-Norm-Stam", "count" },
+	{ "vitals", "mana_below", "Recharge-Norm-Mana", "count" },
+}
+local function setting(st, key)
+	local s = st and st.settings
+	if type(s) ~= "table" then
+		return nil
+	end
+	return s[key]
+end
+function R.read_back(values)
+	local out = {}
+	if not R.on() then
+		return out
+	end
+	for _, b in ipairs(BACK) do
+		local v = setting(state_of(b[1]), b[2])
+		if v ~= nil then
+			if b[4] == "metres" then
+				v = tonumber(v) and tonumber(v) / 240 or nil
+			elseif b[4] == "bool" then
+				v = v == true or v == "yes" or v == "True" or v == "true"
+			else
+				v = tonumber(v)
+			end
+			local now = values and values[b[3]]
+			local differs = v ~= nil and now ~= nil and (type(v) == "number" and math.abs(v - (tonumber(now) or 0)) > 1e-4 or type(v) ~= "number" and v ~= now)
+			-- (Not what Big Brother itself just wrote: that's its own value coming back.)
+			if differs and not (R.sent ~= nil and R.sent[b[3]] ~= nil and R.sent[b[3]] == now) then
+				out[b[3]] = v
+			end
+		end
+	end
+	return out
+end
+
+-- Choosing the engine (Hunt tab). Switching stops what the old one was doing; the new one starts as you left it.
+function R.choose(name)
+	local was = R.name()
+	if name ~= R.TANK and name ~= R.RYNTH then
+		return
+	end
+	if (name == R.TANK) == (C.S.engine == R.TANK) then
+		return
+	end
+	local T = require("tank")
+	local mode = was == "RynthAI" and R.mode or (C.tank and C.tank.mode) or "stopped"
+	-- The old one stopped.
+	if was == "RynthAI" then
+		R.mode, R.paused = "stopped", false
+		R.apply()
+	else
+		pcall(function() T.ask("bb_do", { what = "stop" }) end)
+	end
+	C.S.engine = name
+	C.save()
+	if R.on() then
+		R.put_all(T.values)
+		if T.values ~= nil and T.values.LootProfile ~= nil then
+			R.loot_profile(T.values.LootProfile)
+		end
+	end
+	C.say("Hunting engine: %s. %s", R.name() == "RynthAI" and R.RYNTH or R.TANK,
+		R.name() == "RynthAI" and "Big Brother writes its Hunt tab settings into RynthAI; you never have to open RynthAI's window (you can)."
+			or "Tank hunts, as before.")
+	if mode == "hunting" or mode == "monitoring" then
+		pcall(function() T.ask("bb_do", { what = mode == "hunting" and "hunt" or "monitor" }) end)
+	end
+end
+
+return R

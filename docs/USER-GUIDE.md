@@ -151,6 +151,17 @@ drag it, then lock it again.
 
 ## Hunt
 
+- **Hunting engine** (top of the Hunt tab): **RynthAI (Pyreal)**, the default, or **Tank**. RynthAI is Pyreal's
+  own automation (RynthAi's, ported whole): it fights, patrols dungeons, loots with your .utl loot profile, buffs
+  and heals. Big Brother drives it everywhere it used Tank: Start Hunting, Lazy Mode, loops, quest steps and
+  callouts. Inside a dungeon it patrols the rooms and finds the monsters; outside it fights where you hunt, or
+  along the hunting route you chose (loaded into RynthAI). Big Brother is in control: the settings on its tabs
+  (attack range, pets, heals and rebuffs, looting, the loot file, the route) are written into RynthAI, and what
+  you change in RynthAI's own window comes back into Big Brother. You never have to open RynthAI's window, but
+  you can. While Big Brother moves you (a trip, a corpse, a hand-in), RynthAI's fighting and looting pause and
+  its heals and buffs go on. Choose **Tank** to hunt with Tank as before; on a server that doesn't allow
+  RynthAI's fighting, Tank hunts whatever is chosen. RynthAI's loot profiles and routes live in Pyreal's loot
+  and Nav folders: one Big Brother can't find there is said in chat.
 - **Hunt Now checks:** before hunting, Big Brother checks you have a weapon, buffs, supplies and pack space,
   and tells you what's missing. Press Hunt again within 10 seconds to hunt anyway.
 - **Why? window:** every reason Tank is or isn't hunting right now, each with its fix (also under Settings >

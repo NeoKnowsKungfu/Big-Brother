@@ -75,6 +75,10 @@ end
 -- says why) to hold off. With "Tell me", the first press tells; the same press within a minute turns them off.
 local asked = {}
 function PA.clear(what, doing)
+	-- RynthAI is the engine: its features are how Big Brother hunts, not in the way of Tank.
+	if what == "tank" and require("rynth").on() then
+		return true
+	end
 	local list = PA.in_the_way(what)
 	if #list == 0 then
 		return true
@@ -129,6 +133,9 @@ local said_at = {}
 -- ones that would leave you unhealed and unbuffed are turned off at once, whatever the setting, and said.
 function PA.watch(tank_running, busy)
 	if not tank_running and not busy then
+		return
+	end
+	if require("rynth").on() then
 		return
 	end
 	local list = PA.in_the_way("tank")

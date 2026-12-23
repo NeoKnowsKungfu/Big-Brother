@@ -5,6 +5,14 @@ local T = {}
 
 -- Asks Tank to do something; inside a task. Answers true and what it said, or false and why.
 function T.ask(service, args)
+	-- RynthAI as the engine (Hunt tab): hunting, monitoring, pausing and its state are answered by it.
+	local okR, R = pcall(require, "rynth")
+	if okR and R.on() then
+		local ok, v = R.call(service, args)
+		if ok ~= nil then
+			return ok, v
+		end
+	end
 	-- Pyreal allows a plugin 20 service calls a second: over that, a moment's wait and once more.
 	local good, p = pcall(services.call, C.TANK, service, args)
 	if not good and string.find(tostring(p), "services a second", 1, true) then
@@ -430,7 +438,19 @@ local pending = 0
 -- Reads Tank's settings; inside a task. Answers whether they were read.
 function T.read()
 	local ok, v = T.ask("bb_settings", { names = names })
-	if not ok or pending > 0 or type(v) ~= "table" then
+	if pending > 0 then
+		return false
+	end
+	-- Kept: with RynthAI hunting and Tank not running, the Hunt tab shows (and changes) what was last read.
+	if ok and type(v) == "table" then
+		C.S.tank_cache = { values = v.values, profiles = v.profiles, routes = v.routes, debuffs = v.debuffs, weapon = v.weapon }
+	elseif require("rynth").on() and type(C.S.tank_cache) == "table" and type(C.S.tank_cache.values) == "table" then
+		v = C.S.tank_cache
+		-- (Changes made since, kept in the copy.)
+		for k, x in pairs(T.values or {}) do
+			v.values[k] = x
+		end
+	else
 		return false
 	end
 	T.weapon, T.route, T.recording = v.weapon, v.route, v.recording
@@ -524,12 +544,22 @@ local function send(id, service, args)
 		if latest[id] ~= mine then
 			return
 		end
+		-- RynthAI as the engine: the setting into RynthAI too (those it has), and Tank kept in step if it's running.
+		local R = require("rynth")
+		local rynth = R.on() and service == "bb_set"
+		if rynth then
+			local put, pwhy = R.put(args.name, args.value)
+			if not put and R.shared(args.name) then
+				C.say("RynthAI didn't take %s: %s.", tostring(args.name), tostring(pwhy))
+			end
+		end
 		local ok, why = T.ask(service, args)
 		if latest[id] == mine then
 			latest[id] = nil
 			pending = pending - 1
 		end
-		if not ok then
+		-- (With RynthAI hunting, Tank not running is no news.)
+		if not ok and not (rynth and string.find(tostring(why), "Tank isn't running", 1, true)) then
 			C.say("%s.", why)
 			T.changed = true
 		end
