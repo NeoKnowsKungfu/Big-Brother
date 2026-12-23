@@ -911,6 +911,8 @@ function EN.run(reason)
 			tell("not ready: %s.", err)
 			return "stay"
 		end
+		-- What you wear and your skills, noted last thing (After enlightening puts them back).
+		pcall(function() require("rebuild").note() end)
 		say("asking /enl (Conquest's way, no trip to the Font).")
 		ok, err = use_enl()
 		if C.cancelled then
@@ -987,8 +989,15 @@ function EN.tick()
 		elseif EN.level() >= want and C.job == nil then
 			C.S.enl_resume_due = nil
 			C.save()
-			C.say("Enlightenment: level %d reached; hunting again.", want)
-			require("tank").act("hunt")
+			if C.S.rb_on ~= false then
+				-- Gear, skills, /ls and hunting (rebuild.lua).
+				C.say("Enlightenment: level %d reached; putting things back.", want)
+				local RB = require("rebuild")
+				C.spawn("after enlightening", function() RB.run("level " .. want .. " reached") end)
+			else
+				C.say("Enlightenment: level %d reached; hunting again.", want)
+				require("tank").act("hunt")
+			end
 		end
 	end
 	if not C.S.enl_auto or EN.running or C.job ~= nil or os.time() < next_try then

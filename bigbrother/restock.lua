@@ -294,6 +294,7 @@ local function reach_vendor(v)
 	end
 	return false, "the vendor's window did not open"
 end
+R.reach_vendor = reach_vendor
 
 -- Buys what is needed from the open vendor. Answers true, or false and why.
 local function buy(from)

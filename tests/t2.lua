@@ -1602,5 +1602,36 @@ ok(#runs==1 and runs[1][1]=="Pincer: Harvester Pincer" and runs[1][2]==2 and has
 INV["Harvester Pincer"]=nil;runs={};LOG={};task.spawn(function() LPt.turn_in(lp) end);pump(6)
 ok(#runs==0 and has("nothing of it in your pack"),"turn in: nothing carried, nothing done")
 QSt.run=orun end
+-- After enlightening: gear and skills noted from level 275; at the level chosen, the gear back on (armor, then the
+-- weapon, then the shield), each skill trained then specialized with a Shrine of Knowledge gem, /ls, hunting
+do local RBt=require("rebuild");local Ct=require("core");local Tt=require("tank");local Rt=require("restock")
+local oinv,olvl,osk,oitm,ovend,orv,orec,oact,ouse=game.inventory.items,ME.level,ME.skills,items,vendor,Rt.reach_vendor,Ct.recall,Tt.act,act.use
+local opl=game.player;game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=0x7D64001D,x=1,y=1,z=0} end return ME[k] end})
+local PACKX={{id=601,name="Nether Staff",wielder=1,slot=0x1000000},{id=602,name="Greater Shadow Celdon Breastplate",wielder=1,slot=0x200},{id=603,name="Ring of Tusks",wielder=1,slot=0x40000},{id=604,name="Kite Shield",wielder=1,slot=0x200000}}
+game.inventory.items=function() return PACKX end
+ME.level=280;ME.skills={{id=34,name="War Magic",training="specialized"},{id=43,name="Void Magic",training="specialized"},{id=33,name="Life Magic",training="trained"},{id=54,name="Summoning",training="trained"},{id=6,name="Melee Defense",training="untrained"}}
+Ct.S.enl_kit=nil;RBt.note();local kit=Ct.S.enl_kit
+ok(kit~=nil and #kit.gear==4 and #kit.spec==2 and #kit.trained==4,"after enlightening: at level 280 your gear (4) and skills (4 trained, 2 specialized) noted")
+-- enlightened: level 180, all in the pack, skills untrained
+ME.level=180;for _,x in ipairs(PACKX) do x.wielder=nil end;for _,sk in ipairs(ME.skills) do sk.training="untrained" end
+local order={};items={wield=function(id) order[#order+1]=id;for _,x in ipairs(PACKX) do if x.id==id then x.wielder=1 end end;return P(0.1,function() return true end) end}
+local stock={{id=701,name="Gem of Skill Training: War Magic",price=1},{id=702,name="Gem of Skill Specialization: War Magic",price=1},{id=703,name="Gem of Skill Untraining: War Magic",price=1},
+ {id=704,name="Gem of Skill Training: Void Magic",price=1},{id=705,name="Gem of Skill Specialization: Void Magic",price=1},{id=706,name="Gem of Skill Training: Life Magic",price=1},{id=707,name="Gem of Skill Training: Summoning",price=1}}
+local bought,used,nid={},{},800
+vendor={info=function() return {id=900,stock=stock} end,buy=function(o) for _,r in ipairs(o) do for _,row in ipairs(stock) do if row.id==r.id then bought[#bought+1]=row.name;nid=nid+1;PACKX[#PACKX+1]={id=nid,name=row.name} end end end return P(0.1,function() return true end) end}
+act.use=function(id) for i,x in ipairs(PACKX) do if x.id==id then used[#used+1]=x.name;local sk=x.name:match(": (.+)$");for _,s in ipairs(ME.skills) do if s.name==sk then s.training=x.name:find("Speciali",1,true) and "specialized" or "trained" end end;table.remove(PACKX,i);break end end return P(0.1,function() return true end) end
+Rt.reach_vendor=function() return true end;local recalled,hunted=false,false;Ct.recall=function(f) recalled=true;return true end;Tt.act=function(w) if w=="hunt" then hunted=true end end
+Ct.S.rb_set=nil;Ct.S.rb_skills=nil;Ct.S.rb_gear=nil;Ct.S.rb_home=nil;LOG={}
+task.spawn(function() RBt.run("test") end);pump(60)
+local pos={};for i,id in ipairs(order) do pos[id]=i end
+ok(#order==4 and pos[602]<pos[601] and pos[603]<pos[601] and pos[601]<pos[604],"after enlightening: gear back on, armor and rings first, then the staff, then the shield: "..table.concat(order,","))
+local trained,spec=0,0;for _,sk in ipairs(ME.skills) do if sk.training=="specialized" then spec=spec+1 elseif sk.training=="trained" then trained=trained+1 end end
+ok(spec==2 and trained==2 and #bought==6 and not table.concat(bought,"|"):find("Untrain",1,true),"after enlightening: 4 trained, then War and Void specialized, a gem each (none to untrain): "..table.concat(bought,"; "))
+ok(recalled and hunted and has("4 of 4 pieces") and has("6 trained or specialized"),"after enlightening: then /ls and hunting, and said")
+ok(RBt.gem_for(stock,"War Magic",false).id==701 and RBt.gem_for(stock,"War Magic",true).id==702 and RBt.gem_for(stock,"Melee Defense",false)==nil,"after enlightening: the right gem (training, not untraining; none for a skill not sold)")
+-- the trigger: Then at level 180, reached
+local ran=false;local orun=RBt.run;RBt.run=function() ran=true end;Ct.S.enl_resume=180;Ct.S.enl_resume_due=true;Ct.job=nil;require("enlighten").tick();pump(3)
+ok(ran and Ct.S.enl_resume_due==nil,"after enlightening: level 180 reached, it runs");RBt.run=orun;Ct.S.enl_resume=0
+game.inventory.items,ME.level,ME.skills,items,vendor,Rt.reach_vendor,Ct.recall,Tt.act,act.use,game.player=oinv,olvl,osk,oitm,ovend,orv,orec,oact,ouse,opl;Ct.S.enl_kit=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

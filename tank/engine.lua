@@ -2106,6 +2106,12 @@ function E.swing_power(weapon, row)
 	return power
 end
 
+-- Whether the client itself stopped an action (nothing was sent). From Pyreal 0.5.6 the answer may carry the check
+-- that stopped it in brackets, "refused by the client (why)": the start is matched, as Pyreal asks.
+local function client_refused(why)
+	return string.sub(tostring(why or ""), 1, 21) == "refused by the client"
+end
+E.client_refused = client_refused
 local function fight_step(target)
 	set_state(E.slap ~= nil and E.slap.id == target.id and "Bitch slapping" or "Fighting")
 	if E.target == nil or E.target.id ~= target.id then
@@ -2271,7 +2277,7 @@ local function fight_step(target)
 		-- The client sends an attack only from the ready position: a character still moving (a
 		-- leg of the route just stopped, a turn) has it dropped. It stops and settles first; only
 		-- a run of these leaves the monster alone.
-		if why == "refused by the client" then
+		if client_refused(why) then
 			nav.stop()
 			E.target.unready = (E.target.unready or 0) + 1
 			if E.target.unready >= 8 then

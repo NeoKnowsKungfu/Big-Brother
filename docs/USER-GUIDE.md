@@ -27,7 +27,7 @@ its arrows or slid. A typed number takes once it's within the setting's range (s
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.5 or newer, the setup offers to download it from Pyreal's GitHub
+3. If you have no Pyreal 0.5.6 or newer, the setup offers to download it from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -43,7 +43,7 @@ its arrows or slid. A typed number takes once it's within the setting's range (s
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.5 or newer**.
+- Big Brother needs **Pyreal 0.5.6 or newer**.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -713,7 +713,21 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     asks but the server says no (short of Conquest Coins, say), it stops and tells you why. **This can't be undone:** you go back to level 1 without your luminance
     and auras.
   - **After enlightening:** go to your lifestone (/ls), the Marketplace, back where you were, stay at the Font,
-    or log out. **Then hunt again at level** starts hunting once you reach that level (0 is off).
+    or log out. **Then at level** is when Big Brother puts things back (0 is off).
+
+    **After enlightening.** Enlightening takes you to level 1: everything you wore goes into your packs and your
+    skills are untrained. Big Brother notes your gear and skills from level 275 (the last note before /enl is what
+    comes back; the line under the settings says when it was). At the level you choose (say 180), with **At that
+    level, put things back** on, it:
+    - puts your gear back on (armor and jewelry first, then the weapon, then the shield): **Put this gear on**
+      chooses what you wore when you enlightened, or a set you saved (**Save What I Wear as a Set**, named);
+    - goes to the **Shrine of Knowledge** in the Marketplace and, with a gem bought for 1 MMD each, trains and then
+      specializes your skills: **Skills** chooses the ones you had before, your own lists (**Train** and
+      **Specialize**, commas between, spelled as the game spells them), or leaves them;
+    - recalls to your lifestone (/ls) and hunts (**Then /ls and hunt**).
+    It all runs by itself, while you're away. **Put Things Back Now** runs it at once. Pyreal 0.5.6's own Equipment
+    Sets (its Character window) are kept for its own windows, where a plugin can't reach them, so Big Brother keeps
+    its own sets.
   - **Enlighten automatically** (off by default): while you're hunting at level 300 with everything in hand,
     Big Brother does all of the above by itself.
 - **Society:** your society (Celestial Hand, Eldrytch Web or Radiant Blood), your rank and its number, how

@@ -44,6 +44,7 @@ local AU = require("augs")
 local MK = require("mk")
 local MU = require("mule")
 local EN = require("enlighten")
+local RB = require("rebuild")
 local SO = require("society")
 local QS = require("qscript")
 local CO = require("callouts")
@@ -65,7 +66,7 @@ local win, portable
 -- Which tab each page is on, set as the window is built.
 local PAGE = {}
 -- What the player has typed or picked and not yet used.
-local typed = { lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "" }
+local typed = { lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "", rb_set_name = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
@@ -211,7 +212,7 @@ local PAGES = {
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows (it comes knowing the Marketplace's and the Subway's); Ctrl+click the game's map to travel" },
 				{ { text = "Quests", color = ACCENT }, "Every retail quest: walkthroughs, your timers, Go There and the arrow; Guide Me; Do It (Lazy Mode) for kill tasks" },
 				{ { text = "Progression", color = ACCENT }, "Augmentations and auras you have and how to get the rest; Skill Goals; the Gear Builder; the Loot Sifter (all your gear and your mules' in one list to search and filter) and Outfit Suggestions; the Tinkering Guide" },
-				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted); dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Custom loops (the tusk and pincer coin run); Callouts; ConQUESTS; the bank and your character" },
+				{ { text = "Conquest", color = ACCENT }, "Its own pages: your society and its quests; enlightenment (by /enl, your bank counted) and putting your gear and skills back after it; dailies, Lazy Mode and Do All Ready (the coin kill tasks among them); Custom loops (the tusk and pincer coin run); Callouts; ConQUESTS; the bank and your character" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); the spell audit; What's New; Bugs? Contact Me!" },
 			} }),
 		hint("Hide this tab under Settings > Extra Settings. Every feature is explained in the User Guide on GitHub (NeoKnowsKungfu/Big-Brother). Questions: CyberChrist on Discord."),
@@ -635,11 +636,21 @@ local PAGES = {
 				label("en_lum", DIM),
 				ui.row{ ui.choice{ id = "enl_seer", text = "Your Seer", options = EN.SEERS, value = C.S.enl_seer or EN.SEERS[1] },
 					ui.choice{ id = "enl_after", text = "After enlightening", options = EN.AFTER, value = C.S.enl_after or EN.AFTER[1] } },
-				ui.row{ C.ui_number{ id = "enl_resume", text = "Then hunt again at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 300, step = 5 } },
+				ui.row{ C.ui_number{ id = "enl_resume", text = "Then at level (0: don't)", value = tonumber(C.S.enl_resume) or 0, min = 0, max = 300, step = 5 } },
+				ui.toggle{ id = "rb_on", text = "At that level, put things back: gear on, skills trained and specialized at the Shrine of Knowledge (1 MMD a gem), then /ls and hunt", value = C.S.rb_on ~= false },
+				ui.row{ ui.toggle{ id = "rb_gear", text = "Put this gear on:", value = C.S.rb_gear ~= false },
+					ui.choice{ id = "rb_set", text = "", options = RB.set_names(), value = C.S.rb_set or RB.WORN, grow = 1 } },
+				ui.row{ ui.input{ id = "rb_set_name", text = "Set name", value = "", width = 20 }, ui.button{ id = "rb_save", text = "Save What I Wear as a Set" },
+					ui.button{ id = "rb_drop", text = "Remove Set" } },
+				ui.row{ ui.choice{ id = "rb_skills", text = "Skills", options = RB.SKILLS, value = C.S.rb_skills or RB.SKILLS[1] },
+					ui.toggle{ id = "rb_home", text = "Then /ls and hunt", value = C.S.rb_home ~= false } },
+				ui.row{ ui.input{ id = "rb_train", text = "Train", value = C.S.rb_train or "", grow = 1 } },
+				ui.row{ ui.input{ id = "rb_spec", text = "Specialize", value = C.S.rb_spec or "", grow = 1 } },
+				ui.row{ ui.label{ id = "rb_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "rb_go", text = "Put Things Back Now" } },
 				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at " .. EN.LEVEL .. " when everything is in hand: buy auras, then /enl (or the Font) (can't be undone)", value = C.S.enl_auto == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
-				hint("Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. Enlighten Now types /enl and answers Yes to its cost (luminance and Conquest Coins), as Conquest does it; only when /enl asks nothing does it go to the Font, which needs Access to the Viridian Rise done (ConQUESTS lists it).")),
+				hint("After enlightening: Big Brother notes your gear and skills from level 275. At the level under Then at level, it puts your gear back on, trains and specializes your skills at the Shrine of Knowledge (1 MMD a gem), then /ls and hunts, by itself. " .. "Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. Enlighten Now types /enl and answers Yes to its cost (luminance and Conquest Coins), as Conquest does it; only when /enl asks nothing does it go to the Font, which needs Access to the Viridian Rise done (ConQUESTS lists it).")),
 			box("Dailies",
 				ui.row{ ui.label{ id = "daily_status", text = "", color = DIM, grow = 1 },
 					ui.choice{ id = "daily_filter", text = "Show", options = { "Everything", "Society quests", "Not society quests" }, value = SUP.daily_filter or "Everything" },
@@ -1356,6 +1367,7 @@ local function refresh()
 		set_rows("so_about", { { about } })
 	end
 	set("en_status", "text", EN.status)
+	set("rb_status", "text", RB.running and RB.status or RB.summary())
 	local mark = tostring(P.lines) .. #P.lines
 	if mark ~= lines_shown then
 		lines_shown = mark
@@ -2940,6 +2952,36 @@ local CLICKS = {
 				(h.to or 0) - (h.from or 0), h.said and (". " .. h.said) or "")
 		end
 	end,
+	rb_save = function()
+		local ok, n = RB.save_set(typed.rb_set_name)
+		if ok then
+			C.say("After enlightening: \"%s\" saved, %d pieces. Choose it under Put this gear on.", typed.rb_set_name, n)
+			local opts = RB.set_names()
+			set("rb_set", "options", opts, table.concat(opts, "\n"))
+		else
+			C.say("After enlightening: %s.", tostring(n))
+		end
+	end,
+	rb_drop = function()
+		local pick = C.S.rb_set
+		if pick == nil or pick == RB.WORN or not RB.remove_set(pick) then
+			C.say("After enlightening: choose a saved set under Put this gear on first.")
+			return
+		end
+		C.S.rb_set = RB.WORN
+		C.save()
+		local opts = RB.set_names()
+		set("rb_set", "options", opts, table.concat(opts, "\n"))
+		set("rb_set", "value", RB.WORN)
+		C.say("After enlightening: \"%s\" removed.", pick)
+	end,
+	rb_go = function()
+		if RB.running then
+			C.say("After enlightening is running already.")
+			return
+		end
+		C.spawn("after enlightening", function() RB.run("you asked") end)
+	end,
 	en_buy = function()
 		C.spawn("enlighten", function()
 			AU.load()
@@ -4025,7 +4067,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -4118,6 +4160,10 @@ C.on("game.confirm", function(e)
 	local said = EN.answer(text)
 	if said ~= nil then
 		yes = said
+	end
+	-- A Shrine of Knowledge gem Big Brother is using for you (After enlightening): Yes.
+	if require("rebuild").using then
+		yes = true
 	end
 	C.spawn("main", function()
 		pawait(act.confirm(e.question, yes))
@@ -4686,6 +4732,7 @@ C.spawn("main", function()
 				try("Fellowship", F.tick)
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
+				try("After enlightening", RB.tick)
 				try("Society", SO.tick)
 				if os.clock() - (SUP.pa_at or -100) >= 3 then
 					SUP.pa_at = os.clock()

@@ -1,3 +1,10 @@
+# 2.26.0: back to what you were after enlightening; Pyreal 0.5.6 (Big Brother 2.26.0, Tank 0.3.0+bb111)
+- New: After enlightening (Conquest > Enlightenment box). Big Brother notes your gear and skills from level 275 (the last note before /enl is what comes back). At the level you choose under "Then at level" (say 180), it puts your gear back on (armor and jewelry first, then the weapon, then the shield), goes to the Shrine of Knowledge in the Marketplace and, with a gem bought for 1 MMD each, trains and then specializes your skills, recalls to your lifestone (/ls) and hunts. All of it runs by itself, while you're away.
+- New: gear sets. Save What I Wear as a Set keeps what you wear under a name; Put this gear on chooses one (or what you wore when you enlightened). Pyreal 0.5.6's own Equipment Sets are kept for its own windows, out of a plugin's reach, so Big Brother keeps its own.
+- New: Skills: the ones you had before enlightening, your own lists (Train and Specialize, commas between), or leave them. Put Things Back Now runs it at once.
+- Tank 0.3.0+bb111: Pyreal 0.5.6 may add the reason to "refused by the client"; a refused attack (still moving) is stopped and settled again as before.
+- The installer sets up Pyreal 0.5.6.
+
 # 2.25.0: Turn In What I Have (Big Brother 2.25.0, Tank 0.3.0+bb110)
 - New: Turn In What I Have (Conquest > Custom loops): every tusk or pincer of the selected loop that's in your pack is taken straight to its NPC and handed in (nothing hunted), then back where you were.
 - A loop started at (or carrying on from) a quest whose item you already carry goes straight to its hand-in, then on with the loop.
