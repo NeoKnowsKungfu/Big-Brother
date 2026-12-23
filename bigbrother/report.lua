@@ -91,6 +91,8 @@ function Rp.collect()
 			add("RynthAI: " .. R.describe())
 		end
 	end
+	head("Combat mode")
+	pcall(function() add(require("stance").describe()) end)
 	head("Tank")
 	add("As Big Brother last heard: " .. show(C.tank))
 	local ok, log = T.ask("bb_log", { lines = 200 })

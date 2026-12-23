@@ -9,7 +9,7 @@ local ST = {}
 
 -- How long out of combat mode before it's put back, seconds (a weapon swap goes by way of peace for a moment); how
 -- often it's looked at; and how long after asking before asking again.
-ST.GRACE, ST.EVERY, ST.AGAIN = 3, 1, 5
+ST.GRACE, ST.EVERY, ST.AGAIN = 2, 1, 4
 local peace_until = 0
 local out_since = nil
 local asked_at = -100
@@ -51,11 +51,29 @@ function ST.look()
 		return false
 	end
 	asked_at = os.clock()
-	local ok = pcall(function() return combat.set_mode("combat") end)
-	if ok then
+	ST.asks = (ST.asks or 0) + 1
+	-- Waited for, and the game's answer kept for the report (Collect Logs, "Combat mode").
+	local good, ok, why = pcall(function() return pawait(combat.set_mode("combat")) end)
+	local mode = tonumber(game.player.combat_mode) or 1
+	if good and ok and mode ~= 1 then
+		ST.last = string.format("%s: back in combat mode (%d)", os.date("%H:%M:%S"), mode)
 		C.info("Combat mode: back in it (your weapon's defenses stay up; Settings, Stay in combat mode).")
+	else
+		local reason = tostring(good and (why or (ok and "still in peace after the switch" or "refused")) or ok)
+		ST.last = string.format("%s: refused (%s)", os.date("%H:%M:%S"), reason)
+		if ST.last_reason ~= reason then
+			ST.last_reason = reason
+			C.info("Combat mode: couldn't switch to it (%s).", reason)
+		end
 	end
-	return ok
+	return good and ok == true
+end
+
+-- In words, for the report.
+function ST.describe()
+	return string.format("Stay in combat mode %s; Big Brother busy (hunting, a job, Lazy Mode): %s; mode now: %s; asked %d times; last: %s",
+		C.S.keep_combat == false and "off" or "on", ST.busy() and "yes" or "no", tostring(game.player.combat_mode),
+		ST.asks or 0, tostring(ST.last or "never asked"))
 end
 
 C.spawn("stance", function()

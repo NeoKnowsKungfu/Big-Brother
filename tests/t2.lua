@@ -1990,6 +1990,10 @@ ok(modes[1]=="combat","combat mode: travelling (a job under way): put back in co
 modes={};ME.combat_mode=1;ST.peace_for(30);pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: left in peace while something needs it (enlightening, gear back on)");ST.peace_for(0)
 modes={};ME.combat_mode=1;C.S.keep_combat=false;pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: setting off: left as it is")
 modes={};ME.combat_mode=1;C.S.keep_combat=nil;C.job=nil;C.tank={mode="monitoring",here=true};pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: Big Brother idle (not hunting, no job): left as it is")
+-- A switch the game refuses: its reason kept for Collect Logs (Combat mode).
+combat.set_mode=function(m) modes[#modes+1]=m;return P(.1,function() return false,"automation_running" end) end
+modes={};ME.combat_mode=1;local obusy2=ST.busy;ST.busy=function() return true end;pump(ST.GRACE+ST.AGAIN+2);ST.busy=obusy2
+ok(#modes>=1 and tostring(ST.last):find("refused (automation_running)",1,true) and ST.describe():find("refused",1,true),"combat mode: a refused switch says why in Collect Logs: "..tostring(ST.last))
 combat.set_mode,ME.combat_mode,C.tank,C.job=oset,ocm,otank,oj end
 -- And RynthAI's Peace Mode When Idle sent off while it's on.
 do local R=require("rynth");local oa=automation;local opts={};C.S.engine=nil
@@ -2014,9 +2018,9 @@ local mon=O{id=7201,name="Hell Bovine"};mon.position={cell=0x7D64001D,x=10,y=10,
 game.world.find=function(self,f) if type(f)=="table" and f.monster then return {mon} end;if pet then return {O{id=7301,name="Mad's Grievver"}} end;return {} end
 QS.in_sight=function() return true end
 act.use=function(id) if id==right.id or id==wrong.id then uses[#uses+1]=id end;return P(.1,function() if id==right.id then pet=true end;return true end) end
-C.job=nil;pump(SU.EVERY*2+2)
+local ojob=C.job;C.job=nil;R.paused=false;task.spawn(SU.step);pump(3)
 ok(#uses>=1 and uses[1]==right.id,"pets: RynthAI hunting, Summon pets on, a monster in range: Big Brother summons from an essence of your mastery (not another's): "..table.concat(uses,","))
-local n=#uses;pump(SU.AGAIN+SU.EVERY*2);ok(#uses==n,"pets: with your pet out, none summoned again: "..table.concat(uses,",").." out="..tostring(SU.pet_out()).." name="..tostring(game.player.name))
+local n=#uses;C.job=nil;R.paused=false;pump(SU.AGAIN+1);task.spawn(SU.step);pump(3);ok(#uses==n,"pets: with your pet out, none summoned again: "..table.concat(uses,",").." out="..tostring(SU.pet_out()).." name="..tostring(game.player.name))
 game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills=ofind,oitems,ouse,osight,ostate,otv,oskills;C.S.engine=R.TANK;C.S.pet_mastery=nil;X.choices.summon="my mastery" end
 
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
