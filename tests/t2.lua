@@ -1936,6 +1936,36 @@ ok(words[n+1]=="/ra dunhunt stop" and words[n+2]=="/ra dunhunt start" and has("s
 Z.stop();pump(3);ok(words[#words]=="/ra dunhunt stop","Lazy Mode off: RynthAI's dungeon hunt stopped: "..table.concat(words," | ",math.max(1,#words-3)).." mode "..tostring(R.mode))
 package.loaded["dereth.botwords"]=nil;C.S.engine=require("rynth").TANK;V.to,POS,automation=ovto,opos,oauto end
 
+-- The 11:52 video: inside the Augmentation Realm, RynthAI's dungeon hunt went to every monster ("Fight everything on
+-- the way" off), and it never goes down the pit's ledge. His spot known: walked straight to him (the walk runs past
+-- what's on the way and jumps down ledges), the dungeon hunt held off, and he's fought there.
+do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
+local walks={}
+POS={cell=0x57560108,x=10,y=10,z=0}
+V.to=function(place,stop) walks[#walks+1]=place;if #walks==1 then POS={cell=0x00560261,x=129.22,y=-210.09,z=-6};return stop==nil or stop() end
+  POS={cell=place.cell,x=place.x+3,y=place.y,z=place.z};return true end
+LOG={};C.S.qs_fight_all=false;Z.start(Q,b);pump(30)
+local said_hunt=false;for _,w in ipairs(words) do said_hunt=said_hunt or w=="/ra dunhunt start" end
+ok(#walks>=2 and walks[2].cell==b.npc.cell and not said_hunt and aset.combat==true and not has("didn't reach"),"Lazy Mode, RynthAI: inside the Augmentation Realm, walked straight to Sir Bellas (no dungeon hunt to every monster), and fought there: walks "..#walks.." hunt "..tostring(said_hunt).." combat "..tostring(aset.combat))
+Z.stop();pump(3);ok(R.no_dunhunt==false,"Lazy Mode off: the dungeon hunt is no longer held off")
+package.loaded["dereth.botwords"]=nil;C.S.engine=require("rynth").TANK;V.to,POS,automation=ovto,opos,oauto end
+-- The dungeon hunt used (no walk there at first) and no nearer him in a minute: walked there, then the hunt again.
+do local Z=require("lazy");local V=require("travel");local ovto,opos=V.to,POS;local to;local e={person="Sir Bellas",npc={cell=0x00560124,x=150.01,y=-9.32,z=-34.30}}
+POS={cell=0x00560261,x=129.22,y=-210.09,z=-6};V.to=function(place,stop) to=place;POS={cell=place.cell,x=place.x,y=place.y-5,z=place.z};return true end
+local best,at,w=200,os.clock()-61,0;LOG={}
+task.spawn(function() Z.unblock(e,at,w,function(b2,a2,w2) best,at,w=b2,a2,w2 end,best) end);pump(10)
+ok(to==e.npc and w==1 and has("got no nearer Sir Bellas"),"Lazy Mode: the dungeon hunt no nearer him in a minute: walked to his spot instead: "..tostring(w))
+V.to,POS=ovto,opos end
+
+-- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
+do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
+nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end
+task.spawn(function() St.go({cell=0x00560124,x=150,y=-9,z=-34},{portals=false,recalls=false}) end);pump(5)
+ok(got and got.max_fall_health_share==0.25,"walks: a walk with no portals may jump down ledges that cost up to the health Settings allows: "..tostring(got and got.max_fall_health_share))
+nav.path_to,C.S.fall_share=opt,ofs end
+
 -- RynthAI the engine, a tusk step in its dungeon: to the spot first, then RynthAI's dungeon hunt; a walk that can't be
 -- planned inside the right dungeon doesn't end the step.
 do local QSr=require("qscript");local R=require("rynth");local oa,ow,opos,ot=automation,QSr.walk,POS,require("tank").ask;local aset,words={},{}

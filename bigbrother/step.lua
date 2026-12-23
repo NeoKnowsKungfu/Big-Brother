@@ -637,9 +637,10 @@ function K.go(to, opts)
 	return a, b
 end
 function K.walk(to, opts)
-	-- Drops off ledges that cost some health, up to the share the Nav tab allows (0: only unhurt ones).
+	-- Drops off ledges that cost some health, up to the share Settings allows (0: only unhurt ones); walks with no
+	-- portals too (inside a dungeon, the way down to Sir Bellas: the setting never reached them).
 	local share = (C.S and tonumber(C.S.fall_share) or 0) / 100
-	if opts.max_fall_health_share == nil and share > 0 and opts.portals ~= false then
+	if opts.max_fall_health_share == nil and share > 0 then
 		opts.max_fall_health_share = math.min(0.5, share)
 	end
 	local before = opts.portals == false and C.arrivals() or nil

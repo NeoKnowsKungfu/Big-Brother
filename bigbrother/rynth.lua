@@ -145,8 +145,11 @@ local function say_word(line)
 end
 -- RynthAI's dungeon hunt, on while hunting in a dungeon (not paused), off otherwise. Answers why it wouldn't start.
 R.dunhunt = false
+-- Held off (true) while Lazy Mode fights a boss at his own spot: the dungeon hunt goes to every monster in the
+-- dungeon, whatever "Fight everything on the way" says (Sir Bellas's trip killed everything on the way to him).
+R.no_dunhunt = false
 function R.dungeon_hunt()
-	local want = R.mode == "hunting" and not R.paused and in_dungeon()
+	local want = R.mode == "hunting" and not R.paused and not R.no_dunhunt and in_dungeon()
 	if want and not R.dunhunt then
 		local ok, said = say_word("/ra dunhunt start")
 		R.dunhunt = ok

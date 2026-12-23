@@ -338,6 +338,7 @@ end
 
 local function finish(mine, fmt, ...)
 	if run == mine then
+		require("rynth").no_dunhunt = false
 		end_patrol()
 		require("qscript").fight_all = nil
 		untarget()
@@ -357,6 +358,42 @@ local function carried(name)
 		end
 	end
 	return n
+end
+-- RynthAI's dungeon hunt gets no nearer his spot for a minute (none to fight, him not in sight): Pyreal's dungeon map
+-- closes every ledge as a wall, so the hunt never goes down one (the pit inside the Augmentation Realm, on the way to
+-- Sir Bellas: it ran along the edge, "couldn't get past something"). Big Brother walks you there instead, by Pyreal's
+-- own journey, which jumps down a ledge (one you land from unhurt, or that costs up to the health Settings allows),
+-- and the hunt goes on from there. Twice at most.
+Z.STUCK_SECONDS = 60
+function Z.unblock(e, best_at, walks, put, best)
+	local QS = require("qscript")
+	local d = QS.dist(game.player.position, e.npc)
+	if d ~= nil and d < best - 5 then
+		put(d, os.clock(), walks)
+		return
+	end
+	if os.clock() - best_at < Z.STUCK_SECONDS or walks >= 2 or QS.foe_at_hand(25) ~= nil
+		or (e.person ~= nil and QS.seen_like(e.person, 40) ~= nil) or (d ~= nil and d <= 15) then
+		return
+	end
+	walks = walks + 1
+	put(best, os.clock(), walks)
+	C.say("Lazy Mode: RynthAI's dungeon hunt has got no nearer %s in a minute (it never goes down a ledge); walking you there instead.", e.person or "the boss")
+	end_patrol()
+	task.sleep(800)
+	local ok, why = QS.walk(e.npc, function()
+		return (e.person ~= nil and QS.seen_like(e.person, 30) ~= nil) or (QS.dist(game.player.position, e.npc) or 99) <= 10
+	end, e.person or "the boss")
+	if not ok and not QS.stopping and not C.cancelled then
+		local share = tonumber(C.S.fall_share) or 0
+		C.say("Lazy Mode: couldn't walk to %s either (%s).%s", e.person or "the boss", tostring(why),
+			share <= 0 and " If the way is down a ledge that would hurt to land from, Settings, \"Trips may jump down ledges that cost up to this much health\" is 0%: only drops you land from unhurt are taken." or "")
+	end
+	local nd = QS.dist(game.player.position, e.npc)
+	put(math.min(best, nd or math.huge), os.clock(), walks)
+	if not QS.stopping and not C.cancelled then
+		Z.patrol(e.person)
+	end
 end
 -- A daily that is a boss killed for what his corpse gives (Sir Bellas's blank gem): to him, the boss fought first,
 -- the loot file told to keep it, and done once it is in the pack.
@@ -385,9 +422,31 @@ function Z.boss(Q, e, mine)
 		Z.task = { monster = e.person, many = e.person }
 		T.ask("bb_do", { what = "target", monster = e.person, on = true })
 	end
-	-- In his dungeon: Pyreal's patrol roams it to him and fights. Outside one (or the patrol refused): Tank hunts,
-	-- and with nothing in sight for a few seconds you're walked on to where he stands.
-	if not Z.patrol(e.person) then
+	-- RynthAI, in his dungeon, his spot known: straight to him, as with Tank, running past what's on the way unless
+	-- "Fight everything on the way" says otherwise (the walk fights only what that allows), and the dungeon hunt held
+	-- off: it goes to every monster in the dungeon (Sir Bellas's trip killed everything on the way). The walk jumps
+	-- down a ledge where the hunt can't (the Augmentation Realm's pit). Only if the walk can't get there, the hunt.
+	local walked = false
+	if require("rynth").on() and e.npc ~= nil and e.npc.cell ~= nil and QSx.in_dungeon() and QSx.inside_of(e.npc) then
+		require("rynth").no_dunhunt = true
+		local ok, why = QSx.walk(e.npc, function()
+			return (e.person ~= nil and QSx.seen_like(e.person, 30) ~= nil) or (QSx.dist(game.player.position, e.npc) or 99) <= 10
+		end, e.person or "the boss")
+		if stopped(mine) then
+			require("rynth").no_dunhunt = false
+			return
+		end
+		walked = ok == true
+		if not walked then
+			require("rynth").no_dunhunt = false
+			local share = tonumber(C.S.fall_share) or 0
+			C.say("Lazy Mode: couldn't walk to %s (%s); RynthAI's dungeon hunt looks for him instead (it fights what it meets).%s", e.person or "the boss", tostring(why),
+				share <= 0 and " If the way is down a ledge that would hurt to land from, Settings, \"Trips may jump down ledges that cost up to this much health\" is 0%: only drops you land from unhurt are taken." or "")
+		end
+	end
+	-- In his dungeon (no walk there): Pyreal's patrol roams it to him and fights. Outside one (or the patrol refused):
+	-- Tank hunts, and with nothing in sight for a few seconds you're walked on to where he stands.
+	if walked or not Z.patrol(e.person) then
 		T.ask("bb_do", { what = "hunt" })
 	end
 	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
@@ -397,11 +456,16 @@ function Z.boss(Q, e, mine)
 	if e.person ~= nil and e.npc ~= nil and e.npc.cell ~= nil then
 		seek = QSx.seeker(e.person, { e.npc }, 60)
 	end
+	-- How near his spot the hunt has got, and since when no nearer.
+	local best, best_at, walks = math.huge, os.clock(), 0
 	while not stopped(mine) do
 		task.sleep(1000)
 		local patrolling = patrol_still(e.person)
 		-- (In a dungeon with RynthAI hunting, its dungeon hunt finds him: no walks of Big Brother's beside it.)
-		local rynth_inside = require("rynth").on() and QSx.in_dungeon()
+		local rynth_inside = require("rynth").on() and QSx.in_dungeon() and not walked
+		if rynth_inside and e.npc ~= nil and e.npc.cell ~= nil and carried(e.boss) <= had then
+			Z.unblock(e, best_at, walks, function(b, at, w) best, best_at, walks = b, at, w end, best)
+		end
 		if seek ~= nil and not patrolling and not rynth_inside and carried(e.boss) <= had then
 			pcall(seek)
 		end
@@ -450,6 +514,7 @@ function Z.boss(Q, e, mine)
 		end
 	end
 	-- Stopped (Lazy Mode off, Cancel All): RynthAI's dungeon hunt ends with it.
+	require("rynth").no_dunhunt = false
 	end_patrol()
 end
 
@@ -758,6 +823,7 @@ function Z.all(Q)
 end
 
 function Z.stop()
+	require("rynth").no_dunhunt = false
 	end_patrol()
 	if Z.on then
 		untarget()
