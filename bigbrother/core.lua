@@ -234,6 +234,29 @@ on("session.portal_exit", function()
 	C.arrived_at = os.clock()
 end)
 
+-- Whether the character is in portal space now.
+function C.in_portal_space()
+	local good, info = pcall(session.info)
+	return good and type(info) == "table" and info.portal_space == true
+end
+-- A teleport under way (begun since there were `before` arrivals, or in portal space now): waited out until the
+-- character has landed and the land there has loaded. A journey's promise ends as its portal is used, not when you
+-- land: looked at from portal space, where you stand was still the portal room, and the trip set off again (/mp
+-- from inside the Augmentation Realm, 23 Dec 06:55). Answers whether there was one.
+function C.landing(before, grace)
+	if grace ~= nil and not C.teleporting(before) then
+		C.wait_for(function() return C.teleporting(before) or C.cancelled end, grace)
+	end
+	if not C.teleporting(before) then
+		return false
+	end
+	C.wait_for(function() return (arrivals > before and not C.in_portal_space()) or C.cancelled end, 60)
+	if not C.cancelled then
+		task.sleep(2500)
+	end
+	return true
+end
+
 -- How many arrivals there have been; and whether the character is in portal space, or has come through
 -- it since there were `before`.
 function C.arrivals()

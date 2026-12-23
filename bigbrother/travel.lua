@@ -547,6 +547,11 @@ function V.journey_through(k, before)
 	if C.cancelled then
 		return nil, "cancelled"
 	end
+	-- Landed first: the journey ends as the portal is used.
+	C.landing(before, 3)
+	if C.cancelled then
+		return nil, "cancelled"
+	end
 	local at = game.player.position
 	local there = at ~= nil and P.block(at) == P.block(k.to)
 		and (k.to.cell % 0x10000 >= 0x100 or (walk(at, k.to) or math.huge) < 200 * PER_METRE)
@@ -909,6 +914,10 @@ function V.to_rest(goal, place, stop)
 		local replanned = false
 		if C.cancelled then
 			return false, "cancelled"
+		end
+		-- In portal space (a portal or a recall under way): landed first, never planned from there.
+		if C.in_portal_space() then
+			C.landing(C.arrivals() - 1)
 		end
 		-- Each round, done already? (After a portal or a recall it went straight on to plan again.)
 		if stop ~= nil and stop() == true then

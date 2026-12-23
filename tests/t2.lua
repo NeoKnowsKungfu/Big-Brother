@@ -1857,6 +1857,22 @@ task.spawn(function() r,why=V.to_rest(bell,bell,function() return false end) end
 ok(r==false and not has("CMD /mp") and not has("CMD /ls"),"travel: and that walk failing inside the dungeon: no recall out (the 05:55 video: /mp from inside the Augmentation Realm); the patrol takes it from there: "..tostring(why))
 Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
 
+-- The 06:56 report: Pyreal's journey ends as the Augmentation Realm portal is used, with you still in portal space; you
+-- land 2 seconds later. Looked at at once, where you stood was the portal room, and the trip went on: /mp from inside.
+do local V=require("travel");local opos,ont,osi=POS,nav.path_to,session.info;local SPACE=false
+session.info=function() return {phase="in_world",portal_space=SPACE} end
+local k={name="Augmentation Realm Main Level",from={cell=0x01C90117,x=65.01,y=-83.64,z=-6.06},to={cell=0x00560121,x=129.22,y=-210.09,z=-6}}
+POS={cell=0x01C90117,x=65,y=-80,z=-6}
+nav.path_to=function(t,o) return P(3,function() SPACE=true;task.after(2000,function() POS={cell=0x00560121,x=129,y=-210,z=-6};SPACE=false;fire("session.portal_exit") end);return true,{} end) end
+local r,why;LOG={};task.spawn(function() r,why=V.learned(k) end);pump(25)
+ok(r==true,"travel: Pyreal's journey ends in portal space; you land after: there (not a stray, not /mp): "..tostring(r).." "..tostring(why))
+-- And travel never plans from portal space: a round begun there waits for the landing.
+SPACE=true;POS={cell=0x01C90117,x=65,y=-80,z=-6};local bell={cell=0x00560124,x=150.01,y=-9.32,z=-34.30};LOG={}
+task.after(2000,function() POS={cell=0x00560121,x=129,y=-210,z=-6};SPACE=false;fire("session.portal_exit") end)
+local r2;task.spawn(function() r2=V.to_rest(bell,bell,function() return require("qscript").inside_of(bell) end) end);pump(25)
+ok(r2==true and not has("CMD /mp") and not has("CMD /ls"),"travel: a round begun in portal space waits to land: inside Sir Bellas's dungeon, done (no /mp)")
+POS,nav.path_to,session.info=opos,ont,osi end
+
 -- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
 -- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
 do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
