@@ -1899,6 +1899,24 @@ ok(r==true and tries==2 and not has("CMD /ls") and not has("CMD /mp") and not ha
 ok(has("came out in Insatiable Vault"),"travel: and says where the portal put you")
 V.learned,PLAN,POS,ME.level=olv,opl,opos,olev;store.world.bigbrother_portals=ostore;Pp.reload();click("cancel_all");pump(5) end
 
+-- The 11:29 report: from the Abandoned Mine, Big Brother asked Pyreal for a journey to where the Augmentation Realm's
+-- portal leads; Pyreal planned its own way: a door, the Surface portal, and a run for Arwic. Pyreal only walks up to
+-- the portal now (no other portal, no recall), and Big Brother uses that portal.
+do local V=require("travel");local of,ofd,opos,opt,ouse=game.world.first,game.world.find,POS,nav.path_to,act.use
+local aug={name="Augmentation Realm Main Level",from={cell=29950423,x=65.01,y=-83.64,z=-6.06},to={cell=5636705,x=129.22,y=-210.09,z=-6},min=125}
+local portal={id=0x7002,name="Augmentation Realm Main Level",class="Portal",position={cell=29950423,x=65.01,y=-83.64,z=-6.06},distance=function() return 1 end}
+game.world.find=function(self,f) if type(f)=="table" and f.class=="Portal" then return {portal} end return ofd(self,f) end
+game.world.first=function(self,f) if type(f)=="table" and f.class=="Portal" then return portal end return of(self,f) end
+local asked
+nav.path_to=function(t,o) asked=asked or {t=t,o=o};return P(2,function()
+  if o==nil or o.portals~=false then L("USED Surface");fire("session.portal_enter");task.after(800,function() POS={cell=0xC3AB0021,x=109.6,y=7.4,z=116};fire("session.portal_exit") end);return true,{} end
+  POS={cell=29950423,x=65.5,y=-83,z=-6.06};return true,{} end) end
+act.use=function(id) return P(.2,function() L("USE "..id);if id==portal.id then fire("session.portal_enter");task.after(800,function() POS={cell=5636705,x=129.22,y=-210.09,z=-6};fire("session.portal_exit") end) end;return true end) end
+POS={cell=29950509,x=72.9,y=-30.2,z=0.01};LOG={};local r,why;task.spawn(function() r,why=V.learned(aug) end);pump(40)
+ok(r==true and not has("USED Surface") and math.floor(POS.cell/0x10000)==0x0056,"travel: from the Abandoned Mine, through the Augmentation Realm's own portal into Sir Bellas's dungeon (not the Surface portal and a run for Arwic): "..tostring(r).." "..tostring(why))
+ok(asked and asked.o and asked.o.portals==false and asked.o.recalls==false and asked.t==portal,"travel: Pyreal only walks up to the portal Big Brother chose, every other portal left out")
+game.world.first,game.world.find,POS,nav.path_to,act.use=of,ofd,opos,opt,ouse;click("cancel_all");pump(5) end
+
 -- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
 -- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
 do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
@@ -1964,9 +1982,9 @@ automation,QSd.walk,POS,QSd.to_object=oa,ow,opos,oto;game.world.find,game.invent
 do local V=require("travel");local St=require("step");local opos,ont,oe=POS,nav.path_to,St.enter;local entered=false
 local k={name="Augmentation Realm Main Level",from={cell=0x01C90117,x=65.01,y=-83.64,z=-6.06},to={cell=0x00560121,x=129.22,y=-210.09,z=-6}}
 POS={cell=0x01C9012D,x=72.9,y=-30.2,z=0};St.enter=function() entered=true;return false,"no" end
-nav.path_to=function(t,o) return P(3,function() L("JOURNEY "..tostring(t.cell).." recalls="..tostring(o and o.recalls));if t.cell==0x00560121 then POS={cell=0x00560121,x=129,y=-210,z=-6};fire("session.portal_exit") end;return true,{} end) end
+nav.path_to=function(t,o) return P(3,function() local c=t.cell or (t.position and t.position.cell);L("JOURNEY "..tostring(c).." portals="..tostring(o and o.portals).." recalls="..tostring(o and o.recalls));if c==0x01C90117 then fire("session.portal_enter");POS={cell=0x00560121,x=129,y=-210,z=-6};fire("session.portal_exit") end;return true,{} end) end
 local r,why;LOG={};task.spawn(function() r,why=V.learned(k) end);pump(20)
-ok(r==true and not entered and has("JOURNEY "..tostring(0x00560121).." recalls=false"),"travel: through the Augmentation Realm portal by Pyreal's own journey (no recalls), not Big Brother's walk: "..tostring(r).." "..tostring(why))
+ok(r==true and not entered and has("JOURNEY "..tostring(0x01C90117).." portals=false recalls=false") and not has("JOURNEY "..tostring(0x00560121)),"travel: up to the Augmentation Realm's portal by Pyreal's own walk (no other portal, no recall), and through it, not Big Brother's step: "..tostring(r).." "..tostring(why))
 -- The journey taken by another portal: a stray, said so, not counted as there.
 POS={cell=0x01C9012D,x=72.9,y=-30.2,z=0}
 nav.path_to=function(t,o) return P(3,function() POS={cell=0x482F0040,x=22,y=83,z=3};fire("session.portal_exit");return false,"no_path" end) end

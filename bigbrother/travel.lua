@@ -526,12 +526,24 @@ C.on("chat.line", function(e)
 end)
 
 -- Goes through a portal the player has shown, from the Marketplace (or your mansion) unless it is right here.
--- Through learned portal `k` by Pyreal's own journey (nav.path_to to where it leads, no recalls): true once there;
--- "stray" and why when another portal took you elsewhere; nil (and why) when it couldn't, to try Big Brother's way.
+-- Up to learned portal `k` by Pyreal's own walk, every other portal and recall left out: true once through it and
+-- there; "stray" and why when it put you elsewhere; nil when not through it yet (Big Brother uses it, next).
+-- (Asked for where the portal leads instead, Pyreal planned its own way there over the portals it knows: from the
+-- Abandoned Mine it went out by the Surface portal and ran for Arwic, and once into the Insatiable Vault, never by
+-- the Augmentation Realm's portal at all.)
 function V.journey_through(k, before)
-	if k.to == nil or k.to.cell == nil or nav == nil or nav.path_to == nil then
+	if k.from == nil or k.from.cell == nil or nav == nil or nav.path_to == nil then
 		return nil
 	end
+	local target = k.from
+	pcall(function()
+		for _, o in ipairs(game.world:find({ class = "Portal", name = k.name, sort = "distance", limit = 20 })) do
+			if P.same(o.position, k.from) then
+				target = o
+				return
+			end
+		end
+	end)
 	local done = false
 	C.spawn("travel", function()
 		while not done do
@@ -542,15 +554,28 @@ function V.journey_through(k, before)
 			end
 		end
 	end)
-	local good, ok, r = pcall(function() return pawait(nav.path_to(k.to, { recalls = false })) end)
+	local good, ok, r = pcall(function() return pawait(nav.path_to(target, { portals = false, recalls = false })) end)
 	done = true
 	if C.cancelled then
 		return nil, "cancelled"
 	end
-	-- Landed first: the journey ends as the portal is used.
+	-- Walked up to it, not through it: Big Brother uses it.
+	if not C.teleporting(before) and C.arrivals() <= before then
+		C.wait_for(function() return C.teleporting(before) or C.cancelled end, 1)
+	end
+	if not C.teleporting(before) and C.arrivals() <= before then
+		if not (good and ok) then
+			C.info("Travel: Pyreal's walk up to %s didn't get there (%s); going in Big Brother's way.", k.name, tostring(good and r or ok))
+		end
+		return nil
+	end
+	-- Through it as it walked up (a portal is touched): landed first.
 	C.landing(before, 3)
 	if C.cancelled then
 		return nil, "cancelled"
+	end
+	if k.to == nil or k.to.cell == nil then
+		return true
 	end
 	local at = game.player.position
 	local there = at ~= nil and P.block(at) == P.block(k.to)
@@ -561,8 +586,7 @@ function V.journey_through(k, before)
 	if C.arrivals() > before then
 		return "stray", V.landed_wrong(k)
 	end
-	C.info("Travel: Pyreal's way into %s didn't get there (%s); going in Big Brother's way.", k.name, tostring(good and r or ok))
-	return nil, tostring(good and r or ok)
+	return nil
 end
 -- Why a trip through `k` didn't get where it leads, saying where you are when that's a known dungeon.
 function V.landed_wrong(k)
