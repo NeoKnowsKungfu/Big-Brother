@@ -182,6 +182,8 @@ function RB.wear(gear)
 		list[#list + 1] = g
 	end
 	table.sort(list, function(a, b) return order(a) < order(b) end)
+	-- (Kept in peace while gear goes back on: "Stay in combat mode" leaves you be.)
+	require("stance").peace_for(180)
 	pcall(function()
 		if (tonumber(game.player.combat_mode) or 1) ~= 1 then
 			pawait(combat.set_mode("peace"))

@@ -1980,6 +1980,24 @@ ok(aset.self_buff==false and has("its self-buffing is paused"),"RynthAI: a buff 
 pump(R.BUFF_HOLD+5);ok(aset.self_buff==true,"RynthAI: its self-buffing back on after the pause")
 C.S.engine=R.TANK;automation=oa end
 
+-- Stay in combat mode (on by default): while hunting, looting or travelling, out of combat mode a few seconds: put back.
+do local ST=require("stance");local oset,ocm,otank,oj=combat.set_mode,ME.combat_mode,C.tank,C.job;local modes={}
+combat.set_mode=function(m) modes[#modes+1]=m;ME.combat_mode=(m=="peace") and 1 or 8;return P(.1,function() return true end) end
+ST.peace_for(0);ME.combat_mode=1;C.S.keep_combat=nil;local obusy=ST.busy;C.tank={mode="hunting",here=true};local hb=ST.busy();ST.busy=function() return true end;pump(ST.GRACE+ST.AGAIN+2);ST.busy=obusy;local asked=hb
+ok(asked and modes[#modes]=="combat" and ME.combat_mode==8,"combat mode: hunting and in peace: put back in combat mode (default on): "..table.concat(modes,",").." w="..tostring(C.in_world()).." a="..tostring(C.alive()).." b="..tostring(ST.busy()).." cm="..tostring(game.player.combat_mode))
+modes={};ME.combat_mode=1;C.tank={mode="stopped",here=true};C.job={name="a trip"};pump(ST.GRACE+ST.AGAIN+2)
+ok(modes[1]=="combat","combat mode: travelling (a job under way): put back in combat mode too")
+modes={};ME.combat_mode=1;ST.peace_for(30);pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: left in peace while something needs it (enlightening, gear back on)");ST.peace_for(0)
+modes={};ME.combat_mode=1;C.S.keep_combat=false;pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: setting off: left as it is")
+modes={};ME.combat_mode=1;C.S.keep_combat=nil;C.job=nil;C.tank={mode="monitoring",here=true};pump(ST.GRACE+ST.AGAIN+2);ok(#modes==0,"combat mode: Big Brother idle (not hunting, no job): left as it is")
+combat.set_mode,ME.combat_mode,C.tank,C.job=oset,ocm,otank,oj end
+-- And RynthAI's Peace Mode When Idle sent off while it's on.
+do local R=require("rynth");local oa=automation;local opts={};C.S.engine=nil
+automation={state=function() return {gate="allowed",on=false} end,set=function() return {ok=true} end,set_option=function(n,v) opts[n]=v;return {ok=true} end}
+R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="False","combat mode: RynthAI's Peace Mode When Idle sent off while Stay in combat mode is on: "..tostring(opts.IdlePeaceMode))
+C.S.keep_combat=false;R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="True","combat mode: off: your own setting sent");C.S.keep_combat=nil
+C.S.engine=R.TANK;automation=oa end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end

@@ -63,6 +63,11 @@ Home, Buffs, Supplies, Loot, Fellow, Hunt, Nav, Quests, Progression, Conquest an
 - Big Brother's button on the plugin bar shows **running**, **paused** or **idle**.
 - **Pop-up messages** appear at the top of the screen for restocks due or done, dailies that become ready,
   deaths, Lazy Mode tasks done and Tank reloads. Turn them off under Settings > Extra Settings.
+- **Stay in combat mode** (Settings > Extra Settings, on by default): while Big Brother hunts, loots, travels or
+  runs a quest, loop or Lazy Mode, it keeps you in combat mode, so your weapon's or wand's defenses (melee
+  defense, missile defense and the like) stay up. Out of combat mode for more than a few seconds, you're put back.
+  It leaves you in peace for what needs it (enlightening, putting gear back on). While it's on, RynthAI's own
+  Peace Mode When Idle is kept off. Turn it off to let the engine choose.
 
 **Good to know**
 - Settings are kept **per character**. What Big Brother learns about the world (portals, saved quest spots)

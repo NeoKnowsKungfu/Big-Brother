@@ -357,6 +357,10 @@ function R.put(name, value)
 	elseif not R.shared(name) then
 		return false, tostring(name) .. " is Tank's own"
 	end
+	-- "Stay in combat mode" on (Settings): RynthAI's Peace Mode When Idle off, or the two would take turns.
+	if string.lower(tostring(name)) == "idlepeacemode" and C.S.keep_combat ~= false then
+		value = false
+	end
 	local good, r = pcall(function() return automation.set_option(name, value_text(value)) end)
 	if not good then
 		return false, tostring(r)

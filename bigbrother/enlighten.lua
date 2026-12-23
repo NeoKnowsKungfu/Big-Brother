@@ -712,6 +712,8 @@ function EN.outside()
 end
 -- Peace mode (the server won't enlighten one in combat mode), a jump in place, and the landing (in a task).
 function EN.peace()
+	-- (Kept in peace while enlightening: "Stay in combat mode" leaves you be.)
+	require("stance").peace_for(120)
 	local mode = tonumber(game.player.combat_mode) or 1
 	if mode > 1 then
 		pcall(function() pawait(combat.set_mode("peace")) end)

@@ -50,6 +50,7 @@ local QS = require("qscript")
 local CO = require("callouts")
 local LP = require("loops")
 local UP = require("update")
+local ST = require("stance")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -202,6 +203,7 @@ local PAGES = {
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
 			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
+				{ { text = "Combat mode kept", color = ACCENT }, "Settings > Extra Settings, Stay in combat mode (on). While Big Brother hunts, loots or travels you stay in combat mode, so your weapon's defenses stay up." },
 				{ { text = "RynthAI hunts", color = ACCENT }, "Hunt tab, Hunting engine. RynthAI (Pyreal's own automation) hunts, patrols dungeons, loots, buffs and heals, and Big Brother sets it up from its own tabs. Prefer Tank? Choose it there." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
 				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
@@ -736,6 +738,7 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
+			ui.toggle{ id = "keep_combat", text = "Stay in combat mode while hunting, looting and travelling (keeps your weapon's defenses up, like melee and missile defense)", value = C.S.keep_combat ~= false },
 			ui.toggle{ id = "sift_auto", text = "Scan gear as it's picked up, for the Loot Sifter (armor, clothing, jewelry and weapons; dropped from the list when sold or given away)", value = C.S.sift_auto == true },
 			ui.toggle{ id = "gentle", text = "Gentle Mode: smaller steps for slower PCs (on by default; turns itself on after a time budget error)", value = C.gentle_now },
 			ui.row{ ui.toggle{ id = "debug", text = "Debug mode: print everything Big Brother and Tank do to chat", value = C.S.debug == true, grow = 1 },
@@ -4197,7 +4200,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -4577,7 +4580,12 @@ on_changed = function(e)
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()
-		if id == "corpse_buff" then
+		if id == "keep_combat" then
+			-- RynthAI's Peace Mode When Idle follows: off while this is on, else your Tank setting.
+			local tv = T.values or {}
+			pcall(function() require("rynth").put("IdlePeaceMode", tv.IdlePeaceMode == true) end)
+			C.say(e.value and "Stay in combat mode is on: while Big Brother hunts, loots or travels, you're kept in combat mode." or "Stay in combat mode is off.")
+		elseif id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
 		elseif id == "death" then
 			C.death_synced = false
