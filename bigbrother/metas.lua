@@ -212,6 +212,17 @@ local function send(args)
 	work()
 end
 
+-- The editor opened in the click itself: Pyreal opens a window only while the plugin answers the player, and shown
+-- once Tank had answered (after the click), it stayed shut. Filled in as Tank's answer comes.
+local function open_now(name)
+	if view.name ~= name then
+		view.name, view.rules, view.nodes, view.note, view.chosen = name, {}, {}, "Reading the meta from Tank...", nil
+	end
+	local drawn = pcall(draw)
+	if drawn and win ~= nil then
+		win:show()
+	end
+end
 function K.edit()
 	local i = K.info
 	local name = K.picked or i and i.loaded
@@ -219,13 +230,15 @@ function K.edit()
 		C.say("Click a meta in the list first.")
 	elseif i ~= nil and i.loaded == name then
 		state, open = ALL, true
+		open_now(name)
 		send({ what = "open" })
 	elseif C.tank.running then
 		C.say("Stop hunting first: a meta is put in use to be edited.")
 	else
+		state, open = ALL, true
+		open_now(name)
 		act("use", { name = name }, function()
 			if K.info ~= nil and K.info.loaded == name then
-				state, open = ALL, true
 				send({ what = "open" })
 			end
 		end)

@@ -29,10 +29,30 @@ local ELEMENT_BITS = { fire = 0x20, lightning = 0x40, cold = 0x80, acid = 0x100,
 
 -- How long after a summon (or a try) before another is tried, seconds.
 local AGAIN, AFTER_FAILURE = 10, 30
+-- After "You have used this item too recently" (the essence's cooldown): tried again this much later, and again, till
+-- the cooldown is over; the essence isn't written off for it.
+local TOO_SOON = 15
 local tried_at, wait = nil, 0
+-- What the game said after the last summon: "Couldn't spawn <pet>" (no room in front of you: a wall), "too recently".
+local said = nil
+-- The last summon that couldn't spawn (the character faced a wall): the next one faces the monster, else turns away.
+local blocked = false
 
 function P.forget()
-	tried_at, wait = nil, 0
+	tried_at, wait, said, blocked = nil, 0, nil, false
+end
+
+-- The game's lines (ACE's transient strings come to the chat): a summon that couldn't spawn, an essence on cooldown,
+-- a pet already out.
+function P.heard(text)
+	text = tostring(text or "")
+	if string.find(text, "Couldn't spawn ", 1, true) == 1 then
+		said = "blocked"
+	elseif string.find(text, "used this item too recently", 1, true) then
+		said = "too soon"
+	elseif string.find(text, " is already active", 1, true) then
+		said = "active"
+	end
 end
 
 -- The pet range, metres.
@@ -218,6 +238,23 @@ function P.test(meta_state, damage_of)
 	return nil, it, element, first.o
 end
 
+-- Turns to face the monster (or, `away`, the other way) before a summon.
+local function face(monster, away)
+	if nav == nil or nav.face == nil or monster == nil or P.E == nil or P.E.global_of == nil then
+		return
+	end
+	local ax, ay = P.E.global_of(game.player.position)
+	local bx, by = P.E.global_of(monster.position)
+	if ax == nil or bx == nil then
+		return
+	end
+	local b = math.deg(math.atan2(bx - ax, by - ay)) % 360
+	if away then
+		b = (b + 180) % 360
+	end
+	pcall(function() __acx.pawait(nav.face(b)) end)
+end
+
 -- One summon, when one is wanted. Answers true when it used a device.
 function P.step(meta_state, damage_of)
 	if not S.get("SummonPets") or os.clock() < wait then
@@ -233,12 +270,31 @@ function P.step(meta_state, damage_of)
 	end
 	tried_at = os.clock()
 	E.set_state("Summoning")
+	-- The pet comes out in front of you: facing the monster (open ground, where the fight is), not the wall the
+	-- character may stand at; after a summon that couldn't spawn even so, turned the other way round.
+	face(monster, blocked)
+	said = nil
 	local ok, err = __acx.pawait(act.use(it.id))
-	E.note(ok and "summoning from %s (%s) for %s" or "summoning from %s (%s) for %s: %s", it.name, tostring(element),
-		monster.name, tostring(err))
-	if ok then
+	-- The game's answer comes as a line just after the use.
+	if __acx.sleep ~= nil then
+		__acx.sleep(600)
+	end
+	if said == "too soon" or string.find(tostring(err), "too recently", 1, true) then
+		E.note("summoning from %s: the essence is still cooling down; trying again in %d s", it.name, TOO_SOON)
+		wait = os.clock() + TOO_SOON
+	elseif said == "blocked" then
+		blocked = true
+		E.note("summoning from %s: no room for the pet in front of you (a wall); turning round for the next one", it.name)
+		wait = os.clock() + TOO_SOON
+	elseif said == "active" then
+		E.note("summoning from %s: a pet of yours is already out", it.name)
+		wait = os.clock() + AFTER_FAILURE
+	elseif ok then
+		blocked = false
+		E.note("summoning from %s (%s) for %s", it.name, tostring(element), monster.name)
 		E.tally.summons = (E.tally.summons or 0) + 1
 	else
+		E.note("summoning from %s (%s) for %s: %s", it.name, tostring(element), monster.name, tostring(err))
 		P.refused[it.id] = true
 		wait = os.clock() + AFTER_FAILURE
 	end

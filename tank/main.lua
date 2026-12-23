@@ -1216,6 +1216,7 @@ on_guarded("chat.line", function(e)
 	bb.chat_line(e, fellows.parse_tell)
 	E.corpse_line(tostring(e.text or ""))
 	E.slap_heard(e.text, e.kind)
+	require("pets").heard(e.text)
 end)
 
 on_guarded("character.death", function()

@@ -4013,14 +4013,9 @@ local function clicked(e)
 		end
 	end
 end
--- A click's work in a slice of its own, started at once after: done in the click, a heavy one (a page drawn, a
--- list read) ran past Pyreal's 4 ms ("ui.clicked in main"). The click's 30 seconds of permission go with it.
-C.on("ui.clicked", function(e)
-	C.spawn("click", function()
-		task.sleep(0)
-		clicked(e)
-	end)
-end)
+-- A click's work is done in the click itself: Pyreal opens a window only while the plugin answers the player, and
+-- done just after it (3.0.0 for a while), What's New, Contact, Lil Brother and every other window stayed shut.
+C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
 	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) then
