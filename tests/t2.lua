@@ -1959,6 +1959,11 @@ task.spawn(function() Z.unblock(e,at,w,function(b2,a2,w2) best,at,w=b2,a2,w2 end
 ok(to==e.npc and w==1 and has("got no nearer Sir Bellas"),"Lazy Mode: the dungeon hunt no nearer him in a minute: walked to his spot instead: "..tostring(w))
 V.to,POS=ovto,opos end
 
+-- The 12:06 report: "couldn't walk to Sir Bellas (nil)": the walk's reason is said.
+do local QS=require("qscript");local V=require("travel");local ovto=V.to;V.to=function() return false,"no way planned to that spot inside the dungeon (you're in it)" end
+local r,why;task.spawn(function() r,why=QS.walk({cell=0x00560124,x=150,y=-9,z=-34},function() return false end,"Sir Bellas") end);pump(5)
+ok(r==false and tostring(why):find("no way planned",1,true),"quest walk: a failed walk says why (not nil): "..tostring(why));V.to=ovto end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end

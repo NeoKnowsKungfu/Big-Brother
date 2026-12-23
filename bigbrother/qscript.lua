@@ -303,8 +303,9 @@ local function walk(place, there, what)
 			return true
 		end
 		local met = false
-		local ran, ok, why = false, false, nil
-		ran, why = C.run("quest script: " .. what, function()
+		local ran, ok, why, ran_why = false, false, nil, nil
+		-- (The walk's own reason kept apart from C.run's answer, which wrote over it: "couldn't walk to Sir Bellas (nil)".)
+		ran, ran_why = C.run("quest script: " .. what, function()
 			ok, why = V.to(place, function()
 				if there ~= nil and there() then
 					return true
@@ -318,7 +319,7 @@ local function walk(place, there, what)
 			return "hold"
 		end)
 		if not ran then
-			return false, tostring(why)
+			return false, tostring(ran_why)
 		end
 		if C.cancelled or QS.stopping then
 			return false, "stopped"
