@@ -1700,6 +1700,12 @@ ok(has("3 of 3 handed in at the Marketplace") and Cm.S.npc_at and Cm.S.npc_at["B
 -- Turn In What I Have: the Marketplace too
 runs,gives,mp={},{},0;inmp=false;INV["Harvester Pincer"]=1;LOG={};task.spawn(function() LPm.turn_in(lp) end);pump(20)
 ok(mp==1 and #gives==1 and gives[1]=="Black Market Behdo<Harvester Pincer" and #runs==0,"turn in: the pincer carried, to Black Market Behdo at the Marketplace: "..table.concat(gives,"; "))
+-- The 12:41 report: never seen (the back room is out of sight from where /mp lands): not handed in at Oolutanga's
+-- Refuge and Redspire instead; kept, and said how to fix it. Seen later in the Marketplace: remembered.
+Cm.S.npc_at=nil;local hide=true;game.world.first=function(w,f) if f.name and npcs[f.name] and inmp and not hide then return npcs[f.name] end return ofi(w,f) end
+runs,gives,mp={},{},0;inmp=false;INV["Harvester Pincer"]=1;LOG={};task.spawn(function() LPm.turn_in(lp) end);pump(30)
+ok(mp==1 and #gives==0 and #runs==0 and INV["Harvester Pincer"]==1 and has("Walk into the Marketplace's back room once") and has("Black Market Behdo"),"marketplace: Behdo never seen: the pincer kept (no trip to Redspire), and said to walk into the back room once: "..#runs)
+hide=false;pump(5);ok(Cm.S.npc_at and Cm.S.npc_at["Black Market Behdo"]~=nil and Cm.S.npc_at["Brighteyes, the Tailor"]~=nil,"marketplace: seen while you're there, where they stand is kept")
 QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,opl;INV["Harvester Pincer"]=nil;INV["Female Tusker Tusk"]=nil;INV["Male Tusker Tusk"]=nil end
 -- Pyreal opens a window only while the plugin answers the player: a click that opens one does it in the click
 do LOG={};fire("ui.clicked",{window="main",id="whats_new"});ok(has("SHOW whatsnew") and not has("SHOW-REFUSED"),"clicks: What's New opens in the click (done after it, Pyreal kept it shut)")

@@ -652,8 +652,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   coins a day on Conquest. It's off until you turn it on. With **Collect every tusk and pincer first, then hand
   them all in at the Marketplace** on (it is, unless you turn it off for a loop), Big Brother collects them back to
   back, then makes one trip (/mp) to the Marketplace's back room, off the main floor to the SW: the tusks to its
-  **Brighteyes, the Tailor**, the pincers to **Black Market Behdo**. One the Marketplace won't take is handed in
-  where its quest says (Brighteyes in Oolutanga's Refuge, Behdo Yii in Redspire). Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
+  **Brighteyes, the Tailor**, the pincers to **Black Market Behdo**. One the Marketplace won't take stays in your
+  pack (Turn In What I Have hands it in later). Big Brother remembers where the two stand once it has seen them;
+  until then (the back room is out of sight from where /mp lands you) it tells you to walk into the back room once. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where

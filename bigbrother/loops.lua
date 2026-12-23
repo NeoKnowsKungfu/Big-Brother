@@ -305,12 +305,33 @@ function L.npc_at(name)
 	if o ~= nil and o.position ~= nil and math.floor((o.position.cell or 0) / 0x10000) == L.MARKET then
 		C.S.npc_at = C.S.npc_at or {}
 		local p = o.position
+		local had = C.S.npc_at[name]
 		C.S.npc_at[name] = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+		if had == nil then
+			C.info("Loops: %s seen in the Marketplace; where they stand is kept for hand-ins.", name)
+			C.save()
+		end
 	end
 	return C.S.npc_at and C.S.npc_at[name] or nil
 end
--- Hands each in at the Marketplace (/mp first); one that can't be is handed in where its script says. Answers how
--- many were handed in.
+-- Learned whenever they're in sight in the Marketplace, not only on a hand-in: from where /mp lands you the back room
+-- is out of sight, and a hand-in that had never seen them went off to Oolutanga's Refuge and Redspire instead.
+C.spawn("loops", function()
+	while true do
+		task.sleep(3000)
+		local p = game.player.position
+		if p ~= nil and math.floor((p.cell or 0) / 0x10000) == L.MARKET then
+			for _, name in pairs(L.MARKET_NPC) do
+				if not (C.S.npc_at and C.S.npc_at[name]) then
+					pcall(L.npc_at, name)
+				end
+			end
+		end
+	end
+end)
+-- Hands each in at the Marketplace (/mp first), and only there: one it can't hand in stays in your pack, said why.
+-- (Handed in where its script says instead, the tusks went to Oolutanga's Refuge, whose Brighteyes refused them, and
+-- the pincers to Redspire.) Answers how many were handed in.
 function L.market_hand_in(list, who)
 	local QS = require("qscript")
 	local began_at = os.clock()
@@ -320,7 +341,7 @@ function L.market_hand_in(list, who)
 		C.recall(function() return C.type("/mp") end)
 		task.sleep(1500)
 	end
-	local given, other = 0, {}
+	local given, other, unknown = 0, {}, {}
 	for _, q in ipairs(list) do
 		if L.stop_asked or C.halted(began_at) then
 			break
@@ -338,27 +359,26 @@ function L.market_hand_in(list, who)
 				L.changed = true
 				ok, why = QS.DO.give({ op = "give", a = q.item, b = q.npc, at = at, n = q.n, line = "give " .. q.item .. " > " .. q.npc })
 			else
-				why = q.npc .. " isn't in sight in the Marketplace"
+				why = string.format("Big Brother hasn't seen where %s stands yet", q.npc)
+				unknown[q.npc] = true
 			end
 			if ok and QS.held(q.item) < (q.n or 1) then
 				given = given + 1
 			else
 				other[#other + 1] = q
-				C.info("Loops: %s at the Marketplace: %s; handing it in where its quest says instead.", q.item, tostring(why))
+				C.info("Loops: %s at the Marketplace: %s.", q.item, tostring(why))
 			end
 		end
 	end
-	-- Those the Marketplace didn't take: where their scripts say.
-	for _, q in ipairs(other) do
-		if L.stop_asked or C.halted(began_at) then
-			break
-		end
-		local good, res = pcall(QS.run, q.sc, q.from)
-		if good and res == true then
-			given = given + 1
-		end
+	-- Those the Marketplace didn't take stay in your pack.
+	local names = {}
+	for n in pairs(unknown) do
+		names[#names + 1] = n
 	end
-	L.say("%s: %d of %d handed in%s.", who or "Loops", given, #list, #other > 0 and string.format(" (%d of them where their quests say)", #other) or " at the Marketplace")
+	table.sort(names)
+	L.say("%s: %d of %d handed in at the Marketplace.%s%s", who or "Loops", given, #list,
+		#other > 0 and string.format(" %d kept in your pack (Turn In What I Have hands them in later).", #other) or "",
+		#names > 0 and string.format(" Walk into the Marketplace's back room once (off the main floor to the SW) so Big Brother sees %s and remembers where they stand.", table.concat(names, " and ")) or "")
 	return given
 end
 
