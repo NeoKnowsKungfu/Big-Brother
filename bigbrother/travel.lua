@@ -305,9 +305,12 @@ function HUB.ls_spell()
 end
 -- (For quest scripts' "recall spell": the Lifestone Recall spell, to where you linked; never /ls.)
 V.ls_spell = HUB.ls_spell
+-- A Town Network portal close by (in the Marketplace, behind the drop). Within 60 m only: the world can hold one
+-- far off, and with no limit the John Loop set off on a 5.3 km run from your lifestone for one, not /mp.
 local function network_portal()
-	return game.world:first({ name_contains = "Town Network", class = "Portal", sort = "distance" })
+	return game.world:first({ name_contains = "Town Network", class = "Portal", sort = "distance", within = 60 })
 end
+V.network_portal = network_portal
 function HUB.network()
 	if network_portal() == nil then
 		C.info("Travel: recalling to the Marketplace first.")

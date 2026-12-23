@@ -3,6 +3,8 @@
 - Changed: numbers work like the Supplies tab's: type it in its box, or use the buttons either side (-5 and +5, say). Shares and distances are sliders, with no extra box beside them.
 - Fixed: a button's work runs just after the click, in a slice of its own, so a heavy one no longer runs past Pyreal's time budget ("ui.clicked in main").
 - Fixed: the guide editor filled its Level and ENL fields again.
+- Fixed: Cancel All cancels ALL. It stopped only the step under way, and a loop or the John Loop went on to its next quest, teleporting and running. Now loops, the John Loop, quest scripts, Lazy Mode, callouts, After enlightening and hand-ins all stop. Stop Loop stops the trip under way as well.
+- Fixed: the John Loop (and any trip by the Town Network) set off on a 5.3 km run from your lifestone to a Town Network portal far away, instead of /mp and the portal behind the Marketplace's drop. Only one close by is taken now.
 - New: what the tusks and pincers taught, for every quest Big Brother has the game's data for. A quest's item often drops only from a few monsters placed for it, and a boss stands in one place: each collect and kill step now goes straight to where they stand (46 monsters: Izexi, Vaeshok, Janthef, the Ensorcelled Weapon with the Chipped Key, the Pyre Skeletons' jaws, the Spectral assassins...) and hunts round there, instead of patrolling the whole dungeon.
 - New: Where the monsters stand (Quests tab): every hunting step of every quest script, how many spots are known, and Add a Spot Here for one the data hasn't got (or to add more).
 - New: Lazy Mode's kill tasks, with nothing in sight, go to the nearest of the task's monsters about the kill spot (or where the game's data places them), as the tusk quests do.

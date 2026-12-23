@@ -639,6 +639,17 @@ C.cancelled = false
 -- `why` "death" when a death ends the job: Tank, if the job paused it, is handed back at once (its own after-death
 -- step heals, rebuffs and goes back; your After you die choice still applies once you're back). Before, a death in
 -- the middle of getting out of a fight left hunting paused until Start Hunting was pressed. (BigBrother.)
+-- Cancel All and Stop Loop: everything that runs for a while (loops, the John Loop, quest scripts, Lazy Mode,
+-- callouts, After enlightening, hand-ins) stops, not just the job of the moment. Each notes when it began and
+-- checks C.halted(began) between steps: Cancel All once only stopped the step, and the loop went on to the next.
+C.halt_at = -1
+function C.halt(why)
+	C.halt_at = os.clock()
+	C.cancel(why or "cancelled")
+end
+function C.halted(since)
+	return C.halt_at >= (since or 0)
+end
 function C.cancel(why)
 	if C.job == nil then
 		return false

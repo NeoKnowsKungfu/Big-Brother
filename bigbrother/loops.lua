@@ -181,9 +181,11 @@ function L.run_body(lp, why, was_mode, from)
 	local finished = true
 	local items = lp.items or {}
 	local to_hand = {}
+	local began_at = os.clock()
 	for i = start, #items do
 		local name = items[i]
-		if L.stop_asked then
+		if L.stop_asked or C.halted(began_at) then
+			L.stop_asked = true
 			finished = false
 			break
 		end
@@ -311,6 +313,7 @@ end
 -- many were handed in.
 function L.market_hand_in(list, who)
 	local QS = require("qscript")
+	local began_at = os.clock()
 	local here = game.player.position
 	if here == nil or math.floor((here.cell or 0) / 0x10000) ~= L.MARKET then
 		L.say("%s: to the Marketplace to hand in %d.", who or "Loops", #list)
@@ -319,7 +322,7 @@ function L.market_hand_in(list, who)
 	end
 	local given, other = 0, {}
 	for _, q in ipairs(list) do
-		if L.stop_asked or C.cancelled then
+		if L.stop_asked or C.halted(began_at) then
 			break
 		end
 		C.breathe(math.huge)
@@ -347,7 +350,7 @@ function L.market_hand_in(list, who)
 	end
 	-- Those the Marketplace didn't take: where their scripts say.
 	for _, q in ipairs(other) do
-		if L.stop_asked or C.cancelled then
+		if L.stop_asked or C.halted(began_at) then
 			break
 		end
 		local good, res = pcall(QS.run, q.sc, q.from)
@@ -407,8 +410,9 @@ function L.turn_in(lp)
 		end)(), ", "))
 		local done = 0
 		local market = {}
+		local began_at = os.clock()
 		for i, q in ipairs(list) do
-			if L.stop_asked then
+			if L.stop_asked or C.halted(began_at) then
 				break
 			end
 			C.breathe(math.huge)
@@ -448,7 +452,10 @@ function L.stop()
 		return
 	end
 	L.stop_asked = true
+	-- (The trip or step under way stops too, not just what comes after it.)
+	C.halt("loop stopped")
 	pcall(function() require("lazy").stop() end)
+	pcall(function() require("johnloop").stop() end)
 	pcall(function()
 		local QS = require("qscript")
 		if QS.running ~= nil then

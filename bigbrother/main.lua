@@ -2573,6 +2573,10 @@ local function cancel_all()
 	local again = os.clock() - cancel_all_at < 3
 	cancel_all_at = os.clock()
 	SUP.guiding = nil
+	-- Everything that runs for a while, stopped (C.halt): loops, the John Loop, After enlightening, callouts.
+	C.halt("cancel all")
+	pcall(function() LP.stop() end)
+	pcall(function() require("johnloop").stop() end)
 	pcall(function() Z.stop() end)
 	pcall(QS.stop)
 	pcall(SO.stop_all, "cancelled")

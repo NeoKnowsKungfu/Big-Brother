@@ -349,6 +349,7 @@ function RB.run(why)
 		return false
 	end
 	RB.running = true
+	local began_at = os.clock()
 	local ok, err = pcall(function()
 		task.sleep(0)
 		say("level %d (%s): putting things back.", tonumber(game.player.level) or 0, why or "Do It Now")
@@ -361,12 +362,15 @@ function RB.run(why)
 			say("no gear noted to put back on (Big Brother notes it from level %d; or save a set).", RB.NOTE_FROM)
 		end
 		C.breathe(math.huge)
+		if C.halted(began_at) then
+			return
+		end
 		local train, spec = RB.skills_wanted()
 		if #train + #spec > 0 then
 			local done, failed = RB.skills(train, spec)
 			say("skills: %d trained or specialized%s.", done, #failed > 0 and ("; not done: " .. table.concat(failed, "; ")) or "")
 		end
-		if C.cancelled then
+		if C.cancelled or C.halted(began_at) then
 			return
 		end
 		if C.S.rb_home ~= false then

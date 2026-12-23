@@ -73,6 +73,7 @@ function J.chain(opts, list)
 	end
 	local Q = require("quests")
 	J.running, J.stopping, J.label = true, false, opts.label
+	local began_at = os.clock()
 	QS.no_ask, QS.keep_monitor = true, true
 	fresh()
 	local had = opts.counter and J.count() or nil
@@ -81,10 +82,14 @@ function J.chain(opts, list)
 	local first = opts.start and QS.find(opts.start) or nil
 	if first ~= nil and (had == nil or had == 0) then
 		QS.run(first, 1)
+		if C.halted(began_at) then
+			J.stopping = true
+		end
 	end
 	local level = tonumber(game.player and game.player.level) or 999
 	for _, q in ipairs(list) do
-		if J.stopping or C.cancelled then
+		if J.stopping or C.cancelled or C.halted(began_at) then
+			J.stopping = true
 			break
 		end
 		local sc = QS.find(q[1])

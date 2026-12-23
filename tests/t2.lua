@@ -1683,5 +1683,24 @@ local pick=nil;for _,o in ipairs(type(opts)=="table" and opts or {}) do if o:fin
 ok(type(opts)=="table" and #opts>=40 and pick~=nil,"spots window: every hunting step listed: "..tostring(type(opts)=="table" and #opts))
 if pick then fire("ui.changed",{id="qsp_step",value=pick});pump(2);ok(tostring(N("qsp_info").text):find("from the game's data",1,true)~=nil,"spots window: what's known said: "..tostring(N("qsp_info").text))
 local opos=POS;POS={cell=0x482E0014,x=70,y=90,z=12};Cq.S.my_spots=nil;click("qsp_add");pump(2);ok(#require("qscript").my_spots("Pyre > Pyre Skeleton Jaw")==1 and tostring(N("qsp_info").text):find("1 of yours",1,true)~=nil,"spots window: Add a Spot Here saves where you stand");click("qsp_clear");pump(2);POS=opos end end
+-- Cancel All cancels ALL: a loop stops, not just its step (it went on to the next quest, teleporting and running)
+do local LPc=require("loops");local QSc=require("qscript");local orun=QSc.run;local ran={}
+QSc.run=function(sc) ran[#ran+1]=sc.name;local t0=os.clock();while os.clock()-t0<5 and not QSc.stopping do task.sleep(200) end return not QSc.stopping end
+local lp={name="Cancel test",items={"Tusk: Female Tusker Tusk","Tusk: Male Tusker Tusk","Pincer: Harvester Pincer"},market=false};LPc.running=lp.name
+task.spawn(function() LPc.run(lp,nil,"stopped") end);pump(3);click("cancel_all");pump(30)
+ok(#ran==1 and LPc.running==nil,"cancel all: the loop stops (not on to its next quest): "..#ran.." run")
+-- Stop Loop: the same
+ran={};LPc.running=lp.name;lp.at=nil;task.spawn(function() LPc.run(lp,nil,"stopped") end);pump(3);LPc.stop();pump(30)
+ok(#ran==1 and LPc.running==nil,"stop loop: stops, not on to the next quest: "..#ran)
+-- the John Loop too
+local J=require("johnloop");ran={};local oflag=require("quests").flag;require("quests").flag=function() return nil end
+task.spawn(function() J.run() end);pump(3);click("cancel_all");pump(30)
+ok(#ran<=1 and not J.running,"cancel all: the John Loop stops: "..#ran.." run, running "..tostring(J.running))
+require("quests").flag=oflag;QSc.run=orun;lp.at=nil end
+-- A Town Network portal only when close by: one known 5.3 km off isn't run to (the John Loop did, not /mp)
+do local V=require("travel");local ofi=game.world.first
+local far=O{id=5201,name="Portal to Town Network",class="Portal"};far.distance=function() return 5300 end
+game.world.first=function(w,f) if f.name_contains=="Town Network" then if f.within==nil or f.within>=5300 then return far end return nil end return ofi(w,f) end
+ok(V.network_portal()==nil,"travel: a Town Network portal 5.3 km off isn't taken (/mp first, its portal behind the drop)");game.world.first=ofi end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

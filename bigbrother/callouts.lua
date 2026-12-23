@@ -212,6 +212,7 @@ function CO.answer(r, why)
 	local e = Q.find(r.daily or "")
 	local sc = CO.script(r)
 	local done = false
+	local began_at = os.clock()
 	if sc ~= nil then
 		QS.fight_all = e ~= nil and Z.fight_for(e) or nil
 		local good, ok = pcall(QS.run, sc, 1)
@@ -227,7 +228,12 @@ function CO.answer(r, why)
 		CO.say("%s: its daily (%s) isn't in Dailies, and it has no steps of its own.", r.name, tostring(r.daily))
 	end
 	CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
-	-- Back where you were, and hunting again.
+	-- Back where you were, and hunting again (not after Cancel All).
+	if C.halted(began_at) then
+		CO.busy = nil
+		CO.changed = true
+		return
+	end
 	if back ~= nil and back.cell ~= nil and C.in_world() then
 		local s = { op = "go", at = back, line = "go back" }
 		pcall(QS.DO.go, s)
