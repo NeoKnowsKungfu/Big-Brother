@@ -61,7 +61,7 @@ end
 function R.wanted()
 	local w = {}
 	if R.mode == "monitoring" or R.mode == "hunting" then
-		w.vitals, w.self_buff = true, true
+		w.vitals, w.self_buff = true, os.clock() >= (R.buff_hold_until or 0)
 	end
 	if R.mode == "hunting" then
 		w.combat = true
@@ -95,6 +95,40 @@ local function set(key, on)
 end
 
 -- RynthAI's features as the mode wants them. Answers nil, or why one wouldn't come on.
+-- RynthAI casting a buff over and over that a stronger one already on you outdoes ("You cast Aura of Infected Caress on
+-- yourself, but it is surpassed by Aura of Incantation of Blood Drinker Self", again and again): its self-buffing is
+-- paused a while, said in chat, and turned back on after. (Its own back-off only waits 2 minutes and starts again;
+-- no plugin setting tells it to leave that one buff alone.)
+R.BUFF_HOLD, R.SURPASSED_TIMES = 300, 2
+R.buff_hold_until = 0
+local surpassed = {}
+C.on("chat.line", function(e)
+	local t = type(e) == "table" and tostring(e.text or "") or ""
+	local mine, over = string.match(t, "^You cast (.-) on yourself, but it is surpassed by (.-)%.?$")
+	if mine == nil or not R.on() or os.clock() < (R.buff_hold_until or 0) then
+		return
+	end
+	local s = surpassed[mine]
+	if s == nil or os.clock() - s.at > 120 then
+		s = { n = 0 }
+		surpassed[mine] = s
+	end
+	s.n, s.at = s.n + 1, os.clock()
+	if s.n < R.SURPASSED_TIMES then
+		return
+	end
+	surpassed[mine] = nil
+	R.buff_hold_until = os.clock() + R.BUFF_HOLD
+	C.say("RynthAI kept casting %s, which %s already on you outdoes; its self-buffing is paused %d minutes.", mine, over, math.floor(R.BUFF_HOLD / 60))
+	C.spawn("rynth", function()
+		R.apply()
+		task.sleep(R.BUFF_HOLD * 1000 + 500)
+		if R.on() then
+			R.apply()
+		end
+	end)
+end)
+
 function R.apply()
 	local w = R.wanted()
 	local refused = nil

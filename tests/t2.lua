@@ -1964,6 +1964,16 @@ do local QS=require("qscript");local V=require("travel");local ovto=V.to;V.to=fu
 local r,why;task.spawn(function() r,why=QS.walk({cell=0x00560124,x=150,y=-9,z=-34},function() return false end,"Sir Bellas") end);pump(5)
 ok(r==false and tostring(why):find("no way planned",1,true),"quest walk: a failed walk says why (not nil): "..tostring(why));V.to=ovto end
 
+-- 12:11: RynthAI cast Aura of Infected Caress again and again, "surpassed by Aura of Incantation of Blood Drinker Self":
+-- its self-buffing is paused (said), and on again after.
+do local R=require("rynth");local oa=automation;local aset={vitals=true,self_buff=true};C.S.engine=nil;R.mode,R.paused,R.dunhunt="monitoring",false,false
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+require("pyauto").ours.self_buff=true;LOG={}
+for _=1,2 do fire("chat.line",{kind="magic",text="You cast Aura of Infected Caress on yourself, but it is surpassed by Aura of Incantation of Blood Drinker Self"});pump(2) end
+ok(aset.self_buff==false and has("its self-buffing is paused"),"RynthAI: a buff surpassed again and again: its self-buffing paused, and said: "..tostring(aset.self_buff))
+pump(R.BUFF_HOLD+5);ok(aset.self_buff==true,"RynthAI: its self-buffing back on after the pause")
+C.S.engine=R.TANK;automation=oa end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end
