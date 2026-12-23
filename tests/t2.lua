@@ -1491,7 +1491,19 @@ seek();now=now+3;seek();ok(walked==nil,"dungeon: Tank given a few seconds first"
 state="Fighting";now=now+4;seek();ok(walked==nil,"dungeon: not while Tank is fighting")
 state="Idle";now=now+7;seek();ok(walked==tusk.position and hunts==1,"dungeon: Tank idle, a Female Tusker 30 m off round a corner: walked to it, hunting again")
 walked=nil;tusk.distance=function() return 5 end;now=now+7;seek();ok(walked==nil,"dungeon: one close by is Tank's to fight")
-game.world.find=function() return {} end;now=now+7;seek();ok(walked~=nil and walked.x==102.5,"dungeon: none known: to where they spawn") end
+game.world.find=function() return {} end;now=now+7;seek();ok(walked~=nil and walked.x==102.5,"dungeon: none known: to where they spawn")
+-- At a wall (the log of 23 Dec): the tusk one 11 m off behind it, Tank idle (it fights only what it sees). It is walked
+-- round to, not left as Tank's: before, both waited for ever.
+local wsp={cell=0x57480106,x=102.5,y=-149.5,z=-24};tusk.position={cell=0x57480106,x=104,y=-140,z=-24};tusk.distance=function() return 11 end
+game.world.find=function(_,f) if f.monster and f.name_contains then return {tusk} end return {} end
+local osight=nav.sight;local clear=false;nav.sight=function() return clear end
+local seek2=QSs.seeker("Female Tusker",{wsp},20);walked=nil;now=now+20;seek2();now=now+7;seek2()
+ok(walked==tusk.position,"dungeon: a Female Tusker 11 m off behind a wall, Tank idle: walked round to, not waited on")
+local cw=nil;QSs.walk=function(at,there) walked=at;cw=there;return true end;walked=nil;now=now+20;seek2();now=now+7;seek2()
+ok(cw~=nil and not cw(),"dungeon: the walk round isn't over while the wall is still between")
+clear=true;now=now+10;ok(cw~=nil and cw(),"dungeon: in sight: there, Tank's to fight")
+walked=nil;now=now+20;seek2();now=now+7;seek2();ok(walked==nil,"dungeon: one close by and in sight is Tank's to fight")
+nav.sight=osight end
 Cs.ask_tank,game.world.find,game.world.first,QSs.walk,require("tank").ask=oa,of,ofi,ow,ot end
 -- In a dungeon (just through its portal): Pyreal's own patrol roams and fights at once, no walk to a spawn spot first
 do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false

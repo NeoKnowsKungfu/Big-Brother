@@ -470,6 +470,36 @@ local function monster_like(part, within)
 	return nil
 end
 QS.monster_like = monster_like
+-- Whether a straight line to `o` is clear (Pyreal's nav.sight; true where it can't tell), looked at once a second.
+-- Tank stands its ground and fights only what it sees: one a few metres off behind a wall is not one it fights, and
+-- Big Brother counting it as "there" left you standing at the wall, Tank idle, both waiting (3.0.0).
+local sight_seen = {}
+local function in_sight(o)
+	local c = sight_seen[o.id]
+	if c ~= nil and os.clock() - c.at < 1 then
+		return c.clear
+	end
+	local ok, clear = pcall(function() return nav.sight(o) end)
+	clear = not ok or clear ~= false
+	sight_seen[o.id] = { clear = clear, at = os.clock() }
+	return clear
+end
+QS.in_sight = in_sight
+-- The nearest monster named `part` within `within` m that you can see from where you stand, or nil.
+local function seen_like(part, within)
+	local ok, list = pcall(function() return game.world:find({ name_contains = part, monster = true, sort = "distance", within = within }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if name_has(o.name, part) and in_sight(o) then
+			return o
+		end
+	end
+	return nil
+end
+QS.seen_like = seen_like
+-- Whether `o` is one Tank fights from here: close and in sight.
+local function at_hand(o, within)
+	return (o:distance() or 0) <= within and in_sight(o)
+end
 -- Tank only fights what it can see from where you stand: in a dungeon the monsters a step wants are round corners
 -- and down halls, and it stood there. While Tank has had nothing to fight for a few seconds, Big Brother walks you
 -- to the nearest one (or, with none known, back to where they spawn, `home`), and hunting takes up again there.
@@ -727,9 +757,10 @@ local function seeker(part, home, radius)
 			-- Only the ones at their spots; none there, on to the next spot (round them in turn) to wait for them.
 			local homes = home.cell ~= nil and { home } or home
 			local m = near_home(part, homes, radius)
-			if m ~= nil and (m:distance() or 0) > 12 then
-				tell("going to the %s %d m off, at its spot.", m.name, math.floor(m:distance() or 0))
-				QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
+			if m ~= nil and not at_hand(m, 12) then
+				tell((m:distance() or 0) <= 12 and "going round to the %s %d m off, behind a wall, at its spot." or "going to the %s %d m off, at its spot.",
+					m.name, math.floor(m:distance() or 0))
+				QS.walk(m.position, function() return seen_like(part, 12) ~= nil end, part)
 			elseif m == nil then
 				-- The spot after the nearest (with one spot, it: back there to wait).
 				local near_i, near_d = 1, math.huge
@@ -758,9 +789,9 @@ local function seeker(part, home, radius)
 			return
 		end
 		local m = monster_like(part, 500)
-		if m ~= nil and (m:distance() or 0) > 12 then
+		if m ~= nil and not at_hand(m, 12) then
 			tell("Tank has nothing in sight: going to the %s %d m off.", m.name, math.floor(m:distance() or 0))
-			QS.walk(m.position, function() return monster_like(part, 12) ~= nil end, part)
+			QS.walk(m.position, function() return seen_like(part, 12) ~= nil end, part)
 		elseif m == nil and home ~= nil and home.cell ~= nil then
 			tell("no %s in sight: going to where they spawn.", part)
 			QS.walk(home, function() return monster_like(part, 30) ~= nil end, part)
