@@ -283,8 +283,37 @@ local function untarget()
 	end
 end
 
+-- Inside a dungeon Lazy Mode hands the hunt to Pyreal's dungeon patrol (RynthAI), as quest steps do: it roams the
+-- dungeon, finds the monsters and fights them. Tank only fights what it sees from where you stand. Answers whether
+-- the patrol is on.
+Z.patrolling = false
+function Z.patrol(monster)
+	local QS = require("qscript")
+	if not QS.in_dungeon() then
+		return false
+	end
+	Z.patrolling = QS.patrol_on(monster or "the task") == true
+	return Z.patrolling
+end
+local function end_patrol()
+	if Z.patrolling then
+		Z.patrolling = false
+		pcall(function() require("qscript").end_patrol() end)
+	end
+end
+-- While the patrol is on: still on? (Gone off, Tank hunts instead, as quest steps do.)
+local patrol_looked = 0
+local function patrol_still(monster)
+	if Z.patrolling and os.clock() - patrol_looked > 10 then
+		patrol_looked = os.clock()
+		Z.patrolling = require("qscript").patrol_check(monster or "the task") == true
+	end
+	return Z.patrolling
+end
+
 local function finish(mine, fmt, ...)
 	if run == mine then
+		end_patrol()
 		require("qscript").fight_all = nil
 		untarget()
 		Z.on = false
@@ -310,7 +339,9 @@ function Z.boss(Q, e, mine)
 	local T = require("tank")
 	local had = carried(e.boss)
 	Z.say("Going to %s", e.person or e.name)
-	if not trip(function() return Q.go_entry(e, "npc") end) and not stopped(mine) and not Z.there(e.npc, e.person) then
+	local QSx = require("qscript")
+	local inside = e.npc ~= nil and QSx.inside_of(e.npc)
+	if not inside and not trip(function() return Q.go_entry(e, "npc") end) and not stopped(mine) and not Z.there(e.npc, e.person) then
 		finish(mine, "Lazy Mode stopped: didn't reach %s (see Travel above), so not fighting where you are.", e.person or e.name)
 		return
 	end
@@ -327,26 +358,51 @@ function Z.boss(Q, e, mine)
 		Z.task = { monster = e.person, many = e.person }
 		T.ask("bb_do", { what = "target", monster = e.person, on = true })
 	end
-	T.ask("bb_do", { what = "hunt" })
+	-- In his dungeon: Pyreal's patrol roams it to him and fights. Outside one (or the patrol refused): Tank hunts,
+	-- and with nothing in sight for a few seconds you're walked on to where he stands.
+	if not Z.patrol(e.person) then
+		T.ask("bb_do", { what = "hunt" })
+	end
 	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
 	local began, off_since = os.clock(), nil
-	-- Tank fights only what it sees: with nothing to fight for a few seconds, you're walked on to where the boss stands
-	-- (anywhere short of him in his dungeon, you stood).
+	local looted = {}
 	local seek = nil
 	if e.person ~= nil and e.npc ~= nil and e.npc.cell ~= nil then
-		seek = require("qscript").seeker(e.person, { e.npc }, 60)
+		seek = QSx.seeker(e.person, { e.npc }, 60)
 	end
 	while not stopped(mine) do
 		task.sleep(1000)
-		if seek ~= nil and carried(e.boss) <= had then
+		local patrolling = patrol_still(e.person)
+		if seek ~= nil and not patrolling and carried(e.boss) <= had then
 			pcall(seek)
+		end
+		-- His corpse: the item taken from it (the patrol doesn't loot, and Tank isn't hunting while it roams).
+		if carried(e.boss) <= had and e.person ~= nil and QSx.foe_at_hand(12) == nil then
+			local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of " .. e.person, sort = "distance", within = 60 }) end)
+			for _, o in ipairs(ok and list or {}) do
+				if not looted[o.id] then
+					looted[o.id] = true
+					if Z.patrolling then
+						end_patrol()
+						task.sleep(800)
+					end
+					local box = QSx.to_object(o, 2.5)
+					local inside_box = box ~= nil and QSx.open_box(box.id) or nil
+					if inside_box ~= nil then
+						QSx.take_from(inside_box, e.boss)
+					else
+						looted[o.id] = nil
+					end
+					break
+				end
+			end
 		end
 		if carried(e.boss) > had then
 			T.ask("bb_do", { what = "stop" })
 			finish(mine, "Lazy Mode: %s done. %s is in your pack.", e.name, e.boss)
 			return
 		end
-		if C.tank.mode ~= "hunting" and C.job == nil then
+		if C.tank.mode ~= "hunting" and C.job == nil and not patrolling then
 			off_since = off_since or os.clock()
 			if os.clock() - off_since > 15 then
 				finish(mine, "Lazy Mode stopped: hunting stopped (%s).", tostring(C.tank.why or "Tank stopped"))
@@ -471,8 +527,11 @@ function Z.start(Q, e, again)
 		Z.done_line = nil
 		hunting_since = os.clock()
 		local began = hunting_since
-		T.ask("bb_do", { what = "hunt" })
-		Z.say("Hunting until the task is done")
+		-- In a dungeon: Pyreal's patrol roams it and fights the task's monsters. Else (or refused): Tank hunts.
+		if not Z.patrol(Z.task and Z.task.monster or e.name) then
+			T.ask("bb_do", { what = "hunt" })
+		end
+		Z.say(Z.patrolling and "Patrolling the dungeon until the task is done" or "Hunting until the task is done")
 		local off_since, away_since = nil, nil
 		local S = require("step")
 		-- With nothing in sight for a few seconds, to the nearest of the task's monsters about the kill spot (or about
@@ -490,14 +549,15 @@ function Z.start(Q, e, again)
 		end
 		while not stopped(mine) and Z.done_line == nil do
 			task.sleep(1000)
-			if seek ~= nil and C.job == nil and C.tank.mode == "hunting" then
+			local patrolling = patrol_still(Z.task and Z.task.monster or e.name)
+			if seek ~= nil and not patrolling and C.job == nil and C.tank.mode == "hunting" then
 				pcall(seek)
 			end
 			-- Kept near the kill spot: walked back to it once well away for a while.
 			local spot = Q.find(e.key) and Q.find(e.key).spot or e.spot
 			local a, b = S.meters(game.player.position), S.meters(spot)
 			local far = a ~= nil and b ~= nil and math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) > (C.S.lazy_leash or 60)
-			if far and C.job == nil and C.tank.mode == "hunting" then
+			if far and not patrolling and C.job == nil and C.tank.mode == "hunting" then
 				away_since = away_since or os.clock()
 				if os.clock() - away_since > 15 then
 					away_since = nil
@@ -512,7 +572,7 @@ function Z.start(Q, e, again)
 				away_since = nil
 			end
 			-- Hunting ended by something else (a death, a full pack): Lazy Mode ends too.
-			if C.tank.mode ~= "hunting" and C.job == nil then
+			if C.tank.mode ~= "hunting" and C.job == nil and not patrolling then
 				off_since = off_since or os.clock()
 				if os.clock() - off_since > 15 then
 					finish(mine, "Lazy Mode stopped: hunting stopped (%s).", tostring(C.tank.why or "Tank stopped"))
@@ -532,6 +592,7 @@ function Z.start(Q, e, again)
 		end
 		hunting_since = nil
 		untarget()
+		end_patrol()
 		C.toast("Lazy Mode: the task looks done (%s). Going back.", string.sub(Z.done_line, 1, 160))
 		-- A last look round for loot, then back.
 		task.sleep(5000)
@@ -658,6 +719,7 @@ function Z.all(Q)
 end
 
 function Z.stop()
+	end_patrol()
 	if Z.on then
 		untarget()
 		run = run + 1

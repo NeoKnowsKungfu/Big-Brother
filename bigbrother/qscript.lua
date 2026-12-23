@@ -523,6 +523,7 @@ local function open_box(id)
 	return got and inside or {}
 end
 QS.open_box = open_box
+QS.take_from = function(inside, part) return QS._take_from(inside, part) end
 -- Takes every `part` item out of an open corpse: how many were taken.
 local function take_from(inside, part)
 	local n = 0
@@ -535,6 +536,7 @@ local function take_from(inside, part)
 	end
 	return n
 end
+QS._take_from = take_from
 -- Whether `o` is one Tank fights from here: close and in sight.
 local function at_hand(o, within)
 	return (o:distance() or 0) <= within and in_sight(o)

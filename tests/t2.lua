@@ -1815,16 +1815,27 @@ local opos=POS;POS={cell=0x01C90111,x=64,y=-76,z=-6}
 LOG={};Z.start(Q,b);pump(20)
 ok(hunts==0 and not Z.on and has("didn't reach"),"Lazy Mode: Sir Bellas not reached (you're in the Graveyard): no hunting where you ended up")
 if Z.on then Z.stop() end;pump(3)
--- Setup 235's regression: in Bellas's dungeon, travel says it didn't reach him (a boss isn't "got up to" like an NPC).
--- That's there: he's fought, as before.
+-- Setup 235's regression: in Bellas's dungeon travel says it didn't reach him; and inside a dungeon it's Pyreal's patrol
+-- (RynthAI) that roams to him and fights, as before, not Tank standing its ground. His gem taken from his corpse.
+local oauto,ofind2,oitems2,oto2,oinv2=automation,game.world.find,items,require("qscript").to_object,game.inventory.items;local aset={}
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+local bag={};game.inventory.items=function() return bag end
 POS={cell=0x00560120,x=140,y=-12,z=-34};hunts=0;LOG={};Z.start(Q,b);pump(20)
-ok(hunts>=1 and Z.on and tostring(Z.status):find("Fighting Sir Bellas",1,true),"Lazy Mode: in Sir Bellas's dungeon, travel saying \"not reached\" doesn't stop it: he's fought")
-local QSb=require("qscript");local owk,oat2=QSb.walk,C.ask_tank;local towards=nil
-QSb.walk=function(at) towards=at;return true end;C.ask_tank=function() C.tank={here=true,running=true,mode="hunting",state="Idle"};return C.tank end
-now=(now or 0)+30;pump(30)
-ok((towards~=nil and towards.cell==b.npc.cell) or has("NAV to "..b.npc.cell),"Lazy Mode: Sir Bellas not in sight, Tank idle: walked on to where he stands")
-QSb.walk,C.ask_tank=owk,oat2
-Z.stop();pump(3);POS=opos
+ok(aset.combat_roam==true and aset.combat==true and hunts==0 and Z.on and tostring(Z.status):find("Fighting Sir Bellas",1,true),"Lazy Mode: in Sir Bellas's dungeon, Pyreal's patrol roams to him and fights (not Tank, not a trip)")
+local corpse=O{id=7801,name="Corpse of Sir Bellas",_d=3};corpse.position={cell=0x00560124,x=150,y=-9,z=-34};CONTAINERS={[7801]=true}
+local gem={id=7802,name="Blank Augmentation Gem",container=7801}
+game.world.find=function(_,f) if f.container then return f.container==7801 and game.inventory.open_container==7801 and {gem} or {} end
+ if f.monster then return {} end;if f.name_contains and ("Corpse of Sir Bellas"):find(f.name_contains,1,true) then return {corpse} end;return {} end
+require("qscript").to_object=function(o) return o end
+items=setmetatable({move=function(id) return P(.3,function() if id==7802 then bag[#bag+1]={id=7802,name="Blank Augmentation Gem"} end;return true end) end},{__index=oitems2})
+pump(20)
+ok(#bag==1 and not Z.on and aset.combat_roam==false,"Lazy Mode: his gem taken from his corpse, done, and the patrol turned off")
+-- The patrol refused: Tank hunts instead.
+bag={};game.world.find=ofind2;CONTAINERS=nil;game.inventory.open_container=nil
+automation={state=function() return {gate="allowed",on=false} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end;return {ok=true} end}
+hunts=0;LOG={};Z.start(Q,b);pump(8);ok(hunts>=1 and has("Tank hunts instead"),"Lazy Mode: the patrol refused, Tank hunts him instead")
+Z.stop();pump(3)
+automation,game.world.find,items,game.inventory.items=oauto,ofind2,oitems2,oinv2;require("qscript").to_object=oto2;POS=opos
 Q.go_entry,require("tank").ask=og,oask;if Z.on then Z.stop() end;pump(3)
 local V=require("travel");local St=require("step");local Rr=require("restock");local oe,ow,oarr,otel=St.enter,Rr.walk_to,C.arrivals,C.teleporting;local walked=false
 St.enter=function() return false,"another portal stood in the way to the spot" end;Rr.walk_to=function() walked=true end
