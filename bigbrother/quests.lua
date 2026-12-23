@@ -608,6 +608,8 @@ end
 function Q.travel(place, what, who, journey, hunt)
 	local V = require("travel")
 	local arrived = false
+	-- How the last trip ended (Lazy Mode reads it: a trip that didn't get there isn't hunted at).
+	Q.last_trip = { what = what }
 	-- The arrow points where the trip goes, for as long as it isn't pointed elsewhere.
 	pcall(function() require("mk").arrow(place, what) end)
 	C.spawn("quests", function()
@@ -644,6 +646,7 @@ function Q.travel(place, what, who, journey, hunt)
 			end
 			C.say(ok and "You are at %s." or "Did not reach %s: %s.", what, tostring(err))
 			arrived = ok and not C.cancelled
+			Q.last_trip.arrived = arrived
 			-- Go Hunt: Tank, paused for the trip, carries on as the trip ends.
 			if hunt and arrived then
 				return nil

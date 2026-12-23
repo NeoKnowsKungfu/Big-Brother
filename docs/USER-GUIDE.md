@@ -683,6 +683,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.
+  **Add to Callouts** (in Dailies, and on the Quests tab under the quest) makes the selected daily or quest a
+  callout, with starting words from its name; change them under Callouts and press Save. A quest callout is done
+  by its quest script, or, for a kill task with no script, by Lazy Mode.
+- **Joining others at the kill spot:** for a daily with **At the kill spot, ask the players there to let me into
+  their fellowship** ticked (on by itself for Edric Thane's task and the Crater Village dragons), Lazy Mode tells
+  the nearest players at the kill spot "xp", one at a time (at most four, none asked twice in half an hour),
+  until one takes you in, then hunts. Kill tasks count a fellowship's kills, so it goes quicker. No one about, or
+  no one answers: it hunts alone.
 - **Hell Bovines kill task:** its timer is shown by name. Its task giver at the Secret Cow Level is Conquest's
   own: walk to them once, click them, press Save Selected NPC, and Save Spot Here where you hunt; then Lazy Mode
   runs it like any kill task.

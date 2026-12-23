@@ -407,6 +407,12 @@ function V.refused_since(t)
 end
 pcall(function() require("step").refused = V.refused_since end)
 
+-- Whether a way in failed because another portal stood in the way (or too close to it).
+function V.other_portal(why)
+	why = tostring(why or "")
+	return string.find(why, "another portal", 1, true) ~= nil or string.find(why, "other portals", 1, true) ~= nil
+end
+
 -- Goes through a portal in sight. A portal takes whoever touches it, so the walk there may be all it
 -- needs; and the client refuses to use one while the character is still moving, so that is tried again.
 -- Answers true, or false and why.
@@ -419,9 +425,14 @@ function V.through(portal, before)
 	if not gone() and portal.id ~= 0 then
 		-- In by a line that passes no other portal (the Subway's stand in rows).
 		local ok, why = require("step").enter(portal.id)
-		if not ok and not gone() and not C.cancelled then
+		-- A plain walk up to it passes through whatever portal stands in the way: in the Abandoned Mine's rows it took
+		-- the Graveyard on the way to the Augmentation Realm (Sir Bellas). With another portal in the way, the careful
+		-- way in is tried again below, never a plain walk.
+		if not ok and not gone() and not C.cancelled and not V.other_portal(why) then
 			C.info("Travel: %s; walking up to it instead.", tostring(why))
 			R.walk_to(function() return portal.id end, function() return gone() or (portal:distance() or 99) <= 3 end, false, "Travel")
+		elseif not ok and not gone() and not C.cancelled then
+			C.info("Travel: %s; trying the careful way in again.", tostring(why))
 		end
 	end
 	local why = nil

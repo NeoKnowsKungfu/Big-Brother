@@ -170,6 +170,7 @@ local function trip(start)
 			end
 			task.sleep(1000)
 		end
+		require("quests").last_trip = nil
 		local began = start()
 		if began == nil then
 			return false
@@ -184,7 +185,10 @@ local function trip(start)
 			end
 		end
 		if not met then
-			return true
+			-- Ended, but where? A trip that didn't get there (into the wrong portal, no way known) is not one to hunt
+			-- at the end of: Sir Bellas's step went in by the Graveyard by mistake, and Tank hunted there.
+			local Q = require("quests")
+			return not (Q.last_trip ~= nil and Q.last_trip.arrived == false)
 		end
 		QS.fight("on the way")
 		if not Z.on then
@@ -202,6 +206,20 @@ function Z.fight_for(e)
 		return nil
 	end
 	return t[e.key]
+end
+
+-- Whether a daily asks the players about its kill spot to let you into their fellowship ("xp"): your choice for it,
+-- else on for the Crater Village kill tasks (Edric Thane's, and Rorf's dragons), where people hunt together.
+Z.XP_DEFAULT = { edric = true, cratervillage = true }
+function Z.xp_for(e)
+	if e == nil then
+		return false
+	end
+	local t = C.S.daily_xp
+	if type(t) == "table" and t[e.key] ~= nil then
+		return t[e.key] == true
+	end
+	return Z.XP_DEFAULT[e.key] == true
 end
 
 local function stopped(mine)
@@ -272,7 +290,7 @@ function Z.boss(Q, e, mine)
 	local had = carried(e.boss)
 	Z.say("Going to %s", e.person or e.name)
 	if not trip(function() return Q.go_entry(e, "npc") end) then
-		finish(mine, "Lazy Mode stopped: no place is known for %s.", e.person or e.name)
+		finish(mine, "Lazy Mode stopped: didn't reach %s (see Travel above), so not fighting where you are.", e.person or e.name)
 		return
 	end
 	if stopped(mine) then
@@ -399,7 +417,10 @@ function Z.start(Q, e, again)
 		-- 2. Out to hunt.
 		if e.spot ~= nil then
 			Z.say("Going to the hunting spot")
-			trip(function() return Q.go_entry(e, "spot") end)
+			if not trip(function() return Q.go_entry(e, "spot") end) and not stopped(mine) then
+				finish(mine, "Lazy Mode stopped: didn't reach the hunting spot for %s.", e.name)
+				return
+			end
 		else
 			C.say("Lazy Mode: no hunting spot saved for %s, so hunting here. Save Spot Here sets one.", e.name)
 		end
@@ -408,6 +429,14 @@ function Z.start(Q, e, again)
 		end
 		if e.route ~= nil then
 			T.set("Route", e.route)
+		end
+		-- Others hunting here: into their fellowship, so the kills count quicker.
+		if Z.xp_for(e) and game.player.fellowship == nil then
+			Z.say("Asking players here to let you into their fellowship")
+			require("fellow").ask_nearby(80, 4, function() return stopped(mine) end)
+			if stopped(mine) then
+				return
+			end
 		end
 		Z.done_line = nil
 		hunting_since = os.clock()

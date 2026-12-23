@@ -1776,5 +1776,50 @@ local r;task.spawn(function() r=V.through(portal,0) end);pump(40)
 ok(r==true and uses>=2,"travel: a portal refused as too recent is waited out and used again: "..tostring(r).." after "..uses.." uses")
 Cp.arrivals,act.use,require("step").enter,Cp.teleporting=oarr,ouse,oenter,otel end
 
+-- Callouts from Dailies and the Quests tab (Add to Callouts)
+do local CO=require("callouts");local Q=require("quests");local RQ=require("retail");local Qx=require("qscript");local SOx=require("society")
+local was=#CO.cfg().rules;Q.chosen="edric";LOG={};click("daily_callout")
+local r=CO.cfg().rules[#CO.cfg().rules]
+ok(#CO.cfg().rules==was+1 and r.daily=="edric" and r.quest==nil and r.on and string.find(r.words,"edric thane",1,true),"callouts: a daily added from Dailies, with starting words: "..tostring(r.words))
+click("daily_callout");ok(#CO.cfg().rules==was+1 and has("already a callout"),"callouts: the same daily isn't added twice")
+local q=RQ.list[1];RQ.picked=q;click("rq_callout");local r2=CO.cfg().rules[#CO.cfg().rules]
+ok(#CO.cfg().rules==was+2 and r2.quest==q.title and r2.daily==nil and CO.what(r2)=="Quest: "..q.title,"callouts: a quest added from the Quests tab")
+ok(CO.words_for("Aimaru Fort: Darshmaul")=="darshmaul, aimaru fort: darshmaul","callouts: words from a daily's name: "..CO.words_for("Aimaru Fort: Darshmaul"))
+-- A quest with a script: done by it when called.
+local ofind,ogo=Qx.find,SOx.go_quest;local went=nil;Qx.find=function(t) if t==q.title then return {name=t,steps={}} end return ofind(t) end;SOx.go_quest=function(t) went=t;return true end
+local done;task.spawn(function() done=CO.run_quest(q.title) end);pump(4)
+ok(went==q.title and done==true,"callouts: a quest callout runs its quest script")
+Qx.find,SOx.go_quest=ofind,ogo
+-- Saving it with a daily selected keeps it the quest's.
+SUP_pick=nil;fire("ui.selected",{id="cl_list",value=#CO.cfg().rules});Q.chosen="edric";click("cl_save");ok(r2.quest==q.title,"callouts: saving a quest callout doesn't turn it into the selected daily")
+table.remove(CO.cfg().rules);table.remove(CO.cfg().rules);CO.changed=true end
+-- Crater Village: into a fellowship of the players there, by telling them "xp"
+do local F=require("fellow");local Z=require("lazy");local Q=require("quests");local of=game.world.find
+ok(Z.xp_for(Q.find("edric"))==true and Z.xp_for({key="aimaru"})==false,"crater: Edric Thane's task asks for a fellowship by default, others don't")
+local a=O{id=8801,name="Alpha",class="Player",_d=10};local b=O{id=8802,name="Bravo",class="Player",_d=25};local c=O{id=8803,name="Charlie",class="Player",_d=30}
+game.world.find=function(_,f) if f.class=="Player" then return {a,b,c} end return of(_,f) end
+local oldf=ME.fellowship;ME.fellowship=nil;LOG={};local base=chat.command
+chat.command=function(l) base(l);if l=="/tell Bravo, xp" then task.after(2000,function() ME.fellowship={name="Bravo's Fellowship"} end) end end
+local r;task.spawn(function() r=F.ask_nearby(80,4) end);pump(60)
+ok(r==true and has("CMD /tell Alpha, xp") and has("CMD /tell Bravo, xp") and not has("CMD /tell Charlie, xp"),"crater: the nearest told \"xp\" in turn, until one takes you in")
+ME.fellowship=nil;LOG={};task.spawn(function() r=F.ask_nearby(80,4) end);pump(30);ok(not has("CMD /tell Alpha, xp") and has("CMD /tell Charlie, xp"),"crater: no one asked twice in half an hour")
+chat.command=base;game.world.find=of;ME.fellowship=oldf;F.asked={} end
+
+-- Sir Bellas, 23 Dec 04:34: the trip went into the Graveyard by mistake and "Did not reach"; Lazy Mode hunted there
+-- anyway. A trip that didn't get there stops Lazy Mode; and no plain walk up to a portal past another one.
+do local Z=require("lazy");local Q=require("quests");local og,oask=Q.go_entry,require("tank").ask;local hunts=0
+local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
+Q.go_entry=function(e) Q.last_trip={what="x",arrived=false};return e end
+require("tank").ask=function(svc,a) if svc=="bb_do" and a.what=="hunt" then hunts=hunts+1 end;return true,"ok" end
+LOG={};Z.start(Q,b);pump(20)
+ok(hunts==0 and not Z.on and has("didn't reach"),"Lazy Mode: Sir Bellas not reached, no hunting where you ended up")
+Q.go_entry,require("tank").ask=og,oask;if Z.on then Z.stop() end;pump(3)
+local V=require("travel");local St=require("step");local Rr=require("restock");local oe,ow,oarr,otel=St.enter,Rr.walk_to,C.arrivals,C.teleporting;local walked=false
+St.enter=function() return false,"another portal stood in the way to the spot" end;Rr.walk_to=function() walked=true end
+local portal=O{id=7701,name="Augmentation Realm Main Level",_d=6};portal.position={cell=0x01C90117,x=65,y=-83.6,z=-6}
+local r;task.spawn(function() r=V.through(portal) end);pump(40)
+ok(not walked,"travel: another portal in the way: no plain walk up to it (it went through the Graveyard)")
+St.enter,Rr.walk_to=oe,ow;click("cancel_all");pump(5) end
+
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

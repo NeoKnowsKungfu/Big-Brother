@@ -201,12 +201,13 @@ local PAGES = {
 			ui.label{ text = "3.  Press Start Hunting and stay close for the first few fights. Lil Brother (Home) is a small window to keep open meanwhile." },
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
-			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 9, rows = {
+			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 10, rows = {
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
 				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
 				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
 				{ { text = "After enlightening", color = ACCENT }, "Conquest > Enlightenment. Set Then at level (say 180). Big Brother puts your gear back on, trains and specializes your skills at the Shrine of Knowledge, then goes back to your lifestone and hunts." },
-				{ { text = "Callouts", color = ACCENT }, "Conquest > Callouts. When someone calls out Darsh, Books, FO down or Ice Giants in chat, Big Brother goes, gets the item, hands it in and comes back to hunting." },
+				{ { text = "Callouts", color = ACCENT }, "Conquest > Callouts. When someone calls out Darsh, Books, FO down or Ice Giants in chat, Big Brother goes, gets the item, hands it in and comes back to hunting. Add to Callouts (Dailies, or the Quests tab) makes any daily or quest one." },
+				{ { text = "Hunting together", color = ACCENT }, "Conquest > Dailies. Edric Thane's task asks the players at the kill spot to let you into their fellowship (\"xp\"), so the kills come quicker. Tick it for any other daily." },
 				{ { text = "Dailies", color = ACCENT }, "Conquest > Dailies. Do All Ready runs every daily that's off its timer, the coin kill tasks included." },
 				{ { text = "Numbers", color = ACCENT }, "Type a number in its box, or use the buttons either side of it, as on the Supplies tab. Sliders are for shares and distances." },
 			} }),
@@ -556,7 +557,7 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
-				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }),
+				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }),
 				label("rq_script_words", DIM),
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
@@ -673,12 +674,13 @@ local PAGES = {
 					rows = {}, height = 14 },
 				buttons({ "daily_npc", "Go to NPC" }, { "daily_spot", "Go Hunt" }, { "daily_done", "Mark Done" }, { "daily_hide", "Hide" },
 					{ "daily_unhide", "Show Hidden" }, { "cancel6", "Cancel" }),
-				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_here", "Save Where I Stand" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }),
+				buttons({ "daily_set_npc", "Save Selected NPC" }, { "daily_set_here", "Save Where I Stand" }, { "daily_set_spot", "Save Kill Spot Here" }, { "daily_set_route", "Save Route" }, { "daily_callout", "Add to Callouts" }),
 				ui.row{ ui.button{ id = "lazy", text = "Lazy Mode: Off" }, ui.button{ id = "lazy_all", text = "Do All Ready" }, ui.label{ id = "lazy_status", text = "Talks to the NPC, hunts until the task is done, hands it in.", color = DIM, grow = 1 },
 					C.ui_number{ id = "lazy_leash", text = "Stay within (m) of the kill spot", value = C.S.lazy_leash, min = 20, max = 300, step = 10 } },
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
+				ui.toggle{ id = "daily_xp", text = "At the kill spot, ask the players there to let me into their fellowship (tells them \"xp\") (the selected daily)", value = false },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
 			box("Custom loops",
 				ui.list{ id = "lp_list", columns = { { title = "On", width = 4 }, { title = "Loop", width = 26 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
@@ -693,12 +695,12 @@ local PAGES = {
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
-				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily", width = 26 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
+				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 30 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
 				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
-				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Select a callout to edit it; Save makes a new one when the name is new.")),
+				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Any daily (above) or any quest (Quests tab) becomes a callout with its Add to Callouts button: a quest is done by its quest script, or as a kill task by Lazy Mode. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
@@ -1268,6 +1270,7 @@ local function refresh()
 		set("daily_fight_note", "text", ce == nil and "Select a daily to choose for it." or v == nil
 			and ("For " .. ce.name .. ": as Quests' setting (" .. (C.S.qs_fight_all == true and "on" or "off") .. ") until you choose.")
 			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
+		set("daily_xp", "value", ce ~= nil and Z.xp_for(ce))
 	end
 	if LP.changed or (SUP.lp_at or 0) + 10 < os.clock() then
 		LP.changed = false
@@ -1296,8 +1299,7 @@ local function refresh()
 		CO.changed = false
 		local rows = {}
 		for _, r in ipairs(CO.cfg().rules) do
-			local e = Q.find(r.daily or "")
-			rows[#rows + 1] = { r.on ~= false and "On" or "Off", r.name or "", r.words or "", e and e.name or tostring(r.daily or ""),
+			rows[#rows + 1] = { r.on ~= false and "On" or "Off", r.name or "", r.words or "", CO.what(r),
 				r.last and os.date("%H:%M", r.last) or "" }
 		end
 		set_rows("cl_list", #rows > 0 and rows or { { "", "No callouts yet", "", "", "" } })
@@ -1650,6 +1652,7 @@ local function rq_lazy_entry(q)
 	local who = string.match(q.who or "", "^([^,]+)") or q.who
 	return { key = "retail:" .. q.id, name = q.title, who = who or "", person = who, npc = q.place, spot = spot, retail = true }
 end
+CO.quest_entry = rq_lazy_entry
 -- A ConQUESTS entry as Lazy Mode takes it: its daily, where it is one, else the entry itself.
 local function guide_lazy_entry(g)
 	local e = g.key ~= nil and Q.find(g.key) or nil
@@ -2827,6 +2830,24 @@ local function goal_from_item()
 		#others > 0 and (" It also asks " .. table.concat(others, ", ") .. ".") or "")
 end
 
+-- A callout just made (or found) from Dailies or the Quests tab: selected in Callouts, its name and words in the boxes
+-- to change, and said.
+local function callout_added(r, i, new)
+	SUP.cl_pick = i
+	shown["main.cl_list.selected"] = i
+	CO.changed = true
+	typed.cl_name, typed.cl_words, typed.cl_steps = r.name or "", r.words or "", r.steps or ""
+	set("cl_name", "value", typed.cl_name)
+	set("cl_words", "value", typed.cl_words)
+	set("cl_steps", "value", typed.cl_steps)
+	pcall(function() win:get("cl_list").selected = i end)
+	if new then
+		C.say("Callouts: %s added, answering to \"%s\". Change the words under Conquest > Callouts and Save; tick Answer callouts in chat to listen.", r.name, r.words)
+	else
+		C.say("Callouts: %s is already a callout (answering to \"%s\"): selected under Conquest > Callouts.", r.name, r.words or "")
+	end
+end
+
 local CLICKS = {
 	hunt_toggle = hunt, hunt_toggle2 = hunt, p_hunt = hunt,
 	monitor_toggle = monitor, monitor_toggle2 = monitor, p_monitor = monitor,
@@ -3812,7 +3833,7 @@ local CLICKS = {
 		local made = r == nil
 		r = r or { on = true }
 		r.name, r.words, r.steps = name, typed.cl_words or "", typed.cl_steps or ""
-		if Q.chosen ~= nil then
+		if Q.chosen ~= nil and r.quest == nil then
 			r.daily = Q.chosen
 		end
 		if made then
@@ -3821,7 +3842,24 @@ local CLICKS = {
 		C.save()
 		CO.changed = true
 		local d = Q.find(r.daily or "")
-		C.say("Callouts: %s %s (daily: %s).", name, made and "added" or "saved", d and d.name or "none: select one in Dailies and Save again")
+		C.say("Callouts: %s %s (%s).", name, made and "added" or "saved", r.quest ~= nil and ("quest: " .. r.quest) or d and ("daily: " .. d.name)
+			or "daily: none: select one in Dailies and Save again, or use Add to Callouts in Dailies or the Quests tab")
+	end,
+	daily_callout = function()
+		local d = Q.find(Q.chosen or "")
+		if d == nil then
+			C.say("Click a daily in the list first.")
+			return
+		end
+		callout_added(CO.add("daily", d.key, d.name))
+	end,
+	rq_callout = function()
+		local q = RQ.picked
+		if q == nil then
+			C.say("Pick a quest first.")
+			return
+		end
+		callout_added(CO.add("quest", q.title, q.title))
 	end,
 	cl_flip = function()
 		local r = CO.cfg().rules[SUP.cl_pick or 0]
@@ -4368,6 +4406,17 @@ on_changed = function(e)
 			C.say("%s: %s", ce.name, e.value == true and "fights everything on the way." or "runs past monsters, fighting only when hurt.")
 		end
 		shown["main.daily_fight.value"] = nil
+	elseif id == "daily_xp" then
+		local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
+		if ce == nil then
+			C.say("Select a daily first; asking for a fellowship is chosen for each one.")
+		else
+			C.S.daily_xp = type(C.S.daily_xp) == "table" and C.S.daily_xp or {}
+			C.S.daily_xp[ce.key] = e.value == true
+			C.save()
+			C.say("%s: %s", ce.name, e.value == true and "at the kill spot, asks the players there to let you into their fellowship (\"xp\")." or "hunts alone.")
+		end
+		shown["main.daily_xp.value"] = nil
 	elseif id == "lazy_words" then
 		C.S.lazy_words = e.value or ""
 		C.save()

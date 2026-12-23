@@ -98,6 +98,46 @@ function F.join(reason)
 	end)
 end
 
+-- Into a fellowship of the players about you, for a kill task done quicker together (Crater Village): each of the
+-- nearest players within `within` m is told "xp" in turn (at most `most`, none asked in the last half hour), and
+-- answered once one takes you in. `stop()` ends it early. Answers whether you're in a fellowship.
+F.asked = {}
+F.ASK_AGAIN, F.ASK_WAIT = 1800, 12
+function F.ask_nearby(within, most, stop)
+	if fellowship() ~= nil then
+		return true
+	end
+	local me = game.player.id
+	local ok, list = pcall(function() return game.world:find({ class = "Player", sort = "distance", within = within or 80 }) end)
+	local n = 0
+	for _, p in ipairs(ok and list or {}) do
+		if fellowship() ~= nil or (stop ~= nil and stop()) or n >= (most or 4) then
+			break
+		end
+		local name = p.name
+		if p.id ~= me and name ~= nil and name ~= game.player.name and os.time() - (F.asked[name] or -1e9) >= F.ASK_AGAIN then
+			F.asked[name] = os.time()
+			n = n + 1
+			F.status = "Asked " .. name .. " to let you into their fellowship"
+			C.info("Fellowship: telling %s \"xp\" to join their fellowship (%d m off).", name, math.floor(p:distance() or 0))
+			C.type("/tell " .. name .. ", xp")
+			C.wait_for(function() return fellowship() ~= nil or (stop ~= nil and stop()) end, F.ASK_WAIT)
+		end
+	end
+	local f = fellowship()
+	if f ~= nil then
+		F.status = "In " .. tostring(f.name)
+		C.info("Fellowship: in %s.", tostring(f.name))
+		return true
+	end
+	if n == 0 then
+		C.info("Fellowship: no one about to ask (or everyone asked in the last half hour).")
+	else
+		C.info("Fellowship: %d asked, no one took you in yet; hunting on alone.", n)
+	end
+	return false
+end
+
 -- Out of a fellowship (at login, when it ends, or since the last try): looked for again.
 local out_since = nil
 function F.tick()

@@ -171,12 +171,19 @@ function P.pet_out()
 end
 
 -- The monsters in pet range that their rows summon for, the highest priority first: each { o, row }.
+-- Only monsters in sight: one behind a wall (Tank, standing its ground, never fights it) was summoned for over and
+-- over, the pet unable to come out or to reach it. (A look along a line is costly: a few nearest only.)
+local SIGHT_LOOKS = 6
 function P.targets(meta_state)
-	local out = {}
+	local out, looks = {}, 0
+	local E = P.E
 	for _, o in __acx.ipairs(__acx.find({ monster = true, within = P.range(), sort = "distance" })) do
 		local row = monsters.match(o, meta_state)
-		if (row.priority or 1) >= 0 and (row.petdmg or "pauto") ~= "none" then
-			table.insert(out, { o = o, row = row })
+		if (row.priority or 1) >= 0 and (row.petdmg or "pauto") ~= "none" and looks < SIGHT_LOOKS then
+			looks = looks + 1
+			if E == nil or E.in_sight == nil or E.in_sight(o) then
+				table.insert(out, { o = o, row = row })
+			end
 		end
 	end
 	table.sort(out, function(a, b)

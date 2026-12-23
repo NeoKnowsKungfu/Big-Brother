@@ -46,5 +46,14 @@ ok(pet ~= nil, "the pet came out once turned from the wall")
 ok(next(P.refused) == nil, "an essence cooling down isn't written off for the session")
 ok(faced[1] ~= nil and math.abs(faced[1] - 90) < 1, "faces the monster before summoning: " .. tostring(faced[1]))
 ok(faced[2] ~= nil and math.abs(faced[2] - 270) < 1, "after Couldn't spawn, turns away from the wall: " .. tostring(faced[2]))
+-- The monster behind a wall (Sir Bellas's trip, 23 Dec: a Viamontian Tribune out of sight): no summon at all.
+P.forget();pet=nil;uses=0;cool_till=-1;faced={}
+P.E.in_sight=function(o) return false end
+for t = 200, 320 do now = t; P.step(nil, nil) end
+ok(uses == 0, "a monster out of sight isn't summoned for: " .. uses)
+ok(P.test(nil, nil) ~= nil, "the reason says why not: " .. tostring(P.test(nil, nil)))
+P.E.in_sight=function(o) return true end;P.forget()
+for t = 400, 410 do now = t; P.step(nil, nil) end
+ok(uses >= 1, "in sight: summoned")
 print(pass .. " pass, " .. fail .. " fail")
 os.exit(fail == 0 and 0 or 1)

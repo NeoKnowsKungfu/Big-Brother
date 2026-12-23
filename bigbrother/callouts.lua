@@ -140,6 +140,58 @@ function CO.match(text)
 	return nil
 end
 
+-- Starting words for a callout from a daily's or quest's name: what comes after its place ("Aimaru Fort: Darshmaul"
+-- is called "darshmaul"), and the name itself. Yours to change.
+function CO.words_for(name)
+	local out, seen = {}, {}
+	local function add(w)
+		w = low(trim(w))
+		w = string.gsub(w, "[,;]", " ")
+		w = trim(string.gsub(w, "%s+", " "))
+		if w ~= "" and not seen[w] then
+			seen[w] = true
+			out[#out + 1] = w
+		end
+	end
+	local after = string.match(tostring(name or ""), ":%s*(.+)$")
+	if after ~= nil then
+		add((string.gsub(after, "%b()", "")))
+	end
+	add((string.gsub(tostring(name or ""), "%b()", "")))
+	return table.concat(out, ", ")
+end
+
+-- A callout for a daily (`kind` "daily", `key` its Dailies key) or a quest (`kind` "quest", `key` its title on the
+-- Quests tab), made with starting words, or the one already made for it. Answers the callout, its place in the list
+-- and whether it is new.
+function CO.add(kind, key, name)
+	local c = CO.cfg()
+	for i, r in ipairs(c.rules) do
+		if (kind == "daily" and r.quest == nil and r.daily == key) or (kind == "quest" and r.quest == key) then
+			return r, i, false
+		end
+	end
+	local r = { on = true, name = tostring(name or key), words = CO.words_for(name or key), steps = "" }
+	if kind == "quest" then
+		r.quest = key
+	else
+		r.daily = key
+	end
+	c.rules[#c.rules + 1] = r
+	C.save()
+	CO.changed = true
+	return r, #c.rules, true
+end
+
+-- What a callout does, in words: its daily's name or its quest's title.
+function CO.what(r)
+	if r.quest ~= nil then
+		return "Quest: " .. r.quest
+	end
+	local e = require("quests").find(r.daily or "")
+	return e and e.name or tostring(r.daily or "")
+end
+
 -- Why a callout can't be answered now, or nil.
 function CO.blocked(r)
 	local Q = require("quests")
@@ -193,6 +245,40 @@ local function idle_for(seconds)
 	end
 end
 
+-- A quest from the Quests tab, done (in a task): its quest script, else a kill task as Lazy Mode does it. Answers
+-- whether it was done. (`CO.quest_entry`, set by the window, makes a quest a Lazy Mode task.)
+function CO.run_quest(title)
+	local RQ, QS, SO, Z, Q = require("retail"), require("qscript"), require("society"), require("lazy"), require("quests")
+	local q = nil
+	for _, it in ipairs(RQ.list or {}) do
+		if it.title == title then
+			q = it
+		end
+	end
+	if q == nil then
+		CO.say("%s isn't in the Quests tab's list.", title)
+		return false
+	end
+	local s = SO.mine()
+	if QS.find(title, s and s.name or C.S.so_join or C.S.so_society) ~= nil then
+		local good, ok = pcall(SO.go_quest, title)
+		return good and ok ~= false
+	end
+	if q.tags ~= nil and q.tags.kill and CO.quest_entry ~= nil then
+		local e = CO.quest_entry(q)
+		if e.npc == nil then
+			CO.say("%s: where its giver stands isn't known (Quests tab: go to them once and Save This Spot).", title)
+			return false
+		end
+		Z.start(Q, e)
+		task.sleep(2000)
+		idle_for(5)
+		return not Z.on
+	end
+	CO.say("%s has no quest script and isn't a kill task: give the callout its own steps.", title)
+	return false
+end
+
 -- Answers callout `r` (in a task): the daily done, then back where you were, hunting again if you were.
 function CO.answer(r, why)
 	local Q, Z, QS = require("quests"), require("lazy"), require("qscript")
@@ -213,7 +299,9 @@ function CO.answer(r, why)
 	local sc = CO.script(r)
 	local done = false
 	local began_at = os.clock()
-	if sc ~= nil then
+	if r.quest ~= nil and sc == nil then
+		done = CO.run_quest(r.quest)
+	elseif sc ~= nil then
 		QS.fight_all = e ~= nil and Z.fight_for(e) or nil
 		local good, ok = pcall(QS.run, sc, 1)
 		QS.fight_all = nil
