@@ -118,7 +118,13 @@ function V.chain(place)
 		end
 	end
 	local best, used = nil, {}
-	local frontier = reach
+	-- (A round reaches from where the last one got to, a copy: reaching into the same table, a portal checked
+	-- before the one that leads to its landblock was marked used without being tried. "Portal to Facility Hub" comes
+	-- before "Portal to Town Network" by name, so the Facility Hub was never reached by /mp and the Town Network.)
+	local frontier = {}
+	for b, r in pairs(reach) do
+		frontier[b] = r
+	end
 	for _ = 1, HOPS do
 		local next_reach = {}
 		for i, p in ipairs(ports) do
@@ -127,6 +133,7 @@ function V.chain(place)
 			end
 			local r = frontier[p.from]
 			if r ~= nil and not used[p.k] then
+				used[p.k] = true
 				local s = r.s + TO_PORTAL
 				local chain = {}
 				for j, c in ipairs(r.chain) do
@@ -143,11 +150,6 @@ function V.chain(place)
 					reach[p.lands] = nr
 					next_reach[p.lands] = nr
 				end
-			end
-		end
-		for _, p in ipairs(ports) do
-			if frontier[p.from] ~= nil then
-				used[p.k] = true
 			end
 		end
 		frontier = next_reach
@@ -180,6 +182,39 @@ function V.town(place)
 		end
 	end
 	return name, best and best + RECALL + NETWORK
+end
+
+-- What Pyreal's plan would take, reckoned as Big Brother reckons its own ways: each walk at a walking pace, each
+-- recall and portal its usual time; the more of that and Pyreal's own figure. Pyreal plans with your recalls and
+-- the portals it knows, and put a low time on "/ls, then a 5.2 km run to a portal": taken on its word, the coin
+-- run and the John Loop ran off from your lifestone instead of /mp and the Town Network.
+function V.plan_seconds(plan)
+	local said = tonumber(plan and plan.seconds)
+	if said == nil then
+		return nil
+	end
+	local from, own = game.player.position, 0
+	for _, leg in ipairs(plan.legs or {}) do
+		local to = leg.to
+		if type(to) == "table" and to.position ~= nil then
+			to = to.position
+		end
+		if leg.kind == "walk" or leg.kind == "door" or leg.kind == "drop" then
+			local s = (to ~= nil and from ~= nil) and walk_far(from, to) or nil
+			if s == nil then
+				return said
+			end
+			own = own + s
+		elseif leg.kind == "recall" then
+			own = own + RECALL
+		else
+			own = own + 10
+		end
+		if to ~= nil then
+			from = to
+		end
+	end
+	return math.max(said, own)
 end
 
 -- The ways to a better place to start from, the quickest first: names of HUB's, or portals the player has
@@ -817,7 +852,7 @@ function V.to_rest(goal, place, stop)
 			tried.portal_recall, tried.ls_spell = true, true
 		end
 		local hubs, better = V.hubs(goal, tried)
-		local seconds = ok and type(plan) == "table" and tonumber(plan.seconds) or nil
+		local seconds = ok and type(plan) == "table" and V.plan_seconds(plan) or nil
 		-- (A recall known to land near counts as soon as it is a fifth quicker; other ways must be much quicker.)
 		local recall_first = hubs[1] == "ls_spell" or hubs[1] == "portal_recall"
 		-- Learned portals known to land there are taken as soon as they're a fifth quicker.
@@ -830,7 +865,9 @@ function V.to_rest(goal, place, stop)
 		if detour and #hubs > 0 and better < seconds then
 			C.info("Travel: the walk (about %d minutes) is long for the distance; trying the quicker ways first.", math.ceil(seconds / 60))
 		end
-		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds * 0.6) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8)
+		-- A walk of more than LONG: the Marketplace (or another recall) as soon as that's quicker at all. With every
+		-- way reckoned honestly, /mp is the start of almost any long trip.
+		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8)
 			or (here_chain and better < seconds * 0.95) or (detour and better < seconds))) then
 			local portals = 0
 			for _, leg in ipairs(plan.legs or {}) do

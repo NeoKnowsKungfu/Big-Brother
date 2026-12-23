@@ -1702,5 +1702,20 @@ do local V=require("travel");local ofi=game.world.first
 local far=O{id=5201,name="Portal to Town Network",class="Portal"};far.distance=function() return 5300 end
 game.world.first=function(w,f) if f.name_contains=="Town Network" then if f.within==nil or f.within>=5300 then return far end return nil end return ofi(w,f) end
 ok(V.network_portal()==nil,"travel: a Town Network portal 5.3 km off isn't taken (/mp first, its portal behind the drop)");game.world.first=ofi end
+-- The coin run and the John Loop from the cows lifestone, with Madoshi's own 152 portals (his 23:13 report): Pyreal
+-- planned "/ls, then a 5.2 km run to a portal" at a low time, and it was taken over /mp and the Town Network
+do local V=require("travel");local Pr=require("portals");local Cr=require("core");local ol,opl=Pr.list,game.player
+local list={};for line in io.lines(ROOT.."/tests/madoshi-portals.txt") do local k=Pr.parse(line);if k then list[#list+1]=k end end
+Pr.list=function() return list end
+game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=328597547,x=128.3,y=71.7,z=0} elseif k=="level" then return 184 end return ME[k] end})
+Cr.S.lifestone={cell=328597547,x=128.303,y=71.687,z=0.005};Cr.S.ls_tie={cell=3813998635,x=133.96,y=68.511,z=7.714}
+-- Pyreal's plan: /ls (here already), then 5.2 km of running, then a portal; it says 200 seconds
+local plan={seconds=200,legs={{kind="recall",to={cell=328597547,x=128.3,y=71.7,z=0}},{kind="walk",to={cell=0x2E960001,x=100,y=70,z=0}},{kind="portal",to={cell=0xC6A90009,x=46.8,y=4.2,z=42}}}}
+local own=V.plan_seconds(plan);ok(own>1000,"travel: a plan with a 5.2 km run is reckoned as one (Pyreal said 200 s): "..math.floor(own).." s")
+for _,g in ipairs({{"John",{cell=3332964372,x=70.69,y=80.52,z=42.01}},{"the Facility Hub's Tusker Burrow portal",{cell=2315387160,x=71.69,y=-31.67,z=-12.05}}}) do
+local hubs,better=V.hubs(g[2],{});local first=hubs[1];local words=type(first)=="table" and V.chain_words(first) or tostring(first)
+ok(better<own*0.6 and (first=="network" or (type(first)=="table" and words:find("^/mp")~=nil)),"travel: to "..g[1]..", /mp and the Town Network first ("..words..", "..math.floor(better).." s), not the run")
+end
+Pr.list,game.player=ol,opl end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
