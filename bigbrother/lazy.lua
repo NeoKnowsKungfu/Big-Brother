@@ -296,17 +296,42 @@ function Z.patrol(monster)
 	return Z.patrolling
 end
 local function end_patrol()
-	if Z.patrolling then
+	local R = require("rynth")
+	if Z.patrolling or (R.on() and R.dunhunt) then
 		Z.patrolling = false
 		pcall(function() require("qscript").end_patrol() end)
 	end
 end
 -- While the patrol is on: still on? (Gone off, Tank hunts instead, as quest steps do.)
 local patrol_looked = 0
+local still_at, still_pos = nil, nil
 local function patrol_still(monster)
 	if Z.patrolling and os.clock() - patrol_looked > 10 then
 		patrol_looked = os.clock()
 		Z.patrolling = require("qscript").patrol_check(monster or "the task") == true
+		-- Gone off: back on (the dungeon is where the patrol is wanted).
+		if not Z.patrolling and require("qscript").in_dungeon() then
+			C.info("Lazy Mode: the dungeon patrol was off; turning it back on.")
+			Z.patrol(monster)
+		end
+	end
+	-- Watchdog: on, but standing still with nothing to fight for 20 seconds: what RynthAI says, and the patrol on again.
+	if Z.patrolling then
+		local p = game.player.position
+		local moved = p ~= nil and (still_pos == nil or require("qscript").dist(p, still_pos) > 2)
+		local h = game.player.health
+		if moved or require("qscript").foe_at_hand(25) ~= nil then
+			still_at, still_pos = os.clock(), p
+		elseif still_at ~= nil and os.clock() - still_at > 20 then
+			still_at, still_pos = os.clock(), p
+			local R = require("rynth")
+			C.say("Lazy Mode: standing still 20 seconds with the patrol on. RynthAI says: %s. Starting it again.", R.describe())
+			if R.on() then
+				R.dungeon_hunt_again()
+			else
+				Z.patrol(monster)
+			end
+		end
 	end
 	return Z.patrolling
 end
@@ -375,8 +400,13 @@ function Z.boss(Q, e, mine)
 	while not stopped(mine) do
 		task.sleep(1000)
 		local patrolling = patrol_still(e.person)
-		if seek ~= nil and not patrolling and carried(e.boss) <= had then
+		-- (In a dungeon with RynthAI hunting, its dungeon hunt finds him: no walks of Big Brother's beside it.)
+		local rynth_inside = require("rynth").on() and QSx.in_dungeon()
+		if seek ~= nil and not patrolling and not rynth_inside and carried(e.boss) <= had then
 			pcall(seek)
+		end
+		if stopped(mine) then
+			break
 		end
 		-- His corpse: the item taken from it (the patrol doesn't loot, and Tank isn't hunting while it roams).
 		if carried(e.boss) <= had and e.person ~= nil and QSx.foe_at_hand(12) == nil then
@@ -419,6 +449,8 @@ function Z.boss(Q, e, mine)
 			return
 		end
 	end
+	-- Stopped (Lazy Mode off, Cancel All): RynthAI's dungeon hunt ends with it.
+	end_patrol()
 end
 
 function Z.start(Q, e, again)
@@ -557,7 +589,7 @@ function Z.start(Q, e, again)
 		while not stopped(mine) and Z.done_line == nil do
 			task.sleep(1000)
 			local patrolling = patrol_still(Z.task and Z.task.monster or e.name)
-			if seek ~= nil and not patrolling and C.job == nil and C.tank.mode == "hunting" then
+			if seek ~= nil and not patrolling and not (require("rynth").on() and require("qscript").in_dungeon()) and C.job == nil and C.tank.mode == "hunting" then
 				pcall(seek)
 			end
 			-- Kept near the kill spot: walked back to it once well away for a while.

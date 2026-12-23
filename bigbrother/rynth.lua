@@ -66,11 +66,12 @@ function R.wanted()
 	if R.mode == "hunting" then
 		w.combat = true
 		w.loot = looting()
-		-- In a dungeon, RynthAI patrols its rooms and finds the monsters; outside, it fights what comes within its
-		-- range where you hunt.
-		w.combat_roam = in_dungeon()
-		-- Outside, a route chosen on the Hunt tab: RynthAI hunts along it (Hunting a route).
-		w.combat_route = not w.combat_roam and route() ~= nil and R.route_loaded == route()
+		-- In a dungeon, RynthAI's dungeon hunt (/ra dunhunt) walks to the monsters and the rooms not seen yet; it is
+		-- started below, not by Hunting an area (switched on alone, that left you standing: "No monster in range to
+		-- fight"; and Pyreal runs it or a route, one at a time). Outside, it fights what comes within its range where
+		-- you hunt, or along the route chosen on the Hunt tab (Hunting a route).
+		w.combat_roam = false
+		w.combat_route = not in_dungeon() and route() ~= nil and R.route_loaded == route()
 	end
 	if R.paused then
 		for k in pairs(MOVES) do
@@ -114,7 +115,8 @@ function R.apply()
 	if refused ~= nil then
 		C.say("RynthAI wouldn't start %s.", refused)
 	end
-	return refused
+	local dh = R.dungeon_hunt()
+	return refused or dh
 end
 
 -- What RynthAI is doing, in words: its fight's line, else its patrol's, else the mode.
@@ -129,6 +131,68 @@ local function doing()
 		end
 	end
 	return R.paused and "Paused" or R.mode == "hunting" and "Hunting" or R.mode == "monitoring" and "Monitoring" or "Idle"
+end
+
+-- A bot's command word for RynthAI (/ra dunhunt start): answers ok, and what it said.
+local function say_word(line)
+	local ok, B = pcall(require, "dereth.botwords")
+	if not ok or B == nil or B.run == nil then
+		return false, "this Pyreal can't take " .. line
+	end
+	local said, failed = nil, false
+	pcall(B.run, line, { note = function(text, bad) said, failed = text, bad end })
+	return not failed, said
+end
+-- RynthAI's dungeon hunt, on while hunting in a dungeon (not paused), off otherwise. Answers why it wouldn't start.
+R.dunhunt = false
+function R.dungeon_hunt()
+	local want = R.mode == "hunting" and not R.paused and in_dungeon()
+	if want and not R.dunhunt then
+		local ok, said = say_word("/ra dunhunt start")
+		R.dunhunt = ok
+		R.dunhunt_said = said
+		if not ok then
+			C.say("RynthAI wouldn't hunt the dungeon: %s", tostring(said))
+			return tostring(said)
+		end
+	elseif not want and R.dunhunt then
+		say_word("/ra dunhunt stop")
+		R.dunhunt = false
+	end
+	return nil
+end
+-- Started again (the watchdog: standing still with it on).
+function R.dungeon_hunt_again()
+	if R.dunhunt then
+		say_word("/ra dunhunt stop")
+		R.dunhunt = false
+	end
+	return R.dungeon_hunt()
+end
+
+-- RynthAI's features as it shows them, in a line: each on, with its state and why (for the log and the watchdog).
+function R.describe()
+	local parts = {}
+	local run = nil
+	pcall(function() run = automation.engine().running() end)
+	parts[#parts + 1] = "automation " .. tostring(run or "?")
+	parts[#parts + 1] = "dungeon hunt " .. (R.dunhunt and "on" or "off") .. (R.dunhunt_said and (" (" .. tostring(R.dunhunt_said) .. ")") or "")
+	for _, key in ipairs({ "combat", "combat_roam", "combat_route", "loot", "vitals", "self_buff", "follow" }) do
+		local st = state_of(key)
+		if st ~= nil then
+			local bits = { (st.on and "on" or "off") }
+			for _, f in ipairs({ "state", "doing", "reason", "gate" }) do
+				if st[f] ~= nil and st[f] ~= "" and not (f == "gate" and st[f] == "allowed") then
+					bits[#bits + 1] = f .. " " .. tostring(st[f])
+				end
+			end
+			if type(st.holder) == "table" then
+				bits[#bits + 1] = "held by " .. tostring(st.holder.name or st.holder.plugin)
+			end
+			parts[#parts + 1] = key .. ": " .. table.concat(bits, ", ")
+		end
+	end
+	return table.concat(parts, "; ")
 end
 
 -- Big Brother's view of its engine, as Tank's bb_state gives it.
@@ -149,7 +213,11 @@ end
 -- doesn't answer (it goes to Tank).
 local DO = {}
 function DO.hunt()
-	R.mode, R.paused, R.why = "hunting", false, nil
+	-- (Paused for a job of Big Brother's under way: hunting resumes when it's done, not in the middle of it.)
+	R.mode, R.why = "hunting", nil
+	if C.job == nil then
+		R.paused = false
+	end
 	if route() ~= nil and R.route_loaded ~= route() and not in_dungeon() then
 		R.load_route(route())
 	end

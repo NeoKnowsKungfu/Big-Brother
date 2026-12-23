@@ -611,6 +611,8 @@ function Q.travel(place, what, who, journey, hunt, stop)
 	-- (One given to go_entry holds for whichever way it travels: by a portal it knows of, or straight there.)
 	stop = stop or Q.trip_stop
 	Q.trip_stop = nil
+	-- (Seen by the walk of a trip by a portal it knows of, too.)
+	Q.walk_stop = stop
 	local V = require("travel")
 	local arrived = false
 	-- How the last trip ended (Lazy Mode reads it: a trip that didn't get there isn't hunted at).
@@ -698,7 +700,7 @@ function Q.visit(e)
 			local go = function()
 				local ok, why = require("travel").learned(k)
 				if ok and place ~= nil and not C.cancelled and (word == nil or person(word) == nil) then
-					R.walk_to(function() return place end, function() return word ~= nil and person(word) ~= nil end, false, "Travel")
+					R.walk_to(function() return place end, function() return (word ~= nil and person(word) ~= nil) or (Q.walk_stop ~= nil and Q.walk_stop() == true) end, false, "Travel")
 				end
 				return ok, why
 			end

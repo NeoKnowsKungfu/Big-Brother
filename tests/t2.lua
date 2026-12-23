@@ -1538,20 +1538,20 @@ QSs.stopping=true;pump(3);QSs.stopping=false;game.inventory.open_container=nil
 game.world.find,game.world.first,game.inventory.items,items,require("tank").ask,Cs.ask_tank,nav.sight,QSs.walk,QSs.to_object=of,ofi,oinv,oitems,oask,oat,osight,owalk,oto
 game.world.get=function(_,id) for _,o in ipairs(W) do if o.id==id then return o end end end end
 -- In a dungeon (just through its portal): Pyreal's own patrol roams and fights at once, no walk to a spawn spot first
-do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false
+do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false;local oeng=C.S.engine;C.S.engine=require("rynth").TANK
 automation={state=function() return {gate="allowed"} end,set=function(k,v) set[k]=v end}
 QSp.walk=function() walked=true;return true end;require("tank").ask=function() return true,"ok" end
 POS={cell=0x57480110,x=40,y=-60,z=-24};local done=false
 task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="kill"});done=true end)
 pump(4);ok(set.combat==true and set.combat_roam==true and not walked,"dungeon: a kill step patrols with Pyreal at once (any of them counts; no walk to a spawn spot first)")
 QSp.stopping=true;pump(4);ok(done and set.combat_roam==false,"dungeon: the patrol ends with the step");QSp.stopping=false
-automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
+automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot;C.S.engine=oeng end
 do local QSf=require("qscript");local of=game.world.find;local list={O{id=4501,name="Mad's Elemental"}}
 game.world.find=function(_,f) if f.monster then return list end return {} end
 ok(QSf.foe_near(12)==nil,"your own pet isn't a monster at you (a step waited on it)")
 list[2]=O{id=4502,name="Female Tusker"};ok(QSf.foe_near(12)~=nil and QSf.foe_near(12).name=="Female Tusker","a monster beside your pet is");game.world.find=of end
 -- Pyreal refusing its patrol ({ ok = false, why }, not an error): said, and Tank hunts instead of standing there
-do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local hunts,roam_on=0,true
+do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local hunts,roam_on=0,true;local oeng=C.S.engine;C.S.engine=require("rynth").TANK
 automation={state=function() return {gate="allowed",on=roam_on,reason="the player took it over"} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end return {ok=true} end}
 QSp.walk=function() return true end;require("tank").ask=function(s,a) if s=="bb_do" and a.what=="hunt" then hunts=hunts+1 end return true,"ok" end
 POS={cell=0x57480110,x=40,y=-60,z=-24};LOG={};local done=false
@@ -1563,7 +1563,7 @@ automation={state=function() return {gate="allowed",on=roam_on,reason="the playe
 task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="kill"});done=true end)
 pump(4);ok(hunts==0 and has("patrolling the dungeon with Pyreal"),"dungeon: the patrol on, said");roam_on=false;pump(15);ok(has("patrol went off (the player took it over)") and hunts>=1,"dungeon: the patrol gone off partway: said, Tank hunts")
 QSp.stopping=true;pump(4);QSp.stopping=false
-automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot end
+automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot;C.S.engine=oeng end
 -- Male Tusker is not Female Tusker; Tusker Lodge is its own dungeon; a step never hunts in the wrong one
 do local QSn=require("qscript");local SKn=require("stalk")
 ok(QSn.name_has("Male Tusker","Male Tusker") and QSn.name_has("Corpse of Male Tusker","male tusker") and not QSn.name_has("Female Tusker","Male Tusker") and not QSn.name_has("Corpse of Female Tusker","Male Tusker") and not QSn.name_has("Female Tusker Tusk","Male Tusker Tusk"),"names: Male Tusker isn't in Female Tusker (or its corpse, or its tusk)")
@@ -1817,7 +1817,7 @@ ok(hunts==0 and not Z.on and has("didn't reach"),"Lazy Mode: Sir Bellas not reac
 if Z.on then Z.stop() end;pump(3)
 -- Setup 235's regression: in Bellas's dungeon travel says it didn't reach him; and inside a dungeon it's Pyreal's patrol
 -- (RynthAI) that roams to him and fights, as before, not Tank standing its ground. His gem taken from his corpse.
-local oauto,ofind2,oitems2,oto2,oinv2=automation,game.world.find,items,require("qscript").to_object,game.inventory.items;local aset={}
+local oauto,ofind2,oitems2,oto2,oinv2=automation,game.world.find,items,require("qscript").to_object,game.inventory.items;local aset={};local oeng=C.S.engine;C.S.engine=require("rynth").TANK
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 local bag={};game.inventory.items=function() return bag end
 POS={cell=0x00560120,x=140,y=-12,z=-34};hunts=0;LOG={};Z.start(Q,b);pump(20)
@@ -1835,7 +1835,7 @@ bag={};game.world.find=ofind2;CONTAINERS=nil;game.inventory.open_container=nil
 automation={state=function() return {gate="allowed",on=false} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end;return {ok=true} end}
 hunts=0;LOG={};Z.start(Q,b);pump(8);ok(hunts>=1 and has("Tank hunts instead"),"Lazy Mode: the patrol refused, Tank hunts him instead")
 Z.stop();pump(3)
-automation,game.world.find,items,game.inventory.items=oauto,ofind2,oitems2,oinv2;require("qscript").to_object=oto2;POS=opos
+automation,game.world.find,items,game.inventory.items=oauto,ofind2,oitems2,oinv2;require("qscript").to_object=oto2;POS=opos;C.S.engine=oeng
 Q.go_entry,require("tank").ask=og,oask;if Z.on then Z.stop() end;pump(3)
 local V=require("travel");local St=require("step");local Rr=require("restock");local oe,ow,oarr,otel=St.enter,Rr.walk_to,C.arrivals,C.teleporting;local walked=false
 St.enter=function() return false,"another portal stood in the way to the spot" end;Rr.walk_to=function() walked=true end
@@ -1859,15 +1859,36 @@ Rr.walk_to,PLAN,POS=ow,opl,opos;click("cancel_all");pump(5) end
 
 -- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
 -- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
-do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil
+do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
 POS={cell=0x57560108,x=10,y=10,z=0}
 V.to=function(place,stop) POS={cell=0x00560121,x=129,y=-210,z=-6};gave=stop;if stop~=nil and stop() then return true end;return false,"no way there is known from here" end
 LOG={};Z.start(Q,b);pump(25)
 ok((gave~=nil and gave()==true) or has("You are at Sir Bellas"),"Lazy Mode: Sir Bellas's trip ends once you're inside his dungeon")
-ok(Z.on and aset.combat_roam==true and not has("CMD /mp") and not has("didn't reach"),"Lazy Mode: inside the Augmentation Realm, Pyreal's patrol takes over (no /mp out again)")
-Z.stop();pump(3);V.to,POS,automation=ovto,opos,oauto end
+ok(Z.on and aset.combat==true and words[#words]=="/ra dunhunt start" and not aset.combat_roam and not has("CMD /mp") and not has("didn't reach"),"Lazy Mode: inside the Augmentation Realm, RynthAI's dungeon hunt starts (/ra dunhunt start) and fights; no /mp out again: "..tostring(words[#words]))
+-- The 06:19 report: an auto-deposit's pause stopped the patrol for good. Paused for a trip: its dungeon hunt stops; after, it starts again.
+local n=#words;task.spawn(function() C.run("a deposit",function() return nil end) end);pump(10)
+ok(words[n+1]=="/ra dunhunt stop" and words[n+2]=="/ra dunhunt start" and aset.combat==true,"engine: a deposit's pause stops RynthAI's dungeon hunt and starts it again after: "..tostring(words[n+1]).." / "..tostring(words[n+2]))
+-- Standing still 20 seconds with it on: started again (the watchdog), what RynthAI says logged.
+n=#words;LOG={};now=(now or 0)+40;pump(40)
+ok(words[n+1]=="/ra dunhunt stop" and words[n+2]=="/ra dunhunt start" and has("standing still 20 seconds"),"Lazy Mode: standing still with the dungeon hunt on: started again, and RynthAI's state said")
+Z.stop();pump(3);ok(words[#words]=="/ra dunhunt stop","Lazy Mode off: RynthAI's dungeon hunt stopped: "..table.concat(words," | ",math.max(1,#words-3)).." mode "..tostring(R.mode))
+package.loaded["dereth.botwords"]=nil;C.S.engine=require("rynth").TANK;V.to,POS,automation=ovto,opos,oauto end
+
+-- RynthAI the engine, a tusk step in its dungeon: to the spot first, then RynthAI's dungeon hunt; a walk that can't be
+-- planned inside the right dungeon doesn't end the step.
+do local QSr=require("qscript");local R=require("rynth");local oa,ow,opos,ot=automation,QSr.walk,POS,require("tank").ask;local aset,words={},{}
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end}
+local oeng=C.S.engine;C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+QSr.walk=function() return false,"no way planned to that spot inside the dungeon (you're in it)" end
+POS={cell=0x57480110,x=40,y=-60,z=-24};LOG={};local r,why;local done=false
+task.spawn(function() r,why=QSr.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
+pump(6)
+ok(not done and words[#words]=="/ra dunhunt start" and aset.combat==true and has("RynthAI is hunting Female Tusker"),"tusk step, RynthAI: in its dungeon, RynthAI's dungeon hunt takes over from the spot (a walk that couldn't be planned there didn't end the step): "..tostring(words[#words]))
+QSr.stopping=true;pump(6);QSr.stopping=false;ok(words[#words]=="/ra dunhunt stop","tusk step, RynthAI: its dungeon hunt ends with the step")
+package.loaded["dereth.botwords"]=nil;C.S.engine=oeng;automation,QSr.walk,POS,require("tank").ask=oa,ow,opos,ot end
 
 -- The Abandoned Mine's room of portals (23 Dec 05:21): Big Brother's own way into the Augmentation Realm went through
 -- Path of the Blind. Pyreal's journey goes first now: it walks to the portal and uses it.
@@ -1899,7 +1920,9 @@ ok(C.tank.mode=="hunting" and Tt.mode()=="hunting" and Tt.hunt_label()=="Stop Hu
 local during=nil;task.spawn(function() C.run("a trip",function() during={combat=on.combat,loot=on.loot,vitals=on.vitals};return nil end) end);pump(10)
 ok(during and during.combat==false and during.loot==false and during.vitals==true and on.combat and on.loot,"engine: paused for Big Brother's trip (RynthAI's fighting and looting off, heals on), and back on after")
 -- In a dungeon: RynthAI patrols it.
-POS={cell=0x5C450140,x=29,y=-70,z=-12};LOG={};Tt.ask("bb_do",{what="hunt"});ok(on.combat_roam==true,"engine: in a dungeon, RynthAI patrols its rooms")
+local dw={};package.loaded["dereth.botwords"]={run=function(line,o) dw[#dw+1]=line;return true end}
+POS={cell=0x5C450140,x=29,y=-70,z=-12};LOG={};Tt.ask("bb_do",{what="hunt"});ok(dw[#dw]=="/ra dunhunt start" and on.combat and not on.combat_roam,"engine: in a dungeon, RynthAI's dungeon hunt walks to the monsters")
+package.loaded["dereth.botwords"]=nil
 -- Monitor, then stop.
 Tt.ask("bb_do",{what="monitor"});ok(not on.combat and not on.combat_roam and on.vitals and on.self_buff,"engine: monitoring: heals and buffs only")
 Tt.ask("bb_do",{what="stop"});ok(not on.vitals and not on.self_buff and not on.combat,"engine: stopped: everything Big Brother turned on is off")

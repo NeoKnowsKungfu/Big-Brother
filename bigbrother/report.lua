@@ -83,6 +83,14 @@ function Rp.collect()
 	end
 	task.sleep(0)
 
+	head("Hunting engine")
+	do
+		local R = require("rynth")
+		add(string.format("Engine: %s (chosen: %s); Big Brother's mode for it: %s%s", R.name(), tostring(C.S.engine or R.RYNTH), tostring(R.mode), R.paused and ", paused" or ""))
+		if R.available() then
+			add("RynthAI: " .. R.describe())
+		end
+	end
 	head("Tank")
 	add("As Big Brother last heard: " .. show(C.tank))
 	local ok, log = T.ask("bb_log", { lines = 200 })

@@ -579,6 +579,22 @@ function QS.inside_of(at)
 		and math.floor(p.cell / 0x10000) == math.floor(at.cell / 0x10000)
 end
 function QS.patrol_on(why_for, again)
+	-- RynthAI as the engine: the patrol is the engine hunting in a dungeon (combat and its dungeon patrol on, with
+	-- heals, buffs and looting). One switched on beside it was switched off by the engine at the next pause for an
+	-- auto-deposit, and not back: you stood there.
+	local R = require("rynth")
+	if R.on() then
+		local ok, said = R.call("bb_do", { what = "hunt" })
+		if not ok or not R.dunhunt then
+			local why = not ok and tostring(said) or tostring(R.dunhunt_said or "its dungeon hunt didn't start")
+			C.say("Quest script: RynthAI wouldn't patrol the dungeon (%s).", why)
+			return false, why
+		end
+		if not again then
+			C.say("Quest script: RynthAI is patrolling the dungeon for %s.", why_for)
+		end
+		return true
+	end
 	local st = nil
 	pcall(function() st = automation.state("combat_roam") end)
 	if st ~= nil and st.gate == "not_allowed" then
@@ -617,6 +633,18 @@ function QS.patrol_on(why_for, again)
 end
 -- Whether Pyreal's patrol is still on; when it isn't, why (said once), and Tank hunts instead.
 function QS.patrol_check(part)
+	local R = require("rynth")
+	if R.on() then
+		-- Paused while Big Brother moves you (a deposit, a corpse): not off; it starts again after.
+		if R.paused then
+			return true
+		end
+		-- (Its dungeon hunt: on while the engine hunts there.)
+		if R.mode == "hunting" and not R.dunhunt then
+			R.dungeon_hunt()
+		end
+		return R.dunhunt == true
+	end
 	local st = nil
 	pcall(function() st = automation.state("combat_roam") end)
 	if type(st) == "table" and st.on == false then
@@ -849,7 +877,8 @@ QS.seeker = seeker
 function DO.kill(s)
 	if s.at ~= nil and not QS.inside_of(s.at) then
 		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and monster_like(s.a, 40) ~= nil end, s.a)
-		if not ok and not (QS.in_place(s.at) and monster_like(s.a, 60) ~= nil) then
+		-- (In the right dungeon, short of the spot: the patrol takes it from here.)
+		if not ok and not (QS.in_place(s.at) and (monster_like(s.a, 60) ~= nil or QS.inside_of(s.at))) then
 			return false, why
 		end
 	end
@@ -875,8 +904,12 @@ function DO.kill(s)
 	-- Where they're placed known (the game's data, or spots you saved): straight round those, as a tusk's. A boss
 	-- stands in one place; patrolling the whole dungeon for it was the long way round.
 	local kspots, known = QS.spots_for(s.a, s.at)
-	local patrol = not known and QS.in_dungeon() and QS.patrol_on(s.a) == true
-	if known then
+	local rynth = require("rynth").on() and QS.in_dungeon()
+	local patrol = (not known or rynth) and QS.in_dungeon() and QS.patrol_on(s.a) == true
+	if known and patrol then
+		tell("RynthAI is hunting %s%s, from where they stand.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
+		T().ask("bb_do", { what = "target", monster = s.a, on = true })
+	elseif known then
 		tell("hunting %s%s where they stand (%d spot%s).", s.a, s.n > 1 and (" (" .. s.n .. ")") or "", #kspots, #kspots == 1 and "" or "s")
 		T().ask("bb_do", { what = "target", monster = s.a, on = true })
 		T().ask("bb_do", { what = "hunt" })
@@ -939,7 +972,8 @@ function DO.collect(s)
 	if spot then
 		-- Straight to where the ones with the item stand (fighting whatever comes at you on the way).
 		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
-		if not ok and not (QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 30) then
+		-- (In the right dungeon, short of the spot: the patrol takes it from here.)
+		if not ok and not (QS.in_place(s.at) and (QS.dist(game.player.position, s.at) <= 30 or QS.inside_of(s.at))) then
 			if not QS.in_place(s.at) then
 				local here = "somewhere else"
 				pcall(function() here = require("stalk").where() end)
@@ -958,8 +992,14 @@ function DO.collect(s)
 		pcall(function() here = require("stalk").where() end)
 		return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.b, here)
 	end
-	local patrol = not spot and QS.in_dungeon() and QS.patrol_on(s.b) == true
-	if spot then
+	-- RynthAI the engine: in the dungeon (you were walked to the spot first, so the ones with it are nearest), its
+	-- dungeon hunt takes it from there; Big Brother's own walks round the spots would fight it for the character.
+	local rynth = require("rynth").on() and QS.in_dungeon()
+	local patrol = (not spot or rynth) and QS.in_dungeon() and QS.patrol_on(s.b) == true
+	if spot and patrol then
+		tell("RynthAI is hunting %s for %d %s, from where the ones with it spawn.", s.b, s.n, s.a)
+		T().ask("bb_do", { what = "target", monster = s.b, on = true })
+	elseif spot then
 		tell("hunting %s for %d %s where the ones with it spawn.", s.b, s.n, s.a)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
 		T().ask("bb_do", { what = "hunt" })
@@ -1349,6 +1389,14 @@ function QS.run(sc, from, upto)
 end
 -- The patrol off, and Pyreal's features as they were before it.
 function QS.end_patrol()
+	local R = require("rynth")
+	if R.on() then
+		-- (The engine back to heals and buffs; its fighting and patrol off.)
+		if R.mode == "hunting" then
+			R.call("bb_do", { what = "monitor" })
+		end
+		return
+	end
 	local PA = require("pyauto")
 	pcall(function()
 		automation.set("combat_roam", false)
