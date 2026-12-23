@@ -1031,15 +1031,26 @@ function DO.collect(s)
 				todo[#todo + 1] = o
 			end
 		end
-		-- Not while something is still at you: the fight first, the corpses wait (they last).
-		if #todo > 0 and foe_at_hand(20) == nil then
-			-- (The patrol off while the corpses are walked to and opened: it would walk off with you.)
-			if patrol then
+		-- Not while something is still at you: the fight first, the corpses wait (they last). With RynthAI hunting
+		-- there's always another monster in sight in a tusker dungeon and it fights on, so: only one right on you
+		-- waits the corpses (10 m), and RynthAI is paused while they're opened (its fighting, looting and dungeon
+		-- hunt), then started again. (Its Auto-Loot opened them by your loot profile, which has no tusk; and waiting
+		-- for no monster within 20 m, Big Brother never looked: the tusk was left.)
+		local R = require("rynth")
+		local rynth = R.on() and R.mode ~= "stopped"
+		if #todo > 0 and foe_at_hand(rynth and 10 or 20) == nil then
+			local paused = false
+			if rynth then
+				local okp, did = R.call("bb_pause")
+				paused = okp == true and did == true
+				task.sleep(800)
+			elseif patrol then
+				-- (The patrol off while the corpses are walked to and opened: it would walk off with you.)
 				QS.end_patrol()
 				task.sleep(1000)
 			end
 			for _, o in ipairs(todo) do
-				if QS.stopping or held(s.a) >= s.n or foe_at_hand(12) ~= nil then
+				if QS.stopping or held(s.a) >= s.n or foe_at_hand(rynth and 5 or 12) ~= nil then
 					break
 				end
 				-- This corpse, by its id: by its name it was the nearest of that name every time (all "Corpse of
@@ -1054,7 +1065,10 @@ function DO.collect(s)
 					looked[o.id] = (looked[o.id] == nil) and false or true
 				end
 			end
-			if held(s.a) < s.n and not QS.stopping then
+			if paused then
+				-- RynthAI on again: hunting on (and its dungeon hunt), or as it was if the step is done.
+				R.call("bb_resume")
+			elseif held(s.a) < s.n and not QS.stopping then
 				if patrol then
 					patrol = QS.patrol_on(s.b, true) == true
 				end
@@ -1078,7 +1092,25 @@ function DO.collect(s)
 	return true
 end
 
+local loot_step
+-- A loot step: RynthAI (hunting) paused while the corpse is reached and opened, and started again after.
 function DO.loot(s)
+	local R = require("rynth")
+	local paused = false
+	if R.on() and R.mode ~= "stopped" then
+		local okp, did = R.call("bb_pause")
+		paused = okp == true and did == true
+	end
+	local ok, a, b = pcall(loot_step, s)
+	if paused then
+		R.call("bb_resume")
+	end
+	if not ok then
+		error(a, 0)
+	end
+	return a, b
+end
+loot_step = function(s)
 	if QS.in_pack(s.a) ~= nil then
 		return true
 	end

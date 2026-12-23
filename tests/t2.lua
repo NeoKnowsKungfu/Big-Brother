@@ -1890,6 +1890,33 @@ ok(not done and words[#words]=="/ra dunhunt start" and aset.combat==true and has
 QSr.stopping=true;pump(6);QSr.stopping=false;ok(words[#words]=="/ra dunhunt stop","tusk step, RynthAI: its dungeon hunt ends with the step")
 package.loaded["dereth.botwords"]=nil;C.S.engine=oeng;automation,QSr.walk,POS,require("tank").ask=oa,ow,opos,ot end
 
+-- The 06:49 report: RynthAI fighting Devastators on and on (always one in sight), its Auto-Loot opening corpses by a
+-- profile with no tusk, and the quest step never looking. Now RynthAI is paused, the corpse opened, the tusk taken,
+-- and RynthAI started again.
+do local QSd=require("qscript");local R=require("rynth");local Cc=require("core");local oa,ow,opos,oto=automation,QSd.walk,POS,QSd.to_object
+local of,oinv,oitems,oget=game.world.find,game.inventory.items,items,game.world.get;local aset={};local pack={}
+automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;L("RA "..k.."="..tostring(v));return {ok=true} end}
+package.loaded["dereth.botwords"]={run=function(line,o) L("WORD "..line);return true end}
+local oeng=C.S.engine;C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+local dev=O{id=7901,name="Devastator",_d=15};dev.position={cell=0x59490103,x=20,y=-90,z=-24}
+local body=O{id=7902,name="Corpse of Devastator",_d=3};body.position={cell=0x59490103,x=11,y=-90,z=-24};CONTAINERS={[7902]=true}
+local tusk={id=7903,name="Devastator Tusk",container=7902}
+game.world.find=function(_,f) if f.container then return f.container==7902 and game.inventory.open_container==7902 and {tusk} or {} end
+ if f.monster then return (f.within or 999)>=15 and {dev} or {} end;if f.name_contains and ("Corpse of Devastator"):find(f.name_contains,1,true) then return {body} end;return {} end
+game.world.get=function(_,id) if id==7902 then return body end;if id==7901 then return dev end end
+game.inventory.items=function() return pack end
+items=setmetatable({move=function(id) return P(.3,function() if id==7903 then pack[#pack+1]={id=7903,name="Devastator Tusk"};L("TOOK tusk") end;return true end) end},{__index=oitems})
+QSd.walk=function() return true end;QSd.to_object=function(o) return o end
+POS={cell=0x59490103,x=10,y=-90,z=-24};LOG={};local r,done
+task.spawn(function() r=QSd.DO.collect({op="collect",a="Devastator Tusk",b="Devastator",n=1,at={cell=0x59490103,x=10.27,y=-89.9,z=-23.99},line="collect"});done=true end)
+pump(30)
+ok(r==true and #pack==1,"tusk step, RynthAI: a Devastator 15 m off fighting on, its corpse looted and the tusk taken anyway: "..tostring(r))
+local i_off,i_took,i_on=nil,nil,nil;for i,l in ipairs(LOG) do if l=="RA combat=false" and not i_off then i_off=i end;if l=="TOOK tusk" then i_took=i end;if l=="RA combat=true" and i_took then i_on=i_on or i end end
+ok(i_off~=nil and i_took~=nil and i_off<i_took,"tusk step, RynthAI: paused (its fighting off) before the corpse was opened")
+QSd.stopping=true;pump(6);QSd.stopping=false;R.call("bb_do",{what="stop"});R.paused=false
+package.loaded["dereth.botwords"]=nil;C.S.engine=oeng;CONTAINERS=nil;game.inventory.open_container=nil
+automation,QSd.walk,POS,QSd.to_object=oa,ow,opos,oto;game.world.find,game.inventory.items,items,game.world.get=of,oinv,oitems,oget end
+
 -- The Abandoned Mine's room of portals (23 Dec 05:21): Big Brother's own way into the Augmentation Realm went through
 -- Path of the Blind. Pyreal's journey goes first now: it walks to the portal and uses it.
 do local V=require("travel");local St=require("step");local opos,ont,oe=POS,nav.path_to,St.enter;local entered=false
