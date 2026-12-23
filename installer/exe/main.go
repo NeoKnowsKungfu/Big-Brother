@@ -7,11 +7,13 @@ import (
 	"bufio"
 	"bytes"
 	_ "embed"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 )
 
@@ -21,16 +23,117 @@ var payload []byte
 // Set at build time.
 var setupNumber = "0"
 
+// The logo: the watching eye over the name. Original art (nothing from the game's own emblem).
+var eye = `                      _.-'''''''-._
+                  .-'` + "`" + `    .---.    ` + "`" + `'-.
+                .'       / .-. \       '.
+               <        | ( @ ) |        >
+                '.       \ '-' /       .'
+                  '-._    '---'    _.-'
+                      ` + "`" + `'--.....--'` + "`" + ``
+
+var letters = `   ____  _         ____            _   _
+  | __ )(_) __ _  | __ ) _ __ ___ | |_| |__   ___ _ __
+  |  _ \| |/ _` + "`" + ` | |  _ \| '__/ _ \| __| '_ \ / _ \ '__|
+  | |_) | | (_| | | |_) | | | (_) | |_| | | |  __/ |
+  |____/|_|\__, | |____/|_|  \___/ \__|_| |_|\___|_|`
+
+const (
+	tagPad  = `           |___/              `
+	tagline = "always watching your back"
+	rule    = "  ─────────────────────────────────────────────────────────────────────────"
+)
+
+var colour = false
+
+// Text in an ANSI colour, when the console takes colours.
+func paint(code, text string) string {
+	if !colour {
+		return text
+	}
+	return "\x1b[" + code + "m" + text + "\x1b[0m"
+}
+
+const (
+	cyan   = "96"
+	white  = "97"
+	grey   = "90"
+	green  = "92"
+	yellow = "93"
+	red    = "91"
+)
+
 func pause() {
-	fmt.Print("\nPress Enter to close this window.")
+	fmt.Print("\n   " + paint(grey, "Press Enter to close.") + " ")
 	bufio.NewReader(os.Stdin).ReadString('\n')
 }
 
+func help() {
+	fmt.Println("   " + paint(grey, "Help: CyberChrist on Discord"))
+}
+
 func fail(format string, a ...interface{}) {
-	fmt.Printf("\n"+format+"\n", a...)
-	fmt.Println("Take a screenshot of this window and send it to CyberChrist on Discord.")
+	fmt.Println()
+	fmt.Println("   " + paint(red, "×  "+fmt.Sprintf(format, a...)))
+	fmt.Println("   " + paint(grey, "Take a screenshot of this window and send it to CyberChrist on Discord."))
 	pause()
 	os.Exit(1)
+}
+
+// The versions this setup carries, read from its own files.
+func versions() (bb, tank, pyreal string) {
+	r, err := zip.NewReader(bytes.NewReader(payload), int64(len(payload)))
+	if err != nil {
+		return
+	}
+	read := func(name string) []byte {
+		for _, f := range r.File {
+			if f.Name == name {
+				if rc, err := f.Open(); err == nil {
+					b, _ := io.ReadAll(rc)
+					rc.Close()
+					return b
+				}
+			}
+		}
+		return nil
+	}
+	version := func(name string) string {
+		var j struct {
+			Release struct {
+				Version string `json:"version"`
+			} `json:"release"`
+		}
+		json.Unmarshal(read(name), &j)
+		return j.Release.Version
+	}
+	bb, tank = version("files/BigBrother.json"), version("files/Tank.json")
+	if m := regexp.MustCompile(`(?m)^\$PyrealVersion\s*=\s*'([^']+)'`).FindSubmatch(read("files/Setup.ps1")); m != nil {
+		pyreal = string(m[1])
+	}
+	return
+}
+
+func banner() {
+	fmt.Println()
+	fmt.Println(paint(cyan, eye))
+	fmt.Println(paint(white, letters))
+	fmt.Println(paint(white, "           |___/") + tagPad[16:] + paint(grey, tagline))
+	fmt.Println()
+	bb, tank, pyreal := versions()
+	parts := []string{"Setup " + setupNumber}
+	if bb != "" {
+		parts = append(parts, "Big Brother "+bb)
+	}
+	if tank != "" {
+		parts = append(parts, "Tank "+tank)
+	}
+	if pyreal != "" {
+		parts = append(parts, "Pyreal "+pyreal)
+	}
+	fmt.Println("  " + strings.Join(parts, paint(grey, "   ·   ")))
+	fmt.Println(paint(grey, rule))
+	fmt.Println()
 }
 
 func unpack(dir string) error {
@@ -77,17 +180,15 @@ func main() {
 			undo = true
 		}
 	}
-	fmt.Printf("Big Brother Setup %s\n\n", setupNumber)
-	fmt.Println("This installs or updates Tank and Big Brother for Pyreal.")
-	fmt.Println("Close Pyreal before you go on.")
-	fmt.Println()
+	colour = setupConsole("Big Brother Setup " + setupNumber)
+	banner()
 	if !undo {
-		fmt.Println("  I  Install or update Tank and Big Brother")
-		fmt.Println("  U  Undo: put your plugins back as they were before you first installed Big Brother")
+		fmt.Println("     " + paint(cyan, "[I]") + "  Install or update")
+		fmt.Println("     " + paint(cyan, "[U]") + "  Undo " + paint(grey, "–") + " put your plugins back as they were")
 		fmt.Println()
 		in := bufio.NewReader(os.Stdin)
 		for {
-			fmt.Print("Press I or U, then Enter: ")
+			fmt.Print("  Close Pyreal first, then press I or U and Enter:  ")
 			line, err := in.ReadString('\n')
 			line = strings.ToUpper(strings.TrimSpace(line))
 			if line == "I" || line == "" && err == nil {
@@ -118,13 +219,15 @@ func main() {
 	if undo {
 		args = append(args, "-Undo")
 	}
+	fmt.Println()
+	fmt.Println(paint(grey, rule))
 	cmd := exec.Command("powershell.exe", args...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	err := cmd.Run()
-	fmt.Println()
-	fmt.Println("README, the Loot Converter and the plugin files are kept in: " + dir)
 	if err != nil {
-		fail("Setup stopped: %v", err)
+		fmt.Println("   " + paint(grey, "The setup's files (README, the Loot Converter) are in "+dir))
+		fail("Setup didn't finish.")
 	}
+	help()
 	pause()
 }
