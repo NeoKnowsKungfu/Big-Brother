@@ -93,7 +93,8 @@ end
 
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
-	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "mule_decide", "mule_full", "aug_told", "tink" }
+	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "mule_decide", "mule_full", "aug_told", "tink",
+	"pet_mastery" }
 
 local function defaults()
 	local s = {

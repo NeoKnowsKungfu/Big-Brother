@@ -1778,7 +1778,10 @@ end
 -- The loot file, read while the Loot tab is open.
 local loot_at = -100
 local function refresh_loot()
-	if win:get("tabs").selected == PAGE.loot and C.tank.controls and os.clock() - loot_at >= 3 then
+	local sel = win:get("tabs").selected
+	-- The Hunt tab's Pets switch shows a Loot file tick: read once there too, or it showed off after every login.
+	local unread = X.info == nil or X.info.ticks == nil
+	if (sel == PAGE.loot or sel == PAGE.hunt and unread) and C.tank.controls and os.clock() - loot_at >= 3 then
 		loot_at = os.clock()
 		X.read()
 	end

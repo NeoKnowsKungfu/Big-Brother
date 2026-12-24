@@ -214,6 +214,21 @@ function SU.step()
 	return true
 end
 
+-- For Collect Logs: whether Big Brother summons now, and what it would summon from.
+function SU.describe()
+	local X = require("loot")
+	local devices, why = SU.devices()
+	local names = {}
+	for i = 1, math.min(3, #devices) do
+		names[i] = tostring(devices[i].name)
+	end
+	return string.format("Summons now: %s (RynthAI hunting and Summon pets on). Mastery picked: %s, read as %s. Pet out: %s. "
+		.. "Pet range %.0f m, %d monster(s) in it (needs %s). Essences: %s.",
+		tostring(SU.wanted()), tostring(X.summon_choice()), tostring(X.mastery_of(X.summon_choice())), tostring(SU.pet_out()),
+		SU.range(), #SU.targets(), tostring(value("PetMonsterDensity", 1)),
+		#devices > 0 and table.concat(names, ", ") or tostring(why))
+end
+
 C.spawn("summon", function()
 	while true do
 		task.sleep(SU.EVERY * 1000)

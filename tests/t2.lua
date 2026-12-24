@@ -2008,6 +2008,8 @@ do local X=require("loot");local SU=require("summon");local R=require("rynth");l
 local ofind,oitems,ouse,osight,ostate,otv,oskills=game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills
 X.set_choice("summon","Naturalist");X.choices.summon="my mastery"
 ok(C.S.pet_mastery=="Naturalist" and X.summon_choice()=="Naturalist","pets: the Mastery picked is kept in Big Brother's own settings: "..tostring(C.S.pet_mastery))
+-- 21:28: picked again after a relog: kept in the settings but dropped at login (no default, not in C.KEPT).
+C.load();X.choices.summon="my mastery";ok(C.S.pet_mastery=="Naturalist" and X.summon_choice()=="Naturalist","pets: the Mastery picked is kept between logins: "..tostring(C.S.pet_mastery))
 C.S.engine=nil;R.mode,R.paused="hunting",false;automation={state=function() return {gate="allowed",on=true} end,set=function() return {ok=true} end}
 T.values={SummonPets=true,PetMonsterDensity=1,PetRangeMode=0,AttackDistance=25/240};ME.skills={{name="Summoning",current=400}}
 local pet=false;local uses={}

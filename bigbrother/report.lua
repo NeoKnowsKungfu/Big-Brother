@@ -93,6 +93,8 @@ function Rp.collect()
 	end
 	head("Combat mode")
 	pcall(function() add(require("stance").describe()) end)
+	head("Summoning")
+	pcall(function() add(require("summon").describe()) end)
 	head("Anchored hunting")
 	pcall(function() add(require("anchor").describe()) end)
 	head("Tank")
