@@ -72,10 +72,118 @@ end
 
 -- When a loop is next due (os.time), or nil when it is off.
 function L.next_at(lp)
-	if not lp.on then
+	if not lp.on or lp.when == "ready" then
 		return nil
 	end
 	return (lp.last or 0) + math.floor((tonumber(lp.hours) or 20) * 3600)
+end
+
+-- "When ready" loops (lp.when == "ready"): instead of every so many hours, a loop runs once every quest in it is off
+-- its timer (fewer trips: the tusk timers come ready minutes apart). Before leaving a hunt it finishes the fight
+-- (nothing fighting or close, as Stay anchored's walk back waits for), or after L.CLEAR_WAIT seconds gets out by /mp
+-- (instant, no spell); after, back to where you were hunting, hunting again.
+L.MIN_GAP = 3600 -- a quest done less than this ago isn't ready, whatever an old reading of its timer says
+L.CLEAR_WAIT = 120
+L.ready_note = {}
+
+local function word_set(s)
+	local t, n = {}, 0
+	for w in string.gmatch(string.lower(tostring(s or "")), "%a+") do
+		if not t[w] then
+			t[w], n = true, n + 1
+		end
+	end
+	return t, n
+end
+-- The same words, in any order ("Tusker Crimsonback" is the game's "Crimsonback Tusker").
+local function same_words(a, b)
+	local x, nx = word_set(a)
+	local y, ny = word_set(b)
+	if nx ~= ny or nx == 0 then
+		return false
+	end
+	for w in pairs(x) do
+		if not y[w] then
+			return false
+		end
+	end
+	return true
+end
+
+-- The game's own timer for a quest script's pickup ("Tusk picked up from a Female Tusker."), found by the monster it's
+-- collected from: seconds left (0 or less: ready), or nil when the game shows none for it.
+function L.pickup_left(sc)
+	local from = nil
+	for _, st in ipairs(sc and sc.steps or {}) do
+		if st.op == "collect" and st.b ~= nil and st.b ~= "" then
+			from = st.b
+			break
+		end
+	end
+	if from == nil then
+		return nil
+	end
+	local Q = require("quests")
+	for _, h in ipairs({ false, true }) do
+		for _, e in ipairs(Q.list(h)) do
+			local who = string.match(string.lower(tostring(e.name or "")), "picked up from an? (.-)%.?$")
+			if who ~= nil and same_words(who, from) then
+				return tonumber(e.left) or 0
+			end
+		end
+	end
+	return nil
+end
+
+-- Seconds until one of a loop's quests is ready (0: now), or nil when it can't be done at all (not waited for).
+-- A quest script with no timer the game shows: ready the loop's hours after Big Brother last did it.
+function L.left_for(lp, name)
+	local now = os.time()
+	local done = lp.done and tonumber(lp.done[name]) or nil
+	local gap = done ~= nil and (done + L.MIN_GAP - now) or 0
+	local how, it = L.resolve(name)
+	local left
+	if how == "daily" then
+		left = it.ready and 0 or math.max(1, tonumber(it.left) or 3600)
+	elseif how == "script" then
+		left = L.pickup_left(it)
+		if left == nil then
+			left = done ~= nil and (done + math.floor((tonumber(lp.hours) or 20) * 3600) - now) or 0
+		end
+	else
+		return nil
+	end
+	return math.max(0, left, gap)
+end
+
+local function wait_text(s)
+	s = math.max(0, math.floor(s))
+	if s >= 3600 then
+		return string.format("%dh %dm", math.floor(s / 3600), math.floor(s % 3600 / 60))
+	end
+	return string.format("%dm", math.max(1, math.floor(s / 60)))
+end
+
+-- Whether every quest of a loop is ready: true or false, how many are, of how many, and the longest wait (seconds).
+function L.all_ready(lp)
+	local n, of, longest = 0, 0, 0
+	for _, name in ipairs(lp.items or {}) do
+		C.breathe(2)
+		local left = L.left_for(lp, name)
+		if left ~= nil then
+			of = of + 1
+			if left <= 0 then
+				n = n + 1
+			elseif left > longest then
+				longest = left
+			end
+		end
+	end
+	return of > 0 and n == of, n, of, longest
+end
+function L.ready_text(lp)
+	local all, n, of, longest = L.all_ready(lp)
+	return all and string.format("all %d ready", of) or string.format("%d of %d ready; all in %s", n, of, wait_text(longest))
 end
 
 local function busy()
@@ -166,8 +274,13 @@ function L.run_body(lp, why, was_mode, from)
 	C.save()
 	C.breathe(math.huge)
 	L.changed = true
-	local back = game.player.position
 	local was = was_mode or C.tank.mode
+	-- Back to the hunting spot after: the anchor, when hunting anchored (fights may have carried you off it).
+	local A = require("anchor")
+	local back = (was == "hunting" and A.spot ~= nil and C.S.anchor_on ~= false) and A.spot or game.player.position
+	if was == "hunting" and why == L.WHY_READY then
+		L.clear_first(lp)
+	end
 	if start > 1 then
 		L.say("%s (%s): carrying on from %d of %d, %s.", lp.name, why or "Run Now", start, #(lp.items or {}), tostring(lp.items[start]))
 	else
@@ -242,6 +355,8 @@ function L.run_body(lp, why, was_mode, from)
 			break
 		elseif ok then
 			done = done + 1
+			lp.done = lp.done or {}
+			lp.done[name] = os.time()
 		elseif L.stop_asked or C.cancelled then
 			-- (Stopped partway through it: it's where the next run carries on.)
 			finished = false
@@ -278,6 +393,60 @@ function L.run_body(lp, why, was_mode, from)
 	L.running, L.status = nil, nil
 	L.changed = true
 end
+
+-- Before a "when ready" loop leaves a hunt: the fight finished first, hunting on meanwhile (nothing fought or looted,
+-- nothing within 15 m, health 80% or more, not hit for 8 seconds: Stay anchored's test). Not done within
+-- L.CLEAR_WAIT seconds (cows come back fast): out by /mp, which is instant and no spell. Answers how it left.
+L.WHY_READY = "all ready"
+function L.clear_first(lp)
+	local A = require("anchor")
+	L.status = "finishing the fight first"
+	L.changed = true
+	local stop = os.clock() + L.CLEAR_WAIT
+	while os.clock() < stop and not L.stop_asked do
+		if not C.alive() then
+			return "dead"
+		end
+		if C.job == nil and A.engine_idle() and A.unsafe() == nil then
+			C.info("Loops: %s: nothing left to fight here; off to do it.", lp.name)
+			return "clear"
+		end
+		task.sleep(1000)
+	end
+	if L.stop_asked then
+		return "stopped"
+	end
+	L.say("%s: the fight didn't end in %d minutes; out by /mp.", lp.name, math.floor(L.CLEAR_WAIT / 60))
+	pcall(function() require("tank").ask("bb_do", { what = "monitor" }) end)
+	task.sleep(500)
+	local ok = C.recall(function() return C.type("/mp") end)
+	return ok and "mp" or "mp failed"
+end
+
+-- Once a minute: a "when ready" loop that's on, every quest in it ready, and Big Brother free, is run.
+function L.check_ready()
+	local c = C.S.loops
+	for _, lp in ipairs(type(c) == "table" and c.list or {}) do
+		if lp.on and lp.when == "ready" and L.running == nil then
+			local all = L.all_ready(lp)
+			L.ready_note[lp.name] = L.ready_text(lp)
+			L.changed = true
+			if all and busy() == nil then
+				L.running = lp.name
+				local was = C.tank.mode
+				C.spawn("loop", function() L.run(lp, L.WHY_READY, was) end)
+				return lp.name
+			end
+		end
+	end
+	return nil
+end
+C.spawn("loops_ready", function()
+	while true do
+		task.sleep(60000)
+		pcall(L.check_ready)
+	end
+end)
 
 -- The Marketplace's own hand-ins, by whom a quest's script gives to (Conquest's Marketplace, its back room off the
 -- main floor to the SW, as its wiki has it): the tusks to its Brighteyes, the pincers to Black Market Behdo.

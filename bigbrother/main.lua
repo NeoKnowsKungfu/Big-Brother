@@ -700,11 +700,12 @@ local PAGES = {
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
+				ui.toggle{ id = "lp_ready", text = "Run when every quest in it is ready (not every so many hours): finishes the fight first (or /mp after 2 minutes), then back to hunting", value = false },
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
-				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
+				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -1298,8 +1299,8 @@ local function refresh()
 		local rows = {}
 		for _, lp in ipairs(LP.cfg().list) do
 			local at = LP.next_at(lp)
-			rows[#rows + 1] = { lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), tostring(lp.hours or 20) .. " h",
-				LP.running == lp.name and "running" or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
+			rows[#rows + 1] = { lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
+				LP.running == lp.name and "running" or lp.when == "ready" and (lp.on and (LP.ready_note[lp.name] or "checks once a minute") or "") or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
 					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
 		end
 		set_rows("lp_list", #rows > 0 and rows or { { "", "No loops yet", "", "", "" } })
@@ -3812,6 +3813,15 @@ local CLICKS = {
 		lp.on = not lp.on
 		C.save()
 		LP.changed = true
+		if lp.on and lp.when == "ready" then
+			C.say("Loops: %s is on: it runs once every quest in it is ready (checked once a minute).", lp.name)
+			C.spawn("loops_ready_note", function()
+				LP.ready_note[lp.name] = LP.ready_text(lp)
+				LP.changed = true
+				C.say("Loops: %s: %s.", lp.name, LP.ready_note[lp.name])
+			end)
+			return
+		end
 		C.say("Loops: %s is %s.", lp.name, lp.on and string.format("on: every %s hours%s", tostring(lp.hours or 20),
 			LP.next_at(lp) <= os.time() and ", due now" or ", next " .. os.date("%m/%d %H:%M", LP.next_at(lp))) or "off")
 	end,
@@ -4167,6 +4177,7 @@ C.on("ui.selected", function(e)
 			set("lp_items", "value", typed.lp_items)
 			set("lp_hours", "value", typed.lp_hours)
 			set("lp_market", "value", lp.market ~= false)
+			set("lp_ready", "value", lp.when == "ready")
 		end
 		local opts = LP.start_options(lp)
 		SUP.lp_from = nil
@@ -4486,6 +4497,17 @@ on_changed = function(e)
 		set("qsp_info", "text", QS.spot_words(SUP.qsp_by and SUP.qsp_by[e.value]))
 	elseif id == "lp_from" then
 		SUP.lp_from = e.value
+	elseif id == "lp_ready" then
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select a loop first.")
+			set("lp_ready", "value", false)
+		else
+			lp.when = e.value == true and "ready" or nil
+			C.save()
+			LP.changed = true
+			C.say("Loops: %s runs %s.", lp.name, lp.when == "ready" and "once every quest in it is ready" or string.format("every %s hours", tostring(lp.hours or 20)))
+		end
 	elseif id == "lp_market" then
 		local lp = LP.cfg().list[SUP.lp_pick or 0]
 		if lp ~= nil then

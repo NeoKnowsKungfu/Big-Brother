@@ -673,6 +673,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   pack (Turn In What I Have hands it in later). Big Brother remembers where the two stand once it has seen them;
   until then (the back room is out of sight from where /mp lands you) it tells you to walk into the back room once. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
+  **Run when every quest in it is ready** (a switch for the selected loop): instead of every so many hours, the
+  loop runs once every quest in it is off its timer, all in one trip (the tusk timers come ready minutes apart).
+  Big Brother checks once a minute; the list's Next column shows how many are ready and when all will be. A tusk or
+  pincer is matched to its own pickup timer ("Tusk picked up from a Female Tusker"); one the game shows no timer
+  for is ready the loop's hours after Big Brother last did it. Before leaving a hunt it finishes the fight
+  first (nothing fighting or within 15 m, health 80% or more, not hit for 8 seconds); if that hasn't happened in 2
+  minutes, it gets out by /mp. After, it goes back to where you were hunting (your anchor, when Stay anchored is
+  on) and hunts again.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next

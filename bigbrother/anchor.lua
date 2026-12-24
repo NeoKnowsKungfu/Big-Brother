@@ -97,6 +97,11 @@ function A.applies()
 	if C.S.anchor_on == false or not hunting() or not A.no_route() or C.job ~= nil then
 		return false
 	end
+	-- (A loop about to leave: no walk back meanwhile.)
+	local okL, L = pcall(require, "loops")
+	if okL and type(L) == "table" and L.running ~= nil then
+		return false
+	end
 	local okZ, Z = pcall(require, "lazy")
 	if okZ and type(Z) == "table" and Z.on == true then
 		return false

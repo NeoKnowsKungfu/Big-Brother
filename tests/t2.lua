@@ -1474,6 +1474,32 @@ ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusk
 LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
 ok(#ran==2 and lp.at==2 and has("you died during Tusk: Male Tusker Tusk"),"loops: a death in quest 2 stops the loop there, to carry on from it: "..table.concat(ran,",").." at="..tostring(lp.at))
 C.died_at=nil;lp.at=nil
+-- 01:07: "When ready": a loop runs once every quest in it is off its timer (a tusk's timer found by the monster's words,
+-- in any order); before leaving a hunt the fight is finished first, or after 2 minutes, out by /mp.
+do local Qr=require("quests");local A=require("anchor");local olist,oidle,ounsafe,otype=Qr.list,A.engine_idle,A.unsafe,C.type
+local timers={}
+Qr.list=function(h) if h then return {} end;local o={};for n,l in pairs(timers) do o[#o+1]={name=n,left=l} end;return o end
+local rl={name="Ready loop",items={"Tusk: Tusker Crimsonback Tusk","Tusk: Female Tusker Tusk","Pincer: Gardener Pincer"},hours=20,on=true,when="ready",market=false}
+c.list={rl};LPx.running=nil;LPx.stop_asked=false;C.died_at=nil
+timers["Tusk picked up from a Crimsonback Tusker."]=600;timers["Tusk picked up from a Female Tusker."]=-5
+ok(LPx.pickup_left(QSl.find("Tusk: Tusker Crimsonback Tusk"))==600,"loops ready: a tusk's timer found by the monster's words in any order (Tusker Crimsonback is the game's Crimsonback Tusker)")
+ok(LPx.pickup_left(QSl.find("Tusk: Male Tusker Tusk"))==nil,"loops ready: the Female Tusker's timer isn't the Male Tusker's")
+local all,n,of=LPx.all_ready(rl);ok(not all and n==2 and of==3,"loops ready: one tusk still on its timer: not all ready: "..n.." of "..of.." ("..LPx.ready_text(rl)..")")
+ran={};C.tank.mode="hunting";ok(LPx.check_ready()==nil and #ran==0 and LPx.next_at(rl)==nil,"loops ready: not run while one is on its timer (and not on the every-N-hours clock)")
+timers["Tusk picked up from a Crimsonback Tusker."]=0
+A.engine_idle=function() return true end;local close=true;A.unsafe=function() return close and "Hell Bovine close by" or nil end
+LOG={};ran={};hunted=0
+ok(LPx.check_ready()=="Ready loop","loops ready: every quest ready (the pincer has no timer the game shows: never done, so ready): run")
+pump(5);ok(#ran==0 and LPx.status=="finishing the fight first","loops ready: a monster close: the fight finished first, nothing run yet: "..tostring(LPx.status))
+close=false;pump(25);ok(#ran==3 and hunted==1 and LPx.running==nil and not has("CMD /mp"),"loops ready: quiet: off to do them all, back to hunting after: "..#ran.." hunted="..hunted)
+ok(rl.done and rl.done["Pincer: Gardener Pincer"]~=nil,"loops ready: when each was done is kept")
+ran={};ok(LPx.check_ready()==nil,"loops ready: just done: not run again (an old reading of the timers)")
+-- The fight won't end (cows come back fast): out by /mp after 2 minutes, and the loop done.
+rl.done={};close=true;LOG={};ran={};hunted=0
+C.type=function(l) if l=="/mp" then L("CMD /mp");task.after(800,function() fire("session.portal_exit") end);return true end;return otype(l) end
+C.tank.mode="hunting";ok(LPx.check_ready()=="Ready loop","loops ready: ready again");pump(60);ok(#ran==0 and not has("CMD /mp"),"loops ready: still fighting after a minute: waiting: "..#ran.." "..tostring(LPx.status).." "..tostring(LPx.running).." "..table.concat(LOG," / "):sub(1,600))
+pump(LPx.CLEAR_WAIT);ok(has("CMD /mp") and has("didn't end in 2 minutes") and #ran==3 and hunted==1,"loops ready: the fight didn't end in 2 minutes: out by /mp, done, hunting again: "..#ran)
+Qr.list,A.engine_idle,A.unsafe,C.type=olist,oidle,ounsafe,otype end
 QSl.run,Tl.hunt=orun,ohunt;C.tank.mode="stopped";C.S.loops=nil end
 -- Every number can be typed as well as stepped: its box beside it sets it (in range, to its step), and stepping writes the box.
 do local ob=C.S.bank_seconds
