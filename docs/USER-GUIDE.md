@@ -120,6 +120,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
 ## What's new in 3.5.0
 
 - Every window in Big Brother's own look (below, under Lil Brother).
+- Tank is the hunting engine by default again. Choosing RynthAI on the Hunt tab opens a window saying to turn on
+  Start Macro On Login in RynthSuite's Settings (General tab) first.
 - Pyreal 0.5.7: Pyreal can log you in with RynthAI paused, and no plugin may press its Start. Big Brother won't hunt,
   run Lazy Mode, a quest or a loop while it's paused, and tells you: press Start on RynthAI's panel, or turn on Start
   Macro On Login (RynthSuite's Settings, General tab) once so it starts by itself. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
@@ -183,7 +185,10 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 
 ## Hunt
 
-- **Hunting engine** (top of the Hunt tab): **RynthAI (Pyreal)**, the default, or **Tank**. RynthAI is Pyreal's
+- **Hunting engine** (top of the Hunt tab): **Tank**, the default, or **RynthAI (Pyreal)**. Choosing RynthAI opens
+  a window with the one thing to set in RynthAI first: in RynthSuite's Settings window, **General** tab, under
+  Starting Up, turn on **Start Macro On Login**. Without it Pyreal can log you in with RynthAI paused, no plugin may
+  press its Start, and Big Brother won't hunt until you press Start on RynthAI's panel. RynthAI is Pyreal's
   own automation (RynthAi's, ported whole): it fights, patrols dungeons, loots with your .utl loot profile, buffs
   and heals. Big Brother drives it everywhere it used Tank: Start Hunting, Lazy Mode, loops, quest steps and
   callouts. Inside a dungeon it patrols the rooms and finds the monsters (every monster it meets, and it never goes

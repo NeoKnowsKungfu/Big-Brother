@@ -1840,12 +1840,12 @@ table.sort(lost);ok(#lost==0,"kept between logins: loops, hand-in NPCs, quest ti
 ok(Ck.S.loops.list[1].name=="Mine" and Ck.S.loops.list[1].at==1,"kept between logins: a loop, and where it got to")
 for k in pairs(keep) do Ck.S[k]=was[k] end;Ck.save() end
 -- 24 Dec, Pyreal 0.5.7 (Big Brother 3.5.0): what it brought, used.
-do local Rr=require("rynth");local Ck=require("core");local oa,oeng,obw,ojob,omode=automation,Ck.S.engine,package.loaded["dereth.botwords"],Ck.job,Rr.mode
+do local Rr=require("rynth");local Ck=require("core");local oa,oeng,obw,ojob,omode=automation,Ck.S.engine,package.loaded["dereth.botwords"],Ck.job,Rr.mode;Ck.S.engine=Rr.RYNTH
 local on,opts,words,PH={},{},{},"paused"
 automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) on[k]=v;return {ok=true} end,
  set_option=function(n,v) opts[n]=v;return {ok=true} end,engine=function() return {running=function() return PH end} end}
 package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;if line=="/ra start" then PH="running" end;return true end}
-Ck.S.engine=nil;Ck.job=nil;LOG={}
+Ck.S.engine=Rr.RYNTH;Ck.job=nil;LOG={}
 -- The macro paused at login ("Automation is paused at login. Press Start"). 24 Dec, Sir Bellas: Big Brother walked
 -- up to him with RynthAI paused (it had sent /ra start, which Pyreal answers "for the client's own meta runner
 -- only"), and nothing fought or healed. Now: nothing set out while it's paused, and said how to go on.
@@ -2092,7 +2092,7 @@ game.world.first,game.world.find,POS,nav.path_to,act.use=of,ofd,opos,opt,ouse;cl
 
 -- The 05:55 video: through the Augmentation Realm's portal and inside, then /mp out again. The trip ends as soon as
 -- you're inside Sir Bellas's dungeon, and Pyreal's patrol takes over.
-do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local gave=nil;local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=require("rynth").RYNTH;R.mode,R.paused,R.dunhunt="stopped",false,false
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
 POS={cell=0x57560108,x=10,y=10,z=0}
@@ -2112,7 +2112,7 @@ package.loaded["dereth.botwords"]=nil;C.S.engine=require("rynth").TANK;V.to,POS,
 -- The 11:52 video: inside the Augmentation Realm, RynthAI's dungeon hunt went to every monster ("Fight everything on
 -- the way" off), and it never goes down the pit's ledge. His spot known: walked straight to him (the walk runs past
 -- what's on the way and jumps down ledges), the dungeon hunt held off, and he's fought there.
-do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+do local Z=require("lazy");local Q=require("quests");local V=require("travel");local ovto,opos,oauto=V.to,POS,automation;local aset={};local R=require("rynth");local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end};C.S.engine=require("rynth").RYNTH;R.mode,R.paused,R.dunhunt="stopped",false,false
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 local b;for _,k in ipairs(Q.KNOWN) do if k.key=="bellasgem" then b=k end end
 local walks={}
@@ -2139,7 +2139,7 @@ ok(r==false and tostring(why):find("no way planned",1,true),"quest walk: a faile
 
 -- 12:11: RynthAI cast Aura of Infected Caress again and again, "surpassed by Aura of Incantation of Blood Drinker Self":
 -- its self-buffing is paused (said), and on again after.
-do local R=require("rynth");local oa=automation;local aset={vitals=true,self_buff=true};C.S.engine=nil;R.mode,R.paused,R.dunhunt="monitoring",false,false
+do local R=require("rynth");local oa=automation;local aset={vitals=true,self_buff=true};C.S.engine=require("rynth").RYNTH;R.mode,R.paused,R.dunhunt="monitoring",false,false
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 require("pyauto").ours.self_buff=true;LOG={}
 for _=1,2 do fire("chat.line",{kind="magic",text="You cast Aura of Infected Caress on yourself, but it is surpassed by Aura of Incantation of Blood Drinker Self"});pump(2) end
@@ -2163,7 +2163,7 @@ modes={};ME.combat_mode=1;local obusy2=ST.busy;ST.busy=function() return true en
 ok(#modes>=1 and tostring(ST.last):find("refused (automation_running)",1,true) and ST.describe():find("refused",1,true),"combat mode: a refused switch says why in Collect Logs: "..tostring(ST.last))
 combat.set_mode,ME.combat_mode,C.tank,C.job=oset,ocm,otank,oj end
 -- And RynthAI's Peace Mode When Idle sent off while it's on.
-do local R=require("rynth");local oa=automation;local opts={};C.S.engine=nil
+do local R=require("rynth");local oa=automation;local opts={};C.S.engine=require("rynth").RYNTH
 automation={state=function() return {gate="allowed",on=false} end,set=function() return {ok=true} end,set_option=function(n,v) opts[n]=v;return {ok=true} end}
 R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="False","combat mode: RynthAI's Peace Mode When Idle sent off while Stay in combat mode is on: "..tostring(opts.IdlePeaceMode))
 C.S.keep_combat=false;R.put("IdlePeaceMode",true);ok(opts.IdlePeaceMode=="True","combat mode: off: your own setting sent");C.S.keep_combat=nil
@@ -2177,7 +2177,7 @@ X.set_choice("summon","Naturalist");X.choices.summon="my mastery"
 ok(C.S.pet_mastery=="Naturalist" and X.summon_choice()=="Naturalist","pets: the Mastery picked is kept in Big Brother's own settings: "..tostring(C.S.pet_mastery))
 -- 21:28: picked again after a relog: kept in the settings but dropped at login (no default, not in C.KEPT).
 C.load();X.choices.summon="my mastery";ok(C.S.pet_mastery=="Naturalist" and X.summon_choice()=="Naturalist","pets: the Mastery picked is kept between logins: "..tostring(C.S.pet_mastery))
-C.S.engine=nil;R.mode,R.paused="hunting",false;automation={state=function() return {gate="allowed",on=true} end,set=function() return {ok=true} end}
+C.S.engine=require("rynth").RYNTH;R.mode,R.paused="hunting",false;automation={state=function() return {gate="allowed",on=true} end,set=function() return {ok=true} end}
 T.values={SummonPets=true,PetMonsterDensity=1,PetRangeMode=0,AttackDistance=25/240};ME.skills={{name="Summoning",current=400}}
 local pet=false;local uses={}
 local wrong={id=7101,name="Caustic Elemental Essence (200)",int=function() return nil end}
@@ -2207,7 +2207,7 @@ local it,e,why=SU.pick({lit,fir,cold},{wcid=236,name="Female Tusker"});ok(it==fi
 it,e,why=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==lit and why:find("isn't known",1,true),"pets: a monster not in the table: your highest level: "..tostring(why))
 C.S.pet_element="cold";it,e=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==cold and e=="cold","pets: Pet element cold: a cold essence, whatever the monster")
 -- Debuffs: the switches on, RynthAI hunting and fighting, the monster it fights selected.
-C.S.engine=nil;R.mode,R.paused="hunting",false;local fighting="Running"
+C.S.engine=require("rynth").RYNTH;R.mode,R.paused="hunting",false;local fighting="Running"
 automation={state=function(k) return {gate="allowed",on=true,state=k=="combat" and fighting or "Idle"} end,set=function() return {ok=true} end}
 T.values={MaxSpellLevel=8,DebuffPrecastSeconds=15,AttackDistance=25/240};T.debuffs={imperil=true,corrosion=true,vuln=true}
 local casts={};local book={{id=501,name="Imperil Other VII",level=7},{id=502,name="Incantation of Imperil Other",level=8},{id=503,name="Corrosion VII",level=7},{id=504,name="Cold Vulnerability Other VII",level=7}}
@@ -2227,7 +2227,7 @@ local n=#casts;pump(10);ok(#casts==n,"debuffs: every one on it: none cast again 
 pump(25);ok(casts[n+1]==503 and #casts==n+1,"debuffs: Corrosion (damage over time) cast again once it has run its course, the rest not yet: "..table.concat(casts,","))
 n=#casts;lines["Recharge-Norm-HitP"]=80;ME.health={current=82,max=100};DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n and tostring(DB.held):find("health 82%%"),"debuffs: health within 5% of RynthAI's heal line (80%): none, heals first: "..tostring(DB.held));ME.health={current=100,max=100};lines["Recharge-Norm-HitP"]=60
 fighting="Idle";DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n,"debuffs: RynthAI not fighting: none");fighting="Running"
-C.S.engine=R.TANK;pump(DB.RETRY+2);ok(#casts==n,"debuffs: Tank hunting: none (Tank debuffs itself)");C.S.engine=nil
+C.S.engine=R.TANK;pump(DB.RETRY+2);ok(#casts==n,"debuffs: Tank hunting: none (Tank debuffs itself)");C.S.engine=require("rynth").RYNTH
 ok(DB.describe():find("imperil: Incantation of Imperil Other",1,true)~=nil,"debuffs: Collect Logs shows them: "..DB.describe())
 -- 03:45: vitals first, for everything of Big Brother's while hunting (a cast, an essence, a stance, a deposit):
 -- RynthAI healing, a vital near its line, or health falling fast holds them; a heal never waits on Big Brother.
@@ -2252,7 +2252,7 @@ do local A=require("anchor");local R=require("rynth");local T=require("tank");lo
 local K=require("step");local oa,opos,ogo,otv,otank,ojob,odh=automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt
 local ofind,ohealth=game.world.find,ME.health;local close={};game.world.find=function(_,f) if f.monster and f.within==A.CLOSE then return close end;return ofind and ofind(_,f) or {} end
 local st={combat="Done",loot="Idle"};automation={state=function(k) return {gate="allowed",on=true,state=st[k] or "Idle"} end,set=function() return {ok=true} end}
-local omode,opaused=R.mode,R.paused;C.S.engine=nil;R.dunhunt=false;C.S.anchor_on=nil;C.S.anchor_leash=30;T.values={Route=""};C.job=nil
+local omode,opaused=R.mode,R.paused;C.S.engine=require("rynth").RYNTH;R.dunhunt=false;C.S.anchor_on=nil;C.S.anchor_leash=30;T.values={Route=""};C.job=nil
 -- The real walk (21:42: 254 called it wrongly, an error every 6 s that left hunting paused); only the steps stubbed.
 local walked,reach=nil,true;K.go=function(to) if type(to)=="table" and to.x==100 and to.y==100 then walked=to
 if reach=="fight" then POS={cell=to.cell,x=135,y=100,z=50};close={{name="Hell Bovine"}};return false,"stopped" end
@@ -2297,7 +2297,7 @@ do local R=require("rynth");local oa,odeath,omode,opaused=automation,C.S.death,R
 -- (A restock trip an earlier test's supplies set off is ended first: these start with Big Brother free.)
 if C.cancel() then pump(10) end;C.job=nil
 automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) sets[#sets+1]=k.."="..tostring(v);on[k]=v;return {ok=true} end,set_option=function() return {ok=true} end}
-C.S.engine=nil;C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={}
+C.S.engine=require("rynth").RYNTH;C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
 ok(on.combat==true and on.vitals==true and has("so Big Brother carries on"),"deaths stop Pyreal's automation; After You Die keep hunting: RynthAI started again, and said: "..table.concat(sets,","))
 on,sets={}, {};C.S.death=C.DEATH_STOP;R.mode="hunting";LOG={}
@@ -2349,7 +2349,7 @@ do local IW=require("idle");local QS=require("qscript");local R=require("rynth")
 local ofirst,oruns,ostep,ounstick,ospot,opos,omode,opaused,ojob,oas=game.world.first,QS.running,QS.step_spot,K.unstick,A.spot,POS,R.mode,R.paused,C.job,C.S.anchor_on
 local near=nil;game.world.first=function(_,f) if f.monster then return near end;return ofirst and ofirst(_,f) or nil end
 local unstuck=0;K.unstick=function() unstuck=unstuck+1 end;local calls={};local ocall=R.call;R.call=function(s,a) calls[#calls+1]=s;return ocall(s,a) end
-C.S.engine=nil;R.mode,R.paused="hunting",false;C.job=nil;C.S.anchor_on=false;A.spot=nil
+C.S.engine=require("rynth").RYNTH;R.mode,R.paused="hunting",false;C.job=nil;C.S.anchor_on=false;A.spot=nil
 QS.running="Tusk: Silver Tusker Tusk";QS.current_step={op="collect"};QS.step_spot={cell=0x5A4A019A,x=91.5,y=-87,z=-42};POS={cell=0x5A4A0277,x=10,y=10,z=-12};QS.give_up,QS.rewalk=nil,nil
 IW.progress("test");LOG={};pump(20);ok(QS.rewalk==nil and not has("nothing has happened"),"idle: 20 s of nothing: not yet")
 pump(15);ok(has("nothing has happened for") and QS.rewalk==true and unstuck>=1,"idle: 30 s of nothing, not at the step's spot: said, unstuck, the walk to the spot again, RynthAI's hunt started again: "..table.concat(calls,","))
@@ -2399,7 +2399,7 @@ nav.path_to,C.S.fall_share=opt,ofs end
 do local QSr=require("qscript");local R=require("rynth");local oa,ow,opos,ot=automation,QSr.walk,POS,require("tank").ask;local aset,words={},{}
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;return true end}
-local oeng=C.S.engine;C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+local oeng=C.S.engine;C.S.engine=require("rynth").RYNTH;R.mode,R.paused,R.dunhunt="stopped",false,false
 QSr.walk=function() return false,"no way planned to that spot inside the dungeon (you're in it)" end
 POS={cell=0x57480110,x=40,y=-60,z=-24};LOG={};local r,why;local done=false
 task.spawn(function() r,why=QSr.DO.collect({op="collect",a="Female Tusker Tusk",b="Female Tusker",n=1,at={cell=0x57480106,x=102.5,y=-149.5,z=-24},line="collect"});done=true end)
@@ -2415,7 +2415,7 @@ do local QSd=require("qscript");local R=require("rynth");local Cc=require("core"
 local of,oinv,oitems,oget=game.world.find,game.inventory.items,items,game.world.get;local aset={};local pack={}
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;L("RA "..k.."="..tostring(v));return {ok=true} end}
 package.loaded["dereth.botwords"]={run=function(line,o) L("WORD "..line);return true end}
-local oeng=C.S.engine;C.S.engine=nil;R.mode,R.paused,R.dunhunt="stopped",false,false
+local oeng=C.S.engine;C.S.engine=require("rynth").RYNTH;R.mode,R.paused,R.dunhunt="stopped",false,false
 local dev=O{id=7901,name="Devastator",_d=15};dev.position={cell=0x59490103,x=20,y=-90,z=-24}
 local body=O{id=7902,name="Corpse of Devastator",_d=3};body.position={cell=0x59490103,x=11,y=-90,z=-24};CONTAINERS={[7902]=true}
 local tusk={id=7903,name="Devastator Tusk",container=7902}
@@ -2457,7 +2457,22 @@ automation={state=function(k) if k==nil then return {} end;return {key=k,name=k,
  set=function(k,v) on[k]=v and true or false;L("RA "..k.."="..tostring(v));return {ok=true} end,
  set_option=function(n,v) opts[n]=v;L("RAOPT "..n.."="..tostring(v));return {ok=true} end}
 C.S.engine=nil;C.rynth_synced=nil
-ok(R.on() and R.name()=="RynthAI","engine: RynthAI by default when Pyreal's automation is there")
+ok(not R.on() and R.name()~="RynthAI","engine: Tank by default, even with Pyreal's automation there (24 Dec)")
+do local o=require("rynth").ENGINES;ok(o[1]==R.TANK,"engine: Tank listed first on the Hunt tab") end
+-- RynthAI chosen on the Hunt tab: the window saying to turn on Start Macro On Login (RynthSuite Settings, General tab).
+local ouw,specs=C.ui_window,{};C.ui_window=function(sp) if type(sp)=="table" and sp.id then specs[sp.id]=sp end;return ouw(sp) end
+fire("ui.changed",{window="main",id="engine",value=R.RYNTH});pump(6)
+do local w=specs.rynth_note;local txt,seen={},{}
+ local function walk(n) if type(n)~="table" or seen[n] then return end;seen[n]=true;if type(n.text)=="string" then txt[#txt+1]=n.text end;for _,c in pairs(n) do walk(c) end end
+ walk(w);local all=table.concat(txt," ")
+ ok(w~=nil,"engine: RynthAI chosen: a window opens")
+ ok(all:find("Start Macro On Login",1,true) and all:find("General tab",1,true) and all:find("Settings",1,true),"engine: it says where: RynthSuite's Settings, General tab, Start Macro On Login: "..all:sub(1,160))
+end
+ok(R.on() and C.S.engine==R.RYNTH,"engine: RynthAI chosen is the engine")
+click("rn_tank");pump(6);ok(not R.on() and C.S.engine==R.TANK,"engine: Keep Tank Instead: back to Tank")
+specs={};fire("ui.changed",{window="main",id="engine",value=R.TANK});pump(4);ok(specs.rynth_note==nil,"engine: Tank chosen: no window")
+fire("ui.changed",{window="main",id="engine",value=R.RYNTH});pump(6);ok(specs.rynth_note~=nil,"engine: RynthAI chosen again: the window again");click("rn_ok");pump(2)
+ok(R.on() and R.name()=="RynthAI","engine: Got It: RynthAI stays chosen");C.ui_window=ouw
 POS={cell=0xA9B40019,x=80,y=60,z=10};E.running=false;LOG={};click("hunt_toggle2");pump(10)
 ok(on.combat and on.vitals and on.self_buff and on.loot and not on.combat_roam and not E.running,"engine: Start Hunting outdoors: RynthAI fights, loots, buffs and heals; Tank isn't started")
 ok(C.tank.mode=="hunting" and Tt.mode()=="hunting" and Tt.hunt_label()=="Stop Hunting","engine: the buttons show RynthAI hunting")
@@ -2508,7 +2523,7 @@ LOG={};R.choose(R.TANK);pump(5);ok(not R.on() and C.S.engine==R.TANK,"engine: Ta
 LOG={};click("hunt_toggle2");pump(10);ok(E.running and not on.combat,"engine: with Tank chosen, Tank hunts (RynthAI left off)")
 click("cancel_all");pump(10)
 -- A server that doesn't allow RynthAI's fighting: Tank, whatever was chosen.
-C.S.engine=nil;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")
+C.S.engine=require("rynth").RYNTH;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")
 automation,POS=oauto,opos;C.S.engine=R.TANK end
 
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
@@ -2708,6 +2723,12 @@ do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h
  if vh then press(mw,vh);pump(4) end
  local vw=BUt.wins.vitalswin;ok(vw and vw.open and IMt.has(vw.num),"drawn windows: the Vitals window opened from its button, drawn too")
  if vw and os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals.bin") end
+ -- RynthAI chosen: its note drawn too, whole.
+ do local oe=C.S.engine;C.S.engine=require("rynth").TANK;fire("ui.changed",{window="main",id="engine",value=require("rynth").RYNTH});pump(8)
+  local nw=BUt.wins.rynth_note;ok(nw and nw.open and IMt.has(nw.num),"drawn windows: RynthAI chosen: its note drawn")
+  if nw and os.getenv("WINDUMP") then dumpw(nw,os.getenv("WINDUMP").."/rynth_note.bin") end
+  if nw then local gh=hitof(nw,"rn_ok","button");ok(gh~=nil,"drawn windows: its Got It button there");if gh then press(nw,gh);pump(4) end;ok(not nw.open,"drawn windows: Got It closes it") end
+  require("rynth").choose(require("rynth").TANK);pump(4);C.S.engine=oe end
  -- Pyreal's look chosen again: Big Brother's windows gone, Pyreal's declared.
  fire("ui.changed",{id="lil_drawn",value=false});pump(40)
  ok(next(BUt.wins)==nil and not IMt.has(mw.num) and C.WINS.main~=nil and getmetatable(C.WINS.main)==nil or (C.WINS.main and C.WINS.main.get and rawget(C.WINS.main,"id")==nil),"drawn windows: Pyreal's look again: its own windows")

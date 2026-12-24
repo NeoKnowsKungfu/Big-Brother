@@ -86,7 +86,7 @@ function Rp.collect()
 	head("Hunting engine")
 	do
 		local R = require("rynth")
-		add(string.format("Engine: %s (chosen: %s); Big Brother's mode for it: %s%s", R.name(), tostring(C.S.engine or R.RYNTH), tostring(R.mode), R.paused and ", paused" or ""))
+		add(string.format("Engine: %s (chosen: %s); Big Brother's mode for it: %s%s", R.name(), tostring(C.S.engine or R.TANK), tostring(R.mode), R.paused and ", paused" or ""))
 		if R.available() then
 			add("RynthAI: " .. R.describe())
 			-- Its heal lines as it has them (Stamina to Health's among them, which a plugin can't set).

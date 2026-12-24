@@ -218,7 +218,7 @@ local PAGES = {
 			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
 				{ { text = "Stay anchored", color = ACCENT }, "Nav > Hunting route. Hunting where you stand, you're walked back to where you started once fights and looting carry you away and nothing's left to do there." },
 				{ { text = "Combat mode kept", color = ACCENT }, "Settings > Extra Settings, Stay in combat mode (on). While Big Brother hunts, loots or travels you stay in combat mode, so your weapon's defenses stay up." },
-				{ { text = "RynthAI hunts", color = ACCENT }, "Hunt tab, Hunting engine. RynthAI (Pyreal's own automation) hunts, patrols dungeons, loots, buffs and heals, and Big Brother sets it up from its own tabs. Prefer Tank? Choose it there." },
+				{ { text = "Hunting engine", color = ACCENT }, "Hunt tab, Hunting engine. Tank hunts by default. RynthAI (Pyreal's own automation) can instead: choose it there, then turn on Start Macro On Login in RynthSuite's Settings, General tab (Big Brother shows you how)." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
 				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
 				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
@@ -455,7 +455,7 @@ local PAGES = {
 		end
 		return {
 			box("Now", ui.row{ ui.choice{ id = "engine", text = "Hunting engine", options = require("rynth").ENGINES,
-					value = C.S.engine == require("rynth").TANK and require("rynth").TANK or require("rynth").RYNTH },
+					value = C.S.engine == require("rynth").RYNTH and require("rynth").RYNTH or require("rynth").TANK },
 					ui.label{ id = "engine_note", text = "", color = DIM, grow = 1 } },
 				label("hunt_status"), ui.row{ ui.label{ id = "hunt_why", text = "", color = WARN, grow = 1 }, ui.button{ id = "why_hunt", text = "Why Isn't It Hunting?" } }, label("hunt_tally", DIM),
 				buttons({ "hunt_toggle2", "Start Hunting" }, { "monitor_toggle2", "Start Monitor" })),
@@ -1234,13 +1234,29 @@ local function refresh_home()
 	do
 		local R = require("rynth")
 		set("engine_note", "text", R.on() and "RynthAI hunts, loots, buffs and heals; Big Brother sets it up from these tabs (its own window is there if you want it)."
-			or C.S.engine ~= R.TANK and "RynthAI isn't available here (the server doesn't allow its fighting), so Tank hunts."
+			or C.S.engine == R.RYNTH and "RynthAI isn't available here (the server doesn't allow its fighting), so Tank hunts."
 			or "Tank hunts, loots, buffs and heals, as Big Brother sets it up.")
 	end
 	SUP.labels()
 	if portable ~= nil or SUP.lil_drawn then
 		lil(t, x)
 	end
+end
+
+-- RynthAI chosen as the hunting engine: what to set in RynthAI once (24 Dec: Pyreal 0.5.7 logged in with RynthAI
+-- paused, Lazy Mode walked up to Sir Bellas and nothing fought or healed; no plugin may press RynthAI's Start).
+function SUP.show_rynth_note()
+	local w = C.ui_window{ id = "rynth_note", title = "RynthAI as your hunting engine", width = 92, height = 11,
+		ui.label{ text = "Before RynthAI hunts for Big Brother, set one thing in RynthAI, once:", color = ACCENT },
+		ui.label{ text = "1.  Open RynthSuite's Settings window and go to its General tab." },
+		ui.label{ text = "2.  Under Starting Up, turn on Start Macro On Login." },
+		ui.label{ text = "Why: Pyreal 0.5.7 can log you in with RynthAI paused (\"Automation is paused at login\"),", color = DIM },
+		ui.label{ text = "and no plugin may press RynthAI's Start, so nothing would fight or heal for Big Brother.", color = DIM },
+		ui.label{ text = "With it off, press Start on RynthAI's panel after each login, before Start Hunting.", color = DIM },
+		ui.label{ text = "While RynthAI is paused, Big Brother won't hunt, run Lazy Mode, a quest or a loop, and says so.", color = DIM },
+		ui.row{ ui.button{ id = "rn_ok", text = "Got It" }, ui.button{ id = "rn_tank", text = "Keep Tank Instead" } } }
+	SUP.rynth_note = w
+	w:show()
 end
 
 -- DAFUQ: the death shown (1 = the newest).
@@ -2968,6 +2984,15 @@ local CLICKS = {
 	w_hunt = go("hunt"), w_loot = go("loot"), w_supplies = go("restock"), w_nav = go("nav"), w_conquest = go("conquest"), w_fellow = go("fellow"), w_settings = go("settings"),
 	w_gear = function() GB.open() end,
 	open_portable = function() SUP.toggle_lil() end,
+	rn_ok = function()
+		pcall(function() SUP.rynth_note:close() end)
+	end,
+	rn_tank = function()
+		pcall(function() SUP.rynth_note:close() end)
+		local R = require("rynth")
+		set("engine", "value", R.TANK)
+		C.spawn("engine", function() R.choose(R.TANK) end)
+	end,
 	p_compact = function() SUP.toggle_compact() end,
 	p_next = function() SUP.quest_next() end,
 	why_open = function() WY.open() end,
@@ -4702,6 +4727,11 @@ on_changed = function(e)
 		C.S.follow_distance = e.value
 		settle()
 	elseif id == "engine" then
+		-- RynthAI chosen: first, how to keep Pyreal from logging you in with it paused (shown in the change itself:
+		-- Pyreal opens a window only while the plugin answers the player).
+		if e.value == require("rynth").RYNTH and C.S.engine ~= require("rynth").RYNTH then
+			SUP.show_rynth_note()
+		end
 		C.spawn("engine", function() require("rynth").choose(e.value) end)
 		T.changed = true
 	elseif SETTINGS[id] then

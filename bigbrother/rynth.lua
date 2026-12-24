@@ -14,7 +14,7 @@ local C = require("core")
 local R = { mode = "stopped", paused = false }
 
 R.TANK, R.RYNTH = "Tank", "RynthAI (Pyreal)"
-R.ENGINES = { R.RYNTH, R.TANK }
+R.ENGINES = { R.TANK, R.RYNTH }
 
 local function state_of(key)
 	local ok, st = pcall(function() return automation.state(key) end)
@@ -30,9 +30,11 @@ function R.available()
 	return st ~= nil and st.gate ~= "not_allowed"
 end
 
--- Whether RynthAI is the engine: chosen (the default) and available. A server that refuses it: Tank.
+-- Whether RynthAI is the engine: chosen, and available (a server that refuses it: Tank). Tank is the default (24 Dec:
+-- Pyreal 0.5.7 can log you in with RynthAI paused, and no plugin may start it; RynthAI is chosen on the Hunt tab, with
+-- a word on Start Macro On Login).
 function R.on()
-	return C.S.engine ~= R.TANK and R.available()
+	return C.S.engine == R.RYNTH and R.available()
 end
 function R.name()
 	return R.on() and "RynthAI" or "Tank"
@@ -700,7 +702,7 @@ function R.choose(name)
 	if name ~= R.TANK and name ~= R.RYNTH then
 		return
 	end
-	if (name == R.TANK) == (C.S.engine == R.TANK) then
+	if (name == R.RYNTH) == (C.S.engine == R.RYNTH) then
 		return
 	end
 	local T = require("tank")
