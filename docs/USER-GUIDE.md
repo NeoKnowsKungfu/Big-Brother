@@ -723,7 +723,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   loop runs once every quest in it is off its timer, all in one trip (the tusk timers come ready minutes apart).
   Big Brother checks once a minute; the list's Next column shows how many are ready and when all will be. A tusk or
   pincer is matched to its own pickup timer ("Tusk picked up from a Female Tusker"); one the game shows no timer
-  for is ready the loop's hours after Big Brother last did it. Before leaving a hunt it finishes the fight
+  for is ready the loop's hours after Big Brother last did it. When the game says a quest is on its timer ("You
+  may complete this quest again in 19h 40m.", picking it up or handing it in too soon), Big Brother keeps that as
+  its timer: the step ends at once, and a loop doesn't go to that quest until then (the list says "on its timer:
+  ready in 19h 40m") but goes on to the next. Each pickup also asks the game for your quest timers again. Before leaving a hunt it finishes the fight
   first (nothing fighting or within 15 m, health 80% or more, not hit for 8 seconds); if that hasn't happened in 2
   minutes, it gets out by /mp. After, it goes back to where you were hunting (your anchor, when Stay anchored is
   on) and hunts again.

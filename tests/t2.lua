@@ -1769,6 +1769,47 @@ runs,gives,mp={},{},0;inmp=false;INV["Harvester Pincer"]=1;LOG={};task.spawn(fun
 ok(mp==1 and #gives==0 and #runs==0 and INV["Harvester Pincer"]==1 and has("Walk into the Marketplace's back room once") and has("Black Market Behdo"),"marketplace: Behdo never seen: the pincer kept (no trip to Redspire), and said to walk into the back room once: "..#runs)
 hide=false;pump(5);ok(Cm.S.npc_at and Cm.S.npc_at["Black Market Behdo"]~=nil and Cm.S.npc_at["Brighteyes, the Tailor"]~=nil,"marketplace: seen while you're there, where they stand is kept")
 QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,opl;INV["Harvester Pincer"]=nil;INV["Female Tusker Tusk"]=nil;INV["Male Tusker Tusk"]=nil end
+-- 24 Dec: Turn In What I Have, then the loop went back to its first pincer (still on its timer) and stood trying
+-- to pick it up. The game's "You may complete this quest again in 19h 40m." now ends that step at once and is kept
+-- as the quest's timer; a loop doesn't go to a quest the game said is on its timer, and counts it in its timers;
+-- a hand-in the game refuses for its timer is kept, said why; a pickup asks the game for its timers again.
+do local QSw=require("qscript");local LPw=require("loops");local Cw=require("core");local Qw=require("quests")
+local ow,ofind,opos,orun,orefresh,ono=QSw.walk,game.world.find,POS,QSw.run,Qw.refresh,QSw.no_ask
+ok(QSw.again_seconds("You may complete this quest again in 19h 40m.")==70800 and QSw.again_seconds("You may complete this quest again in 1d 2h 3m 4s.")==93784,"quest timer: the game's line read")
+ok(QSw.again_seconds('Brighteyes says, "You may complete this quest again in 1h."')==nil and QSw.again_seconds("Something else")==nil,"quest timer: only the game's own line (not someone saying it)")
+Cw.S.quest_wait=nil;QSw.give_up=nil
+game.world.find=function() return {} end;QSw.walk=function(at) POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end;QSw.no_ask=true
+local sc=QSw.find("Pincer: Harvester Pincer");ok(sc~=nil,"quest timer: the Harvester Pincer script")
+local done,began=nil,now;LOG={}
+task.spawn(function() done=QSw.run(sc,1,2) end);pump(6)
+fire("chat.line",{text="You may complete this quest again in 19h 40m."});pump(6)
+ok(done==false and QSw.running==nil and tostring(QSw.last_fail):find("on its timer",1,true) and now-began<30,"quest timer: told while collecting, the step ends at once (not twenty minutes of trying): "..tostring(QSw.last_fail))
+local w=QSw.wait_left(sc.name,"pickup");ok(w and math.abs(w-70800)<60,"quest timer: kept for the quest: "..tostring(w))
+-- A loop: that quest not gone to, said why; the next one done.
+local ran={};QSw.run=function(x,from,upto) ran[#ran+1]=x.name;if upto then INV[x.steps[upto].a]=1 end;return upto==nil end
+local lp={name="Pincers",items={"Pincer: Harvester Pincer","Pincer: Gardener Pincer"},market=false};LPw.running="Pincers";LOG={}
+task.spawn(function() LPw.run(lp,nil,"stopped") end);pump(20)
+ok(#ran==1 and ran[1]=="Pincer: Gardener Pincer" and lp.skipped and tostring(lp.skipped[1]):find("on its timer: ready in 19h",1,true),"quest timer: the loop doesn't go to it, and says why: "..table.concat(ran,",").." / "..tostring(lp.skipped and lp.skipped[1]))
+ok(LPw.left_for(lp,"Pincer: Harvester Pincer")>=70000,"quest timer: counted in the loop's timers (When ready waits for it)")
+-- Picked up: the game's timers asked for again.
+QSw.run=orun;local asked=0;Qw.refresh=function() asked=asked+1;return true end
+INV["Gardener Pincer"]=nil;local sc2=QSw.find("Pincer: Gardener Pincer");local r2
+task.spawn(function() r2=QSw.run(sc2,1,2) end);pump(4);INV["Gardener Pincer"]=1;pump(6)
+ok(r2==false or r2==true,"(collect step ran)");ok(asked>=1,"quest timer: a pickup asks the game for its quest timers again")
+-- A hand-in the game refuses for its timer: kept, said why.
+local ogive,orec,ofi,opl=QSw.DO.give,Cw.recall,game.world.first,game.player
+local inmp=true;game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=0x57560130,x=1,y=1,z=0} end return ME[k] end})
+local behdo=O{id=5102,name="Black Market Behdo"};behdo.position={cell=0x57560150,x=10,y=-10,z=0}
+game.world.first=function(wd,f) if f.name=="Black Market Behdo" then return behdo end return ofi(wd,f) end
+QSw.DO.give=function(st) fire("chat.line",{text="You may complete this quest again in 3h 10m."});return true end
+INV["Harvester Pincer"]=1;LOG={};LPw.running=nil
+task.spawn(function() LPw.turn_in({name="Pincers",items={"Pincer: Harvester Pincer"}}) end);pump(20)
+ok(INV["Harvester Pincer"]==1 and has("kept: its hand-in is on its timer: the game says ready in 3h 10m") and QSw.wait_left("Pincer: Harvester Pincer","handin"),"quest timer: a hand-in refused for its timer: kept, and said when")
+-- Collect Logs shows it all.
+local d=LPw.describe();ok(d:find("Black Market Behdo seen at",1,true) and d:find("Pincer: Harvester Pincer pickup in 19h",1,true) and d:find("in your pack to hand in: Pincer: Harvester Pincer",1,true),"quest timer: Collect Logs: hand-ins, NPCs and timers: "..d)
+QSw.DO.give,Cw.recall,game.world.first,game.player=ogive,orec,ofi,opl
+INV["Harvester Pincer"]=nil;INV["Gardener Pincer"]=nil;Cw.S.quest_wait=nil;LPw.running=nil
+QSw.walk,game.world.find,POS,QSw.run,Qw.refresh,QSw.no_ask=ow,ofind,opos,orun,orefresh,ono;QSw.give_up=nil end
 -- Pyreal opens a window only while the plugin answers the player: a click that opens one does it in the click
 do LOG={};fire("ui.clicked",{window="main",id="whats_new"});ok(has("SHOW whatsnew") and not has("SHOW-REFUSED"),"clicks: What's New opens in the click (done after it, Pyreal kept it shut)")
 LOG={};fire("ui.clicked",{window="main",id="contact"});ok(has("SHOW contact"),"clicks: Contact (and its Collect Logs) opens") end

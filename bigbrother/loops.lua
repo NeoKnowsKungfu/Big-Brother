@@ -150,6 +150,8 @@ function L.left_for(lp, name)
 		if left == nil then
 			left = done ~= nil and (done + math.floor((tonumber(lp.hours) or 20) * 3600) - now) or 0
 		end
+		-- What the game said when it was tried too soon ("You may complete this quest again in ...").
+		left = math.max(left, require("qscript").wait_left(it.name, "pickup") or 0)
 	else
 		return nil
 	end
@@ -353,6 +355,12 @@ function L.run_body(lp, why, was_mode, from)
 		C.breathe(math.huge)
 		local ok = false
 		local give_i, npc = nil, nil
+		-- On the timer the game told of: not gone to (it stood trying to pick up a pincer still on its timer).
+		local wait = how == "script" and QS.wait_left(it.name, "pickup") or nil
+		if wait ~= nil then
+			skipped[#skipped + 1] = string.format("%s (on its timer: ready in %s)", name, QS.time_words(wait))
+			how = "waiting"
+		end
 		if how == "script" and lp.market ~= false then
 			give_i, npc = L.market_step(it)
 		end
@@ -383,7 +391,7 @@ function L.run_body(lp, why, was_mode, from)
 				local now = Q.find(it.key)
 				ok = now ~= nil and not now.ready
 			end
-		else
+		elseif how ~= "waiting" then
 			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
 		end
 		local died = C.died_at ~= nil and C.died_at >= item_began
@@ -404,7 +412,7 @@ function L.run_body(lp, why, was_mode, from)
 			lp.stopped_why = L.stop_asked and (L.stop_why or "stopped (Stop Loop or Cancel)") or "cancelled"
 			finished = false
 			break
-		elseif how ~= nil and not (how == "daily" and it.ready == false) then
+		elseif how ~= nil and how ~= "waiting" and not (how == "daily" and it.ready == false) then
 			local QS = require("qscript")
 			skipped[#skipped + 1] = QS.last_fail ~= nil and string.format("%s (%s)", name, QS.last_fail) or name
 		end
@@ -575,7 +583,17 @@ function L.market_hand_in(list, who)
 			if at ~= nil then
 				L.status = string.format("handing %s to %s", q.item, q.npc)
 				L.changed = true
-				ok, why = QS.DO.give({ op = "give", a = q.item, b = q.npc, at = at, n = q.n, line = "give " .. q.item .. " > " .. q.npc })
+				QS.giving_for = q.sc and q.sc.name or q.name
+				local good
+				good, ok, why = pcall(QS.DO.give, { op = "give", a = q.item, b = q.npc, at = at, n = q.n, line = "give " .. q.item .. " > " .. q.npc })
+				QS.giving_for = nil
+				if not good then
+					ok, why = false, tostring(ok)
+				end
+				local w = QS.wait_left(q.sc and q.sc.name or q.name, "handin")
+				if w ~= nil and QS.held(q.item) >= (q.n or 1) then
+					why = "its hand-in is on its timer: the game says ready in " .. QS.time_words(w)
+				end
 			else
 				why = string.format("Big Brother hasn't seen where %s stands yet", q.npc)
 				unknown[q.npc] = true
@@ -584,7 +602,8 @@ function L.market_hand_in(list, who)
 				given = given + 1
 			else
 				other[#other + 1] = q
-				C.info("Loops: %s at the Marketplace: %s.", q.item, tostring(why))
+				q.why = tostring(why)
+				L.say("%s: %s kept: %s.", who or "Loops", q.item, tostring(why))
 			end
 		end
 	end
@@ -606,6 +625,7 @@ function L.held_quests(lp)
 	local QS = require("qscript")
 	local out = {}
 	for _, name in ipairs(lp.items or {}) do
+		C.breathe(3)
 		local sc = QS.find(name)
 		if sc ~= nil then
 			local all, first_give, any = true, nil, false
@@ -683,6 +703,44 @@ function L.turn_in(lp)
 	if not ok then
 		C.say("Loops: turning in stopped: %s", tostring(err))
 	end
+end
+
+-- For Collect Logs: each loop's state, what's in your pack to hand in, where the Marketplace's NPCs stand (when
+-- seen), and the quest timers the game told of.
+function L.describe()
+	local QS = require("qscript")
+	local out = {}
+	out[#out + 1] = "Running: " .. tostring(L.running) .. (L.status and (" (" .. L.status .. ")") or "")
+	for _, lp in ipairs(L.cfg().list or {}) do
+		C.breathe(2)
+		local held = {}
+		for _, q in ipairs(L.held_quests(lp)) do
+			held[#held + 1] = q.name
+		end
+		out[#out + 1] = string.format("%s: on=%s when=%s market=%s at=%s; stopped: %s; ready: %s; in your pack to hand in: %s",
+			tostring(lp.name), tostring(lp.on == true), tostring(lp.when or "hours"), tostring(lp.market ~= false), tostring(lp.at),
+			tostring(lp.stopped_why), L.ready_text(lp), #held > 0 and table.concat(held, ", ") or "none")
+		if lp.skipped and #lp.skipped > 0 then
+			out[#out + 1] = "  last round not done: " .. table.concat(lp.skipped, "; ")
+		end
+	end
+	local npcs = {}
+	for _, name in pairs(L.MARKET_NPC) do
+		local at = C.S.npc_at and C.S.npc_at[name]
+		npcs[#npcs + 1] = string.format("%s %s", name, at and string.format("seen at %08X %.1f %.1f %.1f", at.cell or 0, at.x or 0, at.y or 0, at.z or 0) or "not seen yet")
+	end
+	table.sort(npcs)
+	out[#out + 1] = "Marketplace hand-ins: " .. table.concat(npcs, "; ")
+	local waits = {}
+	for name, w in pairs(C.S.quest_wait or {}) do
+		local p, h = QS.wait_left(name, "pickup"), QS.wait_left(name, "handin")
+		if p or h then
+			waits[#waits + 1] = string.format("%s%s%s", name, p and (" pickup in " .. QS.time_words(p)) or "", h and (" hand-in in " .. QS.time_words(h)) or "")
+		end
+	end
+	table.sort(waits)
+	out[#out + 1] = "Timers the game told of: " .. (#waits > 0 and table.concat(waits, "; ") or "none now")
+	return table.concat(out, "\n")
 end
 
 function L.stop()

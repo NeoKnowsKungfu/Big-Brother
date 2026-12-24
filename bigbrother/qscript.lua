@@ -959,7 +959,10 @@ end
 local function held(part)
 	local n = 0
 	local p = low(part)
-	for _, it in ipairs(game.inventory.items()) do
+	for i, it in ipairs(game.inventory.items()) do
+		if i % 50 == 0 then
+			C.breathe(1)
+		end
 		if name_has(it.name, p) then
 			n = n + (tonumber(it.stack) or 1)
 		end
@@ -1154,6 +1157,8 @@ function collect_at(s)
 		end
 		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
 	end
+	-- Picked up: its timer starts now. The game's quest timers asked for again, so the loops see it.
+	pcall(function() require("quests").refresh() end)
 	return true
 end
 
@@ -1526,6 +1531,79 @@ C.on("automation.lease_lost", function(e)
 	if QS.running ~= nil and QS.before_patrol ~= nil and (e.activity == "combat" or e.activity == "combat_roam") then
 		tell("Pyreal's automation stopped the patrol (%s): the script stops here.", tostring(e.reason))
 		QS.stop()
+	end
+end)
+
+-- 24 Dec: the game's "You may complete this quest again in 19h 40m." (a pincer or tusk on its timer, picked up or
+-- handed in too soon). Kept for the quest it was heard for (C.S.quest_wait[script] = { pickup = os.time it's ready,
+-- handin = ... }): a collect step on its timer gives up at once instead of hunting on (it stood trying to pick up the
+-- pincer), and the loops count it in their timers.
+QS.AGAIN = "You may complete this quest again in "
+-- The seconds such a line gives (nil: another line; -1: "too recently", with no time given).
+function QS.again_seconds(text)
+	text = tostring(text or "")
+	if string.find(text, "You have solved this quest too recently", 1, true) == 1 then
+		return -1
+	end
+	if string.find(text, QS.AGAIN, 1, true) ~= 1 then
+		return nil
+	end
+	local span = string.match(string.sub(text, #QS.AGAIN + 1), "^([^%.]*)")
+	local total, any = 0, false
+	for n, unit in string.gmatch(span or "", "(%d+)%s*([dhms])") do
+		total = total + tonumber(n) * (unit == "d" and 86400 or unit == "h" and 3600 or unit == "m" and 60 or 1)
+		any = true
+	end
+	return any and total or nil
+end
+function QS.time_words(secs)
+	secs = math.max(0, math.floor(secs or 0))
+	if secs >= 86400 then
+		return string.format("%dd %dh", math.floor(secs / 86400), math.floor(secs % 86400 / 3600))
+	elseif secs >= 3600 then
+		return string.format("%dh %dm", math.floor(secs / 3600), math.floor(secs % 3600 / 60))
+	end
+	return string.format("%dm", math.max(1, math.floor(secs / 60)))
+end
+-- Seconds until a quest's pickup (or hand-in) is off the timer the game told of; nil when none was told, or it's past.
+function QS.wait_left(name, kind)
+	local w = C.S.quest_wait and C.S.quest_wait[name]
+	local at = w and tonumber(w[kind or "pickup"])
+	if at == nil then
+		return nil
+	end
+	local left = at - os.time()
+	return left > 0 and left or nil
+end
+function QS.note_wait(name, kind, secs)
+	if name == nil or secs == nil or secs <= 0 then
+		return
+	end
+	C.S.quest_wait = C.S.quest_wait or {}
+	local w = C.S.quest_wait[name] or {}
+	w[kind] = os.time() + secs
+	C.S.quest_wait[name] = w
+	pcall(C.save)
+	C.info("Quests: %s's %s is on its timer: ready in %s (the game said so).", name, kind == "handin" and "hand-in" or "pickup", QS.time_words(secs))
+end
+-- Who a hand-in at the Marketplace is for, while it's under way (loops.lua sets it).
+QS.giving_for = nil
+C.on("chat.line", function(e)
+	local text = string.gsub(tostring(e and e.text or ""), "^%s+", "")
+	local secs = QS.again_seconds(text)
+	if secs == nil then
+		return
+	end
+	local step = QS.current_step
+	if QS.running ~= nil and step ~= nil and (step.op == "collect" or step.op == "loot" or step.op == "search") then
+		if secs > 0 then
+			QS.note_wait(QS.running, "pickup", secs)
+		end
+		QS.give_up = secs > 0 and ("on its timer: the game says ready in " .. QS.time_words(secs)) or "on its timer (the game says solved too recently)"
+	elseif QS.running ~= nil and step ~= nil and step.op == "give" then
+		QS.note_wait(QS.running, "handin", secs)
+	elseif QS.giving_for ~= nil then
+		QS.note_wait(QS.giving_for, "handin", secs)
 	end
 end)
 
