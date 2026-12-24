@@ -129,6 +129,46 @@ C.on("chat.line", function(e)
 	end)
 end)
 
+-- Pyreal's watchdog stops all its automation after deaths (its Staying Safe: 3 deaths within an hour, a fixed limit):
+-- every feature Big Brother turned on is let go ("automation.lease_lost"), and you stood at the lifestone with nothing
+-- running while Big Brother still thought you were hunting. After You Die (keep hunting, or get my body then keep
+-- hunting) says to carry on: once you're alive and out of portal space a few seconds, Big Brother turns them on again,
+-- which starts Pyreal's run again, and says so. A stop of yours (Stop All, Pause, taking a feature over) stays a stop.
+R.RESTART_AFTER = 6
+local restarting = false
+function R.restart_after_deaths(reason)
+	if restarting or not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
+		return false
+	end
+	if not C.death_keeps_hunting(C.S.death) then
+		C.say("Pyreal's automation stopped (%s). After You Die says not to keep hunting, so it stays stopped.", tostring(reason))
+		R.mode = "stopped"
+		return false
+	end
+	restarting = true
+	C.spawn("rynth", function()
+		C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 300)
+		task.sleep(R.RESTART_AFTER * 1000)
+		restarting = false
+		if not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
+			return
+		end
+		local refused = R.apply()
+		if type(refused) == "string" then
+			C.say("Pyreal's automation stopped (%s); starting it again failed: %s.", tostring(reason), refused)
+		else
+			C.say("Pyreal's automation stopped (%s). After You Die is \"%s\", so RynthAI is %s again.", tostring(reason), tostring(C.S.death), R.mode)
+		end
+	end)
+	return true
+end
+C.on("automation.lease_lost", function(e)
+	local why = type(e) == "table" and tostring(e.reason or "") or ""
+	if string.find(string.lower(why), "died", 1, true) then
+		R.restart_after_deaths(why)
+	end
+end)
+
 function R.apply()
 	local w = R.wanted()
 	local refused = nil
@@ -235,7 +275,7 @@ end
 -- Big Brother's view of its engine, as Tank's bb_state gives it.
 function R.status()
 	-- The player turned RynthAI's fighting off in its own window while hunting: hunting has stopped.
-	if R.mode == "hunting" and not R.paused then
+	if R.mode == "hunting" and not R.paused and not restarting then
 		local st = state_of("combat")
 		if st ~= nil and st.on == false and not require("pyauto").ours.combat then
 			R.mode, R.why = "monitoring", "RynthAI's Auto-Combat was turned off"

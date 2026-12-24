@@ -221,6 +221,9 @@ drag it, then lock it again.
   - **Get my body, then log out:** back for your body by the quickest way it knows (/ls, Lifestone Recall,
     portals or walking), loot it, log out.
   - **Log out.**
+- **Pyreal's own death limit:** after 3 deaths within an hour, Pyreal stops all of RynthAI's automation (its Staying
+  Safe). With "keep hunting" (or "get my body, then keep hunting"), Big Brother turns it back on once you're alive
+  again and says so; with the others it stays stopped.
 - **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,
   the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
 - **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no
@@ -240,6 +243,10 @@ drag it, then lock it again.
     hunted 100 m off), back to where you fell instead, since that's where you were hunting.
 - **Hunting where you stand:** on the Nav tab, Hunting route, set **Route** to **none (hunt where you stand)**, or
   untick **Walk the route while hunting**.
+- **Stay anchored** (Nav tab, Hunting route, on by default): hunting where you stand, the spot where hunting began
+  is your anchor (or where you press **Anchor Here**). Fights and looting far-off bodies (a wide loot range) can
+  carry you away; once nothing is left to fight or loot and you're farther than the distance set (30 m), you're
+  walked back. Lazy Mode keeps to its own kill spot instead, and RynthAI's dungeon hunt isn't anchored.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 

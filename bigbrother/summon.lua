@@ -158,13 +158,13 @@ local function face(o, away)
 	if nav == nil or nav.face == nil or o == nil or o.position == nil then
 		return
 	end
-	local V = require("travel")
-	local ax, ay = V.coords(game.player.position)
-	local bx, by = V.coords(o.position)
-	if ax == nil or bx == nil then
+	-- Degrees clockwise from north, from global metres (x east, y north), as Tank turns.
+	local K = require("step")
+	local ma, mb = K.meters(game.player.position), K.meters(o.position)
+	if ma == nil or mb == nil then
 		return
 	end
-	local b = math.deg(math.atan2(bx - ax, by - ay)) % 360
+	local b = math.deg(math.atan2(mb.x - ma.x, mb.y - ma.y)) % 360
 	if away then
 		b = (b + 180) % 360
 	end

@@ -2023,6 +2023,40 @@ ok(#uses>=1 and uses[1]==right.id,"pets: RynthAI hunting, Summon pets on, a mons
 local n=#uses;C.job=nil;R.paused=false;pump(SU.AGAIN+1);task.spawn(SU.step);pump(3);ok(#uses==n,"pets: with your pet out, none summoned again: "..table.concat(uses,",").." out="..tostring(SU.pet_out()).." name="..tostring(game.player.name))
 game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills=ofind,oitems,ouse,osight,ostate,otv,oskills;C.S.engine=R.TANK;C.S.pet_mastery=nil;X.choices.summon="my mastery" end
 
+-- Anchored hunting: hunting where you stand (Route none), fights and far-off bodies carried you off; once nothing's
+-- fought or looted, walked back to where hunting began.
+do local A=require("anchor");local R=require("rynth");local T=require("tank");local RS=require("restock")
+local oa,opos,owalk,otv,otank,ojob,odh=automation,POS,RS.walk_to,T.values,C.tank,C.job,R.dunhunt
+local st={combat="Done",loot="Idle"};automation={state=function(k) return {gate="allowed",on=true,state=st[k] or "Idle"} end,set=function() return {ok=true} end}
+local omode,opaused=R.mode,R.paused;C.S.engine=nil;R.dunhunt=false;C.S.anchor_on=nil;C.S.anchor_leash=30;T.values={Route=""};C.job=nil
+local walked;RS.walk_to=function(spot,_,_,label) if label=="your hunting spot" and type(spot)=="table" then walked=spot;POS={cell=spot.cell,x=spot.x,y=spot.y,z=spot.z} end;return true end
+local function look() C.tank={mode="hunting",here=true};C.job=nil;return A.look() end
+R.mode="stopped";C.tank={mode="stopped"};A.look();POS={cell=0xA9B4001D,x=100,y=100,z=50};R.mode,R.paused="hunting",false;look()
+ok(A.spot and A.spot.x==100 and A.spot.y==100,"anchor: hunting where you stand, the spot hunting began is the anchor")
+POS={cell=0xA9B4001D,x=160,y=100,z=50};st.loot="Running";look();pump(A.IDLE+1);look()
+ok(walked==nil,"anchor: 60 m off but still looting: not walked back yet")
+st.loot="Idle";look();pump(A.IDLE+1);LOG={};local back=look();pump(2)
+ok(walked and walked.x==100 and POS.x==100,"anchor: 60 m off, nothing left to fight or loot: walked back to where hunting began: "..tostring(back).." "..tostring(walked and walked.x).." "..A.describe().." tank="..tostring(C.tank and C.tank.mode).." job="..tostring(C.job))
+walked=nil;POS={cell=0xA9B4001D,x=120,y=100,z=50};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: within the distance set (20 m of 30): left where you are")
+POS={cell=0xA9B4001D,x=160,y=100,z=50};T.values={Route="Cows.nav"};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: hunting a route: not anchored")
+T.values={Route=""};C.S.anchor_on=false;look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: switched off: left where you are");C.S.anchor_on=nil
+A.set_here();ok(A.spot.x==160,"anchor: Anchor Here moves the anchor to where you stand")
+automation,POS,RS.walk_to,T.values,C.tank,C.job,R.dunhunt=oa,opos,owalk,otv,otank,ojob,odh;R.mode,R.paused=omode,opaused;C.S.engine=R.TANK;A.spot=nil end
+
+-- 21:13: Pyreal's watchdog stopped all its automation after deaths (3 within an hour); you stood at the lifestone with
+-- nothing running. After You Die: keep hunting: RynthAI turned on again once you're back.
+do local R=require("rynth");local oa,odeath,omode,opaused=automation,C.S.death,R.mode,R.paused;local on={};local sets={}
+automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) sets[#sets+1]=k.."="..tostring(v);on[k]=v;return {ok=true} end,set_option=function() return {ok=true} end}
+C.S.engine=nil;C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={}
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
+ok(on.combat==true and on.vitals==true and has("so RynthAI is hunting again"),"deaths stop Pyreal's automation; After You Die keep hunting: RynthAI started again, and said: "..table.concat(sets,","))
+on,sets={}, {};C.S.death=C.DEATH_STOP;R.mode="hunting";LOG={}
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
+ok(on.combat~=true and R.mode=="stopped" and has("stays stopped"),"deaths stop it; After You Die says stop: it stays stopped, and said")
+sets={};R.mode="hunting";fire("automation.lease_lost",{activity="combat",reason="you took it over"});pump(R.RESTART_AFTER+3)
+ok(#sets==0,"a stop of yours (taking it over) isn't undone")
+automation,C.S.death,R.mode,R.paused=oa,odeath,omode,opaused;C.S.engine=R.TANK end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end

@@ -52,6 +52,7 @@ local LP = require("loops")
 local UP = require("update")
 local ST = require("stance")
 local SU = require("summon")
+local AN = require("anchor")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -204,6 +205,7 @@ local PAGES = {
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
 			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
+				{ { text = "Stay anchored", color = ACCENT }, "Nav > Hunting route. Hunting where you stand, you're walked back to where you started once fights and looting carry you away and nothing's left to do there." },
 				{ { text = "Combat mode kept", color = ACCENT }, "Settings > Extra Settings, Stay in combat mode (on). While Big Brother hunts, loots or travels you stay in combat mode, so your weapon's defenses stay up." },
 				{ { text = "RynthAI hunts", color = ACCENT }, "Hunt tab, Hunting engine. RynthAI (Pyreal's own automation) hunts, patrols dungeons, loots, buffs and heals, and Big Brother sets it up from its own tabs. Prefer Tank? Choose it there." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
@@ -518,7 +520,11 @@ local PAGES = {
 				ui.button{ id = "coords_go", text = "Go" }, ui.button{ id = "found_save", text = "Save" } },
 			ui.list{ id = "found", columns = { { title = "Place", grow = 1 }, { title = "What", width = 10 }, { title = "Where", width = 30 } }, rows = {}, height = 7 },
 			label("found_status", DIM)),
-		box("Hunting route", label("nav_route", ACCENT), tank("nav")),
+		box("Hunting route", label("nav_route", ACCENT), tank("nav"),
+			ui.row{ ui.toggle{ id = "anchor_on", text = "Route none: stay anchored where I start hunting", value = C.S.anchor_on ~= false },
+				C.ui_number{ id = "anchor_leash", text = "walk back when farther than (m)", value = tonumber(C.S.anchor_leash) or 30, min = 5, max = 200, step = 5 },
+				ui.button{ id = "anchor_here", text = "Anchor Here" } },
+			hint("Hunting where you stand (Route: none), fights and looting far-off bodies can carry you away. With this on, once nothing is left to fight or loot you're walked back to where you started hunting (or where you pressed Anchor Here). Lazy Mode keeps to its own kill spot instead.")),
 		box("Make a route (stop hunting first)",
 			ui.row{ ui.choice{ id = "route_kind", text = "Kind", options = { "circular", "linear", "once" }, value = route_kind },
 				ui.button{ id = "route_new", text = "New" }, ui.button{ id = "nav_record", text = "Record" },
@@ -3389,6 +3395,10 @@ local CLICKS = {
 		end)
 	end,
 	say_ls = say("/ls"), say_mp = say("/mp"), say_house = say("/house recall"), say_hometown = say("/allegiance hometown"),
+	anchor_here = function()
+		AN.set_here()
+		C.say("Hunting: anchored here. Hunting where you stand, you're walked back here after fights and looting carry you more than %d m off.", tonumber(C.S.anchor_leash) or 30)
+	end,
 	route_new = route("new", function() return route_kind end), route_add = route("add"), route_undo = route("undo"), route_reverse = route("reverse"),
 	nav_record = function() T.act("route", { verb = "record", on = not T.recording }) end,
 	route_save = function()
@@ -4201,7 +4211,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
