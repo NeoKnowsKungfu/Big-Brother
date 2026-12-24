@@ -236,6 +236,9 @@ drag it, then lock it again.
   carries on once you're alive again: a quest script you were in (a Lazy Mode daily runs one) is run again from the
   step it stopped at, and its steps take you back; plain hunting goes back to where you were hunting (your anchor,
   else where you died), by any way there is, and hunts there. With the others it stays stopped.
+- **Ledges with no way down:** inside a dungeon, when Pyreal plans no way to where a walk goes (or it's stuck twice)
+  and that place is at least 3 m below you and within 80 m, Big Brother steps off toward it, once a walk, and carries
+  on from below. Not with your health under 60%.
 - **The idle watchdog:** when Big Brother is hunting, in a quest script or in a loop and nothing happens for 30
   seconds (no moving, casting, attacking, killing or looting, and no new step), and it isn't waiting on respawns
   where it should be (a quest step's spot, or your anchor, with nothing in range), it says so and gets things going:

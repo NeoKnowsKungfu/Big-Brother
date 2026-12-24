@@ -572,6 +572,48 @@ function K.unstick()
 	return false
 end
 
+-- A ledge between you and where a walk inside a dungeon goes that Pyreal's planner has no way down (24 Dec, 03:35:
+-- in Tusker Pits, stuck on a ledge until you jumped down, and then it carried on): stepped off toward it, as you did.
+-- Only inside one dungeon, the spot at least K.DROP_BELOW metres below and within K.DROP_WITHIN across, your health at
+-- least K.DROP_HEALTH. Answers whether you came down.
+K.DROP_BELOW, K.DROP_WITHIN, K.DROP_HEALTH = 3, 80, 0.6
+function K.drop_toward(to)
+	local pos = game.player.position
+	local tp = to
+	if type(to) == "number" then
+		local ok, o = pcall(function() return game.world:get(to) end)
+		tp = ok and o and o.position or nil
+	end
+	local a, t = me(), type(tp) == "table" and K.meters(tp) or nil
+	if a == nil or t == nil or pos == nil or pos.cell == nil or tp.cell == nil or a.z == nil or t.z == nil then
+		return false
+	end
+	if pos.cell % 0x10000 < 0x100 or math.floor(pos.cell / 0x10000) ~= math.floor(tp.cell / 0x10000) then
+		return false
+	end
+	local d = dist(a, t)
+	if t.z > a.z - K.DROP_BELOW or d > K.DROP_WITHIN or d < 0.5 then
+		return false
+	end
+	local h = game.player.health
+	if h and h.max and h.max > 0 and (h.current or 0) / h.max < K.DROP_HEALTH then
+		return false
+	end
+	local ux, uy = (t.x - a.x) / d, (t.y - a.y) / d
+	for _, r in ipairs({ 3, 6, 10 }) do
+		local r2 = math.min(r, d)
+		C.info("Ledge: Pyreal has no way down planned; stepping off toward where the walk goes (%d m).", r)
+		pcall(move, place(a.x + ux * r2, a.y + uy * r2, pos), 0.8)
+		task.sleep(1500)
+		local b = me()
+		if b ~= nil and b.z ~= nil and b.z < a.z - 2 then
+			C.say("Stepped off a ledge Pyreal had no way down from; on from below.")
+			return true
+		end
+	end
+	return false
+end
+
 -- A person (an NPC or a shopkeeper) standing on the spot a walk goes to: places.txt and the quest data give where
 -- people stand, and a walk to that very spot ran on into them, pushing, instead of stopping beside them to talk.
 -- Looked for once the walk is near the spot; the walk ends within TALK metres of them.

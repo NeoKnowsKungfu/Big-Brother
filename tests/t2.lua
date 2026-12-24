@@ -2218,6 +2218,21 @@ R.mode="monitoring";A.spot=nil;POS={cell=0x7D64001D,x=200,y=10,z=0};IW.progress(
 R.call=ocall;game.world.first,QS.running,QS.step_spot,K.unstick,A.spot,POS,R.mode,R.paused,C.job,C.S.anchor_on=ofirst,oruns,ostep,ounstick,ospot,opos,omode,opaused,ojob,oas;C.S.engine=R.TANK
 ok(IW.describe():find("Last action",1,true)~=nil,"idle: Collect Logs shows it: "..IW.describe()) end
 
+-- 03:35: stuck on a ledge in Tusker Pits (no way planned down) until you jumped; then it carried on. A walk inside a
+-- dungeon with no way planned and the place below: stepped off toward it, once, and on from below.
+do local RS=require("restock");local K=require("step");local opath,omove,opos,ohealth=nav.path_to,nav.move_to,POS,ME.health
+local moves={};local never=false;nav.path_to=function() return P(.2,function() if never or POS.z>-30 then return false,"no_path" end;POS={cell=0x5A4A019A,x=91.5,y=-87,z=-42};return true end) end
+nav.move_to=function(pt) moves[#moves+1]=pt;return P(.5,function() if #moves>=2 then POS={cell=0x5A4A0180,x=pt.x,y=pt.y,z=-40} end;return true end) end
+POS={cell=0x5A4A0180,x=80,y=-80,z=-12};ME.health={current=100,max=100};LOG={};local r,why
+task.spawn(function() r,why=RS.walk_to(function() return {cell=0x5A4A019A,x=91.5,y=-87,z=-42} end,function() return POS.z<-41 end,false,"Quest") end);pump(30)
+ok(r==true and #moves>=1 and has("Stepped off a ledge"),"ledge: no way planned down, the place below: stepped off toward it, and on from below: "..tostring(r).." "..tostring(why).." moves="..#moves)
+-- Not with the place above, or health low.
+never=true;moves={};POS={cell=0x5A4A0180,x=80,y=-80,z=-50};task.spawn(function() r,why=RS.walk_to(function() return {cell=0x5A4A019A,x=91.5,y=-87,z=-42} end,function() return false end,false,"Quest") end);pump(30)
+ok(r==false and #moves==0,"ledge: the place above you: no stepping off: "..tostring(why))
+moves={};POS={cell=0x5A4A0180,x=80,y=-80,z=-12};ME.health={current=40,max=100};task.spawn(function() r,why=RS.walk_to(function() return {cell=0x5A4A019A,x=91.5,y=-87,z=-42} end,function() return false end,false,"Quest") end);pump(30)
+ok(r==false and #moves==0,"ledge: health under 60%: no stepping off")
+nav.path_to,nav.move_to,POS,ME.health=opath,omove,opos,ohealth end
+
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25
 nav.path_to=function(t,o) got=got or o;return P(1,function() return true,{} end) end

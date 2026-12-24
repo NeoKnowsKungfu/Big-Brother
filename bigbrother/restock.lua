@@ -146,6 +146,7 @@ function R.walk_to(target, there, far, label, early)
 	-- On a trip (travel.lua), once a walk that recalled or took a portal still failed, no more recalls: Pyreal
 	-- would cast the same recall to the same spot again and again.
 	local no_recall = R.in_trip and R.no_recall or false
+	local dropped = false
 	for try = 1, TRIES do
 		if C.cancelled then
 			return false, "cancelled"
@@ -200,9 +201,15 @@ function R.walk_to(target, there, far, label, early)
 				R.no_recall = true
 			end
 		end
-		-- Asked again at once these answer the same: once more, in case the land was still loading.
+		-- Asked again at once these answer the same: once more, in case the land was still loading. Inside a dungeon
+		-- with the place below you, a ledge Pyreal has no way down may be what's between: stepped off it, once.
 		if (why == "no_path" or why == "no_route" or why == "no_target") and try >= 2 then
-			return false, "no way there is known from here", why
+			if dropped or not require("step").drop_toward(to) then
+				return false, "no way there is known from here", why
+			end
+			dropped = true
+		elseif why == "stuck" and (stuck or 0) >= 2 and not dropped and require("step").drop_toward(to) then
+			dropped = true
 		end
 		if why == "dead" then
 			return false, "you died"
