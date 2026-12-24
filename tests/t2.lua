@@ -2168,6 +2168,17 @@ ran=nil;local LPd=require("loops");LPd.running="Coin run";QS.running="Crater Vil
 ok(ran==nil,"a death in a loop's quest script: the loop carries on itself, not run twice")
 -- After You Die: stop: not carried on.
 ran=nil;C.S.death=C.DEATH_STOP;QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;pump(R.RESTART_AFTER+5);ok(ran==nil,"After You Die says stop: the script isn't carried on")
+-- 03:09: Pyreal's 8-hour stop: Conquest has no limit on how long you run, so started again at once (a new run), the
+-- quest script in the middle of it left running; a server's own limit is the server's rule, and kept.
+on,sets={}, {};C.S.death=C.DEATH_STOP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={};ran=nil
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because it reached your limit of 8 hours."});pump(4)
+ok(on.combat==true and on.vitals==true and has("Conquest has no limit") and R.mode=="hunting","Pyreal's 8-hour stop: started again at once (whatever After You Die says): "..table.concat(sets,","))
+QS.running="Crater Village: Edric Thane's task";local stopped_s=false;local oqstop=QS.stop;QS.stop=function() stopped_s=true end;QS.before_patrol={}
+on,sets={}, {};fire("automation.lease_lost",{activity="combat",reason="Automation stopped because it reached your limit of 8 hours."});pump(4)
+ok(not stopped_s and on.combat==true,"Pyreal's 8-hour stop during a quest script: the script isn't stopped, and the automation is on again")
+QS.stop=oqstop;QS.running=nil;QS.before_patrol=nil
+on,sets={}, {};LOG={};fire("automation.lease_lost",{activity="combat",reason="Automation stopped because this server allows it for at most 4 hours at a time."});pump(4)
+ok(#sets==0 and not has("Conquest has no limit"),"a server's own time limit: kept (not started again)")
 RS.walk_to,QS.run,QS.find,POS,A.spot=owalk,orun,ofind,opos,ospot;R.at_death=nil;C.died_at=nil;C.S.body=nil;require("pyauto").ours.combat=nil
 automation,C.S.death,R.mode,R.paused=oa,odeath,omode,opaused;C.S.engine=R.TANK end
 

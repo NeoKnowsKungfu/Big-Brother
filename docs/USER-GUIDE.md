@@ -236,6 +236,10 @@ drag it, then lock it again.
   carries on once you're alive again: a quest script you were in (a Lazy Mode daily runs one) is run again from the
   step it stopped at, and its steps take you back; plain hunting goes back to where you were hunting (your anchor,
   else where you died), by any way there is, and hunts there. With the others it stays stopped.
+- **Pyreal's 8-hour limit:** Pyreal also stops all of RynthAI's automation after 8 hours of running (a fixed limit).
+  Conquest has no limit on how long you run, and the server's rules come first, so Big Brother starts it again at
+  once (a new run), and a quest script in the middle of it carries on. A server's own limit ("this server allows it
+  for at most N hours") is that server's rule, and is kept.
 - **A death partway through a quest script** (its walk cancelled) used to end it. With "keep hunting", it's carried
   on from that step once you're alive again. A loop's script is left to the loop, which carries on at that quest.
 - **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,

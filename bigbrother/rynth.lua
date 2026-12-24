@@ -238,10 +238,38 @@ function R.restart_after_deaths(reason)
 	end)
 	return true
 end
+-- Pyreal's other fixed limit: a run stops after 8 hours ("Automation stopped because it reached your limit of 8
+-- hours."), its own Staying Safe, nothing can change it. Conquest has no limit on how long you run, and the server's
+-- rules come first: Big Brother starts it again at once, which starts a new run (and a new 8 hours), and a quest
+-- script in the middle of it carries on. A server's own limit ("this server allows it for at most N hours") is the
+-- server's rule, and is kept.
+function R.is_hours_stop(reason)
+	return string.find(string.lower(tostring(reason or "")), "reached your limit of", 1, true) ~= nil
+end
+function R.restart_after_hours(reason)
+	if restarting or not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
+		return false
+	end
+	restarting = true
+	C.spawn("rynth", function()
+		C.wait_for(function() return C.in_world() and not C.in_portal_space() end, 300)
+		task.sleep(2000)
+		restarting = false
+		if not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
+			return
+		end
+		R.restarts = (R.restarts or 0) + 1
+		C.say("Pyreal stopped its automation at its own time limit (%s). Conquest has no limit on how long you run, so Big Brother starts it again.", tostring(reason))
+		R.apply()
+	end)
+	return true
+end
 C.on("automation.lease_lost", function(e)
 	local why = type(e) == "table" and tostring(e.reason or "") or ""
 	if string.find(string.lower(why), "died", 1, true) then
 		R.restart_after_deaths(why)
+	elseif R.is_hours_stop(why) then
+		R.restart_after_hours(why)
 	end
 end)
 

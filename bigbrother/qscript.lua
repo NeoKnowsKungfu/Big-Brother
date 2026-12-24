@@ -1450,6 +1450,11 @@ end
 -- Pyreal's Pause or Stop All (or the player taking the patrol over) ends a patrol Big Brother runs: the script
 -- stops with it, as Cancel stops it.
 C.on("automation.lease_lost", function(e)
+	-- (Pyreal's 8-hour stop: Big Brother starts it again at once, and the script carries on.)
+	local R = require("rynth")
+	if R.on() and R.is_hours_stop(e.reason) then
+		return
+	end
 	if QS.running ~= nil and QS.before_patrol ~= nil and (e.activity == "combat" or e.activity == "combat_roam") then
 		tell("Pyreal's automation stopped the patrol (%s): the script stops here.", tostring(e.reason))
 		QS.stop()
