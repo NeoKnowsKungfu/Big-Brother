@@ -11,7 +11,9 @@ local D = {}
 
 -- Seconds between looks; after a cast that was refused (busy, a fizzle); before one cast on a monster is tried again
 -- (it may not have landed, or the game was slow to say).
-D.EVERY, D.AFTER_REFUSAL, D.RETRY = 1, 3, 8
+D.EVERY, D.AFTER_REFUSAL, D.RETRY = 1, 3, 15
+-- Seconds after one of Big Brother's casts before the next: RynthAI's own casts go between.
+D.GAP = 4
 D.HEALTH, D.MANA = 0.5, 0.2
 -- The switches' spells, by their names in the game (Tank's).
 D.FAMILIES = { imperil = "Imperil Other", yield = "Magic Yield Other", fester = "Fester Other", broadside = "Broadside of a Barn",
@@ -197,11 +199,19 @@ function D.step()
 	if not D.applies() then
 		return nil, "RynthAI isn't fighting"
 	end
-	if share("health") < D.HEALTH or share("mana") < D.MANA then
-		return nil, "health or mana low: RynthAI's heals and bolts first"
+	-- Vitals first: a debuff cast makes you busy, and a heal due meanwhile is refused and waits longer each time.
+	local hold = C.vitals_hold(true)
+	if hold ~= nil then
+		D.held = hold
+		return nil, hold
+	end
+	D.held = nil
+	-- One of Big Brother's casts at a time, with room between them for RynthAI's own (its bolts, its heals).
+	if os.clock() - (D.cast_at or -100) < D.GAP then
+		return nil, "room for RynthAI's casts"
 	end
 	local o = D.target()
-	if o == nil then
+	if o == nil or o.name == nil then
 		return nil, "no monster selected"
 	end
 	local now = os.clock()
@@ -211,7 +221,9 @@ function D.step()
 		local sp, fam = D.spell_for(key)
 		if sp ~= nil and (has[fam] or 0) <= now and (tried[o.id][fam] or -1000) + D.RETRY <= now then
 			tried[o.id][fam] = now
+			D.cast_at = os.clock()
 			local okc, why = pawait(magic.cast(sp.id, o.id))
+			D.cast_at = os.clock()
 			if okc then
 				D.last = string.format("%s on %s", tostring(sp.name), tostring(o.name))
 				C.info("Debuffs: %s.", D.last)
@@ -233,8 +245,8 @@ function D.describe()
 		local sp, why = D.spell_for(key)
 		parts[#parts + 1] = key .. ": " .. (sp and tostring(sp.name) or tostring(why))
 	end
-	return string.format("Switched on: %s. Casting now: %s. Last: %s.", #parts > 0 and table.concat(parts, "; ") or "none",
-		tostring(D.applies()), tostring(D.last or "none yet"))
+	return string.format("Switched on: %s. Casting now: %s. Held for vitals: %s. Last: %s.", #parts > 0 and table.concat(parts, "; ") or "none",
+		tostring(D.applies()), tostring(D.held or "no"), tostring(D.last or "none yet"))
 end
 
 C.spawn("debuff", function()

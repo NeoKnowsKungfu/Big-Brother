@@ -223,6 +223,65 @@ function C.alive()
 	return h ~= nil and (h.current or 0) > 0
 end
 
+-- Vitals first (24 Dec, the hunting bug hunt: "BB pause a few seconds before casting stam to health and quite nearly
+-- die"). Pyreal's Auto-Heal casts only when the character isn't busy, and each "too busy" from the server makes its
+-- next try wait longer (half a second, then 1, 2, 4, up to 8). Big Brother's own actions while hunting (a debuff cast,
+-- an essence used, a stance switched, a deposit typed) made the character busy at the moments a heal was due. Each
+-- of them asks this first, and holds while it answers why: the engine healing or wanting to; health, stamina or
+-- (for a cast) mana within C.VITALS_MARGIN of the engine's own heal lines (Recharge, Hunting tab); or health falling
+-- fast (C.FALL_SHARE in C.FALL_SECONDS: a big hit, more coming).
+C.VITALS_MARGIN, C.FALL_SHARE, C.FALL_SECONDS = 5, 0.12, 3
+local vit_samples = {}
+local function vshare(v)
+	local x = game.player[v]
+	return x and x.max and x.max > 0 and (x.current or 0) / x.max or 1
+end
+function C.note_vitals()
+	local now = os.clock()
+	vit_samples[#vit_samples + 1] = { at = now, h = vshare("health") }
+	while #vit_samples > 1 and now - vit_samples[1].at > C.FALL_SECONDS do
+		table.remove(vit_samples, 1)
+	end
+end
+function C.vitals_hold(for_cast)
+	if not C.alive() then
+		return "dead"
+	end
+	local okT, T = pcall(require, "tank")
+	local tv = okT and type(T.values) == "table" and T.values or {}
+	local function line(name, default)
+		return (tonumber(tv[name]) or default) + C.VITALS_MARGIN
+	end
+	local h, st, m = vshare("health") * 100, vshare("stamina") * 100, vshare("mana") * 100
+	if h < line("Recharge-Norm-HitP", 60) then
+		return string.format("health %d%%: heals first", math.floor(h + 0.5))
+	end
+	if st < line("Recharge-Norm-Stam", 30) then
+		return string.format("stamina %d%%: heals first", math.floor(st + 0.5))
+	end
+	if for_cast and m < line("Recharge-Norm-Mana", 40) then
+		return string.format("mana %d%%: heals first", math.floor(m + 0.5))
+	end
+	local top = nil
+	for _, sm in ipairs(vit_samples) do
+		top = math.max(top or 0, sm.h)
+	end
+	if top ~= nil and top - h / 100 >= C.FALL_SHARE then
+		return "health falling fast: heals first"
+	end
+	local okR, R = pcall(require, "rynth")
+	if okR and R.on() then
+		local ok, sv = pcall(function() return automation.state("vitals") end)
+		local s = ok and type(sv) == "table" and tostring(sv.state or "") or ""
+		if s == "Running" or s == "Wanting" or s == "WaitingForServer" then
+			return "RynthAI is healing"
+		end
+	elseif C.tank ~= nil and tostring(C.tank.state or "") == "Healing" then
+		return "Tank is healing"
+	end
+	return nil
+end
+
 function C.monsters_near(metres)
 	return game.world:first({ monster = true, within = metres or 20 }) ~= nil
 end
@@ -852,5 +911,13 @@ function C.typed_number(e, again)
 	again({ window = e.window, id = base, value = v, typed = true })
 	return true
 end
+
+-- (The vitals sampled for C.vitals_hold, twice a second.)
+C.spawn("vitals", function()
+	while true do
+		task.sleep(500)
+		pcall(C.note_vitals)
+	end
+end)
 
 return C

@@ -50,6 +50,14 @@ function ST.look()
 	if os.clock() - out_since < ST.GRACE or os.clock() - asked_at < ST.AGAIN then
 		return false
 	end
+	-- Vitals first: a stance switch makes you busy for a moment, as a heal may be due (the engine takes the stance
+	-- it needs to heal itself).
+	local hold = C.vitals_hold(false)
+	if hold ~= nil then
+		ST.held = hold
+		return false
+	end
+	ST.held = nil
 	asked_at = os.clock()
 	ST.asks = (ST.asks or 0) + 1
 	-- Waited for, and the game's answer kept for the report (Collect Logs, "Combat mode").

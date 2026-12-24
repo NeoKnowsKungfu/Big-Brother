@@ -2081,16 +2081,33 @@ magic={known=function(a,b) local o={};for i=a,math.min(#book,a+b-1) do o[#o+1]=b
 DB.forget_book();local cow=O{id=7501,name="Hell Bovine"};cow.selected=true
 game.world.find=function(_,f) if f.monster then return {cow} end;return {} end
 local ojob=C.job;C.job=nil
-local owanted=DB.wanted;DB.wanted=function() return {"imperil","vuln","corrosion"} end;DB.on_monster={}
-pump(4)
+local lines={["Recharge-Norm-HitP"]=60,["Recharge-Norm-Stam"]=30,["Recharge-Norm-Mana"]=40}
+local function keep_lines() for k,v in pairs(lines) do T.values[k]=v end end
+local owanted=DB.wanted;DB.wanted=function() keep_lines();return {"imperil","vuln","corrosion"} end;DB.on_monster={}
+pump(2);ok(#casts==1,"debuffs: one of Big Brother's casts at a time, room between them for RynthAI's: "..table.concat(casts,","))
+pump(DB.GAP*2+1)
 ok(casts[1]==502 and casts[2]==504 and casts[3]==503,"debuffs: RynthAI fighting: Imperil's best level (Incantation, 8), the vulnerability of your pet's element (cold), Corrosion, on the monster selected: "..table.concat(casts,","))
 for _,sp in ipairs({"Incantation of Imperil Other","Cold Vulnerability Other VII","Corrosion VII"}) do fire("combat.landed",{id=7501,name="Hell Bovine",spell=sp}) end
 local n=#casts;pump(10);ok(#casts==n,"debuffs: every one on it: none cast again yet: "..table.concat(casts,","))
 pump(25);ok(casts[n+1]==503 and #casts==n+1,"debuffs: Corrosion (damage over time) cast again once it has run its course, the rest not yet: "..table.concat(casts,","))
-n=#casts;ME.health={current=40,max=100};DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n,"debuffs: health under half: none (RynthAI's heals first)");ME.health={current=100,max=100}
+n=#casts;lines["Recharge-Norm-HitP"]=80;ME.health={current=82,max=100};DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n and tostring(DB.held):find("health 82%%"),"debuffs: health within 5% of RynthAI's heal line (80%): none, heals first: "..tostring(DB.held));ME.health={current=100,max=100};lines["Recharge-Norm-HitP"]=60
 fighting="Idle";DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n,"debuffs: RynthAI not fighting: none");fighting="Running"
 C.S.engine=R.TANK;pump(DB.RETRY+2);ok(#casts==n,"debuffs: Tank hunting: none (Tank debuffs itself)");C.S.engine=nil
 ok(DB.describe():find("imperil: Incantation of Imperil Other",1,true)~=nil,"debuffs: Collect Logs shows them: "..DB.describe())
+-- 03:45: vitals first, for everything of Big Brother's while hunting (a cast, an essence, a stance, a deposit):
+-- RynthAI healing, a vital near its line, or health falling fast holds them; a heal never waits on Big Brother.
+local vstate="Done";local oauto=automation;automation={state=function(k) return {gate="allowed",on=true,state=k=="vitals" and vstate or (k=="combat" and "Running" or "Idle")} end,set=function() return {ok=true} end}
+lines["Recharge-Norm-HitP"]=80
+ME.health,ME.stamina,ME.mana={current=100,max=100},{current=100,max=100},{current=100,max=100};pump(4);keep_lines()
+ok(C.vitals_hold(true)==nil,"vitals first: all well: nothing held")
+vstate="Running";ok(C.vitals_hold(false)=="RynthAI is healing","vitals first: RynthAI healing: held");vstate="Done"
+keep_lines();ME.stamina={current=33,max=100};ok(tostring(C.vitals_hold(false)):find("stamina 33%%"),"vitals first: stamina within 5% of its line: held");ME.stamina={current=100,max=100}
+keep_lines();ME.mana={current=42,max=100};ok(C.vitals_hold(false)==nil and tostring(C.vitals_hold(true)):find("mana"),"vitals first: mana near its line holds a cast, not an essence");ME.mana={current=100,max=100}
+pump(1);keep_lines();ME.health={current=88,max=100};ok(C.vitals_hold(false)=="health falling fast: heals first","vitals first: 12% of health gone in a moment: held: "..tostring(C.vitals_hold(false)))
+pump(4);keep_lines();ok(C.vitals_hold(false)==nil,"vitals first: the fall over, health fine: nothing held");ME.health={current=100,max=100}
+ok(require("restock").between_fights()==false,"vitals first: RynthAI fighting (its state says so, not Tank's words): not between fights, no deposit typed")
+local STv=require("stance");vstate="Running";local oc=ME.combat_mode;ME.combat_mode=1;local otk=C.tank;C.tank={mode="hunting"};pump(4);ok(STv.held=="RynthAI is healing","vitals first: RynthAI healing: no stance switched: "..tostring(STv.held));vstate="Done";ME.combat_mode=oc;C.tank=otk
+automation=oauto
 DB.wanted=owanted
 C.job=ojob;automation,T.values,game.world.find,magic,T.debuffs,C.S.pet_element=ostate,otv,ofind,omagic,odeb,oel;C.S.engine=R.TANK;DB.forget_book();DB.on_monster={} end
 

@@ -288,6 +288,13 @@ function SU.step()
 	if not SU.wanted() or os.clock() < wait_until or os.clock() - tried_at < SU.AGAIN or SU.pet_out() then
 		return false
 	end
+	-- Vitals first: an essence's use (and the turn to face) makes you busy when a heal may be due.
+	local hold = C.vitals_hold(false)
+	if hold ~= nil then
+		SU.held = hold
+		return false
+	end
+	SU.held = nil
 	local targets = SU.targets()
 	if #targets < math.max(1, tonumber(value("PetMonsterDensity", 1)) or 1) then
 		return false

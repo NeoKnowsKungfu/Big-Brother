@@ -663,6 +663,20 @@ function R.between_fights()
 	if st == "Fighting" or st == "Healing" or st == "Buffing" then
 		return false
 	end
+	-- RynthAI says no such words (its state is what it's doing): its fighting, looting or healing at work is a fight.
+	local okR, RY = pcall(require, "rynth")
+	if okR and RY.on() then
+		for _, key in ipairs({ "combat", "loot", "vitals" }) do
+			local ok, sv = pcall(function() return automation.state(key) end)
+			local s = ok and type(sv) == "table" and tostring(sv.state or "") or ""
+			if s == "Running" or s == "Wanting" or s == "WaitingForServer" then
+				return false
+			end
+		end
+	end
+	if C.vitals_hold(false) ~= nil then
+		return false
+	end
 	local h = game.player.health
 	return not (h and h.max and h.max > 0 and (h.current or 0) / h.max < 0.9)
 end
@@ -675,7 +689,7 @@ function R.tick()
 	-- Not in the middle of a fight: the server refuses it then ("Cannot deposit while busy"), and it was typed
 	-- three times in the fight a death report showed. It waits until Tank is between fights.
 	local every = math.max(30, C.S.bank_seconds)
-	if C.S.bank_auto and now - last_deposit >= every and (R.between_fights() or now - last_deposit >= every * 5) then
+	if C.S.bank_auto and now - last_deposit >= every and (R.between_fights() or (now - last_deposit >= every * 5 and C.vitals_hold(false) == nil)) then
 		last_deposit = now
 		R.deposit()
 	end

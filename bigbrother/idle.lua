@@ -151,6 +151,10 @@ function IW.look()
 	if idle < IW.IDLE or os.clock() - stage_at < IW.IDLE then
 		return nil
 	end
+	-- (Never while the vitals want seeing to: a pause or a step aside then would hold a heal back.)
+	if C.vitals_hold(false) ~= nil then
+		return nil
+	end
 	IW.stage = IW.stage + 1
 	stage_at = os.clock()
 	local secs = math.floor(idle + 0.5)

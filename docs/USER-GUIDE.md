@@ -239,6 +239,14 @@ drag it, then lock it again.
 - **Ledges with no way down:** inside a dungeon, when Pyreal plans no way to where a walk goes (or it's stuck twice)
   and that place is at least 3 m below you and within 80 m, Big Brother steps off toward it, once a walk, and carries
   on from below. Not with your health under 60%.
+- **Vitals first:** everything Big Brother does itself while you hunt (a debuff cast, an essence used, a stance
+  switched, a deposit typed, the idle watchdog's nudge, RynthAI paused to open a quest's corpse) waits while
+  RynthAI (or Tank) is healing or wants to, while your health, stamina or (for a cast) mana is within 5% of the
+  engine's heal lines (Recharge, Hunting tab), or while health is falling fast (12% in 3 seconds). Pyreal's
+  Auto-Heal casts only when you aren't busy, and each "too busy" makes its next try wait longer (up to 8 seconds):
+  Big Brother never makes you busy when a heal is due. Big Brother's own casts are also 4 seconds apart, so
+  RynthAI's go between. RynthAI's Stamina to Health line is its own (Pyreal's default: only once health is under
+  30%); a plugin can't set it, so it's set in RynthAI's Vitals window. Collect Logs shows RynthAI's heal settings.
 - **The idle watchdog:** when Big Brother is hunting, in a quest script or in a loop and nothing happens for 30
   seconds (no moving, casting, attacking, killing or looting, and no new step), and it isn't waiting on respawns
   where it should be (a quest step's spot, or your anchor, with nothing in range), it says so and gets things going:

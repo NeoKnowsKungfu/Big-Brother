@@ -1053,7 +1053,8 @@ function DO.collect(s)
 		-- for no monster within 20 m, Big Brother never looked: the tusk was left.)
 		local R = require("rynth")
 		local rynth = R.on() and R.mode ~= "stopped"
-		if #todo > 0 and foe_at_hand(rynth and 10 or 20) == nil then
+		-- (Vitals first: RynthAI's fighting isn't paused for a corpse while you're being hurt or a heal is due.)
+		if #todo > 0 and foe_at_hand(rynth and 10 or 20) == nil and C.vitals_hold(false) == nil then
 			local paused = false
 			if rynth then
 				local okp, did = R.call("bb_pause")

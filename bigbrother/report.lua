@@ -89,6 +89,24 @@ function Rp.collect()
 		add(string.format("Engine: %s (chosen: %s); Big Brother's mode for it: %s%s", R.name(), tostring(C.S.engine or R.RYNTH), tostring(R.mode), R.paused and ", paused" or ""))
 		if R.available() then
 			add("RynthAI: " .. R.describe())
+			-- Its heal lines as it has them (Stamina to Health's among them, which a plugin can't set).
+			pcall(function()
+				local st = automation.state("vitals")
+				local set = type(st) == "table" and st.settings or nil
+				if type(set) == "table" then
+					local keys = {}
+					for k in pairs(set) do
+						keys[#keys + 1] = k
+					end
+					table.sort(keys)
+					local bits = {}
+					for _, k in ipairs(keys) do
+						bits[#bits + 1] = k .. "=" .. tostring(set[k])
+					end
+					add("RynthAI's heal settings: " .. table.concat(bits, ", "))
+				end
+			end)
+			add("Vitals first (Big Brother's own actions held): " .. tostring(C.vitals_hold(true) or "nothing held now"))
 		end
 	end
 	head("Combat mode")
