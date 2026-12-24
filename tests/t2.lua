@@ -2051,6 +2051,43 @@ ok(#uses>=1 and uses[1]==right.id,"pets: RynthAI hunting, Summon pets on, a mons
 local n=#uses;C.job=nil;R.paused=false;pump(SU.AGAIN+1);task.spawn(SU.step);pump(3);ok(#uses==n,"pets: with your pet out, none summoned again: "..table.concat(uses,",").." out="..tostring(SU.pet_out()).." name="..tostring(game.player.name))
 game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.skills=ofind,oitems,ouse,osight,ostate,otv,oskills;C.S.engine=R.TANK;C.S.pet_mastery=nil;X.choices.summon="my mastery" end
 
+-- 01:24: the pet's element by the monster's weakness (Pyreal's table: Tank summoned lightning for Female Tuskers, which
+-- let the least lightning through); one not in it (Conquest's Hell Bovines) gets your highest level; or the element
+-- picked. And Big Brother's debuff switches, Tank's only, cast by Big Brother itself with RynthAI.
+do local SU=require("summon");local DB=require("debuff");local R=require("rynth");local T=require("tank")
+local ostate,otv,ofind,omagic,odeb,oel=automation,T.values,game.world.find,magic,T.debuffs,C.S.pet_element
+local row=SU.weakness({wcid=236,name="Female Tusker"});ok(row and row.fire and row.lightning and row.fire>row.lightning,"pets: the weakness table read (Female Tusker lets more fire through than lightning)")
+ok(SU.weakness({wcid=999999,name="Hell Bovine"})==nil,"pets: Hell Bovines (Conquest's own) aren't in the table")
+local function ess(id,name,fx) return {id=id,name=name,int=function(_,p) if p==0x0D000010 then return fx end;return nil end} end
+local lit,fir,cold=ess(7401,"Lightning Child Essence (200)",0x40),ess(7402,"Fire Child Essence (180)",0x20),ess(7403,"Frost Child Essence (180)",0x80)
+ok(SU.element(lit)=="lightning" and SU.element(fir)=="fire" and SU.element({name="Frost K'nath Essence (180)",int=function() return nil end})=="cold","pets: an essence's element from its effects, else its name")
+C.S.pet_element="auto"
+local it,e,why=SU.pick({lit,fir,cold},{wcid=236,name="Female Tusker"});ok(it==fir and e=="fire","pets: auto: the essence whose element gets the most through to a Female Tusker (fire, not the higher-level lightning): "..tostring(e).." "..tostring(why))
+it,e,why=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==lit and why:find("isn't known",1,true),"pets: a monster not in the table: your highest level: "..tostring(why))
+C.S.pet_element="cold";it,e=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==cold and e=="cold","pets: Pet element cold: a cold essence, whatever the monster")
+-- Debuffs: the switches on, RynthAI hunting and fighting, the monster it fights selected.
+C.S.engine=nil;R.mode,R.paused="hunting",false;local fighting="Running"
+automation={state=function(k) return {gate="allowed",on=true,state=k=="combat" and fighting or "Idle"} end,set=function() return {ok=true} end}
+T.values={MaxSpellLevel=8,DebuffPrecastSeconds=15,AttackDistance=25/240};T.debuffs={imperil=true,corrosion=true,vuln=true}
+local casts={};local book={{id=501,name="Imperil Other VII",level=7},{id=502,name="Incantation of Imperil Other",level=8},{id=503,name="Corrosion VII",level=7},{id=504,name="Cold Vulnerability Other VII",level=7}}
+magic={known=function(a,b) local o={};for i=a,math.min(#book,a+b-1) do o[#o+1]=book[i] end;return o end,spell=function(id) return {id=id,duration=id==503 and 30 or 300} end,
+ cast=function(id,t) casts[#casts+1]=id;return P(.2,function() return true end) end}
+DB.forget_book();local cow=O{id=7501,name="Hell Bovine"};cow.selected=true
+game.world.find=function(_,f) if f.monster then return {cow} end;return {} end
+local ojob=C.job;C.job=nil
+local owanted=DB.wanted;DB.wanted=function() return {"imperil","vuln","corrosion"} end;DB.on_monster={}
+pump(4)
+ok(casts[1]==502 and casts[2]==504 and casts[3]==503,"debuffs: RynthAI fighting: Imperil's best level (Incantation, 8), the vulnerability of your pet's element (cold), Corrosion, on the monster selected: "..table.concat(casts,","))
+for _,sp in ipairs({"Incantation of Imperil Other","Cold Vulnerability Other VII","Corrosion VII"}) do fire("combat.landed",{id=7501,name="Hell Bovine",spell=sp}) end
+local n=#casts;pump(10);ok(#casts==n,"debuffs: every one on it: none cast again yet: "..table.concat(casts,","))
+pump(25);ok(casts[n+1]==503 and #casts==n+1,"debuffs: Corrosion (damage over time) cast again once it has run its course, the rest not yet: "..table.concat(casts,","))
+n=#casts;ME.health={current=40,max=100};DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n,"debuffs: health under half: none (RynthAI's heals first)");ME.health={current=100,max=100}
+fighting="Idle";DB.on_monster={};pump(DB.RETRY+2);ok(#casts==n,"debuffs: RynthAI not fighting: none");fighting="Running"
+C.S.engine=R.TANK;pump(DB.RETRY+2);ok(#casts==n,"debuffs: Tank hunting: none (Tank debuffs itself)");C.S.engine=nil
+ok(DB.describe():find("imperil: Incantation of Imperil Other",1,true)~=nil,"debuffs: Collect Logs shows them: "..DB.describe())
+DB.wanted=owanted
+C.job=ojob;automation,T.values,game.world.find,magic,T.debuffs,C.S.pet_element=ostate,otv,ofind,omagic,odeb,oel;C.S.engine=R.TANK;DB.forget_book();DB.on_monster={} end
+
 -- Anchored hunting: hunting where you stand (Route none), fights and far-off bodies carried you off; once nothing's
 -- fought or looted, walked back to where hunting began.
 do local A=require("anchor");local R=require("rynth");local T=require("tank");local RS=require("restock")

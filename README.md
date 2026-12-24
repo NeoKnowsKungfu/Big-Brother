@@ -98,7 +98,7 @@ Forks and pull requests are welcome. When you change something:
   [Asheron's Call Community Wiki](https://asheron.fandom.com) contributors, under
   [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The adapted text in
   `bigbrother/questdata/` is shared under the same license.
-- **Places, quest givers, /myquests names and the portal map** are drawn from the
+- **Places, quest givers, /myquests names, the portal map and the creature weakness table** are drawn from the
   [ACEmulator](https://github.com/ACEmulator) project's world data (AGPL-3.0).
 
 See [NOTICE.md](NOTICE.md) for which files these apply to.

@@ -53,6 +53,7 @@ local UP = require("update")
 local ST = require("stance")
 local SU = require("summon")
 local AN = require("anchor")
+local DB = require("debuff")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -69,6 +70,12 @@ local win, portable
 -- Which tab each page is on, set as the window is built.
 local PAGE = {}
 -- What the player has typed or picked and not yet used.
+-- Pets: element's choices (Hunt tab), and the one chosen as shown.
+local PET_ELEMENTS = { "auto (the monster's weakness)", "slash", "pierce", "bludgeon", "fire", "cold", "acid", "lightning", "nether" }
+local function pet_element_text()
+	local v = tostring(C.S and C.S.pet_element or "auto")
+	return v == "auto" and PET_ELEMENTS[1] or v
+end
 local typed = { lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "", rb_set_name = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
@@ -476,12 +483,14 @@ local PAGES = {
 				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: a ring spell when enough are close (Ring at, More fighting options). Streaks: streak spells in place of bolts. Damage: auto picks the best element. Extra vuln: an element's vulnerability cast as well. Pet: the pet summoned for it (pauto: Tank picks; none: no pet for it).")),
 			box("What comes first (the higher slider wins)", tank("first"), label("first_words", ACCENT),
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
-			box("Cast on every monster first", ui.row(d1), ui.row(d2)),
+			box("Cast on every monster first", ui.row(d1), ui.row(d2),
+				hint("With RynthAI hunting, Big Brother casts these itself on the monster RynthAI is fighting (RynthAI takes its debuffs only from its own monster rules), your best known level of each, again before it runs out. Vuln is the vulnerability of your pet's element. Not while your health is under half or your mana under a fifth.")),
 			box("Pets", tank("pets"),
-				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.summon_choice() } },
+				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.summon_choice() },
+					ui.choice{ id = "pet_element", text = "Pet element", options = PET_ELEMENTS, value = pet_element_text() } },
 				ui.row{ ui.toggle{ id = "pet_loot", text = "Pick up only essences of my mastery", value = X.tick("summon") },
 					C.ui_number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
-				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
+				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pet element auto picks the essence whose element gets the most through to the monster (by Pyreal's weakness table; a server's own creatures, as Conquest's Hell Bovines, aren't in it, and get your highest level), or always summons the element you pick. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
 			box("Metas",
 				label("meta_status", ACCENT),
 				ui.list{ id = "metas", columns = { { title = "Meta", grow = 1 }, { title = "From", width = 12 }, { title = "Now", width = 12 } }, rows = {}, height = 6 },
@@ -4531,6 +4540,11 @@ on_changed = function(e)
 		A.changed = true
 	elseif id == "currency" then
 		currency = e.value
+	elseif id == "pet_element" then
+		shown["main.pet_element.value"] = e.value
+		C.S.pet_element = string.match(tostring(e.value or ""), "^(%a+)") or "auto"
+		C.save()
+		C.say("Pets: element %s.", C.S.pet_element == "auto" and "auto: the one that gets the most through to the monster, where it's known" or C.S.pet_element)
 	elseif id == "pet_mastery" then
 		shown["main.pet_mastery.value"] = e.value
 		X.set_choice("summon", e.value)

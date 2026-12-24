@@ -198,6 +198,16 @@ drag it, then lock it again.
   Brother summons the pets itself (RynthAI only summons from essences listed in its own Items window, which a
   plugin can't fill): an essence of your mastery your Summoning skill uses, the highest level first, once enough
   monsters (Monsters for a pet) are in sight within the pet range and no pet of yours is out. With Tank, Tank does.
+  **Pet element** picks which essence: **auto** takes the one whose element gets the most of its blow through to the
+  monster (Pyreal's weakness table, from each creature's resistances and armor), the highest level of that element;
+  a monster the table doesn't hold (a server's own creature, such as Conquest's Hell Bovines) gets your highest
+  level. Or pick an element, and that's what's summoned.
+- **Debuffs with RynthAI** (Hunt tab, Cast on every monster first): RynthAI takes debuffs only from its own monster
+  rules, which a plugin can't write, so with RynthAI hunting Big Brother casts the switched-on ones itself, on the
+  monster RynthAI is fighting (the one selected): your best known level of each (up to Max spell level), again
+  before it runs out (damage-over-time curses once they've run their course). **Vuln** is the vulnerability of your
+  pet's element. None while your health is under half or your mana under a fifth. Imperil (armor) helps every
+  melee blow, your pets' included; it does nothing for your own spells, which armor doesn't stop.
 - **Attack range and Run at monsters within:** any monster inside the attack range is a target, and one out of
   sight is walked to, through whatever stands between. About 25 m suits a mage; Big Brother warns you when it's
   over 35 m (the slider stops at 60). With **Nav** off, Tank stands its ground: it only fights what it can reach

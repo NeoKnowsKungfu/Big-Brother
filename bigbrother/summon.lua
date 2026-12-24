@@ -19,6 +19,118 @@ local SIGHT_LOOKS = 6
 local MASTERY, NEEDS_LEVEL = 362, 367
 SU.MASTERY_IDS = { Primalist = 1, Necromancer = 2, Naturalist = 3 }
 
+-- An essence's element: its icon effects (as Tank read them), else words in its name.
+local EFFECTS = 0x0D000010
+local ELEMENT_BITS = { { "fire", 0x20 }, { "lightning", 0x40 }, { "cold", 0x80 }, { "acid", 0x100 }, { "bludgeon", 0x200 },
+	{ "slash", 0x400 }, { "pierce", 0x800 }, { "nether", 0x1000 } }
+local ELEMENT_WORDS = { { "cold", { "frost", "ice", "blizzard", "snow", "glacial", "frozen" } },
+	{ "fire", { "fire", "flame", "magma", "ember", "lava", "inferno" } }, { "lightning", { "lightning", "storm", "spark", "thunder" } },
+	{ "acid", { "acid", "caustic" } }, { "nether", { "nether", "void", "shadow" } }, { "bludgeon", { "golem" } } }
+-- The weakness table's columns (weakness.txt, from Pyreal's): a melee blow's share that gets through, by type.
+SU.TYPES = { "slash", "pierce", "bludgeon", "fire", "cold", "acid", "lightning", "nether" }
+-- Pets: element (Hunt tab): "auto" picks by the monster's weakness where it's known, else your highest level.
+SU.ELEMENTS = { "auto", "slash", "pierce", "bludgeon", "fire", "cold", "acid", "lightning", "nether" }
+
+function SU.element(it)
+	local okf, fx = pcall(function() return it:int(EFFECTS) end)
+	fx = okf and tonumber(fx) or 0
+	for _, e in ipairs(ELEMENT_BITS) do
+		if fx ~= 0 and math.floor(fx / e[2]) % 2 == 1 then
+			return e[1]
+		end
+	end
+	local n = string.lower(tostring(it.name or ""))
+	for _, e in ipairs(ELEMENT_WORDS) do
+		for _, w in ipairs(e[2]) do
+			if string.find(n, w, 1, true) then
+				return e[1]
+			end
+		end
+	end
+	return nil
+end
+
+-- The weakness rows, read once (a page at a time): by weenie number, and by name (lower case).
+local rows_by_wcid, rows_by_name = nil, nil
+function SU.read_weakness()
+	if rows_by_wcid ~= nil then
+		return true
+	end
+	local ok, text = pcall(files.package, "weakness.txt")
+	if not ok or type(text) ~= "string" then
+		rows_by_wcid, rows_by_name = {}, {}
+		return false
+	end
+	local by_w, by_n, n = {}, {}, 0
+	for line in string.gmatch(text, "[^\n]+") do
+		if string.sub(line, 1, 1) ~= "#" then
+			local w, name, shares = string.match(line, "^(%d+)\t([^\t]*)\t(.*)$")
+			if w ~= nil then
+				local row, i = {}, 0
+				for v in string.gmatch(shares .. ",", "([^,]*),") do
+					i = i + 1
+					row[SU.TYPES[i] or i] = tonumber(v)
+				end
+				by_w[tonumber(w)] = row
+				by_n[string.lower(name)] = by_n[string.lower(name)] or row
+			end
+			n = n + 1
+			if n % 200 == 0 then
+				C.breathe(math.huge)
+			end
+		end
+	end
+	rows_by_wcid, rows_by_name = by_w, by_n
+	return true
+end
+
+-- What of each damage type gets through to monster `o` (its weenie's row, else its name's), or nil: not in the table
+-- (a server's own creature, as Conquest's Hell Bovines).
+function SU.weakness(o)
+	SU.read_weakness()
+	if o == nil then
+		return nil
+	end
+	local w = tonumber(o.wcid)
+	return (w ~= nil and rows_by_wcid[w]) or rows_by_name[string.lower(tostring(o.name or ""))]
+end
+
+-- The essence to summon for monster `o` from `devices` (highest level first), its element, and why.
+function SU.pick(devices, o)
+	local want = tostring(C.S.pet_element or "auto")
+	local function first_of(e)
+		for _, it in ipairs(devices) do
+			if SU.element(it) == e then
+				return it
+			end
+		end
+		return nil
+	end
+	if want ~= "auto" then
+		local it = first_of(want)
+		if it ~= nil then
+			return it, want, "your Pet element"
+		end
+		return devices[1], SU.element(devices[1]), "no " .. want .. " essence: your highest level"
+	end
+	local row = SU.weakness(o)
+	if row == nil then
+		return devices[1], SU.element(devices[1]), "its weakness isn't known: your highest level"
+	end
+	local best, best_share = nil, -1
+	for _, it in ipairs(devices) do
+		local e = SU.element(it)
+		local share = e ~= nil and row[e] or nil
+		if share ~= nil and share > best_share then
+			best, best_share = it, share
+		end
+	end
+	if best == nil then
+		return devices[1], SU.element(devices[1]), "no essence of a known element: your highest level"
+	end
+	return best, SU.element(best), string.format("it takes %d%% of %s", math.floor(best_share * 100 + 0.5), SU.element(best))
+end
+
 local tried_at, wait_until, said, blocked = -100, 0, nil, false
 SU.refused = {}
 
@@ -190,7 +302,11 @@ function SU.step()
 		return false
 	end
 	SU.said_why = nil
-	local it, monster = devices[1], targets[1]
+	local monster = targets[1]
+	local it, element, because = SU.pick(devices, monster)
+	SU.last_element = element
+	SU.last_pick = string.format("%s (%s) for %s: %s", tostring(it.name), tostring(element or "element unknown"),
+		tostring(monster.name or "a monster"), because)
 	tried_at = os.clock()
 	face(monster, blocked)
 	said = nil
@@ -205,7 +321,7 @@ function SU.step()
 		wait_until = os.clock() + SU.AFTER_FAILURE
 	elseif ok then
 		blocked = false
-		C.info("Summoning: %s for %s.", it.name, tostring(monster.name or "a monster"))
+		C.info("Summoning: %s.", SU.last_pick)
 	else
 		SU.refused[it.id] = true
 		wait_until = os.clock() + SU.AFTER_FAILURE
@@ -219,13 +335,13 @@ function SU.describe()
 	local X = require("loot")
 	local devices, why = SU.devices()
 	local names = {}
-	for i = 1, math.min(3, #devices) do
-		names[i] = tostring(devices[i].name)
+	for i = 1, math.min(4, #devices) do
+		names[i] = string.format("%s (%s)", tostring(devices[i].name), tostring(SU.element(devices[i]) or "?"))
 	end
 	return string.format("Summons now: %s (RynthAI hunting and Summon pets on). Mastery picked: %s, read as %s. Pet out: %s. "
-		.. "Pet range %.0f m, %d monster(s) in it (needs %s). Essences: %s.",
+		.. "Pet range %.0f m, %d monster(s) in it (needs %s). Pet element: %s. Last pick: %s. Essences: %s.",
 		tostring(SU.wanted()), tostring(X.summon_choice()), tostring(X.mastery_of(X.summon_choice())), tostring(SU.pet_out()),
-		SU.range(), #SU.targets(), tostring(value("PetMonsterDensity", 1)),
+		SU.range(), #SU.targets(), tostring(value("PetMonsterDensity", 1)), tostring(C.S.pet_element or "auto"), tostring(SU.last_pick or "none yet"),
 		#devices > 0 and table.concat(names, ", ") or tostring(why))
 end
 
