@@ -57,6 +57,7 @@ local AN = require("anchor")
 local DB = require("debuff")
 local IW = require("idle")
 local LDR = require("lildraw")
+local BUI = require("bbui")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -756,7 +757,7 @@ local PAGES = {
 			hint("Each key runs a Big Brother command, as if you typed it after /buff, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
-			ui.toggle{ id = "lil_drawn", text = "Lil Brother in Big Brother's own look (black and blue, drawn by Big Brother); off for Pyreal's usual panel", value = C.S.lil_drawn ~= false },
+			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
 			ui.toggle{ id = "keep_combat", text = "Stay in combat mode while hunting, looting and travelling (keeps your weapon's defenses up, like melee and missile defense)", value = C.S.keep_combat ~= false },
 			ui.toggle{ id = "sift_auto", text = "Scan gear as it's picked up, for the Loot Sifter (armor, clothing, jewelry and weapons; dropped from the list when sold or given away)", value = C.S.sift_auto == true },
@@ -4710,11 +4711,31 @@ on_changed = function(e)
 			pcall(function() require("rynth").put("IdlePeaceMode", tv.IdlePeaceMode == true) end)
 			C.say(e.value and "Stay in combat mode is on: while Big Brother hunts, loots or travels, you're kept in combat mode." or "Stay in combat mode is off.")
 		elseif id == "lil_drawn" then
-			local was = SUP.lil_open
+			-- Every window in Big Brother's own look, or in Pyreal's: declared again the other way.
+			local was, main_was = SUP.lil_open, SUP.main_open
+			if e.value == false then
+				BUI.forget()
+				SUP.main_open = false
+			else
+				pcall(function() win:close() end)
+			end
 			SUP.declare_lil()
 			if was then
 				SUP.show_lil()
 			end
+			C.spawn("main", function()
+				-- (One being built already: this one after it, the other way.)
+				while building do
+					task.sleep(100)
+				end
+				rebuild()
+				if main_was and e.value ~= false then
+					win:show()
+					SUP.main_open = true
+				end
+			end)
+			C.say(e.value ~= false and "Big Brother's own look is on: every window of Big Brother's is drawn in it (open any others again)."
+				or "Pyreal's usual windows: open Big Brother from the plugin bar.")
 		elseif id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
 		elseif id == "death" then
@@ -4926,6 +4947,7 @@ C.on("session.logout", function()
 	C.cancel()
 	SUP.main_open, SUP.lil_open = false, false
 	pcall(LDR.close)
+	pcall(BUI.close_all, true)
 	pcall(MK.clear)
 	K.closed({ window = "metas" })
 	X.closed({ window = "loot" })
@@ -5099,6 +5121,7 @@ C.spawn("main", function()
 				try("Every other Tank setting", TMORE.tick)
 				try("Vitals window", VW.tick)
 				try("Lil Brother", LDR.tick)
+				try("Windows", BUI.tick)
 				try("Big Brother Mode", GD.tick)
 				set("bbm_status", "text", GD.status)
 				if os.clock() - SUP.goals_at > 3 then

@@ -2552,7 +2552,8 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  -- Big Brother opens from it (a press is the player's: windows open answering it).
  local dx,dy=btn("p_dashboard");LOG={}
  fire("ui.immediate.input",{window=1,kind="down",x=dx,y=dy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=dx,y=dy,button="left"});pump(2)
- ok(N("tabs")[N("tabs").selected].title=="Home" and not has("SHOW-REFUSED"),"drawn Lil Brother: Big Brother's button opens it at Home")
+ local dm=require("bbui").wins.main
+ ok(dm~=nil and dm.open and dm.nodes.tabs.children[dm.nodes.tabs.selected].title=="Home" and not has("SHOW-REFUSED"),"drawn Lil Brother: Big Brother's button opens it at Home (Big Brother's own window too, with the look on)")
  -- Dragged by its title: there, kept, and kept on the screen.
  local x0,y0=wn.rect[1],wn.rect[2]
  fire("ui.immediate.input",{window=1,kind="down",x=x0+20,y=y0+10,button="left"});fire("ui.immediate.input",{window=1,kind="move",x=x0-200,y=y0+150});fire("ui.immediate.input",{window=1,kind="up",x=x0-200,y=y0+150,button="left"});pump(2)
@@ -2569,13 +2570,100 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  click("p_compact");pump(2);ok(C.S.lil_compact==false,"drawn Lil Brother: and back")
  -- Closed from its own ✕: no windows sent.
  local kx,ky=btn("lil_close");fire("ui.immediate.input",{window=1,kind="down",x=kx,y=ky,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=kx,y=ky,button="left"});pump(2)
- ok(#IM.frames[#IM.frames].f.windows==0,"drawn Lil Brother: closed from its own close button")
+ local still=false;for _,x in ipairs(IM.frames[#IM.frames].f.windows) do if x.id==1 then still=true end end
+ ok(not still,"drawn Lil Brother: closed from its own close button")
  -- Switched off: the usual one again.
  fire("ui.changed",{id="lil_drawn",value=false});LOG={};click("open_portable");ok(has("SHOW portable"),"drawn Lil Brother off: the usual Lil Brother")
  click("open_portable");fire("ui.changed",{id="lil_drawn",value=true})
  -- Where Pyreal has no drawing of a plugin's own: the usual one.
  host=nil;fire("ui.changed",{id="lil_drawn",value=true});LOG={};click("open_portable");ok(has("SHOW portable"),"no ui.immediate: the usual Lil Brother")
  click("open_portable")
+ -- 24 Dec: every window of Big Brother's in its own look (bbui.lua): laid out by Pyreal's rules, drawn by Big
+ -- Brother, its handles and events as Pyreal's. The main window, from the plugin bar; its tabs, buttons, switches,
+ -- choices, typed boxes and lists doing what they always did.
+ host={has=function(c) return c=="ui.immediate" or c=="ui.immediate.textinput" end}
+ local BUt=require("bbui");local IMt=require("imm")
+ fire("ui.changed",{id="lil_drawn",value=true});pump(40)
+ local mw=BUt.wins.main;if mw==nil then local k={};for id in pairs(BUt.wins) do k[#k+1]=id end;print("WINS",table.concat(k,","),"active",tostring(BUt.active()));for _,e in ipairs(C.errors or {}) do print("ERR",tostring(e)) end end
+ ok(mw~=nil and C.WINS.main~=nil and getmetatable(C.WINS.main)~=nil and C.WINS.main:get("tabs")~=nil,"drawn windows: the main window is Big Brother's own, its handle as Pyreal's")
+ -- The plugin bar opens Pyreal's "main" (a stand-in): shut, and Big Brother's opened instead.
+ LOG={};SUP_open=nil;fire("ui.opened",{window="main"});pump(4)
+ ok(mw.open and IMt.has(mw.num) and has("CLOSE main"),"drawn windows: the plugin bar's button opens Big Brother's own main window (Pyreal's stand-in shut)")
+ local function frame_win(num) local f=IM.frames[#IM.frames];for _,x in ipairs(f and f.f.windows or {}) do if x.id==num then return x,f end end end
+ local fw,fr=frame_win(mw.num);ok(fw~=nil and fw.rect[3]>=700 and fw.rect[4]>=500,"drawn windows: drawn at its size (106 cells by 38 lines): "..tostring(fw and fw.rect[3]).."x"..tostring(fw and fw.rect[4]))
+ local function dumpw(w,path) local x=IMt.wins[w.num];if not x then return end;local f=io.open(path,"wb");f:write(string.pack("<ffffI",x.rect[1],x.rect[2],x.rect[3],x.rect[4],#x.cmds));for _,c in ipairs(x.cmds) do f:write(string.pack("<ffffII",c.clip[1],c.clip[2],c.clip[3],c.clip[4],c.first,c.count)) end;f:write(buffer.tostring(x.data));f:close() end
+ local function hitof(w,id,what,extra) for _,h in ipairs(w.hits or {}) do if h.node and h.node.id==id and (what==nil or h.what==what) and (extra==nil or h.extra==extra) then return h end end end
+ local function press(w,h) local x,y=h.x+h.w/2,h.y+h.h/2;fire("ui.immediate.input",{window=w.num,kind="move",x=x,y=y});fire("ui.immediate.input",{window=w.num,kind="down",x=x,y=y,button="left"});fire("ui.immediate.input",{window=w.num,kind="up",x=x,y=y,button="left"});pump(2) end
+ local function tab_to(w,title) local tabs=w.nodes.tabs;for i,g in ipairs(tabs.children) do if g.title==title then local h=hitof(w,"tabs","tab",i);if h then press(w,h) end;return tabs.selected==i end end;return false end
+ if os.getenv("WINDUMP") then local dir=os.getenv("WINDUMP");for i,g in ipairs(mw.nodes.tabs.children) do tab_to(mw,g.title);pump(2);dumpw(mw,dir.."/main-"..i..".bin") end;tab_to(mw,mw.nodes.tabs.children[1].title) end
+ -- A tab chosen: that page, and Big Brother hears it (ui.selected), as from Pyreal's.
+ local tabs=mw.nodes.tabs;local hunt_i;for i,g in ipairs(tabs.children) do if g.title=="Hunt" then hunt_i=i end end
+do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h.y,h and h.w,h and h.h,mw.rect[1],mw.rect[2]) end
+ ok(tab_to(mw,"Hunt"),"drawn windows: a tab chosen: "..tostring(tabs.selected).." of "..#tabs.children)
+ ok(tab_to(mw,"Home") and hitof(mw,"hunt_toggle","button")~=nil,"drawn windows: Home's page drawn, its buttons where they can be pressed")
+ -- A button: Big Brother's own click handler, as from Pyreal's window.
+ E.running=false;LOG={};press(mw,hitof(mw,"hunt_toggle","button"));pump(4)
+ ok(E.running,"drawn windows: Start Hunting pressed: hunting")
+ click("cancel_all");pump(10);click("monitor_toggle");pump(4);if E.running then click("monitor_toggle");pump(4) end
+ -- What Big Brother sets on a node shows (win:get(id).text = ...).
+ C.WINS.main:get("head").text="Hello from a test";pump(3);ok(mw.nodes.head.text=="Hello from a test","drawn windows: a node's text set through its handle")
+ -- A switch, a choice and a typed box on the Settings tab.
+ ok(tab_to(mw,"Settings"),"drawn windows: the Settings tab")
+ local tg=hitof(mw,"toasts","toggle");local before=C.S.toasts~=false
+ if tg==nil then mw.nodes.tabs.children[tabs.selected]._scroll=0;pump(2) end
+ for i=1,40 do tg=hitof(mw,"toasts","toggle");if tg then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end
+ ok(tg~=nil,"drawn windows: scrolled down the page (the wheel) to Pop-up messages")
+ if tg then press(mw,tg);pump(2) end
+ ok((C.S.toasts~=false)~=before,"drawn windows: a switch flipped: the setting changed")
+ if tg then press(mw,hitof(mw,"toasts","toggle"));pump(2) end
+ if os.getenv("WINDUMP") then dumpw(mw,os.getenv("WINDUMP").."/settings-scrolled.bin") end
+ -- A choice: its list opened, one picked: Big Brother hears the change.
+ local ch;for _,g in ipairs(tabs.children) do if ch then break end;tab_to(mw,g.title);pump(1);for id,n in pairs(mw.nodes) do if n.kind=="choice" and hitof(mw,id,"choice") and #(n.options or {})>=2 and #(n.options or {})<=12 then ch=n;break end end end
+ ok(ch~=nil,"drawn windows: a choice on the page")
+ if ch then local heard;local oh2=C.UIH["ui.changed"];table.insert(C.UIH["ui.changed"],function(e) if e.id==ch.id then heard=e.value end end)
+  press(mw,hitof(mw,ch.id,"choice"));local pw=frame_win(60)
+  ok(pw~=nil,"drawn windows: the choice's list opened")
+  local want=ch.options[1]==ch.value and ch.options[2] or ch.options[1];local idx=ch.options[1]==ch.value and 2 or 1
+  if pw then local x,y=pw.rect[1]+20,pw.rect[2]+2+(idx-1-(0))*18+9;fire("ui.immediate.input",{window=60,kind="move",x=x,y=y});fire("ui.immediate.input",{window=60,kind="up",x=x,y=y,button="left"});pump(2) end
+  ok(heard==want and ch.value==want and frame_win(60)==nil,"drawn windows: an option picked: the choice's value, heard as a change: "..tostring(heard).." / "..tostring(want))
+  table.remove(C.UIH["ui.changed"]) end
+ -- Typed: the box takes the keys while it has the caret.
+ local inp;for id,n in pairs(mw.nodes) do if n.kind=="input" and hitof(mw,id,"input") then inp=n;break end end
+ ok(inp~=nil,"drawn windows: a typed box on the page")
+ if inp then local heard;table.insert(C.UIH["ui.changed"],function(e) if e.id==inp.id then heard=e.value end end)
+  local was=tostring(inp.value or "");press(mw,hitof(mw,inp.id,"input"))
+  ok(IMt.wins[mw.num].captures.text==true and IMt.wins[mw.num].captures.keyboard==true,"drawn windows: the box has the caret: the window takes the keys")
+  fire("ui.immediate.input",{window=mw.num,kind="key",key="end",down=true});fire("ui.immediate.input",{window=mw.num,kind="text",text="7"});fire("ui.immediate.input",{window=mw.num,kind="key",key="backspace",down=true});fire("ui.immediate.input",{window=mw.num,kind="text",text="5"});pump(2)
+  ok(inp.value==was.."5" and heard==was.."5","drawn windows: typed, a letter taken back, typed: each change heard: "..tostring(inp.value))
+  inp.value=was;fire("ui.immediate.input",{window=mw.num,kind="key",key="escape",down=true});pump(2)
+  ok(IMt.wins[mw.num].captures.keyboard==false,"drawn windows: Escape: the keys back to the game")
+  table.remove(C.UIH["ui.changed"]) end
+ -- A list: a row chosen, heard as ui.selected.
+ local li;for _,g in ipairs(tabs.children) do if li then break end;tab_to(mw,g.title);pump(1);for id,n in pairs(mw.nodes) do if n.kind=="list" and #(n.rows or {})>=2 and hitof(mw,id,"row",2) then li=n;break end end end
+ ok(li~=nil,"drawn windows: a list with rows")
+ if li then local heard;table.insert(C.UIH["ui.selected"],function(e) if e.id==li.id then heard=e.rows and e.rows[1] end end)
+  press(mw,hitof(mw,li.id,"row",2));ok(li.selected==2 and heard==2,"drawn windows: a list's row chosen: selected, and heard")
+  table.remove(C.UIH["ui.selected"]) end
+ -- Every frame whole; every page drawn without an error.
+ local bad=nil;for i,g in ipairs(tabs.children) do tab_to(mw,g.title);pump(1);local x=IMt.wins[mw.num];if not x or x.vb%20~=0 or x.ib%4~=0 or #x.cmds==0 then bad=g.title end end
+ ok(bad==nil and not has("Big Brother's window main:"),"drawn windows: every tab drawn: "..tostring(bad))
+ -- Dragged by its title: kept there.
+ local tb=nil;for _,h in ipairs(mw.hits) do if h.what=="title" then tb=h end end
+ local x0,y0=mw.rect[1],mw.rect[2]
+ fire("ui.immediate.input",{window=mw.num,kind="down",x=tb.x+30,y=tb.y+10,button="left"});fire("ui.immediate.input",{window=mw.num,kind="move",x=tb.x-70,y=tb.y+40});fire("ui.immediate.input",{window=mw.num,kind="up",x=tb.x-70,y=tb.y+40,button="left"});pump(2)
+ ok(mw.rect[1]==math.max(0,x0-100) and mw.rect[2]==y0+30 and C.S.win_pos and C.S.win_pos.main and C.S.win_pos.main.x==mw.rect[1],"drawn windows: dragged by its title, and kept where it was put")
+ -- Closed by its ✕: Big Brother hears it closed (as from Pyreal's).
+ LOG={};press(mw,(function() for _,h in ipairs(mw.hits) do if h.what=="close" then return h end end end)());ok(not mw.open and not IMt.has(mw.num),"drawn windows: closed by its own close button: "..tostring(mw.open).." "..tostring(IMt.has(mw.num)))
+ -- Another window, opened from a button: drawn too.
+ fire("ui.opened",{window="main"});pump(2);tab_to(mw,"Settings");pump(1)
+ local vh=hitof(mw,"vitals_open","button");for i=1,40 do if vh then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=1});pump(1);vh=hitof(mw,"vitals_open","button") end
+ if vh then press(mw,vh);pump(4) end
+ local vw=BUt.wins.vitalswin;ok(vw and vw.open and IMt.has(vw.num),"drawn windows: the Vitals window opened from its button, drawn too")
+ if vw and os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals.bin") end
+ -- Pyreal's look chosen again: Big Brother's windows gone, Pyreal's declared.
+ fire("ui.changed",{id="lil_drawn",value=false});pump(40)
+ ok(next(BUt.wins)==nil and not IMt.has(mw.num) and C.WINS.main~=nil and getmetatable(C.WINS.main)==nil or (C.WINS.main and C.WINS.main.get and rawget(C.WINS.main,"id")==nil),"drawn windows: Pyreal's look again: its own windows")
+ fire("ui.changed",{id="lil_drawn",value=true});pump(40);fire("ui.changed",{id="lil_drawn",value=false});pump(40)
  host,ui,buffer=oh,oui,ob
 end
 

@@ -124,11 +124,19 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - where the arrow points and how far
 - Hunt, Monitor, Buff, Resupply, LFG and Cancel buttons
 
+**Big Brother's own look.** Where Pyreal lets a plugin draw its own windows, every window of Big Brother's (the
+main window, its tabs, Vitals, the loot windows and the rest) is drawn by Big Brother itself, in RynthAI's style in
+blue, with the same controls in the same places. Drag a window by its title bar to put it anywhere (it stays there);
+a window that can be sized has a grip at its bottom right; the wheel scrolls a page or a table; a line too long for
+its window is cut short, and shows whole when the pointer rests on it. The plugin bar's button opens and closes the
+main window (Pyreal's own window flashes for a moment as it does). Turn off **Big Brother's own look for every window
+and Lil Brother** (Settings, Extra Settings) for Pyreal's usual windows.
+
 Where Pyreal lets a plugin draw its own windows, Lil Brother is drawn by Big Brother itself, in the look of
 RynthAI's windows in blue: a near-black panel with thin lines. Drag it by its title bar to put it anywhere (it
 stays there), and close it with its ✕. With the pointer over a button, the line at its foot says what the
 button does. **−** and **+** switch between the full panel and a small one. To have Pyreal's usual panel
-instead, turn off **Lil Brother in Big Brother's own look** (Settings, Extra Settings).
+instead, turn off **Big Brother's own look for every window and Lil Brother** (Settings, Extra Settings).
 
 The usual panel: **Less** and **More** switch between the full panel and a small one. To move it, type
 `/plugin huds unlock`, drag it, then lock it again.

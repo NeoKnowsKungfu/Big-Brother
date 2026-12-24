@@ -88,9 +88,12 @@ function DR.measure(s, font, spacing)
 	end
 	local f = FONT.fonts[font]
 	w = 0
-	for _, cp in ipairs(codes(s)) do
+	for i, cp in ipairs(codes(s)) do
 		local g = glyph(f, cp)
 		w = w + (g and g[7] or 0) + (spacing or 0)
+		if i % 64 == 0 then
+			C.breathe(0.3)
+		end
 	end
 	if widths_n > 20000 then
 		widths, widths_n = {}, 0
@@ -322,14 +325,16 @@ function CV:pack()
 		o = o + 24
 	end
 	local cmds = {}
+	-- (What was drawn before the first clip: a command of its own, unclipped.)
+	local first = self.cmds[1] and self.cmds[1].first or n
+	if first > 0 then
+		cmds[1] = { clip = { -100000, -100000, 100000, 100000 }, texture = DR.TEX, first = 0, count = first * 6 }
+	end
 	for i, c in ipairs(self.cmds) do
 		local last = (self.cmds[i + 1] and self.cmds[i + 1].first or n)
 		if last > c.first then
 			cmds[#cmds + 1] = { clip = c.clip, texture = DR.TEX, first = c.first * 6, count = (last - c.first) * 6 }
 		end
-	end
-	if #self.cmds == 0 and n > 0 then
-		cmds[1] = { clip = { -100000, -100000, 100000, 100000 }, texture = DR.TEX, first = 0, count = n * 6 }
 	end
 	return data, vb, ib, cmds
 end

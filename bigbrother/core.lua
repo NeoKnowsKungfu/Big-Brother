@@ -99,7 +99,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache" }
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos" }
 
 local function defaults()
 	local s = {
@@ -627,8 +627,23 @@ function C.on(event, fn, where)
 		end)
 		where = event .. (ok and src and (" in " .. tostring(string.match(tostring(src), "([%w_]+)%.lua") or src)) or "")
 	end
-	on(event, C.guard(where, fn))
+	local g = C.guard(where, fn)
+	-- A window event: kept, so the windows Big Brother draws itself (bbui.lua) reach the same handlers; and Pyreal's
+	-- own of the plugin bar's stand-in main window left to bbui.lua.
+	if string.sub(event, 1, 3) == "ui." and string.sub(event, 1, 13) ~= "ui.immediate." then
+		C.UIH[event] = C.UIH[event] or {}
+		table.insert(C.UIH[event], g)
+		on(event, function(e)
+			if C.drawn_ui ~= nil and C.drawn_ui.filter(event, e) then
+				return
+			end
+			return g(e)
+		end)
+		return
+	end
+	on(event, g)
 end
+C.UIH = {}
 -- A task, guarded.
 -- `fn` once things have been quiet for `ms`: called again and again (a line of a long list each), it keeps one
 -- timer, not one a call. (Pyreal allows a plugin 256 timers at once; a /myquests list of hundreds of lines,
@@ -828,6 +843,14 @@ function C.num_text(v)
 end
 -- (Pyreal's tables are read-only: ui itself can't be changed, so Big Brother's windows call these instead.)
 function C.ui_window(spec)
+	-- (Drawn by Big Brother itself, in its own look, where it can be: bbui.lua.)
+	if C.drawn_ui ~= nil and C.drawn_ui.active() then
+		local h = C.drawn_ui.window(spec)
+		if type(spec) == "table" and spec.id ~= nil then
+			C.WINS[spec.id] = h
+		end
+		return h
+	end
 	local h = ui.window(spec)
 	if type(spec) == "table" and spec.id ~= nil then
 		C.WINS[spec.id] = h

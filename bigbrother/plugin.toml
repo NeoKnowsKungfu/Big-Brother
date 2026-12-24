@@ -29,4 +29,4 @@ domains = ["api.github.com"]
 
 [capabilities]
 required = ["ui.window"]
-optional = ["quests.flags", "net.http", "nav.journey", "nav.path", "ui.hud", "ui.icons", "overlay.world", "overlay.arrow", "overlay.radar", "overlay.map", "map.clicks", "ui.immediate"]
+optional = ["quests.flags", "net.http", "nav.journey", "nav.path", "ui.hud", "ui.icons", "overlay.world", "overlay.arrow", "overlay.radar", "overlay.map", "map.clicks", "ui.immediate", "ui.immediate.textinput"]
