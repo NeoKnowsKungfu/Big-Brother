@@ -9,6 +9,10 @@ local A = {}
 -- Seconds between looks; seconds the engine must have nothing to fight or loot before the walk back; metres past
 -- which an anchor is too far to walk back to (a death, a recall): you're anchored where you are instead.
 A.EVERY, A.IDLE, A.FAR = 2, 4, 400
+-- Metres from the anchor that count as back; seconds before trying again after a walk that didn't get there; walks in a
+-- row that didn't get there before giving up until the anchor is set again (or you come back within the distance).
+A.HOME, A.RETRY, A.GIVE_UP = 5, 60, 3
+A.failed, A.retry_at = 0, 0
 A.spot = nil
 local idle_since = nil
 local was_hunting = false
@@ -83,6 +87,7 @@ end
 function A.set_here(why)
 	A.spot = copy(game.player.position)
 	idle_since = nil
+	A.failed, A.retry_at = 0, 0
 	if A.spot ~= nil and why ~= nil then
 		C.info("Hunting: anchored here (%s); you're walked back after fights and looting carry you more than %d m off.", why, tonumber(C.S.anchor_leash) or 30)
 	end
@@ -114,7 +119,12 @@ function A.look()
 		A.set_here("too far from the old spot to walk back")
 		return false
 	end
-	if d <= (tonumber(C.S.anchor_leash) or 30) or not A.engine_idle() then
+	if d <= (tonumber(C.S.anchor_leash) or 30) then
+		idle_since = nil
+		A.failed = 0
+		return false
+	end
+	if not A.engine_idle() or A.failed >= A.GIVE_UP or os.clock() < A.retry_at then
 		idle_since = nil
 		return false
 	end
@@ -126,7 +136,23 @@ function A.look()
 	local spot = A.spot
 	C.info("Hunting: %d m from where you started hunting, nothing left to fight or loot here; walking back.", math.floor(d + 0.5))
 	C.run("back to your hunting spot", function()
-		require("restock").walk_to(spot, nil, false, "your hunting spot")
+		-- (The walk takes a function answering where to, and one answering whether you're there: 254 passed the spot
+		-- itself, an error that left hunting paused every time.)
+		local back, why = require("restock").walk_to(function() return spot end, function()
+			local dd = A.distance(spot, game.player.position)
+			return dd ~= nil and dd <= A.HOME
+		end, false, "your hunting spot")
+		if back then
+			A.failed = 0
+			return
+		end
+		A.failed = A.failed + 1
+		A.retry_at = os.clock() + A.RETRY
+		if A.failed >= A.GIVE_UP then
+			C.say("Hunting: couldn't walk back to your hunting spot (%s), %d times; hunting on from here. Anchor Here (Nav tab) makes this the spot.", tostring(why), A.failed)
+		else
+			C.info("Hunting: the walk back to your hunting spot didn't get there (%s); trying again in a minute.", tostring(why))
+		end
 	end)
 	return true
 end

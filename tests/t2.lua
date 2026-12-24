@@ -2028,22 +2028,32 @@ game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.
 -- Anchored hunting: hunting where you stand (Route none), fights and far-off bodies carried you off; once nothing's
 -- fought or looted, walked back to where hunting began.
 do local A=require("anchor");local R=require("rynth");local T=require("tank");local RS=require("restock")
-local oa,opos,owalk,otv,otank,ojob,odh=automation,POS,RS.walk_to,T.values,C.tank,C.job,R.dunhunt
+local K=require("step");local oa,opos,ogo,otv,otank,ojob,odh=automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt
 local st={combat="Done",loot="Idle"};automation={state=function(k) return {gate="allowed",on=true,state=st[k] or "Idle"} end,set=function() return {ok=true} end}
 local omode,opaused=R.mode,R.paused;C.S.engine=nil;R.dunhunt=false;C.S.anchor_on=nil;C.S.anchor_leash=30;T.values={Route=""};C.job=nil
-local walked;RS.walk_to=function(spot,_,_,label) if label=="your hunting spot" and type(spot)=="table" then walked=spot;POS={cell=spot.cell,x=spot.x,y=spot.y,z=spot.z} end;return true end
+-- The real walk (21:42: 254 called it wrongly, an error every 6 s that left hunting paused); only the steps stubbed.
+local walked,reach=nil,true;K.go=function(to) if type(to)=="table" and to.x==100 and to.y==100 then walked=to;if reach then POS={cell=to.cell,x=to.x,y=to.y,z=to.z} end;return reach,(not reach) and "stuck" or nil end;return ogo(to) end
 local function look() C.tank={mode="hunting",here=true};C.job=nil;return A.look() end
 R.mode="stopped";C.tank={mode="stopped"};A.look();POS={cell=0xA9B4001D,x=100,y=100,z=50};R.mode,R.paused="hunting",false;look()
 ok(A.spot and A.spot.x==100 and A.spot.y==100,"anchor: hunting where you stand, the spot hunting began is the anchor")
 POS={cell=0xA9B4001D,x=160,y=100,z=50};st.loot="Running";look();pump(A.IDLE+1);look()
 ok(walked==nil,"anchor: 60 m off but still looting: not walked back yet")
 st.loot="Idle";look();pump(A.IDLE+1);LOG={};local back=look();pump(2)
-ok(walked and walked.x==100 and POS.x==100,"anchor: 60 m off, nothing left to fight or loot: walked back to where hunting began: "..tostring(back).." "..tostring(walked and walked.x).." "..A.describe().." tank="..tostring(C.tank and C.tank.mode).." job="..tostring(C.job))
+local function said(w) for _,l in ipairs(LOG) do if string.find(tostring(l),w,1,true) then return l end end;return nil end
+ok(walked and walked.x==100 and POS.x==100 and said("stopped on an error")==nil and said("left paused")==nil,"anchor: 60 m off, nothing left to fight or loot: walked back to where hunting began (no error, hunting not left paused): "..tostring(back).." "..tostring(walked and walked.x).." "..tostring(said("error")).." "..A.describe())
 walked=nil;POS={cell=0xA9B4001D,x=120,y=100,z=50};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: within the distance set (20 m of 30): left where you are")
 POS={cell=0xA9B4001D,x=160,y=100,z=50};T.values={Route="Cows.nav"};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: hunting a route: not anchored")
 T.values={Route=""};C.S.anchor_on=false;look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: switched off: left where you are");C.S.anchor_on=nil
 A.set_here();ok(A.spot.x==160,"anchor: Anchor Here moves the anchor to where you stand")
-automation,POS,RS.walk_to,T.values,C.tank,C.job,R.dunhunt=oa,opos,owalk,otv,otank,ojob,odh;R.mode,R.paused=omode,opaused;C.S.engine=R.TANK;A.spot=nil end
+-- A walk back that can't get there: tried again after a minute, not every few seconds; given up after 3.
+POS={cell=0xA9B4001D,x=100,y=100,z=50};A.set_here();POS={cell=0xA9B4001D,x=160,y=100,z=50};reach=false;walked=nil;LOG={}
+look();pump(A.IDLE+1);look();pump(30);ok(walked~=nil and A.failed==1 and said("stopped on an error")==nil,"anchor: a walk back that doesn't get there counts once: "..tostring(A.failed).." "..tostring(said("error")))
+walked=nil;look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: not tried again at once (a minute later)")
+for _=1,2 do A.retry_at=0;look();pump(A.IDLE+1);look();pump(30) end
+ok(A.failed==3 and said("couldn't walk back")~=nil,"anchor: given up after 3 walks that didn't get there, and said: "..tostring(A.failed))
+walked=nil;A.retry_at=0;look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: given up: hunting on from where you are")
+reach=true;A.spot=nil
+automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt=oa,opos,ogo,otv,otank,ojob,odh;R.mode,R.paused=omode,opaused;C.S.engine=R.TANK;A.spot=nil end
 
 -- 21:13: Pyreal's watchdog stopped all its automation after deaths (3 within an hour); you stood at the lifestone with
 -- nothing running. After You Die: keep hunting: RynthAI turned on again once you're back.

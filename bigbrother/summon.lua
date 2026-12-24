@@ -205,7 +205,7 @@ function SU.step()
 		wait_until = os.clock() + SU.AFTER_FAILURE
 	elseif ok then
 		blocked = false
-		C.info("Summoning: %s for %s.", it.name, tostring(monster.name))
+		C.info("Summoning: %s for %s.", it.name, tostring(monster.name or "a monster"))
 	else
 		SU.refused[it.id] = true
 		wait_until = os.clock() + SU.AFTER_FAILURE
