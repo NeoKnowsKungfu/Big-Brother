@@ -1839,6 +1839,35 @@ for k,v in pairs(keep) do if Ck.S[k]==nil or type(Ck.S[k])~=type(v) or (type(v)~
 table.sort(lost);ok(#lost==0,"kept between logins: loops, hand-in NPCs, quest timers, spots, gear sets, Callouts, engine, Lil Brother...: lost "..table.concat(lost,","))
 ok(Ck.S.loops.list[1].name=="Mine" and Ck.S.loops.list[1].at==1,"kept between logins: a loop, and where it got to")
 for k in pairs(keep) do Ck.S[k]=was[k] end;Ck.save() end
+-- 24 Dec, Pyreal 0.5.7 (Big Brother 3.5.0): what it brought, used.
+do local Rr=require("rynth");local Ck=require("core");local oa,oeng,obw,ojob,omode=automation,Ck.S.engine,package.loaded["dereth.botwords"],Ck.job,Rr.mode
+local on,opts,words,PH={},{},{},"paused"
+automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) on[k]=v;return {ok=true} end,
+ set_option=function(n,v) opts[n]=v;return {ok=true} end,engine=function() return {running=function() return PH end} end}
+package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;if line=="/ra start" then PH="running" end;return true end}
+Ck.S.engine=nil;Ck.job=nil;LOG={}
+-- The macro paused at login ("Automation is paused at login. Press Start"): Start Hunting is that Start.
+local okh=Rr.call("bb_do",{what="hunt"});ok(okh and words[#words]=="/ra start" and PH=="running" and on.combat==true,"0.5.7: RynthAI paused at login: Start Hunting starts its macro too (/ra start): "..table.concat(words,", "))
+words={};Rr.call("bb_do",{what="monitor"});ok(#words==0,"0.5.7: already running: no Start sent again")
+PH="paused";Rr.call("bb_do",{what="monitor"});ok(words[#words]=="/ra start","0.5.7: Start Monitor starts it too")
+-- Follow, with RynthAI (/ra follow <name>); before, it asked Tank.
+words={};local okf,saidf=Rr.call("bb_do",{what="follow",name="Pal",hunt=true})
+ok(okf and words[1]=="/ra follow Pal" and Rr.mode=="hunting" and Rr.status().following=="Pal","0.5.7: Follow with RynthAI: /ra follow Pal, and hunting: "..tostring(saidf))
+words={};Rr.call("bb_do",{what="unfollow"});ok(words[1]=="/ra follow off" and Rr.following==nil,"0.5.7: stop following: /ra follow off")
+-- RynthSuite's own Safety Stops (the player's settings now): kept, not undone.
+Rr.mode="hunting";Ck.S.death=Ck.DEATH_KEEP;LOG={};words={}
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour (Stop Macro After Deaths)."});pump(Rr.RESTART_AFTER+10)
+ok(Rr.mode=="stopped" and has("your own Safety Stops setting") and not has("carries on"),"0.5.7: a stop of your own Safety Stops (Stop Macro After Deaths) is kept: said, not undone")
+-- Its new options, from Big Brother's Hunt tab.
+opts={};fire("ui.changed",{id="vulned_first",value=true});pump(2);ok(opts.VulnedFirst=="True" and Ck.S.vulned_first==true,"0.5.7: Attack vulned monsters first: RynthAI's VulnedFirst: "..tostring(opts.VulnedFirst))
+opts={};fire("ui.changed",{id="debuffs_only",value=true});pump(2);ok(opts.DebuffsOnly=="True","0.5.7: Debuffs only: RynthAI's DebuffsOnly")
+opts={};Rr.put_all({AutoStack=true,AutoCram=false,LootOnlyRareCorpses=true});ok(opts.AutoStack=="True" and opts.AutoCram=="False" and opts.LootOnlyRareCorpses=="True" and opts.VulnedFirst=="True","0.5.7: Auto Stack, Auto Cram, Loot only rare corpses go to RynthAI too, and Big Brother's own two: "..tostring(opts.AutoStack)..tostring(opts.AutoCram)..tostring(opts.LootOnlyRareCorpses)..tostring(opts.VulnedFirst))
+fire("ui.changed",{id="vulned_first",value=false});fire("ui.changed",{id="debuffs_only",value=false});pump(2)
+-- task.checkpoint (0.5.7): a long piece of work goes on in the same frame where the host has time, not a frame later.
+local cps,sl=0,0;local ocp,osl=task.checkpoint,task.sleep;task.checkpoint=function() cps=cps+1 end;task.sleep=function(ms) sl=sl+1;return osl(ms) end
+local co=coroutine.create(function() Ck.work=0;for i=1,400 do Ck.breathe(1) end end);coroutine.resume(co)
+task.checkpoint,task.sleep=ocp,osl;ok(cps>=3 and sl==0,"0.5.7: breathe pauses with task.checkpoint: "..cps.." checkpoints, "..sl.." sleeps")
+automation,Ck.S.engine,package.loaded["dereth.botwords"],Ck.job,Rr.mode=oa,oeng,obw,ojob,omode;Rr.following=nil end
 -- Pyreal opens a window only while the plugin answers the player: a click that opens one does it in the click
 do LOG={};fire("ui.clicked",{window="main",id="whats_new"});ok(has("SHOW whatsnew") and not has("SHOW-REFUSED"),"clicks: What's New opens in the click (done after it, Pyreal kept it shut)")
 LOG={};fire("ui.clicked",{window="main",id="contact"});ok(has("SHOW contact"),"clicks: Contact (and its Collect Logs) opens") end

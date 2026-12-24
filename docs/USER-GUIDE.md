@@ -28,7 +28,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.6 or newer, the setup offers to download it from Pyreal's GitHub
+3. If you have no Pyreal 0.5.7 or newer, the setup offers to download it from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -44,7 +44,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.6 or newer**.
+- Big Brother needs **Pyreal 0.5.7 or newer**.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -116,6 +116,17 @@ Hide the tab under Settings > Extra Settings once you're set up.
   so. Wait for it to finish, or press Cancel All.
 
 ---
+
+## What's new in 3.5.0
+
+- Every window in Big Brother's own look (below, under Lil Brother).
+- Pyreal 0.5.7: Pyreal pauses RynthAI's macro at login until you press Start; Big Brother's Start Hunting and Start
+  Monitor are that Start. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
+  and **Debuffs only, no attack spells** (Cast on every monster first box). Pyreal's old fixed stops (3 deaths in an
+  hour, 8 hours of running) are RynthSuite's Safety Stops now, off until you set them; one you set is kept.
+- Loops know the game's quest timers ("You may complete this quest again in ..."), the pincers' timers are learned
+  at their pickup, and Turn In What I Have goes straight to the Marketplace's back room.
+- Settings that were lost at every login (your loops, saved spots, gear sets, Callouts, the engine you chose) are kept.
 
 ## Lil Brother, hotkeys and commands
 

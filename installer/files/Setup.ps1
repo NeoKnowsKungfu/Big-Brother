@@ -80,7 +80,7 @@ function Undo-FirstInstaller {
 
 
 # The Pyreal these plugins were made for, and where its Windows download is.
-$PyrealVersion = '0.5.6'
+$PyrealVersion = '0.5.7'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'

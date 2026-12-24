@@ -7,7 +7,7 @@ you prefer it: you choose the hunting engine on the Hunt tab, and Big Brother co
 On its own it handles restocking, banking, rejoining your fellowship, buffing other players,
 recovering from a death, travel, quests, dailies, custom loops and progression.
 
-It needs **Pyreal 0.5.6**.
+It needs **Pyreal 0.5.7**.
 
 ## Download and install
 

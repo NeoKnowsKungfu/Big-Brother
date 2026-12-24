@@ -3,9 +3,9 @@
   "source": "file",
   "release": {
     "name": "Big Brother",
-    "version": "3.0.2",
-    "api": "0.7",
-    "sha256": "3e7944f06be4304a55fc6fe5721c621dce00bac4a3e1a287417fd93bb226f74d",
+    "version": "3.5.0",
+    "api": "0.17",
+    "sha256": "170377be901f8debda290c18582c61f3506a7da4dca82c7a599b8114ba0b9ab2",
     "permissions": [
       "act.interactive",
       "auto.buff",
@@ -26,13 +26,13 @@
     "domains": [
       "api.github.com"
     ],
-    "description": "One window for everything: hunts, loots, heals and buffs through Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
+    "description": "One window for everything: hunts, loots, heals and buffs through RynthAI (Pyreal's own automation) or Tank, and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
     "authors": [
       "CyberChrist"
     ],
     "homepage": "",
     "released": "",
     "notes": "",
-    "size": 1322424
+    "size": 1324531
   }
 }

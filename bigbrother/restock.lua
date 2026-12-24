@@ -344,6 +344,11 @@ local function buy(from)
 		return false, "the vendor's window closed"
 	end
 	local ok, why = pawait(vendor.buy(order))
+	-- (Pyreal 0.5.7 leaves alone what you put in the vendor's Buy or Sell list yourself, and sends no order of a
+	-- plugin's then.)
+	if not ok and string.find(string.lower(tostring(why)), "pending cart", 1, true) then
+		return false, "the vendor's window has items in its Buy or Sell list that you put there; Big Brother leaves them alone and buys nothing. Clear the list (or finish your sale), then press Resupply Now"
+	end
 	task.sleep(1500)
 	if #R.needed(nil, from) > #missing and cost > 0 and cost <= C.S.withdraw_limit and vendor.info() ~= nil then
 		step(string.format("Restock: withdrawing %d pyreals and trying once more.", math.ceil(cost)))

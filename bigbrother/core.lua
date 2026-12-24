@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.0.2"
+C.VERSION = "3.5.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb113"
 C.TANK = "network.dereth.tank"
@@ -99,7 +99,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos" }
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only" }
 
 local function defaults()
 	local s = {
@@ -491,7 +491,15 @@ function C.breathe(cost)
 		if can then
 			piece_done()
 			local name = C.timing_name
-			if pcall(task.sleep, 0) then
+			-- (Pyreal 0.5.7's task.checkpoint: yields only once the entry has used a quarter of its budget, and goes
+			-- on as soon as the host has time, often in the same frame; a sleep waits for the next frame.)
+			local paused = false
+			if task.checkpoint ~= nil then
+				paused = pcall(task.checkpoint)
+			else
+				paused = pcall(task.sleep, 0)
+			end
+			if paused then
 				C.work, C.work_frame = 0, os.clock()
 			end
 			-- A new entry: this step's next piece is timed from here.

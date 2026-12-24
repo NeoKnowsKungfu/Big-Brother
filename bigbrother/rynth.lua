@@ -169,6 +169,7 @@ C.on("character.death", function() R.on_death() end)
 -- Carrying on after Pyreal's stop: the quest script again from the step it stopped at (its own steps take you back),
 -- else hunting where you were (by any way there is, then hunting there). Answers what was done.
 function R.carry_on()
+	R.go_on()
 	local d = R.at_death
 	if d == nil or os.clock() - d.at > R.CARRY_ON_WITHIN then
 		R.apply()
@@ -264,8 +265,19 @@ function R.restart_after_hours(reason)
 	end)
 	return true
 end
+-- (From Pyreal 0.5.7 these stops are the player's own choice, RynthSuite's Safety Stops: Stop Macro After Deaths and
+-- After Hours, off until set. One the player set is theirs, and is kept: said, not undone.)
+function R.own_stop(reason)
+	local r = string.lower(tostring(reason or ""))
+	return string.find(r, "(stop macro", 1, true) ~= nil
+end
 C.on("automation.lease_lost", function(e)
 	local why = type(e) == "table" and tostring(e.reason or "") or ""
+	if R.own_stop(why) and R.on() and (R.mode == "hunting" or R.mode == "monitoring") then
+		C.say("Pyreal's automation stopped by your own Safety Stops setting (%s). Big Brother leaves it stopped: that's RynthSuite's Settings, General tab, Safety Stops.", why)
+		R.mode = "stopped"
+		return
+	end
 	if string.find(string.lower(why), "died", 1, true) then
 		R.restart_after_deaths(why)
 	elseif R.is_hours_stop(why) then
@@ -320,6 +332,21 @@ local function say_word(line)
 	local said, failed = nil, false
 	pcall(B.run, line, { note = function(text, bad) said, failed = text, bad end })
 	return not failed, said
+end
+-- Pyreal 0.5.7 logs a character in with RynthAI's features as they were and its macro paused until Start ("Automation
+-- is paused at login. Press Start to go on"): Big Brother's Start Hunting and Start Monitor (and its carrying on after a
+-- death) are that Start, so RynthAI runs (/ra start). Answers whether it was paused.
+function R.engine_phase()
+	local ok, ph = pcall(function() return automation.engine().running() end)
+	return ok and ph or nil
+end
+function R.go_on()
+	if R.engine_phase() ~= "paused" then
+		return false
+	end
+	local ok, said = say_word("/ra start")
+	C.info("RynthAI's macro was paused (Pyreal pauses it at login): started%s.", ok and "" or (" — it said: " .. tostring(said)))
+	return true
 end
 -- RynthAI's dungeon hunt, on while hunting in a dungeon (not paused), off otherwise. Answers why it wouldn't start.
 R.dunhunt = false
@@ -387,7 +414,7 @@ function R.status()
 	end
 	return { here = true, can_pause = true, controls = true, running = R.mode ~= "stopped", mode = R.mode,
 		paused = R.paused, parked = true, state = doing(), why = R.why, version = R.RYNTH, engine = "rynthai",
-		kills = 0, deaths = 0 }
+		kills = 0, deaths = 0, following = R.following }
 end
 
 -- The Tank services Big Brother calls, answered by RynthAI: ok and what Tank would have said. `nil` for one this
@@ -406,11 +433,13 @@ function DO.hunt()
 	if refused ~= nil then
 		return false, "RynthAI wouldn't start " .. refused
 	end
+	R.go_on()
 	return true, in_dungeon() and "RynthAI is patrolling the dungeon and fighting" or "RynthAI is hunting"
 end
 function DO.monitor()
 	R.mode, R.paused, R.why = "monitoring", false, nil
 	R.apply()
+	R.go_on()
 	return true, "RynthAI is healing and buffing"
 end
 function DO.stop()
@@ -428,10 +457,32 @@ function DO.cancel_buff()
 end
 function DO.unfollow()
 	local st = state_of("follow")
-	if st ~= nil and st.on == true and require("pyauto").ours.follow then
+	if (st ~= nil and st.on == true and require("pyauto").ours.follow) or R.following ~= nil then
+		say_word("/ra follow off")
 		set("follow", false)
 	end
+	R.following = nil
 	return true, "not following"
+end
+-- Following a player (Fellow tab): RynthAI's Follow (Pyreal 0.5.7's /ra follow <name>; before, only RynthAI's own
+-- window could turn it on, and Big Brother's Follow asked Tank). Hunting while following, or healing and buffing.
+function DO.follow(args)
+	local name = args and args.name
+	if name == nil or name == "" then
+		local sel = game.selection()
+		name = sel and sel.name or nil
+	end
+	if name == nil or name == "" then
+		return false, "Click a member in the list, or a player in the game, first"
+	end
+	local ok, said = say_word("/ra follow " .. name)
+	if not ok then
+		return false, "RynthAI wouldn't follow " .. name .. (said and (": " .. said) or "")
+	end
+	require("pyauto").ours.follow = true
+	R.following = name
+	local _, how = (args and args.hunt) and DO.hunt() or DO.monitor()
+	return true, string.format("following %s and %s", name, (args and args.hunt) and "hunting" or "healing and buffing")
 end
 
 function R.call(service, args)
@@ -466,7 +517,12 @@ R.SHARED = { "AttackDistance", "ApproachDistance", "SummonPets", "PetMonsterDens
 	"IdlePeaceMode", "CastDispelSelf", "UseDispelItems", "DefaultMeleeAttackHeight", "LootPriorityBoost", "LootFellowCorpses",
 	"LootAllCorpses", "CombineSalvage", "ReadUnknownScrolls", "CorpseApproachRange-Max", "NavCloseStopRange", "OpenDoors",
 	"NavPriorityBoost", "Recharge-Norm-HitP", "Recharge-Norm-Stam", "Recharge-Norm-Mana", "Recharge-NoTarg-HitP",
-	"Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana", "RebuffTimeRemainingSeconds", "IdleBuffTopoff" }
+	"Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana", "RebuffTimeRemainingSeconds", "IdleBuffTopoff",
+	-- (Pyreal 0.5.7: Auto Stack, Auto Cram and Loot only rare corpses, which RynthAI's looter now takes; and its two new
+	-- combat options, Vulned monsters first and Debuffs only, Big Brother's own settings on the Hunt tab.)
+	"AutoStack", "AutoCram", "LootOnlyRareCorpses", "VulnedFirst", "DebuffsOnly" }
+-- Big Brother's own settings that are RynthAI options (not Tank's): by RynthAI's name, the setting's key.
+R.OWN = { VulnedFirst = "vulned_first", DebuffsOnly = "debuffs_only" }
 local SHARED = {}
 for _, n in ipairs(R.SHARED) do
 	SHARED[string.lower(n)] = n
@@ -519,7 +575,14 @@ end
 function R.put_all(values)
 	local n = 0
 	for _, name in ipairs(R.SHARED) do
-		if values ~= nil and values[name] ~= nil and R.put(name, values[name]) then
+		local v = nil
+		if values ~= nil then
+			v = values[name]
+		end
+		if R.OWN[name] ~= nil then
+			v = C.S[R.OWN[name]]
+		end
+		if v ~= nil and R.put(name, v) then
 			n = n + 1
 		end
 	end

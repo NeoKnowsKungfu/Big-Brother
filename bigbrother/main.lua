@@ -488,7 +488,9 @@ local PAGES = {
 			box("What comes first (the higher slider wins)", tank("first"), label("first_words", ACCENT),
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
 			box("Cast on every monster first", ui.row(d1), ui.row(d2),
-				hint("With RynthAI hunting, Big Brother casts these itself on the monster RynthAI is fighting (RynthAI takes its debuffs only from its own monster rules), your best known level of each, again before it runs out. Vuln is the vulnerability of your pet's element. Not while your health is under half or your mana under a fifth.")),
+				hint("With RynthAI hunting, Big Brother casts these itself on the monster RynthAI is fighting (RynthAI takes its debuffs only from its own monster rules), your best known level of each, again before it runs out. Vuln is the vulnerability of your pet's element. Not while your health is under half or your mana under a fifth."),
+				ui.toggle{ id = "vulned_first", text = "Attack vulned monsters first (RynthAI's Vulned monsters first: of those in range with the same priority, one with a vulnerability or Imperil on it, whoever cast it)", value = C.S.vulned_first == true },
+				ui.toggle{ id = "debuffs_only", text = "Debuffs only, no attack spells (RynthAI's Debuffs only: with a wand, for a character that debuffs for a group; melee and missile fight as before)", value = C.S.debuffs_only == true }),
 			box("Pets", tank("pets"),
 				ui.row{ ui.choice{ id = "pet_mastery", text = "Mastery", options = X.TICKS.summon.choice, value = X.summon_choice() },
 					ui.choice{ id = "pet_element", text = "Pet element", options = PET_ELEMENTS, value = pet_element_text() } },
@@ -4306,7 +4308,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -4710,6 +4712,15 @@ on_changed = function(e)
 			local tv = T.values or {}
 			pcall(function() require("rynth").put("IdlePeaceMode", tv.IdlePeaceMode == true) end)
 			C.say(e.value and "Stay in combat mode is on: while Big Brother hunts, loots or travels, you're kept in combat mode." or "Stay in combat mode is off.")
+		elseif id == "vulned_first" or id == "debuffs_only" then
+			local R = require("rynth")
+			local name = id == "vulned_first" and "VulnedFirst" or "DebuffsOnly"
+			local okp, why = R.put(name, e.value == true)
+			if not okp and R.on() then
+				C.say("RynthAI didn't take %s: %s.", name, tostring(why))
+			elseif not R.on() then
+				C.say("%s is RynthAI's: it takes effect when RynthAI is your hunting engine.", name)
+			end
 		elseif id == "lil_drawn" then
 			-- Every window in Big Brother's own look, or in Pyreal's: declared again the other way.
 			local was, main_was = SUP.lil_open, SUP.main_open
