@@ -191,10 +191,12 @@ QS.foe_near = foe_near
 local function named(name, within)
 	return first({ name = name, sort = "distance", within = within })
 end
-function QS.in_pack(part)
+-- (`exact`: that name and no other. A tusk or pincer is named exactly: "Sharp Tusker Slave Tusk", the hollow left
+-- tusk, has "Tusker Slave Tusk" in it, and Brighteyes gives it back.)
+function QS.in_pack(part, exact)
 	local p = low(part)
 	for _, it in ipairs(game.inventory.items()) do
-		if name_has(it.name, p) then
+		if exact and low(it.name) == p or not exact and name_has(it.name, p) then
 			return it
 		end
 	end
@@ -970,6 +972,25 @@ local function held(part)
 	return n
 end
 QS.held = held
+local function held_exact(name)
+	local n = 0
+	local p = low(name)
+	for i, it in ipairs(game.inventory.items()) do
+		if i % 50 == 0 then
+			C.breathe(1)
+		end
+		if low(it.name) == p then
+			n = n + (tonumber(it.stack) or 1)
+		end
+	end
+	return n
+end
+QS.held_exact = held_exact
+-- Whether a quest script's items are matched by their exact names (a tusk or a pincer).
+function QS.exact_items(name)
+	name = tostring(name or "")
+	return string.find(name, "^Tusk: ") ~= nil or string.find(name, "^Pincer: ") ~= nil
+end
 -- Tusks and pincers drop near a dungeon's end, by its exit (its Surface portal): hunted there, the spot taken from
 -- Big Brother's portal data, RynthAI's navigation getting there and its dungeon hunt hunting from it. Not known yet:
 -- the script's own spot, and looked for again as Big Brother learns the dungeon's portals (it does, as it sees them).
@@ -993,7 +1014,7 @@ end
 local collect_at
 function DO.collect(s)
 	if s.at ~= nil and QS.hunts_by_exit() then
-		local by = setmetatable({ script_at = s.at }, { __index = s })
+		local by = setmetatable({ script_at = s.at, exact = true }, { __index = s })
 		local spot, name = QS.exit_spot(s.at)
 		if spot ~= nil then
 			by.at = spot
@@ -1005,6 +1026,7 @@ function DO.collect(s)
 	return collect_at(s)
 end
 function collect_at(s)
+	local held = s.exact and held_exact or held
 	if held(s.a) >= s.n then
 		return true
 	end
@@ -1157,7 +1179,12 @@ function collect_at(s)
 		end
 		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
 	end
-	-- Picked up: its timer starts now. The game's quest timers asked for again, so the loops see it.
+	-- Picked up: its timer starts now. The game's quest timers asked for again, so the loops see it; and the timer
+	-- that started just now is learned as this quest's (the pincers' are "Olthoi Hunting 1" to 5, which name no
+	-- pincer).
+	if QS.running ~= nil then
+		QS.learn_flag = { script = QS.running, at = os.time() }
+	end
 	pcall(function() require("quests").refresh() end)
 	return true
 end
@@ -1258,7 +1285,7 @@ function DO.useon(s)
 	return ok ~= false, tostring(err)
 end
 function DO.give(s)
-	local it = QS.in_pack(s.a)
+	local it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
 	end
@@ -1586,6 +1613,41 @@ function QS.note_wait(name, kind, secs)
 	pcall(C.save)
 	C.info("Quests: %s's %s is on its timer: ready in %s (the game said so).", name, kind == "handin" and "hand-in" or "pickup", QS.time_words(secs))
 end
+-- The quest timer that started at a pickup, learned as that quest's (C.S.quest_flag[script] = the timer's name):
+-- the timers read after a pickup, the one solved since it (and no other quest's already) is the one.
+function QS.learn_flags()
+	local want = QS.learn_flag
+	if want == nil then
+		return
+	end
+	local Q = require("quests")
+	local taken = {}
+	for sc, f in pairs(C.S.quest_flag or {}) do
+		if sc ~= want.script then
+			taken[f] = true
+		end
+	end
+	for _, f in ipairs(Q.recent(want.at - 300)) do
+		if not taken[f.name] then
+			C.S.quest_flag = C.S.quest_flag or {}
+			if C.S.quest_flag[want.script] ~= f.name then
+				C.S.quest_flag[want.script] = f.name
+				C.info("Quests: %s's timer is the game's %s.", want.script, f.name)
+				pcall(C.save)
+			end
+			QS.learn_flag = nil
+			return f.name
+		end
+	end
+	-- (Not in this reading: kept for the next, for an hour.)
+	if os.time() - want.at > 3600 then
+		QS.learn_flag = nil
+	end
+end
+pcall(function()
+	local Q = require("quests")
+	Q.on_read[#Q.on_read + 1] = QS.learn_flags
+end)
 -- Who a hand-in at the Marketplace is for, while it's under way (loops.lua sets it).
 QS.giving_for = nil
 C.on("chat.line", function(e)

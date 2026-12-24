@@ -1766,7 +1766,10 @@ ok(mp==1 and #gives==1 and gives[1]=="Black Market Behdo<Harvester Pincer" and #
 -- Refuge and Redspire instead; kept, and said how to fix it. Seen later in the Marketplace: remembered.
 Cm.S.npc_at=nil;local hide=true;game.world.first=function(w,f) if f.name and npcs[f.name] and inmp and not hide then return npcs[f.name] end return ofi(w,f) end
 runs,gives,mp={},{},0;inmp=false;INV["Harvester Pincer"]=1;LOG={};task.spawn(function() LPm.turn_in(lp) end);pump(30)
-ok(mp==1 and #gives==0 and #runs==0 and INV["Harvester Pincer"]==1 and has("Walk into the Marketplace's back room once") and has("Black Market Behdo"),"marketplace: Behdo never seen: the pincer kept (no trip to Redspire), and said to walk into the back room once: "..#runs)
+-- (24 Dec: Turn In What I Have stood at the landing waiting to see them, "hasn't seen where Brighteyes stands yet",
+-- until the player walked into the back room. Now: where they stand in Conquest's Marketplace is known, and gone to.)
+ok(mp==1 and #gives==1 and gives[1]=="Black Market Behdo<Harvester Pincer" and #runs==0 and not has("hasn't seen where"),"marketplace: Behdo never seen: gone to where he stands in Conquest's Marketplace, and handed in (no trip to Redspire): "..table.concat(gives,"; "))
+INV["Harvester Pincer"]=1
 hide=false;pump(5);ok(Cm.S.npc_at and Cm.S.npc_at["Black Market Behdo"]~=nil and Cm.S.npc_at["Brighteyes, the Tailor"]~=nil,"marketplace: seen while you're there, where they stand is kept")
 QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,opl;INV["Harvester Pincer"]=nil;INV["Female Tusker Tusk"]=nil;INV["Male Tusker Tusk"]=nil end
 -- 24 Dec: Turn In What I Have, then the loop went back to its first pincer (still on its timer) and stood trying
@@ -1805,11 +1808,37 @@ QSw.DO.give=function(st) fire("chat.line",{text="You may complete this quest aga
 INV["Harvester Pincer"]=1;LOG={};LPw.running=nil
 task.spawn(function() LPw.turn_in({name="Pincers",items={"Pincer: Harvester Pincer"}}) end);pump(20)
 ok(INV["Harvester Pincer"]==1 and has("kept: its hand-in is on its timer: the game says ready in 3h 10m") and QSw.wait_left("Pincer: Harvester Pincer","handin"),"quest timer: a hand-in refused for its timer: kept, and said when")
+-- The hollow left tusk ("Sharp Tusker Slave Tusk", which Brighteyes gives back) isn't the quest's tusk: not counted
+-- as collected, not handed in.
+INV["Sharp Tusker Slave Tusk"]=1;local found=false
+for _,q in ipairs(LPw.held_quests({name="T",items={"Tusk: Tusker Slave Tusk"}})) do found=true end
+ok(not found and QSw.held_exact("Tusker Slave Tusk")==0 and QSw.held("Tusker Slave Tusk")==1,"exact: the hollow left tusk isn't the Tusker Slave Tusk")
+INV["Sharp Tusker Slave Tusk"]=nil
+-- A pincer's timer ("Olthoi Hunting 1", which names no pincer) learned at its pickup, and counted.
+QSw.learn_flag={script="Pincer: Soldier Pincer",at=os.time()}
+Qw.take_flags({state="shared",flags={olthoihunting3={name="olthoihunting3",solves=1,last_solved=os.time()-5,delay=72000,max_solves=-1,message="Olthoi Hunting 3"},
+ tuskmalepickup={name="tuskmalepickup",solves=3,last_solved=os.time()-50000,delay=72000,max_solves=-1,message="Tusk picked up from a Male Tusker."}}})
+ok(Cw.S.quest_flag and Cw.S.quest_flag["Pincer: Soldier Pincer"]=="olthoihunting3","pincer timer: learned at the pickup: "..tostring(Cw.S.quest_flag and Cw.S.quest_flag["Pincer: Soldier Pincer"]))
+local pl=LPw.pickup_left(QSw.find("Pincer: Soldier Pincer"));ok(pl and pl>71000,"pincer timer: the loop counts it: "..tostring(pl))
+Cw.S.quest_flag=nil
 -- Collect Logs shows it all.
 local d=LPw.describe();ok(d:find("Black Market Behdo seen at",1,true) and d:find("Pincer: Harvester Pincer pickup in 19h",1,true) and d:find("in your pack to hand in: Pincer: Harvester Pincer",1,true),"quest timer: Collect Logs: hand-ins, NPCs and timers: "..d)
 QSw.DO.give,Cw.recall,game.world.first,game.player=ogive,orec,ofi,opl
 INV["Harvester Pincer"]=nil;INV["Gardener Pincer"]=nil;Cw.S.quest_wait=nil;LPw.running=nil
 QSw.walk,game.world.find,POS,QSw.run,Qw.refresh,QSw.no_ask=ow,ofind,opos,orun,orefresh,ono;QSw.give_up=nil end
+-- 24 Dec: settings with no default were dropped at every login (C.load keeps only what has a default or is in
+-- C.KEPT): the loops (and where each got to), where Brighteyes and Behdo stand (so Turn In waited at the landing
+-- every session), saved spots, gear sets, Callouts, the engine chosen, Lil Brother's place...
+do local Ck=require("core");local was={}
+local keep={loops={list={{name="Mine",items={"Tusk: Male Tusker Tusk"},at=1}}},npc_at={["Black Market Behdo"]={cell=1,x=1,y=1,z=0}},quest_wait={x={pickup=5}},
+ quest_flag={x="olthoihunting1"},lil_pos={x=10,y=20},lil_drawn=false,engine="tank",my_spots={a={{cell=1,x=1,y=1,z=1}}},gear_sets={g={gear={}}},
+ marks={m=1},callouts={on=true,rules={}},daily_fight={d=true},daily_xp={d=true},enl_cost={a=1},enl_kit={at=1},rb_set="Worn",tank_cache={values={}}}
+for k,v in pairs(keep) do was[k]=Ck.S[k];Ck.S[k]=v end
+Ck.save();Ck.load();local lost={}
+for k,v in pairs(keep) do if Ck.S[k]==nil or type(Ck.S[k])~=type(v) or (type(v)~="table" and Ck.S[k]~=v) then lost[#lost+1]=k end end
+table.sort(lost);ok(#lost==0,"kept between logins: loops, hand-in NPCs, quest timers, spots, gear sets, Callouts, engine, Lil Brother...: lost "..table.concat(lost,","))
+ok(Ck.S.loops.list[1].name=="Mine" and Ck.S.loops.list[1].at==1,"kept between logins: a loop, and where it got to")
+for k in pairs(keep) do Ck.S[k]=was[k] end;Ck.save() end
 -- Pyreal opens a window only while the plugin answers the player: a click that opens one does it in the click
 do LOG={};fire("ui.clicked",{window="main",id="whats_new"});ok(has("SHOW whatsnew") and not has("SHOW-REFUSED"),"clicks: What's New opens in the click (done after it, Pyreal kept it shut)")
 LOG={};fire("ui.clicked",{window="main",id="contact"});ok(has("SHOW contact"),"clicks: Contact (and its Collect Logs) opens") end
@@ -2456,18 +2485,23 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  local ob=buffer
  if buffer==nil then
   local M={};M.__index=M
-  local function new(n) return setmetatable({n=n,t={},v={}},M) end
-  local function u8(x,o) local k=x.t[o];if k==1 then return x.v[o] end
-   for d=1,3 do local s0=o-d;local k2=x.t[s0];if k2==4 and d<=3 then return (x.v[s0]>>(8*d))&255 elseif k2==5 then return string.pack("<f",x.v[s0]):byte(d+1) end end
+  local function new(n) return setmetatable({n=n,t={},v={},seg={}},M) end
+  -- (A copy of a whole buffer is kept as a view of it, as cheap as Luau's own copy; reads look through it.)
+  local function at(x,o) for i=#x.seg,1,-1 do local g=x.seg[i];if o>=g[1] and o<g[1]+g[2].n then return g[2],o-g[1] end end;return x,o end
+  local function u8(x0,o0) local x,o=at(x0,o0);if x~=x0 then return u8(x,o) end;local k=x.t[o];if k==1 then return x.v[o] end
+   for d=1,3 do local s0=o-d;local k2=x.t[s0];if k2==4 then return (x.v[s0]>>(8*d))&255 elseif k2==5 then return string.pack("<f",x.v[s0]):byte(d+1) end end
    if k==4 then return x.v[o]&255 elseif k==5 then return string.pack("<f",x.v[o]):byte(1) end;return 0 end
   buffer={create=new,len=function(x) return x.n end,
    fromstring=function(s) local x=new(#s);for i=1,#s do x.t[i-1]=1;x.v[i-1]=s:byte(i) end;return x end,
    writeu8=function(x,o,v) assert(o>=0 and o<x.n,"u8 past the end");x.t[o]=1;x.v[o]=math.floor(v)&255 end,
    readu8=u8,
    writeu32=function(x,o,v) assert(o>=0 and o+4<=x.n,"u32 past the end");x.t[o]=4;x.v[o]=math.floor(v)&0xFFFFFFFF end,
-   readu32=function(x,o) if x.t[o]==4 then return x.v[o] end;local v=0;for i=3,0,-1 do v=(v<<8)|u8(x,o+i) end;return v end,
+   readu32=function(x0,o0) local x,o=at(x0,o0);if x.t[o]==4 then return x.v[o] end;local v=0;for i=3,0,-1 do v=(v<<8)|u8(x,o+i) end;return v end,
    writef32=function(x,o,v) assert(o>=0 and o+4<=x.n,"f32 past the end");x.t[o]=5;x.v[o]=v end,
-   readf32=function(x,o) if x.t[o]==5 then return (string.unpack("<f",string.pack("<f",x.v[o]))) end;local t={};for i=0,3 do t[i+1]=string.char(u8(x,o+i)) end;return (string.unpack("<f",table.concat(t))) end,
+   readf32=function(x0,o0) local x,o=at(x0,o0);if x.t[o]==5 then return (string.unpack("<f",string.pack("<f",x.v[o]))) end;local t={};for i=0,3 do t[i+1]=string.char(u8(x,o+i)) end;return (string.unpack("<f",table.concat(t))) end,
+   copy=function(t,to,s0,so,n) so=so or 0;n=n or (s0.n-so);assert(to>=0 and to+n<=t.n,"copy past the end")
+    if so==0 and n==s0.n then t.seg[#t.seg+1]={to,s0};return end
+    for o,k in pairs(s0.t) do if o>=so and o<so+n then t.t[to+o-so]=k;t.v[to+o-so]=s0.v[o] end end end,
    tostring=function(x) local t={};for i=0,x.n-1 do t[#t+1]=string.char(u8(x,i)) end;return table.concat(t) end}
  end
  local oh,oui=host,ui

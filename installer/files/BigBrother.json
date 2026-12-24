@@ -5,7 +5,7 @@
     "name": "Big Brother",
     "version": "3.0.2",
     "api": "0.7",
-    "sha256": "1c31b2252ee585de2a360ae2e7b1f33a20b1d52b5c9ff05b9c7ea746d1948d2e",
+    "sha256": "76711a5dbc337d59657b3e7f3b4e2c8f31f86f891b71da8cbb0e9db9b1ee5141",
     "permissions": [
       "act.interactive",
       "auto.buff",
@@ -33,6 +33,6 @@
     "homepage": "",
     "released": "",
     "notes": "",
-    "size": 1296042
+    "size": 1306325
   }
 }

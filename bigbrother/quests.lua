@@ -127,6 +127,27 @@ end
 function Q.read_at()
 	return D.read_at
 end
+-- Called after each reading of the quest timers.
+Q.on_read = {}
+-- The timed quests last solved at `since` or after: { name, last, delta }.
+function Q.recent(since)
+	local out = {}
+	for name, f in pairs(D.all or {}) do
+		if (tonumber(f.last) or 0) >= since and (tonumber(f.delta) or 0) > 0 then
+			out[#out + 1] = { name = name, last = f.last, delta = f.delta }
+		end
+	end
+	table.sort(out, function(a, b) return a.last > b.last end)
+	return out
+end
+-- Seconds until a quest timer (by its name) is up: 0 or less when it is; nil when the game gave none.
+function Q.flag_left(name)
+	local f = Q.flag(name)
+	if f == nil or (tonumber(f.delta) or 0) <= 0 then
+		return nil
+	end
+	return (tonumber(f.last) or 0) + f.delta - os.time()
+end
 
 -- One line of /myquests: its quest, times done, when last, words, most times and seconds between; or nil.
 function Q.parse(line)
@@ -258,6 +279,9 @@ function Q.finish()
 		D.read_at = os.time()
 		Q.status = string.format("%d timers read at %s", n, os.date("%H:%M"))
 		save()
+		for _, f in ipairs(Q.on_read) do
+			pcall(f)
+		end
 	elseif unread > 0 then
 		Q.status = "The server answered in a form Big Brother can't read yet (see the lines below)"
 	else

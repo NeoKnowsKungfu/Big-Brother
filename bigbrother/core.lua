@@ -94,7 +94,12 @@ end
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
 	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "mule_decide", "mule_full", "aug_told", "tink",
-	"pet_mastery" }
+	"pet_mastery",
+	-- (24 Dec: these had no default, so every login dropped them: your loops and where each got to, where the
+	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
+	-- the hunting engine you chose, Lil Brother's place, and the rest.)
+	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache" }
 
 local function defaults()
 	local s = {

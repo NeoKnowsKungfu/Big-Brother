@@ -13,8 +13,8 @@ FONTS = [
 	("bold", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 12),
 	("icon", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15),
 ]
-TEXT = [chr(c) for c in range(32, 127)] + list("●■▶✕⟳⌂☰…·—–°")
-ICONS = list("●■▶✕⟳⚔⌂☰✚⚙↻⇄⏸◆◇✦⚑☗⛨⊕⊘⇢⇆♺♥◉−") + list("+-?!")
+TEXT = [chr(c) for c in range(32, 127)] + list("●■▶✕⟳⌂☰…·—–°•’‘“”éèêàáâöüñç×±→←↑↓")
+ICONS = list("●■▶✕⟳⚔⌂☰✚⚙↻⇄⏸◆◇✦⚑☗⛨⊕⊘⇢⇆♺♥◉−▾▴▸✓") + list("+-?!")
 W, H = 1024, 1024
 sheet = Image.new("L", (W, H), 0)
 x, y, row = 2, 2, 0

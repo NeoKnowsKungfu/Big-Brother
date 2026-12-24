@@ -113,6 +113,14 @@ end
 -- The game's own timer for a quest script's pickup ("Tusk picked up from a Female Tusker."), found by the monster it's
 -- collected from: seconds left (0 or less: ready), or nil when the game shows none for it.
 function L.pickup_left(sc)
+	-- Its timer as learned at a pickup (qscript.lua): the pincers' timers ("Olthoi Hunting 1"...) name no monster.
+	local flag = sc ~= nil and C.S.quest_flag and C.S.quest_flag[sc.name] or nil
+	if flag ~= nil then
+		local left = require("quests").flag_left(flag)
+		if left ~= nil then
+			return left
+		end
+	end
 	local from = nil
 	for _, st in ipairs(sc and sc.steps or {}) do
 		if st.op == "collect" and st.b ~= nil and st.b ~= "" then
@@ -370,7 +378,7 @@ function L.run_body(lp, why, was_mode, from)
 			local good = pcall(QS.run, it, 1, give_i)
 			QS.fight_all = nil
 			local st = it.steps[give_i]
-			if good and QS.held(st.a) >= (st.n or 1) then
+			if good and (QS.exact_items(it.name) and QS.held_exact or QS.held)(st.a) >= (st.n or 1) then
 				ok = true
 				to_hand[#to_hand + 1] = { name = name, sc = it, from = give_i, item = st.a, n = st.n or 1, npc = npc }
 			end
@@ -509,6 +517,12 @@ end)
 -- main floor to the SW, as its wiki has it): the tusks to its Brighteyes, the pincers to Black Market Behdo.
 L.MARKET_NPC = { ["brighteyes, the tailor"] = "Brighteyes, the Tailor", ["behdo yii"] = "Black Market Behdo" }
 L.MARKET = 0x5756
+-- Where they stand in Conquest's Marketplace (seen there, 24 Dec): gone to when Big Brother hasn't seen them yet itself
+-- (the back room is out of sight from where /mp lands you; Turn In What I Have stood waiting at the landing).
+L.MARKET_SPOT = {
+	["Brighteyes, the Tailor"] = { cell = 0x57560123, x = 0.771, y = -74.52, z = 0.005 },
+	["Black Market Behdo"] = { cell = 0x57560123, x = 4.258, y = -74.518, z = 0.005 },
+}
 -- A script whose last step hands in to one of them: the hand-in's step and who takes it there; or nil.
 function L.market_step(sc)
 	local steps = sc and sc.steps or {}
@@ -538,7 +552,7 @@ function L.npc_at(name)
 			C.save()
 		end
 	end
-	return C.S.npc_at and C.S.npc_at[name] or nil
+	return C.S.npc_at and C.S.npc_at[name] or L.MARKET_SPOT[name]
 end
 -- Learned whenever they're in sight in the Marketplace, not only on a hand-in: from where /mp lands you the back room
 -- is out of sight, and a hand-in that had never seen them went off to Oolutanga's Refuge and Redspire instead.
@@ -573,7 +587,8 @@ function L.market_hand_in(list, who)
 			break
 		end
 		C.breathe(math.huge)
-		if QS.held(q.item) >= (q.n or 1) then
+		local have = QS.exact_items(q.sc and q.sc.name or q.name) and QS.held_exact or QS.held
+		if have(q.item) >= (q.n or 1) then
 			local at = nil
 			C.wait_for(function()
 				at = L.npc_at(q.npc)
@@ -585,23 +600,26 @@ function L.market_hand_in(list, who)
 				L.changed = true
 				QS.giving_for = q.sc and q.sc.name or q.name
 				local good
-				good, ok, why = pcall(QS.DO.give, { op = "give", a = q.item, b = q.npc, at = at, n = q.n, line = "give " .. q.item .. " > " .. q.npc })
+				good, ok, why = pcall(QS.DO.give, { op = "give", a = q.item, b = q.npc, at = at, n = q.n, exact = have == QS.held_exact, line = "give " .. q.item .. " > " .. q.npc })
 				QS.giving_for = nil
 				if not good then
 					ok, why = false, tostring(ok)
 				end
 				local w = QS.wait_left(q.sc and q.sc.name or q.name, "handin")
-				if w ~= nil and QS.held(q.item) >= (q.n or 1) then
+				if w ~= nil and have(q.item) >= (q.n or 1) then
 					why = "its hand-in is on its timer: the game says ready in " .. QS.time_words(w)
 				end
 			else
 				why = string.format("Big Brother hasn't seen where %s stands yet", q.npc)
 				unknown[q.npc] = true
 			end
-			if ok and QS.held(q.item) < (q.n or 1) then
+			if ok and have(q.item) < (q.n or 1) then
 				given = given + 1
 			else
 				other[#other + 1] = q
+				if ok and why == "nil" or why == nil then
+					why = string.format("%s gave it back", q.npc)
+				end
 				q.why = tostring(why)
 				L.say("%s: %s kept: %s.", who or "Loops", q.item, tostring(why))
 			end
@@ -632,7 +650,7 @@ function L.held_quests(lp)
 			for i, st in ipairs(sc.steps or {}) do
 				if st.op == "collect" then
 					any = true
-					if QS.held(st.a) < (st.n or 1) then
+					if (QS.exact_items(name) and QS.held_exact or QS.held)(st.a) < (st.n or 1) then
 						all = false
 					end
 				elseif st.op == "give" and first_give == nil then
