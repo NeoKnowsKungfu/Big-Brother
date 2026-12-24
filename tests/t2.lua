@@ -1848,11 +1848,29 @@ package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;if 
 Ck.S.engine=Rr.RYNTH;Ck.job=nil;LOG={}
 -- The macro paused at login ("Automation is paused at login. Press Start"). 24 Dec, Sir Bellas: Big Brother walked
 -- up to him with RynthAI paused (it had sent /ra start, which Pyreal answers "for the client's own meta runner
--- only"), and nothing fought or healed. Now: nothing set out while it's paused, and said how to go on.
-local okh,saidh=Rr.call("bb_do",{what="hunt"});ok(not okh and on.combat~=true and has("Press Start on RynthAI's panel") and has("Start Macro On Login") and #words==0,"0.5.7: RynthAI paused at login: Start Hunting doesn't hunt, and says to press Start on RynthAI's panel: "..tostring(saidh))
+-- only"), and nothing fought or healed; and with Tank chosen, RynthAI's switches kept from the last session (on,
+-- though paused) refused Tank's every heal, buff and fight. Now: paused at login, Tank hunts for Big Brother, with
+-- RynthAI's switches off; Start pressed on RynthAI's panel, RynthAI again. Nothing to set up.
+on.combat,on.vitals,on.self_buff,on.loot=true,true,true,true;Rr.login_at=os.clock();Rr.held,Rr.handing=false,false;LOG={}
+Rr.tick();pump(6)
+ok(Rr.held and not Rr.on() and Rr.name()=="Tank","0.5.7: RynthAI paused at login: held, Tank is the engine this session")
+ok(on.combat==false and on.vitals==false and on.self_buff==false and on.loot==false,"0.5.7: RynthAI's switches kept from the last session turned off (they'd refuse Tank's heals, buffs and fights)")
+ok(has("Tank hunts, heals and buffs for Big Brother this session") and has("Press Start on RynthAI's panel any time"),"0.5.7: said so, once, with how to have RynthAI back")
+words={};task.spawn(function() require("tank").ask("bb_do",{what="hunt"}) end);pump(4);ok(on.combat~=true and #words==0,"0.5.7: Start Hunting goes to Tank, not RynthAI")
+ok(require("pyauto").clear("tank","Lazy Mode")==true,"0.5.7: Lazy Mode sets out (Tank)")
+task.spawn(function() require("tank").ask("bb_do",{what="stop"}) end);pump(2)
+LOG={};Rr.tick();pump(4);ok(Rr.held and not has("paused, and no plugin"),"0.5.7: said once")
+-- Start pressed on RynthAI's panel: RynthAI again.
+PH="off";LOG={};Rr.tick();pump(8);ok(not Rr.held and Rr.on() and has("RynthAI is running"),"0.5.7: Start pressed on RynthAI's panel: RynthAI is the engine again")
+-- A pause of the player's own later on (its panel's Pause): RynthAI stays the engine, nothing sets out, said how to go on.
+PH="paused";Rr.login_at=os.clock()-1000;Rr.tick();pump(4);ok(Rr.on() and not Rr.held,"0.5.7: paused later on (the player's own Pause): RynthAI stays the engine")
+words={};LOG={};local okh,saidh=Rr.call("bb_do",{what="hunt"});ok(not okh and on.combat~=true and has("Press Start on RynthAI's panel") and #words==0,"0.5.7: RynthAI paused by its own Pause: Start Hunting doesn't hunt, and says to press Start on RynthAI's panel: "..tostring(saidh))
 LOG={};local okm=Rr.call("bb_do",{what="monitor"});ok(not okm,"0.5.7: nor Start Monitor")
 local QSp=require("qscript");local okq=QSp.run(QSp.find("Pincer: Harvester Pincer"),1);ok(okq==false and QSp.running==nil and tostring(QSp.last_fail):find("paused",1,true),"0.5.7: RynthAI paused: a quest script (a Lazy Mode daily, a loop's quest) doesn't set out")
 ok(require("pyauto").clear("tank","Lazy Mode")==false,"0.5.7: RynthAI paused: Lazy Mode doesn't set out")
+-- RynthAI chosen while Pyreal has it paused: Tank goes on for now.
+task.spawn(function() Rr.choose(Rr.TANK) end);pump(4);LOG={};task.spawn(function() Rr.choose(Rr.RYNTH) end);pump(4);ok(Rr.held and not Rr.on() and has("Tank hunts for Big Brother until you press Start"),"0.5.7: RynthAI chosen while it's paused: Tank for now, said so")
+PH="running";Rr.tick();pump(8);ok(Rr.on(),"0.5.7: and RynthAI once it runs")
 -- Started on its panel: hunting as before.
 PH="running";local okh2=Rr.call("bb_do",{what="hunt"});ok(okh2 and on.combat==true,"0.5.7: RynthAI started on its panel: Start Hunting hunts")
 words={};Rr.call("bb_do",{what="monitor"});ok(#words==0 and Rr.mode=="monitoring","0.5.7: no /ra start sent (Pyreal doesn't take it from a plugin)")
@@ -2521,6 +2539,13 @@ Tt.ask("bb_do",{what="stop"})
 -- Tank chosen: Tank hunts again.
 LOG={};R.choose(R.TANK);pump(5);ok(not R.on() and C.S.engine==R.TANK,"engine: Tank chosen")
 LOG={};click("hunt_toggle2");pump(10);ok(E.running and not on.combat,"engine: with Tank chosen, Tank hunts (RynthAI left off)")
+click("cancel_all");pump(10)
+-- 24 Dec: Tank the engine, RynthAI's switches kept by Pyreal from a RynthAI session (on, paused at login): every heal,
+-- buff and fight of Tank's refused ("automation_running"). Turned off once a login, by themselves, and said.
+on.combat,on.vitals,on.self_buff=true,true,true;R.cleared=false;LOG={};R.tick();pump(2)
+ok(not on.combat and not on.vitals and not on.self_buff and has("left on from a RynthAI session"),"engine: Tank the engine: RynthAI's switches left on from a RynthAI session turned off at login, and said")
+on.vitals=true;LOG={};R.tick();pump(2);ok(on.vitals and not has("left on"),"engine: once a login (one you turn on yourself after stays)")
+LOG={};E.running=false;click("hunt_toggle2");pump(10);ok(E.running and not on.vitals and not has("again within a minute"),"engine: Start Hunting with one of Pyreal's own on: turned off at once, no second press, Tank hunts")
 click("cancel_all");pump(10)
 -- A server that doesn't allow RynthAI's fighting: Tank, whatever was chosen.
 C.S.engine=require("rynth").RYNTH;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")

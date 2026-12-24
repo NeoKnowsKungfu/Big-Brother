@@ -90,16 +90,8 @@ function PA.clear(what, doing)
 	if #list == 0 then
 		return true
 	end
-	local mode = C.S.pyauto_mode or PA.ASK
-	local key = what .. ":" .. tostring(doing)
-	if mode == PA.ASK and os.clock() - (asked[key] or -1000) > 60 then
-		asked[key] = os.clock()
-		C.say("%s: Pyreal's own %s is on. %s again within a minute to turn it off and go on, or turn it off on the RynthAi dashboard (Settings > Pyreal's own automation can turn it off by itself).",
-			doing == "the trip" and "Travel" or doing, PA.words(list), doing == "the trip" and "Start the trip" or ("Press " .. doing))
-		pcall(function() ui.toast("Pyreal's own automation is in the way: press again to turn it off.", 8) end)
-		return false
-	end
-	asked[key] = nil
+	-- (24 Dec: Big Brother is in control. It no longer asks first: with Tank hunting, Pyreal's own features left on
+	-- (a RynthAI session's, which Pyreal keeps from login to login) stopped every heal, buff and fight of Tank's.)
 	local left = PA.turn_off(list)
 	if #left > 0 then
 		C.say("%s: couldn't turn off Pyreal's own %s. Turn it off on the RynthAi dashboard.", doing, PA.words(left))
@@ -112,6 +104,25 @@ function PA.clear(what, doing)
 	C.say("Turned off Pyreal's own %s: %s would stop %s.", table.concat(names, ", "), #names == 1 and "it" or "they",
 		doing == "the trip" and "the trip" or "Tank")
 	return true
+end
+
+-- Every feature of Pyreal's own that's on and not another plugin's, turned off: the way clear for Tank and Big
+-- Brother's walks. Answers the names turned off.
+function PA.clear_all()
+	local names = {}
+	for _, f in ipairs(PA.FEATURES) do
+		local st = state_of(f.key)
+		local h = st and st.holder
+		local other = type(h) == "table" and h.plugin ~= nil and h.plugin ~= "com.cyberchrist.bigbrother"
+		if st ~= nil and st.on == true and not other then
+			local ok, r = pcall(function() return automation.set(f.key, false) end)
+			if ok and not (type(r) == "table" and r.ok == false) then
+				names[#names + 1] = f.name
+				PA.ours[f.key] = nil
+			end
+		end
+	end
+	return names
 end
 
 -- Every feature's on or off now, to put back after something that switches them (a patrol).
@@ -149,7 +160,7 @@ function PA.watch(tank_running, busy)
 	if #list == 0 then
 		return
 	end
-	if busy or (C.S.pyauto_mode or PA.ASK) == PA.OFF then
+	do
 		local left = PA.turn_off(list)
 		if #left < #list then
 			local names = {}
@@ -159,12 +170,6 @@ function PA.watch(tank_running, busy)
 			C.say("Pyreal's own %s was on while Big Brother is running; turned it off (it stops Tank's heals, buffs and fights).", table.concat(names, ", "))
 		end
 		return
-	end
-	for _, f in ipairs(list) do
-		if os.clock() - (said_at[f.key] or -1000) > 600 then
-			said_at[f.key] = os.clock()
-			C.say("Pyreal's own %s is on: it stops %s. Turn it off on the RynthAi dashboard.", f.name, f.says)
-		end
 	end
 end
 

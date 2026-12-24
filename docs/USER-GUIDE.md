@@ -120,11 +120,12 @@ Hide the tab under Settings > Extra Settings once you're set up.
 ## What's new in 3.5.0
 
 - Every window in Big Brother's own look (below, under Lil Brother).
-- Tank is the hunting engine by default again. Choosing RynthAI on the Hunt tab opens a window saying to turn on
-  Start Macro On Login in RynthSuite's Settings (General tab) first.
-- Pyreal 0.5.7: Pyreal can log you in with RynthAI paused, and no plugin may press its Start. Big Brother won't hunt,
-  run Lazy Mode, a quest or a loop while it's paused, and tells you: press Start on RynthAI's panel, or turn on Start
-  Macro On Login (RynthSuite's Settings, General tab) once so it starts by itself. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
+- Tank is the hunting engine by default again, and Big Brother hunts from the first login with nothing to set up.
+  Pyreal's own switches left on from a RynthAI session (they'd stop Tank's heals, buffs and fights) are turned off
+  by themselves.
+- Pyreal 0.5.7: Pyreal can log you in with RynthAI paused, and no plugin may press its Start. With RynthAI chosen
+  and paused at login, Tank hunts, heals and buffs for Big Brother that session by itself; press Start on RynthAI's
+  panel any time and Big Brother goes back to RynthAI. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
   and **Debuffs only, no attack spells** (Cast on every monster first box). Pyreal's old fixed stops (3 deaths in an
   hour, 8 hours of running) are RynthSuite's Safety Stops now, off until you set them; one you set is kept.
 - Loops know the game's quest timers ("You may complete this quest again in ..."), the pincers' timers are learned
@@ -186,9 +187,10 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 ## Hunt
 
 - **Hunting engine** (top of the Hunt tab): **Tank**, the default, or **RynthAI (Pyreal)**. Choosing RynthAI opens
-  a window with the one thing to set in RynthAI first: in RynthSuite's Settings window, **General** tab, under
-  Starting Up, turn on **Start Macro On Login**. Without it Pyreal can log you in with RynthAI paused, no plugin may
-  press its Start, and Big Brother won't hunt until you press Start on RynthAI's panel. RynthAI is Pyreal's
+  a window recommending one setting in RynthAI: in RynthSuite's Settings window, **General** tab, under Starting
+  Up, **Start Macro On Login**. Pyreal can log you in with RynthAI paused (after a stop of its own, even with that
+  on), and no plugin may press its Start: then Tank hunts, heals and buffs for Big Brother that session, by itself,
+  until you press Start on RynthAI's panel. RynthAI is Pyreal's
   own automation (RynthAi's, ported whole): it fights, patrols dungeons, loots with your .utl loot profile, buffs
   and heals. Big Brother drives it everywhere it used Tank: Start Hunting, Lazy Mode, loops, quest steps and
   callouts. Inside a dungeon it patrols the rooms and finds the monsters (every monster it meets, and it never goes
@@ -937,11 +939,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on, Big
   Brother's trips are too. Pyreal also turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat and leaves
   it on. Before Start Hunt, Start Monitor, a trip or Do It All, Big Brother finds the one in the way and says
-  which. **When it's in the way:** "Tell me, and turn it off if I press again" (the default), or "Turn it off".
-  While Tank runs, one turned on partway (the dashboard's Run starts Auto-Heal) is said, or turned off. A
-  quest script's dungeon patrol puts Pyreal's features back as they were after. While Big Brother is running
-  something you started (a quest script, Do All Ready, Lazy Mode), one of these found on is turned off at once,
-  whatever the setting, so you're never left unhealed.
+  which, and turns it off. (Big Brother is in control: one in the way is turned off at once, and at login those
+  left on from a RynthAI session are turned off while Tank is the engine.)
+  While Tank runs, one turned on partway (the dashboard's Run starts Auto-Heal) is turned off and said. A
+  quest script's dungeon patrol puts Pyreal's features back as they were after.
 - **Quest scripts, Do All Ready and Lazy Mode** keep Tank monitoring the whole run (heals and buffs), fighting
   when they hunt, and put it back as it was after.
 - **Debug mode:** off by default. On, it prints everything Big Brother and Tank do to chat. Off, chat only gets
@@ -987,7 +988,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 | "Tank isn't running" | Tick Tank on Pyreal's Plugins screen |
 | "Tank needs updating" | Install the Tank that came with this Big Brother (run the setup again) |
 | Hunt does nothing | Open the **Why?** window; or Big Brother may be busy, so press Cancel All |
-| Tank doesn't heal or buff, or a trip won't move | Pyreal's own Auto-Heal, Auto-Buff, Follow or a hunt may be on (RynthAi dashboard): Big Brother says which; see Settings > Pyreal's own automation |
+| Tank doesn't heal or buff, or a trip won't move | Pyreal's own Auto-Heal, Auto-Buff, Follow or a hunt may be on (RynthAi dashboard): Big Brother turns it off by itself and says which |
 | Pyreal suspends Big Brother for its time budget (often at login) | Check **Gentle Mode** is on (Settings > Extra Settings; it is by default), then `/plugin reload com.cyberchrist.bigbrother`, and send Collect Logs if it happens again |
 | Tank keeps being stopped by Pyreal | Big Brother reloads it by itself; if it says Tank stopped hunting, send Collect Logs |
 | A mule run says "no mule found" | Log the mule in, stand by it and press **Mule Is Here** |

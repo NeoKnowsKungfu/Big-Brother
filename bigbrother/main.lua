@@ -218,7 +218,7 @@ local PAGES = {
 			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
 				{ { text = "Stay anchored", color = ACCENT }, "Nav > Hunting route. Hunting where you stand, you're walked back to where you started once fights and looting carry you away and nothing's left to do there." },
 				{ { text = "Combat mode kept", color = ACCENT }, "Settings > Extra Settings, Stay in combat mode (on). While Big Brother hunts, loots or travels you stay in combat mode, so your weapon's defenses stay up." },
-				{ { text = "Hunting engine", color = ACCENT }, "Hunt tab, Hunting engine. Tank hunts by default. RynthAI (Pyreal's own automation) can instead: choose it there, then turn on Start Macro On Login in RynthSuite's Settings, General tab (Big Brother shows you how)." },
+				{ { text = "Hunting engine", color = ACCENT }, "Hunt tab, Hunting engine. Tank hunts by default, with nothing to set up. RynthAI (Pyreal's own automation) can instead: choose it there. Whenever Pyreal logs you in with RynthAI paused, Tank takes over until you press Start on RynthAI's panel." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
 				{ { text = "Where monsters stand", color = ACCENT }, "Quests tab. Quest steps go straight to where their monsters are placed, from the game's data. Pick a step that has none and press Add a Spot Here where they spawn." },
 				{ { text = "Picking up a loop", color = ACCENT }, "A loop remembers where it got to, through a death, a logout or a server restart. Start at picks any quest in it; Turn In What I Have hands in what you're carrying." },
@@ -793,10 +793,6 @@ local PAGES = {
 			hint("Everything saves by itself. A reset keeps your saved places, spell lists and dailies.")),
 		ui.row{ ui.button{ id = "whats_new", text = "What's New" }, ui.button{ id = "contact", text = "Bugs? Contact Me!" },
 			ui.label{ text = "Big Brother " .. C.VERSION, color = DIM, grow = 1 } },
-		box("Pyreal's own automation",
-			ui.choice{ id = "pyauto_mode", text = "When Pyreal's own Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow or a hunt is in the way",
-				options = require("pyauto").MODES, value = C.S.pyauto_mode or require("pyauto").ASK },
-			hint("Pyreal's own automation (RynthSuite) always comes first. While one of its features is on, Tank can't heal, buff, loot or fight in that area, and while its Follow or a hunt is on, Big Brother can't travel. Pyreal also turns Auto-Heal on along with Auto-Buff, Auto-Loot or Auto-Combat, and leaves it on. So before Start Hunting, Start Monitor, a trip or a quest script (and while Tank runs), Big Brother finds whichever one is in the way and deals with it as set here.")),
 		box("Updates",
 			ui.row{ ui.choice{ id = "update_every", text = "Check GitHub for a newer Big Brother", options = UP.EVERY_NAMES, value = UP.every_name() },
 				ui.button{ id = "update_check2", text = "Check for Updates Now" } },
@@ -1247,13 +1243,13 @@ end
 -- paused, Lazy Mode walked up to Sir Bellas and nothing fought or healed; no plugin may press RynthAI's Start).
 function SUP.show_rynth_note()
 	local w = C.ui_window{ id = "rynth_note", title = "RynthAI as your hunting engine", width = 92, height = 11,
-		ui.label{ text = "Before RynthAI hunts for Big Brother, set one thing in RynthAI, once:", color = ACCENT },
+		ui.label{ text = "For RynthAI to hunt for Big Brother from the moment you log in, set one thing in RynthAI, once:", color = ACCENT },
 		ui.label{ text = "1.  Open RynthSuite's Settings window and go to its General tab." },
 		ui.label{ text = "2.  Under Starting Up, turn on Start Macro On Login." },
 		ui.label{ text = "Why: Pyreal 0.5.7 can log you in with RynthAI paused (\"Automation is paused at login\"),", color = DIM },
-		ui.label{ text = "and no plugin may press RynthAI's Start, so nothing would fight or heal for Big Brother.", color = DIM },
-		ui.label{ text = "With it off, press Start on RynthAI's panel after each login, before Start Hunting.", color = DIM },
-		ui.label{ text = "While RynthAI is paused, Big Brother won't hunt, run Lazy Mode, a quest or a loop, and says so.", color = DIM },
+		ui.label{ text = "and no plugin may press RynthAI's Start. (After a stop of its own, it's paused even with that on.)", color = DIM },
+		ui.label{ text = "Whenever it's paused at login, Tank hunts, heals and buffs for Big Brother instead, by itself.", color = DIM },
+		ui.label{ text = "Press Start on RynthAI's panel any time and Big Brother goes back to RynthAI.", color = DIM },
 		ui.row{ ui.button{ id = "rn_ok", text = "Got It" }, ui.button{ id = "rn_tank", text = "Keep Tank Instead" } } }
 	SUP.rynth_note = w
 	w:show()
@@ -5069,6 +5065,8 @@ C.spawn("main", function()
 			if not C.loaded then
 				try("Settings", arrive)
 			else
+				-- (First: RynthAI paused at login hands over to Tank before anything sets out.)
+				try("Engine", require("rynth").tick)
 				try("Tank", C.ask_tank)
 				if C.tank.here and SUP.debug_sent ~= (C.S.debug == true) then
 					-- Tank prints its log to chat only in Debug mode.

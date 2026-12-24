@@ -34,7 +34,95 @@ end
 -- Pyreal 0.5.7 can log you in with RynthAI paused, and no plugin may start it; RynthAI is chosen on the Hunt tab, with
 -- a word on Start Macro On Login).
 function R.on()
-	return C.S.engine == R.RYNTH and R.available()
+	return C.S.engine == R.RYNTH and not R.held and R.available()
+end
+
+-- Pyreal 0.5.7 logs a character in with RynthAI paused (whatever was on last time comes back paused, and a stop of
+-- its own stays until Start is pressed, Start Macro On Login or not), and no plugin may press Start. 24 Dec: Big
+-- Brother walked to Sir Bellas and nothing fought or healed; with Tank chosen, RynthAI's switches kept from login to
+-- login (on, though paused) refused every heal, buff and fight of Tank's. So: paused at login, Tank hunts for Big
+-- Brother this session (RynthAI held), RynthAI's switches off; once RynthAI's Start is pressed, RynthAI again. A
+-- pause of the player's own later on (its panel's Pause) is theirs: RynthAI stays the engine, paused.
+R.held = false
+R.LOGIN_WINDOW = 90
+R.login_at = os.clock()
+R.cleared = false
+C.on("session.login", function()
+	R.login_at, R.cleared, R.held = os.clock(), false, false
+end)
+-- Logging out: RynthAI's switches off (Big Brother turns them on again as it needs them), so Pyreal doesn't bring
+-- them back paused at the next login.
+C.on("session.logout", function()
+	if C.S.engine == R.RYNTH then
+		R.mode, R.paused = "stopped", false
+		pcall(function() require("pyauto").clear_all() end)
+	end
+end)
+local function T() return require("tank") end
+-- RynthAI held: what Big Brother was doing goes on with Tank, Pyreal's switches off (Tank's way clear, and the next
+-- login not paused for them).
+function R.hand_to_tank()
+	local mode = R.mode
+	R.mode, R.paused, R.dunhunt = "stopped", false, false
+	R.held = true
+	local names = require("pyauto").clear_all()
+	C.say("Pyreal logged you in with RynthAI paused, and no plugin may press its Start. Tank hunts, heals and buffs for Big Brother this session%s. Press Start on RynthAI's panel any time and Big Brother goes back to RynthAI.",
+		#names > 0 and (" (RynthAI's " .. table.concat(names, ", ") .. " turned off)") or "")
+	if mode == "hunting" or mode == "monitoring" then
+		pcall(function() T().ask("bb_do", { what = mode == "hunting" and "hunt" or "monitor" }) end)
+	end
+end
+-- RynthAI running again (Start pressed): Tank stops, RynthAI takes over what Tank was doing.
+function R.hand_back()
+	local mode = C.tank and C.tank.mode or "stopped"
+	pcall(function() T().ask("bb_do", { what = "stop" }) end)
+	R.held = false
+	local tv = T().values
+	R.put_all(tv)
+	if tv ~= nil and tv.LootProfile ~= nil then
+		R.loot_profile(tv.LootProfile)
+	end
+	C.say("RynthAI is running: it hunts, heals and buffs for Big Brother again.")
+	if mode == "hunting" or mode == "monitoring" then
+		pcall(function() T().ask("bb_do", { what = mode == "hunting" and "hunt" or "monitor" }) end)
+	end
+end
+-- Each tick: held at login, given back after Start; and with Tank hunting, Pyreal's own switches left on from a
+-- RynthAI session (kept by Pyreal) turned off once a login, as they'd refuse Tank's every heal, buff and fight.
+function R.tick()
+	if automation == nil or automation.state == nil then
+		return
+	end
+	local chosen = C.S.engine == R.RYNTH and R.available()
+	if chosen then
+		local ph = R.engine_phase()
+		if R.handing then
+			return
+		elseif R.held and ph ~= nil and ph ~= "paused" then
+			R.handing = true
+			C.spawn("engine", function()
+				pcall(R.hand_back)
+				R.handing = false
+			end)
+		elseif not R.held and ph == "paused" and os.clock() - R.login_at < R.LOGIN_WINDOW then
+			R.held, R.handing = true, true
+			C.spawn("engine", function()
+				pcall(R.hand_to_tank)
+				R.handing = false
+			end)
+		end
+	elseif R.held then
+		R.held = false
+	end
+	if not R.cleared and not R.on() and state_of("combat") ~= nil then
+		R.cleared = true
+		if not R.held then
+			local names = require("pyauto").clear_all()
+			if #names > 0 then
+				C.say("Turned off Pyreal's own %s, left on from a RynthAI session: Tank hunts for Big Brother, and they'd stop its heals, buffs and fights.", table.concat(names, ", "))
+			end
+		end
+	end
 end
 function R.name()
 	return R.on() and "RynthAI" or "Tank"
@@ -346,7 +434,7 @@ end
 -- plugin may press that Start (Pyreal answers /ra start "for the client's own meta runner only"), so Big Brother
 -- doesn't hunt, monitor or set out on a quest while it is paused, and says how to go on. (24 Dec, Sir Bellas: Big
 -- Brother walked up to him with RynthAI paused, and nothing fought or healed.)
-R.PAUSED_WORDS = "RynthAI is paused (Pyreal pauses it at login). Press Start on RynthAI's panel, then try again. To have it start by itself at every login: RynthSuite's Settings, General tab, Start Macro On Login"
+R.PAUSED_WORDS = "RynthAI is paused (its panel's Pause). Press Start on RynthAI's panel, then try again"
 function R.engine_phase()
 	local ok, ph = pcall(function() return automation.engine().running() end)
 	return ok and ph or nil
@@ -716,6 +804,12 @@ function R.choose(name)
 	end
 	C.S.engine = name
 	C.save()
+	-- RynthAI chosen while Pyreal has it paused (no plugin may press Start): Tank goes on for now, as at login.
+	R.held = name == R.RYNTH and R.available() and R.engine_phase() == "paused"
+	if R.held then
+		require("pyauto").clear_all()
+		C.say("RynthAI is your hunting engine. Pyreal has it paused, and no plugin may press its Start: Tank hunts for Big Brother until you press Start on RynthAI's panel.")
+	end
 	if R.on() then
 		R.put_all(T.values)
 		if T.values ~= nil and T.values.LootProfile ~= nil then
