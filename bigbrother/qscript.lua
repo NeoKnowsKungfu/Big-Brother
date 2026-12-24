@@ -1432,6 +1432,12 @@ function QS.run(sc, from, upto)
 		tell("can't start: Big Brother is busy (%s).", tostring(C.job))
 		return false
 	end
+	-- RynthAI paused (Pyreal 0.5.7 can log you in so): nothing would fight or heal on the way.
+	if require("rynth").engine_paused() then
+		require("rynth").tell_paused(true)
+		QS.last_fail = "RynthAI is paused (press Start on its panel)"
+		return false
+	end
 	-- Pyreal's own Follow or hunts would refuse every step; its Auto-Heal or Auto-Buff, every heal and buff of
 	-- Tank's on the way (Do All Ready asked once for all of them).
 	if not QS.no_ask then

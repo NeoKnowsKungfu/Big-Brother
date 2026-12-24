@@ -15,13 +15,16 @@ local WIN = 1
 -- The look: draw.lua's.
 local COL = DR.COL
 LD.COL = COL
-LD.FULL_W, LD.COMPACT_W = 340, 236
+-- Its width: as wide as the old Lil Brother (96 cells full, 60 compact), and as you size it (its right edge or bottom
+-- right corner dragged), kept for each size (C.S.lil_w, C.S.lil_wc).
+LD.FULL_W, LD.COMPACT_W = 672, 420
+LD.MIN_FULL, LD.MIN_COMPACT = 300, 210
 
 LD.v = {}
 LD.pos = nil
 LD.open = false
 LD.ready = false
-local hover, pressed, dragging = nil, nil, nil
+local hover, pressed, dragging, sizing = nil, nil, nil, nil
 local dirty, drawn_at = true, -100
 local hits = {}
 local last_rect = nil
@@ -127,11 +130,15 @@ function LD.state()
 	return "IDLE", COL.dim
 end
 
+function LD.width(compact)
+	local want = tonumber(compact and C.S.lil_wc or C.S.lil_w) or (compact and LD.COMPACT_W or LD.FULL_W)
+	return math.floor(math.max(compact and LD.MIN_COMPACT or LD.MIN_FULL, math.min(want, (IM.screen.width or 1920) - 20)))
+end
 -- The window's whole drawing, from its top left.
 local function layout(x, y)
 	cv, hits = DR.canvas(), {}
 	local compact = C.S.lil_compact == true
-	local W = compact and LD.COMPACT_W or LD.FULL_W
+	local W = LD.width(compact)
 	local pad = 8
 	local cy = y
 	-- Title bar.
@@ -181,14 +188,16 @@ local function layout(x, y)
 		button("p_dashboard", x + pad + 3 * (bwid + gap), cy, bwid, bh, nil, { icon = "⌂", tip = "Big Brother" })
 		cy = cy + bh + pad
 	else
-		local big = 92
+		local big = math.max(92, math.floor(W * 0.16))
 		button("p_hunt", x + pad, cy, big, bh, hunting and "STOP" or "HUNT", { icon = hunting and "■" or "▶", on = hunting, tip = val("p_hunt", "text", "Start Hunt") })
-		local icons = { { "p_monitor", "◉", "Monitor", monitoring }, { "p_buff", "✦", "Buff" }, { "p_restock", "⇄", "Resupply" },
-			{ "p_rejoin", "☗", "Looking for a fellowship" }, { "p_next", "⇢", "Next quest step" }, { "p_cancel", "⊘", "Cancel" } }
+		local icons = { { "p_monitor", "◉", "Monitor", monitoring, "MONITOR" }, { "p_buff", "✦", "Buff", nil, "BUFF" }, { "p_restock", "⇄", "Resupply", nil, "RESUPPLY" },
+			{ "p_rejoin", "☗", "Looking for a fellowship", nil, "LFG" }, { "p_next", "⇢", "Next quest step", nil, "NEXT" }, { "p_cancel", "⊘", "Cancel", nil, "CANCEL" } }
 		local rest = W - 2 * pad - big - 8
 		local iw = (rest - (#icons - 1) * gap) / #icons
 		for i, b in ipairs(icons) do
-			button(b[1], x + pad + big + 8 + (i - 1) * (iw + gap), cy, iw, bh, nil, { icon = b[2], on = b[4], tip = b[3] })
+			-- (Wide enough: the button's word beside its icon, as the old Lil Brother's buttons had.)
+			local word = LD.measure(b[5], "title", 0.5) + LD.measure(b[2], "icon") + 22 <= iw and b[5] or nil
+			button(b[1], x + pad + big + 8 + (i - 1) * (iw + gap), cy, iw, bh, word, { icon = b[2], on = b[4], tip = b[3] })
 		end
 		cy = cy + bh + 6
 		-- The lines.
@@ -225,7 +234,7 @@ local function layout(x, y)
 		pcall(function() engine = string.upper(require("rynth").name()) end)
 		text(x + pad, cy, "V" .. tostring(C.VERSION), "mono", COL.faint, 0.6)
 		text_center(x + W / 2, cy, LD.fit(engine, "mono", W / 2, 0.6), "mono", COL.faint, 0.6)
-		text_right(x + W - pad, cy, os.date("%H:%M"), "mono", COL.faint, 0.6)
+		text_right(x + W - pad - 10, cy, os.date("%H:%M"), "mono", COL.faint, 0.6)
 	end
 	cy = cy + line_h("mono") + 6
 	local H = cy - y
@@ -233,6 +242,13 @@ local function layout(x, y)
 	local WU, WV = (FONT.white[1] + 0.5) / FONT.width, (FONT.white[2] + 0.5) / FONT.height
 	table.insert(cv.q, 1, { x, y, x + W, y + H, WU, WV, WU, WV, COL.bg })
 	outline(x, y, W, H, COL.line_hi)
+	-- Its grip (bottom right), and its right edge: dragged, it's sized.
+	for i = 0, 2 do
+		rect(x + W - 5 - i * 4, y + H - 5, 2, 2, COL.line_hi)
+		rect(x + W - 5, y + H - 5 - i * 4, 2, 2, COL.line_hi)
+	end
+	hits[#hits + 1] = { id = "@size", x = x + W - 6, y = y + th, w = 6, h = H - th }
+	hits[#hits + 1] = { id = "@size", x = x + W - 16, y = y + H - 16, w = 16, h = 16 }
 	return W, H
 end
 LD.layout = layout
@@ -305,7 +321,7 @@ function LD.draw()
 			IM.set(WIN, { rect = { x, y, W, H }, data = data, vb = vb, ib = ib,
 				cmds = { { clip = { x, y, x + W, y + H }, texture = DR.TEX, first = 0, count = (ib / 4) } },
 				captures = { pointer = true, keyboard = false, text = false },
-				cursor = dragging and "move" or (hover ~= nil and hover ~= "@drag" and "hand" or "arrow"), owner = LD })
+				cursor = dragging and "move" or ((sizing or hover == "@size") and "resize-nwse") or (hover ~= nil and hover ~= "@drag" and "hand" or "arrow"), owner = LD })
 			drawn_at = os.clock()
 		end
 	until not dirty or tries >= 4
@@ -358,6 +374,9 @@ local function hit(x, y)
 	return nil
 end
 LD.hit = hit
+function LD.hits_now()
+	return hits
+end
 
 -- A press let go on the button it began on: that button (main.lua's click handler, as the declared one's).
 LD.on_click = nil
@@ -367,6 +386,17 @@ function LD.input(e)
 	end
 	local k = e.kind
 	if k == "move" then
+		if sizing ~= nil then
+			local compact = C.S.lil_compact == true
+			local w = math.max(compact and LD.MIN_COMPACT or LD.MIN_FULL, math.min(sizing.w0 + (e.x - sizing.mx), (IM.screen.width or 1920) - 20))
+			if compact then
+				C.S.lil_wc = math.floor(w)
+			else
+				C.S.lil_w = math.floor(w)
+			end
+			dirty = true
+			return
+		end
 		if dragging ~= nil and last_rect ~= nil then
 			-- (Kept on the screen as it goes.)
 			local sw, sh = IM.screen.width, IM.screen.height
@@ -389,12 +419,17 @@ function LD.input(e)
 		local h = hit(e.x, e.y)
 		if h == "@drag" and last_rect ~= nil then
 			dragging = { mx = e.x, my = e.y, x0 = last_rect[1], y0 = last_rect[2] }
+		elseif h == "@size" and last_rect ~= nil then
+			sizing = { mx = e.x, w0 = last_rect[3] }
 		else
 			pressed = h
 		end
 		dirty = true
 	elseif k == "up" and e.button == "left" then
-		if dragging ~= nil then
+		if sizing ~= nil then
+			sizing = nil
+			C.save()
+		elseif dragging ~= nil then
 			dragging = nil
 			if LD.pos ~= nil then
 				C.S.lil_pos = { x = math.floor(LD.pos.x), y = math.floor(LD.pos.y) }

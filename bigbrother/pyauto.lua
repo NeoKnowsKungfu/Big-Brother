@@ -77,6 +77,13 @@ local asked = {}
 function PA.clear(what, doing)
 	-- RynthAI is the engine: its features are how Big Brother hunts, not in the way of Tank.
 	if what == "tank" and require("rynth").on() then
+		-- (RynthAI paused, as Pyreal 0.5.7 can log you in: no quest, trip or daily sets out with nothing to fight
+		-- or heal; said how to go on.)
+		local R = require("rynth")
+		if R.engine_paused() then
+			R.tell_paused(true)
+			return false
+		end
 		return true
 	end
 	local list = PA.in_the_way(what)

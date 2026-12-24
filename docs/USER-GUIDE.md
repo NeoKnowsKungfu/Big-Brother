@@ -120,8 +120,9 @@ Hide the tab under Settings > Extra Settings once you're set up.
 ## What's new in 3.5.0
 
 - Every window in Big Brother's own look (below, under Lil Brother).
-- Pyreal 0.5.7: Pyreal pauses RynthAI's macro at login until you press Start; Big Brother's Start Hunting and Start
-  Monitor are that Start. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
+- Pyreal 0.5.7: Pyreal can log you in with RynthAI paused, and no plugin may press its Start. Big Brother won't hunt,
+  run Lazy Mode, a quest or a loop while it's paused, and tells you: press Start on RynthAI's panel, or turn on Start
+  Macro On Login (RynthSuite's Settings, General tab) once so it starts by itself. Follow works with RynthAI. The Hunt tab has RynthAI's new **Attack vulned monsters first**
   and **Debuffs only, no attack spells** (Cast on every monster first box). Pyreal's old fixed stops (3 deaths in an
   hour, 8 hours of running) are RynthSuite's Safety Stops now, off until you set them; one you set is kept.
 - Loops know the game's quest timers ("You may complete this quest again in ..."), the pincers' timers are learned
@@ -145,7 +146,8 @@ and Lil Brother** (Settings, Extra Settings) for Pyreal's usual windows.
 
 Where Pyreal lets a plugin draw its own windows, Lil Brother is drawn by Big Brother itself, in the look of
 RynthAI's windows in blue: a near-black panel with thin lines. Drag it by its title bar to put it anywhere (it
-stays there), and close it with its ✕. With the pointer over a button, the line at its foot says what the
+stays there), size it by dragging its right edge or bottom right corner (full and compact each keep their width),
+and close it with its ✕. With the pointer over a button, the line at its foot says what the
 button does. **−** and **+** switch between the full panel and a small one. To have Pyreal's usual panel
 instead, turn off **Big Brother's own look for every window and Lil Brother** (Settings, Extra Settings).
 

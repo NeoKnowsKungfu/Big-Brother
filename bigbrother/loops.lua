@@ -315,6 +315,13 @@ function L.run_body(lp, why, was_mode, from)
 	-- Each part in a slice of its own: the button's click (or the minute's check) has had its time, and saving and
 	-- each quest's start are big. Run Now ran it all in the click and Pyreal cut it off.
 	task.sleep(0)
+	-- RynthAI paused (Pyreal 0.5.7 can log you in so): the loop doesn't set out; said how to go on.
+	if require("rynth").engine_paused() then
+		require("rynth").tell_paused(true)
+		L.running, L.status = nil, nil
+		L.changed = true
+		return
+	end
 	local start = L.start_at(lp, from)
 	-- (A fresh round starts the interval again; carrying on partway doesn't.)
 	if start == 1 then

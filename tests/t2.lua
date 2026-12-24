@@ -1846,10 +1846,16 @@ automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"
  set_option=function(n,v) opts[n]=v;return {ok=true} end,engine=function() return {running=function() return PH end} end}
 package.loaded["dereth.botwords"]={run=function(line,o) words[#words+1]=line;if line=="/ra start" then PH="running" end;return true end}
 Ck.S.engine=nil;Ck.job=nil;LOG={}
--- The macro paused at login ("Automation is paused at login. Press Start"): Start Hunting is that Start.
-local okh=Rr.call("bb_do",{what="hunt"});ok(okh and words[#words]=="/ra start" and PH=="running" and on.combat==true,"0.5.7: RynthAI paused at login: Start Hunting starts its macro too (/ra start): "..table.concat(words,", "))
-words={};Rr.call("bb_do",{what="monitor"});ok(#words==0,"0.5.7: already running: no Start sent again")
-PH="paused";Rr.call("bb_do",{what="monitor"});ok(words[#words]=="/ra start","0.5.7: Start Monitor starts it too")
+-- The macro paused at login ("Automation is paused at login. Press Start"). 24 Dec, Sir Bellas: Big Brother walked
+-- up to him with RynthAI paused (it had sent /ra start, which Pyreal answers "for the client's own meta runner
+-- only"), and nothing fought or healed. Now: nothing set out while it's paused, and said how to go on.
+local okh,saidh=Rr.call("bb_do",{what="hunt"});ok(not okh and on.combat~=true and has("Press Start on RynthAI's panel") and has("Start Macro On Login") and #words==0,"0.5.7: RynthAI paused at login: Start Hunting doesn't hunt, and says to press Start on RynthAI's panel: "..tostring(saidh))
+LOG={};local okm=Rr.call("bb_do",{what="monitor"});ok(not okm,"0.5.7: nor Start Monitor")
+local QSp=require("qscript");local okq=QSp.run(QSp.find("Pincer: Harvester Pincer"),1);ok(okq==false and QSp.running==nil and tostring(QSp.last_fail):find("paused",1,true),"0.5.7: RynthAI paused: a quest script (a Lazy Mode daily, a loop's quest) doesn't set out")
+ok(require("pyauto").clear("tank","Lazy Mode")==false,"0.5.7: RynthAI paused: Lazy Mode doesn't set out")
+-- Started on its panel: hunting as before.
+PH="running";local okh2=Rr.call("bb_do",{what="hunt"});ok(okh2 and on.combat==true,"0.5.7: RynthAI started on its panel: Start Hunting hunts")
+words={};Rr.call("bb_do",{what="monitor"});ok(#words==0 and Rr.mode=="monitoring","0.5.7: no /ra start sent (Pyreal doesn't take it from a plugin)")
 -- Follow, with RynthAI (/ra follow <name>); before, it asked Tank.
 words={};local okf,saidf=Rr.call("bb_do",{what="follow",name="Pal",hunt=true})
 ok(okf and words[1]=="/ra follow Pal" and Rr.mode=="hunting" and Rr.status().following=="Pal","0.5.7: Follow with RynthAI: /ra follow Pal, and hunting: "..tostring(saidf))
@@ -2597,6 +2603,19 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  fire("ui.immediate.input",{window=1,kind="down",x=cx,y=cy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=cx,y=cy,button="left"});pump(2)
  local wc=IM.frames[#IM.frames].f.windows[1];if os.getenv("LILDUMP2") then local f=io.open(os.getenv("LILDUMP2"),"wb");f:write(string.pack("<ffff",wc.rect[1],wc.rect[2],wc.rect[3],wc.rect[4]),buffer.tostring(IM.frames[#IM.frames].d));f:close() end;ok(C.S.lil_compact==true and wc.rect[3]<wide and whole(IM.frames[#IM.frames]),"drawn Lil Brother: compact")
  click("p_compact");pump(2);ok(C.S.lil_compact==false,"drawn Lil Brother: and back")
+ -- 24 Dec: as wide as the old one (96 cells), and sized by its right edge or corner, kept.
+ C.S.lil_w=nil;LDm.changed();pump(2);local wf=IM.frames[#IM.frames].f.windows[1]
+ ok(wf.rect[3]==672,"drawn Lil Brother: as wide as the old Lil Brother: "..wf.rect[3])
+ local function sizehit() for _,h in ipairs(LDm.hits_now()) do if h.id=="@size" then return h end end end
+ local sh=sizehit();ok(sh~=nil,"drawn Lil Brother: a grip to size it by")
+ if sh then local sx,sy=sh.x+sh.w/2,sh.y+sh.h/2
+  fire("ui.immediate.input",{window=1,kind="down",x=sx,y=sy,button="left"});fire("ui.immediate.input",{window=1,kind="move",x=sx-250,y=sy});fire("ui.immediate.input",{window=1,kind="up",x=sx-250,y=sy,button="left"});pump(2)
+  local w2=IM.frames[#IM.frames].f.windows[1];ok(math.abs(w2.rect[3]-422)<2 and C.S.lil_w==w2.rect[3] and whole(IM.frames[#IM.frames]),"drawn Lil Brother: sized narrower by its grip, and kept: "..w2.rect[3])
+  sh=sizehit();sx,sy=sh.x+sh.w/2,sh.y+sh.h/2
+  fire("ui.immediate.input",{window=1,kind="down",x=sx,y=sy,button="left"});fire("ui.immediate.input",{window=1,kind="move",x=sx+500,y=sy});fire("ui.immediate.input",{window=1,kind="up",x=sx+500,y=sy,button="left"});pump(2)
+  local w3=IM.frames[#IM.frames].f.windows[1];ok(w3.rect[3]>900,"drawn Lil Brother: and wider: "..w3.rect[3])
+ end
+ C.S.lil_w=nil;LDm.changed();pump(2)
  -- Closed from its own ✕: no windows sent.
  local kx,ky=btn("lil_close");fire("ui.immediate.input",{window=1,kind="down",x=kx,y=ky,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=kx,y=ky,button="left"});pump(2)
  local still=false;for _,x in ipairs(IM.frames[#IM.frames].f.windows) do if x.id==1 then still=true end end

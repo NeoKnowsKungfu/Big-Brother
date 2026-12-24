@@ -174,7 +174,20 @@ local function list_cols(n, inner)
 	end
 	return cols
 end
+-- (Each node's size is worked out once a drawing: kept for the drawing's pass. A window of a thousand nodes asked
+-- each child's size at each level, and the main window's first drawing took 76 ms.)
+local pass = 0
+local raw_size
 function size(n)
+	if n._szp == pass then
+		return n._sw, n._sh, n._sl
+	end
+	C.breathe(0.3)
+	local w, h, least = raw_size(n)
+	n._szp, n._sw, n._sh, n._sl = pass, w, h, least
+	return w, h, least
+end
+function raw_size(n)
 	local k = n.kind
 	local w, h, least
 	if k == "label" then
@@ -1043,6 +1056,7 @@ function BU.draw(w)
 	repeat
 		tries = tries + 1
 		w.dirty = false
+		pass = pass + 1
 		local okd, err = pcall(function()
 			-- (The pointer's places built apart, and taken on once whole: a press meanwhile finds the last ones.)
 			cv, W, clips = DR.canvas(), w, {}

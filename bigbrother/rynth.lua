@@ -169,7 +169,10 @@ C.on("character.death", function() R.on_death() end)
 -- Carrying on after Pyreal's stop: the quest script again from the step it stopped at (its own steps take you back),
 -- else hunting where you were (by any way there is, then hunting there). Answers what was done.
 function R.carry_on()
-	R.go_on()
+	if R.engine_paused() then
+		R.tell_paused(true)
+		return "paused"
+	end
 	local d = R.at_death
 	if d == nil or os.clock() - d.at > R.CARRY_ON_WITHIN then
 		R.apply()
@@ -320,6 +323,9 @@ local function doing()
 			end
 		end
 	end
+	if R.engine_phase() == "paused" then
+		return "RynthAI paused: press Start on its panel"
+	end
 	return R.paused and "Paused" or R.mode == "hunting" and "Hunting" or R.mode == "monitoring" and "Monitoring" or "Idle"
 end
 
@@ -333,21 +339,28 @@ local function say_word(line)
 	pcall(B.run, line, { note = function(text, bad) said, failed = text, bad end })
 	return not failed, said
 end
--- Pyreal 0.5.7 logs a character in with RynthAI's features as they were and its macro paused until Start ("Automation
--- is paused at login. Press Start to go on"): Big Brother's Start Hunting and Start Monitor (and its carrying on after a
--- death) are that Start, so RynthAI runs (/ra start). Answers whether it was paused.
+-- Pyreal 0.5.7 can log a character in with RynthAI's macro paused ("Automation is paused at login. Press Start to go
+-- on, or turn on Start Macro On Login."): its features switch on, and nothing runs, no fighting and no healing. No
+-- plugin may press that Start (Pyreal answers /ra start "for the client's own meta runner only"), so Big Brother
+-- doesn't hunt, monitor or set out on a quest while it is paused, and says how to go on. (24 Dec, Sir Bellas: Big
+-- Brother walked up to him with RynthAI paused, and nothing fought or healed.)
+R.PAUSED_WORDS = "RynthAI is paused (Pyreal pauses it at login). Press Start on RynthAI's panel, then try again. To have it start by itself at every login: RynthSuite's Settings, General tab, Start Macro On Login"
 function R.engine_phase()
 	local ok, ph = pcall(function() return automation.engine().running() end)
 	return ok and ph or nil
 end
-function R.go_on()
-	if R.engine_phase() ~= "paused" then
-		return false
-	end
-	local ok, said = say_word("/ra start")
-	C.info("RynthAI's macro was paused (Pyreal pauses it at login): started%s.", ok and "" or (" — it said: " .. tostring(said)))
-	return true
+function R.engine_paused()
+	return R.on() and R.engine_phase() == "paused"
 end
+local told_paused = -1000
+function R.tell_paused(force)
+	if force or os.clock() - told_paused > 60 then
+		told_paused = os.clock()
+		C.say("%s.", R.PAUSED_WORDS)
+		pcall(function() ui.toast("RynthAI is paused: press Start on its panel first.", 8) end)
+	end
+end
+
 -- RynthAI's dungeon hunt, on while hunting in a dungeon (not paused), off otherwise. Answers why it wouldn't start.
 R.dunhunt = false
 -- Held off (true) while Lazy Mode fights a boss at his own spot: the dungeon hunt goes to every monster in the
@@ -412,8 +425,12 @@ function R.status()
 			R.mode, R.why = "monitoring", "RynthAI's Auto-Combat was turned off"
 		end
 	end
+	-- RynthAI's own pause (its panel's, or Pyreal's at login): nothing runs, whatever Big Brother asked for; said once.
+	if R.mode ~= "stopped" and R.engine_phase() == "paused" then
+		R.tell_paused()
+	end
 	return { here = true, can_pause = true, controls = true, running = R.mode ~= "stopped", mode = R.mode,
-		paused = R.paused, parked = true, state = doing(), why = R.why, version = R.RYNTH, engine = "rynthai",
+		paused = R.paused or R.engine_phase() == "paused", parked = true, state = doing(), why = R.why, version = R.RYNTH, engine = "rynthai",
 		kills = 0, deaths = 0, following = R.following }
 end
 
@@ -421,6 +438,10 @@ end
 -- doesn't answer (it goes to Tank).
 local DO = {}
 function DO.hunt()
+	if R.engine_paused() then
+		R.tell_paused(true)
+		return false, "RynthAI is paused: press Start on its panel first"
+	end
 	-- (Paused for a job of Big Brother's under way: hunting resumes when it's done, not in the middle of it.)
 	R.mode, R.why = "hunting", nil
 	if C.job == nil then
@@ -433,13 +454,15 @@ function DO.hunt()
 	if refused ~= nil then
 		return false, "RynthAI wouldn't start " .. refused
 	end
-	R.go_on()
 	return true, in_dungeon() and "RynthAI is patrolling the dungeon and fighting" or "RynthAI is hunting"
 end
 function DO.monitor()
+	if R.engine_paused() then
+		R.tell_paused(true)
+		return false, "RynthAI is paused: press Start on its panel first"
+	end
 	R.mode, R.paused, R.why = "monitoring", false, nil
 	R.apply()
-	R.go_on()
 	return true, "RynthAI is healing and buffing"
 end
 function DO.stop()
