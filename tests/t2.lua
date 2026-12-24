@@ -2029,10 +2029,13 @@ game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.
 -- fought or looted, walked back to where hunting began.
 do local A=require("anchor");local R=require("rynth");local T=require("tank");local RS=require("restock")
 local K=require("step");local oa,opos,ogo,otv,otank,ojob,odh=automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt
+local ofind,ohealth=game.world.find,ME.health;local close={};game.world.find=function(_,f) if f.monster and f.within==A.CLOSE then return close end;return ofind and ofind(_,f) or {} end
 local st={combat="Done",loot="Idle"};automation={state=function(k) return {gate="allowed",on=true,state=st[k] or "Idle"} end,set=function() return {ok=true} end}
 local omode,opaused=R.mode,R.paused;C.S.engine=nil;R.dunhunt=false;C.S.anchor_on=nil;C.S.anchor_leash=30;T.values={Route=""};C.job=nil
 -- The real walk (21:42: 254 called it wrongly, an error every 6 s that left hunting paused); only the steps stubbed.
-local walked,reach=nil,true;K.go=function(to) if type(to)=="table" and to.x==100 and to.y==100 then walked=to;if reach then POS={cell=to.cell,x=to.x,y=to.y,z=to.z} end;return reach,(not reach) and "stuck" or nil end;return ogo(to) end
+local walked,reach=nil,true;K.go=function(to) if type(to)=="table" and to.x==100 and to.y==100 then walked=to
+if reach=="fight" then POS={cell=to.cell,x=135,y=100,z=50};close={{name="Hell Bovine"}};return false,"stopped" end
+if reach then POS={cell=to.cell,x=to.x,y=to.y,z=to.z} end;return reach,(not reach) and "stuck" or nil end;return ogo(to) end
 local function look() C.tank={mode="hunting",here=true};C.job=nil;return A.look() end
 R.mode="stopped";C.tank={mode="stopped"};A.look();POS={cell=0xA9B4001D,x=100,y=100,z=50};R.mode,R.paused="hunting",false;look()
 ok(A.spot and A.spot.x==100 and A.spot.y==100,"anchor: hunting where you stand, the spot hunting began is the anchor")
@@ -2052,7 +2055,19 @@ walked=nil;look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: not trie
 for _=1,2 do A.retry_at=0;look();pump(A.IDLE+1);look();pump(30) end
 ok(A.failed==3 and said("couldn't walk back")~=nil,"anchor: given up after 3 walks that didn't get there, and said: "..tostring(A.failed))
 walked=nil;A.retry_at=0;look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: given up: hunting on from where you are")
-reach=true;A.spot=nil
+reach=true
+-- 23:53: getting back never ahead of staying alive. A monster close, low health, or being hit: not walked back yet.
+POS={cell=0xA9B4001D,x=100,y=100,z=50};A.set_here();POS={cell=0xA9B4001D,x=160,y=100,z=50};walked=nil;LOG={}
+close={{name="Hell Bovine"}};look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: a monster within 15 m: fought first, not walked back: "..A.describe())
+close={};ME.health={current=70,max=100};look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: health 70%: not walked back yet")
+ME.health={current=100,max=100};look();ME.health={current=95,max=100};look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: just hit (health fell): not walked back yet")
+pump(A.HURT);look();pump(A.IDLE+1);look();pump(2);ok(walked~=nil and POS.x==100,"anchor: quiet again (nothing close, health good, no hits for 8 s): walked back")
+-- On the way, a fight finds you: the walk stops, hunting goes on (not left paused), not counted as a failed walk.
+reach="fight";POS={cell=0xA9B4001D,x=160,y=100,z=50};ME.health={current=100,max=100};LOG={};A.failed=0;close={};pump(A.HURT);walked=nil;close={};POS={cell=0xA9B4001D,x=160,y=100,z=50}
+look();pump(A.IDLE+1);look();pump(30)
+ok(walked~=nil and POS.x==135 and A.failed==0 and A.broke>=1 and said("fighting first")~=nil and said("left paused")==nil and said("stopped on an error")==nil,"anchor: a monster came close on the way: walk stopped, hunting on, not a failed walk: "..A.describe().." "..tostring(said("left paused")))
+reach=true;walked=nil;close={};pump(A.HURT);close={};look();pump(A.IDLE+1);look();pump(2);ok(walked~=nil and POS.x==100,"anchor: once it's quiet again, on the way back again")
+reach=true;A.spot=nil;game.world.find,ME.health=ofind,ohealth
 automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt=oa,opos,ogo,otv,otank,ojob,odh;R.mode,R.paused=omode,opaused;C.S.engine=R.TANK;A.spot=nil end
 
 -- 21:13: Pyreal's watchdog stopped all its automation after deaths (3 within an hour); you stood at the lifestone with

@@ -246,7 +246,9 @@ drag it, then lock it again.
 - **Stay anchored** (Nav tab, Hunting route, on by default): hunting where you stand, the spot where hunting began
   is your anchor (or where you press **Anchor Here**). Fights and looting far-off bodies (a wide loot range) can
   carry you away; once nothing is left to fight or loot and you're farther than the distance set (30 m), you're
-  walked back. Lazy Mode keeps to its own kill spot instead, and RynthAI's dungeon hunt isn't anchored.
+  walked back. Staying alive comes first: the walk waits until no monster is within 15 m, your health is at least
+  80% and nothing has hit you for 8 seconds, and a monster coming that close or a hit on the way stops it; hunting
+  goes on, and the walk starts again once it's quiet. Lazy Mode keeps to its own kill spot instead, and RynthAI's dungeon hunt isn't anchored.
 - **My Lifestone Recall Comes Here** notes where your Lifestone Recall spell lands. /ls takes you to the
   lifestone you last used, which can be a different one.
 
