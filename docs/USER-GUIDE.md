@@ -239,6 +239,11 @@ drag it, then lock it again.
 - **Ledges with no way down:** inside a dungeon, when Pyreal plans no way to where a walk goes (or it's stuck twice)
   and that place is at least 3 m below you and within 80 m, Big Brother steps off toward it, once a walk, and carries
   on from below. Not with your health under 60%.
+- **The Vitals window** (Settings tab, Vitals): Heal At, Re-stam At and Get Mana At, and the same with nothing to
+  fight, as RynthAI's Recharge window names them; moved here, they're RynthAI's at once (and Tank's, when Tank hunts).
+  Pyreal lets a plugin set no other line of RynthAI's Recharge window, and open none of its windows: Stamina To
+  Health At, Emergency Heal At, Top HP and the rest are shown as RynthAI has them, to be set once in its own window.
+  Fast heal, Stamina to Health first and Rest when idle are Tank's only.
 - **Vitals first:** everything Big Brother does itself while you hunt (a debuff cast, an essence used, a stance
   switched, a deposit typed, the idle watchdog's nudge, RynthAI paused to open a quest's corpse) waits while
   RynthAI (or Tank) is healing or wants to, while your health, stamina or (for a cast) mana is within 5% of the

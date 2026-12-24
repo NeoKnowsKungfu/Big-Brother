@@ -36,6 +36,7 @@ local OF = require("outfit")
 local SF = require("sifter")
 local WY = require("why")
 local TMORE = require("tankmore")
+local VW = require("vitalswin")
 local SK = require("stalk")
 local WD = require("watchdog")
 local DQ = require("dafuq")
@@ -747,8 +748,7 @@ local PAGES = {
 		}
 	end },
 	{ "settings", "Settings", function() return {
-		box("Your vitals", tank("vitals")),
-		box("Resting", tank("rest")),
+		box("Vitals", ui.row{ ui.button{ id = "vitals_open", text = "Vitals" }, ui.label{ text = "When to heal, re-stam and get mana: RynthAI's Recharge window, from Big Brother (and Tank's own).", color = DIM, grow = 1 } }),
 		box("Tank", ui.row{ ui.button{ id = "tank_more2", text = "Every Other Tank Setting" }, ui.label{ text = "Everything Tank's own window has, here in Big Brother.", color = DIM, grow = 1 } }),
 		box("Fellowship", C.ui_number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
 		box("Hotkeys", hotkey_rows(),
@@ -2925,7 +2925,7 @@ local CLICKS = {
 	p_compact = function() SUP.toggle_compact() end,
 	p_next = function() SUP.quest_next() end,
 	why_open = function() WY.open() end,
-	tank_more = function() TMORE.open() end, tank_more2 = function() TMORE.open() end,
+	tank_more = function() TMORE.open() end, tank_more2 = function() TMORE.open() end, vitals_open = function() VW.open() end,
 	mule_add = function()
 		local ok, said = MU.add(typed.mule_name)
 		C.say("Mules: %s.", said)
@@ -4394,6 +4394,7 @@ C.on("ui.closed", function(e)
 	SF.closed(e)
 	WY.closed(e)
 	TMORE.closed(e)
+	VW.closed(e)
 end)
 on_changed = function(e)
 	if C.typed_number(e, on_changed) then
@@ -4638,7 +4639,9 @@ on_changed = function(e)
 		settle()
 	elseif changed_tank(id, e.value) then
 		shown["main." .. id .. ".value"] = e.value
-		if e.window == "tankmore" then
+		if e.window == "vitalswin" then
+			VW.mark(id, e.value)
+		elseif e.window == "tankmore" then
 			TMORE.mark(id, e.value)
 		end
 		set("first_words", "text", T.first_words())
@@ -5044,6 +5047,7 @@ C.spawn("main", function()
 				try("Loops", LP.tick)
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)
+				try("Vitals window", VW.tick)
 				try("Big Brother Mode", GD.tick)
 				set("bbm_status", "text", GD.status)
 				if os.clock() - SUP.goals_at > 3 then

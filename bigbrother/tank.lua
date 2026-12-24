@@ -263,6 +263,21 @@ T.PAGES = {
 		{ "Recharge-Norm-Stam", "Stamina below %", "slider", 0, 100, 5 },
 		{ "Recharge-Norm-Mana", "Mana below %", "slider", 0, 100, 5 },
 	},
+	-- The Vitals window (Settings tab): the lines RynthAI takes from Big Brother, named as its Recharge window names
+	-- them (Heal At, Re-stam At, Get Mana At; with nothing to fight, its idle lines), and Tank's own.
+	vitals_rynth = {
+		{ "Recharge-Norm-HitP", "Heal At %", "slider", 0, 100, 5 },
+		{ "Recharge-Norm-Stam", "Re-stam At %", "slider", 0, 100, 5 },
+		{ "Recharge-Norm-Mana", "Get Mana At %", "slider", 0, 100, 5 },
+		{ "Recharge-NoTarg-HitP", "With nothing to fight: heal (top up) at %", "slider", 0, 100, 5 },
+		{ "Recharge-NoTarg-Stam", "With nothing to fight: re-stam at %", "slider", 0, 100, 5 },
+		{ "Recharge-NoTarg-Mana", "With nothing to fight: get mana at %", "slider", 0, 100, 5 },
+	},
+	vitals_tank = {
+		{ "FastHealBelow", "Below this health % (or falling fast towards it), heal with level VI spells: they cast quicker (0 is off)", "slider", 0, 100, 5 },
+		{ "StaminaToHealthAbove", "With stamina at or above this %, heal with Stamina to Health first, saving mana (0 is off)", "slider", 0, 100, 5 },
+		{ "RestWhenIdle", "Stand and rest when low, with nothing to fight", "toggle" },
+	},
 	rest = {
 		{ "RestWhenIdle", "Stand and rest when low, with nothing to fight", "toggle" },
 		{ "Recharge-NoTarg-Stam", "until stamina is %", "slider", 0, 100, 5 },

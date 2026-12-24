@@ -2354,6 +2354,18 @@ ok(R.on() and R.name()=="RynthAI","engine: RynthAI by default when Pyreal's auto
 POS={cell=0xA9B40019,x=80,y=60,z=10};E.running=false;LOG={};click("hunt_toggle2");pump(10)
 ok(on.combat and on.vitals and on.self_buff and on.loot and not on.combat_roam and not E.running,"engine: Start Hunting outdoors: RynthAI fights, loots, buffs and heals; Tank isn't started")
 ok(C.tank.mode=="hunting" and Tt.mode()=="hunting" and Tt.hunt_label()=="Stop Hunting","engine: the buttons show RynthAI hunting")
+-- 05:50: the Vitals window: RynthAI's Recharge lines changed in Big Brother are RynthAI's at once; the rest of its
+-- Recharge window, shown as RynthAI has them.
+do local VW=require("vitalswin");VW.open();pump(2)
+local w=C.WINS and C.WINS.vitalswin
+ok(w~=nil,"vitals window: opens (Settings tab, Vitals)")
+opts={};fire("ui.changed",{window="vitalswin",id="t_Recharge-Norm-HitP",value=70});pump(4)
+ok(opts["Recharge-Norm-HitP"]==70 or opts["Recharge-Norm-HitP"]=="70","vitals window: Heal At 70% changed there is RynthAI's at once: "..tostring(opts["Recharge-Norm-HitP"]))
+fire("ui.changed",{window="vitalswin",id="t_Recharge-NoTarg-Stam",value=55});pump(4)
+ok(opts["Recharge-NoTarg-Stam"]==55 or opts["Recharge-NoTarg-Stam"]=="55","vitals window: re-stam with nothing to fight, too: "..tostring(opts["Recharge-NoTarg-Stam"]))
+local oa2=automation.state;automation.state=function(k) if k=="vitals" then return {key=k,gate="allowed",on=true,settings="Heal at 70%, stamina to health at 30% (stamina 20%), emergency at 30%"} end;return oa2(k) end
+ok(VW.rynth_settings():find("stamina to health at 30%",1,true)~=nil,"vitals window: RynthAI's own lines shown as it has them: "..VW.rynth_settings());automation.state=oa2
+VW.closed({window="vitalswin"}) end
 -- A trip of Big Brother's: RynthAI's moving features off meanwhile, heals and buffs on, and back after.
 local during=nil;task.spawn(function() C.run("a trip",function() during={combat=on.combat,loot=on.loot,vitals=on.vitals};return nil end) end);pump(10)
 ok(during and during.combat==false and during.loot==false and during.vitals==true and on.combat and on.loot,"engine: paused for Big Brother's trip (RynthAI's fighting and looting off, heals on), and back on after")

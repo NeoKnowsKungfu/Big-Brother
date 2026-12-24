@@ -93,7 +93,10 @@ function Rp.collect()
 			pcall(function()
 				local st = automation.state("vitals")
 				local set = type(st) == "table" and st.settings or nil
-				if type(set) == "table" then
+				-- (Pyreal gives them as a line of text.)
+				if type(set) == "string" and set ~= "" then
+					add("RynthAI's heal settings: " .. set)
+				elseif type(set) == "table" then
 					local keys = {}
 					for k in pairs(set) do
 						keys[#keys + 1] = k
