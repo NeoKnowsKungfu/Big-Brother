@@ -16,7 +16,7 @@ function pawait(p) if p.state=="pending" then p.co=coroutine.running();coroutine
 function await(p) local ok,v=pawait(p);if not ok then error(v) end;return v end
 H={};function on(n,f) H[n]=H[n] or {};table.insert(H[n],f) end
 EVENTCO=setmetatable({},{__mode="k"})
-function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.id and WIN[e.window or "main"] and WIN[e.window or "main"][e.id.."_typed"] then WIN[e.window or "main"][e.id.."_typed"].value=tostring(e.value) end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;local was=ANSWERING;local player=n=="ui.clicked" or n=="ui.changed" or n=="ui.selected" or n=="command";if player then ANSWERING=true end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);if player then EVENTCO[co]=true end;if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="on "..n.." "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,e or {}) end;ANSWERING=was end
+function fire(n,e) if n=="ui.changed" and WIN and WIN.main[e.id] then WIN.main[e.id].value=e.value end;if n=="ui.changed" and WIN and e.id and WIN[e.window or "main"] and WIN[e.window or "main"][e.id.."_typed"] then WIN[e.window or "main"][e.id.."_typed"].value=tostring(e.value) end;if n=="ui.changed" and WIN and e.window and e.window~="main" and WIN[e.window] and WIN[e.window][e.id] then WIN[e.window][e.id].value=e.value end;local was=ANSWERING;local player=n=="ui.clicked" or n=="ui.changed" or n=="ui.selected" or n=="command" or n=="ui.immediate.input";if player then ANSWERING=true end;for _,f in ipairs(H[n] or {}) do local co=coroutine.create(f);if player then EVENTCO[co]=true end;if BUD then local i=debug.getinfo(f,"S");BUD.label[co]="on "..n.." "..i.short_src:gsub("^.*/","")..":"..i.linedefined end;res(co,e or {}) end;ANSWERING=was end
 LOG={};local function L(s) LOG[#LOG+1]=s end
 function has(s) for _,l in ipairs(LOG) do if l:find(s,1,true) then return true end end end
 function idx(s) for i,l in ipairs(LOG) do if l:find(s,1,true) then return i end end return 0 end
@@ -129,7 +129,7 @@ do -- Tank's metas, over a stand-in for the client's meta reader
 end
 assert(loadfile(ROOT.."/tests/tankblock.lua"))();E.running=true
 assert(loadfile(dir.."/main.lua"))()
-local pass,fail=0,0;local function ok(c,n) if c then pass=pass+1 else fail=fail+1;print("FAIL",n);for _,l in ipairs(LOG) do print("   ",l) end end end
+local pass,fail=0,0;local JOBWAS;local function ok(c,n) local CC=require("core");if os.getenv("JOBPROBE") and CC and CC.job~=JOBWAS then print("JOB",tostring(JOBWAS),"->",tostring(CC.job),"at",n);JOBWAS=CC.job end;if c then pass=pass+1 else fail=fail+1;print("FAIL",n);for _,l in ipairs(LOG) do print("   ",l) end end end
 local C=require("core");local R=require("restock");local B=require("buffs");local F=require("fellow");local Pg=require("progress")
 INV={["Prismatic Taper"]=2000,["Platinum Scarab"]=200,["Mana Scarab"]=200,["Massive Mana Charge"]=10}
 INV["Elite K'nath Essence (200)"]=1;JOIN=true;pump(20);ok(has("SETUP LootSnobV4-Pyreal041.utl corrosion,corruption true") and C.S.tank_set_up,"tank set up")
@@ -980,8 +980,8 @@ fire("ui.selected",{id="prog_tabs",rows={2}});pump(2);ok(N("goal_rows")~=nil,"Sk
 do local oc=act.confirm;local said={};act.confirm=function(q,y) said[#said+1]=tostring(q)..":"..tostring(y);return P and P(1,function() return true end) or nil end
 fire("game.confirm",{question=7,type="yes_no",after="give",text="Hand over the token?"});fire("game.confirm",{question=8,type="augmentation",after="use",text="Use the gem?"});pump(3)
 ok(said[1]=="7:true" and said[2]=="8:false","server questions: Yes after our own give, never Yes to an augmentation: "..table.concat(said,","));act.confirm=oc
-local C2=require("core");local n=0;local os2=task.sleep;task.budget_left=function() return 1 end;task.sleep=function(ms) n=n+1;return os2(ms) end
-local co=coroutine.create(function() C2.breathe(1) end);coroutine.resume(co);task.budget_left=nil;task.sleep=os2;ok(n==1,"little budget left: breathe rests a frame") end
+local C2=require("core");local n=0;local os2=task.sleep;local obl2=task.budget_left;task.budget_left=function() return 1 end;task.sleep=function(ms) n=n+1;return os2(ms) end
+local co=coroutine.create(function() C2.breathe(1) end);coroutine.resume(co);task.budget_left=obl2;task.sleep=os2;ok(n==1,"little budget left: breathe rests a frame") end
 do local Qm=require("quests");local R2=require("restock");local hid=0;chat.hide=function() hid=hid+1 end;local dbg=C.S.debug;C.S.debug=false
 fire("chat.line",{kind="system",text='dragonhunter - 5 solves (1796951293) "DragonHunter" -1 72000'});ok(hid==1 and Qm.flag("dragonhunter") and Qm.flag("dragonhunter").delta==72000,"a /myquests line is kept as a timer and hidden from chat")
 C.S.debug=true;fire("chat.line",{kind="system",text='ghostdencompleted - 2 solves (1796565806) "GhostDenCompleted" -1 72000'});ok(hid==1,"shown in Debug mode");C.S.debug=dbg
@@ -2189,6 +2189,8 @@ automation,POS,K.go,T.values,C.tank,C.job,R.dunhunt=oa,opos,ogo,otv,otank,ojob,o
 -- 21:13: Pyreal's watchdog stopped all its automation after deaths (3 within an hour); you stood at the lifestone with
 -- nothing running. After You Die: keep hunting: RynthAI turned on again once you're back.
 do local R=require("rynth");local oa,odeath,omode,opaused=automation,C.S.death,R.mode,R.paused;local on={};local sets={}
+-- (A restock trip an earlier test's supplies set off is ended first: these start with Big Brother free.)
+if C.cancel() then pump(10) end;C.job=nil
 automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) sets[#sets+1]=k.."="..tostring(v);on[k]=v;return {ok=true} end,set_option=function() return {ok=true} end}
 C.S.engine=nil;C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
@@ -2208,7 +2210,7 @@ QS.run=function(sc) ran=sc.name;return true end;QS.find=function(n) return n=="C
 on,sets={}, {};C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;QS.running=nil
 POS={cell=0x7D64001D,x=10,y=10,z=0};A.spot={cell=0x7D64001D,x=10,y=10,z=0};R.on_death();POS={cell=0xA9B4001D,x=100,y=100,z=50};LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour."});pump(R.RESTART_AFTER+20)
-ok(walked and walked.to.cell==0x7D64001D and walked.far==true and on.combat==true and has("Going back to where you were hunting"),"deaths stop; keep hunting: back to where you were hunting (by any way there is), then hunting: "..table.concat(sets,",").." "..tostring(walked and walked.to.cell))
+ok(walked and walked.to.cell==0x7D64001D and walked.far==true and on.combat==true and has("Going back to where you were hunting"),"deaths stop; keep hunting: back to where you were hunting (by any way there is), then hunting: "..table.concat(sets,",").." "..tostring(walked and walked.to.cell).." job="..tostring(C.job).." mode="..tostring(R.mode).." qs="..tostring(QS.running))
 -- A Lazy Mode daily's quest script running at the death: run again from where it stopped (its steps take you back).
 walked,ran=nil,nil;on,sets={}, {};R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";QS.fight_all=nil;R.on_death();QS.running=nil;LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour."});pump(R.RESTART_AFTER+5)
@@ -2403,6 +2405,104 @@ click("cancel_all");pump(10)
 -- A server that doesn't allow RynthAI's fighting: Tank, whatever was chosen.
 C.S.engine=nil;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")
 automation,POS=oauto,opos;C.S.engine=R.TANK end
+
+-- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
+-- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
+-- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.
+do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=nil
+ -- Luau's buffer, for the harness (Lua 5.3 has none). Each write kept as written (not split into bytes), so it
+ -- costs about what Luau's own does and the time budget meters Big Brother's work, not this stand-in's.
+ local ob=buffer
+ if buffer==nil then
+  local M={};M.__index=M
+  local function new(n) return setmetatable({n=n,t={},v={}},M) end
+  local function u8(x,o) local k=x.t[o];if k==1 then return x.v[o] end
+   for d=1,3 do local s0=o-d;local k2=x.t[s0];if k2==4 and d<=3 then return (x.v[s0]>>(8*d))&255 elseif k2==5 then return string.pack("<f",x.v[s0]):byte(d+1) end end
+   if k==4 then return x.v[o]&255 elseif k==5 then return string.pack("<f",x.v[o]):byte(1) end;return 0 end
+  buffer={create=new,len=function(x) return x.n end,
+   fromstring=function(s) local x=new(#s);for i=1,#s do x.t[i-1]=1;x.v[i-1]=s:byte(i) end;return x end,
+   writeu8=function(x,o,v) assert(o>=0 and o<x.n,"u8 past the end");x.t[o]=1;x.v[o]=math.floor(v)&255 end,
+   readu8=u8,
+   writeu32=function(x,o,v) assert(o>=0 and o+4<=x.n,"u32 past the end");x.t[o]=4;x.v[o]=math.floor(v)&0xFFFFFFFF end,
+   readu32=function(x,o) if x.t[o]==4 then return x.v[o] end;local v=0;for i=3,0,-1 do v=(v<<8)|u8(x,o+i) end;return v end,
+   writef32=function(x,o,v) assert(o>=0 and o+4<=x.n,"f32 past the end");x.t[o]=5;x.v[o]=v end,
+   readf32=function(x,o) if x.t[o]==5 then return (string.unpack("<f",string.pack("<f",x.v[o]))) end;local t={};for i=0,3 do t[i+1]=string.char(u8(x,o+i)) end;return (string.unpack("<f",table.concat(t))) end,
+   tostring=function(x) local t={};for i=0,x.n-1 do t[#t+1]=string.char(u8(x,i)) end;return table.concat(t) end}
+ end
+ local oh,oui=host,ui
+ local IM={frames={},tex={},regions=0}
+ IM.frame=function(f,d) IM.frames[#IM.frames+1]={f=f,d=d} end
+ IM.texture=function(id,w,h,px) IM.tex[id]={w=w,h=h,px=px} end
+ IM.region=function(id,x,y,w,h,px) assert(IM.tex[id],"region of a texture not made");assert(x>=0 and y>=0 and x+w<=IM.tex[id].w and y+h<=IM.tex[id].h,"region outside");assert(buffer.len(px)==w*h*4,"region's bytes");IM.regions=IM.regions+h;IM.reg=IM.reg or {};IM.reg[y]=px end
+ ui=setmetatable({immediate=IM},{__index=oui})
+ host={has=function(c) return c=="ui.immediate" end}
+ local LDm=require("lildraw")
+ -- The font sheet: white everywhere, the solid block where its table says.
+ local FNT=require("lilfont")
+ local px=LDm.decode(files.package("lilfont.txt"),FNT.width,FNT.height)
+ local function a_at(x,y) return buffer.readu8(px,(y*FNT.width+x)*4+3) end
+ ok(buffer.readu32(px,0)==0x00FFFFFF and a_at(FNT.white[1],FNT.white[2])==255 and buffer.readu8(px,(5*FNT.width+5)*4)==255,"drawn Lil Brother: the font sheet decoded (clear white, the solid block)")
+ local g=FNT.fonts.body.glyphs[65];local most=0;for yy=g[2],g[2]+g[4]-1 do for xx=g[1],g[1]+g[3]-1 do most=math.max(most,a_at(xx,yy)) end end
+ ok(most>=250,"drawn Lil Brother: a letter's pixels are in the sheet where its table says ("..most..")")
+ -- Switched on, opened by the player: drawn, not the usual one.
+ fire("ui.changed",{id="lil_drawn",value=true});LOG={};IM.frames={};click("open_portable");pump(3)
+ ok(not has("SHOW portable") and IM.tex[1] and IM.tex[1].w==FNT.width and IM.regions==FNT.height,"drawn Lil Brother: opened, its letters uploaded whole ("..IM.regions.." rows)")
+ local same=IM.reg and IM.reg[0] and buffer.readu8(IM.reg[0],(FNT.white[2]*FNT.width+FNT.white[1])*4+3)==255
+ for _,yy in ipairs({g[2],g[2]+3}) do local top=yy-yy%16;local r=IM.reg and IM.reg[top];for xx=g[1],g[1]+g[3]-1 do same=same and r~=nil and buffer.readu8(r,((yy-top)*FNT.width+xx)*4+3)==a_at(xx,yy) end end
+ ok(same,"drawn Lil Brother: the sheet uploaded in parts is the sheet")
+ local fr=IM.frames[#IM.frames];local wn=fr and fr.f.windows[1]
+ ok(wn and wn.id==1 and wn.captures.pointer==true and #wn.rect==4,"drawn Lil Brother: a frame with its window")
+ local function whole(fr)
+  local wn=fr.f.windows[1];local L1=wn.lists[1];local vb,ib=L1.vertices,L1.indices;local cm=L1.commands[1]
+  if vb.len%20~=0 or ib.len%4~=0 or vb.at+vb.len>buffer.len(fr.d) or ib.at+ib.len>buffer.len(fr.d) or cm.count%3~=0 or cm.first+cm.count>ib.len/4 then return false,"ranges" end
+  local nv=vb.len/20
+  for i=0,ib.len/4-1 do if buffer.readu32(fr.d,ib.at+i*4)>=nv then return false,"index" end end
+  local r=wn.rect
+  for i=0,nv-1 do local x,y=buffer.readf32(fr.d,vb.at+i*20),buffer.readf32(fr.d,vb.at+i*20+4);local u,v=buffer.readf32(fr.d,vb.at+i*20+8),buffer.readf32(fr.d,vb.at+i*20+12)
+   if x<r[1]-0.01 or y<r[2]-0.01 or x>r[1]+r[3]+0.01 or y>r[2]+r[4]+0.01 or u<0 or u>1 or v<0 or v>1 then return false,"vertex "..i.." outside" end end
+  return true,nv
+ end
+ local okw,nv=whole(fr);ok(okw,"drawn Lil Brother: its frame is whole: every index a vertex, every vertex in its window ("..tostring(nv)..")")
+ if os.getenv("LILDUMP") then local f=io.open(os.getenv("LILDUMP"),"wb");f:write(string.pack("<ffff",wn.rect[1],wn.rect[2],wn.rect[3],wn.rect[4]),buffer.tostring(fr.d));f:close() end
+ -- The buttons: a press let go on Hunt hunts, as the usual Lil Brother's Hunt does.
+ local function btn(id) local r=IM.frames[#IM.frames].f.windows[1].rect;wn={rect=r};LDm.layout(wn.rect[1],wn.rect[2]);for xx=wn.rect[1],wn.rect[1]+wn.rect[3],2 do for yy=wn.rect[2],wn.rect[2]+wn.rect[4],2 do if LDm.hit(xx,yy)==id then return xx+3,yy+3 end end end end
+ local hx,hy=btn("p_hunt");ok(hx~=nil,"drawn Lil Brother: a Hunt button")
+ LOG={};E.running=false
+ fire("ui.immediate.input",{window=1,kind="move",x=hx,y=hy});fire("ui.immediate.input",{window=1,kind="down",x=hx,y=hy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=hx,y=hy,button="left"});pump(3)
+ ok(E.running and S.get("EnableCombat"),"drawn Lil Brother: Hunt pressed: hunting")
+ -- A press let go somewhere else does nothing.
+ local mx,my=btn("p_monitor");E.running=false;LOG={}
+ fire("ui.immediate.input",{window=1,kind="down",x=hx,y=hy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=mx,y=my,button="left"});pump(3)
+ ok(not E.running,"drawn Lil Brother: a press let go off its button: nothing")
+ -- Big Brother opens from it (a press is the player's: windows open answering it).
+ local dx,dy=btn("p_dashboard");LOG={}
+ fire("ui.immediate.input",{window=1,kind="down",x=dx,y=dy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=dx,y=dy,button="left"});pump(2)
+ ok(N("tabs")[N("tabs").selected].title=="Home" and not has("SHOW-REFUSED"),"drawn Lil Brother: Big Brother's button opens it at Home")
+ -- Dragged by its title: there, kept, and kept on the screen.
+ local x0,y0=wn.rect[1],wn.rect[2]
+ fire("ui.immediate.input",{window=1,kind="down",x=x0+20,y=y0+10,button="left"});fire("ui.immediate.input",{window=1,kind="move",x=x0-200,y=y0+150});fire("ui.immediate.input",{window=1,kind="up",x=x0-200,y=y0+150,button="left"});pump(2)
+ local w2=IM.frames[#IM.frames].f.windows[1]
+ ok(math.abs(w2.rect[1]-(x0-220))<1 and math.abs(w2.rect[2]-(y0+140))<1 and C.S.lil_pos and C.S.lil_pos.x==math.floor(x0-220),"drawn Lil Brother: dragged, and kept where it was put: "..x0..","..y0.." to "..w2.rect[1]..","..w2.rect[2].." kept "..tostring(C.S.lil_pos and C.S.lil_pos.x)..","..tostring(C.S.lil_pos and C.S.lil_pos.y).." compact "..tostring(C.S.lil_compact))
+ fire("ui.immediate.input",{window=1,kind="down",x=w2.rect[1]+20,y=w2.rect[2]+10,button="left"});fire("ui.immediate.input",{window=1,kind="move",x=-5000,y=-5000});fire("ui.immediate.input",{window=1,kind="up",x=-5000,y=-5000,button="left"});pump(2)
+ local w3=IM.frames[#IM.frames].f.windows[1];ok(w3.rect[1]==0 and w3.rect[2]==0 and C.S.lil_pos.x==0 and C.S.lil_pos.y==0,"drawn Lil Brother: never dragged off the screen (and kept on it)")
+ -- Its lines are the usual Lil Brother's.
+ pump(3);ok(type(LDm.v.p_line)=="table" and tostring(LDm.v.p_line.text):find("Kills %d") and LDm.v.p_hunt and LDm.v.p_health.max==100,"drawn Lil Brother: shows what the usual one shows: "..tostring(LDm.v.p_line and LDm.v.p_line.text))
+ -- Compact, and back.
+ local cx,cy=btn("p_compact");local wide=IM.frames[#IM.frames].f.windows[1].rect[3]
+ fire("ui.immediate.input",{window=1,kind="down",x=cx,y=cy,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=cx,y=cy,button="left"});pump(2)
+ local wc=IM.frames[#IM.frames].f.windows[1];if os.getenv("LILDUMP2") then local f=io.open(os.getenv("LILDUMP2"),"wb");f:write(string.pack("<ffff",wc.rect[1],wc.rect[2],wc.rect[3],wc.rect[4]),buffer.tostring(IM.frames[#IM.frames].d));f:close() end;ok(C.S.lil_compact==true and wc.rect[3]<wide and whole(IM.frames[#IM.frames]),"drawn Lil Brother: compact")
+ click("p_compact");pump(2);ok(C.S.lil_compact==false,"drawn Lil Brother: and back")
+ -- Closed from its own ✕: no windows sent.
+ local kx,ky=btn("lil_close");fire("ui.immediate.input",{window=1,kind="down",x=kx,y=ky,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=kx,y=ky,button="left"});pump(2)
+ ok(#IM.frames[#IM.frames].f.windows==0,"drawn Lil Brother: closed from its own close button")
+ -- Switched off: the usual one again.
+ fire("ui.changed",{id="lil_drawn",value=false});LOG={};click("open_portable");ok(has("SHOW portable"),"drawn Lil Brother off: the usual Lil Brother")
+ click("open_portable");fire("ui.changed",{id="lil_drawn",value=true})
+ -- Where Pyreal has no drawing of a plugin's own: the usual one.
+ host=nil;fire("ui.changed",{id="lil_drawn",value=true});LOG={};click("open_portable");ok(has("SHOW portable"),"no ui.immediate: the usual Lil Brother")
+ click("open_portable")
+ host,ui,buffer=oh,oui,ob
+end
 
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

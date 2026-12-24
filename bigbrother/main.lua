@@ -56,6 +56,7 @@ local SU = require("summon")
 local AN = require("anchor")
 local DB = require("debuff")
 local IW = require("idle")
+local LDR = require("lildraw")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -755,6 +756,7 @@ local PAGES = {
 			hint("Each key runs a Big Brother command, as if you typed it after /buff, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
+			ui.toggle{ id = "lil_drawn", text = "Lil Brother in Big Brother's own look (black and blue, drawn by Big Brother); off for Pyreal's usual panel", value = C.S.lil_drawn ~= false },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
 			ui.toggle{ id = "keep_combat", text = "Stay in combat mode while hunting, looting and travelling (keeps your weapon's defenses up, like melee and missile defense)", value = C.S.keep_combat ~= false },
 			ui.toggle{ id = "sift_auto", text = "Scan gear as it's picked up, for the Loot Sifter (armor, clothing, jewelry and weapons; dropped from the list when sold or given away)", value = C.S.sift_auto == true },
@@ -853,6 +855,20 @@ end
 -- Lil Brother: an on-screen panel (a HUD, where Pyreal has them: no frame, dragged where you like with
 -- /plugin huds unlock), or a small window elsewhere. Full or compact (C.S.lil_compact); declared again to switch.
 function SUP.declare_lil()
+	-- Drawn by Big Brother itself where Pyreal allows it (lildraw.lua); this one where it doesn't.
+	if LDR.available() and LDR.failed == nil then
+		if portable ~= nil and not SUP.lil_drawn then
+			pcall(function() portable:close() end)
+		end
+		portable = nil
+		SUP.lil_drawn = true
+		LDR.changed()
+		return
+	end
+	if SUP.lil_drawn then
+		LDR.close()
+	end
+	SUP.lil_drawn = false
 	local hud = false
 	pcall(function() hud = host.has("ui.hud") == true end)
 	local compact = C.S.lil_compact == true
@@ -899,11 +915,17 @@ function SUP.declare_lil()
 	end
 end
 function SUP.show_lil()
-	portable:show()
+	if SUP.lil_drawn then
+		LDR.show()
+	else
+		portable:show()
+	end
 	SUP.lil_open = true
 end
 function SUP.toggle_lil()
-	if SUP.lil_open then
+	if SUP.lil_drawn then
+		SUP.lil_open = LDR.toggle()
+	elseif SUP.lil_open then
 		pcall(function() portable:close() end)
 		SUP.lil_open = false
 	else
@@ -916,8 +938,26 @@ function SUP.toggle_compact()
 	C.save()
 	local was = SUP.lil_open
 	SUP.declare_lil()
-	if was then
+	if was and not SUP.lil_drawn then
 		portable:show()
+	end
+end
+-- The drawn one: its buttons do what this one's do; closed from its own ✕; and this one again where it can't be drawn.
+LDR.on_click = function(id)
+	local fn = SUP.clicks[id]
+	if fn ~= nil then
+		fn()
+	end
+end
+LDR.on_closed = function()
+	SUP.lil_open = false
+end
+LDR.on_failed = function()
+	local was = SUP.lil_open
+	SUP.declare_lil()
+	if was then
+		SUP.lil_open = false
+		C.say("Lil Brother couldn't be drawn here; press Lil Brother on the Home tab for the usual one.")
 	end
 end
 
@@ -938,6 +978,9 @@ local function clip(v)
 end
 SUP.clip = clip
 local function put(w, name, id, key, value, mark)
+	if name == "p." then
+		LDR.put(id, key, value)
+	end
 	local full = nil
 	if key == "text" then
 		local cut = clip(value)
@@ -1192,7 +1235,7 @@ local function refresh_home()
 			or "Tank hunts, loots, buffs and heals, as Big Brother sets it up.")
 	end
 	SUP.labels()
-	if portable ~= nil then
+	if portable ~= nil or SUP.lil_drawn then
 		lil(t, x)
 	end
 end
@@ -4262,7 +4305,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -4666,6 +4709,12 @@ on_changed = function(e)
 			local tv = T.values or {}
 			pcall(function() require("rynth").put("IdlePeaceMode", tv.IdlePeaceMode == true) end)
 			C.say(e.value and "Stay in combat mode is on: while Big Brother hunts, loots or travels, you're kept in combat mode." or "Stay in combat mode is off.")
+		elseif id == "lil_drawn" then
+			local was = SUP.lil_open
+			SUP.declare_lil()
+			if was then
+				SUP.show_lil()
+			end
 		elseif id == "corpse_buff" then
 			T.set("RebuffAfterDeath", e.value == true)
 		elseif id == "death" then
@@ -4876,6 +4925,7 @@ end)
 C.on("session.logout", function()
 	C.cancel()
 	SUP.main_open, SUP.lil_open = false, false
+	pcall(LDR.close)
 	pcall(MK.clear)
 	K.closed({ window = "metas" })
 	X.closed({ window = "loot" })
@@ -5048,6 +5098,7 @@ C.spawn("main", function()
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)
 				try("Vitals window", VW.tick)
+				try("Lil Brother", LDR.tick)
 				try("Big Brother Mode", GD.tick)
 				set("bbm_status", "text", GD.status)
 				if os.clock() - SUP.goals_at > 3 then

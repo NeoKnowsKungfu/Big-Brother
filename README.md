@@ -100,6 +100,8 @@ Forks and pull requests are welcome. When you change something:
   `bigbrother/questdata/` is shared under the same license.
 - **Places, quest givers, /myquests names, the portal map and the creature weakness table** are drawn from the
   [ACEmulator](https://github.com/ACEmulator) project's world data (AGPL-3.0).
+- **Lil Brother's letters** are drawn from the fonts Inter (SIL Open Font License 1.1) and DejaVu Sans and
+  DejaVu Sans Mono (Bitstream Vera license).
 
 See [NOTICE.md](NOTICE.md) for which files these apply to.
 

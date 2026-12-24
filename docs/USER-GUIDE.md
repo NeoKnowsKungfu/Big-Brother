@@ -124,8 +124,14 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - where the arrow points and how far
 - Hunt, Monitor, Buff, Resupply, LFG and Cancel buttons
 
-**Less** and **More** switch between the full panel and a small one. To move it, type `/plugin huds unlock`,
-drag it, then lock it again.
+Where Pyreal lets a plugin draw its own windows, Lil Brother is drawn by Big Brother itself, in the look of
+RynthAI's windows in blue: a near-black panel with thin lines. Drag it by its title bar to put it anywhere (it
+stays there), and close it with its ✕. With the pointer over a button, the line at its foot says what the
+button does. **−** and **+** switch between the full panel and a small one. To have Pyreal's usual panel
+instead, turn off **Lil Brother in Big Brother's own look** (Settings, Extra Settings).
+
+The usual panel: **Less** and **More** switch between the full panel and a small one. To move it, type
+`/plugin huds unlock`, drag it, then lock it again.
 
 **Hotkeys** (change any of them under Settings > Hotkeys):
 
