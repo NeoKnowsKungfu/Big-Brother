@@ -54,6 +54,7 @@ local ST = require("stance")
 local SU = require("summon")
 local AN = require("anchor")
 local DB = require("debuff")
+local IW = require("idle")
 C.on_tank = function(st)
 	WD.seen(st)
 	X.sync_mastery(st)
@@ -711,7 +712,7 @@ local PAGES = {
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				ui.toggle{ id = "lp_ready", text = "Run when every quest in it is ready (not every so many hours): finishes the fight first (or /mp after 2 minutes), then back to hunting", value = false },
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
-				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }),
+				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
 				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
@@ -1309,7 +1310,7 @@ local function refresh()
 		for _, lp in ipairs(LP.cfg().list) do
 			local at = LP.next_at(lp)
 			rows[#rows + 1] = { lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
-				LP.running == lp.name and "running" or lp.when == "ready" and (lp.on and (LP.ready_note[lp.name] or "checks once a minute") or "") or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
+				LP.running == lp.name and "running" or (lp.at ~= nil and tonumber(lp.at) and tonumber(lp.at) > 1) and string.format("stopped at %d of %d", lp.at, #(lp.items or {})) or lp.when == "ready" and (lp.on and (LP.ready_note[lp.name] or "checks once a minute") or "") or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
 					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
 		end
 		set_rows("lp_list", #rows > 0 and rows or { { "", "No loops yet", "", "", "" } })
@@ -1323,7 +1324,12 @@ local function refresh()
 			end
 		end
 		set("lp_run", "text", LP.running ~= nil and "Stop Loop" or "Run Now")
-		set("lp_status", "text", LP.running ~= nil and ("Running " .. LP.running .. (LP.status and (": " .. LP.status) or "")) or "")
+		local sel = LP.cfg().list[SUP.lp_pick or 0]
+		local where = sel and LP.where(sel) or nil
+		local undone = sel and LP.not_done(sel) or nil
+		set("lp_status", "text", LP.running ~= nil and ("Running " .. LP.running .. (LP.status and (": " .. LP.status) or ""))
+			or where or undone or "")
+		set("lp_resume", "enabled", LP.running == nil and where ~= nil)
 	end
 	if CO.changed then
 		CO.changed = false
@@ -3864,6 +3870,28 @@ local CLICKS = {
 		end
 		LP.running = lp.name .. " (turning in)"
 		C.spawn("loop", function() LP.turn_in(lp) end)
+	end,
+	lp_resume = function()
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp == nil then
+			C.say("Loops: select one first.")
+			return
+		end
+		if LP.running ~= nil then
+			C.say("Loops: %s is running.", LP.running)
+			return
+		end
+		if LP.where(lp) == nil then
+			C.say("Loops: %s isn't partway: Run Now starts it.", lp.name)
+			return
+		end
+		local no = LP.busy()
+		if no ~= nil then
+			C.say("Loops: %s can't run now: %s.", lp.name, no)
+			return
+		end
+		local at = LP.resume(lp, C.tank.mode)
+		C.say("Loops: %s carries on from %d, %s.", lp.name, at, tostring(lp.items[at]))
 	end,
 	lp_run = function()
 		if LP.running ~= nil then

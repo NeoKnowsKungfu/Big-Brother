@@ -1473,6 +1473,12 @@ ok(#ran==1 and ran[1]=="Pincer: Gardener Pincer","loops: Start at 3 starts there
 ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusker Tusk" then C.died_at=os.clock();return false end return true end
 LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
 ok(#ran==2 and lp.at==2 and has("you died during Tusk: Male Tusker Tusk"),"loops: a death in quest 2 stops the loop there, to carry on from it: "..table.concat(ran,",").." at="..tostring(lp.at))
+-- 03:29: where a loop stopped, shown (its quest, the script's step, why, when), and Resume carries on from there.
+local w=LPx.where(lp);ok(w and w:find("stopped at 2 of 3: Tusk: Male Tusker Tusk",1,true) and w:find("you died during it",1,true),"loops: where it stopped is shown, and why: "..tostring(w))
+ran={};C.died_at=nil;QSl.run=function(s) ran[#ran+1]=s.name;return s.name~="Pincer: Gardener Pincer" end;QSl.last_fail="step 1: 0 of 1 Gardener Pincer: nothing happened for 60 seconds";LOG={}
+LPx.resume(lp,"stopped");pump(20)
+ok(ran[1]=="Tusk: Male Tusker Tusk" and #ran==2 and lp.at==nil and LPx.where(lp)==nil,"loops: Resume carries on from quest 2 (where it stopped), to the end: "..table.concat(ran,","))
+local nd=LPx.not_done(lp);ok(nd and nd:find("Pincer: Gardener Pincer (step 1: 0 of 1 Gardener Pincer",1,true),"loops: the last round's quests not done, with why: "..tostring(nd));QSl.last_fail=nil;QSl.run=function(s) ran[#ran+1]=s.name;return true end
 C.died_at=nil;lp.at=nil
 -- 01:07: "When ready": a loop runs once every quest in it is off its timer (a tusk's timer found by the monster's words,
 -- in any order); before leaving a hunt the fight is finished first, or after 2 minutes, out by /mp.
@@ -2181,6 +2187,36 @@ on,sets={}, {};LOG={};fire("automation.lease_lost",{activity="combat",reason="Au
 ok(#sets==0 and not has("Conquest has no limit"),"a server's own time limit: kept (not started again)")
 RS.walk_to,QS.run,QS.find,POS,A.spot=owalk,orun,ofind,opos,ospot;R.at_death=nil;C.died_at=nil;C.S.body=nil;require("pyauto").ours.combat=nil
 automation,C.S.death,R.mode,R.paused=oa,odeath,omode,opaused;C.S.engine=R.TANK end
+
+-- 03:19: in a loop, Tusker Pits, the walk to the Silver Tuskers' spot had no way and RynthAI stood with nothing in range
+-- for minutes. The idle watchdog: 30 s of nothing (and no waiting on respawns where it should be) gets it going; 30 s
+-- more gives the quest step up. Summoning: "automation_running" is a moment's refusal, not the essence's.
+do local IW=require("idle");local QS=require("qscript");local R=require("rynth");local A=require("anchor");local K=require("step")
+local ofirst,oruns,ostep,ounstick,ospot,opos,omode,opaused,ojob,oas=game.world.first,QS.running,QS.step_spot,K.unstick,A.spot,POS,R.mode,R.paused,C.job,C.S.anchor_on
+local near=nil;game.world.first=function(_,f) if f.monster then return near end;return ofirst and ofirst(_,f) or nil end
+local unstuck=0;K.unstick=function() unstuck=unstuck+1 end;local calls={};local ocall=R.call;R.call=function(s,a) calls[#calls+1]=s;return ocall(s,a) end
+C.S.engine=nil;R.mode,R.paused="hunting",false;C.job=nil;C.S.anchor_on=false;A.spot=nil
+QS.running="Tusk: Silver Tusker Tusk";QS.current_step={op="collect"};QS.step_spot={cell=0x5A4A019A,x=91.5,y=-87,z=-42};POS={cell=0x5A4A0277,x=10,y=10,z=-12};QS.give_up,QS.rewalk=nil,nil
+IW.progress("test");LOG={};pump(20);ok(QS.rewalk==nil and not has("nothing has happened"),"idle: 20 s of nothing: not yet")
+pump(15);ok(has("nothing has happened for") and QS.rewalk==true and unstuck>=1,"idle: 30 s of nothing, not at the step's spot: said, unstuck, the walk to the spot again, RynthAI's hunt started again: "..table.concat(calls,","))
+pump(32);ok(QS.give_up~=nil and has("giving that step up"),"idle: 30 s more and still nothing: the step given up (the loop goes on): "..tostring(QS.give_up))
+-- At the spot, nothing in range: waiting on respawns, left alone.
+QS.give_up,QS.rewalk=nil,nil;POS={cell=0x5A4A019A,x=95,y=-87,z=-42};IW.progress("test");LOG={};pump(70)
+ok(QS.give_up==nil and not has("nothing has happened"),"idle: at the step's spot with nothing in range: waiting on respawns, left alone: "..IW.describe())
+-- At the spot but a monster in range and nothing done to it: no wait.
+near=O{id=7801,name="Silver Tusker"};IW.progress("test");LOG={};pump(35);ok(has("nothing has happened"),"idle: a monster in range and nothing done to it: no respawn wait");near=nil
+-- A kill is progress.
+QS.give_up=nil;POS={cell=0x5A4A0277,x=10,y=10,z=-12};IW.progress("test");LOG={};pump(20);fire("combat.kill",{id=1,name="Silver Tusker",own=true});pump(20)
+ok(not has("nothing has happened"),"idle: a kill in between: nothing said")
+QS.running,QS.step_spot,QS.current_step,QS.give_up=nil,nil,nil,nil
+-- Plain hunting anchored, at the anchor with nothing in range: waiting on respawns.
+C.S.anchor_on=true;A.spot={cell=0x7D64001D,x=10,y=10,z=0};POS={cell=0x7D64001D,x=12,y=10,z=0};IW.progress("test");LOG={};pump(70)
+ok(not has("nothing has happened"),"idle: hunting at your anchor with nothing in range: waiting on respawns")
+-- Monitoring or stopped: nothing watched.
+R.mode="monitoring";A.spot=nil;POS={cell=0x7D64001D,x=200,y=10,z=0};IW.progress("test");LOG={};pump(70);ok(not has("nothing has happened"),"idle: monitoring: not watched")
+-- A collect step given up by the watchdog ends with its reason.
+R.call=ocall;game.world.first,QS.running,QS.step_spot,K.unstick,A.spot,POS,R.mode,R.paused,C.job,C.S.anchor_on=ofirst,oruns,ostep,ounstick,ospot,opos,omode,opaused,ojob,oas;C.S.engine=R.TANK
+ok(IW.describe():find("Last action",1,true)~=nil,"idle: Collect Logs shows it: "..IW.describe()) end
 
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).
 do local St=require("step");local opt=nav.path_to;local got;local ofs=C.S.fall_share;C.S.fall_share=25

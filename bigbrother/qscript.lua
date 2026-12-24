@@ -922,7 +922,7 @@ function DO.kill(s)
 	local began = os.clock()
 	local patrol_looked = nil
 	local seek = known and seeker(s.a, kspots, #kspots > 1 and 20 or 30) or seeker(s.a, s.at)
-	while not QS.stopping and count < s.n do
+	while not QS.stopping and count < s.n and QS.give_up == nil do
 		task.sleep(1000)
 		corpses()
 		if count < s.n and patrol and os.clock() - (patrol_looked or began) > 10 then
@@ -947,6 +947,9 @@ function DO.kill(s)
 	task.sleep(1500)
 	QS.hunting = false
 	if count < s.n then
+		if QS.give_up ~= nil then
+			return false, string.format("%d of %d %s killed: %s", count, s.n, s.a, QS.give_up)
+		end
 		return false, string.format("%d of %d %s killed in half an hour", count, s.n, s.a)
 	end
 	return true
@@ -1013,8 +1016,19 @@ function DO.collect(s)
 	local patrol_looked = nil
 	-- (Round its spots, 20 m about each; one spot alone, 30 m about it.)
 	local seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
-	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 do
+	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 and QS.give_up == nil do
 		task.sleep(1500)
+		-- The idle watchdog: nothing happening, and not at the spot: walked there again (the patrol off meanwhile).
+		if QS.rewalk and s.at ~= nil then
+			QS.rewalk = nil
+			if patrol then
+				QS.end_patrol()
+			end
+			pcall(QS.walk, s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
+			if patrol then
+				patrol = QS.patrol_on(s.b, true) == true
+			end
+		end
 		if patrol and os.clock() - (patrol_looked or began) > 10 then
 			patrol_looked = os.clock()
 			patrol = QS.patrol_check(s.b)
@@ -1088,6 +1102,9 @@ function DO.collect(s)
 	T().ask("bb_do", { what = "monitor" })
 	T().ask("bb_do", { what = "target", monster = s.b, on = false })
 	if held(s.a) < s.n then
+		if QS.give_up ~= nil then
+			return false, string.format("%d of %d %s: %s", held(s.a), s.n, s.a, QS.give_up)
+		end
 		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
 	end
 	return true
@@ -1344,7 +1361,7 @@ function QS.run(sc, from, upto)
 			return false
 		end
 	end
-	QS.running, QS.stopping = sc.name, false
+	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
 	QS.fighting, QS.hunting = false, false
 	-- Steps that stand still (talking, using a portal, waiting) are guarded too: hurt, with a monster about, Tank
 	-- fights. Walks and kill steps see to their own.
@@ -1382,7 +1399,10 @@ function QS.run(sc, from, upto)
 			say("%s: step %d of %d, %s", sc.name, i, #sc.steps, s.line)
 		end
 		if fn ~= nil then
+			-- (For the idle watchdog: the step at hand, and where its monsters are; a give-up of its is this step's.)
+			QS.current_step, QS.step_spot, QS.give_up, QS.rewalk = s, s.at, nil, nil
 			good, ok, why = pcall(fn, s)
+			QS.current_step, QS.step_spot, QS.rewalk = nil, nil, nil
 			if not good then
 				why, ok = tostring(ok), false
 			end
@@ -1393,6 +1413,7 @@ function QS.run(sc, from, upto)
 			break
 		end
 		if not ok then
+			QS.last_fail = string.format("step %d: %s", i, tostring(why))
 			tell("%s stopped at step %d (%s): %s. Run it again to carry on from there.", sc.name, i, s.line, tostring(why))
 			break
 		end

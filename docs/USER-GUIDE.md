@@ -236,6 +236,12 @@ drag it, then lock it again.
   carries on once you're alive again: a quest script you were in (a Lazy Mode daily runs one) is run again from the
   step it stopped at, and its steps take you back; plain hunting goes back to where you were hunting (your anchor,
   else where you died), by any way there is, and hunts there. With the others it stays stopped.
+- **The idle watchdog:** when Big Brother is hunting, in a quest script or in a loop and nothing happens for 30
+  seconds (no moving, casting, attacking, killing or looting, and no new step), and it isn't waiting on respawns
+  where it should be (a quest step's spot, or your anchor, with nothing in range), it says so and gets things going:
+  a step out of where you stand, RynthAI's hunt started again, and a quest step's walk to its spot again. Still
+  nothing 30 seconds later: a quest step is given up (a loop goes on to its next quest, and lists it as not done,
+  with why), and plain hunting goes back to your anchor (never mid-fight). Collect Logs shows it.
 - **Pyreal's 8-hour limit:** Pyreal also stops all of RynthAI's automation after 8 hours of running (a fixed limit).
   Conquest has no limit on how long you run, and the server's rules come first, so Big Brother starts it again at
   once (a new run), and a quest script in the middle of it carries on. A server's own limit ("this server allows it
@@ -699,6 +705,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   first (nothing fighting or within 15 m, health 80% or more, not hit for 8 seconds); if that hasn't happened in 2
   minutes, it gets out by /mp. After, it goes back to where you were hunting (your anchor, when Stay anchored is
   on) and hunts again.
+  **Where a loop stopped:** the list's Next column says "stopped at 9 of 21", and with the loop selected the line
+  under the buttons says which quest, which step of its script, why it stopped and when. **Resume** carries on from
+  there. After a round, the same line lists the quests that weren't done, and why.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next

@@ -220,13 +220,53 @@ end
 function L.run(lp, why, was_mode, from)
 	L.running, L.stop_asked = lp.name, false
 	local ok, err = pcall(L.run_body, lp, why, was_mode, from)
+	L.stop_why = nil
 	if not ok then
+		lp.stopped_why = "an error: " .. tostring(err)
+		pcall(C.save)
 		L.running, L.status = nil, nil
 		L.changed = true
 		C.say("Loops: %s stopped: %s", lp.name, tostring(err))
 		error(err, 0)
 	end
 end
+-- Where a loop stopped, in words, for the Custom loops box (nil: not partway): the quest it's at, the step of that
+-- quest's script it carries on from, why it stopped and when. Resume carries on from there.
+function L.where(lp)
+	local n = #(lp and lp.items or {})
+	local at = tonumber(lp and lp.at)
+	if lp == nil or at == nil or at < 1 or at > n or L.running == lp.name then
+		return nil
+	end
+	local item = lp.items[at]
+	local step = ""
+	pcall(function()
+		local QS = require("qscript")
+		local sc = QS.find(item)
+		local i = sc and C.S.qs_at and tonumber(C.S.qs_at[sc.name]) or nil
+		if sc ~= nil and i ~= nil and sc.steps[i] ~= nil then
+			step = string.format(", its step %d of %d (%s)", i, #sc.steps, tostring(sc.steps[i].line))
+		end
+	end)
+	return string.format("%s stopped at %d of %d: %s%s. Why: %s%s. Resume carries on from there.", lp.name, at, n, item, step,
+		tostring(lp.stopped_why or "the game ended or Big Brother was reloaded partway"),
+		lp.ended_at and (", " .. os.date("%m/%d %H:%M", lp.ended_at)) or "")
+end
+-- The last round's quests not done, in words, or nil.
+function L.not_done(lp)
+	if lp == nil or type(lp.skipped) ~= "table" or #lp.skipped == 0 then
+		return nil
+	end
+	return "Last round not done: " .. table.concat(lp.skipped, "; ")
+end
+-- Resume: the loop again from where it stopped.
+function L.resume(lp, was)
+	local at = tonumber(lp.at)
+	L.running = lp.name
+	C.spawn("loop", function() L.run(lp, "Resume", was, at) end)
+	return at
+end
+
 -- Where a run starts: `from` (an item's number, chosen under Start at), else where the last run left off (lp.at,
 -- kept in your settings: a Stop, a death, a logout or a server restart partway carries on there), else the first.
 function L.start_at(lp, from)
@@ -298,6 +338,7 @@ function L.run_body(lp, why, was_mode, from)
 	for i = start, #items do
 		local name = items[i]
 		if L.stop_asked or C.halted(began_at) then
+			lp.stopped_why = L.stop_asked and not C.halted(began_at) and (L.stop_why or "stopped (Stop Loop, Cancel, or something of Big Brother's)") or "cut off"
 			L.stop_asked = true
 			finished = false
 			break
@@ -349,6 +390,7 @@ function L.run_body(lp, why, was_mode, from)
 		if died then
 			-- (Dead partway: the loop stops, and this quest is where it carries on.)
 			L.say("%s: you died during %s; the loop stops here and carries on from it next time.", lp.name, name)
+			lp.stopped_why = "you died during it"
 			finished = false
 			-- (No walk back or hunting after: what happens after a death is Death's and Tank's.)
 			L.stop_asked = true
@@ -359,17 +401,24 @@ function L.run_body(lp, why, was_mode, from)
 			lp.done[name] = os.time()
 		elseif L.stop_asked or C.cancelled then
 			-- (Stopped partway through it: it's where the next run carries on.)
+			lp.stopped_why = L.stop_asked and (L.stop_why or "stopped (Stop Loop or Cancel)") or "cancelled"
 			finished = false
 			break
 		elseif how ~= nil and not (how == "daily" and it.ready == false) then
-			skipped[#skipped + 1] = name
+			local QS = require("qscript")
+			skipped[#skipped + 1] = QS.last_fail ~= nil and string.format("%s (%s)", name, QS.last_fail) or name
 		end
 		lp.at = i + 1
 		C.save()
 	end
 	-- The whole round done: the next starts at the first.
+	lp.skipped = skipped
+	lp.ended_at = os.time()
 	if finished then
-		lp.at = nil
+		lp.at, lp.stopped_why = nil, nil
+		C.save()
+	else
+		lp.stopped_why = lp.stopped_why or "stopped"
 		C.save()
 	end
 	C.breathe(math.huge)
@@ -641,6 +690,7 @@ function L.stop()
 		return
 	end
 	L.stop_asked = true
+	L.stop_why = L.stop_why or "Stop Loop (or Cancel)"
 	-- (The trip or step under way stops too, not just what comes after it.)
 	C.halt("loop stopped")
 	pcall(function() require("lazy").stop() end)

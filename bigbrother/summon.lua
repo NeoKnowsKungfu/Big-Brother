@@ -322,6 +322,11 @@ function SU.step()
 	elseif ok then
 		blocked = false
 		C.info("Summoning: %s.", SU.last_pick)
+	elseif string.find(tostring(err), "automation_running", 1, true) or string.find(tostring(err), "busy", 1, true) then
+		-- (03:19: Pyreal refuses an item's use while its own automation is at a step: a moment's refusal, not the
+		-- essence's. It was written off for the session, and every essence after it, so none was summoned again.)
+		wait_until = os.clock() + SU.TOO_SOON
+		C.info("Summoning: %s not used just now (%s); trying again shortly.", it.name, tostring(err))
 	else
 		SU.refused[it.id] = true
 		wait_until = os.clock() + SU.AFTER_FAILURE
