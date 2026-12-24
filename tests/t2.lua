@@ -1608,6 +1608,36 @@ local opos,ow=POS,QSn.walk;POS={cell=0x57480110,x=40,y=-60,z=-24};QSn.walk=funct
 task.spawn(function() r,why=QSn.DO.collect({op="collect",a="Male Tusker Tusk",b="Male Tusker",n=1,at={cell=0x5749027E,x=42.25,y=-10.45,z=30.01},line="collect"}) end);pump(6)
 ok(r==false and tostring(why):find("not in Tusker Lodge",1,true)~=nil,"wrong dungeon (in Tusker Burrow for the Male Tusker step): not hunted there, said: "..tostring(why))
 POS,QSn.walk=opos,ow end
+-- 05:34: tusks and pincers drop near a dungeon's end, by its Surface portal: hunted there, the spot from Big Brother's
+-- portal data; not known yet, the script's spot, and the exit looked for again as portals are learned.
+do local QSx=require("qscript");local Px=require("portals");local opos,ow,oruns,ofind=POS,QSx.walk,QSx.running,game.world.find
+local l=Px.list();local surf={name="Surface",from={cell=0x5B480120,x=70,y=-10,z=-12},to={cell=0x9F2C002B,x=10,y=10,z=40}}
+local town={name="Portal to Town Network",from={cell=0x5B480130,x=20,y=-30,z=-12},to={cell=0x00070154,x=70,y=-80,z=0}}
+table.insert(l,town)
+ok(Px.exit_of({cell=0x5B480141,x=33,y=-84,z=-12})==nil,"exit: a Town Network portal in the dungeon isn't its way out")
+table.insert(l,surf)
+local e=Px.exit_of({cell=0x5B480141,x=33,y=-84,z=-12});ok(e and e.name=="Surface" and e.spot.x==70,"exit: the dungeon's Surface portal, from Big Brother's portal data")
+ok(Px.exit_of({cell=0x5C450140,x=29,y=-70,z=-12})==nil,"exit: none known for another dungeon")
+game.world.find=function(_,f) return {} end
+local walked;QSx.walk=function(at) walked=at;POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end
+QSx.running="Tusk: Rampager Tusk";QSx.give_up=nil;LOG={};local r,why
+task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+ok(walked and walked.x==70 and walked.cell==0x5B480120 and has("by the dungeon's Surface"),"exit: the Rampager tusk hunted by the dungeon's Surface portal, not the script's spot: "..tostring(walked and walked.x))
+QSx.give_up="test";pump(4)
+-- Not known when the step starts: the script's spot; learned meanwhile (seen): hunted there from then on.
+for i=#l,1,-1 do if l[i]==surf then table.remove(l,i) end end
+walked=nil;QSx.give_up=nil;LOG={};r=nil
+task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+ok(walked and walked.x==33.6,"exit: not known yet: the script's own spot first")
+table.insert(l,surf);pump(QSx.EXIT_AGAIN+4)
+ok(has("found the dungeon's Surface") and QSx.step_spot and QSx.step_spot.x==70,"exit: learned meanwhile: hunted there from then on: "..tostring(QSx.step_spot and QSx.step_spot.x))
+QSx.give_up="test";pump(4)
+-- A script that isn't a tusk or a pincer keeps its own spot.
+walked=nil;QSx.give_up=nil;QSx.running="Some other quest"
+task.spawn(function() QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+ok(walked and walked.x==33.6,"exit: other quests keep their own spots");QSx.give_up="test";pump(4)
+for i=#l,1,-1 do if l[i]==surf or l[i]==town then table.remove(l,i) end end
+POS,QSx.walk,QSx.running,game.world.find=opos,ow,oruns,ofind;QSx.give_up=nil end
 -- After a fight, every corpse about is looted in one go, then on with the patrol (not one, patrol, back for the next)
 do local QSc=require("qscript");local oa,opos,ot,of,ofi,ou=automation,POS,require("tank").ask,game.world.find,game.world.first,act.use
 local ons,offs,opened=0,0,{};automation={state=function() return {gate="allowed",on=true} end,set=function(k,v) if k=="combat_roam" then if v then ons=ons+1 else offs=offs+1 end end return {ok=true} end}

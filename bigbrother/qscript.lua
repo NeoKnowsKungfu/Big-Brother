@@ -967,7 +967,41 @@ local function held(part)
 	return n
 end
 QS.held = held
+-- Tusks and pincers drop near a dungeon's end, by its exit (its Surface portal): hunted there, the spot taken from
+-- Big Brother's portal data, RynthAI's navigation getting there and its dungeon hunt hunting from it. Not known yet:
+-- the script's own spot, and looked for again as Big Brother learns the dungeon's portals (it does, as it sees them).
+QS.EXIT_AGAIN = 15
+function QS.hunts_by_exit()
+	local n = tostring(QS.running or "")
+	return string.find(n, "^Tusk: ") ~= nil or string.find(n, "^Pincer: ") ~= nil
+end
+function QS.exit_spot(at)
+	if at == nil or not QS.inside_of_any(at) then
+		return nil
+	end
+	local e = require("portals").exit_of(at)
+	return e and e.spot or nil, e and e.name or nil
+end
+-- Whether a place is inside a dungeon (an indoor cell).
+function QS.inside_of_any(at)
+	return at ~= nil and at.cell ~= nil and at.cell % 0x10000 >= 0x100
+end
+
+local collect_at
 function DO.collect(s)
+	if s.at ~= nil and QS.hunts_by_exit() then
+		local by = setmetatable({ script_at = s.at }, { __index = s })
+		local spot, name = QS.exit_spot(s.at)
+		if spot ~= nil then
+			by.at = spot
+			tell("hunting %s by the dungeon's %s (Big Brother's portal data), where they drop.", s.b, tostring(name))
+		end
+		QS.step_spot = by.at or s.at
+		return collect_at(by)
+	end
+	return collect_at(s)
+end
+function collect_at(s)
 	if held(s.a) >= s.n then
 		return true
 	end
@@ -1016,8 +1050,20 @@ function DO.collect(s)
 	local patrol_looked = nil
 	-- (Round its spots, 20 m about each; one spot alone, 30 m about it.)
 	local seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
+	local exit_checked = os.clock()
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 and QS.give_up == nil do
 		task.sleep(1500)
+		-- The dungeon's exit learned since (Big Brother notes every portal it sees): hunted there from now on.
+		if s.script_at ~= nil and os.clock() - exit_checked >= QS.EXIT_AGAIN then
+			exit_checked = os.clock()
+			local e, ename = QS.exit_spot(s.script_at)
+			if e ~= nil and not require("portals").same(e, s.at) then
+				rawset(s, "at", e)
+				QS.step_spot = e
+				QS.rewalk = true
+				tell("found the dungeon's %s; hunting %s there, where they drop.", tostring(ename), s.b)
+			end
+		end
 		-- The idle watchdog: nothing happening, and not at the spot: walked there again (the patrol off meanwhile).
 		if QS.rewalk and s.at ~= nil then
 			QS.rewalk = nil

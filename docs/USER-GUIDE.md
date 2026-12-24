@@ -716,6 +716,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   first (nothing fighting or within 15 m, health 80% or more, not hit for 8 seconds); if that hasn't happened in 2
   minutes, it gets out by /mp. After, it goes back to where you were hunting (your anchor, when Stay anchored is
   on) and hunts again.
+  **Tusks and pincers** are hunted by the dungeon's exit (its Surface portal), where they drop: the spot comes from
+  Big Brother's own portal data, and RynthAI's navigation gets you there. A dungeon whose exit Big Brother hasn't
+  seen yet starts at the script's spot, and moves to the exit as soon as it's learned.
   **Where a loop stopped:** the list's Next column says "stopped at 9 of 21", and with the loop selected the line
   under the buttons says which quest, which step of its script, why it stopped and when. **Resume** carries on from
   there. After a round, the same line lists the quests that weren't done, and why.

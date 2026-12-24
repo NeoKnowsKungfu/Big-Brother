@@ -145,6 +145,40 @@ function P.same(a, b)
 		and (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + (a.z - b.z) ^ 2 < 16
 end
 
+-- A dungeon's way out, from Big Brother's own portal data (every portal it has seen or used, the most up to date
+-- there is), and those in view now: one named Surface (or Exit) there first, else one there that leads outdoors.
+-- Answers { spot =, name = } or nil. (24 Dec, 05:34: tusks and pincers drop near a dungeon's end, by its Surface
+-- portal; the scripts' own spots were short of it.)
+local function outdoors(to)
+	return to ~= nil and ((to.cell ~= nil and to.cell % 0x10000 < 0x100) or (to.cell == nil and to.ns ~= nil))
+end
+function P.exit_of(at)
+	local b = P.block(at)
+	if b == nil then
+		return nil
+	end
+	local best, rank = nil, 9
+	local function consider(name, from, to)
+		if from == nil or P.block(from) ~= b then
+			return
+		end
+		local n = string.lower(tostring(name or ""))
+		local r = (string.find(n, "surface", 1, true) and 1) or (string.find(n, "exit", 1, true) and 2) or (outdoors(to) and 3) or nil
+		if r ~= nil and r < rank then
+			best, rank = { spot = from, name = name }, r
+		end
+	end
+	for _, k in ipairs(all()) do
+		consider(k.name, k.from, k.to)
+	end
+	pcall(function()
+		for _, o in ipairs(game.world:find({ class = "Portal", limit = 50 })) do
+			consider(o.name, plain(o.position), nil)
+		end
+	end)
+	return best
+end
+
 -- Whether the character is of a level the portal takes.
 function P.lets(k)
 	local level = game.player.level or 1
