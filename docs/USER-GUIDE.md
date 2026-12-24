@@ -232,8 +232,12 @@ drag it, then lock it again.
     portals or walking), loot it, log out.
   - **Log out.**
 - **Pyreal's own death limit:** after 3 deaths within an hour, Pyreal stops all of RynthAI's automation (its Staying
-  Safe). With "keep hunting" (or "get my body, then keep hunting"), Big Brother turns it back on once you're alive
-  again and says so; with the others it stays stopped.
+  Safe; a fixed limit nothing can change). With "keep hunting" (or "get my body, then keep hunting"), Big Brother
+  carries on once you're alive again: a quest script you were in (a Lazy Mode daily runs one) is run again from the
+  step it stopped at, and its steps take you back; plain hunting goes back to where you were hunting (your anchor,
+  else where you died), by any way there is, and hunts there. With the others it stays stopped.
+- **A death partway through a quest script** (its walk cancelled) used to end it. With "keep hunting", it's carried
+  on from that step once you're alive again. A loop's script is left to the loop, which carries on at that quest.
 - **No body to get:** with Clutch of the Miser, or whenever the game says you don't need to recover your corpse,
   the body is skipped: "keep hunting" just keeps hunting, and "log out" just logs out.
 - **Always ready first:** after a death Tank heals you to 90% with your heal spell (it rests only if you have no

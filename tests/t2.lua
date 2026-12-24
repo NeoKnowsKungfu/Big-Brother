@@ -2139,12 +2139,36 @@ do local R=require("rynth");local oa,odeath,omode,opaused=automation,C.S.death,R
 automation={state=function(k) return {gate="allowed",on=on[k]==true,state="Idle"} end,set=function(k,v) sets[#sets+1]=k.."="..tostring(v);on[k]=v;return {ok=true} end,set_option=function() return {ok=true} end}
 C.S.engine=nil;C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
-ok(on.combat==true and on.vitals==true and has("so RynthAI is hunting again"),"deaths stop Pyreal's automation; After You Die keep hunting: RynthAI started again, and said: "..table.concat(sets,","))
+ok(on.combat==true and on.vitals==true and has("so Big Brother carries on"),"deaths stop Pyreal's automation; After You Die keep hunting: RynthAI started again, and said: "..table.concat(sets,","))
 on,sets={}, {};C.S.death=C.DEATH_STOP;R.mode="hunting";LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within 1 hour."});pump(R.RESTART_AFTER+3)
 ok(on.combat~=true and R.mode=="stopped" and has("stays stopped"),"deaths stop it; After You Die says stop: it stays stopped, and said")
 sets={};R.mode="hunting";fire("automation.lease_lost",{activity="combat",reason="you took it over"});pump(R.RESTART_AFTER+3)
 ok(#sets==0,"a stop of yours (taking it over) isn't undone")
+-- 02:28: the third death on Crater Village's dragons (a quest script) left everything stopped, and plain hunting
+-- had been started again at the lifestone, not where you were hunting. Now: the script again from the step it
+-- stopped at; hunting, back where you were (by any way there is), then hunting.
+local RS=require("restock");local QS=require("qscript");local A=require("anchor");local owalk,orun,ofind,opos,ospot=RS.walk_to,QS.run,QS.find,POS,A.spot
+local walked,ran=nil,nil;RS.walk_to=function(t,there,far,label) if label=="where you were hunting" then walked={to=t(),far=far};POS={cell=0x7D64001D,x=10,y=10,z=0} end;return true end
+QS.run=function(sc) ran=sc.name;return true end;QS.find=function(n) return n=="Crater Village: Edric Thane's task" and {name=n,steps={}} or ofind(n) end
+-- Hunting, anchored at the cows; died at the lifestone's far side: the stop, then back to the anchor.
+on,sets={}, {};C.S.death=C.DEATH_KEEP;R.mode,R.paused="hunting",false;require("pyauto").ours.combat=true;QS.running=nil
+POS={cell=0x7D64001D,x=10,y=10,z=0};A.spot={cell=0x7D64001D,x=10,y=10,z=0};R.on_death();POS={cell=0xA9B4001D,x=100,y=100,z=50};LOG={}
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour."});pump(R.RESTART_AFTER+20)
+ok(walked and walked.to.cell==0x7D64001D and walked.far==true and on.combat==true and has("Going back to where you were hunting"),"deaths stop; keep hunting: back to where you were hunting (by any way there is), then hunting: "..table.concat(sets,",").." "..tostring(walked and walked.to.cell))
+-- A Lazy Mode daily's quest script running at the death: run again from where it stopped (its steps take you back).
+walked,ran=nil,nil;on,sets={}, {};R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";QS.fight_all=nil;R.on_death();QS.running=nil;LOG={}
+fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour."});pump(R.RESTART_AFTER+5)
+ok(ran=="Crater Village: Edric Thane's task" and walked==nil and has("Carrying on with Crater Village"),"deaths stop during a quest script (a Lazy Mode daily): it's run again from the step it stopped at: "..tostring(ran))
+-- An ordinary death partway through a script (its walk cancelled): carried on too, once you're alive.
+ran=nil;R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;pump(R.RESTART_AFTER+5)
+ok(ran=="Crater Village: Edric Thane's task","a death partway through a quest script (Pyreal didn't stop): carried on once you're alive: "..tostring(ran))
+-- A loop's script is the loop's to carry on.
+ran=nil;local LPd=require("loops");LPd.running="Coin run";QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;pump(R.RESTART_AFTER+5);LPd.running=nil
+ok(ran==nil,"a death in a loop's quest script: the loop carries on itself, not run twice")
+-- After You Die: stop: not carried on.
+ran=nil;C.S.death=C.DEATH_STOP;QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;pump(R.RESTART_AFTER+5);ok(ran==nil,"After You Die says stop: the script isn't carried on")
+RS.walk_to,QS.run,QS.find,POS,A.spot=owalk,orun,ofind,opos,ospot;R.at_death=nil;C.died_at=nil;C.S.body=nil;require("pyauto").ours.combat=nil
 automation,C.S.death,R.mode,R.paused=oa,odeath,omode,opaused;C.S.engine=R.TANK end
 
 -- "Trips may jump down ledges that cost up to this much health" reaches walks with no portals too (inside a dungeon).

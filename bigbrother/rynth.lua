@@ -136,6 +136,86 @@ end)
 -- which starts Pyreal's run again, and says so. A stop of yours (Stop All, Pause, taking a feature over) stays a stop.
 R.RESTART_AFTER = 6
 local restarting = false
+-- What was going on at the last death, for after Pyreal's stop (24 Dec, 02:28: the third death on Crater Village's
+-- dragons, a quest script, left everything stopped; and plain hunting was started again at the lifestone, not where
+-- you were hunting): the quest script running then (a Lazy Mode daily runs one), its fight choice, and where you were
+-- hunting (the anchor, else where you died).
+R.at_death = nil
+R.CARRY_ON_WITHIN = 900
+function R.on_death()
+	local okQ, QS = pcall(require, "qscript")
+	local okA, A = pcall(require, "anchor")
+	local p = game.player.position
+	local spot = okA and A.spot or nil
+	local okL, L = pcall(require, "loops")
+	local in_loop = okL and type(L) == "table" and L.running ~= nil
+	R.at_death = { at = os.clock(), mode = R.mode, script = (okQ and not in_loop) and QS.running or nil,
+		fight_all = okQ and QS.fight_all or nil, spot = spot or (p and { cell = p.cell, x = p.x, y = p.y, z = p.z }) }
+	-- A death partway through a quest script ends it (the walk it was on is cancelled), deaths Pyreal doesn't stop for
+	-- too: with After You Die keeping hunting, it carries on once you're alive again. (A loop's script is the loop's
+	-- to carry on: it does, at the quest it stopped in.)
+	local d = R.at_death
+	if R.on() and d.script ~= nil and C.death_keeps_hunting(C.S.death) then
+		C.spawn("rynth", function()
+			C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 300)
+			task.sleep(R.RESTART_AFTER * 1000)
+			if R.at_death == d and not restarting and require("qscript").running == nil then
+				pcall(R.carry_on)
+			end
+		end)
+	end
+end
+C.on("character.death", function() R.on_death() end)
+-- Carrying on after Pyreal's stop: the quest script again from the step it stopped at (its own steps take you back),
+-- else hunting where you were (by any way there is, then hunting there). Answers what was done.
+function R.carry_on()
+	local d = R.at_death
+	if d == nil or os.clock() - d.at > R.CARRY_ON_WITHIN then
+		R.apply()
+		return "here"
+	end
+	local QS = require("qscript")
+	if d.script ~= nil then
+		local sc = QS.find(d.script)
+		if sc ~= nil and QS.running == nil and C.job == nil then
+			R.at_death = nil
+			C.say("Carrying on with %s from the step it stopped at.", d.script)
+			R.apply()
+			QS.fight_all = d.fight_all
+			pcall(QS.run, sc)
+			QS.fight_all = nil
+			return "script"
+		end
+		R.apply()
+		return "script running"
+	end
+	if R.mode == "hunting" and d.spot ~= nil and d.spot.cell ~= nil then
+		local A = require("anchor")
+		local dd = A.distance(d.spot, game.player.position)
+		if dd == nil or dd > (tonumber(C.S.anchor_leash) or 30) then
+			R.at_death = nil
+			local spot = d.spot
+			C.say("Going back to where you were hunting, then hunting again.")
+			local ran = C.run("back to where you were hunting", function()
+				local RS = require("restock")
+				local back, why = RS.walk_to(function() return spot end, function()
+					local x = A.distance(spot, game.player.position)
+					return x ~= nil and x <= 10
+				end, true, "where you were hunting")
+				if not back then
+					C.say("Couldn't get back to where you were hunting (%s); hunting here.", tostring(why))
+				end
+			end)
+			if not ran then
+				R.apply()
+			end
+			return "back"
+		end
+	end
+	R.at_death = nil
+	R.apply()
+	return "here"
+end
 function R.restart_after_deaths(reason)
 	if restarting or not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
 		return false
@@ -153,12 +233,8 @@ function R.restart_after_deaths(reason)
 		if not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
 			return
 		end
-		local refused = R.apply()
-		if type(refused) == "string" then
-			C.say("Pyreal's automation stopped (%s); starting it again failed: %s.", tostring(reason), refused)
-		else
-			C.say("Pyreal's automation stopped (%s). After You Die is \"%s\", so RynthAI is %s again.", tostring(reason), tostring(C.S.death), R.mode)
-		end
+		C.say("Pyreal's automation stopped (%s). After You Die is \"%s\", so Big Brother carries on.", tostring(reason), tostring(C.S.death))
+		pcall(R.carry_on)
 	end)
 	return true
 end
