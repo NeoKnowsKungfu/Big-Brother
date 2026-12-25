@@ -12,12 +12,17 @@ CO.changed = true
 -- lifestone), his finger from his body, then to Vovran.
 local DARSH = "recall spell; loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E; give Darshmaul's Finger > Vovran @ 33.4S 72.8E"
 CO.DARSH = DARSH
+-- Books (T'thuun's summoning, in Patriarch's Valley): the valley's portal by Eastham's Meeting Hall (17.6N 63.5E), the
+-- Falatacot fought in the valley below the cliff until none is left, then Captain Tulmada, by where the portal leaves
+-- you, gives the reward (he stays only a short while after). (25 Dec, from Kenneth and the wiki's Summoning T'thuun.)
+local BOOKS = "portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"
+CO.BOOKS = BOOKS
 
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
 CO.DEFAULTS = {
 	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = DARSH, on = true },
 	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = "", on = true },
-	{ name = "Books", words = "books", daily = "thuun", steps = "", on = true },
+	{ name = "Books", words = "books", daily = "thuun", steps = BOOKS, on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
 }
 
@@ -56,6 +61,15 @@ function CO.cfg()
 		for _, r in ipairs(c.rules) do
 			if r.daily == "aimaru" and ((r.steps or "") == "" or string.sub(r.steps, 1, 8) == "recall; ") then
 				r.steps = DARSH
+			end
+		end
+	end
+	-- (A Books callout with no steps of its own gets the valley's.)
+	if not c.books_steps then
+		c.books_steps = true
+		for _, r in ipairs(c.rules) do
+			if r.daily == "thuun" and (r.steps or "") == "" then
+				r.steps = BOOKS
 			end
 		end
 	end

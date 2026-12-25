@@ -850,6 +850,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   kill and collect steps to Hunt. Lazy Mode hands a daily in to Hand in to when it's set. A loot step now goes to
   its place before looking for the corpse (it waits up to 30 seconds there for one), and the new step
   `grab <Item> [from <Monster>] [@ place]` takes an item lying there or off a corpse.
+  `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in). A `portal` step
+  can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set
@@ -857,7 +859,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
   Save. Darsh goes by the **Lifestone Recall spell** (to where you linked, right outside Aimaru Fort; not
   /ls, which takes you to the lifestone you're attuned to): `recall spell`, his finger from his body, then to
-  Vovran. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
+  Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, fights the Falatacot
+  in the valley until none is left (`clear Falatacot`), then talks to Captain Tulmada for the reward. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.

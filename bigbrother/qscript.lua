@@ -1535,6 +1535,14 @@ end
 function DO.portal(s)
 	local V = require("travel")
 	local best = V.portal_called(s.a)
+	-- Not learned yet: where the game's own data puts a portal of that name (places.txt), and Big Brother learns it
+	-- once through (25 Dec: the Books callout's Patriarch's Valley portal, by Eastham's Meeting Hall).
+	if best == nil then
+		local at = require("places").place(s.a, "\tPortal\t")
+		if at ~= nil then
+			best = { name = s.a, from = at }
+		end
+	end
 	if best == nil then
 		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
 	end
@@ -1547,6 +1555,53 @@ function DO.portal(s)
 		return false, tostring(busy)
 	end
 	return ok, why
+end
+-- clear <Monster words> [@ place]: hunts them until none is left about (a boss fight a whole crowd is in, as the Books
+-- event's Falatacot in Patriarch's Valley): done once none has been in sight for CLEAR_GONE seconds after one was;
+-- none seen at all in CLEAR_NONE seconds, or half an hour gone, it's given up.
+QS.CLEAR_GONE, QS.CLEAR_NONE, QS.CLEAR_MOST, QS.CLEAR_WITHIN = 20, 180, 1800, 120
+function DO.clear(s)
+	if s.at ~= nil and not QS.in_place(s.at) then
+		local ok, why = QS.walk(s.at, function() return monster_like(s.a, 60) ~= nil end, s.a)
+		if not ok and monster_like(s.a, 60) == nil then
+			return false, why
+		end
+	end
+	say("fighting the %s until none is left.", s.a)
+	QS.hunting = true
+	T().ask("bb_do", { what = "target", monster = s.a, on = true })
+	if C.tank.mode ~= "hunting" then
+		T().ask("bb_do", { what = "hunt" })
+	end
+	local began, last = os.clock(), nil
+	local done, why = false, nil
+	while not QS.stopping and QS.give_up == nil do
+		if monster_like(s.a, QS.CLEAR_WITHIN) ~= nil then
+			last = os.clock()
+		end
+		if last ~= nil and os.clock() - last >= QS.CLEAR_GONE then
+			done = true
+			break
+		elseif last == nil and os.clock() - began >= QS.CLEAR_NONE then
+			why = string.format("no %s here in %d minutes", s.a, math.floor(QS.CLEAR_NONE / 60))
+			break
+		elseif os.clock() - began >= QS.CLEAR_MOST then
+			why = string.format("%s still about after half an hour", s.a)
+			break
+		end
+		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
+			T().ask("bb_do", { what = "hunt" })
+		end
+		task.sleep(1000)
+	end
+	T().ask("bb_do", { what = "monitor" })
+	T().ask("bb_do", { what = "target", monster = s.a, on = false })
+	QS.hunting = false
+	if done then
+		say("none of the %s left.", s.a)
+		return true
+	end
+	return false, why or QS.give_up or "stopped"
 end
 function DO.wait(s)
 	task.sleep(s.n * 1000)

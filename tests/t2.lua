@@ -2798,6 +2798,25 @@ do local LN,QSx,WH,TM=require("learn"),require("qscript"),require("where"),requi
  C.S.telemetry=false;local n0=TM.count;TM.event("x",{});ok(TM.count==n0,"telemetry: off: nothing kept");C.S.telemetry=nil
  files.save_data,files.publish_data,files.data=osd,opd,odata
 end
+-- 25 Dec: the Books callout (Kenneth: "go to eastham... a white portal by the town hall... jump off the cliff... a
+-- fight w/ some falatacot bosses then the NPC will give the reward"): the valley's portal from the game's data, the
+-- Falatacot fought until none is left, then Captain Tulmada.
+do local CO=require("callouts");local QSb=require("qscript");local Vb=require("travel")
+ local oc=C.S.callouts;C.S.callouts={on=true,channels="General",rules={{name="Books",words="books",daily="thuun",steps="",on=true}}}
+ ok(CO.cfg().rules[1].steps==CO.BOOKS,"Books: a callout with no steps of its own gets the valley's")
+ C.S.callouts={on=true,channels="General",rules={{name="Books",words="books",daily="thuun",steps="talk Somebody",on=true}}};ok(CO.cfg().rules[1].steps=="talk Somebody","Books: steps of yours are kept")
+ local sc=CO.script({name="Books",steps=CO.BOOKS});ok(sc and sc.steps[1].op=="portal" and sc.steps[1].a=="Patriarch's Valley" and sc.steps[2].op=="clear" and sc.steps[2].a=="Falatacot" and sc.steps[3].op=="talk" and sc.steps[3].a=="Captain Tulmada","Books: portal, clear, talk")
+ C.S.callouts=oc
+ local opc,obp=Vb.portal_called,Vb.by_portal;local took=nil;Vb.portal_called=function() return nil end;Vb.by_portal=function(k) took=k;return true end
+ local okp=false;task.spawn(function() okp=QSb.DO.portal({op="portal",a="Patriarch's Valley",line="portal Patriarch's Valley"}) end);pump(3)
+ ok(okp and took and took.from and took.from.cell==3465871412,"portal step: one not learned yet, from where the game's data puts it: "..tostring(took and took.from and took.from.cell))
+ Vb.portal_called,Vb.by_portal=opc,obp
+ local ofind=game.world.find;local fal=true;game.world.find=function(w,q) if q and q.name_contains=="Falatacot" and fal then return {{id=77,name="Falatacot Raid Boss",position=game.player.position}} end return ofind(w,q) end
+ local og,on_,om=QSb.CLEAR_GONE,QSb.CLEAR_NONE,QSb.CLEAR_MOST;QSb.CLEAR_GONE,QSb.CLEAR_NONE=5,10
+ local res=nil;task.spawn(function() res={QSb.DO.clear({op="clear",a="Falatacot",line="clear Falatacot"})} end);pump(8)
+ ok(res==nil,"clear: goes on while a Falatacot is about");fal=false;pump(8);ok(res and res[1]==true,"clear: done once none is left: "..tostring(res and res[2]))
+ res=nil;task.spawn(function() res={QSb.DO.clear({op="clear",a="Falatacot",line="clear Falatacot"})} end);pump(14);ok(res and res[1]==false and tostring(res[2]):find("no Falatacot here",1,true),"clear: none there at all: given up: "..tostring(res and res[2]))
+ game.world.find=ofind;QSb.CLEAR_GONE,QSb.CLEAR_NONE,QSb.CLEAR_MOST=og,on_,om end
 -- 25 Dec: Pyreal's own portal store (nav.known_portals: where each portal sends, learned or published) and its
 -- recalls (nav.recalls), used where Big Brother's own data has nothing.
 do local Px,V=require("portals"),require("travel")

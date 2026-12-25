@@ -31,7 +31,8 @@ G.LIST = {
 	{ kind = Q, key = "denofghosts", name = "Den of Ghosts: the Forgotten One", words = { "ghostden", "forgottenone", "denofghosts", "helsing" }, hours = 20, npc = { ns = 82.4, ew = -41.4 },
 		person = "Forgotten", who = "Helsing, the Ghost Hunter, Desolation Beach", reward = "XP, lum, coins",
 		note = "Speak to Helsing, the Ghost Hunter, at Desolation Beach. Enter the Den of Ghosts at 82.4N 41.4W, kill the Forgotten One and bring Helsing his head." },
-	{ kind = Q, key = "thuun", name = "T'Huun (Books event)", words = { "tthuun", "thuun" }, hours = 20, reward = "800M XP, 345K lum, 15 coins", note = "A daily event quest." },
+	{ kind = Q, key = "thuun", name = "T'Huun (Books event)", words = { "tthuun", "thuun" }, hours = 20, reward = "800M XP, 345K lum, 15 coins", person = "Tulmada", who = "Captain Tulmada, Patriarch's Valley",
+		note = "A daily event: when someone calls \"books\", go to Eastham. The white Patriarch's Valley portal is by the Meeting Hall (17.6N 63.5E). Run forward from where it leaves you and jump off the cliff: the fight with the Falatacot bosses is in the valley below. Once they're dead, Captain Tulmada (by where the portal leaves you, who takes the summoner's three Summoning Rituals tomes) gives the reward; he stays only a short while." },
 	{ kind = Q, key = "viridian", name = "Viridian Rise", reward = "150K lum, 15 coins a boss essence",
 		note = "Three kill tasks every 4 hours, rare boss essences every hour (150K luminance and 15 coins each), portal rewards every 4 hours. VR6 also gives 20 Amber Shards." },
 	-- Kill tasks that pay Conquest Coins (the wiki's patch notes; it names no givers or places for most). Each
