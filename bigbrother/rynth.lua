@@ -62,6 +62,7 @@ local function T() return require("tank") end
 -- RynthAI held: what Big Brother was doing goes on with Tank, Pyreal's switches off (Tank's way clear, and the next
 -- login not paused for them).
 function R.hand_to_tank()
+	pcall(function() require("telemetry").event("engine", { held = true, why = "RynthAI paused at login" }) end)
 	local mode = R.mode
 	R.mode, R.paused, R.dunhunt = "stopped", false, false
 	R.held = true

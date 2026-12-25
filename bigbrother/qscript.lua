@@ -1074,16 +1074,51 @@ function QS.inside_of_any(at)
 end
 
 local collect_at
+-- Where an item came into your pack last time, as Where Things Are keeps it (seen, or yours), by its exact name:
+-- in the same dungeon as the step's own spot, or nil.
+local function learned_spot(item, at)
+	local WH = require("where")
+	local it = WH.data().items[WH.key(item)]
+	if it == nil or at == nil or at.cell == nil then
+		return nil
+	end
+	local spot, by = WH.item_spot(it.name)
+	if spot ~= nil and spot.cell ~= nil and math.floor(spot.cell / 0x10000) == math.floor(at.cell / 0x10000) then
+		return spot, by
+	end
+	return nil
+end
+QS.learned_spot = learned_spot
 function DO.collect(s)
+	-- The time it's given, learned from its last runs (learn.lua): 20 minutes until it has been done twice.
+	local box, why = require("learn").time_box(QS.running)
 	if s.at ~= nil and QS.hunts_by_exit() then
-		local by = setmetatable({ script_at = s.at, exact = true }, { __index = s })
+		local by = setmetatable({ script_at = s.at, exact = true, box = box }, { __index = s })
+		local learned = learned_spot(s.a, s.at)
 		local spot, name = QS.exit_spot(s.at)
-		if spot ~= nil then
+		if learned ~= nil then
+			-- (Where it dropped last time, over where it should.)
+			by.at = learned
+			tell("hunting %s where you got the %s last time.", s.b, s.a)
+		elseif spot ~= nil then
 			by.at = spot
 			tell("hunting %s by the dungeon's %s (Big Brother's portal data), where they drop.", s.b, tostring(name))
 		end
+		if box < 1200 then
+			tell("given %s for it (%s).", require("learn").words(box), why)
+		end
 		QS.step_spot = by.at or s.at
 		return collect_at(by)
+	end
+	if box < 1200 then
+		local learned = learned_spot(s.a, s.at)
+		local by = setmetatable({ box = box, at = learned or s.at }, { __index = s })
+		tell("given %s for it (%s).", require("learn").words(box), why)
+		return collect_at(by)
+	end
+	local learned = learned_spot(s.a, s.at)
+	if learned ~= nil then
+		return collect_at(setmetatable({ at = learned }, { __index = s }))
 	end
 	return collect_at(s)
 end
@@ -1144,7 +1179,9 @@ function collect_at(s)
 		seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
 	end
 	local exit_checked = os.clock()
-	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 and QS.give_up == nil do
+	local box = tonumber(s.box) or 1200
+	local had = held(s.a)
+	while not QS.stopping and held(s.a) < s.n and os.clock() - began < box and QS.give_up == nil do
 		task.sleep(1500)
 		-- The dungeon's exit learned since (Big Brother notes every portal it sees): hunted there from now on.
 		if s.script_at ~= nil and os.clock() - exit_checked >= QS.EXIT_AGAIN then
@@ -1177,6 +1214,7 @@ function collect_at(s)
 		if QS.inside_of_any(s.at) and not QS.in_place(s.at) and not C.in_portal_space() and C.alive() then
 			local out = (rawget(s, "thrown") or 0) + 1
 			rawset(s, "thrown", out)
+			pcall(function() require("telemetry").event("put_out", { script = QS.running, place = QS.place_name(s.at), n = out }) end)
 			if out >= 3 then
 				if patrol then
 					QS.end_patrol()
@@ -1282,7 +1320,15 @@ function collect_at(s)
 		if QS.give_up ~= nil then
 			return false, string.format("%d of %d %s: %s", held(s.a), s.n, s.a, QS.give_up)
 		end
-		return false, string.format("%d of %d %s in twenty minutes", held(s.a), s.n, s.a)
+		return false, string.format("%d of %d %s in %s", held(s.a), s.n, s.a, box >= 1200 and "twenty minutes" or require("learn").words(box))
+	end
+	-- Where it came into your pack: hunted there first next time (seen; yours stays first).
+	if held(s.a) > had then
+		local WH = require("where")
+		local _, by = WH.item_spot(s.a)
+		if by ~= WH.YOU then
+			WH.add_item_spot(s.a, game.player.position, WH.SEEN, s.b)
+		end
 	end
 	-- Picked up: its timer starts now. The game's quest timers asked for again, so the loops see it; and the timer
 	-- that started just now is learned as this quest's (the pincers' are "Olthoi Hunting 1" to 5, which name no
@@ -1743,8 +1789,13 @@ function QS.run(sc, from, upto)
 		if fn ~= nil then
 			-- (For the idle watchdog: the step at hand, and where its monsters are; a give-up of its is this step's.)
 			QS.current_step, QS.step_spot, QS.give_up, QS.rewalk = s, s.at, nil, nil
+			local step_began = os.clock()
 			good, ok, why = pcall(fn, s)
 			QS.current_step, QS.step_spot, QS.rewalk = nil, nil, nil
+			pcall(function()
+				require("telemetry").event("step", { script = sc.name, i = i, op = s.op, ok = good and ok == true,
+					secs = math.floor(os.clock() - step_began), why = (good and ok) and "" or tostring(good and why or ok) })
+			end)
 			if not good then
 				why, ok = tostring(ok), false
 			end

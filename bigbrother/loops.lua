@@ -352,7 +352,21 @@ function L.run_body(lp, why, was_mode, from)
 	local items = lp.items or {}
 	local to_hand = {}
 	local began_at = os.clock()
+	-- The order: as listed, those that failed their last 2 runs last (learn.lua), so the ones that work go first.
+	local LN = require("learn")
+	local rest = {}
 	for i = start, #items do
+		rest[#rest + 1] = items[i]
+	end
+	local order, late = LN.order(rest)
+	for k, j in ipairs(order) do
+		order[k] = start + j - 1
+	end
+	if late > 0 then
+		L.say("%s: %d that failed their last runs go last this round, with less time each.", lp.name, late)
+	end
+	pcall(function() require("telemetry").event("loop", { name = lp.name, from = start, of = #items, why = why or "Run Now", late = late }) end)
+	for _, i in ipairs(order) do
 		local name = items[i]
 		if L.stop_asked or C.halted(began_at) then
 			lp.stopped_why = L.stop_asked and not C.halted(began_at) and (L.stop_why or "stopped (Stop Loop, Cancel, or something of Big Brother's)") or "cut off"
@@ -410,6 +424,12 @@ function L.run_body(lp, why, was_mode, from)
 			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
 		end
 		local died = C.died_at ~= nil and C.died_at >= item_began
+		-- Learned from: how long it took, and how it ended (not when it was on its timer, or stopped).
+		if how == "script" or how == "daily" then
+			if not (L.stop_asked or C.cancelled) or ok then
+				LN.record(name, ok, os.clock() - item_began, (not ok) and (died and "died" or require("qscript").last_fail) or nil)
+			end
+		end
 		if died then
 			-- (Dead partway: the loop stops, and this quest is where it carries on.)
 			L.say("%s: you died during %s; the loop stops here and carries on from it next time.", lp.name, name)
@@ -459,6 +479,8 @@ function L.run_body(lp, why, was_mode, from)
 	if was == "hunting" and not L.stop_asked then
 		pcall(function() T.hunt(true) end)
 	end
+	pcall(function() require("telemetry").event("loop_end", { name = lp.name, done = done, of = #(lp.items or {}) - start + 1, secs = math.floor(os.clock() - began_at),
+		not_done = table.concat(skipped, "; ") }) end)
 	L.say("%s: %d of %d done%s%s.", lp.name, done, #(lp.items or {}) - start + 1,
 		#skipped > 0 and ("; not done: " .. table.concat(skipped, ", ")) or "",
 		(not finished and lp.at ~= nil) and string.format("; it carries on from %d, %s, next time", lp.at, tostring(lp.items[lp.at])) or "")

@@ -575,6 +575,7 @@ function WH.hand_in(t)
 		task.sleep(1500)
 	end
 	local ok, why = QS.DO.talk({ op = "talk", a = who, at = at, line = "talk " .. who })
+	pcall(function() require("telemetry").event("hand_in", { task = t.many, to = who, ok = ok == true, why = ok and "" or tostring(why) }) end)
 	if ok then
 		t.done, t.k, t.handed = nil, 0, os.time()
 		WH.save()

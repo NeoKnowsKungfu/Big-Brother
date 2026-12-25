@@ -378,7 +378,8 @@ function HUB.network()
 	if network_portal() == nil then
 		C.info("Travel: recalling to the Marketplace first.")
 		local ok, why = C.recall(function() return C.type("/mp") end)
-		if not ok then
+		-- (Said not to have gone but at the Marketplace anyway: on from there.)
+		if not ok and not C.wait_for(function() return network_portal() ~= nil or C.cancelled end, 3) then
 			return false, why
 		end
 		C.wait_for(function() return network_portal() ~= nil or C.cancelled end, 6)
@@ -400,8 +401,9 @@ C.on("chat.line", function(e)
 		C.too_recent_at = os.clock()
 	elseif string.find(t, "you're too busy", 1, true) or string.find(t, "you can only move or use one item at a time", 1, true) then
 		C.busy_at = os.clock()
-	elseif string.find(t, " is recalling to ", 1, true) and game.player.name ~= nil
-		and string.sub(t, 1, #game.player.name + 15) == string.lower(game.player.name) .. " is recalling to" then
+	elseif game.player.name ~= nil and string.find(t, string.lower(game.player.name) .. " is recalling to", 1, true) == 1 then
+		-- (Until 25 Dec this compared one letter short, "is recalling t" with "is recalling to": never heard, so a
+		-- recall under way was taken for one refused, and asked again, and another way tried over it.)
 		C.recalling_at = os.clock()
 	elseif string.find(t, "complete a quest to interact with that portal", 1, true) then
 		V.refused_at, V.refused_why = os.clock(), "that portal needs a quest you haven't done"
@@ -598,8 +600,12 @@ end
 function V.learned(k)
 	if P.block(game.player.position) ~= P.block(k.from) then
 		local ok, where = V.recall_to(k)
+		-- (Said not to have gone, but landed there anyway, or landing: on from there, not another recall.)
 		if not ok then
-			return false, where
+			C.wait_for(function() return P.block(game.player.position) == P.block(k.from) or C.cancelled end, C.in_portal_space() and 20 or 2)
+		end
+		if not ok and P.block(game.player.position) ~= P.block(k.from) then
+			return false, "the recall to " .. tostring(where) .. " didn't go through"
 		elseif P.block(game.player.position) ~= P.block(k.from) then
 			return false, where .. " is not where " .. k.name .. " was"
 		end

@@ -177,6 +177,7 @@ function IW.look()
 	end
 	if IW.stage == 1 then
 		times[#times + 1] = os.clock()
+		pcall(function() require("telemetry").event("nudge", { what = what, secs = secs, n = #times }) end)
 		C.say("Big Brother: nothing has happened for %d seconds (%s), and it isn't waiting on respawns; getting it going again.", secs, what)
 		IW.last_action = "unstuck, and the hunt started again"
 		C.spawn("idle", function()
@@ -199,6 +200,7 @@ function IW.look()
 	nudges[key] = nil
 	if QS.running ~= nil then
 		QS.give_up = string.format("nothing happened for %d seconds, not even after getting it going", secs)
+		pcall(function() require("telemetry").event("give_up", { what = what, secs = secs }) end)
 		C.say("Big Brother: still nothing in %s; giving that step up, on to what's next.", what)
 		IW.last_action = "the quest step given up"
 		return "gave up"

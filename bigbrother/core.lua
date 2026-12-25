@@ -99,7 +99,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color" }
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry" }
 
 local function defaults()
 	local s = {
@@ -296,6 +296,7 @@ local arrivals = 0
 C.arrived_at = -100
 on("session.portal_exit", function()
 	arrivals = arrivals + 1
+	C.landed_at = os.clock()
 	C.arrived_at = os.clock()
 end)
 
@@ -337,9 +338,26 @@ end
 C.too_recent_at = -100
 -- When the game last said "You're too busy!" (or "You can only move or use one item at a time"), and when it last
 -- said you're recalling ("Madoshi is recalling to the lifestone"): heard in travel.lua.
-C.busy_at, C.recalling_at = -100, -100
+C.busy_at, C.recalling_at, C.landed_at = -100, -100, -100
+-- Whether a recall has begun since `t` (the game's "<you> is recalling to", portal space) or landed.
+local function begun_since(t, before)
+	if arrivals > before or C.recalling_at >= t - 0.2 then
+		return true
+	end
+	local good, info = pcall(session.info)
+	return good and type(info) == "table" and info.portal_space == true
+end
 local function recall(fn, seconds, again)
 	local before = arrivals
+	-- One already under way (asked a moment ago, by this trip or another of Big Brother's): landed first, not asked
+	-- again. (25 Dec: /mp, then /ls over it while it was recalling, then /mp again.)
+	if os.clock() - C.recalling_at < 15 and C.recalling_at > C.landed_at then
+		C.wait_for(function() return arrivals > before or C.cancelled end, 30)
+		if arrivals > before then
+			task.sleep(3000)
+			return true
+		end
+	end
 	local asked = os.clock()
 	local ok, why = fn()
 	if ok == false then
@@ -347,11 +365,20 @@ local function recall(fn, seconds, again)
 	end
 	-- Refused as busy (a heal still being cast when /ls was typed): asked again a second later, a few times. In a
 	-- log the refusal went unheard, and a recall that never began was waited for with Tank paused. (BigBrother.)
+	-- A "You're too busy!" can be another thing's (a deposit, a quest list asked for): before asking again, a few
+	-- seconds to see the recall begin anyway; begun, it's never asked again. (25 Dec: the first /mp went through,
+	-- a "too busy" heard alongside was taken for its refusal, and /mp, /ls and /mp again followed it.)
 	for try = 1, 6 do
 		C.wait_for(function()
-			return C.busy_at >= asked - 0.2 or C.recalling_at >= asked - 0.2 or arrivals > before or C.cancelled
+			return C.busy_at >= asked - 0.2 or begun_since(asked, before) or C.cancelled
 		end, 1.5)
-		if C.cancelled or C.busy_at < asked - 0.2 or C.recalling_at >= asked - 0.2 or arrivals > before then
+		if C.cancelled or begun_since(asked, before) then
+			break
+		end
+		if C.busy_at >= asked - 0.2 and C.wait_for(function() return begun_since(asked, before) or C.cancelled end, 3.5) then
+			break
+		end
+		if C.busy_at < asked - 0.2 then
 			break
 		end
 		if try == 6 then
@@ -390,8 +417,10 @@ local function recall(fn, seconds, again)
 	end
 	local begun = C.wait_for(function() return landed() or portal() end, seconds or 25)
 	if not begun or not C.wait_for(landed, 60) or C.cancelled then
+		pcall(function() require("telemetry").event("recall", { ok = false, why = C.cancelled and "cancelled" or "did not go through" }) end)
 		return false, C.cancelled and "cancelled" or "the recall did not go through"
 	end
+	pcall(function() require("telemetry").event("recall", { ok = true, secs = math.floor(os.clock() - asked) }) end)
 	task.sleep(3000)
 	return true
 end

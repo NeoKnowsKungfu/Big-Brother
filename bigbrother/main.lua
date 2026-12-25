@@ -763,6 +763,8 @@ local PAGES = {
 			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
 			ui.row{ ui.choice{ id = "bb_color", text = "Big Brother's colour", options = require("draw").THEME_NAMES, value = C.S.bb_color or "Blue" },
 				ui.label{ text = "What's live, selected and outlined in Big Brother's own look (with it off, Pyreal's windows use Pyreal's colours)", color = DIM, grow = 1 } },
+			ui.row{ ui.toggle{ id = "telemetry", text = "Keep telemetry: what Big Brother does and how it goes, the last 8 days, in its data folder (nothing said in chat)", value = C.S.telemetry ~= false, grow = 1 },
+				ui.button{ id = "telemetry_export", text = "Export Telemetry" } },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
 			ui.toggle{ id = "keep_combat", text = "Stay in combat mode while hunting, looting and travelling (keeps your weapon's defenses up, like melee and missile defense)", value = C.S.keep_combat ~= false },
 			ui.toggle{ id = "sift_auto", text = "Scan gear as it's picked up, for the Loot Sifter (armor, clothing, jewelry and weapons; dropped from the list when sold or given away)", value = C.S.sift_auto == true },
@@ -4012,6 +4014,16 @@ local CLICKS = {
 		C.say("Callouts: %s %s (%s).", name, made and "added" or "saved", r.quest ~= nil and ("quest: " .. r.quest) or d and ("daily: " .. d.name)
 			or "daily: none: select one in Dailies and Save again, or use Add to Callouts in Dailies or the Quests tab")
 	end,
+	telemetry_export = function()
+		C.spawn("telemetry", function()
+			local name, lines = require("telemetry").export()
+			if name == nil then
+				C.say("Telemetry: couldn't write the export (%s).", tostring(lines))
+			else
+				C.say("Telemetry: %d lines in %s, in Big Brother's data folder (plugin-data, com.cyberchrist.bigbrother). Send that file.", lines, name)
+			end
+		end)
+	end,
 	daily_where = function()
 		local d = Q.find(Q.chosen or "")
 		if d == nil then
@@ -4356,7 +4368,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5192,6 +5204,7 @@ C.spawn("main", function()
 				try("Tinkering Guide", TW.tick)
 				try("Where Things Are", require("wherewin").tick)
 				try("Kill task hand-ins", require("where").tick)
+				try("Telemetry", require("telemetry").tick)
 				try("Item Scan", SC.tick)
 				try("Outfit Suggestions", OF.tick)
 				try("Loot Sifter", SF.tick)

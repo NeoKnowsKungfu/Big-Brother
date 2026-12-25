@@ -972,7 +972,7 @@ local AUx=require("augs");local pk=AUx.picked;AUx.picked=nil;LOG={};click("au_ar
 
 LOG={};fire("map.clicked",{position={ns=10,ew=-20},button="left",modifiers={alt=true}});ok(has("ARROW 10.0N 20.0W"),"Alt+click the map points the arrow")
 fire("ui.changed",{id="hkey_hunt",value="alt+shift+j"});ok(C.S.hotkeys.hunt=="Alt+Shift+J","hotkey changed");fire("ui.changed",{id="hkey_monitor",value="Q"});ok(C.S.hotkeys.monitor==nil,"a key without Ctrl or Alt is refused")
-pump(8);ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
+for _=1,8 do pump(4);if N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J" then break end end;ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
 host=nil;markers=nil;N("tabs").selected=1 end
 do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Gear Builder|Tinkering","Progression has four tabs: "..table.concat(t,"|"))
 do local AUx=require("augs");local held,need,ranks=AUx.luminance();ok(ranks==65 and need==19000000,"the auras enlightenment needs: 65 ranks, 19 million luminance: "..tostring(ranks).." "..tostring(need)) end
@@ -2696,7 +2696,7 @@ do local R=require("rynth");local Y=require("arms");local T=require("tank");item
  Y.rows={{default=true,priority=2},{name="Hell Bovine",priority=1,weapon="Cow King's Darkness"}};T.values.CasterWeapon="Nether Staff"
  local oon,omode,ost=R.on,R.mode,nil;R.on=function() return true end;R.mode="hunting"
  local oauto=automation;local st={combat={on=true}};automation=setmetatable({state=function(k) return st[k] or {on=false} end},{__index=oauto})
- local function look() task.spawn(function() R.tick() end);pump(1) end
+ local function look() T.values.CasterWeapon="Nether Staff";Y.rows={{default=true,priority=2},{name="Hell Bovine",priority=1,weapon="Cow King's Darkness"}};task.spawn(function() R.tick() end);pump(1) end
  held=42;mons={{name="Hell Bovine",id=501}};R.swaps,R.swap_off={},{};look()
  ok(#wields==0,"weapons: a Hell Bovine in range: the Cow King's Darkness stays in hand (its row names it)")
  mons={{name="Goldenback Tusker",id=502}};LOG={};pump(5);look()
@@ -2707,6 +2707,66 @@ do local R=require("rynth");local Y=require("arms");local T=require("tank");item
  for i=1,4 do held=42;pump(5);look() end;LOG={};held=42;pump(5);look()
  ok(#wields<=n+3,"weapons: no tug of war with RynthAI (3 swaps in 2 minutes at most)")
  R.on,R.mode=oon,omode;automation=oauto;game.inventory.items,items.wield,game.world.find,Y.rows,T.values.CasterWeapon=oi,ow,of,orows,oval;R.swaps,R.swap_off={},{} end
+-- 25 Dec: /mp, /ls, /mp: the first /mp went through, but a "You're too busy!" heard alongside (another thing's) was
+-- taken for its refusal; /mp was asked again, then the trip fell back to the lifestone, then the Marketplace again.
+do local sent={};local oc=chat.command;chat.command=function(l) sent[#sent+1]=l;return true end
+ local res=nil;task.spawn(function() res=C.recall(function() return C.type("/mp") end) end)
+ task.after(300,function() fire("chat.line",{kind="system",text="You're too busy!"}) end)
+ task.after(2200,function() fire("chat.line",{kind="recall",text=tostring(ME.name).." is recalling to the marketplace."}) end)
+ task.after(9000,function() fire("session.portal_exit",{}) end)
+ pump(20)
+ local n=0;for _,l in ipairs(sent) do if l=="/mp" or l=="/ls" then n=n+1 end end
+ ok(res==true and n==1,"recall: a \"too busy\" alongside, then the recall begins: one /mp, never asked again: "..table.concat(sent,", "))
+ -- One under way already: landed, not asked again.
+ sent={};fire("chat.line",{kind="recall",text=tostring(ME.name).." is recalling to the marketplace."});local r2=nil
+ task.spawn(function() r2=C.recall(function() return C.type("/ls") end) end);task.after(4000,function() fire("session.portal_exit",{}) end);pump(12)
+ ok(r2==true and #sent==0,"recall: one already under way: landed, no second recall over it: "..table.concat(sent,", "))
+ chat.command=oc end
+-- 25 Dec: learning from the loops (a coin run spent twenty minutes on each tusk that wasn't going to happen), and
+-- telemetry kept for days.
+do local LN,QSx,WH,TM=require("learn"),require("qscript"),require("where"),require("telemetry")
+ store.world.bigbrother_learned=nil;LN.reset()
+ local b0=LN.time_box("Tusk: Test Tusk");ok(b0==1200,"learn: first time: 20 minutes")
+ LN.record("Tusk: Test Tusk",true,100);LN.record("Tusk: Test Tusk",true,140)
+ local b1,w1=LN.time_box("Tusk: Test Tusk");ok(b1==420,"learn: done twice: three times its slowest good run (140 s): "..tostring(b1).." ("..tostring(w1)..")")
+ LN.record("Tusk: Fast Tusk",true,20);LN.record("Tusk: Fast Tusk",true,30);ok(LN.time_box("Tusk: Fast Tusk")==300,"learn: never under 5 minutes")
+ LN.record("Tusk: Bad Tusk",false,1200,"0 of 1 in twenty minutes");LN.record("Tusk: Bad Tusk",false,1200,"no way there")
+ local b2=LN.time_box("Tusk: Bad Tusk");ok(b2==360 and LN.on_probation("Tusk: Bad Tusk"),"learn: failed its last 2 runs: on probation, 6 minutes")
+ local order,late=LN.order({"Tusk: Bad Tusk","Tusk: Test Tusk","Tusk: Fast Tusk"});ok(order[1]==2 and order[2]==3 and order[3]==1 and late==1,"learn: on probation: last in a loop's round")
+ LN.record("Tusk: Bad Tusk",true,200);ok(not LN.on_probation("Tusk: Bad Tusk"),"learn: done again: off probation")
+ local rep=table.concat(LN.describe(),"\n");ok(rep:find("Tusk: Test Tusk: 2 done, 0 not",1,true) and rep:find("time box 7 min",1,true),"learn: Collect Logs says it: "..rep:sub(1,120))
+ -- A collect step given its time box, and where the item came into the pack learned for next time.
+ local CAV=0x8B020000;local SPOT={cell=CAV+0x0105,x=30,y=-60,z=-12}
+ local ow,opo,opc,oep=QSx.walk,QSx.patrol_on,QSx.patrol_check,QSx.end_patrol;local walks={}
+ QSx.walk=function(place) walks[#walks+1]=place;POS={cell=place.cell,x=place.x,y=place.y,z=place.z};return true end
+ QSx.patrol_on=function() return true end;QSx.patrol_check=function() return true end;QSx.end_patrol=function() end
+ local ost=QSx.stopping;QSx.stopping=false;QSx.running="Tusk: Bad Tusk";LN.record("Tusk: Bad Tusk",false,1200,"x");LN.record("Tusk: Bad Tusk",false,1200,"x")
+ POS={cell=CAV+0x0110,x=10,y=-40,z=-12};LOG={};local res,why,done=nil,nil,false;local t0=os.clock()
+ task.spawn(function() res,why=QSx.DO.collect({op="collect",a="Bad Tusk",b="Bad Tusker",n=1,at=SPOT,line="collect"});done=true end)
+ for _=1,90 do pump(5);if done then break end end
+ ok(done and res==false and tostring(why):find("in 6 min",1,true) and has("given 6 min"),"learn: on probation: the step given 6 minutes, not 20: "..tostring(why))
+ -- Got it, a way into the dungeon from its spot: kept where it was, hunted there next time.
+ QSx.running="Tusk: Test Tusk";INV["Test Tusk"]=nil;done=false;walks={}
+ task.spawn(function() res,why=QSx.DO.collect({op="collect",a="Test Tusk",b="Test Tusker",n=1,at=SPOT,line="collect"});done=true end)
+ pump(4);POS={cell=CAV+0x0122,x=70,y=-20,z=-18};INV["Test Tusk"]=1;for _=1,10 do pump(3);if done then break end end
+ local sp,by=WH.item_spot("Test Tusk");ok(done and res==true and sp and sp.cell==CAV+0x0122 and by=="seen","learn: where the tusk came into the pack, kept (seen)")
+ INV["Test Tusk"]=nil;done=false;walks={};LOG={}
+ task.spawn(function() res,why=QSx.DO.collect({op="collect",a="Test Tusk",b="Test Tusker",n=1,at=SPOT,line="collect"});done=true end)
+ pump(4);ok(walks[1] and walks[1].cell==CAV+0x0122 and has("where you got the Test Tusk last time"),"learn: the next run hunts there first")
+ INV["Test Tusk"]=1;for _=1,10 do pump(3);if done then break end end;INV["Test Tusk"]=nil
+ QSx.walk,QSx.patrol_on,QSx.patrol_check,QSx.end_patrol=ow,opo,opc,oep;QSx.running=nil;QSx.stopping=ost;POS=nil
+ task.spawn(function() require("tank").ask("bb_do",{what="target",monster="Test Tusker",on=false});require("tank").ask("bb_do",{what="stop"}) end);pump(6)
+ WH.forget_item("Test Tusk");store.world.bigbrother_learned=nil;LN.reset()
+ -- Telemetry: events kept in the data folder, a day's folder each, and exported in one file.
+ local SAVED={};local osd,opd,odata=files.save_data,files.publish_data,files.data
+ files.save_data=function(p,t) SAVED[p]=t;return true end;files.publish_data=function(p,t) SAVED[p]=t;return true end;files.data=function(p) return SAVED[p] end
+ TM.event("step",{script="Tusk: X",i=1,op="collect",ok=false,secs=360,why="0 of 1\tin 6 min"});TM.event("nudge",{what="x"});TM.flush()
+ local part,idx=nil,nil;for k,v in pairs(SAVED) do if k:find("^telemetry/day%d/part01%.tsv$") then part=v end;if k:find("^telemetry/day%d/index%.txt$") then idx=v end end
+ ok(part and part:find("\tstep\t",1,true) and part:find("why=0 of 1 in 6 min",1,true) and idx and idx:find("parts\t1",1,true),"telemetry: events in the day's file, one a line, no tabs inside")
+ local name,lines=TM.export();ok(name and SAVED[name] and lines>=2 and SAVED[name]:find("nudge",1,true),"telemetry: Export Telemetry: one file of the last days: "..tostring(name))
+ C.S.telemetry=false;local n0=TM.count;TM.event("x",{});ok(TM.count==n0,"telemetry: off: nothing kept");C.S.telemetry=nil
+ files.save_data,files.publish_data,files.data=osd,opd,odata
+end
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
 -- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
 -- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.

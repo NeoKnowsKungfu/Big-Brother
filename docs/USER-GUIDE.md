@@ -128,6 +128,13 @@ Hide the tab under Settings > Extra Settings once you're set up.
   for Big Brother's own look; or its own look off, for Pyreal's usual windows.
 - Sliders follow the pointer when pressed and dragged (they went straight to 100%), with - and + either side and the
   mouse wheel stepping them.
+- **Big Brother learns from its loops** (Collect Logs, What Big Brother learned): a quest's hunting step gets three
+  times its slowest good run (5 minutes at least) once done twice, not 20 minutes every time; one that failed its last
+  2 runs gets 6 minutes and goes last in the round; and where its item really dropped is hunted first next time.
+- **Telemetry** (Settings > Extra Settings, Keep telemetry): what Big Brother does and how it goes, kept 8 days in its
+  data folder for running it for days at a time; Export Telemetry makes one file to send. Nothing said in chat is kept.
+- Trips no longer recall to the Marketplace, then the lifestone, then the Marketplace again: a recall seen to begin
+  is never asked again.
 - With RynthAI hunting, your usual weapon goes back in hand after a monster that has its own (a slayer, or a row on
   the Hunt tab naming one), once none of those is in range.
 - No more endless loops in and out of a dungeon: walks stop 15 m short of a portal by where they're going; put out of
