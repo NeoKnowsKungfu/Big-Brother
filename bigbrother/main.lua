@@ -177,7 +177,7 @@ local HOTKEYS = {
 	{ "compact", "buff compact", "Lil Brother: smaller or bigger", "Alt+Shift+K" },
 	{ "window", "buff window", "Open or close Big Brother", "Alt+Shift+B" },
 	{ "restock", "buff restock", "Resupply now", "Alt+Shift+R" },
-	{ "cancel", "buff cancel", "Cancel everything (as Cancel All)", "Alt+Shift+X" },
+	{ "cancel", "buff cancel", "Cancel All: everything stops", "Alt+Shift+X" },
 	{ "next", "buff next", "Next step of the picked quest (points the arrow)", "Alt+Shift+N" },
 	{ "quest", "buff quest", "Go to the picked quest's step", "Alt+Shift+G" },
 }
@@ -712,7 +712,7 @@ local PAGES = {
 				ui.toggle{ id = "daily_xp", text = "At the kill spot, ask the players there to let me into their fellowship (tells them \"xp\") (the selected daily)", value = false },
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
 			box("Custom loops",
-				ui.list{ id = "lp_list", columns = { { title = "On", width = 4 }, { title = "Loop", width = 26 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
+				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
@@ -1372,7 +1372,7 @@ local function refresh()
 		local rows = {}
 		for _, lp in ipairs(LP.cfg().list) do
 			local at = LP.next_at(lp)
-			rows[#rows + 1] = { lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
+			rows[#rows + 1] = { lp.paused and "Paused" or lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
 				LP.running == lp.name and "running" or (lp.at ~= nil and tonumber(lp.at) and tonumber(lp.at) > 1) and string.format("stopped at %d of %d", lp.at, #(lp.items or {})) or lp.when == "ready" and (lp.on and (LP.ready_note[lp.name] or "checks once a minute") or "") or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
 					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
 		end
@@ -1392,7 +1392,8 @@ local function refresh()
 		local undone = sel and LP.not_done(sel) or nil
 		set("lp_status", "text", LP.running ~= nil and ("Running " .. LP.running .. (LP.status and (": " .. LP.status) or ""))
 			or where or undone or "")
-		set("lp_resume", "enabled", LP.running == nil and where ~= nil)
+		set("lp_resume", "text", LP.running ~= nil and "Pause" or "Resume")
+		set("lp_resume", "enabled", LP.running ~= nil or where ~= nil or (sel ~= nil and sel.paused == true))
 	end
 	if CO.changed then
 		CO.changed = false
@@ -2674,12 +2675,64 @@ end
 
 -- What the window does -----------------------------------------------------------------------------
 
--- Cancel: every Cancel button (Lil Brother's, each tab's, Alt+Shift+X, /bb cancel) is Cancel All (25 Dec: "Cancel is
--- supposed to mean cancel. for everything." Lil Brother's stopped only Big Brother's own job, or a buff, and the
--- hunting went on fighting and buffing).
+-- Cancel (each tab's): that tab's own thing. Cancel All (Home tab), Lil Brother's Cancel, Alt+Shift+X and /buff
+-- cancel: everything.
 local cancel_all
+-- A tab's Cancel where nothing more particular is meant (Travel, Resupply, Mule, the body, Enlighten...): Big
+-- Brother's own job under way (only one runs at a time), else a buff run.
 local function cancel()
-	cancel_all()
+	B.queue = {}
+	if QS.running ~= nil then
+		QS.stop()
+		pcall(SO.stop_all, "cancelled")
+		C.cancel()
+		C.say("Stopping the quest script.")
+		return
+	end
+	if C.cancel() then
+		C.say("Cancelling.")
+		return
+	end
+	T.act("cancel_buff", nil, function(was)
+		C.say(was and "Buffing cancelled." or "Nothing to cancel. To stop hunting, press Stop Hunting.")
+	end)
+end
+-- The Buffs tab's Cancels: buffing, and only buffing (your own buff run, and buffing other players); a quest, a
+-- trip or the hunting goes on.
+function SUP.cancel_buffs()
+	local queued = #B.queue > 0
+	B.queue = {}
+	local mine = C.job ~= nil and string.find(C.job, "buffing ", 1, true) == 1
+	if mine then
+		C.cancel("buffing cancelled")
+	end
+	T.act("cancel_buff", nil, function(was)
+		C.say((was or mine or queued) and "Buffing cancelled." or "No buffing to cancel.")
+	end)
+end
+-- The Dailies, Quests and Guide Me Cancels: the quest (its script, Lazy Mode's daily, the trip to it); the hunting and
+-- buffing go on.
+function SUP.cancel_quest()
+	local any = false
+	if QS.running ~= nil then
+		pcall(QS.stop)
+		pcall(SO.stop_all, "cancelled")
+		any = true
+	end
+	if Z.on then
+		pcall(Z.stop)
+		any = true
+	end
+	if SUP.guiding ~= nil then
+		SUP.guiding = nil
+		pcall(MK.clear_arrow)
+		any = true
+	end
+	if C.job ~= nil and not string.find(C.job, "buffing ", 1, true) then
+		C.cancel("quest cancelled")
+		any = true
+	end
+	C.say(any and "Stopping the quest." or "No quest to cancel.")
 end
 -- Cancel All (Home tab): everything stops. Big Brother's job, buffing, Lazy Mode, Guide Me, the arrow, and Tank:
 -- following, hunting and monitoring.
@@ -2980,7 +3033,7 @@ local CLICKS = {
 	buff_refresh = refresh_buffs, buff_refresh2 = refresh_buffs,
 	buff_full = full_buff, buff_full2 = full_buff, p_buff = full_buff,
 	restock_now = restock, restock_now2 = restock, p_restock = restock,
-	cancel_all = cancel_all, cancel = cancel, cancel2 = cancel, cancel3 = cancel, cancel4 = cancel, cancel5 = cancel, cancel6 = cancel, cancel7 = cancel, cancel8 = cancel, cancel9 = cancel, cancel10 = cancel, cancel11 = cancel, p_cancel = cancel,
+	cancel_all = cancel_all, cancel = cancel, cancel2 = SUP.cancel_buffs, cancel3 = cancel, cancel4 = SUP.cancel_buffs, cancel5 = cancel, cancel6 = SUP.cancel_quest, cancel7 = cancel, cancel8 = cancel, cancel9 = SUP.cancel_quest, cancel10 = SUP.cancel_quest, cancel11 = cancel, p_cancel = cancel_all,
 	go_restock = go("restock"), go_restock_w = go("restock"), go_loot = go("loot"), go_loot_w = go("loot"),
 	go_hunt = go("hunt"), go_fellow = go("fellow"), go_settings = go("settings"), p_dashboard = go("home"),
 	w_hunt = go("hunt"), w_loot = go("loot"), w_supplies = go("restock"), w_nav = go("nav"), w_conquest = go("conquest"), w_fellow = go("fellow"), w_settings = go("settings"),
@@ -3944,17 +3997,27 @@ local CLICKS = {
 		LP.running = lp.name .. " (turning in)"
 		C.spawn("loop", function() LP.turn_in(lp) end)
 	end,
+	-- Pause/Resume: the loop running paused where it is (not run again by its schedule until Resume); Resume carries
+	-- the selected one on from there.
 	lp_resume = function()
+		if LP.running ~= nil then
+			local name = LP.pause()
+			C.say("Loops: %s paused. It won't run again by itself until you press Resume (or Run Now).", tostring(name))
+			return
+		end
 		local lp = LP.cfg().list[SUP.lp_pick or 0]
 		if lp == nil then
 			C.say("Loops: select one first.")
 			return
 		end
-		if LP.running ~= nil then
-			C.say("Loops: %s is running.", LP.running)
-			return
-		end
 		if LP.where(lp) == nil then
+			if lp.paused then
+				lp.paused = nil
+				C.save()
+				LP.changed = true
+				C.say("Loops: %s isn't paused any more; it runs when it's due (Run Now starts it now).", lp.name)
+				return
+			end
 			C.say("Loops: %s isn't partway: Run Now starts it.", lp.name)
 			return
 		end
@@ -3981,6 +4044,7 @@ local CLICKS = {
 			C.say("Loops: %s can't run now: %s.", lp.name, no)
 			return
 		end
+		lp.paused = nil
 		LP.running = lp.name
 		local was = C.tank.mode
 		local from = LP.option_index(SUP.lp_from)
@@ -4882,7 +4946,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 	elseif w == "restock" or w == "resupply" then
 		restock()
 	elseif w == "cancel" then
-		cancel()
+		cancel_all()
 	elseif w == "mule" then
 		C.spawn("mule", MU.run, "you asked")
 	elseif w == "deposit" then

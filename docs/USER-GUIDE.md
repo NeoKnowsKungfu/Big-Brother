@@ -109,7 +109,9 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 **Good to know**
 - After **Cancel All**, nothing heals you until you start Monitor or Hunt again.
-- Every **Cancel** button (Lil Brother's, each tab's, Alt+Shift+X and `/bb cancel`) is the same as **Cancel All**.
+- **Lil Brother's Cancel** and **Alt+Shift+X** (`/buff cancel`) are the same as **Cancel All**.
+- Each tab's **Cancel** cancels only that tab's own thing: on the Buffs tab, buffing; on Dailies, Quests and Guide Me,
+  the quest; elsewhere, Big Brother's job under way (a trip, a restock, a mule run). The hunting goes on.
 - The Hunt and Monitor buttons change the moment you click. Tank takes a moment to get going; if it hasn't
   within 20 seconds, the button goes back.
 - While Big Brother is busy (a trip, travel, corpse recovery), Tank's buttons don't act, and a pop-up says
@@ -791,7 +793,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   seen yet starts at the script's spot, and moves to the exit as soon as it's learned.
   **Where a loop stopped:** the list's Next column says "stopped at 9 of 21", and with the loop selected the line
   under the buttons says which quest, which step of its script, why it stopped and when. **Resume** carries on from
-  there. After a round, the same line lists the quests that weren't done, and why.
+  there. While a loop runs the same button is **Pause**: the loop stops where it is and shows Paused, and its
+  schedule (or "when ready") doesn't start it again until you press Resume (or Run Now, which starts it over). After a round, the same line lists the quests that weren't done, and why.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
   the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next

@@ -72,7 +72,7 @@ end
 
 -- When a loop is next due (os.time), or nil when it is off.
 function L.next_at(lp)
-	if not lp.on or lp.when == "ready" then
+	if not lp.on or lp.when == "ready" or lp.paused then
 		return nil
 	end
 	return (lp.last or 0) + math.floor((tonumber(lp.hours) or 20) * 3600)
@@ -269,8 +269,27 @@ function L.not_done(lp)
 	end
 	return "Last round not done: " .. table.concat(lp.skipped, "; ")
 end
+-- Pause (the Pause/Resume button): the loop running stops where it is, as Stop Loop does, and isn't run again by
+-- its schedule or "when ready" until you press Resume (or Run Now). Answers the loop's name, or nil.
+function L.pause()
+	if L.running == nil then
+		return nil
+	end
+	local name = L.running
+	for _, lp in ipairs(L.cfg().list) do
+		if lp.name == name then
+			lp.paused = true
+		end
+	end
+	L.stop_why = "paused (Pause)"
+	L.stop()
+	C.save()
+	L.changed = true
+	return name
+end
 -- Resume: the loop again from where it stopped.
 function L.resume(lp, was)
+	lp.paused = nil
 	local at = tonumber(lp.at)
 	L.running = lp.name
 	C.spawn("loop", function() L.run(lp, "Resume", was, at) end)
@@ -521,7 +540,7 @@ end
 function L.check_ready()
 	local c = C.S.loops
 	for _, lp in ipairs(type(c) == "table" and c.list or {}) do
-		if lp.on and lp.when == "ready" and L.running == nil then
+		if lp.on and lp.when == "ready" and not lp.paused and L.running == nil then
 			local all = L.all_ready(lp)
 			L.ready_note[lp.name] = L.ready_text(lp)
 			L.changed = true

@@ -184,14 +184,14 @@ local function layout(x, y)
 		local bwid = (W - 2 * pad - 3 * gap) / 4
 		button("p_hunt", x + pad, cy, bwid, bh, nil, { icon = hunting and "■" or "▶", on = hunting, tip = val("p_hunt", "text", "Start Hunt") })
 		button("p_monitor", x + pad + (bwid + gap), cy, bwid, bh, nil, { icon = "◉", on = monitoring, tip = val("p_monitor", "text", "Start Mon") })
-		button("p_cancel", x + pad + 2 * (bwid + gap), cy, bwid, bh, nil, { icon = "⊘", tip = "Cancel" })
+		button("p_cancel", x + pad + 2 * (bwid + gap), cy, bwid, bh, nil, { icon = "⊘", tip = "Cancel All: everything stops" })
 		button("p_dashboard", x + pad + 3 * (bwid + gap), cy, bwid, bh, nil, { icon = "⌂", tip = "Big Brother" })
 		cy = cy + bh + pad
 	else
 		local big = math.max(92, math.floor(W * 0.16))
 		button("p_hunt", x + pad, cy, big, bh, hunting and "STOP" or "HUNT", { icon = hunting and "■" or "▶", on = hunting, tip = val("p_hunt", "text", "Start Hunt") })
 		local icons = { { "p_monitor", "◉", "Monitor", monitoring, "MONITOR" }, { "p_buff", "✦", "Buff", nil, "BUFF" }, { "p_restock", "⇄", "Resupply", nil, "RESUPPLY" },
-			{ "p_rejoin", "☗", "Looking for a fellowship", nil, "LFG" }, { "p_next", "⇢", "Next quest step", nil, "NEXT" }, { "p_cancel", "⊘", "Cancel", nil, "CANCEL" } }
+			{ "p_rejoin", "☗", "Looking for a fellowship", nil, "LFG" }, { "p_next", "⇢", "Next quest step", nil, "NEXT" }, { "p_cancel", "⊘", "Cancel All: everything stops", nil, "CANCEL" } }
 		local rest = W - 2 * pad - big - 8
 		local iw = (rest - (#icons - 1) * gap) / #icons
 		for i, b in ipairs(icons) do

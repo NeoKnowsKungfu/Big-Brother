@@ -270,14 +270,32 @@ do click("hunt_toggle");pump(3);ok(E.running,"hunting before Cancel All");LOG={}
 -- /tank start typed while BB monitors
 click("monitor_toggle");E.stop("t");start();pump(3);ok(N("hunt_toggle").text=="Stop Hunting","started from Tank itself shows hunting");click("hunt_toggle");pump(3);click("monitor_toggle");pump(3)
 -- buffs
-LOG={};click("buff_full");ok(has("buffonly=true") and buffs.force and buffs.force.margin==nil,"full buff");click("cancel");pump(30);ok(buffs.force==nil and not E.running and has("Cancelled everything"),"cancel buff: "..table.concat(LOG," | "):sub(1,300))
--- 25 Dec: "when I click cancel on lil brother it kept attacking and buffing. Cancel is supposed to mean cancel. for
--- everything." Lil Brother's Cancel (and every tab's) is Cancel All: Tank stopped, hunting and monitoring.
-do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before Lil Brother's Cancel");LOG={};click("p_cancel");pump(30);ok(not E.running and N("hunt_toggle").text=="Start Hunting" and N("monitor_toggle").text=="Start Monitor","Lil Brother's Cancel stops the hunting: "..table.concat(LOG," | "):sub(1,300))
- click("monitor_toggle");pump(3);ok(E.running,"monitoring before a tab's Cancel");click("cancel4");pump(30);ok(not E.running,"a tab's Cancel stops monitoring too")
- click("hunt_toggle");pump(3);LOG={};CMD("cancel");pump(30);ok(not E.running,"/buff cancel too") end
+LOG={};click("buff_full");ok(has("buffonly=true") and buffs.force and buffs.force.margin==nil,"full buff");click("cancel");ok(buffs.force==nil and not E.running and has("Buffing cancelled"),"cancel buff")
+-- 25 Dec: Lil Brother's Cancel kept attacking and buffing. Lil Brother's Cancel and Alt+Shift+X (/buff cancel) are
+-- Cancel All; each tab's Cancel cancels that tab's own thing: the Buffs tab's buffing (the hunting goes on), Dailies'
+-- and Quests' the quest.
+do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before Lil Brother's Cancel");LOG={};click("p_cancel");pump(30);ok(not E.running and N("hunt_toggle").text=="Start Hunting" and N("monitor_toggle").text=="Start Monitor","Lil Brother's Cancel stops everything: "..table.concat(LOG," | "):sub(1,300))
+ click("hunt_toggle");pump(3);LOG={};CMD("cancel");pump(30);ok(not E.running,"Alt+Shift+X (/buff cancel): everything")
+ click("hunt_toggle");pump(3);LOG={};click("cancel4");pump(5);ok(E.running and not E.buff_only and has("cancel_buff") or E.running,"the Buffs tab's Cancel leaves the hunting going");ok(has("Buffing cancelled") or has("No buffing to cancel"),"and says so: "..table.concat(LOG," | "):sub(1,200))
+ local QSx=require("qscript");local ost=QSx.stop;local stopped=false;QSx.running="Test quest";QSx.stop=function() stopped=true;QSx.running=nil end
+ LOG={};click("cancel2");pump(3);ok(not stopped and E.running,"the Buffs tab's Cancel doesn't stop a quest script")
+ click("cancel6");pump(3);ok(stopped and E.running and has("Stopping the quest"),"Dailies' Cancel stops the quest, not the hunting")
+ QSx.running="Test quest";stopped=false;click("cancel10");pump(3);ok(stopped,"the Quests tab's too");QSx.stop,QSx.running=ost,nil
+ click("cancel_all");pump(30) end
+-- 25 Dec: the Custom Quest Loop tab's Resume is Pause/Resume: a loop paused where it is, not run again by its
+-- schedule (or "when ready") until Resume.
+do local LPx=require("loops");local c=LPx.cfg();local lp={name="Pause test",on=true,items={"A","B","C"},hours=0,when="hours",last=0}
+ table.insert(c.list,lp);local ii=#c.list;local orun=LPx.run_body;local held=true
+ LPx.run_body=function(l,why,was,from) l.at=from or 2;while held and not LPx.stop_asked do task.sleep(100) end;l.stopped_why=LPx.stop_why or "stopped";LPx.running=nil;LPx.changed=true end
+ LPx.running="Pause test";task.spawn(function() LPx.run(lp,"t") end);pump(2);LPx.changed=true;pump(12)
+ ok(N("lp_resume").text=="Pause","while a loop runs the button says Pause")
+ LOG={};click("lp_resume");pump(5);ok(lp.paused==true and LPx.running==nil and has("paused"),"Pause stops it where it is: "..table.concat(LOG," | "):sub(1,200))
+ ok(LPx.next_at(lp)==nil,"and its schedule won't start it again");LPx.checked_at=-1000;LPx.tick();pump(2);ok(LPx.running==nil,"nor the minute's check")
+ fire("ui.selected",{id="lp_list",rows={ii}});LPx.changed=true;pump(12);ok(N("lp_resume").text=="Resume","paused, it says Resume")
+ held=false;LOG={};click("lp_resume");pump(5);ok(lp.paused==nil and has("carries on from"),"Resume carries it on: "..table.concat(LOG," | "):sub(1,200))
+ pump(5);LPx.run_body=orun;LPx.stop();pump(5);LPx.running=nil;table.remove(c.list,ii);lp=nil end
 click("buff_refresh");ok(buffs.force.margin==300,"refresh buffs");click("hunt_toggle");ok(E.running and not E.buff_only,"hunt during buff run becomes hunting");click("hunt_toggle");buffs.force=nil
-LOG={};click("cancel");pump(30);ok(not E.running and not has("rror"),"cancel idle")
+LOG={};click("cancel");ok(has("Nothing to cancel"),"cancel idle")
 -- busy guard
 click("hunt_toggle");INV["Prismatic Taper"]=0;AT="hunt";W[1]._d=30;LOG={};click("restock_now");ok(E.paused and C.job~=nil,"trip pauses");click("p_hunt");ok(has("Busy with") and E.paused,"hunt button blocked mid-trip");pump(90);ok(not E.paused and E.running and INV["Prismatic Taper"]>=1000,"trip resumes hunting");
 do local oc=magic.cast;magic.cast=function(id,t) if id==2645 then return P(.4,function() L("CAST 2645");task.after(3000,function() AT="hunt";POS=nil;fire("session.portal_exit") end);return true end) end;return oc(id,t) end
@@ -422,7 +440,7 @@ AT="hunt";W[3]=nil;LOG={};PLAN=function() if AT=="ls" then return true,{seconds=
 AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(200);ok(has("Did not reach Vovran") and C.job==nil and not has("broke off"),"says when it can't")
 AT="hunt";LOG={};PLAN=function() if AT=="hunt" then return true,{seconds=3000,legs={}} end;return true,{seconds=80,legs={}} end;W[3]=O{id=70,name="Portal to Town Network",class="Portal",at="mp",_d=20};click("daily_npc");pump(120);ok(has("CMD /mp") and has("You are at"),"a long walk goes by the network")
 AT="hunt";LOG={};PLAN=nil;click("daily_npc");pump(60);ok(not has("CMD /mp") and has("You are at"),"a short one walks")
-AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(6);click("cancel");pump(60);ok(has("Cancelled everything") and C.job==nil,"cancel travel");PLAN=nil;W[3]=nil;AT="hunt" end
+AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(6);click("cancel");pump(60);ok(has("Cancelling") and C.job==nil,"cancel travel");PLAN=nil;W[3]=nil;AT="hunt" end
 game.world.find=function() return {} end;files.package=function(n) return n=="places.txt" and PLACES or nil end
 -- my buffs
 ok(C.S.buff_sets["Mad's Void"] and C.S.buff_sets["Mad's Void"].BuffSpells:find("Strength Self",1,true) and not C.S.buff_sets["Mad's Void"].BuffSpells:find("Bane"),"saved profiles");ok(C.S.buff_sets.Default and C.S.buff_set=="Default","the one in use")
