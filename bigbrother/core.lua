@@ -686,8 +686,21 @@ function C.spawn(where, fn, ...)
 	return task.spawn(C.guard(where, fn), ...)
 end
 
+-- Pyreal lets a plugin send one chat line a second (three at once). Big Brother's own lines wait their turn: a
+-- second apart (25 Dec: /mp, /ls and /mp again in one second, from a recall refused and tried another way, were
+-- each refused "a plugin may send one chat line a second").
+C.typed_at = -100
 function C.type(line)
+	local wait = 1.05 - (os.clock() - C.typed_at)
+	if wait > 0 then
+		pcall(task.sleep, math.ceil(wait * 1000))
+	end
 	local ok, why = pcall(chat.command, line)
+	if not ok and string.find(tostring(why), "one chat line a second", 1, true) then
+		pcall(task.sleep, 1200)
+		ok, why = pcall(chat.command, line)
+	end
+	C.typed_at = os.clock()
 	if not ok then
 		return false, tostring(why)
 	end

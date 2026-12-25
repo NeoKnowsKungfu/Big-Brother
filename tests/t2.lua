@@ -2634,6 +2634,56 @@ fire("ui.clicked",{window="where",id="wh_clear"});pump(1);ok(WH.role("daily:hell
 ok(#WIN.where.wh_tasks.rows>=1 and WIN.where.wh_tasks.rows[1][1]=="Hell Bovines","where: kill tasks listed")
 fire("ui.closed",{window="where"});SEL=nil
 game.world.find,game.selection,QSw.DO.go,QSw.DO.talk=ofind,osel,ogo,otalk;store.world.bigbrother_where=nil;WH.reset();WH.pending=nil end
+-- 25 Dec, Tusker Cavern: the Goldenback tusk's hunting spot was the Surface portal's own, so every walk there went
+-- through it and out of the dungeon; nothing noticed; and the watchdog's nudge (a walk back) counted as progress, so
+-- it nudged for half an hour and never gave the step up. And /mp, /ls, /mp in one second were refused.
+do local QSx,Px,IWx=require("qscript"),require("portals"),require("idle")
+local CAV=0x8A020000
+local osp=store.world.bigbrother_portals
+store.world.bigbrother_portals={{name="Surface",from={cell=CAV+0x0171,x=80,y=-50,z=-12},to={cell=0xF8800127,x=97,y=147,z=12}}};Px.reload()
+local SURF={cell=CAV+0x0171,x=80,y=-50,z=-12}
+local r,pn=QSx.arrive_within(SURF);ok(r==15 and pn and pn.name=="Surface","portals: a place on a portal is arrived at 15 m off it")
+ok(QSx.arrive_within({cell=CAV+0x0150,x=20,y=-90,z=-12})==8,"portals: elsewhere, 8 m as before")
+-- The walk stops 15 m short of a portal it's walking to.
+local Vt=require("travel");local oto=Vt.to;local closest=math.huge
+Vt.to=function(place,cb) for d=40,0,-1 do POS={cell=CAV+0x0171,x=80+d,y=-50,z=-12};closest=math.min(closest,d);if cb and cb() then return true end end;return true end
+local okw=nil;task.spawn(function() okw=QSx.walk(SURF,function() return QSx.dist(game.player.position,SURF)<=8 end,"Goldenback Tusker") end);pump(4)
+ok(okw and closest>=14,"portals: a walk to a portal's own place stops short of it, not through it: "..tostring(closest).." m")
+Vt.to=oto
+-- Put out of the dungeon while hunting there: back in at once; the second time, the script's own spot; the third,
+-- the step given up.
+local SCRIPT={cell=CAV+0x0105,x=30,y=-60,z=-12}
+local ow,opo,opc,oep=QSx.walk,QSx.patrol_on,QSx.patrol_check,QSx.end_patrol;local walks={}
+QSx.walk=function(place) walks[#walks+1]=place;POS={cell=place.cell,x=place.x+20,y=place.y,z=place.z};return true end
+QSx.patrol_on=function() return true end;QSx.patrol_check=function() return true end;QSx.end_patrol=function() end
+local ost=QSx.stopping;QSx.stopping=false;QSx.running="Tusk: Goldenback Tusker Tusk";QSx.bad_exit={}
+POS={cell=CAV+0x0171,x=100,y=-50,z=-12};LOG={}
+local done,res,why=false,nil,nil;task.spawn(function() res,why=QSx.DO.collect({op="collect",a="Goldenback Tusker Tusk",b="Goldenback Tusker",n=1,at=SCRIPT,line="collect"});done=true end);pump(6)
+ok(walks[1] and walks[1].cell==SURF.cell and walks[1].x==80,"portals: hunted by the dungeon's Surface (its exit, from the portal data)")
+POS={cell=0xF8800127,x=97,y=147,z=12};pump(4)
+ok(has("put out of") and has("1 of 3") and walks[#walks].x==80 and QSx.in_place(SURF),"portals: put out of the dungeon: back in at once, kept off its portals")
+POS={cell=0xF8800127,x=97,y=147,z=12};pump(4)
+local okb=has("at the script's own spot instead") and walks[#walks].x==30 and QSx.bad_exit[CAV/0x10000]
+ok(okb,"portals: the second time: the script's own spot, the exit not hunted by again")
+POS={cell=0xF8800127,x=97,y=147,z=12};pump(6)
+ok(done and res==false and tostring(why):find("3 times",1,true),"portals: the third time: the step given up: "..tostring(why))
+ok(QSx.exit_spot(SCRIPT)==nil,"portals: that dungeon's exit isn't hunted by again")
+QSx.walk,QSx.patrol_on,QSx.patrol_check,QSx.end_patrol=ow,opo,opc,oep;QSx.running=nil;QSx.stopping=ost;QSx.bad_exit={};POS=nil
+task.spawn(function() require("tank").ask("bb_do",{what="target",monster="Goldenback Tusker",on=false});require("tank").ask("bb_do",{what="stop"}) end);pump(6)
+store.world.bigbrother_portals=osp;Px.reload()
+-- The watchdog: three nudges for one step in fifteen minutes, then it's given up, walking in between or not.
+do local ob,ow2=IWx.busy,IWx.waiting;IWx.busy=function() return "the quest script X" end;IWx.waiting=function() return nil end
+ QSx.running="X";QSx.reached=1;QSx.give_up=nil;LOG={}
+ local n=0
+ IWx.progress("moving");for i=1,5 do pump(34);if QSx.give_up then break end;IWx.progress("moving") end
+ ok(QSx.give_up~=nil and has("no more of that"),"watchdog: the third nudge for one step, then given up, though it walked between: "..tostring(QSx.give_up))
+ IWx.busy,IWx.waiting=ob,ow2;QSx.running=nil;QSx.give_up=nil end
+-- Chat lines a second apart.
+do local times={};local oc=chat.command;chat.command=function(l) times[#times+1]=os.clock();return oc(l) end
+ local d=false;task.spawn(function() C.type("/mp");C.type("/ls");C.type("/mp");d=true end);pump(5)
+ ok(d and #times==3 and times[2]-times[1]>=1 and times[3]-times[2]>=1,"chat: Big Brother's lines a second apart (Pyreal refuses more)")
+ chat.command=oc end
+end
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
 -- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
 -- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.

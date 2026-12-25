@@ -300,8 +300,62 @@ end
 QS.fight = function(why) fight(why) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
 -- again. Answers true, or false and why.
+-- A portal, from Big Brother's portal data or in sight, within `within` m of `at` (same landblock, about the same
+-- height): the portal's record and how far. Or nil.
+QS.PORTAL_KEEP = 15
+function QS.portal_near(at, within)
+	if at == nil or at.cell == nil then
+		return nil
+	end
+	local P = require("portals")
+	local b = math.floor(at.cell / 0x10000)
+	local best, bd = nil, within or QS.PORTAL_KEEP
+	local function consider(name, from)
+		if from ~= nil and from.cell ~= nil and math.floor(from.cell / 0x10000) == b and math.abs((from.z or 0) - (at.z or 0)) < 4 then
+			local d = math.sqrt((from.x - at.x) ^ 2 + (from.y - at.y) ^ 2)
+			if d <= bd then
+				best, bd = { name = name, at = from }, d
+			end
+		end
+	end
+	for i, k in ipairs(P.list()) do
+		if i % 100 == 0 then
+			C.breathe(0.5)
+		end
+		consider(k.name, k.from)
+	end
+	pcall(function()
+		for _, o in ipairs(game.world:find({ class = "Portal", limit = 30 })) do
+			consider(o.name, o.position)
+		end
+	end)
+	return best, best and bd or nil
+end
+-- How near a walk to `at` goes: a place by a portal is stopped short of, QS.PORTAL_KEEP m off. (25 Dec, Tusker
+-- Cavern: the Goldenback tusk's hunting spot was the Surface portal's own; the walk's guard stops short only of a
+-- portal on the way, not the one it's going to, so every walk there went through it and out of the dungeon.)
+function QS.arrive_within(at, plain)
+	local p = QS.portal_near(at, 6)
+	if p ~= nil then
+		return math.max(plain or 8, QS.PORTAL_KEEP), p
+	end
+	return plain or 8, nil
+end
+
 local function walk(place, there, what)
 	local V = require("travel")
+	-- Never on to a portal by the place: there once QS.PORTAL_KEEP m off it.
+	local near_portal = select(2, QS.arrive_within(place))
+	if near_portal ~= nil then
+		local inner = there
+		there = function()
+			if inner ~= nil and inner() then
+				return true
+			end
+			local p = game.player.position
+			return p ~= nil and QS.dist(p, place) <= QS.PORTAL_KEEP
+		end
+	end
 	for _ = 1, 25 do
 		if QS.stopping then
 			return false, "stopped"
@@ -1005,8 +1059,10 @@ function QS.hunts_by_exit()
 	local n = tostring(QS.running or "")
 	return string.find(n, "^Tusk: ") ~= nil or string.find(n, "^Pincer: ") ~= nil
 end
+-- Dungeons whose exit put you out of them while hunting by it (by landblock): their exit isn't hunted by again.
+QS.bad_exit = {}
 function QS.exit_spot(at)
-	if at == nil or not QS.inside_of_any(at) then
+	if at == nil or not QS.inside_of_any(at) or QS.bad_exit[math.floor(at.cell / 0x10000)] then
 		return nil
 	end
 	local e = require("portals").exit_of(at)
@@ -1040,7 +1096,8 @@ function collect_at(s)
 	local spots = spot and QS.spots_for(s.b, s.at, s.a) or nil
 	if spot then
 		-- Straight to where the ones with the item stand (fighting whatever comes at you on the way).
-		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
+		local near = QS.arrive_within(s.at)
+		local ok, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= near end, s.b)
 		-- (In the right dungeon, short of the spot: the patrol takes it from here.)
 		if not ok and not (QS.in_place(s.at) and (QS.dist(game.player.position, s.at) <= 30 or QS.inside_of(s.at))) then
 			if not QS.in_place(s.at) then
@@ -1081,6 +1138,11 @@ function collect_at(s)
 	local patrol_looked = nil
 	-- (Round its spots, 20 m about each; one spot alone, 30 m about it.)
 	local seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
+	-- (The step's place changed: its exit learned, or put out by it. The rounds are of the new place's spots.)
+	local function reseek()
+		spots = spot and QS.spots_for(s.b, s.at, s.a) or nil
+		seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
+	end
 	local exit_checked = os.clock()
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < 1200 and QS.give_up == nil do
 		task.sleep(1500)
@@ -1092,6 +1154,7 @@ function collect_at(s)
 				rawset(s, "at", e)
 				QS.step_spot = e
 				QS.rewalk = true
+				reseek()
 				tell("found the dungeon's %s; hunting %s there, where they drop.", tostring(ename), s.b)
 			end
 		end
@@ -1101,7 +1164,43 @@ function collect_at(s)
 			if patrol then
 				QS.end_patrol()
 			end
-			pcall(QS.walk, s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 8 end, s.b)
+			local near = QS.arrive_within(s.at)
+			pcall(QS.walk, s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= near end, s.b)
+			if patrol then
+				patrol = QS.patrol_on(s.b, true) == true
+			end
+		end
+		-- Put out of the step's dungeon (a portal walked into, in a fight or a patrol's walk): back in at once, not
+		-- after the watchdog's 30 seconds; the second time, its exit is hunted by no more (the script's own spot);
+		-- the third, the step is given up, and a loop goes on to its next quest. (25 Dec: in and out of Tusker
+		-- Cavern's Surface portal for half an hour.)
+		if QS.inside_of_any(s.at) and not QS.in_place(s.at) and not C.in_portal_space() and C.alive() then
+			local out = (rawget(s, "thrown") or 0) + 1
+			rawset(s, "thrown", out)
+			if out >= 3 then
+				if patrol then
+					QS.end_patrol()
+				end
+				return false, string.format("put out of %s %d times (through a portal); given up", QS.place_name(s.at), out)
+			end
+			local by = QS.portal_near(s.at, 6)
+			if out >= 2 and s.script_at ~= nil and not require("portals").same(s.script_at, s.at) then
+				QS.bad_exit[math.floor(s.script_at.cell / 0x10000)] = true
+				rawset(s, "at", s.script_at)
+				QS.step_spot = s.at
+				reseek()
+				tell("put out of %s again by its %s: hunting %s at the script's own spot instead.", QS.place_name(s.at), by and tostring(by.name) or "portal", s.b)
+			else
+				tell("put out of %s (a portal, %d of 3); back in, keeping %d m off its portals.", QS.place_name(s.at), out, QS.PORTAL_KEEP)
+			end
+			if patrol then
+				QS.end_patrol()
+			end
+			local near = QS.arrive_within(s.at)
+			local okw = pcall(QS.walk, s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= near end, s.b)
+			if not okw or not QS.in_place(s.at) then
+				return false, string.format("couldn't get back into %s", QS.place_name(s.at))
+			end
 			if patrol then
 				patrol = QS.patrol_on(s.b, true) == true
 			end

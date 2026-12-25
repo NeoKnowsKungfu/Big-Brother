@@ -11,6 +11,8 @@ local IW = {}
 
 IW.IDLE, IW.EVERY, IW.MOVED = 30, 2, 3
 IW.stage, IW.last_action = 0, nil
+IW.NUDGES, IW.NUDGE_WINDOW = 3, 900
+local nudges = {}
 local progress_at, mark, stage_at = os.clock(), nil, 0
 local seen = {}
 
@@ -158,7 +160,23 @@ function IW.look()
 	IW.stage = IW.stage + 1
 	stage_at = os.clock()
 	local secs = math.floor(idle + 0.5)
+	-- Nudged IW.NUDGES times for one quest step (or one hunt) in IW.NUDGE_WINDOW: no more nudges, it's given up.
+	-- (25 Dec: the nudge walks you back to the step's spot; that walking was progress, which set the stage back to
+	-- 0, so a step that kept failing was nudged for half an hour and never given up.)
+	local key = QS.running ~= nil and (tostring(QS.running) .. " / " .. tostring(QS.reached)) or tostring(what)
+	local times = {}
+	for _, t in ipairs(nudges[key] or {}) do
+		if os.clock() - t < IW.NUDGE_WINDOW then
+			times[#times + 1] = t
+		end
+	end
+	nudges[key] = times
+	if IW.stage == 1 and #times >= IW.NUDGES then
+		IW.stage = 2
+		C.say("Big Brother: %s got going again %d times in %d minutes and still stalls; no more of that.", what, #times, math.floor(IW.NUDGE_WINDOW / 60))
+	end
 	if IW.stage == 1 then
+		times[#times + 1] = os.clock()
 		C.say("Big Brother: nothing has happened for %d seconds (%s), and it isn't waiting on respawns; getting it going again.", secs, what)
 		IW.last_action = "unstuck, and the hunt started again"
 		C.spawn("idle", function()
@@ -178,6 +196,7 @@ function IW.look()
 	end
 	IW.stage = 0
 	progress_at = os.clock()
+	nudges[key] = nil
 	if QS.running ~= nil then
 		QS.give_up = string.format("nothing happened for %d seconds, not even after getting it going", secs)
 		C.say("Big Brother: still nothing in %s; giving that step up, on to what's next.", what)
