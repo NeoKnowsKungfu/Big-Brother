@@ -343,6 +343,41 @@ local restarting = false
 -- hunting (the anchor, else where you died).
 R.at_death = nil
 R.CARRY_ON_WITHIN = 900
+-- After a death, RynthAI rebuffs (it forgets what it cast on your armor at every death and reads each piece again,
+-- an augmentation that keeps enchantments or not). Big Brother carried on 6 seconds after you were alive, so the
+-- rebuff went on at the hunting spot with the monsters on you (25 Dec: a whole buff cycle among 20+ dragons at Crater
+-- Village). Now it waits for RynthAI's self-buffing to be done (up to R.BUFF_WAIT_MOST seconds) before going back.
+R.BUFF_WAIT_MOST = 120
+R.BUFF_SETTLED = 4
+local BUFF_BUSY = { Running = true, Wanting = true, ["Waiting for the server"] = true }
+function R.wait_buffs()
+	local st = state_of("self_buff")
+	if st == nil or st.on ~= true then
+		return true
+	end
+	local began, settled, said = os.clock(), nil, false
+	while os.clock() - began < R.BUFF_WAIT_MOST do
+		if not C.alive() then
+			return false
+		end
+		st = state_of("self_buff")
+		if st ~= nil and st.on == true and BUFF_BUSY[tostring(st.state or "")] then
+			settled = nil
+			if not said then
+				said = true
+				C.say("After the death: waiting for RynthAI to finish buffing here before going back.")
+			end
+		else
+			settled = settled or os.clock()
+			if os.clock() - settled >= R.BUFF_SETTLED then
+				return true
+			end
+		end
+		task.sleep(1000)
+	end
+	C.say("RynthAI was still buffing after %d seconds; going back anyway.", R.BUFF_WAIT_MOST)
+	return true
+end
 function R.on_death()
 	local okQ, QS = pcall(require, "qscript")
 	local okA, A = pcall(require, "anchor")
@@ -360,6 +395,7 @@ function R.on_death()
 		C.spawn("rynth", function()
 			C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 300)
 			task.sleep(R.RESTART_AFTER * 1000)
+			R.wait_buffs()
 			if R.at_death == d and not restarting and require("qscript").running == nil then
 				pcall(R.carry_on)
 			end
@@ -434,6 +470,7 @@ function R.restart_after_deaths(reason)
 	C.spawn("rynth", function()
 		C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 300)
 		task.sleep(R.RESTART_AFTER * 1000)
+		R.wait_buffs()
 		restarting = false
 		if not R.on() or (R.mode ~= "hunting" and R.mode ~= "monitoring") then
 			return

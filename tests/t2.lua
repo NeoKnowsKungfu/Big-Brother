@@ -2362,6 +2362,14 @@ ok(walked and walked.to.cell==0x7D64001D and walked.far==true and on.combat==tru
 walked,ran=nil,nil;on,sets={}, {};R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";QS.fight_all=nil;R.on_death();QS.running=nil;LOG={}
 fire("automation.lease_lost",{activity="combat",reason="Automation stopped because you died 3 times within an hour."});pump(R.RESTART_AFTER+5)
 ok(ran=="Crater Village: Edric Thane's task" and walked==nil and has("Carrying on with Crater Village"),"deaths stop during a quest script (a Lazy Mode daily): it's run again from the step it stopped at: "..tostring(ran))
+-- 25 Dec: a whole buff cycle among 20+ dragons: RynthAI rebuffs after every death, and Big Brother went back 6 s after
+-- you were alive. Now it waits for RynthAI's self-buffing to be done first.
+do local oauto=automation;local bstate="Running";local ost=oauto.state
+ automation=setmetatable({state=function(k) if k=="self_buff" then return {gate="allowed",on=true,state=bstate} end return ost(k) end},{__index=oauto})
+ ran=nil;R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;LOG={};R.BUFF_SETTLED=R.BUFF_SETTLED or 4;pump(R.RESTART_AFTER+8)
+ ok(ran==nil and has("waiting for RynthAI to finish buffing"),"after a death: not back to the quest while RynthAI is still buffing: "..tostring(ran))
+ bstate="Done";pump(R.BUFF_SETTLED+4);ok(ran=="Crater Village: Edric Thane's task","and back once its buffing is done: "..tostring(ran))
+ automation=oauto end
 -- An ordinary death partway through a script (its walk cancelled): carried on too, once you're alive.
 ran=nil;R.mode="monitoring";QS.running="Crater Village: Edric Thane's task";R.on_death();QS.running=nil;pump(R.RESTART_AFTER+5)
 ok(ran=="Crater Village: Edric Thane's task","a death partway through a quest script (Pyreal didn't stop): carried on once you're alive: "..tostring(ran))
