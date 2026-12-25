@@ -105,11 +105,11 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - whatever Big Brother is doing (a trip, corpse recovery, travel)
 - buffing others
 - Lazy Mode, Guide Me and the arrow
-- Tank's following, hunting and monitoring
+- Tank's following, hunting and monitoring, and RynthAI's (every one of its features, the ones you turned on too)
 
 **Good to know**
 - After **Cancel All**, nothing heals you until you start Monitor or Hunt again.
-- The **Cancel** buttons on the other tabs (and Alt+Shift+X) cancel only Big Brother's own job, not Tank.
+- Every **Cancel** button (Lil Brother's, each tab's, Alt+Shift+X and `/bb cancel`) is the same as **Cancel All**.
 - The Hunt and Monitor buttons change the moment you click. Tank takes a moment to get going; if it hasn't
   within 20 seconds, the button goes back.
 - While Big Brother is busy (a trip, travel, corpse recovery), Tank's buttons don't act, and a pop-up says

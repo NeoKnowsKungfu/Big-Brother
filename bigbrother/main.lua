@@ -177,7 +177,7 @@ local HOTKEYS = {
 	{ "compact", "buff compact", "Lil Brother: smaller or bigger", "Alt+Shift+K" },
 	{ "window", "buff window", "Open or close Big Brother", "Alt+Shift+B" },
 	{ "restock", "buff restock", "Resupply now", "Alt+Shift+R" },
-	{ "cancel", "buff cancel", "Cancel what Big Brother is doing", "Alt+Shift+X" },
+	{ "cancel", "buff cancel", "Cancel everything (as Cancel All)", "Alt+Shift+X" },
 	{ "next", "buff next", "Next step of the picked quest (points the arrow)", "Alt+Shift+N" },
 	{ "quest", "buff quest", "Go to the picked quest's step", "Alt+Shift+G" },
 }
@@ -2674,28 +2674,17 @@ end
 
 -- What the window does -----------------------------------------------------------------------------
 
+-- Cancel: every Cancel button (Lil Brother's, each tab's, Alt+Shift+X, /bb cancel) is Cancel All (25 Dec: "Cancel is
+-- supposed to mean cancel. for everything." Lil Brother's stopped only Big Brother's own job, or a buff, and the
+-- hunting went on fighting and buffing).
+local cancel_all
 local function cancel()
-	B.queue = {}
-	if QS.running ~= nil then
-		QS.stop()
-		pcall(SO.stop_all, "cancelled")
-		C.cancel()
-		C.say("Stopping the quest script.")
-		return
-	end
-	if C.cancel() then
-		C.say("Cancelling.")
-		return
-	end
-	T.act("cancel_buff", nil, function(was)
-		C.say(was and "Buffing cancelled." or "Nothing to cancel. To stop hunting, press Stop Hunting.")
-	end)
+	cancel_all()
 end
-
 -- Cancel All (Home tab): everything stops. Big Brother's job, buffing, Lazy Mode, Guide Me, the arrow, and Tank:
 -- following, hunting and monitoring.
 local cancel_all_at = -100
-local function cancel_all()
+function cancel_all()
 	B.queue = {}
 	-- Pressed again and again: one round of asking Tank is enough (Pyreal allows 20 service calls a second).
 	local again = os.clock() - cancel_all_at < 3
@@ -2711,6 +2700,11 @@ local function cancel_all()
 	C.cancel()
 	MK.clear_arrow()
 	pcall(function() nav.stop() end)
+	-- RynthAI: stopped at once (Big Brother's summoning and debuffing with it), and with Tank covering for it too.
+	pcall(function()
+		local R = require("rynth")
+		R.mode, R.paused, R.dunhunt = "stopped", false, false
+	end)
 	T.expect = { mode = "stopped", till = os.clock() + 20 }
 	pcall(SUP.labels)
 	if again then
@@ -2721,6 +2715,13 @@ local function cancel_all()
 		T.ask("bb_do", { what = "cancel_buff" })
 		T.ask("bb_do", { what = "unfollow" })
 		local ok, why = T.ask("bb_do", { what = "stop" })
+		-- And every one of Pyreal's own features (RynthAI's fighting, buffing, healing, looting, following), the ones
+		-- you turned on in its window too: Cancel is everything.
+		local off = {}
+		pcall(function() off = require("pyauto").clear_all() end)
+		if #off > 0 then
+			C.say("Turned off RynthAI's %s.", table.concat(off, ", "))
+		end
 		C.ask_tank()
 		T.changed = true
 		if ok then

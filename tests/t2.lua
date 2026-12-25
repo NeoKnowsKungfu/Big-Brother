@@ -270,9 +270,14 @@ do click("hunt_toggle");pump(3);ok(E.running,"hunting before Cancel All");LOG={}
 -- /tank start typed while BB monitors
 click("monitor_toggle");E.stop("t");start();pump(3);ok(N("hunt_toggle").text=="Stop Hunting","started from Tank itself shows hunting");click("hunt_toggle");pump(3);click("monitor_toggle");pump(3)
 -- buffs
-LOG={};click("buff_full");ok(has("buffonly=true") and buffs.force and buffs.force.margin==nil,"full buff");click("cancel");ok(buffs.force==nil and not E.running and has("Buffing cancelled"),"cancel buff")
+LOG={};click("buff_full");ok(has("buffonly=true") and buffs.force and buffs.force.margin==nil,"full buff");click("cancel");pump(30);ok(buffs.force==nil and not E.running and has("Cancelled everything"),"cancel buff: "..table.concat(LOG," | "):sub(1,300))
+-- 25 Dec: "when I click cancel on lil brother it kept attacking and buffing. Cancel is supposed to mean cancel. for
+-- everything." Lil Brother's Cancel (and every tab's) is Cancel All: Tank stopped, hunting and monitoring.
+do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before Lil Brother's Cancel");LOG={};click("p_cancel");pump(30);ok(not E.running and N("hunt_toggle").text=="Start Hunting" and N("monitor_toggle").text=="Start Monitor","Lil Brother's Cancel stops the hunting: "..table.concat(LOG," | "):sub(1,300))
+ click("monitor_toggle");pump(3);ok(E.running,"monitoring before a tab's Cancel");click("cancel4");pump(30);ok(not E.running,"a tab's Cancel stops monitoring too")
+ click("hunt_toggle");pump(3);LOG={};CMD("cancel");pump(30);ok(not E.running,"/buff cancel too") end
 click("buff_refresh");ok(buffs.force.margin==300,"refresh buffs");click("hunt_toggle");ok(E.running and not E.buff_only,"hunt during buff run becomes hunting");click("hunt_toggle");buffs.force=nil
-LOG={};click("cancel");ok(has("Nothing to cancel"),"cancel idle")
+LOG={};click("cancel");pump(30);ok(not E.running and not has("rror"),"cancel idle")
 -- busy guard
 click("hunt_toggle");INV["Prismatic Taper"]=0;AT="hunt";W[1]._d=30;LOG={};click("restock_now");ok(E.paused and C.job~=nil,"trip pauses");click("p_hunt");ok(has("Busy with") and E.paused,"hunt button blocked mid-trip");pump(90);ok(not E.paused and E.running and INV["Prismatic Taper"]>=1000,"trip resumes hunting");
 do local oc=magic.cast;magic.cast=function(id,t) if id==2645 then return P(.4,function() L("CAST 2645");task.after(3000,function() AT="hunt";POS=nil;fire("session.portal_exit") end);return true end) end;return oc(id,t) end
@@ -417,7 +422,7 @@ AT="hunt";W[3]=nil;LOG={};PLAN=function() if AT=="ls" then return true,{seconds=
 AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(200);ok(has("Did not reach Vovran") and C.job==nil and not has("broke off"),"says when it can't")
 AT="hunt";LOG={};PLAN=function() if AT=="hunt" then return true,{seconds=3000,legs={}} end;return true,{seconds=80,legs={}} end;W[3]=O{id=70,name="Portal to Town Network",class="Portal",at="mp",_d=20};click("daily_npc");pump(120);ok(has("CMD /mp") and has("You are at"),"a long walk goes by the network")
 AT="hunt";LOG={};PLAN=nil;click("daily_npc");pump(60);ok(not has("CMD /mp") and has("You are at"),"a short one walks")
-AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(6);click("cancel");pump(60);ok(has("Cancelling") and C.job==nil,"cancel travel");PLAN=nil;W[3]=nil;AT="hunt" end
+AT="hunt";LOG={};PLAN=function() return false,"no_path" end;click("daily_npc");pump(6);click("cancel");pump(60);ok(has("Cancelled everything") and C.job==nil,"cancel travel");PLAN=nil;W[3]=nil;AT="hunt" end
 game.world.find=function() return {} end;files.package=function(n) return n=="places.txt" and PLACES or nil end
 -- my buffs
 ok(C.S.buff_sets["Mad's Void"] and C.S.buff_sets["Mad's Void"].BuffSpells:find("Strength Self",1,true) and not C.S.buff_sets["Mad's Void"].BuffSpells:find("Bane"),"saved profiles");ok(C.S.buff_sets.Default and C.S.buff_set=="Default","the one in use")
