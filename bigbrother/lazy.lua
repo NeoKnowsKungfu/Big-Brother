@@ -273,6 +273,16 @@ local function talk(Q, e, mine)
 	return #said > 0 and said or heard
 end
 
+-- The daily as handed in: to its hand-in NPC when one is set (Where Things Are), else to who gave it.
+function Z.hand_entry(e)
+	local t = e and e.turnin
+	if t == nil or (t.name or "") == "" then
+		return e
+	end
+	local at = t.at or require("where").person(t.name)
+	return { key = e.key, name = e.name, npc = at, who = t.name, person = t.name, saved = at ~= nil, hours = e.hours }
+end
+
 -- The task's monsters fought as any other again.
 local function untarget()
 	if Z.task ~= nil then
@@ -532,7 +542,9 @@ function Z.start(Q, e, again)
 		else
 			C.spawn("lazy", function()
 				QS.fight_all = Z.fight_for(e)
+				QS.job_keys = { require("where").job_key("daily", e.key) }
 				QS.run(sc)
+				QS.job_keys = nil
 				QS.fight_all = nil
 			end)
 		end
@@ -702,9 +714,9 @@ function Z.start(Q, e, again)
 		task.sleep(5000)
 		T.ask("bb_do", { what = "stop" })
 		task.sleep(1000)
-		-- 3. Handed in.
+		-- 3. Handed in: to whom you said it's handed in to (Where Things Are), else its giver.
 		Z.say("Handing the task in")
-		said, why = talk(Q, e, mine)
+		said, why = talk(Q, Z.hand_entry(e), mine)
 		if stopped(mine) then
 			return
 		elseif said == nil then

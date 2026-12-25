@@ -117,6 +117,16 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ---
 
+## What's new in 3.6.0
+
+- **Where Things Are** (below, under Conquest): tell Big Brother who gives a quest, who takes it in, where to hunt
+  and where to collect its item; it learns as it goes, and hands a kill task in by itself when it's done.
+- Deposits every 5 minutes (was 90 seconds), and a busy server is tried again 30 seconds later, not 10.
+- Callouts know where to go: a loot step goes to its place first (Darsh), and a callout with no steps of its own is
+  done from Where Things Are.
+- Hunting works from the first login: Pyreal's own switches left on from a RynthAI session (which stopped Tank's
+  every heal, buff and fight) are turned off by themselves, and with RynthAI paused at login Tank covers for it.
+
 ## What's new in 3.5.0
 
 - Every window in Big Brother's own look (below, under Lil Brother).
@@ -374,7 +384,7 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 - **Pay from the bank:** uses /autobank so you don't carry pyreals.
 - **Coming back:** by lifestone, Marketplace or walking. **Big Brain Mode** works out the quickest way back,
   such as Portal Recall to the hunting spot.
-- **Bank:** deposits automatically every so often (between fights, never in the middle of one), then stacks items of the same name (peas, tapers,
+- **Bank:** deposits automatically every 5 minutes to start (Deposit by itself while hunting, every (seconds); between fights, never in the middle of one), then stacks items of the same name (peas, tapers,
   scarabs). **Stack Now** does it at once.
 
 **Good to know**
@@ -793,6 +803,32 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
+- **Where Things Are** (a button in Dailies, on the Quests tab and in Callouts, for the one selected there): what
+  Big Brother knows of where to go for it, and where you tell it. Four rows:
+  - **Quest giver** and **Hand in to**: click the NPC in the game and press **Selected NPC Gives It** or
+    **Selected NPC Takes It In** (or type their name in the box, standing by them).
+  - **Hunt**: stand where its monsters are and press **Hunt Here** (the monster's name in the box, or the
+    quest's own).
+  - **Collect**: where its item is picked up when someone else has killed the boss and everyone runs in (Darsh,
+    FO down): stand there and press **Collect Here**, with the item's name in the box when the quest names more
+    than one.
+  Select a row to set its place to **Where I Stand** or the **Next Map Click** (a plain click on the game's map),
+  **Go There**, or **Clear Selected Row**. Each place says where it came from: **yours** comes first and is never
+  written over, then what Big Brother **saw in game**, then **Big Brother's data** (the quest scripts, places.txt,
+  the dailies' list). An NPC set by name goes for every quest script, daily and callout that names them.
+  Big Brother learns by itself, as it learns quest timers from the game: an NPC that talks to you is kept where
+  they stand, an item you collect where you picked it up (off a corpse too), and a kill task's giver as they give
+  it. **Kill tasks**: the game's "You have killed 44507 Hell Bovines! You must kill 50000 to complete your task."
+  is counted; at 50000 Big Brother finishes the fight, goes to the one who gave it (Dec Kane, by the Cow
+  lifestone), hands it in, and goes back to where you were, hunting again if you were. Turn **Hand in a kill task
+  by itself** off to only be told. **Selected NPC Takes This Task** sets who takes one in, **Hand In Now** goes at
+  once. Everyone and everything known is listed at the bottom, to go to or forget.
+  A callout with no steps of its own and an item to collect is done from these: to the giver if there is one,
+  where the item is collected (lying there, or off the corpse), then handed in. A quest script's first talk step
+  goes to the Quest giver you set, its last give step to Hand in to, its loot and pickup steps to Collect, its
+  kill and collect steps to Hunt. Lazy Mode hands a daily in to Hand in to when it's set. A loot step now goes to
+  its place before looking for the corpse (it waits up to 30 seconds there for one), and the new step
+  `grab <Item> [from <Monster>] [@ place]` takes an item lying there or off a corpse.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set

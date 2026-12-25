@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.5.0"
+C.VERSION = "3.6.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.3.0+bb113"
 C.TANK = "network.dereth.tank"
@@ -99,13 +99,13 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc" }
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min" }
 
 local function defaults()
 	local s = {
 		restock_auto = true, vendor = "Master Raiden Stormcaller", return_by = "lifestone", walk_back = true, big_brain = false,
 		vendor_bank = true, withdraw_limit = 250000,
-		bank_auto = true, bank_seconds = 90, bank_stack = true, bb_watchdog = true,
+		bank_auto = true, bank_seconds = 300, bank_stack = true, bb_watchdog = true,
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "",
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},

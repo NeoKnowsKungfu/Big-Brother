@@ -654,11 +654,11 @@ function R.waiting()
 	return waiting_was
 end
 
--- "Cannot deposit while busy. Complete your movement and try again!": tried again 10 s later, when you may have
--- stopped, rather than a whole bank_seconds later.
+-- "Cannot deposit while busy. Complete your movement and try again!": tried again 30 s later, when you may have
+-- stopped, rather than a whole bank_seconds later. (24 Dec: 10 s, and in a long fight that was /b d over and over.)
 C.on("chat.line", function(e)
 	if string.find(tostring(e.text or ""), "Cannot deposit while busy", 1, true) then
-		last_deposit = os.time() - math.max(30, C.S.bank_seconds or 90) + 10
+		last_deposit = os.time() - math.max(30, C.S.bank_seconds or 300) + 30
 	end
 end)
 
@@ -691,6 +691,14 @@ function R.tick()
 		return
 	end
 	local now = os.time()
+	-- (24 Dec: every 90 seconds was too often. 1 1/2 minutes, the old default, becomes 5; one you chose stays.)
+	if not C.S.bank_5min then
+		C.S.bank_5min = true
+		if C.S.bank_seconds == 90 then
+			C.S.bank_seconds = 300
+		end
+		C.save()
+	end
 	-- Not in the middle of a fight: the server refuses it then ("Cannot deposit while busy"), and it was typed
 	-- three times in the fight a death report showed. It waits until Tank is between fights.
 	local every = math.max(30, C.S.bank_seconds)

@@ -1,6 +1,6 @@
 id = "com.cyberchrist.bigbrother"
 name = "Big Brother"
-version = "3.5.0"
+version = "3.6.0"
 api = "0.17"
 entry = "main.lua"
 description = "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."

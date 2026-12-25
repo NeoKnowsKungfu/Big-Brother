@@ -137,7 +137,8 @@ INV["Elite K'nath Essence (200)"]=1;JOIN=true;pump(20);ok(has("SETUP LootSnobV4-
 C.S.debug=true;ok(C.loaded,"settings loaded");ok(C.S.death=="marketplace" and C.S.fellow_keyword=="Caulcano" and C.S.fellow_auto and C.S.return_by=="lifestone","saved values")
 ok(C.S.items.taper.low==301 and C.S.items.taper.target==1001 and C.S.items.mana.on and C.S.items.charge.on and not C.S.items.lead.on,"saved items");ok(#C.S.buffs.magic==5 and C.S.buff_profile=="magic" and not C.S.buff_answer,"saved buffs")
 pump(60);ok(has("CMD /tell Bad Magik, xp") and ME.fellowship and F.status=="In Caulcano","fellowship");ok(not has("X, xp"),"full one skipped")
-pump(100);ok(cnt("CMD /b d")==0,"no deposit in the middle of a fight");E.state="Looting";pump(100);ok(cnt("CMD /b d")>=1,"auto deposit between fights");E.state="Fighting";ok(not has("CMD /mp"),"no needless trip")
+pump(100);ok(cnt("CMD /b d")==0,"no deposit in the middle of a fight");E.state="Looting";pump(100);ok(cnt("CMD /b d")==0,"24 Dec: not every 90 seconds any more");pump(220);ok(cnt("CMD /b d")>=1 and C.S.bank_seconds==300,"auto deposit between fights, every 5 minutes (the old 90 s default made 300): "..tostring(C.S.bank_seconds));
+do local n0=cnt("CMD /b d");fire("chat.line",{text="Cannot deposit while busy. Complete your movement and try again!",kind="system"});pump(15);ok(cnt("CMD /b d")==n0,"busy: not tried again 10 s later (it was /b d over and over in a long fight)");pump(20);ok(cnt("CMD /b d")==n0+1,"busy: tried again 30 s later") end;E.state="Fighting";ok(not has("CMD /mp"),"no needless trip")
 -- restock
 LOG={};INV["Prismatic Taper"]=300;INV["Massive Mana Charge"]=5;pump(90)
 ok(has("TANK pause") and idx("TANK pause")<idx("CMD /mp") and idx("CMD /mp")<idx("BUY") and idx("BUY")<idx("CMD /ls") and idx("CMD /ls")<idx("NAV to 77") and idx("NAV to 77")<idx("TANK resume"),"trip order");ok(INV["Prismatic Taper"]==1001 and INV["Massive Mana Charge"]==10,"amounts");ok(not VENDOR_OPEN and BM==true,"bank mode on")
@@ -988,7 +989,7 @@ C.S.debug=true;fire("chat.line",{kind="system",text='ghostdencompleted - 2 solve
 for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;LOG={};click("restock_now");pump(5);ok(has("nothing to buy") and not has("CMD /mp"),"Restock Now with everything full: no trip")
 C.S.items.taper.on=true;C.S.items.taper.low=10;C.S.items.taper.target=3000;INV["Prismatic Taper"]=2000;ok(#R2.needed(nil,nil,true)==1 and #R2.needed(nil,nil,false)==0,"Restock Now fills to target; the automatic trip waits for Low") end
 do local RQ=require("retail");local Zm=require("lazy");files.package=function(p) return slurp(dir.."/"..p) end
-local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});pump(5);local row;for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
+local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});local row;for _=1,8 do pump(5);for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;if row then break end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
 ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_lazy");ok(has("only does kill tasks") and not Zm.on,"Lazy Mode refuses a quest that isn't a kill task")
 click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
 CMD("next");pump(2);ok(N("rq_mode").text:find("step 2 of",1,true),"Next Step goes on to step 2, even without a place");C.cancel();pump(3)
@@ -2551,6 +2552,88 @@ click("cancel_all");pump(10)
 C.S.engine=require("rynth").RYNTH;automation.state=function(k) return {key=k,name=k,gate="not_allowed",on=false} end;ok(not R.on(),"engine: a server refusing RynthAI's fighting: Tank hunts")
 automation,POS=oauto,opos;C.S.engine=R.TANK end
 
+-- 24 Dec: Where Things Are. Places by name (people, items, kill tasks) and by what you're doing (a daily, a quest, a
+-- callout: its giver, hand-in, hunt and collect), yours over seen in game over Big Brother's data.
+do local WH,QSw,COw,Qw,Zw=require("where"),require("qscript"),require("callouts"),require("quests"),require("lazy")
+WH.reset();store.world.bigbrother_where=nil;WH.reset();C.job=nil
+local ofind,osel,ogo,otalk=game.world.find,game.selection,QSw.DO.go,QSw.DO.talk
+local DEC={cell=0xAB120021,x=10,y=20,z=1}
+local NPCS={}
+game.world.find=function(_,f) local out={};for _,o in ipairs(NPCS) do if not f.name_contains or o.name:find(f.name_contains,1,true) then out[#out+1]=o end end;return out end
+NPCS[1]=O{id=700,name="Dec Kane",class="Npc",position=DEC,_d=3}
+-- Hell Bovines, by Dec Kane: who gives the task is learned as he gives it, and where he stands.
+ok(WH.giver_for("Hell Bovines")=="Dec Kane","where: Hell Bovines are handed in to Dec Kane, out of the box (the dailies' list)")
+LOG={};fire("chat.line",{kind="tell",text='Dec Kane tells you, "Slay 50000 Hell Bovines and return to me."'});pump(1)
+local t=WH.task("Hell Bovines");local at,by=WH.person_known("Dec Kane")
+ok(t and t.giver=="Dec Kane" and t.count==50000,"where: Dec Kane gives the task: kept as who takes it in, 50000")
+ok(at and at.cell==DEC.cell and by=="seen","where: where Dec Kane stands, seen as he talks to you")
+-- Counted from the game's lines; handed in at 50000 by itself, then back and hunting again.
+local talked,went,hunted={},{},false;QSw.DO.talk=function(st) talked[#talked+1]=st;return true end;QSw.DO.go=function(st) went[#went+1]=st;return true end
+local oh=require("tank").hunt;require("tank").hunt=function() hunted=true end
+click("hunt_toggle2");pump(10)
+fire("chat.line",{kind="system",text="You have killed 44507 Hell Bovines! You must kill 50000 to complete your task."});pump(3)
+ok(WH.task("Hell Bovines").k==44507 and WH.pending==nil and #talked==0,"where: 44507 of 50000: counted, not handed in yet")
+POS={cell=0xAB120030,x=50,y=60,z=1}
+fire("chat.line",{kind="system",text="You have killed 50000 Hell Bovines! Your task is complete!"});pump(8)
+ok(talked[1] and talked[1].a=="Dec Kane" and talked[1].at and talked[1].at.cell==DEC.cell,"where: at 50000, to Dec Kane to hand it in, by itself")
+ok(went[1] and went[1].at.cell==0xAB120030,"where: then back where you were");ok(hunted,"where: and hunting again")
+ok(WH.task("Hell Bovines").done==nil and WH.task("Hell Bovines").k==0,"where: handed in: the count starts over")
+POS=nil;require("tank").hunt=oh;click("cancel_all");pump(10)
+-- Off: not handed in, said.
+C.S.task_handin=false;talked={};LOG={};fire("chat.line",{kind="system",text="You have killed 50000 Hell Bovines! Your task is complete!"});pump(4)
+ok(#talked==0 and has("Hand in kill tasks by themselves is off"),"where: hand-ins off: only said");C.S.task_handin=nil
+WH.task("Hell Bovines").done=nil
+-- Yours over seen: a place you set isn't written over by what Big Brother sees.
+local MINE={cell=0xAB120099,x=1,y=1,z=1};WH.set_person("Dec Kane",MINE,"you");NPCS[1].position=DEC;fire("chat.line",{kind="tell",text='Dec Kane tells you, "Well met."'});pump(1)
+local a2,b2=WH.person_known("Dec Kane");ok(a2.cell==MINE.cell and b2=="you","where: yours stays, whatever is seen")
+-- Quest scripts: a step goes where you said (an NPC by name, an item, the quest's own roles), over its own @ place.
+local sc={name="Aimaru Fort: Darshmaul",steps={QSw.parse_step("recall spell"),QSw.parse_step("loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E"),QSw.parse_step("give Darshmaul's Finger > Vovran @ 33.4S 72.8E")}}
+local V={cell=0x1111000A,x=5,y=5,z=5};WH.set_person("Vovran",V,"you")
+local g=QSw.with_places(sc,3,sc.steps[3],{"daily:aimaru"});ok(g.at.cell==V.cell and g.b=="Vovran","where: give step: to Vovran where you said he stands")
+local l=QSw.with_places(sc,2,sc.steps[2],{"daily:aimaru"});ok(l.at.ns==-34.1,"where: loot step: its own place while nothing else is known")
+local F={cell=0x2222000B,x=9,y=9,z=9};WH.set_role("daily:aimaru","collect",{at=F,what="Darshmaul's Finger"})
+l=QSw.with_places(sc,2,sc.steps[2],{"daily:aimaru"});ok(l.at.cell==F.cell,"where: loot step: where you said it's collected, for the daily")
+WH.set_role("daily:aimaru","turnin",{name="Vovran of the Web",at=V})
+g=QSw.with_places(sc,3,sc.steps[3],{"daily:aimaru"});ok(g.b=="Vovran of the Web" and g.line:find("Vovran of the Web",1,true),"where: the hand-in you set takes the last give step: "..g.line)
+ok(sc.steps[3].b=="Vovran","where: the script itself unchanged")
+-- A loot step goes to its place first (24 Dec: Darsh from the lifestone: "no Darshmaul nearby", it never left).
+local Vt=require("travel");local oto=Vt.to;local goal=nil;Vt.to=function(p) goal=p;return true end
+QSw.DO.go,QSw.DO.talk=ogo,otalk
+local whyl=nil;task.spawn(function() local _,w=QSw.DO.loot({op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"});whyl=w end);pump(60)
+ok(goal and goal.ns==-34.1,"where: a loot step walks to where it's collected first: "..tostring(whyl))
+Vt.to=oto
+-- A callout with no steps of its own: steps from what you set (FO down: the Head, where it's collected, to Helsing).
+local rFO={name="FO down",words="fo down",daily="denofghosts",steps=""}
+local jk=COw.job_key(rFO);ok(jk=="daily:denofghosts","where: a callout's places are its daily's")
+ok(COw.from_places(rFO)==nil,"where: nothing set: nothing made up")
+WH.set_role(jk,"collect",{at={cell=0x3333000C,x=1,y=2,z=3},what="Head of the Forgotten One"});WH.set_role(jk,"turnin",{name="Helsing",at={cell=0x4444000D,x=1,y=2,z=3}})
+local b=COw.from_places(rFO);ok(b and #b.steps==2 and b.steps[1].op=="grab" and b.steps[1].at.cell==0x3333000C and b.steps[2].op=="give" and b.steps[2].b=="Helsing","where: FO down: grab the Head where it's collected, give it to Helsing")
+local gp=QSw.parse_step("grab Head of the Forgotten One from Forgotten One @ 82.4N 41.4W");ok(gp.op=="grab" and gp.a=="Head of the Forgotten One" and gp.b=="Forgotten One" and gp.at.ns==82.4,"where: grab step: item, monster, place")
+-- Dailies: who gives it, where it's hunted, who takes it in, from what you set.
+WH.set_role("daily:hellbovines","hunt",{at={cell=0xAB120040,x=3,y=3,z=3},what="Hell Bovine"})
+WH.set_role("daily:hellbovines","giver",{name="Dec Kane",at=DEC})
+Qw.changed=true;local e=nil;for _,x in ipairs(Qw.build_list(false)) do if x.key=="hellbovines" then e=x end end;if e==nil then for _,x in ipairs(Qw.build_list(true)) do if x.key=="hellbovines" then e=x end end end
+ok(e and e.spot and e.spot.cell==0xAB120040 and e.npc.cell==DEC.cell and e.person=="Dec Kane","where: the Hell Bovines daily: hunted and given where you said")
+WH.set_role("daily:hellbovines","turnin",{name="Other Guy",at={cell=0x5555000E,x=1,y=1,z=1}})
+local hand=nil;for _,x in ipairs(Qw.build_list(false)) do if x.key=="hellbovines" then hand=Zw.hand_entry(x) end end;for _,x in ipairs(Qw.build_list(true)) do if x.key=="hellbovines" then hand=Zw.hand_entry(x) end end
+ok(hand and hand.person=="Other Guy" and hand.npc.cell==0x5555000E,"where: Lazy Mode hands it in to who you said takes it")
+-- The window, from Dailies: the selected NPC gives it; Hunt Here; Collect Here needs the item named.
+Qw.chosen="hellbovines";click("daily_where");pump(2)
+ok(WIN.where~=nil and WIN.where.wh_for.text:find("Hell Bovines",1,true),"where: the window opens for the selected daily")
+SEL=O{id=701,name="Grak",class="Npc",position={cell=0xAB120055,x=1,y=1,z=1}};fire("ui.clicked",{window="where",id="wh_giver"});pump(2)
+local gr=WH.role("daily:hellbovines","giver");ok(gr.name=="Grak" and gr.at.cell==0xAB120055 and WH.person_known("Grak"),"where: Selected NPC Gives It: kept for the daily, and Grak's place by name")
+ok(WIN.where.wh_roles.rows[1][2]=="Grak","where: shown: "..tostring(WIN.where.wh_roles.rows[1][2]))
+LOG={};fire("ui.clicked",{window="where",id="wh_collect"});pump(2);ok(has("type the item's name"),"where: Collect Here with no item named: asks for it")
+fire("ui.changed",{window="where",id="wh_name",value="Cow Bell"});fire("ui.clicked",{window="where",id="wh_collect"});pump(2)
+ok(WH.role("daily:hellbovines","collect").what=="Cow Bell" and WH.item_spot("Cow Bell"),"where: Collect Here: the item and its place")
+fire("ui.selected",{window="where",id="wh_roles",rows={3}});fire("map.clicked",{position={ns=1,ew=2},button="left",modifiers={}});pump(1)
+ok(WH.role("daily:hellbovines","hunt").spots[#WH.role("daily:hellbovines","hunt").spots].at.cell~=nil,"where: a map click without Next Map Click sets nothing")
+fire("ui.clicked",{window="where",id="wh_map"});fire("map.clicked",{position={ns=12.5,ew=-40.0},button="left",modifiers={}});pump(1)
+local hs=WH.role("daily:hellbovines","hunt").spots;ok(hs[#hs].at.ns==12.5,"where: Next Map Click: the Hunt row's place, where the map was clicked")
+fire("ui.clicked",{window="where",id="wh_clear"});pump(1);ok(WH.role("daily:hellbovines","hunt")==nil,"where: Clear Selected Row")
+ok(#WIN.where.wh_tasks.rows>=1 and WIN.where.wh_tasks.rows[1][1]=="Hell Bovines","where: kill tasks listed")
+fire("ui.closed",{window="where"});SEL=nil
+game.world.find,game.selection,QSw.DO.go,QSw.DO.talk=ofind,osel,ogo,otalk;store.world.bigbrother_where=nil;WH.reset();WH.pending=nil end
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
 -- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
 -- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.
@@ -2748,6 +2831,9 @@ do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h
  if vh then press(mw,vh);pump(4) end
  local vw=BUt.wins.vitalswin;ok(vw and vw.open and IMt.has(vw.num),"drawn windows: the Vitals window opened from its button, drawn too")
  if vw and os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals.bin") end
+ -- Where Things Are, drawn.
+ do require("quests").chosen="hellbovines";click("daily_where");pump(8);local ww=BUt.wins.where;ok(ww and ww.open and IMt.has(ww.num),"drawn windows: Where Things Are drawn")
+  if ww and os.getenv("WINDUMP") then dumpw(ww,os.getenv("WINDUMP").."/where.bin") end;fire("ui.closed",{window="where"});pump(2) end
  -- RynthAI chosen: its note drawn too, whole.
  do local oe=C.S.engine;C.S.engine=require("rynth").TANK;fire("ui.changed",{window="main",id="engine",value=require("rynth").RYNTH});pump(8)
   local nw=BUt.wins.rynth_note;ok(nw and nw.open and IMt.has(nw.num),"drawn windows: RynthAI chosen: its note drawn")

@@ -55,7 +55,7 @@ Q.KNOWN = {
 	-- The Secret Cow Level (the northwest Direlands; Conquest's own, so in no data Big Brother has): the task giver is
 	-- saved the first time (Save Selected NPC), the hunting spot with Save Spot Here; then Lazy Mode does it.
 	{ key = "hellbovines", name = "Hell Bovines kill task", words = { "hellbovine" }, hours = 20,
-		who = "the Secret Cow Level, northwest Direlands (save the task giver once: Save Selected NPC)" },
+		who = "Dec Kane, by the Cow lifestone (the Secret Cow Level, northwest Direlands)", person = "Dec Kane" },
 	{ key = "ubertusker", name = "Uber Tusker Arena (ENL 2+, group)", words = { "ubertusker", "jhango" }, hours = 116,
 		who = "Jhango, Throne of the Tusker King" },
 }
@@ -360,6 +360,33 @@ function Q.build_list(hidden)
 		local e = { key = key, name = name, who = i.who or k and k.who or "", npc = i.npc or k and k.npc,
 			spot = i.spot or k and k.spot, route = i.route, portal = not i.here and k and k.portal or nil, here = i.here, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
 			hidden = i.hidden, done = i.done, hours = k and k.hours or 20 }
+		-- What you told Big Brother of it (Where Things Are) over the list's own: who gives it, where it's hunted,
+		-- who it's handed in to.
+		local WH = require("where")
+		local jk = WH.job_key("daily", key)
+		local g = WH.role(jk, "giver")
+		if g ~= nil and (g.name or "") ~= "" then
+			e.who, e.person = g.name, g.name
+			local at = WH.role_place(g, "giver")
+			if at ~= nil then
+				e.npc, e.saved, e.portal = at, true, nil
+			end
+		elseif e.npc == nil and e.person ~= nil then
+			-- (Where its NPC was seen: Dec Kane, by the Cow lifestone.)
+			local at = WH.person_known(e.person)
+			if at ~= nil then
+				e.npc = at
+			end
+		end
+		local h = WH.role(jk, "hunt")
+		local hs = h and WH.role_place(h, "hunt") or nil
+		if hs ~= nil then
+			e.spot = hs
+		end
+		local t = WH.role(jk, "turnin")
+		if t ~= nil and (t.name or "") ~= "" then
+			e.turnin = { name = t.name, at = WH.role_place(t, "turnin") }
+		end
 		by[key] = e
 		table.insert(out, e)
 		return e
@@ -531,6 +558,8 @@ function Q.set_npc()
 		return
 	end
 	change(e, { npc = Q.place(o.position), who = tostring(o.name) })
+	local WH = require("where")
+	WH.set_role(WH.job_key("daily", e.key), "giver", { name = tostring(o.name), at = o.position, label = e.name })
 	C.say("%s: see %s.", e.name, tostring(o.name))
 end
 -- Where you stand is where the quest is (its entrance, found somewhere other than where the data said: Sir Bellas'
@@ -539,6 +568,8 @@ function Q.set_here()
 	local e = picked()
 	if e ~= nil and game.player.position ~= nil then
 		change(e, { npc = Q.place(game.player.position), here = true })
+		local WH = require("where")
+		WH.set_role(WH.job_key("daily", e.key), "giver", { name = e.person or string.match(e.who or "", "^([^,]+)") or "", at = game.player.position, label = e.name })
 		C.say("%s: it's where you stand now. Go There comes here from now on.", e.name)
 	end
 end
@@ -546,6 +577,8 @@ function Q.set_spot()
 	local e = picked()
 	if e ~= nil and game.player.position ~= nil then
 		change(e, { spot = Q.place(game.player.position) })
+		local WH = require("where")
+		WH.set_role(WH.job_key("daily", e.key), "hunt", { at = game.player.position, label = e.name })
 		C.say("%s: the kill spot is where you stand. Lazy Mode hunts here and keeps you near it.", e.name)
 	end
 end

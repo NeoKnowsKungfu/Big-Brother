@@ -559,7 +559,16 @@ function L.npc_at(name)
 			C.save()
 		end
 	end
-	return C.S.npc_at and C.S.npc_at[name] or L.MARKET_SPOT[name]
+	-- Yours (Where Things Are) first, then where they were seen, then Big Brother's own spots for them.
+	local WH = require("where")
+	local at, by = WH.person_known(name)
+	if by == WH.YOU then
+		return at
+	end
+	if o ~= nil and o.position ~= nil and math.floor((o.position.cell or 0) / 0x10000) == L.MARKET then
+		WH.saw(o)
+	end
+	return C.S.npc_at and C.S.npc_at[name] or at or L.MARKET_SPOT[name]
 end
 -- Learned whenever they're in sight in the Marketplace, not only on a hand-in: from where /mp lands you the back room
 -- is out of sight, and a hand-in that had never seen them went off to Oolutanga's Refuge and Redspire instead.

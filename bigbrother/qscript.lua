@@ -15,6 +15,8 @@
 --   use <Object> [@ place]               used (a pedestal, a lever)
 --   useon <Item> > <Object> [@ place]    the item used on it (a key on a door)
 --   give <Item> > <NPC> [@ place]        handed to them
+--   grab <Item> [from <Monster>] [@ place]  there, and the item taken: lying on the ground, or off the corpse
+--                                        (someone else killed the boss; everyone runs in to collect it)
 --   search <Item>                        Pyreal's own dungeon patrol (Hunting an area) until it is in sight;
 --                                        then picked up. For an item whose place isn't known.
 --   portal <name>                        through a portal Big Brother has learned, by its name (the Subway's
@@ -25,6 +27,9 @@
 --                                        place: not /ls)
 --   wait <seconds>
 -- Items are matched by part of their name ("Letter of Introduction" finds "Radiant Blood Letter of Introduction").
+-- Where Things Are (where.lua) comes first for every place: where you said someone stands, or an item is collected,
+-- or a quest's giver, hand-in, hunt or collect is; then where Big Brother saw them in the game; then the step's own
+-- `@ place` and places.txt.
 -- Where a script is up to is kept, so it carries on from there; Start Over goes back to its first step.
 
 local C = require("core")
@@ -70,7 +75,7 @@ function QS.parse_step(line)
 	if op == "useon" or op == "give" then
 		s.a, s.b = string.match(rest, "^(.-)%s*>%s*(.+)$")
 		s.a, s.b = trim(s.a), trim(s.b)
-	elseif op == "loot" then
+	elseif op == "loot" or op == "grab" then
 		local item, from = string.match(rest, "^(.-)%s+from%s+(.+)$")
 		s.a, s.b = trim(item or rest), from and trim(from) or nil
 	elseif op == "collect" then
@@ -214,7 +219,7 @@ local function lying(part, within)
 	return nil
 end
 local function npc_place(name)
-	return require("places").place(name)
+	return (require("where").person(name))
 end
 QS.npc_place = npc_place
 
@@ -411,6 +416,7 @@ function DO.talk(s)
 	if o == nil then
 		return false, why
 	end
+	require("where").saw(o)
 	heard, listening = {}, true
 	pawait(act.use(o.id))
 	task.sleep(4000)
@@ -1190,6 +1196,7 @@ function collect_at(s)
 end
 
 local loot_step
+local took
 -- A loot step: RynthAI (hunting) paused while the corpse is reached and opened, and started again after.
 function DO.loot(s)
 	local R = require("rynth")
@@ -1202,6 +1209,9 @@ function DO.loot(s)
 	if paused then
 		R.call("bb_resume")
 	end
+	if ok and a == true then
+		took(s)
+	end
 	if not ok then
 		error(a, 0)
 	end
@@ -1213,6 +1223,30 @@ loot_step = function(s)
 	end
 	local from = s.b
 	local names = from and { "Corpse of " .. from, from } or nil
+	local function a_corpse(within)
+		if names ~= nil then
+			for _, n in ipairs(names) do
+				local o = named(n, within)
+				if o ~= nil then
+					return o
+				end
+			end
+			return nil
+		end
+		return first({ name_contains = "Corpse of", sort = "distance", within = within })
+	end
+	-- To where it's collected first (Darsh: from the lifestone to his corpse in the fort). Before, a loot step
+	-- looked only within 60 m of where you stood, and its `@ place` went unused: "no Darshmaul nearby".
+	if s.at ~= nil and a_corpse(40) == nil then
+		local ok, why = walk(s.at, function() return a_corpse(40) ~= nil end, from or s.a)
+		if not ok and a_corpse(60) == nil then
+			return false, why
+		end
+	end
+	-- Not there yet (still being killed): a while to wait.
+	if a_corpse(60) == nil then
+		C.wait_for(function() return a_corpse(60) ~= nil or QS.stopping end, tonumber(C.S.qs_corpse_wait) or 30)
+	end
 	for _ = 1, 6 do
 		local box = nil
 		if names ~= nil then
@@ -1240,6 +1274,36 @@ loot_step = function(s)
 	end
 	return false, "couldn't take " .. s.a
 end
+-- An item collected: where it was is seen (Where Things Are), unless you set its place yourself.
+took = function(s)
+	if QS.in_pack(s.a) ~= nil then
+		local WH = require("where")
+		local _, by = WH.item_spot(s.a)
+		if by ~= WH.YOU then
+			WH.add_item_spot(s.a, game.player.position, WH.SEEN, s.b)
+		end
+	end
+end
+QS.took = took
+-- Collecting what someone else killed: there, then the item lying on the ground, else off a corpse.
+function DO.grab(s)
+	if QS.in_pack(s.a) ~= nil then
+		return true
+	end
+	if s.at ~= nil and lying(s.a, 40) == nil then
+		local cor = function()
+			return lying(s.a, 40) ~= nil or first({ name_contains = s.b and ("Corpse of " .. s.b) or "Corpse of", sort = "distance", within = 40 }) ~= nil
+		end
+		local ok, why = walk(s.at, cor, s.b or s.a)
+		if not ok and not cor() then
+			return false, why
+		end
+	end
+	if lying(s.a, 60) ~= nil then
+		return DO.pickup({ op = "pickup", a = s.a, line = s.line })
+	end
+	return DO.loot({ op = "loot", a = s.a, b = s.b, line = s.line })
+end
 function DO.pickup(s)
 	if QS.in_pack(s.a) ~= nil then
 		return true
@@ -1260,6 +1324,7 @@ function DO.pickup(s)
 	end
 	pawait(items.move(o.id))
 	C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 20)
+	took(s)
 	return QS.in_pack(s.a) ~= nil, "couldn't pick up " .. s.a
 end
 function DO.use(s)
@@ -1293,6 +1358,7 @@ function DO.give(s)
 	if o == nil then
 		return false, why
 	end
+	require("where").saw(o)
 	heard, listening = {}, true
 	local ok, err = pawait(items.give(it.id, o.id))
 	task.sleep(3000)
@@ -1421,6 +1487,97 @@ local function resolve(sc, s)
 end
 QS.resolve = resolve
 
+-- A step with Where Things Are's places (where.lua): the quest's own roles first (`keys`: the job's, then the
+-- quest's), then where its NPC or item is known by name (yours, then seen), then the step's own `@ place`.
+--   giver: the script's first talk step goes to them; turnin: its last give step; collect: its loot, pickup and
+--   grab steps (of the role's item, or every one when it names none); hunt: its kill and collect steps.
+local function copy(s)
+	local r = {}
+	for k, v in pairs(s) do
+		r[k] = v
+	end
+	return r
+end
+function QS.with_places(sc, i, s, keys)
+	local WH = require("where")
+	if s == nil then
+		return s
+	end
+	keys = keys or QS.job_keys_for(sc)
+	local function first_or_last(op, last)
+		local found = nil
+		for k, st in ipairs(sc.steps or {}) do
+			if st.op == op then
+				found = k
+				if not last then
+					break
+				end
+			end
+		end
+		return found
+	end
+	local out = s
+	local function set(field, v)
+		if out == s then
+			out = copy(s)
+		end
+		out[field] = v
+	end
+	if s.op == "talk" or s.op == "give" or s.op == "use" or s.op == "useon" then
+		local role = (s.op == "talk" and i == first_or_last("talk")) and "giver" or (s.op == "give" and i == first_or_last("give", true)) and "turnin" or nil
+		local r = role and WH.role(keys, role) or nil
+		if r ~= nil and (r.name or "") ~= "" then
+			local field = s.op == "talk" and "a" or "b"
+			if s[field] ~= r.name then
+				set(field, r.name)
+				local line, old = s.line or "", s[field] or ""
+				local x, y = string.find(line, old, 1, true)
+				set("line", x and (string.sub(line, 1, x - 1) .. r.name .. string.sub(line, y + 1)) or line)
+			end
+			local at = WH.role_place(r, role)
+			if at ~= nil then
+				set("at", at)
+			end
+		elseif s.op == "talk" or s.op == "give" then
+			local at = WH.person_known(s.op == "talk" and s.a or s.b)
+			if at ~= nil then
+				set("at", at)
+			end
+		end
+	elseif s.op == "loot" or s.op == "pickup" or s.op == "grab" then
+		local r = WH.role(keys, "collect")
+		if r ~= nil and (r.what == nil or name_has(s.a or "", low(r.what)) or name_has(r.what, low(s.a or ""))) then
+			local at = WH.role_place(r, "collect")
+			if at ~= nil then
+				set("at", at)
+				return out
+			end
+		end
+		local at = WH.item_spot(s.a or "")
+		if at ~= nil then
+			set("at", at)
+		end
+	elseif s.op == "kill" or s.op == "collect" then
+		local r = WH.role(keys, "hunt")
+		local at = r and WH.role_place(r, "hunt") or nil
+		if at ~= nil then
+			set("at", at)
+		end
+	end
+	return out
+end
+-- The jobs a script's places are kept by: the one it's run for (a callout's, a daily's: QS.job_keys, set by who
+-- runs it), then its own quest's.
+function QS.job_keys_for(sc)
+	local out = {}
+	for _, k in ipairs(QS.job_keys or {}) do
+		out[#out + 1] = k
+	end
+	local name = sc and sc.name or ""
+	out[#out + 1] = "quest:" .. (string.match(name, "^(.-) / ") or name)
+	return out
+end
+
 -- `from`, `upto`: steps from..upto-1 only (Do All runs every script's first step, then their middles, then their
 -- hand-ins). Nil: from where the script was left, to its end.
 function QS.run(sc, from, upto)
@@ -1478,6 +1635,7 @@ function QS.run(sc, from, upto)
 	local done = false
 	while i <= last do
 		local s, unknown = resolve(sc, sc.steps[i])
+		s = QS.with_places(sc, i, s)
 		local fn = s and DO[s.op]
 		local good, ok, why = false, false, unknown or ("no such step: " .. tostring(s and s.op))
 		if s ~= nil then
