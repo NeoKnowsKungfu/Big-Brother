@@ -2817,6 +2817,23 @@ do local CO=require("callouts");local QSb=require("qscript");local Vb=require("t
  ok(res==nil,"clear: goes on while a Falatacot is about");fal=false;pump(8);ok(res and res[1]==true,"clear: done once none is left: "..tostring(res and res[2]))
  res=nil;task.spawn(function() res={QSb.DO.clear({op="clear",a="Falatacot",line="clear Falatacot"})} end);pump(14);ok(res and res[1]==false and tostring(res[2]):find("no Falatacot here",1,true),"clear: none there at all: given up: "..tostring(res and res[2]))
  game.world.find=ofind;QSb.CLEAR_GONE,QSb.CLEAR_NONE,QSb.CLEAR_MOST=og,on_,om end
+-- 25 Dec: "someone said books and I did portal recall to the drop... then it started running 20km to eastham". A
+-- portal step (and any trip by a portal) where you already are where it leaves you: nothing to take.
+do local Vb,Pb,QSb=require("travel"),require("portals"),require("qscript")
+ local EAST={cell=0xCE950000+0x23,x=148,y=81,z=19.9};local DROP={cell=0xCE940000+0x12,x=50,y=60,z=40}
+ local opc,oto,olearn,othr=Vb.portal_called,Vb.to,Vb.learned,Pb.through;local walked,used=0,0
+ Vb.to=function(at,stop) walked=walked+1;return true end;Vb.learned=function() used=used+1;return true end
+ Vb.portal_called=function() return {name="Patriarch's Valley",from=EAST,to=DROP} end
+ POS={cell=DROP.cell,x=60,y=70,z=40};local okp,why=nil,nil;task.spawn(function() okp,why=QSb.DO.portal({op="portal",a="Patriarch's Valley",line="p"}) end);pump(3)
+ ok(okp==true and walked==0 and used==0,"portal step: already at its drop: no 20 km run to Eastham: walked="..walked.." used="..used)
+ Vb.portal_called=function() return {name="Patriarch's Valley",from=EAST} end;Pb.through=function() return {name="Patriarch's Valley",to=DROP} end
+ okp=nil;task.spawn(function() okp=QSb.DO.portal({op="portal",a="Patriarch's Valley",line="p"}) end);pump(3)
+ ok(okp==true and walked==0,"and where it leaves you not kept with the portal: the last portal taken (Portal Recall's) says")
+ POS={cell=0x12340001,x=1,y=1,z=0};Pb.through=othr;Vb.portal_called=function() return {name="Patriarch's Valley",from=EAST,to=DROP} end
+ Vb.to=function(at,stop) walked=walked+1;POS={cell=DROP.cell,x=55,y=65,z=40};return stop() end
+ okp=nil;walked,used=0,0;task.spawn(function() okp=QSb.DO.portal({op="portal",a="Patriarch's Valley",line="p"}) end);pump(3)
+ ok(okp==true and used==0,"a recall of yours to its drop partway there: the trip ends, the portal not taken")
+ Vb.portal_called,Vb.to,Vb.learned=opc,oto,olearn;POS=nil end
 -- 25 Dec: Pyreal's own portal store (nav.known_portals: where each portal sends, learned or published) and its
 -- recalls (nav.recalls), used where Big Brother's own data has nothing.
 do local Px,V=require("portals"),require("travel")

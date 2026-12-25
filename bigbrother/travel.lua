@@ -739,19 +739,71 @@ function V.portal_called(word)
 	return best
 end
 
+-- Whether you're already where portal `k` leaves you (k.to): in the same dungeon, or outdoors within V.LANDING_NEAR
+-- metres of its drop. (25 Dec: the Books callout, after you'd Portal Recalled to Patriarch's Valley's drop yourself,
+-- ran 20 km to Eastham to take the portal there.)
+V.LANDING_NEAR = 150
+function V.at_landing(k)
+	local to, here = k and k.to, game.player.position
+	if to == nil or to.cell == nil or here == nil or here.cell == nil then
+		return false
+	end
+	if to.cell % 0x10000 >= 0x100 then
+		return P.block(here) == P.block(to)
+	end
+	local d = require("anchor").distance(to, here)
+	return d ~= nil and d <= V.LANDING_NEAR
+end
+-- Where portal `k` leaves you when Big Brother's own record of it doesn't say: the last portal you took (where
+-- Portal Recall goes) if it's that one, else Pyreal's portal store. Answers a place or nil.
+function V.landing_of(k)
+	if k == nil then
+		return nil
+	end
+	if k.to ~= nil and k.to.cell ~= nil then
+		return k.to
+	end
+	local last = P.through and P.through() or nil
+	if last ~= nil and last.to ~= nil and last.to.cell ~= nil and string.lower(tostring(last.name or "")) == string.lower(tostring(k.name or "")) then
+		return last.to
+	end
+	local fb = k.from and P.block(k.from) or nil
+	for _, e in ipairs(P.pyreal_page and P.pyreal_page({ name = k.name, limit = 20 }) or {}) do
+		local f, t = e.from, e.to
+		if e.retired == nil and t ~= nil and t.cell ~= nil and string.lower(tostring(e.name or "")) == string.lower(tostring(k.name or ""))
+			and (fb == nil or (f ~= nil and f.cell ~= nil and P.block(f) == fb)) then
+			return { cell = t.cell, x = t.x, y = t.y, z = t.z }
+		end
+	end
+	return nil
+end
+
 -- Through a learned portal, going first to where it stands when that isn't the Marketplace (the Subway, say).
 -- Inside C.run. Answers true, or false and why.
 -- Taken by the wrong portal (one beside it), it goes back and tries again, up to three times.
 function V.by_portal(k)
 	local why = nil
+	-- Already where it leaves you, or got there meanwhile (a recall of your own partway): nothing to take.
+	local landing = { name = k.name, to = V.landing_of(k) }
+	if V.at_landing(landing) then
+		C.info("Travel: already where %s leaves you.", tostring(k.name))
+		return true, "already there"
+	end
 	for try = 1, 3 do
 		if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
 			V.to(k.from, function()
+				if V.at_landing(landing) then
+					return true
+				end
 				local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
 				return o ~= nil
 			end)
 			if C.cancelled then
 				return false, "cancelled"
+			end
+			if V.at_landing(landing) then
+				C.info("Travel: already where %s leaves you.", tostring(k.name))
+				return true, "already there"
 			end
 		end
 		local ok, w, raw = V.learned(k)
