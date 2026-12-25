@@ -2684,6 +2684,29 @@ do local times={};local oc=chat.command;chat.command=function(l) times[#times+1]
  ok(d and #times==3 and times[2]-times[1]>=1 and times[3]-times[2]>=1,"chat: Big Brother's lines a second apart (Pyreal refuses more)")
  chat.command=oc end
 end
+-- 25 Dec: with RynthAI, the Cow King's Darkness (a slayer) stayed in hand for the tuskers after the cows: RynthAI
+-- keeps whatever's in hand for monsters with no rule of their own, and no plugin may set its weapon. Big Brother
+-- puts your usual one back once nothing it's for is in range.
+do local R=require("rynth");local Y=require("arms");local T=require("tank");items=items or {}
+ local oi,ow,of,orows,oval=game.inventory.items,items.wield,game.world.find,Y.rows,T.values.CasterWeapon
+ local held=1;local function it(id,n,imb) return {id=id,name=n,class="WandStaffOrb",wielder=(held==id) and ME.id or nil,int=function(_,k) return k==179 and imb or 0 end} end
+ game.inventory.items=function() return {it(41,"Nether Staff",0x4000),it(42,"Cow King's Darkness",0),it(43,"Nether Staff",0)} end
+ local wields={};items.wield=function(id) wields[#wields+1]=id;held=id;return P(0.1,function() return true end) end
+ local mons={};game.world.find=function(_,f) if f.monster then return mons end;return of(game.world,f) end
+ Y.rows={{default=true,priority=2},{name="Hell Bovine",priority=1,weapon="Cow King's Darkness"}};T.values.CasterWeapon="Nether Staff"
+ local oon,omode,ost=R.on,R.mode,nil;R.on=function() return true end;R.mode="hunting"
+ local oauto=automation;local st={combat={on=true}};automation=setmetatable({state=function(k) return st[k] or {on=false} end},{__index=oauto})
+ local function look() task.spawn(function() R.tick() end);pump(1) end
+ held=42;mons={{name="Hell Bovine",id=501}};R.swaps,R.swap_off={},{};look()
+ ok(#wields==0,"weapons: a Hell Bovine in range: the Cow King's Darkness stays in hand (its row names it)")
+ mons={{name="Goldenback Tusker",id=502}};LOG={};pump(5);look()
+ ok(wields[1]==41 and held==41,"weapons: none in range: your usual Nether Staff (the rending one) back in hand: "..tostring(wields[1]))
+ ok(has("Nether Staff back in hand"),"weapons: said (quietly)")
+ local n=#wields;pump(5);look();ok(#wields==n,"weapons: once it's in hand, left be")
+ -- RynthAI taking it back out over and over: left to it, said.
+ for i=1,4 do held=42;pump(5);look() end;LOG={};held=42;pump(5);look()
+ ok(#wields<=n+3,"weapons: no tug of war with RynthAI (3 swaps in 2 minutes at most)")
+ R.on,R.mode=oon,omode;automation=oauto;game.inventory.items,items.wield,game.world.find,Y.rows,T.values.CasterWeapon=oi,ow,of,orows,oval;R.swaps,R.swap_off={},{} end
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
 -- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
 -- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.

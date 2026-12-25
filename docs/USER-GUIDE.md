@@ -128,6 +128,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
   for Big Brother's own look; or its own look off, for Pyreal's usual windows.
 - Sliders follow the pointer when pressed and dragged (they went straight to 100%), with - and + either side and the
   mouse wheel stepping them.
+- With RynthAI hunting, your usual weapon goes back in hand after a monster that has its own (a slayer, or a row on
+  the Hunt tab naming one), once none of those is in range.
 - No more endless loops in and out of a dungeon: walks stop 15 m short of a portal by where they're going; put out of
   a step's dungeon, Big Brother goes back in, then hunts at the script's own spot, then gives the step up; the idle
   watchdog gives a step up after 3 nudges in 15 minutes.

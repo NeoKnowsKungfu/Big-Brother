@@ -87,12 +87,122 @@ function R.hand_back()
 		pcall(function() T().ask("bb_do", { what = mode == "hunting" and "hunt" or "monitor" }) end)
 	end
 end
+-- Your usual weapon back in hand when RynthAI is done with another (25 Dec: the Cow King's Darkness, a Bovine
+-- slayer, stayed in hand for the tuskers after the cows). RynthAI picks a slayer, or a monster rule's weapon, for the
+-- monsters it's for, and for every other monster keeps whatever is in hand, as RynthAi does; no plugin may set its
+-- weapon. So with RynthAI fighting: the held caster not your usual one (Tank's Wand, the Hunt tab's Usual weapon),
+-- and no monster in range it's for (one whose row on the Hunt tab names it, or of the kind it slays), your usual
+-- one is wielded. RynthAI then keeps that for them, and swaps to the slayer for the cows by itself.
+R.SWAP_EVERY = 4
+R.swaps, R.swap_off = {}, {}
+local swapped_at = -100
+local function int_of(o, k)
+	local ok, n = pcall(function() return o:int(k) end)
+	return ok and tonumber(n) or 0
+end
+-- The usual caster carried: by name, one with Nether Rend (or any rend) first. Nil when there's none.
+function R.usual_weapon()
+	local T = require("tank")
+	local name = string.match(tostring(T.values and T.values.CasterWeapon or ""), "^%s*([^,;]-)%s*$")
+	if name == nil or name == "" then
+		name = string.match(tostring(T.values and T.values.CasterWeapon or ""), "^%s*([^,;]+)")
+		name = name and string.match(name, "^(.-)%s*$") or nil
+	end
+	if name == nil or name == "" then
+		return nil
+	end
+	local best, rend = nil, -1
+	for _, it in ipairs(game.inventory.items()) do
+		if it.class == "WandStaffOrb" and string.lower(tostring(it.name)) == string.lower(name) then
+			local r = int_of(it, 179) > 0 and 1 or 0
+			if r > rend then
+				best, rend = it, r
+			end
+		end
+	end
+	return best
+end
+-- The Hunt tab row's weapon for a monster's name (part of a name, as Tank matches), or nil.
+local function row_weapon(name)
+	local Y = require("arms")
+	local low = string.lower(tostring(name or ""))
+	for _, r in ipairs(Y.rows or {}) do
+		if not r.default and (r.weapon or "") ~= "" and r.name ~= nil and string.find(low, string.lower(r.name), 1, true) then
+			return r.weapon
+		end
+	end
+	return nil
+end
+R.row_weapon = row_weapon
+function R.keep_weapon()
+	if not R.on() or R.mode == "stopped" or os.clock() - swapped_at < R.SWAP_EVERY then
+		return nil
+	end
+	local st = state_of("combat")
+	if not (st and st.on == true) then
+		return nil
+	end
+	local me = game.player.id
+	local held = nil
+	for _, it in ipairs(game.inventory.items()) do
+		if it.class == "WandStaffOrb" and it.wielder ~= nil and it.wielder == me then
+			held = it
+		end
+	end
+	local usual = R.usual_weapon()
+	if held == nil or usual == nil or held.id == usual.id or string.lower(tostring(held.name)) == string.lower(tostring(usual.name)) then
+		return nil
+	end
+	local T = require("tank")
+	-- (The Hunt tab's rows, read once if they haven't been.)
+	local Y = require("arms")
+	if #(Y.rows or {}) == 0 and not R.rows_read then
+		R.rows_read = true
+		pcall(Y.read)
+	end
+	local range = (tonumber(T.values and T.values.AttackDistance) or 25 / 240) * 240
+	local slays = int_of(held, 166)
+	local ok, mons = pcall(function() return game.world:find({ monster = true, within = math.max(20, range), limit = 25 }) end)
+	for _, m in ipairs(ok and type(mons) == "table" and mons or {}) do
+		local w = row_weapon(m.name)
+		if w ~= nil and string.lower(w) == string.lower(tostring(held.name)) then
+			return nil
+		end
+		if slays > 0 and int_of(m, 2) == slays then
+			return nil
+		end
+	end
+	-- (Never a tug of war: put back 3 times in 2 minutes, it's left to RynthAI for 10 minutes, and said.)
+	local key = string.lower(tostring(held.name))
+	local recent = {}
+	for _, t in ipairs(R.swaps[key] or {}) do
+		if os.clock() - t < 120 then
+			recent[#recent + 1] = t
+		end
+	end
+	R.swaps[key] = recent
+	if (R.swap_off[key] or 0) > os.clock() then
+		return nil
+	elseif #recent >= 3 then
+		R.swap_off[key] = os.clock() + 600
+		C.say("Hunting: RynthAI keeps taking the %s back out; left to it for 10 minutes. (On the Hunt tab, give the monsters it's for a row naming it.)", tostring(held.name))
+		return nil
+	end
+	recent[#recent + 1] = os.clock()
+	swapped_at = os.clock()
+	local okw, err = pcall(function() return pawait(items.wield(usual.id)) end)
+	C.info("Hunting: %s back in hand (the %s was for other monsters, none of them in range)%s.", tostring(usual.name), tostring(held.name),
+		okw and "" or (": " .. tostring(err)))
+	return okw
+end
+
 -- Each tick: held at login, given back after Start; and with Tank hunting, Pyreal's own switches left on from a
 -- RynthAI session (kept by Pyreal) turned off once a login, as they'd refuse Tank's every heal, buff and fight.
 function R.tick()
 	if automation == nil or automation.state == nil then
 		return
 	end
+	pcall(R.keep_weapon)
 	local chosen = C.S.engine == R.RYNTH and R.available()
 	if chosen then
 		local ph = R.engine_phase()
