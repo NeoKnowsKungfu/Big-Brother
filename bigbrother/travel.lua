@@ -241,6 +241,30 @@ function V.inside_goal(place)
 	end
 	return false
 end
+-- Where the character's recalls land, as Pyreal's store knows them (nav.recalls: learned from their uses and from
+-- the ties that set them): by "lifestone" (the /ls command), "marketplace", and a recall spell's name ("Lifestone
+-- Recall", "Portal Recall"). Used where Big Brother hasn't learned one itself; the Lifestone Recall spell's and
+-- /ls's are never taken for each other.
+function V.pyreal_recalls()
+	if nav == nil or nav.recalls == nil then
+		return {}
+	end
+	local ok, list = pcall(nav.recalls)
+	local out = {}
+	for _, r in ipairs(ok and type(list) == "table" and list or {}) do
+		local key = tostring(r.recall or "")
+		local id = tonumber(string.match(key, "^spell (%d+)$"))
+		if id ~= nil then
+			local okn, sp = pcall(magic.spell, id)
+			key = okn and type(sp) == "table" and sp.name or key
+		end
+		if type(r.to) == "table" and r.to.cell ~= nil then
+			out[key] = { cell = r.to.cell, x = r.to.x, y = r.to.y, z = r.to.z }
+		end
+	end
+	return out
+end
+
 function V.hubs(place, tried)
 	local out, better = {}, math.huge
 	-- Inside the dungeon you're going to: walked, nothing else. Out by its Surface portal and back in by the
@@ -257,16 +281,23 @@ function V.hubs(place, tried)
 		end
 	end
 	local _, by_town = V.town(place)
-	local ls = C.S.lifestone ~= nil and walk_far(C.S.lifestone, place) or nil
+	-- (What Big Brother hasn't learned itself, from Pyreal's store.)
+	local pr = (C.S.lifestone == nil or C.S.ls_tie == nil or not (P.through and P.through())) and V.pyreal_recalls() or {}
+	local lifestone = C.S.lifestone or pr["lifestone"]
+	local ls = lifestone ~= nil and walk_far(lifestone, place) or nil
 	add("network", by_town, GUESS.network)
 	add("lifestone", ls and ls + RECALL, GUESS.lifestone)
 	-- The Lifestone Recall spell's lifestone (the one tied to), which may not be the one /ls and dying take you to.
-	if C.S.ls_tie ~= nil then
-		local tie = walk_far(C.S.ls_tie, place) or (place.cell ~= nil and P.block(C.S.ls_tie) == P.block(place) and 30) or nil
+	local ls_tie = C.S.ls_tie or pr["Lifestone Recall"]
+	if ls_tie ~= nil then
+		local tie = walk_far(ls_tie, place) or (place.cell ~= nil and P.block(ls_tie) == P.block(place) and 30) or nil
 		add("ls_spell", tie and tie + RECALL + 5)
 	end
 	-- Portal Recall: back to where the last portal taken landed (the same reckoning as Big Brain Mode's).
 	local last = P.through and P.through() or nil
+	if last == nil and pr["Portal Recall"] ~= nil then
+		last = { name = "Portal Recall", to = pr["Portal Recall"] }
+	end
 	if last ~= nil and last.to ~= nil then
 		local by = walk_far(last.to, place) or (place.cell ~= nil and P.block(last.to) == P.block(place) and 30) or nil
 		add("portal_recall", by and by + RECALL + 5)

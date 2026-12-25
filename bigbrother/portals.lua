@@ -176,6 +176,12 @@ function P.exit_of(at)
 			consider(o.name, plain(o.position), nil)
 		end
 	end)
+	-- And Pyreal's store's: the dungeon's portals, its hints too (a dungeon's Surface is where it always was).
+	for _, e in ipairs(P.pyreal_page and P.pyreal_page({ landblock = b, limit = 50 }) or {}) do
+		if e.retired == nil then
+			consider(e.name, plain(e.from), plain(e.to))
+		end
+	end
 	return best
 end
 
@@ -302,6 +308,74 @@ C.on("session.portal_exit", function()
 		sort()
 		save()
 		C.info("Learned a portal: %s. Travel can use it from now on.", p.name)
+	end)
+end)
+
+-- Pyreal's own portal store (nav.known_portals): every portal the client has learned by using it (by hand, by a
+-- journey, by RynthAI), and those the world's server publishes, with where each sends you. Big Brother's own data
+-- stays first (it's what you and it have been through); Pyreal's fills what it lacks: a portal it hasn't been
+-- through yet, and where one it knows sends you. (25 Dec: "the game tells it the destination for all portals".)
+-- Hints (the era's package, retail's world) are only used for a dungeon's way out, never added.
+P.PYREAL_MOST = 1500
+local function pyreal_page(filter)
+	if nav == nil or nav.known_portals == nil then
+		return {}
+	end
+	local ok, list = pcall(nav.known_portals, filter)
+	return ok and type(list) == "table" and list or {}
+end
+P.pyreal_page = pyreal_page
+P.from_pyreal = { added = 0, filled = 0, at = nil }
+function P.take_pyreal()
+	local l = all()
+	local added, filled, from = 0, 0, 1
+	repeat
+		local page = pyreal_page({ from = from, limit = 100 })
+		for _, e in ipairs(page) do
+			local f, t = plain(e.from), plain(e.to)
+			if e.name ~= nil and f ~= nil and e.retired == nil and (e.source == "learned" or e.source == "published") then
+				local k = known(e.name, f)
+				if k ~= nil then
+					if t ~= nil and (k.to == nil or k.to.cell == nil) then
+						k.to, k.by_pyreal = t, e.source
+						filled = filled + 1
+					end
+					if k.min == nil and e.min_level ~= nil then
+						k.min = e.min_level
+					end
+					if k.max == nil and e.max_level ~= nil then
+						k.max = e.max_level
+					end
+				elseif t ~= nil and added < P.PYREAL_MOST and #l < MOST then
+					table.insert(l, { name = e.name, from = f, to = t, min = e.min_level, max = e.max_level, by_pyreal = e.source })
+					added = added + 1
+				end
+			end
+		end
+		from = from + 100
+		task.sleep(0)
+		C.breathe(1)
+	until #page < 100 or from > 3000
+	if added > 0 or filled > 0 then
+		sort()
+		save()
+	end
+	P.from_pyreal = { added = P.from_pyreal.added + added, filled = P.from_pyreal.filled + filled, at = os.time() }
+	if added > 0 or filled > 0 then
+		C.info("Portals: %d from Pyreal's own store, and where %d of Big Brother's own lead.", added, filled)
+	end
+	return added, filled
+end
+-- Once in the world, and every 20 minutes (Pyreal learns as you go).
+C.on("session.login", function()
+	C.spawn("portals from Pyreal", function()
+		task.sleep(15000)
+		while true do
+			if C.in_world() then
+				pcall(P.take_pyreal)
+			end
+			task.sleep(20 * 60 * 1000)
+		end
 	end)
 end)
 

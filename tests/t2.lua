@@ -2767,6 +2767,28 @@ do local LN,QSx,WH,TM=require("learn"),require("qscript"),require("where"),requi
  C.S.telemetry=false;local n0=TM.count;TM.event("x",{});ok(TM.count==n0,"telemetry: off: nothing kept");C.S.telemetry=nil
  files.save_data,files.publish_data,files.data=osd,opd,odata
 end
+-- 25 Dec: Pyreal's own portal store (nav.known_portals: where each portal sends, learned or published) and its
+-- recalls (nav.recalls), used where Big Brother's own data has nothing.
+do local Px,V=require("portals"),require("travel")
+ local osp=store.world.bigbrother_portals
+ store.world.bigbrother_portals={{name="Black Spawn Den",from={cell=29950461,x=133.64,y=-62.44,z=-6.06}}};Px.reload()
+ local onav=nav;nav=setmetatable({},{__index=onav})
+ local STORE={{name="Black Spawn Den",source="learned",from={cell=29950461,x=133.6,y=-62.4,z=-6.0},to={cell=0x02510150,x=10,y=20,z=0}},
+  {name="Tusker Grotto",source="published",from={cell=0x8A020180,x=50,y=-30,z=-12},to={cell=0x7A7B0101,x=1,y=1,z=0},min_level=80},
+  {name="Some Hint",source="hint",from={cell=0x8A020190,x=60,y=-30,z=-12},to={cell=0x7A7C0101,x=1,y=1,z=0}},
+  {name="Surface",source="hint",from={cell=0x7A7B0145,x=70,y=-80,z=0},to={cell=0x5A5B0012,x=100,y=100,z=20}}}
+ nav.known_portals=function(f) f=f or {};local out={}
+  for i,e in ipairs(STORE) do if (f.landblock==nil or math.floor(e.from.cell/0x10000)==f.landblock) and i>=(f.from or 1) then out[#out+1]=e end end;return out end
+ local done=false;task.spawn(function() Px.take_pyreal();done=true end);pump(4)
+ local bsd,tg,hint=nil,nil,nil;for _,k in ipairs(Px.list()) do if k.name=="Black Spawn Den" then bsd=k elseif k.name=="Tusker Grotto" then tg=k elseif k.name=="Some Hint" then hint=k end end
+ ok(done and bsd and bsd.to and bsd.to.cell==0x02510150,"portals: where Big Brother's own Black Spawn Den leads, from Pyreal's store")
+ ok(tg and tg.to.cell==0x7A7B0101 and tg.min==80,"portals: one Big Brother hasn't been through, added from Pyreal's store (published), with its levels")
+ ok(hint==nil,"portals: a hint (the era's package) isn't added")
+ local ex=Px.exit_of({cell=0x7A7B0102,x=1,y=1,z=0});ok(ex and ex.name=="Surface" and ex.spot.cell==0x7A7B0145,"portals: a dungeon's way out from Pyreal's store, before Big Brother has seen it")
+ nav.recalls=function() return {{recall="lifestone",to={cell=0x11110001,x=1,y=2,z=3}},{recall="marketplace",to={cell=0x57560123,x=1,y=1,z=0}}} end
+ local r=V.pyreal_recalls();ok(r.lifestone and r.lifestone.cell==0x11110001 and r.marketplace,"recalls: where they land, from Pyreal's store")
+ nav=onav;store.world.bigbrother_portals=osp;Px.reload();Px.from_pyreal={added=0,filled=0}
+end
 -- 24 Dec: Lil Brother in Big Brother's own drawing (ui.immediate): RynthAI's black box and thin lines, in blue.
 -- Its letters made from the package's font sheet; its frame whole and in bounds; its buttons do what the usual
 -- Lil Brother's do; dragged where you like and kept there; the usual one where Pyreal can't draw it.

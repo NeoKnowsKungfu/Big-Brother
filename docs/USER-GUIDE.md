@@ -119,6 +119,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ## What's new in 3.6.0
 
+- **Pyreal's portal knowledge**: travel uses the portals Pyreal knows (learned by anyone's play on your PC, or published by
+  the server), with where each one sends you, alongside Big Brother's own.
 - **Where Things Are** (below, under Conquest): tell Big Brother who gives a quest, who takes it in, where to hunt
   and where to collect its item; it learns as it goes, and hands a kill task in by itself when it's done.
 - Deposits every 5 minutes (was 90 seconds), and a busy server is tried again 30 seconds later, not 10.

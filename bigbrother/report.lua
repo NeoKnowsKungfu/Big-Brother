@@ -179,7 +179,11 @@ function Rp.collect()
 	try_add("Fellowship", function() return require("fellow").status end)
 	try_add("Buffing others", function() return require("buffs").status end)
 	try_add("Lazy Mode", function() local Z = require("lazy") return tostring(Z.on) .. ", " .. tostring(Z.status) end)
-	try_add("Portals learned", function() return #require("portals").list() end)
+	try_add("Portals learned", function()
+		local P = require("portals")
+		local f = P.from_pyreal or {}
+		return string.format("%d (%d of them from Pyreal's own store, and where %d of Big Brother's own lead)", #P.list(), f.added or 0, f.filled or 0)
+	end)
 	try_add("Gear Builder", function() return require("gear").summary() end)
 	try_add("Dailies", function()
 		local parts = {}
