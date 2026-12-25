@@ -761,6 +761,8 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
+			ui.row{ ui.choice{ id = "bb_color", text = "Big Brother's colour", options = require("draw").THEME_NAMES, value = C.S.bb_color or "Blue" },
+				ui.label{ text = "What's live, selected and outlined in Big Brother's own look (with it off, Pyreal's windows use Pyreal's colours)", color = DIM, grow = 1 } },
 			ui.toggle{ id = "toasts", text = "Pop-up messages at the top of the screen (restocks, dailies ready, deaths, Tank reloads)", value = C.S.toasts ~= false },
 			ui.toggle{ id = "keep_combat", text = "Stay in combat mode while hunting, looting and travelling (keeps your weapon's defenses up, like melee and missile defense)", value = C.S.keep_combat ~= false },
 			ui.toggle{ id = "sift_auto", text = "Scan gear as it's picked up, for the Loot Sifter (armor, clothing, jewelry and weapons; dropped from the list when sold or given away)", value = C.S.sift_auto == true },
@@ -4354,7 +4356,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -4773,6 +4775,14 @@ on_changed = function(e)
 			elseif not R.on() then
 				C.say("%s is RynthAI's: it takes effect when RynthAI is your hunting engine.", name)
 			end
+		elseif id == "bb_color" then
+			-- Every window and Lil Brother drawn again in the colour chosen.
+			C.S.bb_color = tostring(e.value or "Blue")
+			C.save()
+			require("draw").theme(C.S.bb_color)
+			pcall(BUI.repaint_all)
+			pcall(LDR.changed)
+			C.say("Big Brother's colour: %s.", C.S.bb_color)
 		elseif id == "lil_drawn" then
 			-- Every window in Big Brother's own look, or in Pyreal's: declared again the other way.
 			local was, main_was = SUP.lil_open, SUP.main_open
@@ -4971,6 +4981,8 @@ build()
 local function arrive()
 	C.rest("settings")
 	if C.load() then
+		-- Your colour scheme for Big Brother's own look, before anything is drawn.
+		require("draw").theme(C.S.bb_color or "Blue")
 		T.known = false
 		member, picked_place, Q.chosen, picked_buff = nil, nil, nil, nil
 		M.loading, M.shown_set = false, nil

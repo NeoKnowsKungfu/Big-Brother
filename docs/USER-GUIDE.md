@@ -124,6 +124,10 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - Deposits every 5 minutes (was 90 seconds), and a busy server is tried again 30 seconds later, not 10.
 - Callouts know where to go: a loot step goes to its place first (Darsh), and a callout with no steps of its own is
   done from Where Things Are.
+- **Big Brother's colour** (Settings > Extra Settings): Blue, Red, Green, White, Purple, Orange, Teal, Pink or Gold
+  for Big Brother's own look; or its own look off, for Pyreal's usual windows.
+- Sliders follow the pointer when pressed and dragged (they went straight to 100%), with - and + either side and the
+  mouse wheel stepping them.
 - Hunting works from the first login: Pyreal's own switches left on from a RynthAI session (which stopped Tank's
   every heal, buff and fight) are turned off by themselves, and with RynthAI paused at login Tank covers for it.
 

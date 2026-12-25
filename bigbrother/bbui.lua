@@ -497,10 +497,10 @@ local function draw_number(n, x, y, w, h)
 	ctrl_label(n, x, y, w, h, lw)
 	local bx, bw = x + lw, w - lw
 	local bw2 = CTRL
-	local dn = { kind = "button", text = "−", enabled = n.enabled }
+	local dn = { kind = "button", text = "-", enabled = n.enabled }
 	box(bx, y, bw, h, n, "number")
 	cv:text_center(bx + bw / 2, mid_y(y, h), tostring(n.value or ""), FONT, COL.text)
-	cv:text_center(bx + bw2 / 2, mid_y(y, h), "−", FONT, is_hover(n, "num_dn") and COL.blue or COL.dim)
+	cv:text_center(bx + bw2 / 2, mid_y(y, h), "-", FONT, is_hover(n, "num_dn") and COL.blue or COL.dim)
 	cv:text_center(bx + bw - bw2 / 2, mid_y(y, h), "+", FONT, is_hover(n, "num_up") and COL.blue or COL.dim)
 	cv:rect(bx + bw2, y + 4, 1, h - 8, COL.line)
 	cv:rect(bx + bw - bw2, y + 4, 1, h - 8, COL.line)
@@ -521,7 +521,19 @@ local function draw_slider(n, x, y, w, h)
 	local lw = BU.label_room(n, w, cells(22))
 	ctrl_label(n, x, y, w, h, lw)
 	local vw = cells(7)
-	local tx, tw = x + lw, w - lw - vw
+	-- (25 Dec: − and + either side, a step each, as the number boxes have.)
+	local aw = 18
+	local ax, bx2 = x + lw, x + w - vw - aw
+	for _, a in ipairs({ { ax, "-", "sl_dn" }, { bx2, "+", "sl_up" } }) do
+		local hv = is_hover(n, a[3])
+		cv:rect(a[1], y + 3, aw - 2, h - 6, hv and COL.hover or COL.btn)
+		cv:outline(a[1], y + 3, aw - 2, h - 6, hv and COL.blue or COL.line)
+		cv:text_center(a[1] + (aw - 2) / 2, mid_y(y, h), a[2], FONT, enabled(n) and (hv and COL.blue or COL.text) or COL.faint)
+		if enabled(n) then
+			hit(a[1], y, aw - 2, h, n, a[3])
+		end
+	end
+	local tx, tw = x + lw + aw + 4, w - lw - vw - 2 * aw - 8
 	local cy = y + math.floor(h / 2)
 	cv:rect(tx, cy - 1, tw, 3, COL.bar_bg)
 	local f = slider_frac(n)
@@ -535,7 +547,7 @@ local function draw_slider(n, x, y, w, h)
 	cv:text_right(x + w - 2, mid_y(y, h, "mono"), vs, "mono", COL.text, 0.3)
 	n._track = { tx, tw }
 	if enabled(n) then
-		hit(tx - 5, y, tw + 10, h, n, "slider")
+		hit(tx - 4, y, tw + 8, h, n, "slider")
 	end
 end
 local function draw_list(n, x, y, w, h)
@@ -1016,7 +1028,7 @@ local function chrome(w, ww, hh)
 	tbtn("close", "✕", bx)
 	local dx = bx - 22
 	if w.spec.minimize then
-		tbtn("min", w.minimized and "+" or "−", dx)
+		tbtn("min", w.minimized and "+" or "-", dx)
 		dx = dx - 22
 	end
 	hit(0, 0, dx, TITLE_H, w, "title")
@@ -1283,11 +1295,14 @@ local function scroll_by(w, x, y, notches)
 	end
 	return false
 end
-local function set_slider(n, x)
+-- (`x` the pointer's, as Pyreal gives it, on the screen; the track is kept where it's drawn in the window. 25 Dec:
+-- the two were compared as they were, so a press anywhere on a slider was past its end: 100%, and no drag.)
+local function set_slider(n, x, w)
 	local t = n._track
 	if t == nil then
 		return
 	end
+	x = x - (w and w.rect and w.rect[1] or 0)
 	local f = math.max(0, math.min(1, (x - t[1] - 5) / math.max(1, t[2] - 10)))
 	local lo, hi, step = tonumber(n.min) or 0, tonumber(n.max) or 1, tonumber(n.step) or 1
 	local v = lo + f * (hi - lo)
@@ -1331,9 +1346,12 @@ local function click(w, h)
 			n.selected = h.extra
 			fire("ui.selected", { window = w.id, id = n.id, rows = { h.extra } })
 		end
-	elseif what == "num_dn" or what == "num_up" then
+	elseif what == "num_dn" or what == "num_up" or what == "sl_dn" or what == "sl_up" then
 		local step = tonumber(n.step) or 1
-		local v = (tonumber(n.value) or 0) + (what == "num_up" and step or -step)
+		local v = (tonumber(n.value) or tonumber(n.min) or 0) + ((what == "num_up" or what == "sl_up") and step or -step)
+		if step == math.floor(step) then
+			v = math.floor(v + 0.5)
+		end
 		if n.min then
 			v = math.max(tonumber(n.min), v)
 		end
@@ -1381,10 +1399,10 @@ local function on_input(w, e)
 				C.S.win_pos[w.id] = s
 			elseif d.what == "thumb" then
 				local t = d.extra
-				local f = (e.y - d.grab - t.y) / math.max(1, t.h - t.th)
+				local f = (e.y - (w.rect and w.rect[2] or 0) - d.grab - t.y) / math.max(1, t.h - t.th)
 				d.node._scroll = math.floor(math.max(0, math.min(1, f)) * math.max(0, t.total - t.shown) + 0.5)
 			elseif d.what == "slider" then
-				if set_slider(d.node, e.x) then
+				if set_slider(d.node, e.x, w) then
 					changed(w, d.node, d.node.value)
 				end
 			end
@@ -1432,13 +1450,14 @@ local function on_input(w, e)
 		elseif string.sub(h.what, 1, 6) == "thumb_" then
 			local t = h.extra
 			local top = h.node._scroll or 0
+			local ly = e.y - (w.rect and w.rect[2] or 0)
 			local ty = t.y + (t.h - t.th) * top / math.max(1, t.total - t.shown)
-			local grab = (e.y >= ty and e.y <= ty + t.th) and (e.y - ty) or t.th / 2
+			local grab = (ly >= ty and ly <= ty + t.th) and (ly - ty) or t.th / 2
 			w.drag = { what = "thumb", node = h.node, extra = t, grab = grab }
 			on_input(w, { kind = "move", x = e.x, y = e.y })
 		elseif h.what == "slider" then
 			w.drag = { what = "slider", node = h.node }
-			if set_slider(h.node, e.x) then
+			if set_slider(h.node, e.x, w) then
 				changed(w, h.node, h.node.value)
 			end
 		elseif h.what == "row" then
@@ -1479,6 +1498,16 @@ local function on_input(w, e)
 			click(w, h)
 		end
 	elseif k == "wheel" then
+		-- The wheel over a slider: a step a notch (up, higher).
+		local sh = find_hit(w, e.x, e.y)
+		if sh ~= nil and (sh.what == "slider" or sh.what == "sl_dn" or sh.what == "sl_up") then
+			local n, notches = sh.node, tonumber(e.wheel) or 0
+			if notches ~= 0 then
+				click(w, { node = n, what = notches > 0 and "sl_up" or "sl_dn" })
+				w.dirty = true
+			end
+			return
+		end
 		if scroll_by(w, e.x, e.y, tonumber(e.wheel) or 0) then
 			w.dirty = true
 		end
@@ -1649,6 +1678,15 @@ handle_meta.__index = {
 -- A change made while no frame is due: drawn at the next of Big Brother's ticks (or at once from a click).
 function BU.soon(w)
 	due[w.id] = w
+end
+-- Every open window drawn again (a new colour scheme).
+function BU.repaint_all()
+	for id, w in pairs(BU.wins) do
+		if w.open then
+			w.dirty = true
+			due[id] = w
+		end
+	end
 end
 function BU.tick()
 	local any = false

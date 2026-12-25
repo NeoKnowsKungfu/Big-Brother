@@ -41,7 +41,7 @@ function VW.open()
 		return
 	end
 	shown = {}
-	local kids = { id = "vitalswin", title = "Vitals", width = 90, height = 42, resizable = true }
+	local kids = { id = "vitalswin", title = "Vitals", width = 116, height = 42, resizable = true }
 	local function add(n)
 		kids[#kids + 1] = n
 	end

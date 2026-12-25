@@ -20,6 +20,48 @@ DR.COL = {
 	health = { 190, 58, 58, 255 }, stamina = { 196, 150, 46, 255 }, mana = { 44, 120, 220, 255 }, bar_bg = { 22, 28, 36, 255 },
 }
 
+-- Colour schemes (Settings > Extra Settings, Big Brother's colour), as RynthAI lets you choose its own: what's
+-- live, selected and outlined is drawn in the chosen colour; panels stay near-black, health red, mana blue. The
+-- look's colours are changed in place, so every window and Lil Brother has them at its next drawing.
+DR.THEMES = {
+	{ "Blue", { 64, 166, 255 } }, { "Red", { 236, 76, 76 } }, { "Green", { 84, 206, 120 } }, { "White", { 226, 230, 236 } },
+	{ "Purple", { 170, 110, 255 } }, { "Orange", { 255, 146, 52 } }, { "Teal", { 48, 200, 196 } }, { "Pink", { 255, 102, 178 } },
+	{ "Gold", { 232, 190, 72 } },
+}
+DR.THEME_NAMES = {}
+for _, t in ipairs(DR.THEMES) do
+	DR.THEME_NAMES[#DR.THEME_NAMES + 1] = t[1]
+end
+DR.theme_name = "Blue"
+local function mix(dst, acc, k, base)
+	for i = 1, 3 do
+		dst[i] = math.max(0, math.min(255, math.floor((base or 0) + acc[i] * k + 0.5)))
+	end
+end
+-- Answers whether the scheme changed.
+function DR.theme(name)
+	local acc = nil
+	for _, t in ipairs(DR.THEMES) do
+		if t[1] == name then
+			acc = t[2]
+		end
+	end
+	if acc == nil then
+		name, acc = "Blue", DR.THEMES[1][2]
+	end
+	local was = DR.theme_name
+	DR.theme_name = name
+	local c = DR.COL
+	mix(c.blue, acc, 1)
+	mix(c.blue_dim, acc, 0.44)
+	mix(c.select, acc, 0.31)
+	mix(c.press, acc, 0.34)
+	mix(c.hover, acc, 0.07, 18)
+	mix(c.line, acc, 0.15, 30)
+	mix(c.line_hi, acc, 0.22, 44)
+	return was ~= name
+end
+
 -- A "#RRGGBB" color as the look's: Big Brother's own colors (main.lua's GOOD, WARN, BAD, DIM, ACCENT) brought over.
 local NAMED = {
 	["#7CD992"] = DR.COL.green, ["#F0C955"] = DR.COL.amber, ["#F0736A"] = DR.COL.red, ["#A8A29A"] = DR.COL.dim,

@@ -2831,9 +2831,36 @@ do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h
  if vh then press(mw,vh);pump(4) end
  local vw=BUt.wins.vitalswin;ok(vw and vw.open and IMt.has(vw.num),"drawn windows: the Vitals window opened from its button, drawn too")
  if vw and os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals.bin") end
+ -- 25 Dec: a slider pressed went to 100% (the pointer's place on the screen taken as its place in the window), and
+ -- couldn't be dragged; and none had − and + beside it.
+ do local sh=nil;for _,h in ipairs(vw and vw.hits or {}) do if h.what=="slider" and h.node.min~=nil and (h.node.max or 0)>(h.node.min or 0) then sh=h;break end end
+  ok(sh~=nil,"sliders: one in the Vitals window")
+  if sh then local n=sh.node;local lo,hi=tonumber(n.min),tonumber(n.max);local y=sh.y+sh.h/2
+   local function at(f) return sh.x+4+5+f*(sh.w-8-10) end
+   local seen={};local function heard(e) if e.id==n.id then seen[#seen+1]=e.value end end;C.on("ui.changed",heard)
+   fire("ui.immediate.input",{window=vw.num,kind="move",x=at(0.25),y=y});fire("ui.immediate.input",{window=vw.num,kind="down",x=at(0.25),y=y,button="left"});pump(1)
+   local v1=tonumber(n.value);ok(v1 and math.abs((v1-lo)/(hi-lo)-0.25)<0.06,"sliders: pressed a quarter along: a quarter, not 100%: "..tostring(v1).." of "..lo.."-"..hi)
+   fire("ui.immediate.input",{window=vw.num,kind="move",x=at(0.75),y=y});pump(1);fire("ui.immediate.input",{window=vw.num,kind="up",x=at(0.75),y=y,button="left"});pump(2)
+   local v2=tonumber(n.value);ok(v2 and math.abs((v2-lo)/(hi-lo)-0.75)<0.06,"sliders: dragged to three quarters: "..tostring(v2))
+   ok(#seen>=1 and tonumber(seen[#seen])==v2,"sliders: Big Brother hears the value (ui.changed): "..tostring(seen[#seen]))
+   local dn,up=hitof(vw,n.id,"sl_dn"),hitof(vw,n.id,"sl_up");ok(dn and up,"sliders: − and + either side")
+   if dn then press(vw,dn);ok(tonumber(n.value)==v2-(tonumber(n.step) or 1),"sliders: − a step down: "..tostring(n.value)) end
+   if up then press(vw,up);press(vw,up);ok(tonumber(n.value)==v2+(tonumber(n.step) or 1),"sliders: + a step up: "..tostring(n.value)) end
+   local v3=tonumber(n.value);fire("ui.immediate.input",{window=vw.num,kind="wheel",x=at(0.5),y=y,wheel=-1});pump(1);ok(tonumber(n.value)==v3-(tonumber(n.step) or 1),"sliders: the wheel steps it")
+   if vw and os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals2.bin") end
+  end end
  -- Where Things Are, drawn.
  do require("quests").chosen="hellbovines";click("daily_where");pump(8);local ww=BUt.wins.where;ok(ww and ww.open and IMt.has(ww.num),"drawn windows: Where Things Are drawn")
   if ww and os.getenv("WINDUMP") then dumpw(ww,os.getenv("WINDUMP").."/where.bin") end;fire("ui.closed",{window="where"});pump(2) end
+ -- 25 Dec: Big Brother's colour (Settings > Extra Settings), as RynthAI lets you choose its own.
+ do local DRc=require("draw");local blue={DRc.COL.blue[1],DRc.COL.blue[2],DRc.COL.blue[3]}
+  ok(N("bb_color") and #N("bb_color").options>=6,"colours: a choice of Big Brother's colour")
+  fire("ui.changed",{window="main",id="bb_color",value="Red"});pump(6)
+  ok(C.S.bb_color=="Red" and DRc.COL.blue[1]>200 and DRc.COL.blue[3]<100,"colours: Red: what was blue is red")
+  ok(DRc.color("#8FC7F0")==DRc.COL.blue,"colours: and the labels in Big Brother's own blue with it")
+  if os.getenv("WINDUMP") then dumpw(vw,os.getenv("WINDUMP").."/vitals-red.bin") end
+  fire("ui.changed",{window="main",id="bb_color",value="Purple"});pump(6);ok(DRc.COL.blue[3]>200 and DRc.COL.blue[1]>120 and DRc.COL.blue[2]<130,"colours: Purple")
+  fire("ui.changed",{window="main",id="bb_color",value="Blue"});pump(6);ok(math.abs(DRc.COL.blue[1]-blue[1])<3 and math.abs(DRc.COL.blue[3]-blue[3])<3,"colours: back to Blue") end
  -- RynthAI chosen: its note drawn too, whole.
  do local oe=C.S.engine;C.S.engine=require("rynth").TANK;fire("ui.changed",{window="main",id="engine",value=require("rynth").RYNTH});pump(8)
   local nw=BUt.wins.rynth_note;ok(nw and nw.open and IMt.has(nw.num),"drawn windows: RynthAI chosen: its note drawn")
