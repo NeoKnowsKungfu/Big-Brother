@@ -850,7 +850,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   kill and collect steps to Hunt. Lazy Mode hands a daily in to Hand in to when it's set. A loot step now goes to
   its place before looking for the corpse (it waits up to 30 seconds there for one), and the new step
   `grab <Item> [from <Monster>] [@ place]` takes an item lying there or off a corpse.
-  `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in). A `portal` step
+  `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in).
+  `task <Monster>[/<other>...] @ place` hunts a kill task you've been given until the game says it's done (by the
+  game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
+  a quest so a loop knows when it's ready. A `portal` step
   can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back

@@ -2817,6 +2817,20 @@ do local CO=require("callouts");local QSb=require("qscript");local Vb=require("t
  ok(res==nil,"clear: goes on while a Falatacot is about");fal=false;pump(8);ok(res and res[1]==true,"clear: done once none is left: "..tostring(res and res[2]))
  res=nil;task.spawn(function() res={QSb.DO.clear({op="clear",a="Falatacot",line="clear Falatacot"})} end);pump(14);ok(res and res[1]==false and tostring(res[2]):find("no Falatacot here",1,true),"clear: none there at all: given up: "..tostring(res and res[2]))
  game.world.find=ofind;QSb.CLEAR_GONE,QSb.CLEAR_NONE,QSb.CLEAR_MOST=og,on_,om end
+-- 25 Dec: "Lets turn this into a custom loop please since there are 6 repeatable kill tasks there": the Rynthid
+-- Infested Plains' kill tasks as quest scripts (talk, task until the game says it's done, talk), and a loop of them.
+do local QSr,LPr,WHr=require("qscript"),require("loops"),require("where")
+ QSr.load();local lp=LPr.rynthid_run();ok(#lp.items==6 and lp.on==false and lp.when=="ready","Rynthid loop: six kill tasks, off until turned on, when every one is ready")
+ local all=true;for _,n in ipairs(lp.items) do local how,sc=LPr.resolve(n);all=all and how=="script" and sc.steps[2].op=="talk" and sc.steps[3].op=="task" and sc.steps[4].op=="talk" end;ok(all,"Rynthid loop: each one a quest script: talk, task, talk")
+ local _,rb=LPr.resolve("Kill: Rynthid Rare Boss");ok(#QSr.timers_of(rb)==2 and rb.steps[2].a=="Hernd","Rare Boss: Hernd, and the game's timers named")
+ local oc=C.S.loops;C.S.loops={list={{name="Mine",items={"x"},hours=20}}};local c=LPr.cfg();ok(#c.list==2 and c.list[2].name=="Rynthid kill tasks","Rynthid loop: added to loops you already have, once");LPr.cfg();ok(#C.S.loops.list==2,"and only once");C.S.loops=oc
+ local owalk=QSr.walk;QSr.walk=function() return true end;local og,om=QSr.TASK_SILENT,QSr.TASK_MOST;QSr.TASK_SILENT=8
+ local res=nil;task.spawn(function() res={QSr.DO.task({op="task",a="Rare/Boss/Berserker/Ravager/Aspect",line="t"})} end);pump(3)
+ fire("chat.line",{text="You have killed 1 Rynthid Minions! You must kill 25 to complete your task.",kind="default"});pump(2);ok(res==nil,"task: another task's count doesn't end it")
+ WHr.pending={many="Rynthid Rare Bosses",monster="Rynthid Rare Boss"}
+ fire("chat.line",{text="You have killed 1 Rynthid Rare Bosses! Your task is complete!",kind="default"});pump(3);ok(res and res[1]==true and WHr.pending==nil,"task: done when the game says so, and handed in by the script, not again by Where Things Are: "..tostring(res and res[2]))
+ res=nil;task.spawn(function() res={QSr.DO.task({op="task",a="Slayer",line="t"})} end);pump(12);ok(res and res[1]==false and tostring(res[2]):find("no kill count",1,true),"task: no count from the game: given up (not given, or on its timer): "..tostring(res and res[2]))
+ QSr.walk,QSr.TASK_SILENT,QSr.TASK_MOST=owalk,og,om;WHr.pending=nil end
 -- 25 Dec: "someone said books and I did portal recall to the drop... then it started running 20km to eastham". A
 -- portal step (and any trip by a portal) where you already are where it leaves you: nothing to take.
 do local Vb,Pb,QSb=require("travel"),require("portals"),require("qscript")

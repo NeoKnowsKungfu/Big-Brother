@@ -1556,6 +1556,114 @@ function DO.portal(s)
 	end
 	return ok, why
 end
+-- task <Monster words>[/<other words>...] @ place: a kill task you've been given, hunted at its place until the
+-- game says it's done ("You have killed 25 Rynthid Minions! Your task is complete"), counted by the game's own lines,
+-- not by corpses: every monster there is fought (a task counts several kinds, as the Rynthid Rare Boss task's
+-- Berserkers, Ravagers and Aspects). Done at once if the game already said that task was done since its giver gave it
+-- (the talk step just before). No count from the game in QS.TASK_SILENT seconds: given up (the task wasn't given,
+-- or on its timer). An hour at most. The script hands it in itself (Where Things Are's own hand-in is let go).
+QS.TASK_SILENT, QS.TASK_MOST = 600, 3600
+local function task_words(a)
+	local out = {}
+	for w in string.gmatch(string.lower(a or ""), "[^/]+") do
+		w = string.gsub(w, "^%s*(.-)%s*$", "%1")
+		w = string.gsub(w, "s$", "")
+		if w ~= "" then
+			out[#out + 1] = w
+		end
+	end
+	return out
+end
+local function task_named(words, name)
+	local n = string.lower(name or "")
+	for _, w in ipairs(words) do
+		if string.find(n, w, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+QS.task_line = nil
+C.on("chat.line", function(e)
+	if QS.task_line == nil then
+		return
+	end
+	local t = QS.task_line
+	local okZ, Z = pcall(require, "lazy")
+	if not okZ or (Z.spoken and Z.spoken(e, e.text or "")) then
+		return
+	end
+	local k, name, all, done = Z.progress(string.gsub(e.text or "", "%s+$", ""))
+	if k ~= nil and task_named(t.words, name) then
+		t.heard, t.k, t.all, t.name = os.clock(), k, all, name
+		t.done = done or (all ~= nil and k >= all)
+	end
+end)
+function DO.task(s)
+	local words = task_words(s.a)
+	if #words == 0 then
+		return false, "no monsters named in: " .. s.line
+	end
+	local t = { words = words, began = os.clock() }
+	QS.task_line = t
+	if s.at ~= nil and not QS.inside_of(s.at) then
+		local ok, why = QS.walk(s.at, nil, s.a)
+		if not ok then
+			QS.task_line = nil
+			return false, why
+		end
+	end
+	say("hunting here for the kill task (%s) until the game says it's done.", s.a)
+	QS.hunting = true
+	T().ask("bb_do", { what = "hunt" })
+	local why = nil
+	while not QS.stopping and QS.give_up == nil and not t.done do
+		task.sleep(1000)
+		local quiet = os.clock() - (t.heard or t.began)
+		if t.heard == nil and quiet >= QS.TASK_SILENT then
+			why = string.format("no kill count for %s from the game in %d minutes (the task wasn't given, or it's on its timer)", s.a, math.floor(QS.TASK_SILENT / 60))
+			break
+		elseif os.clock() - t.began >= QS.TASK_MOST then
+			why = string.format("%s: %s of %s after an hour", s.a, tostring(t.k or 0), tostring(t.all or "?"))
+			break
+		end
+		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - t.began > 20 then
+			T().ask("bb_do", { what = "hunt" })
+		end
+	end
+	QS.task_line = nil
+	T().ask("bb_do", { what = "monitor" })
+	QS.hunting = false
+	if t.done then
+		-- (Handed in by the script's next step, not again by Where Things Are.)
+		pcall(function()
+			local WH = require("where")
+			if WH.pending ~= nil and task_named(words, WH.pending.many or WH.pending.monster) then
+				WH.pending = nil
+			end
+		end)
+		say("kill task done: %s %s.", tostring(t.k or ""), tostring(t.name or s.a))
+		return true
+	end
+	return false, why or QS.give_up or "stopped"
+end
+-- timer <name>[, <name>...]: the game's own timers for this quest (as /myquests names them), so a loop knows when
+-- it's ready. Nothing to do when run.
+function DO.timer(s)
+	return true
+end
+-- The timers a script names (its timer lines).
+function QS.timers_of(sc)
+	local out = {}
+	for _, st in ipairs(sc and sc.steps or {}) do
+		if st.op == "timer" then
+			for f in string.gmatch(st.a or "", "[^,%s]+") do
+				out[#out + 1] = f
+			end
+		end
+	end
+	return out
+end
 -- clear <Monster words> [@ place]: hunts them until none is left about (a boss fight a whole crowd is in, as the Books
 -- event's Falatacot in Patriarch's Valley): done once none has been in sight for CLEAR_GONE seconds after one was;
 -- none seen at all in CLEAR_NONE seconds, or half an hour gone, it's given up.

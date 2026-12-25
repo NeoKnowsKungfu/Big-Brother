@@ -27,6 +27,19 @@ function L.coin_run()
 	return { name = "Coin run: tusks and pincers", items = items, hours = 20, on = false }
 end
 
+-- The Rynthid Infested Plains' six kill tasks (Marcus, Ranulf, Hernd, Rhys, Sylvanus and Wido, at 61.6S 63.3W):
+-- each taken, hunted on the plains until the game says it's done, and handed in, one after another. Level 180+,
+-- 20-hour timers. (25 Dec: asked for as a loop.) Off until you turn it on.
+L.RYNTHID = { "Kill: Rynthid Minions", "Kill: Rynthid Ragers", "Kill: Rynthid Rare Boss", "Kill: Rynthid Rifts",
+	"Kill: Rynthid Slayers", "Kill: Rynthid Sorcerers" }
+function L.rynthid_run()
+	local items = {}
+	for i, n in ipairs(L.RYNTHID) do
+		items[i] = n
+	end
+	return { name = "Rynthid kill tasks", items = items, hours = 20, when = "ready", market = false, on = false }
+end
+
 function L.cfg()
 	local c = C.S.loops
 	if type(c) ~= "table" then
@@ -34,6 +47,17 @@ function L.cfg()
 		C.S.loops = c
 	end
 	c.list = c.list or {}
+	-- (Added once: the Rynthid kill tasks' loop, for those who had loops before it.)
+	if not c.rynthid_added then
+		c.rynthid_added = true
+		local have = false
+		for _, lp in ipairs(c.list) do
+			have = have or lp.name == "Rynthid kill tasks"
+		end
+		if not have then
+			c.list[#c.list + 1] = L.rynthid_run()
+		end
+	end
 	return c
 end
 
@@ -117,6 +141,13 @@ function L.pickup_left(sc)
 	local flag = sc ~= nil and C.S.quest_flag and C.S.quest_flag[sc.name] or nil
 	if flag ~= nil then
 		local left = require("quests").flag_left(flag)
+		if left ~= nil then
+			return left
+		end
+	end
+	-- Timers the script names itself (a kill task's /myquests names).
+	for _, f in ipairs(require("qscript").timers_of(sc)) do
+		local left = require("quests").flag_left(f)
 		if left ~= nil then
 			return left
 		end

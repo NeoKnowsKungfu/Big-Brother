@@ -357,3 +357,43 @@ give Hive Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
 @@ Pincer: Hive Warrior Pincer
 collect Hive Warrior Pincer x1 from Olthoi Hive Warrior @ 0x586E0109 190.00 -200.01 -47.94
 give Hive Warrior Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+# The Rynthid Infested Plains' kill tasks (level 180+, every 20 hours): the giver at 61.6S 63.3W, the task hunted on the
+# plains (62.5S 64.9W, where the Rynthid masks drop too) until the game says it's done, then handed in. Givers' places
+# from the ACEmulator project's world data; the tasks from the Asheron's Call Community Wiki. (The "Rynthid kill tasks" loop.)
+
+@@ Kill: Rynthid Minions
+timer KillTaskRynthidMinions0813, KillTaskRynthidMinionsCompleted0813
+talk Marcus @ 0x30320014 63.47 94.57 132.03
+task Rynthid Minion @ 62.5S 64.9W
+talk Marcus @ 0x30320014 63.47 94.57 132.03
+
+@@ Kill: Rynthid Ragers
+timer KillTaskRynthidRagers0813, KillTaskRynthidRagerCompleted0813
+talk Ranulf @ 0x30320014 56.33 94.04 132.03
+task Rager/Raging @ 62.5S 64.9W
+talk Ranulf @ 0x30320014 56.33 94.04 132.03
+
+@@ Kill: Rynthid Rare Boss
+timer KillTaskRynthidRares0813, KillTaskRynthidRaresCompleted0813
+talk Hernd @ 0x30320014 66.37 74.44 132.00
+task Rare/Boss/Berserker/Ravager/Aspect @ 62.5S 64.9W
+talk Hernd @ 0x30320014 66.37 74.44 132.00
+
+@@ Kill: Rynthid Rifts
+timer KillTaskRynthidRifts0813, KillTaskRynthidRiftCompleted0813
+talk Rhys @ 0x30320014 54.72 74.93 132.03
+task Rift @ 62.5S 64.9W
+talk Rhys @ 0x30320014 54.72 74.93 132.03
+
+@@ Kill: Rynthid Slayers
+timer KillTaskRynthidSlayers0813, KillTaskRynthidSlayerCompleted0813
+talk Sylvanus @ 0x30320014 59.81 94.02 132.03
+task Slayer @ 62.5S 64.9W
+talk Sylvanus @ 0x30320014 59.81 94.02 132.03
+
+@@ Kill: Rynthid Sorcerers
+timer KillTaskRynthidSorcerers0813, KillTaskRynthidSorcererCompleted0813
+talk Wido @ 0x30320014 59.76 74.06 132.03
+task Sorcerer @ 62.5S 64.9W
+talk Wido @ 0x30320014 59.76 74.06 132.03
