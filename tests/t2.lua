@@ -3481,5 +3481,14 @@ ok(through[1]=="Graveyard","Go There: Misery of Magic by the Graveyard portal ("
 fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(5);click("rd_go");pump(5)
 ok(through[2]=="Treasure Vault","Go There: the Treasure Vault through its own portal ("..tostring(through[2])..")")
 QSx.DO.portal,V.portal_called,game.player_int=op,opc,oe end
+-- 26 Dec 07:59 (screenshot): "You qual..." cut off, Whys starting "; asks level 180", and nothing about a place
+-- clicked: the column fits, no empty parts, and the place's notes show under the list.
+do local oe=game.player_int;game.player_int=function(k) if k==390 then return 2 end end;ME.level=250
+click("rd_where");pump(60);local bad=nil;local idx=nil
+for i,r in ipairs(N("rd_rows").rows) do local n=type(r[1])=="table" and r[1].text or r[1];if n:find("^Conquest: ") then if tostring(r[4]):find("^; ") then bad=n end;if n=="Conquest: Misery of Magic" then idx=i end end end
+ok(bad==nil,"ready: no Conquest Why starts with an empty part ("..tostring(bad)..")")
+fire("ui.selected",{id="rd_rows",rows={idx}});pump(10);local fx={};for _,r in ipairs(N("rd_fix").rows) do fx[#fx+1]=type(r[1])=="table" and r[1].text or r[1] end;fx=table.concat(fx," ")
+ok(fx:find("Graveyard",1,true) and fx:find("Go There",1,true),"ready: a Conquest place clicked shows its notes and Go There: "..fx:sub(1,160))
+game.player_int=oe end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

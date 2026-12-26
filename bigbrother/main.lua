@@ -726,7 +726,7 @@ local PAGES = {
 				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }, { "rd_go", "Go There" }),
 				label("rd_head", ACCENT),
 				label("rd_me", DIM),
-				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 9 },
+				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 13 },
 					{ title = "Why", grow = 5 } }, rows = {}, height = 10 },
 				ui.list{ id = "rd_fix", columns = { { title = "What would help most", grow = 1 } }, rows = {}, height = 4 },
 				hint("The monsters' figures are retail's (the game's world data); Conquest may have changed some, and its own places and creatures aren't in it: stand among them and press Monsters Around Me. What a monster really does to you on Conquest is kept as you fight it, and counts over the estimate once there's enough. Read My Armor appraises what you wear (its armor and protections, banes counted); your protection spells and augmentations are read as they are now, so buff first. Damage ratings aren't readable, so yours are left out.")),
@@ -1974,6 +1974,23 @@ function SUP.rd_run(what)
 		SUP.rd_busy = false
 	end)
 end
+-- A Conquest place's Why: what it pays, its UCM rule, what it asks, with nothing empty between them.
+function SUP.rd_why(g, needs)
+	local parts = {}
+	if g.rates ~= nil and g.rates ~= "" then
+		parts[#parts + 1] = g.rates
+	end
+	if g.ucm then
+		parts[#parts + 1] = "UCM: one spawn"
+	end
+	if needs ~= nil and #needs > 0 then
+		parts[#parts + 1] = "asks " .. table.concat(needs, ", ")
+	end
+	if #parts == 0 then
+		parts[1] = (G.wrap(g.note or "", 90)[1] or "")
+	end
+	return table.concat(parts, "; ")
+end
 -- Go There (Ready for it?): to the place picked in the list (Where Should I Fight?, or a Conquest place Checked).
 -- Through its portal when Big Brother knows it (learned, or the game's own data), else by the portal the guide says
 -- leads there, else to where the guide puts it.
@@ -2074,7 +2091,19 @@ function SUP.rd_refresh()
 			rows[#rows + 1] = { p.area.name, tostring(p.level), { text = SUP.RD.VERDICTS[p.rate], color = COL[p.rate] },
 				(at ~= "" and at or "") .. (p.xp > 0 and ((at ~= "" and "; " or "") .. "up to " .. xp .. " xp a kill") or "") }
 		end
-		fix[1] = { "Type one into Check to see its monsters one by one (a Conquest place: what it asks and pays)." }
+		-- A Conquest place clicked: about it, as Check says, under the list.
+		local cg = SUP.rd_target()
+		if cg ~= nil then
+			for _, l in ipairs(G.wrap(cg.note or "", 110)) do
+				fix[#fix + 1] = { l }
+			end
+			if cg.weapon ~= nil then
+				fix[#fix + 1] = { "Fight with: " .. cg.weapon }
+			end
+			fix[#fix + 1] = { { text = "Go There takes you there.", color = ACCENT } }
+		else
+			fix[1] = { "Click a place, then Go There. Type one into Check to see its monsters one by one (a Conquest place: what it asks and pays)." }
+		end
 		-- Conquest's own places first: the game's data doesn't have them.
 		local cqrows = {}
 		for _, p in ipairs(SUP.RD.conquest or {}) do
@@ -2088,7 +2117,7 @@ function SUP.rd_refresh()
 			end
 			cqrows[#cqrows + 1] = { "Conquest: " .. g.name, p.level > 0 and tostring(p.level) or "-",
 				p.lacks == nil and { text = "You qualify", color = GOOD } or { text = "Needs " .. p.lacks, color = DIM },
-				(g.rates or "") .. (g.ucm and ((g.rates and "; " or "") .. "UCM: one spawn") or "") .. (#needs > 0 and ("; asks " .. table.concat(needs, ", ")) or "") }
+				SUP.rd_why(g, needs) }
 		end
 		for i = #cqrows, 1, -1 do
 			table.insert(rows, 1, cqrows[i])
@@ -4711,6 +4740,8 @@ C.on("ui.selected", function(e)
 		shown["main.members.selected"] = row
 	elseif e.id == "rd_rows" then
 		SUP.rd_pick = row
+		shown["main.rd_rows.selected"] = row
+		SUP.RD.changed = true
 	elseif e.id == "guide" then
 		picked_guide = guide_list[row or 0]
 		shown["main.guide.selected"] = row
