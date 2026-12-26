@@ -932,8 +932,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
   Save. Darsh goes by the **Lifestone Recall spell** (to where you linked, right outside Aimaru Fort; not
   /ls, which takes you to the lifestone you're attuned to): `recall spell`, his finger from his body, then to
-  Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, fights the Falatacot
-  in the valley until none is left (`clear Falatacot`), then talks to Captain Tulmada for the reward. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
+  Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, jumps down off the
+  cliff into the valley and fights the ritual's three bosses (Kazyk Ri, Minik Ra and Nivinizk T'thuunixis) until
+  none is left (`clear T'thuunixis @ 59.2N 10.3W`), then talks to Captain Tulmada for the reward. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.

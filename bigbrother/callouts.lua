@@ -12,11 +12,15 @@ CO.changed = true
 -- lifestone), his finger from his body, then to Vovran.
 local DARSH = "recall spell; loot Darshmaul's Finger from Darshmaul @ 34.1S 80.7E; give Darshmaul's Finger > Vovran @ 33.4S 72.8E"
 CO.DARSH = DARSH
--- Books (T'thuun's summoning, in Patriarch's Valley): the valley's portal by Eastham's Meeting Hall (17.6N 63.5E), the
--- Falatacot fought in the valley below the cliff until none is left, then Captain Tulmada, by where the portal leaves
--- you, gives the reward (he stays only a short while after). (25 Dec, from Kenneth and the wiki's Summoning T'thuun.)
-local BOOKS = "portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"
+-- Books (T'thuun's summoning, in Patriarch's Valley): the valley's portal by Eastham's Meeting Hall (17.6N 63.5E), then
+-- down off the cliff the portal leaves you on, into the valley (59.2N 10.3W, where you fought them on 26 Dec), to kill
+-- the ritual's three bosses, Kazyk Ri, Minik Ra and Nivinizk T'thuunixis (their names share "T'thuunixis"), then Captain
+-- Tulmada gives the reward (he stays only a short while after). 26 Dec 06:38: the old steps fought "Falatacot", which
+-- no monster there is called, and never left the cliff ("I just stand at the drop").
+local BOOKS = "portal Patriarch's Valley; clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"
 CO.BOOKS = BOOKS
+-- The steps Books had before, put right in callouts saved with them.
+CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"] = true }
 
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
 CO.DEFAULTS = {
@@ -64,11 +68,11 @@ function CO.cfg()
 			end
 		end
 	end
-	-- (A Books callout with no steps of its own gets the valley's.)
-	if not c.books_steps then
-		c.books_steps = true
+	-- (A Books callout with no steps of its own gets the valley's; one with Big Brother's old steps, the new ones.)
+	if not c.books_steps2 then
+		c.books_steps, c.books_steps2 = true, true
 		for _, r in ipairs(c.rules) do
-			if r.daily == "thuun" and (r.steps or "") == "" then
+			if r.daily == "thuun" and ((r.steps or "") == "" or CO.OLD_BOOKS[r.steps]) then
 				r.steps = BOOKS
 			end
 		end

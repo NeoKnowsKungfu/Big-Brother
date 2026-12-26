@@ -2848,7 +2848,10 @@ do local CO=require("callouts");local QSb=require("qscript");local Vb=require("t
  local oc=C.S.callouts;C.S.callouts={on=true,channels="General",rules={{name="Books",words="books",daily="thuun",steps="",on=true}}}
  ok(CO.cfg().rules[1].steps==CO.BOOKS,"Books: a callout with no steps of its own gets the valley's")
  C.S.callouts={on=true,channels="General",rules={{name="Books",words="books",daily="thuun",steps="talk Somebody",on=true}}};ok(CO.cfg().rules[1].steps=="talk Somebody","Books: steps of yours are kept")
- local sc=CO.script({name="Books",steps=CO.BOOKS});ok(sc and sc.steps[1].op=="portal" and sc.steps[1].a=="Patriarch's Valley" and sc.steps[2].op=="clear" and sc.steps[2].a=="Falatacot" and sc.steps[3].op=="talk" and sc.steps[3].a=="Captain Tulmada","Books: portal, clear, talk")
+ local sc=CO.script({name="Books",steps=CO.BOOKS});ok(sc and sc.steps[1].op=="portal" and sc.steps[1].a=="Patriarch's Valley" and sc.steps[2].op=="clear" and sc.steps[2].a=="T'thuunixis" and sc.steps[2].at~=nil and sc.steps[3].op=="talk" and sc.steps[3].a=="Captain Tulmada","Books: portal, clear the T'thuunixis down in the valley, talk")
+ -- 26 Dec 06:38: "I just stand at the drop ... its still not the mob I need to kill": saved with the old steps, put right.
+ C.S.callouts={on=true,channels="General",books_steps=true,rules={{name="Books",words="books",daily="thuun",steps="portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada",on=true}}}
+ ok(CO.cfg().rules[1].steps==CO.BOOKS and CO.BOOKS:find("clear T'thuunixis @ 59.2N 10.3W",1,true),"Books: a callout saved with the old steps (Falatacot, from the cliff) gets the new ones")
  C.S.callouts=oc
  local opc,obp=Vb.portal_called,Vb.by_portal;local took=nil;Vb.portal_called=function() return nil end;Vb.by_portal=function(k) took=k;return true end
  local okp=false;task.spawn(function() okp=QSb.DO.portal({op="portal",a="Patriarch's Valley",line="portal Patriarch's Valley"}) end);pump(3)
