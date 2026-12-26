@@ -3271,5 +3271,16 @@ ok(done and now-t0<=15,"fight: Tank idle with monsters only behind walls: over i
 tankst="Fighting";nav.sight=function() return true end;t0=now;done=false;task.spawn(function() QSx.fight("blocked",true) end);for i=1,40 do now=now+1;pump(1);if not QSx.fighting then break end end
 ok(not QSx.fighting and now-t0<=24,"fight to get past: over after 20 s even with more about: "..(now-t0).." s")
 nav.sight=onav;game.world.first=ofi2;require("core").ask_tank,require("tank").ask,game.world.find=oat,ot,of end
+-- 26 Dec 00:42, Tusker Honeycombs: hunting by the dungeon's exit, its Surface not seen yet, the walk went straight out
+-- through it. The exit as a spot is a portal, known or not: every walk there stops 15 m short.
+do local QSx=require("qscript");local V=require("travel");local oto,ow,opos=V.to,QSx.walk,POS
+local exitp={cell=0x5A49011F,x=100,y=-100,z=-12}
+local sp=QSx.as_portal and QSx.as_portal(exitp) or exitp
+local near=QSx.arrive_within(sp);ok(near>=15,"exit as the spot: kept 15 m off, even unseen: "..tostring(near))
+POS={cell=0x5A49011F,x=40,y=-100,z=-12};local reached=nil
+V.to=function(place,stop) for x=40,100,1 do POS={cell=0x5A49011F,x=x,y=-100,z=-12};if stop and stop() then reached=x;return true end end;reached=100;return true end
+local okw;task.spawn(function() okw=QSx.walk(sp,function() return QSx.dist(game.player.position,sp)<=near end,"Assailer") end);pump(10)
+ok(reached~=nil and reached<=86,"exit as the spot: the walk stops short of the portal, not in it: stopped at "..tostring(reached))
+V.to,POS=oto,opos end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

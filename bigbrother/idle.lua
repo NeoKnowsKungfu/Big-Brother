@@ -187,7 +187,13 @@ function IW.look()
 		C.say("Big Brother: nothing has happened for %d seconds (%s), and it isn't waiting on respawns; getting it going again.", secs, what)
 		IW.last_action = "unstuck, and the hunt started again"
 		C.spawn("idle", function()
-			pcall(function() require("step").unstick() end)
+			-- (Never a step back or aside by the dungeon's exit: that walked you out through it.)
+			local QSn = require("qscript")
+			local sp, p = QSn.step_spot, game.player.position
+			local by_exit = sp ~= nil and sp.portal and p ~= nil and QSn.dist(sp, p) <= QSn.PORTAL_KEEP + 10
+			if not by_exit then
+				pcall(function() require("step").unstick() end)
+			end
 			if QS.running ~= nil and QS.step_spot ~= nil then
 				QS.rewalk = true
 				IW.last_action = "unstuck, and the quest step's walk to its spot again"

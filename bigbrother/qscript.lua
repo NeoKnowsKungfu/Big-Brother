@@ -431,11 +431,23 @@ end
 -- Cavern: the Goldenback tusk's hunting spot was the Surface portal's own; the walk's guard stops short only of a
 -- portal on the way, not the one it's going to, so every walk there went through it and out of the dungeon.)
 function QS.arrive_within(at, plain)
+	-- (A dungeon's exit as the spot is a portal, known or not: 26 Dec 00:42, Tusker Honeycombs, its Surface not seen
+	-- yet when the walk was planned, so nothing kept you off it, and you walked straight out through it.)
+	if type(at) == "table" and at.portal then
+		return math.max(plain or 8, QS.PORTAL_KEEP), { name = "the dungeon's exit", at = at }
+	end
 	local p = QS.portal_near(at, 6)
 	if p ~= nil then
 		return math.max(plain or 8, QS.PORTAL_KEEP), p
 	end
 	return plain or 8, nil
+end
+-- A dungeon's exit as a step's spot: marked as a portal, so every walk there stops QS.PORTAL_KEEP m short of it.
+function QS.as_portal(spot)
+	if spot == nil then
+		return nil
+	end
+	return { cell = spot.cell, x = spot.x, y = spot.y, z = spot.z, portal = true }
 end
 
 -- The collect step under way's item and count (collect_at sets it): a walk ends once it's in your pack.
@@ -1251,6 +1263,7 @@ function DO.collect(s)
 		local by = setmetatable({ script_at = s.at, exact = true, box = box }, { __index = s })
 		local learned = learned_spot(s.a, s.at)
 		local spot, name = QS.exit_spot(s.at)
+		spot = QS.as_portal(spot)
 		if learned ~= nil then
 			-- (Where it dropped last time, over where it should.)
 			by.at = learned
@@ -1359,6 +1372,7 @@ function collect_body(s, held)
 		if s.script_at ~= nil and os.clock() - exit_checked >= QS.EXIT_AGAIN then
 			exit_checked = os.clock()
 			local e, ename = QS.exit_spot(s.script_at)
+			e = QS.as_portal(e)
 			if e ~= nil and not require("portals").same(e, s.at) then
 				rawset(s, "at", e)
 				QS.step_spot = e
