@@ -1661,20 +1661,20 @@ ok(Px.exit_of({cell=0x5C450140,x=29,y=-70,z=-12})==nil,"exit: none known for ano
 game.world.find=function(_,f) return {} end
 local walked;QSx.walk=function(at) walked=at;POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end
 QSx.running="Tusk: Rampager Tusk";QSx.give_up=nil;LOG={};local r,why
-task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
-ok(walked and walked.x==70 and walked.cell==0x5B480120 and has("by the dungeon's Surface"),"exit: the Rampager tusk hunted by the dungeon's Surface portal, not the script's spot: "..tostring(walked and walked.x))
+task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager Kin",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+ok(walked and walked.x==70 and walked.cell==0x5B480120 and has("by the dungeon's Surface"),"exit: a tusk whose carriers' spots aren't known: hunted by the dungeon's Surface portal: "..tostring(walked and walked.x))
 QSx.give_up="test";pump(4)
 -- Not known when the step starts: the script's spot; learned meanwhile (seen): hunted there from then on.
 for i=#l,1,-1 do if l[i]==surf then table.remove(l,i) end end
 walked=nil;QSx.give_up=nil;LOG={};r=nil
-task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+task.spawn(function() r,why=QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager Kin",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
 ok(walked and walked.x==33.6,"exit: not known yet: the script's own spot first")
 table.insert(l,surf);pump(QSx.EXIT_AGAIN+4)
 ok(has("found the dungeon's Surface") and QSx.step_spot and QSx.step_spot.x==70,"exit: learned meanwhile: hunted there from then on: "..tostring(QSx.step_spot and QSx.step_spot.x))
 QSx.give_up="test";pump(4)
 -- A script that isn't a tusk or a pincer keeps its own spot.
 walked=nil;QSx.give_up=nil;QSx.running="Some other quest"
-task.spawn(function() QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
+task.spawn(function() QSx.DO.collect({op="collect",a="Rampager Tusk",b="Rampager Kin",n=1,at={cell=0x5B480141,x=33.6,y=-84.5,z=-11.9},line="collect"}) end);pump(4)
 ok(walked and walked.x==33.6,"exit: other quests keep their own spots");QSx.give_up="test";pump(4)
 for i=#l,1,-1 do if l[i]==surf or l[i]==town then table.remove(l,i) end end
 POS,QSx.walk,QSx.running,game.world.find=opos,ow,oruns,ofind;QSx.give_up=nil end
@@ -3282,5 +3282,17 @@ V.to=function(place,stop) for x=40,100,1 do POS={cell=0x5A49011F,x=x,y=-100,z=-1
 local okw;task.spawn(function() okw=QSx.walk(sp,function() return QSx.dist(game.player.position,sp)<=near end,"Assailer") end);pump(10)
 ok(reached~=nil and reached<=86,"exit as the spot: the walk stops short of the portal, not in it: stopped at "..tostring(reached))
 V.to,POS=oto,opos end
+-- 26 Dec 00:41-00:45, Tusker Honeycombs: hunted by the exit, out through its Surface twice; at the script's own spot
+-- (where the ones carrying it stand, the game's data) the tusk was taken in under two minutes. Known spots come first.
+do local QSs=require("qscript");local Pp=require("portals");local oex,ow,opos,ot,of,oat,orun=Pp.exit_of,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank,QSs.running
+local exit={cell=0x5A490102,x=68.93,y=-41.65,z=-18.06};Pp.exit_of=function() return {spot=exit,name="Surface"} end
+local walks={};QSs.walk=function(at) walks[#walks+1]=at;POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end
+require("tank").ask=function() return true,"ok" end;require("core").ask_tank=function() return {state="Idle",mode="hunting",running=true} end
+game.world.find=function() return {} end;QSs.running="Tusk: Assailer Tusk";QSs.bad_exit={};LOG={}
+local sc={cell=0x5A490100,x=63.6857,y=-44.2533,z=-17.945};POS={cell=0x5A490200,x=150,y=-150,z=-18}
+task.spawn(function() QSs.DO.collect({op="collect",a="Assailer Tusk",b="Assailer",n=1,at=sc,line="collect"}) end);pump(6)
+ok(walks[1]~=nil and not walks[1].portal and QSs.dist(walks[1],exit)>5 and not has("by the dungeon's Surface"),"tusk: its carriers' spots known, hunted there, not by the exit portal")
+QSs.stopping=true;pump(4);QSs.stopping=false
+Pp.exit_of,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank,QSs.running=oex,ow,opos,ot,of,oat,orun end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

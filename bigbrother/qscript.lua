@@ -1264,6 +1264,15 @@ function DO.collect(s)
 		local learned = learned_spot(s.a, s.at)
 		local spot, name = QS.exit_spot(s.at)
 		spot = QS.as_portal(spot)
+		-- Where the ones carrying it stand known (the game's own data, questdata/spots.txt): hunted there, not by the
+		-- dungeon's exit. (26 Dec 00:41-00:45, Tusker Honeycombs: by the exit, walked out through its Surface twice;
+		-- at the script's own spot, the carrier was killed and the tusk taken in under two minutes.) The exit is kept
+		-- for a tusk whose spots aren't known.
+		local _, known = QS.spots_for(s.b, s.at, s.a)
+		if known then
+			spot = nil
+			by.script_at = nil
+		end
 		if learned ~= nil then
 			-- (Where it dropped last time, over where it should.)
 			by.at = learned
