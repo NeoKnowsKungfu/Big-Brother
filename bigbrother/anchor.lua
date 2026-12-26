@@ -1,6 +1,8 @@
--- Anchored hunting (Nav tab, Hunting route; on unless switched off). Hunting where you stand (Route: none), the spot
--- where hunting began is the anchor: carried off it by fights and by looting bodies far out (a wide loot range on
--- purpose), you're walked back once nothing is being fought or looted and you're farther than the distance set.
+-- Anchored hunting. Hunting where you stand (Route: none), the spot you anchored at (Anchor Here, by Stop Hunting on
+-- the Hunt tab, or on the Nav tab) is the anchor: carried off it by fights and by looting bodies far out (a wide loot
+-- range on purpose), you're walked back once nothing is being fought or looted and you're farther than the distance
+-- set. Only an anchor you set: hunting begun doesn't anchor by itself (25 Dec: "I dont think it needs to automatically
+-- anchor when you click start hunt"). Drop Anchor lets it go.
 -- Lazy Mode keeps to its own kill spot, and RynthAI's dungeon hunt patrols a dungeon on purpose: neither is anchored.
 
 local C = require("core")
@@ -94,7 +96,7 @@ end
 
 -- Whether the anchor applies now (hunting where you stand, not Lazy Mode, not a dungeon hunt, no job of Big Brother's).
 function A.applies()
-	if C.S.anchor_on == false or not hunting() or not A.no_route() or C.job ~= nil then
+	if A.spot == nil or not hunting() or not A.no_route() or C.job ~= nil then
 		return false
 	end
 	-- (A loop about to leave: no walk back meanwhile.)
@@ -130,8 +132,29 @@ function A.engine_idle()
 	return s == "Idle" or s == "" or s == "Hunting"
 end
 
--- Anchors here (the Anchor Here button, or hunting begun).
+-- Your hunting spot: the anchor, else where this hunt began (hunting where you stand), else nil.
+A.began = nil
+function A.home()
+	return A.spot or A.began
+end
+-- Lets the anchor go (Drop Anchor).
+function A.drop()
+	A.spot, idle_since = nil, nil
+	A.failed, A.retry_at = 0, 0
+	A.changed = true
+end
+-- Anchor Here, or Drop Anchor when anchored. Answers whether you're anchored now.
+function A.toggle()
+	if A.spot ~= nil then
+		A.drop()
+		return false
+	end
+	A.set_here()
+	return A.spot ~= nil
+end
+-- Anchors here (the Anchor Here button).
 function A.set_here(why)
+	A.changed = true
 	A.spot = copy(game.player.position)
 	idle_since = nil
 	A.failed, A.retry_at = 0, 0
@@ -143,28 +166,26 @@ end
 -- One look: answers true when you were walked back.
 function A.look()
 	note_health()
+	-- (The anchor stays till you drop it: stopping and starting again, it's where you set it.)
 	local h = hunting()
 	if not h then
-		A.spot, was_hunting, idle_since = nil, false, nil
+		was_hunting, idle_since, A.began = false, nil, nil
 		return false
 	end
-	if not was_hunting then
-		was_hunting = true
-		if A.no_route() then
-			A.set_here("hunting began")
-		end
+	if not was_hunting and A.no_route() then
+		-- Where this hunt began: never walked back to, but your hunting spot for the idle watchdog (waiting on
+		-- respawns there, not nudged) and where a loop brings you back to.
+		A.began = copy(game.player.position)
 	end
+	was_hunting = true
 	if not A.applies() then
 		idle_since = nil
 		return false
 	end
-	if A.spot == nil then
-		A.set_here("hunting where you stand")
-		return false
-	end
+	-- Far from it (a recall, a trip): not walked back from there; back within reach, it applies again.
 	local d = A.distance(A.spot, game.player.position)
 	if d == nil or d > A.FAR then
-		A.set_here("too far from the old spot to walk back")
+		idle_since = nil
 		return false
 	end
 	if d <= (tonumber(C.S.anchor_leash) or 30) then
@@ -229,7 +250,7 @@ end
 function A.describe()
 	local d = A.spot and A.distance(A.spot, game.player.position) or nil
 	return string.format("Anchored hunting %s, within %s m; applies now: %s; anchor: %s%s; walk back waits for: %s; walks broken off for a fight: %d; walks that didn't get there: %d",
-		C.S.anchor_on == false and "off" or "on", tostring(C.S.anchor_leash or 30), A.applies() and "yes" or "no",
+		A.spot ~= nil and "on (Anchor Here)" or "off (no anchor set)", tostring(C.S.anchor_leash or 30), A.applies() and "yes" or "no",
 		A.spot and string.format("%.1f, %.1f (cell %08X)", A.spot.x, A.spot.y, A.spot.cell) or "none",
 		d and string.format(", %d m away", math.floor(d + 0.5)) or "", tostring(A.unsafe() or "nothing"), A.broke, A.failed)
 end

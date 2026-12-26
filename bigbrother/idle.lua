@@ -109,8 +109,8 @@ function IW.waiting()
 		return nil
 	end
 	local A = require("anchor")
-	if A.spot ~= nil and C.S.anchor_on ~= false then
-		local d = dist(A.spot, p)
+	if A.home() ~= nil then
+		local d = dist(A.home(), p)
 		if d ~= nil and d <= (tonumber(C.S.anchor_leash) or 30) then
 			return "at your hunting spot, nothing in range: waiting on respawns"
 		end
@@ -207,7 +207,7 @@ function IW.look()
 	end
 	local A = require("anchor")
 	-- (Never mid-fight: the anchor's own test, nothing close, health good, no hits.)
-	if A.spot ~= nil and C.S.anchor_on ~= false and C.job == nil and A.unsafe() == nil and monster_in_range() == nil then
+	if A.spot ~= nil and C.job == nil and A.unsafe() == nil and monster_in_range() == nil then
 		local spot = A.spot
 		C.say("Big Brother: still nothing while hunting; going back to your hunting spot.")
 		IW.last_action = "back to the hunting spot"

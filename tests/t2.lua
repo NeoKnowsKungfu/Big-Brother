@@ -29,7 +29,7 @@ E.resume=function() if E.running and E.paused then E.paused=false;L("TANK resume
 E.start=function(o) E.running=true;E.paused=false;E.buff_only=o and o.buff_only==true;L("TANK start combat="..tostring(S.get("EnableCombat")).." route="..tostring(E.route).." buffonly="..tostring(E.buff_only)) end
 E.stop=function(w) if E.running then E.running=false;E.why_stopped=w;L("TANK stop") end end
 E.arm=function() L("TANK arm") end;E.mage_caster=function() return {name=SS and SS.name or "Orb"} end;E.load_files=function() if not E.route_edited then E.route=R0 end end;E.follow=function(n) E.route={kind="follow",target=n or "Pal",points={}};E.route_edited=true;return "following "..(n or "Pal") end;E.resume_=0
-S={saved={},defaults={EnableCombat=true,EnableNav=true,EnableLooting=true,EnableBuffing=true,AttackDistance=8/240,ApproachDistance=0,UseArcs=false,SummonPets=false,PetMastery="",PetMonsterDensity=1,Route="",RouteRecordMetres=3,["Recharge-Helper-Stam"]=30,["Recharge-Helper-Mana"]=30,LootProfile="",LootPriorityBoost=false,["CorpseApproachRange-Max"]=20/240,LootFellowCorpses=false,ReadUnknownScrolls=false,CombineSalvage=false,OnFullPack="stop",["Recharge-Norm-HitP"]=50,["Recharge-Norm-Stam"]=20,["Recharge-Norm-Mana"]=20,DoHelp=false,["Recharge-Helper-HitP"]=50,RebuffTimeRemainingSeconds=300,IdleBuffTopoff=true,StopMacroOnDeath=true,RecoverCorpse=true},values={}}
+S={saved={},defaults={EnableCombat=true,EnableNav=true,EnableLooting=true,EnableBuffing=true,AttackDistance=8/240,ApproachDistance=0,UseArcs=false,Offhand="",Ammo="",DefaultMeleeAttackHeight=2,AttackPower=60,TiredAttackPower=10,AutoAttackPower=true,UseRecklessness=false,MinimumRingTargets=4,RingDistance=6/240,SummonPets=false,PetMastery="",PetMonsterDensity=1,Route="",RouteRecordMetres=3,["Recharge-Helper-Stam"]=30,["Recharge-Helper-Mana"]=30,LootProfile="",LootPriorityBoost=false,["CorpseApproachRange-Max"]=20/240,LootFellowCorpses=false,ReadUnknownScrolls=false,CombineSalvage=false,OnFullPack="stop",["Recharge-Norm-HitP"]=50,["Recharge-Norm-Stam"]=20,["Recharge-Norm-Mana"]=20,DoHelp=false,["Recharge-Helper-HitP"]=50,RebuffTimeRemainingSeconds=300,IdleBuffTopoff=true,StopMacroOnDeath=true,RecoverCorpse=true},values={}}
 S.load=function() for k,v in pairs(S.defaults) do S.values[k]=v end;for k,v in pairs(S.saved) do S.values[k]=v end end
 S.get=function(k) return S.values[k] end
 S.set=function(k,v,sv) if S.defaults[k]==nil then return nil,"no setting "..k end;S.values[k]=v;if sv~=false then S.saved={};for n,x in pairs(S.values) do if x~=S.defaults[n] then S.saved[n]=x end end end;return true end
@@ -324,6 +324,20 @@ ok(N("m_health").text=="Health 100/100" and N("m_mana").max==100 and N("home_sto
 -- wand
 do local old=game.selection;game.selection=function() return {name="Shovel",class="MeleeWeapon"} end;LOG={};click("wand");ok(has("select your wand"),"shovel refused as wand")
 S.set("Weapon","Treasure Hunter's Shovel");game.selection=function() return {id=31,name="Nether Orb",class="WandStaffOrb"} end;SS={name="Nether Orb"};click("wand");pump(12);ok(S.saved.CasterWeapon=="Nether Orb" and S.get("Weapon")=="" and N("hunt_weapon").text=="Usual weapon: Nether Orb","wand set");game.selection=old end
+-- 25 Dec: "make sure its outfitted and working correctly for other builds too... melee characters, archers, war magic
+-- caster... the hunt tab to be customized for their build": the build picked on the Hunt tab shows its own options.
+do local BL=require("build");local old=game.selection;local osk=game.player.skills
+ ok(N("build") and N("wand") and N("t_UseArcs") and N("t_MinimumRingTargets") and N("t_DefaultMeleeAttackHeight")==nil,"a mage: wand, arcs and rings; no aim height")
+ fire("ui.changed",{id="build",value="Melee"});pump(4);ok(C.S.build=="melee" and N("weapon_take") and N("offhand_take") and N("t_DefaultMeleeAttackHeight") and N("t_AttackPower") and N("t_UseRecklessness") and N("wand")==nil and N("t_UseArcs")==nil,"melee: weapon, shield, aim height, power, recklessness")
+ game.selection=function() return {id=41,name="Tachi",class="MeleeWeapon"} end;SS={name="Tachi"};LOG={};click("weapon_take");pump(12);ok(S.saved.Weapon=="Tachi","Use Selected Weapon: the melee weapon kept: "..table.concat(LOG," | "):sub(1,300))
+ game.selection=function() return {id=42,name="Kite Shield",class="Armor"} end;LOG={};click("offhand_take");pump(12);ok(S.saved.Offhand=="Kite Shield","Use Selected Shield: "..table.concat(LOG," | "):sub(1,300))
+ fire("ui.changed",{id="t_DefaultMeleeAttackHeight",value="low"});pump(3);ok(S.saved.DefaultMeleeAttackHeight==3,"aim low: "..tostring(S.saved.DefaultMeleeAttackHeight).." "..tostring(S.get("DefaultMeleeAttackHeight")).." node "..tostring(N("t_DefaultMeleeAttackHeight") and N("t_DefaultMeleeAttackHeight").value))
+ fire("ui.changed",{id="t_AttackPower",value=80});pump(3);ok(S.saved.AttackPower==80,"power 80%: "..tostring(S.saved.AttackPower))
+ fire("ui.changed",{id="build",value="Archer (missile)"});pump(4);ok(N("ammo_take") and N("weapon_take").text=="Use Selected Bow" and N("t_DefaultMeleeAttackHeight") and N("offhand_take")==nil,"archer: bow, ammo, aim height, power")
+ game.selection=function() return {id=43,name="Greater Arrow",class="MissileWeapon"} end;LOG={};click("weapon_take");pump(12);ok(has("that's ammunition"),"arrows aren't taken for the bow")
+ click("ammo_take");pump(12);ok(S.saved.Ammo=="Greater Arrow","Use Selected Ammo")
+ game.player.skills={{name="War Magic",training="specialized",current=400},{name="Missile Weapons",training="trained",current=300}};fire("ui.changed",{id="build",value="Auto (from your skills)"});pump(4);ok(BL.get()=="war" and N("wand") and N("t_UseArcs"),"auto: war mage, by the skills")
+ game.selection=old;game.player.skills=osk;C.S.build=nil;S.set("Weapon","");S.set("Offhand","");S.set("Ammo","") end
 -- controls
 ok(N("t_AttackDistance").value==15 and S.saved["Recharge-Norm-HitP"]==75 and N("home_marks").text:find("health 75%%"),"Tank's numbers shown");ok(#N("t_LootProfile").options==3 and N("t_LootProfile").value=="LootSnobV4-Pyreal041.utl","loot files listed")
 fire("ui.changed",{id="t_AttackDistance",value=30});pump(3);ok(math.abs(S.saved.AttackDistance-0.125)<1e-9,"range in meters");fire("ui.changed",{id="t_LootProfile",value="My.utl"});pump(3);ok(S.saved.LootProfile=="My.utl","loot file set")
@@ -2302,8 +2316,12 @@ local walked,reach=nil,true;K.go=function(to) if type(to)=="table" and to.x==100
 if reach=="fight" then POS={cell=to.cell,x=135,y=100,z=50};close={{name="Hell Bovine"}};return false,"stopped" end
 if reach then POS={cell=to.cell,x=to.x,y=to.y,z=to.z} end;return reach,(not reach) and "stuck" or nil end;return ogo(to) end
 local function look() C.tank={mode="hunting",here=true};C.job=nil;return A.look() end
-R.mode="stopped";C.tank={mode="stopped"};A.look();POS={cell=0xA9B4001D,x=100,y=100,z=50};R.mode,R.paused="hunting",false;look()
-ok(A.spot and A.spot.x==100 and A.spot.y==100,"anchor: hunting where you stand, the spot hunting began is the anchor")
+R.mode="stopped";C.tank={mode="stopped"};A.drop();A.look();POS={cell=0xA9B4001D,x=100,y=100,z=50};R.mode,R.paused="hunting",false;look()
+-- 25 Dec: "I dont think it needs to automatically anchor when you click start hunt": only Anchor Here anchors.
+ok(A.spot==nil,"anchor: hunting begun doesn't anchor by itself")
+POS={cell=0xA9B4001D,x=160,y=100,z=50};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: none set: never walked back");POS={cell=0xA9B4001D,x=100,y=100,z=50}
+LOG={};click("anchor_here2");ok(A.spot and A.spot.x==100 and A.spot.y==100 and N("anchor_here2").text=="Drop Anchor" and N("anchor_here").text=="Drop Anchor","anchor: Anchor Here (by Stop Hunting) anchors here, and says Drop Anchor")
+C.tank={mode="stopped"};A.look();ok(A.spot~=nil,"anchor: kept when hunting stops (till dropped)");look()
 POS={cell=0xA9B4001D,x=160,y=100,z=50};st.loot="Running";look();pump(A.IDLE+1);look()
 ok(walked==nil,"anchor: 60 m off but still looting: not walked back yet")
 st.loot="Idle";look();pump(A.IDLE+1);LOG={};local back=look();pump(2)
@@ -2311,7 +2329,7 @@ local function said(w) for _,l in ipairs(LOG) do if string.find(tostring(l),w,1,
 ok(walked and walked.x==100 and POS.x==100 and said("stopped on an error")==nil and said("left paused")==nil,"anchor: 60 m off, nothing left to fight or loot: walked back to where hunting began (no error, hunting not left paused): "..tostring(back).." "..tostring(walked and walked.x).." "..tostring(said("error")).." "..A.describe())
 walked=nil;POS={cell=0xA9B4001D,x=120,y=100,z=50};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: within the distance set (20 m of 30): left where you are")
 POS={cell=0xA9B4001D,x=160,y=100,z=50};T.values={Route="Cows.nav"};look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: hunting a route: not anchored")
-T.values={Route=""};C.S.anchor_on=false;look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: switched off: left where you are");C.S.anchor_on=nil
+T.values={Route=""};local kept=A.spot;click("anchor_here2");ok(A.spot==nil and N("anchor_here2").text=="Anchor Here","anchor: Drop Anchor lets it go");look();pump(A.IDLE+1);look();ok(walked==nil,"anchor: dropped: left where you are")
 A.set_here();ok(A.spot.x==160,"anchor: Anchor Here moves the anchor to where you stand")
 -- A walk back that can't get there: tried again after a minute, not every few seconds; given up after 3.
 POS={cell=0xA9B4001D,x=100,y=100,z=50};A.set_here();POS={cell=0xA9B4001D,x=160,y=100,z=50};reach=false;walked=nil;LOG={}

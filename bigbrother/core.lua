@@ -4,7 +4,7 @@ local C = {}
 
 C.VERSION = "3.6.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb113"
+C.TANK_VERSION = "0.3.0+bb114"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -99,7 +99,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered" }
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build" }
 
 local function defaults()
 	local s = {

@@ -121,6 +121,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ## What's new in 3.6.0
 
+- **Your build** (Hunt tab, Fighting): Auto, Void mage, War mage, Melee or Archer. The Fighting box shows that build's options: a mage's wand, arcs and rings; a melee character's weapon, shield, aim height, power and Recklessness; an archer's bow, ammo, aim height and power.
+- **Anchor Here** is a button by Stop Hunting on the Hunt tab. Hunting no longer anchors by itself; press it where you want to stay, and press it again (Drop Anchor) to let go.
 - **Tidier tabs**: each section's help is a small **?** right after its title; rest the pointer on it (or on a switch) for the whole of it.
 - **Pyreal's portal knowledge**: travel uses the portals Pyreal knows (learned by anyone's play on your PC, or published by
   the server), with where each one sends you, alongside Big Brother's own.

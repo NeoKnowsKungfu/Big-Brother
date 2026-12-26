@@ -101,12 +101,16 @@ local function int_of(o, k)
 	local ok, n = pcall(function() return o:int(k) end)
 	return ok and tonumber(n) or 0
 end
--- The usual caster carried: by name, one with Nether Rend (or any rend) first. Nil when there's none.
+-- The usual weapon carried, by the build (build.lua): a mage's caster, a melee or archer's weapon; by name, one with
+-- Nether Rend (or any rend) first. Nil when there's none.
 function R.usual_weapon()
 	local T = require("tank")
-	local name = string.match(tostring(T.values and T.values.CasterWeapon or ""), "^%s*([^,;]-)%s*$")
+	local BL = require("build")
+	local setting = BL.weapon_setting()
+	local classes = BL.weapon_classes()
+	local name = string.match(tostring(T.values and T.values[setting] or ""), "^%s*([^,;]-)%s*$")
 	if name == nil or name == "" then
-		name = string.match(tostring(T.values and T.values.CasterWeapon or ""), "^%s*([^,;]+)")
+		name = string.match(tostring(T.values and T.values[setting] or ""), "^%s*([^,;]+)")
 		name = name and string.match(name, "^(.-)%s*$") or nil
 	end
 	if name == nil or name == "" then
@@ -114,7 +118,7 @@ function R.usual_weapon()
 	end
 	local best, rend = nil, -1
 	for _, it in ipairs(game.inventory.items()) do
-		if it.class == "WandStaffOrb" and string.lower(tostring(it.name)) == string.lower(name) then
+		if classes[it.class] and string.lower(tostring(it.name)) == string.lower(name) then
 			local r = int_of(it, 179) > 0 and 1 or 0
 			if r > rend then
 				best, rend = it, r
@@ -145,9 +149,14 @@ function R.keep_weapon()
 	end
 	local me = game.player.id
 	local held = nil
+	local classes = require("build").weapon_classes()
 	for _, it in ipairs(game.inventory.items()) do
-		if it.class == "WandStaffOrb" and it.wielder ~= nil and it.wielder == me then
-			held = it
+		if classes[it.class] and it.wielder ~= nil and it.wielder == me then
+			local n = string.lower(tostring(it.name))
+			-- (Ammunition is a missile weapon too, held as well: never taken for the bow.)
+			if not (it.class == "MissileWeapon" and (n:find("arrow") or n:find("bolt") or n:find("quarrel") or n:find("dart"))) then
+				held = it
+			end
 		end
 	end
 	local usual = R.usual_weapon()
@@ -781,7 +790,10 @@ R.SHARED = { "AttackDistance", "ApproachDistance", "SummonPets", "PetMonsterDens
 	"Recharge-NoTarg-Stam", "Recharge-NoTarg-Mana", "RebuffTimeRemainingSeconds", "IdleBuffTopoff",
 	-- (Pyreal 0.5.7: Auto Stack, Auto Cram and Loot only rare corpses, which RynthAI's looter now takes; and its two new
 	-- combat options, Vulned monsters first and Debuffs only, Big Brother's own settings on the Hunt tab.)
-	"AutoStack", "AutoCram", "LootOnlyRareCorpses", "VulnedFirst", "DebuffsOnly" }
+	"AutoStack", "AutoCram", "LootOnlyRareCorpses", "VulnedFirst", "DebuffsOnly",
+	-- (A build's own, the Hunt tab's Fighting box: the rings and arcs a mage casts, a melee character's Recklessness.
+	-- RynthAI takes no fixed power from a plugin: Power by damage type on is its auto power; off, its own.)
+	"UseArcs", "MinimumRingTargets", "RingDistance", "UseRecklessness" }
 -- Big Brother's own settings that are RynthAI options (not Tank's): by RynthAI's name, the setting's key.
 R.OWN = { VulnedFirst = "vulned_first", DebuffsOnly = "debuffs_only" }
 local SHARED = {}

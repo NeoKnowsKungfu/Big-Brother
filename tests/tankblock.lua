@@ -225,6 +225,45 @@ function DO.wand()
 	end
 	return "fighting with " .. it.name
 end
+-- The melee or missile weapon selected in the game, to fight with (a melee or archer build; Big Brother's Hunt tab).
+-- The wand kept is left as it is, for buffing and debuffing where you cast.
+function DO.weapon_take()
+	local it = game.selection()
+	assert(it ~= nil and (it.class == "MeleeWeapon" or it.class == "MissileWeapon"),
+		"select your melee weapon, bow, crossbow or atlatl in your pack first")
+	local n = string.lower(it.name or "")
+	assert(not (it.class == "MissileWeapon" and (n:find("arrow") or n:find("bolt") or n:find("quarrel") or n:find("dart"))),
+		"that's ammunition: Use Selected Ammo takes it")
+	keep({ name = "Weapon", value = it.name })
+	local row = monsters.find(monsters.DEFAULT)
+	if row ~= nil and (row.weapon or "") ~= "" then
+		monsters.set(monsters.DEFAULT, { weapon = "" })
+	end
+	if #S.list("Weapons") > 0 then
+		keep({ name = "Weapons", value = "" })
+	end
+	E.put_away = nil
+	if E.running and not E.paused then
+		task.spawn(E.arm)
+	end
+	return "fighting with " .. it.name
+end
+-- The arrows, bolts, quarrels or darts selected, readied for the missile weapon.
+function DO.ammo_take()
+	local it = game.selection()
+	local n = string.lower(it and it.name or "")
+	assert(it ~= nil and it.class == "MissileWeapon" and (n:find("arrow") or n:find("bolt") or n:find("quarrel") or n:find("dart")),
+		"select your arrows, bolts, quarrels or darts in your pack first")
+	keep({ name = "Ammo", value = it.name })
+	return "readying " .. it.name
+end
+-- The shield (or offhand weapon) selected, held with a one-handed melee weapon.
+function DO.offhand_take()
+	local it = game.selection()
+	assert(it ~= nil and (it.class == "Armor" or it.class == "MeleeWeapon"), "select your shield or offhand weapon in your pack first")
+	keep({ name = "Offhand", value = it.name })
+	return "holding " .. it.name .. " in your other hand"
+end
 -- A weapon for the monsters whose names have `monster` in them; or none of their own again.
 function DO.weapon(args)
 	local name = string.match(tostring(args.monster or ""), "^%s*(.-)%s*$")

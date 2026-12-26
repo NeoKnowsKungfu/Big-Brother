@@ -186,12 +186,24 @@ end
 
 -- Each control: Tank's setting, its label, its kind, and a number's least, most and step. `m` is a
 -- distance, kept in map units of 240 meters and shown in meters; `range`, one with a slider and a box to type in.
+-- The build's own (Hunt tab, Fighting: build.lua), each shown only for the builds it's for. The same control as
+-- Every Other Tank Setting's where it's there too.
+local POWER = { "AttackPower", "Power (%)", "number", 0, 100, 10 }
+local AUTO_POWER = { "AutoAttackPower", "Power by damage type", "toggle" }
+local TIRED = { "TiredAttackPower", "Power when tired (%)", "number", 0, 100, 10 }
+local RECKLESS = { "UseRecklessness", "Recklessness", "toggle" }
+local HEIGHT = { "DefaultMeleeAttackHeight", "Aim at", "pick", { { 1, "high" }, { 2, "medium" }, { 3, "low" } } }
+local ARCS = { "UseArcs", "Arcs instead of bolts", "toggle" }
+local RING_AT = { "MinimumRingTargets", "Ring at (monsters)", "number", 1, 20, 1 }
+local RING_M = { "RingDistance", "Ring range (m)", "m", 1, 30, 1 }
 T.PAGES = {
 	hunt = {
 		{ "AttackDistance", "Attack range (m)", "range", 1, 60, 1 },
 		{ "ApproachDistance", "Run at monsters within (m)", "range", 0, 150, 1 },
-		{ "UseArcs", "Arcs instead of bolts", "toggle" },
 	},
+	hunt_magic = { ARCS, RING_AT, RING_M },
+	hunt_melee = { HEIGHT, POWER, AUTO_POWER, TIRED, RECKLESS },
+	hunt_missile = { HEIGHT, POWER, TIRED },
 	first = {
 		{ "BBFight", "Fight", "slider", 0, 10, 1 },
 		{ "BBLoot", "Loot", "slider", 0, 10, 1 },
@@ -294,13 +306,9 @@ T.PAGES = {
 	-- its options { value, words }.
 	fight_more = {
 		{ "EnableCombat", "Fight at all", "toggle" },
-		{ "AttackPower", "Power (%)", "number", 0, 100, 10 },
-		{ "AutoAttackPower", "Power by damage type", "toggle" },
-		{ "UseRecklessness", "Recklessness", "toggle" },
-		{ "DefaultMeleeAttackHeight", "Melee height", "pick", { { 1, "high" }, { 2, "medium" }, { 3, "low" } } },
+		POWER, AUTO_POWER, TIRED, RECKLESS, HEIGHT,
 		{ "ArcRange", "Arcs from (m)", "m", 0, 60, 1 },
-		{ "RingDistance", "Ring range (m)", "m", 1, 30, 1 },
-		{ "MinimumRingTargets", "Ring at (monsters)", "number", 1, 20, 1 },
+		RING_M, RING_AT,
 		{ "SwitchWandsToDebuff", "Take up the debuff wand to debuff", "toggle" },
 		{ "DebuffEachFirst", "Debuff first", "pick", { { 1, "the target" }, { 2, "by its priority" }, { 3, "all of them" } } },
 		{ "DebuffPrecastSeconds", "Recast debuffs with (seconds) left", "number", 0, 600, 5 },

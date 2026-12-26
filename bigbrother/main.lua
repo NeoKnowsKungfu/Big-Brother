@@ -170,6 +170,27 @@ function SUP.hint_lead(text)
 	end
 	return t
 end
+-- The Fighting box's weapon row, by build (build.lua): a mage's wand; a melee character's weapon and shield; an
+-- archer's bow and ammo. Each "Use Selected" takes what's selected in your pack.
+function SUP.weapon_row(kind)
+	local row = { ui.label{ id = "hunt_weapon", text = "Usual weapon: ?", grow = 1 } }
+	if kind == "melee" then
+		row[#row + 1] = ui.button{ id = "weapon_take", text = "Use Selected Weapon" }
+		row[#row + 1] = ui.button{ id = "offhand_take", text = "Use Selected Shield" }
+	elseif kind == "missile" then
+		row[#row + 1] = ui.button{ id = "weapon_take", text = "Use Selected Bow" }
+		row[#row + 1] = ui.button{ id = "ammo_take", text = "Use Selected Ammo" }
+	else
+		row[#row + 1] = ui.button{ id = "wand", text = "Use Selected Wand" }
+	end
+	return ui.row(row)
+end
+SUP.BUILD_HELP = {
+	magic = "Your build picks what this box shows. A mage fights with its wand (Use Selected Wand takes the one selected in your pack); Tank (or RynthAI) picks bolts, streaks, arcs and rings by your War or Void Magic. Arcs instead of bolts hits from farther round corners; Ring at is how many monsters close by before a ring is cast, Ring range how close they must be.",
+	melee = "Your build picks what this box shows. Use Selected Weapon takes the melee weapon selected in your pack, Use Selected Shield a shield or offhand weapon for a one-handed one. Aim at is the height of each swing: high, medium or low (a monster's weak spot, or one too short or tall for the other heights). Power is how far the bar fills before each swing (more damage, slower); Power by damage type has a weapon that both thrusts and slashes swing at the power its best type wants. Power when tired is used once stamina is under the Recharge line. Recklessness keeps the power in its band, when you have it trained.",
+	missile = "Your build picks what this box shows. Use Selected Bow takes the bow, crossbow or atlatl selected in your pack; Use Selected Ammo the arrows, bolts, quarrels or darts it shoots. Aim at is the height of each shot: high, medium or low. Power is how far the bar fills before each shot (farther and harder, slower); Power when tired is used once stamina is under the Recharge line.",
+}
+SUP.BUILD_HELP.void, SUP.BUILD_HELP.war = SUP.BUILD_HELP.magic, SUP.BUILD_HELP.magic
 local function hint(text)
 	text = tostring(text or "")
 	-- (In a section, box() takes it for the "?" by the section's title; elsewhere it's this one line.)
@@ -259,7 +280,7 @@ local PAGES = {
 			ui.label{ text = "4.  Something not right? Cancel All (Home) stops everything, Tank too. Start Monitor keeps you healed while you look." }),
 		box("New lately, and how to use it",
 			ui.list{ id = "welcome_new", columns = { { title = "What", width = 24 }, { title = "How", grow = 1 } }, height = 11, rows = {
-				{ { text = "Stay anchored", color = ACCENT }, "Nav > Hunting route. Hunting where you stand, you're walked back to where you started once fights and looting carry you away and nothing's left to do there." },
+				{ { text = "Stay anchored", color = ACCENT }, "Hunt tab, Anchor Here (by Stop Hunting): hunting where you stand, you're walked back there once fights and looting carry you away and nothing's left to do." },
 				{ { text = "Combat mode kept", color = ACCENT }, "Settings > Extra Settings, Stay in combat mode (on). While Big Brother hunts, loots or travels you stay in combat mode, so your weapon's defenses stay up." },
 				{ { text = "Hunting engine", color = ACCENT }, "Hunt tab, Hunting engine. Tank hunts by default, with nothing to set up. RynthAI (Pyreal's own automation) can instead: choose it there. Whenever Pyreal logs you in with RynthAI paused, Tank takes over until you press Start on RynthAI's panel." },
 				{ { text = "Coin run", color = ACCENT }, "Conquest > Custom loops. Select \"Coin run: tusks and pincers\" and press Run Now. It goes through the Facility Hub's portal for each dungeon, goes straight to where the tusk or pincer drops, collects them all, then hands them all in at once in the Marketplace's back room." },
@@ -502,10 +523,15 @@ local PAGES = {
 					value = C.S.engine == require("rynth").RYNTH and require("rynth").RYNTH or require("rynth").TANK },
 					ui.label{ id = "engine_note", text = "", color = DIM, grow = 1 } },
 				label("hunt_status"), ui.row{ ui.label{ id = "hunt_why", text = "", color = WARN, grow = 1 }, ui.button{ id = "why_hunt", text = "Why Isn't It Hunting?" } }, label("hunt_tally", DIM),
-				buttons({ "hunt_toggle2", "Start Hunting" }, { "monitor_toggle2", "Start Monitor" })),
+				buttons({ "hunt_toggle2", "Start Hunting" }, { "monitor_toggle2", "Start Monitor" }, { "anchor_here2", "Anchor Here" }),
+				hint("Anchor Here: hunting where you stand (Route: none), fights and looting far-off bodies can carry you away; anchored, you're walked back here once nothing is left to fight or loot and you're farther than the distance set on the Nav tab (Hunting route). Hunting doesn't anchor by itself: press it where you want to stay, Drop Anchor to let it go.")),
 			box("Fighting",
-				ui.row{ ui.label{ id = "hunt_weapon", text = "Usual weapon: ?", grow = 1 }, ui.button{ id = "wand", text = "Use Selected Wand" } },
+				ui.row{ ui.choice{ id = "build", text = "Your build", options = require("build").options(), value = require("build").choice_words() },
+					ui.label{ id = "build_note", text = require("build").describe(), color = DIM, grow = 1 } },
+				SUP.weapon_row(require("build").kind()),
 				tank("hunt"),
+				tank("hunt_" .. require("build").kind()),
+				hint(SUP.BUILD_HELP[require("build").kind()]),
 				ui.row{ ui.button{ id = "slap", text = "Bitch Slap Mode: Off" }, ui.label{ text = "Hit from out of range? Run it down, kill it, run back.", color = DIM, grow = 1 } },
 				ui.row{ ui.button{ id = "tank_more", text = "Every Other Tank Setting" }, ui.label{ text = "Rings, power, targeting, ghosts, doors, kits, stopping... all of Tank's, so you never need its window.", color = DIM, grow = 1 } }),
 			box("Monsters: how each one is fought",
@@ -580,10 +606,9 @@ local PAGES = {
 			ui.list{ id = "found", columns = { { title = "Place", grow = 1 }, { title = "What", width = 10 }, { title = "Where", width = 30 } }, rows = {}, height = 7 },
 			label("found_status", DIM)),
 		box("Hunting route", label("nav_route", ACCENT), tank("nav"),
-			ui.row{ ui.toggle{ id = "anchor_on", text = "Route none: stay anchored where I start hunting", value = C.S.anchor_on ~= false },
-				C.ui_number{ id = "anchor_leash", text = "walk back when farther than (m)", value = tonumber(C.S.anchor_leash) or 30, min = 5, max = 200, step = 5 },
+			ui.row{ C.ui_number{ id = "anchor_leash", text = "Anchored: walk back when farther than (m)", value = tonumber(C.S.anchor_leash) or 30, min = 5, max = 200, step = 5 },
 				ui.button{ id = "anchor_here", text = "Anchor Here" } },
-			hint("Hunting where you stand (Route: none), fights and looting far-off bodies can carry you away. With this on, once nothing is left to fight or loot you're walked back to where you started hunting (or where you pressed Anchor Here). Lazy Mode keeps to its own kill spot instead.")),
+			hint("Hunting where you stand (Route: none), fights and looting far-off bodies can carry you away. Press Anchor Here (here, or by Stop Hunting on the Hunt tab) where you want to stay: once nothing is left to fight or loot you're walked back there. Hunting doesn't anchor by itself; Drop Anchor lets it go. Lazy Mode keeps to its own kill spot instead.")),
 		box("Make a route (stop hunting first)",
 			ui.row{ ui.choice{ id = "route_kind", text = "Kind", options = { "circular", "linear", "once" }, value = route_kind },
 				ui.button{ id = "route_new", text = "New" }, ui.button{ id = "nav_record", text = "Record" },
@@ -1241,8 +1266,20 @@ function SUP.labels()
 	for _, id in ipairs({ "monitor_toggle", "monitor_toggle2" }) do
 		set(id, "text", T.monitor_label())
 	end
+	for _, id in ipairs({ "anchor_here", "anchor_here2" }) do
+		set(id, "text", AN.spot ~= nil and "Drop Anchor" or "Anchor Here")
+	end
 	put(portable, "p.", "p_hunt", "text", T.hunt_label(true))
 	put(portable, "p.", "p_monitor", "text", T.monitor_label(true))
+end
+-- Anchor Here / Drop Anchor (Hunt tab, by Stop Hunting; Nav tab, Hunting route).
+function SUP.click_anchor()
+	if AN.toggle() then
+		C.say("Hunting: anchored here. Hunting where you stand, you're walked back here after fights and looting carry you more than %d m off. Drop Anchor lets it go.", tonumber(C.S.anchor_leash) or 30)
+	else
+		C.say("Hunting: anchor dropped. You hunt on from wherever fights and looting take you.")
+	end
+	SUP.labels()
 end
 local function refresh_home()
 	local t, x = C.tank, P.xp
@@ -2392,7 +2429,7 @@ local function refresh_welcome()
 	set_rows("welcome_list", {
 		row("1. Tank is running", t.here, "Yes", "No: tick Tank on Pyreal's Plugins screen, then come back"),
 		row("2. Tank matches Big Brother", t.controls and T.route ~= nil, "Yes", "No: run the installer again; it puts in the Tank that goes with this Big Brother"),
-		row("3. Your weapon (Hunt)", (T.weapon or "what you hold") ~= "what you hold", tostring(T.weapon), "Click your wand or weapon in your pack, then Use Selected Wand on Hunt"),
+		row("3. Your weapon (Hunt)", (T.weapon or "what you hold") ~= "what you hold", tostring(T.weapon), "Click your wand or weapon in your pack, then Use Selected Wand (or Weapon, or Bow) on Hunt"),
 		row("4. Your character (Gear Builder)", GB.char ~= nil, "Read: " .. (GB.char and GB.char.fight and GB.char.fight.name or "no fighting skill"),
 			"Open the Gear Builder (Progression) and press Read Character and Gear"),
 		row("5. A loot profile (Loot)", (v.LootProfile or "") ~= "", tostring(v.LootProfile), "Choose one on Loot, or Make Profile and Use It in the Gear Builder"),
@@ -3509,6 +3546,9 @@ local CLICKS = {
 	follow_hunt = function() follow(member or C.tank.following, true) end,
 	unfollow = function() T.act("unfollow") end,
 	wand = function() T.act("wand") end,
+	weapon_take = function() T.act("weapon_take") end,
+	ammo_take = function() T.act("ammo_take") end,
+	offhand_take = function() T.act("offhand_take") end,
 	slap = function()
 		local on = not T.values.BBSlap
 		T.set("BBSlap", on)
@@ -3583,10 +3623,8 @@ local CLICKS = {
 		end)
 	end,
 	say_ls = say("/ls"), say_mp = say("/mp"), say_house = say("/house recall"), say_hometown = say("/allegiance hometown"),
-	anchor_here = function()
-		AN.set_here()
-		C.say("Hunting: anchored here. Hunting where you stand, you're walked back here after fights and looting carry you more than %d m off.", tonumber(C.S.anchor_leash) or 30)
-	end,
+	anchor_here = function() SUP.click_anchor() end,
+	anchor_here2 = function() SUP.click_anchor() end,
 	route_new = route("new", function() return route_kind end), route_add = route("add"), route_undo = route("undo"), route_reverse = route("reverse"),
 	nav_record = function() T.act("route", { verb = "record", on = not T.recording }) end,
 	route_save = function()
@@ -4870,6 +4908,19 @@ on_changed = function(e)
 	elseif id == "follow_distance" then
 		C.S.follow_distance = e.value
 		settle()
+	elseif id == "build" then
+		-- Your build: the Fighting box shown again with that build's options.
+		local BL = require("build")
+		local k = BL.from_words(e.value)
+		local was = BL.kind()
+		if k ~= nil and BL.pick(k) then
+			C.say("Build: %s. The Hunt tab's Fighting box shows its options now.", BL.describe())
+			if BL.kind() ~= was then
+				C.spawn("main", rebuild)
+			else
+				set("build_note", "text", BL.describe())
+			end
+		end
 	elseif id == "engine" then
 		-- RynthAI chosen: first, how to keep Pyreal from logging you in with it paused (shown in the change itself:
 		-- Pyreal opens a window only while the plugin answers the player).

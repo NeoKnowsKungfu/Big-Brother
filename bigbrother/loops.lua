@@ -384,7 +384,7 @@ function L.run_body(lp, why, was_mode, from)
 	local was = was_mode or C.tank.mode
 	-- Back to the hunting spot after: the anchor, when hunting anchored (fights may have carried you off it).
 	local A = require("anchor")
-	local back = (was == "hunting" and A.spot ~= nil and C.S.anchor_on ~= false) and A.spot or game.player.position
+	local back = (was == "hunting" and A.home() ~= nil) and A.home() or game.player.position
 	if was == "hunting" and why == L.WHY_READY then
 		L.clear_first(lp)
 	end
