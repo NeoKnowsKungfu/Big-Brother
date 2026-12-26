@@ -166,7 +166,7 @@ LOG={};now=now+100;W[2]._d=50;T("Pal","buff");pump(30);ok(has("come closer") and
 -- death
 E.load_corpse=function()end;E.set_corpse=function(c) E.corpse=c;L("TANK corpse") end
 local function die() ME.health.current=0;fire("character.death",{deaths=1});task.after(6000,function() ME.health.current=100;AT="ls";fire("session.portal_exit") end) end
-local function rest() now=now+20;TANK.paused=false;E.stop("x");E.corpse=nil;E.tally.recovered=0;C.S.body=nil;C.job=nil;AT="hunt";ME.health.current=100;pump(2);E.running=true;LOG={} end
+local function rest() now=now+20;require("death").recent={};TANK.paused=false;E.stop("x");E.corpse=nil;E.tally.recovered=0;C.S.body=nil;C.job=nil;AT="hunt";ME.health.current=100;pump(2);E.running=true;LOG={} end
 rest();C.S.death="marketplace";die();pump(30);ok(has("TANK stop") and has("CMD /mp") and not has("LOGOUT"),"death mp")
 rest();C.S.death="logout";die();pump(4);ok(not has("LOGOUT"),"not while dead");pump(30);ok(has("LOGOUT") and C.S.death_report:find("logged out"),"death logout")
 rest();C.S.death="off";die();pump(20);ok(not has("TANK stop") and not has("LOGOUT") and C.S.body and C.S.body.cell==77,"death off, body noted")
@@ -1513,6 +1513,13 @@ ok(#ran==1 and ran[1]=="Pincer: Gardener Pincer","loops: Start at 3 starts there
 ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusker Tusk" then C.died_at=os.clock();return false end return true end
 LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);pump(20)
 ok(#ran==2 and lp.at==2 and has("you died during Tusk: Male Tusker Tusk"),"loops: a death in quest 2 stops the loop there, to carry on from it: "..table.concat(ran,",").." at="..tostring(lp.at))
+-- 26 Dec 01:16: died partway with 11 collected: handed in all the same once back to life
+do local omh=LPx.market_hand_in;local handed=nil;LPx.market_hand_in=function(list) handed=#list;return #list end
+local ohe=QSl.held_exact;QSl.held_exact=function() return 1 end;local oh=QSl.held;QSl.held=function() return 1 end
+lp.market=true;lp.at=nil;ran={};LOG={};QSl.run=function(s) ran[#ran+1]=s.name;if s.name=="Tusk: Male Tusker Tusk" then C.died_at=os.clock();return false end return true end
+LPx.running=lp.name;C.spawn("loop",function() LPx.run(lp,nil,"stopped") end);for i=1,40 do now=now+1;pump(1) end
+ok(handed~=nil and handed>=1 and has("back to life; handing in"),"loops: a death partway: what was collected is still handed in once you're back: "..tostring(handed))
+LPx.market_hand_in,QSl.held_exact,QSl.held=omh,ohe,oh;lp.at=2 end
 -- 03:29: where a loop stopped, shown (its quest, the script's step, why, when), and Resume carries on from there.
 local w=LPx.where(lp);ok(w and w:find("stopped at 2 of 3: Tusk: Male Tusker Tusk",1,true) and w:find("you died during it",1,true),"loops: where it stopped is shown, and why: "..tostring(w))
 ran={};C.died_at=nil;QSl.run=function(s) ran[#ran+1]=s.name;return s.name~="Pincer: Gardener Pincer" end;QSl.last_fail="step 1: 0 of 1 Gardener Pincer: nothing happened for 60 seconds";LOG={}
@@ -3305,5 +3312,19 @@ task.spawn(function() QSx.walk(sp,function() return QSx.dist(game.player.positio
 local pd=stopped and math.sqrt((stopped-68.93)^2+(-44.25+41.65)^2) or 0
 ok(keep>=14 and pd>=15,"spot 6 m from the exit: hunted around it, stopped "..string.format("%.0f",pd).." m from the portal")
 for i=#l,1,-1 do if l[i]==surf then table.remove(l,i) end end;V.to,POS=oto,opos end
+-- 26 Dec 01:16-01:27: died on the Coin run (Hive Eviscerator Burrow), came back at the lifestone by the Hell Bovines,
+-- and "Keep hunting" hunted there: 18 deaths, and the 11 tusks and pincers collected were never handed in.
+do local Dd=require("death");local QSx=require("qscript");local ot=require("tank").ask;local asks={};local orun=QSx.running
+require("tank").ask=function(s,a) asks[#asks+1]=a and a.what or s;return true,"ok" end
+C.S.death=C.DEATH_KEEP;Dd.recent={};QSx.running="Pincer: Hive Eviscerator Pincer";now=now+100
+ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3)
+local stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true end end
+ok(stopped,"death during a quest or loop: hunting stopped where you come back, not Keep hunting at the lifestone")
+QSx.running=orun;asks={};Dd.recent={};C.S.death=C.DEATH_KEEP
+-- three deaths in ten minutes while keeping hunting: stopped
+for i=1,3 do now=now+100;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3) end
+stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true end end
+ok(stopped,"three deaths in ten minutes while keeping hunting: hunting stopped (no death spiral)")
+require("tank").ask=ot;Dd.recent={} end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

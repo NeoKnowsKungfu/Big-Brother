@@ -537,10 +537,29 @@ function L.run_body(lp, why, was_mode, from)
 	end
 	C.breathe(math.huge)
 	-- Everything collected handed in at once, in the Marketplace. (Not after a death: Death's first.)
+	local died_in = lp.stopped_why == "you died during it"
 	if #to_hand > 0 and not L.stop_asked and not C.cancelled then
 		L.status = string.format("handing in %d at the Marketplace", #to_hand)
 		L.changed = true
 		L.market_hand_in(to_hand, lp.name)
+	elseif #to_hand > 0 and died_in then
+		-- Died partway: once you're back to life and hunting has stopped, what was collected is handed in all the same
+		-- (26 Dec 01:16: died on the Hive Eviscerator pincer with 11 tusks and pincers in your pack, none handed in).
+		L.status = "back to life first, then handing in what was collected"
+		L.changed = true
+		local waited_from = os.clock()
+		local up = C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 60)
+		task.sleep(4000)
+		if up and C.alive() and not C.halted(waited_from) then
+			-- (The death's stop was for the quests, not this: Cancel All meanwhile still stops it.)
+			L.stop_asked = false
+			L.say("%s: back to life; handing in the %d collected at the Marketplace before anything else.", lp.name, #to_hand)
+			L.status = string.format("handing in %d at the Marketplace", #to_hand)
+			L.changed = true
+			pcall(L.market_hand_in, to_hand, lp.name)
+		else
+			L.say("%s: %d collected and in your pack, not handed in yet (Turn In What I Have).", lp.name, #to_hand)
+		end
 	elseif #to_hand > 0 then
 		L.say("%s: %d collected and in your pack, not handed in yet (Turn In What I Have).", lp.name, #to_hand)
 	end

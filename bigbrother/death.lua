@@ -59,6 +59,8 @@ function D.logout()
 end
 
 -- Waits to stand at the lifestone. Answers whether the character does.
+-- Deaths this close together while "keeping hunting" stop the hunt (26 Dec 01:17-01:27: 18 deaths by the Hell Bovines).
+D.SPIRAL, D.SPIRAL_SECS = 3, 600
 local function risen(before)
 	local up = C.wait_for(function()
 		return (C.arrivals() > before and C.alive() and C.in_world()) or not C.loaded
@@ -427,6 +429,41 @@ function D.died()
 	end
 	local how = C.S.death
 	local fetch = how == C.DEATH_BODY_OUT
+	-- Dying during a quest script or a loop isn't dying while hunting: "Keep hunting" would hunt where you come back to
+	-- life, which is nowhere you chose. (26 Dec 01:16: died in the Hive Eviscerator Burrow on the Coin run, came back at
+	-- your lifestone by the Hell Bovines, and Tank "kept hunting" there: out into the field and dead, 18 times over.)
+	-- Hunting stops where you come back instead; the loop hands in what it collected (loops.lua).
+	-- And dying 3 times in 10 minutes while "keeping hunting" stops it too: a death that only leads to the next one.
+	D.recent = D.recent or {}
+	local now_t = os.time()
+	local kept = {}
+	for _, t0 in ipairs(D.recent) do
+		if now_t - t0 <= D.SPIRAL_SECS then
+			kept[#kept + 1] = t0
+		end
+	end
+	kept[#kept + 1] = now_t
+	D.recent = kept
+	local okq, QSd = pcall(require, "qscript")
+	local okl, Ld = pcall(require, "loops")
+	local questing = (okq and QSd.running ~= nil) or (okl and Ld.running ~= nil)
+	local spiral = #kept >= D.SPIRAL
+	if C.death_keeps_hunting(how) and (questing or spiral) then
+		T.ask("bb_do", { what = "stop" })
+		if spiral then
+			D.recent = {}
+		end
+		C.spawn("death", function()
+			C.toast(questing and "You died during a quest: hunting stops where you come back (Keep hunting is for hunting sessions)."
+				or string.format("You died %d times in %d minutes: hunting stopped.", #kept, math.floor(D.SPIRAL_SECS / 60)))
+			if risen(before) then
+				-- (Tank, back to life, would go back on its own: stopped again.)
+				T.ask("bb_do", { what = "stop" })
+				report(questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
+			end
+		end)
+		return
+	end
 	-- Keep hunting (with the body first, or not), or stop where you come back: Tank does it itself.
 	if C.death_keeps_hunting(how) or how == C.DEATH_STOP or how == "off" then
 		return

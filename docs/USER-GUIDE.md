@@ -291,7 +291,9 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 
 **When you die**
 - **After you die** is one choice:
-  - **Keep hunting:** Tank gets ready and goes back to what you were doing (below).
+  - **Keep hunting:** Tank gets ready and goes back to what you were doing (below). It's for hunting sessions: a
+    death during a loop or quest script stops hunting where you come back to life instead (a loop then hands in
+    what it collected), and dying 3 times in 10 minutes stops it too, so one bad spot can't kill you over and over.
   - **Get my body, then keep hunting:** the same, with your body first.
   - **Stop hunting, stay where I come back.**
   - **Lifestone Recall spell, /ls, Marketplace (/mp), /hom to your mansion:** recall there; hunting stops.
