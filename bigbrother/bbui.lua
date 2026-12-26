@@ -177,6 +177,21 @@ end
 -- (Each node's size is worked out once a drawing: kept for the drawing's pass. A window of a thousand nodes asked
 -- each child's size at each level, and the main window's first drawing took 76 ms.)
 local pass = 0
+-- A switch's words when they run long with an aside in brackets ("Attack vulned monsters first (RynthAI's Vulned
+-- monsters first: of those in range...)"): drawn without the aside, all of it in the tooltip. (25 Dec: "clean up all
+-- of these big descriptions/walls of text and maybe move them into tool tips".)
+BU.SHORT_OVER = 60
+function BU.short(text)
+	text = tostring(text or "")
+	if #text <= BU.SHORT_OVER then
+		return text
+	end
+	local i = string.find(text, " (", 1, true)
+	if i == nil or i < 8 then
+		return text
+	end
+	return string.sub(text, 1, i - 1)
+end
 local raw_size
 function size(n)
 	if n._szp == pass then
@@ -204,7 +219,7 @@ function raw_size(n)
 		w = math.max(text_w(n.text or "") + CTRL + 2 * GAP, cells(3))
 		h, least = CTRL, w
 	elseif k == "toggle" then
-		w = 12 + 2 * GAP + text_w(n.text or "") + CELL / 2
+		w = 12 + 2 * GAP + text_w(BU.short(n.text)) + CELL / 2
 		h, least = CTRL, w
 	elseif k == "meter" then
 		w, h = cells(20), 14
@@ -435,10 +450,12 @@ local function draw_toggle(n, x, y, w, h)
 	end
 	local accent = n.color and DR.color(n.color) or nil
 	local tc = not enabled(n) and COL.faint or (on and accent) or (hov and COL.text or COL.text)
-	cv:text(x + 12 + 2 * GAP, mid_y(y, h), DR.fit(n.text or "", FONT, w - 12 - 2 * GAP), FONT, tc)
-	if enabled(n) then
-		hit(x, y, w, h, n, "toggle")
-	end
+	local words = BU.short(n.text)
+	local shown = DR.fit(words, FONT, w - 12 - 2 * GAP)
+	-- (Shortened or cut: the whole of it in its tooltip.)
+	n._cut = (shown ~= tostring(n.text or "")) and tostring(n.text) or nil
+	cv:text(x + 12 + 2 * GAP, mid_y(y, h), shown, FONT, tc)
+	hit(x, y, w, h, n, "toggle")
 end
 local function draw_meter(n, x, y, w, h)
 	local style = { health = COL.health, stamina = COL.stamina, mana = COL.mana }
@@ -1171,7 +1188,7 @@ local function draw_tip()
 		IM.remove(TIP)
 		return
 	end
-	local lines = DR.wrap_words(tip.text, FONT, 360)
+	local lines = DR.wrap_words(tip.text, FONT, 440)
 	local tw = 0
 	for _, l in ipairs(lines) do
 		tw = math.max(tw, DR.measure(l, FONT))
@@ -1339,6 +1356,10 @@ local function click(w, h)
 	elseif what == "button" then
 		fire("ui.clicked", { window = w.id, id = n.id })
 	elseif what == "toggle" then
+		-- (A switch that's off limits is hit only for its tooltip.)
+		if not enabled(n) then
+			return
+		end
 		n.value = not (n.value == true)
 		changed(w, n, n.value)
 	elseif what == "tab" then

@@ -131,8 +131,38 @@ local function wrapped(text, color)
 	end
 	return { list = out }
 end
+-- A tab's help: short ones as they are; a long one as one line (its first sentence, asides left out) with "(?)" in
+-- front, all of it in the tooltip when you rest the pointer on it. (25 Dec: "clean up all of these big
+-- descriptions/walls of text and maybe move them into tool tips".)
+SUP.HINT_LONG, SUP.HINT_LEAD = 110, 96
+function SUP.hint_lead(text)
+	local t = string.gsub(text, "%s*%b()", "")
+	t = string.gsub(t, "%s+", " ")
+	local from = 1
+	while true do
+		local i = string.find(t, "[%.!?] %u", from)
+		if i == nil then
+			break
+		end
+		if i >= 20 then
+			t = string.sub(t, 1, i)
+			break
+		end
+		from = i + 1
+	end
+	if #t > SUP.HINT_LEAD then
+		local cut = string.sub(t, 1, SUP.HINT_LEAD)
+		cut = string.gsub(cut, "%s+%S*$", "")
+		t = cut .. "..."
+	end
+	return t
+end
 local function hint(text)
-	return wrapped(text, DIM)
+	text = tostring(text or "")
+	if #text <= SUP.HINT_LONG then
+		return wrapped(text, DIM)
+	end
+	return ui.label{ text = "(?) " .. SUP.hint_lead(text), color = DIM, tooltip = text }
 end
 
 -- A tick for each element.
@@ -365,12 +395,12 @@ local PAGES = {
 				ui.choice{ id = "vendor", text = "Default vendor", options = vendors, value = C.S.vendor },
 				ui.list{ id = "vendors", columns = { { title = "Vendor", grow = 2 }, { title = "Where", grow = 1 }, { title = "", grow = 1 } }, rows = vrows, height = 4 },
 				buttons({ "vendor_take", "Add or Update Selected NPC" }, { "vendor_default", "Make Default" }, { "vendor_remove", "Remove" }),
-				wrapped("Select a vendor in the game, standing by them, and press Add. Big Brother goes to where you stood (by /mp, or by travel).", DIM)),
+				hint("Select a vendor in the game, standing by them, and press Add. Big Brother goes to where you stood (by /mp, or by travel).")),
 			box("Coming back",
 				ui.choice{ id = "return_by", text = "Come back by", options = C.RETURNS, value = C.S.return_by },
 				ui.toggle{ id = "walk_back", text = "Then travel to where the trip began", value = C.S.walk_back },
 				ui.toggle{ id = "big_brain", text = "Enable Big Brain Mode", value = C.S.big_brain },
-				wrapped("Big Brain: works out the way back to where the trip began. Portal Recall when the last portal you took lands near it, otherwise your scanned portals, lifestone or Town Network. Come back by is then not used.", DIM)),
+				hint("Big Brain: works out the way back to where the trip began. Portal Recall when the last portal you took lands near it, otherwise your scanned portals, lifestone or Town Network. Come back by is then not used.")),
 		}
 	end },
 	{ "loot", "Loot", function()

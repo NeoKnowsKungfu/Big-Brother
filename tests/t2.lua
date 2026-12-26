@@ -94,7 +94,7 @@ commands={add=function(n,h,f) CMD=function(s) local w={};for x in s:gmatch("%S+"
 local ok_p={window="title width height resizable minimize min_width min_height max_width max_height",hud="anchor width gap align justify",textbox="value editable height width",hotkey="command text key",meter="value max style text width",slider="text value min max step enabled width",chart="width height series min max style",group="title",row="gap",tabs="selected",separator="",label="text color width",button="text enabled width",toggle="text value enabled",list="columns rows selected height width",number="text value min max step enabled",choice="text options value enabled",input="text value placeholder enabled width"}
 local nodes={}
 ui=setmetatable({},{__newindex=function(_,k) error("ui is read-only (Pyreal's tables are): "..tostring(k),2) end,__index=function(_,k) assert(ok_p[k],"no ui."..k);return function(t) assert(type(t)=="table") 
- for p,v in pairs(t) do if type(p)=="string" then assert(p=="id" or p=="grow" or (" "..ok_p[k].." "):find(" "..p.." ",1,true),k.." has no "..p) else assert(type(v)=="table" and v._k,"child of "..k) end end
+ for p,v in pairs(t) do if type(p)=="string" then assert(p=="id" or p=="grow" or p=="tooltip" or (" "..ok_p[k].." "):find(" "..p.." ",1,true),k.." has no "..p) else assert(type(v)=="table" and v._k,"child of "..k) end end
  if k=="choice" then local f;for _,o in ipairs(t.options) do f=f or o==t.value end;assert(f,"choice value "..tostring(t.value)) end
  if k=="tabs" then for _,g in ipairs(t) do assert(g._k=="group") end end
  t._k=k
@@ -2817,6 +2817,11 @@ do local CO=require("callouts");local QSb=require("qscript");local Vb=require("t
  ok(res==nil,"clear: goes on while a Falatacot is about");fal=false;pump(8);ok(res and res[1]==true,"clear: done once none is left: "..tostring(res and res[2]))
  res=nil;task.spawn(function() res={QSb.DO.clear({op="clear",a="Falatacot",line="clear Falatacot"})} end);pump(14);ok(res and res[1]==false and tostring(res[2]):find("no Falatacot here",1,true),"clear: none there at all: given up: "..tostring(res and res[2]))
  game.world.find=ofind;QSb.CLEAR_GONE,QSb.CLEAR_NONE,QSb.CLEAR_MOST=og,on_,om end
+-- 25 Dec: "clean up all of these big descriptions/walls of text and maybe move them into tool tips": a long switch
+-- drawn without its bracketed aside (all of it in the tooltip); short ones as they were.
+do local BUs=require("bbui")
+ ok(BUs.short("Attack vulned monsters first (RynthAI's Vulned monsters first: of those in range with the same priority, one with a vulnerability)")=="Attack vulned monsters first","long switch: the aside left for its tooltip")
+ ok(BUs.short("Summon pets")=="Summon pets" and BUs.short("Run the meta while hunting")=="Run the meta while hunting","short switches as they were") end
 -- 25 Dec: "Lets turn this into a custom loop please since there are 6 repeatable kill tasks there": the Rynthid
 -- Infested Plains' kill tasks as quest scripts (talk, task until the game says it's done, talk), and a loop of them.
 do local QSr,LPr,WHr=require("qscript"),require("loops"),require("where")
