@@ -275,6 +275,9 @@ The usual panel: **Less** and **More** switch between the full panel and a small
   before it runs out (damage-over-time curses once they've run their course). **Vuln** is the vulnerability of your
   pet's element. None while your health is under half or your mana under a fifth. Imperil (armor) helps every
   melee blow, your pets' included; it does nothing for your own spells, which armor doesn't stop.
+  **Magic Yield** lowers the monster's Magic Defense, so your spells and the other debuffs are resisted less:
+  worth it where you see a lot of "resists your spell". It has to land itself first, and each cast of it is a
+  cast not spent on damage. It's also in each monster's own row (Weapons), so you can use it only where you need it.
 - **Attack range and Run at monsters within:** any monster inside the attack range is a target, and one out of
   sight is walked to, through whatever stands between. About 25 m suits a mage; Big Brother warns you when it's
   over 35 m (the slider stops at 60). With **Nav** off, Tank stands its ground: it only fights what it can reach
@@ -288,6 +291,20 @@ The usual panel: **Less** and **More** switch between the full panel and a small
   Then Tank heals you, casts every buff and goes back as it does after a death: to your route, to whoever you
   follow, or to where you were hunting. If the game says you're too busy, the recall is asked again; if it
   hasn't begun within 8 seconds, Big Brother gives up and Tank carries on (healing first).
+- **Slide casting (PvE only, never PvP)** (off until you turn it on): while Tank or RynthAI casts at a monster,
+  you slide back and to one side, as mages did in retail. **Slide**: Alternating (changes sides every so many
+  casts, now and then one cast later so there's no beat to read), Left, Right, or Adaptive (away from the last
+  bolt it saw, else alternating). **Slide for** is how long the keys are held, **Start after the cast by** how
+  long after the cast is sent (the server turns you toward the target first; moving before that spoils the
+  turn), **Pause when changing sides** adds a wait when it switches. **Turn back toward the target** faces the
+  target again halfway through each slide. **Watch for a monster's bolts** slides you out of the way of a bolt
+  or arrow flying at you, to the side it passes away from. It never slides into a wall or off a drop: the other
+  side, or no slide. It is never used in PvP (Conquest bans plugins that act for you there): nothing while
+  you're PK or PK Lite, nothing when the target isn't a monster, nothing for ten minutes after a player hits
+  you. Big Brother only moves you; Tank or RynthAI still pick and cast the spells, and anything Big Brother
+  is doing itself (a trip, a quest step) comes first. The timings are starting points: with **Debug logging**
+  on, chat shows each cast, its slide and how it ended, and every 10 casts a summary compares slid casts with
+  standing ones (how many landed, how long they took), so you can tune them.
 
 **When you die**
 - **After you die** is one choice:

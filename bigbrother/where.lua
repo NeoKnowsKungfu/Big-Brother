@@ -497,7 +497,14 @@ C.on("inventory.item_added", function(e)
 	if not ok or o == nil or o.name == nil then
 		return
 	end
-	if WH.data().items[key(o.name)] ~= nil then
+	-- (Known to the store, or an item a quest script collects or loots: Darshmaul's Finger, looted by hand many
+	-- times, was never learned, as nothing had told the store of it.)
+	local known = WH.data().items[key(o.name)] ~= nil
+	if not known then
+		local okq, QS = pcall(require, "qscript")
+		known = okq and QS.scripts_ready and QS.is_item(o.name) or false
+	end
+	if known then
 		local _, by = WH.item_spot(o.name)
 		if by ~= WH.YOU then
 			WH.add_item_spot(o.name, game.player.position, WH.SEEN)

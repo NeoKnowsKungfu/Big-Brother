@@ -117,6 +117,7 @@ function QS.load(text)
 		end
 	end
 	scripts = out
+	QS.scripts_ready = true
 	return out
 end
 -- The script for a quest: "Radiant Blood Initiation", or "Investigating the Societies / Radiant Blood" for a
@@ -131,6 +132,21 @@ end
 function QS.all()
 	scripts = scripts or QS.load()
 	return scripts
+end
+-- Whether an item is one a script collects or loots (so where you take it by hand is learned too).
+local items_of = nil
+function QS.is_item(name)
+	if items_of == nil then
+		items_of = {}
+		for _, sc in pairs(QS.all()) do
+			for _, st in ipairs(sc.steps or {}) do
+				if (st.op == "collect" or st.op == "loot" or st.op == "grab" or st.op == "pickup") and st.a ~= nil then
+					items_of[low(st.a)] = true
+				end
+			end
+		end
+	end
+	return items_of[low(name)] == true
 end
 
 -- What the step is, in words, for the window.
@@ -1551,6 +1567,8 @@ end
 
 local loot_step
 local took
+-- How far off a named corpse is gone to straight (it's in the client's world that far).
+QS.LOOT_SIGHT = 300
 -- A loot step: RynthAI (hunting) paused while the corpse is reached and opened, and started again after.
 function DO.loot(s)
 	local R = require("rynth")
@@ -1589,23 +1607,53 @@ loot_step = function(s)
 		end
 		return first({ name_contains = "Corpse of", sort = "distance", within = within })
 	end
-	-- To where it's collected first (Darsh: from the lifestone to his corpse in the fort). Before, a loot step
-	-- looked only within 60 m of where you stood, and its `@ place` went unused: "no Darshmaul nearby".
-	if s.at ~= nil and a_corpse(40) == nil then
-		local ok, why = walk(s.at, function() return a_corpse(40) ~= nil end, from or s.a)
+	-- The corpse in sight, however far (26 Dec: from the lifestone by Aimaru Fort, Darshmaul's corpse is in the fort
+	-- 150 m off; Big Brother walked for the fort gate's coordinates and gave up on the way, though the corpse was
+	-- right there to path to): straight to it. Else to where the item was taken last time (Where Things Are learns
+	-- it, by hand too), else to the step's place.
+	local SIGHT = QS.LOOT_SIGHT
+	if names ~= nil and s.at ~= nil and a_corpse(SIGHT) == nil then
+		local to = s.at
+		local spot = require("where").item_spot(s.a)
+		-- (Only a spot by the step's place: within 2 map units, about 480 m.)
+		local function nsew(p)
+			if p == nil then
+				return nil
+			end
+			if p.ns ~= nil then
+				return p.ns, p.ew
+			end
+			if p.cell == nil or p.x == nil then
+				return nil
+			end
+			local b = math.floor(p.cell / 0x10000)
+			return (b % 256 * 192 + p.y) / 240 - 101.95, (math.floor(b / 256) * 192 + p.x) / 240 - 101.95
+		end
+		local sn, se = nsew(spot)
+		local an, ae = nsew(s.at)
+		if sn ~= nil and an ~= nil and math.abs(sn - an) <= 2 and math.abs(se - ae) <= 2 then
+			to = spot
+		end
+		local ok, why = walk(to, function() return a_corpse(SIGHT) ~= nil end, from or s.a)
+		if not ok and a_corpse(SIGHT) == nil then
+			return false, why
+		end
+	elseif names == nil and s.at ~= nil and a_corpse(40) == nil then
+		local ok, why = walk(s.at, function() return a_corpse(40) ~= nil end, s.a)
 		if not ok and a_corpse(60) == nil then
 			return false, why
 		end
 	end
+	local reach_r = names ~= nil and SIGHT or 60
 	-- Not there yet (still being killed): a while to wait.
-	if a_corpse(60) == nil then
-		C.wait_for(function() return a_corpse(60) ~= nil or QS.stopping end, tonumber(C.S.qs_corpse_wait) or 30)
+	if a_corpse(reach_r) == nil then
+		C.wait_for(function() return a_corpse(reach_r) ~= nil or QS.stopping end, tonumber(C.S.qs_corpse_wait) or 30)
 	end
 	for _ = 1, 6 do
 		local box = nil
 		if names ~= nil then
 			for _, n in ipairs(names) do
-				box = box or named(n, 60)
+				box = box or named(n, reach_r)
 			end
 		else
 			box = first({ name_contains = "Corpse of", sort = "distance", within = 60 })

@@ -398,7 +398,9 @@ T.PAGES = {
 	},
 }
 T.DEBUFFS = { { "corrosion", "Corrosion" }, { "corruption", "Corruption" }, { "destructive", "Destructive" },
-	{ "festering", "Festering" }, { "weaken", "Weakening" }, { "imperil", "Imperil" }, { "vuln", "Vuln" } }
+	{ "festering", "Festering" }, { "weaken", "Weakening" }, { "imperil", "Imperil" }, { "vuln", "Vuln" },
+	-- Magic Yield lowers the monster's Magic Defense: your spells (and the other debuffs) are resisted less.
+	{ "yield", "Magic Yield" } }
 
 -- The controls by their id in the window, and Tank's values as last read.
 local by_id, names = {}, {}

@@ -597,6 +597,18 @@ local PAGES = {
 				ui.row{ ui.label{ id = "bbm_fallback", text = "", color = DIM, grow = 1 }, ui.button{ id = "bb_fallback_here", text = "Save Fallback Spot Here" } },
 				label("bbm_status", DIM),
 				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes. Getting out works on its own, Big Brother Mode on or off: once your health has dropped that low that many times in two minutes while hunting, it recalls, heals, casts every buff, and goes back to the fight as if you'd died (your route, who you follow, or where you were hunting).")),
+			box("Slide casting (PvE only, never PvP)",
+				ui.toggle{ id = "slide_on", text = "Slide casting: while casting at a monster, slide back and to one side, and step out of the way of its bolts", value = C.S.slide_on == true },
+				ui.row{ ui.choice{ id = "slide_dir", text = "Slide", options = SUP.SL.DIRS, value = C.S.slide_dir or "Alternating", grow = 1 },
+					C.ui_number{ id = "slide_every", text = "Change sides every (casts)", value = tonumber(C.S.slide_every) or 1, min = 1, max = 10, step = 1 } },
+				ui.row{ C.ui_number{ id = "slide_ms", text = "Slide for (ms)", value = tonumber(C.S.slide_ms) or 600, min = 100, max = 3000, step = 50 },
+					C.ui_number{ id = "slide_delay", text = "Start after the cast by (ms)", value = tonumber(C.S.slide_delay) or 250, min = 0, max = 2000, step = 50 },
+					C.ui_number{ id = "slide_pause", text = "Pause when changing sides (ms)", value = tonumber(C.S.slide_pause) or 0, min = 0, max = 2000, step = 50 } },
+				ui.toggle{ id = "slide_turn", text = "Turn back toward the target halfway through each slide", value = C.S.slide_turn == true },
+				ui.toggle{ id = "slide_defend", text = "Watch for a monster's bolts and slide out of their way", value = C.S.slide_defend ~= false },
+				ui.toggle{ id = "slide_debug", text = "Debug logging: each cast and slide in chat, and a summary every 10 casts", value = C.S.slide_debug == true },
+				label("slide_status", DIM),
+				hint("Never in PvP: Conquest bans plugins that act for you in PvP. It does nothing while you're PK or PK Lite, nothing when the target isn't a monster, and nothing for ten minutes after a player hits you. Tank or RynthAI still choose and cast the spells; Big Brother only moves you during the cast, and never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates. The timings are starting points: with Debug logging on, the summary compares slid casts with standing ones so you can tune them.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
 				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: then Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
@@ -1895,6 +1907,7 @@ end
 -- Ready for it? (Progression): a check, the monsters around you, where to fight, your armor read. In a task.
 SUP.rd_busy = false
 SUP.RD = require("ready")
+SUP.SL = require("slide")
 function SUP.rd_run(what)
 	if SUP.rd_busy then
 		C.say("Ready for it?: still working on the last one.")
@@ -4653,7 +4666,7 @@ end)
 -- Controls whose id is the setting they change.
 local SETTINGS = { telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
-	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
+	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
 -- Saved, and Tank told, once a slider stops moving.
 local settling = 0
@@ -5082,7 +5095,12 @@ on_changed = function(e)
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()
-		if id == "keep_combat" then
+		if id == "slide_on" then
+			C.say(e.value and "Slide casting is on: while Tank or RynthAI casts at a monster you slide back and to one side. Never in PvP: it does nothing while you're PK, or when the target isn't a monster." or "Slide casting is off.")
+			if not e.value then
+				SUP.SL.release("turned off")
+			end
+		elseif id == "keep_combat" then
 			-- RynthAI's Peace Mode When Idle follows: off while this is on, else your Tank setting.
 			local tv = T.values or {}
 			pcall(function() require("rynth").put("IdlePeaceMode", tv.IdlePeaceMode == true) end)
@@ -5526,6 +5544,7 @@ C.spawn("main", function()
 				try("Windows", BUI.tick)
 				try("Big Brother Mode", GD.tick)
 				set("bbm_status", "text", GD.status)
+				set("slide_status", "text", SUP.SL.status())
 				if os.clock() - SUP.goals_at > 3 then
 					SUP.goals_at = os.clock()
 					try("Skill goals", function()

@@ -2660,6 +2660,22 @@ QSw.DO.go,QSw.DO.talk=ogo,otalk
 local whyl=nil;task.spawn(function() local _,w=QSw.DO.loot({op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"});whyl=w end);pump(60)
 ok(goal and goal.ns==-34.1,"where: a loot step walks to where it's collected first: "..tostring(whyl))
 Vt.to=oto
+-- 26 Dec 04:32: from the lifestone by Aimaru Fort the corpse was in sight 150 m off, inside the fort; Big Brother
+-- walked for the fort gate's coordinates instead, and gave up. Now it goes straight to the corpse it sees.
+do local CORPSE=O{id=7701,name="Corpse of Darshmaul",position={cell=0xE3550105,x=100,y=60,z=0},_d=150}
+CORPSE.distance=function(o) return o._d end
+local ofind,ogo2=game.world.find,Vt.to;local goals={}
+game.world.find=function(_,f) local out={};if (f.name=="Corpse of Darshmaul" or (f.name_contains and ("corpse of darshmaul"):find(f.name_contains:lower(),1,true))) and (f.within==nil or f.within>=CORPSE._d) then out[1]=CORPSE end;return out end
+local ofirst=game.world.first;game.world.first=function(w,f) return game.world.find(w,f)[1] end
+Vt.to=function(p) goals[#goals+1]=p;CORPSE._d=2;return true end
+local ws=nil;task.spawn(function() local _,w=QSw.DO.loot({op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"});ws=w end);pump(60)
+ok(#goals>=1 and goals[1].cell==0xE3550105,"where: Darsh: the corpse in sight 150 m off is walked to straight, not the fort's coordinates ("..tostring(goals[1] and (goals[1].cell or goals[1].ns))..", "..tostring(ws)..")")
+game.world.find,game.world.first,Vt.to=ofind,ofirst,ogo2 end
+-- Looted by hand: a quest script's item (Darshmaul's Finger) is learned where it was taken, known or not.
+do local WHd=require("where");WHd.forget_item("Darshmaul's Finger");QSw.all();local og=game.world.get;local FIN=O{id=7702,name="Darshmaul's Finger"}
+game.world.get=function(w,id) if id==7702 then return FIN end return og(w,id) end;local opos=POS;POS={cell=0xE3550105,x=100,y=60,z=0}
+fire("inventory.item_added",{id=7702});pump(1);local sp=WHd.item_spot("Darshmaul's Finger");ok(sp and sp.cell==0xE3550105,"where: a script's item looted by hand is learned where it was taken")
+game.world.get=og;POS=opos end
 -- A callout with no steps of its own: steps from what you set (FO down: the Head, where it's collected, to Helsing).
 local rFO={name="FO down",words="fo down",daily="denofghosts",steps=""}
 local jk=COw.job_key(rFO);ok(jk=="daily:denofghosts","where: a callout's places are its daily's")
@@ -3372,5 +3388,48 @@ fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(
 click("rd_where");pump(60);local allok=#N("rd_rows").rows>0;for _,r in ipairs(N("rd_rows").rows) do allok=allok and (r[3].text=="Easy" or r[3].text=="OK") end
 ok(allok,"ready: Where Should I Fight? lists only Easy or OK places ("..#N("rd_rows").rows..")")
 end
+-- Slide casting (26 Dec 05:05, "PvE only, never PvP"): a cast at a monster slides you back and to one side; never
+-- with a player for the target, never while PK, never into a wall; a bolt coming is slid away from; death lets go.
+do local SL=require("slide");local onav={motion=nav.motion,release=nav.release,walkable=nav.walkable,face=nav.face};local opi,opos=game.player_int,POS
+local WALL=nil
+nav.motion=function(k,ms) L("MOTION "..(type(k)=="table" and table.concat(k,"+") or k).." "..tostring(ms));return P(.01,function() return true,{} end) end
+nav.release=function(k) L("RELEASE "..tostring(k)) end;nav.face=function(h) L("FACE "..math.floor(h+.5)) end
+nav.walkable=function(a,b) local dx,dy=(b.x or 0)-(a.x or 0),(b.y or 0)-(a.y or 0);if WALL=="left" and dx<0 then return {clear=false,why="wall"} end;return {clear=true} end
+POS={cell=0x7F7F0001,x=96,y=96,z=0};ME.heading=0;game.player_int=function(k) if k==134 then return 2 end end
+local mon=O{id=700,name="Drudge Ravener",class="Monster",position={cell=0x7F7F0001,x=96,y=116,z=0}};local pl=O{id=701,name="Somebody",class="Player"};W[#W+1]=mon;W[#W+1]=pl
+local function cast(t) fire("combat.attack",{target=t or 700,kind="magic",spell=1789});pump(0.5) end
+LOG={};cast();ok(cnt("MOTION")==0,"slide: off until turned on")
+fire("ui.changed",{id="slide_on",value=true});pump(1)
+LOG={};cast();ok(has("MOTION backward+strafe_left 600"),"slide: a cast at a monster slides back and left for 600 ms (the command sent)")
+fire("combat.damage",{side="dealt",id=700,name="Drudge Ravener",amount=80,spell=1789});pump(1)
+LOG={};cast();ok(has("MOTION backward+strafe_right 600"),"slide: the next cast slides the other way (Alternating)")
+fire("combat.resisted",{side="dealt",id=700,name="Drudge Ravener"});pump(1)
+LOG={};cast(701);ok(cnt("MOTION")==0 and SL.why:find("never in PvP",1,true),"slide: never with a player for the target")
+pump(5);game.player_int=function(k) if k==134 then return 4 end end;LOG={};cast();ok(cnt("MOTION")==0 and SL.why:find("PK",1,true),"slide: never while you're PK")
+game.player_int=function(k) if k==134 then return 2 end end;pump(5)
+-- A wall on the left: the right instead (Alternating would have gone left).
+SL.side,SL.count="right",1;WALL="left";LOG={};cast();ok(has("MOTION backward+strafe_right"),"slide: not into a wall: the other side");WALL=nil;pump(5)
+-- Fixed Left with a wall there: no slide.
+fire("ui.changed",{id="slide_dir",value="Left"});WALL="left";LOG={};cast();ok(cnt("MOTION")==0,"slide: Left with a wall on the left doesn't slide");WALL=nil;pump(5)
+fire("ui.changed",{id="slide_dir",value="Alternating"})
+-- A bolt from in front, passing just east of you as it flies south: you stand on its right, so you go further
+-- that way, west, your left (facing north).
+LOG={};fire("world.object_created",{id=800,name="Frost Bolt",class="Unknown"});fire("world.object_moved",{id=800,position={cell=0x7F7F0001,x=96.4,y=110,z=1},moved=1});pump(0.05)
+fire("world.object_moved",{id=800,position={cell=0x7F7F0001,x=96.4,y=109,z=1},moved=1});pump(0.3)
+ok(has("MOTION backward+strafe_left"),"slide: a bolt coming slides you out of its way (left)")
+pump(3)
+-- A bolt flying away from you (your own) is left alone.
+LOG={};fire("world.object_created",{id=801,name="Frost Bolt",class="Unknown"});fire("world.object_moved",{id=801,position={cell=0x7F7F0001,x=96,y=98,z=1},moved=1});pump(0.05)
+fire("world.object_moved",{id=801,position={cell=0x7F7F0001,x=96,y=99,z=1},moved=1});pump(0.3);ok(cnt("MOTION")==0,"slide: your own bolt, flying off, is no threat");pump(3)
+-- Turn back on the target: held until let go, faced halfway, let go when you die.
+fire("ui.changed",{id="slide_turn",value=true});LOG={};cast();ok(has("MOTION backward+strafe_") and has(" nil"),"slide: with turning, held until let go")
+pump(0.1);fire("character.death",{deaths=1});pump(0.1);ok(has("RELEASE backward"),"slide: dying lets go of the keys");fire("ui.changed",{id="slide_turn",value=false});pump(5)
+-- A player's blow: off for ten minutes.
+fire("combat.damage",{side="taken",id=701,name="Somebody",amount=40});pump(0.1);LOG={};cast();ok(cnt("MOTION")==0 and tostring(SL.why):find("a player hit you",1,true),"slide: a player's blow turns it off (never PvP)")
+SL.pvp_until=-1000;fire("ui.changed",{id="slide_on",value=false});pump(1)
+nav.motion,nav.release,nav.walkable,nav.face=onav.motion,onav.release,onav.walkable,onav.face;game.player_int,POS=opi,opos;W[#W]=nil;W[#W]=nil
+end
+-- Magic Yield (26 Dec 05:18: "I dont see magic yield in the debuffs options"): on the Hunt tab, and Tank told.
+do fire("ui.changed",{id="d_yield",value=true});pump(15);ok(N("d_yield")~=nil and monsters.row.debuffs.yield==true,"debuffs: Magic Yield is on the Hunt tab and Tank casts it");fire("ui.changed",{id="d_yield",value=false});pump(15) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
