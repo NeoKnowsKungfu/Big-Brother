@@ -3007,6 +3007,10 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  local function hitof(w,id,what,extra) for _,h in ipairs(w.hits or {}) do if h.node and h.node.id==id and (what==nil or h.what==what) and (extra==nil or h.extra==extra) then return h end end end
  local function press(w,h) local x,y=h.x+h.w/2,h.y+h.h/2;fire("ui.immediate.input",{window=w.num,kind="move",x=x,y=y});fire("ui.immediate.input",{window=w.num,kind="down",x=x,y=y,button="left"});fire("ui.immediate.input",{window=w.num,kind="up",x=x,y=y,button="left"});pump(2) end
  local function tab_to(w,title) local tabs=w.nodes.tabs;for i,g in ipairs(tabs.children) do if g.title==title then local h=hitof(w,"tabs","tab",i);if h then press(w,h) end;return tabs.selected==i end end;return false end
+ -- 25 Dec: the sections' help in a "?" by the title, not lines in the section.
+ do local helped,lines=0,0;local function walk(n) if type(n)~="table" then return end;if n.kind=="group" and n.help then helped=helped+1 end;if n.kind=="label" and n._help and n.text and tostring(n.text):find("^%(%?%)") then lines=lines+1 end;for _,c in ipairs(n.children or {}) do walk(c) end end;walk(mw.spec)
+  ok(helped>=15 and lines==0,"help in each section's ?: "..helped.." sections, "..lines.." help lines left in them")
+  local al=nil;local function find(n) if type(n)~="table" then return end;if n.kind=="group" and n.title=="Allegiance" then al=n end;for _,c in ipairs(n.children or {}) do find(c) end end;find(mw.spec);ok(al and tostring(al.help):find("Your monarch, patron and vassals",1,true),"Allegiance's ?: its help") end
  if os.getenv("WINDUMP") then local dir=os.getenv("WINDUMP");for i,g in ipairs(mw.nodes.tabs.children) do tab_to(mw,g.title);pump(2);dumpw(mw,dir.."/main-"..i..".bin") end;tab_to(mw,mw.nodes.tabs.children[1].title) end
  -- A tab chosen: that page, and Big Brother hears it (ui.selected), as from Pyreal's.
  local tabs=mw.nodes.tabs;local hunt_i;for i,g in ipairs(tabs.children) do if g.title=="Hunt" then hunt_i=i end end

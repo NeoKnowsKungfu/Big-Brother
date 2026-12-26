@@ -870,11 +870,30 @@ local function draw_tabs(n, x, y, w, h)
 	end
 end
 
+-- A section's help (n.help): a small "?" at the right of its title; resting the pointer on it shows the help.
+-- (25 Dec: "Let's go with the '?'... it will make it look much cleaner and less cluttered.")
+BU.HELP_W = 16
 local function draw_group(n, x, y, w, h)
 	cv:outline(x, y, w, h, COL.line)
 	local iy = y + PAD + 1
-	if has_text(n.title) then
-		cv:text(x + PAD + 1, iy, DR.fit(string.upper(n.title), "title", w - 2 * PAD, 1.2), "title", COL.blue, 1.2)
+	local help = has_text(n.help) and n.help or nil
+	if has_text(n.title) or help then
+		local room = w - 2 * PAD - (help and BU.HELP_W + GAP or 0)
+		if has_text(n.title) then
+			cv:text(x + PAD + 1, iy, DR.fit(string.upper(n.title), "title", room, 1.2), "title", COL.blue, 1.2)
+		end
+		if help then
+			local hn = n._helpnode
+			if hn == nil or hn.tooltip ~= help then
+				hn = { kind = "help", tooltip = help }
+				n._helpnode = hn
+			end
+			local qx, qy = x + w - PAD - BU.HELP_W, iy - 1
+			local hov = is_hover(hn, "label")
+			cv:outline(qx, qy, BU.HELP_W, BU.HELP_W, hov and COL.line_hi or COL.line)
+			cv:text_center(qx + BU.HELP_W / 2, qy + math.floor((BU.HELP_W - LINE) / 2), "?", FONT, hov and COL.text or COL.blue)
+			hit(qx, qy, BU.HELP_W, BU.HELP_W, hn, "label")
+		end
 		iy = iy + LINE + 2
 	end
 	draw_children_column(n, x + PAD + 1, iy, w - 2 * PAD - 2, y + h - PAD - 1 - iy)

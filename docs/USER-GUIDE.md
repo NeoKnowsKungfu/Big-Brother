@@ -121,7 +121,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ## What's new in 3.6.0
 
-- **Tidier tabs**: long help is one line starting with (?); rest the pointer on it (or on a switch) for the whole of it.
+- **Tidier tabs**: each section's help is a small **?** at the right of its title; rest the pointer on it (or on a switch) for the whole of it.
 - **Pyreal's portal knowledge**: travel uses the portals Pyreal knows (learned by anyone's play on your PC, or published by
   the server), with where each one sends you, alongside Big Brother's own.
 - **Where Things Are** (below, under Conquest): tell Big Brother who gives a quest, who takes it in, where to hunt

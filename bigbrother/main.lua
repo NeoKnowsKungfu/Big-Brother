@@ -87,18 +87,31 @@ local picked_spell, picked_place, member = nil, nil, nil
 local SUP = { vendor = nil, ticks = nil, tp = "lt0.", goals_at = -100 }
 
 -- Nodes: those given, and those of any list among them, in one box.
+-- A section. Its help (hint lines, n._help) goes in the "?" at the right of its title, not in the section itself.
 local function box(title, ...)
 	local g = { title = title }
-	for _, n in ipairs({ ... }) do
-		if n.list ~= nil then
-			for _, m in ipairs(n.list) do
-				table.insert(g, m)
-			end
+	local helps = {}
+	local function add(n)
+		if type(n) == "table" and n._help ~= nil then
+			helps[#helps + 1] = n._help
 		else
 			table.insert(g, n)
 		end
 	end
-	return ui.group(g)
+	for _, n in ipairs({ ... }) do
+		if n.list ~= nil then
+			for _, m in ipairs(n.list) do
+				add(m)
+			end
+		else
+			add(n)
+		end
+	end
+	local node = ui.group(g)
+	if #helps > 0 then
+		pcall(function() node.help = table.concat(helps, "\n\n") end)
+	end
+	return node
 end
 local function tank(page)
 	return { list = T.nodes(page) }
@@ -159,10 +172,10 @@ function SUP.hint_lead(text)
 end
 local function hint(text)
 	text = tostring(text or "")
-	if #text <= SUP.HINT_LONG then
-		return wrapped(text, DIM)
-	end
-	return ui.label{ text = "(?) " .. SUP.hint_lead(text), color = DIM, tooltip = text }
+	-- (In a section, box() takes it for the "?" by the section's title; elsewhere it's this one line.)
+	local n = ui.label{ text = #text <= SUP.HINT_LONG and text or ("(?) " .. SUP.hint_lead(text)), color = DIM, tooltip = text }
+	pcall(function() n._help = text end)
+	return n
 end
 
 -- A tick for each element.
@@ -273,7 +286,7 @@ local PAGES = {
 				{ { text = "Conquest", color = ACCENT }, "Your society; enlightenment, and putting things back after it; dailies and Do All Ready; Custom loops (the coin run); Callouts; ConQUESTS; the bank" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); What's New; Bugs? Contact Me!" },
 			} }),
-		hint("You can hide this tab under Settings > Extra Settings. The User Guide on GitHub (NeoKnowsKungfu/Big-Brother) explains every feature. Questions or bugs: CyberChrist on Discord."),
+		wrapped("You can hide this tab under Settings > Extra Settings. The User Guide on GitHub (NeoKnowsKungfu/Big-Brother) explains every feature. Questions or bugs: CyberChrist on Discord.", DIM),
 	} end },
 	{ "home", "Home", function() return {
 		label("home_update", WARN),
