@@ -579,7 +579,10 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   - **Run past monsters:** on the way, a script doesn't stop for monsters unless you're hurt (below 60%, your
     choice under **Hurt below**), so the quests' low monsters don't slow it down. Tick **Fight everything on the
     way** to stop for each one instead. Once you're hurt, any monster within 35 m counts (archers and mages too),
-    and it also fights while a step stands still: talking to someone, using a portal, waiting.
+    and it also fights while a step stands still: talking to someone, using a portal, waiting. It also stops and
+    fights, hurt or not, when monsters are striking at you (even blows you evade) and either four or more are
+    within 6 m of you or the walk has got nowhere for 5 seconds: a crowd you can't walk through is fought, not
+    stood in.
   - **Per daily:** at the bottom of Conquest > Dailies, select a daily and tick or untick **Fight everything on
     the way (the selected daily)**. Lazy Mode and Do All Ready use that daily's choice: for its quest script
     (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and
@@ -772,14 +775,16 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (**Add Selected Daily** adds the one selected). One that can't be done (on its timer, refused) is left and the
   next done. Turned on (**On/Off**), a loop runs when it's due, going at once even mid-hunt, and brings you back
   after, hunting again; **Run Now** runs the selected one at once (press it again to stop). Big Brother starts
-  you with **Coin run: tusks and pincers**: every Tusker tusk quest (14) and Olthoi pincer quest (7), about 70
-  coins a day on Conquest. It's off until you turn it on. With **Collect every tusk and pincer first, then hand
+  you with **Coin run: tusks and pincers**: every Tusker tusk quest (14) and Olthoi pincer quest (10: with the Worker, Warrior
+  and Mutilator pincers, added to a Coin run you already had once), about 70 coins a day on Conquest or more. It's off until you turn it on. With **Collect every tusk and pincer first, then hand
   them all in at the Marketplace** on (it is, unless you turn it off for a loop), Big Brother collects them back to
   back, then makes one trip (/mp) to the Marketplace's back room, off the main floor to the SW: the tusks to its
   **Brighteyes, the Tailor**, the pincers to **Black Market Behdo**. One the Marketplace won't take stays in your
   pack (Turn In What I Have hands it in later). Big Brother remembers where the two stand once it has seen them;
   until then (the back room is out of sight from where /mp lands you) it tells you to walk into the back room once. Each tusk and pincer is a quest script of its own ("Tusk: Female Tusker Tusk", "Pincer:
   Harvester Pincer"...): it goes into the monster's dungeon, kills it for its tusk or pincer, and hands it in.
+  It goes round the spots where the ones carrying it stand; a spot it finds no way to is left out of the rounds,
+  and when there's no way to any of them the step is given up and the loop goes on.
   **Run when every quest in it is ready** (a switch for the selected loop): instead of every so many hours, the
   loop runs once every quest in it is off its timer, all in one trip (the tusk timers come ready minutes apart).
   Big Brother checks once a minute; the list's Next column shows how many are ready and when all will be. A tusk or

@@ -257,6 +257,67 @@ local function losing()
 	was[#was + 1] = { t = now, v = h.current }
 	return h.current < was[1].v
 end
+-- Crowded, or struck at and getting nowhere: fought, hurt or not (25 Dec 23:03, Tusker Cavern: Goldenback Tuskers all
+-- round, every blow at you evaded, health full, so "run past"; but there was nowhere to run, and Tank was held
+-- paused while the walk stood there six minutes, then the step was given up). The T_P2 meta's "Crowded" rule
+-- (8 of a kind within 6 m) has VTank ghost them and walk on; Big Brother can't walk through them, so it fights.
+-- Struck at (a blow, or one you evaded or resisted) in the last QS.STRUCK_FOR seconds, and QS.CROWD monsters within
+-- QS.CROWD_AT m, or one there and the walk under QS.STUCK_M m on in the last QS.STUCK_FOR seconds.
+QS.CROWD, QS.CROWD_AT, QS.STRUCK_FOR, QS.STUCK_FOR, QS.STUCK_M = 4, 6, 5, 5, 2
+local struck_at = -math.huge
+local function struck(e)
+	if type(e) == "table" and e.side == "taken" then
+		struck_at = os.clock()
+	end
+end
+C.on("combat.damage", struck)
+C.on("combat.evaded", struck)
+C.on("combat.resisted", struck)
+function QS.struck_lately()
+	return os.clock() - struck_at <= QS.STRUCK_FOR
+end
+local trail = {}
+-- Whether you've got nowhere (under QS.STUCK_M m) in the last QS.STUCK_FOR seconds; sampled as it's asked.
+local function stuck()
+	local p = game.player.position
+	local now = os.clock()
+	if p == nil or p.cell == nil then
+		return false
+	end
+	-- (Not asked for a while: a new walk, its own trail.)
+	if #trail > 0 and now - trail[#trail].t > 3 then
+		trail = {}
+	end
+	trail[#trail + 1] = { t = now, p = { cell = p.cell, x = p.x, y = p.y, z = p.z } }
+	while #trail > 1 and now - trail[2].t >= QS.STUCK_FOR do
+		table.remove(trail, 1)
+	end
+	if now - trail[1].t < QS.STUCK_FOR then
+		return false
+	end
+	return QS.dist(trail[1].p, p) < QS.STUCK_M
+end
+QS.stuck = stuck
+local function close_count()
+	local ok, list = pcall(function() return game.world:find({ monster = true, within = QS.CROWD_AT }) end)
+	local me = low(tostring(game.player.name or "")) .. "'s "
+	local n = 0
+	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me then
+			n = n + 1
+		end
+	end
+	return n
+end
+function QS.crowded()
+	-- (Only once something is striking at you: monsters standing about that leave you be are walked past, as before.)
+	local blocked = stuck()
+	if not QS.struck_lately() then
+		return false
+	end
+	local n = close_count()
+	return (n >= QS.CROWD) or (n >= 1 and blocked)
+end
 local function attacked()
 	local down = losing()
 	if fight_all() then
@@ -264,7 +325,10 @@ local function attacked()
 			return true
 		end
 	end
-	return hurt() and first({ monster = true, within = 35 }) ~= nil
+	if hurt() and first({ monster = true, within = 35 }) ~= nil then
+		return true
+	end
+	return QS.crowded()
 end
 QS.attacked = attacked
 -- Tank fights what is about, until nothing is left near for a few seconds. One fight at a time: a step that
@@ -873,6 +937,10 @@ end
 QS.near_home = near_home
 local function seeker(part, home, radius)
 	local busy_at = os.clock()
+	-- Spots no walk could get to (no way there): left out of the rounds. (25 Dec 23:10, Tusker Abode: every walk to the
+	-- next Tusker Redeemer spot broke off at once, "no_path", so the nearest stayed the same and "on to the next of
+	-- its 4" was said every 8 seconds for as long as you let it; each walk counted as something happening.)
+	local unreachable = {}
 	return function()
 		local st = C.ask_tank()
 		local state = tostring(st and st.state or "")
@@ -894,7 +962,7 @@ local function seeker(part, home, radius)
 					m.name, math.floor(m:distance() or 0))
 				QS.walk(m.position, function() return seen_like(part, 12) ~= nil end, part)
 			elseif m == nil then
-				-- The spot after the nearest (with one spot, it: back there to wait).
+				-- The spot after the nearest (with one spot, it: back there to wait); spots there's no way to, left out.
 				local near_i, near_d = 1, math.huge
 				for i, h in ipairs(homes) do
 					local d = QS.dist(game.player.position, h)
@@ -902,15 +970,33 @@ local function seeker(part, home, radius)
 						near_i, near_d = i, d
 					end
 				end
-				local to = homes[near_i]
-				if near_d <= 10 then
-					if #homes == 1 then
+				local to_i = nil
+				if near_d > 10 and not unreachable[near_i] then
+					to_i = near_i
+				else
+					for k = 1, #homes do
+						local i = (near_i - 1 + k) % #homes + 1
+						if not unreachable[i] and (i ~= near_i or near_d > 10) then
+							to_i = i
+							break
+						end
+					end
+				end
+				if to_i == nil then
+					if near_d <= 10 then
+						-- (At a spot, the only one there's a way to: waiting there.)
 						return
 					end
-					to = homes[near_i % #homes + 1]
+					QS.give_up = string.format("there's no way to any of the %s's %d spots from here", part, #homes)
+					return
 				end
+				local to = homes[to_i]
 				tell(#homes > 1 and "no %s at this spot: on to the next of its %d." or "back to the spot to wait for the %s.", part, #homes)
-				QS.walk(to, function() return QS.dist(game.player.position, to) <= 6 or near_home(part, homes, radius) ~= nil end, part)
+				local okw, whyw = QS.walk(to, function() return QS.dist(game.player.position, to) <= 6 or near_home(part, homes, radius) ~= nil end, part)
+				if not okw and not QS.stopping and QS.dist(game.player.position, to) > 10 and near_home(part, homes, radius) == nil then
+					unreachable[to_i] = true
+					tell("couldn't get to that %s spot (%s); leaving it out.", part, tostring(whyw))
+				end
 			else
 				return
 			end

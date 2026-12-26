@@ -350,6 +350,21 @@ give Legionary Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
 collect Eviscerator Pincer x1 from Olthoi Eviscerator @ 0x027D011E 170.507 -581.957 -35.995
 give Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
 
+# Worker, Warrior and Mutilator pincers (25 Dec: in the T_P2 coin meta, not in Big Brother's run). Each from the
+# few of its Olthoi placed with one (ACE world data: Olthoi Worker 27573, Warrior 27572, Mutilator 27571), handed to
+# Behdo as the others are. Their dungeons: Crumbling Empyrean Mansion, Olthoi Warrior Nest, Mutilator Tunnels.
+@@ Pincer: Worker Pincer
+collect Worker Pincer x1 from Olthoi Worker @ 0x66790111 150.63 -561.756 -35.995
+give Worker Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Warrior Pincer
+collect Warrior Pincer x1 from Olthoi Warrior @ 0x66780101 3.30502 -83.1115 -11.995
+give Warrior Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
+@@ Pincer: Mutilator Pincer
+collect Mutilator Pincer x1 from Olthoi Mutilator @ 0x667A015E 224.651 -171.823 -5.995
+give Mutilator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005
+
 @@ Pincer: Hive Eviscerator Pincer
 collect Hive Eviscerator Pincer x1 from Olthoi Hive Eviscerator @ 0x586D01A6 119.12 -359.86 -18.02
 give Hive Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.0743 84.845 46.005

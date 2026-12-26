@@ -132,7 +132,13 @@ function IW.look()
 	end
 	-- A quest's step, a loop's quest, a job: each change is progress.
 	local QS, L = require("qscript"), require("loops")
-	local now_doing = table.concat({ tostring(QS.running), tostring(QS.reached), tostring(L.status), tostring(C.job) }, "|")
+	-- (A quest step's own walks aren't a new step: each "quest script: ..." walk that went nowhere was taken for one,
+	-- and a step going round spots it couldn't get to was never seen to be stuck. 25 Dec 23:10, Tusker Abode.)
+	local job = tostring(C.job)
+	if string.find(job, "^quest script: ") then
+		job = "nil"
+	end
+	local now_doing = table.concat({ tostring(QS.running), tostring(QS.reached), tostring(L.status), job }, "|")
 	if seen.doing ~= now_doing then
 		seen.doing = now_doing
 		IW.progress("a new step")

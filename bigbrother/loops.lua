@@ -12,8 +12,10 @@ L.stop_asked = false
 local TUSKS = { "Female Tusker Tusk", "Male Tusker Tusk", "Tusker Crimsonback Tusk", "Goldenback Tusker Tusk",
 	"Tusker Redeemer Tusk", "Tusker Liberator Tusk", "Tusker Slave Tusk", "Tusker Guard Tusk", "Silver Tusker Tusk",
 	"Armored Tusker Tusk", "Rampager Tusk", "Plated Tusker Tusk", "Assailer Tusk", "Devastator Tusk" }
-local PINCERS = { "Harvester Pincer", "Gardener Pincer", "Soldier Pincer", "Legionary Pincer", "Eviscerator Pincer",
-	"Hive Eviscerator Pincer", "Hive Warrior Pincer" }
+local PINCERS = { "Harvester Pincer", "Gardener Pincer", "Worker Pincer", "Soldier Pincer", "Legionary Pincer",
+	"Eviscerator Pincer", "Warrior Pincer", "Mutilator Pincer", "Hive Eviscerator Pincer", "Hive Warrior Pincer" }
+-- The pincers added to the Coin run on 25 Dec (from the T_P2 coin meta): put into a Coin run you already had, once.
+L.NEW_PINCERS = { "Worker Pincer", "Warrior Pincer", "Mutilator Pincer" }
 
 -- The loop Big Brother starts you with: every tusk and pincer quest (about 70 coins a day on Conquest).
 function L.coin_run()
@@ -47,6 +49,23 @@ function L.cfg()
 		C.S.loops = c
 	end
 	c.list = c.list or {}
+	-- (Added once: the Worker, Warrior and Mutilator pincers, to a Coin run made before they were in it.)
+	if not c.pincers_added then
+		c.pincers_added = true
+		for _, lp in ipairs(c.list) do
+			if lp.name == "Coin run: tusks and pincers" and type(lp.items) == "table" then
+				local have = {}
+				for _, it in ipairs(lp.items) do
+					have[it] = true
+				end
+				for _, p in ipairs(L.NEW_PINCERS) do
+					if not have["Pincer: " .. p] then
+						lp.items[#lp.items + 1] = "Pincer: " .. p
+					end
+				end
+			end
+		end
+	end
 	-- (Added once: the Rynthid kill tasks' loop, for those who had loops before it.)
 	if not c.rynthid_added then
 		c.rynthid_added = true

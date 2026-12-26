@@ -1484,7 +1484,7 @@ Qc.find,Zc.start,Tc.hunt=of,ostart,ohunt;C.tank.mode="stopped";C.S.callouts=nil 
 do local LPx=require("loops");local QSl=require("qscript");local Tl=require("tank")
 C.S.loops=nil;local c=LPx.cfg();local cr=c.list[1]
 local miss={};for _,n in ipairs(cr.items) do if LPx.resolve(n)==nil then miss[#miss+1]=n end end
-ok(#cr.items==21 and #miss==0 and not cr.on,"loops: the coin run (14 tusks, 7 pincers) all quest scripts, off to start: "..table.concat(miss,", "))
+ok(#cr.items==24 and #miss==0 and not cr.on,"loops: the coin run (14 tusks, 10 pincers) all quest scripts, off to start: "..table.concat(miss,", "))
 local sc=QSl.find("Tusk: Female Tusker Tusk");ok(sc and #sc.steps==2 and sc.steps[1].op=="collect" and sc.steps[2].op=="give","loops: a tusk script collects and hands in")
 local orun,ohunt=QSl.run,Tl.hunt;local ran,hunted={},0
 QSl.run=function(s) ran[#ran+1]=s.name;return s.name~="Pincer: Gardener Pincer" end;Tl.hunt=function() hunted=hunted+1 end
@@ -3139,5 +3139,64 @@ do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h
  host,ui,buffer=oh,oui,ob
 end
 
+-- 25 Dec 23:03, Tusker Cavern: Goldenback Tuskers all round, every blow at you evaded, health full: the walk "ran past"
+-- them, stood blocked six minutes with Tank paused, and the step was given up. Crowded or struck at and getting
+-- nowhere: fought, hurt or not (the T_P2 meta's Crowded rule).
+do local QSx=require("qscript");local oh,ofi,of,opos=ME.health,game.world.first,game.world.find,POS;C.S.qs_fight_all=false;C.S.qs_hurt=60
+local gb={};for i=1,6 do gb[i]=O{id=7700+i,name="Goldenback Tusker"} end
+game.world.first=function(w,f) if f.monster then return gb[1] end return ofi(w,f) end
+game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then return {gb[1]} end return {} end
+ME.health={current=100,max=100};POS={cell=0x5C430101,x=12,y=-82,z=-24}
+ok(not QSx.attacked(),"crowding: one monster by you, not struck, not hurt: run past as before")
+now=now+1;fire("combat.evaded",{side="taken",name="Goldenback Tusker",id=7701})
+for i=1,6 do now=now+1;QSx.attacked() end;fire("combat.evaded",{side="taken",name="Goldenback Tusker",id=7701})
+ok(QSx.attacked(),"crowding: struck at (every blow evaded) and the walk going nowhere for 5 s: fight, though not hurt")
+-- moving along, struck at by one: run past still
+for i=1,7 do now=now+1;POS={cell=0x5C430101,x=12+i*4,y=-82,z=-24};fire("combat.evaded",{side="taken",name="Goldenback Tusker",id=7701});ok(i<7 or not QSx.attacked(),"crowding: struck at by one while getting somewhere: run past") ;QSx.attacked() end
+-- four round you striking at you: fought at once, moving or not
+game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then return {gb[1],gb[2],gb[3],gb[4]} end return {} end
+now=now+10;POS={cell=0x5C430101,x=60,y=-82,z=-24};QSx.attacked();fire("combat.damage",{side="taken",name="Goldenback Tusker",amount=5})
+ok(QSx.attacked(),"crowding: four within 6 m and struck: fight")
+-- your own pets don't crowd you
+game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then local p={};for i=1,4 do p[i]=O{id=7800+i,name=tostring(ME.name).."'s Skeleton"} end return p end return {} end
+now=now+10;QSx.attacked();now=now+0.5;POS={cell=0x5C430101,x=70,y=-82,z=-24};fire("combat.damage",{side="taken",name="x",amount=5})
+ok(not (QSx.crowded and QSx.crowded()),"crowding: four of your own pets by you aren't a crowd")
+ME.health,game.world.first,game.world.find,POS=oh,ofi,of,opos end
+-- 25 Dec 23:10, Tusker Abode: every walk to the next Redeemer spot broke off at once (no_path), so "on to the next of
+-- its 4" every 8 s for good. Spots with no way there are left out; none left, the step is given up.
+do local QSs=require("qscript");local ow,opos,ot,oat,of=QSs.walk,POS,require("tank").ask,require("core").ask_tank,game.world.find
+local sp={{cell=0x5C450140,x=29.25,y=-70.11,z=-11.99},{cell=0x5C450141,x=30.84,y=-80.65,z=-11.99},{cell=0x5C450148,x=37.17,y=-84.51,z=-11.95},{cell=0x5C450150,x=51.38,y=-83.24,z=-11.99}}
+local tries=0;QSs.walk=function(at) tries=tries+1;return false,"no way there is known from here" end
+require("tank").ask=function() return true,"ok" end;require("core").ask_tank=function() return {state="Idle",mode="hunting",running=true} end
+game.world.find=function() return {} end
+POS={cell=0x5C450140,x=29,y=-70,z=-12};QSs.give_up=nil;LOG={}
+local seek=QSs.seeker("Tusker Redeemer",sp,20)
+for i=1,12 do now=now+8;seek() end
+local said=0;for _,l in ipairs(LOG) do if l:find("on to the next of its",1,true) then said=said+1 end end
+ok(tries==3 and said==3,"spots: one walk to each spot there's no way to, then no more ("..tries.." walks, said "..said.."x)")
+ok(QSs.give_up==nil,"spots: at a spot there is a way to (where you stand), it waits there for them")
+-- not at any spot, and no way to any: the step is given up
+POS={cell=0x5C450200,x=150,y=-150,z=-12};QSs.give_up=nil;tries=0;local seek2=QSs.seeker("Tusker Redeemer",sp,20)
+for i=1,12 do now=now+8;seek2() end
+ok(tries==4 and QSs.give_up~=nil and QSs.give_up:find("no way",1,true),"spots: no way to any of them: the step is given up: "..tostring(QSs.give_up))
+QSs.give_up=nil;QSs.walk,POS,require("tank").ask,require("core").ask_tank,game.world.find=ow,opos,ot,oat,of end
+-- The watchdog: a quest step's own walks (the job "quest script: ...") coming and going aren't a new step
+do local IWx=require("idle");local QSs=require("qscript");local C=require("core");local orun,ojob=QSs.running,C.job
+QSs.running="Tusk: Tusker Redeemer Tusk";C.job=nil;IWx.look();local before=IWx.last_progress;IWx.progress("x");IWx.last_progress="x"
+C.job="quest script: Tusker Redeemer";IWx.look();local a=IWx.last_progress;C.job=nil;IWx.look();local b=IWx.last_progress
+ok(a~="a new step" and b~="a new step","watchdog: the step's own walks starting and ending aren't progress: "..tostring(a).." / "..tostring(b))
+C.job="restock";IWx.look();ok(IWx.last_progress=="a new step","watchdog: another job is still a change");C.job=nil;IWx.look()
+QSs.running,C.job=orun,ojob end
+-- The T_P2 meta's pincers the Coin run lacked: Worker, Warrior and Mutilator, with their spots, in new Coin runs and
+-- put into one you had, once
+do local QSs=require("qscript");local LPr=require("loops")
+for _,n in ipairs({"Worker","Warrior","Mutilator"}) do local sc=QSs.all()["Pincer: "..n.." Pincer"];ok(sc~=nil and sc.steps[1].op=="collect" and sc.steps[1].b=="Olthoi "..n and sc.steps[2].op=="give","scripts: Pincer: "..n.." Pincer, from the Olthoi "..n..", handed to Behdo")
+local s1=sc and sc.steps[1];local sp,known=QSs.spots_for(s1.b,s1.at,s1.a);ok(known and #sp>=2,"spots: the "..n.." Pincer ones, from the game's data: "..#sp) end
+local cr=LPr.coin_run();local h={};for _,i in ipairs(cr.items) do h[i]=true end;ok(#cr.items==24 and h["Pincer: Worker Pincer"] and h["Pincer: Warrior Pincer"] and h["Pincer: Mutilator Pincer"],"coin run: 24 quests now, with the three new pincers: "..#cr.items)
+local oc=C.S.loops;C.S.loops={list={{name="Coin run: tusks and pincers",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"},hours=20},{name="Mine",items={"x"}}},rynthid_added=true}
+local c=LPr.cfg();ok(#c.list[1].items==5 and c.list[1].items[5]=="Pincer: Mutilator Pincer" and #c.list[2].items==1,"coin run you had: the three pincers put in; your other loops left alone")
+c.list[1].items={"Tusk: Female Tusker Tusk"};LPr.cfg();ok(#C.S.loops.list[1].items==1,"and only once (taken out again, they stay out)");C.S.loops=oc
+-- "Warrior Pincer" isn't "Hive Warrior Pincer": one held doesn't count for the other
+local ow=QSs.held_exact;ok(QSs.exact_items("Pincer: Warrior Pincer"),"pincers matched by exact name (a Hive Warrior Pincer held isn't a Warrior Pincer)") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
