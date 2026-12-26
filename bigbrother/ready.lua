@@ -632,13 +632,70 @@ function R.around(within)
 	return out, unknown
 end
 
+-- You as a place's casters leave you: their vulnerabilities and imperils (the ones that get through your Magic
+-- Defense half the time or more) on top of your own protections. Answers the debuffed you and what did it (a list of
+-- { who, spell, lands }), or nil when nothing there debuffs you. (25 Dec, the Hive Eviscerator Burrow: the Virindi
+-- Sentry's Lightning Vulnerability and Imperil land on you nearly every time, and the Eviscerators breathe
+-- lightning.)
+function R.debuffed(me, mons)
+	local p = { protect = me.prot.protect, vuln = {}, armor = me.prot.armor or 0, aug = me.prot.aug }
+	for k, v in pairs(me.prot.vuln) do
+		p.vuln[k] = v
+	end
+	local by, worst_armor = {}, 0
+	for _, m in ipairs(mons) do
+		local caster = math.max(m.war, m.void, m.life)
+		local lands = caster > 0 and R.chance(caster, me.magic_d, 0.07) or 0
+		if lands >= 0.5 then
+			for _, name in ipairs(m.spells) do
+				local l = low(name)
+				if string.find(l, "vulnerab", 1, true) or string.find(l, "imperil", 1, true) then
+					C.breathe(1)
+					local said = R.spell_says(name)
+					local did = false
+					for k, v in pairs(said.vuln) do
+						if v > (p.vuln[k] or 0) then
+							p.vuln[k], did = v, true
+						end
+					end
+					if said.armor ~= nil and said.armor < worst_armor then
+						worst_armor, did = said.armor, true
+					end
+					if did then
+						by[#by + 1] = { who = m.name, spell = (string.gsub(name, "^Incantation of ", "")), lands = lands }
+					end
+				end
+			end
+		end
+	end
+	if #by == 0 then
+		return nil
+	end
+	p.armor = p.armor + worst_armor
+	local d = {}
+	for k, v in pairs(me) do
+		d[k] = v
+	end
+	d.prot = p
+	return d, by
+end
+
 -- A check: { title, rate, rows = { r ... } (worst first), fixes = {...}, unknown }. Inside a task.
 function R.check(mons, title, unknown)
 	local me = R.me()
+	local hurt, by = R.debuffed(me, mons)
 	local rows, rate, by_name = {}, 0, {}
 	for _, m in ipairs(mons) do
 		C.breathe(3)
 		local r = R.vs(m, me)
+		if hurt ~= nil then
+			local r2 = R.vs(m, hurt)
+			if r2.rate > r.rate or r2.big > r.big * 1.25 then
+				r2.why[#r2.why + 1] = "with " .. by[1].who .. "'s " .. by[1].spell .. " on you"
+				r2.debuffed = true
+				r = r2
+			end
+		end
 		-- One row a name: the hardest of the kinds that share it.
 		local had = by_name[m.name]
 		if had == nil then
@@ -656,6 +713,17 @@ function R.check(mons, title, unknown)
 		return x.m.level > y.m.level
 	end)
 	local fixes, have = {}, {}
+	if by ~= nil then
+		local names = {}
+		for _, b in ipairs(by) do
+			if not have[b.spell] then
+				have[b.spell] = true
+				names[#names + 1] = b.spell
+			end
+		end
+		fixes[#fixes + 1] = string.format("Kill the %s first, or dispel: its %s land on you %s of the time (your Magic Defense %d), and the rest hit harder with them on",
+			by[1].who, table.concat(names, " and "), pct(by[1].lands), me.magic_d)
+	end
 	for _, r in ipairs(rows) do
 		if r.rate >= 2 then
 			for _, f in ipairs(r.fix) do
@@ -679,9 +747,10 @@ function R.where()
 	for _, a in ipairs(R.area_list) do
 		if a.name ~= "" and #a.mons > 0 then
 			local worst, top, xp = 0, 0, 0
+			local here = R.debuffed(me, a.mons) or me
 			for _, m in ipairs(a.mons) do
 				C.breathe(3)
-				local r = R.vs(m, me)
+				local r = R.vs(m, here)
 				worst = math.max(worst, r.rate)
 				top = math.max(top, m.level)
 				xp = math.max(xp, m.xp)

@@ -643,6 +643,9 @@ Five tabs of their own:
     its spells get through your Magic Defense. Below, what would help most: how much more defense to make its blows
     50/50, which armor and protection is thin against its biggest hit, how much more attack to hit it 75% of the
     time, how much more Magic Defense against its spells.
+  - **Casters count against you:** when a monster in the place casts vulnerabilities or imperils that get through
+    your Magic Defense half the time or more, every monster there is checked with those on you too, and the first
+    thing it suggests is to kill (or dispel) that caster first.
   - **Monsters Around Me:** the same for every monster near you. Use it in a place Big Brother has no figures for
     (Conquest's own dungeons and creatures, like a treasure vault): go in a little way and press it.
   - **Where Should I Fight?:** every dungeon whose monsters are all Easy or OK for you, the toughest first, with

@@ -3350,6 +3350,15 @@ game.inventory.items=function() return {chest} end;act.appraise=function() retur
 local a;local co2=coroutine.create(function() a=RD.read_armor() end);coroutine.resume(co2);pump(2)
 ok(a and a.pieces==1 and a.parts[2].acid==1000 and a.parts[2].slash==500 and a.parts[1].acid==0,"ready: armor read by body part and kind (chest acid 1000)")
 game.inventory.items,act.appraise,game.world.get=oi,oa,og
+-- A place's casters: the Virindi Sentry's Lightning Vulnerability and Imperil land nearly every time at 406 Magic
+-- Defense, and the Eviscerators breathe lightning (25 Dec, the Hive Eviscerator Burrow: 803 damage in 45 seconds).
+local ofind=magic.find;magic.find=function(n) if n=="Incantation of Lightning Vulnerability Other" then return {{name=n,description="Increases damage the target takes from Lightning by 210%."}} elseif n=="Incantation of Imperil Other" then return {{name=n,description="Decreases the target's natural armor by 300 points."}} end return ofind and ofind(n) end
+local sentry=RD.monster("Virindi Sentry");local mad=me(1320,435,406);local hurt,by=RD.debuffed(mad,{hive,sentry})
+ok(hurt and math.abs(hurt.prot.vuln.lightning-2.1)<1e-9 and hurt.prot.armor==-300 and by[1].who=="Virindi Sentry" and mad.prot.vuln.lightning==nil,"ready: the Sentry's vulnerability and imperil counted for the place, not for you")
+local plain,worse=RD.vs(hive,mad),RD.vs(hive,hurt);ok(worse.big>plain.big*2.5,"ready: the Eviscerator's lightning breath with them on ("..math.floor(plain.big).." to "..math.floor(worse.big)..")")
+local ome=RD.me;RD.me=function() return mad end;local c;local co3=coroutine.create(function() c=RD.check({hive,sentry},"the Burrow") end);coroutine.resume(co3);RD.me=ome
+ok(c and c.fixes[1]:find("Kill the Virindi Sentry first",1,true) and c.rows[1].debuffed,"ready: the check says to kill the Sentry first: "..tostring(c and c.fixes[1]))
+magic.find=ofind
 -- What Conquest showed counts over the estimate.
 RD.seen={};for i=1,20 do fire("combat.damage",{side="taken",name="Tusker Liberator",amount=40}) end
 local r2=RD.vs(lib,me(600,400));ok(r2.seen and r2.hit_you==1 and r2.avg==40,"ready: twenty blows seen on Conquest count over the estimate")
