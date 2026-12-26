@@ -32,6 +32,10 @@ local AGAIN, AFTER_FAILURE = 10, 30
 -- After "You have used this item too recently" (the essence's cooldown): tried again this much later, and again, till
 -- the cooldown is over; the essence isn't written off for it.
 local TOO_SOON = 15
+-- (BigBrother, 26 Dec) An essence cooling down is passed over for this long, and the next essence you carry is used
+-- at once: each essence has its own cooldown (another from a side pack worked by hand while the first was waited on).
+local COOLING = 60
+P.cooling = {}
 local tried_at, wait = nil, 0
 -- What the game said after the last summon: "Couldn't spawn <pet>" (no room in front of you: a wall), "too recently".
 local said = nil
@@ -136,7 +140,7 @@ function P.devices()
 	local mine = P.my_mastery()
 	local skill = summoning()
 	for _, it in __acx.ipairs(__acx.items()) do
-		if is_device(it) and not P.refused[it.id] then
+		if is_device(it) and not P.refused[it.id] and os.clock() >= (P.cooling[it.id] or 0) then
 			local by_name = P.mastery_by_name(it.name)
 			if mine == nil or by_name == nil or by_name == mine then
 				if not it.appraised then
@@ -287,8 +291,11 @@ function P.step(meta_state, damage_of)
 		__acx.sleep(600)
 	end
 	if said == "too soon" or string.find(tostring(err), "too recently", 1, true) then
-		E.note("summoning from %s: the essence is still cooling down; trying again in %d s", it.name, TOO_SOON)
-		wait = os.clock() + TOO_SOON
+		-- Another essence next (each cools down on its own); this one again once it has.
+		P.cooling[it.id] = os.clock() + COOLING
+		E.note("summoning from %s: the essence is still cooling down; another essence next", it.name)
+		tried_at = nil
+		wait = os.clock() + 1
 	elseif said == "blocked" then
 		blocked = true
 		E.note("summoning from %s: no room for the pet in front of you (a wall); turning round for the next one", it.name)

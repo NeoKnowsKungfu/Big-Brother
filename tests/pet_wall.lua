@@ -55,5 +55,16 @@ ok(P.test(nil, nil) ~= nil, "the reason says why not: " .. tostring(P.test(nil, 
 P.E.in_sight=function(o) return true end;P.forget()
 for t = 400, 410 do now = t; P.step(nil, nil) end
 ok(uses >= 1, "in sight: summoned")
+-- Two essences, the first cooling down (26 Dec 05:48, Madoshi: the Lightning Spectre Essence was waited on every
+-- 15 s while the Lightning Zombie Essences in a side pack were ready, and worked by hand): the next one is used at once.
+P.forget();pet=nil;uses=0;faced={};local used={}
+local two={ { id = 1, name = "Lightning Spectre Essence (180)", appraised = true, uses = 50, int = function() return nil end },
+	{ id = 2, name = "Lightning Zombie Essence (180)", appraised = true, uses = 50, int = function() return nil end } }
+__acx.items=function() return two end
+local cool={[1]=1e9}
+act.use=function(id) used[#used+1]=id;if (cool[id] or -1)>now then P.heard("You have used this item too recently");return true end;pet={id=51,name="Madoshi's Zombie",class="Monster"};return true end
+for t = 600, 615 do now = t; P.step(nil, nil) end
+ok(used[1]==1 and used[2]==2,"an essence cooling down: the next one you carry is used at once ("..table.concat(used,",")..")")
+ok(#used==2,"and the cooling one isn't tried again meanwhile ("..#used..")")
 print(pass .. " pass, " .. fail .. " fail")
 os.exit(fail == 0 and 0 or 1)

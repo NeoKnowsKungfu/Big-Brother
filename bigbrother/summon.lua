@@ -133,6 +133,10 @@ end
 
 local tried_at, wait_until, said, blocked = -100, 0, nil, false
 SU.refused = {}
+-- An essence cooling down is passed over for SU.COOLING seconds and the next one you carry used at once: each essence
+-- cools down on its own (26 Dec: the one picked was waited on while others in a side pack worked by hand).
+SU.COOLING = 60
+SU.cooling = {}
 
 C.on("chat.line", function(e)
 	local t = type(e) == "table" and tostring(e.text or "") or ""
@@ -243,7 +247,7 @@ function SU.devices()
 	local out = {}
 	for _, it in ipairs(game.inventory.items() or {}) do
 		local name = it.name or ""
-		if it.wielder == nil and not SU.refused[it.id] and of_mastery(name) then
+		if it.wielder == nil and not SU.refused[it.id] and os.clock() >= (SU.cooling[it.id] or 0) and of_mastery(name) then
 			local okn, needs = pcall(function() return it:int(MASTERY) end)
 			local okl, level = pcall(function() return it:int(NEEDS_LEVEL) end)
 			needs, level = okn and tonumber(needs) or nil, okl and tonumber(level) or nil
@@ -320,7 +324,9 @@ function SU.step()
 	local ok, err = pawait(act.use(it.id))
 	task.sleep(600)
 	if said == "too soon" or string.find(tostring(err), "too recently", 1, true) then
-		wait_until = os.clock() + SU.TOO_SOON
+		SU.cooling[it.id] = os.clock() + SU.COOLING
+		C.info("Summoning: %s is still cooling down; another essence next.", tostring(it.name))
+		tried_at, wait_until = -100, os.clock() + 1
 	elseif said == "blocked" then
 		blocked = true
 		wait_until = os.clock() + SU.TOO_SOON
