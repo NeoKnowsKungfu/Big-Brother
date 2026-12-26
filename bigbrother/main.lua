@@ -723,7 +723,7 @@ local PAGES = {
 				ui.label{ text = "Your defenses, health, armor and protections against a place's, a quest's or a loop's monsters; and where you could fight.", color = DIM },
 				ui.row{ ui.input{ id = "rd_find", text = "Check", value = SUP.rd_find or "", placeholder = "a place, quest, loop or monster: Coin run, Tusker Honeycombs", grow = 1 },
 					ui.button{ id = "rd_check", text = "Check" } },
-				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }),
+				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }, { "rd_go", "Go There" }),
 				label("rd_head", ACCENT),
 				label("rd_me", DIM),
 				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 9 },
@@ -1972,6 +1972,72 @@ function SUP.rd_run(what)
 			SUP.RD.changed = true
 		end
 		SUP.rd_busy = false
+	end)
+end
+-- Go There (Ready for it?): to the place picked in the list (Where Should I Fight?, or a Conquest place Checked).
+-- Through its portal when Big Brother knows it (learned, or the game's own data), else by the portal the guide says
+-- leads there, else to where the guide puts it.
+function SUP.rd_target()
+	local RD = SUP.RD
+	if RD.mode == "conquest" and RD.cq_pick ~= nil then
+		return RD.cq_pick.g, nil
+	end
+	if RD.mode ~= "where" then
+		return nil, nil
+	end
+	local i = tonumber(SUP.rd_pick) or 0
+	local cq = RD.conquest or {}
+	if i >= 1 and i <= #cq then
+		return cq[i].g, nil
+	end
+	local p = RD.places and RD.places[i - #cq]
+	return nil, p
+end
+function SUP.rd_go()
+	local g, p = SUP.rd_target()
+	if g == nil and p == nil then
+		C.say("Ready for it?: press Where Should I Fight? (or Check a Conquest place) and click a place first.")
+		return
+	end
+	local name = g and (string.match(g.name, "^(.-)%s*%(") or g.name) or p.area.name
+	if name == "" then
+		name = g and g.name or ""
+	end
+	C.spawn("ready go", function()
+		local QSx, V = require("qscript"), require("travel")
+		local known = V.portal_called(name) ~= nil or require("places").place(name, "\tPortal\t") ~= nil
+		if known then
+			C.say("Going to %s, through its portal.", name)
+			local ok, why = QSx.DO.portal({ a = name })
+			if ok then
+				if g ~= nil and g.ucm then
+					C.say("%s is a UCM dungeon: one character on one spawn. Stand on one and press Start Hunting: Big Brother anchors you there.", name)
+				end
+				return
+			end
+			C.say("Couldn't go through the %s portal (%s); going by the map instead.", name, tostring(why))
+		end
+		if g ~= nil and g.via ~= nil and V.portal_called(g.via) ~= nil then
+			C.say("Going to %s by the %s portal. %s", name, g.via, g.via_note or "")
+			local ok, why = QSx.DO.portal({ a = g.via })
+			if ok then
+				return
+			end
+			C.say("Couldn't go through the %s portal (%s).", g.via, tostring(why))
+		end
+		if g ~= nil then
+			Q.visit_guide(g)
+			if g.via_note ~= nil then
+				C.say("%s", g.via_note)
+			end
+			return
+		end
+		local at = QSx.parse_place(p.at or "")
+		if at == nil then
+			C.say("No place known for %s.", name)
+			return
+		end
+		Q.travel(at, name)
 	end)
 end
 function SUP.rd_refresh()
@@ -3623,6 +3689,7 @@ local CLICKS = {
 	rd_around = function() SUP.rd_run("around") end,
 	rd_where = function() SUP.rd_run("where") end,
 	rd_armor = function() SUP.rd_run("armor") end,
+	rd_go = function() SUP.rd_go() end,
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
 	outfit_open = function() OF.open() end,
@@ -4642,6 +4709,8 @@ C.on("ui.selected", function(e)
 	elseif e.id == "members" then
 		member = roster[row or 0]
 		shown["main.members.selected"] = row
+	elseif e.id == "rd_rows" then
+		SUP.rd_pick = row
 	elseif e.id == "guide" then
 		picked_guide = guide_list[row or 0]
 		shown["main.guide.selected"] = row

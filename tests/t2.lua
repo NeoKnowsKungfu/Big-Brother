@@ -3462,5 +3462,24 @@ do local QSx=require("qscript");local oin=QSx.in_pack;QSx.in_pack=function(n) re
 C.S.enl_hold=true;local r1,r2;local co=coroutine.create(function() r1,r2=QSx.DO.give({a="Darshmaul's Finger",b="Vovran",exact=true}) end);LOG={};coroutine.resume(co);pump(5)
 ok(r1==true and r2=="held" and not has("GIVE 4242") and has("Keeping Darshmaul's Finger"),"enlightenment: Hold turn-ins keeps Darshmaul's Finger instead of handing it in")
 C.S.enl_hold=false;QSx.in_pack=oin end
+-- Callouts know a daily is done (26 Dec 06:51: "Books was mentioned in chat again, but I already did the quest"):
+-- the reward from the one who finishes its steps (by hand or not) holds it off until its timer is up.
+do local CO=require("callouts");local oc=C.S.callouts
+C.S.callouts={on=true,channels="General",books_steps=true,books_steps2=true,rules={{name="Books",words="books",daily="thuun",steps=CO.BOOKS,on=true}}}
+local r=CO.cfg().rules[1];ok(CO.blocked(r)==nil or not tostring(CO.blocked(r)):find("done",1,true),"callouts: Books not done yet")
+fire("chat.line",{text="Captain Tulmada gives you Pack T'thuun.",kind="default"});pump(1)
+local b=tostring(CO.blocked(r));ok(b:find("done",1,true) and b:find("ready again in",1,true),"callouts: Tulmada's reward marks Books done: "..b)
+LOG={};fire("chat.line",{text="[General] <Tell:IIDString:1:Bob>Bob<\\Tell> says, \"books npc up\"",kind="channel"});pump(2);ok(not has("Books (heard on General): going") and has("not answered: done"),"callouts: done, so not answered: "..table.concat(LOG," | "):sub(1,300))
+C.S.callouts=oc end
+-- Go There from Ready for it? (06:51: "I need a button so I can go to/navigate to these places"): a Conquest place
+-- through its portal when known, else by the portal the guide names (Misery of Magic: the Graveyard), else the map.
+do local QSx,V=require("qscript"),require("travel");local op,opc=QSx.DO.portal,V.portal_called;local through={}
+QSx.DO.portal=function(s) through[#through+1]=s.a;return true end;V.portal_called=function(w) return (w=="Graveyard" or w=="Treasure Vault") and {name=w} or nil end
+local oe=game.player_int;game.player_int=function(k) if k==390 then return 2 end end;ME.level=248
+fire("ui.changed",{id="rd_find",value="Misery of Magic"});click("rd_check");pump(5);click("rd_go");pump(5)
+ok(through[1]=="Graveyard","Go There: Misery of Magic by the Graveyard portal ("..tostring(through[1])..")")
+fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(5);click("rd_go");pump(5)
+ok(through[2]=="Treasure Vault","Go There: the Treasure Vault through its own portal ("..tostring(through[2])..")")
+QSx.DO.portal,V.portal_called,game.player_int=op,opc,oe end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

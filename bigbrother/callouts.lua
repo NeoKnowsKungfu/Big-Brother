@@ -211,12 +211,52 @@ function CO.what(r)
 	return e and e.name or tostring(r.daily or "")
 end
 
+-- The hours a callout's daily waits between runs: its daily's, else 20.
+function CO.hours(r)
+	local e = require("quests").find(r.daily or "")
+	return tonumber(e and e.hours) or 20
+end
+-- Who finishes a callout's steps: the last step's NPC (a talk, or a give's taker), or nil.
+function CO.finisher(r)
+	local sc = CO.script(r)
+	local last = sc and sc.steps[#sc.steps]
+	if last == nil then
+		return nil
+	elseif last.op == "give" then
+		return last.b
+	elseif last.op == "talk" then
+		return last.a
+	end
+	return nil
+end
+-- A callout's daily done (by Big Brother, or by you by hand): not answered again until its timer is up. Its daily is
+-- marked done too, where the game gives no timer of its own.
+function CO.done(r, how)
+	r.done_at = os.time()
+	C.save()
+	CO.changed = true
+	local e = require("quests").find(r.daily or "")
+	if e ~= nil then
+		pcall(require("quests").mark_entry_done, e)
+	end
+	C.info("Callouts: %s done (%s); not answered again for %d hours.", r.name, how, CO.hours(r))
+end
+
 -- Why a callout can't be answered now, or nil.
 function CO.blocked(r)
 	local Q = require("quests")
 	local e = Q.find(r.daily or "")
 	if e ~= nil and e.ready == false then
 		return e.name .. " isn't ready (on its timer)"
+	end
+	-- (26 Dec 06:51: "I already did the quest and BB should know that": done, by Big Brother or by hand, counts.)
+	local left = r.done_at ~= nil and (r.done_at + CO.hours(r) * 3600 - os.time()) or 0
+	if left > 0 then
+		return string.format("done %s ago, ready again in %s", require("qscript").time_words(os.time() - r.done_at),
+			require("qscript").time_words(left))
+	end
+	if tonumber(r.wait_until) ~= nil and r.wait_until > os.time() then
+		return "on its timer (the game said so): ready in " .. require("qscript").time_words(r.wait_until - os.time())
 	end
 	if r.last ~= nil and os.time() - r.last < 600 then
 		return "answered less than 10 minutes ago"
@@ -394,6 +434,9 @@ function CO.answer(r, why)
 		CO.say("%s: Big Brother doesn't know where to go for it. Select it here and press Where Things Are: set who gives it, where to collect its item (or hunt), and who to hand it in to.", r.name)
 	end
 	CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
+	if done then
+		CO.done(r, "by Big Brother")
+	end
 	-- Back where you were, and hunting again (not after Cancel All).
 	if C.halted(began_at) then
 		CO.busy = nil
@@ -410,6 +453,38 @@ function CO.answer(r, why)
 	CO.busy = nil
 	CO.changed = true
 end
+
+-- Done by hand, or by Big Brother: the one who finishes a callout's steps gives you its reward ("Captain Tulmada gives
+-- you Pack T'thuun"); and the game's "solved too recently" while one is being answered.
+C.on("chat.line", function(e)
+	local c = C.S.callouts
+	if type(c) ~= "table" or type(c.rules) ~= "table" or e == nil then
+		return
+	end
+	local text = tostring(e.text or "")
+	local giver = string.match(text, "^(.-) gives you ")
+	if giver ~= nil and giver ~= "" then
+		for _, r in ipairs(c.rules) do
+			local who = CO.finisher(r)
+			if who ~= nil and string.find(string.lower(giver), string.lower(who), 1, true) and
+				(r.done_at == nil or os.time() - r.done_at > 60) then
+				CO.done(r, giver .. " gave you its reward")
+			end
+		end
+		return
+	end
+	if CO.busy ~= nil then
+		local secs = require("qscript").again_seconds(text)
+		if secs ~= nil then
+			for _, r in ipairs(c.rules) do
+				if r.name == CO.busy and secs > 0 then
+					r.wait_until = os.time() + secs
+					C.save()
+				end
+			end
+		end
+	end
+end)
 
 C.on("chat.line", function(e)
 	local c = C.S.callouts

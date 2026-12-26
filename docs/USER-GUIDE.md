@@ -672,6 +672,9 @@ Five tabs of their own:
   - **Check on a Conquest place** (Treasure Vault, Olthoi X, Misery of Magic...): whether you qualify, what it pays,
     what to fight with, how to get there and its rules. Its monsters aren't in the game's data: Monsters Around Me
     once you're there.
+  - **Go There:** click a place in the list (or Check a Conquest place) and press it. Big Brother goes through the
+    place's own portal when it knows it, else by the portal that leads there (Misery of Magic: the Graveyard, then
+    its own portal inside, learned once you take it), else to where the guide puts it.
   - **Read My Armor:** appraises what you wear: each piece's armor level and its protection against each kind of
     damage (banes and impens counted), by body part. Done by itself the first time you check. Press it again after
     you change armor. Your protection spells, armor spells and resistance augmentations are read as they are when
@@ -927,7 +930,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
-  to where you were, and hunts again if you were hunting. Tick **Answer callouts in chat** to turn it on; set
+  to where you were, and hunts again if you were hunting. Once its daily is done, it isn't answered again until
+  that daily's timer is up: Big Brother knows it's done when it finishes it, when the one who finishes its steps
+  gives you the reward (also when you did it by hand: Captain Tulmada for Books, Vovran for Darsh), and when the
+  game says it's on its timer. Tick **Answer callouts in chat** to turn it on; set
   **Channels to listen to** (General, Conquest's global chat, Allegiance and Fellowship to start). Each callout has a name, its words
   (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
   Save. Darsh goes by the **Lifestone Recall spell** (to where you linked, right outside Aimaru Fort; not
