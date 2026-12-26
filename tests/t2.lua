@@ -3153,10 +3153,13 @@ for i=1,6 do now=now+1;QSx.attacked() end;fire("combat.evaded",{side="taken",nam
 ok(QSx.attacked(),"crowding: struck at (every blow evaded) and the walk going nowhere for 5 s: fight, though not hurt")
 -- moving along, struck at by one: run past still
 for i=1,7 do now=now+1;POS={cell=0x5C430101,x=12+i*4,y=-82,z=-24};fire("combat.evaded",{side="taken",name="Goldenback Tusker",id=7701});ok(i<7 or not QSx.attacked(),"crowding: struck at by one while getting somewhere: run past") ;QSx.attacked() end
--- four round you striking at you: fought at once, moving or not
+-- four round you striking at you while you get somewhere: run past (26 Dec 00:27: a fight with every group met made
+-- a tusk dungeon take forever); held up by them: fight
 game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then return {gb[1],gb[2],gb[3],gb[4]} end return {} end
-now=now+10;POS={cell=0x5C430101,x=60,y=-82,z=-24};QSx.attacked();fire("combat.damage",{side="taken",name="Goldenback Tusker",amount=5})
-ok(QSx.attacked(),"crowding: four within 6 m and struck: fight")
+for i=1,7 do now=now+1;POS={cell=0x5C430101,x=60+i*4,y=-82,z=-24};fire("combat.damage",{side="taken",name="Goldenback Tusker",amount=5});QSx.attacked() end
+ok(not QSx.attacked(),"crowding: four by you striking at you, but you're getting somewhere: run past")
+for i=1,7 do now=now+1;fire("combat.damage",{side="taken",name="Goldenback Tusker",amount=5});QSx.attacked() end
+ok(QSx.attacked() and QSx.why_attacked=="blocked","crowding: held up by them: fight (just enough to get by)")
 -- your own pets don't crowd you
 game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then local p={};for i=1,4 do p[i]=O{id=7800+i,name=tostring(ME.name).."'s Skeleton"} end return p end return {} end
 now=now+10;QSx.attacked();now=now+0.5;POS={cell=0x5C430101,x=70,y=-82,z=-24};fire("combat.damage",{side="taken",name="x",amount=5})
@@ -3256,5 +3259,17 @@ ok(N("lp_loot_pri")~=nil or a~=nil,"loot priority: in the Custom loops box")
 fire("ui.changed",{id="lp_loot_pri",value=2});pump(3);ok(tonumber(C.S.qs_loot_pri)==2 and QSx.loot_priority()=="fight","loot priority: set in Custom loops, it's the one setting")
 fire("ui.changed",{id="dl_loot_pri",value=9});pump(3);ok(tonumber(C.S.qs_loot_pri)==9,"loot priority: and from Dailies")
 C.S.qs_fight_pri,C.S.qs_loot_pri=of,ol;N("tabs").selected=1;pump(3) end
+-- A fight on the way ends once there's nothing you can fight: Tank idle, monsters behind walls (00:21, Tusker Tunnels:
+-- three minutes standing there); one to get past ends once the way's clear, or after 20 s
+do local QSx=require("qscript");local oat,ot,of=require("core").ask_tank,require("tank").ask,game.world.find
+local tankst="Idle";require("core").ask_tank=function() return {state=tankst,mode="hunting",running=true} end;require("tank").ask=function() return true,"ok" end
+local wall=O{id=7900,name="Plated Tusker"};game.world.find=function(w,f) if f.monster then return {wall} end return {} end
+local ofi2=game.world.first;game.world.first=function(w,f) if f.monster then return wall end return ofi2(w,f) end
+local onav=nav.sight;nav.sight=function() return false end
+QSx.fighting=false;local t0=now;local done=false;task.spawn(function() QSx.fight("test") done=true end);for i=1,60 do now=now+1;pump(1);if done then break end end
+ok(done and now-t0<=15,"fight: Tank idle with monsters only behind walls: over in seconds, not three minutes: "..(now-t0).." s")
+tankst="Fighting";nav.sight=function() return true end;t0=now;done=false;task.spawn(function() QSx.fight("blocked",true) end);for i=1,40 do now=now+1;pump(1);if not QSx.fighting then break end end
+ok(not QSx.fighting and now-t0<=24,"fight to get past: over after 20 s even with more about: "..(now-t0).." s")
+nav.sight=onav;game.world.first=ofi2;require("core").ask_tank,require("tank").ask,game.world.find=oat,ot,of end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

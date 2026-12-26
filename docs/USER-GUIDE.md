@@ -579,10 +579,10 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   - **Run past monsters:** on the way, a script doesn't stop for monsters unless you're hurt (below 60%, your
     choice under **Hurt below**), so the quests' low monsters don't slow it down. Tick **Fight everything on the
     way** to stop for each one instead. Once you're hurt, any monster within 35 m counts (archers and mages too),
-    and it also fights while a step stands still: talking to someone, using a portal, waiting. It also stops and
-    fights, hurt or not, when monsters are striking at you (even blows you evade) and either four or more are
-    within 6 m of you or the walk has got nowhere for 5 seconds: a crowd you can't walk through is fought, not
-    stood in.
+    and it also fights while a step stands still: talking to someone, using a portal, waiting. When monsters are
+    actually holding you up (striking at you, even blows you evade, while the walk gets nowhere for 5 seconds),
+    it fights just until the way is clear (20 seconds at most) and walks on. A fight ends as soon as Tank is idle
+    or nothing it can see is left within reach.
   - **Per daily:** at the bottom of Conquest > Dailies, select a daily and tick or untick **Fight everything on
     the way (the selected daily)**. Lazy Mode and Do All Ready use that daily's choice: for its quest script
     (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and

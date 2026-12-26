@@ -315,8 +315,9 @@ function QS.crowded()
 	if not QS.struck_lately() then
 		return false
 	end
-	local n = close_count()
-	return (n >= QS.CROWD) or (n >= 1 and blocked)
+	-- (Only when it's actually holding you up: 26 Dec 00:27, a fight with every group met on the way, each until none
+	-- was left within 15 m, made a tusk dungeon take forever. Struck at and getting nowhere, with one right by you.)
+	return blocked and close_count() >= 1
 end
 local function attacked()
 	local down = losing()
@@ -325,6 +326,7 @@ local function attacked()
 			return true
 		end
 	end
+	QS.why_attacked = "hurt"
 	if hurt() and first({ monster = true, within = 35 }) ~= nil then
 		return true
 	end
@@ -332,7 +334,11 @@ local function attacked()
 	if QS.grabbing then
 		return false
 	end
-	return QS.crowded()
+	if QS.crowded() then
+		QS.why_attacked = "blocked"
+		return true
+	end
+	return false
 end
 -- Your loot priority for quest scripts, loops and dailies: "loot" (Loot above Fight), "even", or "fight". Loot first
 -- unless you choose otherwise: the quest's item is what the step is for.
@@ -346,7 +352,10 @@ QS.attacked = attacked
 -- Tank fights what is about, until nothing is left near for a few seconds. One fight at a time: a step that
 -- meets one already going waits for it to end.
 QS.fighting = false
-local function fight(why)
+-- `short`: only the way cleared (blocked on a walk): over once nothing is within QS.CROWD_AT m for a moment, or after
+-- QS.SHORT_FIGHT seconds, and the walk goes on; the rest of the group is left behind.
+QS.SHORT_FIGHT = 20
+local function fight(why, short)
 	if QS.fighting then
 		local began = os.clock()
 		while QS.fighting and not QS.stopping and os.clock() - began < 200 do
@@ -364,9 +373,16 @@ local function fight(why)
 		if QS.carrier ~= nil and QS.loot_priority() == "loot" then
 			break
 		end
-		if first({ monster = true, within = 15 }) == nil then
+		if short and os.clock() - began >= QS.SHORT_FIGHT then
+			break
+		end
+		-- Over once nothing you can fight is left: none in sight within reach, or Tank idle (26 Dec 00:21, Tusker
+		-- Tunnels: monsters behind walls 15 m off kept a "fight" going three minutes with Tank idle, you standing there).
+		local st = C.ask_tank()
+		local idle = tostring(st and st.state or "") == "Idle"
+		if idle or QS.foe_at_hand(short and QS.CROWD_AT or 15) == nil then
 			calm = calm or os.clock()
-			if os.clock() - calm > 3 then
+			if os.clock() - calm > (short and 1 or 3) then
 				break
 			end
 		else
@@ -377,7 +393,7 @@ local function fight(why)
 	task.sleep(1000)
 	QS.fighting = false
 end
-QS.fight = function(why) fight(why) end
+QS.fight = function(why, short) fight(why, short) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
 -- again. Answers true, or false and why.
 -- A portal, from Big Brother's portal data or in sight, within `within` m of `at` (same landblock, about the same
@@ -468,7 +484,7 @@ local function walk(place, there, what)
 					return true
 				end
 				if attacked() then
-					met = true
+					met = QS.why_attacked or true
 					return true
 				end
 				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(10) == nil) then
@@ -492,7 +508,7 @@ local function walk(place, there, what)
 			return false, "stopped"
 		end
 		if met and not (there ~= nil and there()) then
-			fight("on the way to " .. what)
+			fight((met == "blocked" and "clearing the way to " or "on the way to ") .. what, met == "blocked")
 		elseif there == nil or there() then
 			return ok ~= false, why
 		elseif not ok then
