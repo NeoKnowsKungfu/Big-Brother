@@ -588,6 +588,16 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and
     kill spot. A daily you haven't chosen for follows this Quests setting. On, a monster close by is fought, and
     so is one in range while your health is going down (an archer or a mage hitting you).
+  - **Quest loot priority (Fight, Loot):** like the Hunting tab's sliders, for quest scripts, loops and dailies (one
+    setting, shown here, in Custom loops and in Dailies). Loot above Fight (the default): the quest's item is taken
+    from its corpse at once, fight or no fight, and only being hurt stops the walk to it. Level: once nothing is
+    right on you. Fight above Loot: once the fight around you is over. When the game says a monster carried the item
+    ("The force of your killing blow breaks Silver Tusker's tusk!"), Big Brother goes straight to that corpse,
+    wherever it fell, even mid-walk.
+  - **Room in your packs:** before a script or loop starts, and before every pickup, items in your main pack are
+    moved into side packs with room (loot and gear first; components, kits, wands and food last; packs, foci and
+    what you wear never). While one runs, 3 main-pack slots are kept free when nothing is fighting you. With every
+    pack full, a quest item isn't picked up (that would start its timer and lose it) and Big Brother says so.
   - **Loot while doing quest scripts:** off by default (those monsters drop little); Tank's own looting setting
     comes back when the script ends.
   - A script can also search a dungeon with Pyreal's own patrol (Hunting an area) for an item whose place isn't

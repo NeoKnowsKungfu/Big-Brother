@@ -279,6 +279,8 @@ end
 -- (A cut-off anywhere in it still ends the loop: it's said, and the loop no longer shows as running.)
 function L.run(lp, why, was_mode, from)
 	L.running, L.stop_asked = lp.name, false
+	-- Room in your main pack before setting off (a tusk picked up into a full one is lost for the day).
+	pcall(function() require("packroom").ensure(lp.name) end)
 	local ok, err = pcall(L.run_body, lp, why, was_mode, from)
 	L.stop_why = nil
 	if not ok then

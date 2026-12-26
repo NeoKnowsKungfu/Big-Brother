@@ -3198,5 +3198,63 @@ local c=LPr.cfg();ok(#c.list[1].items==5 and c.list[1].items[5]=="Pincer: Mutila
 c.list[1].items={"Tusk: Female Tusker Tusk"};LPr.cfg();ok(#C.S.loops.list[1].items==1,"and only once (taken out again, they stay out)");C.S.loops=oc
 -- "Warrior Pincer" isn't "Hive Warrior Pincer": one held doesn't count for the other
 local ow=QSs.held_exact;ok(QSs.exact_items("Pincer: Warrior Pincer"),"pincers matched by exact name (a Hive Warrior Pincer held isn't a Warrior Pincer)") end
+-- 25 Dec 23:37/23:42: tusks picked up into a full main pack were lost (Conquest started their timers). Room is made:
+-- the main pack's items into side packs (loot and gear first, what you use last), then the pickup; no room anywhere,
+-- no pickup.
+do local PRx=require("packroom");local QSx=require("qscript");local oinv,oit,owg=game.inventory,items,game.world.get
+local PK={{id=1,name="Mad",capacity=3,used=3},{id=50,name="Pack",capacity=4,used=1},{id=60,name="Foci of Shadow",capacity=0,used=0}}
+local IT={O{id=201,name="Prismatic Taper",class="SpellComponent",container=1},O{id=202,name="Gold Ring",class="Jewelry",container=1},O{id=203,name="Pack",class="Container",container=1},O{id=204,name="Robe",class="Clothing",container=1,wielder=1}}
+local moves={}
+game.inventory=setmetatable({packs=function() return PK end,items=function() return IT end},{__index=oinv})
+game.world.get=function(w,id) for _,o in ipairs(IT) do if o.id==id then return o end end return owg(w,id) end
+items=setmetatable({move=function(id,to) return P(.1,function() moves[#moves+1]={id=id,to=to};for _,o in ipairs(IT) do if o.id==id then
+  for _,p in ipairs(PK) do if p.id==o.container then p.used=p.used-1 end end;o.container=to or 1;for _,p in ipairs(PK) do if p.id==(to or 1) then p.used=p.used+1 end end end end
+  if id==300 then IT[#IT+1]=O{id=300,name="Tusker Liberator Tusk",class="Misc",container=to or 1};for _,p in ipairs(PK) do if p.id==(to or 1) then p.used=p.used+1 end end end;return true end) end},{__index=oit})
+ok(#PRx.packs()==2,"packs: a focus (no room in it) isn't a pack to move into")
+local mv=PRx.movable();ok(#mv==2 and mv[1].id==202 and mv[2].id==201,"packs: gear and loot move first, components last; packs and what you wear stay")
+QSx.give_up=nil;local n;task.spawn(function() n=QSx.take_from({{id=300,name="Tusker Liberator Tusk"}},"Tusker Liberator Tusk") end);pump(30)
+ok(moves[1] and moves[1].id==202 and moves[1].to==50 and moves[#moves].id==300 and QSx.held_exact("Tusker Liberator Tusk")==1,"full main pack: the ring went into a side pack, then the tusk was picked up: "..#moves.." moves")
+-- every pack full: not picked up, the step given up with why
+PK[1].used,PK[2].used=3,4;moves={};for i=#IT,1,-1 do if IT[i].id==300 then table.remove(IT,i) end end;QSx.give_up=nil
+task.spawn(function() QSx.take_from({{id=300,name="Tusker Liberator Tusk"}},"Tusker Liberator Tusk") end);pump(20)
+ok(#moves==0 and QSx.give_up and QSx.give_up:find("every pack is full",1,true),"every pack full: the tusk isn't picked up (its timer would start and it'd be lost): "..tostring(QSx.give_up))
+-- the game said it's on its timer: no more corpses tried
+PK[1].used=1;QSx.give_up="on its timer";moves={};task.spawn(function() QSx.take_from({{id=300,name="Tusker Liberator Tusk"}},"Tusker Liberator Tusk") end);pump(10)
+ok(#moves==0,"on its timer (solved too recently): no more tries from that corpse or the next")
+-- a loop or script starting makes room first
+QSx.give_up=nil;PK[1].used,PK[2].used=3,1;for _,o in ipairs(IT) do if o.id==202 or o.id==201 then o.container=1 end end;moves={};LOG={}
+local okk;task.spawn(function() okk=PRx.ensure("Coin run",2) end);pump(30)
+ok(okk and #moves==2 and has("moved 2 items out of your main pack"),"a loop starting: room made in the main pack, and said")
+game.inventory,items,game.world.get=oinv,oit,owg;QSx.give_up=nil end
+-- 25 Dec 23:54, Tusker Pits: four Silver Tuskers carrying the tusk ("The force of your killing blow breaks Silver
+-- Tusker's tusk!") were killed on the way and none opened. That line marks the one with it: its corpse is taken now.
+do local QSx=require("qscript");local ow,ofi,of,oto,oob,otf=QSx.walk,game.world.first,game.world.find,QSx.to_object,QSx.open_box,QSx.take_from
+ok(QSx.carrier_of("The force of your killing blow breaks Silver Tusker's tusk!")=="Silver Tusker" and QSx.carrier_of("The force of your killing blow breaks off Olthoi Hive Warrior's pincer!")=="Olthoi Hive Warrior","carriers: the game's line names the one that carried it (tusk or pincer)")
+QSx.want={a="Silver Tusker Tusk",n=1,b="Silver Tusker"};QSx.carrier=nil;QSx.looked={}
+fire("chat.line",{kind="default",text="The force of your killing blow breaks Silver Tusker's tusk!"})
+ok(QSx.carrier~=nil and QSx.carrier.name=="Silver Tusker","carriers: heard while the Silver Tusker step runs")
+local corpse=O{id=901,name="Corpse of Silver Tusker",position={cell=0x5A4A0101,x=1,y=1,z=1}}
+game.world.find=function(w,f) if f.name_contains=="Corpse of Silver Tusker" then return {corpse} end return {} end
+local opened,took=nil,nil;QSx.to_object=function(o) return o end;QSx.open_box=function(id) opened=id;return {{id=902,name="Silver Tusker Tusk"}} end
+QSx.take_from=function(inside,part) took=part;INV["Silver Tusker Tusk"]=1;return 1 end
+local got;task.spawn(function() got=QSx.grab_carrier() end);pump(20)
+ok(got and opened==901 and took=="Silver Tusker Tusk" and QSx.looked[901],"carriers: that corpse opened at once and the tusk taken")
+ok(QSx.got_it(),"carriers: the step has its tusk, so its walk ends there")
+-- another monster's line isn't the step's
+INV["Silver Tusker Tusk"]=nil;QSx.carrier=nil;fire("chat.line",{kind="default",text="The force of your killing blow breaks Tusker Guard's tusk!"});ok(QSx.carrier==nil,"carriers: a Tusker Guard's tusk isn't the Silver Tusker step's")
+QSx.want,QSx.carrier=nil,nil;fire("chat.line",{kind="default",text="The force of your killing blow breaks Silver Tusker's tusk!"});ok(QSx.carrier==nil,"carriers: no collect step running, nothing noted")
+QSx.walk,game.world.first,game.world.find,QSx.to_object,QSx.open_box,QSx.take_from=ow,ofi,of,oto,oob,otf end
+-- Quests' loot priority (as the Hunting tab's Fight and Loot): loot first by default; one setting shown on the Quests
+-- tab, in Custom loops and in Dailies
+do local QSx=require("qscript");local of,ol=C.S.qs_fight_pri,C.S.qs_loot_pri
+ok(QSx.loot_priority()=="loot","loot priority: Loot above Fight to start with (the item is what the step is for)")
+C.S.qs_fight_pri,C.S.qs_loot_pri=7,7;ok(QSx.loot_priority()=="even","loot priority: level");C.S.qs_fight_pri,C.S.qs_loot_pri=8,3;ok(QSx.loot_priority()=="fight","loot priority: Fight above")
+C.S.qs_fight_pri,C.S.qs_loot_pri=of,ol
+N("tabs").selected=6;pump(10);local a,b=N("lp_loot_pri"),N("lp_fight_pri")
+if a==nil then for i=1,14 do N("tabs").selected=i;pump(6);a=a or N("lp_loot_pri") end end
+ok(N("lp_loot_pri")~=nil or a~=nil,"loot priority: in the Custom loops box")
+fire("ui.changed",{id="lp_loot_pri",value=2});pump(3);ok(tonumber(C.S.qs_loot_pri)==2 and QSx.loot_priority()=="fight","loot priority: set in Custom loops, it's the one setting")
+fire("ui.changed",{id="dl_loot_pri",value=9});pump(3);ok(tonumber(C.S.qs_loot_pri)==9,"loot priority: and from Dailies")
+C.S.qs_fight_pri,C.S.qs_loot_pri=of,ol;N("tabs").selected=1;pump(3) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

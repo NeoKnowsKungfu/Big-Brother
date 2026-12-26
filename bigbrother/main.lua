@@ -170,6 +170,19 @@ function SUP.hint_lead(text)
 	end
 	return t
 end
+-- Quests' loot priority, as the Hunting tab's Fight and Loot: one setting (qs_fight_pri, qs_loot_pri) shown on the
+-- Quests tab ("qs"), in Custom loops ("lp") and in Dailies ("dl").
+SUP.PRI = {}
+SUP.PRI_TIP = "For quest scripts, loops and dailies (one setting, the same here, on the Quests tab, in Custom loops and in Dailies). "
+	.. "Loot above Fight: the quest's item is taken from its corpse at once, fight or no fight (only being hurt stops the walk to it). "
+	.. "Level: once nothing is right on you. Fight above Loot: once the fight around you is over."
+function SUP.pri_row(p)
+	SUP.PRI[p .. "_fight_pri"], SUP.PRI[p .. "_loot_pri"] = "qs_fight_pri", "qs_loot_pri"
+	local QS = require("qscript")
+	return ui.row{ ui.label{ text = "Quest loot priority:", color = DIM, tooltip = SUP.PRI_TIP },
+		C.ui_slider{ id = p .. "_fight_pri", text = "Fight", value = tonumber(C.S.qs_fight_pri) or QS.FIGHT_PRI, min = 0, max = 10, step = 1, tooltip = SUP.PRI_TIP },
+		C.ui_slider{ id = p .. "_loot_pri", text = "Loot", value = tonumber(C.S.qs_loot_pri) or QS.LOOT_PRI, min = 0, max = 10, step = 1, tooltip = SUP.PRI_TIP } }
+end
 -- The Fighting box's weapon row, by build (build.lua): a mage's wand; a melee character's weapon and shield; an
 -- archer's bow and ammo. Each "Use Selected" takes what's selected in your pack.
 function SUP.weapon_row(kind)
@@ -659,6 +672,7 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
 					C.ui_slider{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
+				SUP.pri_row("qs"),
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
@@ -778,6 +792,7 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
 				ui.toggle{ id = "daily_xp", text = "At the kill spot, ask the players there to let me into their fellowship (tells them \"xp\") (the selected daily)", value = false },
+				SUP.pri_row("dl"),
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
 			box("Custom loops",
 				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
@@ -786,6 +801,7 @@ local PAGES = {
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				ui.toggle{ id = "lp_ready", text = "Run when every quest in it is ready (not every so many hours): finishes the fight first (or /mp after 2 minutes), then back to hunting", value = false },
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
+				SUP.pri_row("lp"),
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
@@ -4929,6 +4945,16 @@ on_changed = function(e)
 		end
 		C.spawn("engine", function() require("rynth").choose(e.value) end)
 		T.changed = true
+	elseif SUP.PRI[id] ~= nil then
+		-- Quests' loot priority (one setting, shown on the Quests tab, in Custom loops and in Dailies).
+		local key = SUP.PRI[id]
+		C.S[key] = tonumber(e.value)
+		for other, k in pairs(SUP.PRI) do
+			if k == key and other ~= id then
+				set(other, "value", C.S[key])
+			end
+		end
+		settle()
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()

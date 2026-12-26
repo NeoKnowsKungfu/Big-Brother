@@ -328,7 +328,19 @@ local function attacked()
 	if hurt() and first({ monster = true, within = 35 }) ~= nil then
 		return true
 	end
+	-- (Grabbing a quest item with Loot first: only being hurt breaks the walk to its corpse.)
+	if QS.grabbing then
+		return false
+	end
 	return QS.crowded()
+end
+-- Your loot priority for quest scripts, loops and dailies: "loot" (Loot above Fight), "even", or "fight". Loot first
+-- unless you choose otherwise: the quest's item is what the step is for.
+QS.LOOT_PRI, QS.FIGHT_PRI = 9, 5
+function QS.loot_priority()
+	local f = tonumber(C.S.qs_fight_pri) or QS.FIGHT_PRI
+	local l = tonumber(C.S.qs_loot_pri) or QS.LOOT_PRI
+	return l > f and "loot" or l == f and "even" or "fight"
 end
 QS.attacked = attacked
 -- Tank fights what is about, until nothing is left near for a few seconds. One fight at a time: a step that
@@ -348,6 +360,10 @@ local function fight(why)
 	local calm, began = nil, os.clock()
 	while not QS.stopping and os.clock() - began < 180 do
 		task.sleep(1000)
+		-- (One carrying the step's item fell, and Loot is above Fight: its corpse first.)
+		if QS.carrier ~= nil and QS.loot_priority() == "loot" then
+			break
+		end
 		if first({ monster = true, within = 15 }) == nil then
 			calm = calm or os.clock()
 			if os.clock() - calm > 3 then
@@ -406,8 +422,24 @@ function QS.arrive_within(at, plain)
 	return plain or 8, nil
 end
 
+-- The collect step under way's item and count (collect_at sets it): a walk ends once it's in your pack.
+QS.want = nil
+function QS.got_it()
+	local w = QS.want
+	return w ~= nil and QS.held_exact(w.a) >= (w.n or 1)
+end
 local function walk(place, there, what)
 	local V = require("travel")
+	-- (A walk of a collect step: done once the item's held; broken off for the corpse of one that carried it.)
+	do
+		local inner = there
+		there = function()
+			if QS.got_it() then
+				return true
+			end
+			return inner ~= nil and inner() or false
+		end
+	end
 	-- Never on to a portal by the place: there once QS.PORTAL_KEEP m off it.
 	local near_portal = select(2, QS.arrive_within(place))
 	if near_portal ~= nil then
@@ -439,10 +471,20 @@ local function walk(place, there, what)
 					met = true
 					return true
 				end
+				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(10) == nil) then
+					return true
+				end
 				return false
 			end)
 			return "hold"
 		end)
+		-- The corpse of one that carried the step's item: taken now, then on with the walk.
+		if QS.carrier ~= nil and QS.want ~= nil and not QS.stopping then
+			pcall(QS.grab_carrier)
+			if QS.got_it() then
+				return true
+			end
+		end
 		if not ran then
 			return false, tostring(ran_why)
 		end
@@ -655,8 +697,19 @@ QS.take_from = function(inside, part) return QS._take_from(inside, part) end
 local function take_from(inside, part)
 	local n = 0
 	for _, it in ipairs(inside or {}) do
+		-- (The game said it's on its timer: no more tries, from this corpse or the next.)
+		if QS.give_up ~= nil then
+			break
+		end
 		if name_has(it.name, part) then
-			pawait(items.move(it.id))
+			-- Into a pack with room: one picked up into a full main pack started its quest's timer and never came (25
+			-- Dec 23:37, the Liberator tusk). No room anywhere: not picked up at all.
+			local dest = require("packroom").dest()
+			if dest == false then
+				QS.give_up = string.format("every pack is full: the %s wasn't picked up (it would have started its timer and been lost)", tostring(it.name))
+				break
+			end
+			pawait(items.move(it.id, dest))
 			C.wait_for(function() return QS.in_pack(part) ~= nil end, 5)
 			n = n + 1
 		end
@@ -1159,7 +1212,7 @@ function QS.inside_of_any(at)
 	return at ~= nil and at.cell ~= nil and at.cell % 0x10000 >= 0x100
 end
 
-local collect_at
+local collect_at, collect_body
 -- Where an item came into your pack last time, as Where Things Are keeps it (seen, or yours), by its exact name:
 -- in the same dungeon as the step's own spot, or nil.
 local function learned_spot(item, at)
@@ -1213,6 +1266,15 @@ function collect_at(s)
 	if held(s.a) >= s.n then
 		return true
 	end
+	QS.want, QS.carrier = { a = s.a, n = s.n, b = s.b }, nil
+	local okc, a, b = pcall(collect_body, s, held)
+	QS.want, QS.carrier = nil, nil
+	if not okc then
+		error(a, 0)
+	end
+	return a, b
+end
+function collect_body(s, held)
 	local spot = QS.dungeon_spot(s.at)
 	local spots = spot and QS.spots_for(s.b, s.at, s.a) or nil
 	if spot then
@@ -1255,7 +1317,8 @@ function collect_at(s)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
 		T().ask("bb_do", { what = "hunt" })
 	end
-	local looked, began = {}, os.clock()
+	QS.looked = {}
+	local looked, began = QS.looked, os.clock()
 	local patrol_looked = nil
 	-- (Round its spots, 20 m about each; one spot alone, 30 m about it.)
 	local seek = seeker(s.b, spot and spots or s.at, spot and (#spots > 1 and 20 or 30) or nil)
@@ -1269,6 +1332,13 @@ function collect_at(s)
 	local had = held(s.a)
 	while not QS.stopping and held(s.a) < s.n and os.clock() - began < box and QS.give_up == nil do
 		task.sleep(1500)
+		-- One that carried it just fell (the game says so): its corpse first, by your loot priority.
+		if QS.carrier ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(12) == nil) then
+			pcall(QS.grab_carrier)
+			if held(s.a) >= s.n then
+				break
+			end
+		end
 		-- The dungeon's exit learned since (Big Brother notes every portal it sees): hunted there from now on.
 		if s.script_at ~= nil and os.clock() - exit_checked >= QS.EXIT_AGAIN then
 			exit_checked = os.clock()
@@ -1354,7 +1424,13 @@ function collect_at(s)
 		local R = require("rynth")
 		local rynth = R.on() and R.mode ~= "stopped"
 		-- (Vitals first: RynthAI's fighting isn't paused for a corpse while you're being hurt or a heal is due.)
-		if #todo > 0 and foe_at_hand(rynth and 10 or 20) == nil and C.vitals_hold(false) == nil then
+		-- Your loot priority for quests (Quests tab, Custom loops, Dailies: Fight and Loot, as the Hunting tab's): Loot
+		-- above Fight, the item is taken at once, fight or no fight (25 Dec 23:56: "just standing here not looting
+		-- waiting for a fight"); level, once nothing is right on you; Fight above, once the fight about you is over.
+		local pri = QS.loot_priority()
+		local wait_r = pri == "loot" and nil or pri == "even" and (rynth and 6 or 8) or (rynth and 10 or 20)
+		local break_r = pri == "loot" and nil or pri == "even" and 4 or (rynth and 5 or 12)
+		if #todo > 0 and (wait_r == nil or foe_at_hand(wait_r) == nil) and C.vitals_hold(false) == nil and QS.give_up == nil then
 			local paused = false
 			if rynth then
 				local okp, did = R.call("bb_pause")
@@ -1366,12 +1442,16 @@ function collect_at(s)
 				task.sleep(1000)
 			end
 			for _, o in ipairs(todo) do
-				if QS.stopping or held(s.a) >= s.n or foe_at_hand(rynth and 5 or 12) ~= nil then
+				if QS.stopping or held(s.a) >= s.n or QS.give_up ~= nil or (break_r ~= nil and foe_at_hand(break_r) ~= nil) then
 					break
 				end
 				-- This corpse, by its id: by its name it was the nearest of that name every time (all "Corpse of
 				-- Tusker Crimsonback"), the one already opened, over and over, and the rest left.
-				local box = QS.to_object(o, 2.5)
+				-- (Loot first: the walk to it isn't broken off for a crowd, only when you're hurt.)
+				QS.grabbing = pri == "loot"
+				local okb, box = pcall(QS.to_object, o, 2.5)
+				QS.grabbing = false
+				box = okb and box or nil
 				local inside = box ~= nil and open_box(box.id) or nil
 				-- Done with only once its contents were seen (a corpse not reached or not opened is tried again).
 				if inside ~= nil then
@@ -1553,7 +1633,12 @@ function DO.pickup(s)
 	if o == nil then
 		return false, s.a .. " isn't lying here (someone may have taken it: it comes back a while later)"
 	end
-	pawait(items.move(o.id))
+	-- (Into a pack with room; none: not picked up, which would start its timer and lose it.)
+	local dest = require("packroom").dest()
+	if dest == false then
+		return false, "every pack is full: " .. s.a .. " not picked up (it would have started its timer and been lost)"
+	end
+	pawait(items.move(o.id, dest))
 	C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 20)
 	took(s)
 	return QS.in_pack(s.a) ~= nil, "couldn't pick up " .. s.a
@@ -1999,6 +2084,13 @@ function QS.run(sc, from, upto)
 	end
 	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
 	QS.fighting, QS.hunting = false, false
+	-- Room in your main pack first, for a script that picks something up (side packs take what can go).
+	for _, st in ipairs(sc.steps or {}) do
+		if st.op == "collect" or st.op == "loot" or st.op == "search" or st.op == "pickup" then
+			pcall(function() require("packroom").ensure(sc.name) end)
+			break
+		end
+	end
 	-- Steps that stand still (talking, using a portal, waiting) are guarded too: hurt, with a monster about, Tank
 	-- fights. Walks and kill steps see to their own.
 	local mine = sc.name
@@ -2211,6 +2303,71 @@ pcall(function()
 	local Q = require("quests")
 	Q.on_read[#Q.on_read + 1] = QS.learn_flags
 end)
+-- One that carries the step's item fell: the game says so as it dies ("The force of your killing blow breaks Silver
+-- Tusker's tusk!", "...breaks off Olthoi Hive Warrior's pincer!"; only the ones with the item say it, ACE's world
+-- data). 25 Dec 23:54-23:55, Tusker Pits: four Silver Tuskers that carried the tusk were killed on the way to the
+-- spot, and not one corpse was opened: Big Brother looked only once it got there. Now that corpse is taken at once
+-- (by your loot priority), wherever it fell. { name, at, where }.
+QS.carrier = nil
+function QS.carrier_of(text)
+	return string.match(text, "^The force of your killing blow breaks off (.-)'s ")
+		or string.match(text, "^The force of your killing blow breaks (.-)'s ")
+end
+C.on("chat.line", function(e)
+	local t = string.gsub(tostring(e and e.text or ""), "^%s+", "")
+	local who = QS.carrier_of(t)
+	local w = QS.want
+	if who ~= nil and w ~= nil and w.b ~= nil and name_has(who, w.b) then
+		local p = game.player.position
+		QS.carrier = { name = who, at = os.clock(), where = p and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil }
+	end
+end)
+QS.looked = {}
+-- Takes the step's item from the corpse of the one that carried it (the nearest of its name not opened yet). Inside a
+-- task. Answers whether the item is in your pack now.
+function QS.grab_carrier()
+	local c, w = QS.carrier, QS.want
+	QS.carrier = nil
+	if c == nil or w == nil or os.clock() - c.at > 120 then
+		return false
+	end
+	local corpse = nil
+	C.wait_for(function()
+		local ok, list = pcall(function() return game.world:find({ name_contains = "Corpse of " .. c.name, sort = "distance", within = 40 }) end)
+		for _, o in ipairs(ok and list or {}) do
+			if not QS.looked[o.id] then
+				corpse = o
+				return true
+			end
+		end
+		return QS.stopping
+	end, 5)
+	if corpse == nil or QS.stopping then
+		return QS.got_it()
+	end
+	local R = require("rynth")
+	local paused = false
+	if R.on() and R.mode ~= "stopped" then
+		local okp, did = R.call("bb_pause")
+		paused = okp == true and did == true
+	end
+	tell("one carrying the %s fell: taking it from its corpse now.", w.a)
+	QS.grabbing = QS.loot_priority() == "loot"
+	local okb, box = pcall(QS.to_object, corpse, 2.5)
+	QS.grabbing = false
+	local inside = okb and box ~= nil and QS.open_box(box.id) or nil
+	if inside ~= nil then
+		QS.looked[corpse.id] = true
+		QS.take_from(inside, w.a)
+		C.wait_for(function() return QS.got_it() end, 3)
+	end
+	if paused then
+		R.call("bb_resume")
+	elseif not QS.got_it() and not QS.stopping then
+		T().ask("bb_do", { what = "hunt" })
+	end
+	return QS.got_it()
+end
 -- Who a hand-in at the Marketplace is for, while it's under way (loops.lua sets it).
 QS.giving_for = nil
 C.on("chat.line", function(e)
