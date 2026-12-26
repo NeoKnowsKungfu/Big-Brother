@@ -724,6 +724,8 @@ local PAGES = {
 				ui.row{ ui.input{ id = "rd_find", text = "Check", value = SUP.rd_find or "", placeholder = "a place, quest, loop or monster: Coin run, Tusker Honeycombs", grow = 1 },
 					ui.button{ id = "rd_check", text = "Check" } },
 				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }, { "rd_go", "Go There" }),
+				ui.row{ ui.choice{ id = "rd_spot", text = "Spot", options = { "-" }, value = "-", grow = 1 },
+					ui.button{ id = "rd_spot_go", text = "Hunt This Spot" }, ui.button{ id = "rd_spot_save", text = "Save Spot Here" } },
 				label("rd_head", ACCENT),
 				label("rd_me", DIM),
 				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 13 },
@@ -1974,6 +1976,44 @@ function SUP.rd_run(what)
 		SUP.rd_busy = false
 	end)
 end
+-- Spot hunts: the spots of the Conquest place picked (a UCM dungeon), in the Spot list; Hunt This Spot goes there.
+SUP.rd_spots, SUP.rd_spot = {}, nil
+function SUP.rd_spot_list()
+	local g = SUP.rd_target()
+	local list = g ~= nil and g.ucm and require("spots").of(g.name) or {}
+	SUP.rd_spots = list
+	local names = {}
+	for _, s in ipairs(list) do
+		names[#names + 1] = s.name
+	end
+	if #names == 0 then
+		names[1] = g ~= nil and g.ucm and "No spots known: stand on a spawn there and Save Spot Here" or "-"
+	end
+	set("rd_spot", "options", names, table.concat(names, "\n"))
+	if SUP.rd_spot == nil or not string.find("\n" .. table.concat(names, "\n") .. "\n", "\n" .. SUP.rd_spot .. "\n", 1, true) then
+		SUP.rd_spot = names[1]
+	end
+	set("rd_spot", "value", SUP.rd_spot)
+end
+function SUP.rd_spot_go()
+	local g = SUP.rd_target()
+	local s = nil
+	for _, x in ipairs(SUP.rd_spots or {}) do
+		if x.name == SUP.rd_spot then
+			s = x
+		end
+	end
+	if g == nil or not g.ucm or s == nil then
+		C.say("Spot hunts: click a UCM dungeon in Where Should I Fight? (or Check one) and pick a spot first.")
+		return
+	end
+	C.spawn("spot hunt", function()
+		local ok, why = require("spots").hunt(g, s)
+		if not ok then
+			C.say("Spot hunt: %s.", tostring(why))
+		end
+	end)
+end
 -- A Conquest place's Why: what it pays, its UCM rule, what it asks, with nothing empty between them.
 function SUP.rd_why(g, needs)
 	local parts = {}
@@ -2138,6 +2178,7 @@ function SUP.rd_refresh()
 		end
 		fix[#fix + 1] = { "Its monsters aren't in the game's data: stand among them and press Monsters Around Me to check them against you." }
 	end
+	pcall(SUP.rd_spot_list)
 	set("rd_head", "text", head or "Type a place, quest, loop or monster and press Check, or Where Should I Fight?")
 	set("rd_me", "text", SUP.RD.mode == "check" and SUP.RD.last and SUP.RD.me_words(SUP.RD.last.me) or "")
 	set_rows("rd_rows", rows)
@@ -3719,6 +3760,12 @@ local CLICKS = {
 	rd_where = function() SUP.rd_run("where") end,
 	rd_armor = function() SUP.rd_run("armor") end,
 	rd_go = function() SUP.rd_go() end,
+	rd_spot_go = function() SUP.rd_spot_go() end,
+	rd_spot_save = function()
+		local ok, why = require("spots").save_here()
+		C.say("Spot hunts: %s.", why)
+		SUP.RD.changed = true
+	end,
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
 	outfit_open = function() OF.open() end,
@@ -5023,6 +5070,9 @@ on_changed = function(e)
 		GL.item = nil
 		shown["main.goal_target.value"] = e.value
 		SUP.goals_at = -100
+	elseif id == "rd_spot" then
+		SUP.rd_spot = tostring(e.value or "")
+		shown["main.rd_spot.value"] = e.value
 	elseif id == "rd_find" then
 		SUP.rd_find = tostring(e.value or "")
 		shown["main.rd_find.value"] = e.value

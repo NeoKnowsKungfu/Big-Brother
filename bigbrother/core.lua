@@ -98,7 +98,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- (24 Dec: these had no default, so every login dropped them: your loops and where each got to, where the
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
-	"loops", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
+	"loops", "spot_hunts", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
 	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build" }
 
 local function defaults()

@@ -672,6 +672,10 @@ Five tabs of their own:
   - **Check on a Conquest place** (Treasure Vault, Olthoi X, Misery of Magic...): whether you qualify, what it pays,
     what to fight with, how to get there and its rules. Its monsters aren't in the game's data: Monsters Around Me
     once you're there.
+  - **Spot hunts** (UCM dungeons): click one (or Check it), pick a **Spot** and press **Hunt This Spot**: Big Brother
+    goes in through its portal, walks you to that spawn, anchors you there and starts hunting. **Save Spot Here**
+    (standing on a spawn inside one) adds your own. A spot list of your own can go in Big Brother's data folder,
+    `extras/spots.txt`, a line a spot: `Dungeon|Spot name|ns|ew|z` (z in metres; `#` starts a note).
   - **Go There:** click a place in the list (or Check a Conquest place) and press it. Big Brother goes through the
     place's own portal when it knows it, else by the portal that leads there (Misery of Magic: the Graveyard, then
     its own portal inside, learned once you take it), else to where the guide puts it.

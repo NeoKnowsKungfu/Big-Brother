@@ -3490,5 +3490,20 @@ ok(bad==nil,"ready: no Conquest Why starts with an empty part ("..tostring(bad).
 fire("ui.selected",{id="rd_rows",rows={idx}});pump(10);local fx={};for _,r in ipairs(N("rd_fix").rows) do fx[#fx+1]=type(r[1])=="table" and r[1].text or r[1] end;fx=table.concat(fx," ")
 ok(fx:find("Graveyard",1,true) and fx:find("Go There",1,true),"ready: a Conquest place clicked shows its notes and Go There: "..fx:sub(1,160))
 game.player_int=oe end
+-- Spot hunts (26 Dec 08:16): a UCM dungeon's spots (a spot list of your own in the data folder, or saved by hand),
+-- and Hunt This Spot: into the dungeon, to the spot, anchored there, hunting.
+do local SP,RU,A=require("spots"),require("rules"),require("anchor");local QSx,V=require("qscript"),require("travel")
+local ofd=files.data;files.data=function(p) if p=="extras/spots.txt" then return "# mine\nTreasure Vault|Spot 1|-40.6|-30.5|0\nTreasure Vault|Spot 2|-40.7|-30.6|0\n" end return ofd(p) end
+SP.load(true);ok(#SP.of("Treasure Vault")==2 and #SP.of("Misery of Magic")==0,"spots: the spot list read, by dungeon")
+local oe,opos,op,opc,ow=game.player_int,POS,QSx.DO.portal,V.portal_called,QSx.walk;local walked=nil
+game.player_int=function(k) if k==390 then return 2 end end;ME.level=250;POS={cell=0xA9B4001D,x=100,y=100,z=50}
+QSx.DO.portal=function(s) POS={cell=0x594D0105,x=60,y=-50,z=0};return true end;V.portal_called=function(w) return w:lower()=="treasure vault" and {name=w} or nil end
+QSx.walk=function(at) walked=at;POS={cell=at.cell,x=at.x,y=at.y,z=at.z};return true end
+fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(10)
+local opts=WIN.main.rd_spot and WIN.main.rd_spot.options or {};ok(opts[1]=="Spot 1" and opts[2]=="Spot 2","spots: the Treasure Vault's spots in the Spot list ("..tostring(opts[1])..")")
+fire("ui.changed",{id="rd_spot",value="Spot 2"});A.drop();LOG={};click("rd_spot_go");pump(20)
+local ex=(-30.6+101.95)*240-0x59*192;ok(walked and walked.cell==0x594D0105 and math.abs(walked.x-ex)<0.01,"spots: walked to Spot 2, placed in the dungeon you're in ("..tostring(walked and walked.x)..")")
+ok(A.spot~=nil and has("anchored there"),"spots: anchored on the spot and hunting")
+files.data,game.player_int,POS,QSx.DO.portal,V.portal_called,QSx.walk=ofd,oe,opos,op,opc,ow;A.drop();SP.load(true) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
