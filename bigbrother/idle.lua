@@ -190,7 +190,8 @@ function IW.look()
 			-- (Never a step back or aside by the dungeon's exit: that walked you out through it.)
 			local QSn = require("qscript")
 			local sp, p = QSn.step_spot, game.player.position
-			local by_exit = sp ~= nil and sp.portal and p ~= nil and QSn.dist(sp, p) <= QSn.PORTAL_KEEP + 10
+			local by_exit = (sp ~= nil and sp.portal and p ~= nil and QSn.dist(sp, p) <= QSn.PORTAL_KEEP + 10)
+				or (p ~= nil and QSn.inside_of_any(p) and QSn.portal_near({ cell = p.cell, x = p.x, y = p.y, z = p.z }, QSn.PORTAL_KEEP + 5) ~= nil)
 			if not by_exit then
 				pcall(function() require("step").unstick() end)
 			end

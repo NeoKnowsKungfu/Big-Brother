@@ -398,7 +398,7 @@ QS.fight = function(why, short) fight(why, short) end
 -- again. Answers true, or false and why.
 -- A portal, from Big Brother's portal data or in sight, within `within` m of `at` (same landblock, about the same
 -- height): the portal's record and how far. Or nil.
-QS.PORTAL_KEEP = 15
+QS.PORTAL_KEEP, QS.AROUND = 15, 5
 function QS.portal_near(at, within)
 	if at == nil or at.cell == nil then
 		return nil
@@ -433,12 +433,14 @@ end
 function QS.arrive_within(at, plain)
 	-- (A dungeon's exit as the spot is a portal, known or not: 26 Dec 00:42, Tusker Honeycombs, its Surface not seen
 	-- yet when the walk was planned, so nothing kept you off it, and you walked straight out through it.)
+	-- (A spot with a portal near it: hunted around it, not on top of it. A portal takes you the moment you touch it;
+	-- 26 Dec 00:51: "it should hunt AROUND the exit, not on top of it or even right next to it.")
 	if type(at) == "table" and at.portal then
-		return math.max(plain or 8, QS.PORTAL_KEEP), { name = "the dungeon's exit", at = at }
+		return math.max(plain or 8, QS.PORTAL_KEEP + QS.AROUND), { name = "the dungeon's exit", at = at }
 	end
-	local p = QS.portal_near(at, 6)
+	local p, d = QS.portal_near(at, QS.PORTAL_KEEP)
 	if p ~= nil then
-		return math.max(plain or 8, QS.PORTAL_KEEP), p
+		return math.max(plain or 8, QS.PORTAL_KEEP + QS.AROUND - (d or 0)), p
 	end
 	return plain or 8, nil
 end
@@ -469,7 +471,7 @@ local function walk(place, there, what)
 		end
 	end
 	-- Never on to a portal by the place: there once QS.PORTAL_KEEP m off it.
-	local near_portal = select(2, QS.arrive_within(place))
+	local keep, near_portal = QS.arrive_within(place)
 	if near_portal ~= nil then
 		local inner = there
 		there = function()
@@ -477,7 +479,7 @@ local function walk(place, there, what)
 				return true
 			end
 			local p = game.player.position
-			return p ~= nil and QS.dist(p, place) <= QS.PORTAL_KEEP
+			return p ~= nil and QS.dist(p, place) <= keep
 		end
 	end
 	for _ = 1, 25 do
@@ -1052,19 +1054,21 @@ local function seeker(part, home, radius)
 					end
 				end
 				local to_i = nil
-				if near_d > 10 and not unreachable[near_i] then
+				-- (A spot by a portal is reached a way off it: there counts as at it.)
+				local at_spot = math.max(10, (QS.arrive_within(homes[near_i])))
+				if near_d > at_spot and not unreachable[near_i] then
 					to_i = near_i
 				else
 					for k = 1, #homes do
 						local i = (near_i - 1 + k) % #homes + 1
-						if not unreachable[i] and (i ~= near_i or near_d > 10) then
+						if not unreachable[i] and (i ~= near_i or near_d > at_spot) then
 							to_i = i
 							break
 						end
 					end
 				end
 				if to_i == nil then
-					if near_d <= 10 then
+					if near_d <= at_spot then
 						-- (At a spot, the only one there's a way to: waiting there.)
 						return
 					end
@@ -1074,7 +1078,7 @@ local function seeker(part, home, radius)
 				local to = homes[to_i]
 				tell(#homes > 1 and "no %s at this spot: on to the next of its %d." or "back to the spot to wait for the %s.", part, #homes)
 				local okw, whyw = QS.walk(to, function() return QS.dist(game.player.position, to) <= 6 or near_home(part, homes, radius) ~= nil end, part)
-				if not okw and not QS.stopping and QS.dist(game.player.position, to) > 10 and near_home(part, homes, radius) == nil then
+				if not okw and not QS.stopping and QS.dist(game.player.position, to) > math.max(10, (QS.arrive_within(to))) and near_home(part, homes, radius) == nil then
 					unreachable[to_i] = true
 					tell("couldn't get to that %s spot (%s); leaving it out.", part, tostring(whyw))
 				end

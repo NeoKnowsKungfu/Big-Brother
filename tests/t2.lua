@@ -2693,7 +2693,7 @@ local CAV=0x8A020000
 local osp=store.world.bigbrother_portals
 store.world.bigbrother_portals={{name="Surface",from={cell=CAV+0x0171,x=80,y=-50,z=-12},to={cell=0xF8800127,x=97,y=147,z=12}}};Px.reload()
 local SURF={cell=CAV+0x0171,x=80,y=-50,z=-12}
-local r,pn=QSx.arrive_within(SURF);ok(r==15 and pn and pn.name=="Surface","portals: a place on a portal is arrived at 15 m off it")
+local r,pn=QSx.arrive_within(SURF);ok(r==20 and pn and pn.name=="Surface","portals: a place on a portal is arrived at 20 m off it (hunted around it)")
 ok(QSx.arrive_within({cell=CAV+0x0150,x=20,y=-90,z=-12})==8,"portals: elsewhere, 8 m as before")
 -- The walk stops 15 m short of a portal it's walking to.
 local Vt=require("travel");local oto=Vt.to;local closest=math.huge
@@ -3294,5 +3294,16 @@ task.spawn(function() QSs.DO.collect({op="collect",a="Assailer Tusk",b="Assailer
 ok(walks[1]~=nil and not walks[1].portal and QSs.dist(walks[1],exit)>5 and not has("by the dungeon's Surface"),"tusk: its carriers' spots known, hunted there, not by the exit portal")
 QSs.stopping=true;pump(4);QSs.stopping=false
 Pp.exit_of,QSs.walk,POS,require("tank").ask,game.world.find,require("core").ask_tank,QSs.running=oex,ow,opos,ot,of,oat,orun end
+-- 26 Dec 00:51: "it should hunt AROUND the exit, not on top of it or even right next to it" (a portal takes you the
+-- moment you touch it). A spot 6 m from a known portal (Honeycombs' Assailer spot): walks stop well off the portal.
+do local QSx=require("qscript");local Px=require("portals");local l=Px.list();local surf={name="Surface",from={cell=0x5A490102,x=68.93,y=-41.65,z=-18.06},to={cell=0xEC7D0008,x=21,y=168,z=12}}
+table.insert(l,surf);local sp={cell=0x5A490100,x=63.6857,y=-44.2533,z=-17.945}
+local keep=QSx.arrive_within(sp);local V=require("travel");local oto,opos=V.to,POS
+POS={cell=0x5A490100,x=10,y=-44.25,z=-18};local stopped=nil
+V.to=function(place,stop) for x=10,70,0.5 do POS={cell=0x5A490100,x=x,y=-44.25,z=-18};if stop and stop() then stopped=x;return true end end;stopped=70;return true end
+task.spawn(function() QSx.walk(sp,function() return QSx.dist(game.player.position,sp)<=6 end,"Assailer") end);pump(8)
+local pd=stopped and math.sqrt((stopped-68.93)^2+(-44.25+41.65)^2) or 0
+ok(keep>=14 and pd>=15,"spot 6 m from the exit: hunted around it, stopped "..string.format("%.0f",pd).." m from the portal")
+for i=#l,1,-1 do if l[i]==surf then table.remove(l,i) end end;V.to,POS=oto,opos end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
