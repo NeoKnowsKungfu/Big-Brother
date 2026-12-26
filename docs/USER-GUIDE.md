@@ -665,8 +665,13 @@ Five tabs of their own:
     thing it suggests is to kill (or dispel) that caster first.
   - **Monsters Around Me:** the same for every monster near you. Use it in a place Big Brother has no figures for
     (Conquest's own dungeons and creatures, like a treasure vault): go in a little way and press it.
-  - **Where Should I Fight?:** every dungeon whose monsters are all Easy or OK for you, the toughest first, with
-    where it is and the most experience a kill there gives.
+  - **Where Should I Fight?:** Conquest's own hunting places first (from the ConQUESTS guide): the hardest you
+    qualify for at the top, then the ones you still need a level or an enlightenment for, with what each pays an
+    hour and which are UCM dungeons. Then every dungeon in the game's data whose monsters are all Easy or OK for
+    you, the toughest first, with where it is and the most experience a kill there gives.
+  - **Check on a Conquest place** (Treasure Vault, Olthoi X, Misery of Magic...): whether you qualify, what it pays,
+    what to fight with, how to get there and its rules. Its monsters aren't in the game's data: Monsters Around Me
+    once you're there.
   - **Read My Armor:** appraises what you wear: each piece's armor level and its protection against each kind of
     damage (banes and impens counted), by body part. Done by itself the first time you check. Press it again after
     you change armor. Your protection spells, armor spells and resistance augmentations are read as they are when
@@ -956,8 +961,18 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Sir Bellas in Lazy Mode** is a fight, not a talk: it goes to him, fights him first, keeps the blank gem
   whatever the loot file says (Loot > Always loot > Blank augmentation gems), and stops once the gem is in your
   pack.
-- **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki,
-  which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide.
+- **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki, the
+  Conquest and Slayer Clan Discords and the clan's metas and routes (none of those files ship with Big Brother),
+  which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide. Hunting
+  areas carry their October requirements, what they pay an hour, what to fight with and whether they're UCM
+  dungeons. **Getting started** has the path up, what to hold before enlightening, Laban's ring path, the gear
+  ratings worth chasing, void damage over time, overpower, and opening a boss's body.
+- **Conquest's rules, kept while hunting:** in a UCM dungeon (Treasure Vault, Misery of Magic, Olthoi X,
+  Shadowfang, Hatred Tunnels, Temple of Riches) Conquest allows one character on one spawn, standing still.
+  Hunting where you stand there, Big Brother anchors you where you start and keeps you within 15 m (your own
+  anchor distance when it's shorter); Drop Anchor still lets it go. A route or RynthAI's dungeon hunt there is
+  warned about once, and your settings are left as they are. While you're PK or PK Lite, Big Brother stops
+  hunting and does nothing for you until you're not: Conquest bans plugins that act for you in PvP.
 - **Enlightenment:** your enlightenment count, when you last enlightened (and the first time Big Brother saw),
   and a checklist of what enlightening asks on Conquest: level 300 (the server goes to 300), the luminance
   auras from ENL 11, Master of a society from ENL 31, no vitae penalty, 25 free slots in your main pack, and
@@ -1001,6 +1016,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     its own sets.
   - **Enlighten automatically** (off by default): while you're hunting at level 300 with everything in hand,
     Big Brother does all of the above by itself.
+  - **Hold quest turn-ins for after I enlighten** (off by default): quest turn-ins pay far more at level 1.
+    With it on, Darshmaul's Finger is kept instead of handed to Vovran, and right after you enlighten Big
+    Brother hands it in at level 1. The others worth holding (Falatacot Depot, Disturbance in the Ley Lines,
+    Virindi Rescue, a Blank Augmentation Gem, Rescuing Mouf P, Asheron's Raiment, Hive Olthoi Carapaces, the Ice
+    Giants kill task) are listed then, to hand in by hand.
 - **Society:** your society (Celestial Hand, Eldrytch Web or Radiant Blood), your rank and its number, how
   many more to the next test, the ribbons in your pack and handed in this 20-hour window, and the ribbon quests
   your rank may do, with their timers. Enlightenment takes your society away, and asks for Master only from

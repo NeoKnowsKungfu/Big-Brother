@@ -797,6 +797,7 @@ local PAGES = {
 				ui.row{ ui.input{ id = "rb_spec", text = "Specialize", value = C.S.rb_spec or "", grow = 1 } },
 				ui.row{ ui.label{ id = "rb_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "rb_go", text = "Put Things Back Now" } },
 				ui.toggle{ id = "enl_auto", text = "Enlighten automatically at " .. EN.LEVEL .. " when everything is in hand: buy auras, then /enl (or the Font) (can't be undone)", value = C.S.enl_auto == true },
+				ui.toggle{ id = "enl_hold", text = "Hold quest turn-ins for after I enlighten (Darshmaul's Finger is kept, then handed in at level 1 for far more XP)", value = C.S.enl_hold == true },
 				buttons({ "en_buy", "Buy Missing Auras" }, { "en_go", "Enlighten Now" }, { "en_arrow", "Point the Arrow" }, { "cancel13", "Cancel" }),
 				label("en_status", DIM),
 				hint("After enlightening: Big Brother notes your gear and skills from level 275. At the level under Then at level, it puts your gear back on, trains and specializes your skills at the Shrine of Knowledge (1 MMD a gem), then /ls and hunts, by itself. " .. "Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. Enlighten Now types /enl and answers Yes to its cost (luminance and Conquest Coins), as Conquest does it; only when /enl asks nothing does it go to the Font, which needs Access to the Viridian Rise done (ConQUESTS lists it).")),
@@ -1948,7 +1949,11 @@ function SUP.rd_run(what)
 				end
 			else
 				local mons, title = SUP.RD.find(SUP.rd_find)
-				if mons == nil then
+				local cq = mons == nil and SUP.RD.conquest_find(SUP.rd_find) or nil
+				if cq ~= nil then
+					-- One of Conquest's own places: what it asks of you, pays and takes (its monsters aren't in the game's data).
+					SUP.RD.cq_pick, SUP.RD.mode, SUP.RD.status = cq, "conquest", nil
+				elseif mons == nil then
 					SUP.RD.status = title
 					SUP.RD.mode = nil
 				elseif #mons == 0 then
@@ -2003,7 +2008,40 @@ function SUP.rd_refresh()
 			rows[#rows + 1] = { p.area.name, tostring(p.level), { text = SUP.RD.VERDICTS[p.rate], color = COL[p.rate] },
 				(at ~= "" and at or "") .. (p.xp > 0 and ((at ~= "" and "; " or "") .. "up to " .. xp .. " xp a kill") or "") }
 		end
-		fix[1] = { "Type one into Check to see its monsters one by one." }
+		fix[1] = { "Type one into Check to see its monsters one by one (a Conquest place: what it asks and pays)." }
+		-- Conquest's own places first: the game's data doesn't have them.
+		local cqrows = {}
+		for _, p in ipairs(SUP.RD.conquest or {}) do
+			local g = p.g
+			local needs = {}
+			if p.level > 0 then
+				needs[#needs + 1] = "level " .. p.level
+			end
+			if p.enl > 0 then
+				needs[#needs + 1] = "ENL " .. p.enl
+			end
+			cqrows[#cqrows + 1] = { "Conquest: " .. g.name, p.level > 0 and tostring(p.level) or "-",
+				p.lacks == nil and { text = "You qualify", color = GOOD } or { text = "Needs " .. p.lacks, color = DIM },
+				(g.rates or "") .. (g.ucm and ((g.rates and "; " or "") .. "UCM: one spawn") or "") .. (#needs > 0 and ("; asks " .. table.concat(needs, ", ")) or "") }
+		end
+		for i = #cqrows, 1, -1 do
+			table.insert(rows, 1, cqrows[i])
+		end
+	elseif SUP.RD.mode == "conquest" and SUP.RD.cq_pick ~= nil then
+		local p, g = SUP.RD.cq_pick, SUP.RD.cq_pick.g
+		head = "Conquest: " .. g.name .. (p.lacks == nil and " (you qualify)" or (" (you need " .. p.lacks .. ")"))
+		rows[#rows + 1] = { g.name, p.level > 0 and tostring(p.level) or "-", p.lacks == nil and { text = "You qualify", color = GOOD } or { text = "Needs " .. p.lacks, color = BAD },
+			g.rates or "" }
+		for _, l in ipairs(G.wrap(g.note or "", 110)) do
+			fix[#fix + 1] = { l }
+		end
+		if g.weapon ~= nil then
+			fix[#fix + 1] = { "Fight with: " .. g.weapon }
+		end
+		if g.ucm then
+			fix[#fix + 1] = { "UCM: Conquest allows one character on one spawn there, standing still; Big Brother anchors you where you start and keeps you close." }
+		end
+		fix[#fix + 1] = { "Its monsters aren't in the game's data: stand among them and press Monsters Around Me to check them against you." }
 	end
 	set("rd_head", "text", head or "Type a place, quest, loop or monster and press Check, or Where Should I Fight?")
 	set("rd_me", "text", SUP.RD.mode == "check" and SUP.RD.last and SUP.RD.me_words(SUP.RD.last.me) or "")
@@ -2482,7 +2520,7 @@ local function refresh_guide()
 	local rows, at = {}, nil
 	guide_list = G.shown()
 	for i, g in ipairs(guide_list) do
-		rows[i] = { { text = g.name .. (g.mine and "  (yours)" or g.edited and "  (edited)" or ""), color = G.lacks(g) ~= nil and DIM or nil }, G.needs(g), g.reward or "-" }
+		rows[i] = { { text = g.name .. (g.mine and "  (yours)" or g.edited and "  (edited)" or ""), color = G.lacks(g) ~= nil and DIM or nil }, G.needs(g), g.reward or g.rates or "-" }
 		at = picked_guide ~= nil and g.id == picked_guide.id and i or at
 	end
 	set_rows("guide", rows)
@@ -2500,6 +2538,15 @@ local function refresh_guide()
 		end
 		for _, l in ipairs(G.wrap(g.note or "The wiki only gives what it pays.", 84)) do
 			about[#about + 1] = { l }
+		end
+		if g.rates ~= nil then
+			about[#about + 1] = { "Pays: " .. g.rates }
+		end
+		if g.weapon ~= nil then
+			about[#about + 1] = { "Fight with: " .. g.weapon }
+		end
+		if g.ucm then
+			about[#about + 1] = { { text = "UCM dungeon: one character on one spawn, standing still. Big Brother anchors you where you start and keeps you close.", color = WARN } }
 		end
 		local how = {}
 		if g.portal ~= nil then
@@ -4664,7 +4711,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5543,6 +5590,7 @@ C.spawn("main", function()
 				try("Lil Brother", LDR.tick)
 				try("Windows", BUI.tick)
 				try("Big Brother Mode", GD.tick)
+				try("Conquest's rules", require("rules").tick)
 				set("bbm_status", "text", GD.status)
 				set("slide_status", "text", SUP.SL.status())
 				if os.clock() - SUP.goals_at > 3 then

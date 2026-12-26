@@ -940,6 +940,11 @@ function EN.run(reason)
 		EN.note()
 		tell("you are now Enlightenment %d!", EN.count())
 		pcall(function() ui.toast(EN.status, 8) end)
+		-- What was held for this moment, handed in at level 1 (Hold turn-ins).
+		if C.S.enl_hold == true then
+			pcall(function() require("qscript").hand_in_held() end)
+			say("held for level 1, to hand in by hand too: Falatacot Depot, Disturbance in the Ley Lines, Virindi Rescue, a Blank Augmentation Gem (Pippin), Rescuing Mouf P, Asheron's Raiment, Hive Olthoi Carapaces, the Ice Giants kill task.")
+		end
 		-- Hunting where you were at level 1 would only kill you.
 		require("tank").act("stop")
 		after(origin)

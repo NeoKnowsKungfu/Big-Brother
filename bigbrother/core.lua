@@ -4,7 +4,7 @@ local C = {}
 
 C.VERSION = "3.6.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.3.0+bb114"
+C.TANK_VERSION = "0.3.0+bb115"
 C.TANK = "network.dereth.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -112,7 +112,7 @@ local function defaults()
 		enl_auto = false, enl_resume = 0, qs_loot = false, qs_fight_all = false, qs_hurt = 60, qs_fight_pri = 5, qs_loot_pri = 9, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, sift_auto = false, fall_share = 0, keep_combat = true, anchor_on = true, anchor_leash = 30, pet_element = "auto", map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, bb_escape = false, bb_escape_pct = 35, bb_escape_times = 2, bb_escape_how = "/ls", fellow_delay = 10,
 		-- Slide casting (slide.lua): PvE only, off until turned on.
 		slide_on = false, slide_dir = "Alternating", slide_ms = 600, slide_delay = 250, slide_every = 1, slide_pause = 0,
-		slide_turn = false, slide_defend = true, slide_debug = false,
+		slide_turn = false, slide_defend = true, slide_debug = false, enl_hold = false,
 		support = { health = true, stamina = true, mana = true }, member_marks = {}, follow_distance = 3, places = {}, items = {}, extra_items = {}, vendors = {}, item_count = 0,
 	}
 	for _, i in ipairs(C.ITEMS) do

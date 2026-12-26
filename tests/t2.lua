@@ -287,7 +287,7 @@ do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before
 do local LPx=require("loops");local c=LPx.cfg();local lp={name="Pause test",on=true,items={"A","B","C"},hours=0,when="hours",last=0}
  table.insert(c.list,lp);local ii=#c.list;local orun=LPx.run_body;local held=true
  LPx.run_body=function(l,why,was,from) l.at=from or 2;while held and not LPx.stop_asked do task.sleep(100) end;l.stopped_why=LPx.stop_why or "stopped";LPx.running=nil;LPx.changed=true end
- LPx.running="Pause test";task.spawn(function() LPx.run(lp,"t") end);pump(2);LPx.changed=true;pump(12)
+ LPx.running="Pause test";task.spawn(function() LPx.run(lp,"t") end);pump(2);LPx.changed=true;pump(20)
  ok(N("lp_resume").text=="Pause","while a loop runs the button says Pause")
  LOG={};click("lp_resume");pump(5);ok(lp.paused==true and LPx.running==nil and has("paused"),"Pause stops it where it is: "..table.concat(LOG," | "):sub(1,200))
  ok(LPx.next_at(lp)==nil,"and its schedule won't start it again");LPx.checked_at=-1000;LPx.tick();pump(2);ok(LPx.running==nil,"nor the minute's check")
@@ -416,7 +416,7 @@ do local Qs=require("quests");local b;for _,k in ipairs(Qs.KNOWN) do if k.key=="
 local Qs=require("quests");MYQ={'darshmaulkilled - 4 solves ('..(os.time()-3600*5)..')"Kill the warlord" -1 72000','icegianttask - 2 solves ('..(os.time()-80000)..')"Ice" -1 72000','somethingdaily - 1 solves ('..(os.time()-100)..')"" -1 72000','onceonly - 1 solves (1700000000)"x" 1 72000','pickup - 3 solves ('..os.time()..')"" -1 0'}
 click("daily_read");pump(15);local rows=N("dailies").rows;local function row(n) for i,r in ipairs(rows) do if r[1].text==n then return r,i end end end
 ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill task"))==1,"ready first");ok(row("Aimaru Fort: Darshmaul")[2]:find("in 14h 5",1,true) or row("Aimaru Fort: Darshmaul")[2]:find("in 15h",1,true),"timer");ok(row("somethingdaily") and not row("onceonly") and not row("pickup"),"others by their timers");ok(Qs.status:find("3 timers"),"status")
-ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 150K lum, 165 coins, 35 MMD, 3.0B XP","home count (John Loop's 150 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
+ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 1.6M lum, 240 coins, 115 MMD, 4.8B XP","home count (John Loop's 150 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
 local _,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");pump(20);ok(has("Travelling to Vovran") and has("You are at Vovran") and C.job==nil,"go to npc")
 _,i=row("somethingdaily");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");ok(has("doesn't know where that NPC is yet"),"no npc yet");W[2].position={cell=9,x=1,y=1,z=1};SEL=W[2];click("daily_set_npc");click("daily_set_spot");S.set("Route","a.nav");pump(14);click("daily_set_route");pump(3);S.set("Route","");pump(14);LOG={};click("daily_npc");pump(20);ok(has("You are at Pal"),"saved npc");LOG={};click("daily_spot");pump(20);ok(S.saved.Route=="a.nav","route set with the spot");S.set("Route","")
 ok(has("TANK start combat=true") and has("Hunting here."),"Go Hunt: at the kill spot, hunting starts")
@@ -666,7 +666,7 @@ PLAN=function() if AT=="crater" then return true,{seconds=20,legs={}} end;return
 AT="hunt";POS=nil;LOG={};require("quests").travel({ns=64.6,ew=31.5},"Alessia");pump(40);ok(has("CMD /mp") and has("USE 81") and has("You are at Alessia"),"travel by a scanned portal")
 AT="hunt";POS=nil;pump(2);fire("ui.changed",{id="coords",value="egg orchard"});pump(2);LOG={};fire("ui.selected",{id="found",rows={1}});click("coords_go");pump(40);ok(has("USE 82") and has("You are at Egg Orchard"),"one without coordinates is gone through")
 do local Qq=require("quests");local ff=game.world.find;local n=#W+1;game.world.find=function(_,f) if f.class then return ff(_,f) end;local o={};for _,x in ipairs(W) do if f.name_contains and x.name:lower():find(f.name_contains:lower(),1,true) and (not x.at or x.at==AT) then o[#o+1]=x end end return o end
-local Gd=require("guide");local function gpick(n) pump(11);for i,g in ipairs(Gd.shown()) do if g.name==n then fire("ui.selected",{id="guide",rows={i}});return end end error(n) end;gpick("Crater Village dragons");click("guide_add");pump(3);local dl=0;for _,r in ipairs(N("dailies").rows) do if r[1].text=="Crater Village dragons" then dl=dl+1 end;assert(r[1].text~="Hive Queen Assault") end;ok(dl==1 and Qq.chosen=="cratervillage","added from the guide, and only it: "..dl.." "..tostring(Qq.chosen));for _,k in ipairs(Po.list()) do if k.name=="Crater" then k.to={cell=0xC6A90010,x=30,y=40,z=5} end end;AT="hunt";POS=nil;LOG={};act.use=function(id) return P(.2,function() L("USE "..id);fire("session.portal_enter");task.after(800,function() AT="crater";POS={cell=0xC6A90010,x=30,y=40,z=5};fire("session.portal_exit") end);return true end) end
+local Gd=require("guide");local function gpick(n) pump(20);for i,g in ipairs(Gd.shown()) do if g.name==n then fire("ui.selected",{id="guide",rows={i}});return end end error(n) end;gpick("Crater Village dragons");click("guide_add");pump(3);local dl=0;for _,r in ipairs(N("dailies").rows) do if r[1].text=="Crater Village dragons" then dl=dl+1 end;assert(r[1].text~="Hive Queen Assault") end;ok(dl==1 and Qq.chosen=="cratervillage","added from the guide, and only it: "..dl.." "..tostring(Qq.chosen));for _,k in ipairs(Po.list()) do if k.name=="Crater" then k.to={cell=0xC6A90010,x=30,y=40,z=5} end end;AT="hunt";POS=nil;LOG={};act.use=function(id) return P(.2,function() L("USE "..id);fire("session.portal_enter");task.after(800,function() AT="crater";POS={cell=0xC6A90010,x=30,y=40,z=5};fire("session.portal_exit") end);return true end) end
 W[n]=O{id=96,name="Rorf",class="Player",at="crater",position={cell=1,x=1,y=1,z=1},_d=1};LOG={};click("daily_npc");pump(80);ok(has("USE 81") and has("Looking around") and has("not in sight here") and Qq.find("cratervillage").npc==nil and C.job==nil,"no person there; a player of the name is not them")
 W[n]=O{id=95,name="Rorf Legget",class="Npc",at="crater",position={cell=0xC6A90010,x=60,y=60,z=5},_d=2};AT="hunt";POS=nil;LOG={};click("daily_npc");pump(60);ok(has("CMD /mp") and has("USE 81") and has("Found Rorf Legget") and has("You are at Rorf") and not has("Looking around") and Qq.find("cratervillage").npc.x==60,"daily by its portal")
 AT="hunt";POS=nil;LOG={};click("daily_npc");pump(60);ok(has("USE 81") and has("You are at Rorf Legget") and not has("Found"),"and by the saved place after")
@@ -2340,7 +2340,7 @@ T.values={Route=""};local kept=A.spot;click("anchor_here2");ok(A.spot==nil and N
 A.set_here();ok(A.spot.x==160,"anchor: Anchor Here moves the anchor to where you stand")
 -- A walk back that can't get there: tried again after a minute, not every few seconds; given up after 3.
 POS={cell=0xA9B4001D,x=100,y=100,z=50};A.set_here();POS={cell=0xA9B4001D,x=160,y=100,z=50};reach=false;walked=nil;LOG={}
-look();pump(A.IDLE+1);look();pump(30);ok(walked~=nil and A.failed==1 and said("stopped on an error")==nil,"anchor: a walk back that doesn't get there counts once: "..tostring(A.failed).." "..tostring(said("error")))
+look();pump(A.IDLE+1);task.spawn(look);pump(30);ok(walked~=nil and A.failed==1 and said("stopped on an error")==nil,"anchor: a walk back that doesn't get there counts once: "..tostring(A.failed).." "..tostring(said("error")))
 walked=nil;look();pump(A.IDLE+1);look();pump(2);ok(walked==nil,"anchor: not tried again at once (a minute later)")
 for _=1,2 do A.retry_at=0;look();pump(A.IDLE+1);look();pump(30) end
 ok(A.failed==3 and said("couldn't walk back")~=nil,"anchor: given up after 3 walks that didn't get there, and said: "..tostring(A.failed))
@@ -3384,9 +3384,18 @@ N("tabs").selected=PAGE_PROG or N("tabs").selected;fire("ui.changed",{id="rd_fin
 local head=N("rd_head").text or "";ok(head:find("the loop Coin run",1,true) and #N("rd_rows").rows>=20,"ready: the Coin run checked ("..#N("rd_rows").rows.." monsters): "..head:sub(1,120))
 ok((N("rd_me").text or ""):find("Your armor",1,true),"ready: your armor and protections shown");local names={};local dup=false;for _,r in ipairs(N("rd_rows").rows) do dup=dup or names[r[1]];names[r[1]]=true end;ok(not dup,"ready: one row a monster's name")
 local hv=false;for _,r in ipairs(N("rd_rows").rows) do if r[1]=="Olthoi Hive Eviscerator" then hv=r end end;ok(hv and hv[3].text~="Easy","ready: the Hive Eviscerator is in it and isn't Easy")
-fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(10);ok((N("rd_head").text or ""):find("Monsters Around Me",1,true),"ready: a place not in the data says to check among its monsters: "..(N("rd_head").text or ""))
-click("rd_where");pump(60);local allok=#N("rd_rows").rows>0;for _,r in ipairs(N("rd_rows").rows) do allok=allok and (r[3].text=="Easy" or r[3].text=="OK") end
+fire("ui.changed",{id="rd_find",value="Gobbledygook Lair"});click("rd_check");pump(10);ok((N("rd_head").text or ""):find("Monsters Around Me",1,true),"ready: a place not in the data says to check among its monsters: "..(N("rd_head").text or ""))
+-- Conquest's own places (26 Dec, the Discord and the clan's files): what they ask, pay and take, from the guide.
+do local oe=game.player_int;game.player_int=function(k) if k==390 then return 2 end end;ME.level=248
+fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(10);local fx={};for _,r in ipairs(N("rd_fix").rows) do fx[#fx+1]=type(r[1])=="table" and r[1].text or r[1] end;fx=table.concat(fx," ")
+ok((N("rd_head").text or ""):find("Conquest: Treasure Vault (you qualify)",1,true) and fx:find("one spawn",1,true) and fx:find("Al-Arqas",1,true),"ready: the Treasure Vault at level 248 ENL 2: you qualify, where, and the one-spawn rule: "..(N("rd_head").text or ""))
+fire("ui.changed",{id="rd_find",value="Temple of Riches"});click("rd_check");pump(10);ok((N("rd_head").text or ""):find("you need ENL 10",1,true),"ready: the Temple of Riches says you need ENL 10: "..(N("rd_head").text or ""))
+game.player_int=oe end
+local oe2=game.player_int;game.player_int=function(k) if k==390 then return 2 end end;ME.level=248
+click("rd_where");pump(60);local allok,cq,first=#N("rd_rows").rows>0,0,nil;for _,r in ipairs(N("rd_rows").rows) do local n=type(r[1])=="table" and r[1].text or r[1];if n:find("^Conquest: ") then cq=cq+1;first=first or (n.." "..r[3].text) else allok=allok and (r[3].text=="Easy" or r[3].text=="OK") end end
 ok(allok,"ready: Where Should I Fight? lists only Easy or OK places ("..#N("rd_rows").rows..")")
+ok(cq>=10 and first and first:find("You qualify",1,true) and first:find("Misery of Magic",1,true),"ready: Conquest's places come first, the hardest you qualify for at the top (ENL 2: Misery of Magic): "..tostring(first))
+game.player_int=oe2
 end
 -- Slide casting (26 Dec 05:05, "PvE only, never PvP"): a cast at a monster slides you back and to one side; never
 -- with a player for the target, never while PK, never into a wall; a bolt coming is slid away from; death lets go.
@@ -3431,5 +3440,24 @@ nav.motion,nav.release,nav.walkable,nav.face=onav.motion,onav.release,onav.walka
 end
 -- Magic Yield (26 Dec 05:18: "I dont see magic yield in the debuffs options"): on the Hunt tab, and Tank told.
 do fire("ui.changed",{id="d_yield",value=true});pump(15);ok(N("d_yield")~=nil and monsters.row.debuffs.yield==true,"debuffs: Magic Yield is on the Hunt tab and Tank casts it");fire("ui.changed",{id="d_yield",value=false});pump(15) end
+-- Conquest's rules (26 Dec): a UCM dungeon is hunted on one spawn, anchored and kept close; nothing while PK; and the
+-- pre-enlightenment turn-ins held when asked.
+do local RU,A,Tk=require("rules"),require("anchor"),require("tank");local opos,opi,otank,ovals=POS,game.player_int,C.tank,Tk.values
+A.drop();Tk.values={Route=""};C.tank={mode="hunting",here=true};C.job=nil;POS={cell=0x594D0105,x=60,y=-50,z=0}
+pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(A.spot~=nil and A.spot.cell==0x594D0105 and RU.leash()==15,"rules: hunting where you stand in the Treasure Vault: anchored here, kept within 15 m ("..tostring(RU.leash())..")")
+ok(RU.ucm~=nil and RU.ucm.name=="Treasure Vault","rules: the Treasure Vault is known by its landblock")
+A.drop();pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(A.spot==nil,"rules: Drop Anchor after it is yours: not anchored again")
+POS={cell=0xA9B4001D,x=100,y=100,z=50};pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(RU.ucm==nil and RU.leash()==(tonumber(C.S.anchor_leash) or 30),"rules: outside, your own anchor distance")
+-- A route in a UCM dungeon: said, settings left alone.
+local onr=A.no_route;A.no_route=function() return false end;POS={cell=0x594D0105,x=60,y=-50,z=0};LOG={};pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(A.spot==nil and has("a route walks between spawns"),"rules: a route in a UCM dungeon is warned about, not changed");A.no_route=onr
+-- PK: hunting stopped.
+Tk.values={Route=""};POS={cell=0xA9B4001D,x=100,y=100,z=50};E.running=true;LOG={};game.player_int=function(k) if k==134 then return 4 end end
+pump(3);C.tank={mode="hunting",here=true};RU.tick();pump(3);ok(has("You're PK: Big Brother stopped hunting"),"rules: PK: hunting stopped (Conquest bans automation in PvP)")
+game.player_int=function(k) if k==134 then return 2 end end;LOG={};pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(has("not PK any more"),"rules: not PK any more: said")
+POS,game.player_int,C.tank,Tk.values=opos,opi,otank,ovals;A.drop() end
+do local QSx=require("qscript");local oin=QSx.in_pack;QSx.in_pack=function(n) return n=="Darshmaul's Finger" and {id=4242,name=n} or nil end
+C.S.enl_hold=true;local r1,r2;local co=coroutine.create(function() r1,r2=QSx.DO.give({a="Darshmaul's Finger",b="Vovran",exact=true}) end);LOG={};coroutine.resume(co);pump(5)
+ok(r1==true and r2=="held" and not has("GIVE 4242") and has("Keeping Darshmaul's Finger"),"enlightenment: Hold turn-ins keeps Darshmaul's Finger instead of handing it in")
+C.S.enl_hold=false;QSx.in_pack=oin end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

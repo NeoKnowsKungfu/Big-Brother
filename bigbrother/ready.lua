@@ -777,8 +777,57 @@ function R.where()
 		p.at = R.coords(p.area.name)
 	end
 	R.places = out
+	R.conquest = R.conquest_places()
 	R.changed = true
 	return out
+end
+
+-- Conquest's own hunting places (the Conquest tab's guide, which knows them; the game's data doesn't): each with
+-- `lacks` (what you still need: "ENL 3"), those you can enter first, then the ones nearest your reach. Player-killer
+-- places are left out (Big Brother never hunts in PvP).
+function R.conquest_places()
+	local okG, G = pcall(require, "guide")
+	if not okG then
+		return {}
+	end
+	local out = {}
+	for _, g in ipairs(G.all()) do
+		if g.kind == "Hunting areas" and not g.pk then
+			out[#out + 1] = { g = g, lacks = G.lacks(g), level = tonumber(g.level) or 0, enl = tonumber(g.enl) or 0 }
+		end
+	end
+	table.sort(out, function(a, b)
+		if (a.lacks == nil) ~= (b.lacks == nil) then
+			return a.lacks == nil
+		end
+		-- What you can enter: the hardest first (it pays best); what you can't: the nearest first.
+		if a.enl ~= b.enl then
+			if a.lacks == nil then
+				return a.enl > b.enl
+			end
+			return a.enl < b.enl
+		end
+		if a.lacks == nil then
+			return a.level > b.level
+		end
+		return a.level < b.level
+	end)
+	return out
+end
+
+-- A Conquest place by (part of) its name: the guide's entry, or nil.
+function R.conquest_find(words)
+	local w = string.lower(tostring(words or ""))
+	if #w < 3 then
+		return nil
+	end
+	for _, p in ipairs(R.conquest_places()) do
+		local n = string.lower(p.g.name)
+		if string.find(n, w, 1, true) or string.find(w, string.lower(string.match(p.g.name, "^([^%(]-)%s*%(") or p.g.name), 1, true) then
+			return p
+		end
+	end
+	return nil
 end
 -- A dungeon's map coordinates, as places.txt has them ("88.5N 50.3W"), or "".
 function R.coords(name)

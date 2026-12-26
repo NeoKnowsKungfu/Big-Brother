@@ -159,7 +159,7 @@ function A.set_here(why)
 	idle_since = nil
 	A.failed, A.retry_at = 0, 0
 	if A.spot ~= nil and why ~= nil then
-		C.info("Hunting: anchored here (%s); you're walked back after fights and looting carry you more than %d m off.", why, tonumber(C.S.anchor_leash) or 30)
+		C.info("Hunting: anchored here (%s); you're walked back after fights and looting carry you more than %d m off.", why, require("rules").leash())
 	end
 end
 
@@ -188,7 +188,7 @@ function A.look()
 		idle_since = nil
 		return false
 	end
-	if d <= (tonumber(C.S.anchor_leash) or 30) then
+	if d <= require("rules").leash() then
 		idle_since = nil
 		A.failed = 0
 		return false

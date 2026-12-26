@@ -2807,8 +2807,8 @@ function take_from(corpse, c)
 						E.on_loot(item.name, hit.name)
 					end
 				else
-					local tries = (c.items[item.id] or 0) + 1
-					c.items[item.id] = tries
+					local tries, timer = E.item_tries(c, item.id)
+					why2 = timer or why2
 					if tries < S.get("CorpseLootItemMaxAttempts") then
 						again = true
 						E.logk("Loot", "could not take %s (try %d): %s", item.name, tries, tostring(why2))
@@ -4050,10 +4050,27 @@ end
 -- corner at a time, stopping to fight what comes near; from elsewhere a journey takes it there.
 
 -- What the game says of the corpse: nothing in it, or (outdoors) where it lies.
+-- An item that wouldn't come out of a corpse: its tries now, and why there are no more when the game just said it's a
+-- quest item on its timer ("You have solved this quest too recently!": Sir Bellas's second gem, tried 20 times).
+function E.item_tries(c, id)
+	local tries = (c.items[id] or 0) + 1
+	local timer = nil
+	if E.quest_timer_at ~= nil and os.clock() - E.quest_timer_at < 4 then
+		tries = math.max(tries, S.get("CorpseLootItemMaxAttempts"))
+		timer = "a quest item on its timer (the game says solved too recently)"
+	end
+	c.items[id] = tries
+	return tries, timer
+end
 function E.corpse_line(text)
 	-- (BigBrother.) Another's kill not open to the character yet: left alone a while, below.
 	if string.find(text, "do not yet have the right to loot", 1, true) then
 		E.no_right_at = os.clock()
+	end
+	-- (BigBrother, 26 Dec) A quest item on its timer: "You have solved this quest too recently!" / "You may complete
+	-- this quest again in ...". Picking it up again can't work until then (Sir Bellas's second gem, tried 20 times).
+	if string.find(text, "solved this quest too recently", 1, true) or string.find(text, "You may complete this quest again in", 1, true) == 1 then
+		E.quest_timer_at = os.clock()
 	end
 	if E.corpse == nil then
 		return

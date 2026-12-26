@@ -1756,10 +1756,49 @@ function DO.useon(s)
 	task.sleep(2000)
 	return ok ~= false, tostring(err)
 end
+-- Turn-ins kept for after enlightening (Enlightenment box, "Hold turn-ins for after I enlighten"; off until turned
+-- on): handed in at level 1 they pay far more (Conquest's pre-enlightenment checklist). Big Brother keeps these and
+-- hands them in itself once you've enlightened; the guide lists the rest to do by hand.
+QS.HOLD = { { item = "Darshmaul's Finger", to = "Vovran", at = "33.4S 72.8E" } }
+local handing_held = false
+function QS.hold_of(item)
+	if C.S.enl_hold ~= true or handing_held then
+		return nil
+	end
+	for _, h in ipairs(QS.HOLD) do
+		if h.item == item then
+			return h
+		end
+	end
+	return nil
+end
+-- After enlightening: each held turn-in you carry, handed in. Inside a job. Answers how many.
+function QS.hand_in_held()
+	local n = 0
+	for _, h in ipairs(QS.HOLD) do
+		if QS.in_pack(h.item, true) ~= nil then
+			C.say("Handing in %s at level 1 (held for after enlightening).", h.item)
+			handing_held = true
+			local ok, why = pcall(DO.give, { a = h.item, b = h.to, at = QS.parse_place(h.at), exact = true })
+			handing_held = false
+			if ok and why ~= false then
+				n = n + 1
+			else
+				C.say("Couldn't hand in %s: %s.", h.item, tostring(why))
+			end
+		end
+	end
+	return n
+end
+
 function DO.give(s)
 	local it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
+	end
+	if QS.hold_of(s.a) ~= nil then
+		C.say("Keeping %s to hand in after you enlighten: at level 1 it pays far more (Hold turn-ins, Enlightenment box).", s.a)
+		return true, "held"
 	end
 	local o, why = reach(s.b, s.at, 3)
 	if o == nil then
