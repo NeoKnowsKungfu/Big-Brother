@@ -707,6 +707,17 @@ local PAGES = {
 					ui.label{ text = "Select an item (in your pack, on a corpse, on the ground), then Check: its skill numbers come here.", color = DIM, grow = 1 } },
 				label("goal_head", ACCENT),
 				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
+			box("Ready for it?",
+				ui.label{ text = "Your defenses, health, armor and protections against a place's, a quest's or a loop's monsters; and where you could fight.", color = DIM },
+				ui.row{ ui.input{ id = "rd_find", text = "Check", value = SUP.rd_find or "", placeholder = "a place, quest, loop or monster: Coin run, Tusker Honeycombs", grow = 1 },
+					ui.button{ id = "rd_check", text = "Check" } },
+				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }),
+				label("rd_head", ACCENT),
+				label("rd_me", DIM),
+				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 9 },
+					{ title = "Why", grow = 5 } }, rows = {}, height = 10 },
+				ui.list{ id = "rd_fix", columns = { { title = "What would help most", grow = 1 } }, rows = {}, height = 4 },
+				hint("The monsters' figures are retail's (the game's world data); Conquest may have changed some, and its own places and creatures aren't in it: stand among them and press Monsters Around Me. What a monster really does to you on Conquest is kept as you fight it, and counts over the estimate once there's enough. Read My Armor appraises what you wear (its armor and protections, banes counted); your protection spells and augmentations are read as they are now, so buff first. Damage ratings aren't readable, so yours are left out.")),
 			box("Gear Builder",
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
 					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } },
@@ -1879,6 +1890,112 @@ local function guide_step()
 	elseif st ~= nil then
 		C.say("Guide Me, step %d of %d (%s): no place is known for it. Read its walkthrough, do it, then press Next Step. Save This Spot keeps where it was for next time.", SUP.rq_step, n, string.sub(st.title, 1, 60))
 	end
+end
+
+-- Ready for it? (Progression): a check, the monsters around you, where to fight, your armor read. In a task.
+SUP.rd_busy = false
+SUP.RD = require("ready")
+function SUP.rd_run(what)
+	if SUP.rd_busy then
+		C.say("Ready for it?: still working on the last one.")
+		return
+	end
+	SUP.rd_busy = true
+	SUP.RD.status = "Working on it..."
+	SUP.RD.changed = true
+	C.spawn("ready", function()
+		local ok, err = pcall(function()
+			SUP.RD.load()
+			if what == "armor" or SUP.RD.armor_now() == nil then
+				SUP.RD.status = "Reading your armor (appraising what you wear)..."
+				SUP.RD.changed = true
+				local a = SUP.RD.read_armor()
+				if what == "armor" then
+					SUP.RD.status = string.format("Armor read: %d piece%s%s. Now Check a place, or Where Should I Fight?", a.pieces, a.pieces == 1 and "" or "s",
+						a.unknown > 0 and string.format(" (%d without their protections told)", a.unknown) or "")
+					SUP.RD.mode = nil
+					SUP.RD.changed = true
+					return
+				end
+			end
+			if what == "where" then
+				local list = SUP.RD.where()
+				SUP.RD.mode = "where"
+				SUP.RD.status = #list > 0 and string.format("%d places where every monster is Easy or OK for you, the toughest first.", #list)
+					or "No place in Big Brother's data is Easy or OK for you everywhere yet."
+			elseif what == "around" then
+				local mons, unknown = SUP.RD.around(80)
+				if #mons == 0 and #unknown == 0 then
+					SUP.RD.status = "No monsters around you."
+					SUP.RD.mode = nil
+				else
+					SUP.RD.check(mons, "The monsters around you", unknown)
+					SUP.RD.mode = "check"
+					SUP.RD.status = nil
+				end
+			else
+				local mons, title = SUP.RD.find(SUP.rd_find)
+				if mons == nil then
+					SUP.RD.status = title
+					SUP.RD.mode = nil
+				elseif #mons == 0 then
+					SUP.RD.status = "No monsters known for " .. title .. "."
+					SUP.RD.mode = nil
+				else
+					SUP.RD.check(mons, title)
+					SUP.RD.mode = "check"
+					SUP.RD.status = nil
+				end
+			end
+			SUP.RD.changed = true
+		end)
+		if not ok then
+			SUP.RD.status = "Couldn't check: " .. tostring(err)
+			SUP.RD.changed = true
+		end
+		SUP.rd_busy = false
+	end)
+end
+function SUP.rd_refresh()
+	SUP.RD.tick()
+	if not SUP.RD.changed then
+		return
+	end
+	SUP.RD.changed = false
+	local COL = { [0] = GOOD, [1] = GOOD, [2] = WARN, [3] = BAD }
+	local rows, fix = {}, {}
+	local head = SUP.RD.status
+	if SUP.RD.mode == "check" and SUP.RD.last ~= nil then
+		local c = SUP.RD.last
+		head = head or SUP.RD.head(c)
+		for _, r in ipairs(c.rows) do
+			rows[#rows + 1] = { r.m.name, tostring(r.m.level), { text = SUP.RD.VERDICTS[r.rate], color = COL[r.rate] }, table.concat(r.why, "; ") }
+		end
+		for _, n in ipairs(c.unknown) do
+			rows[#rows + 1] = { n, "?", "?", "not in Big Brother's data (a Conquest creature, or changed)" }
+		end
+		for _, f in ipairs(c.fixes) do
+			fix[#fix + 1] = { f }
+		end
+		if #fix == 0 then
+			fix[1] = { c.rate <= 1 and "Nothing stands out: you're ready for it." or "See each monster's Why." }
+		end
+	elseif SUP.RD.mode == "where" and SUP.RD.places ~= nil then
+		for i, p in ipairs(SUP.RD.places) do
+			if i > 40 then
+				break
+			end
+			local at = p.at or ""
+			local xp = tostring(p.xp):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
+			rows[#rows + 1] = { p.area.name, tostring(p.level), { text = SUP.RD.VERDICTS[p.rate], color = COL[p.rate] },
+				(at ~= "" and at or "") .. (p.xp > 0 and ((at ~= "" and "; " or "") .. "up to " .. xp .. " xp a kill") or "") }
+		end
+		fix[1] = { "Type one into Check to see its monsters one by one." }
+	end
+	set("rd_head", "text", head or "Type a place, quest, loop or monster and press Check, or Where Should I Fight?")
+	set("rd_me", "text", SUP.RD.mode == "check" and SUP.RD.last and SUP.RD.me_words(SUP.RD.last.me) or "")
+	set_rows("rd_rows", rows)
+	set_rows("rd_fix", fix)
 end
 
 -- The Progression tab's augmentations.
@@ -3442,6 +3559,10 @@ local CLICKS = {
 		end
 	end,
 	gear_open = function() GB.open() end,
+	rd_check = function() SUP.rd_run("check") end,
+	rd_around = function() SUP.rd_run("around") end,
+	rd_where = function() SUP.rd_run("where") end,
+	rd_armor = function() SUP.rd_run("armor") end,
 	tinker_open = function() TW.open() end,
 	scan_open = function() SC.open() end,
 	outfit_open = function() OF.open() end,
@@ -4742,6 +4863,9 @@ on_changed = function(e)
 		GL.item = nil
 		shown["main.goal_target.value"] = e.value
 		SUP.goals_at = -100
+	elseif id == "rd_find" then
+		SUP.rd_find = tostring(e.value or "")
+		shown["main.rd_find.value"] = e.value
 	elseif id == "goal_base" then
 		GL.base = e.value == true
 		shown["main.goal_base.value"] = e.value
@@ -5385,6 +5509,7 @@ C.spawn("main", function()
 					pcall(function() ui.status(bar) end)
 				end
 				try("Progression", refresh_progression)
+				try("Ready for it?", SUP.rd_refresh)
 				try("Gear Builder", GB.tick)
 				try("Tinkering Guide", TW.tick)
 				try("Where Things Are", require("wherewin").tick)

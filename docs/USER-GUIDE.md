@@ -619,7 +619,7 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 
 ## Progression
 
-Four tabs of their own:
+Five tabs of their own:
 
 - **Augmentations:** every XP augmentation and luminance aura, with what it does, its cost and whom to see
   (**Go There**, **Point the Arrow**). Filter by kind and group, and hide the ones you've finished.
@@ -635,6 +635,31 @@ Four tabs of their own:
     cheaper), the skill's buff by level (level 8 +45), its cantrip by level (Legendary +35 here; Epic, Major and
     Minor are retail's +15, +10, +5 and may be more on Conquest), the attribute buffs and cantrips, Jack of All
     Trades, and enlightenment.
+- **Ready for it?:** your figures against a place's, a quest's or a loop's monsters, and where you could fight.
+  - **Check:** type a place (a dungeon's name, like Tusker Honeycombs), a quest script (Tusk: Tusker Liberator Tusk),
+    a loop (Coin run) or a monster's name, and press it. Each monster gets **Easy**, **OK**, **Tough** or **Too
+    hard** for you, with why: how often its blows land on you (its attack against your defense), its biggest hit
+    after your armor and protections and what share of your health that is, how often you hit it, and how often
+    its spells get through your Magic Defense. Below, what would help most: how much more defense to make its blows
+    50/50, which armor and protection is thin against its biggest hit, how much more attack to hit it 75% of the
+    time, how much more Magic Defense against its spells.
+  - **Monsters Around Me:** the same for every monster near you. Use it in a place Big Brother has no figures for
+    (Conquest's own dungeons and creatures, like a treasure vault): go in a little way and press it.
+  - **Where Should I Fight?:** every dungeon whose monsters are all Easy or OK for you, the toughest first, with
+    where it is and the most experience a kill there gives.
+  - **Read My Armor:** appraises what you wear: each piece's armor level and its protection against each kind of
+    damage (banes and impens counted), by body part. Done by itself the first time you check. Press it again after
+    you change armor. Your protection spells, armor spells and resistance augmentations are read as they are when
+    you check, so buff first.
+  - The line under the verdict shows your armor against each kind (protection spells beside it), and the body
+    parts where it's thin.
+  - The monsters' figures are retail's, from the game's world data. Conquest may have changed some, and its own
+    places and creatures aren't in it. What a monster really does to you is kept as you fight it (its blows, your
+    evades, its biggest hit, its spells), and once there are 15 of its blows, those count over the estimate.
+  - The sums are the game's (ACE's): a blow lands by attack against defense, does its damage times the monster's
+    strength and damage rating, and is cut by your armor against its kind, your protections and your resistance
+    augmentations. Your damage and damage resistance ratings can't be read, so they're left out: with ratings, you
+    take less than shown.
 - **Gear Builder:** reads your character and worn items, shows what to build toward (requirements,
   tinkering, set pieces, wards), checks whether you can use a selected item and what would fix it, and makes
   a loot profile for it.

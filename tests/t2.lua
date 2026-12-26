@@ -1013,7 +1013,7 @@ LOG={};fire("map.clicked",{position={ns=10,ew=-20},button="left",modifiers={alt=
 fire("ui.changed",{id="hkey_hunt",value="alt+shift+j"});ok(C.S.hotkeys.hunt=="Alt+Shift+J","hotkey changed");fire("ui.changed",{id="hkey_monitor",value="Q"});ok(C.S.hotkeys.monitor==nil,"a key without Ctrl or Alt is refused")
 for _=1,8 do pump(4);if N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J" then break end end;ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
 host=nil;markers=nil;N("tabs").selected=1 end
-do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Gear Builder|Tinkering","Progression has four tabs: "..table.concat(t,"|"))
+do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Ready for it?|Gear Builder|Tinkering","Progression has five tabs: "..table.concat(t,"|"))
 do local AUx=require("augs");local held,need,ranks=AUx.luminance();ok(ranks==65 and need==19000000,"the auras enlightenment needs: 65 ranks, 19 million luminance: "..tostring(ranks).." "..tostring(need)) end
 ME.luminance={earned=16000000,max=50000000};N("tabs").selected=10;pump(12);ok(tostring(N("au_lum").text):find("you hold 16.0 million; the 65 aura ranks enlightenment still needs cost 19.0 million. 3.0 million more to earn",1,true),"the luminance still to earn: "..tostring(N("au_lum").text));ME.luminance=nil
 fire("ui.selected",{id="prog_tabs",rows={2}});pump(2);ok(N("goal_rows")~=nil,"Skill Goals page") end
@@ -3326,5 +3326,42 @@ for i=1,3 do now=now+100;ME.health.current=0;fire("character.death",{deaths=1});
 stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true end end
 ok(stopped,"three deaths in ten minutes while keeping hunting: hunting stopped (no death spiral)")
 require("tank").ask=ot;Dd.recent={} end
+
+-- Ready for it? (Progression): your figures against a place's, a quest's or a loop's monsters (26 Dec 03:04).
+do local RD=require("ready");local co=coroutine.create(function() RD.load() end);while coroutine.status(co)~="dead" do coroutine.resume(co) end
+ok(math.abs(RD.chance(430,430)-0.5)<1e-9 and RD.chance(500,430)>0.85 and math.abs(RD.armor_mod(200/3)-0.5)<1e-6,"ready: ACE's skill chance and armor sums")
+local hive=RD.monster("Olthoi Hive Eviscerator");local lib=RD.monster("Tusker Liberator")
+ok(hive and hive.level==220 and hive.health==6000 and hive.melee==713 and lib and lib.level==60,"ready: the game's figures for the Hive Eviscerator and the Liberator")
+local function me(al,def,mag,prot) local parts={};for i=1,#RD.PARTS do parts[i]={};for _,k in ipairs(RD.KINDS) do parts[i][k.name]=al end end
+ return {level=220,health=363,melee_d=def,missile_d=def,magic_d=mag or 300,attack={name="Light Weapons",value=450,role="melee"},armor={parts=parts,pieces=7,unknown=0},prot=prot or {protect={},vuln={},armor=0,aug={}}} end
+local rh=RD.vs(hive,me(600,400));local rl=RD.vs(lib,me(600,400))
+ok(rh.rate==3 and rh.hit_you>0.99 and rl.rate<=1,"ready: the Hive Eviscerator is too hard at 400 Melee D and 363 health, the Liberator isn't ("..rh.rate..", "..rl.rate..")")
+local f=rh.fix[1] and rh.fix[1][2] or "";ok(f:find("Melee Defense",1,true) and f:find("+313",1,true),"ready: the first fix says how much Melee Defense: "..f)
+-- Protections read from the spells' own words, and they cut the big hit.
+local osp,ofi=magic.spell,magic.find;magic.spell=function(id) return id==9001 and {id=9001,name="Incantation of Acid Protection Self",description="Reduces damage the caster takes from Acid by 68%."} or osp(id) end
+local p=RD.spell_says(9001);ok(math.abs((p.protect.acid or 0)-0.68)<1e-9,"ready: a protection spell's share read from its description")
+local base=RD.vs(hive,me(300,400)).big;local prot=RD.vs(hive,me(300,400,300,{protect={acid=0.68,slash=0.68,pierce=0.68,lightning=0.68},vuln={},armor=0,aug={}})).big
+ok(prot<base*0.4,"ready: protections cut its biggest hit ("..math.floor(base).." to "..math.floor(prot)..")")
+magic.spell=osp
+-- Armor read from what you wear: coverage, armor level and the protection against each kind.
+local oi,oa,og=game.inventory.items,act.appraise,game.world.get
+local chest=O{id=901,name="Chest",class="Armor",wielder=1};chest.int=function(_,k) if k==0x0D00000D then return 0x0408 elseif k==28 then return 500 end end;chest.float=function(_,k) if k==0x0A000003 then return 2.0 end return 1.0 end
+game.inventory.items=function() return {chest} end;act.appraise=function() return P(.1,function() return true,{} end) end;game.world.get=function(w,id) if id==901 then return chest end return og(w,id) end
+local a;local co2=coroutine.create(function() a=RD.read_armor() end);coroutine.resume(co2);pump(2)
+ok(a and a.pieces==1 and a.parts[2].acid==1000 and a.parts[2].slash==500 and a.parts[1].acid==0,"ready: armor read by body part and kind (chest acid 1000)")
+game.inventory.items,act.appraise,game.world.get=oi,oa,og
+-- What Conquest showed counts over the estimate.
+RD.seen={};for i=1,20 do fire("combat.damage",{side="taken",name="Tusker Liberator",amount=40}) end
+local r2=RD.vs(lib,me(600,400));ok(r2.seen and r2.hit_you==1 and r2.avg==40,"ready: twenty blows seen on Conquest count over the estimate")
+RD.seen={}
+-- The tab: a loop, the monsters around you, a place not in the data, where to fight.
+N("tabs").selected=PAGE_PROG or N("tabs").selected;fire("ui.changed",{id="rd_find",value="Coin run"});click("rd_check");pump(20)
+local head=N("rd_head").text or "";ok(head:find("the loop Coin run",1,true) and #N("rd_rows").rows>=20,"ready: the Coin run checked ("..#N("rd_rows").rows.." monsters): "..head:sub(1,120))
+ok((N("rd_me").text or ""):find("Your armor",1,true),"ready: your armor and protections shown");local names={};local dup=false;for _,r in ipairs(N("rd_rows").rows) do dup=dup or names[r[1]];names[r[1]]=true end;ok(not dup,"ready: one row a monster's name")
+local hv=false;for _,r in ipairs(N("rd_rows").rows) do if r[1]=="Olthoi Hive Eviscerator" then hv=r end end;ok(hv and hv[3].text~="Easy","ready: the Hive Eviscerator is in it and isn't Easy")
+fire("ui.changed",{id="rd_find",value="Treasure Vault"});click("rd_check");pump(10);ok((N("rd_head").text or ""):find("Monsters Around Me",1,true),"ready: a place not in the data says to check among its monsters: "..(N("rd_head").text or ""))
+click("rd_where");pump(60);local allok=#N("rd_rows").rows>0;for _,r in ipairs(N("rd_rows").rows) do allok=allok and (r[3].text=="Easy" or r[3].text=="OK") end
+ok(allok,"ready: Where Should I Fight? lists only Easy or OK places ("..#N("rd_rows").rows..")")
+end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
