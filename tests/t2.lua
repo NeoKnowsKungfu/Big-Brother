@@ -477,7 +477,9 @@ game.player_int=function(k) if k==362 then return 3 end end;fire("ui.changed",{w
 local f=file();ok(f:find("(Grievver|Moar|Phyntos|Golem).*Essence \\((180|18[1-9]|19[0-9]|[2-9][0-9][0-9]|[1-9][0-9][0-9][0-9])\\)",1,true),"my mastery (Naturalist) from 180: "..f:sub(1,300))
 local cap,keep_,leave_=f:find("[BB] At most this many",1,true),f:find("[BB] Only essences I can use",1,true),nil;ok(cap and keep_ and cap<keep_,"the cap on top")
 local capline=f:sub(cap,cap+200);ok(capline:find("(Grievver|Moar|Phyntos|Golem)",1,true) and capline:find("\r\n8\r\n",1,true),"the cap counts only my mastery's essences: "..capline)
-ok(select(2,f:gsub("%[BB%] Only essences I can use",""))==2 and f:find("Essence \\(\r\n",1,true),"and every other essence left")
+ok(select(2,f:gsub("%[BB%] Only essences I can use",""))==3 and f:find("Essence \\(\r\n",1,true),"and every other essence left")
+-- 25 Dec: "Blistered Zombie Essence" (no level in its name) never matched, so none was picked up: those of the mastery kept too.
+ok(f:find("^[^(]*(Grievver|Moar|Phyntos|Golem)[^(]*Essence$",1,true),"essences with no level in the name, of my mastery, kept: "..f:sub(1,200))
 fire("ui.changed",{window="loot_ticks",id="lqc_summon",value="Necromancer"});fire("ui.changed",{window="loot_ticks",id="lqn_summon",value=450});pump(6);f=file();ok(f:find("Essence \\((450|45[1-9]|4[6-9][0-9]|[5-9][0-9][0-9]|[1-9][0-9][0-9][0-9])",1,true),"from level 450");fire("ui.changed",{window="loot_ticks",id="lqn_summon",value=180});pump(6);f=file();ok(f:find("(Zombie|Spectre|Skeleton|Maiden|Golem)",1,true) and not f:find("Grievver",1,true),"a mastery picked")
 local X=require("loot");task.spawn(X.read);pump(2);ok(X.choices.summon=="Necromancer" and X.numbers.summon==180,"read back: "..tostring(X.choices.summon).." "..tostring(X.numbers.summon))
 fire("ui.changed",{window="loot_ticks",id="lqc_summon",value="my mastery"});game.player_int=function() return 0 end;LOG={};tick("summon",false);pump(4);tick("summon",true);pump(6);ok(has("Pick it on the Hunt tab"),"no mastery: asks for one")

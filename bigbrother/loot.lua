@@ -97,6 +97,15 @@ function X.essence_pattern(choice, from)
 	end
 	return "(" .. X.MASTERIES[m] .. "|Golem).*Essence \\((" .. X.at_least(from) .. ")\\)"
 end
+-- The essences of a mastery whose names carry no level ("Blistered Zombie Essence"): the level pattern never
+-- matched them, so none was picked up (25 Dec). Kept whatever their level, since their name doesn't say it.
+function X.unnumbered_pattern(choice)
+	local m = mastery_of(choice)
+	if m == nil then
+		return nil
+	end
+	return "^[^(]*(" .. X.MASTERIES[m] .. "|Golem)[^(]*Essence$"
+end
 -- What a pattern was made from: its mastery and lowest level.
 local function essence_read(s)
 	s = tostring(s or "")
@@ -184,8 +193,9 @@ X.GROUPS = {
 				C.say("Summoning: Big Brother can't read your mastery. Pick it on the Hunt tab under Pets (Mastery), then turn the pick-up switch on again.")
 				return {}
 			end
-			-- Those of the mastery kept; every other essence left (below the other ticks).
-			return { keep(named(pat)), leave(named("Essence \\(")) }
+			-- Those of the mastery kept (with a level in the name from that level; with none, all); every other essence
+			-- with a level in its name left (below the other ticks).
+			return { keep(named(pat)), keep(named(X.unnumbered_pattern(choice))), leave(named("Essence \\(")) }
 		end, number = { 150, 15, 600, 5 }, says = "from level", choice = { "my mastery", "Primalist", "Necromancer", "Naturalist" },
 		read = function(s) return select(2, essence_read(s)) end,
 		read_choice = function(s, was)
@@ -378,6 +388,12 @@ function X.read()
 	X.info = ok and type(v) == "table" and v or { why = tostring(v) }
 	X.read_never()
 	X.changed = true
+	-- (Once: the essences pick-up put again with the rule for essences whose names carry no level.)
+	if ok and C.S ~= nil and not C.S.ess_unnumbered and X.tick("summon") then
+		C.S.ess_unnumbered = true
+		pcall(C.save)
+		X.set_tick("summon", true)
+	end
 end
 
 -- Whether a tick is on, and its number, by the file.
