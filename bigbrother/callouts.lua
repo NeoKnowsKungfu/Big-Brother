@@ -15,7 +15,8 @@ CO.DARSH = DARSH
 -- Books (T'thuun's summoning, in Patriarch's Valley): the valley's portal by Eastham's Meeting Hall (17.6N 63.5E), then
 -- down off the cliff the portal leaves you on, into the valley (59.2N 10.3W, where you fought them on 26 Dec), to kill
 -- the ritual's three bosses, Kazyk Ri, Minik Ra and Nivinizk T'thuunixis (their names share "T'thuunixis"), then Captain
--- Tulmada gives the reward (he stays only a short while after). 26 Dec 06:38: the old steps fought "Falatacot", which
+-- Tulmada, who appears down in the valley once they're dead (26 Dec 06:46), gives the reward (he stays only a
+-- short while). 26 Dec 06:38: the old steps fought "Falatacot", which
 -- no monster there is called, and never left the cliff ("I just stand at the drop").
 local BOOKS = "portal Patriarch's Valley; clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"
 CO.BOOKS = BOOKS
