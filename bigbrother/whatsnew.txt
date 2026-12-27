@@ -17,6 +17,10 @@
 - Checked against Pyreal 0.6.1: nothing in it changes how plugins work, and the setup now offers it to anyone without Pyreal.
 - Fixed: a debuff a monster resisted (Corrosion and Corruption above all, which fly to it) was taken as landed, and not cast again until it would have run out. Tank hears the resist now and casts it again at once, as Pyreal 0.6.1's RynthSuite does. A fizzled debuff too: it attacked for 5 seconds first.
 - Changed: three resists or fizzles in a row of one debuff on one monster, and Tank attacks without it until the fight comes back to that monster, or 5 minutes.
+- New: when your packs are full and looting stops, Big Brother tells you, and how to have a mule take it for you; and again when looting is back on. It was only in Tank's log.
+- New: a mule run takes the essences past your limit (Hunt tab, Pets). It keeps your mastery's and the highest levels, with some of every element.
+- Fixed: a mule run gave away every essence with no level in its name, ones you use too.
+- Changed: Open Quest Knowledge Base is at the top of the Quests tab. It was only the last button under the quest's text.
 # 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
 - New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
 - Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.

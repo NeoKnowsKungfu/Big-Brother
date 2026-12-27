@@ -514,8 +514,11 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 **Good to know**
 - Your mule must be **logged in** (a second Pyreal) and in the Marketplace. A mule that isn't there is skipped,
   and the next one on the list is tried.
-- By the loot profile, what you wear, components, kits, food, pyreals, trade notes, essences and what you restock
-  never go. Your own marks always count (except on what you wear).
+- **Packs full while you hunt:** with "stop looting, keep hunting", Big Brother says so when looting stops (and every
+  half hour while it lasts), tells you how to have a mule take it, and says when it's looting again.
+- By the loot profile, what you wear, components, kits, food, pyreals, trade notes and what you restock never go.
+  Summoning essences stay too, except those past **Carry at most this many essences** (Hunt tab, Pets): your mastery's
+  and the highest levels are kept, a few of every element, and the extras go to the mule. Your own marks always count (except on what you wear).
 - Attuned items can't be given; they stay in your pack and are named.
 - Salvaging needs a Ust in your pack.
 - Tank's first setup chooses the LootSnob profile when Tank has it, and Tank's own basic profile otherwise.
@@ -926,7 +929,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
-- **Quest Knowledge Base** (the **Knowledge Base** button in Dailies, Quests, Callouts and ConQUESTS): everything Big
+- **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
+  in Dailies, Quests, Callouts and ConQUESTS): everything Big
   Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.
   Type a part of a name in **Find**, or choose **Mine** to see only what you've changed. Click one to open it.
   - **What you change is yours alone.** It stays on this PC, for all your characters on that world. It's never sent,

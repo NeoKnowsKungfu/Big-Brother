@@ -558,6 +558,24 @@ do local ocw=Tk.values.CasterWeapon;Tk.values.CasterWeapon="Legendary Wand";C.S.
  C.S.marks={["906"]="mine"};pl=nil;task.spawn(function() pl=MUx.plan() end);pump(4);ok(pl and not names(pl.give):find("Nice Ring",1,true),"marked Mine: never given, even when the profile keeps it: "..tostring(pl and names(pl.give)))
  game.selection=function() return inv[6] end;C.S.marks={};LOG={};click("mule_mine");pump(4);ok(C.S.marks["906"]=="mine" and has("Mine (never given or salvaged)") and N("mule_marks").text:find("1 Mine",1,true),"Mark Selected Mine: "..tostring(N("mule_marks").text)) end
 C.S.mule_decide="both";C.S.marks={["906"]="keep"}
+-- 27 Dec: packs full, looting stopped: said, with the mule; and the mule takes the essences past the limit.
+do local SUx,Xx=require("summon"),require("loot");local ot,oset,onum,oml,ofp,ofs=C.tank,Xx.tick,Xx.numbers.essmax,MUx.list,Tk.values.OnFullPack,game.inventory.free_slots
+game.inventory.free_slots=1;Tk.values.OnFullPack="stop looting, keep hunting";C.tank={running=true,here=true,mode="hunting"};MUx.watch_full()
+LOG={};C.tank.loot_off=true;MUx.watch_full();ok(has("Your packs are full (1 free, looting needs 2)") and has("/buff mule") and has("MyMule"),"packs full: said, with your mules: "..table.concat(LOG,"|"):sub(1,400))
+LOG={};MUx.watch_full();ok(#LOG==0,"said once");C.tank.loot_off=false;MUx.watch_full();ok(has("looting again"),"room again: said");LOG={};C.tank.loot_off=true;MUx.watch_full();C.tank.loot_off=false;MUx.watch_full();ok(#LOG==0,"a slot coming and going isn't said each time")
+MUx.list=function() return {} end;ok(MUx.full_words():find("add a character of yours under Mules",1,true),"no mules: how to set one up");MUx.list=oml
+C.tank=ot;Tk.values.OnFullPack,game.inventory.free_slots=ofp,ofs
+local oi,osc,om=game.inventory.items,Xx.summon_choice,C.S.mule_decide;Xx.summon_choice=function() return "Necromancer" end
+local es={};local function add(id,name) es[#es+1]={id=id,name=name,class="Misc"} end
+for i=1,6 do add(700+i,"Lightning Zombie Essence (180)") end;add(707,"Lightning Zombie Essence (150)");add(708,"Frost Zombie Essence (180)");add(709,"Acid Maiden Essence");add(710,"Acid Skeleton Bushi Essence (180)");add(711,"Viridian Essence")
+game.inventory.items=function() return es end
+local function cnt(t) local n=0;for _ in pairs(t) do n=n+1 end return n end
+local x=SUx.extras(5,2);ok(cnt(x)==5 and x[707] and not x[708] and not x[710] and not x[711],"essences: 10 held, 5 kept: the lowest go, each element kept ("..cnt(x)..")")
+ok(cnt(SUx.extras(0,2))==0 and cnt(SUx.extras(10,2))==0,"no limit, or under it: none go");x=SUx.extras(1,2);ok(not x[708] and not x[709] and not x[710] and cnt(x)==5,"two of each element stay whatever the limit ("..cnt(x)..")")
+Xx.tick=function(k) if k=="essmax" then return true end return oset(k) end;Xx.numbers.essmax=5;C.S.mule_decide="both";local ask0=Tk.ask;Tk.ask=function(s,a) if s=="bb_loot" and a.what=="classify" then local r={};for _,id in ipairs(a.ids) do r[tostring(id)]="keep_up_to" end return true,r end return ask0(s,a) end
+local p2;task.spawn(function() p2=MUx.plan() end);pump(4);local g={};for _,it in ipairs(p2 and p2.give or {}) do g[it.id]=true end;ok(g[707] and not g[709] and not g[708] and cnt(g)>=5,"a mule run gives the extras, never the ones you use")
+C.S.marks={["707"]="mine"};p2=nil;task.spawn(function() p2=MUx.plan() end);pump(4);g={};for _,it in ipairs(p2 and p2.give or {}) do g[it.id]=true end;ok(not g[707],"one marked Mine stays");C.S.marks={["906"]="keep"}
+Tk.ask=ask0;Xx.tick,Xx.numbers.essmax=oset,onum;C.S.mule_decide=om;Xx.summon_choice=osc;game.inventory.items=oi end
 items=setmetatable({give=function(id,to) return P(.2,function() L("GIVE "..id.." TO "..to);return true end) end,salvage=function(ids) return P(.2,function() L("SALVAGE "..table.concat(ids,","));return true end) end},{__index=oitems})
 LOG={};click("mule_run");pump(160);ok(has("SALVAGE 902") and has("GIVE 901 TO 950") and has("GIVE 906 TO 950") and not has("GIVE 905") and not has("GIVE 904") and MUx.status:find("gave 2 items to MyMule",1,true),"a mule run: junk salvaged, keeps given: "..table.concat(LOG," | "):sub(1,400))
 W[n]=nil;LOG={};click("mule_run");pump(160);ok(MUx.status:find("no mule found",1,true) and MUx.status:find("Packrat",1,true),"no mule there is said: "..MUx.status)
@@ -2740,7 +2758,7 @@ fire("ui.closed",{window="where"});SEL=nil
 -- 27 Dec: the Quest Knowledge Base.
 do local KB,WWk,LVk=require("kb"),require("wherewin"),require("live");local function kc(id) fire("ui.clicked",{window="where",id=id});pump(3) end;local function kv(id,v) fire("ui.changed",{window="where",id=id,value=v}) end;local W=function(id) return WIN.where[id] end
 ok(#KB.shipped().bad==0 and KB.called("dragon egg")=="Dragon's Egg","kb: every line of knowledge.txt reads: "..tostring(KB.shipped().bad[1]))
-local osp,oqs=C.S.my_spots,C.S.qs_at;C.S.my_spots,C.S.qs_at=nil,{}
+fire("ui.closed",{window="where"});click("kb_open");pump(4);ok(WIN.where~=nil and WIN.where.kb_tabs~=nil,"kb: opened from the top of the Quests tab");fire("ui.closed",{window="where"});pump(2);local osp,oqs=C.S.my_spots,C.S.qs_at;C.S.my_spots,C.S.qs_at=nil,{}
 WWk.words="edric";Qw.chosen=nil;click("daily_where");pump(400)
 local hit=nil;for i,e in ipairs(KB.shown) do if e.key=="edric" then hit=i end end
 ok(WIN.where~=nil and WIN.where.kb_tabs~=nil and hit~=nil,"kb: opens with nothing selected; edric found by name ("..#KB.shown..") "..tostring(WIN.where and WIN.where.title).." "..tostring(hit))

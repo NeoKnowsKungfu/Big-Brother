@@ -292,6 +292,9 @@ function MU.plan()
 	local m = marks()
 	local give, salvage, ask = {}, {}, {}
 	local tools = MU.tools()
+	local SU = require("summon")
+	-- (Essences: you summon from them, so they stay, all but those past your limit.)
+	local extra = use_profile and SU.over() or {}
 	MU.kept_back = {}
 	for _, it in ipairs(game.inventory.items()) do
 		local worn = (it.wielder or 0) ~= 0
@@ -309,8 +312,10 @@ function MU.plan()
 			give[#give + 1] = it
 		elseif mark == "junk" then
 			salvage[#salvage + 1] = it
+		elseif extra[it.id] then
+			give[#give + 1] = it
 		elseif use_profile and not NEVER[it.class or ""] and not restocked[it.name or ""] and it.name ~= "Ust"
-			and not string.find(it.name or "", "Essence (", 1, true) then
+			and not SU.is_essence(it) then
 			ask[#ask + 1] = it
 		end
 	end
@@ -415,6 +420,44 @@ local function moved(origin)
 end
 
 -- The whole run; inside a task. `reason` is said; Answers whether everything was given that was to be.
+-- Your packs are full and Tank stopped looting ("stop looting, keep hunting"): said when it happens, and every half
+-- hour while it lasts, with the way out: room, or a mule. Said again when there's room. (27 Dec 13:03: it was only in
+-- Tank's log, and "Why is BB not looting?") One slot coming and going isn't said each time.
+MU.FULL_AGAIN = 1800
+local full_said, full_told = -100000, false
+function MU.full_words()
+	local free = game.inventory.free_slots
+	local need = tonumber(require("tank").values.MinFreeSlots) or 2
+	local head = string.format("Your packs are full (%d free, looting needs %d), so you've stopped looting. You're still hunting, and looting starts again by itself once there's room.",
+		free or 0, need)
+	local names = {}
+	for _, m in ipairs(MU.list()) do
+		names[#names + 1] = m.name
+	end
+	if tostring(require("tank").values.OnFullPack) == "mule" then
+		return head .. " Your mules are full too, or weren't found: log one in with room, in the Marketplace, or empty some yourself."
+	elseif #names == 0 then
+		return head .. " A mule can do it for you: add a character of yours under Mules, log it in at the Marketplace, and Mule Now salvages your junk and gives it what you keep."
+	end
+	return head .. string.format(" Or have your mule take it: with %s logged in at the Marketplace, press Mule Now (or type /buff mule). For that every time, set When your pack is full (Hunt tab) to mule.",
+		#names == 1 and names[1] or table.concat(names, " or "))
+end
+function MU.watch_full()
+	local t = C.tank
+	if t.running ~= true or t.here ~= true then
+		return
+	end
+	if t.loot_off == true then
+		if os.clock() - full_said >= MU.FULL_AGAIN or (not full_told and os.clock() - full_said >= 600) then
+			full_said, full_told = os.clock(), true
+			C.toast("%s", MU.full_words())
+		end
+	elseif full_told then
+		full_told = false
+		C.toast("There's room in your packs again: looting again.")
+	end
+end
+
 function MU.run(reason, full_pack)
 	local result = false
 	MU.full_pack, MU.resume = full_pack == true, false

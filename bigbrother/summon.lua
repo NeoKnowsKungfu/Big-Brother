@@ -50,6 +50,99 @@ function SU.element(it)
 	return nil
 end
 
+local function value(name, default)
+	local ok, T = pcall(require, "tank")
+	local v = ok and type(T.values) == "table" and T.values[name] or nil
+	if v == nil then
+		return default
+	end
+	return v
+end
+
+-- Whether an item is a summoning essence, by its name: any with a level ("Acid Skeleton Bushi Essence (180)"), or with a
+-- summoner's creature in it ("Acid Maiden Essence"); not a quest's "Viridian Essence".
+function SU.is_essence(it)
+	local n = string.lower(tostring(it.name or ""))
+	if string.find(n, "essence %(%d+%)$") then
+		return true
+	elseif not string.find(n, "essence$") then
+		return false
+	elseif string.find(n, "golem", 1, true) then
+		return true
+	end
+	for _, words in pairs(require("loot").MASTERIES) do
+		for w in string.gmatch(words, "[^|]+") do
+			if string.find(n, string.lower(w), 1, true) then
+				return true
+			end
+		end
+	end
+	return false
+end
+-- The essences you carry past `most`, for a mule: { [id] = true }. Kept: your mastery's first, then the highest level,
+-- an element at a time so every one is covered, and `each` of an element at least (as Tank picks them up past the
+-- limit), or the hunt would only pick them up again. `most` 0: no limit, none are extra.
+function SU.extras(most, each)
+	local out = {}
+	if (most or 0) <= 0 then
+		return out
+	end
+	local X = require("loot")
+	local m = X.mastery_of(X.summon_choice())
+	local mine = m ~= nil and string.lower(X.MASTERIES[m]) .. "|golem" or nil
+	local by, order, total = {}, {}, 0
+	for _, it in ipairs(game.inventory.items()) do
+		if (it.wielder or 0) == 0 and SU.is_essence(it) then
+			local e = SU.element(it) or "other"
+			local n = string.lower(it.name)
+			local ok = mine == nil
+			for w in string.gmatch(mine or "", "[^|]+") do
+				ok = ok or string.find(n, w, 1, true) ~= nil
+			end
+			if by[e] == nil then
+				by[e] = {}
+				order[#order + 1] = e
+			end
+			table.insert(by[e], { id = it.id, mine = ok, n = tonumber(string.match(n, "%((%d+)%)$")) or 0 })
+			total = total + 1
+		end
+	end
+	if total <= most then
+		return out
+	end
+	table.sort(order)
+	for _, list in pairs(by) do
+		table.sort(list, function(a, b)
+			if a.mine ~= b.mine then
+				return a.mine
+			elseif a.n ~= b.n then
+				return a.n > b.n
+			end
+			return a.id < b.id
+		end)
+	end
+	local kept, round = 0, 1
+	while round <= total do
+		for _, e in ipairs(order) do
+			local x = by[e][round]
+			if x ~= nil then
+				if kept < most or (round <= (each or 0) and x.mine) then
+					kept = kept + 1
+				else
+					out[x.id] = true
+				end
+			end
+		end
+		round = round + 1
+	end
+	return out
+end
+-- Those past your limit (Hunt tab, Pets).
+function SU.over()
+	local X = require("loot")
+	return SU.extras(X.tick("essmax") and tonumber(X.numbers.essmax) or 0, tonumber(value("BBEssEach", 2)) or 0)
+end
+
 -- What essences you carry, for the Hunt tab: "Carrying 14: 6 lightning, 4 acid, 3 fire, 1 cold." Looked at every 5 s.
 local held_at, held_kept = -100, ""
 function SU.held_words()
@@ -59,8 +152,7 @@ function SU.held_words()
 	held_at = os.clock()
 	local by, total = {}, 0
 	for _, it in ipairs(game.inventory.items()) do
-		local n = string.lower(tostring(it.name or ""))
-		if string.find(n, "essence$") or string.find(n, "essence %(%d+%)$") then
+		if SU.is_essence(it) then
 			local e = SU.element(it) or "other"
 			by[e], total = (by[e] or 0) + 1, total + 1
 		end
@@ -177,14 +269,6 @@ C.on("chat.line", function(e)
 	end
 end)
 
-local function value(name, default)
-	local ok, T = pcall(require, "tank")
-	local v = ok and type(T.values) == "table" and T.values[name] or nil
-	if v == nil then
-		return default
-	end
-	return v
-end
 
 -- The pet range, metres: the attack range, or (Pet range: custom) the pet's own.
 function SU.range()

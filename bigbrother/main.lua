@@ -667,6 +667,9 @@ local PAGES = {
 	} end },
 	{ "quests", "Quests", function()
 		return {
+			box("Quest Knowledge Base",
+				ui.row{ ui.button{ id = "kb_open", text = "Open Quest Knowledge Base" },
+					ui.label{ text = "Look up any quest, NPC, item or monster, change it, keep notes.", color = DIM, grow = 1 } }),
 			box("Retail quests",
 				ui.row{ ui.input{ id = "rq_find", text = "Find", value = RQ.words, placeholder = "a quest, NPC, item or reward", grow = 1 },
 					ui.choice{ id = "rq_filter", text = "", options = RQ.FILTERS, value = RQ.filter },
@@ -4538,6 +4541,11 @@ local CLICKS = {
 		local d = Q.find(Q.chosen or "")
 		require("wherewin").open(d ~= nil and require("wherewin").for_daily(d) or nil)
 	end,
+	-- (At the top of the Quests tab: on the quest picked below it, or the whole of it.)
+	kb_open = function()
+		local q = RQ.picked
+		require("wherewin").open(q ~= nil and require("wherewin").for_quest(q.title) or nil)
+	end,
 	rq_where = function()
 		local q = RQ.picked
 		require("wherewin").open(q ~= nil and require("wherewin").for_quest(q.title) or nil)
@@ -5670,6 +5678,7 @@ C.spawn("main", function()
 				-- (First: RynthAI paused at login hands over to Tank before anything sets out.)
 				try("Engine", require("rynth").tick)
 				try("Tank", C.ask_tank)
+				try("Mules", MU.watch_full)
 				if C.tank.here and SUP.debug_sent ~= (C.S.debug == true) then
 					-- Tank prints its log to chat only in Debug mode.
 					SUP.debug_sent = C.S.debug == true
