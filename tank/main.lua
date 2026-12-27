@@ -607,6 +607,7 @@ function DO.target(args)
 	assert(#name >= 3 and name ~= monsters.DEFAULT, "no monster named")
 	local row = monsters.find(name)
 	if not args.on then
+		E.focus = nil
 		if row ~= nil and row.bb_target then
 			if row.bb and (row.weapon or "") == "" then
 				monsters.remove(name)
@@ -628,10 +629,17 @@ function DO.target(args)
 			debuffs[k] = v
 		end
 		fields.debuffs, fields.bb, fields.part, fields.priority, fields.bb_target = debuffs, true, true, 5, true
+		-- (An egg doesn't fight back and dies in a hit or two: no debuffs cast on it first.)
+		if string.find(string.lower(name), "%f[%a]egg$") then
+			fields.debuffs, fields.exvuln = {}, "none"
+		end
 		monsters.set(name, fields)
 	elseif not row.bb_target then
 		monsters.set(name, { priority = 5, bb_target = true, bb_was = row.priority or 1 })
 	end
+	-- (`focus`: the others are left alone too, unless they come at you, while one of these is about.)
+	E.focus = args.focus == true and name or nil
+	E.focus_at = os.clock()
 	return name .. " is fought first"
 end
 -- `at`: the spot to hunt at, from Big Brother (back from a callout): what Tank remembers of where it fell is dropped.

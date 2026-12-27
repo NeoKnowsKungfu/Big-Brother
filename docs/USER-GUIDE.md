@@ -990,6 +990,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   **Add to Callouts** (in Dailies, and on the Quests tab under the quest) makes the selected daily or quest a
   callout, with starting words from its name; change them under Callouts and press Save. A quest callout is done
   by its quest script, or, for a kill task with no script, by Lazy Mode.
+- **Crater Village (Edric Thane, Rorf):** whatever the task asks for, Black Dragons, Bronze Dragons or Dragon's Eggs, is
+  fought first. In Lazy Mode, others further than 12 m are left alone while one of the task's is within 60 m, unless
+  you're under 70% health. Taken by hand, the task's monsters are fought first in your own hunting until it's done.
+  This needs Tank hunting: RynthAI picks its own targets.
 - **Joining others at the kill spot:** for a daily with **At the kill spot, ask the players there to let me into
   their fellowship** ticked (on by itself for Edric Thane's task and the Crater Village dragons), Lazy Mode tells
   the nearest players at the kill spot "xp", one at a time (at most four, none asked twice in half an hour),

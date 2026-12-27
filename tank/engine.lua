@@ -367,6 +367,39 @@ E.NEVER = { ["training crystal"] = true }
 function E.never(o, row)
 	return E.NEVER[string.lower(o.name or "")] == true and (row == nil or row.name == monsters.DEFAULT)
 end
+-- A kill task under way (Big Brother's Lazy Mode): with one of its monsters within TASK_NEAR m, any other further than
+-- TASK_HAND m is left alone, so the task isn't kept waiting by every dragon in sight. Not while you're under TASK_HURT
+-- health (then whatever is hurting you is fought), and not once TASK_WAIT seconds have gone without one of the task's
+-- fought (it can't be got to): TASK_WAIT seconds of fighting all, then tried again. (BigBrother.)
+E.TASK_NEAR, E.TASK_HAND, E.TASK_HURT, E.TASK_WAIT = 60, 12, 0.7, 60
+E.focus_seen = { at = -100 }
+function E.focusing()
+	if E.focus == nil then
+		return false
+	end
+	local now, h = os.clock(), game.player.health
+	if h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max < E.TASK_HURT then
+		return false
+	end
+	local gone = now - (E.focus_at or now)
+	if gone > E.TASK_WAIT then
+		if gone > 2 * E.TASK_WAIT then
+			E.focus_at = now
+		end
+		return false
+	end
+	if now - E.focus_seen.at >= 1 or E.focus_seen.name ~= E.focus then
+		local want, near = monsters.plain(E.focus), false
+		for _, o in __acx.ipairs(__acx.find({ monster = true, within = E.TASK_NEAR })) do
+			if string.find(monsters.plain(o.name or ""), want, 1, true) and not is_ignored(o.id) and not ghosts[o.id] then
+				near = true
+				break
+			end
+		end
+		E.focus_seen = { at = now, name = E.focus, near = near }
+	end
+	return E.focus_seen.near
+end
 function E.choose_target(range)
 	range = range or engage_distance()
 	if E.after_death ~= nil then
@@ -385,6 +418,7 @@ function E.choose_target(range)
 	local sel, sel_p = nil, nil
 	local best, best_d, best_p, best_seen, best_vuln = nil, nil, nil, nil, false
 	local peered = fellows.in_peer_fellow()
+	local focus = E.focusing()
 	local me = game.player.position
 	for _, o in __acx.ipairs(__acx.find({ monster = true, within = range })) do
 		local d = o:distance()
@@ -408,6 +442,9 @@ function E.choose_target(range)
 		-- behind a wall was chosen and walked to, through whatever stood between. (BigBrother.)
 		local stands = d ~= nil and not S.get("EnableNav") and not (E.route ~= nil and E.route.kind == "follow")
 		if stands and d > MELEE + 1 and (d > E.attack_reach() or not in_sight(o)) then
+			free = false
+		end
+		if focus and d ~= nil and d > E.TASK_HAND and not row.bb_target then
 			free = false
 		end
 		if d ~= nil and d >= min and level and free and not ghosts[o.id] and p >= 0 then
@@ -2165,6 +2202,9 @@ local function fight_step(target)
 			again and string.format(", again (%d s on it)", math.floor(os.clock() - was.since)) or "")
 	end
 	local row = monsters.match(target, E.meta_state)
+	if row.bb_target then
+		E.focus_at = os.clock()
+	end
 	attacked[target.id] = { name = E.target.name, at = os.clock(), place = target.position, since = E.target.since,
 		hp = E.target.hp, hp_at = E.target.hp_at }
 	if os.clock() - E.target.since > S.get("GiveUpSeconds") then

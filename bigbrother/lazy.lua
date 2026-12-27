@@ -53,6 +53,33 @@ function Z.one(name)
 	return name
 end
 
+-- A name as it's compared: small letters, one of them, no possessives ("Dragon's Eggs" and "Dragon Egg" are one).
+function Z.plain(name)
+	return (string.gsub(string.gsub(string.lower(Z.one(name or "")), "'s%f[%A]", ""), "'", ""))
+end
+-- Whether two names are the same monster's, or one is a kind of the other ("Dragon", "Bronze Dragon").
+function Z.same(a, b)
+	a, b = Z.plain(a), Z.plain(b)
+	return a ~= "" and b ~= "" and (string.find(a, b, 1, true) ~= nil or string.find(b, a, 1, true) ~= nil)
+end
+-- What the monster is really called, when its NPC calls it something else: as learned from the game's own count, as
+-- known here, or as one in sight is named; else as told.
+Z.REAL = { ["dragon egg"] = "Dragon's Egg" }
+function Z.real(name)
+	local p = Z.plain(name)
+	local known = type(C.S.task_names) == "table" and C.S.task_names[p] or Z.REAL[p]
+	if known ~= nil then
+		return known
+	end
+	local ok, list = pcall(function() return game.world:find({ monster = true, within = 150 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		if o.name ~= nil and Z.plain(o.name) == p then
+			return o.name
+		end
+	end
+	return name
+end
+
 -- What a task is, from what its NPC says: the monster and how many; or nil.
 function Z.task_of(text)
 	for _, verb in ipairs({ "destroy", "kill", "slay", "defeat", "eliminate", "hunt down", "hunt", "cull", "thin out" }) do
@@ -118,6 +145,98 @@ Z.spoken = spoken
 -- The game's own count of the task, once it has given one: then only that count says it is done.
 local counted = nil
 
+-- The task's monsters fought first (`on`), or as any other again. `focus`: the others left alone meanwhile, unless
+-- they come at you (Lazy Mode, which walks you to the next one).
+function Z.first(monster, on, focus)
+	return require("tank").ask("bb_do", { what = "target", monster = monster, on = on == true, focus = focus == true or nil })
+end
+function Z.first_words(what)
+	if require("rynth").on() then
+		return "the task is " .. what .. ". RynthAI picks its own targets, so they're fought as they come; with Tank hunting (Hunt tab) they're fought first"
+	end
+	return "the task is " .. what .. ". Those are fought first"
+end
+-- The task's monster is called something else in the game than its NPC said: that name from here on, and next time.
+function Z.rename(name)
+	local t = Z.task
+	if t == nil or name == nil or name == t.monster or Z.plain(name) ~= Z.plain(t.monster) then
+		return false
+	end
+	local old = t.monster
+	t.monster = name
+	C.S.task_names = type(C.S.task_names) == "table" and C.S.task_names or {}
+	C.S.task_names[Z.plain(name)] = name
+	C.spawn("lazy", function()
+		C.save()
+		Z.first(old, false)
+		Z.first(name, true, true)
+	end)
+	return true
+end
+
+-- A kill task taken by hand at Crater Village (Edric Thane's; Rorf's): its monsters fought first in any hunting, until
+-- the game says it's done. Kept from one login to the next; forgotten after a day.
+Z.GIVERS = { edric = "Edric Thane", cratervillage = "Rorf Legget" }
+Z.KEEP_TASK = 24 * 3600
+function Z.giver_of(text)
+	local who = string.match(text, '^%s*([^"]-) tells you, "')
+	for key, name in pairs(Z.GIVERS) do
+		if who == name then
+			return { key = key, person = name }
+		end
+	end
+	return nil
+end
+function Z.keep_task(t, e)
+	C.S.kill_first = { monster = t.monster, many = t.many, key = e and e.key, at = os.time() }
+end
+function Z.drop_task()
+	local k = C.S.kill_first
+	if k ~= nil then
+		C.S.kill_first = nil
+		C.spawn("lazy", function()
+			C.save()
+			Z.first(k.monster, false)
+		end)
+	end
+end
+C.on("chat.line", function(e)
+	if Z.on or not C.loaded or not theirs(e) then
+		return
+	end
+	local text = string.gsub(e.text or "", "%s+$", "")
+	local k = C.S.kill_first
+	if k ~= nil then
+		local _, name, _, done = Z.progress(text)
+		if (done and Z.same(name, k.monster)) or os.time() - (k.at or 0) > Z.KEEP_TASK then
+			Z.drop_task()
+			return
+		end
+	end
+	if string.find(text, ' tells you, "', 1, true) == nil then
+		return
+	end
+	local t = Z.task_of(text)
+	local g = t ~= nil and Z.giver_of(text) or nil
+	if g == nil then
+		return
+	end
+	t.monster = Z.real(t.monster)
+	if k ~= nil and k.monster == t.monster then
+		k.at = os.time()
+		return
+	end
+	if k ~= nil then
+		Z.drop_task()
+	end
+	Z.keep_task(t, g)
+	C.spawn("lazy", function()
+		C.save()
+		C.say("%s: %s. Lazy Mode does the whole task for you.", g.person, Z.first_words(t.many))
+		Z.first(t.monster, true)
+	end)
+end)
+
 C.on("chat.line", function(e)
 	if not Z.on or not theirs(e) then
 		return
@@ -128,7 +247,12 @@ C.on("chat.line", function(e)
 	end
 	if hunting_since ~= nil and not spoken(e, text) then
 		local k, name, all, done = Z.progress(text)
+		-- (Another task's count, a fellow's Hell Bovines say, isn't this one's.)
+		if k ~= nil and Z.task ~= nil and not Z.same(name, Z.task.monster) then
+			return
+		end
 		if k ~= nil then
+			Z.rename(Z.one(name))
 			Z.task = Z.task or { monster = Z.one(name), many = name, count = all }
 			counted = { k = k, all = all }
 			Z.say("Hunting: %d of %d %s", k, all, name)
@@ -284,11 +408,17 @@ function Z.hand_entry(e)
 end
 
 -- The task's monsters fought as any other again.
+-- (Edric's, not done yet: still first in whatever hunting you do yourself.)
 local function untarget()
 	if Z.task ~= nil then
 		local t = Z.task
+		local k = C.S.kill_first
+		local keep = Z.done_line == nil and k ~= nil and Z.same(k.monster, t.monster)
+		if not keep then
+			C.S.kill_first = nil
+		end
 		C.spawn("lazy", function()
-			require("tank").ask("bb_do", { what = "target", monster = t.monster, on = false })
+			Z.first(t.monster, keep)
 		end)
 	end
 end
@@ -601,13 +731,18 @@ function Z.start(Q, e, again)
 		for _, l in ipairs(said) do
 			Z.task = Z.task or Z.task_of(l)
 		end
+		-- (He names it only as he gives it: asked again partway, it's the one he gave.)
+		local kept = C.S.kill_first
+		if Z.task == nil and kept ~= nil and kept.key == e.key and os.time() - (kept.at or 0) < Z.KEEP_TASK then
+			Z.task = { monster = kept.monster, many = kept.many or kept.monster }
+		end
 		if Z.task ~= nil then
-			if Z.task.count ~= nil then
-				C.info("Lazy Mode: the task is %d %s. Those are fought first.", Z.task.count, Z.task.many)
-			else
-				C.info("Lazy Mode: the task is %s. Those are fought first.", Z.task.many)
+			Z.task.monster = Z.real(Z.task.monster)
+			C.info("Lazy Mode: %s.", Z.first_words((Z.task.count ~= nil and (Z.task.count .. " ") or "") .. Z.task.many))
+			if Z.GIVERS[e.key] ~= nil then
+				Z.keep_task(Z.task, e)
 			end
-			T.ask("bb_do", { what = "target", monster = Z.task.monster, on = true })
+			Z.first(Z.task.monster, true, true)
 		else
 			C.info("Lazy Mode: got the task%s", #said > 0 and (". " .. string.sub(said[#said], 1, 200)) or ".")
 		end
@@ -652,8 +787,12 @@ function Z.start(Q, e, again)
 		local S = require("step")
 		-- With nothing in sight for a few seconds, to the nearest of the task's monsters about the kill spot (or about
 		-- where the game's data places them), as the tusk and pincer quests do; none about, back to the spot.
-		local seek = nil
-		if Z.task ~= nil and Z.task.monster ~= nil then
+		local seek, seek_for = nil, nil
+		local function seek_task()
+			seek, seek_for = nil, Z.task ~= nil and Z.task.monster or nil
+			if seek_for == nil then
+				return
+			end
 			local QS = require("qscript")
 			local home = Q.find(e.key) and Q.find(e.key).spot or e.spot
 			local spots, known = QS.spots_for(Z.task.monster, home)
@@ -665,6 +804,13 @@ function Z.start(Q, e, again)
 		end
 		while not stopped(mine) and Z.done_line == nil do
 			task.sleep(1000)
+			-- (Its real name, once one is in sight; and one looked for by the name it has.)
+			if Z.task ~= nil and Z.task.monster ~= nil then
+				Z.rename(Z.real(Z.task.monster))
+				if seek_for ~= Z.task.monster then
+					seek_task()
+				end
+			end
 			local patrolling = patrol_still(Z.task and Z.task.monster or e.name)
 			if seek ~= nil and not patrolling and not (require("rynth").on() and require("qscript").in_dungeon()) and C.job == nil and C.tank.mode == "hunting" then
 				pcall(seek)

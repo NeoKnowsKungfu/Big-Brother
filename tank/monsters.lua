@@ -200,16 +200,28 @@ local function holds(text, o, meta_state)
 	return ok and (v == true or (type(v) == "number" and v ~= 0))
 end
 -- The row deciding what to do with monster `o`.
+-- A name as it's compared: small letters, no possessives. Edric Thane says "Dragon Eggs"; the monster is a Dragon's Egg.
+-- (BigBrother.)
+local plains = {}
+function M.plain(name)
+	local p = plains[name]
+	if p == nil then
+		p = string.gsub(string.gsub(string.lower(name), "'s%f[%A]", ""), "'", "")
+		plains[name] = p
+	end
+	return p
+end
+
 function M.match(o, meta_state)
 	local rows = M.rows()
 	local default = rows[1]
 	-- (BigBrother's rows name part of a name: the longest there is, where no other row decides.)
-	local part, low = nil, string.lower(o.name or "")
+	local part, low = nil, M.plain(o.name or "")
 	for _, r in __acx.ipairs(rows) do
 		if r.name == M.DEFAULT then
 			default = r
 		elseif r.part then
-			if string.find(low, string.lower(r.name), 1, true) and (part == nil or #r.name > #part.name) then
+			if string.find(low, M.plain(r.name), 1, true) and (part == nil or #r.name > #part.name) then
 				part = r
 			end
 		elseif is_expression(r.name) then

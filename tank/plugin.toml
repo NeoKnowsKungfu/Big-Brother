@@ -1,6 +1,6 @@
 id = "com.cyberchrist.tank"
 name = "Tank"
-version = "0.4.1-beta.2"
+version = "0.4.1-beta.3"
 api = "0.7"
 entry = "main.lua"
 contexts = ["world"]
