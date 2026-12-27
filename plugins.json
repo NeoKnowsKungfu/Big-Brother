@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.1-beta.5",
+      "version": "3.8.1-beta.6",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.5.zip",
-      "sha256": "b604f4b8d8d76f9b1485e1827e8276c7bbb2102d4dd33d4114b6c2960f632917",
-      "notes": "Debuffs a monster resists (Corrosion, Corruption) are cast again; checked against Pyreal 0.6.1.",
+      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.6.zip",
+      "sha256": "0cc5c97f2ff9b8de8ef125fe329b6be721cea5b7cae87bf3fcf3c29db374f311",
+      "notes": "Tells you when full packs stop looting, and how a mule can help. Quest Knowledge Base at the top of the Quests tab.",
       "released": "2026-12-27"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.1-beta.4.zip",
       "sha256": "dc6c876f76fdb5dbf76818a5af28f95bf777457ee064955a7f1bcc62cbb1250a",
-      "notes": "Debuffs a monster resists (Corrosion, Corruption) are cast again; checked against Pyreal 0.6.1.",
+      "notes": "Tells you when full packs stop looting, and how a mule can help. Quest Knowledge Base at the top of the Quests tab.",
       "released": "2026-12-27"
     }
   ]
