@@ -14,6 +14,9 @@
 - New: My notes, on anything in it. Your notes and changes stay on your PC: never sent, never said in chat, and left out of Collect Logs. Everything you'd set in Where Things Are is still there.
 - Changed: a kill task whose NPC doesn't name the monster is hunted by the monster you set for it.
 - Fixed: Edric's task taken by hand, and monster names Big Brother had learned, were forgotten when you logged out.
+- Checked against Pyreal 0.6.1: nothing in it changes how plugins work, and the setup now offers it to anyone without Pyreal.
+- Fixed: a debuff a monster resisted (Corrosion and Corruption above all, which fly to it) was taken as landed, and not cast again until it would have run out. Tank hears the resist now and casts it again at once, as Pyreal 0.6.1's RynthSuite does. A fizzled debuff too: it attacked for 5 seconds first.
+- Changed: three resists or fizzles in a row of one debuff on one monster, and Tank attacks without it until the fight comes back to that monster, or 5 minutes.
 # 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
 - New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
 - Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.

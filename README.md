@@ -9,7 +9,7 @@ you press Start on RynthAI's panel.)
 On its own it handles restocking, banking, rejoining your fellowship, buffing other players,
 recovering from a death, travel, quests, dailies, custom loops and progression.
 
-It needs **Pyreal 0.5.7**.
+It needs **Pyreal 0.5.7 or newer** (0.6.1 is the newest it has been checked against).
 
 ## Download and install
 

@@ -1580,6 +1580,60 @@ function E.debuff_list()
 	return out
 end
 
+-- What became of a debuff cast. The cast's own answer says only that it went off: Corrosion and Corruption fly to the
+-- monster, and "<monster> resists your spell" comes when they get there. It went unheard, so a monster that resisted
+-- was taken as debuffed until the spell would have run out (Pyreal 0.6.1 put the same right in RynthSuite).
+--   Resisted or fizzled: cast again at once, before attacking. Three in a row on one monster: attacked without it, till
+--   the fight comes back to it after another, or five minutes.
+-- (BigBrother.)
+E.DEBUFF_TRIES, E.DEBUFF_LEFT, E.DEBUFF_SPEED = 3, 300, 15
+function E.debuff_missed(id, fam, name, spell, why)
+	local on = debuffed[id]
+	if on == nil then
+		return
+	end
+	local n = (on[fam] ~= nil and on[fam].misses or 0) + 1
+	if n >= E.DEBUFF_TRIES then
+		on[fam] = { retry = os.clock() + E.DEBUFF_LEFT, left = true }
+		E.note("giving up on %s for %s: %d in a row resisted or fizzled", spell, name, n)
+	else
+		on[fam] = { retry = os.clock(), misses = n }
+		E.logk("CastInfo", "%s on %s %s: casting it again", spell, name, why)
+	end
+end
+-- The last one sent, till it's told of or can't be in the air any more. A resist doesn't say of which spell it is, so
+-- it's this one's only that long.
+function E.debuff_heard(kind, e)
+	local p = E.debuff_sent
+	if p == nil or type(e) ~= "table" then
+		return
+	elseif os.clock() > p.till then
+		E.debuff_sent = nil
+		return
+	elseif kind == "resisted" then
+		if e.side == "dealt" and (e.id == p.id or (e.id == nil and e.name == p.name)) then
+			E.debuff_sent, p.told = nil, "resisted"
+			E.debuff_missed(p.id, p.fam, p.name, p.spell, "was resisted")
+		end
+	elseif e.spell == p.spell and (e.id == p.id or e.name == p.name) then
+		E.debuff_sent, p.told = nil, "landed"
+		local on = debuffed[p.id] and debuffed[p.id][p.fam]
+		if on ~= nil then
+			on.misses = nil
+		end
+	end
+end
+-- The fight comes to `id` from another monster: what was given up on for it gets its tries again.
+function E.debuffs_anew(id)
+	for fam, on in pairs(debuffed[id] or {}) do
+		if on.left then
+			debuffed[id][fam] = nil
+		end
+	end
+end
+on("combat.resisted", function(e) E.debuff_heard("resisted", e) end)
+on("combat.landed", function(e) E.debuff_heard("landed", e) end)
+
 -- One debuff on `o` that its row wants and it has not got (or will soon lose). Answers true when
 -- it cast (or tried to).
 local function debuff_step(o, row)
@@ -1589,21 +1643,38 @@ local function debuff_step(o, row)
 	end
 	local on = debuffed[o.id] or {}
 	debuffed[o.id] = on
+	-- (Listened for from before the cast's answer: close by, the resist can come first.)
+	local misses = on[fam] ~= nil and on[fam].misses or nil
+	E.debuff_sent = { id = o.id, name = o.name, fam = fam, spell = s.name, till = os.clock() + 15 }
+	local sent = E.debuff_sent
 	local ok, why = __acx.pawait(magic.cast(s.id, o.id))
 	recharge.other_cast()
 	cast_at(o, ok, why)
 	if ok then
 		local dot = spells.DOTS[fam] == true
-		on[fam] = { at = os.clock(), lasts = dot and spells.dot_seconds(s.id) or spells.duration(s.id), dot = dot }
+		-- (Resisted before the answer came: that stands.)
+		if sent.told ~= "resisted" then
+			sent.till = os.clock() + math.min(4, (o:distance() or 0) / E.DEBUFF_SPEED) + 1
+			on[fam] = { at = os.clock(), lasts = dot and spells.dot_seconds(s.id) or spells.duration(s.id), dot = dot,
+				misses = sent.told == nil and misses or nil }
+		end
 		E.tally.debuffs = (E.tally.debuffs or 0) + 1
 		E.logk("DebuffChoice", "%s on %s", s.name, o.name)
 	elseif no_mana(why) then
+		E.debuff_sent = nil
 		mana_wait = os.clock() + 3
+	elseif string.find(tostring(why), "0x0402", 1, true) ~= nil then
+		-- Fizzled: again at once. (It attacked for five seconds first.)
+		if E.debuff_sent == sent then
+			E.debuff_sent = nil
+			E.debuff_missed(o.id, fam, o.name, s.name, "fizzled")
+		end
 	else
+		E.debuff_sent = nil
 		E.logk("CastInfo", "%s on %s: %s", s.name, o.name, tostring(why))
 		E.learn_reach(s, o, why)
-		-- Not retried at once: a resisted or fizzled debuff waits a little.
-		on[fam] = { retry = os.clock() + 5 }
+		-- Refused: not retried at once.
+		on[fam] = { retry = os.clock() + 5, misses = misses }
 	end
 	return true
 end
@@ -2192,6 +2263,10 @@ E.client_refused = client_refused
 local function fight_step(target)
 	set_state(E.slap ~= nil and E.slap.id == target.id and "Bitch slapping" or "Fighting")
 	if E.target == nil or E.target.id ~= target.id then
+		if E.fought_last ~= target.id then
+			E.fought_last = target.id
+			E.debuffs_anew(target.id)
+		end
 		-- The same monster taken up again soon after (a heal between, a cast that lost it): its clock and its
 		-- health tracker go on, so one that can't be killed is given up on, not fought for ever. (BigBrother.)
 		local was = attacked[target.id]

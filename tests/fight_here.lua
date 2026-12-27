@@ -13,7 +13,7 @@ local pet = { id = 77, name = "your pet" }
 local notes = {}
 local env = setmetatable({}, { __index = _G })
 env.S = { get = function(k) return V[k] end, metres = function(k) return (V[k] or 0) * 240 end }
-env.E = { note = function(f, ...) notes[#notes + 1] = string.format(f, ...) end, meta_state = nil }
+env.E = { debuffs_anew = function() end, note = function(f, ...) notes[#notes + 1] = string.format(f, ...) end, meta_state = nil }
 env.MELEE = 2.0
 env.set_state = function() end
 env.attacked, env.ignored = {}, {}

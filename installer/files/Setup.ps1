@@ -81,8 +81,9 @@ function Undo-FirstInstaller {
 }
 
 
-# The Pyreal these plugins were made for, and where its Windows download is.
-$PyrealVersion = '0.5.7'
+# The oldest Pyreal these plugins run on; the one offered to who has none, and where its Windows download is.
+$PyrealNeeds   = '0.5.7'
+$PyrealVersion = '0.6.1'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'
@@ -195,7 +196,7 @@ function Install-Pyreal {
 
 # Whether there is a Pyreal new enough; if not, offers to get it. Never stops the plugins' install.
 function Check-Pyreal {
-    $need = Get-VersionKey $PyrealVersion
+    $need = Get-VersionKey $PyrealNeeds
     $all = Find-Pyreal
     $best = $all | Select-Object -First 1
     if ($best -and $best.Key -and $best.Key -ge $need) {
@@ -208,9 +209,9 @@ function Check-Pyreal {
         return
     }
     if ($best -and $best.Version -eq '') {
-        Warn "Found Pyreal at $($best.Exe), but its folder doesn't say which version it is. Big Brother needs $PyrealVersion or newer."
+        Warn "Found Pyreal at $($best.Exe), but its folder doesn't say which version it is. Big Brother needs $PyrealNeeds or newer."
     } elseif ($best) {
-        Warn "Found Pyreal $($best.Version) at $($best.Exe), but Big Brother needs $PyrealVersion or newer."
+        Warn "Found Pyreal $($best.Version) at $($best.Exe), but Big Brother needs $PyrealNeeds or newer."
     } else {
         Warn 'No Pyreal found on this computer (in your Documents, Desktop, Downloads or Programs folders).'
     }
@@ -221,7 +222,7 @@ function Check-Pyreal {
             Warn 'The first time Pyreal starts, it asks for your Asheron''s Call game files folder, then add your world (Conquest) to its world list.'
         }
     } else {
-        Warn "Big Brother is installed anyway. Get Pyreal $PyrealVersion or newer from $PyrealPage before you play."
+        Warn "Big Brother is installed anyway. Get Pyreal $PyrealNeeds or newer from $PyrealPage before you play."
     }
 }
 
