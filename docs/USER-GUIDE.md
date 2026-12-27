@@ -963,8 +963,9 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   for the invite, while you hunt on; no invite, and nothing changes. In another fellowship already, it goes only with
   **Leave my fellowship for it** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
   (whoever leads hands in the Insatiable Eater Jaw; it waits up to 20 minutes), and in the arena it hunts, Sir Bellas
-  first. His green warnings pop up at the top: what they ask of you is yours to do. It goes back in up to twice after
-  a death, while the portal is open, then gets the reward from Fehyin. Level 180 and ENL 2. Already in the group?
+  first. His green warnings pop up at the top: what they ask of you is yours to do. After a
+  death it heals, rebuffs and goes back in while the portal is open, as many times as **Group boss: go back in after
+  dying** says (10 to start with, 0 to 50), then gets the reward from Fehyin. Level 180 and ENL 2. Already in the group?
   Select it and press **Run It Now**. In steps: `enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E`.
   **Add to Callouts** (in Dailies, and on the Quests tab under the quest) makes the selected daily or quest a
   callout, with starting words from its name; change them under Callouts and press Save. A quest callout is done

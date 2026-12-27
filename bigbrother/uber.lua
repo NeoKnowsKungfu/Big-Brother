@@ -12,8 +12,8 @@ local UB = { story = {}, changed = true }
 UB.ASK_WAIT = 90 -- seconds for an invite after "xp"
 UB.ENTER_WAIT = 1200 -- ... for the portal to open (someone fetches the jaw, the group gathers)
 UB.TALK_EVERY = 120 -- ... between talks to its NPC while waiting
-UB.BOSS_MOST = 3600 -- ... for the whole fight
-UB.BACK_IN = 2 -- times back in after dying or getting out of it
+UB.BOSS_MOST = 3600 -- ... in the arena, each time in
+UB.BACK_IN = 10 -- times back in after dying or getting out of it, till you set your own (Callouts)
 UB.NEAR = 60 -- metres from the NPC its portal opens within
 UB.GONE = 15 -- seconds his corpse lies there with no living one about: beaten
 
@@ -65,6 +65,12 @@ function UB.with(who)
 		end
 	end
 	return false
+end
+
+-- How many times to go back in after dying (Callouts: Go back in after dying).
+function UB.tries()
+	local c = C.S.callouts
+	return math.max(0, math.min(50, math.floor(tonumber(type(c) == "table" and c.tries) or UB.BACK_IN)))
 end
 
 -- What keeps you out (the guide's level and ENL), or nil.
@@ -346,7 +352,7 @@ end
 
 -- boss <part of his name>: everything in the arena fought, him first, until he's beaten: his reward or stamp heard, or
 -- his corpse there with none of him alive. Phases with only his helpers about are part of it, so nobody in sight is no
--- end. Dead or out of it, back in by the same way while it's open (the step before), UB.BACK_IN times.
+-- end. Dead or out of it, back in by the same way while it's open (the step before), UB.tries() times.
 function DO.boss(s)
 	if not QS.in_dungeon() then
 		return false, "you're not in his dungeon"
@@ -395,7 +401,8 @@ function DO.boss(s)
 				ok = true
 				break
 			end
-			C.wait_for(function() return UB.won ~= nil or C.job == nil end, 60)
+			-- (Up again after a death first: death.lua says when.)
+			C.wait_for(function() return UB.won ~= nil or QS.stopping or (C.job == nil and require("death").up ~= false) end, 60)
 			if UB.won ~= nil then
 				ok = true
 				break
@@ -406,13 +413,21 @@ function DO.boss(s)
 			for _, st in ipairs(QS.steps_now or {}) do
 				step = st.op == "enter" and st or step
 			end
-			if step == nil or backs > UB.BACK_IN then
-				why = string.format("out of the arena %d times", backs)
+			if step == nil or backs > UB.tries() then
+				why = string.format("out of the arena %d time%s, and Go back in after dying is set to %d", backs, backs == 1 and "" or "s", UB.tries())
 				break
 			end
-			say("out of the arena; going back in while it's open.")
-			T.ask("bb_do", { what = "monitor" })
+			say("out of the arena; healing, buffing and going back in while it's open (%d of %d).", backs, UB.tries())
 			QS.hunting = false
+			C.cancelled = false
+			local set, unready = require("death").make_ready()
+			if QS.stopping then
+				break
+			end
+			if not set then
+				C.info("Group boss: going back in as you are: %s.", tostring(unready))
+			end
+			T.ask("bb_do", { what = "monitor" })
 			local won = UB.won
 			local wait = UB.ENTER_WAIT
 			UB.ENTER_WAIT = 120
@@ -426,6 +441,9 @@ function DO.boss(s)
 				break
 			end
 			arena = P.block(game.player.position)
+			began = os.clock() -- (UB.BOSS_MOST is for each time in.)
+			T.ask("bb_do", { what = "target", monster = s.a, on = true })
+			T.ask("bb_do", { what = "hunt" })
 		end
 		if os.clock() - began >= UB.BOSS_MOST then
 			why = string.format("%s still up after %d minutes", s.a, math.floor(UB.BOSS_MOST / 60))

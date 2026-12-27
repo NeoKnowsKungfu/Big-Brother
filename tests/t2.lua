@@ -3553,7 +3553,13 @@ fire("chat.line",{kind="default",text="Sir Bellas begins to channel the storm!"}
 -- Nobody in sight between his phases: still in it.
 boss.at="gone";LOG={};pump(40);ok(QSx.running~=nil and not has("is beaten") and not has("DO monitor"),"uber: none of him in sight between phases is no end")
 -- Dead (the lifestone), then back in by the same way.
-fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(15);ok(has("going back in") and has("USE 9003") and where=="arena","uber: out of the arena: back in while it's open: "..table.concat(LOG," | "):sub(1,400))
+fire("character.death",{});where,POS="town",at("town",120);LOG={};local Dx=require("death");local omr=Dx.make_ready;Dx.make_ready=function() L("READY");return true end;pump(50);ok(has("going back in") and has("(1 of 10)") and has("READY") and has("USE 9003") and has("DO hunt") and where=="arena","uber: out of the arena: back in while it's open: "..table.concat(LOG," | "):sub(1,400))
+-- 27 Dec 00:51: "make it possible to set somewhere to try x number of times": eight more deaths, back in each time (no
+-- "died 3 times in 10 minutes" stop), then the number set is the end of it.
+ok(N("cl_tries_typed")~=nil or N("cl_tries")~=nil,"uber: Go back in after dying is under Callouts")
+for d=2,9 do pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="arena" and has("("..d.." of 10)") and not has("hunting stopped"),"uber: death "..d..": back in: "..table.concat(LOG," | "):sub(1,300)) end
+fire("ui.changed",{id="cl_tries",value=12});pump(1);ok(UB.tries()==12 and C.S.callouts.tries==12,"uber: your own number is kept")
+Dx.make_ready=omr
 -- Beaten, the reward by hand-out.
 objs[#objs+1]={id=9101,name="Corpse of Sir Bellas",class="Corpse",at="arena",position=at("arena",14)};LOG={};pump(20);ok(has("is beaten"),"uber: his corpse and none of him alive: beaten")
 pump(6);fire("chat.line",{kind="default",text="Ambassador Fehyin gives you 150 Conquest Coins."});pump(30)
@@ -3561,6 +3567,7 @@ ok(r.done_at~=nil and CO.busy==nil and has("Uber Bellas: done"),"uber: Fehyin's 
 ok(tostring(CO.blocked(r)):find("ready again in",1,true),"uber: then on its timer: "..tostring(CO.blocked(r)))
 CO.hours(r);ok(CO.hours(r)==116,"uber: 4 days 20 hours ("..CO.hours(r)..")")
 local G=require("guide");local g;for _,x in ipairs(G.all()) do if x.key=="uberbellas" then g=x end end;local hit;for _,w in ipairs(g.words) do hit=hit or ("bellasprimaryrewardclaimed"):find(w,1,true) end;ok(hit,"uber: the guide's words match the game's own stamp")
+C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(12);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="town" and not has("USE 9003") and has("is set to 0") and CO.busy==nil,"uber: set to 0, not back in: "..table.concat(LOG," | "):sub(1,500))
 QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
 -- (An action Pyreal refuses without its permission passes every test here: the manifest is looked at itself.)
 do local f=assert(io.open(ROOT.."/bigbrother/plugin.toml"));local m=f:read("a");f:close();ok(m:find('"auto.social" =',1,true),"manifest: auto.social, for social.answer and fellowship_quit") end

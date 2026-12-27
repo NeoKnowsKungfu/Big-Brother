@@ -122,6 +122,16 @@ local function rebuff()
 	return false, "buffing took too long"
 end
 
+-- Healed, then every buff cast again (a death takes them all): for going back into a group boss's arena (uber.lua).
+-- Answers true, or false and why.
+function D.make_ready()
+	local ok, why = recover_vitals()
+	if not ok then
+		return false, why
+	end
+	return rebuff()
+end
+
 -- Tank heals, without fighting, until the character is well. Answers false when it is no use.
 local function heal()
 	C.info("Death: stopping to heal.")
@@ -448,6 +458,19 @@ function D.died()
 	local okl, Ld = pcall(require, "loops")
 	local questing = (okq and QSd.running ~= nil) or (okl and Ld.running ~= nil)
 	local spiral = #kept >= D.SPIRAL
+	-- A group boss's arena: dying there is part of it, and its step goes back in (as many times as you set), so it is
+	-- no spiral, and nothing is stopped for good. Tank is held till you're up, or it would run for the arena itself.
+	if okq and QSd.running ~= nil and QSd.current_step ~= nil and QSd.current_step.op == "boss" then
+		D.recent = {}
+		D.up = false
+		T.ask("bb_do", { what = "stop" })
+		C.spawn("death", function()
+			risen(before)
+			T.ask("bb_do", { what = "stop" })
+			D.up = true
+		end)
+		return
+	end
 	if C.death_keeps_hunting(how) and (questing or spiral) then
 		T.ask("bb_do", { what = "stop" })
 		if spiral then
