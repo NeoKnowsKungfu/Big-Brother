@@ -21,7 +21,7 @@
 -- way is clear (a wall, a door or a drop). world.object_moved says where a moving object is, a metre at a time.
 
 local C = require("core")
-local SL = {}
+local SL = { lines = {} }
 
 SL.DIRS = { "Alternating", "Left", "Right", "Adaptive" }
 SL.LOOK = 3 -- metres of ground checked before sliding
@@ -57,7 +57,12 @@ local function log(fmt, ...)
 	if S().slide_debug then
 		C.say("%s", text)
 	else
-		C.keep_line("(quiet) " .. text)
+		-- (Kept apart, in a section of their own in Collect Logs: 400 lines of what Big Brother said were nearly all
+		-- slides, 27 Dec, and the evening's trips and deaths had scrolled away.)
+		SL.lines[#SL.lines + 1] = os.date("%H:%M:%S ") .. (ok and string.sub(text, 16) or text)
+		while #SL.lines > 60 do
+			table.remove(SL.lines, 1)
+		end
 	end
 end
 SL.log = log
@@ -521,6 +526,11 @@ function SL.threat(id, b)
 	SL.threat_side = side
 	local ok, why = SL.allowed(nil)
 	if not ok then
+		return
+	end
+	-- (Hunting or monitoring only: stopped, the character is yours to move. 26 Dec 23:00 to 23:37 it stepped you out of
+	-- the way of the cows' bolts with hunting stopped after three deaths.)
+	if require("tank").mode() == "stopped" then
 		return
 	end
 	if SL.clear(SL.slide_heading(facing, side)) == false then

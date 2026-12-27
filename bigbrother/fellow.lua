@@ -25,6 +25,31 @@ local function fellowship()
 	return game.player.fellowship
 end
 
+-- An invite answered Yes, only while Big Brother is waiting for the one it asked for: it told `who` "xp" (F.expect),
+-- and Pyreal asks you about the invite that comes. (Nothing answered it before: with nobody at the keyboard, the
+-- question was left and the invite lapsed.) Any other invite is yours to answer.
+local expecting = nil
+F.asked_at = 0
+function F.expect(who, seconds)
+	expecting = who and { who = who, till = os.clock() + (seconds or 20) } or nil
+	F.asked_at = os.clock()
+end
+C.on("social.question", function(e)
+	if e.type ~= "fellowship" or expecting == nil or os.clock() > expecting.till or fellowship() ~= nil then
+		return
+	end
+	local who = expecting.who
+	-- (Someone else's invite meanwhile, where the question names them.)
+	if not string.find(string.lower(tostring(e.text or "")), string.lower(who), 1, true) then
+		C.info("Fellowship: an invite that isn't %s's (%s); left for you to answer.", who, tostring(e.text))
+		return
+	end
+	C.spawn("fellow", function()
+		local ok, why = pawait(social.answer(e.question, true))
+		C.info("Fellowship: %s's invite answered Yes%s.", who, ok and "" or (" (" .. tostring(why) .. ")"))
+	end)
+end)
+
 -- The server's list of fellowships, as /fship list gives it, for the player to read.
 F.lines, F.lines_at, F.changed = {}, nil, true
 local reading_list = false
@@ -77,6 +102,7 @@ function F.join(reason)
 				if found ~= nil and fellowship() == nil then
 					F.status = string.format("Asked %s for %s [%d/%d]", found.leader, found.name, found.now, found.most)
 					C.info("Fellowship: " .. F.status)
+					F.expect(found.leader, 25)
 					C.type("/tell " .. found.leader .. ", xp")
 					C.wait_for(function() return fellowship() ~= nil end, 20)
 				else
@@ -120,6 +146,7 @@ function F.ask_nearby(within, most, stop)
 			n = n + 1
 			F.status = "Asked " .. name .. " to let you into their fellowship"
 			C.info("Fellowship: telling %s \"xp\" to join their fellowship (%d m off).", name, math.floor(p:distance() or 0))
+			F.expect(name, F.ASK_WAIT + 5)
 			C.type("/tell " .. name .. ", xp")
 			C.wait_for(function() return fellowship() ~= nil or (stop ~= nil and stop()) end, F.ASK_WAIT)
 		end

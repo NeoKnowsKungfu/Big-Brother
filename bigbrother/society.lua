@@ -719,7 +719,12 @@ function SO.stop_all(why)
 end
 C.on("character.death", function()
 	SO.stop_all("you died")
-	pcall(function() require("qscript").stop() end)
+	-- (Not a group's boss: dying in his arena is part of it, and its own step goes back in while it's open.)
+	local QSd = require("qscript")
+	if QSd.running ~= nil and QSd.current_step ~= nil and QSd.current_step.op == "boss" then
+		return
+	end
+	pcall(function() QSd.stop() end)
 end)
 
 -- Do All Ready: every ready ribbon quest with a script. First all of them picked up (their givers are all in your

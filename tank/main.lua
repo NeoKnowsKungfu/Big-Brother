@@ -491,6 +491,7 @@ function DO.wand()
 	keep({ name = "CasterWeapon", value = it.name })
 	keep({ name = "BBCasterId", value = it.id })
 	keep({ name = "Weapon", value = "" })
+	E.forget_caster()
 	local row = monsters.find(monsters.DEFAULT)
 	if row ~= nil and (row.weapon or "") ~= "" then
 		monsters.set(monsters.DEFAULT, { weapon = "" })

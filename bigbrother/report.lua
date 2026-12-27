@@ -116,6 +116,21 @@ function Rp.collect()
 	pcall(function() add(require("stance").describe()) end)
 	head("Summoning")
 	pcall(function() add(require("summon").describe()) end)
+	head("Slide casting")
+	pcall(function()
+		local SL = require("slide")
+		add((C.S.slide_on and "On. " or "Off. ") .. SL.summary())
+		for _, l in ipairs(SL.lines) do
+			add(l)
+		end
+	end)
+	head("Group boss (Uber Bellas): what the last run met and heard")
+	pcall(function()
+		local UB = require("uber")
+		for _, l in ipairs(#UB.story > 0 and UB.story or { "No run since login." }) do
+			add(l)
+		end
+	end)
 	head("Idle watchdog")
 	pcall(function() add(require("idle").describe()) end)
 	head("Debuffs")

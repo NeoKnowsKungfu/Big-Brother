@@ -67,7 +67,8 @@ function IW.busy()
 	local QS, L = require("qscript"), require("loops")
 	if QS.running ~= nil then
 		local st = QS.current_step
-		if st ~= nil and st.op == "wait" then
+		-- (Waiting for a group's way in to open, and a boss's arena between his phases, are the step itself.)
+		if st ~= nil and (st.op == "wait" or st.op == "enter" or st.op == "boss") then
 			return nil
 		end
 		return "the quest script " .. tostring(QS.running)

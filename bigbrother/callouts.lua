@@ -20,6 +20,10 @@ CO.DARSH = DARSH
 -- no monster there is called, and never left the cliff ("I just stand at the drop").
 local BOOKS = "portal Patriarch's Valley; clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"
 CO.BOOKS = BOOKS
+-- Uber Bellas: a group's boss (uber.lua). Ambassador Fehyin is in the middle of Hebian-To; his own spot is learned
+-- when he's seen.
+local UBER = "enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E"
+CO.UBER = UBER
 -- The steps Books had before, put right in callouts saved with them.
 CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"] = true }
 
@@ -29,6 +33,7 @@ CO.DEFAULTS = {
 	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = "", on = true },
 	{ name = "Books", words = "books", daily = "thuun", steps = BOOKS, on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
+	{ name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true },
 }
 
 local function low(s)
@@ -76,6 +81,17 @@ function CO.cfg()
 			if r.daily == "thuun" and ((r.steps or "") == "" or CO.OLD_BOOKS[r.steps]) then
 				r.steps = BOOKS
 			end
+		end
+	end
+	-- (Uber Bellas, once, for callouts kept from before it.)
+	if not c.uber_bellas then
+		c.uber_bellas = true
+		local have = false
+		for _, r in ipairs(c.rules) do
+			have = have or r.daily == "uberbellas"
+		end
+		if not have then
+			c.rules[#c.rules + 1] = { name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true }
 		end
 	end
 	return c
@@ -134,7 +150,7 @@ end
 -- The callout a chat line calls, or nil.
 function CO.match(text)
 	local c = CO.cfg()
-	local channel, said = CO.parse(text)
+	local channel, said, who = CO.parse(text)
 	if channel == nil then
 		return nil
 	end
@@ -151,7 +167,7 @@ function CO.match(text)
 		if r.on ~= false then
 			for _, w in ipairs(list(r.words)) do
 				if has_word(said, w) then
-					return r, channel, said
+					return r, channel, said, who
 				end
 			end
 		end
@@ -208,12 +224,25 @@ function CO.what(r)
 		return "Quest: " .. r.quest
 	end
 	local e = require("quests").find(r.daily or "")
+	for _, g in ipairs(e == nil and require("guide").all() or {}) do
+		if g.key ~= nil and g.key == r.daily then
+			e = g
+		end
+	end
 	return e and e.name or tostring(r.daily or "")
 end
 
 -- The hours a callout's daily waits between runs: its daily's, else 20.
 function CO.hours(r)
 	local e = require("quests").find(r.daily or "")
+	-- (A guide's boss, not among your dailies until it's added or first done: its hours from the guide.)
+	if e == nil then
+		for _, g in ipairs(require("guide").all()) do
+			if g.key ~= nil and g.key == r.daily then
+				e = g
+			end
+		end
+	end
 	return tonumber(e and e.hours) or 20
 end
 -- Who finishes a callout's steps: the last step's NPC (a talk, or a give's taker), or nil.
@@ -224,7 +253,7 @@ function CO.finisher(r)
 		return nil
 	elseif last.op == "give" then
 		return last.b
-	elseif last.op == "talk" then
+	elseif last.op == "talk" or last.op == "reward" then
 		return last.a
 	end
 	return nil
@@ -388,11 +417,27 @@ function CO.run_quest(title)
 end
 
 -- Answers callout `r` (in a task): the daily done, then back where you were, hunting again if you were.
-function CO.answer(r, why)
+function CO.answer(r, why, who)
 	local Q, Z, QS = require("quests"), require("lazy"), require("qscript")
 	local T = require("tank")
 	CO.busy = r.name
 	task.sleep(0)
+	-- A group's boss: into the caller's fellowship first, while you hunt on; no invite, and nothing's lost.
+	if r.group then
+		local UB = require("uber")
+		local ok, no = false, UB.lacks(r.daily)
+		if no == nil then
+			ok, no = UB.join(who, CO.cfg().leave == true)
+		end
+		if not ok then
+			CO.say("%s: not going: %s.", r.name, tostring(no))
+			CO.busy = nil
+			CO.changed = true
+			return
+		end
+		-- (Each run is a new one, from its first step.)
+		require("qscript").start_over("Callout: " .. (r.name or "?"))
+	end
 	r.last = os.time()
 	C.save()
 	C.breathe(math.huge)
@@ -491,8 +536,15 @@ C.on("chat.line", function(e)
 	if type(c) ~= "table" or not c.on or e.kind == "tell" then
 		return
 	end
-	local r, channel, said = CO.match(e.text)
+	local r, channel, said, who = CO.match(e.text)
 	if r == nil then
+		return
+	end
+	-- (Your own words, and talk of a group's boss that calls nobody: "what's the timer on Uber Bellas?")
+	if who ~= nil and string.lower(who) == string.lower(tostring(game.player.name or "")) then
+		return
+	end
+	if r.group and (who == nil or not require("uber").recruiting(said)) then
 		return
 	end
 	local no = CO.blocked(r)
@@ -501,7 +553,7 @@ C.on("chat.line", function(e)
 		return
 	end
 	CO.busy = r.name
-	C.spawn("callout", function() CO.answer(r, "heard on " .. channel) end)
+	C.spawn("callout", function() CO.answer(r, "heard on " .. channel, who) end)
 end)
 
 return CO

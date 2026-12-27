@@ -479,6 +479,25 @@ end
 -- it carried. (Added for BigBrother.)
 -- Looked for in the whole pack: kept for 3 seconds, as it is asked each step of a fight.
 local caster_kept, caster_at = nil, -100
+-- (Another picked: looked for again at once.)
+function E.forget_caster()
+	caster_kept, caster_at = nil, -100
+end
+-- (BigBrother, 27 Dec: "it still used another random nether staff in my inventory and not the one that has been
+-- tinked".) The very caster picked with Use Selected Wand, while it's carried and is the one CasterWeapon names, or
+-- nil. A name alone takes whichever of that name comes first or last in the packs.
+function E.picked_caster()
+	local id, want = S.get("BBCasterId"), string.lower(S.get("CasterWeapon") or "")
+	if (tonumber(id) or 0) == 0 or want == "" then
+		return nil
+	end
+	for _, it in __acx.ipairs(__acx.items()) do
+		if it.id == id and it.class == "WandStaffOrb" and string.lower(it.name or "") == want then
+			return it
+		end
+	end
+	return nil
+end
 function E.mage_caster()
 	local now = os.clock()
 	if now - caster_at < 3 and now >= caster_at then
@@ -522,7 +541,7 @@ function E.arm()
 	if caster ~= nil then
 		E.put_away, E.missile = nil, false
 		if caster.wielder ~= me then
-			local ok, why = fight.take_up(caster.name)
+			local ok, why = fight.take_up(caster)
 			E.note(ok and "wielding %s" or "could not wield %s: %s", caster.name, tostring(why))
 		end
 		return caster
@@ -1270,7 +1289,22 @@ function E.ready_magic()
 		return false
 	end
 	local name = S.get("CasterWeapon")
+	-- (The very one picked taken up first: by its name alone another of the same name was. Already in magic stance,
+	-- what is held stays, as ever: a monster's own weapon among them.)
+	local before = nil
+	local picked = game.player.combat_mode ~= 8 and E.picked_caster() or nil
+	if picked ~= nil and picked.wielder ~= game.player.id then
+		before = wielded_weapon()
+		local took, why = fight.take_up(picked)
+		if not took then
+			E.note("could not take up %s: %s", picked.name, tostring(why))
+			before = nil
+		end
+	end
 	local ok, put = fight.ready_magic({ caster = name ~= "" and name or nil })
+	if ok and put == nil then
+		put = before
+	end
 	if ok then
 		if put ~= nil and E.mage_caster() == nil then
 			E.put_away = put.name

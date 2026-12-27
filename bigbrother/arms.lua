@@ -89,6 +89,8 @@ local function words(it)
 	return tostring(it.name) .. (#out > 0 and " [" .. table.concat(out, ", ") .. "]" or "")
 end
 
+Y.words = words
+
 -- The weapons carried, the casters first: each { id, name, label }. One not yet examined is, for its rend.
 local asked = {}
 function Y.look()

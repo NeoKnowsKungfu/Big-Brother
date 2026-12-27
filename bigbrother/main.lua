@@ -49,6 +49,7 @@ local RB = require("rebuild")
 local SO = require("society")
 local QS = require("qscript")
 local CO = require("callouts")
+require("uber") -- (its steps: enter, boss, reward)
 local LP = require("loops")
 local UP = require("update")
 local ST = require("stance")
@@ -834,6 +835,7 @@ local PAGES = {
 				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. \"Rynthid kill tasks\" is the Rynthid Infested Plains' six kill tasks (level 180+): each taken, hunted on the plains until the game says it's done, and handed in; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
+				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for it, when a group boss (Uber Bellas) is called by someone in another", value = CO.cfg().leave == true },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
 				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 30 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
@@ -5088,6 +5090,9 @@ on_changed = function(e)
 		C.save()
 		CO.changed = true
 		C.say("Callouts: %s.", e.value == true and "listening to " .. tostring(CO.cfg().channels) or "off")
+	elseif id == "cl_leave" then
+		CO.cfg().leave = e.value == true
+		C.save()
 	elseif id == "cl_channels" then
 		CO.cfg().channels = e.value or ""
 		C.save()

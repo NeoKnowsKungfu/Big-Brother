@@ -119,6 +119,13 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ---
 
+## What's new in 3.7.0
+
+- **Uber Bellas** is a callout: Big Brother joins the caller's group, goes in, fights and collects the reward
+  (Callouts, below).
+- **Use Selected Wand** uses the very staff you picked, also when you carry others by the same name.
+- Fellowship invites Big Brother asked for are accepted by themselves; any other is yours to answer.
+
 ## What's new in 3.6.0
 
 - **Your build** (Hunt tab, Fighting): Auto, Void mage, War mage, Melee or Archer. The Fighting box shows that build's options: a mage's wand, arcs and rings; a melee character's weapon, shield, aim height, power and Recklessness; an archer's bow, ammo, aim height and power.
@@ -242,7 +249,7 @@ The usual panel: **Less** and **More** switch between the full panel and a small
   and tells you what's missing. Press Hunt again within 10 seconds to hunt anyway.
 - **Why? window:** every reason Tank is or isn't hunting right now, each with its fix (also under Settings >
   Extra Settings).
-- **Weapons:** your usual weapon (or wand): Use Selected Wand.
+- **Weapons:** your usual weapon (or wand): Use Selected Wand (the very one you select, of several by one name).
 - **Monsters: how each one is fought** (Tank's whole monster list, here). Click a row to change it, or type a
   name (part of one works: Bovine covers every kind) or press From Selected, then Save. A new row starts as
   Everything else is fought, with only what you change being its own.
@@ -951,6 +958,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.
+  **Uber Bellas** is a group's boss, so it's answered only when someone is calling a group ("LFM", "xp me", "need 2",
+  "1 spot open"), not when it's only talked about. Big Brother first tells the caller "xp" and waits up to 90 seconds
+  for the invite, while you hunt on; no invite, and nothing changes. In another fellowship already, it goes only with
+  **Leave my fellowship for it** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
+  (whoever leads hands in the Insatiable Eater Jaw; it waits up to 20 minutes), and in the arena it hunts, Sir Bellas
+  first. His green warnings pop up at the top: what they ask of you is yours to do. It goes back in up to twice after
+  a death, while the portal is open, then gets the reward from Fehyin. Level 180 and ENL 2. Already in the group?
+  Select it and press **Run It Now**. In steps: `enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E`.
   **Add to Callouts** (in Dailies, and on the Quests tab under the quest) makes the selected daily or quest a
   callout, with starting words from its name; change them under Callouts and press Save. A quest callout is done
   by its quest script, or, for a kill task with no script, by Lazy Mode.
@@ -972,9 +987,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Sir Bellas in Lazy Mode** is a fight, not a talk: it goes to him, fights him first, keeps the blank gem
   whatever the loot file says (Loot > Always loot > Blank augmentation gems), and stops once the gem is in your
   pack.
-- **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki, the
-  Conquest and Slayer Clan Discords and the clan's metas and routes (none of those files ship with Big Brother),
-  which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide. Hunting
+- **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki, Conquest's
+  Discord and its players' notes, which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide. Hunting
   areas carry their October requirements, what they pay an hour, what to fight with and whether they're UCM
   dungeons. **Getting started** has the path up, what to hold before enlightening, Laban's ring path, the gear
   ratings worth chasing, void damage over time, overpower, and opening a boss's body.

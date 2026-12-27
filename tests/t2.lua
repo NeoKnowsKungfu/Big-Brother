@@ -323,7 +323,7 @@ LOG={};click("open_portable");ok(has("SHOW portable"),"portable");click("go_rest
 ok(N("m_health").text=="Health 100/100" and N("m_mana").max==100 and N("home_stock").text:find("Pack space 22",1,true),"home lines")
 -- wand
 do local old=game.selection;game.selection=function() return {name="Shovel",class="MeleeWeapon"} end;LOG={};click("wand");ok(has("select your wand"),"shovel refused as wand")
-S.set("Weapon","Treasure Hunter's Shovel");game.selection=function() return {id=31,name="Nether Orb",class="WandStaffOrb"} end;SS={name="Nether Orb"};click("wand");pump(12);ok(S.saved.CasterWeapon=="Nether Orb" and S.get("Weapon")=="" and N("hunt_weapon").text=="Usual weapon: Nether Orb","wand set");game.selection=old end
+S.set("Weapon","Treasure Hunter's Shovel");game.selection=function() return {id=31,name="Nether Orb",class="WandStaffOrb"} end;SS={name="Nether Orb"};click("wand");pump(12);ok(S.saved.CasterWeapon=="Nether Orb" and S.get("Weapon")=="" and N("hunt_weapon").text:find("Usual weapon: Nether Orb",1,true)==1,"wand set");game.selection=old end
 -- 25 Dec: "make sure its outfitted and working correctly for other builds too... melee characters, archers, war magic
 -- caster... the hunt tab to be customized for their build": the build picked on the Hunt tab shows its own options.
 do local BL=require("build");local old=game.selection;local osk=game.player.skills
@@ -1463,7 +1463,7 @@ do local CO=require("callouts");local Qc=require("quests");local Zc=require("laz
 C.S.callouts={on=false,channels="Global",rules={{name="Darsh",words="darsh",daily="aimaru",steps="recall; loot X from Y",on=true}}};ok(CO.cfg().rules[1].steps==CO.DARSH and CO.script(CO.cfg().rules[1]).steps[1].op=="recall" and #CO.script(CO.cfg().rules[1]).steps==3,"callouts: Darsh goes by the Lifestone Recall spell (2.23.2's /ls one changed too)")
 do local QSd=require("qscript");local V=require("travel");local ols=V.ls_spell;local typed0={};local spelled=0;V.ls_spell=function() spelled=spelled+1;return true end
 local st=QSd.parse_step("recall spell");task.spawn(function() QSd.DO.recall(st) end);pump(5);ok(spelled==1,"recall spell: the Lifestone Recall spell, not /ls");V.ls_spell=ols end
-C.S.callouts=nil;local c=CO.cfg();c.rules[1].steps="";ok(#c.rules==4 and not c.on,"callouts: four to start with (Darsh, FO down, Books, Ice Giants), off until turned on")
+C.S.callouts=nil;local c=CO.cfg();c.rules[1].steps="";ok(#c.rules==5 and not c.on,"callouts: five to start with (Darsh, FO down, Books, Ice Giants, Uber Bellas), off until turned on")
 local G=function(w,t) return "["..w.."] <Tell:IIDString:1:Bob>Bob<\\Tell> says, \""..t.."\"" end
 ok(CO.match(G("General","Darsh down at Aimaru!"))~=nil and CO.match(G("General","Darsh down at Aimaru!")).name=="Darsh","callouts: Darsh heard on General")
 ok(CO.match(G("Trade","Darsh down"))==nil,"callouts: not on a channel you don't listen to")
@@ -3424,6 +3424,10 @@ SL.side,SL.count="right",1;WALL="left";LOG={};cast();ok(has("MOTION backward+str
 -- Fixed Left with a wall there: no slide.
 fire("ui.changed",{id="slide_dir",value="Left"});WALL="left";LOG={};cast();ok(cnt("MOTION")==0,"slide: Left with a wall on the left doesn't slide");WALL=nil;pump(5)
 fire("ui.changed",{id="slide_dir",value="Alternating"})
+local otm=require("tank").mode;require("tank").mode=function() return "stopped" end
+LOG={};fire("world.object_created",{id=799,name="Frost Bolt",class="Unknown"});fire("world.object_moved",{id=799,position={cell=0x7F7F0001,x=96.4,y=110,z=1},moved=1});pump(0.05)
+fire("world.object_moved",{id=799,position={cell=0x7F7F0001,x=96.4,y=109,z=1},moved=1});pump(0.3);ok(cnt("MOTION")==0,"slide: with hunting stopped a bolt doesn't move you (it's you playing)");fire("world.object_removed",{id=799});pump(1)
+require("tank").mode=function() return "hunting" end
 -- A bolt from in front, passing just east of you as it flies south: you stand on its right, so you go further
 -- that way, west, your left (facing north).
 LOG={};fire("world.object_created",{id=800,name="Frost Bolt",class="Unknown"});fire("world.object_moved",{id=800,position={cell=0x7F7F0001,x=96.4,y=110,z=1},moved=1});pump(0.05)
@@ -3432,7 +3436,7 @@ ok(has("MOTION backward+strafe_left"),"slide: a bolt coming slides you out of it
 pump(3)
 -- A bolt flying away from you (your own) is left alone.
 LOG={};fire("world.object_created",{id=801,name="Frost Bolt",class="Unknown"});fire("world.object_moved",{id=801,position={cell=0x7F7F0001,x=96,y=98,z=1},moved=1});pump(0.05)
-fire("world.object_moved",{id=801,position={cell=0x7F7F0001,x=96,y=99,z=1},moved=1});pump(0.3);ok(cnt("MOTION")==0,"slide: your own bolt, flying off, is no threat");pump(3)
+fire("world.object_moved",{id=801,position={cell=0x7F7F0001,x=96,y=99,z=1},moved=1});pump(0.3);ok(cnt("MOTION")==0,"slide: your own bolt, flying off, is no threat");pump(3)require("tank").mode=otm
 -- Turn back on the target: held until let go, faced halfway, let go when you die.
 fire("ui.changed",{id="slide_turn",value=true});LOG={};cast();ok(has("MOTION backward+strafe_") and has(" nil"),"slide: with turning, held until let go")
 pump(0.1);fire("character.death",{deaths=1});pump(0.1);ok(has("RELEASE backward"),"slide: dying lets go of the keys");fire("ui.changed",{id="slide_turn",value=false});pump(5)
@@ -3505,5 +3509,60 @@ fire("ui.changed",{id="rd_spot",value="Spot 2"});A.drop();LOG={};click("rd_spot_
 local ex=(-30.6+101.95)*240-0x59*192;ok(walked and walked.cell==0x594D0105 and math.abs(walked.x-ex)<0.01,"spots: walked to Spot 2, placed in the dungeon you're in ("..tostring(walked and walked.x)..")")
 ok(A.spot~=nil and has("anchored there"),"spots: anchored on the spot and hunting")
 files.data,game.player_int,POS,QSx.DO.portal,V.portal_called,QSx.walk=ofd,oe,opos,op,opc,ow;A.drop();SP.load(true) end
+-- Uber Bellas as a callout (27 Dec): who's calling a group and who's only talking (words as people typed them on General).
+do local UB,CO,QSx,Fx=require("uber"),require("callouts"),require("qscript"),require("fellow")
+for _,l in ipairs{"LF2m Uber Bellas, Enl 2+ and 150 Coin reward, xp me leaving soon","running uber bellas, xp for invite, 5 slots. getting jaw now","1 spot open for uber bellas","need 1 for uber bellas. anyone. will be like a 10min run","Uber Bellas group forming, xp me. Enl 2+","one spot for uber bellas xp on me","ISO void for uber bellas","LFM Uber Bellas, 150 COnq COin reward","3/6 for Uber Bellas, any other takers?","room for 1 for uber bellas","xp me for uber bellas"} do ok(UB.recruiting(l),"uber: a call: "..l) end
+for _,l in ipairs{"what's the timer on Uber Bellas?","how much xp we get from uber bellas?","which town is uber bellas portal","uber bellas rewards an aug gem too","ima solo uber bellas","I should have the vp from uber bellas off in time for that..","are you both on timer for uber bellas","I'd do uber bellas later","If anyone is interested in getting an Uber Bellas kill tonight we might have room","there's an uber bellas now?"} do ok(not UB.recruiting(l),"uber: no call: "..l) end
+local oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota=C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask
+local cells={town=0xE64E002F,arena=0x00570101};local where="town";local TOLD={}
+local function at(c,x) return {cell=cells[c],x=x or 138,y=161,z=20} end
+local objs={{id=9001,name="Ambassador Fehyin",class="Npc",at="town",position=at("town",120)},{id=9002,name="Portal to Town Network",class="Portal",at="town",position=at("town",125)}}
+local function see(f) local o={};for _,x in ipairs(objs) do if x.at==where and (not f.class or x.class==f.class) and (not f.monster or x.class=="Monster") and (not f.name_contains or x.name:lower():find(f.name_contains:lower(),1,true)) then o[#o+1]=O(x) end end return o end
+game.world.find=function(_,f) return see(f or {}) end;game.world.first=function(_,f) return see(f or {})[1] end
+QSx.walk=function(p,there) TOLD[#TOLD+1]="walk";where="town";POS=at("town",120);return true end
+QSx.to_object=function(o) return o end;QSx.in_dungeon=function() return where=="arena" end
+C.type=function(l) L("TYPE "..l);return true end
+local ASKED=0;require("tank").ask=function(n,a) if n=="bb_do" then L("DO "..tostring(a.what).." "..tostring(a.monster or "").." "..tostring(a.on)) ;if a.what=="hunt" then C.tank.mode="hunting" elseif a.what=="monitor" then C.tank.mode="monitoring" end;return true,{} end;return ota(n,a) end
+act.use=function(id) L("USE "..id);if id==9003 then where="arena";POS=at("arena",10) end;return P(.01,function() return true end) end
+game.player_int=function(k) if k==390 then return 2 end;if k==134 then return 2 end end;game.player.level=259
+C.S.uber_portals=nil;C.S.callouts={on=true,channels="General",books_steps=true,books_steps2=true,rules={}}
+local r=CO.cfg().rules[1];ok(r and r.daily=="uberbellas" and r.group==true and r.steps==CO.UBER,"uber: added once to callouts kept from before")
+-- Another fellowship, not ticked: nothing left, nobody told.
+ME.fellowship={name="Cows",members={{name="Somebody"}}};LOG={}
+local function call(t,who) fire("chat.line",{text="[General] <Tell:IIDString:1:"..(who or "Caller")..">"..(who or "Caller").."<\\Tell> says, \""..t.."\"",kind="channel"}) end
+call("LFM for Uber Bellas, xp me");pump(3);ok(has("tick Leave my fellowship") and not has("TYPE /tell") and CO.busy==nil,"uber: in another fellowship and not told to leave it: stays")
+-- A question calls nobody.
+LOG={};call("what's the timer on Uber Bellas?");pump(3);ok(not has("TYPE") and not has("Callouts:") and CO.busy==nil,"uber: a question about it starts nothing: "..table.concat(LOG," | "):sub(1,500))
+-- Too low: said, nobody told.
+game.player.level=150;ME.fellowship=nil;LOG={};call("LFM for Uber Bellas, xp me");pump(3);ok(has("asks level 180") and not has("TYPE"),"uber: under level 180: not going: "..table.concat(LOG," | "):sub(1,500));game.player.level=259
+-- Called by someone in another fellowship, ticked: left, "xp" told, the invite answered Yes (only theirs).
+C.S.callouts.leave=true;ME.fellowship={name="Cows",members={{name="Somebody"}}}
+local ANS={};social={fellowship_quit=function() L("QUIT");ME.fellowship=nil;return P(.01,function() return true end) end,answer=function(q,y) ANS[#ANS+1]=q..tostring(y);ME.fellowship={name="Uber",members={{name="Caller"},{name="Madoshi"}}};return P(.01,function() return true end) end}
+C.tank.mode="hunting";LOG={};call("LF2M for Uber Bellas, 150 coin reward, xp on me!");pump(2)
+ok(has("QUIT") and has("TYPE /tell Caller, xp"),"uber: your fellowship left and the caller told xp: "..table.concat(LOG," | "):sub(1,300))
+ok(C.tank.mode=="hunting","uber: still hunting while it waits for the invite")
+fire("social.question",{question=5,type="fellowship",text="Stranger"});pump(1);ok(#ANS==0,"uber: a stranger's invite is left for you")
+fire("social.question",{question=6,type="fellowship",text="Caller"});pump(8);ok(ANS[1]=="6true","uber: the caller's invite is answered Yes")
+-- By Fehyin: talked to, the town's own portal not taken, waiting for his.
+ok(has("USE 9001") and not has("USE 9002") and has("waiting for the way in"),"uber: Fehyin talked to; the Town Network portal by him isn't taken: "..table.concat(LOG," | "):sub(1,600))
+objs[#objs+1]={id=9003,name="Unstable Portal",class="Portal",at="town",position=at("town",122)};LOG={}
+objs[#objs+1]={id=9100,name="Sir Bellas",class="Monster",at="arena",position=at("arena",14)};local boss=objs[#objs]
+pump(12);ok(has("USE 9003") and where=="arena" and C.S.uber_portals.fehyin=="Unstable Portal","uber: his portal taken when it opens, and its name learned")
+ok(has("DO target Bellas true") and has("DO hunt"),"uber: in the arena, Bellas first, hunting: "..tostring(C.tank.mode)..tostring(C.job).." "..table.concat(LOG," | "):sub(1,700))
+fire("chat.line",{kind="default",text="Sir Bellas begins to channel the storm!"});pump(1);ok(table.concat(UB.story,"|"):find("channel the storm",1,true),"uber: his warnings are kept")
+-- Nobody in sight between his phases: still in it.
+boss.at="gone";LOG={};pump(40);ok(QSx.running~=nil and not has("is beaten") and not has("DO monitor"),"uber: none of him in sight between phases is no end")
+-- Dead (the lifestone), then back in by the same way.
+fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(15);ok(has("going back in") and has("USE 9003") and where=="arena","uber: out of the arena: back in while it's open: "..table.concat(LOG," | "):sub(1,400))
+-- Beaten, the reward by hand-out.
+objs[#objs+1]={id=9101,name="Corpse of Sir Bellas",class="Corpse",at="arena",position=at("arena",14)};LOG={};pump(20);ok(has("is beaten"),"uber: his corpse and none of him alive: beaten")
+pump(6);fire("chat.line",{kind="default",text="Ambassador Fehyin gives you 150 Conquest Coins."});pump(30)
+ok(r.done_at~=nil and CO.busy==nil and has("Uber Bellas: done"),"uber: Fehyin's reward ends it, done: "..table.concat(LOG," | "):sub(1,600))
+ok(tostring(CO.blocked(r)):find("ready again in",1,true),"uber: then on its timer: "..tostring(CO.blocked(r)))
+CO.hours(r);ok(CO.hours(r)==116,"uber: 4 days 20 hours ("..CO.hours(r)..")")
+local G=require("guide");local g;for _,x in ipairs(G.all()) do if x.key=="uberbellas" then g=x end end;local hit;for _,w in ipairs(g.words) do hit=hit or ("bellasprimaryrewardclaimed"):find(w,1,true) end;ok(hit,"uber: the guide's words match the game's own stamp")
+QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
+-- (An action Pyreal refuses without its permission passes every test here: the manifest is looked at itself.)
+do local f=assert(io.open(ROOT.."/bigbrother/plugin.toml"));local m=f:read("a");f:close();ok(m:find('"auto.social" =',1,true),"manifest: auto.social, for social.answer and fellowship_quit") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

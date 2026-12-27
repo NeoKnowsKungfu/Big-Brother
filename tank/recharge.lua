@@ -60,6 +60,13 @@ local function stance_caster()
 	local me = game.player.id
 	local want = string.lower(S.get("CasterWeapon") or "")
 	local first = nil
+	local picked = tonumber(S.get("BBCasterId")) or 0
+	for _, it in __acx.ipairs(__acx.items()) do
+		-- (BigBrother: the very one picked, of several by one name.)
+		if it.class == "WandStaffOrb" and picked ~= 0 and it.id == picked and want ~= "" and string.lower(it.name or "") == want then
+			return it
+		end
+	end
 	for _, it in __acx.ipairs(__acx.items()) do
 		if it.class == "WandStaffOrb" then
 			local named = want == "" or string.lower(it.name or "") == want

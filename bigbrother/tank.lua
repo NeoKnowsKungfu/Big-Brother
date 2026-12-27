@@ -416,6 +416,7 @@ for _, n in pairs(T.HELP) do
 	table.insert(names, n)
 end
 table.insert(names, "BBSlap")
+table.insert(names, "BBCasterId") -- which staff, of several by one name (Use Selected Wand)
 T.values = {}
 -- More settings to read, for what other parts show.
 function T.want(more)
@@ -484,9 +485,35 @@ function T.read()
 	return true
 end
 
+-- What sets the caster picked with Use Selected Wand apart from others of its name (its rends, how often it's
+-- tinkered), as " [Nether Rend, tinkered 10]"; "" with nothing to tell, or when another weapon is the usual one.
+-- (27 Dec: two Nether Staffs, and nothing on the Hunt tab said which.)
+local picked_at, picked_kept, picked_id = -100, "", nil
+function T.picked_words()
+	local id = tonumber(T.values.BBCasterId) or 0
+	if id == 0 or string.lower(tostring(T.weapon or "")) ~= string.lower(tostring(T.values.CasterWeapon or "")) then
+		return ""
+	end
+	if id == picked_id and os.clock() - picked_at < 10 then
+		return picked_kept
+	end
+	picked_at, picked_id, picked_kept = os.clock(), id, " (the one you picked isn't in your packs: another by that name)"
+	for _, it in ipairs(game.inventory.items()) do
+		if it.id == id then
+			local more = require("arms").words(it)
+			picked_kept = string.sub(more, #tostring(it.name) + 1)
+			local ok, n = pcall(function() return it:int(171) end)
+			if ok and (tonumber(n) or 0) > 0 then
+				picked_kept = picked_kept .. string.format(" (tinkered %d times)", n)
+			end
+		end
+	end
+	return picked_kept
+end
+
 -- The usual weapon in a few words: a long "the best of" list is named by its first few and how many more.
 function T.weapon_words()
-	local w = tostring(T.weapon or "?")
+	local w = tostring(T.weapon or "?") .. T.picked_words()
 	local list = string.match(w, "^the best of (.+)$")
 	if list == nil or #w <= 80 then
 		return w

@@ -117,6 +117,13 @@ function R.usual_weapon()
 		return nil
 	end
 	local best, rend = nil, -1
+	-- (The very one picked with Use Selected Wand first, of several by that name.)
+	local picked = setting == "CasterWeapon" and tonumber(T.values and T.values.BBCasterId) or 0
+	for _, it in ipairs(game.inventory.items()) do
+		if picked ~= 0 and it.id == picked and classes[it.class] and string.lower(tostring(it.name)) == string.lower(name) then
+			return it
+		end
+	end
 	for _, it in ipairs(game.inventory.items()) do
 		if classes[it.class] and string.lower(tostring(it.name)) == string.lower(name) then
 			local r = int_of(it, 179) > 0 and 1 or 0
@@ -160,10 +167,14 @@ function R.keep_weapon()
 		end
 	end
 	local usual = R.usual_weapon()
-	if held == nil or usual == nil or held.id == usual.id or string.lower(tostring(held.name)) == string.lower(tostring(usual.name)) then
+	if held == nil or usual == nil or held.id == usual.id then
 		return nil
 	end
 	local T = require("tank")
+	-- (Another by the same name is left in hand, unless you picked the very one with Use Selected Wand.)
+	if string.lower(tostring(held.name)) == string.lower(tostring(usual.name)) and usual.id ~= tonumber(T.values and T.values.BBCasterId) then
+		return nil
+	end
 	-- (The Hunt tab's rows, read once if they haven't been.)
 	local Y = require("arms")
 	if #(Y.rows or {}) == 0 and not R.rows_read then

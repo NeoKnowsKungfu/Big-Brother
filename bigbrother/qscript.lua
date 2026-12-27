@@ -2213,6 +2213,7 @@ function QS.run(sc, from, upto)
 		end
 	end
 	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
+	QS.steps_now = sc.steps
 	QS.fighting, QS.hunting = false, false
 	-- Room in your main pack first, for a script that picks something up (side packs take what can go).
 	for _, st in ipairs(sc.steps or {}) do

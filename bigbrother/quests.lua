@@ -316,7 +316,8 @@ local function readable(quest, text)
 	if NAMES[base] then
 		return NAMES[base]
 	end
-	if text == "" then
+	-- (A bare number is no name: "-1: READY" headed the dailies, 27 Dec.)
+	if text == "" or string.find(text, "^%-?%d+$") then
 		return quest
 	elseif string.lower(text) ~= "quest timer" then
 		return text
