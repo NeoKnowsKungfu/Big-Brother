@@ -417,7 +417,7 @@ function DO.boss(s)
 				why = string.format("out of the arena %d time%s, and Go back in after dying is set to %d", backs, backs == 1 and "" or "s", UB.tries())
 				break
 			end
-			say("out of the arena; healing, buffing and going back in while it's open (%d of %d).", backs, UB.tries())
+			say("out of the arena; healing, casting any buffs you lost and going back in while it's open (%d of %d).", backs, UB.tries())
 			QS.hunting = false
 			C.cancelled = false
 			local set, unready = require("death").make_ready()

@@ -964,7 +964,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   **Leave my fellowship for it** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
   (whoever leads hands in the Insatiable Eater Jaw; it waits up to 20 minutes), and in the arena it hunts, Sir Bellas
   first. His green warnings pop up at the top: what they ask of you is yours to do. After a
-  death it heals, rebuffs and goes back in while the portal is open, as many times as **Group boss: go back in after
+  death it heals, casts any buffs you lost (none with the Enduring Enchantment augmentation) and goes back in while the portal is open, as many times as **Group boss: go back in after
   dying** says (10 to start with, 0 to 50), then gets the reward from Fehyin. Level 180 and ENL 2. Already in the group?
   Select it and press **Run It Now**. In steps: `enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E`.
   **Add to Callouts** (in Dailies, and on the Quests tab under the quest) makes the selected daily or quest a

@@ -92,17 +92,20 @@ local function recover_vitals()
 	return true
 end
 
--- Every buff cast again. Answers true once Tank has buffed and finished, or false and why.
-local function rebuff()
-	say("buffing before going back")
-	local ok, why = T.ask("bb_do", { what = "buff", all = true })
+-- Every buff cast again (`missing`: only those gone or under five minutes). Answers true once Tank has buffed and
+-- finished, or false and why.
+local function rebuff(missing)
+	say(missing and "casting the buffs you're missing before going back" or "buffing before going back")
+	local ok, why = T.ask("bb_do", { what = "buff", all = not missing })
 	if not ok then
 		return false, tostring(why)
 	end
 	-- Tank takes a moment to start buffing (it may rest for mana first): waited for, then waited out.
-	local started = C.wait_for(function() return C.ask_tank().mode == "buffing" or C.cancelled end, 15)
+	local started = C.wait_for(function() return C.ask_tank().mode == "buffing" or C.cancelled end, missing and 5 or 15)
 	if C.cancelled then
 		return false, "cancelled"
+	elseif not started and missing then
+		return true -- (nothing was missing)
 	elseif not started then
 		return false, "Tank didn't start buffing"
 	end
@@ -122,14 +125,15 @@ local function rebuff()
 	return false, "buffing took too long"
 end
 
--- Healed, then every buff cast again (a death takes them all): for going back into a group boss's arena (uber.lua).
+-- Healed, then the buffs that are gone cast again: for going back into a group boss's arena (uber.lua). Not all of
+-- them: with the Enduring Enchantment augmentation a death takes none (27 Dec 01:03); without it, all are gone.
 -- Answers true, or false and why.
 function D.make_ready()
 	local ok, why = recover_vitals()
 	if not ok then
 		return false, why
 	end
-	return rebuff()
+	return rebuff(true)
 end
 
 -- Tank heals, without fighting, until the character is well. Answers false when it is no use.

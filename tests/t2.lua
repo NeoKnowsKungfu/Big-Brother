@@ -3560,6 +3560,10 @@ ok(N("cl_tries_typed")~=nil or N("cl_tries")~=nil,"uber: Go back in after dying 
 for d=2,9 do pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="arena" and has("("..d.." of 10)") and not has("hunting stopped"),"uber: death "..d..": back in: "..table.concat(LOG," | "):sub(1,300)) end
 fire("ui.changed",{id="cl_tries",value=12});pump(1);ok(UB.tries()==12 and C.S.callouts.tries==12,"uber: your own number is kept")
 Dx.make_ready=omr
+-- 27 Dec 01:03: "I have an augmentation that does not strip my buffs when I die": only the missing buffs are asked for.
+do local ask0,mode0,ah=require("tank").ask,C.ask_tank,ME.health;ME.health={current=100,max=100};local B={};require("tank").ask=function(n,x) if n=="bb_do" then B[#B+1]=x end;return true end
+C.ask_tank=function() return {mode="stopped"} end;local got;task.spawn(function() got=omr() end);pump(9);local all;for _,x in ipairs(B) do if x.what=="buff" then all=x.all end end
+ok(all==false and got==true,"uber: before going back only missing buffs are cast; none missing, straight on (all="..tostring(all)..", "..tostring(got)..")");require("tank").ask,C.ask_tank,ME.health=ask0,mode0,ah end
 -- Beaten, the reward by hand-out.
 objs[#objs+1]={id=9101,name="Corpse of Sir Bellas",class="Corpse",at="arena",position=at("arena",14)};LOG={};pump(20);ok(has("is beaten"),"uber: his corpse and none of him alive: beaten")
 pump(6);fire("chat.line",{kind="default",text="Ambassador Fehyin gives you 150 Conquest Coins."});pump(30)
