@@ -133,7 +133,9 @@ local function escape()
 				ok, why = C.recall(function() return C.type("/ls") end, 8)
 			end
 			if not ok then
-				C.say("Big Brother Mode: couldn't get out (%s). Hunting on.", tostring(why))
+				-- (27 Dec 01:56: "Hunting on." seven seconds after three deaths had stopped the hunt.)
+				local on = C.ask_tank().mode == "hunting"
+				C.say("Big Brother Mode: couldn't get out (%s).%s", C.cancel_why == "death" and "you died first" or tostring(why), on and " Hunting on." or " Hunting is stopped.")
 				return
 			end
 			local told, said = T.ask("bb_escaped", { at = where and { cell = where.cell, x = where.x, y = where.y, z = where.z } or nil })

@@ -200,6 +200,22 @@ local function known(name, at)
 	return nil
 end
 
+-- Portals the live info has and you haven't learned: added, as the shipped ones were. One you know stays as you know it.
+function P.add_live(new)
+	local n = 0
+	for _, k in ipairs(new or {}) do
+		if known(k.name, k.from) == nil then
+			list[#list + 1] = { name = k.name, from = k.from, to = k.to, min = k.min, max = k.max, seed = true }
+			n = n + 1
+		end
+	end
+	if n > 0 then
+		sort()
+		save()
+	end
+	return n
+end
+
 -- The learned portal whose name has `word`, one the character can get to and may use; or nil. Of several, the
 -- one named just that, then the shortest name.
 function P.called(word, market)

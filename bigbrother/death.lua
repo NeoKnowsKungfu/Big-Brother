@@ -60,7 +60,7 @@ end
 
 -- Waits to stand at the lifestone. Answers whether the character does.
 -- Deaths this close together while "keeping hunting" stop the hunt (26 Dec 01:17-01:27: 18 deaths by the Hell Bovines).
-D.SPIRAL, D.SPIRAL_SECS = 3, 600
+D.SPIRAL_SECS = 600
 local function risen(before)
 	local up = C.wait_for(function()
 		return (C.arrivals() > before and C.alive() and C.in_world()) or not C.loaded
@@ -461,7 +461,10 @@ function D.died()
 	local okq, QSd = pcall(require, "qscript")
 	local okl, Ld = pcall(require, "loops")
 	local questing = (okq and QSd.running ~= nil) or (okl and Ld.running ~= nil)
-	local spiral = #kept >= D.SPIRAL
+	-- (How many deaths stop it is yours to set, 0 for never: 27 Dec 01:55, three deaths stopped a hunt set to Keep hunting,
+	-- with nothing to change it by and only a line that had scrolled away to say so.)
+	local limit = math.floor(tonumber(C.S.death_limit) or 5)
+	local spiral = limit > 0 and #kept >= limit
 	-- A group boss's arena: dying there is part of it, and its step goes back in (as many times as you set), so it is
 	-- no spiral, and nothing is stopped for good. Tank is held till you're up, or it would run for the arena itself.
 	if okq and QSd.running ~= nil and QSd.current_step ~= nil and QSd.current_step.op == "boss" then
@@ -480,12 +483,15 @@ function D.died()
 		if spiral then
 			D.recent = {}
 		end
+		local why = questing and "You died during a quest: hunting stops where you come back (Keep hunting is for hunting sessions)."
+			or string.format("Hunting is stopped: you died %d times in %d minutes. Start Hunting goes on; Hunt tab, When you die, sets how many deaths stop it.", #kept, math.floor(D.SPIRAL_SECS / 60))
+		D.stopped_why = why
 		C.spawn("death", function()
-			C.toast(questing and "You died during a quest: hunting stops where you come back (Keep hunting is for hunting sessions)."
-				or string.format("You died %d times in %d minutes: hunting stopped.", #kept, math.floor(D.SPIRAL_SECS / 60)))
+			C.toast("%s", why)
 			if risen(before) then
-				-- (Tank, back to life, would go back on its own: stopped again.)
+				-- (Tank, back to life, would go back on its own: stopped again. Said again too, now you can see it.)
 				T.ask("bb_do", { what = "stop" })
+				pcall(function() ui.toast(why, 10) end)
 				report(questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
 			end
 		end)
@@ -554,6 +560,14 @@ function D.died()
 end
 
 C.on("character.death", D.died)
+
+-- Why hunting is stopped after deaths, for the top of the Home tab, until it's started again.
+function D.stopped_words()
+	if D.stopped_why ~= nil and T.mode() ~= "stopped" and C.alive() then
+		D.stopped_why = nil
+	end
+	return D.stopped_why or ""
+end
 
 -- A death the count of deaths does not tell of.
 function D.tick()

@@ -97,6 +97,49 @@ function CO.cfg()
 	return c
 end
 
+-- The live info's words and steps for callouts (`live`: by daily), put in place of the ones Big Brother shipped or
+-- last gave. One you changed is yours and stays; one you removed isn't brought back.
+function CO.live(live)
+	local c = CO.cfg()
+	local shipped = {}
+	for _, r in ipairs(CO.DEFAULTS) do
+		shipped[r.daily] = r
+	end
+	local seen, any = {}, false
+	for _, r in ipairs(c.rules) do
+		local d = r.daily
+		if d ~= nil and r.quest == nil then
+			seen[d] = true
+			local x, was, base = (live or {})[d] or {}, r.live or {}, shipped[d] or {}
+			local now = {}
+			for _, f in ipairs({ "steps", "words" }) do
+				local own = r[f] ~= base[f] and r[f] ~= was[f] and (r[f] or "") ~= ""
+				if not own then
+					local v = x[f] or base[f]
+					if v ~= nil and r[f] ~= v then
+						r[f] = v
+						any = true
+					end
+					now[f] = x[f]
+				end
+			end
+			r.live = next(now) ~= nil and now or nil
+		end
+	end
+	c.live_added = c.live_added or {}
+	for d, x in pairs(live or {}) do
+		if not seen[d] and shipped[d] == nil and not c.live_added[d] and x.name and x.words and x.steps then
+			c.live_added[d] = true
+			c.rules[#c.rules + 1] = { name = x.name, words = x.words, steps = x.steps, daily = d, on = true, live = { steps = x.steps, words = x.words } }
+			any = true
+		end
+	end
+	if any then
+		C.save()
+		CO.changed = true
+	end
+end
+
 function CO.say(fmt, ...)
 	local line = os.date("%H:%M:%S ") .. string.format(fmt, ...)
 	table.insert(CO.log, 1, line)
@@ -425,7 +468,7 @@ function CO.answer(r, why, who)
 	-- A group's boss: into the caller's fellowship first, while you hunt on; no invite, and nothing's lost.
 	if r.group then
 		local UB = require("uber")
-		local ok, no = false, UB.lacks(r.daily)
+		local ok, no = false, require("live").off("uber") or UB.lacks(r.daily)
 		if no == nil then
 			ok, no = UB.join(who, CO.cfg().leave == true)
 		end
@@ -537,7 +580,7 @@ C.on("chat.line", function(e)
 		return
 	end
 	local r, channel, said, who = CO.match(e.text)
-	if r == nil then
+	if r == nil or require("live").off("callouts") ~= nil then
 		return
 	end
 	-- (Your own words, and talk of a group's boss that calls nobody: "what's the timer on Uber Bellas?")

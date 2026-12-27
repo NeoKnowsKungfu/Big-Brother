@@ -118,6 +118,10 @@ function SL.allowed(target)
 	if S().slide_on ~= true then
 		return false, "off"
 	end
+	local held_off = require("live").off("slide")
+	if held_off ~= nil then
+		return false, "off for this version: " .. held_off
+	end
 	if SL.pk() == true then
 		return false, "you're PK: never in PvP"
 	end

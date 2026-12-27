@@ -66,13 +66,25 @@ local CORE = {}
 for _, k in ipairs(Q.KNOWN) do
 	CORE[k.key] = k
 end
+local known_kept, known_at = nil, -100
 function Q.known()
+	-- (Kept for a moment: a reading of /myquests asks once for each of hundreds of quests.)
+	if known_kept ~= nil and os.clock() - known_at < 2 and not G.changed then
+		return known_kept
+	end
 	local out = {}
+	-- (Copies, with the live info over them: what's shipped is never changed.)
+	local core = {}
 	for _, k in ipairs(Q.KNOWN) do
-		out[#out + 1] = k
+		local e = {}
+		for f, v in pairs(k) do
+			e[f] = v
+		end
+		out[#out + 1] = require("live").over("daily", e)
+		core[k.key] = e
 	end
 	for _, g in ipairs(G.all()) do
-		local k = CORE[g.key]
+		local k = core[g.key]
 		if k ~= nil then
 			-- A core daily the player has changed in the guide: its people and places from there.
 			if g.edited then
@@ -83,6 +95,7 @@ function Q.known()
 				portal = g.portal, person = g.person, market = g.market, extra = true }
 		end
 	end
+	known_kept, known_at = out, os.clock()
 	return out
 end
 
@@ -290,6 +303,11 @@ function Q.finish()
 end
 
 local matched = {}
+-- (The live info changed: which quest is which daily, and the lists, made again.)
+function Q.remake()
+	matched, lists, known_kept = {}, {}, nil
+	Q.changed = true
+end
 local function known_for(quest)
 	if matched[quest] ~= nil then
 		return matched[quest] or nil

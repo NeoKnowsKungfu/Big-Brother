@@ -434,7 +434,7 @@ MYQ={"You have 3 quests: a, b"};click("daily_read");pump(12);ok(Qs.status:find("
 -- Pyreal 0.5.2 reads the quest flags itself (quests.flags): asked by the host, not typed; the answer taken in.
 do local oh,oq=host,quests;local asked=0;host={has=function(c) return c=="quests.flags" end}
  quests={refresh_flags=function() asked=asked+1 end,flags=function() return {state="shared",read_at=os.time(),flags={johnloop={name="JohnLoop",solves=3,last_solved=os.time()-3600,message="John Loop",max_solves=-1,delay=72000}}} end}
- LOG={};click("daily_read");pump(2);ok(asked==1 and not has("CMD /myquests"),"Pyreal reads /myquests: asked, not typed")
+ LOG={};click("daily_read");pump(2);ok(asked==1 and not has("CMD /myquests"),"Pyreal reads /myquests: asked, not typed ("..asked..") "..table.concat(LOG," | "):sub(1,200))
  fire("quests.flags_changed",{});pump(4);ok(Qs.flag("johnloop") and Qs.flag("johnloop").delta==72000,"the flags taken in: John Loop's timer")
  local rr;for _,r in ipairs(N("dailies").rows) do if tostring(r[1].text):find("John Loop",1,true) then rr=r end end;ok(rr~=nil and not tostring(rr[2].text or rr[2]):find("READY",1,true),"John Loop not ready (done an hour ago): "..tostring(rr and (rr[2].text or rr[2])))
  quests.flags=function() return {state="unavailable",why="not_enabled"} end;fire("quests.flags_changed",{});pump(2);ok(Qs.status:find("doesn't share",1,true),"a server that doesn't share: said")
@@ -1250,7 +1250,7 @@ C.S.update_every="Never";ok(not UPx.due(nil),"never")
 N("tabs").selected=12;pump(15);local ch=N("update_every");ok(ch and #ch.options==7 and N("update_check2"),"Settings > Updates: how often, and Check for Updates Now")
 fire("ui.changed",{id="update_every",value="Every day"});pump(3);ok(C.S.update_every=="Every day","the choice is kept");C.load();ok(C.S.update_every=="Every day","and kept between logins")
 local onet=net;local n=0;net={fetch=function() n=n+1;return P(.2,function() return true,{status=200,body='[{"tag_name":"v2.0.0","draft":false}]'} end) end}
-LOG={};click("update_check2");pump(15);ok(n==1 and has("is the newest"),"Check for Updates Now asks GitHub at once");pump(5);ok(N("update_words").text:find("Last checked",1,true),"and says when: "..tostring(N("update_words").text))
+LOG={};click("update_check2");pump(15);ok(n==2 and has("is the newest"),"Check for Updates Now asks GitHub at once, for the live info and the version ("..n..")");pump(5);ok(N("update_words").text:find("Last checked",1,true),"and says when: "..tostring(N("update_words").text))
 net=onet;C.S.update_every=was;C.save();N("tabs").selected=1;pump(3) end
 do local QSx=require("qscript");local oh=ME.health;MONSTER=true;C.S.qs_fight_all=false;C.S.qs_hurt=60
 ME.health={current=90,max=100};ok(not QSx.attacked(),"run past: a monster by you, and you aren't hurt: keep going")
@@ -3341,9 +3341,13 @@ local stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true en
 ok(stopped,"death during a quest or loop: hunting stopped where you come back, not Keep hunting at the lifestone")
 QSx.running=orun;asks={};Dd.recent={};C.S.death=C.DEATH_KEEP
 -- three deaths in ten minutes while keeping hunting: stopped
-for i=1,3 do now=now+100;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3) end
-stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true end end
-ok(stopped,"three deaths in ten minutes while keeping hunting: hunting stopped (no death spiral)")
+local function die(n) asks={};for i=1,n do now=now+100;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3) end;for _,a in ipairs(asks) do if a=="stop" then return true end end;return false end
+-- 27 Dec 01:55: three deaths stopped a hunt set to Keep hunting, with nothing to change it by.
+ok(C.S.death_limit==5 and not die(3),"three deaths in ten minutes: Keep hunting keeps hunting (stops at 5 to start with)")
+LOG={};ok(die(2) and has("Hunting is stopped: you died 5 times"),"the fifth stops it (no death spiral), and says why")
+local om=require("tank").mode;require("tank").mode=function() return "stopped" end;ok(Dd.stopped_words():find("When you die sets",1,true) or Dd.stopped_words():find("sets how many deaths",1,true),"why it stopped stays on the Home tab");require("tank").mode=function() return "hunting" end;ok(Dd.stopped_words()=="","until hunting is started again");require("tank").mode=om
+fire("ui.changed",{id="death_limit",value=0});pump(1);Dd.recent={};ok(tonumber(C.S.death_limit)==0 and not die(7),"set to 0: never stopped by deaths")
+fire("ui.changed",{id="death_limit",value=3});pump(1);Dd.recent={};ok(die(3),"set to 3: the third stops it");C.S.death_limit=5
 require("tank").ask=ot;Dd.recent={} end
 
 -- Ready for it? (Progression): your figures against a place's, a quest's or a loop's monsters (26 Dec 03:04).
@@ -3573,6 +3577,38 @@ CO.hours(r);ok(CO.hours(r)==116,"uber: 4 days 20 hours ("..CO.hours(r)..")")
 local G=require("guide");local g;for _,x in ipairs(G.all()) do if x.key=="uberbellas" then g=x end end;local hit;for _,w in ipairs(g.words) do hit=hit or ("bellasprimaryrewardclaimed"):find(w,1,true) end;ok(hit,"uber: the guide's words match the game's own stamp")
 C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(12);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="town" and not has("USE 9003") and has("is set to 0") and CO.busy==nil,"uber: set to 0, not back in: "..table.concat(LOG," | "):sub(1,500))
 QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
+-- Live info (27 Dec 01:44): the world's facts put right from GitHub with no new version; yours always wins.
+do local LV,CO,G,Qq,Px,WH,SL=require("live"),require("callouts"),require("guide"),require("quests"),require("portals"),require("where"),require("slide")
+local f=assert(io.open(ROOT.."/live/live.txt"));local shipped=f:read("a");f:close();local d,why=LV.parse(shipped)
+ok(d~=nil and #d.skipped==0,"live: the file in the repository reads, every line ("..tostring(why).." "..table.concat(d and d.skipped or {}," / ")..")")
+local onet,oc,ost=net,C.S.callouts,store.global.bigbrother_live;local BODY,CODE,URL="",200,nil
+net={fetch=function(q) if q.url:find("live.txt",1,true) then URL=q.url;return P(.1,function() return true,{status=CODE,body=BODY} end) end;return P(.1,function() return false,"no" end) end}
+local function get(text,code) BODY,CODE=text,code or 200;LOG={};local r1,r2;task.spawn(function() r1,r2=LV.check(true) end);pump(6);return r1,r2 end
+C.S.callouts={on=true,channels="General",books_steps=true,books_steps2=true,uber_bellas=true,rules={{name="Uber Bellas",words="uber bellas, uber bella, uber bella's",daily="uberbellas",steps=CO.UBER,group=true,on=true},{name="Books",words="my words",daily="thuun",steps="talk Somebody",on=true}}}
+local np=#Px.list()
+local T1="format 1\nserial 2026122801\nnotice Fehyin's spot\nguide uberbellas hours = 100\nguide uberbellas words = bellasprimaryreward, newstamp\nguide dragons note = Moved.\nguide newboss name = New Boss\nguide newboss kind = Boss fights\nguide newboss npc = 10.0N 20.0E\ndaily thuun hours = 22\ndaily aimaru hours = 18\ncallout uberbellas steps = enter Fehyin @ 39.0S 82.7E; boss Bellas; reward Fehyin @ 39.0S 82.7E\ncallout thuun steps = talk Captain Tulmada\ncallout thuun words = books, tome\nnpc Ambassador Fehyin = 0xE64E002F 120 161 20\nportal Test Gate|3863871535,1.00,2.00,3.00|1465254239,4.00,5.00,6.00|180|\noff slide "..C.VERSION.." it breaks\noff uber 1.0.0 old\nfuture thing\n"
+local r=get(T1);ok(r==true and URL:find("^https://api%.github%.com/repos/NeoKnowsKungfu/Big%-Brother/contents/live/live%.txt") and has("Live info updated: Fehyin's spot"),"live: read from the repository, over the site already allowed, and said")
+local function g(k) for _,e in ipairs(G.all()) do if e.key==k then return e end end end
+ok(g("uberbellas").hours==100 and g("dragons").note=="Moved." and g("newboss") and g("newboss").npc.ns==10,"live: the guide put right, and one added")
+local kd={};for _,k in ipairs(Qq.known()) do kd[k.key]=k end;ok(kd.aimaru.hours==18 and Qq.KNOWN[1].hours==20,"live: a built-in daily's timer, what's shipped left as it is")
+ok(CO.cfg().rules[1].steps:find("39.0S",1,true)~=nil,"live: the callout's steps, as you hadn't changed them")
+ok(CO.cfg().rules[2].steps=="talk Somebody" and CO.cfg().rules[2].words=="my words","live: a callout you changed stays yours")
+local at,by=WH.person("Ambassador Fehyin");ok(at and at.x==120,"live: where Fehyin stands")
+WH.set_person("Ambassador Fehyin",{cell=0xE64E002F,x=130,y=160,z=20},WH.YOU);ok(WH.person("Ambassador Fehyin").x==130,"live: where you said he stands wins")
+local tg;for _,k in ipairs(Px.list()) do tg=tg or (k.name=="Test Gate" and k) end;ok(#Px.list()==np+1 and tg and tg.min==180,"live: a portal added ("..np.." "..#Px.list().." "..table.concat(LV.data().skipped,"/")..")")
+local on=C.S.slide_on;C.S.slide_on=true;local a1,w1=SL.allowed(nil);ok(a1==false and w1:find("it breaks",1,true) and LV.off("uber")==nil,"live: a feature broken in this version is off; one fixed since isn't")
+G.save("dragons",{name="Dragon culling",kind="Quests",note="Mine."});ok(g("dragons").note=="Mine.","live: your own guide entry wins")
+-- An older copy, a refusal, a page that isn't it: what's here stays.
+get((T1:gsub("2026122801","2026122700"):gsub("hours = 100","hours = 5")));ok(g("uberbellas").hours==100,"live: never back to an older one")
+local x1,x2=get("rate limited",403);ok(x1==nil and x2:find("403",1,true) and g("uberbellas").hours==100,"live: GitHub refusing changes nothing")
+get("<html>nope</html>");ok(g("uberbellas").hours==100,"live: something else served changes nothing")
+get((T1:gsub("format 1","format 2"):gsub("2026122801","2026122901"):gsub("hours = 100","hours = 5")));ok(g("uberbellas").hours==100,"live: a later format is left alone")
+-- Taken back out: the shipped ones again, and slide casting on.
+get("format 1\nserial 2026122802\n");ok(g("uberbellas").hours==116 and CO.cfg().rules[1].steps==CO.UBER and LV.off("slide")==nil,"live: a line taken out puts the shipped one back")
+get((T1:gsub("2026122801","2026122803")));fire("ui.changed",{id="live_on",value=false});pump(4);ok(g("uberbellas").hours==116 and CO.cfg().rules[1].steps==CO.UBER,"live: switched off, what's shipped is used");URL=nil;get(T1);ok(URL==nil,"live: and nothing is asked")
+fire("ui.changed",{id="live_on",value=true});pump(4);ok(g("uberbellas").hours==100,"live: on again, what was kept on this PC is used")
+get("format 1\nserial 2026122899\n");G.reload();for i,k in ipairs(Px.list()) do if k.name=="Test Gate" then Px.remove(k) break end end
+C.S.slide_on=on;net,C.S.callouts,store.global.bigbrother_live=onet,oc,ost end
 -- (An action Pyreal refuses without its permission passes every test here: the manifest is looked at itself.)
 do local f=assert(io.open(ROOT.."/bigbrother/plugin.toml"));local m=f:read("a");f:close();ok(m:find('"auto.social" =',1,true),"manifest: auto.social, for social.answer and fellowship_quit") end
 print("pass",pass,"fail",fail)

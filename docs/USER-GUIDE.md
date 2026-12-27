@@ -125,6 +125,13 @@ Hide the tab under Settings > Extra Settings once you're set up.
   (Callouts, below).
 - **Use Selected Wand** uses the very staff you picked, also when you carry others by the same name.
 - Fellowship invites Big Brother asked for are accepted by themselves; any other is yours to answer.
+- **Live info:** corrected places, quest timers, callout steps, portals and guide notes come from GitHub by themselves,
+  with no new version and no restart. It is read at login, every few hours (Settings > Updates, as often as it looks
+  for a newer version) and with **Check for Updates**. It's information only, never code, and never turns anything on;
+  it can switch a broken feature off for the versions it's broken in. Your own changes always win: guide entries you
+  edited, callouts whose words or steps you changed, where you said someone stands. Settings > Updates turns it off.
+- **Keep hunting: stop after this many deaths in 10 minutes** (Hunt tab, When you die): 5 to start with, 0 for never.
+  Why hunting stopped stays at the top of the Home tab until you start it again.
 
 ## What's new in 3.6.0
 

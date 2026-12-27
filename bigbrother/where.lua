@@ -111,6 +111,10 @@ function WH.person(name)
 	if at ~= nil then
 		return at, by, full
 	end
+	local okl, l = pcall(function() return require("live").person(name) end)
+	if okl and l ~= nil then
+		return l, WH.DATA, name
+	end
 	local ok, p = pcall(function() return require("places").place(name) end)
 	if ok and p ~= nil then
 		return p, WH.DATA, name

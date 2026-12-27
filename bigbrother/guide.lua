@@ -174,6 +174,11 @@ local function keep()
 	G.changed = true
 	cache, by_id = nil, nil
 end
+-- (The live info changed: made again.)
+function G.refresh()
+	G.changed = true
+	cache, by_id = nil, nil
+end
 function G.reload()
 	mine = nil
 	G.changed = true
@@ -200,12 +205,34 @@ function G.build_all()
 			for k, v in pairs(g) do
 				e[k] = v
 			end
+			-- (The live info over what's shipped, and yours over both.)
+			require("live").over("guide", e)
 			for k, v in pairs(m.edits[g.id] or {}) do
 				e[k] = v ~= false and v or nil
 			end
 			e.edited = m.edits[g.id] ~= nil
 			out[#out + 1] = e
 		end
+	end
+	-- One the live info adds: a key no shipped entry has, with a name and a kind.
+	local have = {}
+	for _, g in ipairs(G.LIST) do
+		have[g.key or ""] = true
+	end
+	local new = {}
+	for key, x in pairs(require("live").data().guide) do
+		if not have[key] and x.name ~= nil and x.kind ~= nil and not m.removed[key] then
+			new[#new + 1] = key
+		end
+	end
+	table.sort(new)
+	for _, key in ipairs(new) do
+		local e = require("live").over("guide", { key = key, id = key, wiki = true })
+		for k, v in pairs(m.edits[key] or {}) do
+			e[k] = v ~= false and v or nil
+		end
+		e.edited = m.edits[key] ~= nil
+		out[#out + 1] = e
 	end
 	for _, g in ipairs(m.added) do
 		local e = {}

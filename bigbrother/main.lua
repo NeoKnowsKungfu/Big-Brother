@@ -612,6 +612,7 @@ local PAGES = {
 				hint("Never in PvP: Conquest bans plugins that act for you in PvP. It does nothing while you're PK or PK Lite, nothing when the target isn't a monster, and nothing for ten minutes after a player hits you. Tank or RynthAI still choose and cast the spells; Big Brother only moves you during the cast, and never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates. The timings are starting points: with Debug logging on, the summary compares slid casts with standing ones so you can tune them.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
+				C.ui_number{ id = "death_limit", text = "Keep hunting: stop after this many deaths in 10 minutes (0: never)", value = tonumber(C.S.death_limit) or 5, min = 0, max = 50, step = 1 },
 				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: then Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
@@ -915,6 +916,9 @@ local PAGES = {
 			ui.row{ ui.choice{ id = "update_every", text = "Check GitHub for a newer Big Brother", options = UP.EVERY_NAMES, value = UP.every_name() },
 				ui.button{ id = "update_check2", text = "Check for Updates Now" } },
 			label("update_words", DIM),
+			ui.toggle{ id = "live_on", text = "Live info: get corrected places, timers, callouts and portals from GitHub without a new version", value = C.S.live_on ~= false,
+				tooltip = "Checked when Big Brother looks for a newer version, and with Check for Updates Now. Information only, never code, and it never turns anything on. What you changed yourself always wins: your guide entries, your callouts' words and steps, where you said someone stands." },
+			label("live_words", DIM),
 			hint("A newer release shows at the top of the Home tab and in the chat, with what to do. Big Brother can't install itself: Update Big Brother on your desktop does that.")),
 	} end },
 }
@@ -1463,8 +1467,10 @@ local lines_shown = nil
 local function refresh()
 	pcall(SUP.show_dafuq)
 	pcall(SUP.show_mules)
-	set("home_update", "text", UP.words())
+	local dead_why, up_words = require("death").stopped_words(), UP.words()
+	set("home_update", "text", dead_why .. ((dead_why ~= "" and up_words ~= "") and " " or "") .. up_words)
 	set("update_words", "text", UP.last_words())
+	set("live_words", "text", require("live").words())
 	set("home_restock", "text", "Restock: " .. R.status)
 	set("home_bank", "text", "Bank: " .. R.bank_status)
 	set("home_fellow", "text", "Fellowship: " .. F.status)
@@ -3509,6 +3515,12 @@ local CLICKS = {
 	end,
 	update_check = function()
 		C.spawn("update", function()
+			local fresh, no_live = require("live").check(true)
+			if fresh == false then
+				C.say("Live info is up to date.")
+			elseif fresh == nil and C.S.live_on ~= false then
+				C.say("%s", no_live)
+			end
 			local tag, why = UP.check(true)
 			if why ~= nil then
 				C.say("%s", why)
@@ -4861,7 +4873,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { death_limit = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5301,6 +5313,9 @@ on_changed = function(e)
 	elseif SETTINGS[id] then
 		C.S[id] = e.value
 		C.save()
+		if id == "live_on" then
+			C.spawn("live", function() require("live").apply() end)
+		end
 		if id == "slide_on" then
 			C.say(e.value and "Slide casting is on: while Tank or RynthAI casts at a monster you slide back and to one side. Never in PvP: it does nothing while you're PK, or when the target isn't a monster." or "Slide casting is off.")
 			if not e.value then
@@ -5684,6 +5699,7 @@ C.spawn("main", function()
 					end)
 				end
 				try("Society", SO.tick)
+				try("Live info", require("live").tick)
 				if os.clock() - (SUP.pa_at or -100) >= 3 then
 					SUP.pa_at = os.clock()
 					try("Pyreal's automation", function()
@@ -5696,6 +5712,7 @@ C.spawn("main", function()
 					SUP.update_asking, SUP.update_at = true, os.time()
 					C.spawn("update", function()
 						pcall(UP.check)
+						pcall(require("live").check)
 						SUP.update_asking = false
 					end)
 				end

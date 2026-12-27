@@ -1,0 +1,17 @@
+# Big Brother's live info: read by Big Brother (3.7.0 and later) from GitHub at login, every few hours and with Check for
+# Updates, and used at once, with no new version. Information only, never code. What a player set themselves wins.
+#
+# One thing a line. Raise `serial` with every change (year month day, then a number for the day), or it isn't taken.
+# A line a version can't use is passed over. tests/t2.lua reads this file and fails on any line it can't.
+#
+#   notice <words said once in chat>
+#   guide <key> <field> = <value>     name note who person reward portal hours level enl words npc spot rates weapon via via_note kind
+#   daily <key> <field> = <value>     the same fields, for the dailies built in
+#   callout <daily key> steps = <steps, ; between>      also: words = a, b     name = ...
+#   npc <Name> = 38.9S 82.6E          or a place indoors or exact: 0xE64E002F 138.30 161.91 20.04
+#   portal <Name>|<from>|<to>|<min>|<max>               a line as Export writes it
+#   off <slide, callouts or uber> <last broken version> <why>
+
+format 1
+serial 2026122701
+notice Live info is working: places, timers and callouts can now be put right without a new version.
