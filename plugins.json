@@ -35,7 +35,6 @@
       ],
       "zip": "com.cyberchrist.bigbrother-3.8.0-beta.2.zip",
       "sha256": "f41c20e534477ed6022eb26e8615cfd5f1ead7b1778ffcb045d9440651dbc1d4",
-      "size": 1457965,
       "notes": "Test update: if you see this version, updating from the Plugins screen works.",
       "released": "2026-12-27"
     },
@@ -68,7 +67,6 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.0-beta.2.zip",
       "sha256": "05c1ad59fae992b857b540aaeb25a65f0faa2c42adb838b83544a31f7c40b5c5",
-      "size": 307933,
       "notes": "Test update: if you see this version, updating from the Plugins screen works.",
       "released": "2026-12-27"
     }
