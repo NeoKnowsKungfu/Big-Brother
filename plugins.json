@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.0-beta.2",
+      "version": "3.8.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.0-beta.2.zip",
-      "sha256": "f41c20e534477ed6022eb26e8615cfd5f1ead7b1778ffcb045d9440651dbc1d4",
-      "notes": "Test update: if you see this version, updating from the Plugins screen works.",
+      "zip": "com.cyberchrist.bigbrother-3.8.0.zip",
+      "sha256": "92d323a6636a307bd8b812dee0f4c9329677bcdd9dd79d921c63e25da334bd03",
+      "notes": "Uber Bellas callouts, live info, and updates from this screen. See What's New in Big Brother's Settings.",
       "released": "2026-12-27"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.0-beta.2",
+      "version": "0.4.0",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.0-beta.2.zip",
-      "sha256": "05c1ad59fae992b857b540aaeb25a65f0faa2c42adb838b83544a31f7c40b5c5",
-      "notes": "Test update: if you see this version, updating from the Plugins screen works.",
+      "zip": "com.cyberchrist.tank-0.4.0.zip",
+      "sha256": "6d1674ddfa05698224f530d8a790a47eec4b488cbf001bf907ccf0fc866b321f",
+      "notes": "Uber Bellas callouts, live info, and updates from this screen. See What's New in Big Brother's Settings.",
       "released": "2026-12-27"
     }
   ]
