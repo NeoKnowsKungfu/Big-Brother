@@ -33,7 +33,7 @@ end
 PA.ours = {}
 local function held_by_us(st)
 	local h = st and st.holder
-	return type(h) == "table" and (h.plugin == "com.cyberchrist.bigbrother" or h.plugin == "network.dereth.tank")
+	return type(h) == "table" and (h.plugin == "com.cyberchrist.bigbrother" or h.plugin == "com.cyberchrist.tank")
 end
 
 -- The features on now that stop `what` ("tank" or "travel"), not ours: { feature, ... }.

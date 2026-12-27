@@ -15,7 +15,7 @@ Run it again and press U, start Pyreal, open Plugins, and use "Install from File
 files\Tank.zip and files\BigBrother.zip in this folder.
 
 LOOT FILES
-Keep your own .utl files in  %APPDATA%\Pyreal\plugin-data\network.dereth.tank\profiles
+Keep your own .utl files in  %APPDATA%\Pyreal\plugin-data\com.cyberchrist.tank\profiles
 (make the folder if needed). Run a VTank file through "Loot Converter.html" first.
 
 Tank is by the Dereth contributors, with tank-acx-kit's changes (both MIT; the

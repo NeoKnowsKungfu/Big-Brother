@@ -29,7 +29,7 @@ C.S.pyauto_mode = nil; ON.follow = true; SAID = {}
 check("\"Tell me\" (the default): the first press tells and holds off", PA.clear("travel", "the trip") == false and ON.follow == true and SAID[1]:find("again", 1, true))
 check("\"Tell me\": the second press turns it off", PA.clear("travel", "the trip") == true and ON.follow == false)
 C.S.pyauto_mode = PA.OFF
-ON.vitals = true; HOLD.vitals = { plugin = "network.dereth.tank" }
+ON.vitals = true; HOLD.vitals = { plugin = "com.cyberchrist.tank" }
 check("held by Tank: not in the way", #PA.in_the_way("tank") == 0)
 HOLD.vitals = nil; ON = {}
 local snap = PA.snapshot(); automation.set("combat", true); automation.set("combat_roam", true)

@@ -1,3 +1,7 @@
+# 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
+- New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
+- Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.
+- New: when Big Brother has been updated and Tank hasn't, the Home tab says so.
 # 3.7.0: Uber Bellas as a callout; the very staff you pick is the one used (Big Brother 3.7.0, Tank 0.3.0+bb117)
 - New: live info. Big Brother now gets corrected places, quest timers, callout steps, portals and guide notes from GitHub by itself, at login, every few hours and with Check for Updates, and uses them at once: no new version, no restart. It's information only, never code, and never turns anything on; a feature found broken can be switched off for just the versions it's broken in. What you changed yourself always wins. Settings > Updates turns it off.
 - New: Keep hunting: stop after this many deaths in 10 minutes (Hunt tab, When you die). It was a fixed 3; it's 5 to start with, and 0 never stops. When it does stop, it says so again once you're back at the lifestone, and at the top of the Home tab until you start hunting again.

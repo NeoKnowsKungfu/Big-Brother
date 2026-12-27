@@ -939,12 +939,12 @@ do local C=require("core");local lo=C.S.items.taper.low;click("item_lowup_taper"
 fire("ui.changed",{id="item_low_taper",value="30"});ok(C.S.items.taper.low==30,"restock: typed");fire("ui.changed",{id="item_low_taper",value="3a"});ok(C.S.items.taper.low==30,"restock: half typed left alone");fire("ui.changed",{id="item_target_taper",value="0"});ok(C.S.items.taper.target==1,"restock: target at least 1")
 C.S.items.taper.low,C.S.items.taper.target=lo,1001 end
 do local Zz=require("lazy");local t=Zz.task_of('Edric Thane tells you, "Those Dragon Eggs can be found just outside the village, on the souuthern half of the crater."');ok(t and t.monster=="Dragon Egg" and t.count==nil,"lazy: those X can be found");local t2=Zz.task_of('Edric Thane tells you, "Those Black Dragons can be found just outside the village"');ok(t2 and t2.monster=="Black Dragon","lazy: black dragons") end
-do LOG={};fire("chat.line",{kind="system",text="[Plugins] network.dereth.tank was suspended (over its time budget 3 times within a minute). /plugin reload network.dereth.tank starts it again."});pump(400);ok(has("CMD /plugin reload network.dereth.tank") and has("Tank is back"),"tank suspended: reloaded and back: "..table.concat(LOG," | "):sub(1,300)) end
+do LOG={};fire("chat.line",{kind="system",text="[Plugins] com.cyberchrist.tank was suspended (over its time budget 3 times within a minute). /plugin reload com.cyberchrist.tank starts it again."});pump(400);ok(has("CMD /plugin reload com.cyberchrist.tank") and has("Tank is back"),"tank suspended: reloaded and back: "..table.concat(LOG," | "):sub(1,300)) end
 do E.no_mana_way=true;LOG={};pump(10);ok(has("WARNING: your mana is low"),"no way to get mana back: warned");LOG={};pump(10);ok(not has("WARNING: your mana is low"),"once in ten minutes");E.no_mana_way=false end
 do local DQ=require("dafuq");local WD=require("watchdog")
-LOG={};fire("chat.line",{kind="system",text="[Plugins] Tank: stopped: over its time budget: the plugin ran past its time budget (the script caught the error)"});pump(60);ok(has("CMD /plugin reload network.dereth.tank") and has("Tank is back"),"tank stopped past its budget: reloaded: "..table.concat(LOG," | "):sub(1,300))
-ok(WD.command():find("^/plugin reload network%.dereth%.tank "),"the reload names the version: "..WD.command())
-LOG={};E.restart_said="restarted";E.restart_at=os.time();pump(60);ok(has("CMD /plugin reload network.dereth.tank"),"tank's own word that its run was cut off: reloaded");E.restart_said=nil
+LOG={};fire("chat.line",{kind="system",text="[Plugins] Tank: stopped: over its time budget: the plugin ran past its time budget (the script caught the error)"});pump(60);ok(has("CMD /plugin reload com.cyberchrist.tank") and has("Tank is back"),"tank stopped past its budget: reloaded: "..table.concat(LOG," | "):sub(1,300))
+ok(WD.command():find("^/plugin reload com%.cyberchrist%.tank "),"the reload names the version: "..WD.command())
+LOG={};E.restart_said="restarted";E.restart_at=os.time();pump(60);ok(has("CMD /plugin reload com.cyberchrist.tank"),"tank's own word that its run was cut off: reloaded");E.restart_said=nil
 fire("chat.line",{kind="combat_enemy",text="Black Dragon scratches your foot for 11 points of slashing damage!"});fire("chat.line",{kind="magic",text="Critical hit! Bronze Dragon incinerates you for 156 points with Flame Arc VI."});fire("chat.line",{kind="magic",text="Black Dragon burns you for 101 points with Flame Bolt V."});fire("chat.line",{kind="error",text="You don't have enough Mana to cast this spell."});fire("chat.line",{kind="trade",text='[Trade] Bob says, "wts stuff for 99 points"'})
 pump(3);LOG={};die();pump(20);local d=DQ.deaths()[1];ok(d and d.summary[1]:find("Damage taken in the last 45 seconds: 268",1,true) and d.summary[1]:find("Bronze Dragon 156",1,true) and d.summary[1]:find("Black Dragon 112",1,true),"dafuq: who hit you: "..tostring(d and d.summary[1]))
 local txt=table.concat(DQ.text(1),"\n");ok(txt:find("casts without the mana",1,true) and not txt:find("wts stuff",1,true) and txt:find("Flame Arc VI",1,true),"dafuq: the story, chat left out")
@@ -1240,7 +1240,7 @@ local t,u,n=UPx.newest_in(body);ok(t=="v9.0.1" and u:find("v9.0.1",1,true) and n
 local onet=net;net={fetch=function(q) L("FETCH "..tostring(q.url));return P(.3,function() return true,{status=200,body=body} end) end}
 LOG={};task.spawn(function() UPx.check(true) end);pump(20)
 ok(has("FETCH https://api.github.com/repos/NeoKnowsKungfu/Big-Brother/releases") and has("Big Brother 9.0.1 is out") and UPx.behind(),"a newer release is told in chat")
-N("tabs").selected=2;pump(15);ok(N("home_update").text:find("9.0.1 is out",1,true) and N("home_update").text:find("Update Big Brother",1,true),"and on the Home tab: "..tostring(N("home_update").text))
+N("tabs").selected=2;pump(15);ok(N("home_update").text:find("9.0.1 is out",1,true) and N("home_update").text:find("sign-in screen, Plugins, Refresh",1,true),"and on the Home tab: "..tostring(N("home_update").text))
 net={fetch=function() return P(.3,function() return true,{status=403,body="rate"} end) end};task.spawn(function() UPx.check(true) end);pump(10);ok(UPx.status:find("403",1,true),"GitHub refusing is said quietly")
 net=onet;UPx.newest=nil;N("tabs").selected=1;pump(3) end
 do local UPx=require("update");local was=C.S.update_every
@@ -3609,6 +3609,12 @@ get((T1:gsub("2026122801","2026122803")));fire("ui.changed",{id="live_on",value=
 fire("ui.changed",{id="live_on",value=true});pump(4);ok(g("uberbellas").hours==100,"live: on again, what was kept on this PC is used")
 get("format 1\nserial 2026122899\n");G.reload();for i,k in ipairs(Px.list()) do if k.name=="Test Gate" then Px.remove(k) break end end
 C.S.slide_on=on;net,C.S.callouts,store.global.bigbrother_live=onet,oc,ost end
+-- Updated by two buttons on Pyreal's Plugins screen: the one left behind is said.
+do local UP=require("update");local ot,on=C.tank,UP.newest;UP.newest=nil
+C.tank={version=C.TANK_VERSION,mode="stopped"};ok(UP.tank_behind()==nil,"Tank as this Big Brother has it: nothing said")
+C.tank={version="0.3.0+bb117",mode="stopped"};ok(UP.words():find("Update it too",1,true),"an older Tank: said on the Home tab")
+ok(UP.newer("3.8.0","3.8.0-beta.2") and not UP.newer("3.8.0-beta.2","3.8.0") and not UP.newer("3.7.0","3.8.0-beta.1"),"a release comes after its betas");C.tank,UP.newest=ot,on
+local f=assert(io.open(ROOT.."/tank/plugin.toml"));local m=f:read("a");f:close();ok(m:find('id = "'..C.TANK..'"',1,true) and m:find('version = "'..C.TANK_VERSION..'"',1,true),"Tank's id and version are the ones Big Brother calls") end
 -- (An action Pyreal refuses without its permission passes every test here: the manifest is looked at itself.)
 do local f=assert(io.open(ROOT.."/bigbrother/plugin.toml"));local m=f:read("a");f:close();ok(m:find('"auto.social" =',1,true),"manifest: auto.social, for social.answer and fellowship_quit") end
 print("pass",pass,"fail",fail)

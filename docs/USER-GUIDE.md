@@ -119,6 +119,12 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 ---
 
+## What's new in 3.8.0
+
+- **Updates from Pyreal's Plugins screen:** log out to the sign-in screen, open **Plugins**, press **Refresh**, then
+  **Update** by Big Brother and by Tank. Nothing to download and Pyreal stays open. The setup turns this on.
+- Tank's folder is now `plugin-data\com.cyberchrist.tank`. The setup copies your files there and keeps the old folder.
+
 ## What's new in 3.7.0
 
 - **Uber Bellas** is a callout: Big Brother joins the caller's group, goes in, fights and collects the reward
@@ -508,7 +514,7 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 - Attuned items can't be given; they stay in your pack and are named.
 - Salvaging needs a Ust in your pack.
 - Tank's first setup chooses the LootSnob profile when Tank has it, and Tank's own basic profile otherwise.
-- Keep your own .utl files in `%APPDATA%\Pyreal\plugin-data\network.dereth.tank\profiles` (make the folder if
+- Keep your own .utl files in `%APPDATA%\Pyreal\plugin-data\com.cyberchrist.tank\profiles` (make the folder if
   needed). Run a VTank file through the Loot Converter first.
 
 ---
@@ -1156,7 +1162,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 | What | Where |
 |---|---|
 | Big Brother's files (DAFUQ saves, Collect Logs reports, portal exports) | `%APPDATA%\Pyreal\plugin-data\com.cyberchrist.bigbrother` |
-| Tank's files, your loot profiles, Tank's log | `%APPDATA%\Pyreal\plugin-data\network.dereth.tank` (profiles in `profiles`) |
+| Tank's files, your loot profiles, Tank's log | `%APPDATA%\Pyreal\plugin-data\com.cyberchrist.tank` (profiles in `profiles`) |
 | Backups made by the setup | the "Pyreal plugin backups" folder in your user folder |
 
 ---

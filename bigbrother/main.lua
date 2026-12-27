@@ -919,7 +919,7 @@ local PAGES = {
 			ui.toggle{ id = "live_on", text = "Live info: get corrected places, timers, callouts and portals from GitHub without a new version", value = C.S.live_on ~= false,
 				tooltip = "Checked when Big Brother looks for a newer version, and with Check for Updates Now. Information only, never code, and it never turns anything on. What you changed yourself always wins: your guide entries, your callouts' words and steps, where you said someone stands." },
 			label("live_words", DIM),
-			hint("A newer release shows at the top of the Home tab and in the chat, with what to do. Big Brother can't install itself: Update Big Brother on your desktop does that.")),
+			hint("A newer release shows at the top of the Home tab and in the chat, with what to do. Big Brother can't install itself: Pyreal's Plugins screen does (log out to the sign-in screen, Plugins, Refresh, Update by Big Brother and by Tank), or Update Big Brother on your desktop.")),
 	} end },
 }
 

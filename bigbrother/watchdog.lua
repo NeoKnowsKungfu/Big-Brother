@@ -5,7 +5,7 @@
 local C = require("core")
 local WD = {}
 
-local TANK_ID = "network.dereth.tank"
+local TANK_ID = "com.cyberchrist.tank"
 local LIMIT, SPAN, GAP = 6, 600, 20   -- reloads: at most 6 in 10 minutes, and 20 seconds apart
 local reloads = {}
 -- What Tank was last seen doing while it answered: "hunting", "monitoring" or "stopped".
@@ -102,7 +102,7 @@ function WD.seen(st)
 	end
 end
 
--- Pyreal's own lines: "[Plugins] Tank: stopped: over its time budget: ..." and "network.dereth.tank was suspended".
+-- Pyreal's own lines: "[Plugins] Tank: stopped: over its time budget: ..." and "com.cyberchrist.tank was suspended".
 function WD.pyreal_line(t)
 	if string.find(t, TANK_ID .. " was suspended", 1, true) then
 		return "Pyreal suspended it"

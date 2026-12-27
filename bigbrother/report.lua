@@ -278,7 +278,7 @@ function Rp.collect()
 	local name = "big-brother-report-" .. who .. "-" .. os.date("%Y%m%d-%H%M") .. ".txt"
 	files.save_data(name, table.concat(out, "\n") .. "\n")
 	return string.format("Logs collected in %s, in %%APPDATA%%\\Pyreal\\plugin-data\\com.cyberchrist.bigbrother. Send it to CyberChrist on Discord%s.", name,
-		ok and type(log) == "table" and (", with " .. tostring(log.file) .. " from ...\\plugin-data\\network.dereth.tank") or "")
+		ok and type(log) == "table" and (", with " .. tostring(log.file) .. " from ...\\plugin-data\\com.cyberchrist.tank") or "")
 end
 
 return Rp

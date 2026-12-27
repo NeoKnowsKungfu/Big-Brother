@@ -11,7 +11,9 @@ $Root    = Join-Path $env:APPDATA 'Pyreal'
 $Shelf   = Join-Path $Root 'plugin-shelf'
 $Loose   = Join-Path $Root 'plugins'
 $Record  = Join-Path $Shelf 'installed.json'
-$Ids     = @('network.dereth.tank', 'com.cyberchrist.bigbrother')
+$Ids     = @('com.cyberchrist.tank', 'com.cyberchrist.bigbrother')
+# Tank's id before it could update from Pyreal's Plugins screen: taken off the list, its data carried over by the setup.
+$OldIds  = @('network.dereth.tank')
 $Backups = Join-Path $env:USERPROFILE 'Pyreal plugin backups'
 $Backup  = Join-Path $Backups (Get-Date -Format 'yyyy-MM-dd HHmmss')
 $Hints   = Join-Path $Root 'navigation-hints.tsv'
@@ -68,7 +70,7 @@ function Undo-FirstInstaller {
     $n = 0
     if (Test-Path -LiteralPath $Loose) {
         foreach ($d in @(Get-ChildItem -LiteralPath $Loose -Directory)) {
-            if ($Ids -contains (Get-PluginId $d.FullName)) {
+            if (($Ids + $OldIds) -contains (Get-PluginId $d.FullName)) {
                 Copy-Folder $d.FullName (Join-Path $Backup ('plugins\' + $d.Name))
                 Remove-Item -LiteralPath $d.FullName -Recurse -Force
                 Good 'Removed an old copy' $d.FullName
@@ -282,7 +284,7 @@ try {
             $list = ConvertFrom-Json ([IO.File]::ReadAllText($Record))
             foreach ($e in $list) {
                 if ($e -and (('' + $e.release.name) -like '*Big Brother Migration*')) { $oldMigration = $true }
-                if ($e -and ($Ids -notcontains $e.id)) { $entries += (ConvertTo-Json -InputObject $e -Depth 10) }
+                if ($e -and (($Ids + $OldIds) -notcontains $e.id)) { $entries += (ConvertTo-Json -InputObject $e -Depth 10) }
             }
         }
 
@@ -314,7 +316,7 @@ try {
         # Tank's folders for your own loot profiles, routes and metas, made ready, with a shortcut on the desktop,
         # so there's no hunting for where they go. (Tank comes with its own; these are for yours.)
         try {
-            $tankData = Join-Path $Root 'plugin-data\network.dereth.tank'
+            $tankData = Join-Path $Root 'plugin-data\com.cyberchrist.tank'
             foreach ($sub in 'profiles', 'routes', 'metas') {
                 New-Item -ItemType Directory -Path (Join-Path $tankData $sub) -Force | Out-Null
             }
@@ -357,7 +359,7 @@ try {
                         $dest = Join-Path $srv.FullName $pair[1]
                         New-Item -ItemType Directory -Path $dest -Force | Out-Null
                         # Your own, from Tank's folder.
-                        $own = Join-Path $Root ('plugin-data\network.dereth.tank\' + $pair[0])
+                        $own = Join-Path $Root ('plugin-data\com.cyberchrist.tank\' + $pair[0])
                         if (Test-Path -LiteralPath $own) {
                             foreach ($f in Get-ChildItem -LiteralPath $own -File -Filter ('*' + $pair[2])) {
                                 $to = Join-Path $dest $f.Name

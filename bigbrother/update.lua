@@ -69,7 +69,9 @@ function UP.newer(a, b)
 			return x[i] > y[i]
 		end
 	end
-	return false
+	-- (A release comes after its own betas.)
+	local function beta(v) return string.find(tostring(v), "%d%-%a") ~= nil end
+	return beta(b) and not beta(a)
 end
 
 -- The newest release in GitHub's answer that isn't a draft (pre-releases count): its tag, page and notes.
@@ -125,7 +127,7 @@ function UP.check(now)
 		UP.status = string.format("Big Brother %s is out (you have %s).", string.gsub(tag, "^v", ""), C.VERSION)
 		if UP.told ~= tag then
 			UP.told = tag
-			C.say("%s Double-click Update Big Brother on your desktop; when its setup asks, close Pyreal and press I, then start Pyreal again. What's new: %s", UP.status, UP.url or UP.PAGE)
+			C.say("%s Log out to Pyreal's sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. (Or double-click Update Big Brother on your desktop.) What's new: %s", UP.status, UP.url or UP.PAGE)
 			pcall(function() ui.toast(UP.status .. " See the Home tab.", 10) end)
 		end
 	else
@@ -141,9 +143,22 @@ function UP.behind()
 end
 
 -- What the Home tab shows.
+-- Tank is a plugin of its own with an Update button of its own: said when it's behind the one this Big Brother is made
+-- with. Nil when it isn't, or hasn't been heard from.
+function UP.tank_behind()
+	local have = C.tank and C.tank.version
+	if have == nil or not (UP.newer(C.TANK_VERSION, have) or string.find(tostring(have), "^0%.4%.0%-beta") and tostring(have) ~= C.TANK_VERSION) then
+		return nil
+	end
+	return string.format("Tank is %s; this Big Brother is made with %s. Update it too: sign-in screen, Plugins, Refresh, Update by Tank.", tostring(have), C.TANK_VERSION)
+end
 function UP.words()
+	local tank = UP.tank_behind()
+	if tank ~= nil and not UP.behind() then
+		return tank
+	end
 	if UP.behind() then
-		return UP.status .. " To update: double-click Update Big Brother on your desktop; when its setup asks, close Pyreal and press I, then start Pyreal again."
+		return UP.status .. " To update: log out to the sign-in screen, Plugins, Refresh, then Update by Big Brother and by Tank."
 	end
 	return ""
 end

@@ -45,6 +45,7 @@ const (
 )
 
 var colour = false
+var stdin = bufio.NewReader(os.Stdin)
 
 // Text in an ANSI colour, when the console takes colours.
 func paint(code, text string) string {
@@ -65,7 +66,7 @@ const (
 
 func pause() {
 	fmt.Print("\n   " + paint(grey, "Press Enter to close.") + " ")
-	bufio.NewReader(os.Stdin).ReadString('\n')
+	stdin.ReadString('\n')
 }
 
 func help() {
@@ -186,10 +187,9 @@ func main() {
 		fmt.Println("     " + paint(cyan, "[I]") + "  Install or update")
 		fmt.Println("     " + paint(cyan, "[U]") + "  Undo " + paint(grey, "–") + " put your plugins back as they were")
 		fmt.Println()
-		in := bufio.NewReader(os.Stdin)
 		for {
 			fmt.Print("  Close Pyreal first, then press I or U and Enter:  ")
-			line, err := in.ReadString('\n')
+			line, err := stdin.ReadString('\n')
 			line = strings.ToUpper(strings.TrimSpace(line))
 			if line == "I" || line == "" && err == nil {
 				break
@@ -215,6 +215,25 @@ func main() {
 	if err := unpack(dir); err != nil {
 		fail("Couldn't unpack the installer: %v", err)
 	}
+	root := ""
+	if a := os.Getenv("APPDATA"); a != "" {
+		root = filepath.Join(a, "Pyreal")
+	}
+	if !undo && root != "" {
+		for pyrealOpen() {
+			fmt.Print("   " + paint(yellow, "Pyreal is open. Close it, then press Enter here.") + " ")
+			if _, err := stdin.ReadString('\n'); err != nil {
+				fail("Pyreal is open. Close it and run this setup again.")
+			}
+		}
+		n, any, err := moveTank(root)
+		if err != nil {
+			fail("Couldn't carry Tank's settings and files over to its new id (nothing was removed): %v", err)
+		}
+		if any {
+			fmt.Printf("\n   %s  Tank's settings, loot profiles, routes and metas carried over: %d files (the old folder is kept)\n", paint(green, "√"), n)
+		}
+	}
 	args := []string{"-NoProfile", "-ExecutionPolicy", "Bypass", "-File", filepath.Join(dir, "files", "Setup.ps1")}
 	if undo {
 		args = append(args, "-Undo")
@@ -227,6 +246,14 @@ func main() {
 	if err != nil {
 		fmt.Println("   " + paint(grey, "The setup's files (README, the Loot Converter) are in "+dir))
 		fail("Setup didn't finish.")
+	}
+	if url, err := os.ReadFile(filepath.Join(dir, "files", "source.txt")); err == nil && !undo && root != "" {
+		if err := addSource(root, strings.TrimSpace(string(url))); err != nil {
+			fail("Big Brother is installed, but Pyreal's Plugins screen couldn't be set up to update it: %v", err)
+		}
+		dropOldTank(root)
+		fmt.Println("   " + paint(green, "√") + "  From now on Pyreal's Plugins screen (at sign-in) updates Big Brother and Tank")
+		fmt.Println()
 	}
 	help()
 	pause()
