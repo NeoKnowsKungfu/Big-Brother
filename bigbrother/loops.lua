@@ -671,7 +671,7 @@ function L.npc_at(name)
 			C.save()
 		end
 	end
-	-- Yours (Where Things Are) first, then where they were seen, then Big Brother's own spots for them.
+	-- Yours (the Quest Knowledge Base) first, then where they were seen, then Big Brother's own spots for them.
 	local WH = require("where")
 	local at, by = WH.person_known(name)
 	if by == WH.YOU then

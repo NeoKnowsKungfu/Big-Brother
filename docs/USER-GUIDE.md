@@ -147,11 +147,11 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - **Tidier tabs**: each section's help is a small **?** right after its title; rest the pointer on it (or on a switch) for the whole of it.
 - **Pyreal's portal knowledge**: travel uses the portals Pyreal knows (learned by anyone's play on your PC, or published by
   the server), with where each one sends you, alongside Big Brother's own.
-- **Where Things Are** (below, under Conquest): tell Big Brother who gives a quest, who takes it in, where to hunt
+- **Quest Knowledge Base** (below, under Conquest): tell Big Brother who gives a quest, who takes it in, where to hunt
   and where to collect its item; it learns as it goes, and hands a kill task in by itself when it's done.
 - Deposits every 5 minutes (was 90 seconds), and a busy server is tried again 30 seconds later, not 10.
 - Callouts know where to go: a loot step goes to its place first (Darsh), and a callout with no steps of its own is
-  done from Where Things Are.
+  done from the Quest Knowledge Base.
 - **Big Brother's colour** (Settings > Extra Settings): Blue, Red, Green, White, Purple, Orange, Teal, Pink or Gold
   for Big Brother's own look; or its own look off, for Pyreal's usual windows.
 - Sliders follow the pointer when pressed and dragged (they went straight to 100%), with - and + either side and the
@@ -926,8 +926,22 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
-- **Where Things Are** (a button in Dailies, on the Quests tab and in Callouts, for the one selected there): what
-  Big Brother knows of where to go for it, and where you tell it. Four rows:
+- **Quest Knowledge Base** (the **Knowledge Base** button in Dailies, Quests, Callouts and ConQUESTS): everything Big
+  Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.
+  Type a part of a name in **Find**, or choose **Mine** to see only what you've changed. Click one to open it.
+  - **What you change is yours alone.** It stays on this PC, for all your characters on that world. It's never sent,
+    never said in chat, and Collect Logs leaves it out. It's always used before anything else.
+  - **Undo** takes back your last changes, one at a time (20 at most). **Back to Big Brother's** takes everything of
+    yours off the one that's open, except your notes.
+  - **Do It** runs it: its steps, or Lazy Mode for a daily. **New Quest** adds one of your own, named as in Find.
+  - **Steps**: pick what the step does, name who or what (**Use Selected** takes it from the game), choose its place and
+    press **Add Step**. Click a step to change, move or remove it. The first change makes the whole list yours.
+  - **Facts**: level, ENL, how often, what it pays, and what it's about. An empty box goes back to Big Brother's own.
+    The game's own timer, when it gives one, still comes before the hours here.
+  - **My notes**: anything you like. Find looks in them too.
+  - **Kill tasks**: every one you've had, how far along it is and who takes it in.
+
+  **Who and where** has four rows (a person, an item or a monster has one: where it is):
   - **Quest giver** and **Hand in to**: click the NPC in the game and press **Selected NPC Gives It** or
     **Selected NPC Takes It In** (or type their name in the box, standing by them).
   - **Hunt**: stand where its monsters are and press **Hunt Here** (the monster's name in the box, or the
@@ -945,7 +959,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   is counted; at 50000 Big Brother finishes the fight, goes to the one who gave it (Dec Kane, by the Cow
   lifestone), hands it in, and goes back to where you were, hunting again if you were. Turn **Hand in a kill task
   by itself** off to only be told. **Selected NPC Takes This Task** sets who takes one in, **Hand In Now** goes at
-  once. Everyone and everything known is listed at the bottom, to go to or forget.
+  once.
   A callout with no steps of its own and an item to collect is done from these: to the giver if there is one,
   where the item is collected (lying there, or off the corpse), then handed in. A quest script's first talk step
   goes to the Quest giver you set, its last give step to Hand in to, its loot and pickup steps to Collect, its

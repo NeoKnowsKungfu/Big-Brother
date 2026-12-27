@@ -2737,6 +2737,65 @@ local hs=WH.role("daily:hellbovines","hunt").spots;ok(hs[#hs].at.ns==12.5,"where
 fire("ui.clicked",{window="where",id="wh_clear"});pump(1);ok(WH.role("daily:hellbovines","hunt")==nil,"where: Clear Selected Row")
 ok(#WIN.where.wh_tasks.rows>=1 and WIN.where.wh_tasks.rows[1][1]=="Hell Bovines","where: kill tasks listed")
 fire("ui.closed",{window="where"});SEL=nil
+-- 27 Dec: the Quest Knowledge Base.
+do local KB,WWk,LVk=require("kb"),require("wherewin"),require("live");local function kc(id) fire("ui.clicked",{window="where",id=id});pump(3) end;local function kv(id,v) fire("ui.changed",{window="where",id=id,value=v}) end;local W=function(id) return WIN.where[id] end
+ok(#KB.shipped().bad==0 and KB.called("dragon egg")=="Dragon's Egg","kb: every line of knowledge.txt reads: "..tostring(KB.shipped().bad[1]))
+local osp,oqs=C.S.my_spots,C.S.qs_at;C.S.my_spots,C.S.qs_at=nil,{}
+WWk.words="edric";Qw.chosen=nil;click("daily_where");pump(400)
+local hit=nil;for i,e in ipairs(KB.shown) do if e.key=="edric" then hit=i end end
+ok(WIN.where~=nil and WIN.where.kb_tabs~=nil and hit~=nil,"kb: opens with nothing selected; edric found by name ("..#KB.shown..") "..tostring(WIN.where and WIN.where.title).." "..tostring(hit))
+fire("ui.selected",{window="where",id="kb_list",rows={hit}});pump(2);ok(W("wh_for").text:find("Edric Thane",1,true),"kb: clicked: opened: "..W("wh_for").text)
+kv("kb_find","dragon culling");pump(20);ok(KB.shown[1] and KB.shown[1].name=="Dragon culling","kb: typing looks it up: "..tostring(KB.shown[1] and KB.shown[1].name))
+kv("kb_find","blackmoor");pump(20);kv("kb_find","jawaq ibn");pump(30);local pj=false;for i,e in ipairs(KB.shown) do if e.kind=="person" and e.name=="Jawaq ibn Janath" then pj=i end end;ok(pj,"kb: people of the world's data are found")
+fire("ui.selected",{window="where",id="kb_list",rows={pj}});pump(2);ok(W("wh_roles").rows[1][1]=="They stand" and W("wh_roles").rows[1][4]=="Big Brother's data","kb: a person: where they stand, and whose word")
+LOG={};POS={cell=0x4A2D0011,x=7,y=8,z=9};kc("wh_here");local pa,pb=WH.person("Jawaq ibn Janath");ok(pa.cell==0x4A2D0011 and pb=="you" and W("wh_roles").rows[1][4]=="yours","kb: a person set to where you stand")
+ok(not table.concat(LOG,"|"):find("Knowledge Base",1,true),"kb: what you set isn't said in chat (Collect Logs keeps chat)")
+kc("kb_undo");pa,pb=WH.person("Jawaq ibn Janath");ok(pb=="data","kb: Undo: Big Brother's own again")
+-- A quest of your own: added, steps picked, run by the script runner, found under Mine.
+kv("kb_find","Cow Tipping");pump(20);kc("kb_new");pump(300);ok(W("wh_for").text=="Cow Tipping","kb: New Quest opens it: "..W("wh_for").text)
+kv("kb_s_kind","Talk to");kv("kb_s_a","");LOG={};kc("kb_s_add");ok(has("this step needs who") and QSw.find("Cow Tipping")==nil,"kb: a step with nobody named: asked for")
+SEL=O{id=702,name="Farmer Joe",class="Npc",position={cell=0xAB120055,x=1,y=1,z=1}};kc("kb_s_take");kv("kb_s_at","Where I stand");kc("kb_s_add")
+kv("kb_s_kind","Kill");kv("kb_s_a","Cow");kv("kb_s_n",3);kv("kb_s_at","No place");kc("kb_s_add")
+kv("kb_s_kind","Give");kv("kb_s_a","Cow Bell");kv("kb_s_b","Farmer Joe");kc("kb_s_add")
+local cs=QSw.find("Cow Tipping");ok(cs and #cs.steps==3 and cs.steps[1].op=="talk" and cs.steps[1].a=="Farmer Joe" and cs.steps[1].at.cell==0x4A2D0011 and cs.steps[2].n==3 and cs.steps[3].b=="Farmer Joe","kb: its steps are a quest script: "..tostring(cs and #cs.steps))
+ok(#W("kb_steps").rows==3 and W("kb_steps").rows[2][2]=="Kill 3 Cow","kb: shown in plain words: "..tostring(W("kb_steps").rows[2][2]))
+fire("ui.selected",{window="where",id="kb_steps",rows={3}});kc("kb_s_up");cs=QSw.find("Cow Tipping");ok(cs.steps[2].op=="give" and cs.steps[3].op=="kill","kb: a step moved up")
+fire("ui.selected",{window="where",id="kb_steps",rows={1}});kv("kb_s_a","Farmer Jane");kc("kb_s_set");cs=QSw.find("Cow Tipping");ok(cs.steps[1].a=="Farmer Jane" and cs.steps[1].at.cell==0x4A2D0011,"kb: a step changed keeps its place")
+fire("ui.selected",{window="where",id="kb_steps",rows={3}});kc("kb_s_del");ok(#QSw.find("Cow Tipping").steps==2,"kb: a step removed");kc("kb_undo");ok(#QSw.find("Cow Tipping").steps==3,"kb: and undone")
+ok(not QSw.find("Cow Tipping").steps[1].line:find("0x",1,true) and QSw.find("Cow Tipping").steps[1].at~=nil,"kb: a step of yours is logged without its place: "..QSw.find("Cow Tipping").steps[1].line)
+ok(QSw.all()["Cow Tipping"]~=nil,"kb: known to loops and callouts by its title")
+local ran=nil;local orun=QSw.run;QSw.run=function(sc) ran=sc;return true end;kc("kb_do");QSw.run=orun;ok(ran and ran.name=="Cow Tipping","kb: Do It runs it")
+-- Notes: yours, kept, found, never in the report or chat.
+LOG={};kv("kb_notes","secret: the bell is behind the barn");pump(8);ok(KB.notes("quest:Cow Tipping"):find("barn",1,true) and store.world.bigbrother_where.jobs["quest:Cow Tipping"].notes~=nil,"kb: notes kept as you type")
+kv("kb_find","behind the barn");pump(20);ok(KB.shown[1] and KB.shown[1].name=="Cow Tipping","kb: found by your own notes")
+kv("kb_find","");kv("kb_filter","Mine");pump(200);local mine={};for _,e in ipairs(KB.shown) do mine[e.name]=true end;ok(mine["Cow Tipping"] and not mine["Dragon culling"],"kb: Mine lists only what you changed")
+kv("kb_filter","Everything")
+-- A shipped script changed: yours, then Big Brother's again; its notes stay.
+local shippedn=#QSw.find("Pincer: Eviscerator Pincer").steps;WWk.open(WWk.for_quest("Pincer: Eviscerator Pincer"));pump(2);kv("kb_notes","mine");fire("ui.selected",{window="where",id="kb_steps",rows={1}});kc("kb_s_del")
+ok(#QSw.find("Pincer: Eviscerator Pincer").steps==shippedn-1 and W("kb_whose").text=="These are your steps.","kb: Big Brother's steps changed: yours")
+kc("kb_restore");ok(#QSw.find("Pincer: Eviscerator Pincer").steps==shippedn and KB.notes("quest:Pincer: Eviscerator Pincer")=="mine","kb: Back to Big Brother's: its steps again, your notes kept")
+-- Facts: a guide entry's, a daily's hours; the same again isn't yours; blank goes back.
+local g=require("guide").by("dragons");WWk.open(WWk.for_entry({kind="daily",name=g.name,jk="daily:dragons",key="dragons",guide=g.id}));pump(2)
+ok(W("kb_f_level").value=="35","kb: the facts as they stand: level "..tostring(W("kb_f_level").value))
+kc("kb_f_save");ok(KB.fact("daily:dragons","level")==nil,"kb: saved unchanged: nothing of yours")
+kv("kb_f_level","50");kv("kb_f_hours","6");kc("kb_f_save");ok(require("guide").by("dragons").level==50 and Qw.find("dragons").hours==6,"kb: level and hours of yours used by the guide and the dailies")
+kc("kb_f_save");ok(require("guide").by("dragons").level==50,"kb: saved again: still yours")
+kv("kb_f_level","");kv("kb_f_hours","soon");LOG={};kc("kb_f_save");pump(20);ok(require("guide").by("dragons").level==35 and has("has to be a number") and Qw.find("dragons").hours==6,"kb: blank: Big Brother's own; words where a number goes: left "..tostring(require("guide").by("dragons").level).." "..tostring(Qw.find("dragons").hours).." "..table.concat(LOG,"|"):sub(1,200))
+kc("kb_restore");ok(Qw.find("dragons").hours==20,"kb: back to 20 hours")
+-- What Big Brother comes with, by the live info: under yours and what's seen.
+local d,why=LVk.parse("format 1\nserial 2026122799\nknow daily:edric :: hunt = Dragon's Egg @ 13.2N 65.1E\nknow quest:Cow Hunt :: steps = talk Farmer Joe; kill Cow x 2\nknow daily:edric :: giver = Edric Thane @ 12.0N 64.0E\nknow nonsense\ncalled Frost Things = Frost Thing\n")
+ok(d and d.know["daily:edric"].hunt.what=="Dragon's Egg" and d.called["frost thing"]=="Frost Thing" and #d.skipped==1,"kb: the live info takes know and called lines: "..tostring(why))
+local old=LVk.data;LVk.data=function() return d end;KB.touch()
+local hr=WH.role({"daily:edric"},"hunt");ok(hr and hr.what=="Dragon's Egg" and WH.role_place(hr,"hunt").ns==13.2,"kb: used where nothing better is known");ok(QSw.find("Cow Hunt")~=nil and QSw.all()["Cow Hunt"]~=nil,"kb: a quest script by live info")
+WH.set_person("Edric Thane",{cell=0xAB120077,x=1,y=1,z=1},"seen");local ga,gb=WH.role_place(WH.role({"daily:edric"},"giver"),"giver");ok(ga.cell==0xAB120077 and gb=="seen","kb: what the game showed is over what came with it")
+WH.set_role("daily:edric","hunt",{at={cell=0xAB120078,x=1,y=1,z=1},what="Bronze Dragon"});ok(WH.role({"daily:edric"},"hunt").what=="Bronze Dragon","kb: and yours over all")
+LVk.data=old;KB.touch()
+-- Collect Logs: how many places are yours, not where.
+C.S.my_spots={["cow"]={{cell=0xAB12DEAD,x=1,y=2,z=3}}};ok(KB.is_mine({kind="monster",name="Cow"}),"kb: a monster's spots")
+do local ow,txt=files.save_data,nil;files.save_data=function(n,t) txt=t;return true end;C.spawn("rep",function() pcall(require("report").collect) end);pump(60);files.save_data=ow
+ok(txt~=nil and txt:find("my_spots = 1 of the player's own",1,true) and not txt:find("barn",1,true) and not txt:lower():find("ab12dead",1,true) and not txt:find("Farmer Jane",1,true),"kb: Collect Logs has none of your places, steps or notes "..tostring(txt and #txt)) end
+C.S.my_spots,C.S.qs_at=osp,oqs;POS=nil;WWk.words="";WWk.job=nil;fire("ui.closed",{window="where"});SEL=nil end
+for _,k in ipairs({"kill_first","task_names","ess_capped"}) do local f=false;for _,x in ipairs(C.KEPT) do f=f or x==k end;ok(f,"kept from one login to the next: "..k) end
 game.world.find,game.selection,QSw.DO.go,QSw.DO.talk=ofind,osel,ogo,otalk;store.world.bigbrother_where=nil;WH.reset();WH.pending=nil end
 -- 25 Dec, Tusker Cavern: the Goldenback tusk's hunting spot was the Surface portal's own, so every walk there went
 -- through it and out of the dungeon; nothing noticed; and the watchdog's nudge (a walk back) counted as progress, so
@@ -3172,7 +3231,7 @@ do local h=hitof(mw,"tabs","tab",hunt_i);print("TABHIT",hunt_i,h and h.x,h and h
   end end
  -- Where Things Are, drawn.
  do require("quests").chosen="hellbovines";click("daily_where");pump(8);local ww=BUt.wins.where;ok(ww and ww.open and IMt.has(ww.num),"drawn windows: Where Things Are drawn")
-  if ww and os.getenv("WINDUMP") then dumpw(ww,os.getenv("WINDUMP").."/where.bin") end;fire("ui.closed",{window="where"});pump(2) end
+  if ww and os.getenv("WINDUMP") then local WWd=require("wherewin");C.S.my_spots=C.S.my_spots or {};WWd.words="tusk";WWd.open(WWd.for_quest("Pincer: Eviscerator Pincer"));WWd.search();pump(400);for i,g in ipairs(ww.nodes.kb_tabs.children) do local h=hitof(ww,"kb_tabs","tab",i);if h then press(ww,h) end;pump(3);dumpw(ww,os.getenv("WINDUMP").."/kb-"..i..".bin") end end;fire("ui.closed",{window="where"});pump(2) end
  -- 25 Dec: Big Brother's colour (Settings > Extra Settings), as RynthAI lets you choose its own.
  do local DRc=require("draw");local blue={DRc.COL.blue[1],DRc.COL.blue[2],DRc.COL.blue[3]}
   ok(N("bb_color") and #N("bb_color").options>=6,"colours: a choice of Big Brother's colour")

@@ -27,7 +27,7 @@
 --                                        place: not /ls)
 --   wait <seconds>
 -- Items are matched by part of their name ("Letter of Introduction" finds "Radiant Blood Letter of Introduction").
--- Where Things Are (where.lua) comes first for every place: where you said someone stands, or an item is collected,
+-- the Quest Knowledge Base (where.lua) comes first for every place: where you said someone stands, or an item is collected,
 -- or a quest's giver, hand-in, hunt or collect is; then where Big Brother saw them in the game; then the step's own
 -- `@ place` and places.txt.
 -- Where a script is up to is kept, so it carries on from there; Start Over goes back to its first step.
@@ -97,6 +97,7 @@ function QS.parse_step(line)
 	end
 	return s
 end
+local all_made = nil -- QS.all's, with the knowledge base's steps
 function QS.load(text)
 	text = text or files.package("questdata/scripts.txt") or ""
 	local out, cur = {}, nil
@@ -116,7 +117,7 @@ function QS.load(text)
 			end
 		end
 	end
-	scripts = out
+	scripts, all_made = out, nil
 	QS.scripts_ready = true
 	return out
 end
@@ -124,6 +125,12 @@ end
 -- quest of more than one way (`way`).
 function QS.find(title, way)
 	scripts = scripts or QS.load()
+	-- (Steps you wrote in the Quest Knowledge Base, or that came with it, over the script's own.)
+	local KB = require("kb")
+	local made = way ~= nil and KB.script(title .. " / " .. way) or KB.script(title)
+	if made ~= nil then
+		return made
+	end
 	if way ~= nil and scripts[title .. " / " .. way] ~= nil then
 		return scripts[title .. " / " .. way]
 	end
@@ -131,10 +138,27 @@ function QS.find(title, way)
 end
 function QS.all()
 	scripts = scripts or QS.load()
-	return scripts
+	if all_made == nil then
+		local KB = require("kb")
+		local titles = KB.titles()
+		all_made = scripts
+		if next(titles) ~= nil then
+			all_made = {}
+			for name, sc in pairs(scripts) do
+				all_made[name] = sc
+			end
+			for title in pairs(titles) do
+				all_made[title] = KB.script(title) or all_made[title]
+			end
+		end
+	end
+	return all_made
+end
+local items_of = nil
+function QS.kb_changed()
+	all_made, items_of = nil, nil
 end
 -- Whether an item is one a script collects or loots (so where you take it by hand is learned too).
-local items_of = nil
 function QS.is_item(name)
 	if items_of == nil then
 		items_of = {}
@@ -1261,7 +1285,7 @@ function QS.inside_of_any(at)
 end
 
 local collect_at, collect_body
--- Where an item came into your pack last time, as Where Things Are keeps it (seen, or yours), by its exact name:
+-- Where an item came into your pack last time, as the Quest Knowledge Base keeps it (seen, or yours), by its exact name:
 -- in the same dungeon as the step's own spot, or nil.
 local function learned_spot(item, at)
 	local WH = require("where")
@@ -1609,7 +1633,7 @@ loot_step = function(s)
 	end
 	-- The corpse in sight, however far (26 Dec: from the lifestone by Aimaru Fort, Darshmaul's corpse is in the fort
 	-- 150 m off; Big Brother walked for the fort gate's coordinates and gave up on the way, though the corpse was
-	-- right there to path to): straight to it. Else to where the item was taken last time (Where Things Are learns
+	-- right there to path to): straight to it. Else to where the item was taken last time (the Quest Knowledge Base learns
 	-- it, by hand too), else to the step's place.
 	local SIGHT = QS.LOOT_SIGHT
 	if names ~= nil and s.at ~= nil and a_corpse(SIGHT) == nil then
@@ -1676,7 +1700,7 @@ loot_step = function(s)
 	end
 	return false, "couldn't take " .. s.a
 end
--- An item collected: where it was is seen (Where Things Are), unless you set its place yourself.
+-- An item collected: where it was is seen (the Quest Knowledge Base), unless you set its place yourself.
 took = function(s)
 	if QS.in_pack(s.a) ~= nil then
 		local WH = require("where")
@@ -1862,7 +1886,7 @@ end
 -- not by corpses: every monster there is fought (a task counts several kinds, as the Rynthid Rare Boss task's
 -- Berserkers, Ravagers and Aspects). Done at once if the game already said that task was done since its giver gave it
 -- (the talk step just before). No count from the game in QS.TASK_SILENT seconds: given up (the task wasn't given,
--- or on its timer). An hour at most. The script hands it in itself (Where Things Are's own hand-in is let go).
+-- or on its timer). An hour at most. The script hands it in itself (the Quest Knowledge Base's own hand-in is let go).
 QS.TASK_SILENT, QS.TASK_MOST = 600, 3600
 local function task_words(a)
 	local out = {}
@@ -1936,7 +1960,7 @@ function DO.task(s)
 	T().ask("bb_do", { what = "monitor" })
 	QS.hunting = false
 	if t.done then
-		-- (Handed in by the script's next step, not again by Where Things Are.)
+		-- (Handed in by the script's next step, not again by the Quest Knowledge Base.)
 		pcall(function()
 			local WH = require("where")
 			if WH.pending ~= nil and task_named(words, WH.pending.many or WH.pending.monster) then
@@ -2096,7 +2120,7 @@ local function resolve(sc, s)
 end
 QS.resolve = resolve
 
--- A step with Where Things Are's places (where.lua): the quest's own roles first (`keys`: the job's, then the
+-- A step with the Quest Knowledge Base's places (where.lua): the quest's own roles first (`keys`: the job's, then the
 -- quest's), then where its NPC or item is known by name (yours, then seen), then the step's own `@ place`.
 --   giver: the script's first talk step goes to them; turnin: its last give step; collect: its loot, pickup and
 --   grab steps (of the role's item, or every one when it names none); hunt: its kill and collect steps.

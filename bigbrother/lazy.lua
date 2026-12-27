@@ -64,10 +64,9 @@ function Z.same(a, b)
 end
 -- What the monster is really called, when its NPC calls it something else: as learned from the game's own count, as
 -- known here, or as one in sight is named; else as told.
-Z.REAL = { ["dragon egg"] = "Dragon's Egg" }
 function Z.real(name)
 	local p = Z.plain(name)
-	local known = type(C.S.task_names) == "table" and C.S.task_names[p] or Z.REAL[p]
+	local known = type(C.S.task_names) == "table" and C.S.task_names[p] or require("kb").called(p)
 	if known ~= nil then
 		return known
 	end
@@ -397,7 +396,7 @@ local function talk(Q, e, mine)
 	return #said > 0 and said or heard
 end
 
--- The daily as handed in: to its hand-in NPC when one is set (Where Things Are), else to who gave it.
+-- The daily as handed in: to its hand-in NPC when one is set (the Quest Knowledge Base), else to who gave it.
 function Z.hand_entry(e)
 	local t = e and e.turnin
 	if t == nil or (t.name or "") == "" then
@@ -736,6 +735,13 @@ function Z.start(Q, e, again)
 		if Z.task == nil and kept ~= nil and kept.key == e.key and os.time() - (kept.at or 0) < Z.KEEP_TASK then
 			Z.task = { monster = kept.monster, many = kept.many or kept.monster }
 		end
+		-- (He didn't say, but the knowledge base does: what's hunted for it.)
+		if Z.task == nil then
+			local h = require("where").role({ require("where").job_key("daily", e.key) }, "hunt")
+			if h ~= nil and (h.what or "") ~= "" then
+				Z.task = { monster = h.what, many = h.what }
+			end
+		end
 		if Z.task ~= nil then
 			Z.task.monster = Z.real(Z.task.monster)
 			C.info("Lazy Mode: %s.", Z.first_words((Z.task.count ~= nil and (Z.task.count .. " ") or "") .. Z.task.many))
@@ -860,7 +866,7 @@ function Z.start(Q, e, again)
 		task.sleep(5000)
 		T.ask("bb_do", { what = "stop" })
 		task.sleep(1000)
-		-- 3. Handed in: to whom you said it's handed in to (Where Things Are), else its giver.
+		-- 3. Handed in: to whom you said it's handed in to (the Quest Knowledge Base), else its giver.
 		Z.say("Handing the task in")
 		said, why = talk(Q, Z.hand_entry(e), mine)
 		if stopped(mine) then

@@ -1,9 +1,14 @@
--- The Where Things Are window: what Big Brother knows of where to go for a daily, a quest or a callout, and where
--- you tell it (where.lua keeps it all). Opened from Dailies, the Quests tab and Callouts with what's selected there.
+-- The Quest Knowledge Base window: look anything up (a quest, a daily, a person, an item, a monster), see what Big
+-- Brother knows of it, and change any of it for yourself (kb.lua and where.lua keep it all). Opened from Dailies, the
+-- Quests tab, the ConQUESTS guide and Callouts with what's selected there, or by itself.
+-- What you set is said in this window only, never in chat: Collect Logs keeps the chat's words, and places are yours.
 
 local C = require("core")
 local WH = require("where")
-local WW = { job = nil, row = nil, task_row = nil, person_row = nil, typed = "", picking = nil }
+local KB = require("kb")
+local WW = { job = nil, row = nil, task_row = nil, typed = "", picking = nil, words = "", filter = KB.FILTERS[1], tab = 1,
+	step = nil, sk = KB.STEPS[1][1], sa = "", sb = "", sn = 1, sat = "No place", facts = {} }
+WW.PLACES = { "No place", "Where I stand", "Keep its place" }
 
 local DIM, ACCENT, GOOD, WARN = "#A8A29A", "#8FC7F0", "#9BD49B", "#E8B04A"
 local win = nil
@@ -51,11 +56,29 @@ function WW.for_daily(e)
 	if m ~= nil and #monsters == 0 then
 		monsters[1] = m
 	end
-	return { key = WH.job_key("daily", e.key), label = e.name, items = items, monsters = monsters, entry = e }
+	return { key = WH.job_key("daily", e.key), label = e.name, items = items, monsters = monsters, entry = e, kind = "daily", title = e.name }
 end
 function WW.for_quest(title)
 	local items, monsters = named_in(require("qscript").find(title))
-	return { key = WH.job_key("quest", title), label = title, items = items, monsters = monsters }
+	return { key = WH.job_key("quest", (string.match(title, "^(.-) / ") or title)), label = title, items = items, monsters = monsters, kind = "quest", title = title }
+end
+-- One of the list's (kb.lua's entries).
+function WW.for_entry(e)
+	if e == nil then
+		return nil
+	end
+	local j = nil
+	if e.kind == "daily" or e.kind == "guide" then
+		local d = require("quests").find(e.key)
+		local g = d == nil and e.guide ~= nil and require("guide").by(e.guide) or nil
+		j = WW.for_daily(d or { key = e.key, name = e.name, person = g and g.person, who = g and g.who, npc = g and g.npc })
+	elseif e.kind == "quest" then
+		j = WW.for_quest(e.script_name or e.name)
+	else
+		j = { key = e.jk, label = e.name, items = {}, monsters = {}, title = e.name }
+	end
+	j.kind, j.of = e.kind, e
+	return j
 end
 function WW.for_callout(r)
 	local CO = require("callouts")
@@ -69,36 +92,173 @@ function WW.for_callout(r)
 		end
 	end
 	local items, monsters = named_in(sc)
-	return { key = CO.job_key(r), label = "Callout: " .. tostring(r.name) .. " (" .. CO.what(r) .. ")", items = items, monsters = monsters }
+	return { key = CO.job_key(r), label = "Callout: " .. tostring(r.name) .. " (" .. CO.what(r) .. ")", items = items, monsters = monsters, kind = "callout",
+		title = sc and sc.name or nil }
 end
 
 -- The rows ------------------------------------------------------------------------------------------------
 
+local ONE = { person = "They stand", item = "Collected", monster = "Hunted" }
+-- A person's, an item's or a monster's own place: where, whose word, and how many (a monster's spots).
+local function own_place()
+	local j = WW.job
+	if j.kind == "person" then
+		local at, by = WH.person(j.title)
+		return at, by, 1
+	elseif j.kind == "item" then
+		local at, by = WH.item_spot(j.title)
+		return at, by, 1
+	end
+	local list = require("qscript").my_spots(j.title)
+	return list[#list], #list > 0 and WH.YOU or nil, #list
+end
+-- A role as it stands: who or what, where, whose word, how many places. Set, or else as the quest's own steps say it.
+local function role_now(role)
+	local j = WW.job
+	local r = WH.role({ j.key }, role)
+	local at, by = WH.role_place(r, role)
+	local what = r and (r.name or r.what) or nil
+	local n = r and r.spots and #r.spots or 0
+	if r == nil and role == "giver" and j.entry ~= nil and (j.entry.person or j.entry.who or "") ~= "" then
+		return j.entry.person or j.entry.who, j.entry.npc, WH.DATA, 0
+	end
+	local QS = require("qscript")
+	local sc = j.title ~= nil and QS.find(j.title) or nil
+	local step = nil
+	for _, st in ipairs(sc and sc.steps or {}) do
+		if role == "giver" and st.op == "talk" and step == nil or role == "turnin" and st.op == "give"
+			or role == "hunt" and (st.op == "kill" or st.op == "collect") and step == nil
+			or role == "collect" and (st.op == "loot" or st.op == "pickup" or st.op == "grab" or st.op == "collect") and step == nil then
+			step = st
+		end
+	end
+	if step ~= nil then
+		local name = (role == "turnin" and step.b) or (role == "hunt" and step.op == "collect" and step.b) or step.a
+		what = what or name
+		if at == nil then
+			local whose = sc.yours and WH.YOU or WH.DATA
+			if role == "giver" or role == "turnin" then
+				at, by = WH.person_known(name or "")
+				if at == nil then
+					at, by = step.at, step.at and whose or nil
+				end
+				if at == nil then
+					at, by = WH.person(name or "")
+				end
+			elseif role == "hunt" then
+				local spots, known = QS.spots_for(name or "", step.at, step.op == "collect" and step.a or nil)
+				if known or step.at ~= nil then
+					at, by, n = known and spots[1] or step.at, whose, known and #spots or 0
+				end
+			elseif step.op ~= "collect" then
+				at, by = WH.item_spot(name or "")
+				if at == nil then
+					at, by = step.at, step.at and whose or nil
+				end
+			end
+		end
+	end
+	return what or (role == "hunt" and j.monsters[1]) or (role == "collect" and j.items[1]) or nil, at, by, n
+end
 local function role_rows()
 	local j = WW.job
 	if j == nil then
-		return { { "", "Open this from Dailies, the Quests tab or Callouts, with one selected there.", "", "" } }
+		return { { "", "Find something above and click it.", "", "" } }
+	end
+	if ONE[j.kind] ~= nil then
+		local at, by, n = own_place()
+		return { { ONE[j.kind], j.title .. (n > 1 and string.format("  (%d spots)", n) or ""), at and WH.words(at) or "not set", at and by_words(by) or "-" } }
 	end
 	local rows = {}
 	for _, role in ipairs(WH.ROLES) do
-		local r = WH.role({ j.key }, role)
-		local at, by = WH.role_place(r, role)
-		local what = "-"
-		if role == "giver" or role == "turnin" then
-			what = r and r.name or "-"
-			if r == nil and role == "giver" and j.entry ~= nil and (j.entry.person or j.entry.who or "") ~= "" then
-				what = (j.entry.person or j.entry.who) .. "  (the list's)"
-				at = j.entry.npc
-				by = WH.DATA
-			end
-		else
-			local n = r and r.spots and #r.spots or 0
-			what = (r and r.what or (role == "hunt" and j.monsters[1]) or (role == "collect" and j.items[1]) or "-")
-				.. (n > 1 and string.format("  (%d spots)", n) or "")
-		end
-		rows[#rows + 1] = { WH.ROLE_WORDS[role], what, at and WH.words(at) or "not set", at and by_words(by) or "-" }
+		local what, at, by, n = role_now(role)
+		rows[#rows + 1] = { WH.ROLE_WORDS[role], (what or "-") .. ((n or 0) > 1 and string.format("  (%d spots)", n) or ""),
+			at and WH.words(at) or (role == "collect" and what ~= nil and "off what's hunted") or "not set", at and by_words(by) or "-" }
 	end
 	return rows
+end
+local function found_rows()
+	local rows = {}
+	for _, e in ipairs(KB.shown) do
+		rows[#rows + 1] = { e.name, KB.KIND_WORDS[e.kind] or "", KB.is_mine(e) and "changed by you" or "" }
+	end
+	if #rows == 0 then
+		rows[1] = { WW.searching and "Looking..." or "Nothing by that name. New Quest adds it.", "", "" }
+	end
+	return rows
+end
+-- The steps of what's open: the script (yours, or Big Brother's), or nil.
+local function script()
+	local j = WW.job
+	return j ~= nil and j.title ~= nil and ONE[j.kind] == nil and require("qscript").find(j.title) or nil
+end
+local function step_rows()
+	local sc = script()
+	local rows = {}
+	for i, st in ipairs(sc and sc.steps or {}) do
+		local w, at = KB.step_words(st)
+		rows[#rows + 1] = { tostring(i), w, at }
+	end
+	if #rows == 0 then
+		rows[1] = { "", WW.job == nil and "Find something above and click it." or ONE[WW.job.kind] and "Only quests, dailies and guide entries have steps." or "No steps yet: Lazy Mode does it from the places alone. Add the first below.", "" }
+	end
+	return rows
+end
+-- A fact as it stands; `plain`: without yours.
+local function stock(field, plain)
+	local j = WW.job
+	local v = nil
+	if plain then
+		v = KB.base_role(j.key, field)
+	else
+		v = KB.fact(j.key, field)
+	end
+	if v ~= nil then
+		return v
+	end
+	local e = j.of
+	local q = e and e.retail
+	local g = e and e.guide and require("guide").by(e.guide) or nil
+	if plain and g ~= nil and g.own ~= nil and g.own[field] ~= nil then
+		return g.own[field] or nil
+	elseif g ~= nil and g[field] ~= nil then
+		return g[field]
+	elseif j.entry ~= nil and field == "hours" then
+		for _, k in ipairs(require("quests").KNOWN) do
+			if k.key == j.entry.key then
+				return k.hours or 20
+			end
+		end
+		return 20
+	elseif q ~= nil then
+		return field == "level" and q.level > 0 and q.level or field == "hours" and q.timer > 0 and q.timer or field == "reward" and q.reward or nil
+	end
+	return nil
+end
+local FACT_ROWS = { { "level", "Level" }, { "enl", "ENL" }, { "hours", "Every (hours)" }, { "reward", "Pays" }, { "note", "About it" } }
+local function about()
+	local j = WW.job
+	if j == nil then
+		return ""
+	end
+	local parts = {}
+	for i = 1, 4 do
+		local v = stock(FACT_ROWS[i][1])
+		if v ~= nil and v ~= "" then
+			parts[#parts + 1] = (i == 3 and "every " .. tostring(v) .. " hours") or (FACT_ROWS[i][2] .. " " .. (type(v) == "number" and string.format("%g", v) or tostring(v)))
+		end
+	end
+	return table.concat(parts, "   ")
+end
+local function fill_facts()
+	local j = WW.job
+	WW.facts = {}
+	for _, f in ipairs(FACT_ROWS) do
+		local v = j ~= nil and ONE[j.kind] == nil and stock(f[1]) or nil
+		WW.facts[f[1]] = v ~= nil and (type(v) == "number" and string.format("%g", v) or tostring(v)) or ""
+		put("kb_f_" .. f[1], "value", WW.facts[f[1]])
+	end
+	put("kb_notes", "value", j ~= nil and KB.notes(j.key) or "")
 end
 local function task_rows()
 	local rows = {}
@@ -117,43 +277,65 @@ local function task_rows()
 	end
 	return rows
 end
-local function people_rows()
-	local rows = {}
-	WW.people_list = {}
-	for _, p in ipairs(WH.people()) do
-		WW.people_list[#WW.people_list + 1] = { kind = "person", name = p.name, at = p.at }
-		rows[#rows + 1] = { p.name, WH.words(p.at), by_words(p.by) .. (p.seen_at and "  (seen elsewhere too)" or "") }
-	end
-	for _, it in ipairs(WH.items()) do
-		local at, by = WH.item_spot(it.name)
-		WW.people_list[#WW.people_list + 1] = { kind = "item", name = it.name, at = at }
-		rows[#rows + 1] = { "Item: " .. it.name, at and WH.words(at) or "not known", by_words(by) }
-	end
-	if #rows == 0 then
-		rows[1] = { "Nothing yet: whoever talks to you, and what you collect, is kept here.", "", "" }
-	end
-	return rows
-end
-
 function WW.refresh()
 	if win == nil then
 		return
 	end
-	put("wh_for", "text", WW.job and ("For: " .. tostring(WW.job.label)) or "For: nothing selected")
+	local last = KB.last()
+	put("wh_for", "text", WW.job and tostring(WW.job.label) or "Nothing selected")
+	put("kb_about", "text", about())
+	put("kb_list", "rows", found_rows())
+	put("kb_more", "text", KB.more > 0 and string.format("%d more: type more of the name.", KB.more) or "")
 	put("wh_roles", "rows", role_rows())
+	put("kb_steps", "rows", step_rows())
+	put("kb_whose", "text", (function()
+		local sc = script()
+		return sc == nil and "" or sc.yours and "These are your steps." or "Big Brother's steps. Change any and they become yours."
+	end)())
 	put("wh_tasks", "rows", task_rows())
-	put("wh_people", "rows", people_rows())
-	put("wh_note", "text", WW.note or "Select a row, then set it. Yours is used first, then what Big Brother saw in the game, then its own data.")
-	WH.changed = false
+	put("wh_note", "text", WW.note or "What you change here is yours alone: it stays on this PC and is always used first.")
+	put("kb_undo", "text", last and ("Undo: " .. (#last > 40 and string.sub(last, 1, 40) .. "..." or last)) or "Undo")
+	WH.changed, KB.changed = false, false
 end
 
-function WW.open(job)
-	if job ~= nil then
-		WW.job, WW.row = job, nil
+local function save_notes()
+	if WW.notes_at ~= nil then
+		WW.notes_at = nil
+		WH.save()
 	end
-	WW.note = nil
+end
+local function open_job(job)
+	save_notes()
+	WW.job, WW.row, WW.step, WW.note, WW.typed = job, nil, nil, nil, ""
+	put("wh_name", "value", "")
+	-- (A person's or an item's one row needs no picking.)
+	if job ~= nil and ONE[job.kind] ~= nil then
+		WW.row = 1
+	end
+	fill_facts()
+	WW.refresh()
+end
+-- Looks for what's typed, in a task; the last asked for wins.
+local function search()
+	WW.search_at = nil
+	WW.asked = (WW.asked or 0) + 1
+	local mine = WW.asked
+	WW.searching = true
+	C.spawn("knowledge", function()
+		KB.search(WW.words, WW.filter)
+		if mine == WW.asked then
+			WW.searching = false
+			WW.refresh()
+		end
+	end)
+end
+WW.search = search
+
+function WW.open(job)
 	if win ~= nil then
-		WW.refresh()
+		if job ~= nil then
+			open_job(job)
+		end
 		win:show()
 		return
 	end
@@ -164,37 +346,60 @@ function WW.open(job)
 		end
 		return ui.row(r)
 	end
-	win = C.ui_window{ id = "where", title = "Where Things Are", width = 118, height = 52, resizable = true,
+	local kinds = {}
+	for i, s in ipairs(KB.STEPS) do
+		kinds[i] = s[1]
+	end
+	win = C.ui_window{ id = "where", title = "Quest Knowledge Base", width = 118, height = 46, resizable = true,
+		ui.row{ ui.input{ id = "kb_find", text = "Find", value = WW.words, grow = 1, placeholder = "a quest, a daily, an NPC, an item, a monster" },
+			ui.choice{ id = "kb_filter", text = "", options = KB.FILTERS, value = WW.filter }, ui.button{ id = "kb_new", text = "New Quest" } },
+		ui.list{ id = "kb_list", columns = { { title = "Name", grow = 1 }, { title = "What", width = 18 }, { title = "", width = 16 } }, rows = {}, height = 8, grow = 1 },
+		ui.label{ id = "kb_more", text = "", color = DIM },
 		ui.label{ id = "wh_for", text = "", color = ACCENT },
-		ui.list{ id = "wh_roles", columns = { { title = "", width = 12 }, { title = "Who or what", grow = 1 }, { title = "Where", width = 22 }, { title = "From", width = 18 } },
-			rows = {}, height = 4 },
-		ui.row{ ui.input{ id = "wh_name", text = "Name (an NPC, an item or a monster), when none is selected in the game", value = "", grow = 1,
-			placeholder = "Darshmaul's Finger" } },
-		buttons({ "wh_giver", "Selected NPC Gives It" }, { "wh_turnin", "Selected NPC Takes It In" }, { "wh_hunt", "Hunt Here" }, { "wh_collect", "Collect Here" }),
-		buttons({ "wh_here", "Selected Row: Where I Stand" }, { "wh_map", "Selected Row: Next Map Click" }, { "wh_go", "Go There" }, { "wh_clear", "Clear Selected Row" }),
+		ui.label{ id = "kb_about", text = "", color = DIM },
+		ui.tabs{ id = "kb_tabs", selected = WW.tab, grow = 1,
+			ui.group{ title = "Who and where",
+				ui.list{ id = "wh_roles", columns = { { title = "", width = 13 }, { title = "Who or what", grow = 1 }, { title = "Where", width = 22 }, { title = "From", width = 20 } }, rows = {}, height = 4 },
+				ui.input{ id = "wh_name", text = "Name", value = WW.typed, grow = 1, placeholder = "when it isn't selected in the game" },
+				buttons({ "wh_giver", "Selected NPC Gives It" }, { "wh_turnin", "Selected NPC Takes It In" }, { "wh_hunt", "Hunt Here" }, { "wh_collect", "Collect Here" }),
+				buttons({ "wh_here", "Selected Row: Where I Stand" }, { "wh_map", "Selected Row: Next Map Click" }, { "wh_go", "Go There" }, { "wh_clear", "Clear Selected Row" }) },
+			ui.group{ title = "Steps",
+				ui.list{ id = "kb_steps", columns = { { title = "", width = 4 }, { title = "Step", grow = 1 }, { title = "Where", width = 26 } }, rows = {}, height = 6 },
+				ui.label{ id = "kb_whose", text = "", color = DIM },
+				ui.row{ ui.choice{ id = "kb_s_kind", text = "Step", options = kinds, value = WW.sk },
+					ui.input{ id = "kb_s_a", text = "Who or what", value = WW.sa, grow = 1 }, ui.button{ id = "kb_s_take", text = "Use Selected" } },
+				ui.row{ ui.input{ id = "kb_s_b", text = "From, to or on", value = WW.sb, grow = 1 }, C.ui_number{ id = "kb_s_n", text = "How many", value = WW.sn, min = 1, max = 9999, step = 1 },
+					ui.choice{ id = "kb_s_at", text = "Place", options = WW.PLACES, value = WW.sat } },
+				buttons({ "kb_s_add", "Add Step" }, { "kb_s_set", "Change Selected Step" }, { "kb_s_up", "Up" }, { "kb_s_down", "Down" }, { "kb_s_del", "Remove Step" }) },
+			ui.group{ title = "Facts",
+				ui.row{ ui.input{ id = "kb_f_level", text = "Level", value = "", width = 10 }, ui.input{ id = "kb_f_enl", text = "ENL", value = "", width = 10 },
+					ui.input{ id = "kb_f_hours", text = "Every (hours)", value = "", width = 10 }, ui.input{ id = "kb_f_reward", text = "Pays", value = "", grow = 1 } },
+				ui.input{ id = "kb_f_note", text = "About it", value = "", grow = 1 },
+				buttons({ "kb_f_save", "Save Facts" }) },
+			ui.group{ title = "My notes",
+				ui.textbox{ id = "kb_notes", value = "", editable = true, height = 9 } },
+			ui.group{ title = "Kill tasks",
+				ui.toggle{ id = "wh_handin", text = "Hand in a kill task by itself when the game says it's done, then back to where I was", value = WH.handing_in() },
+				ui.list{ id = "wh_tasks", columns = { { title = "Kill task", width = 24 }, { title = "Killed", width = 16 }, { title = "Hand in to", grow = 1 }, { title = "They stand", width = 30 } }, rows = {}, height = 5 },
+				buttons({ "wh_task_npc", "Selected NPC Takes This Task" }, { "wh_task_now", "Hand In Now" }, { "wh_task_forget", "Forget Task" }) } },
 		ui.label{ id = "wh_note", text = "", color = DIM },
-		ui.label{ text = "Kill tasks", color = ACCENT },
-		ui.toggle{ id = "wh_handin", text = "Hand in a kill task by itself when the game says it's done, then back to where I was (hunting again if I was)",
-			value = WH.handing_in() },
-		ui.list{ id = "wh_tasks", columns = { { title = "Kill task", width = 24 }, { title = "Killed", width = 16 }, { title = "Hand in to", grow = 1 }, { title = "They stand", width = 30 } },
-			rows = {}, height = 4 },
-		buttons({ "wh_task_npc", "Selected NPC Takes This Task" }, { "wh_task_now", "Hand In Now" }, { "wh_task_forget", "Forget Task" }),
-		ui.label{ text = "Everyone and everything Big Brother knows the place of", color = ACCENT },
-		ui.list{ id = "wh_people", columns = { { title = "Who or what", grow = 1 }, { title = "Where", width = 22 }, { title = "From", width = 30 } },
-			rows = {}, height = 9 },
-		buttons({ "wh_save_npc", "Save Selected NPC" }, { "wh_pgo", "Go There" }, { "wh_pforget", "Forget" }),
-		ui.label{ text = "Big Brother learns as it goes: an NPC that talks to you is kept where they stand, an item you collect where you", color = DIM },
-		ui.label{ text = "picked it up, and a task's giver as they give it. What you set here comes first, and is never written over.", color = DIM },
+		buttons({ "kb_do", "Do It" }, { "kb_undo", "Undo" }, { "kb_restore", "Back to Big Brother's" }, { "kb_save_npc", "Save Selected NPC" }, { "kb_cancel", "Cancel" }),
 	}
-	WW.refresh()
+	open_job(job or WW.job)
 	win:show()
+	search()
 end
 
 -- The buttons ---------------------------------------------------------------------------------------------
 
 local function say(fmt, ...)
 	WW.note = string.format(fmt, ...)
-	C.say("Where Things Are: " .. WW.note)
+	C.say("Knowledge Base: " .. WW.note)
+	WH.changed = true
+end
+-- What was set: in the window alone (it's yours, and the chat's words go in Collect Logs).
+local function set(fmt, ...)
+	WW.note = string.format(fmt, ...)
 	WH.changed = true
 end
 -- The NPC selected in the game, or nil.
@@ -213,7 +418,17 @@ local function here()
 end
 local function need_job()
 	if WW.job == nil then
-		say("open this from Dailies, the Quests tab or Callouts, with one selected there.")
+		say("find something in the list and click it first.")
+		return false
+	end
+	return true
+end
+-- A quest, a daily or a guide entry open (not a person, an item or a monster).
+local function need_quest()
+	if not need_job() then
+		return false
+	elseif ONE[WW.job.kind] ~= nil then
+		say("that's for a quest. For %s, use Selected Row: Where I Stand.", WW.job.title)
 		return false
 	end
 	return true
@@ -221,7 +436,7 @@ end
 local ROW_ROLE = { "giver", "turnin", "hunt", "collect" }
 
 local function person_role(role)
-	if not need_job() then
+	if not need_quest() then
 		return
 	end
 	local o = selected_npc()
@@ -234,11 +449,11 @@ local function person_role(role)
 		say("click the NPC in the game first (or type their name, standing by them).")
 		return
 	end
-	WH.set_role(WW.job.key, role, { name = name, at = at, label = WW.job.label })
-	say("%s: %s %s, at %s.", WW.job.label, role == "giver" and "the quest is given by" or "it's handed in to", name, WH.words(WH.place(at)))
+	KB.edit(WH.ROLE_WORDS[role] .. " of " .. WW.job.label, function() WH.set_role(WW.job.key, role, { name = name, at = at, label = WW.job.label }) end)
+	set("%s: %s %s, at %s.", WW.job.label, role == "giver" and "the quest is given by" or "it's handed in to", name, WH.words(WH.place(at)))
 end
 local function spot_role(role)
-	if not need_job() then
+	if not need_quest() then
 		return
 	end
 	local r = WH.role({ WW.job.key }, role)
@@ -251,12 +466,29 @@ local function spot_role(role)
 	if at == nil then
 		return
 	end
-	WH.set_role(WW.job.key, role, { at = at, what = what, label = WW.job.label })
-	say("%s: %s %s here (%s).", WW.job.label, role == "hunt" and "hunt" or "collect", what or "its monsters", WH.words(at))
+	KB.edit(WH.ROLE_WORDS[role] .. " of " .. WW.job.label, function() WH.set_role(WW.job.key, role, { at = at, what = what, label = WW.job.label }) end)
+	set("%s: %s %s here (%s).", WW.job.label, role == "hunt" and "hunt" or "collect", what or "its monsters", WH.words(at))
 end
 -- Sets the selected row's place.
 local function set_row(at, how)
 	if not need_job() then
+		return
+	end
+	local j = WW.job
+	if ONE[j.kind] ~= nil then
+		local ok = KB.edit("where " .. j.title .. " is", function()
+			if j.kind == "person" then
+				return WH.set_person(j.title, at, WH.YOU)
+			elseif j.kind == "item" then
+				return WH.add_item_spot(j.title, at, WH.YOU)
+			end
+			return require("qscript").add_spot(j.title, at)
+		end)
+		if ok then
+			set("%s: set %s (%s).", j.title, how, WH.words(at))
+		else
+			say("stand where it is for that one: a map click isn't exact enough.")
+		end
 		return
 	end
 	local role = ROW_ROLE[WW.row or 0]
@@ -271,12 +503,12 @@ local function set_row(at, how)
 			say("type who it is in the box first, or select them in the game and use Selected NPC.")
 			return
 		end
-		WH.set_role(WW.job.key, role, { name = name, at = at, label = WW.job.label })
+		KB.edit(WH.ROLE_WORDS[role] .. " of " .. j.label, function() WH.set_role(j.key, role, { name = name, at = at, label = j.label }) end)
 	else
 		local what = trim(WW.typed) ~= "" and trim(WW.typed) or (r and r.what) or (role == "hunt" and WW.job.monsters[1]) or (role == "collect" and WW.job.items[1]) or nil
-		WH.set_role(WW.job.key, role, { at = at, what = what, label = WW.job.label })
+		KB.edit(WH.ROLE_WORDS[role] .. " of " .. j.label, function() WH.set_role(j.key, role, { at = at, what = what, label = j.label }) end)
 	end
-	say("%s: %s set %s (%s).", WW.job.label, WH.ROLE_WORDS[role], how, WH.words(at))
+	set("%s: %s set %s (%s).", WW.job.label, WH.ROLE_WORDS[role], how, WH.words(at))
 end
 local function travel(at, what, who)
 	if at == nil then
@@ -312,17 +544,36 @@ CLICKS.wh_go = function()
 	if not need_job() then
 		return
 	end
-	local role = ROW_ROLE[WW.row or 0]
-	local r = role and WH.role({ WW.job.key }, role)
-	local at = WH.role_place(r, role)
+	if ONE[WW.job.kind] ~= nil then
+		local at = own_place()
+		travel(at, WW.job.title, WW.job.kind == "person" and WW.job.title or nil)
+		return
+	end
+	-- (With no row selected: the quest giver.)
+	local role = ROW_ROLE[WW.row or 1]
+	local what, at = role_now(role)
 	if at == nil and role == "giver" and WW.job.entry ~= nil then
 		require("quests").go_entry(WW.job.entry, "npc")
 		return
 	end
-	travel(at, (r and (r.name or r.what)) or WW.job.label, r and r.name or nil)
+	travel(at, what or WW.job.label, (role == "giver" or role == "turnin") and what or nil)
 end
 CLICKS.wh_clear = function()
 	if not need_job() then
+		return
+	end
+	local j = WW.job
+	if ONE[j.kind] ~= nil then
+		KB.edit("where " .. j.title .. " is", function()
+			if j.kind == "person" then
+				WH.forget_person(j.title)
+			elseif j.kind == "item" then
+				WH.forget_item(j.title)
+			else
+				require("qscript").clear_spots(j.title)
+			end
+		end)
+		set("%s: cleared.", j.title)
 		return
 	end
 	local role = ROW_ROLE[WW.row or 0]
@@ -330,8 +581,8 @@ CLICKS.wh_clear = function()
 		say("select a row first.")
 		return
 	end
-	WH.clear_role(WW.job.key, role)
-	say("%s: %s cleared (Big Brother's own data and what it saw are used again).", WW.job.label, WH.ROLE_WORDS[role])
+	KB.edit(WH.ROLE_WORDS[role] .. " of " .. j.label, function() WH.clear_role(j.key, role) end)
+	set("%s: %s cleared (Big Brother's own is used again).", j.label, WH.ROLE_WORDS[role])
 end
 CLICKS.wh_task_npc = function()
 	local t = WW.task_list and WW.task_list[WW.task_row or 0]
@@ -345,8 +596,8 @@ CLICKS.wh_task_npc = function()
 		return
 	end
 	WH.set_task_giver(t.many or t.monster, tostring(o.name), WH.YOU)
-	WH.set_person(tostring(o.name), o.position, WH.YOU)
-	say("%s: handed in to %s, at %s.", tostring(t.many), tostring(o.name), WH.words(WH.place(o.position)))
+	KB.edit("where " .. tostring(o.name) .. " is", function() WH.set_person(tostring(o.name), o.position, WH.YOU) end)
+	set("%s: handed in to %s, at %s.", tostring(t.many), tostring(o.name), WH.words(WH.place(o.position)))
 end
 CLICKS.wh_task_now = function()
 	local t = WW.task_list and WW.task_list[WW.task_row or 0]
@@ -364,36 +615,228 @@ CLICKS.wh_task_forget = function()
 		say("%s forgotten.", tostring(t.many))
 	end
 end
-CLICKS.wh_save_npc = function()
+CLICKS.kb_save_npc = function()
 	local o = selected_npc()
 	if o == nil then
 		say("click the NPC in the game first.")
 		return
 	end
-	WH.set_person(tostring(o.name), o.position, WH.YOU)
-	say("%s is at %s (yours: every quest, daily and callout that names them goes there).", tostring(o.name), WH.words(WH.place(o.position)))
+	KB.edit("where " .. tostring(o.name) .. " is", function() WH.set_person(tostring(o.name), o.position, WH.YOU) end)
+	set("%s is at %s: every quest, daily and callout that names them goes there.", tostring(o.name), WH.words(WH.place(o.position)))
+	search()
 end
-CLICKS.wh_pgo = function()
-	local p = WW.people_list and WW.people_list[WW.person_row or 0]
-	if p == nil then
-		say("select someone first.")
+
+-- Steps: any change makes the whole list yours.
+local function lines_now()
+	local out = {}
+	local sc = script()
+	for _, st in ipairs(sc and sc.steps or {}) do
+		out[#out + 1] = st.full or st.line
+	end
+	return out
+end
+local function put_lines(lines, what)
+	local j = WW.job
+	KB.edit("the steps of " .. j.label, function() KB.set_steps(j.title, lines) end)
+	set("%s: %s.", j.label, what)
+end
+local function need_steps()
+	if not need_quest() then
+		return false
+	elseif WW.job.title == nil then
+		say("this callout has steps of its own: change them under Callouts.")
+		return false
+	elseif require("qscript").running == WW.job.title then
+		say("it's running now: press Cancel first.")
+		return false
+	end
+	return true
+end
+-- The step as picked, or nil (said why).
+local function picked_step()
+	local at = nil
+	if WW.sat == WW.PLACES[2] then
+		at = here()
+	elseif WW.sat == WW.PLACES[3] then
+		local sc = script()
+		local st = sc and sc.steps[WW.step or 0]
+		at = st and st.at or nil
+	end
+	local line, why = KB.step_line(WW.sk, WW.sa, WW.sb, WW.sn, at)
+	if line == nil then
+		say("this step needs %s.", why)
+	end
+	return line
+end
+CLICKS.kb_s_add = function()
+	if not need_steps() then
 		return
 	end
-	travel(p.at, p.name, p.kind == "person" and p.name or nil)
+	local line = picked_step()
+	if line ~= nil then
+		local lines = lines_now()
+		-- (After the selected one; else at the end.)
+		local i = WW.step ~= nil and lines[WW.step] ~= nil and WW.step + 1 or #lines + 1
+		table.insert(lines, i, line)
+		put_lines(lines, "step " .. i .. " added")
+		WW.step = i
+		put("kb_steps", "selected", i)
+	end
 end
-CLICKS.wh_pforget = function()
-	local p = WW.people_list and WW.people_list[WW.person_row or 0]
-	if p == nil then
-		say("select someone first.")
+CLICKS.kb_s_set = function()
+	if not need_steps() then
 		return
 	end
-	if p.kind == "person" then
-		WH.forget_person(p.name)
+	local lines = lines_now()
+	if lines[WW.step or 0] == nil then
+		say("click the step in the list first.")
+		return
+	end
+	local line = picked_step()
+	if line ~= nil then
+		lines[WW.step] = line
+		put_lines(lines, "step " .. WW.step .. " changed")
+	end
+end
+local function move(by)
+	if not need_steps() then
+		return
+	end
+	local lines, i = lines_now(), WW.step or 0
+	if lines[i] == nil then
+		say("click the step in the list first.")
+	elseif lines[i + by] ~= nil then
+		lines[i], lines[i + by] = lines[i + by], lines[i]
+		put_lines(lines, "step moved")
+		WW.step = i + by
+		put("kb_steps", "selected", WW.step)
+	end
+end
+CLICKS.kb_s_up = function() move(-1) end
+CLICKS.kb_s_down = function() move(1) end
+CLICKS.kb_s_del = function()
+	if not need_steps() then
+		return
+	end
+	local lines = lines_now()
+	if lines[WW.step or 0] == nil then
+		say("click the step in the list first.")
+		return
+	elseif #lines == 1 then
+		say("that's the last step. Back to Big Brother's takes your steps off.")
+		return
+	end
+	table.remove(lines, WW.step)
+	put_lines(lines, "step removed")
+	WW.step = nil
+end
+CLICKS.kb_s_take = function()
+	local ok, o = pcall(game.selection)
+	if not ok or o == nil then
+		say("select it in the game first.")
+		return
+	end
+	-- (A corpse: the monster it was.)
+	local name = string.gsub(tostring(o.name), "^Corpse of ", "")
+	WW.sa = name
+	put("kb_s_a", "value", name)
+end
+CLICKS.kb_f_save = function()
+	if not need_quest() then
+		return
+	end
+	local j = WW.job
+	local bad = nil
+	KB.edit("the facts of " .. j.label, function()
+		for _, f in ipairs(FACT_ROWS) do
+			local field, text = f[1], trim(WW.facts[f[1]])
+			local v = text
+			if KB.FACTS[field] then
+				v = tonumber(text)
+				if text ~= "" and (v == nil or v < 0) then
+					bad, v = f[2], KB.fact(j.key, field)
+				end
+			end
+			if v == "" then
+				v = nil
+			end
+			-- (Yours only where it isn't what Big Brother has already.)
+			KB.set_fact(j.key, field, nil)
+			if v ~= nil and v ~= stock(field, true) then
+				KB.set_fact(j.key, field, v)
+			end
+		end
+	end)
+	WW.job = j.of ~= nil and WW.for_entry(j.of) or j
+	fill_facts()
+	if bad ~= nil then
+		say("%s has to be a number; left as it was.", bad)
 	else
-		WH.forget_item(p.name)
+		set("%s: facts saved. An empty box goes back to Big Brother's own.", j.label)
 	end
-	WW.person_row = nil
-	say("%s forgotten.", p.name)
+end
+CLICKS.kb_new = function()
+	local e, why = KB.new(WW.words)
+	if e == nil then
+		say("%s.", why)
+		return
+	end
+	open_job(WW.for_entry(e))
+	set(why ~= nil and "%s is here already." or "%s added. Set who gives it and where, or add its steps.", e.name)
+	search()
+end
+CLICKS.kb_undo = function()
+	local was = KB.undo()
+	if was == nil then
+		say("nothing to undo.")
+		return
+	end
+	fill_facts()
+	set("Undone: %s.", was)
+	search()
+end
+CLICKS.kb_restore = function()
+	if not need_job() then
+		return
+	end
+	local j = WW.job
+	local e = j.of or { name = j.title or j.label, jk = j.key, kind = j.kind, script_name = j.title }
+	local did = KB.restore(e)
+	fill_facts()
+	set(did and "%s: Big Brother's own again (your notes are kept; Undo brings yours back)." or "%s: nothing of yours to take off.", e.name)
+	search()
+end
+CLICKS.kb_cancel = function()
+	WW.picking = nil
+	local QS, Z = require("qscript"), require("lazy")
+	if QS.running ~= nil then
+		QS.stop()
+	end
+	if Z.on then
+		Z.stop()
+	end
+	C.cancel()
+end
+CLICKS.kb_do = function()
+	if not need_quest() then
+		return
+	end
+	local j, QS = WW.job, require("qscript")
+	local d = j.entry ~= nil and require("quests").find(j.entry.key) or nil
+	if d ~= nil then
+		require("lazy").start(require("quests"), d)
+		return
+	end
+	local sc = script()
+	if sc == nil then
+		say("%s has no steps yet: add them under Steps%s.", j.label, j.kind == "guide" and ", or add it to your dailies" or "")
+		return
+	end
+	C.spawn("knowledge", function()
+		QS.job_keys = { j.key }
+		pcall(QS.run, sc)
+		QS.job_keys = nil
+	end)
 end
 
 function WW.clicked(e)
@@ -416,8 +859,30 @@ function WW.selected(e)
 		WW.row = row
 	elseif e.id == "wh_tasks" then
 		WW.task_row = row
-	elseif e.id == "wh_people" then
-		WW.person_row = row
+	elseif e.id == "kb_list" then
+		local en = KB.shown[row or 0]
+		if en ~= nil then
+			open_job(WW.for_entry(en))
+		end
+	elseif e.id == "kb_steps" then
+		-- (What the step is, into the boxes, to change it from there.)
+		WW.step = row
+		local sc = script()
+		local st = sc and sc.steps[row or 0]
+		if st ~= nil then
+			local word = st.op == "recall" and string.find(string.lower(st.line or ""), "spell", 1, true) and "recall spell" or st.op
+			for _, k in ipairs(KB.STEPS) do
+				if k[2] == word then
+					WW.sk = k[1]
+					put("kb_s_kind", "value", WW.sk)
+				end
+			end
+			WW.sa, WW.sb, WW.sn, WW.sat = st.a or "", st.b or "", st.n or 1, st.at ~= nil and WW.PLACES[3] or WW.PLACES[1]
+			put("kb_s_a", "value", WW.sa)
+			put("kb_s_b", "value", WW.sb)
+			put("kb_s_at", "value", WW.sat)
+			C.num_show("where", "kb_s_n", WW.sn)
+		end
 	end
 	return true
 end
@@ -425,7 +890,30 @@ function WW.change(e)
 	if e.window ~= "where" then
 		return false
 	end
-	if e.id == "wh_name" then
+	local fact = string.match(tostring(e.id), "^kb_f_(%a+)$")
+	if fact ~= nil then
+		WW.facts[fact] = tostring(e.value or "")
+	elseif e.id == "kb_find" then
+		WW.words, WW.search_at = tostring(e.value or ""), os.clock()
+	elseif e.id == "kb_filter" then
+		WW.filter = e.value
+		search()
+	elseif e.id == "kb_notes" then
+		if WW.job ~= nil then
+			KB.set_notes(WW.job.key, tostring(e.value or ""))
+			WW.notes_at = os.clock()
+		end
+	elseif e.id == "kb_s_kind" then
+		WW.sk = e.value
+	elseif e.id == "kb_s_a" then
+		WW.sa = tostring(e.value or "")
+	elseif e.id == "kb_s_b" then
+		WW.sb = tostring(e.value or "")
+	elseif e.id == "kb_s_n" then
+		WW.sn = tonumber(e.value) or 1
+	elseif e.id == "kb_s_at" then
+		WW.sat = e.value
+	elseif e.id == "wh_name" then
 		WW.typed = tostring(e.value or "")
 	elseif e.id == "wh_handin" then
 		C.S.task_handin = e.value == true
@@ -436,11 +924,21 @@ function WW.change(e)
 end
 function WW.closed(e)
 	if e.window == "where" then
+		save_notes()
 		win, WW.picking = nil, nil
 	end
 end
 function WW.tick()
-	if win ~= nil and WH.changed then
+	if WW.notes_at ~= nil and os.clock() - WW.notes_at > 3 then
+		save_notes()
+	end
+	if win == nil then
+		return
+	end
+	-- (Typing: looked for once you pause.)
+	if WW.search_at ~= nil and os.clock() - WW.search_at > 0.4 then
+		search()
+	elseif WH.changed or KB.changed then
 		WW.refresh()
 	end
 end

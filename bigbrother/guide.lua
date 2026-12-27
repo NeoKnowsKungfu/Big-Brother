@@ -241,9 +241,22 @@ function G.build_all()
 		end
 		out[#out + 1] = e
 	end
+	local KB = require("kb")
 	for _, e in ipairs(out) do
 		-- Any can be made a daily.
 		e.key = e.key or "g:" .. e.id
+		-- (The Quest Knowledge Base's facts, yours first.)
+		for f in pairs(KB.FACTS) do
+			local v, by = KB.fact("daily:" .. e.key, f)
+			if v ~= nil then
+				-- (`own`: what it is without yours, for the window.)
+				if by == "you" then
+					e.own = e.own or {}
+					e.own[f] = KB.base_role("daily:" .. e.key, f) or e[f] or false
+				end
+				e[f] = v
+			end
+		end
 	end
 	return out
 end

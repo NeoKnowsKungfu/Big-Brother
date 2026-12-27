@@ -353,7 +353,7 @@ function CO.blocked(r)
 	return nil
 end
 
--- Where Things Are keeps a callout's places by what it answers: its daily's, or its quest's, so the Dailies, the
+-- the Quest Knowledge Base keeps a callout's places by what it answers: its daily's, or its quest's, so the Dailies, the
 -- Quests tab and the callout share them; a callout of neither has its own.
 function CO.job_key(r)
 	local WH = require("where")
@@ -378,7 +378,7 @@ function CO.script(r)
 	return #sc.steps > 0 and sc or nil
 end
 
--- With no steps of its own: steps from where you told Big Brother things are (Where Things Are). To the quest
+-- With no steps of its own: steps from where you told Big Brother things are (the Quest Knowledge Base). To the quest
 -- giver if there is one; where its monster is hunted when nothing is to be collected; where its item is collected
 -- (lying there, or off the corpse someone else made); then handed in. Nil when none of that is known.
 function CO.from_places(r)
@@ -447,7 +447,7 @@ function CO.run_quest(title)
 	if q.tags ~= nil and q.tags.kill and CO.quest_entry ~= nil then
 		local e = CO.quest_entry(q)
 		if e.npc == nil then
-			CO.say("%s: where its giver stands isn't known (Quests tab: Where Things Are, or go to them once and Save This Spot).", title)
+			CO.say("%s: where its giver stands isn't known (set them in the Quest Knowledge Base, or go to them once and Save This Spot).", title)
 			return false
 		end
 		Z.start(Q, e)
@@ -522,7 +522,7 @@ function CO.answer(r, why, who)
 	end
 	local e = Q.find(r.daily or "")
 	-- Its own steps; else, when it has an item to collect (or nothing else to go by: no daily, no quest), steps from
-	-- Where Things Are; else its daily as Lazy Mode does it, or its quest.
+	-- the Quest Knowledge Base; else its daily as Lazy Mode does it, or its quest.
 	local sc = CO.script(r)
 	if sc == nil and (require("where").role(CO.job_key(r), "collect") ~= nil or (e == nil and r.quest == nil)) then
 		sc = CO.from_places(r)
@@ -535,7 +535,7 @@ function CO.answer(r, why, who)
 		QS.job_keys = nil
 	elseif sc ~= nil then
 		QS.fight_all = e ~= nil and Z.fight_for(e) or nil
-		-- (Its places: Where Things Are's, for its daily or quest, over the steps' own.)
+		-- (Its places: the Quest Knowledge Base's, for its daily or quest, over the steps' own.)
 		QS.job_keys = { CO.job_key(r) }
 		local good, ok = pcall(QS.run, sc, 1)
 		QS.job_keys = nil
@@ -548,7 +548,7 @@ function CO.answer(r, why, who)
 		local now = Q.find(e.key)
 		done = now ~= nil and not now.ready
 	else
-		CO.say("%s: Big Brother doesn't know where to go for it. Select it here and press Where Things Are: set who gives it, where to collect its item (or hunt), and who to hand it in to.", r.name)
+		CO.say("%s: Big Brother doesn't know where to go for it. Select it under Callouts and press Knowledge Base: set who gives it, where to collect its item (or hunt), and who to hand it in to.", r.name)
 	end
 	CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
 	if done then

@@ -6,7 +6,7 @@
 --     slowest of its last good runs, 5 minutes at the least, 20 at the most; 20 until it has been done twice.
 --   * on probation: failed its last 2 runs, it gets 6 minutes, and a loop does it last in the round, so the ones that
 --     work are done first.
---   * where its item really dropped: the place the item came into your pack (Where Things Are keeps it, seen), so
+--   * where its item really dropped: the place the item came into your pack (the Quest Knowledge Base keeps it, seen), so
 --     the next run hunts there first (where.lua, qscript.lua).
 -- Kept in store.world, shared by your characters on the world. Collect Logs shows it all.
 

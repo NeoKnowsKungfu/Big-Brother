@@ -24,7 +24,7 @@ local function trim(s)
 	return (string.match(tostring(s or ""), "^%s*(.-)%s*$"))
 end
 local function empty()
-	return { serial = 0, guide = {}, daily = {}, callout = {}, npc = {}, portals = {}, off = {}, skipped = {} }
+	return { serial = 0, guide = {}, daily = {}, callout = {}, npc = {}, portals = {}, off = {}, skipped = {}, know = {}, called = {} }
 end
 
 -- A callout's steps, each one this version can do; or nil.
@@ -89,6 +89,9 @@ function LV.parse(text)
 					d.portals[#d.portals + 1] = k
 					ok = true
 				end
+			elseif word == "know" or word == "called" then
+				-- (The Quest Knowledge Base's: as questdata/knowledge.txt says them.)
+				ok = require("kb").parse_line(word, rest, d)
 			elseif word == "guide" or word == "daily" or word == "callout" then
 				local key, field, v = string.match(rest, "^(%S+)%s+(%S+)%s*=%s*(.+)$")
 				local val = nil
@@ -172,8 +175,7 @@ end
 
 -- Put to use: whatever was made from the shipped info is made again.
 function LV.apply()
-	require("guide").refresh()
-	require("quests").remake()
+	require("kb").touch()
 	require("callouts").live(LV.data().callout)
 	require("portals").add_live(LV.data().portals)
 	LV.changed = true

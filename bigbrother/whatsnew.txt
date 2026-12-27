@@ -10,6 +10,10 @@
 - Changed: with Lazy Mode on a kill task, dragons further than 12 m are left alone while one of the task's is within 60 m, so you get to the next one. Anything that comes at you is still fought, and everything is while you're under 70% health.
 - Changed: no debuffs are cast on eggs. They don't fight back and die in a hit or two.
 - Fixed: another kill task's count (Hell Bovines killed by your fellowship) was taken as the count of the task Lazy Mode was on.
+- New: the Quest Knowledge Base (the Knowledge Base button in Dailies, Quests, Callouts and ConQUESTS) takes the place of Where Things Are. Look up any quest, daily, NPC, item or monster in one list: who gives it, who takes it, where to hunt and collect, its steps and its facts. Change any of it for yourself, or add a quest of your own with New Quest. Undo takes back your last 20 changes, and Back to Big Brother's takes yours off.
+- New: My notes, on anything in it. Your notes and changes stay on your PC: never sent, never said in chat, and left out of Collect Logs. Everything you'd set in Where Things Are is still there.
+- Changed: a kill task whose NPC doesn't name the monster is hunted by the monster you set for it.
+- Fixed: Edric's task taken by hand, and monster names Big Brother had learned, were forgotten when you logged out.
 # 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
 - New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
 - Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.

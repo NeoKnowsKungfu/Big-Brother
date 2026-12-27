@@ -1,0 +1,12 @@
+# The Quest Knowledge Base's own data, over the dailies, the guide, the quest scripts and the retail quests. One thing a
+# line; tests/t2.lua reads this file and fails on any line it can't. The live info (live/live.txt) takes the same lines.
+# What a player set themselves always wins. Nothing here may come from a clan's or a player's private files.
+#
+#   know daily:<key> :: <field> = <value>        or   know quest:<title> :: <field> = <value>
+#       giver, turnin    Name @ place             a place: 38.9S 82.6E, or exact: 0xE64E002F 138.30 161.91 20.04
+#       hunt, collect    Monster or item @ place
+#       steps            talk Somebody; kill Something x 5; give Item > Somebody
+#       level, enl, hours, reward, note
+#   called <what an NPC calls it> = <the monster's name in the game>
+
+called Dragon Eggs = Dragon's Egg

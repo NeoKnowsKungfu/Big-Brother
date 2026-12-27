@@ -179,8 +179,18 @@ function Rp.collect()
 		keys[#keys + 1] = k
 	end
 	table.sort(keys)
+	-- (Places a player saved are theirs: only how many.)
+	local PRIVATE = { my_spots = true, places = true, spot_hunts = true, my_places = true }
 	for _, k in ipairs(keys) do
-		add(k .. " = " .. show(C.S[k]))
+		if PRIVATE[k] and type(C.S[k]) == "table" then
+			local n = 0
+			for _ in pairs(C.S[k]) do
+				n = n + 1
+			end
+			add(k .. " = " .. n .. " of the player's own (left out)")
+		else
+			add(k .. " = " .. show(C.S[k]))
+		end
 	end
 	task.sleep(0)
 

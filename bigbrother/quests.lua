@@ -378,8 +378,8 @@ function Q.build_list(hidden)
 		local i = D.info[key] or {}
 		local e = { key = key, name = name, who = i.who or k and k.who or "", npc = i.npc or k and k.npc,
 			spot = i.spot or k and k.spot, route = i.route, portal = not i.here and k and k.portal or nil, here = i.here, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
-			hidden = i.hidden, done = i.done, hours = k and k.hours or 20 }
-		-- What you told Big Brother of it (Where Things Are) over the list's own: who gives it, where it's hunted,
+			hidden = i.hidden, done = i.done, hours = require("kb").fact("daily:" .. key, "hours") or k and k.hours or 20 }
+		-- What you told Big Brother of it (the Quest Knowledge Base) over the list's own: who gives it, where it's hunted,
 		-- who it's handed in to.
 		local WH = require("where")
 		local jk = WH.job_key("daily", key)

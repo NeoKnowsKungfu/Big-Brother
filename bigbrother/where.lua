@@ -337,6 +337,17 @@ function WH.role(keys, role)
 			return r, k
 		end
 	end
+	-- (Not yours nor seen: as the knowledge base has it.)
+	local KB = require("kb")
+	if not KB.has_data() then
+		return nil
+	end
+	for _, k in ipairs(keys or {}) do
+		local r = KB.base_role(k, role)
+		if r ~= nil then
+			return r, k
+		end
+	end
 	return nil
 end
 -- Sets a role: giver and turnin { name, at }; hunt and collect a list of { at } and the monster (hunt) or item
@@ -383,10 +394,16 @@ function WH.role_place(r, role)
 	if r == nil then
 		return nil
 	elseif role == "giver" or role == "turnin" then
-		if r.at ~= nil then
-			return r.at, r.by
+		-- (Big Brother's own data gives way to where you or the game put them.)
+		local at, by = nil, nil
+		if r.at == nil or r.by == WH.DATA then
+			at, by = WH.person_known(r.name or "")
 		end
-		local at, by = WH.person(r.name or "")
+		if at == nil and r.at ~= nil then
+			return r.at, r.by
+		elseif at == nil then
+			at, by = WH.person(r.name or "")
+		end
 		return at, by
 	end
 	local s = r.spots and r.spots[#r.spots]
@@ -418,7 +435,12 @@ function WH.words(at)
 	end
 	local nm = nil
 	pcall(function() nm = require("qscript").place_name(at) end)
-	return nm or (at.cell and string.format("indoors (0x%08X)", at.cell)) or "?"
+	if at.cell ~= nil and math.floor(at.cell / 0x10000) == require("restock").MARKET then
+		return "Marketplace"
+	elseif nm == "the step's dungeon" then
+		nm = nil
+	end
+	return nm or (at.cell and "indoors") or "?"
 end
 WH.BY_WORDS = { you = "yours", seen = "seen in game", data = "Big Brother's data" }
 
@@ -524,7 +546,7 @@ function WH.handing_in()
 end
 function WH.task_done(t)
 	if not WH.handing_in() then
-		C.say("Kill task done: %s %s. (Hand in kill tasks by themselves is off: Conquest > Where Things Are.)", tostring(t.k), tostring(t.many))
+		C.say("Kill task done: %s %s. (Hand in kill tasks by themselves is off: Quest Knowledge Base, Kill tasks.)", tostring(t.k), tostring(t.many))
 		return
 	end
 	-- Lazy Mode doing this very task hands it in itself.
@@ -568,12 +590,12 @@ end
 function WH.hand_in(t)
 	local who, from = WH.giver_for(t.many or t.monster)
 	if who == nil then
-		C.say("Kill task %s is done, but who to hand it in to isn't known. Talk to them once (Big Brother sees who gives a task), or set them in Where Things Are.", tostring(t.many))
+		C.say("Kill task %s is done, but who to hand it in to isn't known. Talk to them once (Big Brother sees who gives a task), or set them in the Quest Knowledge Base.", tostring(t.many))
 		return false
 	end
 	local at = WH.person(who)
 	if at == nil and npc_named(who, 200) == nil then
-		C.say("Kill task %s is done: hand it in to %s, but where %s stands isn't known yet. Go there once (Big Brother sees them when they talk to you), or set them in Where Things Are.",
+		C.say("Kill task %s is done: hand it in to %s, but where %s stands isn't known yet. Go there once (Big Brother sees them when they talk to you), or set them in the Quest Knowledge Base.",
 			tostring(t.many), who, who)
 		return false
 	end
