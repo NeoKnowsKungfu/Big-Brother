@@ -20,8 +20,9 @@ for n in ('BigBrother', 'Tank'):
     z = '%s-%s.zip' % (j['id'], rel['version'])
     shutil.copyfile(os.path.join(files, n + '.zip'), os.path.join(out, z))
     plugins.append(dict(id=j['id'], name=rel['name'], version=rel['version'], api=rel['api'], description=rel['description'], authors=rel['authors'],
-        homepage='https://github.com/NeoKnowsKungfu/Big-Brother', permissions=perms, domains=doms, zip=z, sha256=rel['sha256'], size=len(data),
+        homepage='https://github.com/NeoKnowsKungfu/Big-Brother', permissions=perms, domains=doms, zip=z, sha256=rel['sha256'],
+        # (No size: Pyreal 0.6.0 takes it as its download limit, and refuses a file of exactly that many bytes. The SHA-256 checks it.)
         notes=notes, released=datetime.date.today().isoformat()))
 with open(os.path.join(out, 'plugins.json'), 'w') as f:
     json.dump(dict(format=1, name=name, plugins=plugins), f, indent=2); f.write('\n')
-print([(p['id'], p['version'], p['size']) for p in plugins])
+print([(p['id'], p['version'], p['sha256'][:12]) for p in plugins])
