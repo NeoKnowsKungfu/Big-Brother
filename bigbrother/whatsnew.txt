@@ -1,3 +1,7 @@
+# 3.8.1: essences up to a limit, balanced by element (Big Brother 3.8.1, Tank 0.4.1)
+- Fixed: "At most this many essences" never counted essences with no level in their name (Acid Maiden Essence, Blistered Zombie Essence, Frost Skeleton Samurai Essence), so they kept filling your packs past the limit. All of them count now.
+- New: past the limit, an essence is still picked up when you have fewer than 2 of its element (fire, cold, acid, lightning), so ten of one never keep out the one you're short of. Set your own number on the Hunt tab, under Pets; 0 keeps strictly to the limit.
+- New: the limit is on the Hunt tab too, under Pets (Carry at most this many essences), with what you carry by element.
 # 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
 - New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
 - Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.

@@ -491,6 +491,8 @@ game.player_int=function(k) if k==362 then return 3 end end;fire("ui.changed",{w
 local f=file();ok(f:find("(Grievver|Moar|Phyntos|Golem).*Essence \\((180|18[1-9]|19[0-9]|[2-9][0-9][0-9]|[1-9][0-9][0-9][0-9])\\)",1,true),"my mastery (Naturalist) from 180: "..f:sub(1,300))
 local cap,keep_,leave_=f:find("[BB] At most this many",1,true),f:find("[BB] Only essences I can use",1,true),nil;ok(cap and keep_ and cap<keep_,"the cap on top")
 local capline=f:sub(cap,cap+200);ok(capline:find("(Grievver|Moar|Phyntos|Golem)",1,true) and capline:find("\r\n8\r\n",1,true),"the cap counts only my mastery's essences: "..capline)
+ok(select(2,f:gsub("%[BB%] At most this many essences\r\n\r\n0;10;1\r\n8\r\n",""))==2 and select(2,f:gsub("%^%[%^%(%]%*%(Grievver|Moar|Phyntos|Golem%)%[%^%(%]%*Essence%$",""))==2,"and those with no level in the name (27 Dec: never counted, the bag filled up)")
+fire("ui.changed",{id="pet_max",value=0});pump(6);ok(not file():find("At most this many essences",1,true) and N("pet_max").value==0,"Hunt tab: Carry at most 0: no limit");fire("ui.changed",{id="pet_max",value=8});pump(6);f=file();ok(f:find("[BB] At most this many essences",1,true) and N("pet_max").value==8,"Hunt tab: Carry at most 8")
 ok(select(2,f:gsub("%[BB%] Only essences I can use",""))==3 and f:find("Essence \\(\r\n",1,true),"and every other essence left")
 -- 25 Dec: "Blistered Zombie Essence" (no level in its name) never matched, so none was picked up: those of the mastery kept too.
 ok(f:find("^[^(]*(Grievver|Moar|Phyntos|Golem)[^(]*Essence$",1,true),"essences with no level in the name, of my mastery, kept: "..f:sub(1,200))
@@ -3453,7 +3455,7 @@ end
 do fire("ui.changed",{id="d_yield",value=true});pump(15);ok(N("d_yield")~=nil and monsters.row.debuffs.yield==true,"debuffs: Magic Yield is on the Hunt tab and Tank casts it");fire("ui.changed",{id="d_yield",value=false});pump(15) end
 -- Conquest's rules (26 Dec): a UCM dungeon is hunted on one spawn, anchored and kept close; nothing while PK; and the
 -- pre-enlightenment turn-ins held when asked.
-do local RU,A,Tk=require("rules"),require("anchor"),require("tank");local opos,opi,otank,ovals=POS,game.player_int,C.tank,Tk.values
+do local RU,A,Tk=require("rules"),require("anchor"),require("tank");local oev=RU.EVERY;RU.EVERY=0;local opos,opi,otank,ovals=POS,game.player_int,C.tank,Tk.values
 A.drop();Tk.values={Route=""};C.tank={mode="hunting",here=true};C.job=nil;POS={cell=0x594D0105,x=60,y=-50,z=0}
 pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(A.spot~=nil and A.spot.cell==0x594D0105 and RU.leash()==15,"rules: hunting where you stand in the Treasure Vault: anchored here, kept within 15 m ("..tostring(RU.leash())..")")
 ok(RU.ucm~=nil and RU.ucm.name=="Treasure Vault","rules: the Treasure Vault is known by its landblock")
@@ -3465,7 +3467,7 @@ local onr=A.no_route;A.no_route=function() return false end;POS={cell=0x594D0105
 Tk.values={Route=""};POS={cell=0xA9B4001D,x=100,y=100,z=50};E.running=true;LOG={};game.player_int=function(k) if k==134 then return 4 end end
 pump(3);C.tank={mode="hunting",here=true};RU.tick();pump(3);ok(has("You're PK: Big Brother stopped hunting"),"rules: PK: hunting stopped (Conquest bans automation in PvP)")
 game.player_int=function(k) if k==134 then return 2 end end;LOG={};pump(3);C.tank={mode="hunting",here=true};RU.tick();ok(has("not PK any more"),"rules: not PK any more: said")
-POS,game.player_int,C.tank,Tk.values=opos,opi,otank,ovals;A.drop() end
+POS,game.player_int,C.tank,Tk.values=opos,opi,otank,ovals;RU.EVERY=oev;A.drop() end
 do local QSx=require("qscript");local oin=QSx.in_pack;QSx.in_pack=function(n) return n=="Darshmaul's Finger" and {id=4242,name=n} or nil end
 C.S.enl_hold=true;local r1,r2;local co=coroutine.create(function() r1,r2=QSx.DO.give({a="Darshmaul's Finger",b="Vovran",exact=true}) end);LOG={};coroutine.resume(co);pump(5)
 ok(r1==true and r2=="held" and not has("GIVE 4242") and has("Keeping Darshmaul's Finger"),"enlightenment: Hold turn-ins keeps Darshmaul's Finger instead of handing it in")

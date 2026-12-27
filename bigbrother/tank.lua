@@ -215,6 +215,7 @@ T.PAGES = {
 	pets = {
 		{ "SummonPets", "Summon pets", "toggle" },
 		{ "PetMonsterDensity", "Summon at (monsters)", "number", 1, 20, 1 },
+		{ "BBEssEach", "Past the limit, still pick up an element I have fewer than", "number", 0, 20, 1 },
 	},
 	nav = {
 		{ "Route", "Route", "routes" },

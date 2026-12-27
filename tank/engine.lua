@@ -2616,6 +2616,61 @@ local function held_by_rule(rule)
 	return n
 end
 
+-- (BigBrother.) An essence's element: its icon effects, else a word of its name; nil for one of none.
+E.ESSENCE_WORDS = { { "cold", "frost", "blizzard", "ice " }, { "fire", "fire", "magma", "flame" }, { "lightning", "lightning", "storm" }, { "acid", "acid", "caustic" } }
+function E.essence_element(it)
+	local n = string.lower(it.name or "")
+	if string.find(n, "essence$") == nil and string.find(n, "essence %(%d+%)$") == nil then
+		return nil
+	end
+	local by_effect = pets.element(it)
+	if by_effect ~= nil then
+		return by_effect
+	end
+	for _, w in __acx.ipairs(E.ESSENCE_WORDS) do
+		for i = 2, #w do
+			if string.find(n, w[i], 1, true) then
+				return w[1]
+			end
+		end
+	end
+	return nil
+end
+-- Whether `item` is an essence of an element the packs hold fewer than BBEssEach of: taken though the limit on essences
+-- is reached. Answers the element and how many are held, or nil. (27 Dec: "still keep picking them up if they are a
+-- certain elemental type I dont have many of".)
+function E.essence_short(item)
+	local each = tonumber(S.get("BBEssEach")) or 0
+	local want = each > 0 and E.essence_element(item) or nil
+	if want == nil then
+		return nil
+	end
+	local n = 0
+	for _, it in __acx.ipairs(__acx.items()) do
+		if it.wielder == nil and E.essence_element(it) == want then
+			n = n + 1
+		end
+	end
+	if n < each then
+		return want, n
+	end
+	return nil
+end
+-- What a Keep # rule says of an item its rule matched: taken still, or left, with the log's line.
+function E.keep_up_to(item, hit)
+	local held = held_by_rule(hit.name)
+	if held < hit.count then
+		return true
+	end
+	local element, few = E.essence_short(item)
+	if element ~= nil then
+		E.logk("RuleInfo", "%s: past %s's %d (%d held), but only %d %s: taken", item.name, hit.name, hit.count, held, few, element)
+		return true
+	end
+	E.logk("RuleInfo", "left %s: %d held of %s's %d", item.name, held, hit.name, hit.count)
+	return false
+end
+
 -- A scroll's spell: the spell its properties name, else the first its appraisal lists.
 local SPELL = 28
 local function scroll_spell(item)
@@ -2796,9 +2851,7 @@ function take_from(corpse, c)
 		end
 		-- A keep-up-to rule keeps its items until the pack holds its count.
 		if hit ~= nil and hit.action == "keep_up_to" and hit.count ~= nil then
-			local held = held_by_rule(hit.name)
-			if held >= hit.count then
-				E.logk("RuleInfo", "left %s: %d held of %s's %d", item.name, held, hit.name, hit.count)
+			if not E.keep_up_to(item, hit) then
 				hit = nil
 			end
 		end

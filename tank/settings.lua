@@ -104,6 +104,7 @@ S.defaults = {
 	BBWatchdog = true, -- Big Brother suspended by Pyreal (over its time budget): reloaded, at most 3 times in 10 minutes
 	BBDebug = false, -- Big Brother's Debug mode: the macro's log is printed to chat only when on
 	BBSlap = false, -- a monster that hits from beyond the fighting range is gone after
+	BBEssEach = 2, -- essences: this many of each element kept up even at the loot profile's limit on them (0: not)
 	BBFight = 8,
 	BBLoot = 5,
 	BBFollow = 2,

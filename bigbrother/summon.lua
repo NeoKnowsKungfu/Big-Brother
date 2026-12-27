@@ -50,6 +50,34 @@ function SU.element(it)
 	return nil
 end
 
+-- What essences you carry, for the Hunt tab: "Carrying 14: 6 lightning, 4 acid, 3 fire, 1 cold." Looked at every 5 s.
+local held_at, held_kept = -100, ""
+function SU.held_words()
+	if os.clock() - held_at < 5 then
+		return held_kept
+	end
+	held_at = os.clock()
+	local by, total = {}, 0
+	for _, it in ipairs(game.inventory.items()) do
+		local n = string.lower(tostring(it.name or ""))
+		if string.find(n, "essence$") or string.find(n, "essence %(%d+%)$") then
+			local e = SU.element(it) or "other"
+			by[e], total = (by[e] or 0) + 1, total + 1
+		end
+	end
+	local list = {}
+	for e, k in pairs(by) do
+		list[#list + 1] = { e, k }
+	end
+	table.sort(list, function(a, b) return a[2] > b[2] or a[2] == b[2] and a[1] < b[1] end)
+	local words = {}
+	for _, x in ipairs(list) do
+		words[#words + 1] = x[2] .. " " .. x[1]
+	end
+	held_kept = total == 0 and "Carrying no essences." or string.format("Carrying %d: %s.", total, table.concat(words, ", "))
+	return held_kept
+end
+
 -- The weakness rows, read once (a page at a time): by weenie number, and by name (lower case).
 local rows_by_wcid, rows_by_name = nil, nil
 function SU.read_weakness()

@@ -469,6 +469,10 @@ The usual panel: **Less** and **More** switch between the full panel and a small
   **Legendary weapons: only** a kind you pick (casting, melee, or missile) leaves Legendary weapons of the
   other two kinds. Its rules sit above every other rule, your profile's included, so nothing keeps them.
   Armor and jewelry aren't affected.
+- **How many essences to carry** (Hunt tab, Pets): **Carry at most this many essences** is the limit, 0 for none; every
+  essence counts, with a level in its name or not. **Past the limit, still pick up an element I have fewer than** keeps
+  that many of each element coming (2 to start with, 0 to keep strictly to the limit). Under them is what you carry, by
+  element. The limit doesn't take away what you already have. The element part is Tank's; RynthAI keeps to the limit.
 - **Summoning:** keeps only the essences of your mastery (the same choice as on the Hunt tab's Pets), from a
   level you choose up to 600, and caps how many you carry.
 - **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep

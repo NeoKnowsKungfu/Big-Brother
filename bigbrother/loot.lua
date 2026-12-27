@@ -106,6 +106,14 @@ function X.unnumbered_pattern(choice)
 	end
 	return "^[^(]*(" .. X.MASTERIES[m] .. "|Golem)[^(]*Essence$"
 end
+-- Every mastery's, with no level in the name (never a quest's "Viridian Essence").
+function X.any_unnumbered()
+	local w = {}
+	for _, m in ipairs({ "Primalist", "Necromancer", "Naturalist" }) do
+		w[#w + 1] = X.MASTERIES[m]
+	end
+	return "^[^(]*(" .. table.concat(w, "|") .. "|Golem)[^(]*Essence$"
+end
 -- What a pattern was made from: its mastery and lowest level.
 local function essence_read(s)
 	s = tostring(s or "")
@@ -206,8 +214,12 @@ X.GROUPS = {
 			return m
 		end, order = -1 },
 		{ "essmax", "At most this many essences", function(n)
-			local pat = X.now_on.summon and X.essence_pattern(X.choices.summon, X.numbers.summon) or "Essence \\("
-			return { up_to(n, named(pat)) }
+			-- Two rules of one name, counted together: those with a level in the name and those without. (27 Dec 04:17, "my bag
+			-- is filling up": "Acid Maiden Essence" and "Blistered Zombie Essence" were never counted, nor held back.)
+			local mine = X.now_on.summon
+			local pat = mine and X.essence_pattern(X.choices.summon, X.numbers.summon) or "Essence \\("
+			local bare = mine and X.unnumbered_pattern(X.choices.summon) or X.any_unnumbered()
+			return { up_to(n, named(pat)), up_to(n, named(bare)) }
 		end, number = { 10, 0, 200, 1 }, says = "keep at most", count = true, order = 1 },
 	} },
 	{ "Other finds", {
@@ -393,6 +405,12 @@ function X.read()
 		C.S.ess_unnumbered = true
 		pcall(C.save)
 		X.set_tick("summon", true)
+	end
+	-- (Once: the cap put again with the rule that counts them too.)
+	if ok and C.S ~= nil and not C.S.ess_capped and X.tick("essmax") then
+		C.S.ess_capped = true
+		pcall(C.save)
+		X.set_tick("essmax", true)
 	end
 end
 

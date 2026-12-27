@@ -580,6 +580,8 @@ local PAGES = {
 					ui.choice{ id = "pet_element", text = "Pet element", options = PET_ELEMENTS, value = pet_element_text() } },
 				ui.row{ ui.toggle{ id = "pet_loot", text = "Pick up only essences of my mastery", value = X.tick("summon") },
 					C.ui_number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
+				C.ui_number{ id = "pet_max", text = "Carry at most this many essences (0: no limit)", value = X.tick("essmax") and X.numbers.essmax or 0, min = 0, max = 200, step = 1 },
+				label("pet_held", DIM),
 				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pet element auto picks the essence whose element gets the most through to the monster (by Pyreal's weakness table; a server's own creatures, as Conquest's Hell Bovines, aren't in it, and get your highest level), or always summons the element you pick. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
 			box("Metas",
 				label("meta_status", ACCENT),
@@ -2306,6 +2308,8 @@ local function refresh_loot()
 	end
 	set("pet_mastery", "value", X.summon_choice())
 	set("pet_loot", "value", X.tick("summon"))
+	set("pet_max", "value", X.tick("essmax") and X.numbers.essmax or 0)
+	set("pet_held", "text", require("summon").held_words())
 	set("pet_from", "value", math.max(15, math.min(600, X.numbers.summon or 150)))
 	if SUP.ticks ~= nil then
 		for id, t in pairs(X.TICKS) do
@@ -5204,6 +5208,13 @@ on_changed = function(e)
 	elseif id == "pet_loot" then
 		shown["main.pet_loot.value"] = e.value
 		X.set_tick("summon", e.value == true)
+	elseif id == "pet_max" then
+		shown["main.pet_max.value"] = e.value
+		local most = math.max(0, math.min(200, math.floor(tonumber(e.value) or 0)))
+		if most > 0 then
+			X.numbers.essmax = most
+		end
+		X.set_tick("essmax", most > 0)
 	elseif id == "pet_from" then
 		shown["main.pet_from.value"] = e.value
 		X.set_number("summon", e.value)
