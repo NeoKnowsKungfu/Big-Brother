@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.1-beta.3",
+      "version": "3.8.1-beta.4",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.3.zip",
-      "sha256": "b51076bc3ed256dadf3f358c4e4b2ca5acae1e97f7236932e6244f78ef6f4cd4",
-      "notes": "Edric Thane's task: whatever he asks for (Dragon's Eggs too) is fought first.",
+      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.4.zip",
+      "sha256": "989039cd8086f25cc03c000eae6079e62adf09b55b885fc0f359700c6e15ac21",
+      "notes": "The Quest Knowledge Base: look up any quest, NPC, item or monster, change it for yourself, and keep your own notes.",
       "released": "2026-12-27"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.1-beta.3.zip",
       "sha256": "c72a10cf46bfc3b837b7c8aaab36892536f823e5563166ed1b2877720cfdf818",
-      "notes": "Edric Thane's task: whatever he asks for (Dragon's Eggs too) is fought first.",
+      "notes": "The Quest Knowledge Base: look up any quest, NPC, item or monster, change it for yourself, and keep your own notes.",
       "released": "2026-12-27"
     }
   ]
