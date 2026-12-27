@@ -1481,7 +1481,19 @@ ok(started[1]=="aimaru" and hunted==1 and CO.busy==nil and has("Darsh: done"),"c
 LOG={};fire("chat.line",{text=G("General","Darsh is down again"),kind="channel"});pump(5)
 ok(#started==1 and has("not answered"),"callouts: not again while its daily is on its timer")
 c.on=false;LOG={};fire("chat.line",{text=G("General","Books"),kind="channel"});pump(5);ok(#started==1 and not has("Callouts"),"callouts: off, nothing heard")
-Qc.find,Zc.start,Tc.hunt=of,ostart,ohunt;C.tank.mode="stopped";C.S.callouts=nil end
+Qc.find,Zc.start,Tc.hunt=of,ostart,ohunt;C.tank.mode="stopped";C.S.callouts=nil
+-- A callout not done with monsters at you: /ls first; dead on the way back: once more; then Tank is told the spot.
+local Qg=require("qscript");local ogo,ost,omn,oty,ola,oact,oal=Qg.DO.go,Qg.struck_lately,C.monsters_near,C.type,C.landing,Tc.act,C.alive
+local typed,goes,sent={},0,nil;local AT={cell=0x1395002F,x=140,y=149,z=0}
+C.alive=function() return true end;Qg.struck_lately=function() return true end;C.monsters_near=function() return true end;C.type=function(t) typed[#typed+1]=t return true end;C.landing=function() return true end
+Qg.DO.go=function(s) goes=goes+1;if goes==1 then C.died_at=os.clock()+1 return false,"stopped" end return s.at==AT end
+local got;C.spawn("gb",function() got=CO.go_back(AT,false) end);pump(20)
+ok(typed[1]=="/ls" and #typed==1,"callouts: not done, monsters at you: out by /ls: "..table.concat(typed,","))
+ok(got==true and goes==2,"callouts: died on the way back: goes back once more ("..goes..")")
+typed,goes={},1;C.spawn("gb",function() got=CO.go_back(AT,true) end);pump(20);ok(#typed==0 and got==true,"callouts: done: no /ls")
+Tc.act=function(w,a) sent={w,a} end;Tc.hunt(true,AT);ok(sent and sent[1]=="hunt" and sent[2] and sent[2].at and sent[2].at.cell==AT.cell,"callouts: Tank is told to hunt where you were")
+sent=nil;Tc.hunt(true);ok(sent and sent[1]=="hunt" and sent[2]==nil,"Start Hunting itself: no spot sent")
+C.died_at=nil;Qg.DO.go,Qg.struck_lately,C.monsters_near,C.type,C.landing,Tc.act,C.alive=ogo,ost,omn,oty,ola,oact,oal end
 -- Custom loops: picked quests run in turn, on the hours chosen, then back to hunting; the coin run's quests all known.
 do local LPx=require("loops");local QSl=require("qscript");local Tl=require("tank")
 C.S.loops=nil;local c=LPx.cfg();local cr=c.list[1]

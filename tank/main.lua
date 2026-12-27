@@ -167,8 +167,16 @@ end)
 -- BigBrother (its restock trips, its buffs for others, its death response) borrows the character:
 -- Tank pauses for it, and carries on when it is done. Added for BigBrother; no other plugin may call.
 local BIGBROTHER = { allow = { "com.cyberchrist.bigbrother" } }
+-- Where Tank was hunting as Big Brother takes the character (gone back to if it dies on the errand).
+function E.bb_took()
+	local p = game.player.position
+	if not E.errand and S.get("EnableCombat") and p ~= nil and p.cell ~= nil then
+		E.bb_from = { cell = p.cell, x = p.x, y = p.y, z = p.z }
+	end
+end
 services.offer("bb_pause", function()
 	if E.running and not E.paused then
+		E.bb_took()
 		E.pause("Big Brother has the character")
 		-- Paused for Big Brother, not for good: heals still go on (below, in the loop), so a trip through
 		-- monsters doesn't leave you standing there unhealed. (BigBrother.)
@@ -626,7 +634,8 @@ function DO.target(args)
 	end
 	return name .. " is fought first"
 end
-function DO.hunt()
+-- `at`: the spot to hunt at, from Big Brother (back from a callout): what Tank remembers of where it fell is dropped.
+function DO.hunt(args)
 	mode()
 	-- A body still to go back for, put by while monitoring.
 	if E.corpse == nil and S.get("RecoverCorpse") then
@@ -634,6 +643,8 @@ function DO.hunt()
 	end
 	release()
 	E.hunt, E.hunt_name = nil, nil
+	-- (`errand`: a fight on Big Brother's way somewhere, not a place hunted at.)
+	E.errand = type(args) == "table" and args.errand == true
 	if E.running then
 		whole_run()
 		S.set("EnableCombat", true)
@@ -645,12 +656,17 @@ function DO.hunt()
 		start()
 		S.set("EnableCombat", true)
 	end
+	local at = type(args) == "table" and args.at or nil
+	if type(at) == "table" and at.cell ~= nil then
+		E.spot_is({ cell = at.cell, x = at.x, y = at.y, z = at.z })
+	end
 	return "hunting"
 end
 function DO.monitor()
 	-- Monitoring goes nowhere, a body or not: hunting takes that up again.
 	E.corpse = nil
 	if E.running then
+		E.bb_took()
 		whole_run()
 		hold()
 		metas.stop()

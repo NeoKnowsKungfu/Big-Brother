@@ -361,6 +361,12 @@ end
 -- Back from a death and not yet buffed: only a monster right at hand (one attacking you at the lifestone) is
 -- fought. Nothing is run at until every buff is on. (BigBrother.)
 E.AFTER_DEATH_NEAR = 12
+-- Things the client calls monsters that never die: left alone unless the monster list has a row for them. The Training
+-- Crystal stands in the Subway, on the way through to the Town Network. (BigBrother.)
+E.NEVER = { ["training crystal"] = true }
+function E.never(o, row)
+	return E.NEVER[string.lower(o.name or "")] == true and (row == nil or row.name == monsters.DEFAULT)
+end
 function E.choose_target(range)
 	range = range or engage_distance()
 	if E.after_death ~= nil then
@@ -396,7 +402,7 @@ function E.choose_target(range)
 			or (d ~= nil and d <= MELEE + 1 and dead_ids[o.id] == nil and not ghosts[o.id] and (strikes[o.id] or 0) < 2)
 		-- The monster list: priority -1 is left alone, and a higher priority is fought first.
 		local row = monsters.match(o, E.meta_state)
-		local p = row.priority or 1
+		local p = E.never(o, row) and -1 or row.priority or 1
 		-- Navigation off: the character stands its ground, so only a monster it can fight from where it stands
 		-- (in reach and in a straight line of sight, or right beside it) is one to choose. Before, one far off or
 		-- behind a wall was chosen and walked to, through whatever stood between. (BigBrother.)
@@ -3539,6 +3545,18 @@ function carry_on_step()
 	return true
 end
 
+-- Told where it hunts: that spot, and nowhere it fell before; walked to when it isn't there yet. (BigBrother.)
+function E.spot_is(at)
+	E.fell, E.bb_from, E.carry_on = nil, nil, nil
+	if S.get("EnableNav") then
+		return
+	end
+	E.stand_spot = at
+	if E.after_death == nil and (E.metres_to(at) or 0) > E.NEAR_FELL then
+		E.carry_on = { since = os.clock() }
+	end
+end
+
 local stuck_at, stuck_count = nil, 0
 local function nav_step()
 	local r = E.route
@@ -4086,7 +4104,14 @@ function E.died()
 	dead_at = os.clock()
 	-- Where it fell: gone back to after a death when there is no route to go back to, and the one it
 	-- follows can't be found. (BigBrother.)
-	E.fell = p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+	-- Fallen on Big Brother's errand (a callout, a trip), that's not where it was hunting: gone back to is where it was
+	-- when Big Brother took it, else the spot hunting started at. (27 Dec 08:19: died on the Darsh callout, and Tank set
+	-- off from the cows for Darsh's fort, 42 km away.) (BigBrother.)
+	if E.errand or E.bb_paused or not S.get("EnableCombat") then
+		E.fell = E.bb_from
+	else
+		E.fell = p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+	end
 	E.carry_on = nil
 	E.target = nil
 	combat.stop()

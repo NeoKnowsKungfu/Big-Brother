@@ -460,6 +460,35 @@ function CO.run_quest(title)
 end
 
 -- Answers callout `r` (in a task): the daily done, then back where you were, hunting again if you were.
+-- Back to `back` after a callout. Not done, with monsters at you: /ls first (at once, not a spell), or you stand in the
+-- crowd while the way back is worked out (27 Dec 08:18: 15 seconds of it, and dead). Died on the way: once more, from
+-- where you came back to life.
+function CO.go_back(back, done)
+	local QS = require("qscript")
+	if back == nil or back.cell == nil or not C.in_world() then
+		return false
+	end
+	if not done and C.alive() and QS.struck_lately() and C.monsters_near(15) then
+		C.say("Callouts: leaving by /ls: monsters are at you.")
+		local before = C.arrivals()
+		C.type("/ls")
+		C.landing(before, 8)
+	end
+	for _ = 1, 2 do
+		local began = os.clock()
+		local good, ok = pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
+		if good and ok == true then
+			return true
+		end
+		if (C.died_at or -1) < began and C.alive() then
+			return false
+		end
+		C.wait_for(function() return C.alive() and not C.in_portal_space() end, 60)
+		task.sleep(3000)
+	end
+	return false
+end
+
 function CO.answer(r, why, who)
 	local Q, Z, QS = require("quests"), require("lazy"), require("qscript")
 	local T = require("tank")
@@ -531,12 +560,10 @@ function CO.answer(r, why, who)
 		CO.changed = true
 		return
 	end
-	if back ~= nil and back.cell ~= nil and C.in_world() then
-		local s = { op = "go", at = back, line = "go back" }
-		pcall(QS.DO.go, s)
-	end
-	if was == "hunting" then
-		pcall(function() T.hunt(true) end)
+	CO.go_back(back, done)
+	-- (Hunting at that spot, whatever Tank remembers: it had died on the callout, and went back to where it fell.)
+	if was == "hunting" and not C.halted(began_at) then
+		pcall(T.hunt, true, back)
 	end
 	CO.busy = nil
 	CO.changed = true

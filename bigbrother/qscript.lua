@@ -381,7 +381,7 @@ local function fight(why, short)
 	end
 	QS.fighting = true
 	say("fighting (%s).", why)
-	T().ask("bb_do", { what = "hunt" })
+	T().ask("bb_do", { what = "hunt", errand = true })
 	local calm, began = nil, os.clock()
 	while not QS.stopping and os.clock() - began < 180 do
 		task.sleep(1000)

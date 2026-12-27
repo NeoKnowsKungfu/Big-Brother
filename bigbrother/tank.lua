@@ -104,7 +104,8 @@ end
 
 -- Whether hunting was started out of monitoring, which Stop Hunting then goes back to.
 local from_monitor = false
-function T.hunt(on)
+-- `at`: hunting again at that spot (back from a callout): Tank's spot is there, not where it last fell.
+function T.hunt(on, at)
 	if on == nil then
 		on = shown_mode() ~= "hunting"
 	end
@@ -112,7 +113,7 @@ function T.hunt(on)
 		if not require("pyauto").clear("tank", "Start Hunt") then
 			return
 		end
-		T.act("hunt")
+		T.act("hunt", at ~= nil and at.cell ~= nil and { at = { cell = at.cell, x = at.x, y = at.y, z = at.z } } or nil)
 	else
 		-- Hunting is monitoring and fighting: Stop Hunting stops the fighting, and the healing and buffing go on.
 		-- (Stop Monitor stops both.)

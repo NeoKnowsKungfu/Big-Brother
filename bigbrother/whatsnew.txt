@@ -2,6 +2,9 @@
 - Fixed: "At most this many essences" never counted essences with no level in their name (Acid Maiden Essence, Blistered Zombie Essence, Frost Skeleton Samurai Essence), so they kept filling your packs past the limit. All of them count now.
 - New: past the limit, an essence is still picked up when you have fewer than 2 of its element (fire, cold, acid, lightning), so ten of one never keep out the one you're short of. Set your own number on the Hunt tab, under Pets; 0 keeps strictly to the limit.
 - New: the limit is on the Hunt tab too, under Pets (Carry at most this many essences), with what you carry by element.
+- Fixed: dying on a callout sent Tank back to where you died (Darsh's fort) instead of to where you were hunting, through the Subway and the Town Network. After a callout you go back to where you were, and hunt there.
+- Fixed: the Training Crystal in the Subway was fought, a minute at a time, though it never dies. Tank leaves it alone, unless you give it a row in your monster list.
+- Changed: when a callout fails with monsters at you, Big Brother leaves by /ls first, then goes back to your hunting spot.
 # 3.8.0: updates from Pyreal's Plugins screen (Big Brother 3.8.0, Tank 0.4.0)
 - New: Big Brother and Tank update from Pyreal's own Plugins screen. Log out to the sign-in screen, open Plugins, press Refresh, then Update by Big Brother and by Tank. No setup to download and no closing Pyreal. The setup turns this on; it's the last one you need to run.
 - Changed: Tank has an id of its own (com.cyberchrist.tank), which Pyreal needs before it can update it. The setup carries Tank's settings, loot profiles, routes and metas over, and keeps the old folder as it was.

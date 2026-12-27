@@ -952,6 +952,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   kill and collect steps to Hunt. Lazy Mode hands a daily in to Hand in to when it's set. A loot step now goes to
   its place before looking for the corpse (it waits up to 30 seconds there for one), and the new step
   `grab <Item> [from <Monster>] [@ place]` takes an item lying there or off a corpse.
+  When a callout fails with monsters at you, Big Brother leaves by /ls. Done or not, and if you die on it too, it takes
+  you back to where you were and hunts there if you were hunting.
   `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in).
   `task <Monster>[/<other>...] @ place` hunts a kill task you've been given until the game says it's done (by the
   game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
