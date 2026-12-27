@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.1-beta.4",
+      "version": "3.8.1-beta.5",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.4.zip",
-      "sha256": "989039cd8086f25cc03c000eae6079e62adf09b55b885fc0f359700c6e15ac21",
-      "notes": "The Quest Knowledge Base: look up any quest, NPC, item or monster, change it for yourself, and keep your own notes.",
+      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.5.zip",
+      "sha256": "b604f4b8d8d76f9b1485e1827e8276c7bbb2102d4dd33d4114b6c2960f632917",
+      "notes": "Debuffs a monster resists (Corrosion, Corruption) are cast again; checked against Pyreal 0.6.1.",
       "released": "2026-12-27"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.1-beta.3",
+      "version": "0.4.1-beta.4",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.1-beta.3.zip",
-      "sha256": "c72a10cf46bfc3b837b7c8aaab36892536f823e5563166ed1b2877720cfdf818",
-      "notes": "The Quest Knowledge Base: look up any quest, NPC, item or monster, change it for yourself, and keep your own notes.",
+      "zip": "com.cyberchrist.tank-0.4.1-beta.4.zip",
+      "sha256": "dc6c876f76fdb5dbf76818a5af28f95bf777457ee064955a7f1bcc62cbb1250a",
+      "notes": "Debuffs a monster resists (Corrosion, Corruption) are cast again; checked against Pyreal 0.6.1.",
       "released": "2026-12-27"
     }
   ]
