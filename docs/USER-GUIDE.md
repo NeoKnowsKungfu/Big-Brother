@@ -37,8 +37,9 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 5. **Your own files:** the setup makes Tank's folders for your own loot profiles, routes and metas, and puts
    **Tank Files** on your desktop to open them. Drop your .utl, .nav and .met files in `profiles`, `routes`
    and `metas` there, then pick them in Big Brother.
-6. **Updating later:** the setup puts **Update Big Brother** on your desktop. Double-click it: it checks GitHub
-   for a newer version, downloads its setup, checks it against GitHub's checksum, and starts it. Close Pyreal and
+6. **Updating later:** log out to Pyreal's sign-in screen and open **Plugins**. Press **Refresh**, then **Update to...**
+   by Big Brother and by Tank (they update separately). Then log back in. If that ever fails, double-click
+   **Update Big Brother** on your desktop: it downloads the newest setup, checks it and starts it; close Pyreal and
    press **I**.
 
 **Good to know**
@@ -86,8 +87,8 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 - **A newer Big Brother:** at login and every 6 hours (or as often as you choose under Settings > Updates), Big
   Brother asks GitHub whether a newer release is out.
-  When one is, the top of the Home tab and the chat say so, with what to do: double-click **Update Big Brother**
-  on your desktop, close Pyreal and press **I** when its setup asks, then start Pyreal again. **Check for Updates** asks now.
+  When one is, the top of the Home tab and the chat say so, with what to do: log out to the sign-in screen,
+  **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
 - **Bars:** health, stamina and mana.
 - **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
 - **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,

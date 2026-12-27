@@ -2,13 +2,16 @@ Big Brother Setup: what's kept here
 Run the "Big Brother Setup N.exe" you downloaded: press I to install or update, U to undo
 (back to what you had before). Close Pyreal first.
 
-Big Brother 2.4 needs Pyreal 0.5.0-preview.8 or newer. If the setup finds no Pyreal that new, it
-offers to download Pyreal 0.5.0-preview.8 from Pyreal's GitHub releases
+Big Brother needs Pyreal 0.5.7 or newer. If the setup finds no Pyreal that new, it
+offers to download Pyreal 0.5.7 from Pyreal's GitHub releases
 (github.com/jacobjohnston/pyreal/releases), checks it against the release's checksums, unpacks it
 where you choose and puts a shortcut on your desktop. Undo never removes Pyreal. Pyreal is by the
 Dereth contributors (MIT license); its download carries its own notices.
 
 Backups are in the "Pyreal plugin backups" folder in your user folder.
+
+UPDATING LATER
+In Pyreal, at the sign-in screen: Plugins, Refresh, then Update by Big Brother and by Tank.
 
 IF THE INSTALLER DOESN'T WORK
 Run it again and press U, start Pyreal, open Plugins, and use "Install from File..." for

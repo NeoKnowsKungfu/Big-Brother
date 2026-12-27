@@ -3,9 +3,9 @@
   "source": "file",
   "release": {
     "name": "Big Brother",
-    "version": "3.6.0",
+    "version": "3.8.0",
     "api": "0.17",
-    "sha256": "0337d9896dd53e1084d896bb4de4b462651544e014f0d73c356b7ba2af50bf55",
+    "sha256": "92d323a6636a307bd8b812dee0f4c9329677bcdd9dd79d921c63e25da334bd03",
     "permissions": [
       "act.interactive",
       "auto.buff",
@@ -14,6 +14,7 @@
       "auto.heal",
       "auto.loot",
       "auto.nav",
+      "auto.social",
       "auto.support",
       "auto.trade",
       "auto.vendor",
@@ -33,6 +34,6 @@
     "homepage": "",
     "released": "",
     "notes": "",
-    "size": 1354896
+    "size": 1457954
   }
 }

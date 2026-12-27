@@ -147,7 +147,7 @@ end
 -- with. Nil when it isn't, or hasn't been heard from.
 function UP.tank_behind()
 	local have = C.tank and C.tank.version
-	if have == nil or not (UP.newer(C.TANK_VERSION, have) or string.find(tostring(have), "^0%.4%.0%-beta") and tostring(have) ~= C.TANK_VERSION) then
+	if have == nil or not (UP.newer(C.TANK_VERSION, have) or string.find(C.TANK_VERSION, "%-%a") and not UP.newer(have, C.TANK_VERSION) and tostring(have) ~= C.TANK_VERSION) then
 		return nil
 	end
 	return string.format("Tank is %s; this Big Brother is made with %s. Update it too: sign-in screen, Plugins, Refresh, Update by Tank.", tostring(have), C.TANK_VERSION)
