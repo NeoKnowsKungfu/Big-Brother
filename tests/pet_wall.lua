@@ -66,5 +66,23 @@ act.use=function(id) used[#used+1]=id;if (cool[id] or -1)>now then P.heard("You 
 for t = 600, 615 do now = t; P.step(nil, nil) end
 ok(used[1]==1 and used[2]==2,"an essence cooling down: the next one you carry is used at once ("..table.concat(used,",")..")")
 ok(#used==2,"and the cooling one isn't tried again meanwhile ("..#used..")")
+-- 27 Dec 23:35: a pet for show out (Rare Mattekar Essence, used for want of a better one) stopped every summon after it.
+P.forget();P.cooling,P.used_at={},{};used={};now=1000;local two2=two
+two={ { id = 5, name = "Rare Mattekar Essence", appraised = true, int = function() return nil end } }
+pet=nil;act.use=function(id) used[#used+1]=id;return true end
+for t=1000,1040 do now=t;P.step(nil,nil) end;ok(#used==0,"an essence of a pet for show is never used in a fight ("..#used..")")
+two[2]={ id = 6, name = "Charred Zombie Essence", appraised = true, uses = 50, int = function() return nil end }
+pet={id=52,name="Madoshi's Rare Mattekar",class="Monster"};act.use=function(id) used[#used+1]=id;pet={id=53,name="Madoshi's Charred Zombie",class="Monster"};return true end
+for t=1050,1060 do now=t;P.step(nil,nil) end;ok(used[1]==6 and #used==1,"with a show pet out a fighter is still summoned, once: "..table.concat(used,","))
+-- The game's own count of the cooldown: used the moment it's over, not a minute later.
+P.forget();P.cooling,P.used_at={},{};used={};pet=nil;two={ { id = 7, name = "Acid Zombie Essence (180)", appraised = true, uses = 9, cooldown = 20, int = function() return nil end } }
+local first=nil;act.use=function(id) used[#used+1]=id;first=first or now;pet={id=54,name="Madoshi's Zombie",class="Monster"};return true end
+for t=2000,2060 do now=t;two[1].cooldown=math.max(0,2020-t);P.step(nil,nil) end
+ok(first==2020 and #used==1,"summoned the second its cooldown is over: "..tostring(first))
+-- The element the row asks for isn't carried: the next best, not nothing.
+local F=function(id,n,u,el) return { id=id, name=n, uses=u, int=function(_,k) return k==0x0D000010 and ({acid=0x100,fire=0x20})[el] or nil end } end
+local d={F(1,"Acid Zombie Essence (150)",50,"acid"),F(2,"Acid Zombie Essence (180)",50,"acid"),F(3,"Acid Spectre Essence (180)",7,"acid")}
+local it=P.choose(d,{petdmg="fire"},nil);ok(it~=nil,"no fire essence: another is summoned")
+it=P.choose(d,{petdmg="acid"},nil);ok(it and it.id==3,"the highest level, and of those the one nearest used up")
 print(pass .. " pass, " .. fail .. " fail")
 os.exit(fail == 0 and 0 or 1)

@@ -28,14 +28,22 @@ local ELEMENT_BITS = { fire = 0x20, lightning = 0x40, cold = 0x80, acid = 0x100,
 	pierce = 0x800, nether = 0x1000 }
 
 -- How long after a summon (or a try) before another is tried, seconds.
-local AGAIN, AFTER_FAILURE = 10, 30
+-- (A pet that came out is seen at once; none after a few seconds, and the next essence is used: the first one may only
+-- have put a show pet away.)
+local AGAIN, AFTER_FAILURE = 4, 30
 -- After "You have used this item too recently" (the essence's cooldown): tried again this much later, and again, till
 -- the cooldown is over; the essence isn't written off for it.
 local TOO_SOON = 15
 -- (BigBrother, 26 Dec) An essence cooling down is passed over for this long, and the next essence you carry is used
 -- at once: each essence has its own cooldown (another from a side pack worked by hand while the first was waited on).
-local COOLING = 60
-P.cooling = {}
+-- (27 Dec 23:35: "BB is not summoning them as soon as they are off cooldown". 60 s was longer than the cooldown: the
+-- game's own count of it is used, else 45 s from the last use.)
+local COOLDOWN = 45
+P.cooling, P.used_at = {}, {}
+local function cooling(it)
+	local left = tonumber(it.cooldown)
+	return left ~= nil and left > 0 or os.clock() < (P.cooling[it.id] or 0)
+end
 local tried_at, wait = nil, 0
 -- What the game said after the last summon: "Couldn't spawn <pet>" (no room in front of you: a wall), "too recently".
 local said = nil
@@ -78,10 +86,17 @@ function P.element(it)
 	return nil
 end
 
--- Whether an item is a summoning device (an essence).
+-- Whether an item is a summoning device (an essence) whose pet fights. (27 Dec 13:15 and 22:32: with no better one at
+-- hand the "Rare Mattekar Essence" was used, a pet for show. It never leaves by itself, "a pet of yours is out", and
+-- nothing was summoned from then on.) One the Pets setting names is used whatever it is.
 local function is_device(it)
-	return it.wielder == nil and string.find(string.lower(it.name or ""), "essence", 1, true) ~= nil
-		and (#S.list("Pets") == 0 or S.listed("Pets", it.name))
+	local n = string.lower(it.name or "")
+	if it.wielder ~= nil or string.find(n, "essence", 1, true) == nil then
+		return false
+	elseif #S.list("Pets") > 0 then
+		return S.listed("Pets", it.name)
+	end
+	return P.fights(n)
 end
 
 -- The masteries by number (property 362), and the creatures of each one's essences, by name.
@@ -120,8 +135,22 @@ function P.mastery_by_name(name)
 	return nil
 end
 
--- Devices that failed to summon (the game said no), by id: not tried again this session.
-P.refused = {}
+-- Whether a pet or an essence of this name fights: a summoner's creature, a golem, or an essence with a level. Pets for
+-- show have none of these.
+P.known_fighter = {}
+function P.fights(name)
+	name = string.lower(name or "")
+	return P.known_fighter[name] == true or P.mastery_by_name(name) ~= nil or string.find(name, "golem", 1, true) ~= nil
+		or string.find(name, "essence %(%d+%)") ~= nil
+end
+
+-- An essence's level: the number in its name; those with none ("Charred Zombie Essence") are the 200s.
+function P.level(it)
+	return tonumber(string.match(it.name or "", "%((%d+)%)")) or 200
+end
+
+-- Devices that failed to summon (the game said no) three times, by id: not tried again this session.
+P.refused, P.fails = {}, {}
 
 -- The character's summoning skill, or nil.
 local function summoning()
@@ -140,7 +169,7 @@ function P.devices()
 	local mine = P.my_mastery()
 	local skill = summoning()
 	for _, it in __acx.ipairs(__acx.items()) do
-		if is_device(it) and not P.refused[it.id] and os.clock() >= (P.cooling[it.id] or 0) then
+		if is_device(it) and not P.refused[it.id] and not cooling(it) then
 			local by_name = P.mastery_by_name(it.name)
 			if mine == nil or by_name == nil or by_name == mine then
 				if not it.appraised then
@@ -168,7 +197,11 @@ function P.pet_out()
 	local prefix = string.lower(me .. "'s ")
 	for _, o in __acx.ipairs(__acx.find({ within = 60 })) do
 		if string.sub(string.lower(o.name or ""), 1, #prefix) == prefix and o.class ~= "Corpse" then
-			return true
+			-- (One for show doesn't count: an essence's use puts it away.)
+			if P.fights(o.name) then
+				return true
+			end
+			P.show = string.lower(o.name)
 		end
 	end
 	return false
@@ -200,9 +233,23 @@ end
 -- character fights it with), else the first of the auto list a device has.
 function P.choose(devices, row, damage)
 	local by = {}
+	-- Of an element, the highest level; of those, the one with the fewest charges left, so one is used up at a time.
+	local best = nil
+	local function better(a, b)
+		if b == nil then
+			return true
+		end
+		local la, lb = P.level(a), P.level(b)
+		return la > lb or la == lb and (a.uses or 1e9) < (b.uses or 1e9)
+	end
 	for _, it in __acx.ipairs(devices) do
 		local e = P.element(it) or "none"
-		by[e] = by[e] or it
+		if better(it, by[e]) then
+			by[e] = it
+		end
+		if better(it, best) then
+			best = it
+		end
 	end
 	local want = row.petdmg or "pauto"
 	if want == "pauto" then
@@ -217,10 +264,13 @@ function P.choose(devices, row, damage)
 				return by[t], t
 			end
 		end
-		local any = devices[1]
-		return any, any and P.element(any)
+		return best, best and P.element(best)
 	end
-	return by[want], want
+	if by[want] ~= nil then
+		return by[want], want
+	end
+	-- None of the element the row asks for: the next best, not no pet at all. (27 Dec 23:35.)
+	return P.choose(devices, { petdmg = "auto" }, damage)
 end
 
 -- Why no pet would be summoned now, or nil and the device and element that would be (`damage`, the
@@ -292,7 +342,8 @@ function P.step(meta_state, damage_of)
 	end
 	if said == "too soon" or string.find(tostring(err), "too recently", 1, true) then
 		-- Another essence next (each cools down on its own); this one again once it has.
-		P.cooling[it.id] = os.clock() + COOLING
+		local since = os.clock() - (P.used_at[it.id] or -1000)
+		P.cooling[it.id] = os.clock() + (since < COOLDOWN and math.max(3, COOLDOWN - since + 1) or 15)
 		E.note("summoning from %s: the essence is still cooling down; another essence next", it.name)
 		tried_at = nil
 		wait = os.clock() + 1
@@ -301,16 +352,24 @@ function P.step(meta_state, damage_of)
 		E.note("summoning from %s: no room for the pet in front of you (a wall); turning round for the next one", it.name)
 		wait = os.clock() + TOO_SOON
 	elseif said == "active" then
+		-- (The one out is a fighter by a name not known: known from now on.)
+		if P.show ~= nil then
+			P.known_fighter[P.show] = true
+		end
 		E.note("summoning from %s: a pet of yours is already out", it.name)
 		wait = os.clock() + AFTER_FAILURE
 	elseif ok then
 		blocked = false
+		P.used_at[it.id], P.fails[it.id] = os.clock(), nil
 		E.note("summoning from %s (%s) for %s", it.name, tostring(element), monster.name)
 		E.tally.summons = (E.tally.summons or 0) + 1
 	else
 		E.note("summoning from %s (%s) for %s: %s", it.name, tostring(element), monster.name, tostring(err))
-		P.refused[it.id] = true
-		wait = os.clock() + AFTER_FAILURE
+		-- (Being busy a moment is no fault of the essence's: another next, and this one again later.)
+		P.fails[it.id] = (P.fails[it.id] or 0) + 1
+		P.refused[it.id] = P.fails[it.id] >= 3 or nil
+		P.cooling[it.id] = os.clock() + AFTER_FAILURE
+		wait = os.clock() + 3
 	end
 	return true
 end

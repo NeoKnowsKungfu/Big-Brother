@@ -23,4 +23,12 @@ ok(not takes(ess("K'nath R'ajed Essence", nil)), "one of no element: the limit a
 PACK[13] = { name = "Viridian Shard", int = function() return 0x20 end }; ok(takes(ess("Fire Spectre Essence (180)", "fire")), "something else with fire's glow is no fire essence")
 EACH = 0; ok(not takes(ess("Fire Spectre Essence (180)", "fire")), "set to 0: the limit is the limit")
 EACH = 2; ok(not E.keep_up_to({ name = "Mana Stone", int = function() return 0 end }, { name = "other", count = 1 }), "other Keep up to rules as before")
+-- 27 Dec 23:35: "keep only a certain number": the most of each element, whatever rule keeps it.
+pets.fights = function(n) n = n:lower(); return n:find("zombie") ~= nil or n:find("spectre") ~= nil or n:find("%(%d+%)") ~= nil or n:find("maiden") ~= nil or n:find("skeleton") ~= nil end
+local MOST = 0; env.S.get = function(k) return k == "BBEssMax" and MOST or EACH end
+PACK = {}; for i = 1, 5 do PACK[i] = ess("Acid Zombie Essence (180)", "acid") end
+ok(E.essence_over and not E.essence_over(ess("Acid Zombie Essence", "acid")), "no number set: no limit"); MOST = 5
+ok(E.essence_over and E.essence_over(ess("Acid Spectre Essence", "acid")), "5 acid of 5: left")
+ok(E.essence_over and not E.essence_over(ess("Fire Spectre Essence", "fire")), "no fire yet: taken")
+ok(E.essence_over and not E.essence_over({ name = "Mana Stone", int = function() return 0 end }), "nothing else is touched")
 print("essences", "pass", pass, "fail", fail)

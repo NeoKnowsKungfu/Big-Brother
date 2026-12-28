@@ -1,4 +1,10 @@
 # 3.8.1: essences up to a limit, balanced by element (Big Brother 3.8.1, Tank 0.4.1)
+- Fixed: Tank could use an essence whose pet is only for show (Rare Mattekar Essence). That pet never leaves, so Tank thought a pet was out and summoned nothing more. Show pets are never used in a fight now, and one that's out no longer stops a fighting pet.
+- Fixed: an essence on cooldown was left alone for a full minute. It's used again as soon as the game says its cooldown is over.
+- Fixed: when you had no essence of the element a monster's row asks for, nothing was summoned. The next best one is used now.
+- Changed: of the essences that fit, the highest level is used, and of those the one with the fewest charges left, so they get used up one at a time.
+- New: essences with no charges left are dropped on the ground while you hunt. Turn it off on the Hunt tab, under Pets.
+- New: Carry at most this many of each element (Hunt tab, Pets). Past it, that element is left on the corpse. Tick Drop extras too and those you already carry past it are dropped: another mastery's first, then the lowest level, then the emptiest. Drop Them Now does it at once, and the line beside it says how many would go. Anything marked Mine or Keep stays.
 - Fixed: with every pack full, Tank couldn't put one wand away to take up another. It dropped out of magic mode to try, over and over, and hardly healed, buffed or attacked. Now it fights, heals and buffs with the wand in your hand, swaps by way of a side pack when one has room, and says so when there's none.
 - Fixed: one failed switch into magic mode held back every spell, heals and buffs too, for a whole minute. It's tried again a second later.
 - Changed: after 5 deaths in 10 minutes (your number, Hunt tab, When you die), Big Brother no longer leaves you stopped at the lifestone, where monsters may reach you. It goes to the Marketplace, rests 5 minutes, casts your buffs and goes back to hunting by itself. Another time within the hour, it rests longer (10, 20, then 30 minutes). Untick the new box under it to stay stopped, in the Marketplace.

@@ -2825,6 +2825,21 @@ function E.essence_short(item)
 	end
 	return nil
 end
+-- Whether an essence is past the most of its element to carry (BBEssMax, 0: no limit): left on the corpse.
+function E.essence_over(item)
+	local most = tonumber(S.get("BBEssMax")) or 0
+	if most <= 0 or not string.find(string.lower(item.name or ""), "essence", 1, true) or not pets.fights(item.name) then
+		return false
+	end
+	local kind, n = E.essence_element(item) or "other", 0
+	for _, it in __acx.ipairs(__acx.items()) do
+		if it.wielder == nil and string.find(string.lower(it.name or ""), "essence", 1, true) and pets.fights(it.name)
+			and (E.essence_element(it) or "other") == kind then
+			n = n + 1
+		end
+	end
+	return n >= most
+end
 -- What a Keep # rule says of an item its rule matched: taken still, or left, with the log's line.
 function E.keep_up_to(item, hit)
 	local held = held_by_rule(hit.name)
@@ -3023,6 +3038,10 @@ function take_from(corpse, c)
 			if not E.keep_up_to(item, hit) then
 				hit = nil
 			end
+		end
+		if hit ~= nil and not c.everything and E.essence_over(item) then
+			E.logk("RuleInfo", "left %s: enough of its element", tostring(item.name))
+			hit = nil
 		end
 		local take = E.takes(hit)
 		if not take and S.get("ReadUnknownScrolls") and learnable(item) then

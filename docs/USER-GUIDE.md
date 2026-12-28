@@ -472,7 +472,12 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 - **How many essences to carry** (Hunt tab, Pets): **Carry at most this many essences** is the limit, 0 for none; every
   essence counts, with a level in its name or not. **Past the limit, still pick up an element I have fewer than** keeps
   that many of each element coming (2 to start with, 0 to keep strictly to the limit). Under them is what you carry, by
-  element. The limit doesn't take away what you already have. The element part is Tank's; RynthAI keeps to the limit.
+  element. The limit doesn't take away what you already have. **Carry at most this many of each element** does the same
+  for each element on its own.
+- **Dropping essences** (Hunt tab, Pets): used-up ones are dropped on the ground while you hunt (a tick, on to start
+  with). **Drop extras too** also drops those past the most of each element: another mastery's first, then the lowest
+  level, then the emptiest. A dropped essence is gone for good. **Drop Them Now** does both at once; the line beside it
+  says how many would go. Anything marked Mine or Keep stays. The element part is Tank's; RynthAI keeps to the limit.
 - **Summoning:** keeps only the essences of your mastery (the same choice as on the Hunt tab's Pets), from a
   level you choose up to 600, and caps how many you carry.
 - **Full pack:** cram into side packs, then go to the Marketplace, log out, recall, sell at a vendor, or keep

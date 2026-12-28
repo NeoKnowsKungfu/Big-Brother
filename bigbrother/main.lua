@@ -582,6 +582,9 @@ local PAGES = {
 					C.ui_number{ id = "pet_from", text = "from level", value = math.max(15, math.min(600, X.numbers.summon or 150)), min = 15, max = 600, step = 5 } },
 				C.ui_number{ id = "pet_max", text = "Carry at most this many essences (0: no limit)", value = X.tick("essmax") and X.numbers.essmax or 0, min = 0, max = 200, step = 1 },
 				label("pet_held", DIM),
+				ui.toggle{ id = "ess_drop_used", text = "Drop used-up essences on the ground while hunting", value = C.S.ess_drop_used ~= false },
+				ui.toggle{ id = "ess_drop_extra", text = "Drop extras too: those past the most of each element (gone for good)", value = C.S.ess_drop_extra == true },
+				ui.row{ ui.label{ id = "ess_spare", text = "", color = DIM, grow = 1 }, ui.button{ id = "ess_drop", text = "Drop Them Now" } },
 				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pet element auto picks the essence whose element gets the most through to the monster (by Pyreal's weakness table; a server's own creatures, as Conquest's Hell Bovines, aren't in it, and get your highest level), or always summons the element you pick. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
 			box("Metas",
 				label("meta_status", ACCENT),
@@ -2314,6 +2317,7 @@ local function refresh_loot()
 	set("pet_loot", "value", X.tick("summon"))
 	set("pet_max", "value", X.tick("essmax") and X.numbers.essmax or 0)
 	set("pet_held", "text", require("summon").held_words())
+	set("ess_spare", "text", require("summon").spare_words())
 	set("pet_from", "value", math.max(15, math.min(600, X.numbers.summon or 150)))
 	if SUP.ticks ~= nil then
 		for id, t in pairs(X.TICKS) do
@@ -3769,6 +3773,7 @@ local CLICKS = {
 		require("travel").learn_tie()
 		C.say("Saved: your Lifestone Recall spell comes here. Corpse recovery and travel will cast it when it's the quicker way.")
 	end,
+	ess_drop = function() C.spawn("essences", function() require("summon").drop_now() end) end,
 	lq_open = open_ticks,
 	nv_open = function() SUP.open_never() end,
 	nv_close = function()
@@ -4879,7 +4884,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { death_limit = true, death_rest = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { ess_drop_used = true, ess_drop_extra = true, death_limit = true, death_rest = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 

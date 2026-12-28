@@ -12,7 +12,7 @@ local SU = {}
 -- VTank's distance unit, metres.
 local UNIT = 240
 -- Seconds between looks; after a summon; after the essence's cooldown or a wall; after a refusal.
-SU.EVERY, SU.AGAIN, SU.TOO_SOON, SU.AFTER_FAILURE = 2, 10, 15, 30
+SU.EVERY, SU.AGAIN, SU.TOO_SOON, SU.AFTER_FAILURE = 2, 4, 15, 30
 -- How many of the nearest monsters are looked at for sight (a look along a line costs).
 local SIGHT_LOOKS = 6
 -- Properties an essence's appraisal tells: the mastery it needs, the Summoning level it needs.
@@ -79,6 +79,154 @@ function SU.is_essence(it)
 	end
 	return false
 end
+-- An essence's level: the number in its name; those with none ("Charred Zombie Essence") are the 200s.
+function SU.level(it)
+	return tonumber(string.match(it.name or "", "%((%d+)%)")) or 200
+end
+-- Whether it's your mastery's, by its name (a golem is anyone's; true when your mastery isn't known).
+function SU.is_mine(it)
+	local X = require("loot")
+	local m = X.mastery_of(X.summon_choice())
+	if m == nil then
+		return true
+	end
+	local n = string.lower(it.name or "")
+	for w in string.gmatch(string.lower(X.MASTERIES[m]) .. "|golem", "[^|]+") do
+		if string.find(n, w, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+-- What can go to make room (27 Dec 23:35): essences with no charges left, and those past the most of each element
+-- (Hunt tab, Pets). Kept of an element: your mastery's first, the highest level, then the fullest. Never one marked
+-- Mine or Keep, nor a pet for show (it has no charges). Answers { it, why } each, "used up" ones first.
+SU.wont_drop = {}
+function SU.spare()
+	local most = tonumber(value("BBEssMax", 0)) or 0
+	local marks = type(C.S.marks) == "table" and C.S.marks or {}
+	local used, extra, by = {}, {}, {}
+	for _, it in ipairs(game.inventory.items()) do
+		if (it.wielder or 0) == 0 and marks[tostring(it.id)] == nil and SU.is_essence(it) then
+			if it.uses == 0 then
+				used[#used + 1] = { it = it, why = "used up" }
+			else
+				local e = SU.element(it) or "other"
+				by[e] = by[e] or {}
+				table.insert(by[e], { it = it, mine = SU.is_mine(it), n = SU.level(it), uses = it.uses or 1e9 })
+			end
+		end
+	end
+	for e, list in pairs(most > 0 and by or {}) do
+		table.sort(list, function(a, b)
+			if a.mine ~= b.mine then
+				return a.mine
+			elseif a.n ~= b.n then
+				return a.n > b.n
+			elseif a.uses ~= b.uses then
+				return a.uses > b.uses
+			end
+			return a.it.id < b.it.id
+		end)
+		for i = most + 1, #list do
+			extra[#extra + 1] = { it = list[i].it, why = "extra " .. e }
+		end
+	end
+	table.sort(extra, function(a, b) return a.it.id < b.it.id end)
+	return used, extra
+end
+local held_at, held_kept = -100, ""
+local spare_at, spare_kept = -100, ""
+function SU.spare_words()
+	if os.clock() - spare_at >= 5 then
+		spare_at = os.clock()
+		local used, extra = SU.spare()
+		spare_kept = #used + #extra == 0 and "Nothing to drop."
+			or string.format("To drop: %d used up, %d extra.", #used, #extra)
+	end
+	return spare_kept
+end
+
+-- Drops them on the ground, up to `limit`. Inside a job (C.run). Answers how many of each went.
+function SU.drop(list, limit)
+	local used, extra = 0, 0
+	for i, x in ipairs(list) do
+		if i > limit or C.cancelled or not C.alive() or not C.in_world() then
+			break
+		end
+		-- (Looked at again: it may have been moved, marked or worn since.)
+		local now = game.world:get(x.it.id)
+		if now ~= nil and (now.wielder or 0) == 0 and (type(C.S.marks) ~= "table" or C.S.marks[tostring(x.it.id)] == nil) then
+			local good, ok = pcall(function() return pawait(items.drop(x.it.id)) end)
+			if good and ok then
+				if x.why == "used up" then
+					used = used + 1
+				else
+					extra = extra + 1
+				end
+			else
+				SU.wont_drop[x.it.id] = os.clock() + 600
+			end
+			task.sleep(400)
+		end
+	end
+	spare_at, held_at = -100, -100
+	if used + extra > 0 then
+		C.say("Pets: dropped %d essence%s to make room (%d used up, %d extra).", used + extra, used + extra == 1 and "" or "s", used, extra)
+	end
+	return used, extra
+end
+-- The button (Hunt tab, Pets).
+function SU.drop_now()
+	local used, extra = SU.spare()
+	for _, x in ipairs(extra) do
+		used[#used + 1] = x
+	end
+	if #used == 0 then
+		C.say("Pets: nothing to drop: no essence is used up, and none is past the most of each element%s.",
+			(tonumber(value("BBEssMax", 0)) or 0) == 0 and " (no number is set)" or "")
+		return
+	end
+	local ran, busy = C.run("dropping spare essences", function() SU.drop(used, 300) end)
+	if not ran then
+		C.say("Pets: not now: %s.", tostring(busy))
+	end
+end
+-- By itself while hunting: between fights, or a few at a time in one when the main pack is nearly full.
+SU.DROP_EVERY = 60
+local dropped_at = -100
+function SU.tidy()
+	if os.clock() - dropped_at < SU.DROP_EVERY or C.job ~= nil or not C.in_world() or not C.alive() or C.in_portal_space()
+		or require("tank").mode() ~= "hunting" then
+		return false
+	end
+	local used, extra = SU.spare()
+	local list = {}
+	for _, x in ipairs(C.S.ess_drop_used ~= false and used or {}) do
+		list[#list + 1] = x
+	end
+	for _, x in ipairs(C.S.ess_drop_extra == true and extra or {}) do
+		list[#list + 1] = x
+	end
+	for i = #list, 1, -1 do
+		if os.clock() < (SU.wont_drop[list[i].it.id] or 0) then
+			table.remove(list, i)
+		end
+	end
+	if #list == 0 then
+		dropped_at = os.clock()
+		return false
+	end
+	local calm = not C.monsters_near(15)
+	if not calm and (tonumber(game.inventory.free_slots) or 99) > 3 or C.vitals_hold(false) ~= nil then
+		return false
+	end
+	dropped_at = os.clock()
+	C.run("dropping spare essences", function() SU.drop(list, calm and 40 or 4) end)
+	return true
+end
+
 -- The essences you carry past `most`, for a mule: { [id] = true }. Kept: your mastery's first, then the highest level,
 -- an element at a time so every one is covered, and `each` of an element at least (as Tank picks them up past the
 -- limit), or the hunt would only pick them up again. `most` 0: no limit, none are extra.
@@ -103,7 +251,7 @@ function SU.extras(most, each)
 				by[e] = {}
 				order[#order + 1] = e
 			end
-			table.insert(by[e], { id = it.id, mine = ok, n = tonumber(string.match(n, "%((%d+)%)$")) or 0 })
+			table.insert(by[e], { id = it.id, mine = ok, n = SU.level(it) })
 			total = total + 1
 		end
 	end
@@ -144,7 +292,6 @@ function SU.over()
 end
 
 -- What essences you carry, for the Hunt tab: "Carrying 14: 6 lightning, 4 acid, 3 fire, 1 cold." Looked at every 5 s.
-local held_at, held_kept = -100, ""
 function SU.held_words()
 	if os.clock() - held_at < 5 then
 		return held_kept
@@ -255,8 +402,13 @@ local tried_at, wait_until, said, blocked = -100, 0, nil, false
 SU.refused = {}
 -- An essence cooling down is passed over for SU.COOLING seconds and the next one you carry used at once: each essence
 -- cools down on its own (26 Dec: the one picked was waited on while others in a side pack worked by hand).
-SU.COOLING = 60
-SU.cooling = {}
+-- (The game's own count of it, else 45 s from the last use.)
+SU.COOLING = 45
+SU.cooling, SU.used_at = {}, {}
+function SU.is_cooling(it)
+	local left = tonumber(it.cooldown)
+	return left ~= nil and left > 0 or os.clock() < (SU.cooling[it.id] or 0)
+end
 
 C.on("chat.line", function(e)
 	local t = type(e) == "table" and tostring(e.text or "") or ""
@@ -287,7 +439,8 @@ function SU.wanted()
 	return value("SummonPets", false) == true and C.job == nil and C.in_world() and C.alive()
 end
 
--- Whether a pet of yours is out ("Madoshi's ...").
+SU.fighters = {}
+-- Whether a pet of yours that fights is out ("Madoshi's ...").
 function SU.pet_out()
 	local me = game.player.name
 	if me == nil then
@@ -296,8 +449,20 @@ function SU.pet_out()
 	local prefix = string.lower(me .. "'s ")
 	local ok, list = pcall(function() return game.world:find({ within = 60 }) end)
 	for _, o in ipairs(ok and list or {}) do
-		if string.sub(string.lower(o.name or ""), 1, #prefix) == prefix and o.class ~= "Corpse" then
-			return true
+		local n = string.lower(o.name or "")
+		if string.sub(n, 1, #prefix) == prefix and o.class ~= "Corpse" then
+			-- (One for show doesn't count: it never leaves by itself, and an essence's use puts it away.)
+			if SU.fighters[n] or string.find(n, "golem", 1, true) then
+				return true
+			end
+			for _, words in pairs(require("loot").MASTERIES) do
+				for w in string.gmatch(string.lower(words), "[^|]+") do
+					if string.find(n, w, 1, true) then
+						return true
+					end
+				end
+			end
+			SU.show = n
 		end
 	end
 	return false
@@ -356,26 +521,43 @@ function SU.devices()
 		return false
 	end
 	local skill = summoning_skill()
-	local out = {}
+	local out, cooling, short = {}, 0, nil
 	for _, it in ipairs(game.inventory.items() or {}) do
 		local name = it.name or ""
-		if it.wielder == nil and not SU.refused[it.id] and os.clock() >= (SU.cooling[it.id] or 0) and of_mastery(name) then
+		if it.wielder == nil and SU.is_cooling(it) and of_mastery(name) then
+			cooling = cooling + 1
+		end
+		if it.wielder == nil and not SU.refused[it.id] and not SU.is_cooling(it) and of_mastery(name) then
 			local okn, needs = pcall(function() return it:int(MASTERY) end)
 			local okl, level = pcall(function() return it:int(NEEDS_LEVEL) end)
 			needs, level = okn and tonumber(needs) or nil, okl and tonumber(level) or nil
 			local charged = it.uses == nil or it.uses > 0
 			if charged and (needs == nil or needs == 0 or want == nil or needs == want)
+				and level ~= nil and skill ~= nil and skill < level then
+				short = math.min(short or level, level)
+			end
+			if charged and (needs == nil or needs == 0 or want == nil or needs == want)
 				and (level == nil or skill == nil or skill >= level) then
-				out[#out + 1] = { it = it, n = tonumber(string.match(name, "%((%d+)%)")) or 0 }
+				out[#out + 1] = { it = it, n = SU.level(it) }
 			end
 		end
 	end
-	table.sort(out, function(a, b) return a.n > b.n end)
+	-- (Of a level, the one with the fewest charges left first: one is used up at a time.)
+	table.sort(out, function(a, b)
+		if a.n ~= b.n then
+			return a.n > b.n
+		end
+		return (a.it.uses or 1e9) < (b.it.uses or 1e9)
+	end)
 	local devices = {}
 	for i, d in ipairs(out) do
 		devices[i] = d.it
 	end
-	if #devices == 0 then
+	if #devices == 0 and cooling > 0 then
+		return devices, string.format("every essence you can use is cooling down (%d)", cooling)
+	elseif #devices == 0 and short ~= nil then
+		return devices, string.format("your Summoning is %d now, and your essences need %d: buffs or vitae?", skill, short)
+	elseif #devices == 0 then
 		return devices, "no essence of your mastery, with charges, that your Summoning skill uses"
 	end
 	return devices
@@ -417,11 +599,12 @@ function SU.step()
 	end
 	local devices, why = SU.devices()
 	if #devices == 0 then
-		if why ~= nil and SU.said_why ~= why then
+		local cool = string.find(why or "", "cooling down", 1, true) ~= nil
+		if why ~= nil and not cool and SU.said_why ~= why then
 			SU.said_why = why
 			C.say("Summoning: %s.", why)
 		end
-		wait_until = os.clock() + SU.AFTER_FAILURE
+		wait_until = os.clock() + (cool and 2 or SU.AFTER_FAILURE)
 		return false
 	end
 	SU.said_why = nil
@@ -436,16 +619,21 @@ function SU.step()
 	local ok, err = pawait(act.use(it.id))
 	task.sleep(600)
 	if said == "too soon" or string.find(tostring(err), "too recently", 1, true) then
-		SU.cooling[it.id] = os.clock() + SU.COOLING
+		local since = os.clock() - (SU.used_at[it.id] or -1000)
+		SU.cooling[it.id] = os.clock() + (since < SU.COOLING and math.max(3, SU.COOLING - since + 1) or 15)
 		C.info("Summoning: %s is still cooling down; another essence next.", tostring(it.name))
 		tried_at, wait_until = -100, os.clock() + 1
 	elseif said == "blocked" then
 		blocked = true
 		wait_until = os.clock() + SU.TOO_SOON
 	elseif said == "active" then
+		if SU.show ~= nil then
+			SU.fighters[SU.show] = true
+		end
 		wait_until = os.clock() + SU.AFTER_FAILURE
 	elseif ok then
 		blocked = false
+		SU.used_at[it.id] = os.clock()
 		C.info("Summoning: %s.", SU.last_pick)
 	elseif string.find(tostring(err), "automation_running", 1, true) or string.find(tostring(err), "busy", 1, true) then
 		-- (03:19: Pyreal refuses an item's use while its own automation is at a step: a moment's refusal, not the
@@ -480,6 +668,7 @@ C.spawn("summon", function()
 		task.sleep(SU.EVERY * 1000)
 		C.breathe(1)
 		pcall(SU.step)
+		pcall(SU.tidy)
 	end
 end)
 
