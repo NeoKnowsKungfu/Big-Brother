@@ -1595,7 +1595,198 @@ local took
 -- How far off a named corpse is gone to straight (it's in the client's world that far).
 QS.LOOT_SIGHT = 300
 -- A loot step: RynthAI (hunting) paused while the corpse is reached and opened, and started again after.
+-- Where a loot step goes when no corpse is in sight: where the item was taken last time, when that's by the step's place
+-- (within 2 map units, about 480 m), else the step's place.
+function QS.loot_spot(s)
+	local spot = require("where").item_spot(s.a)
+	local function nsew(p)
+		if p == nil then
+			return nil
+		end
+		if p.ns ~= nil then
+			return p.ns, p.ew
+		end
+		if p.cell == nil or p.x == nil then
+			return nil
+		end
+		local b = math.floor(p.cell / 0x10000)
+		return (b % 256 * 192 + p.y) / 240 - 101.95, (math.floor(b / 256) * 192 + p.x) / 240 - 101.95
+	end
+	local sn, se = nsew(spot)
+	local an, ae = nsew(s.at)
+	if sn ~= nil and an ~= nil and math.abs(sn - an) <= 2 and math.abs(se - ae) <= 2 then
+		return spot
+	end
+	return s.at
+end
+-- A callout's body (28 Dec 05:42: "it runs to right in front of the fort and then tries to strafe and fight/heal when it
+-- should be running in and looting the body and recalling to MP or /LS ASAP"). The walk to a corpse broke off for a fight
+-- whenever you were hurt or hemmed in, up to three minutes at the fort's gate, and the step's guard began another while
+-- the corpse was being opened. For a boss someone else killed: Tank is held the whole time (no fighting, no healing, no
+-- slide), peace mode (picking up and recalling are quicker in it), straight to the corpse, the item, and out by /mp at
+-- once. Nearly dead before it's there: out by /ls, healed, and in again, three times in all.
+QS.DASH_LOW, QS.DASH_TRIES, QS.DASH_MOST, QS.DASH_WAIT = 0.25, 3, 90, 8
+local function health_share()
+	local h = game.player.health
+	return h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max or 1
+end
+local function healed(share, secs)
+	C.wait_for(function() return health_share() >= share or QS.stopping or C.cancelled or not C.alive() end, secs)
+end
+local function get_out(first_way)
+	for _, w in ipairs(first_way == "/ls" and { "/ls", "/mp" } or { "/mp", "/ls" }) do
+		if C.cancelled or not C.alive() then
+			return false
+		end
+		if C.recall(function() return C.type(w) end) then
+			return true
+		end
+	end
+	return false
+end
+local function dash(s)
+	local names = s.b ~= nil and { "Corpse of " .. s.b, s.b } or { "Corpse of" }
+	local function corpse()
+		for i, n in ipairs(names) do
+			local ok, list = pcall(function() return game.world:find({ name_contains = n, sort = "distance", within = QS.LOOT_SIGHT, limit = 10 }) end)
+			for _, o in ipairs(ok and list or {}) do
+				-- (The boss himself, alive, isn't his corpse.)
+				if o.class ~= "Monster" and o.class ~= "Player" and (i == 1 or o.class == "Corpse") then
+					return o
+				end
+			end
+		end
+		return lying ~= nil and lying(s.a, QS.LOOT_SIGHT) or nil
+	end
+	local got = function() return QS.in_pack(s.a) ~= nil end
+	local why, RS = "no body", require("restock")
+	for try = 1, QS.DASH_TRIES do
+		if try > 1 then
+			-- (Out by /ls: Tank heals you there, then the callout's way back in.)
+			T().ask("bb_do", { what = "monitor" })
+			say("healing up, then in for %s again (try %d of %d).", s.a, try, QS.DASH_TRIES)
+			healed(0.9, 45)
+			if QS.stopping or C.cancelled or not C.alive() then
+				return false, "stopped"
+			end
+			if QS.dash_back ~= nil then
+				QS.dash_back()
+			end
+		end
+		-- Where you land, before going in: the body in sight, and healed if you're not.
+		healed(0.8, 10)
+		C.wait_for(function() return corpse() ~= nil or QS.stopping or C.cancelled end, QS.DASH_WAIT)
+		if QS.stopping or C.cancelled then
+			return false, "stopped"
+		end
+		local low_out, taken = false, false
+		local ran, ran_why = C.run("quest script: dash for " .. s.a, function()
+			local began, best, best_at = os.clock(), math.huge, os.clock()
+			pcall(function()
+				if (tonumber(game.player.combat_mode) or 1) ~= 1 then
+					pawait(combat.set_mode("peace"))
+				end
+			end)
+			local function gone_wrong()
+				if QS.stopping or C.cancelled or not C.alive() then
+					return true
+				elseif health_share() < QS.DASH_LOW then
+					low_out = true
+					return true
+				end
+				return os.clock() - began > QS.DASH_MOST
+			end
+			-- (Whatever goes wrong in there, out it is, below.)
+			local fine, err = pcall(function()
+			-- To where he lies when his body isn't in sight yet.
+			if corpse() == nil then
+				local to = QS.loot_spot(s)
+				if to ~= nil then
+					local ok, w = require("travel").to(to, function() return corpse() ~= nil or gone_wrong() end)
+					why = ok == false and tostring(w) or why
+				end
+				began, best_at = os.clock(), os.clock()
+				C.wait_for(function() return corpse() ~= nil or gone_wrong() end, 15)
+			end
+			local box = corpse()
+			if box == nil then
+				why = low_out and "nearly dead before his body was in sight" or "no " .. names[1] .. " in sight there"
+			else
+				local id = box.id
+				local function far()
+					local ok, o = pcall(function() return game.world:get(id) end)
+					return ok and o ~= nil and (o:distance() or 99) or 99
+				end
+				-- Straight at it: broken off only when nearly dead with some way still to go, or getting nowhere.
+				local function near_or_out()
+					local d = far()
+					if d <= 2.5 then
+						return true
+					end
+					if d < best - 1 then
+						best, best_at = d, os.clock()
+					end
+					if d > 8 and gone_wrong() then
+						return true
+					end
+					low_out = false
+					return os.clock() - best_at > 15 or os.clock() - began > QS.DASH_MOST or QS.stopping or C.cancelled or not C.alive()
+				end
+				for _ = 1, 3 do
+					if far() > 2.5 and not (low_out or os.clock() - best_at > 15) then
+						RS.walk_to(function() return id end, near_or_out, false, "Callout", true)
+					end
+				end
+				if far() > 4 then
+					why = low_out and "nearly dead on the way to the body" or string.format("couldn't get through to the body (%d m off)", math.floor(far()))
+				elseif lying(s.a, 5) ~= nil then
+					pawait(items.move(lying(s.a, 5).id))
+				else
+					for _ = 1, 4 do
+						if got() or QS.stopping or C.cancelled or not C.alive() or QS.give_up ~= nil then
+							break
+						end
+						take_from(open_box(id), s.a)
+						why = s.a .. " wasn't on his body"
+					end
+				end
+			end
+			end)
+			if not fine then
+				why = tostring(err)
+			end
+			taken = got()
+			-- Out at once, with it or without.
+			if C.alive() and not C.cancelled then
+				get_out(low_out and "/ls" or "/mp")
+			end
+			return "hold"
+		end)
+		T().ask("bb_do", { what = "monitor" })
+		if not ran then
+			return false, tostring(ran_why)
+		elseif taken or got() then
+			-- (Where it was is learned as it's picked up, where.lua: by now you're in the Marketplace.)
+			return true
+		elseif not C.alive() or C.died_at ~= nil and os.clock() - C.died_at < 60 then
+			return false, "you died on the way to it"
+		elseif not low_out then
+			return false, why
+		end
+	end
+	return false, why
+end
+QS.dash = false
 function DO.loot(s)
+	if QS.dash and QS.in_pack(s.a) == nil then
+		QS.dashing = true
+		local good, ok, why = pcall(dash, s)
+		QS.dashing = false
+		if not good then
+			error(ok, 0)
+		end
+		return ok, why
+	end
 	local R = require("rynth")
 	local paused = false
 	if R.on() and R.mode ~= "stopped" then
@@ -1638,27 +1829,7 @@ loot_step = function(s)
 	-- it, by hand too), else to the step's place.
 	local SIGHT = QS.LOOT_SIGHT
 	if names ~= nil and s.at ~= nil and a_corpse(SIGHT) == nil then
-		local to = s.at
-		local spot = require("where").item_spot(s.a)
-		-- (Only a spot by the step's place: within 2 map units, about 480 m.)
-		local function nsew(p)
-			if p == nil then
-				return nil
-			end
-			if p.ns ~= nil then
-				return p.ns, p.ew
-			end
-			if p.cell == nil or p.x == nil then
-				return nil
-			end
-			local b = math.floor(p.cell / 0x10000)
-			return (b % 256 * 192 + p.y) / 240 - 101.95, (math.floor(b / 256) * 192 + p.x) / 240 - 101.95
-		end
-		local sn, se = nsew(spot)
-		local an, ae = nsew(s.at)
-		if sn ~= nil and an ~= nil and math.abs(sn - an) <= 2 and math.abs(se - ae) <= 2 then
-			to = spot
-		end
+		local to = QS.loot_spot(s)
 		local ok, why = walk(to, function() return a_corpse(SIGHT) ~= nil end, from or s.a)
 		if not ok and a_corpse(SIGHT) == nil then
 			return false, why
@@ -1716,6 +1887,15 @@ QS.took = took
 function DO.grab(s)
 	if QS.in_pack(s.a) ~= nil then
 		return true
+	end
+	if QS.dash and s.b ~= nil then
+		QS.dashing = true
+		local good, ok, why = pcall(dash, s)
+		QS.dashing = false
+		if not good then
+			error(ok, 0)
+		end
+		return ok, why
 	end
 	if s.at ~= nil and lying(s.a, 40) == nil then
 		local cor = function()
@@ -2253,7 +2433,7 @@ function QS.run(sc, from, upto)
 	C.spawn("quest script guard", function()
 		while QS.running == mine do
 			task.sleep(1000)
-			if QS.running == mine and not QS.stopping and C.job == nil and not QS.fighting and not QS.hunting and attacked() then
+			if QS.running == mine and not QS.stopping and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
 				fight("attacked during a step")
 			end
 		end

@@ -200,6 +200,13 @@ local function known(name, at)
 	return nil
 end
 
+function P.has(name, at)
+	return known(name, at) ~= nil
+end
+function P.put_back(l)
+	list = l
+	save()
+end
 -- Portals the live info has and you haven't learned: added, as the shipped ones were. One you know stays as you know it.
 function P.add_live(new)
 	local n = 0

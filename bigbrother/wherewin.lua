@@ -388,7 +388,7 @@ function WW.open(job, tab)
 				ui.list{ id = "wh_tasks", columns = { { title = "Kill task", width = 24 }, { title = "Killed", width = 16 }, { title = "Hand in to", grow = 1 }, { title = "They stand", width = 30 } }, rows = {}, height = 5 },
 				buttons({ "wh_task_npc", "Selected NPC Takes This Task" }, { "wh_task_now", "Hand In Now" }, { "wh_task_forget", "Forget Task" }) } },
 		ui.label{ id = "wh_note", text = "", color = DIM },
-		buttons({ "kb_do", "Do It" }, { "kb_undo", "Undo" }, { "kb_restore", "Back to Big Brother's" }, { "kb_save_npc", "Save Selected NPC" }, { "kb_cancel", "Cancel" }),
+		buttons({ "kb_do", "Do It" }, { "kb_undo", "Undo" }, { "kb_restore", "Back to Big Brother's" }, { "kb_save_npc", "Save Selected NPC" }, { "kb_share", "Share" }, { "kb_cancel", "Cancel" }),
 	}
 	open_job(job or WW.job)
 	win:show()
@@ -799,6 +799,10 @@ CLICKS.kb_undo = function()
 	fill_facts()
 	set("Undone: %s.", was)
 	search()
+end
+CLICKS.kb_share = function()
+	local j = WW.job
+	require("sharewin").open(j ~= nil and { { "Quest", j.title or j.label } } or nil, 1)
 end
 CLICKS.kb_restore = function()
 	if not need_job() then

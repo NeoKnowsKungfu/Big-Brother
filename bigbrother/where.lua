@@ -65,6 +65,10 @@ function WH.data()
 	return D
 end
 function WH.save()
+	-- (Held while a shared file is added: saved once, after.)
+	if WH.holding then
+		return
+	end
 	if D ~= nil then
 		pcall(function() store.world.bigbrother_where = D end)
 	end

@@ -560,6 +560,39 @@ end
 function Q.set_info(key, fields)
 	change({ key = key }, fields)
 end
+-- For sharing (share.lua): what's set on a daily, which have something set, and all of it kept and put back.
+function Q.info_of(key)
+	return D.info[key]
+end
+function Q.info_keys()
+	local out = {}
+	for k, i in pairs(D.info) do
+		if i.npc ~= nil or i.spot ~= nil or i.route ~= nil then
+			out[#out + 1] = k
+		end
+	end
+	for _, n in ipairs(D.own) do
+		out[#out + 1] = "own:" .. n
+	end
+	return out
+end
+function Q.keep_copy()
+	local info, own = {}, {}
+	for k, i in pairs(D.info) do
+		info[k] = {}
+		for f, v in pairs(i) do
+			info[k][f] = v
+		end
+	end
+	for i, n in ipairs(D.own) do
+		own[i] = n
+	end
+	return { info = info, own = own }
+end
+function Q.put_back(s)
+	D.info, D.own = s.info, s.own
+	save()
+end
 function Q.mark_entry_done(e)
 	change(e, { done = os.time() })
 end

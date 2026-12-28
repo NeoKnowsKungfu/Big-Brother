@@ -1039,6 +1039,45 @@ do
 	local bbmeta = require("bbmeta")
 	bbmeta.E, bbmeta.S, bbmeta.keep, bbmeta.run = E, S, keep, E.bb_run_meta
 	services.offer("bb_metas", bbmeta.info, BIGBROTHER)
+	-- The nav routes, for Big Brother's Share: their names; one read, or a new one written, a piece at a time (an answer
+	-- is at most 64 KiB). One that's there already is never written over.
+	local writing = nil
+	services.offer("bb_routes", function(args)
+		args = type(args) == "table" and args or {}
+		if args.read ~= nil then
+			local text = E.read_file("routes", tostring(args.read))
+			if text == nil then
+				error("no route by that name", 0)
+			end
+			local from = math.max(1, tonumber(args.from) or 1)
+			return { text = string.sub(text, from, from + math.min(tonumber(args.n) or 20000, 24000) - 1), size = #text }
+		elseif args.write ~= nil then
+			local name = tostring(args.write)
+			if string.find(name, "[/\\:%c]") or string.find(name, "^%.") or not string.find(string.lower(name), "%.nav$") then
+				error("not a route's name", 0)
+			end
+			if args.first then
+				if E.read_file("routes", name) ~= nil then
+					error("there's a route by that name already", 0)
+				end
+				writing = { name = name, parts = {} }
+			elseif writing == nil or writing.name ~= name then
+				error("begin at the first piece", 0)
+			end
+			writing.parts[#writing.parts + 1] = tostring(args.text or "")
+			if args.last then
+				local text = table.concat(writing.parts)
+				writing = nil
+				local ok, route = pcall(require("dereth.nav").load, text)
+				if not ok or route == nil then
+					error("it doesn't read as a route: " .. tostring(route), 0)
+				end
+				files.save_data("routes/" .. name, text)
+			end
+			return { ok = true }
+		end
+		return { routes = listed("routes", ".nav") }
+	end, BIGBROTHER)
 	services.offer("bb_meta_edit", bbmeta.edit, BIGBROTHER)
 	DO.meta = bbmeta.act
 end

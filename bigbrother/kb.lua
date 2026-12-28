@@ -497,6 +497,12 @@ function KB.build()
 	index, index_rev = out, rev
 	return out
 end
+-- (In a task: the list made if it hasn't been, so KB.find_name knows them all.)
+function KB.ready()
+	if index == nil or index_rev ~= KB.rev then
+		KB.build()
+	end
+end
 function KB.find_name(name)
 	for _, e in ipairs(index or {}) do
 		if low(e.name) == low(name) then

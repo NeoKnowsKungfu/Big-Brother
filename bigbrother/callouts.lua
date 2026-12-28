@@ -629,7 +629,15 @@ function CO.answer(r, why, who)
 		QS.fight_all = e ~= nil and Z.fight_for(e) or nil
 		-- (Its places: the Quest Knowledge Base's, for its daily or quest, over the steps' own.)
 		QS.job_keys = { CO.job_key(r) }
+		-- (The body someone else made: a dash for it, no fighting on the way. Back in the way the callout went: its
+		-- first step, when that's a recall or a portal.)
+		QS.dash, QS.dash_back = r.group ~= true, nil
+		local first_step = sc.steps[1]
+		if first_step ~= nil and (first_step.op == "recall" or first_step.op == "portal") then
+			QS.dash_back = function() pcall(QS.DO[first_step.op], first_step) end
+		end
 		local good, ok = pcall(QS.run, sc, 1)
+		QS.dash, QS.dash_back = false, nil
 		QS.job_keys = nil
 		QS.fight_all = nil
 		done = good and ok == true

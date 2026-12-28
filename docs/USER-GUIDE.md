@@ -429,6 +429,30 @@ are left alone. Carry a charged mana stone or a mana charge: Tank says so when i
 
 ---
 
+## Sharing with friends
+
+**Share** (Quests and Nav tabs, Callouts, Custom Loops, and the Quest Knowledge Base) moves callouts, loops, quests, nav
+routes and places from one Big Brother to another. Nothing is sent anywhere by itself: it makes a file, and you give it
+to whom you like.
+
+- **Give.** Click what to share, name the file, press Make the File. It's saved in
+  `%APPDATA%\Pyreal\plugin-data\com.cyberchrist.bigbrother\share`. With "Add what they use too" on, a loop brings its
+  quests, and a quest its route, people, items, monsters' places and portals. Your notes, timers, settings and your
+  character's name are never in it.
+- **Bring In.** Put the file you were given in that same folder, press Look Again, then Open. Each thing is marked New,
+  Different (from yours) or You have it. New ones are ticked for you; a route that types chat commands, or anything
+  different from yours, is yours to tick. Add Ticked adds them.
+- Callouts and loops come in switched off, so read their steps before you turn them on. A nav route with the name of one of
+  yours gets a number instead of replacing it. **Undo Last Add** takes it back until you log out (added route files stay).
+
+**Record a Run** (Quests tab) writes down a quest as you do it by hand. Type the quest's name, press Start Recording, do
+it from the quest giver to the hand-in, then Stop Recording. It notes who you talk to, portals into dungeons, a kill
+task's count, and what you hand in with where you got it. It can't see you fight a boss who drops nothing, or pull a lever: for those use
+Kill Selected Monster, Use Selected Thing and Go Here as you do them. Save as the Quest's Steps, tidy them in the Knowledge
+Base if needed, and share them.
+
+---
+
 ## Buffs
 
 - **Buff sets** you can switch between, a **Full Buff** or a **Refresh** on demand, and buffing from a

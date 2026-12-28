@@ -2851,6 +2851,37 @@ Vt.to=function(p) goals[#goals+1]=p;CORPSE._d=2;return true end
 local ws=nil;task.spawn(function() local _,w=QSw.DO.loot({op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"});ws=w end);pump(60)
 ok(#goals>=1 and goals[1].cell==0xE3550105,"where: Darsh: the corpse in sight 150 m off is walked to straight, not the fort's coordinates ("..tostring(goals[1] and (goals[1].cell or goals[1].ns))..", "..tostring(ws)..")")
 game.world.find,game.world.first,Vt.to=ofind,ofirst,ogo2 end
+-- 28 Dec 05:42: ran to the front of the fort, then fought and healed there. Hurt at the gate, monsters all round:
+-- straight on to the body, the finger, and /mp; never handed to Tank to fight.
+do local COd,Cd,Td,RSd=require("callouts"),require("core"),require("tank"),require("restock")
+local ofind,ofirst,oget,owalk,oask,orec,opl,oob,opk,oit,ost,otype=game.world.find,game.world.first,game.world.get,RSd.walk_to,Td.ask,Cd.recall,game.player,act.use,QSw.in_pack,items,QSw._take_from,Cd.type
+local HP,PACKED,LOGD,CO1,hits=1,false,{},nil,nil
+local function start(d) HP,PACKED,LOGD,hits=1,false,{},nil;CO1=O{id=7711,name="Corpse of Darshmaul",class="Corpse",position={cell=0xE3550105,x=100,y=60,z=0},_d=d};CO1.distance=function(o) return o._d end end
+local MOB=O{id=7712,name="Aimaru Gladiator",class="Monster",_d=3,position={cell=0xE3550105,x=1,y=1,z=0}};MOB.distance=function() return 3 end
+game.player=setmetatable({},{__index=function(_,k) if k=="health" then return {current=HP*600,max=600} elseif k=="combat_mode" then return 1 end return opl[k] end})
+game.world.find=function(_,f) if f.monster then return {MOB} end;local n=(f.name_contains or f.name or ""):lower();if n~="" and ("corpse of darshmaul"):find(n,1,true) and (f.within==nil or f.within>=CO1._d) then return {CO1} end;return {} end
+game.world.first=function(w,f) return game.world.find(w,f)[1] end
+game.world.get=function(w,id) if id==7711 then return CO1 end return oget(w,id) end
+Td.ask=function(sv,a) if type(a)=="table" and a.what then LOGD[#LOGD+1]=a.what end;return true end
+Cd.type=function(l) LOGD[#LOGD+1]=l;return true end
+Cd.recall=function(f) f();task.sleep(1000);HP=1;return true end
+QSw.in_pack=function(p,x) if tostring(p):find("Darshmaul",1,true) then return PACKED and O{id=1,name=p} or nil end return opk(p,x) end
+items=setmetatable({move=function() PACKED=true;LOGD[#LOGD+1]="take";return P(.05,function() return true end) end},{__index=oit or {}})
+local ooc=QSw.open_box
+act.use=function(id) if id==7711 then rawset(game.inventory,"open_container",7711);LOGD[#LOGD+1]="open" end return P(.05,function() return true end) end
+RSd.walk_to=function(t,there) LOGD[#LOGD+1]="run";while CO1._d>2 do CO1._d=CO1._d-6;if hits then HP=hits(CO1._d) or HP end;task.sleep(1000);if there() then return false,"early" end end;return true end
+local odest=require("packroom").dest;require("packroom").dest=function() return 9 end
+local gwf=game.world.find;game.world.find=function(w,f) if f.container==7711 then return {O{id=7713,name="Darshmaul's Finger"}} end return gwf(w,f) end
+local st={op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"}
+local function go() local r,w;QSw.dash=true;QSw.dash_back=function() LOGD[#LOGD+1]="spell";CO1._d=150 end;task.spawn(function() r,w=QSw.DO.loot(st) end);pump(240);QSw.dash=false;return r,w,table.concat(LOGD," ") end
+start(150);hits=function(d) return d<60 and 0.45 or 1 end
+local r,w,l=go();ok(r==true and not l:find("hunt",1,true) and l:find("run.*open.*take.*/mp")~=nil and not l:find("/ls",1,true),"darsh: hurt at the gate: runs on, loots, /mp, no fight: "..l.." "..tostring(w))
+start(150);local n=0;hits=function(d) if d<90 and n<2 then n=n+1;return 0.15 end return HP end
+r,w,l=go();ok(r==true and l:find("/ls.*spell.*run.*take.*/mp")~=nil and not l:find("hunt",1,true),"darsh: nearly dead on the way: out by /ls, healed, back in, looted: "..l.." "..tostring(w))
+start(150);hits=function(d) return d<90 and 0.1 or 1 end;r,w,l=go();local _,outs=l:gsub("/ls","");ok(r==false and outs==3 and tostring(w):find("nearly dead",1,true),"darsh: three goes, then given up: "..outs.." "..tostring(w))
+start(150);hits=function(d) return d<8 and 0.1 or 1 end;r,w,l=go();ok(r==true and l:find("take.*/mp")~=nil,"darsh: nearly dead right at the body: it's taken first, then out: "..l)
+require("packroom").dest=odest
+game.world.find,game.world.first,game.world.get,RSd.walk_to,Td.ask,Cd.recall,game.player,act.use,QSw.in_pack,items,Cd.type=ofind,ofirst,oget,owalk,oask,orec,opl,oob,opk,oit,otype;rawset(game.inventory,"open_container",nil) end
 -- Looted by hand: a quest script's item (Darshmaul's Finger) is learned where it was taken, known or not.
 do local WHd=require("where");WHd.forget_item("Darshmaul's Finger");QSw.all();local og=game.world.get;local FIN=O{id=7702,name="Darshmaul's Finger"}
 game.world.get=function(w,id) if id==7702 then return FIN end return og(w,id) end;local opos=POS;POS={cell=0xE3550105,x=100,y=60,z=0}
@@ -3636,6 +3667,70 @@ C.spawn("co",function() CO3.answer(R3) end);live();pump(60);ok(trips==2 and mode
 pump(45);mode="hunting";C.ask_tank();CO3.owed={at=SPOT,from=os.clock()};ohu(false);pump(2);mode="stopped";C.ask_tank();pump(30);ok(mode~="hunting" and CO3.owed==nil,"Stop Hunting pressed: left off")
 CO3.owed={at=SPOT,from=os.clock()};now=now+1;C.halt("cancel all");pump(30);ok(mode~="hunting" and CO3.owed==nil,"Cancel All: left off")
 Ta.ask,Ta.hunt,Qa.run,CO3.script,An.spot,C.monsters_near,Qa.DO.go,POS,C.S.callouts,C.ask_tank=oas,ohu,orun,osc,osp,omon,ogo3,opos,ocl,real_at;C.tank.mode="stopped";Dd3.recent={};Dd3.stopped_why=nil end
+-- 28 Dec 05:35: Share: your brother's callouts, routes and quests into yours; and Record a Run
+do local SHs,Cs,WHs,KBs,Qs,COs,LPs,Ps=require("share"),require("core"),require("where"),require("kb"),require("quests"),require("callouts"),require("loops"),require("portals")
+local od,ol,os_=files.data,files.data_list,files.save_data;local FS={}
+files.save_data=function(n,t) FS[n]=t;return true end;files.data=function(n) if FS[n] then return FS[n] end return od(n) end;files.data_list=function() local o={};for k in pairs(FS) do o[#o+1]=k end return o end
+local ROUTES={["Ice Giants.nav"]="uTank2 NAV 1.2\r\n1\r\n1\r\n"..string.rep("0\r\n-30.123\r\n\"q\\\r\n",3000)}
+SRV.bb_routes=function(a) if a.read then local t=ROUTES[a.read];if not t then error("no route",0) end;return {text=t:sub(a.from,a.from+a.n-1),size=#t} elseif a.write then if a.first then ROUTES[a.write]="" end;ROUTES[a.write]=ROUTES[a.write]..a.text;return {ok=true} end;local o={""};for k in pairs(ROUTES) do o[#o+1]=k end;return {routes=o} end
+local function run(f) local r={};task.spawn(function() r={f()} end);pump(60);return table.unpack(r) end
+local FO="Den of Ghosts: the Forgotten One"
+local base;run(function() base=SHs.gather();SHs.add({},{}) end);local clean=SHs.before;SHs.before=nil
+local rule;for _,r in ipairs(COs.cfg().rules) do if r.name=="FO down" then rule=r end end
+local osteps=rule and rule.steps
+-- his side
+run(function() KBs.edit("t",function() KBs.set_steps(FO,{"talk Helsing @ 0x12340011 1.0 2.0 3.0","portal Den of Ghosts","collect Forgotten One's Head x1 from Forgotten One @ 0x55550101 9.0 8.0 7.0","give Forgotten One's Head > Helsing"}) end)
+ WHs.set_person("Helsing",{cell=0x12340011,x=1,y=2,z=3},"you");WHs.add_item_spot("Forgotten One's Head",{cell=0x55550101,x=9,y=8,z=7},"seen","Forgotten One")
+ KBs.set_notes("daily:denofghosts","MY SECRET NOTE");Ps.put_back({{name="Den of Ghosts",from={cell=0x12340012,x=5,y=5,z=0},to={cell=0x55550100,x=1,y=1,z=0}}})
+ Qs.set_info("icegiants",{route="Ice Giants.nav",spot={cell=0x77770001,x=1,y=1,z=0}});WHs.set_person("Nobody Asked",{cell=1,x=1,y=1,z=1},"seen") end)
+if rule then rule.steps="loot Forgotten One's Head from Forgotten One @ 82.4N 41.4W; give Forgotten One's Head > Helsing" end
+table.insert(LPs.cfg().list,{name="Brother's run",items={FO,"Ice Giants kill task"},hours=20,on=true})
+local list=run(SHs.gather);local n,k,f=run(function() return SHs.write("FO & Ice/../x",list,{["Loop:brother's run"]=true,["Callout:fo down"]=true}) end)
+local text=FS["share/"..tostring(n)]
+ok(n=="FO  Icex.txt" and text~=nil and text:find("Loop\t",1,true) and text:find("Quest\t",1,true) and text:find("Route\t",1,true) and text:find("NPC place\t",1,true) and text:find("Item place\t",1,true) and text:find("Portal\t",1,true),"share: a loop ticked: its quests, their route, people, items and portals go too: "..tostring(n).." "..tostring(k))
+ok(not text:find("SECRET",1,true) and not text:find("Nobody Asked",1,true) and not text:gsub("^[^\n]*\n[^\n]*\n",""):find(tostring(game.player.name),1,true),"share: never your notes, your name, or what you didn't pick")
+-- your side: as before, and nothing of his
+local rtext=ROUTES["Ice Giants.nav"]
+run(function() SHs.before=clean;SHs.undo() end);ROUTES={["Ice Giants.nav"]="uTank2 NAV 1.2\r\nmine"}
+for _,r in ipairs(COs.cfg().rules) do if r.name=="FO down" then rule=r;r.on=true end end
+WHs.set_person("Helsing",{cell=0x99990011,x=1,y=2,z=3},"you")
+local got,bad=run(function() return SHs.read(text) end);local st={};for _,r in ipairs(got or {}) do st[r.kind..":"..r.name]=r.status end
+ok(bad==0 and st["Quest:"..FO]=="New" and st["NPC place:Helsing"]=="Different" and st["Callout:FO down"]=="Different" and st["Loop:Brother's run"]=="New" and st["Route:Ice Giants.nav"]=="Different","share: read against what you have: "..tostring(bad).." "..tostring(st["Quest:"..FO]).." "..tostring(st["NPC place:Helsing"]).." "..tostring(st["Callout:FO down"]).." "..tostring(st["Route:Ice Giants.nav"]))
+local tick={};for _,r in ipairs(got) do if not (r.kind=="NPC place") then tick[r.id]=true end end
+local added,failed=run(function() return SHs.add(got,tick) end)
+local sc=KBs.script(FO);local at=WHs.person_known("Helsing")
+ok(#failed==0 and sc and #sc.steps==4 and sc.steps[3].op=="collect" and at.cell==0x99990011,"share: FO's steps are yours to run, and an NPC place not ticked stays yours: "..tostring(added).." "..table.concat(failed,";"))
+ok(ROUTES["Ice Giants.nav"]:find("mine",1,true) and ROUTES["Ice Giants 2.nav"]==rtext and Qs.info_of("icegiants").route=="Ice Giants 2.nav","share: a route of the same name never writes over yours; the quest uses the new one, whole")
+local lp;for _,l in ipairs(LPs.cfg().list) do if l.name=="Brother's run" then lp=l end end
+ok(lp and lp.on==false and rule.on==false and rule.steps:find("Forgotten One's Head",1,true),"share: a loop and a callout come in switched off")
+got=run(function() return SHs.read(text) end);local news=0;for _,r in ipairs(got) do if r.status=="New" then news=news+1 end end;ok(news==0,"share: read again: nothing new: "..news)
+run(function() SHs.undo() end);lp=nil;for _,l in ipairs(LPs.cfg().list) do if l.name=="Brother's run" then lp=l end end
+ok(lp==nil and KBs.script(FO)==nil and Qs.info_of("icegiants")==nil or (Qs.info_of("icegiants") or {}).route==nil,"share: Undo takes it all back")
+-- files that aren't right
+local g,w=run(function() return SHs.read("hello") end);ok(g==nil,"share: not a share file: "..tostring(w))
+g,w=run(function() return SHs.read("BIG BROTHER SHARE 2\nx") end);ok(g==nil and tostring(w):find("newer",1,true),"share: a newer Big Brother's: said")
+g,w=run(function() return SHs.read(SHs.HEAD..'\nRoute\t{"name":"../../x","text":"rm"}\nRoute\t{"name":"..\\\\evil.nav","text":"uTank2 NAV 1.2"}\nCallout\t{"name":"a","steps":"os.execute x"}\nPortal\t{"name":"p","from":{"cell":"x"}}\nSetting\t{"name":"x"}\nQuest\t{"key":"daily:x","name":"q"\nLoop\t{"name":"l","items":[1,{}]}\nNPC place\t{"name":"n","at":{"cell":1e99,"x":1,"y":1}}\n') end)
+ok(w==7 and #g==1 and g[1].kind=="Callout" and g[1].data.steps=="","share: a bad file: what isn't right is dropped, nothing is run: "..w.." "..#g)
+-- The window: opened from a callout, made, looked through
+local SW=require("sharewin");SHs.ticks={};fire("ui.selected",{id="cl_list",rows={2}});click("cl_share");pump(10)
+ok(WIN.share~=nil and next(SHs.ticks)~=nil and #WIN.share.sh_list.rows==1,"share: Share beside a callout opens with it ticked")
+fire("ui.changed",{window="share",id="sh_name",value="for you"});fire("ui.clicked",{window="share",id="sh_make"});pump(20);ok(FS["share/for you.txt"]~=nil and tostring(WIN.share.sh_note.text):find("Made for you.txt",1,true),"share: the file made from the window: "..tostring(WIN.share.sh_note.text))
+fire("ui.changed",{window="share",id="sg_file",value="for you.txt"});fire("ui.clicked",{window="share",id="sg_open"});pump(20);ok(SHs.got~=nil and #SHs.got>=1,"share: opened from the window")
+-- Record a Run: the Forgotten One by hand
+local RR=require("runrec");local gf,gg,gp2=game.world.find,game.world.get,game.player
+local HEL=O{id=8801,name="Helsing, the Ghost Hunter",class="Npc",position={cell=0x12340011,x=1,y=2,z=3}};local HEAD=O{id=8802,name="Forgotten One's Head"};local COR=O{id=8803,name="Corpse of Forgotten One",class="Corpse",position={cell=0x55550101,x=9,y=8,z=7}};local JUNK=O{id=8804,name="Old Boots"}
+local PP={cell=0x12340011,x=1,y=1,z=0};game.player=setmetatable({},{__index=function(_,k) if k=="position" then return PP end return gp2[k] end})
+game.world.find=function(_,f) if f.class or f.monster or f.container then return {} end;return {HEL} end;game.world.get=function(w,id) for _,o in ipairs{HEL,HEAD,COR,JUNK} do if o.id==id then return o end end return gg(w,id) end
+RR.start(FO);fire("chat.line",{kind="tell",text='Helsing, the Ghost Hunter tells you, "Slay him."'});fire("chat.line",{kind="tell",text='Pal tells you, "hi"'});pump(1)
+Ps.entered={name="Den of Ghosts",when=os.clock()};PP={cell=0x55550100,x=1,y=1,z=0};fire("session.portal_exit");Ps.entered={name="Den of Ghosts",when=os.clock()};pump(4)
+fire("inventory.container_opened",{id=8803});fire("inventory.item_added",{id=8804});fire("inventory.item_added",{id=8802});pump(1);PP={cell=0x12340011,x=1,y=1,z=0}
+fire("chat.line",{kind="system",text="You give Helsing, the Ghost Hunter Forgotten One's Head."});fire("chat.line",{kind="tell",text='Helsing, the Ghost Hunter tells you, "Well done."'});pump(2)
+local L=table.concat(RR.lines(),"; ")
+ok(L=="talk Helsing, the Ghost Hunter @ 0x12340011 1.0 2.0 3.0; portal Den of Ghosts; collect Forgotten One's Head x1 from Forgotten One @ 0x55550101 9.0 8.0 7.0; give Forgotten One's Head > Helsing, the Ghost Hunter @ 0x12340011 1.0 2.0 3.0","record: FO by hand, as steps: "..L)
+local ti,nn=run(function() RR.stop();return RR.save(FO) end);sc=KBs.script(FO);ok(ti==FO and nn==4 and sc and #sc.steps==4,"record: saved as the quest's steps: "..tostring(ti).." "..tostring(nn))
+game.world.find,game.world.get,game.player=gf,gg,gp2
+run(function() KBs.edit("t",function() KBs.set_steps(FO,nil) end);SHs.before=clean;SHs.undo() end);SHs.ticks,SHs.got={},nil;SRV.bb_routes=nil
+files.data,files.data_list,files.save_data=od,ol,os_ end
 -- Ready for it? (Progression): your figures against a place's, a quest's or a loop's monsters (26 Dec 03:04).
 do local RD=require("ready");local co=coroutine.create(function() RD.load() end);while coroutine.status(co)~="dead" do coroutine.resume(co) end
 ok(math.abs(RD.chance(430,430)-0.5)<1e-9 and RD.chance(500,430)>0.85 and math.abs(RD.armor_mod(200/3)-0.5)<1e-6,"ready: ACE's skill chance and armor sums")

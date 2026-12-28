@@ -651,7 +651,7 @@ local PAGES = {
 			hint("Hunting where you stand (Route: none), fights and looting far-off bodies can carry you away. Press Anchor Here (here, or by Stop Hunting on the Hunt tab) where you want to stay: once nothing is left to fight or loot you're walked back there. Hunting doesn't anchor by itself; Drop Anchor lets it go. Lazy Mode keeps to its own kill spot instead.")),
 		box("Make a route (stop hunting first)",
 			ui.row{ ui.choice{ id = "route_kind", text = "Kind", options = { "circular", "linear", "once" }, value = route_kind },
-				ui.button{ id = "route_new", text = "New" }, ui.button{ id = "nav_record", text = "Record" },
+				ui.button{ id = "route_new", text = "New" }, ui.button{ id = "nav_record", text = "Record" }, ui.button{ id = "nav_share", text = "Share" },
 				ui.button{ id = "route_add", text = "Add Point" }, ui.button{ id = "route_undo", text = "Undo" },
 				ui.button{ id = "route_reverse", text = "Reverse" } },
 			ui.row{ ui.input{ id = "route_name", text = "Name", value = "", grow = 1 }, ui.button{ id = "route_save", text = "Save and Use" } },
@@ -679,7 +679,7 @@ local PAGES = {
 	{ "quests", "Quests", function()
 		return {
 			box("Quest Knowledge Base",
-				ui.row{ ui.button{ id = "kb_open", text = "Open Quest Knowledge Base" },
+				ui.row{ ui.button{ id = "kb_open", text = "Open Quest Knowledge Base" }, ui.button{ id = "share_open", text = "Share" }, ui.button{ id = "rec_open", text = "Record a Run" },
 					ui.label{ text = "Look up any quest, NPC, item or monster, change it, keep notes.", color = DIM, grow = 1 } }),
 			box("Retail quests",
 				ui.row{ ui.input{ id = "rq_find", text = "Find", value = RQ.words, placeholder = "a quest, NPC, item or reward", grow = 1 },
@@ -856,7 +856,7 @@ local PAGES = {
 				ui.toggle{ id = "lp_crier", text = "Then give the items they reward me with to the Town Crier (never notes, coins, keys or the like)", value = false },
 				SUP.pri_row("lp"),
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
-				buttons({ "lp_turnin", "Turn In What I Have" }),
+				buttons({ "lp_turnin", "Turn In What I Have" }, { "lp_share", "Share" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
 				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. \"Rynthid kill tasks\" is the Rynthid Infested Plains' six kill tasks (level 180+): each taken, hunted on the plains until the game says it's done, and handed in; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
 			box("Callouts",
@@ -867,7 +867,7 @@ local PAGES = {
 				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 30 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
-				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_where", "Knowledge Base" }),
+				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
 				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Any daily (above) or any quest (Quests tab) becomes a callout with its Add to Callouts button: a quest is done by its quest script, or as a kill task by Lazy Mode. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
@@ -4046,6 +4046,23 @@ local CLICKS = {
 	anchor_here = function() SUP.click_anchor() end,
 	anchor_here2 = function() SUP.click_anchor() end,
 	route_new = route("new", function() return route_kind end), route_add = route("add"), route_undo = route("undo"), route_reverse = route("reverse"),
+	share_open = function() require("sharewin").open(nil, 1) end,
+	rec_open = function() require("sharewin").open(nil, 3) end,
+	nav_share = function()
+		local r = T.values and T.values.Route or ""
+		require("sharewin").open(r ~= "" and { { "Route", r } } or nil, 1)
+		if r == "" then
+			require("sharewin").filter = "Routes"
+		end
+	end,
+	lp_share = function()
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		require("sharewin").open(lp ~= nil and { { "Loop", lp.name } } or nil, 1)
+	end,
+	cl_share = function()
+		local r = CO.cfg().rules[SUP.cl_pick or 0]
+		require("sharewin").open(r ~= nil and { { "Callout", r.name or "?" } } or nil, 1)
+	end,
 	nav_record = function() T.act("route", { verb = "record", on = not T.recording }) end,
 	route_save = function()
 		local name = string.gsub(string.match(typed.route_name, "^%s*(.-)%s*$"), "[^%w _%-%.]", "")
@@ -4803,7 +4820,7 @@ local function clicked(e)
 	if C.num_step(e, on_changed) then
 		return
 	end
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -4839,7 +4856,7 @@ end
 C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -5089,6 +5106,7 @@ C.on("ui.closed", function(e)
 	GB.closed(e)
 	TW.closed(e)
 	require("wherewin").closed(e)
+	require("sharewin").closed(e)
 	SC.closed(e)
 	OF.closed(e)
 	SF.closed(e)
@@ -5100,7 +5118,7 @@ on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
 	end
-	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -5902,6 +5920,7 @@ C.spawn("main", function()
 				try("Gear Builder", GB.tick)
 				try("Tinkering Guide", TW.tick)
 				try("Quest Knowledge Base", require("wherewin").tick)
+				try("Share", require("sharewin").tick)
 				try("Kill task hand-ins", require("where").tick)
 				try("Telemetry", require("telemetry").tick)
 				try("Item Scan", SC.tick)
