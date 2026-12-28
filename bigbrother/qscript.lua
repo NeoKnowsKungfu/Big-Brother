@@ -2019,6 +2019,13 @@ function DO.give(s)
 			C.info("%s", string.sub(l, 1, 240))
 		end
 	end
+	-- (Taken and paid for, though the game answers "refused (0x04CD)": it's gone from your pack, so it's handed in.)
+	if ok == false then
+		local good, still = pcall(function() return game.world:get(it.id) end)
+		if good and (still == nil or still.container ~= it.container) and QS.in_pack(s.a, true) == nil then
+			return true
+		end
+	end
 	return ok ~= false, tostring(err)
 end
 function DO.have(s)
@@ -2033,7 +2040,7 @@ function DO.recall(s)
 		else
 			ok, why = C.recall(function() return C.type("/ls") end)
 		end
-		return "stay"
+		return "hold"
 	end)
 	return ok, why
 end
@@ -2055,7 +2062,7 @@ function DO.portal(s)
 	local ok, why = false, nil
 	local ran, busy = C.run("quest script: " .. best.name, function()
 		ok, why = V.by_portal(best)
-		return "stay"
+		return "hold"
 	end)
 	if not ran then
 		return false, tostring(busy)

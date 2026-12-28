@@ -372,6 +372,17 @@ function CR.deliver(who)
 	CR.changed = true
 	return gone
 end
+-- Partway through a loop, the packs full: what's to go so far is given now, and the taking note goes on.
+function CR.pass(who)
+	local cap = CR.cap
+	CR.close("loop", true)
+	pcall(CR.deliver, who)
+	CR.cap = cap
+	cap.named, cap.keep, cap.any, cap.before = {}, {}, false, {}
+	for _, it in ipairs(game.inventory.items()) do
+		cap.before[it.id] = stack(it)
+	end
+end
 -- At the end of one quest or daily: given now, or at the end of the loop, Do All Ready or John Loop it's part of.
 function CR.finish(owner, ok, who)
 	CR.close(owner, ok)

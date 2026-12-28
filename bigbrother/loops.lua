@@ -711,6 +711,25 @@ end)
 -- Hands each in at the Marketplace (/mp first), and only there: one it can't hand in stays in your pack, said why.
 -- (Handed in where its script says instead, the tusks went to Oolutanga's Refuge, whose Brighteyes refused them, and
 -- the pincers to Redspire.) Answers how many were handed in.
+-- Room for what a hand-in pays (28 Dec 05:34: the main pack filled up partway, and a Conquest Coin, a trade note, kits
+-- and gems Behdo "tries to give you" were lost): things moved into side packs; then what goes to the Town Crier given to
+-- him now rather than at the end. Answers whether there's room.
+L.REWARD_ROOM = 10
+function L.room_for_rewards(who)
+	local PR, CR = require("packroom"), require("crier")
+	if PR.main_free() >= L.REWARD_ROOM then
+		return true
+	end
+	PR.make_room(L.REWARD_ROOM)
+	if PR.main_free() >= L.REWARD_ROOM then
+		return true
+	end
+	local cap = CR.cap
+	if cap ~= nil and cap.owner == "loop" and cap.any then
+		CR.pass(who)
+	end
+	return PR.main_free() >= L.REWARD_ROOM
+end
 function L.market_hand_in(list, who)
 	local QS = require("qscript")
 	local began_at = os.clock()
@@ -727,6 +746,11 @@ function L.market_hand_in(list, who)
 		end
 		C.breathe(math.huge)
 		local have = QS.exact_items(q.sc and q.sc.name or q.name) and QS.held_exact or QS.held
+		if have(q.item) >= (q.n or 1) and not L.room_for_rewards(who) then
+			L.say("%s: stopped with %d free in your main pack: %s pays in up to %d items, and what doesn't fit is lost. Make room, then Turn In What I Have.",
+				who or "Loops", require("packroom").main_free(), q.npc, L.REWARD_ROOM)
+			break
+		end
 		if have(q.item) >= (q.n or 1) then
 			local at = nil
 			C.wait_for(function()
@@ -753,7 +777,9 @@ function L.market_hand_in(list, who)
 				why = string.format("Big Brother hasn't seen where %s stands yet", q.npc)
 				unknown[q.npc] = true
 			end
-			if ok and have(q.item) < (q.n or 1) then
+			-- (Gone from your pack is handed in, whatever word came back: Behdo takes a pincer, pays, and the game still says
+			-- "refused (0x04CD)". 28 Dec 05:33: seven he'd paid for were said to be kept.)
+			if have(q.item) < (q.n or 1) then
 				given = given + 1
 			else
 				other[#other + 1] = q

@@ -284,7 +284,7 @@ do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before
  click("cancel_all");pump(30) end
 -- 25 Dec: the Custom Quest Loop tab's Resume is Pause/Resume: a loop paused where it is, not run again by its
 -- schedule (or "when ready") until Resume.
-do local LPx=require("loops");local c=LPx.cfg();local lp={name="Pause test",on=true,items={"A","B","C"},hours=0,when="hours",last=0}
+do require("loops").REWARD_ROOM=0;local LPx=require("loops");local c=LPx.cfg();local lp={name="Pause test",on=true,items={"A","B","C"},hours=0,when="hours",last=0}
  table.insert(c.list,lp);local ii=#c.list;local orun=LPx.run_body;local held=true
  LPx.run_body=function(l,why,was,from) l.at=from or 2;while held and not LPx.stop_asked do task.sleep(100) end;l.stopped_why=LPx.stop_why or "stopped";LPx.running=nil;LPx.changed=true end
  LPx.running="Pause test";task.spawn(function() LPx.run(lp,"t") end);pump(2);LPx.changed=true;pump(20)
@@ -1332,9 +1332,9 @@ local Tx=require("tank");local sets={};local os2=Tx.set;Tx.set=function(n,v) set
 task.spawn(function() QSx.run({name="t",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(10)
 ok(sets[1]=="EnableLooting=false" and sets[#sets]=="EnableLooting=true","no looting while a quest script runs (as chosen), and back after: "..table.concat(sets," "))
 Tx.set=os2;Tx.values.EnableLooting=ol end
-do local np=nav.path_to;local n=0;nav.path_to=function(t) return P(25,function() L("NAV to slow");return true,{} end) end
+do local STq=require("step");STq.STALL=99;local np=nav.path_to;local n=0;nav.path_to=function(t) return P(25,function() L("NAV to slow");return true,{} end) end
  AT="hunt";LOG={};PLAN=function() n=n+1;if n==1 then return true,{seconds=200,legs={}} end;return true,{seconds=30,legs={}} end
- require("quests").travel({ns=10,ew=10},"the far place");pump(90);ok(has("a quicker way from here") and has("You are at the far place"),"planned again partway, as turning round does: a much quicker way is taken")
+ require("quests").travel({ns=10,ew=10},"the far place");pump(90);ok(has("a quicker way from here") and has("You are at the far place"),"planned again partway, as turning round does: a much quicker way is taken");STq.STALL=15
  nav.path_to=np;PLAN=nil end
 do local oal=game.player.allegiance
  game.player.allegiance={name="Night Watch",members=42,followers=3,rank=4,monarch={id=1,name="Kingpin",online=true,level=275,rank=9,loyalty=300,leadership=310,passed_up=5e9},
@@ -3667,6 +3667,25 @@ C.spawn("co",function() CO3.answer(R3) end);live();pump(60);ok(trips==2 and mode
 pump(45);mode="hunting";C.ask_tank();CO3.owed={at=SPOT,from=os.clock()};ohu(false);pump(2);mode="stopped";C.ask_tank();pump(30);ok(mode~="hunting" and CO3.owed==nil,"Stop Hunting pressed: left off")
 CO3.owed={at=SPOT,from=os.clock()};now=now+1;C.halt("cancel all");pump(30);ok(mode~="hunting" and CO3.owed==nil,"Cancel All: left off")
 Ta.ask,Ta.hunt,Qa.run,CO3.script,An.spot,C.monsters_near,Qa.DO.go,POS,C.S.callouts,C.ask_tank=oas,ohu,orun,osc,osp,omon,ogo3,opos,ocl,real_at;C.tank.mode="stopped";Dd3.recent={};Dd3.stopped_why=nil end
+-- 28 Dec 06:01: the Books callout: a recall Pyreal chose left you in a walled town; its journey stood there three minutes.
+do local STs,Vs,Cs2,RSs=require("step"),require("travel"),require("core"),require("restock");local np,pl,oh,orec=nav.path_to,PLAN,Vs.hubs,Cs2.recall;local walks,mps,t0,t1=0,0,nil,nil
+PLAN=function() return true,{seconds=170,legs={{kind="walk"}}} end;Vs.hubs=function(g,tr) if tr.network then return {},math.huge end return {"network"},400 end
+Cs2.cancelled=false
+nav.path_to=function(t) walks=walks+1;if mps>0 then return P(2,function() return true,{} end) end;return P(400,function() return false,"no_path" end) end
+Cs2.recall=function() mps=mps+1;t1=now;return false,"test" end
+local ok1,why;LOG={};t0=now;local at={cell=0x7D64001D,x=1,y=1,z=0};RSs.in_trip=true;task.spawn(function() ok1,why=Vs.to_rest({ns=17.6,ew=63.5},{ns=17.6,ew=63.5},nil) end);pump(120);RSs.in_trip,RSs.no_recall=nil,nil
+ok(mps>=1 and t1-t0<30 and has("out by /mp"),"travel: stood still with no way on: out by /mp in under half a minute, not three: "..mps.." "..tostring(t1 and t1-t0).." "..tostring(why))
+nav.path_to,PLAN,Vs.hubs,Cs2.recall=np,pl,oh,orec
+-- The watchdog's giving up is heard by a trip.
+nav.path_to=function(t) return P(400,function() return false,"x" end) end;STs.STALL=99;local w;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(3);STs.break_off=true;pump(5);ok(w=="stalled","travel: the watchdog's nudge breaks a trip's walk off: "..tostring(w));STs.STALL=15;nav.path_to=np end
+-- 28 Dec 05:33: Behdo takes the pincer and pays, and the game says refused (0x04CD): handed in. And room for what's paid.
+do local LPr,QSr,PRr,Cr=require("loops"),require("qscript"),require("packroom"),require("core");local og,ohe,omf,omr,ona,opl2,orr=QSr.DO.give,QSr.held_exact,PRr.main_free,PRr.make_room,LPr.npc_at,game.player,LPr.REWARD_ROOM
+local HAVE,FREE,moved=1,20,0;QSr.held_exact=function() return HAVE end;QSr.DO.give=function() HAVE=0;return false,"refused (0x04CD)" end;LPr.npc_at=function() return {cell=0x57560150,x=1,y=1,z=0} end;PRr.main_free=function() return FREE end;PRr.make_room=function(n) moved=moved+1;return FREE end
+game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=0x57560130,x=1,y=1,z=0} end return opl2[k] end});LPr.REWARD_ROOM=10
+local q={{name="Pincer: Harvester Pincer",item="Harvester Pincer",n=1,npc="Black Market Behdo"}};local n;LOG={};LPr.stop_asked=false
+task.spawn(function() n=LPr.market_hand_in(q,"T") end);pump(20);ok(n==1 and not has("kept:"),"hand-in: taken and paid for, whatever the game answered: handed in: "..tostring(n))
+HAVE,FREE=1,3;LOG={};task.spawn(function() n=LPr.market_hand_in(q,"T") end);pump(20);ok(n==0 and moved>=1 and has("what doesn't fit is lost"),"hand-in: no room for what's paid: room made first, and stopped if there's none")
+QSr.DO.give,QSr.held_exact,PRr.main_free,PRr.make_room,LPr.npc_at,game.player,LPr.REWARD_ROOM=og,ohe,omf,omr,ona,opl2,orr end
 -- 28 Dec 05:35: Share: your brother's callouts, routes and quests into yours; and Record a Run
 do local SHs,Cs,WHs,KBs,Qs,COs,LPs,Ps=require("share"),require("core"),require("where"),require("kb"),require("quests"),require("callouts"),require("loops"),require("portals")
 local od,ol,os_=files.data,files.data_list,files.save_data;local FS={}

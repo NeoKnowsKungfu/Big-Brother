@@ -193,7 +193,11 @@ function IW.look()
 			local sp, p = QSn.step_spot, game.player.position
 			local by_exit = (sp ~= nil and sp.portal and p ~= nil and QSn.dist(sp, p) <= QSn.PORTAL_KEEP + 10)
 				or (p ~= nil and QSn.inside_of_any(p) and QSn.portal_near({ cell = p.cell, x = p.x, y = p.y, z = p.z }, QSn.PORTAL_KEEP + 5) ~= nil)
-			if not by_exit then
+			if C.job ~= nil then
+				-- (A trip under way: its walk broken off, so it takes another way. A step aside of ours would only fight it.)
+				require("step").break_off = true
+				IW.last_action = "the trip's walk broken off, to go another way"
+			elseif not by_exit then
 				pcall(function() require("step").unstick() end)
 			end
 			if QS.running ~= nil and QS.step_spot ~= nil then
@@ -213,6 +217,8 @@ function IW.look()
 	progress_at = os.clock()
 	nudges[key] = nil
 	if QS.running ~= nil then
+		-- (A step that's a trip doesn't look at give_up: its walk is broken off too.)
+		require("step").break_off = C.job ~= nil
 		QS.give_up = string.format("nothing happened for %d seconds, not even after getting it going", secs)
 		pcall(function() require("telemetry").event("give_up", { what = what, secs = secs }) end)
 		C.say("Big Brother: still nothing in %s; giving that step up, on to what's next.", what)

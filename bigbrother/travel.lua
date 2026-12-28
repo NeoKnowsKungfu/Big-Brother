@@ -1029,6 +1029,7 @@ V.SETTLE = 4
 V.DETOUR, V.BETTER = 3, 0.7
 function V.to_rest(goal, place, stop)
 	local tried, last, strays = {}, "no way there is known", 0
+	local stalled, raw_stalled = false, false
 	local replans = 0
 	for _ = 1, 10 do
 		local replanned = false
@@ -1088,7 +1089,7 @@ function V.to_rest(goal, place, stop)
 		end
 		-- A walk of more than LONG: the Marketplace (or another recall) as soon as that's quicker at all. With every
 		-- way reckoned honestly, /mp is the start of almost any long trip.
-		if seconds ~= nil and not (#hubs > 0 and ((seconds > LONG and better < seconds) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8)
+		if seconds ~= nil and not stalled and not (#hubs > 0 and ((seconds > LONG and better < seconds) or ((recall_first or chain_first) and seconds > 60 and better < seconds * 0.8)
 			or (here_chain and better < seconds * 0.95) or (detour and better < seconds))) then
 			local portals = 0
 			for _, leg in ipairs(plan.legs or {}) do
@@ -1140,18 +1141,26 @@ function V.to_rest(goal, place, stop)
 				return true
 			end
 			last = err
+			raw_stalled = raw == "stalled"
 			if C.arrivals() > arrivals and strays < 2 then
 				-- A portal on the way took the character: every way is open again.
 				strays = strays + 1
 				tried = {}
 			end
-			if raw ~= "no_path" and raw ~= "no_route" and raw ~= "too_many_replans" and raw ~= "stuck" and raw ~= "replan" then
+			if raw ~= "no_path" and raw ~= "no_route" and raw ~= "too_many_replans" and raw ~= "stuck" and raw ~= "replan" and raw ~= "stalled" then
 				return false, err
 			end
 		elseif not ok then
 			last = plan == "no_path" and "no way there is known from here" or tostring(plan)
 		end
 		local hub = hubs[1]
+		if raw_stalled then
+			-- Shut in where a recall or a portal left you: out by /mp (else /ls), and no more of Pyreal's recalls this trip.
+			raw_stalled, stalled = false, true
+			tried.portal_recall, tried.ls_spell, R.no_recall = true, true, true
+			hub = not tried.network and "network" or not tried.lifestone and "lifestone" or hub
+			C.say("Travel: standing still with no way on from here; out by %s and on from there.", hub == "network" and "/mp" or hub == "lifestone" and "/ls" or "another way")
+		end
 		if not replanned and hub == nil and not tried.inside_failed and V.inside_goal(place) then
 			-- Inside the dungeon and no way planned there (or the walk failed): straight there by the client's own
 			-- route; failing that, the other ways next round (out and in by the entrance).
@@ -1193,6 +1202,9 @@ function V.to_rest(goal, place, stop)
 				went, why, raw = V.learned(hub)
 			else
 				went, why = HUB[hub]()
+			end
+			if went then
+				stalled = false
 			end
 			if C.cancelled then
 				return false, "cancelled"

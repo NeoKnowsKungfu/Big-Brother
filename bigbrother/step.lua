@@ -330,7 +330,14 @@ end
 -- Awaits a movement, looking out for portals: answers "done", ok and why; or "crowd" once the goal is seen
 -- to have portals by it; or "near", the portal about to be touched and the way past it.
 local early = nil
+-- Standing still while a journey is said to be under way (28 Dec 06:01, the Books callout: a recall Pyreal chose landed
+-- in a walled town with a gatekeeper; its journey waited there three minutes, and so did Big Brother): stopped after
+-- K.STALL seconds in one spot (K.STALL_RECALL while a recall is being cast), "stalled". K.break_off: asked for by the
+-- idle watchdog.
+K.STALL, K.STALL_RECALL, K.break_off = 15, 30, false
 local function watch(promise, to, look_goal)
+	local still_at, still_since = nil, os.clock()
+	K.break_off = false
 	local done, ok, r = false, nil, nil
 	C.spawn("step", function()
 		ok, r = pawait(promise)
@@ -350,6 +357,17 @@ local function watch(promise, to, look_goal)
 			local got, j = pcall(function() return nav.journey() end)
 			j = got and type(j) == "table" and j or nil
 			local here = me()
+			if here == nil or C.in_portal_space() or still_at == nil or dist(here, still_at) > 1.5 or math.abs((here.z or 0) - (still_at.z or 0)) > 2 then
+				still_at, still_since = here, os.clock()
+			end
+			local leg = j ~= nil and type(j.legs) == "table" and j.legs[j.leg or 0] or nil
+			local most = type(leg) == "table" and (leg.kind == "recall" or leg.kind == "hand_back") and K.STALL_RECALL or K.STALL
+			if K.break_off or os.clock() - still_since > most then
+				K.break_off = false
+				nav.stop()
+				C.wait_for(function() return done end, 3)
+				return "done", false, "stalled"
+			end
 			local list = here ~= nil and portals(type(to) == "number" and to or nil, j) or {}
 			local found, data = nil, nil
 			if #list > 0 then
@@ -761,6 +779,10 @@ function K.walk(to, opts)
 		end
 		local what, ok, r = moved(nav.path_to(to, opts), to, not staged)
 		if what == "done" then
+			-- (A walk with no portals of its own: stuck, as any that got nowhere.)
+			if ok ~= true and r == "stalled" and opts.portals == false then
+				r = "stuck"
+			end
 			return ok, r
 		elseif stopped(before) then
 			return false, "interrupted"

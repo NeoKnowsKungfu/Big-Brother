@@ -214,6 +214,10 @@ function R.walk_to(target, there, far, label, early)
 		if why == "dead" then
 			return false, "you died"
 		end
+		-- (Stood still, going nowhere: not the same journey again from the same spot. The trip takes another way.)
+		if why == "stalled" and far then
+			return false, "the way from here went nowhere", why
+		end
 		if try < TRIES then
 			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
 			if why == "stuck" then
