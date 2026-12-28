@@ -1973,13 +1973,13 @@ do local kf=Cc.S.crier_keep_for;local F,M,H=CR.key("Tusk: Female Tusker Tusk"),C
  CR.set_own(H,nil);CR.set_keep(F,"");ok(CR.own(H)==nil and CR.keep_of(F)=="" and run(false)=="","loop's quests: put back as the loop")
  -- in the window: the loop, then its quest; the same setting as on the Quests tab
  local c=LPc.cfg();c.list[#c.list+1]={name="Two",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"}};local n=#c.list
- fire("ui.selected",{id="lp_list",rows={n}});pump(3);fire("ui.selected",{id="lq_list",rows={2}});pump(3)
+ fire("ui.selected",{id="lp_list",rows={n}});pump(12);fire("ui.selected",{id="lq_list",rows={2}});pump(12)
  fire("ui.changed",{id="lq_keep",value="Ring"});pump(1);fire("ui.changed",{id="lq_crier",value="Keep them all"});pump(12)
  local rows=WIN.main.lq_list.rows
  ok(CR.keep_of(H)=="Ring" and CR.own(H)==false and #rows==2 and rows[2][2]=="Kept" and rows[2][3]=="Ring" and CR.keep_of(F)=="","loop's quests: set from Custom Loops, shown beside it")
- fire("ui.selected",{id="lq_list",rows={1}});pump(3);ok(WIN.main.lq_keep.value=="" and WIN.main.lq_crier.value=="As the loop","loop's quests: another quest picked shows its own")
- fire("ui.selected",{id="lq_list",rows={2}});pump(3);ok(WIN.main.lq_keep.value=="Ring","loop's quests: back to the first: its words are there")
- local WWq=require("wherewin");local oo,job,tab=WWq.open,nil,nil;WWq.open=function(j,t) job,tab=j,t end;click("lq_edit");pump(3);WWq.open=oo
+ fire("ui.selected",{id="lq_list",rows={1}});pump(12);ok(WIN.main.lq_keep.value=="" and WIN.main.lq_crier.value=="As the loop","loop's quests: another quest picked shows its own")
+ fire("ui.selected",{id="lq_list",rows={2}});pump(12);ok(WIN.main.lq_keep.value=="Ring","loop's quests: back to the first: its words are there")
+ local WWq=require("wherewin");local oo,job,tab=WWq.open,nil,nil;WWq.open=function(j,t) job,tab=j,t end;click("lq_edit");pump(12);WWq.open=oo
  ok(job~=nil and tostring(job.title):find("Harvester Pincer",1,true) and tab==2,"loop's quests: Edit Selected Quest opens it at its steps")
  table.remove(c.list,n);Cc.S.crier_for,Cc.S.crier_keep_for=nil,kf;fire("ui.selected",{id="lp_list",rows={0}});pump(2) end
 -- never seen: kept, and how to fix it

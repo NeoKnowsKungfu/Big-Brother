@@ -216,8 +216,10 @@ function SO.add_dailies()
 	local Q = require("quests")
 	local added = 0
 	for _, it in ipairs(SO.quests(n)) do
+		C.breathe(math.huge)
 		local q = it.q
 		local who = SO.giver(q, s)
+		C.breathe(3)
 		local key = "own:" .. q.title
 		if Q.find(key) == nil then
 			Q.add(q.title)
