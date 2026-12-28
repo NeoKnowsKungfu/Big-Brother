@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.1-beta.8",
+      "version": "3.8.1-beta.9",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,10 +33,10 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.8.zip",
-      "sha256": "ac02cf7eb4c852be9b95f21ff60af0e1dff885fe7d81a8e1c0b91396594a5ae9",
-      "notes": "Pets summoned again right after their cooldown; used-up and extra essences dropped; a most of each element.",
-      "released": "2026-12-27"
+      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.9.zip",
+      "sha256": "860a2c72fa4fe0a043c610b2c456428282e3e4bdaacbd78b253af214d2580da6",
+      "notes": "Mark Done on a daily starts its countdown, whatever old timer the game gave.",
+      "released": "2026-12-28"
     },
     {
       "id": "com.cyberchrist.tank",
@@ -67,8 +67,8 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.1-beta.6.zip",
       "sha256": "31753a2cb17e72988b5884fb32c08dbdc27cefbdf4a4e784c6abfb210fd4d7f5",
-      "notes": "Pets summoned again right after their cooldown; used-up and extra essences dropped; a most of each element.",
-      "released": "2026-12-27"
+      "notes": "Mark Done on a daily starts its countdown, whatever old timer the game gave.",
+      "released": "2026-12-28"
     }
   ]
 }
