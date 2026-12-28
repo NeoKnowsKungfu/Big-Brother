@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.5",
+      "version": "3.8.2-beta.6",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.5.zip",
-      "sha256": "cbadccf0de1868a159b9a68df64985b8815598fec0a52642033d57d2e3578d98",
-      "notes": "Custom Loops: each quest's own reward settings, and Edit Selected Quest.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.6.zip",
+      "sha256": "7b73564d8cc2297f65ad33ec534b33ff6cdcee78fe1566fb3586643f6541c313",
+      "notes": "Darsh: straight to the body and out. Share, and Record a Run.",
       "released": "2026-12-28"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.2-beta.2",
+      "version": "0.4.2-beta.3",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.2-beta.2.zip",
-      "sha256": "3f5d76894cd80c993c500dd96223d13d2c3f985644f9e9a43f00a6b37c4e1ecd",
-      "notes": "Custom Loops: each quest's own reward settings, and Edit Selected Quest.",
+      "zip": "com.cyberchrist.tank-0.4.2-beta.3.zip",
+      "sha256": "d88429331105075f5ea65fb132bf07d69c5028b029f9ea7dee0362b7a986a8fa",
+      "notes": "Darsh: straight to the body and out. Share, and Record a Run.",
       "released": "2026-12-28"
     }
   ]
