@@ -978,14 +978,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   `grab <Item> [from <Monster>] [@ place]` takes an item lying there or off a corpse.
   When a callout fails with monsters at you, Big Brother leaves by /ls. Done or not, and if you die on it too, it takes
   you back to where you were and hunts there if you were hunting.
+  If you die on it and come back to life near your anchor, or near where you were hunting with monsters about, you hunt
+  on from there at once. And if you were hunting when it was answered, Big Brother keeps checking that you're hunting
+  again after, until you stop it yourself.
   `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in).
   `task <Monster>[/<other>...] @ place` hunts a kill task you've been given until the game says it's done (by the
   game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
   a quest so a loop knows when it's ready. A `portal` step
   can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
-  If you die on it and come back to life near your anchor, or near where you were hunting with monsters about, you hunt
-  on from there at once. And if you were hunting when it was answered, Big Brother keeps checking that you're hunting
-  again after, until you stop it yourself.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Once its daily is done, it isn't answered again until
