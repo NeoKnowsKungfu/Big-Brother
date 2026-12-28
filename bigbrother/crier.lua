@@ -26,11 +26,70 @@ end
 
 -- Whether the rewards of this quest, daily or callout go to the crier.
 function CR.wanted(name)
-	local own = type(C.S.crier_for) == "table" and C.S.crier_for or {}
-	if own[name or ""] ~= nil then
-		return own[name or ""] == true
+	local own = CR.own(name)
+	if own ~= nil then
+		return own
 	end
 	return C.S.crier_on == true
+end
+-- A quest's or daily's own settings, the same wherever they're changed (Quests, Dailies, Custom loops): whether its
+-- rewards go (true, false, or nil: not chosen), and what of them never does (names with, commas between).
+function CR.key(name)
+	local sc = name ~= nil and require("qscript").find(name) or nil
+	return sc ~= nil and sc.name or tostring(name or "")
+end
+local function by_name(t, name)
+	if type(t) ~= "table" or name == nil then
+		return nil
+	end
+	if t[name] ~= nil then
+		return t[name]
+	end
+	local n = low(name)
+	for k, v in pairs(t) do
+		if low(k) == n then
+			return v
+		end
+	end
+	return nil
+end
+function CR.own(name)
+	local v = by_name(C.S.crier_for, name)
+	if v == nil then
+		return nil
+	end
+	return v == true
+end
+function CR.keep_of(name)
+	return tostring(by_name(C.S.crier_keep_for, name) or "")
+end
+local function put(field, name, v)
+	local t = type(C.S[field]) == "table" and C.S[field] or {}
+	for k in pairs(t) do
+		if low(k) == low(name) then
+			t[k] = nil
+		end
+	end
+	t[name] = v
+	C.S[field] = t
+	C.save()
+	CR.changed = true
+end
+function CR.set_own(name, v)
+	put("crier_for", name, v)
+end
+function CR.set_keep(name, words)
+	words = string.match(tostring(words or ""), "^%s*(.-)%s*$")
+	put("crier_keep_for", name, words ~= "" and words or nil)
+end
+local function has_word(words, n)
+	for w in string.gmatch(low(words), "[^,;]+") do
+		w = string.match(w, "^%s*(.-)%s*$")
+		if w ~= "" and string.find(n, w, 1, true) then
+			return true
+		end
+	end
+	return false
 end
 
 -- The items quests ask for, by name in lower case: a hand-in given back, or a reward the next quest wants, stays.
@@ -62,11 +121,8 @@ function CR.keeps(it)
 			return "money, a key or the like"
 		end
 	end
-	for w in string.gmatch(low(C.S.crier_keep), "[^,;]+") do
-		w = string.match(w, "^%s*(.-)%s*$")
-		if w ~= "" and string.find(n, w, 1, true) then
-			return "on your list"
-		end
+	if has_word(C.S.crier_keep, n) then
+		return "on your list"
 	end
 	if marked(it) then
 		return "marked"
@@ -97,7 +153,8 @@ end
 
 -- What you carry as it begins. `owner`: "loop", "lazy" or "quest"; `on`: whether to take note at all. Inside a loop or a
 -- daily's own run, a quest's doesn't begin anew.
-function CR.begin(owner, on)
+-- `name`: the quest it is (a loop tells of each as it comes to it: CR.from). `lp`: the loop.
+function CR.begin(owner, on, name, lp)
 	local cap = CR.cap
 	if cap ~= nil and cap.owner ~= owner and owner ~= "loop" then
 		if (cap.owner == "loop" and require("loops").running ~= nil) or (cap.owner == "lazy" and require("lazy").on == true) then
@@ -108,13 +165,23 @@ function CR.begin(owner, on)
 	if owner == "loop" or not batch() then
 		CR.queue = {}
 	end
-	CR.cap = { owner = owner, on = on == true, before = {}, named = {}, any = false }
-	if on == true then
+	local note = on == true
+	for _, n in ipairs(lp ~= nil and lp.items or {}) do
+		note = note or CR.own(CR.key(n)) == true
+	end
+	CR.cap = { owner = owner, on = note, all = on == true, quest = name, before = {}, named = {}, keep = {}, any = false }
+	if note then
 		for _, it in ipairs(game.inventory.items()) do
 			CR.cap.before[it.id] = stack(it)
 		end
 	end
 	return true
+end
+-- In a loop: the quest whose rewards come next.
+function CR.from(name)
+	if CR.cap ~= nil and CR.cap.owner == "loop" then
+		CR.cap.quest = name ~= nil and CR.key(name) or nil
+	end
 end
 -- "X gives you 2 Trade Notes (250,000)." while one is under way.
 C.on("chat.line", function(e)
@@ -138,7 +205,20 @@ C.on("chat.line", function(e)
 	local n, rest = string.match(what, "^(%d+) (.+)$")
 	local name = low(rest or what)
 	cap.named[name] = (cap.named[name] or 0) + (tonumber(n) or 1)
-	cap.any = true
+	-- (Kept by the quest it came from: its own choice, or its own words.)
+	local go = cap.all
+	if cap.quest ~= nil then
+		local own = CR.own(cap.quest)
+		if own ~= nil then
+			go = own
+		end
+		go = go and not has_word(CR.keep_of(cap.quest), name)
+	end
+	if go then
+		cap.any = true
+	else
+		cap.keep[name] = (cap.keep[name] or 0) + (tonumber(n) or 1)
+	end
 end)
 -- The name it was given by that is this item's, or nil: whole, in the plural, or with its material before it.
 local function given_as(cap, it)
@@ -173,7 +253,12 @@ function CR.close(owner, ok)
 			if g ~= nil then
 				more = math.min(more, cap.named[g])
 				cap.named[g] = cap.named[g] - more
-				if CR.keeps(it) == nil then
+				local stay = math.min(more, cap.keep[g] or 0)
+				if stay > 0 then
+					cap.keep[g] = cap.keep[g] - stay
+					more = more - stay
+				end
+				if more > 0 and CR.keeps(it) == nil then
 					CR.queue[it.id] = (CR.queue[it.id] or 0) + more
 				end
 			end

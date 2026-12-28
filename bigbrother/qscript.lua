@@ -2558,7 +2558,7 @@ do
 	local run = QS.run
 	function QS.run(sc, from, upto)
 		local CR = require("crier")
-		local mine = QS.running == nil and upto == nil and sc ~= nil and CR.begin("quest", CR.wanted(QS.crier_as or sc.name))
+		local mine = QS.running == nil and upto == nil and sc ~= nil and CR.begin("quest", CR.wanted(QS.crier_as or sc.name), QS.crier_as or sc.name)
 		local ok = run(sc, from, upto)
 		if mine then
 			CR.finish("quest", ok == true, sc.name)

@@ -86,6 +86,13 @@ local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
 local SUP = { vendor = nil, ticks = nil, tp = "lt0.", goals_at = -100 }
+SUP.LQ = { "As the loop", "Keep them all", "Give to the Town Crier" }
+-- The quest selected under Custom loops, by the name its settings are kept by, or nil.
+function SUP.lq_name()
+	local lp = LP.cfg().list[SUP.lp_pick or 0]
+	local name = lp ~= nil and (lp.items or {})[SUP.lq_pick or 0] or nil
+	return name ~= nil and require("crier").key(name) or nil, name
+end
 
 -- Nodes: those given, and those of any list among them, in one box.
 -- A section. Its help (hint lines, n._help) goes in the "?" at the right of its title, not in the section itself.
@@ -696,7 +703,8 @@ local PAGES = {
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
 					C.ui_slider{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
 				ui.toggle{ id = "crier_on", text = "Give the items I'm rewarded with to the Town Crier (every quest, daily, callout and loop; a daily or a loop can choose its own under Conquest)", value = C.S.crier_on == true },
-				ui.row{ ui.toggle{ id = "crier_quest", text = "Just for the selected quest", value = false }, ui.input{ id = "crier_keep", text = "Never give away (names with)", value = C.S.crier_keep or "", placeholder = "Healing Kit, Portal Gem", grow = 1 } },
+				ui.row{ ui.toggle{ id = "crier_quest", text = "Just for the selected quest", value = false }, ui.input{ id = "crier_quest_keep", text = "Never give away from it", value = "", placeholder = "Healing Kit, Ring", grow = 1 } },
+				ui.row{ ui.input{ id = "crier_keep", text = "Never give away from any quest (names with)", value = C.S.crier_keep or "", placeholder = "Healing Kit, Portal Gem", grow = 1 } },
 				SUP.pri_row("qs"),
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
@@ -839,6 +847,9 @@ local PAGES = {
 				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
+				ui.list{ id = "lq_list", columns = { { title = "The selected loop's quests", grow = 1 }, { title = "Its reward items", width = 22 }, { title = "Never given away", width = 26 } }, rows = {}, height = 5 },
+				ui.row{ ui.button{ id = "lq_edit", text = "Edit Selected Quest" }, ui.choice{ id = "lq_crier", text = "Its reward items", options = SUP.LQ, value = SUP.LQ[1] },
+					ui.input{ id = "lq_keep", text = "Never give away", value = "", placeholder = "Healing Kit, Ring", grow = 1 } },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				ui.toggle{ id = "lp_ready", text = "Run when every quest in it is ready (not every so many hours): finishes the fight first (or /mp after 2 minutes), then back to hunting", value = false },
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
@@ -1511,8 +1522,8 @@ local function refresh()
 			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
 		set("daily_xp", "value", ce ~= nil and Z.xp_for(ce))
 		local cf = nil
-		if ce ~= nil and type(C.S.crier_for) == "table" then
-			cf = C.S.crier_for[ce.name]
+		if ce ~= nil then
+			cf = require("crier").own(ce.name)
 		end
 		set("daily_crier", "value", ce ~= nil and require("crier").wanted(ce.name))
 		set("daily_crier_note", "text", ce == nil and "Select a daily to choose for it." or cf == nil and "As the Quests tab's setting until you choose." or "")
@@ -1535,6 +1546,26 @@ local function refresh()
 			set("lp_from", "options", opts, table.concat(opts, "\n"))
 			if SUP.lp_from == nil then
 				set("lp_from", "value", opts[1])
+			end
+		end
+		do
+			local CR, qrows = require("crier"), {}
+			for i, n in ipairs(picked ~= nil and picked.items or {}) do
+				C.breathe(1)
+				local k = CR.key(n)
+				local own, keep = CR.own(k), CR.keep_of(k)
+				qrows[i] = { n, own == nil and (CR.loop_wanted(picked) and "Given (the loop)" or "Kept (the loop)") or own and "Given" or "Kept", keep }
+			end
+			set_rows("lq_list", #qrows > 0 and qrows or { { "Select a loop above.", "", "" } })
+			local k = SUP.lq_name()
+			local own = nil
+			if k ~= nil then
+				own = CR.own(k)
+			end
+			set("lq_crier", "value", SUP.LQ[own == nil and 1 or own and 3 or 2])
+			if k ~= SUP.lq_shown then
+				SUP.lq_shown = k
+				set("lq_keep", "value", k ~= nil and CR.keep_of(k) or "")
 			end
 		end
 		set("lp_run", "text", LP.running ~= nil and "Stop Loop" or "Run Now")
@@ -1808,6 +1839,14 @@ local function rq_show_step()
 	set("rq_steps", "selected", SUP.rq_step)
 	set("rq_text", "value", RQ.text_of(steps[SUP.rq_step]))
 end
+function SUP.rq_name()
+	if RQ.picked == nil then
+		return nil
+	end
+	local s = SO.mine()
+	local sc = QS.find(RQ.picked.title, s and s.name or C.S.so_join or C.S.so_society)
+	return sc and sc.name or RQ.picked.title
+end
 local function rq_show_quest()
 	local q = RQ.picked
 	if q == nil then
@@ -1825,6 +1864,7 @@ local function rq_show_quest()
 		set("rq_script_words", "text", sc and string.format("Quest script: %d steps, at step %d. %s", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or "No quest script for this one yet.")
 		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
+		set("crier_quest_keep", "value", require("crier").keep_of(sc and sc.name or q.title))
 	end
 	set("rq_title", "text", q.title)
 	set("rq_facts", "text", string.format("%s   Level %s%s   Timer %s   You: %s", q.kind ~= "" and q.kind or "Quest",
@@ -4554,6 +4594,22 @@ local CLICKS = {
 			end
 		end)
 	end,
+	lq_edit = function()
+		local name = SUP.lq_name()
+		if name == nil then
+			C.say("Loops: select a loop, then one of its quests.")
+			return
+		end
+		local WW, d = require("wherewin"), nil
+		if QS.find(name) == nil then
+			for _, x in ipairs(Q.list(false)) do
+				if string.lower(x.name or "") == string.lower(name) or string.lower(tostring(x.key)) == string.lower(name) then
+					d = x
+				end
+			end
+		end
+		WW.open(d ~= nil and WW.for_daily(d) or WW.for_quest(name), 2)
+	end,
 	daily_where = function()
 		-- (With none selected: the whole of it, to look one up.)
 		local d = Q.find(Q.chosen or "")
@@ -4838,8 +4894,16 @@ C.on("ui.selected", function(e)
 	elseif e.id == "metas" then
 		K.pick(row)
 		shown["main.metas.selected"] = row
+	elseif e.id == "lq_list" then
+		SUP.lq_pick = row
+		shown["main.lq_list.selected"] = row
+		LP.changed = true
 	elseif e.id == "lp_list" then
-		SUP.lp_pick = row
+		if SUP.lp_pick ~= row then
+			SUP.lq_pick = nil
+			set("lq_list", "selected", 0)
+		end
+		SUP.lp_pick, LP.changed = row, true
 		shown["main.lp_list.selected"] = row
 		local lp = LP.cfg().list[row or 0]
 		if lp ~= nil then
@@ -5194,10 +5258,36 @@ on_changed = function(e)
 			LP.changed = true
 			C.say("Loops: %s runs %s.", lp.name, lp.when == "ready" and "once every quest in it is ready" or string.format("every %s hours", tostring(lp.hours or 20)))
 		end
+	elseif id == "lq_crier" or id == "lq_keep" or id == "crier_quest_keep" then
+		local CR, name = require("crier"), nil
+		if id == "crier_quest_keep" then
+			name = SUP.rq_name()
+		else
+			name = SUP.lq_name()
+		end
+		shown["main." .. id .. ".value"] = e.value
+		if name == nil then
+			C.say(id == "crier_quest_keep" and "Pick a quest first." or "Loops: select a loop, then one of its quests.")
+			set(id, "value", id == "lq_crier" and SUP.LQ[1] or "")
+		elseif id == "lq_crier" then
+			if e.value == SUP.LQ[2] then
+				CR.set_own(name, false)
+			elseif e.value == SUP.LQ[3] then
+				CR.set_own(name, true)
+			else
+				CR.set_own(name, nil)
+			end
+			C.say("%s: %s", name, e.value == SUP.LQ[2] and "you keep all its rewards." or e.value == SUP.LQ[3] and "its reward items go to the Town Crier (never notes, coins or keys)." or "its rewards go by the loop's setting.")
+		else
+			CR.set_keep(name, e.value)
+			SUP.lq_shown = id == "crier_quest_keep" and "" or SUP.lq_shown
+		end
+		LP.changed = true
 	elseif id == "lp_crier" then
 		local lp = LP.cfg().list[SUP.lp_pick or 0]
 		if lp ~= nil then
 			lp.crier = e.value == true
+			LP.changed = true
 			C.save()
 			C.say("Loops: %s: %s", lp.name, lp.crier and "the items you're rewarded with go to the Town Crier once it has handed everything in. Notes, coins and keys stay, and so does anything you had before." or "you keep what you're rewarded with.")
 		else
@@ -5209,17 +5299,14 @@ on_changed = function(e)
 		if id == "daily_crier" then
 			local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
 			name = ce and ce.name
-		elseif RQ.picked ~= nil then
-			local s = SO.mine()
-			local sc = QS.find(RQ.picked.title, s and s.name or C.S.so_join or C.S.so_society)
-			name = sc and sc.name or RQ.picked.title
+		else
+			name = SUP.rq_name()
 		end
 		if name == nil then
 			C.say(id == "daily_crier" and "Select a daily first." or "Pick a quest first.")
 		else
-			C.S.crier_for = type(C.S.crier_for) == "table" and C.S.crier_for or {}
-			C.S.crier_for[name] = e.value == true
-			C.save()
+			require("crier").set_own(name, e.value == true)
+			LP.changed = true
 			C.say("%s: %s", name, e.value == true and "its reward items go to the Town Crier when Big Brother does it (never notes, coins or keys)." or "you keep its rewards.")
 		end
 		shown["main." .. id .. ".value"] = nil

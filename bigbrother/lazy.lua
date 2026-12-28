@@ -710,7 +710,7 @@ function Z.start(Q, e, again)
 	counted = nil
 	Z.say("Going to %s", e.name)
 	C.say("Lazy Mode on for %s. Press Lazy Mode again to stop.", e.name)
-	require("crier").begin("lazy", require("crier").wanted(e.name))
+	require("crier").begin("lazy", require("crier").wanted(e.name), e.name)
 	C.spawn("lazy", function()
 		local T = require("tank")
 		if e.boss ~= nil then

@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.3"
+C.VERSION = "3.8.2-beta.4"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2-beta.2"
 C.TANK = "com.cyberchrist.tank"
@@ -102,7 +102,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build",
 	-- (27 Dec: Edric's task taken by hand, the monsters' names learned, and the essence limit put right once.)
 	"kill_first", "task_names", "ess_capped",
-	"crier_for" }
+	"crier_for", "crier_keep_for" }
 
 local function defaults()
 	local s = {

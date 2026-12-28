@@ -331,7 +331,12 @@ local function search()
 end
 WW.search = search
 
-function WW.open(job)
+-- `tab`: the page to open on ("Steps" is 2).
+function WW.open(job, tab)
+	WW.tab = tab or WW.tab
+	if win ~= nil and tab ~= nil then
+		pcall(function() win:get("kb_tabs").selected = tab end)
+	end
 	if win ~= nil then
 		if job ~= nil then
 			open_job(job)

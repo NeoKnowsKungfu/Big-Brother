@@ -935,6 +935,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
     you had before it began, and anything a player gave you. Add your own under **Never give away** (part of a name,
     commas between).
   - A loop or quest that's stopped gives nothing away.
+  - **Quest by quest, in a loop.** Under Custom Loops, select a loop and its quests are listed below it. Pick one, then
+    choose **Its reward items** (As the loop, Keep them all, Give to the Town Crier) and what to **Never give away** from
+    that quest. These are the quest's own settings: the Quests tab shows the same ones. The box for every quest at once
+    is on the Quests tab.
+  - **Edit Selected Quest** opens that quest in the Knowledge Base at its steps, to change where it goes or what it does.
 - **Where the monsters stand** (Quests tab): the same for every quest script, not just tusks and pincers. A
   quest's item often drops only from a few monsters placed for it, and a boss stands in one place, so each collect
   and kill step goes straight to where the game's data places them (46 monsters so far) and hunts round there,

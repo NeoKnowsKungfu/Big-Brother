@@ -1958,6 +1958,30 @@ for _,c in ipairs{{true,nil,true,1},{true,{["Test Q"]=false},true,0},{false,{["T
  ok(#GAVE==c[4] and mps==c[4],"crier: a quest by itself (all "..tostring(c[1])..", its own "..tostring(c[2] and c[2]["Test Q"])..", done "..tostring(c[3]).."): "..#GAVE.." given") end
 -- in a loop, a quest's own end gives nothing: the loop's does
 reset();LPc.running="L";CR.begin("loop",true);ok(CR.begin("quest",true)==false and CR.cap.owner=="loop","crier: a quest inside a loop is the loop's");CR.close("loop",true);LPc.running=nil
+-- 28 Dec 05:21: each quest of a loop its own: what it never gives away, or all of it kept, or given in a loop that keeps
+do local kf=Cc.S.crier_keep_for;local F,M,H=CR.key("Tusk: Female Tusker Tusk"),CR.key("Tusk: Male Tusker Tusk"),CR.key("Pincer: Harvester Pincer")
+ local function run(all) reset();LPc.running="L";CR.begin("loop",all,nil,{items={F,M,H}})
+  CR.from("tusk: female tusker tusk");put(10,"Treated Healing Kit");put(11,"Black Market Acid Ring");gives("Black Market Behdo","Treated Healing Kit");gives("Black Market Behdo","Black Market Acid Ring")
+  CR.from(M);put(12,"Treated Healing Kit");gives("Black Market Behdo","Treated Healing Kit")
+  CR.from(H);put(13,"Black Market Piercing Ring");gives("Black Market Behdo","Black Market Piercing Ring")
+  CR.close("loop",true);task.spawn(function() CR.deliver("L") end);pump(20);LPc.running=nil;local t={};for _,g in ipairs(GAVE) do t[#t+1]=g:match("^(.-)>") end;table.sort(t);return table.concat(t,", ") end
+ Cc.S.crier_for,Cc.S.crier_keep_for=nil,nil
+ ok(run(true)=="Black Market Acid Ring, Black Market Piercing Ring, Treated Healing Kit, Treated Healing Kit","loop's quests: all as the loop: "..run(true))
+ CR.set_keep(F,"healing kit");local r=run(true);ok(r=="Black Market Acid Ring, Black Market Piercing Ring, Treated Healing Kit","loop's quests: one quest's kit is kept, the other quest's goes: "..r)
+ CR.set_own(H,false);r=run(true);ok(r=="Black Market Acid Ring, Treated Healing Kit","loop's quests: one keeps all of its: "..r)
+ CR.set_own(H,true);r=run(false);ok(r=="Black Market Piercing Ring","loop's quests: a loop that keeps, one quest that gives: "..r)
+ CR.set_own(H,nil);CR.set_keep(F,"");ok(CR.own(H)==nil and CR.keep_of(F)=="" and run(false)=="","loop's quests: put back as the loop")
+ -- in the window: the loop, then its quest; the same setting as on the Quests tab
+ local c=LPc.cfg();c.list[#c.list+1]={name="Two",items={"Tusk: Female Tusker Tusk","Pincer: Harvester Pincer"}};local n=#c.list
+ fire("ui.selected",{id="lp_list",rows={n}});pump(3);fire("ui.selected",{id="lq_list",rows={2}});pump(3)
+ fire("ui.changed",{id="lq_keep",value="Ring"});pump(1);fire("ui.changed",{id="lq_crier",value="Keep them all"});pump(12)
+ local rows=WIN.main.lq_list.rows
+ ok(CR.keep_of(H)=="Ring" and CR.own(H)==false and #rows==2 and rows[2][2]=="Kept" and rows[2][3]=="Ring" and CR.keep_of(F)=="","loop's quests: set from Custom Loops, shown beside it")
+ fire("ui.selected",{id="lq_list",rows={1}});pump(3);ok(WIN.main.lq_keep.value=="" and WIN.main.lq_crier.value=="As the loop","loop's quests: another quest picked shows its own")
+ fire("ui.selected",{id="lq_list",rows={2}});pump(3);ok(WIN.main.lq_keep.value=="Ring","loop's quests: back to the first: its words are there")
+ local WWq=require("wherewin");local oo,job,tab=WWq.open,nil,nil;WWq.open=function(j,t) job,tab=j,t end;click("lq_edit");pump(3);WWq.open=oo
+ ok(job~=nil and tostring(job.title):find("Harvester Pincer",1,true) and tab==2,"loop's quests: Edit Selected Quest opens it at its steps")
+ table.remove(c.list,n);Cc.S.crier_for,Cc.S.crier_keep_for=nil,kf;fire("ui.selected",{id="lp_list",rows={0}});pump(2) end
 -- never seen: kept, and how to fix it
 reset();crier_seen=false;local onp=Cc.S.npc_at;Cc.S.npc_at={};CR.begin("quest",true);put(10,"Black Market Acid Ring");gives("Black Market Behdo","Black Market Acid Ring");task.spawn(function() CR.finish("quest",true,"Q") end);pump(30)
 ok(#GAVE==0 and has("walk up to him once"),"crier: never seen: kept, and said");Cc.S.npc_at=onp

@@ -437,7 +437,7 @@ function L.run_body(lp, why, was_mode, from)
 		L.say("%s: %d that failed their last runs go last this round, with less time each.", lp.name, late)
 	end
 	pcall(function() require("telemetry").event("loop", { name = lp.name, from = start, of = #items, why = why or "Run Now", late = late }) end)
-	require("crier").begin("loop", require("crier").loop_wanted(lp))
+	require("crier").begin("loop", require("crier").loop_wanted(lp), nil, lp)
 	for _, i in ipairs(order) do
 		local name = items[i]
 		if L.stop_asked or C.halted(began_at) then
@@ -454,6 +454,7 @@ function L.run_body(lp, why, was_mode, from)
 		L.changed = true
 		local how, it = L.resolve(name)
 		C.breathe(math.huge)
+		require("crier").from(name)
 		local ok = false
 		local give_i, npc = nil, nil
 		-- On the timer the game told of: not gone to (it stood trying to pick up a pincer still on its timer).
@@ -737,6 +738,7 @@ function L.market_hand_in(list, who)
 				L.status = string.format("handing %s to %s", q.item, q.npc)
 				L.changed = true
 				QS.giving_for = q.sc and q.sc.name or q.name
+				require("crier").from(QS.giving_for)
 				local good
 				good, ok, why = pcall(QS.DO.give, { op = "give", a = q.item, b = q.npc, at = at, n = q.n, exact = have == QS.held_exact, line = "give " .. q.item .. " > " .. q.npc })
 				QS.giving_for = nil
@@ -825,7 +827,7 @@ function L.turn_in(lp)
 		local done = 0
 		local market = {}
 		local began_at = os.clock()
-		require("crier").begin("loop", require("crier").loop_wanted(lp))
+		require("crier").begin("loop", require("crier").loop_wanted(lp), nil, lp)
 		for i, q in ipairs(list) do
 			if L.stop_asked or C.halted(began_at) then
 				break
@@ -840,6 +842,7 @@ function L.turn_in(lp)
 				market[#market + 1] = { name = q.name, sc = q.sc, from = give_i, item = st.a, n = st.n or 1, npc = npc }
 			else
 				L.status = string.format("turning in %d of %d: %s", i, #list, q.name)
+				require("crier").from(q.name)
 				L.changed = true
 				local good, res = pcall(QS.run, q.sc, q.from)
 				if good and res == true then

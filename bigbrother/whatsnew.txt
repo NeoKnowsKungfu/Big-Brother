@@ -8,6 +8,7 @@
 - New: Tank says so when an item is low and you have no charged mana stone or charge.
 - New: Give the items I'm rewarded with to the Town Crier. Once a loop has handed in all its tusks and pincers (or a quest, daily or callout is done), Big Brother takes the jewelry, treated kits and other items the NPCs gave you to the nearest Town Crier, or the Conquest Town Crier in the Marketplace. Off until you switch it on: for everything on the Quests tab, or for one loop, daily or quest by itself.
 - Only what an NPC just gave you goes. Notes, coins, keys, anything a quest asks for, anything marked, and anything you had before stay. Name anything else to keep under Never give away.
+- New: Custom Loops lists the selected loop's quests. Pick one to choose what happens to its rewards (as the loop, keep them all, or give them away) and what is never given away from that quest. Edit Selected Quest opens it in the Knowledge Base at its steps. The Quests tab shows the same settings for the same quest.
 
 # 3.8.1: the Quest Knowledge Base, pets that keep coming, and a hunt that lasts the night (Big Brother 3.8.1, Tank 0.4.1)
 - Fixed: Mark Done on a daily did nothing when the game had ever timed that daily: it stayed READY, going by a timer that had run out long ago. A daily you mark done counts down from then. Big Brother also asks the game for its own timer right away, and goes by that once there's a new one.
