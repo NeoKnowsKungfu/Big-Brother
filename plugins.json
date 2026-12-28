@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.7",
+      "version": "3.8.2-beta.8",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.7.zip",
-      "sha256": "4d846e52fe0d1603da310751da5689112c45cd306043c502c1b46433b6eaa970",
-      "notes": "Trips never stand still for minutes; hand-ins counted right, with room kept for what they pay.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.8.zip",
+      "sha256": "90947621480e39518c3ab026ee23e54ddeade797a75a19da1c4847f0d1d6c2c6",
+      "notes": "Books: down off the cliff to the fight, then to Captain Tulmada.",
       "released": "2026-12-28"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.3.zip",
       "sha256": "d88429331105075f5ea65fb132bf07d69c5028b029f9ea7dee0362b7a986a8fa",
-      "notes": "Trips never stand still for minutes; hand-ins counted right, with room kept for what they pay.",
+      "notes": "Books: down off the cliff to the fight, then to Captain Tulmada.",
       "released": "2026-12-28"
     }
   ]
