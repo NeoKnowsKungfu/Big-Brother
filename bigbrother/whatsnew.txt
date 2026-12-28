@@ -1,4 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Fixed: the Books callout stood at the drop in Patriarch's Valley and never went down to the fight. It walks to the fight now, and where there's no way down it runs off the ledge toward it, as you would (never under half health).
+- Fixed: after the Books fight, it goes to Captain Tulmada and talks to him as soon as he appears, and waits up to 3 minutes for him if he isn't there yet.
+- Fixed: Tank stood idle when an event's boss was just past its fighting range. Big Brother walks you closer.
 - Fixed: a trip could stand still for minutes when a recall left you somewhere shut in (the Books callout, in a walled town with a gatekeeper). After 15 seconds in one spot, the trip now leaves by /mp and goes on from there.
 - Fixed: after "giving that step up", a trip carried on waiting all the same. It listens now.
 - Fixed: pincers Black Market Behdo took and paid for were said to be kept, and weren't counted as handed in.

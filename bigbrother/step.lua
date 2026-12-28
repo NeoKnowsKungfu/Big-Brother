@@ -632,6 +632,61 @@ function K.drop_toward(to)
 	return false
 end
 
+-- Down off a cliff outdoors, toward `to`, the way a player does it: turned that way, run forward, and jumped when that
+-- gets nowhere (28 Dec 06:19, the Books callout: left on the cliff in Patriarch's Valley, the fight 170 m off below; run
+-- off by hand it cost 46 health). For when Pyreal's walk has no way down. Ends once you've come down K.FELL metres or
+-- are there; never begun or gone on with under K.LEAP_HEALTH of your health. Answers whether you came down or got there.
+K.FELL, K.LEAP_HEALTH = 8, 0.5
+local atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+function K.leap_toward(to, there)
+	local t, a = K.meters(to), me()
+	local pos = game.player.position
+	if t == nil or a == nil or a.z == nil or pos == nil or pos.cell == nil or pos.cell % 0x10000 >= 0x100 then
+		return false
+	end
+	local top, side = a.z, 0
+	local SIDES = { 0, 35, -35, 70, -70 }
+	C.info("Ledge: no way down planned; running off it toward where the walk goes (%d m).", math.floor(dist(a, t)))
+	for _ = 1, 24 do
+		local h = game.player.health
+		if C.cancelled or not C.alive() or (there ~= nil and there() == true) then
+			return C.alive() and not C.cancelled
+		elseif h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max < K.LEAP_HEALTH then
+			return false
+		end
+		local b = me()
+		if b == nil or dist(b, t) < 10 then
+			return b ~= nil
+		end
+		local heading = (math.deg(atan2(t.x - b.x, t.y - b.y)) + SIDES[side + 1]) % 360
+		pcall(function() pawait(nav.face(heading)) end)
+		pcall(function() pawait(nav.motion("forward", 1500)) end)
+		local c = me()
+		if c ~= nil and dist(b, c) < 2 then
+			pcall(function() pawait(nav.jump({ ms = 500, heading = heading, direction = "forward" })) end)
+			task.sleep(700)
+		end
+		-- Landed: the height the same for half a second.
+		local z, since = nil, os.clock()
+		C.wait_for(function()
+			local p = me()
+			if p == nil or p.z == nil or z == nil or math.abs(p.z - z) > 0.3 then
+				z, since = p and p.z, os.clock()
+			end
+			return os.clock() - since >= 0.5
+		end, 12)
+		c = me()
+		if c ~= nil and c.z ~= nil and c.z < top - K.FELL then
+			C.info("Ledge: down (%d m); on from here.", math.floor(top - c.z))
+			return true
+		end
+		if c == nil or dist(b, c) < 2 then
+			side = (side + 1) % #SIDES
+		end
+	end
+	return false
+end
+
 -- A person (an NPC or a shopkeeper) standing on the spot a walk goes to: places.txt and the quest data give where
 -- people stand, and a walk to that very spot ran on into them, pushing, instead of stopping beside them to talk.
 -- Looked for once the walk is near the spot; the walk ends within TALK metres of them.

@@ -3686,6 +3686,32 @@ local q={{name="Pincer: Harvester Pincer",item="Harvester Pincer",n=1,npc="Black
 task.spawn(function() n=LPr.market_hand_in(q,"T") end);pump(20);ok(n==1 and not has("kept:"),"hand-in: taken and paid for, whatever the game answered: handed in: "..tostring(n))
 HAVE,FREE=1,3;LOG={};task.spawn(function() n=LPr.market_hand_in(q,"T") end);pump(20);ok(n==0 and moved>=1 and has("what doesn't fit is lost"),"hand-in: no room for what's paid: room made first, and stopped if there's none")
 QSr.DO.give,QSr.held_exact,PRr.main_free,PRr.make_room,LPr.npc_at,game.player,LPr.REWARD_ROOM=og,ohe,omf,omr,ona,opl2,orr end
+-- 28 Dec 06:19: Books: left at the drop, "fighting the T'thuunixis" with none about; and Captain Tulmada never gone to.
+do local QSb,Cb,STb,RSb,Tb,CObk=require("qscript"),require("core"),require("step"),require("restock"),require("tank"),require("callouts")
+local onav,opl,of1,of2,og1,ow,oask,ouse,ols=nav,game.player,game.world.find,game.world.first,game.world.get,RSb.walk_to,Tb.ask,act.use,Cb.type
+local TOP={cell=0x72C80025,x=108,y=107,z=170};local AT={cell=TOP.cell,x=108,y=107,z=170};local LG,phase,used={},"fight",0
+local function flat() local a=STb.meters(AT);return a end
+local bosses=2;local TUL=O{id=9901,name="Captain Tulmada",class="Npc",position={cell=0x72C90029,x=108,y=80,z=40}};local function dto(p) local a,b=STb.meters(p),flat();return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+((p.z or 0)-AT.z)^2) end
+TUL.distance=function() return dto(TUL.position) end
+local MIN=O{id=9902,name="Minik Ra T'thuunixis",class="Monster",position={cell=0x72C90029,x=108,y=60,z=40}};MIN.distance=function() return dto(MIN.position) end
+local tul_at=nil
+game.player=setmetatable({},{__index=function(_,k) if k=="position" then return AT elseif k=="health" then return {current=300,max=358} end return opl[k] end})
+local function vis() local l={};if phase=="fight" then l[1]=MIN elseif now>=(tul_at or 1e18) then l[1]=TUL end return l end
+game.world.find=function(_,f) local o={};for _,x in ipairs(vis()) do local nm=(f.name_contains or f.name or ""):lower();if (not f.monster or x==MIN) and (nm=="" or x.name:lower():find(nm,1,true)) and (f.within==nil or x:distance()<=f.within) then o[#o+1]=x end end return o end
+game.world.first=function(w,f) return game.world.find(w,f)[1] end;game.world.get=function(w,id) for _,x in ipairs(vis()) do if x.id==id then return x end end end
+local function go(p,n) local a,b=flat(),STb.meters(p);local d=math.sqrt((b.x-a.x)^2+(b.y-a.y)^2);local s=math.min(n,d);local x,y=a.x+(b.x-a.x)/math.max(d,.01)*s,a.y+(b.y-a.y)/math.max(d,.01)*s;AT={cell=math.floor(x/192)*0x1000000+math.floor(y/192)*0x10000+0x25,x=x%192,y=y%192,z=AT.z} end
+local hd=0
+nav=setmetatable({face=function(h) hd=h;return P(.1,function() return true end) end,motion=function(k,ms) return P(1.5,function() LG[#LG+1]="run";local a=flat();local r=math.rad(hd);local x,y=a.x+math.sin(r)*12,a.y+math.cos(r)*12;AT={cell=math.floor(x/192)*0x1000000+math.floor(y/192)*0x10000+0x25,x=x%192,y=y%192,z=y>200*192+140 and 40 or 170};return true end) end},{__index=onav})
+RSb.walk_to=function(t,there) local p=t();if type(p)=="number" then local o=game.world:get(p);p=o and o.position end;task.sleep(500);LG[#LG+1]=AT.z>100 and "noway" or "walk";if AT.z>100 or p==nil then return false,"no way there is known from here","no_path" end;for _=1,60 do if there() then return true end;go(p,8);task.sleep(300) end return there(),"x" end
+Tb.ask=function(sv,a) if sv~="bb_do" then return oask(sv,a) end;if type(a)=="table" then LG[#LG+1]=a.what;if a.what=="hunt" then task.after(6000,function() if phase=="fight" and AT.z<100 then phase="won";tul_at=now+8 end end) end end;return true,{state="Fighting"} end
+act.use=function(id) return P(.2,function() if id==9901 then used=used+1;LG[#LG+1]="tulmada";fire("chat.line",{kind="tell",text='Captain Tulmada tells you, "Well fought."'});fire("chat.line",{kind="system",text="Captain Tulmada gives you Pack T'thuun."}) end return true end) end
+local oat=Cb.ask_tank;Cb.ask_tank=function() return {state="Fighting",running=false} end
+Cb.cancelled=false;C.tank.mode="hunting"
+local sc=CObk.script({name="Books",steps="clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"});local t0,res=now,nil;LOG={};QSb.dash=true;task.spawn(function() res=QSb.run(sc,1);LG[#LG+1]="END"..math.floor(now-t0) end);pump(200);QSb.dash=false
+local l=table.concat(LG," ")
+ok(res==true and l:find("noway.*run.*walk")~=nil and l:find("run.*hunt")~=nil and used==1,"books: down off the cliff by itself, the fight, then Captain Tulmada: "..l)
+ok(AT.z==40 and tonumber(l:match("END(%d+)") or 999)<75,"books: no standing about: "..tostring(l:match("END(%d+)")).." s")
+nav,game.player,game.world.find,game.world.first,game.world.get,RSb.walk_to,Tb.ask,act.use,Cb.ask_tank=onav,opl,of1,of2,og1,ow,oask,ouse,oat;QSb.stop();pump(5) end
 -- 28 Dec 05:35: Share: your brother's callouts, routes and quests into yours; and Record a Run
 do local SHs,Cs,WHs,KBs,Qs,COs,LPs,Ps=require("share"),require("core"),require("where"),require("kb"),require("quests"),require("callouts"),require("loops"),require("portals")
 local od,ol,os_=files.data,files.data_list,files.save_data;local FS={}

@@ -642,15 +642,63 @@ end)
 -- The steps ------------------------------------------------------------------------------------------
 
 local DO = {}
+-- On a callout, one who only turns up once the fight's won, and not for long (Captain Tulmada, Books; 28 Dec 06:23:
+-- "it didn't go over and talk to the NPC either"): waited for where he comes, and walked straight to, never by a trip.
+QS.NPC_WAIT = 180
+local function meet(s)
+	local place = s.at or npc_place(s.a)
+	local function seen()
+		return named(s.a, 200)
+	end
+	if seen() == nil and place ~= nil and (QS.flat(place) or math.huge) <= QS.LOCAL and QS.flat(place) > 20 then
+		QS.go_down_to(place, function() return seen() ~= nil or (QS.flat(place) or 0) <= 15 end, s.a)
+	end
+	if seen() == nil and (place == nil or (QS.flat(place) or math.huge) <= QS.LOCAL) then
+		say("waiting for %s to turn up.", s.a)
+		local stop = os.clock() + QS.NPC_WAIT
+		while seen() == nil and os.clock() < stop and not QS.stopping and not C.cancelled and C.alive() do
+			pcall(function() require("idle").progress("waiting for " .. s.a) end)
+			task.sleep(1000)
+		end
+	end
+	local o = seen()
+	if o == nil then
+		return
+	end
+	local id = o.id
+	local function by()
+		local ok, x = pcall(function() return game.world:get(id) end)
+		return ok and x ~= nil and (x:distance() or 99) <= 3
+	end
+	if not by() and QS.flat(o.position) ~= nil and QS.flat(o.position) <= QS.LOCAL then
+		QS.go_down_to(o.position, by, s.a)
+	end
+end
 function DO.talk(s)
+	if QS.dash then
+		meet(s)
+		if QS.stopping or C.cancelled then
+			return false, "stopped"
+		end
+	end
 	local o, why = reach(s.a, s.at, 3)
 	if o == nil then
 		return false, why
 	end
 	require("where").saw(o)
 	heard, listening = {}, true
-	pawait(act.use(o.id))
-	task.sleep(4000)
+	-- (Asked again when nothing came back: "You're too busy", straight after a cast.)
+	for _ = 1, QS.dash and 3 or 1 do
+		pawait(act.use(o.id))
+		task.sleep(4000)
+		local answered = false
+		for _, l in ipairs(heard) do
+			answered = answered or string.find(l, s.a, 1, true) == 1
+		end
+		if answered or QS.stopping or C.cancelled then
+			break
+		end
+	end
 	listening = false
 	local said = nil
 	for _, l in ipairs(heard) do
@@ -2180,25 +2228,120 @@ end
 -- clear <Monster words> [@ place]: hunts them until none is left about (a boss fight a whole crowd is in, as the Books
 -- event's Falatacot in Patriarch's Valley): done once none has been in sight for CLEAR_GONE seconds after one was;
 -- none seen at all in CLEAR_NONE seconds, or half an hour gone, it's given up.
+-- The one the step after this talks to, when that's what it does.
+local function next_person(s)
+	for i, st in ipairs(QS.steps_now or {}) do
+		if st.line == s.line then
+			local n = QS.steps_now[i + 1]
+			return n ~= nil and n.op == "talk" and n.a or nil
+		end
+	end
+	return nil
+end
+QS.CLEAR_CLOSE = 14
 QS.CLEAR_GONE, QS.CLEAR_NONE, QS.CLEAR_MOST, QS.CLEAR_WITHIN = 20, 180, 1800, 120
+-- How far you are from a place, on the map (map coordinates, or a cell's); nil when either isn't known.
+function QS.flat(at)
+	local ST = require("step")
+	local a, b = ST.meters(at), ST.meters(game.player.position)
+	return a ~= nil and b ~= nil and math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) or nil
+end
+-- To an outdoor spot not far off (QS.LOCAL m), on foot alone: Pyreal's walk (it takes the drops your setting allows), and
+-- where it has no way down, off the ledge toward it. Never a trip: with no way planned, that one recalled out of the
+-- valley. Answers whether you're there.
+QS.LOCAL = 600
+function QS.go_down_to(at, there, what)
+	local why = nil
+	local ran = C.run("quest script: " .. tostring(what), function()
+		for _ = 1, 4 do
+			if there() or QS.stopping or C.cancelled or not C.alive() then
+				break
+			end
+			local ok, w = require("restock").walk_to(function() return at end, there, false, "Quest", true)
+			why = w
+			if ok or there() or QS.stopping or C.cancelled or not C.alive() then
+				break
+			end
+			if not require("step").leap_toward(at, there) then
+				why = "no way down to it from here"
+			end
+		end
+		return "hold"
+	end)
+	return ran and there(), why
+end
 function DO.clear(s)
-	if s.at ~= nil and not QS.in_place(s.at) then
-		local ok, why = QS.walk(s.at, function() return monster_like(s.a, 60) ~= nil end, s.a)
-		if not ok and monster_like(s.a, 60) == nil then
+	-- (28 Dec 06:19: "already in place" was asked by QS.in_place, which is about dungeons and says yes to any spot given by
+	-- map coordinates: the walk down never began, and you stood at the drop until you jumped yourself.)
+	local function one_near()
+		local o = monster_like(s.a, 40)
+		local p = game.player.position
+		if o == nil then
+			return false
+		end
+		-- (Seen from the top of the cliff isn't near.)
+		return o.position == nil or p == nil or o.position.z == nil or p.z == nil or math.abs(o.position.z - p.z) < 15
+	end
+	local d = s.at ~= nil and QS.flat(s.at) or nil
+	if s.at ~= nil and QS.dungeon_spot(s.at) then
+		if not QS.in_place(s.at) then
+			local ok, why = QS.walk(s.at, function() return monster_like(s.a, 60) ~= nil end, s.a)
+			if not ok and monster_like(s.a, 60) == nil then
+				return false, why
+			end
+		end
+	elseif d ~= nil and d > 20 and not one_near() then
+		local function there()
+			return one_near() or (QS.flat(s.at) or 0) <= 20
+		end
+		local ok, why
+		if d <= QS.LOCAL then
+			ok, why = QS.go_down_to(s.at, there, s.a)
+		else
+			ok, why = QS.walk(s.at, there, s.a)
+		end
+		if not ok and not there() then
 			return false, why
 		end
 	end
 	say("fighting the %s until none is left.", s.a)
 	QS.hunting = true
 	T().ask("bb_do", { what = "target", monster = s.a, on = true })
-	if C.tank.mode ~= "hunting" then
-		T().ask("bb_do", { what = "hunt", quest = true })
-	end
-	local began, last = os.clock(), nil
+	-- (Always: the walk here left Tank paused, though it was "hunting" when last heard.)
+	T().ask("bb_do", { what = "hunt", quest = true })
+	local began, last, idle_at = os.clock(), nil, nil
 	local done, why = false, nil
 	while not QS.stopping and QS.give_up == nil do
-		if monster_like(s.a, QS.CLEAR_WITHIN) ~= nil then
+		local foe = monster_like(s.a, QS.CLEAR_WITHIN)
+		if foe ~= nil then
 			last = os.clock()
+		end
+		-- One of them further off than Tank fights (its range drawn in after close calls: 06:21, Minik Ra 23 m off, "fights
+		-- within 20 m", and Tank idle): up to him.
+		local st = foe ~= nil and C.job == nil and C.ask_tank() or nil
+		if st ~= nil and tostring(st.state) == "Idle" and (foe:distance() or 0) > QS.CLEAR_CLOSE then
+			idle_at = idle_at or os.clock()
+			if os.clock() - idle_at >= 2 and C.vitals_hold(false) == nil then
+				idle_at = nil
+				local id = foe.id
+				local function close()
+					local okf, o = pcall(function() return game.world:get(id) end)
+					return not okf or o == nil or (o:distance() or 0) <= QS.CLEAR_CLOSE
+				end
+				C.run("quest script: closer to " .. tostring(foe.name), function()
+					require("restock").walk_to(function() return id end, close, false, "Quest", true)
+					return "hold"
+				end)
+				T().ask("bb_do", { what = "hunt", quest = true })
+			end
+		else
+			idle_at = nil
+		end
+		-- (He's here, and none of them are: won. No waiting it out; he doesn't stay long.)
+		local who = foe == nil and next_person(s) or nil
+		if who ~= nil and named(who, 200) ~= nil then
+			done = true
+			break
 		end
 		if last ~= nil and os.clock() - last >= QS.CLEAR_GONE then
 			done = true
