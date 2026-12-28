@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.12",
+      "version": "3.8.2-beta.13",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.12.zip",
-      "sha256": "3fbeccca29b6536cb6542c986a12e67c83cb2a9e87349fb2cd5338e0f85aba3d",
-      "notes": "38 more quests, and gear suggestions that build a suit: sets counted, attribute armor first.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.13.zip",
+      "sha256": "c5ed33c4b39c1a232b23ee124f25c253892a13049255b62fb76982b5b32680e0",
+      "notes": "3.8.2-beta.13: respec to another build is seen and switched over; Dragon Isle travel; untrained schools' spells never tried",
       "released": "2026-12-28"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.2-beta.5",
+      "version": "0.4.2-beta.6",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.2-beta.5.zip",
-      "sha256": "15cc0ffacda0a6f3c05dd7336ae071603dd3b302498bd9bf5e4e39ebb224e14c",
-      "notes": "38 more quests, and gear suggestions that build a suit: sets counted, attribute armor first.",
+      "zip": "com.cyberchrist.tank-0.4.2-beta.6.zip",
+      "sha256": "132ca61be7fea9f8de1c851e1a78865916737c6d56642203fe0f5497287774b3",
+      "notes": "3.8.2-beta.13: respec to another build is seen and switched over; Dragon Isle travel; untrained schools' spells never tried",
       "released": "2026-12-28"
     }
   ]
