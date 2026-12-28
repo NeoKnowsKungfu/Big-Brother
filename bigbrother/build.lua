@@ -32,21 +32,21 @@ function B.from_words(w)
 	return nil
 end
 
--- The build the skills say: the specialized fighting skill (else trained) that's highest. Nil when none can be read.
+-- The build the skills say: the specialized fighting skill (else trained) that's highest, and that skill. Nil when none can be read.
 function B.detect()
-	local best, rank = nil, -1
+	local best, rank, name = nil, -1, nil
 	local ok, skills = pcall(function() return game.player.skills end)
 	for _, sk in ipairs(ok and type(skills) == "table" and skills or {}) do
 		for _, f in ipairs(FIGHT) do
 			if sk.name == f[1] and (sk.training == "specialized" or sk.training == "trained") then
 				local r = (sk.training == "specialized" and 100000 or 0) + (tonumber(sk.current) or 0)
 				if r > rank then
-					best, rank = f[2], r
+					best, rank, name = f[2], r, sk.name
 				end
 			end
 		end
 	end
-	return best
+	return best, name
 end
 
 -- The build picked (C.S.build: one of B.KEYS), "auto" when none was.

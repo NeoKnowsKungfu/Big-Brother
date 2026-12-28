@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.12"
+C.VERSION = "3.8.2-beta.13"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.4.2-beta.5"
+C.TANK_VERSION = "0.4.2-beta.6"
 C.TANK = "com.cyberchrist.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -102,7 +102,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build",
 	-- (27 Dec: Edric's task taken by hand, the monsters' names learned, and the essence limit put right once.)
 	"kill_first", "task_names", "ess_capped",
-	"crier_for", "crier_keep_for" }
+	"crier_for", "crier_keep_for", "fights_as" }
 
 local function defaults()
 	local s = {

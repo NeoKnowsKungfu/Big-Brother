@@ -53,8 +53,10 @@ local DEFENSE = { "Melee Defense", "Missile Defense", "Magic Defense" }
 -- The attributes a way of fighting leans on.
 local ATTRS = {
 	["Void Magic"] = { "Focus", "Willpower" }, ["War Magic"] = { "Focus", "Willpower" },
-	["Two Handed Combat"] = { "Strength", "Endurance" }, ["Heavy Weapons"] = { "Strength", "Endurance" },
-	["Light Weapons"] = { "Coordination", "Quickness" }, ["Finesse Weapons"] = { "Quickness", "Coordination" },
+	-- (Retail's own: two handed, heavy and light are (Strength + Coordination) / 3 with damage by Strength; finesse is
+	-- (Coordination + Quickness) / 3 with damage by Coordination. Endurance for health.)
+	["Two Handed Combat"] = { "Strength", "Coordination", "Endurance" }, ["Heavy Weapons"] = { "Strength", "Coordination", "Endurance" },
+	["Light Weapons"] = { "Strength", "Coordination", "Endurance" }, ["Finesse Weapons"] = { "Coordination", "Quickness", "Endurance" },
 	["Missile Weapons"] = { "Coordination", "Quickness" },
 }
 -- The set a way of fighting starts from (a guess: any set can be chosen, by name or number).
@@ -137,7 +139,57 @@ local function at_best(part, name, now)
 	return best
 end
 
+-- After a respec the best seen is someone else's: a skill trained then and not now, or an attribute's own points moved
+-- away (enlightening does both). All of it begins again; vitae and buffs change neither.
+local function respecced()
+	local b, moved = buffed_book(), false
+	b.base, b.train = b.base or {}, b.train or {}
+	local any = false
+	for _, sk in ipairs(game.player.skills or {}) do
+		local on = sk.training == "specialized" and 2 or sk.training == "trained" and 1 or 0
+		any = any or on > 0
+		if sk.name ~= nil then
+			moved = moved or (b.train[sk.name] or 0) > on
+		end
+	end
+	for _, a in ipairs(game.player.attributes or {}) do
+		local n = string.lower(tostring(a.name or a.id))
+		moved = moved or (tonumber(a.base) ~= nil and (b.base[n] or 0) > a.base)
+	end
+	-- (Nothing trained at all: not read yet, or halfway through.)
+	if not any then
+		return
+	end
+	-- (Books from before this was kept have no training of their own: a skill's best with the skill now untrained says it.)
+	if next(b.train) == nil then
+		for _, f in ipairs(FIGHT) do
+			for _, sk in ipairs(game.player.skills or {}) do
+				moved = moved or (sk.name == f[1] and sk.training == "untrained" and (tonumber(b.skills[f[1]]) or 0) > (sk.current or 0) + 100)
+			end
+		end
+	end
+	if moved then
+		b.skills, b.attrs, b.vitals = {}, {}, {}
+		b.dirty = true
+	end
+	for _, sk in ipairs(game.player.skills or {}) do
+		if sk.name ~= nil then
+			local on = sk.training == "specialized" and 2 or sk.training == "trained" and 1 or 0
+			if b.train[sk.name] ~= on then
+				b.train[sk.name], b.dirty = on, true
+			end
+		end
+	end
+	for _, a in ipairs(game.player.attributes or {}) do
+		local n = string.lower(tostring(a.name or a.id))
+		if tonumber(a.base) ~= nil and b.base[n] ~= a.base then
+			b.base[n], b.dirty = a.base, true
+		end
+	end
+end
+
 function G.read_char()
+	respecced()
 	local skills = {}
 	local by_id = {}
 	for _, sk in ipairs(game.player.skills or {}) do
@@ -280,6 +332,19 @@ function G.set_want(name, on)
 	s.cwant[name] = on and true or nil
 	save()
 	G.changed = true
+end
+-- A different way of fighting: the set and the cantrips chosen for the old one are put aside (kept under its name, and
+-- back if you go back), and the list is your new build's. Answers true.
+function G.respec(old)
+	local s = saved()
+	s.aside = s.aside or {}
+	s.aside[old or "?"] = { cwant = s.cwant, set = s.set }
+	local now = G.char and G.char.fight and G.char.fight.role
+	local back = now ~= nil and s.aside[now] or nil
+	s.cwant, s.set = back and back.cwant or nil, back and back.set or nil
+	save()
+	G.changed = true
+	return true
 end
 -- Where each cantrip is worn: { name = { item, ... } }.
 function G.worn_cantrips()

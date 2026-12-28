@@ -1,4 +1,11 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- New: respec, and Big Brother changes over with you. It sees a new way of fighting by your skills (about a minute after), switches the Hunt tab, the Gear Builder's set and cantrips and the weapon hunting uses, and says what's left for you. Your old build's gear list is kept, and comes back if you go back.
+- Tank 0.4.2-beta.6: spells of a school you no longer have trained are never tried (the ones you learned stay in your book after a respec).
+- Fixed: after a respec (or enlightening) "Can I use it?" went on judging gear by the best your old build ever had.
+- Fixed: the Gear Builder's attributes for melee, now retail's: Strength and Coordination for heavy, light and two handed, Coordination and Quickness for finesse, and Endurance.
+- Guide: the skill heads are on the Marketplace's first floor, at the back wall.
+- Guide: Dragon Isle can be travelled to now (the Swamp Ruin's entrance in Sawato Swamp), and it and the swamp's dragons say they drop the Adept helmet.
+- Creatures seen are remembered from login on, not only once a quest had asked for one.
 - 38 more quests can be done for you: people who "refuse" an item and take it all the same (most later retail quests) are understood now, both in finding quests and in handing things in.
 - Gear Builder: looks for armor with a Legendary attribute and Crit Damage 2 or Crit Damage Resist 2, the pieces to start a suit with. Make Profile and Use It puts them in your loot profile.
 - Suggest My Outfit counts your armor set (its first 5 pieces; every piece for Dedication) and prefers Legendary attributes on armor. It ignored sets before.

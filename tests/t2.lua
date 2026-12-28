@@ -4169,5 +4169,25 @@ local res;TAKES=50;task.spawn(function() res={QSg.DO.give({op="give",a="Test Amb
 TAKES=0;res=nil;task.spawn(function() res={QSg.DO.give({op="give",a="Test Amber Shard",b="Kervim'telek",at=POS,line="give"})} end);pump(15)
 ok(g1==true and res and res[1]==false,"hand-in: \"refused\" but 50 of the stack taken counts as handed in; nothing taken doesn't: "..tostring(g1).." "..tostring(res and res[1]).." "..tostring(res and res[2]))
 game.inventory.items,items,QSg.to_object,game.world.get,game.world.find,game.world.first,TAKES=oinv,oit,oto,oget,nof,nfi,nil end
+-- 28 Dec: rerolling from a void mage into a melee.
+do local RS,GB,Tk,BL=require("respec"),require("gear"),require("tank"),require("build");local look=RS.look;RS.look=function() return false end;pump(1);local osk,oat=ME.skills,ME.attributes;local oset,ov,oinv=Tk.set,Tk.values,game.inventory.items;local ofa,ob=C.S.fights_as,C.S.build
+local function mage() ME.skills={{name="Void Magic",id=43,training="specialized",current=520,base=400},{name="Heavy Weapons",id=44,training="untrained",current=60,base=50},{name="Arcane Lore",id=14,training="trained",current=300,base=200}};ME.attributes={{name="Focus",current=400,base=290},{name="Self",current=400,base=290},{name="Strength",current=150,base=10},{name="Coordination",current=150,base=10}} end
+local function melee() ME.skills={{name="Void Magic",id=43,training="untrained",current=80,base=70},{name="Heavy Weapons",id=44,training="specialized",current=480,base=380},{name="Arcane Lore",id=14,training="trained",current=200,base=100}};ME.attributes={{name="Focus",current=150,base=10},{name="Self",current=150,base=10},{name="Strength",current=390,base=290},{name="Coordination",current=380,base=280}} end
+Tk.values=setmetatable({Weapon="",CasterWeapon="Nether Baton",BuffSpells=""},{__index=ov});local SENT={};Tk.set=function(k,v) SENT[k]=v;Tk.values[k]=v end
+C.S.fights_as,C.S.build=nil,"void";mage();local r;local function run(f) r=nil;task.spawn(function() r={f()};r.done=true end);pump(3);return r end
+run(GB.read_char);GB.set_want("Leadership",true)
+-- vitae or an unbuffed moment: the best seen still counts, nothing is reset.
+ME.attributes[1].current=290;run(GB.read_char);ok(GB.char.attrs.focus.current==400,"gear: buffs gone, still judged at your buffed best");mage()
+local rebuilt=0;local och=RS.changed;RS.changed=function() rebuilt=rebuilt+1 end;LOG={}
+-- halfway through at the skill heads: nothing to fight with, nothing done.
+ME.skills={{name="Void Magic",id=43,training="untrained",current=80,base=70},{name="Arcane Lore",id=14,training="trained",current=200,base=100}};run(function() return look(1000) end);ok(r[1]==false and next(SENT)==nil and rebuilt==0,"respec: halfway through, nothing changed")
+melee();game.inventory.items=function() return {{id=901,name="Sable Tachi",class="MeleeWeapon",wielder=ME.id}} end
+run(function() return look(1010) end);local a=r[1];run(function() return look(1030) end);local b=r[1];run(function() return look(1060) end)
+ok(a==false and b==false and r[1]==true and SENT.Weapon=="Sable Tachi" and BL.get()=="melee" and rebuilt==1 and has("You're a melee now (Heavy Weapons)"),"respec: a melee now, after it held a while: hunting uses the weapon in hand, the build picked by hand is let go")
+ok(GB.char.attrs.focus.current==150 and GB.char.fight.name=="Heavy Weapons","respec: gear is judged by what you are, not the mage's best Focus: "..tostring(GB.char.attrs.focus.current))
+local w=GB.wants();ok(w.Strength and w.Coordination and w.Endurance and w["Heavy Weapon"]~=false and not w.Focus and not w.Leadership and select(1,GB.my_set())==19,"respec: the gear list is a melee's (Strength, Coordination, Endurance), its set too")
+run(function() return look(1200) end);ok(r[1]==false and rebuilt==1,"respec: once")
+mage();run(function() look(1300);return look(1400) end);ok(r[1]==true and GB.wants().Leadership==true,"respec: back to the mage, its own list is back")
+RS.changed=och;ME.skills,ME.attributes=osk,oat;Tk.set,Tk.values,game.inventory.items=oset,ov,oinv;C.S.fights_as,C.S.build=ofa,ob;GB.char=nil;RS.look=look end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

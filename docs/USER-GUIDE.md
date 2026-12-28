@@ -793,6 +793,9 @@ Five tabs of their own:
     skills, and more. **Select in Game** for one on this character; **Save Report** writes what's shown to a
     file; **Forget This Place** drops a mule or trade picked in Where.
   - **Suggest Outfit** builds the outfit (below) from this same list.
+- **Changing your build** (a respec at the skill heads: Marketplace, first floor, back wall): Big Brother sees it by your
+  skills within about a minute and changes over: the Hunt tab, the Gear Builder's set and cantrips, and the weapon
+  hunting uses when you're wielding one. It says what's left for you to do. Go back, and your old gear list is back too.
 - **Building a suit:** the Gear Builder's list has armor with a Legendary attribute and Crit Damage 2 or Crit Damage
   Resist 2: the pieces to start from. Suggest My Outfit counts the armor set chosen in the Gear Builder: its first 5
   pieces (every piece for Dedication).

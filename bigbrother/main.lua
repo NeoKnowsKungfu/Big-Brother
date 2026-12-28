@@ -65,6 +65,8 @@ C.on_tank = function(st)
 end
 local GD = require("guardian")
 require("report")
+require("world") -- (looks about for creatures from the start)
+require("respec")
 
 -- The window ---------------------------------------------------------------------------------------
 
@@ -2981,6 +2983,7 @@ local function rebuild()
 		error(err, 0)
 	end
 end
+require("respec").changed = function() C.spawn("main", rebuild) end
 
 -- Find a Setting -----------------------------------------------------------------------------------
 

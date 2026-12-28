@@ -309,7 +309,15 @@ end
 -- Whether the character casts `s` reliably: as VTank reckons it, its buffed skill in the spell's
 -- school at least the spell's difficulty and `excess` more (VTank's SpellDiffExcessThreshold).
 -- With no difficulty or no skill known, it is taken as castable.
+-- A school that's untrained casts nothing, though its skill still reads a number from the attributes: spells learned
+-- before a respec stay in the book. (BigBrother.)
 function M.castable(s, excess)
+	local need = M.SCHOOL_SKILL[s.school or 0]
+	for _, sk in __acx.ipairs(need ~= nil and __acx.skills() or {}) do
+		if sk.name == need and sk.training == "untrained" then
+			return false
+		end
+	end
 	if excess == nil or s.difficulty == nil then
 		return true
 	end
