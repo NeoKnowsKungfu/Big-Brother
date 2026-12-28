@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.1",
+      "version": "3.8.2-beta.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.1.zip",
-      "sha256": "d4868bbc3aa68cb222d61641f74a93a9b9736cfd3b9fb5dd60c54806c303ddc0",
-      "notes": "Hunting comes back after a callout, even if you die on it.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.2.zip",
+      "sha256": "0be392999968e46b920a13b92c06b52532caa73069d39e70683419bc751abcc2",
+      "notes": "The tusk and pincer loop is no longer pulled out by Tank going back after an earlier death.",
       "released": "2026-12-28"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.1",
+      "version": "0.4.2-beta.1",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.1.zip",
-      "sha256": "e1ff2137fb7a430a27e688cec65f1c3e56d710f5fc2ec41cebe6b60d702772ec",
-      "notes": "Hunting comes back after a callout, even if you die on it.",
+      "zip": "com.cyberchrist.tank-0.4.2-beta.1.zip",
+      "sha256": "7fb457413ca6ff7fef8cc913cafa9278375d41ba61affda3422b23429cf16954",
+      "notes": "The tusk and pincer loop is no longer pulled out by Tank going back after an earlier death.",
       "released": "2026-12-28"
     }
   ]
