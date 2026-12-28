@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.11",
+      "version": "3.8.2-beta.12",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.11.zip",
-      "sha256": "95d2f2adcabfc5523b4cbe58edd936237deabb49bbf89318defae068b68e669d",
-      "notes": "Getting there and knowing where to go rebuilt for every quest; 137 more quests can be done for you.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.12.zip",
+      "sha256": "3fbeccca29b6536cb6542c986a12e67c83cb2a9e87349fb2cd5338e0f85aba3d",
+      "notes": "38 more quests, and gear suggestions that build a suit: sets counted, attribute armor first.",
       "released": "2026-12-28"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.5.zip",
       "sha256": "15cc0ffacda0a6f3c05dd7336ae071603dd3b302498bd9bf5e4e39ebb224e14c",
-      "notes": "Getting there and knowing where to go rebuilt for every quest; 137 more quests can be done for you.",
+      "notes": "38 more quests, and gear suggestions that build a suit: sets counted, attribute armor first.",
       "released": "2026-12-28"
     }
   ]
