@@ -430,6 +430,19 @@ do local Qq=require("quests");pump(3);local idx;for i,r in ipairs(N("dailies").r
   local ot,got=Qq.travel,nil;Qq.travel=function(place,...) got=place end;click("daily_npc");pump(2);Qq.travel=ot
   ok(got and got.cell==0x01C90117 and got.x==60,"Go to NPC: to where you stood, not by the portal: "..tostring(got and got.cell))
   POS=opos;pump(12) end end
+-- 27 Dec 19:35 (3.6.0): marked done five times and still READY: the game's own timer, run out days ago, won over the mark.
+do local Qq=require("quests");local old=os.time()-5*86400;Qq.begin();for _,l in ipairs({'darshmaulkilled - 3 solves ('..old..') "Darsh" -1 72000','curatorx_rtwcompleted - 1 solves ('..old..') "Rtw" -1 72000'}) do Qq.hear(l) end;Qq.finish();pump(3)
+ local function at(k) for i,x in ipairs(Qq.shown) do if x==k then return i end end end
+ local asked=0;local orf=Qq.refresh;Qq.refresh=function() asked=asked+1;return true end
+ ok(Qq.find("aimaru").status=="READY","an old timer of the game's: ready");LOG={}
+ fire("ui.selected",{id="dailies",rows={at("aimaru")}});click("daily_done");pump(3)
+ local e=Qq.find("aimaru");ok(not e.ready and (e.status:find("in 19h") or e.status:find("in 20h")) and has("ready again in"),"marked done: it counts down: "..tostring(e.status))
+ ok(asked==1,"and the game is asked for its own timer");ok(Qq.find("curator").status=="READY","another daily is untouched")
+ -- The game's own answer: still the old solve keeps the mark; a new solve is used.
+ Qq.begin();Qq.hear('darshmaulkilled - 3 solves ('..old..') "Darsh" -1 72000');Qq.finish();pump(3);ok(not Qq.find("aimaru").ready,"read again, nothing new from the game: the mark stays")
+ pump(5);Qq.begin();Qq.hear('darshmaulkilled - 4 solves ('..os.time()..') "Darsh" -1 72000');Qq.finish();pump(3);e=Qq.find("aimaru");ok(e.status:find("in 19h") or e.status:find("in 20h"),"the game's new timer is used once it has one: "..e.status);ok(not e.marked,"and it's the game's, not the mark")
+ LOG={};fire("ui.selected",{id="dailies",rows={at("curator")}});click("daily_done");pump(3);ok(not Qq.find("curator").ready,"marked");fire("ui.selected",{id="dailies",rows={at("curator")}});click("daily_done");pump(3);ok(Qq.find("curator").ready and has("taken off again"),"pressed again: the mark comes off")
+ Qq.refresh=orf end
 fire("ui.changed",{id="daily_name",value="My Own"});click("daily_add");pump(3);rows=N("dailies").rows;ok(row("My Own"),"own daily");click("daily_done");pump(3);rows=N("dailies").rows;ok(row("My Own")[2]:find("in 19h") or row("My Own")[2]:find("in 20h"),"marked done");click("daily_hide");pump(3);rows=N("dailies").rows;ok(not row("My Own"),"hidden");click("daily_unhide");pump(3);rows=N("dailies").rows;ok(row("My Own"),"shown again")
 MYQ={"You have 3 quests: a, b"};click("daily_read");pump(12);ok(Qs.status:find("can't read"),"strange answer said");rows=N("dailies").rows;ok(row("somethingdaily"),"timers kept")
 -- Pyreal 0.5.2 reads the quest flags itself (quests.flags): asked by the host, not typed; the answer taken in.

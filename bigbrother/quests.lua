@@ -426,8 +426,9 @@ function Q.build_list(hidden)
 		local left = t.last + t.delta - now
 		-- Of two quests that are one daily, the later to come ready.
 		if e.left == nil or left > e.left then
-			e.left = left
+			e.left, e.wait = left, t.delta
 		end
+		e.last = math.max(e.last or 0, t.last)
 	end
 	for quest, c in pairs(D.counts or {}) do
 		local e = entry("count:" .. quest, readable(quest, c.text))
@@ -435,8 +436,13 @@ function Q.build_list(hidden)
 	end
 	local shown = {}
 	for _, e in ipairs(out) do
-		if e.left == nil and e.done ~= nil then
-			e.left = e.done + e.hours * HOUR - now
+		-- Marked done since the game last timed it: counted from then. (27 Dec 19:35: marked done again and again and still
+		-- READY: a timer the game gave days ago, long run out, was gone by instead of the mark.)
+		if e.done ~= nil and (e.left == nil or e.done > (e.last or 0)) then
+			local left = e.done + (e.wait or e.hours * HOUR) - now
+			if left > (e.left or 0) then
+				e.left, e.marked = left, true
+			end
 		end
 		e.status = e.count or e.left == nil and "Not done yet" or e.left <= 0 and "READY" or wait_words(e.left)
 		e.ready = e.count == nil and (e.left == nil or e.left <= 0)
@@ -562,10 +568,23 @@ function Q.chosen_entry()
 end
 function Q.mark_done()
 	local e = picked()
-	if e ~= nil then
-		change(e, { done = os.time() })
-		C.say("%s marked done. The server's own timer is used instead wherever /myquests gives one.", e.name)
+	if e == nil then
+		return
+	elseif e.count ~= nil then
+		C.say("%s is a count the game keeps, so there's nothing to mark: it changes as you kill.", e.name)
+		return
+	elseif e.marked then
+		-- (Marked by mistake: pressed again, it's as the game last said.)
+		D.info[e.key].done = nil
+		save()
+		C.say("%s: the mark is taken off again.", e.name)
+		return
 	end
+	change(e, { done = os.time() })
+	local now = Q.find(e.key)
+	C.say("%s marked done: ready again %s. Press Mark Done again to take the mark off.", e.name, now and now.status or "later")
+	-- The game's own timer, when it has started one: asked for now, and used from then on.
+	Q.refresh()
 end
 function Q.set_npc()
 	local e = picked()
