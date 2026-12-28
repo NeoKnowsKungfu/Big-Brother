@@ -437,6 +437,7 @@ function L.run_body(lp, why, was_mode, from)
 		L.say("%s: %d that failed their last runs go last this round, with less time each.", lp.name, late)
 	end
 	pcall(function() require("telemetry").event("loop", { name = lp.name, from = start, of = #items, why = why or "Run Now", late = late }) end)
+	require("crier").begin("loop", require("crier").loop_wanted(lp))
 	for _, i in ipairs(order) do
 		local name = items[i]
 		if L.stop_asked or C.halted(began_at) then
@@ -536,6 +537,7 @@ function L.run_body(lp, why, was_mode, from)
 		C.save()
 	end
 	C.breathe(math.huge)
+	local since = began_at
 	-- Everything collected handed in at once, in the Marketplace. (Not after a death: Death's first.)
 	local died_in = lp.stopped_why == "you died during it"
 	if #to_hand > 0 and not L.stop_asked and not C.cancelled then
@@ -552,7 +554,7 @@ function L.run_body(lp, why, was_mode, from)
 		task.sleep(4000)
 		if up and C.alive() and not C.halted(waited_from) then
 			-- (The death's stop was for the quests, not this: Cancel All meanwhile still stops it.)
-			L.stop_asked = false
+			L.stop_asked, since = false, waited_from
 			L.say("%s: back to life; handing in the %d collected at the Marketplace before anything else.", lp.name, #to_hand)
 			L.status = string.format("handing in %d at the Marketplace", #to_hand)
 			L.changed = true
@@ -562,6 +564,11 @@ function L.run_body(lp, why, was_mode, from)
 		end
 	elseif #to_hand > 0 then
 		L.say("%s: %d collected and in your pack, not handed in yet (Turn In What I Have).", lp.name, #to_hand)
+	end
+	-- (What they gave you, where the loop is set to give it away: on the way, before going back.)
+	require("crier").close("loop", true)
+	if not L.stop_asked and not C.halted(since) then
+		pcall(require("crier").deliver, lp.name)
 	end
 	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 		pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
@@ -694,6 +701,9 @@ C.spawn("loops", function()
 					pcall(L.npc_at, name)
 				end
 			end
+			if not (C.S.npc_at and C.S.npc_at["Conquest Town Crier"]) then
+				pcall(L.npc_at, "Conquest Town Crier")
+			end
 		end
 	end
 end)
@@ -815,6 +825,7 @@ function L.turn_in(lp)
 		local done = 0
 		local market = {}
 		local began_at = os.clock()
+		require("crier").begin("loop", require("crier").loop_wanted(lp))
 		for i, q in ipairs(list) do
 			if L.stop_asked or C.halted(began_at) then
 				break
@@ -838,6 +849,10 @@ function L.turn_in(lp)
 		end
 		if #market > 0 and not L.stop_asked then
 			done = done + L.market_hand_in(market, lp.name)
+		end
+		require("crier").close("loop", true)
+		if not L.stop_asked and not C.halted(began_at) then
+			pcall(require("crier").deliver, lp.name)
 		end
 		if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 			pcall(QS.DO.go, { op = "go", at = back, line = "go back" })

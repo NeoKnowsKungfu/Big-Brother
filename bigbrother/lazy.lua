@@ -672,7 +672,9 @@ function Z.start(Q, e, again)
 			C.spawn("lazy", function()
 				QS.fight_all = Z.fight_for(e)
 				QS.job_keys = { require("where").job_key("daily", e.key) }
+				QS.crier_as = e.name
 				QS.run(sc)
+				QS.crier_as = nil
 				QS.job_keys = nil
 				QS.fight_all = nil
 			end)
@@ -688,6 +690,7 @@ function Z.start(Q, e, again)
 				QS.fight_all = Z.fight_for(e)
 				J.run()
 				QS.fight_all = nil
+				pcall(function() require("crier").deliver("John Loop") end)
 			end)
 		end
 		return
@@ -707,6 +710,7 @@ function Z.start(Q, e, again)
 	counted = nil
 	Z.say("Going to %s", e.name)
 	C.say("Lazy Mode on for %s. Press Lazy Mode again to stop.", e.name)
+	require("crier").begin("lazy", require("crier").wanted(e.name))
 	C.spawn("lazy", function()
 		local T = require("tank")
 		if e.boss ~= nil then
@@ -894,6 +898,7 @@ function Z.start(Q, e, again)
 			C.info("%s", string.sub(said[#said], 1, 220))
 		end
 		finish(mine, "%s is done. Now stop being lazy and go do something yourself!", e.name)
+		require("crier").finish("lazy", true, e.name)
 	end)
 end
 
@@ -929,6 +934,7 @@ function Z.all(Q)
 		return
 	end
 	Z.all_on = true
+	require("crier").queue = {}
 	Z.changed = true
 	C.spawn("lazyall", function()
 		local todo = {}
@@ -982,6 +988,7 @@ function Z.all(Q)
 		Z.changed = true
 		if was then
 			C.say("Do All Ready finished: %d of %d done.", done, #todo)
+			pcall(function() require("crier").deliver("Do All Ready") end)
 		end
 	end)
 end

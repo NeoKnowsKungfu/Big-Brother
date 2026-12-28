@@ -3194,6 +3194,41 @@ local function refill_step()
 	if line ~= nil then
 		E.note("%s", line)
 	end
+	-- (BigBrother: worn items whose spells ended when they ran dry, put off and on: see recharge.lua. One a step.)
+	if S.get("RewearDryItems") then
+		recharge.find_off()
+	end
+	local did, said = recharge.rewear()
+	if said ~= nil then
+		E.note("%s", said)
+	end
+	if did then
+		worn_checked = nil
+	end
+	return ok or did
+end
+-- (BigBrother: the same with monsters about, only what can't wait.)
+function E.worn_pressing()
+	local why = recharge.pressing()
+	if why == nil or (E.worn_at ~= nil and os.clock() - E.worn_at < 5) then
+		return false
+	end
+	local h = share("health")
+	if why == "wear" and next(recharge.bare) == nil and (h == nil or h < 0.8) then
+		return false
+	end
+	E.worn_at = os.clock()
+	local ok, line = false, nil
+	if why == "mana" then
+		ok, line = recharge.refill_worn()
+	elseif why == "look" then
+		recharge.find_off()
+	else
+		ok, line = recharge.rewear()
+	end
+	if line ~= nil then
+		E.note("%s", line)
+	end
 	return ok
 end
 
@@ -5106,6 +5141,9 @@ local function tick()
 			set_state("Buffing")
 			__acx.sleep(300)
 		end
+		return
+	end
+	if E.can("craft") and E.worn_pressing() then
 		return
 	end
 	-- Stamina and mana under the in-fight marks, with a monster about.

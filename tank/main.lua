@@ -1289,6 +1289,9 @@ on_guarded("chat.line", function(e)
 	E.corpse_line(tostring(e.text or ""))
 	E.slap_heard(e.text, e.kind)
 	require("pets").heard(e.text)
+	if e.kind ~= "tell" and e.kind ~= "speech" then
+		recharge.heard(e.text)
+	end
 end)
 
 on_guarded("character.death", function()

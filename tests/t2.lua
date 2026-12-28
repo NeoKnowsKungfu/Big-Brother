@@ -29,7 +29,7 @@ E.resume=function() if E.running and E.paused then E.paused=false;L("TANK resume
 E.start=function(o) E.running=true;E.paused=false;E.buff_only=o and o.buff_only==true;L("TANK start combat="..tostring(S.get("EnableCombat")).." route="..tostring(E.route).." buffonly="..tostring(E.buff_only)) end
 E.stop=function(w) if E.running then E.running=false;E.why_stopped=w;L("TANK stop") end end
 E.arm=function() L("TANK arm") end;E.mage_caster=function() return {name=SS and SS.name or "Orb"} end;E.load_files=function() if not E.route_edited then E.route=R0 end end;E.follow=function(n) E.route={kind="follow",target=n or "Pal",points={}};E.route_edited=true;return "following "..(n or "Pal") end;E.resume_=0
-S={saved={},defaults={EnableCombat=true,EnableNav=true,EnableLooting=true,EnableBuffing=true,AttackDistance=8/240,ApproachDistance=0,UseArcs=false,Offhand="",Ammo="",DefaultMeleeAttackHeight=2,AttackPower=60,TiredAttackPower=10,AutoAttackPower=true,UseRecklessness=false,MinimumRingTargets=4,RingDistance=6/240,SummonPets=false,PetMastery="",PetMonsterDensity=1,BBEssMax=0,Route="",RouteRecordMetres=3,["Recharge-Helper-Stam"]=30,["Recharge-Helper-Mana"]=30,LootProfile="",LootPriorityBoost=false,["CorpseApproachRange-Max"]=20/240,LootFellowCorpses=false,ReadUnknownScrolls=false,CombineSalvage=false,OnFullPack="stop",["Recharge-Norm-HitP"]=50,["Recharge-Norm-Stam"]=20,["Recharge-Norm-Mana"]=20,DoHelp=false,["Recharge-Helper-HitP"]=50,RebuffTimeRemainingSeconds=300,IdleBuffTopoff=true,StopMacroOnDeath=true,RecoverCorpse=true},values={}}
+S={saved={},defaults={EnableCombat=true,EnableNav=true,EnableLooting=true,EnableBuffing=true,AttackDistance=8/240,ApproachDistance=0,UseArcs=false,Offhand="",Ammo="",DefaultMeleeAttackHeight=2,AttackPower=60,TiredAttackPower=10,AutoAttackPower=true,UseRecklessness=false,MinimumRingTargets=4,RingDistance=6/240,SummonPets=false,PetMastery="",PetMonsterDensity=1,BBEssMax=0,RewearDryItems=true,Route="",RouteRecordMetres=3,["Recharge-Helper-Stam"]=30,["Recharge-Helper-Mana"]=30,LootProfile="",LootPriorityBoost=false,["CorpseApproachRange-Max"]=20/240,LootFellowCorpses=false,ReadUnknownScrolls=false,CombineSalvage=false,OnFullPack="stop",["Recharge-Norm-HitP"]=50,["Recharge-Norm-Stam"]=20,["Recharge-Norm-Mana"]=20,DoHelp=false,["Recharge-Helper-HitP"]=50,RebuffTimeRemainingSeconds=300,IdleBuffTopoff=true,StopMacroOnDeath=true,RecoverCorpse=true},values={}}
 S.load=function() for k,v in pairs(S.defaults) do S.values[k]=v end;for k,v in pairs(S.saved) do S.values[k]=v end end
 S.get=function(k) return S.values[k] end
 S.set=function(k,v,sv) if S.defaults[k]==nil then return nil,"no setting "..k end;S.values[k]=v;if sv~=false then S.saved={};for n,x in pairs(S.values) do if x~=S.defaults[n] then S.saved[n]=x end end end;return true end
@@ -1893,6 +1893,88 @@ ok(mp==1 and #gives==1 and gives[1]=="Black Market Behdo<Harvester Pincer" and #
 INV["Harvester Pincer"]=1
 hide=false;pump(5);ok(Cm.S.npc_at and Cm.S.npc_at["Black Market Behdo"]~=nil and Cm.S.npc_at["Brighteyes, the Tailor"]~=nil,"marketplace: seen while you're there, where they stand is kept")
 QSm.run,QSm.DO.give,Cm.recall,game.world.first,game.player=orun,ogive,orec,ofi,opl;INV["Harvester Pincer"]=nil;INV["Female Tusker Tusk"]=nil;INV["Male Tusker Tusk"]=nil end
+-- 28 Dec 04:52: reward items to the Town Crier, once everything is handed in
+do local CR=require("crier");local LPc=require("loops");local QSc=require("qscript");local Cc=require("core");local Zc=require("lazy")
+local oitems=items;items=setmetatable({},{__index=oitems or {}})
+local oinv,oget,ofi,ogive,orc,opl,oreach,orun,odg=game.inventory.items,game.world.get,game.world.first,items.give,Cc.recall,game.player,QSc.reach,QSc.run,QSc.DO.give
+local PK,GAVE,inmp,mps,refuse,crier_seen={},{},true,0,{},true
+local function put(id,name,n) PK[#PK+1]=setmetatable({id=id,name=name,stack=n or 1,wielder=0},{}) end
+local function reset() PK={{id=1,name="Treated Healing Kit",stack=1,wielder=0},{id=2,name="Black Market Acid Ring",stack=1,wielder=0},{id=3,name="Trade Note (250,000)",stack=4,wielder=0}};GAVE={};refuse={};LOG={};CR.queue={};CR.cap=nil;inmp=true;mps=0;crier_seen=true end
+local npc={["Black Market Behdo"]=O{id=901,name="Black Market Behdo",class="NPC"},["Conquest Town Crier"]=O{id=902,name="Conquest Town Crier",class="NPC"},["Pal"]=O{id=903,name="Pal",class="Player"}}
+for _,o in pairs(npc) do o.position={cell=0x57560150,x=10,y=-10,z=0} end
+game.inventory.items=function() return PK end
+game.world.get=function(w,id) for _,i in ipairs(PK) do if i.id==id then return i end end return oget(w,id) end
+game.world.first=function(w,f) if f.name_contains=="Town Crier" then return inmp and crier_seen and npc["Conquest Town Crier"] or nil end if f.name and npc[f.name] then return (crier_seen or f.name~="Conquest Town Crier") and npc[f.name] or nil end return ofi(w,f) end
+game.player=setmetatable({},{__index=function(_,k) if k=="position" then return inmp and {cell=0x57560130,x=1,y=1,z=0} or {cell=0x7D64001D,x=1,y=1,z=0} end return opl[k] end})
+QSc.reach=function(name) return npc[name] end
+Cc.recall=function() mps=mps+1;inmp=true;return true end
+items.give=function(id,to,n) return P(0.1,function() if refuse[id] then return false end;for i,x in ipairs(PK) do if x.id==id then GAVE[#GAVE+1]=x.name..(n and ("*"..n) or "")..">"..to;if n and n<x.stack then x.stack=x.stack-n else table.remove(PK,i) end;return true end end return false end) end
+local function gives(who,what) fire("chat.line",{text=who.." gives you "..what..".",kind="system"}) end
+local function gave(s) for _,g in ipairs(GAVE) do if g:find(s,1,true) then return true end end return false end
+local so,sf,sk=Cc.S.crier_on,Cc.S.crier_for,Cc.S.crier_keep
+Cc.S.crier_on,Cc.S.crier_for,Cc.S.crier_keep=false,nil,""
+ok(CR.wanted("Darshmaul")==false and CR.loop_wanted({})==false,"crier: off until switched on")
+-- a loop, switched on: kits and jewelry go, once; notes, coins, keys, what a quest asks for, and what you had before stay
+local handed=0
+LPc.running="Crier loop";reset()
+local function hand_in() CR.begin("loop",CR.loop_wanted({crier=true}))
+ put(10,"Treated Healing Kit");gives("Black Market Behdo","Treated Healing Kit")
+ put(11,"Black Market Acid Ring");gives("Black Market Behdo","Black Market Acid Ring")
+ PK[3].stack=6;gives("Black Market Behdo","2 Trade Notes (250,000)")
+ put(12,"Conquest Coin",3);gives("Black Market Behdo","3 Conquest Coins")
+ put(13,"Durable Legendary Key");gives("Black Market Behdo","Durable Legendary Key")
+ put(14,"Sharp Tusker Slave Tusk");gives("Black Market Behdo","Sharp Tusker Slave Tusk")
+ put(15,"Altered Dark Remoran Fin");gives("Black Market Behdo","Altered Dark Remoran Fin")
+ put(16,"Sublime Necklace of Acid and Piercing Protection");gives("Black Market Behdo","Sublime Necklace of Acid and Piercing Protection")
+ put(17,"Looted Sword")
+ put(18,"Pal's Ring");gives("Pal","Pal's Ring")
+ CR.close("loop",true) end
+hand_in();ok(#GAVE==0,"crier: nothing given until it's all handed in")
+task.spawn(function() CR.deliver("Crier loop") end);pump(20)
+ok(#GAVE==3 and gave("Treated Healing Kit>902") and gave("Black Market Acid Ring>902") and gave("Sublime Necklace"),"crier: the kit and the jewelry go to him: "..table.concat(GAVE,"; "))
+local left={};for _,i in ipairs(PK) do left[i.id]=true end
+ok(left[1] and left[2] and left[3] and left[12] and left[13],"crier: the kit and ring you had before, notes, coins and keys stay")
+ok(left[15],"crier: a reward another quest asks for stays (Altered Dark Remoran Fin)")
+ok(left[17] and left[18],"crier: what you looted, and what a player gave you, stay")
+ok(has("gave Black Market Acid Ring") and mps==0,"crier: said in a line, and no trip when he's in sight")
+-- a stack grown: only what it grew by
+reset();PK[1].stack=3;CR.begin("loop",true);PK[1].stack=5;gives("Black Market Behdo","2 Treated Healing Kits");CR.close("loop",true)
+task.spawn(function() CR.deliver("x") end);pump(10);ok(#GAVE==1 and gave("Treated Healing Kit*2>902") and PK[1].stack==3,"crier: of a stack that grew, only what it grew by: "..table.concat(GAVE,"; "))
+-- refused: kept and said; switched off: nothing noted; your own words; marked
+reset();CR.begin("loop",true);put(10,"Black Market Piercing Ring");gives("Black Market Behdo","Black Market Piercing Ring");refuse[10]=true;CR.close("loop",true)
+task.spawn(function() CR.deliver("x") end);pump(10);ok(#GAVE==0 and has("1 he wouldn't take"),"crier: what he won't take stays, and said")
+reset();CR.begin("loop",false);put(10,"Black Market Piercing Ring");gives("Black Market Behdo","Black Market Piercing Ring");CR.close("loop",true);ok(next(CR.queue)==nil,"crier: off for a loop: nothing noted")
+reset();Cc.S.crier_keep="healing kit, gem";ok(CR.keeps({id=70,name="Treated Healing Kit"})~=nil and CR.keeps({id=71,name="Black Market Acid Ring"})==nil,"crier: your own words are never given away");Cc.S.crier_keep=""
+local om=Cc.S.marks;Cc.S.marks={["72"]="keep"};ok(CR.keeps({id=72,name="Black Market Acid Ring"})~=nil,"crier: marked items stay");Cc.S.marks=om
+local bad={};for _,n in ipairs{"Treated Healing Kit","Gem of Stillness","Gem of Purity","Sublime Necklace of Acid and Piercing Protection","Black Market Piercing Ring","Black Market Acid Ring","Black Market Olthoi Slayer Necklace","A Bracelet of Piercing Protection","Sublime Ring of Piercing Protection","Aphus Lassel Portal Gem"} do local w=CR.keeps({id=80,name=n});if w then bad[#bad+1]=n.." ("..w..")" end end
+ok(#bad==0,"crier: every reward seen in the logs may go: "..table.concat(bad,", "))
+LPc.running=nil
+-- a quest by itself: the general setting, or its own; /mp when no crier is near; only when it's done
+local done=true
+for _,c in ipairs{{true,nil,true,1},{true,{["Test Q"]=false},true,0},{false,{["Test Q"]=true},true,1},{true,nil,false,0}} do
+ reset();inmp=false;Cc.S.crier_on,Cc.S.crier_for=c[1],c[2]
+ local mine=CR.begin("quest",CR.wanted("Test Q"));put(10,"Black Market Acid Ring");gives("Black Market Behdo","Black Market Acid Ring")
+ task.spawn(function() CR.finish("quest",c[3],"Test Q") end);pump(20)
+ ok(#GAVE==c[4] and mps==c[4],"crier: a quest by itself (all "..tostring(c[1])..", its own "..tostring(c[2] and c[2]["Test Q"])..", done "..tostring(c[3]).."): "..#GAVE.." given") end
+-- in a loop, a quest's own end gives nothing: the loop's does
+reset();LPc.running="L";CR.begin("loop",true);ok(CR.begin("quest",true)==false and CR.cap.owner=="loop","crier: a quest inside a loop is the loop's");CR.close("loop",true);LPc.running=nil
+-- never seen: kept, and how to fix it
+reset();crier_seen=false;local onp=Cc.S.npc_at;Cc.S.npc_at={};CR.begin("quest",true);put(10,"Black Market Acid Ring");gives("Black Market Behdo","Black Market Acid Ring");task.spawn(function() CR.finish("quest",true,"Q") end);pump(30)
+ok(#GAVE==0 and has("walk up to him once"),"crier: never seen: kept, and said");Cc.S.npc_at=onp
+-- the real loop's hand-in, end to end
+reset();Cc.S.crier_on,Cc.S.crier_for=false,nil;local omh,ohe=LPc.market_hand_in,nil;local at_hand
+QSc.run=function(sc,from,upto) return upto==nil end
+local seen;local odl=CR.deliver;CR.deliver=function(who) seen=(seen or 0)+1;at_hand=handed;return odl(who) end
+INV["Harvester Pincer"]=1
+QSc.DO.give=function(s) handed=handed+1;INV[s.a]=nil;put(30+handed,"Treated Healing Kit");gives("Black Market Behdo","Treated Healing Kit");return true end
+game.inventory.items=function() local t={};for _,i in ipairs(PK) do t[#t+1]=i end;for k,i in ipairs(oinv()) do t[#t+1]=setmetatable({id=i.id or 7000+k},{__index=i}) end return t end
+local lp={name="Crier loop",items={"Pincer: Harvester Pincer"},crier=true};task.spawn(function() LPc.turn_in(lp) end);pump(60)
+ok(handed==1 and seen==1 and at_hand==1 and #GAVE==1,"crier: Turn In What I Have: handed in, then the kit given: "..handed.." "..tostring(seen).." "..table.concat(GAVE,"; "))
+reset();INV["Harvester Pincer"]=1;handed=0;lp.crier=nil;task.spawn(function() LPc.turn_in(lp) end);pump(60)
+ok(handed==1 and #GAVE==0,"crier: the same, switched off: kept")
+CR.deliver=odl;INV["Harvester Pincer"]=nil;LPc.running=nil;CR.queue={};CR.cap=nil
+Cc.S.crier_on,Cc.S.crier_for,Cc.S.crier_keep=so,sf,sk
+game.inventory.items,game.world.get,game.world.first,items.give,Cc.recall,game.player,QSc.reach,QSc.run,QSc.DO.give=oinv,oget,ofi,ogive,orc,opl,oreach,orun,odg;items=oitems end
 -- 24 Dec: Turn In What I Have, then the loop went back to its first pincer (still on its timer) and stood trying
 -- to pick it up. The game's "You may complete this quest again in 19h 40m." now ends that step at once and is kept
 -- as the quest's timer; a loop doesn't go to a quest the game said is on its timer, and counts it in its timers;

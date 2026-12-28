@@ -202,6 +202,8 @@ S.defaults = {
 	-- Worn items are refilled from mana stones and charges when one is under this percent of its
 	-- mana (VTank's RefillWornMana, RefillWornMana-Item-ManaPercent).
 	RefillWornMana = true,
+	-- (BigBrother: a worn item whose spells ended with its mana, put off and back on once it has mana.)
+	RewearDryItems = true,
 	["RefillWornMana-Item-ManaPercent"] = 25,
 	-- Looting keeps up to this many mana stones and fills empty ones from looted items the profile
 	-- does not keep that hold at least ManaTankMinimumMana (VTank's own two options).
@@ -359,7 +361,7 @@ DefaultMeleeAttackHeight CastDispelSelf UseDispelItems AutoCram AutoStack ReadUn
 UseDispelDrum SwitchWandsToDebuff AutoCraftItems UseHealersHeart JumpOutWandCasting LootAllCorpses
 LootFellowCorpses DoJiggle RandomHelperBuffs RandomHelperIntervalSeconds IdlePeaceMode TargetLock
 StopMacroOnDeath UseArcs ArcRange TargetSelectMethod TargetSelectAngleRange IdleBuffTopoff
-IdleBuffTopoffTimeSeconds RebuffTimeRemainingSeconds RefillWornMana RefillWornMana-Item-ManaPercent
+IdleBuffTopoffTimeSeconds RebuffTimeRemainingSeconds RefillWornMana RewearDryItems RefillWornMana-Item-ManaPercent
 BuffProfile-Prots BuffProfile-Banes BuffProfile_Prots BuffProfile_Banes DebuffEachFirst AutoAttackPower
 LootPriorityBoost CorpseCacheTimeoutMinutes CorpseItemAppearanceTimeoutSeconds CorpseItemIDTimeoutSeconds
 DebuffSelectionMethod ManaStoneLootCount ManaTankMinimumMana SplitPeas SpellCompMin-Critical

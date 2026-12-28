@@ -630,6 +630,7 @@ local function reach(name, at, most)
 	end
 	return o
 end
+QS.reach = reach
 
 local heard, listening = {}, false
 C.on("chat.line", function(e)
@@ -2551,5 +2552,19 @@ C.spawn("quest scripts", function()
 		scripts = QS.load()
 	end
 end)
+
+-- A quest run by itself (or a callout): what it gave you goes to the Town Crier after, where that's switched on.
+do
+	local run = QS.run
+	function QS.run(sc, from, upto)
+		local CR = require("crier")
+		local mine = QS.running == nil and upto == nil and sc ~= nil and CR.begin("quest", CR.wanted(QS.crier_as or sc.name))
+		local ok = run(sc, from, upto)
+		if mine then
+			CR.finish("quest", ok == true, sc.name)
+		end
+		return ok
+	end
+end
 
 return QS

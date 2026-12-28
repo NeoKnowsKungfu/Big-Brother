@@ -376,6 +376,7 @@ T.PAGES = {
 		{ "ClearLevelBoostFlagOnCast", "Boost ends at another spell", "toggle" },
 		{ "RefillWornMana", "Refill worn items' mana", "toggle" },
 		{ "ManaChargesWhenOff", "Refill while stopped too", "toggle" },
+		{ "RewearDryItems", "Re-equip items whose spells ended", "toggle" },
 		{ "RefillWornMana-Item-ManaPercent", "Refill items under (%)", "number", 0, 100, 5 },
 		{ "ManaStoneLootCount", "Mana stones to keep", "number", 0, 20, 1 },
 		{ "ManaTankMinimumMana", "Drain items with (mana)", "number", 0, 10000, 100 },

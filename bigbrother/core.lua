@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.2"
+C.VERSION = "3.8.2-beta.3"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.4.2-beta.1"
+C.TANK_VERSION = "0.4.2-beta.2"
 C.TANK = "com.cyberchrist.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -101,7 +101,8 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	"loops", "spot_hunts", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
 	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build",
 	-- (27 Dec: Edric's task taken by hand, the monsters' names learned, and the essence limit put right once.)
-	"kill_first", "task_names", "ess_capped" }
+	"kill_first", "task_names", "ess_capped",
+	"crier_for" }
 
 local function defaults()
 	local s = {
@@ -111,7 +112,7 @@ local function defaults()
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "",
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
-		enl_auto = false, enl_resume = 0, qs_loot = false, qs_fight_all = false, qs_hurt = 60, death_limit = 5, death_rest = true, ess_drop_used = true, ess_drop_extra = false, live_on = true, qs_fight_pri = 5, qs_loot_pri = 9, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, sift_auto = false, fall_share = 0, keep_combat = true, anchor_on = true, anchor_leash = 30, pet_element = "auto", map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, bb_escape = false, bb_escape_pct = 35, bb_escape_times = 2, bb_escape_how = "/ls", fellow_delay = 10,
+		enl_auto = false, enl_resume = 0, qs_loot = false, qs_fight_all = false, qs_hurt = 60, death_limit = 5, death_rest = true, crier_on = false, crier_keep = "", ess_drop_used = true, ess_drop_extra = false, live_on = true, qs_fight_pri = 5, qs_loot_pri = 9, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, sift_auto = false, fall_share = 0, keep_combat = true, anchor_on = true, anchor_leash = 30, pet_element = "auto", map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, bb_escape = false, bb_escape_pct = 35, bb_escape_times = 2, bb_escape_how = "/ls", fellow_delay = 10,
 		-- Slide casting (slide.lua): PvE only, off until turned on.
 		slide_on = false, slide_dir = "Alternating", slide_ms = 600, slide_delay = 250, slide_every = 1, slide_pause = 0,
 		slide_turn = false, slide_defend = true, slide_debug = false, enl_hold = false,

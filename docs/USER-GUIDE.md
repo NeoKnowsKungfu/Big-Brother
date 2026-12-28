@@ -420,6 +420,13 @@ The usual panel: **Less** and **More** switch between the full panel and a small
   bodies, but only deaths since Big Brother 2.2.2.
 - Big Brother can't tell when the server has decayed a body, so an old one may say "not opened" and be gone.
 
+**Worn items and mana.** When a worn item runs out of mana, the server ends its spells (your cantrips with them), and a
+mana stone or charge doesn't bring them back until the item is taken off and put on. Tank refills everything you wear
+once an item is under **Refill items under (%)**, and at once, in a fight too, when the game warns that one is low. If
+one has run out, or was already out when you started, Tank refills it, takes it off and puts it back on, one piece at a
+time. That needs one free slot in your main pack. **Re-equip items whose spells ended** turns it off. Weapons and wands
+are left alone. Carry a charged mana stone or a mana charge: Tank says so when it needs one and you have none.
+
 ---
 
 ## Buffs
@@ -918,6 +925,16 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   portal (in a few dungeons, at several spots far apart): a collect step goes straight there (fighting whatever
   comes at you on the way), hunts only those about their spots, going round the spots in turn, loots their bodies
   in one go, and waits for them to spawn again until the item drops.
+- **Giving reward items to the Town Crier.** Tick "Then give the items they reward me with to the Town Crier" on a loop,
+  and once everything is handed in, the jewelry, treated kits and other items the NPCs gave you go to him. The same
+  switch is on the Quests tab for everything (every quest, daily, callout and loop), with one for just the selected
+  quest, and under Dailies for just the selected daily. It is off until you switch it on, because what's given is gone.
+  - It goes to a Town Crier in sight or within 250 m, otherwise by /mp to the Conquest Town Crier. If Big Brother has
+    never seen him, walk up to him once.
+  - Never given: trade notes, coins, keys, tokens and the like, anything a quest asks for, anything marked, anything
+    you had before it began, and anything a player gave you. Add your own under **Never give away** (part of a name,
+    commas between).
+  - A loop or quest that's stopped gives nothing away.
 - **Where the monsters stand** (Quests tab): the same for every quest script, not just tusks and pincers. A
   quest's item often drops only from a few monsters placed for it, and a boss stands in one place, so each collect
   and kill step goes straight to where the game's data places them (46 monsters so far) and hunts round there,

@@ -675,7 +675,7 @@ local function mana(it, fresh)
 	if not ok or a == nil or a.ints == nil then
 		return m
 	end
-	m = { cur = a.ints[CUR_MANA], max = a.ints[MAX_MANA], at = os.clock() }
+	m = { cur = a.ints[CUR_MANA], max = a.ints[MAX_MANA], at = os.clock(), spells = a.spells }
 	mana_of[it.id] = m
 	return m
 end
@@ -702,7 +702,37 @@ local function stones()
 	return out
 end
 
--- The worn item lowest on mana under the setting's mark, or nil.
+-- (BigBrother, 28 Dec 05:02: "I am missing a good 10-15 of my buffs ... my legendary cantrips".) When a worn item runs
+-- out of mana the server ends its spells and marks it off, and a mana stone or charge gives it mana but doesn't turn it
+-- on again: only putting it on does. So:
+--   it's filled in time: the server says "Your X is low on Mana." about two minutes before, and that's acted on at
+--   once, in a fight too (it was looked at only with nothing to fight);
+--   and one that did run out is taken off and put back on once it holds mana, one piece at a time.
+-- R.urgent: names the server warned of. R.off: item id -> when it was found switched off. R.bare: taken off and not back
+-- on yet. R.tried: put back on, and its spells still didn't come (a requirement not met): left alone till it runs dry again.
+R.urgent, R.off, R.bare, R.tried = {}, {}, {}, {}
+local no_charge_at, room_at, looked_at = nil, nil, nil
+local WORN = { Armor = true, Clothing = true, Jewelry = true, Misc = true }
+
+function R.heard(text)
+	text = tostring(text or "")
+	local name = string.match(text, "^Your (.+) is low on Mana%.?%s*$")
+	local dry = string.match(text, "^Your (.+) is out of Mana%.?%s*$")
+	if name == nil and dry == nil then
+		return
+	end
+	R.urgent[name or dry] = os.clock()
+	for _, it in __acx.ipairs(worn()) do
+		if it.name == (name or dry) then
+			mana_of[it.id] = nil
+			if dry ~= nil then
+				R.tried[it.id] = nil
+			end
+		end
+	end
+end
+
+-- The worn item lowest on mana under the setting's mark (or one the server warned of), or nil.
 function R.worn_needing_mana()
 	if not S.get("RefillWornMana") then
 		return nil
@@ -712,8 +742,11 @@ function R.worn_needing_mana()
 	for _, it in __acx.ipairs(worn()) do
 		local m = mana(it)
 		if m ~= nil and m.max ~= nil and m.max > 0 and m.cur ~= nil then
+			if m.cur <= 0 and WORN[it.class or ""] then
+				R.off[it.id], R.tried[it.id] = R.off[it.id] or os.clock(), nil
+			end
 			local s = m.cur / m.max
-			if s < mark and (share == nil or s < share) then
+			if (s < mark or (R.urgent[it.name or ""] ~= nil and s < 0.9)) and (share == nil or s < share) then
 				worst, share = it, s
 			end
 		end
@@ -722,24 +755,187 @@ function R.worn_needing_mana()
 end
 
 -- Refill the worn items from a charged stone or a charge: answers ok and a line, or false, nil when
--- none needs it or nothing can fill it.
+-- none needs it or nothing can fill it. (One use fills every worn item, so all are looked at afresh after it, not
+-- another charge spent on each by what they held before.)
 function R.refill_worn()
 	local item, share = R.worn_needing_mana()
 	if item == nil then
+		R.urgent = {}
 		return false, nil
 	end
 	for _, s in __acx.ipairs(stones()) do
 		if consumable(s.item.name) and s.mana ~= nil and (s.mana.cur or 0) > 0 then
 			local ok, why = __acx.pawait(act.use_on(s.item.id, game.player.id))
-			mana_of[item.id] = nil
-			mana_of[s.item.id] = nil
 			if ok then
+				mana_of, R.urgent = {}, {}
 				return true, string.format("refilled worn mana (%s at %d%%) from %s", item.name, math.floor(share * 100), s.item.name)
 			end
+			mana_of[item.id] = nil
+			mana_of[s.item.id] = nil
 			return false, string.format("%s: %s", s.item.name, tostring(why))
 		end
 	end
+	R.urgent = {}
+	if no_charge_at == nil or os.clock() - no_charge_at > 600 then
+		no_charge_at = os.clock()
+		return false, string.format("%s is at %d%% mana, and there's no charged mana stone or mana charge in your packs: its spells end when it runs out", tostring(item.name), math.floor(share * 100))
+	end
 	return false, nil
+end
+
+-- What the character's enchantments cover: by spell, and by category for those that don't run out (an item's). Nil when
+-- the host tells of none (just logged in).
+local function covered()
+	local list = game.player.enchantments
+	if type(list) ~= "table" or #list == 0 then
+		return nil
+	end
+	local by_spell, by_kind = {}, {}
+	for _, e in __acx.ipairs(list) do
+		by_spell[e.spell or 0] = true
+		if e.remaining == nil and e.category ~= nil then
+			by_kind[e.category] = true
+		end
+	end
+	return by_spell, by_kind
+end
+-- How many of an item's spells for the wearer (creature and life; an item's banes are on the item) aren't on you.
+local function missing_of(m, by_spell, by_kind)
+	local n, all = 0, 0
+	for _, id in __acx.ipairs(m.spells or {}) do
+		if type(id) == "number" and id > 0 and id < 0x80000000 then
+			local sp = magic.spell(id)
+			if sp ~= nil and (sp.school == "Creature Enchantment" or sp.school == "Life Magic") and sp.beneficial ~= false then
+				all = all + 1
+				if not by_spell[id] and not (sp.category ~= nil and by_kind[sp.category]) then
+					n = n + 1
+				end
+			end
+		end
+	end
+	return n, all
+end
+-- Every worn item that holds mana and none of whose spells are on you, noted in R.off; those back on, taken off it.
+function R.find_off()
+	looked_at = os.clock()
+	local by_spell, by_kind = covered()
+	if by_spell == nil then
+		return
+	end
+	for _, it in __acx.ipairs(worn()) do
+		if WORN[it.class or ""] and not R.tried[it.id] then
+			local m = mana(it)
+			if m ~= nil and (m.max or 0) > 0 and (m.cur or 0) > 1 then
+				local n, all = missing_of(m, by_spell, by_kind)
+				if all > 0 then
+					R.off[it.id] = n == all and (R.off[it.id] or os.clock()) or nil
+				end
+			end
+		end
+	end
+end
+
+local function put_on(id, name)
+	for _ = 1, 4 do
+		local ok = __acx.pawait(items.wield(id))
+		if ok then
+			R.bare[id] = nil
+			return true
+		end
+		__acx.sleep(800)
+	end
+	R.bare[id] = { name = name, at = os.clock() }
+	return false
+end
+
+-- One switched-off item taken off and put back on, or one that didn't go back on tried again. Answers whether anything
+-- was done, and a line.
+function R.rewear()
+	local me = game.player.id
+	local by_id = {}
+	for _, it in __acx.ipairs(__acx.items()) do
+		by_id[it.id] = it
+	end
+	for id, b in pairs(R.bare) do
+		local it = by_id[id]
+		if it == nil or it.wielder == me then
+			R.bare[id] = nil
+		elseif os.clock() - b.at >= 5 then
+			b.at = os.clock()
+			if put_on(id, b.name) then
+				return true, string.format("%s is back on", tostring(b.name))
+			end
+			return true, string.format("%s didn't go back on yet; trying again", tostring(b.name))
+		end
+	end
+	-- (Never a second piece off while one is still in the pack.)
+	if next(R.bare) ~= nil or not S.get("RewearDryItems") then
+		return false, nil
+	end
+	for id in pairs(R.off) do
+		local it = by_id[id]
+		if it == nil or it.wielder ~= me then
+			R.off[id] = nil
+		else
+			local m = mana(it)
+			if m ~= nil and (m.cur or 0) > 1 then
+				if (game.inventory.free_slots or 1) < 1 then
+					if room_at == nil or os.clock() - room_at > 600 then
+						room_at = os.clock()
+						return false, string.format("%s has mana again but its spells are off; putting it back on needs one free slot in your main pack", tostring(it.name))
+					end
+					return false, nil
+				end
+				local ok, why = __acx.pawait(items.unwield(id))
+				if not ok then
+					R.off[id], R.tried[id] = nil, true
+					return false, string.format("%s has mana again but its spells are off, and it wouldn't come off (%s): take it off and put it on", tostring(it.name), tostring(why))
+				end
+				R.off[id] = nil
+				local on = put_on(id, it.name)
+				if not on then
+					return true, string.format("%s didn't go back on yet; trying again", tostring(it.name))
+				end
+				__acx.sleep(1000)
+				mana_of[id] = nil
+				local by_spell, by_kind = covered()
+				local now = mana(it)
+				if by_spell ~= nil and now ~= nil then
+					local n, all = missing_of(now, by_spell, by_kind)
+					if all > 0 and n == all then
+						R.tried[id] = true
+						return true, string.format("put %s off and on, but its spells didn't come back (a requirement you don't meet just now?)", tostring(it.name))
+					end
+				end
+				return true, string.format("put %s off and back on: its spells had ended when it ran out of mana", tostring(it.name))
+			end
+		end
+	end
+	return false, nil
+end
+
+-- Whether worn items need seeing to with monsters about: the server warned of one, one is off you, or one has been
+-- switched off a minute; or nothing's been looked at yet.
+function R.pressing()
+	if S.get("RefillWornMana") and next(R.urgent) ~= nil then
+		return "mana"
+	end
+	for _, b in pairs(R.bare) do
+		if os.clock() - b.at >= 5 then
+			return "wear"
+		end
+	end
+	if S.get("RewearDryItems") then
+		if looked_at == nil then
+			return "look"
+		end
+		for id, at in pairs(R.off) do
+			if os.clock() - at > 60 and (game.inventory.free_slots or 1) >= 1 and mana_of[id] ~= nil and (mana_of[id].cur or 0) > 1 then
+				return "wear"
+			end
+		end
+	end
+	return nil
 end
 
 -- Mana stones the pack holds: charged and empty.

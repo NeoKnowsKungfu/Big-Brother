@@ -695,6 +695,8 @@ local PAGES = {
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
 					C.ui_slider{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
+				ui.toggle{ id = "crier_on", text = "Give the items I'm rewarded with to the Town Crier (every quest, daily, callout and loop; a daily or a loop can choose its own under Conquest)", value = C.S.crier_on == true },
+				ui.row{ ui.toggle{ id = "crier_quest", text = "Just for the selected quest", value = false }, ui.input{ id = "crier_keep", text = "Never give away (names with)", value = C.S.crier_keep or "", placeholder = "Healing Kit, Portal Gem", grow = 1 } },
 				SUP.pri_row("qs"),
 				label("rq_mode", ACCENT),
 				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
@@ -828,6 +830,8 @@ local PAGES = {
 				ui.input{ id = "lazy_words", text = "Also done when chat says", value = C.S.lazy_words, placeholder = "you have slain 50, enough dragons" },
 				ui.row{ ui.toggle{ id = "daily_fight", text = "Fight everything on the way (the selected daily)", value = false },
 					ui.label{ id = "daily_fight_note", text = "", color = DIM, grow = 1 } },
+				ui.row{ ui.toggle{ id = "daily_crier", text = "Give its reward items to the Town Crier (the selected daily)", value = false },
+					ui.label{ id = "daily_crier_note", text = "", color = DIM, grow = 1 } },
 				ui.toggle{ id = "daily_xp", text = "At the kill spot, ask the players there to let me into their fellowship (tells them \"xp\") (the selected daily)", value = false },
 				SUP.pri_row("dl"),
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
@@ -838,6 +842,7 @@ local PAGES = {
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
 				ui.toggle{ id = "lp_ready", text = "Run when every quest in it is ready (not every so many hours): finishes the fight first (or /mp after 2 minutes), then back to hunting", value = false },
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
+				ui.toggle{ id = "lp_crier", text = "Then give the items they reward me with to the Town Crier (never notes, coins, keys or the like)", value = false },
 				SUP.pri_row("lp"),
 				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }),
@@ -1505,6 +1510,12 @@ local function refresh()
 			and ("For " .. ce.name .. ": as Quests' setting (" .. (C.S.qs_fight_all == true and "on" or "off") .. ") until you choose.")
 			or ("For " .. ce.name .. ": " .. (v and "fights what comes at it on the way." or "runs past, fighting only when hurt.")))
 		set("daily_xp", "value", ce ~= nil and Z.xp_for(ce))
+		local cf = nil
+		if ce ~= nil and type(C.S.crier_for) == "table" then
+			cf = C.S.crier_for[ce.name]
+		end
+		set("daily_crier", "value", ce ~= nil and require("crier").wanted(ce.name))
+		set("daily_crier_note", "text", ce == nil and "Select a daily to choose for it." or cf == nil and "As the Quests tab's setting until you choose." or "")
 	end
 	if LP.changed or (SUP.lp_at or 0) + 10 < os.clock() then
 		LP.changed = false
@@ -1813,6 +1824,7 @@ local function rq_show_quest()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("Quest script: %d steps, at step %d. %s", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or "No quest script for this one yet.")
+		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
 	end
 	set("rq_title", "text", q.title)
 	set("rq_facts", "text", string.format("%s   Level %s%s   Timer %s   You: %s", q.kind ~= "" and q.kind or "Quest",
@@ -4836,6 +4848,7 @@ C.on("ui.selected", function(e)
 			set("lp_items", "value", typed.lp_items)
 			set("lp_hours", "value", typed.lp_hours)
 			set("lp_market", "value", lp.market ~= false)
+			set("lp_crier", "value", require("crier").loop_wanted(lp))
 			set("lp_ready", "value", lp.when == "ready")
 		end
 		local opts = LP.start_options(lp)
@@ -4884,7 +4897,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { ess_drop_used = true, ess_drop_extra = true, death_limit = true, death_rest = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, death_limit = true, death_rest = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5181,6 +5194,35 @@ on_changed = function(e)
 			LP.changed = true
 			C.say("Loops: %s runs %s.", lp.name, lp.when == "ready" and "once every quest in it is ready" or string.format("every %s hours", tostring(lp.hours or 20)))
 		end
+	elseif id == "lp_crier" then
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		if lp ~= nil then
+			lp.crier = e.value == true
+			C.save()
+			C.say("Loops: %s: %s", lp.name, lp.crier and "the items you're rewarded with go to the Town Crier once it has handed everything in. Notes, coins and keys stay, and so does anything you had before." or "you keep what you're rewarded with.")
+		else
+			C.say("Select a loop first.")
+			shown["main.lp_crier.value"] = nil
+		end
+	elseif id == "daily_crier" or id == "crier_quest" then
+		local name = nil
+		if id == "daily_crier" then
+			local ce = Q.chosen ~= nil and Q.find(Q.chosen) or nil
+			name = ce and ce.name
+		elseif RQ.picked ~= nil then
+			local s = SO.mine()
+			local sc = QS.find(RQ.picked.title, s and s.name or C.S.so_join or C.S.so_society)
+			name = sc and sc.name or RQ.picked.title
+		end
+		if name == nil then
+			C.say(id == "daily_crier" and "Select a daily first." or "Pick a quest first.")
+		else
+			C.S.crier_for = type(C.S.crier_for) == "table" and C.S.crier_for or {}
+			C.S.crier_for[name] = e.value == true
+			C.save()
+			C.say("%s: %s", name, e.value == true and "its reward items go to the Town Crier when Big Brother does it (never notes, coins or keys)." or "you keep its rewards.")
+		end
+		shown["main." .. id .. ".value"] = nil
 	elseif id == "lp_market" then
 		local lp = LP.cfg().list[SUP.lp_pick or 0]
 		if lp ~= nil then
