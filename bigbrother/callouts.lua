@@ -459,13 +459,82 @@ function CO.run_quest(title)
 	return false
 end
 
+-- Back to life and in the world (up to 2 minutes), and what a death stops already stopped.
+function CO.up()
+	local D = require("death")
+	return C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() and D.holding ~= true end, 120)
+end
+-- Died on the callout, and came back near your hunting spot: whether you can hunt from right here. (28 Dec 03:42: died at
+-- Darsh, back to life 108 m from the anchor with the cows about, and stood there 50 seconds for a trip back first.)
+CO.NEAR = 300
+function CO.hunt_from_here(back)
+	local A, here = require("anchor"), game.player.position
+	local d = A.spot ~= nil and A.distance(A.spot, here) or nil
+	if d ~= nil and d <= CO.NEAR then
+		return true -- (Anchored: walked back there between fights.)
+	end
+	d = A.distance(back, here)
+	return d ~= nil and d <= CO.NEAR and C.monsters_near(35)
+end
+-- Hunting that's owed: it was on when a callout was answered, so it's on again after, whatever went wrong between. Looked
+-- at every 5 s until you've been hunting for CO.SURE seconds; let go when you stop it yourself.
+CO.owed, CO.SURE = nil, 30
+function CO.settle()
+	local o = CO.owed
+	if o == nil then
+		return
+	end
+	if C.halted(o.from) then
+		CO.owed = nil
+		return
+	end
+	local okL, L = pcall(require, "loops")
+	if CO.busy ~= nil or C.job ~= nil or require("qscript").running ~= nil or (okL and L.running ~= nil) or require("lazy").on == true
+		or require("death").holding == true or not C.alive() or not C.in_world() or C.in_portal_space() then
+		o.on, o.off = nil, nil
+		return
+	end
+	local now, mode = os.clock(), require("tank").mode()
+	if mode == "hunting" or mode == "paused" then
+		o.off, o.on = nil, o.on or now
+		if now - o.on >= CO.SURE then
+			CO.owed = nil
+		end
+		return
+	end
+	o.on, o.off = nil, o.off or now
+	if now - o.off < 10 then
+		return
+	end
+	o.off, o.tries = nil, (o.tries or 0) + 1
+	if o.tries > 5 then
+		CO.owed = nil
+		C.toast("Hunting couldn't be started again after the callout. Press Start Hunting.")
+		return
+	end
+	C.say("Callouts: you were hunting before the callout and aren't now: hunting again.")
+	pcall(require("tank").hunt, true, o.at)
+end
+C.spawn("callout", function()
+	while true do
+		task.sleep(5000)
+		pcall(CO.settle)
+	end
+end)
+
 -- Answers callout `r` (in a task): the daily done, then back where you were, hunting again if you were.
 -- Back to `back` after a callout. Not done, with monsters at you: /ls first (at once, not a spell), or you stand in the
 -- crowd while the way back is worked out (27 Dec 08:18: 15 seconds of it, and dead). Died on the way: once more, from
 -- where you came back to life.
+-- (Stood still that long on the way, alive and not fighting: the trip is broken off and tried once more.)
+CO.STILL = 30
 function CO.go_back(back, done)
 	local QS = require("qscript")
-	if back == nil or back.cell == nil or not C.in_world() then
+	if back == nil or back.cell == nil then
+		return false
+	end
+	-- (Dead or between places, "not in the world" ended this at once, with nobody hunting: waited out.)
+	if not CO.up() then
 		return false
 	end
 	if not done and C.alive() and QS.struck_lately() and C.monsters_near(15) then
@@ -476,14 +545,36 @@ function CO.go_back(back, done)
 	end
 	for _ = 1, 2 do
 		local began = os.clock()
-		local good, ok = pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
+		local going, still = true, false
+		C.spawn("callout", function()
+			local dist = require("anchor").distance
+			local at, since = game.player.position, os.clock()
+			while going do
+				task.sleep(1000)
+				local p = game.player.position
+				local d = dist(at, p)
+				if not C.alive() or C.in_portal_space() or QS.fighting or d == nil or d > 3 then
+					at, since = p, os.clock()
+				elseif going and os.clock() - since >= CO.STILL then
+					still = true
+					C.say("Callouts: stood still for %d seconds on the way back: starting the trip over.", CO.STILL)
+					C.cancel("stood still")
+					return
+				end
+			end
+		end)
+		local good, ok, why = pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
+		going = false
 		if good and ok == true then
 			return true
 		end
-		if (C.died_at or -1) < began and C.alive() then
+		if (C.died_at or -1) < began and C.alive() and not still then
+			C.say("Callouts: couldn't get back to where you were (%s).", tostring(good and why or ok))
 			return false
 		end
-		C.wait_for(function() return C.alive() and not C.in_portal_space() end, 60)
+		if not CO.up() then
+			return false
+		end
 		task.sleep(3000)
 	end
 	return false
@@ -516,6 +607,7 @@ function CO.answer(r, why, who)
 	local back = game.player.position
 	local was = C.tank.mode
 	CO.say("%s (%s): going.", r.name, why or "Run It Now")
+	CO.owed = was == "hunting" and { at = back, from = os.clock() } or nil
 	if was == "hunting" then
 		pcall(function() T.ask("bb_do", { what = "monitor" }) end)
 		task.sleep(1500)
@@ -560,7 +652,12 @@ function CO.answer(r, why, who)
 		CO.changed = true
 		return
 	end
-	CO.go_back(back, done)
+	if was == "hunting" and (C.died_at or -1) >= began_at and CO.up() and CO.hunt_from_here(back) then
+		CO.say("you died on it: hunting on from here.")
+		C.wait_for(function() return C.job == nil end, 10)
+	else
+		CO.go_back(back, done)
+	end
 	-- (Hunting at that spot, whatever Tank remembers: it had died on the callout, and went back to where it fell.)
 	if was == "hunting" and not C.halted(began_at) then
 		pcall(T.hunt, true, back)

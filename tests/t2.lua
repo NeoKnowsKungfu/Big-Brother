@@ -1537,7 +1537,7 @@ Zc.start=function(Q,e) started[#started+1]=e.key;Zc.on=true;C.spawn("fake",funct
 Tc.hunt=function() hunted=hunted+1 end
 C.tank.mode="hunting";c.on=true;LOG={}
 fire("chat.line",{text=G("General","Darsh is down"),kind="channel"});pump(40)
-ok(started[1]=="aimaru" and hunted==1 and CO.busy==nil and has("Darsh: done"),"callouts: heard, the daily done, hunting again after: "..table.concat(started,","))
+ok(started[1]=="aimaru" and hunted>=1 and CO.busy==nil and has("Darsh: done"),"callouts: heard, the daily done, hunting again after: "..table.concat(started,",").." "..hunted);CO.owed=nil
 LOG={};fire("chat.line",{text=G("General","Darsh is down again"),kind="channel"});pump(5)
 ok(#started==1 and has("not answered"),"callouts: not again while its daily is on its timer")
 c.on=false;LOG={};fire("chat.line",{text=G("General","Books"),kind="channel"});pump(5);ok(#started==1 and not has("Callouts"),"callouts: off, nothing heard")
@@ -3502,6 +3502,34 @@ C.S.death_rest=true;Dd.rested_at,Dd.meant=nil,nil;POS=opos
 Tk.ask,Tk.hunt,CO2.go_back,Cc.recall,Cc.ask_tank,Cc.type=oask,ohunt,ogo,orec,oat,otype end
 require("tank").ask=ot;Dd.recent={} end
 
+-- 28 Dec 03:42: hunting, a callout, dead on it; back to life near the anchor and left standing, hunting off.
+do local CO3,Ta,Qa,An,Dd3=require("callouts"),require("tank"),require("qscript"),require("anchor"),require("death")
+local oas,ohu,orun,osc,osp,omon,ogo3,opos,ocl=Ta.ask,Ta.hunt,Qa.run,CO3.script,An.spot,C.monsters_near,Qa.DO.go,POS,C.S.callouts
+local LS,SPOT={cell=0x1396002B,x=128.1,y=71.8,z=0},{cell=0x1396002B,x=100.7,y=147.6,z=0}
+local mode,hunts,trips="hunting",0,0;local real_at=C.ask_tank
+Ta.ask=function(s,a) if a and a.what=="stop" then mode="stopped" elseif a and a.what=="monitor" then mode="monitoring" elseif a and a.what=="hunt" then mode="hunting";hunts=hunts+1 end;C.tank.mode=mode;C.tank.running=mode~="stopped";return true,mode end
+C.ask_tank=function() C.tank.mode=mode;C.tank.running=mode~="stopped";C.tank.paused=false;return C.tank end
+CO3.script=function() return {name="Callout: Darsh",steps={}} end
+Qa.DO.go=function() trips=trips+1;task.sleep(3000);return true end
+Qa.run=function() Qa.running="Callout: Darsh";task.sleep(3000);Dd3.recent={};ME.health.current=0;fire("character.death",{deaths=1});Qa.running=nil;return false end
+local R3={name="Darsh",words="darsh",on=true}
+local function live() pump(6);ME.health.current=100;POS=LS;fire("session.portal_enter");fire("session.portal_exit") end
+C.S.death=C.DEATH_KEEP or C.S.death;C.monsters_near=function() return true end
+An.spot=SPOT;C.ask_tank();now=now+30;LOG={};C.spawn("co",function() CO3.answer(R3) end);live();pump(12)
+ok(mode=="hunting" and trips==0,"died on a callout, back to life near the anchor: hunting again at once ("..mode..", "..trips.." trips)")
+ok(not has("hunting stops where you come back") and has("Going back to hunting"),"and it says so")
+-- Whatever stops it after that (here: a stop that came late), it's put on again; until you stop it yourself.
+mode="stopped";C.ask_tank();pump(25);ok(mode=="hunting","stopped again by something: hunting is put back on")
+pump(45);mode="stopped";C.ask_tank();pump(40);ok(mode=="stopped","settled: a stop later on is left alone");
+-- Far from the spot, no anchor: the trip back first; one that stands still is started over.
+An.spot=nil;mode="hunting";C.ask_tank();now=now+30;LOG={};trips=0;POS={cell=0x20010001,x=10,y=10,z=0}
+Qa.DO.go=function() trips=trips+1;if trips==1 then C.job="trip";C.cancelled=false;while not C.cancelled do task.sleep(500) end;C.job=nil;return false,"stopped" end;return true end
+C.monsters_near=function() return false end
+C.spawn("co",function() CO3.answer(R3) end);live();pump(60);ok(trips==2 and mode=="hunting" and has("stood still"),"a trip back that stands still is started over, then hunting ("..trips..", "..mode..")")
+-- Cancel All, or Stop Hunting: not put on again.
+pump(45);mode="hunting";C.ask_tank();CO3.owed={at=SPOT,from=os.clock()};ohu(false);pump(2);mode="stopped";C.ask_tank();pump(30);ok(mode~="hunting" and CO3.owed==nil,"Stop Hunting pressed: left off")
+CO3.owed={at=SPOT,from=os.clock()};now=now+1;C.halt("cancel all");pump(30);ok(mode~="hunting" and CO3.owed==nil,"Cancel All: left off")
+Ta.ask,Ta.hunt,Qa.run,CO3.script,An.spot,C.monsters_near,Qa.DO.go,POS,C.S.callouts,C.ask_tank=oas,ohu,orun,osc,osp,omon,ogo3,opos,ocl,real_at;C.tank.mode="stopped";Dd3.recent={};Dd3.stopped_why=nil end
 -- Ready for it? (Progression): your figures against a place's, a quest's or a loop's monsters (26 Dec 03:04).
 do local RD=require("ready");local co=coroutine.create(function() RD.load() end);while coroutine.status(co)~="dead" do coroutine.resume(co) end
 ok(math.abs(RD.chance(430,430)-0.5)<1e-9 and RD.chance(500,430)>0.85 and math.abs(RD.armor_mod(200/3)-0.5)<1e-6,"ready: ACE's skill chance and armor sums")

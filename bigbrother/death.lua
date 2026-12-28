@@ -503,15 +503,23 @@ function D.died()
 			C.spawn("death", function() D.rest(before, #kept) end)
 			return
 		end
-		D.stopped_why = why
+		-- (On a callout answered while hunting: it's gone back to by itself, so nothing says it stopped for good.)
+		local CO = require("callouts")
+		local owed = questing and CO.busy ~= nil and CO.owed ~= nil
+		if owed then
+			why = "You died on the callout. Going back to hunting."
+		end
+		D.stopped_why = not owed and why or nil
+		D.holding = true
 		C.spawn("death", function()
 			C.toast("%s", why)
 			if risen(before) then
 				-- (Tank, back to life, would go back on its own: stopped again. Said again too, now you can see it.)
 				T.ask("bb_do", { what = "stop" })
 				pcall(function() ui.toast(why, 10) end)
-				report(questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
+				report(owed and "died on a callout, and went back to hunting" or questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
 			end
+			D.holding = nil
 		end)
 		return
 	end

@@ -1,3 +1,7 @@
+# 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.1)
+- Fixed: dying on a callout (Darsh) could leave you standing at your lifestone, not hunting. If you come back to life near your anchor, or near where you were hunting with monsters about, you hunt again as soon as you're up. From further off, you travel back first, as before; a trip back that stands still for 30 seconds is started over.
+- New: if you were hunting when a callout was answered, Big Brother keeps checking until you're hunting again, and starts it again if anything stopped it. Stop Hunting, Stop Monitor or Cancel All ends that.
+
 # 3.8.1: the Quest Knowledge Base, pets that keep coming, and a hunt that lasts the night (Big Brother 3.8.1, Tank 0.4.1)
 - Fixed: Mark Done on a daily did nothing when the game had ever timed that daily: it stayed READY, going by a timer that had run out long ago. A daily you mark done counts down from then. Big Brother also asks the game for its own timer right away, and goes by that once there's a new one.
 - New: Mark Done pressed again takes the mark off.
