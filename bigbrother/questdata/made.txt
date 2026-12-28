@@ -1,0 +1,722 @@
+# Quest scripts worked out by tools/mkworld.py: each where the wiki's walkthrough and the ACE world data agree on
+# who takes what (or counts which kills). None tried by hand. One in scripts.txt, or steps of your own, comes first.
+
+@@ Aerbax's Prodigal Mosswart
+talk Sergeant Brigitta @ 0xE922000D 29.40 99.94 0.01
+talk Ahumba @ 0x00B50129 160.00 -48.00 -24.00
+give Blessed Spear of the Mosswart Gods > Sergeant Brigitta @ 0xE922000D 29.40 99.94 0.01
+
+@@ Aetherium Power Core Collection
+talk T'ing Douzen @ 0x21700029 129.40 18.51 178.00
+talk Large Shattered Aetherium Core @ 0x21710016 52.72 121.80 152.60
+give Shattered Aetherium Core Sample > T'ing Douzen @ 0x21700029 129.40 18.51 178.00
+
+@@ Altered Drudge Kill Task
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+task Altered Drudge @ 0xB89E003E 183.32 143.74 74.01
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+
+@@ Armored Tusker Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Armored Tusker Tusk x1 from Armored Tusker @ 0x5948011A 69.72 -20.98 -11.99
+give Armored Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Armoredillo Hunting: Lost City of Neftet
+talk Dame Tularin @ 0x87630017 50.95 145.59 8.25
+task Guardian Armoredillo, Tamed Armoredillo, War Armoredillo @ 0x5760024D 156.21 -221.23 -17.98
+talk Dame Tularin @ 0x87630017 50.95 145.59 8.25
+
+@@ Assailer Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Assailer Tusk x1 from Assailer @ 0x5A490100 63.69 -44.25 -17.95
+give Assailer Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Augmented Drudge Kill Task
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+task Augmented Drudge @ 0xB89E003E 183.32 143.74 74.01
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+
+@@ Bandits of the Creepy Chambers
+talk Xanda Har @ 0x3F320012 70.12 44.13 0.01
+pickup Spinning Staff of Death @ 0x004A0115 3.45 -120.34 0.00
+give Spinning Staff of Death > Xanda Har @ 0x3F320012 70.12 44.13 0.01
+
+@@ Benek Niffis Kill Task
+talk Colista Fluress @ 0xD3E00016 62.40 127.12 22.00
+task Benek Niffis @ 0x00F00131 20.26 -22.87 0.01
+talk Colista Fluress @ 0xD3E00016 62.40 127.12 22.00
+
+@@ Black Coral Golem Kill Task
+talk Chiriko @ 0x9EE50155 154.02 -31.82 10.80
+task Black Coral Golem @ 0xE4D60017 53.10 154.40 1.14
+talk Chiriko @ 0x9EE50155 154.02 -31.82 10.80
+
+@@ Blighted Coral Golem Kill Task
+talk Chiriko @ 0x9EE50155 154.02 -31.82 10.80
+task Black Coral Golem @ 0xE4D60017 53.10 154.40 1.14
+talk Chiriko @ 0x9EE50155 154.02 -31.82 10.80
+
+@@ Blood Shreth Kill Task
+talk San Ming @ 0xDA55001D 73.58 98.23 20.00
+task Blood Shreth @ 0x01620101 5.00 -128.46 0.48
+talk San Ming @ 0xDA55001D 73.58 98.23 20.00
+
+@@ Bobo's Medicine
+talk Jilna Fullgood @ 0xF6810040 184.68 174.40 63.88
+pickup King's Crown @ 0xEC0F002A 111.92 16.08 235.10
+give King's Crown > Jilna Fullgood @ 0xF6810040 184.68 174.40 63.88
+
+@@ Bronze Gauntlet Trooper Kill Task
+talk Lieutenant Grenlin @ 0x87550016 62.76 126.05 10.01
+task Bronze Gauntlet Trooper @ 0x8852003B 180.21 60.48 0.06
+talk Lieutenant Grenlin @ 0x87550016 62.76 126.05 10.01
+
+@@ Cave Penguin Eggs
+talk Chef Martam @ 0x27EC012D 41.03 138.76 80.00
+collect Great Cave Penguin Egg x1 from Great Cave Penguin @ 0x01CB017A 482.99 -117.99 24.00
+give Great Cave Penguin Egg > Chef Martam @ 0x27EC012D 41.03 138.76 80.00
+
+@@ Copper Cog Trooper Kill Task
+talk Lieutenant Zin @ 0x87550100 62.91 129.24 9.71
+task Copper Cog Trooper @ 0x8852003B 180.21 60.48 0.06
+talk Lieutenant Zin @ 0x87550100 62.91 129.24 9.71
+
+@@ Coral Golem Kill Task
+talk Malrin @ 0x33D9010B 90.07 34.15 55.20
+task Coral Golem @ 0x02EC0168 71.32 -90.29 -5.99
+talk Malrin @ 0x33D9010B 90.07 34.15 55.20
+
+@@ Corrupted Gravestone Kill Task
+talk Slubbley @ 0x492D0017 55.70 161.67 29.58
+task Corrupted Gravestone @ 0x472C0014 55.53 82.05 7.43
+talk Slubbley @ 0x492D0017 55.70 161.67 29.58
+
+@@ Counterfeit Writ
+talk Shanrek the Forger @ 0xBDD20101 153.85 117.24 190.00
+collect Blue Coral x1 from Guardian Blue Coral Golem @ 0xBADD0008 13.38 179.04 -0.90
+give Blue Coral > Shanrek the Forger @ 0xBDD20101 153.85 117.24 190.00
+
+@@ Crystal Core Quest
+talk David @ 0x9F29000D 29.31 119.29 290.00
+collect Blazing Shard x1 from Blazing Crystal @ 0x5861014C 69.62 -0.75 0.02
+give Blazing Shard > David @ 0x9F29000D 29.31 119.29 290.00
+
+@@ Crystalline Killer
+talk Oorjit @ 0x316D003A 177.81 45.87 290.00
+task Intense Aggregate Crystalline Wisp, Intense Incalescent Crystalline Wisp @ 0x8803052B 170.63 -117.68 -24.00
+talk Oorjit @ 0x316D003A 177.81 45.87 290.00
+
+@@ DeathTail Quest
+talk Lo Shoen @ 0x492D0017 64.12 155.68 29.58
+task Grave Rat @ 0x472C0001 7.42 11.50 3.44
+talk Lo Shoen @ 0x492D0017 64.12 155.68 29.58
+
+@@ Defense of Zaikhal (Copper)
+talk Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+collect Copper Knight Medallion x1 from Copper Legion Castellan @ 0x3FE70024 106.47 87.74 160.00
+give Copper Knight Medallion > Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+
+@@ Defense of Zaikhal (Gold)
+talk Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+collect Gold Knight Medallion x1 from Gold Legion Castellan @ 0x40E60025 105.52 110.60 160.00
+give Gold Knight Medallion > Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+
+@@ Defense of Zaikhal (Platinum)
+talk Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+collect Platinum Knight Medallion x1 from Platinum Legion Castellan @ 0x40E80019 90.76 7.86 200.00
+give Platinum Knight Medallion > Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+
+@@ Defense of Zaikhal (Silver)
+talk Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+collect Silver Knight Medallion x1 from Silver Legion Castellan @ 0x41E7001D 81.26 105.31 160.00
+give Silver Knight Medallion > Jun Sawashima @ 0x49B6000D 38.13 113.68 240.00
+
+@@ Dericost Ruin Quest
+talk Grand Knight @ 0x31D60134 71.90 163.69 80.11
+pickup Ancient Discoveries @ 0x015F0165 53.48 -152.00 -30.00
+give Ancient Discoveries > Grand Knight @ 0x31D60134 71.90 163.69 80.11
+pickup Dericost Tome @ 0x015F0110 7.14 -18.26 -30.00
+give Dericost Tome > Grand Knight @ 0x31D60134 71.90 163.69 80.11
+pickup Eleonora's Heart @ 0x02EB0112 80.11 -227.32 -35.02
+give Eleonora's Heart > Grand Knight @ 0x31D60134 71.90 163.69 80.11
+
+@@ Desert Cactus Kill Task
+talk Sir Unell bin Rakke @ 0x87630006 20.29 137.84 8.31
+task Desert Cactus @ 0x87650012 60.45 42.09 52.30
+talk Sir Unell bin Rakke @ 0x87630006 20.29 137.84 8.31
+
+@@ Devastator Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Devastator Tusk x1 from Devastator @ 0x5949012B 160.28 -88.45 -23.99
+give Devastator Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Dire Mattekar Kill Task
+talk Fergal the Dire @ 0xCD41001E 93.87 126.18 54.01
+task Dire Mattekar @ 0xA1120000 121.63 159.40 183.02
+talk Fergal the Dire @ 0xCD41001E 93.87 126.18 54.01
+
+@@ Drudge Ravener Kill Task
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+task Drudge Ravener @ 0xB89E003E 183.32 143.74 74.01
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+
+@@ Drudge Stalker Kill Task
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+task Drudge Stalker @ 0xB89F0009 38.50 22.44 52.19
+talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
+
+@@ Ebon Gromnie Kill Task
+talk Afra bint Abbas @ 0x17B2002B 135.93 70.41 44.01
+task Ebon Gromnie @ 0x01E601B0 50.87 -59.90 0.01
+talk Afra bint Abbas @ 0x17B2002B 135.93 70.41 44.01
+
+@@ Elemental Kill Task
+talk Zahir @ 0x64D50023 106.70 65.32 81.00
+task Hyem, Inferno @ 0x57560288 92.07 -46.37 36.00
+talk Zahir @ 0x64D50023 106.70 65.32 81.00
+
+@@ Eleonora's Heart Quest
+talk Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+pickup Eleonora's Note @ 0x02EB0121 50.02 -27.53 -30.00
+give Eleonora's Note > Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+pickup Eleonora's Heart @ 0x02EB0112 80.11 -227.32 -35.02
+give Eleonora's Heart > Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+
+@@ Eye of T'thuun Quest
+talk Tamara du Cinghalle @ 0x2BB50024 115.50 77.48 0.01
+talk Eye-covered Tentacles of T'thuun @ 0x24C00023 101.69 52.63 135.43
+give Plucked Eye of T'thuun > Tamara du Cinghalle @ 0x2BB50024 115.50 77.48 0.01
+
+@@ Fiun Spellcasting Gloves Quest
+talk Senior Sage Shibak @ 0x38F70019 73.49 13.12 2.01
+collect Abayar's Research Notes x1 from Fiun Abayar @ 0x01990104 49.96 -8.28 -11.99
+give Abayar's Research Notes > Senior Sage Shibak @ 0x38F70019 73.49 13.12 2.01
+
+@@ Fort Tethana Tug of War
+talk Jin Ghao @ 0x5B9C0025 97.90 119.04 14.01
+collect Tethana's Response x1 from Viamontian Man-at-Arms @ 0x29860006 15.80 142.08 170.00
+give Tethana's Response > Jin Ghao @ 0x5B9C0025 97.90 119.04 14.01
+give The Queen's Missive > Arwyth Margyle @ 0x00300190 130.77 -9.72 -6.00
+give Tethana's Price > Jin Ghao @ 0x5B9C0025 97.90 119.04 14.01
+
+@@ Frost Golem Kill Task
+talk George @ 0x7AE80001 15.87 16.59 120.00
+task Frost Golem @ 0x564901CF 131.40 -150.91 0.01
+talk George @ 0x7AE80001 15.87 16.59 120.00
+
+@@ Frozen Wight Kill Task
+talk Leilah @ 0x7AE80002 18.39 25.71 120.00
+task Frozen Wight, Frozen Wight Archer, Frozen Wight Captain, Frozen Wight Sorcerer @ 0x77E7000F 47.69 144.81 121.70
+talk Leilah @ 0x7AE80002 18.39 25.71 120.00
+
+@@ Gearknight Lesser Lords
+talk Dame Alistra @ 0x87550100 61.26 134.18 9.71
+task Copper Cog Lesser Lord, Gold Gear Lesser Lord, Silver Scope Lesser Lord @ 0x88510004 11.97 84.17 61.57
+talk Dame Alistra @ 0x87550100 61.26 134.18 9.71
+
+@@ Glenden Wood Invaders
+talk Londigul Ellic the Armorer @ 0xA1A40104 66.00 151.08 49.92
+give Glenden Wood Recall Orb > Londigul Ellic the Armorer @ 0xA1A40104 66.00 151.08 49.92
+
+@@ Gold Gear Trooper Kill Task
+talk Sir Stavitor @ 0x87550100 57.16 131.28 9.71
+task Gold Gear Trooper @ 0x8852003B 180.21 60.48 0.06
+talk Sir Stavitor @ 0x87550100 57.16 131.28 9.71
+
+@@ Goldenback Tusker Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Goldenback Tusker Tusk x1 from Goldenback Tusker @ 0x5C430101 12.85 -82.04 -23.99
+give Goldenback Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Golem Hunting: Lost City of Neftet
+talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.16 8.01
+task Burning Sands Golem, Dust Golem @ 0x57600447 170.00 -50.00 6.01
+talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.16 8.01
+
+@@ Golem Samurai Kill Task
+talk Lieutenant Aurin @ 0x49E4002B 140.72 62.55 12.01
+task Bronze Golem Samurai, Clay Golem Samurai @ 0x4AE2002F 139.90 151.51 172.00
+talk Lieutenant Aurin @ 0x49E4002B 140.72 62.55 12.01
+
+@@ Grave Rat Kill Task
+talk Lo Shoen @ 0x492D0017 64.12 155.68 29.58
+task Grave Rat @ 0x472D012B 359.70 186.13 -25.59
+talk Lo Shoen @ 0x492D0017 64.12 155.68 29.58
+
+@@ Graveyard Skeleton Kill Task
+talk Yoite @ 0x482D011F 91.97 122.99 -14.79
+task Pyre Champion, Pyre Minion, Pyre Skeleton @ 0x482D001D 77.04 103.44 7.01
+talk Yoite @ 0x482D011F 91.97 122.99 -14.79
+
+@@ Graveyard Spirit Kill Task
+talk Aethelswith @ 0x482D011F 91.73 116.30 -14.79
+task Corrupted Dread, Spectral Dread @ 0x482E0014 69.46 72.92 10.05
+talk Aethelswith @ 0x482D011F 91.73 116.30 -14.79
+
+@@ Graveyard Wight Kill Task
+talk Gadi @ 0x482D011F 91.72 119.17 -14.79
+task Wight, Wight Blade Sorcerer, Wight Captain @ 0x482E000A 35.81 35.95 14.11
+talk Gadi @ 0x482D011F 91.72 119.17 -14.79
+
+@@ Graveyard Wisp Kill Task
+talk Renata @ 0x482D011F 91.92 126.35 -14.79
+task Despair Wisp, Hatred Wisp, Sorrow Wisp @ 0x482D002E 129.16 131.82 5.62
+talk Renata @ 0x482D011F 91.92 126.35 -14.79
+
+@@ Grievver Violator Kill Task
+talk Moina @ 0x49F00024 100.84 87.44 170.00
+task Grievver Violator @ 0x002E0192 176.63 -275.16 -35.99
+talk Moina @ 0x49F00024 100.84 87.44 170.00
+
+@@ Guardian of the Deru Trees of Marae Lassel
+talk Aun Kimintari @ 0x1DB60106 179.03 128.74 120.01
+talk Large Corrupted Mana Shard @ 0x24C00174 -74.00 -7.00 106.40
+give Large Corrupted Mana Shard > Aun Kimintari @ 0x1DB60106 179.03 128.74 120.01
+
+@@ Guardian Statue Kill Task
+talk Shade of Fordroth @ 0x8C0307E0 210.00 -30.00 24.01
+task Guardian Statue @ 0x452E0031 160.03 7.44 69.32
+talk Shade of Fordroth @ 0x8C0307E0 210.00 -30.00 24.01
+
+@@ Guruk Basher Kill Task
+talk Shiruuk @ 0x009C0190 330.46 -67.23 -23.96
+task Guruk Basher @ 0xB95F0000 60.25 59.86 28.00
+talk Shiruuk @ 0x009C0190 330.46 -67.23 -23.96
+
+@@ Guruk Smasher Kill Task
+talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
+task Guruk Smasher @ 0x027A01D8 91.15 -128.66 -18.00
+talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
+
+@@ Hea Windreave Kill Task
+talk Susana du Loc @ 0x17B2001B 80.25 68.61 45.32
+task Hea Windreave @ 0x14B50000 133.95 151.92 20.01
+talk Susana du Loc @ 0x17B2001B 80.25 68.61 45.32
+
+@@ Holly Jolly Helper Quest
+talk Osdryd @ 0xC95B0002 11.22 36.00 12.05
+task Mosswart Cynic @ 0xC95B0015 67.40 114.07 12.05
+talk Osdryd @ 0xC95B0002 11.22 36.00 12.05
+
+@@ Inner Sea Aetherium Collection
+talk Jin Ato @ 0x87550100 58.89 135.00 9.71
+collect Gear Knight Core Fragment x1 from Silver Scope Guardian @ 0x88510005 11.83 108.08 61.57
+give Gear Knight Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
+collect Gold Aetherium Core Fragment x1 from Gold Gear Lesser Lord @ 0x88510004 11.97 84.17 61.57
+give Gold Aetherium Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
+collect Large Gold Aetherium Core Fragment x1 from Gold Gear Lesser Lord @ 0x88510005 11.83 108.08 61.57
+give Large Gold Aetherium Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
+
+@@ Iron Blade Commander
+talk Dame Trielle @ 0x21700029 142.90 19.09 178.00
+task Invading Iron Blade Commander @ 0x2172001D 73.31 118.71 169.90
+talk Dame Trielle @ 0x21700029 142.90 19.09 178.00
+
+@@ Iron Blade Trooper Kill Task
+talk Lieutenant Micham @ 0x87550016 57.42 125.94 10.01
+task Iron Blade Trooper @ 0x8852003B 180.21 60.48 0.06
+talk Lieutenant Micham @ 0x87550016 57.42 125.94 10.01
+
+@@ Iron Spined Chittick Kill Task
+talk Aidene @ 0xF6810040 177.94 184.55 54.76
+task Iron Spined Chittick @ 0x5E440193 48.22 -144.59 -18.00
+talk Aidene @ 0xF6810040 177.94 184.55 54.76
+
+@@ Jacob's Axe Quest
+talk Jacob Durstan @ 0xC6A9001C 88.29 86.72 42.01
+collect Jacob's Axe x1 from Hard-Headed Skeleton @ 0xD2A8002F 123.33 146.81 20.00
+give Jacob's Axe > Jacob Durstan @ 0xC6A9001C 88.29 86.72 42.01
+
+@@ Kidnapped Handmaiden
+talk Sir Draithon @ 0xB36F002B 123.00 64.43 20.00
+
+@@ Kilif Zefir Kill Task
+talk Hadiya bint Anan @ 0xDA550135 161.06 59.53 21.61
+task Kilif Zefir @ 0x019101D7 96.08 -222.19 -23.99
+talk Hadiya bint Anan @ 0xDA550135 161.06 59.53 21.61
+
+@@ Killer Phyntos Wasp Kill Task
+talk Khanldun @ 0x00B7026C 154.34 -30.70 -18.00
+task Killer Phyntos Drone, Killer Phyntos Soldier, Killer Phyntos Swarm @ 0xF9300037 154.51 146.82 88.64
+talk Khanldun @ 0x00B7026C 154.34 -30.70 -18.00
+
+@@ Knights of Karlun Quest
+talk Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+collect Ring of Karlun x1 from Sir Belfelor @ 0x00210158 20.00 -2.00 6.01
+give Ring of Karlun > Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+give Champion of Silyun Token > Grand Mother @ 0x27EC0016 63.25 126.11 84.00
+give Ring of Karlun > Grand Knight @ 0x31D60134 71.90 163.69 80.11
+give Champion of Sanamar Token > Grand Knight @ 0x31D60134 71.90 163.69 80.11
+
+@@ Littoral Siraluun Kill Task
+talk Rico Cellini @ 0x2BB50024 104.98 80.32 15.21
+task Littoral Siraluun @ 0x25BC0000 11.92 101.08 21.89
+talk Rico Cellini @ 0x2BB50024 104.98 80.32 15.21
+
+@@ Lost Pet
+talk Xsao Lann @ 0x2581003B 179.12 48.60 225.00
+collect Darling's Collar x1 from Darling @ 0x00310106 188.78 -148.35 -90.00
+give Darling's Collar > Xsao Lann @ 0x2581003B 179.12 48.60 225.00
+
+@@ Lubziklan al-Luq's Stolen Goods
+talk Lubziklan al-Luq @ 0x7D630000 23.56 85.64 11.97
+pickup Cove Apple Wine @ 0x01180107 171.31 -21.03 -24.00
+give Cove Apple Wine > Lubziklan al-Luq @ 0x7D630000 23.56 85.64 11.97
+
+@@ Male Tusker Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Male Tusker Tusk x1 from Male Tusker @ 0x57490283 50.99 -9.91 30.01
+give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Moarsmen on the Shores (Ayan Baqur)
+talk Guard Bey @ 0x1134000E 27.23 134.41 42.01
+pickup Extra Large Tainted Egg @ 0x0F330013 64.00 60.00 5.00
+give Extra Large Tainted Egg > Guard Bey @ 0x1134000E 27.23 134.41 42.01
+
+@@ Moarsmen on the Shores (Beach Fort)
+talk Guard Al'Zira @ 0x42DE0003 12.81 69.48 4.00
+pickup Large Tainted Egg @ 0x41DD0013 64.00 60.00 5.00
+give Large Tainted Egg > Guard Al'Zira @ 0x42DE0003 12.81 69.48 4.00
+
+@@ Moarsmen on the Shores (Danby's Outpost)
+talk Marcus Danby @ 0x5B9C001E 85.30 122.47 18.00
+pickup Medium Tainted Egg @ 0x599B0015 64.00 108.00 5.00
+give Medium Tainted Egg > Marcus Danby @ 0x5B9C001E 85.30 122.47 18.00
+
+@@ Moarsmen on the Shores (Eastwatch)
+talk Francisco the Hunter @ 0x49F0002F 136.84 163.09 170.00
+pickup Huge Tainted Egg @ 0x4AF3001B 88.00 60.00 5.00
+give Huge Tainted Egg > Francisco the Hunter @ 0x49F0002F 136.84 163.09 170.00
+
+@@ Moarsmen on the Shores (Mayoi)
+talk Guard Taizo @ 0xE6320026 108.88 140.84 33.01
+pickup Small Tainted Egg @ 0xE733000D 32.11 108.03 5.00
+give Small Tainted Egg > Guard Taizo @ 0xE6320026 108.88 140.84 33.01
+
+@@ Moarsmen on the Shores (Redspire)
+talk Guard Liaza @ 0x17B2012B 134.54 81.84 44.01
+pickup Tiny Tainted Egg @ 0x13B20013 64.00 60.00 5.00
+give Tiny Tainted Egg > Guard Liaza @ 0x17B2012B 134.54 81.84 44.01
+
+@@ Moguth Moarsman Kill Task
+talk Marconi di Bellenesse @ 0x00B7026F 160.36 -39.84 -18.00
+task Moguth Moarsman @ 0x410B003A 171.45 45.30 -0.04
+talk Marconi di Bellenesse @ 0x00B7026F 160.36 -39.84 -18.00
+
+@@ Mosswart Townsfolk Kill Task
+talk Corporal Massein @ 0xE922000D 31.83 96.51 0.01
+task Mosswart Townsfolk @ 0xEB1D0037 148.19 146.77 16.01
+talk Corporal Massein @ 0xE922000D 31.83 96.51 0.01
+
+@@ Mosswart Worshipper Kill Task
+talk Orfeo Orlando @ 0x49F00022 107.95 29.81 170.00
+task Mosswart Worshipper @ 0x002D019E 93.69 -297.28 -35.99
+talk Orfeo Orlando @ 0x49F00022 107.95 29.81 170.00
+
+@@ Mottled Carenzi Kill Task
+talk Grania the Bold @ 0x2B11000F 29.66 167.53 48.01
+task Mottled Carenzi @ 0x00320134 100.39 -49.18 0.01
+talk Grania the Bold @ 0x2B11000F 29.66 167.53 48.01
+
+@@ Mucky Moarsman Kill Task
+talk Algar Oreksun @ 0xD3E00016 52.57 129.95 21.69
+task Mucky Moarsman @ 0x5765032E 30.11 -89.86 -5.95
+talk Algar Oreksun @ 0xD3E00016 52.57 129.95 21.69
+
+@@ Mumiyah Hunting: Lost City of Neftet
+talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
+task Mu-miyah Champion, Mu-miyah Grand Vizier, Mu-miyah Guardian, Mu-miyah Lord, Mu-miyah Sentinel, Mu-miyah Vizier @ 0x57560135 36.82 -69.93 0.01
+talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
+
+@@ Naughty Skeleton Kill Task
+talk Taku Yukio @ 0x49F00023 101.82 60.89 170.00
+task Naughty Skeleton @ 0x002C01A1 120.68 -169.65 -6.00
+talk Taku Yukio @ 0x49F00023 101.82 60.89 170.00
+
+@@ Olthoi Ripper Kill Task
+talk Marcello @ 0x49F00022 102.99 31.39 178.81
+task Olthoi Ripper @ 0x002B0140 39.06 -119.89 -53.99
+talk Marcello @ 0x49F00022 102.99 31.39 178.81
+
+@@ Paradox-touched Grub Kill Task
+talk Alicia Swiftblade @ 0xC4B60101 14.21 34.50 317.70
+task Paradox-touched Olthoi Eviscerator Grub, Paradox-touched Olthoi Noble Grub @ 0x5E45021F 38.88 -151.82 -5.99
+talk Alicia Swiftblade @ 0xC4B60101 14.21 34.50 317.70
+
+@@ Pet Shop Quest
+talk Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+give Letter to Renald the Eldest, from Larinne Kerendova > Renald the Eldest @ 0xA9B40029 128.52 4.95 94.00
+give Renald the Eldest's Reply > Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+talk Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+give Letter to Nen Ai, from Larinne Kerendova > Nen Ai @ 0xD8530100 79.45 186.35 36.41
+give Nen Ai's Reply > Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+talk Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+give Letter to May'ad ibn Ibsar, from Larinne Kerendova > Ma'yad ibn Ibsar @ 0x7D64013E 89.90 62.07 12.01
+give May'ad ibn Ibsar's Reply > Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+talk Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+give Letter to Turien Di Furza, from Larinne Kerendova > Turien Di Furza @ 0x32D9003A 186.79 46.11 52.01
+give Turien Di Furza's Reply > Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
+
+@@ Pheraion's Sanctum Quest
+talk Hassim @ 0x00810110 16.29 -53.96 0.01
+pickup Pheraion's Notes @ 0x0083012F 147.50 -100.00 -36.00
+give Pheraion's Notes > Hassim @ 0x00810110 16.29 -53.96 0.01
+
+@@ Plate Armoredillo Kill Task
+talk Saqr @ 0x2581002B 129.25 70.98 220.00
+task Plate Armoredillo @ 0x596B0102 102.47 -18.28 0.00
+talk Saqr @ 0x2581002B 129.25 70.98 220.00
+
+@@ Plated Tusker Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Plated Tusker Tusk x1 from Plated Tusker @ 0x5D450101 31.80 -113.05 -35.99
+give Plated Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Rampager Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Rampager Tusk x1 from Rampager @ 0x5B480151 48.15 -89.88 -11.99
+give Rampager Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Rare Game Kill Task
+talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
+task Dark Myrmidon, Dark Sorcerer @ 0x2B120000 76.96 155.88 27.29
+talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
+
+@@ Rare Island Trophies
+talk Narthran Two-Blades @ 0x00B7025E 123.08 -100.03 -18.00
+collect Tch'Keryk the Emissary's Severed Head x1 from Tch'Keryk the Emissary @ 0x380A0010 36.00 180.00 0.06
+give Tch'Keryk the Emissary's Severed Head > Narthran Two-Blades @ 0x00B7025E 123.08 -100.03 -18.00
+collect Moarsman Blight-caller's Severed Head x1 from Moarsman Blight-caller @ 0x410B003A 171.45 45.30 -0.04
+give Moarsman Blight-caller's Severed Head > Narthran Two-Blades @ 0x00B7025E 123.08 -100.03 -18.00
+collect Tchk'Tain the Tender's Severed Head x1 from Tchk'Tain the Tender @ 0xF732002E 136.04 129.21 84.93
+give Tchk'Tain the Tender's Severed Head > Narthran Two-Blades @ 0x00B7025E 123.08 -100.03 -18.00
+collect Giant Blessed Moarsman's Severed Head x1 from Giant Blessed Moarsman @ 0xF9380012 66.14 42.20 -0.04
+give Giant Blessed Moarsman's Severed Head > Narthran Two-Blades @ 0x00B7025E 123.08 -100.03 -18.00
+
+@@ Reedshark Hunting: Lost City of Neftet
+talk Sir Hassim bin Tamarek @ 0x87630015 63.11 113.12 10.41
+task Reedshark Hunter, Reedshark Seeker, Tamed Reaper, War Reaper @ 0x594E02D3 60.00 -60.00 -66.00
+talk Sir Hassim bin Tamarek @ 0x87630015 63.11 113.12 10.41
+
+@@ Repugnant Eater Kill Task
+talk Xun Yu @ 0x49F00100 104.93 32.69 170.00
+task Repugnant Eater @ 0x001E011D 247.81 -310.12 -18.00
+talk Xun Yu @ 0x49F00100 104.93 32.69 170.00
+
+@@ Ruschk Kill Task
+talk Commander Rylane di Cinghalle @ 0x43F30010 37.75 185.03 158.29
+talk Ruschk Ice Totem @ 0x4AF60023 116.20 65.71 150.06
+give Small Ruschk Ice Totem > Commander Rylane di Cinghalle @ 0x43F30010 37.75 185.03 158.29
+
+@@ Shadow Aspect of Grael Quest
+talk Abbess Zik'Lir @ 0xF9170002 0.26 25.90 -0.09
+collect Shard of the Black Spear x1 from Shadow Aspect of Grael @ 0x00750485 240.00 -180.00 0.01
+give Shard of the Black Spear > Abbess Zik'Lir @ 0xF9170002 0.26 25.90 -0.09
+
+@@ Silver Scope Trooper Kill Task
+talk Lieutenant Faen @ 0x87550100 57.90 129.02 9.71
+task Silver Scope Trooper @ 0x8852003B 180.21 60.48 0.06
+talk Lieutenant Faen @ 0x87550100 57.90 129.02 9.71
+
+@@ Silver Tusker Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Silver Tusker Tusk x1 from Silver Tusker @ 0x5A4A01A0 107.31 -86.47 -41.99
+give Silver Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Sishalti Slithis Kill Task
+talk Zava bint Laurma @ 0x8090000F 35.84 149.01 127.61
+task Sishalti Eye Stalk, Sishalti Tendril, Sishalti Tentacle @ 0x004D01AB 90.36 -339.69 -78.02
+talk Zava bint Laurma @ 0x8090000F 35.84 149.01 127.61
+
+@@ Snow Tusker Kill Task
+talk Hunter @ 0x7AE80002 14.31 32.17 120.00
+task Snow Tusker Leader @ 0x586F0190 102.21 -6.94 0.02
+talk Hunter @ 0x7AE80002 14.31 32.17 120.00
+
+@@ Soul Hunter Quest
+talk Hasin Lin @ 0xC95B0023 119.00 63.00 12.01
+collect Soul Hunter's Untranslated Orders x1 from Soul Hunter @ 0x007C02DB 178.33 -81.03 0.01
+give Soul Hunter's Untranslated Orders > Fanzen San the Translator @ 0xE54E010A 81.34 81.23 12.01
+give Soul Hunter's Orders > Hasin Lin @ 0xC95B0023 119.00 63.00 12.01
+
+@@ Spectral Archer Kill Task
+talk Sergeant Trebuus @ 0x49E4002B 141.30 49.38 12.01
+task Spectral Archer @ 0x4AE2002C 131.73 80.70 205.50
+talk Sergeant Trebuus @ 0x49E4002B 141.30 49.38 12.01
+
+@@ Spectral Blade and Claw Kill Task
+talk Griffon @ 0x49E40101 133.25 57.42 11.71
+task Spectral Blade Adept, Spectral Blade Master, Spectral Claw Adept, Spectral Claw Master @ 0x4AE2002F 139.90 151.51 172.00
+talk Griffon @ 0x49E40101 133.25 57.42 11.71
+
+@@ Spectral Bushi Kill Task
+talk Corporal Irashi @ 0x49E40101 131.97 61.63 11.71
+task Spectral Bushi @ 0x4AE2002F 139.90 151.51 172.00
+talk Corporal Irashi @ 0x49E40101 131.97 61.63 11.71
+
+@@ Spectral Mage Kill Task
+talk Lord Eorlinde @ 0x49E40101 134.74 57.28 11.71
+task Spectral Bloodmage, Spectral Voidmage @ 0x4AE2002F 139.90 151.51 172.00
+talk Lord Eorlinde @ 0x49E40101 134.74 57.28 11.71
+
+@@ Spectral Minion Kill Task
+talk Aun Kirtal @ 0x49E4002B 141.78 63.09 12.01
+task Spectral Minion @ 0x4AE2002F 139.90 151.51 172.00
+talk Aun Kirtal @ 0x49E4002B 141.78 63.09 12.01
+
+@@ Spectral Nanjou Shou-jen Kill Task
+talk Hanamoto Aki'ko @ 0x49E40101 128.98 57.08 11.71
+task Spectral Nanjou Shou-jen @ 0x4AE2002F 139.90 151.51 172.00
+talk Hanamoto Aki'ko @ 0x49E40101 128.98 57.08 11.71
+
+@@ Spectral Samurai Kill Task
+talk Lieutenant Takamaki @ 0x49E40101 132.99 62.36 11.71
+task Spectral Samurai @ 0x4AE2002F 139.90 151.51 172.00
+talk Lieutenant Takamaki @ 0x49E40101 132.99 62.36 11.71
+
+@@ Tanada House of Earth Quest
+talk Sayuji Jina @ 0xDA55001F 93.74 148.68 20.00
+give Folded Missive > Ookami Kiri @ 0xB4700154 137.89 86.97 47.60
+give A Formal Request > Master Seijuro @ 0x0057029B 589.76 -51.87 6.00
+give Medallion of the Sword > Ookami Kiri @ 0xB4700154 137.89 86.97 47.60
+give Sealed Missive > Sayuji Jina @ 0xDA55001F 93.74 148.68 20.00
+
+@@ Tanada House of Fire Quest
+talk Tanada Sajo @ 0xE74E001F 96.00 160.00 32.01
+talk Tanada Han-Tu @ 0x00C901A8 79.95 -526.97 0.01
+give Fist of Enlightenment > Tanada Sajo @ 0xE74E001F 96.00 160.00 32.01
+
+@@ Tanada House of Storms Quest
+talk Sayuji Jina @ 0xDA55001F 93.74 148.68 20.00
+collect Enlightened Master's Medallion x1 from Enlightened Master @ 0x007B029B 590.22 -48.80 6.00
+give Enlightened Master's Medallion > Sayuji Jina @ 0xDA55001F 93.74 148.68 20.00
+
+@@ Tanada House of Water Quest
+talk Meshenq @ 0x8090000E 44.00 140.00 124.00
+collect Tanada Consul's Message Shard x1 from Consul to the Tanada @ 0x009E0135 142.38 -12.10 -23.97
+give Tanada Consul's Message Shard > Diyas al-Yat @ 0x7F900000 110.70 142.46 144.00
+give Tanada House of Water Orders > Meshenq @ 0x8090000E 44.00 140.00 124.00
+
+@@ Tanada Slaughter
+talk Kousha @ 0x4CE10139 150.30 99.41 58.41
+task Tanada Neophyte @ 0x675702C2 191.81 -3.25 0.01
+talk Kousha @ 0x4CE10139 150.30 99.41 58.41
+
+@@ The Black Spear Ice Totem
+talk Arialle du Bellenesse @ 0x43F30010 34.66 186.56 158.68
+pickup Black Spear Ice Totem @ 0x004F0114 39.44 -109.61 -83.94
+give Black Spear Ice Totem > Arialle du Bellenesse @ 0x43F30010 34.66 186.56 158.68
+
+@@ The Hunt for Muldaveus
+talk Mancanza the Wanderer @ 0x27EC001A 77.17 44.48 80.00
+pickup Insignia Badge @ 0x00330145 749.24 -317.73 -35.99
+give Insignia Badge > Mancanza the Wanderer @ 0x27EC001A 77.17 44.48 80.00
+
+@@ The Mage Academy
+talk Tazal al-Ashfai @ 0x83870000 148.63 3.55 154.00
+loot Lady Jaera's Wand from Lady Jaera's Tomb @ 0x01390216 80.00 -20.00 -42.00
+give Lady Jaera's Wand > Tazal al-Ashfai @ 0x83870000 148.63 3.55 154.00
+
+@@ The Missing Necklace
+talk Lorca Sammel @ 0x33D90013 63.70 66.46 52.01
+pickup Lorca Sammel's Necklace @ 0x02DD010B 10.16 -40.89 -18.00
+give Lorca Sammel's Necklace > Lorca Sammel @ 0x33D90013 63.70 66.46 52.01
+
+@@ The Shadows of Bitter Winter
+talk Shade of Farelaith @ 0xC8DC002B 131.73 59.55 32.06
+collect Mace of Hiranaith x1 from Shadow Phantom @ 0x0045016A 441.40 -420.66 -11.99
+give Mace of Hiranaith > Shade of Farelaith @ 0xC8DC002B 131.73 59.55 32.06
+
+@@ Torgash's Tasks
+talk Torgash @ 0x46F40008 19.05 179.64 170.15
+task Viamontian Knight @ 0x001E0126 468.59 -372.98 -18.00
+talk Torgash @ 0x46F40008 19.05 179.64 170.15
+
+@@ Tracking Grael
+talk Varlanna @ 0x00810133 92.00 -37.00 0.01
+collect Head of the Mukkir Scion x1 from Vargol the Scion @ 0x00850105 6.65 -49.80 -6.00
+give Head of the Mukkir Scion > Varlanna @ 0x00810133 92.00 -37.00 0.01
+
+@@ Tukora Lieutenant Kill Task
+talk Claire Artmad @ 0x49F00022 110.96 38.66 185.21
+task Tukora Lieutenant @ 0x002A0159 60.57 -100.18 -35.99
+talk Claire Artmad @ 0x49F00022 110.96 38.66 185.21
+
+@@ Tumerok Gladiator Kill Task
+talk Lieutenant Rothe @ 0xDA750032 157.21 32.68 18.00
+task Tumerok Gladiator @ 0xDC740000 77.27 173.77 49.05
+talk Lieutenant Rothe @ 0xDA750032 157.21 32.68 18.00
+
+@@ Tusker Crimsonback Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Male Tusker Tusk x1 from Male Tusker @ 0x57490283 50.99 -9.91 30.01
+give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Tusker Crimsonback Tusk x1 from Tusker Crimsonback @ 0x5B460273 135.30 -67.98 0.06
+give Tusker Crimsonback Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Tusker Guard Kill Task
+talk Shoichi @ 0xDA3B0116 110.64 77.92 6.80
+task Tusker Guard @ 0x0104024C 60.47 -143.12 -11.99
+talk Shoichi @ 0xDA3B0116 110.64 77.92 6.80
+
+@@ Tusker Guard Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Tusker Guard Tusk x1 from Tusker Guard @ 0x5A48011D 70.16 -18.46 -11.99
+give Tusker Guard Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Tusker Liberator Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Tusker Liberator Tusk x1 from Tusker Liberator @ 0x5B47019F 12.78 -75.57 6.05
+give Tusker Liberator Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Tusker Redeemer Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Tusker Redeemer Tusk x1 from Tusker Redeemer @ 0x5C450141 30.84 -80.65 -11.99
+give Tusker Redeemer Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Tusker Slave Tusk Quest
+talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Male Tusker Tusk x1 from Male Tusker @ 0x57490283 50.99 -9.91 30.01
+give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+collect Tusker Slave Tusk x1 from Tusker Slave @ 0x5B4A010E 124.88 -155.06 -23.95
+give Tusker Slave Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
+
+@@ Viamontian Man-at-Arms Kill Task
+talk Robert Gutsmasher @ 0x23B6013A 46.89 40.16 -3.19
+task Viamontian Man-at-Arms @ 0x001801E9 90.00 -400.00 0.01
+talk Robert Gutsmasher @ 0x23B6013A 46.89 40.16 -3.19
+
+@@ Viridian Wasp Kill Task
+talk Aangesilus @ 0xB54A0024 96.50 89.50 118.00
+task Brier Wasp, Brier Wasp Swarm, Poisonous Brier Wasp, Venomous Brier Wasp @ 0xB54B000C 24.34 77.70 116.06
+talk Aangesilus @ 0xB54A0024 96.50 89.50 118.00
+
+@@ Virindi Paradox Kill Task
+talk Guard Taziq @ 0x9722014C 55.38 102.90 102.00
+task Virindi Paradox @ 0x00A40399 128.39 -78.22 12.01
+talk Guard Taziq @ 0x9722014C 55.38 102.90 102.00
+
+@@ Virindi Quidiox Kill Task
+talk Guard Q'alia @ 0x1134001C 90.14 82.76 42.01
+task Virindi Quidiox @ 0x00ED011C 44.44 -99.94 -11.97
+talk Guard Q'alia @ 0x1134001C 90.14 82.76 42.01
+
+@@ Voracious Eater Kill Task
+talk Aun Ruperea @ 0x1EB60007 2.86 163.90 120.01
+task Voracious Eater @ 0x01940167 80.06 -39.46 12.01
+talk Aun Ruperea @ 0x1EB60007 2.86 163.90 120.01
+
+@@ Weeding of the Deru Tree
+talk Valerian McGreggor @ 0x9EE5018A 161.81 -10.52 10.80
+task Tentacle of T'thuun @ 0xF7320015 52.45 110.36 64.20
+talk Valerian McGreggor @ 0x9EE5018A 161.81 -10.52 10.80
+
+@@ Well-Balanced Lugian Greataxe Quest
+talk Mine Chamberlain @ 0x200F0A66 67.86 8.55 -35.59
+pickup Well-Balanced Lugian Greataxe @ 0x1203001C 92.54 85.07 30.00
+give Well-Balanced Lugian Greataxe > Mine Chamberlain @ 0x200F0A66 67.86 8.55 -35.59
+
+@@ Wicked Skeleton Kill Task
+talk Ruqaya al Mubarak @ 0x49F00023 103.34 60.73 170.00
+task Wicked Skeleton @ 0x002C0305 157.91 -176.71 6.00
+talk Ruqaya al Mubarak @ 0x49F00023 103.34 60.73 170.00

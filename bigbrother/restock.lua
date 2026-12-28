@@ -146,7 +146,7 @@ function R.walk_to(target, there, far, label, early)
 	-- On a trip (travel.lua), once a walk that recalled or took a portal still failed, no more recalls: Pyreal
 	-- would cast the same recall to the same spot again and again.
 	local no_recall = R.in_trip and R.no_recall or false
-	local dropped = false
+	local dropped, passed = false, nil
 	for try = 1, TRIES do
 		if C.cancelled then
 			return false, "cancelled"
@@ -201,15 +201,26 @@ function R.walk_to(target, there, far, label, early)
 				R.no_recall = true
 			end
 		end
-		-- Asked again at once these answer the same: once more, in case the land was still loading. Inside a dungeon
-		-- with the place below you, a ledge Pyreal has no way down may be what's between: stepped off it, once.
-		if (why == "no_path" or why == "no_route" or why == "no_target") and try >= 2 then
-			if dropped or not require("step").drop_toward(to) then
-				return false, "no way there is known from here", why
+		-- Asked again at once these answer the same: once more, in case the land was still loading. Then what's in the
+		-- way is found and dealt with (way.lua: a door, a ledge, a pit, off a cliff), once.
+		local none = why == "no_path" or why == "no_route" or why == "no_target"
+		local named = string.find(why, "^only_by_drop") ~= nil or string.find(why, "^door_shut") ~= nil
+			or string.find(why, "^drop_") ~= nil or why == "too_many_replans"
+		if (none and try >= 2) or named or (why == "stuck" and (stuck or 0) >= 2) then
+			if dropped then
+				return false, passed or "no way there is known from here", none and why or "no_path"
 			end
 			dropped = true
-		elseif why == "stuck" and (stuck or 0) >= 2 and not dropped and require("step").drop_toward(to) then
-			dropped = true
+			local ok2, w2 = require("way").past(to, there)
+			if ok2 or there() then
+				return true
+			elseif C.cancelled then
+				return false, "cancelled"
+			end
+			passed = w2
+			if not require("step").drop_toward(to) and not (why == "stuck") then
+				return false, passed or "no way there is known from here", none and why or "no_path"
+			end
 		end
 		if why == "dead" then
 			return false, "you died"

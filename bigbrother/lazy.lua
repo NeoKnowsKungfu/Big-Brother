@@ -658,6 +658,16 @@ function Z.boss(Q, e, mine)
 	end_patrol()
 end
 
+-- The best place known for a task's monsters: seen in the game, or in its data (world.lua). Kept while the task runs.
+local spot_for, spot_at = nil, nil
+function Z.known_spot(monster)
+	if spot_for ~= monster then
+		spot_for = monster
+		local ok, p = pcall(function() return (require("world").best(monster)) end)
+		spot_at = ok and p or nil
+	end
+	return spot_at
+end
 function Z.start(Q, e, again)
 	if e == nil then
 		return
@@ -771,6 +781,16 @@ function Z.start(Q, e, again)
 				-- (Inside already.)
 			elseif not trip(function() return Q.go_entry(e, "spot", nil, in_dungeon) end) and not stopped(mine) and not Z.there(e.spot) then
 				finish(mine, "Lazy Mode stopped: didn't reach the hunting spot for %s.", e.name)
+				return
+			end
+		elseif Z.task ~= nil and Z.known_spot(Z.task.monster) ~= nil then
+			-- (None saved: the best one known for the task's monsters.)
+			local at = Z.known_spot(Z.task.monster)
+			C.say("Lazy Mode: no hunting spot saved for %s; going to where %s are known to be. Save Kill Spot Here sets your own.", e.name, Z.task.many or Z.task.monster)
+			local QSk = require("qscript")
+			local ok, why = QSk.walk(at, function() return QSk.dungeon_spot(at) and QSk.inside_of(at) or QSk.seen_like(Z.task.monster, 40) ~= nil end, Z.task.monster)
+			if not ok and not stopped(mine) then
+				finish(mine, "Lazy Mode stopped: couldn't get to where the %s are (%s).", Z.task.many or Z.task.monster, tostring(why))
 				return
 			end
 		else

@@ -700,7 +700,7 @@ function SO.scripted_ready()
 	local out = {}
 	for _, it in ipairs(SO.my_quests()) do
 		local sc = QS.find(it.q.title, s and s.name)
-		if sc ~= nil and it.ready then
+		if sc ~= nil and it.ready and not QS.untried(sc) then
 			out[#out + 1] = { it = it, sc = sc, area = SO.AREAS[it.q.title] or 9 }
 		end
 	end

@@ -99,23 +99,35 @@ function QS.parse_step(line)
 end
 local all_made = nil -- QS.all's, with the knowledge base's steps
 function QS.load(text)
+	-- (questdata/made.txt: the quests worked out from the wiki's walkthroughs and the game's data (tools/mkworld.py); one
+	-- written by hand comes first.)
+	local made = text == nil and files.package("questdata/made.txt") or nil
 	text = text or files.package("questdata/scripts.txt") or ""
 	local out, cur = {}, nil
-	for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+	local function read(all, is_made)
+	cur = nil
+	for line in string.gmatch(all .. "\n", "([^\n]*)\n") do
 		-- A line at a time, a fresh slice when this one is used up: read all at once (350 lines and more) it ran
 		-- past Pyreal's time budget, and Pyreal stopped Big Brother. (In a handler that can't wait, it can't
 		-- yield: the scripts are read at start-up, in a task, so that is never the first read.)
 		C.breathe(2)
 		local name = string.match(line, "^@@%s*(.-)%s*$")
 		if name ~= nil then
-			cur = { name = name, steps = {} }
-			out[name] = cur
+			cur = { name = name, steps = {}, made = is_made or nil }
+			if not is_made or out[name] == nil then
+				out[name] = cur
+			end
 		elseif cur ~= nil then
 			local s = QS.parse_step(line)
 			if s ~= nil then
 				cur.steps[#cur.steps + 1] = s
 			end
 		end
+	end
+	end
+	read(text)
+	if made ~= nil then
+		read(made, true)
 	end
 	scripts, all_made = out, nil
 	QS.scripts_ready = true
@@ -135,6 +147,28 @@ function QS.find(title, way)
 		return scripts[title .. " / " .. way]
 	end
 	return scripts[title]
+end
+-- Whether there's a script for a quest of that title (one way or another).
+function QS.can(title)
+	local all = QS.all()
+	if all[title] ~= nil then
+		return true
+	end
+	if QS.many == nil or QS.many_of ~= all then
+		QS.many, QS.many_of = {}, all
+		for name in pairs(all) do
+			local t = string.match(name, "^(.-) / ")
+			if t ~= nil then
+				QS.many[t] = true
+			end
+		end
+	end
+	return QS.many[title] == true
+end
+-- Whether a script was worked out (made.txt) and has never been run to its end yet: said when it's run, and left out of
+-- what runs quests by itself.
+function QS.untried(sc)
+	return sc ~= nil and sc.made == true and not (type(C.S.so_done) == "table" and C.S.so_done[sc.name])
 end
 function QS.all()
 	scripts = scripts or QS.load()
@@ -1049,6 +1083,11 @@ function QS.spots_for(part, at, item)
 	if #out == 0 then
 		take(SPOTS[low(part or "")])
 		take(QS.my_spots(part or ""))
+	end
+	-- (Those neither has: every place known for it, seen in the game or in its data.)
+	if #out == 0 and at ~= nil and at.cell ~= nil then
+		local W = require("world")
+		out = W.places(part, item, W.block(at))
 	end
 	local known = #out > 0
 	if not known and at ~= nil then
@@ -2187,6 +2226,20 @@ function DO.task(s)
 		end
 	end
 	say("hunting here for the kill task (%s) until the game says it's done.", s.a)
+	-- (With nothing in sight, round the places they stand here, as a kill step does. It only ever stood where it was.)
+	local seek = nil
+	if s.at ~= nil then
+		local part, spots = nil, {}
+		for n in string.gmatch(s.a, "[^,]+") do
+			local list, known = QS.spots_for(trim(n), s.at)
+			if known and #list > #spots then
+				part, spots = trim(n), list
+			end
+		end
+		if part ~= nil then
+			seek = QS.seeker(part, spots, #spots > 1 and 20 or 30)
+		end
+	end
 	QS.hunting = true
 	local HO = require("hold")
 	local claim = HO.want({ name = s.a })
@@ -2200,6 +2253,9 @@ function DO.task(s)
 		elseif os.clock() - t.began >= QS.TASK_MOST then
 			why = string.format("%s: %s of %s after an hour", s.a, tostring(t.k or 0), tostring(t.all or "?"))
 			break
+		end
+		if seek ~= nil then
+			seek()
 		end
 		local on, whyoff = HO.keep(claim)
 		if not on then
@@ -2400,6 +2456,49 @@ function DO.search(s)
 	end
 	return DO.pickup({ a = s.a })
 end
+-- A hunting step whose place can't be got to: another place its monsters are known to be, twice at most, before it's
+-- given up on. Not for one that got there and was stopped by you, a death, a timer or a full pack.
+QS.OTHERS = 2
+local NO_WAY = { "no way", "couldn't get into", "couldn't get to", "could not get to", "couldn't find the portal", "^not in ", "no portal into",
+	"which room", "isn't in any room", "drop, more than" }
+function QS.no_way(why)
+	why = tostring(why or "")
+	for _, w in ipairs(NO_WAY) do
+		if string.find(why, w) ~= nil then
+			return true
+		end
+	end
+	return false
+end
+for _, op in ipairs({ "kill", "collect", "task" }) do
+	local plain = DO[op]
+	DO[op] = function(s)
+		local ok, why = plain(s)
+		local without, tried, first_why = {}, 0, why
+		while not ok and not QS.stopping and C.alive() and tried < QS.OTHERS and s.at ~= nil and s.at.cell ~= nil and QS.no_way(why) do
+			tried = tried + 1
+			local W = require("world")
+			without[W.block(s.at)] = true
+			local at = QS.best_place(s, without)
+			if at == nil then
+				break
+			end
+			tell("%s; trying another place they're known to be: %s.", tostring(why), require("stalk").where(at))
+			local s2 = {}
+			for k, v in pairs(s) do
+				s2[k] = v
+			end
+			s2.at, s2.script_at = at, nil
+			QS.give_up, QS.step_spot = nil, at
+			s = s2
+			ok, why = plain(s2)
+		end
+		if not ok and tried > 0 and why ~= first_why then
+			return false, string.format("%s (and elsewhere: %s)", tostring(first_why), tostring(why))
+		end
+		return ok, why
+	end
+end
 QS.DO = DO
 
 -- Running --------------------------------------------------------------------------------------------
@@ -2527,17 +2626,49 @@ function QS.with_places(sc, i, s, keys)
 			end
 		end
 		local at = WH.item_spot(s.a or "")
+		if at == nil and s.at == nil and s.b == nil then
+			-- (Where the game's data has it lying.)
+			local it = require("world").item(s.a or "")
+			at = it ~= nil and it.lies[1] or nil
+		end
 		if at ~= nil then
 			set("at", at)
 		end
-	elseif s.op == "kill" or s.op == "collect" then
+	elseif s.op == "kill" or s.op == "collect" or s.op == "task" then
 		local r = WH.role(keys, "hunt")
 		local at = r and WH.role_place(r, "hunt") or nil
 		if at ~= nil then
 			set("at", at)
+		elseif s.at == nil then
+			-- No place of its own: the best one known for what it hunts (world.lua).
+			if s.op == "collect" and (s.b or "") == "" then
+				local it = require("world").item(s.a or "")
+				if it ~= nil and it.from[1] ~= nil then
+					set("b", it.from[1])
+				end
+			end
+			local best = QS.best_place(out)
+			if best ~= nil then
+				set("at", best)
+			end
 		end
 	end
 	return out
+end
+-- The best place known for a hunting step's monsters, by any of a kill task's names. `without`: landblocks to leave out.
+function QS.best_place(s, without)
+	local W = require("world")
+	if s.op == "collect" then
+		return (W.best(s.b, s.a, without))
+	end
+	local best, most = nil, 0
+	for n in string.gmatch(s.a or "", "[^,]+") do
+		local p, count = W.best(trim(n), nil, without)
+		if p ~= nil and count > most then
+			best, most = p, count
+		end
+	end
+	return best
 end
 -- The jobs a script's places are kept by: the one it's run for (a callout's, a daily's: QS.job_keys, set by who
 -- runs it), then its own quest's.
@@ -2614,6 +2745,11 @@ function QS.run(sc, from, upto)
 	end
 	local last = math.min(#sc.steps, (upto or (#sc.steps + 1)) - 1)
 	tell("%s, from step %d of %d.", sc.name, i, #sc.steps)
+	if QS.untried(sc) and not (QS.made_said or {})[sc.name] then
+		QS.made_said = QS.made_said or {}
+		QS.made_said[sc.name] = true
+		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
+	end
 	local done = false
 	while i <= last do
 		local s, unknown = resolve(sc, sc.steps[i])

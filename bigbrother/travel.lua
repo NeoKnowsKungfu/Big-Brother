@@ -67,6 +67,10 @@ local function walk_far(a, b)
 	end
 	return math.sqrt((n1 - n2) ^ 2 + (e1 - e2) ^ 2) * UNIT * PER_METRE
 end
+-- (How far off a place is, in seconds of walking as reckoned; nil when it can't be told.)
+function V.far(a, b)
+	return walk_far(a, b)
+end
 -- The landblock of a place, from its cell or its coordinates.
 local function block_of(p)
 	if p == nil then
@@ -899,6 +903,58 @@ function V.by_hub(dg, block)
 	local took = V.through(o, before)
 	return took == true
 end
+-- Into the dungeon whose inside is landblock `b`, by whatever portals lead there: those Big Brother has taken or seen,
+-- and the game's own (world.lua), one after another when it's only reached from inside another dungeon. (Before 28 Dec
+-- only the 853 with an entrance in the place list were known, and none inside another.) A portal that fails is left out
+-- and the next way tried. Inside C.run. Answers true once inside, or false and why.
+function V.deep(b)
+	local W = require("world")
+	local without, last = {}, nil
+	for _ = 1, 4 do
+		local chain = W.chain_into(b, without)
+		if chain == nil then
+			return false, last or "no portal into it is known (or none takes your level)"
+		end
+		local names = {}
+		for i, k in ipairs(chain) do
+			names[i] = k.name
+		end
+		C.say("Travel: going in by %s.", table.concat(names, ", then "))
+		local failed = nil
+		for _, k in ipairs(chain) do
+			if P.block(game.player.position) == b then
+				return true
+			end
+			local function seen()
+				local ok, o = pcall(function() return game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 40 }) end)
+				return ok and o ~= nil and P.same(o.position, k.from)
+			end
+			if P.block(game.player.position) ~= P.block(k.from) then
+				local _, why = V.to(k.from, seen)
+				if C.cancelled then
+					return false, "cancelled"
+				elseif P.block(game.player.position) ~= P.block(k.from) then
+					failed, last = k, string.format("couldn't get to the %s portal (%s)", k.name, tostring(why))
+					break
+				end
+			end
+			local took, why = V.learned(k)
+			if C.cancelled then
+				return false, "cancelled"
+			elseif not took then
+				failed, last = k, string.format("%s: %s%s", k.name, tostring(why), k.quest ~= nil and " (it asks for a quest done first)" or "")
+				break
+			end
+		end
+		if P.block(game.player.position) == b then
+			return true
+		end
+		failed = failed or chain[#chain]
+		without[tostring(failed.name) .. tostring(failed.from.cell)] = true
+		last = last or (failed.name .. " didn't lead there")
+	end
+	return false, last
+end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
 	-- The Facility Hub's portal of the dungeon's name first, where there is one (it drops you at the entrance).
@@ -994,9 +1050,19 @@ function V.to(goal, stop)
 	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside and V.entering == nil
 		and not require("stalk").is_building(inside) then
 		local ok, dg = pcall(function() return require("stalk").dungeon_of(inside) end)
-		if ok and type(dg) == "table" and dg.at ~= nil then
-			V.entering = dg.name
-			local good, went, why = pcall(V.into, dg, inside)
+		local known = ok and type(dg) == "table" and dg.at ~= nil
+		if known or require("world").chain_into(inside) ~= nil then
+			V.entering = known and dg.name or "a dungeon"
+			local good, went, why = true, false, nil
+			if known then
+				good, went, why = pcall(V.into, dg, inside)
+			end
+			if good and not went and not C.cancelled and not (known and string.find(tostring(why), "refused", 1, true) ~= nil) then
+				-- (No entrance in the place list, or it didn't get in by it: the portals known to lead there.)
+				local why1 = why
+				good, went, why = pcall(V.deep, inside)
+				why = went ~= true and why1 or why
+			end
 			V.entering = nil
 			if not good then
 				error(went, 0)
@@ -1165,7 +1231,7 @@ function V.to_rest(goal, place, stop)
 			-- Inside the dungeon and no way planned there (or the walk failed): straight there by the client's own
 			-- route; failing that, the other ways next round (out and in by the entrance).
 			C.info("Travel: no way planned inside the dungeon from here; walking there directly.")
-			local there = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, false, "Travel")
+			local there, not_why = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, false, "Travel")
 			if there or (stop ~= nil and stop() == true) then
 				return true
 			end
@@ -1174,7 +1240,7 @@ function V.to_rest(goal, place, stop)
 			end
 			-- Never out and back in (that recalled you to the Marketplace from inside the Augmentation Realm): you're in
 			-- the dungeon; Pyreal's patrol, or the step, takes it from here.
-			return false, "no way planned to that spot inside the dungeon (you're in it)"
+			return false, "no way to that spot inside the dungeon (" .. tostring(not_why or "you're in it") .. ")"
 		end
 		if replanned then
 			-- (Straight to a fresh plan from here.)

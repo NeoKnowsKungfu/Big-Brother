@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.10"
+C.VERSION = "3.8.2-beta.11"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2-beta.5"
 C.TANK = "com.cyberchrist.tank"

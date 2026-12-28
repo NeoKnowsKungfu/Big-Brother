@@ -1691,6 +1691,8 @@ QSs.stopping=true;pump(3);QSs.stopping=false;game.inventory.open_container=nil
 game.world.find,game.world.first,game.inventory.items,items,require("tank").ask,Cs.ask_tank,nav.sight,QSs.walk,QSs.to_object=of,ofi,oinv,oitems,oask,oat,osight,owalk,oto
 game.world.get=function(_,id) for _,o in ipairs(W) do if o.id==id then return o end end end end
 -- In a dungeon (just through its portal): Pyreal's own patrol roams and fights at once, no walk to a spawn spot first
+-- (where it isn't known where they stand: the world's data left out here).
+local owpl=require("world").places;require("world").places=function() return {} end
 do local QSp=require("qscript");local oa,ow,opos,ot=automation,QSp.walk,POS,require("tank").ask;local set,walked={},false;local oeng=C.S.engine;C.S.engine=require("rynth").TANK
 automation={state=function() return {gate="allowed"} end,set=function(k,v) set[k]=v end}
 QSp.walk=function() walked=true;return true end;require("tank").ask=function() return true,"ok" end
@@ -1717,6 +1719,7 @@ task.spawn(function() QSp.DO.kill({op="kill",a="Female Tusker",n=1,at={cell=0x57
 pump(4);ok(hunts==0 and has("patrolling the dungeon with Pyreal"),"dungeon: the patrol on, said");roam_on=false;pump(15);ok(has("patrol went off (the player took it over)") and hunts>=1,"dungeon: the patrol gone off partway: said, Tank hunts")
 QSp.stopping=true;pump(4);QSp.stopping=false
 automation,QSp.walk,POS,require("tank").ask=oa,ow,opos,ot;C.S.engine=oeng end
+require("world").places=owpl
 -- Male Tusker is not Female Tusker; Tusker Lodge is its own dungeon; a step never hunts in the wrong one
 do local QSn=require("qscript");local SKn=require("stalk")
 ok(QSn.name_has("Male Tusker","Male Tusker") and QSn.name_has("Corpse of Male Tusker","male tusker") and not QSn.name_has("Female Tusker","Male Tusker") and not QSn.name_has("Corpse of Female Tusker","Male Tusker") and not QSn.name_has("Female Tusker Tusk","Male Tusker Tusk"),"names: Male Tusker isn't in Female Tusker (or its corpse, or its tusk)")
@@ -4069,5 +4072,81 @@ ok(UP.newer("3.8.0","3.8.0-beta.2") and not UP.newer("3.8.0-beta.2","3.8.0") and
 local f=assert(io.open(ROOT.."/tank/plugin.toml"));local m=f:read("a");f:close();ok(m:find('id = "'..C.TANK..'"',1,true) and m:find('version = "'..C.TANK_VERSION..'"',1,true),"Tank's id and version are the ones Big Brother calls") end
 -- (An action Pyreal refuses without its permission passes every test here: the manifest is looked at itself.)
 do local f=assert(io.open(ROOT.."/bigbrother/plugin.toml"));local m=f:read("a");f:close();ok(m:find('"auto.social" =',1,true),"manifest: auto.social, for social.answer and fellowship_quit") end
+-- 28 Dec, "rebuild it everywhere": where things are (world.lua), and getting there when Pyreal has no way (way.lua).
+do local Wd,Wy,Vd,Qd,Sd=require("world"),require("way"),require("travel"),require("qscript"),require("stalk")
+local function run(f,secs) local r={};task.spawn(function() r={f()};r.done=true end);pump(secs or 20);return r end
+-- The world's data.
+local r=run(function() return Wd.item("Tusker Redeemer Tusk"),Wd.creature("guruk smasher"),Wd.item("Medium Tainted Egg"),Wd.creature("no such thing") end)
+ok(r.done and r[1].from[1]=="Tusker Redeemer" and #r[1].at==3 and r[1].at[1].cell==0x5C450140 and #r[2]>0 and #r[3].lies>=1 and #r[4]==0,"world: who carries an item and where they stand, a creature's places, an item lying about, and none for one not in it")
+r=run(function() local n=0;for _,x in ipairs({"a shadow of black ferah","drudge skulker","male tusker","olthoi hive warrior","tusker redeemer","zombie","white rat"}) do n=n+(#Wd.creature(x)>0 and 1 or 0) end return n end)
+ok(r[1]==7,"world: found in every one of its files ("..tostring(r[1]).." of 7)")
+-- Every quest step has a place: every kill, collect and task of every script, hand-written or worked out.
+r=run(function() local n,bad,made,ops=0,{},0,{};for name,sc in pairs(Qd.load()) do if sc.made then made=made+1 end;for i,st in ipairs(sc.steps) do ops[st.op]=true;if not Qd.DO[st.op] then bad[#bad+1]=name..": "..st.line end;if (st.op=="kill" or st.op=="collect" or st.op=="task") then n=n+1;if st.at==nil and Qd.best_place(st)==nil then bad[#bad+1]=name..": "..st.line end end end end;return n,bad,made end,200)
+ok(r.done and #r[2]==0 and r[3]>=120 and r[1]>150,string.format("quests: all %s hunting steps know where to go, %s quests worked out (%s without: %s)",tostring(r[1]),tostring(r[3]),r[2] and #r[2] or "?",r[2] and tostring(r[2][1]) or ""))
+r=run(function() local a=Qd.find("Shambling Archivist Destroyer");local b=Qd.find("Guruk Smasher Kill Task") or Qd.find("Guruk Basher Kill Task");return a,b end)
+ok(r[1] and not r[1].made and r[2] and r[2].made and r[2].steps[2].op=="task","quests: a hand-written script comes before one worked out; the rest are there too")
+r=run(function() local RQ=require("retail");RQ.load();local n=0;for _,q in ipairs(RQ.list) do n=n+(Qd.can(q.title) and 1 or 0) end;local a,b=Qd.find("Snow Tusker Kill Task"),Qd.find("Shambling Archivist Destroyer");local u1=Qd.untried(a);local so=C.S.so_done;C.S.so_done={["Snow Tusker Kill Task"]=1};local u2=Qd.untried(a);C.S.so_done=so;return n,u1,u2,Qd.untried(b) end,60)
+ok(r[1] and r[1]>=135 and r[2]==true and r[3]==false and r[4]==false,"quests: "..tostring(r[1]).." of the Quests tab's can be done; a worked-out one counts as untried till it's been done once")
+-- A step with no place of its own is given the best one known.
+r=run(function() return Qd.with_places({name="T",steps={}},1,Qd.parse_step("collect Tusker Redeemer Tusk x1 from Tusker Redeemer")) end)
+ok(r[1] and r[1].at and math.floor(r[1].at.cell/0x10000)==0x5C45,"a step with no place: hunted where its monster is known to be")
+-- Seen in the game: kept, and only a new spot.
+r=run(function() local a=Wd.note("Conquest Horror",{cell=0x01230105,x=10,y=10,z=0});local b=Wd.note("Conquest Horror",{cell=0x01230105,x=12,y=10,z=0});local c=Wd.note("Conquest Horror",{cell=0x01230107,x=80,y=10,z=0});return a,b,c,#Wd.places("Conquest Horror") end)
+ok(r[1]==true and r[2]==false and r[3]==true and r[4]==2,"a creature of Conquest's own, seen: its spots are known from then on")
+-- Ways into dungeons: one only reached from inside another.
+local opos=POS;POS={cell=0xA9B40019,x=80,y=60,z=10}
+r=run(function() local n,deep=0,nil;for b=1,0xFFFF do if b%200==0 then C.breathe(5) end;local c=Wd.chain_into(b);if c then n=n+1;if #c>=2 and deep==nil then deep=c end end end;return n,deep end,300)
+ok(r.done and r[1]>450 and r[2] and #r[2]>=2 and Wd.block(r[2][1].to)==Wd.block(r[2][2].from),"travel: "..tostring(r[1]).." dungeons have a way in from the land, some through another dungeon")
+do local oto9,ole=Vd.to,Vd.learned;local legs={};local b=0x0777;local owi=Wd.ways_into
+ local k1={name="Outer",from={cell=0xA9B40020,x=1,y=1,z=0},to={cell=0x07760101,x=0,y=0,z=0}};local k2={name="Inner",from={cell=0x07760105,x=30,y=0,z=0},to={cell=0x07770101,x=0,y=0,z=0}};local k3={name="Other",from={cell=0x07760106,x=60,y=0,z=0},to={cell=0x07770105,x=0,y=0,z=0}}
+ Wd.ways_into=function(x) return x==0x0777 and {k2,k3} or x==0x0776 and {k1} or {} end
+ Vd.to=function(p) legs[#legs+1]="to";POS={cell=p.cell,x=p.x,y=p.y,z=0};return true end
+ Vd.learned=function(k) legs[#legs+1]=k.name;if k.name=="Inner" then return false,"refused" end;POS=k.to;return true end
+ r=run(function() return Vd.deep(b) end,30);ok(r[1]==true and table.concat(legs,",")=="Outer,Inner,Other","travel: through one dungeon into the next; a portal that fails is left out and the other taken: "..table.concat(legs,","))
+ Vd.to,Vd.learned,Wd.ways_into=oto9,ole,owi end
+-- The way through a dungeon Pyreal has none planned in. Rooms 20 m apart along x; what's between them is each test's.
+local B=0x0999;local function P0(x,z,y) return {cell=B*0x10000+0x100+math.floor(x/20+0.5)+(z<-5 and 0x20 or 0),x=x,y=y or 0,z=z} end
+local onav,ofind,ofirst,oget,oinv,oact,ost,ohp=nav,game.world.find,game.world.first,game.world.get,game.inventory.items,act,require("step").walk,C.S.fall_share
+local comp,rooms,ways,log,doors,heading,pack
+local function world(o) log,doors,pack={},o.doors or {},o.pack or {};rooms,ways,comp=o.rooms,o.ways,o.comp;POS=P0(0,0) end
+local function room_at(x,z) for i,q in ipairs(rooms) do if math.abs(q.middle.x-x)<=10 and math.abs(q.middle.z-z)<4 then return i end end end
+nav=setmetatable({rooms=function() return P(.1,function() return true,{kind="dungeon",rooms=rooms,ways=ways} end) end,
+ plan=function(t) return P(.05,function() local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then return true,{seconds=5,legs={}} end;return false,"no_path" end) end,
+ face=function(h) heading=h;return P(.05,function() return true end) end,
+ motion=function() return P(1.5,function() log[#log+1]="run";local nx=POS.x+math.sin(math.rad(heading))*12;local a=room_at(POS.x,POS.z);
+   for _,w in ipairs(ways) do if (w.drop or w.pit) and w.a==a and (nx-w.at.x)*(POS.x-w.at.x)<=0 then local q=rooms[w.b].middle;POS=P0(q.x,q.z);log[#log+1]="fell";return true end end;return true end) end,
+ jump=function() return P(.3,function() log[#log+1]="jump";return true end) end},{__index=onav})
+require("step").walk=function(t) task.sleep(500);local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then POS=P0(t.x,t.z);log[#log+1]="walk "..b;return true end;return false,"no_path" end
+game.world.find=function(_,f) if f.class=="Door" then return doors end;return {} end;game.world.first=function() end;game.world.get=function(_,id) for _,d in ipairs(doors) do if d.id==id then return d end end end;game.inventory.items=function() return pack end
+act=setmetatable({use=function(id) return P(.2,function() log[#log+1]="use";for _,d in ipairs(doors) do if d.id==id and not d.locked then d.open=true end end;return true end) end,use_on=function(k,id) return P(.2,function() log[#log+1]="key";for _,d in ipairs(doors) do if d.id==id then d.open=true end end;return true end) end},{__index=oact})
+local function R0(i,x,z) return {id=i,cells={P0(x,z).cell},middle=P0(x,z),size=50} end
+Wy.forget();C.S.fall_share=30
+-- A ledge (Tusker Abode, Tusker Honeycombs: "no_path", twice, and given up).
+world{rooms={R0(1,0,0),R0(2,20,0),R0(3,40,-12),R0(4,60,-12)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,drop=12,one_way=true},{a=3,b=4,at=P0(50,-12),width=3}},comp=function(i) return i<=2 and 1 or 2 end}
+r=run(function() return Wy.past(P0(60,-12),function() return POS.x>=58 end) end,60)
+ok(r[1]==true and POS.x==60 and table.concat(log,","):find("fell",1,true),"no way planned, a 12 m ledge between: walked to its edge, down, and on to the spot: "..table.concat(log,","))
+-- The same with falls not allowed: said, with the setting that would allow it, and not jumped.
+C.S.fall_share=0;POS=P0(0,0);log={};r=run(function() return Wy.past(P0(60,-12),function() return false end) end,30)
+ok(r[1]==false and tostring(r[2]):find("12 m drop, more than your setting allows",1,true) and not table.concat(log,","):find("run",1,true),"falls not allowed by your setting: not jumped, and said which setting: "..tostring(r[2]));C.S.fall_share=30
+-- A pit in the floor, which Pyreal gives as a blocked opening; and a doorway with something in it is only tried last.
+Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,40,-10)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,blocked=true,pit=true}},comp=function(i) return i<=2 and 1 or 2 end}
+r=run(function() return Wy.past(P0(40,-10),function() return POS.x>=38 end) end,60);ok(r[1]==true and table.concat(log,","):find("fell",1,true),"a pit in the floor: dropped into: "..table.concat(log,","))
+-- A locked door, with its key in your pack; and without.
+local open=false;Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77}},doors={O{id=77,name="Sapphire Door",_d=2,open=false,locked=true}},pack={{id=5,name="Sapphire Door Key"}},comp=function(i) return (i==1 or doors[1].open) and 1 or 2 end}
+doors[1].position=P0(10,0);r=run(function() return Wy.past(P0(20,0),function() return POS.x>=18 end) end,60);ok(r[1]==true and table.concat(log,","):find("key",1,true),"a locked door: opened with its own key: "..table.concat(log,","))
+Wy.forget();doors[1].open=false;pack={};POS=P0(0,0);log={};r=run(function() return Wy.past(P0(20,0),function() return POS.x>=18 end) end,60);ok(r[1]==false and tostring(r[2]):find("locked door (Sapphire Door)",1,true),"no key: said which door: "..tostring(r[2]))
+-- The first way shut: the longer way round is taken.
+Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77},{a=2,b=4,at=P0(30,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3,drop=12,one_way=true}},doors={O{id=77,name="Iron Door",_d=2,open=false,locked=true}},comp=function(i) return i==2 and 3 or i==4 and 2 or 1 end};doors[1].position=P0(10,0)
+r=run(function() return Wy.past(P0(-40,-12),function() return POS.x<=-38 end) end,90);ok(r[1]==true,"one way locked: the other way round is found: "..table.concat(log,","))
+-- And every walk comes to it: restock's walk_to, given "no_path" twice, gets there.
+Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,drop=12,one_way=true}},comp=function(i) return i<=2 and 1 or 2 end}
+r=run(function() return require("restock").walk_to(function() return P0(40,-12) end,function() return POS.x>=38 end,false,"Quest") end,90);ok(r[1]==true,"every walk of Big Brother's uses it: "..tostring(r[1]).." "..tostring(r[2]))
+nav,game.world.find,game.world.first,game.world.get,game.inventory.items,act,require("step").walk,C.S.fall_share=onav,ofind,ofirst,oget,oinv,oact,ost,ohp;Wy.forget()
+-- A place that can't be got to: another its monsters are known to be; the first reason said when none works.
+do local ow,oh,oop=Qd.walk,Wd.open,Sd.where;local at={};Wd.open=function() return true end;Qd.walk=function(p) at[#at+1]=Wd.block(p);return false,"no way there is known from here" end
+ r=run(function() return Qd.DO.kill({op="kill",a="Drudge Skulker",n=1,at=Wd.creature("Drudge Skulker")[1],line="kill"}) end,60)
+ ok(r[1]==false and #at==3 and at[1]~=at[2] and at[2]~=at[3] and tostring(r[2]):find("^no way there is known from here"),"a place with no way to it: two other places tried, and the first reason kept: "..#at.." "..tostring(r[2]))
+ Qd.walk,Wd.open=ow,oh end
+POS=opos end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

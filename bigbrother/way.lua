@@ -1,0 +1,536 @@
+-- Getting there inside a dungeon when Pyreal's own walk says there is no way: past a ledge it won't step off, a door it
+-- found shut, a pit in the floor, a doorway something stands in. Every walk of Big Brother's comes here when it fails
+-- (restock.lua's walk_to), so no quest, loop or errand needs a way typed in for it.
+--
+-- (Tusker Redeemer's and Rampager's tusks: never once collected. Pyreal's planner answered "no_path" from where the
+-- portal leaves you, the same was asked again, and the step was given up on.)
+--
+-- Pyreal tells what a dungeon is made of (nav.rooms): its rooms, and the ways between them, each with its door, its drop
+-- or what blocks it. The way is worked out over those; the walk goes as far as Pyreal's planner takes it, and what stops
+-- it there is dealt with for what it is: a door is opened (with your key, when it's locked and you have it), a ledge or a
+-- pit stepped off, anything else pushed past. One that can't be passed is left out, and the next way tried.
+-- Falls: only as far as your setting allows (Settings, "Trips may jump down ledges...").
+
+local C = require("core")
+local Y = { status = "" }
+
+Y.STEPS, Y.MOST = 14, 360          -- hindrances dealt with, and seconds, for one walk
+Y.SAFE_DROP = 4.5                  -- metres anyone lands from unhurt
+Y.SHUT_FOR = 600                   -- seconds a way that couldn't be passed is left out
+
+local function K()
+	return require("step")
+end
+local function block(p)
+	return p ~= nil and p.cell ~= nil and math.floor(p.cell / 0x10000) or nil
+end
+local function indoors(p)
+	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
+end
+local function flat(a, b)
+	return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2)
+end
+local function gap(a, b)
+	return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + ((a.z or 0) - (b.z or 0)) ^ 2)
+end
+local function health()
+	local h = game.player.health
+	return h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max or 1
+end
+local function share()
+	return math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
+end
+-- The longest drop your setting allows, in metres: a fall costs more the further it is.
+function Y.drop_most()
+	local s = share()
+	return s <= 0 and Y.SAFE_DROP or Y.SAFE_DROP + 40 * s
+end
+
+-- The dungeon -----------------------------------------------------------------------------------------
+
+local shut = {}      -- ways that couldn't be passed: [key] = when
+local function way_key(b, w)
+	return string.format("%x:%s:%s:%d:%d", b or 0, tostring(w.a), tostring(w.b), math.floor((w.at and w.at.x or 0) + 0.5), math.floor((w.at and w.at.y or 0) + 0.5))
+end
+-- The rooms about you: { block, rooms = by id, of = room id by cell, ways = by room id }, or nil and why.
+function Y.map()
+	if nav.rooms == nil then
+		return nil, "this Pyreal can't tell a dungeon's rooms"
+	end
+	local p = game.player.position
+	local good, ok, r = pcall(function() return pawait(nav.rooms(p)) end)
+	if not good or not ok or type(r) ~= "table" or type(r.rooms) ~= "table" or #r.rooms == 0 then
+		return nil, tostring(good and r or ok)
+	end
+	local m = { block = block(p), rooms = {}, of = {}, ways = {} }
+	for i, room in ipairs(r.rooms) do
+		if i % 40 == 0 then
+			C.breathe(1)
+		end
+		m.rooms[room.id], m.ways[room.id] = room, {}
+		for _, c in ipairs(room.cells or {}) do
+			m.of[c] = room.id
+		end
+	end
+	for i, w in ipairs(r.ways or {}) do
+		if i % 40 == 0 then
+			C.breathe(1)
+		end
+		if w.b ~= nil and m.rooms[w.a] ~= nil and m.rooms[w.b] ~= nil then
+			table.insert(m.ways[w.a], { w = w, to = w.b })
+			if not w.one_way then
+				table.insert(m.ways[w.b], { w = w, to = w.a })
+			end
+		end
+	end
+	return m
+end
+-- The room a place is in: by its cell, else the one whose middle is nearest at about its height.
+function Y.room_of(m, p)
+	if p == nil or p.cell == nil then
+		return nil
+	end
+	local id = m.of[p.cell]
+	if id ~= nil then
+		return id
+	end
+	local best, bd = nil, 30
+	for rid, r in pairs(m.rooms) do
+		if r.middle ~= nil and math.abs((r.middle.z or 0) - (p.z or 0)) < 4 then
+			local d = gap(r.middle, p)
+			if d < bd then
+				best, bd = rid, d
+			end
+		end
+	end
+	return best
+end
+local function key_for(door)
+	-- A key named for the door ("Sapphire Door Key" for the Sapphire Door), else any key or lockpick in your pack.
+	local name, any = string.lower(tostring(door and door.name or "")), nil
+	for _, it in ipairs(game.inventory.items()) do
+		local n = string.lower(it.name or "")
+		if string.find(n, "%f[%a]key%f[%A]") then
+			if name ~= "" and name ~= "door" and string.find(n, name, 1, true) then
+				return it, true
+			end
+			any = any or it
+		end
+	end
+	return any, false
+end
+-- What going from room `from` by `e` costs, in metres of walking; nil when it can't be gone.
+local function cost(m, from, e, at)
+	local w = e.w
+	local t = shut[way_key(m.block, w)]
+	if t ~= nil and os.clock() - t < Y.SHUT_FOR then
+		return nil
+	end
+	local a, b = m.rooms[from].middle, m.rooms[e.to].middle
+	local s = (at and w.at and gap(at, w.at) or 0) + 1
+	local down = (a and b and a.z and b.z) and a.z - b.z or 0
+	local drop = tonumber(w.drop) or 0
+	if drop > 0 then
+		if w.one_way and from ~= w.a then
+			return nil
+		elseif drop > Y.drop_most() then
+			return nil
+		end
+		s = s + 15 + drop * 3
+	end
+	if w.blocked then
+		if down < -1.5 then
+			return nil               -- (An opening overhead: no way up.)
+		elseif down > 1.5 then
+			if down > Y.drop_most() then
+				return nil
+			end
+			s = s + 60 + down * 3    -- (A pit in the floor.)
+		else
+			s = s + 250              -- (Something stands in it: the last thing tried.)
+		end
+	end
+	if w.door then
+		s = s + 10
+	end
+	return s
+end
+-- The way from one room to another over the map: { { way, from, to } ... }, or nil.
+function Y.route(m, from, to)
+	local best, prev, done = { [from] = 0 }, {}, {}
+	local at = { [from] = game.player.position }
+	local n = 0
+	while true do
+		local u, du = nil, math.huge
+		for id, d in pairs(best) do
+			if not done[id] and d < du then
+				u, du = id, d
+			end
+		end
+		if u == nil then
+			return nil
+		elseif u == to then
+			break
+		end
+		done[u] = true
+		n = n + 1
+		if n % 8 == 0 then
+			C.breathe(1)
+		end
+		for _, e in ipairs(m.ways[u] or {}) do
+			if not done[e.to] then
+				local c = cost(m, u, e, at[u])
+				if c ~= nil and du + c < (best[e.to] or math.huge) then
+					best[e.to], prev[e.to], at[e.to] = du + c, { way = e.w, from = u, to = e.to }, e.w.at or m.rooms[e.to].middle
+				end
+			end
+		end
+	end
+	local out, id = {}, to
+	while id ~= from do
+		table.insert(out, 1, prev[id])
+		id = prev[id].from
+	end
+	return out, best[to]
+end
+
+-- Past what's in the way -------------------------------------------------------------------------------
+
+local atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+local function face(to)
+	local p = game.player.position
+	local h = math.deg(atan2(to.x - p.x, to.y - p.y)) % 360
+	pcall(function() pawait(nav.face(h)) end)
+	return h
+end
+local function landed()
+	local z, since = nil, os.clock()
+	C.wait_for(function()
+		local p = game.player.position
+		if p == nil or z == nil or math.abs((p.z or 0) - z) > 0.3 then
+			z, since = p and p.z or nil, os.clock()
+		end
+		return os.clock() - since >= 0.5
+	end, 10)
+end
+-- Whether a portal stands where a run from here toward `to` would touch it.
+local function portal_ahead(to, most)
+	local p = game.player.position
+	local d = math.max(0.1, flat(p, to))
+	local ux, uy = (to.x - p.x) / d, (to.y - p.y) / d
+	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 25 }) end)
+	for _, o in ipairs(ok and list or {}) do
+		local q = o.position
+		if q ~= nil and block(q) == block(p) and math.abs((q.z or 0) - (p.z or 0)) < 4 then
+			local along = (q.x - p.x) * ux + (q.y - p.y) * uy
+			local off = math.abs((q.x - p.x) * uy - (q.y - p.y) * ux)
+			if along > -1 and along < most + 2 and off < 3 then
+				return o
+			end
+		end
+	end
+	return nil
+end
+local function walk(to, there)
+	local s = share()
+	local ok, r = K().walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false,
+		max_fall_health_share = s > 0 and s or nil })
+	return ok == true, tostring(r)
+end
+local function reachable(to)
+	local s = share()
+	local ok, plan = pawait(nav.plan({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false,
+		max_fall_health_share = s > 0 and s or nil }))
+	return ok == true and type(plan) == "table"
+end
+local function door_near(at)
+	local ok, list = pcall(function() return game.world:find({ class = "Door", within = 40, sort = "distance" }) end)
+	local best, bd = nil, 5
+	for _, o in ipairs(ok and list or {}) do
+		if o.position ~= nil and block(o.position) == block(at) and gap(o.position, at) < bd then
+			best, bd = o, gap(o.position, at)
+		end
+	end
+	return best
+end
+-- Opens a door you're by. Answers true once it's open, or false and why.
+function Y.open_door(d)
+	local id = d.id
+	local function open()
+		local ok, o = pcall(function() return game.world:get(id) end)
+		return not ok or o == nil or o.open == true
+	end
+	if open() then
+		return true
+	end
+	for try = 1, 2 do
+		pawait(act.use(id))
+		if C.wait_for(function() return open() or C.cancelled end, 3) and open() then
+			return true
+		end
+		if try == 1 then
+			local key, sure = key_for(d)
+			if key ~= nil then
+				C.info("The way: %s is locked; trying %s on it.", tostring(d.name or "a door"), tostring(key.name))
+				pawait(act.use_on(key.id, id))
+				C.wait_for(open, 3)
+				if open() then
+					return true
+				end
+			end
+			if key == nil then
+				break
+			end
+		end
+	end
+	return false, string.format("a locked door (%s)", tostring(d.name or "Door"))
+end
+-- Through one way, from the near side of it. Answers true once past, or false and what stopped you.
+function Y.pass(m, s, there)
+	local w, next_mid = s.way, m.rooms[s.to].middle
+	local at = w.at or next_mid
+	if at == nil then
+		return false, "a way with no place"
+	end
+	local z0 = game.player.position.z or 0
+	local function past()
+		local p = game.player.position
+		return Y.room_of(m, p) == s.to or (p ~= nil and (tonumber(w.drop) or 0) > 0 and (p.z or 0) < z0 - 2)
+	end
+	if w.door ~= nil or door_near(at) ~= nil then
+		local d = type(w.door) == "number" and select(2, pcall(function() return game.world:get(w.door) end)) or door_near(at)
+		if type(d) == "table" or type(d) == "userdata" then
+			if (d:distance() or 99) > 3 then
+				require("step").go(d.id, { portals = false, recalls = false, early = function() return (d:distance() or 99) <= 2.5 end })
+			end
+			local ok, why = Y.open_door(d)
+			if not ok then
+				return false, why
+			end
+			if next_mid ~= nil and walk(next_mid, there) then
+				return true
+			end
+		end
+	end
+	local aim = next_mid or at
+	if flat(game.player.position, aim) < 1 then
+		aim = at
+	end
+	if portal_ahead(aim, math.max(4, flat(game.player.position, aim))) ~= nil then
+		return false, "a portal stands in the way"
+	end
+	local down = next_mid ~= nil and (game.player.position.z or 0) - (next_mid.z or 0) or 0
+	if (tonumber(w.drop) or 0) > 1.5 or down > 1.5 then
+		if health() < 0.5 then
+			return false, "a drop, and you're under half health"
+		end
+		C.info("The way: down a drop of about %d m toward where it goes.", math.floor(math.max(tonumber(w.drop) or 0, down)))
+	end
+	for try = 1, 3 do
+		local p0 = game.player.position
+		face(try == 1 and flat(p0, at) > 1.5 and at or aim)
+		pcall(function() pawait(nav.motion("forward", try == 1 and 1500 or 1200)) end)
+		landed()
+		if past() then
+			return true
+		end
+		if gap(p0, game.player.position) < 1.5 then
+			local h = face(aim)
+			pcall(function() pawait(nav.jump({ ms = 400, heading = h, direction = "forward" })) end)
+			landed()
+			if past() then
+				return true
+			end
+		end
+		if C.cancelled or not C.alive() or (there ~= nil and there()) then
+			return false, "stopped"
+		end
+	end
+	return past(), w.blocked and "something standing in a doorway" or "a ledge that couldn't be stepped off"
+end
+
+-- To `goal` (a place inside the dungeon you're in), whatever it takes of the above. Inside a job (C.run). `there` ends it
+-- as soon as it answers true. Answers true, or false and what stopped it, in words.
+function Y.through(goal, there)
+	local began, last = os.clock(), "no way there"
+	if goal == nil or not indoors(goal) or block(goal) ~= block(game.player.position) then
+		return false, "not in the same dungeon"
+	end
+	local function done()
+		return there ~= nil and there() == true
+	end
+	local function over()
+		return C.cancelled or not C.alive() or block(game.player.position) ~= block(goal) or C.in_portal_space()
+	end
+	local m, why = Y.map()
+	if m == nil then
+		return false, "the dungeon's rooms aren't known (" .. tostring(why) .. ")"
+	end
+	local to = Y.room_of(m, goal)
+	if to == nil then
+		return false, "that spot isn't in any room of this dungeon"
+	end
+	local said, tried_door = false, nil
+	for _ = 1, Y.STEPS do
+		if done() then
+			return true
+		elseif over() then
+			return false, C.cancelled and "cancelled" or "stopped on the way"
+		elseif os.clock() - began > Y.MOST then
+			return false, last
+		end
+		local here = Y.room_of(m, game.player.position)
+		if here == nil then
+			return false, "which room you're in can't be told"
+		end
+		if here == to then
+			local ok, r = walk(goal, there)
+			if ok or done() then
+				return true
+			end
+			-- (In a doorway the game has you in the next room already: the door shut in front of you is still to be opened.)
+			local d = door_near(game.player.position)
+			if d == nil or d.open == true or tried_door == d.id then
+				return false, last ~= "no way there" and last or r
+			end
+			tried_door = d.id
+			local opened, w = Y.open_door(d)
+			if not opened then
+				return false, w
+			end
+			last = r
+			ok, r = walk(goal, there)
+			if ok or done() then
+				return true
+			end
+		end
+		local route = Y.route(m, here, to)
+		if route ~= nil and #route == 0 then
+			return false, last
+		elseif route == nil then
+			return false, last == "no way there" and Y.why_none(m, here, to) or last
+		end
+		if not said then
+			said = true
+			C.info("The way: Pyreal has none planned; finding one through the dungeon's rooms (%d).", #route)
+		end
+		-- As far along it as Pyreal's planner goes: the furthest room first, halving.
+		local lo, hi = 0, #route
+		local mid = m.rooms[route[hi].to].middle
+		if mid ~= nil and reachable(mid) then
+			lo = hi
+		else
+			while hi - lo > 1 do
+				local k = math.floor((lo + hi) / 2)
+				local q = m.rooms[route[k].to].middle
+				if q ~= nil and reachable(q) then
+					lo = k
+				else
+					hi = k
+				end
+			end
+		end
+		if done() then
+			return true
+		elseif over() then
+			return false, "stopped on the way"
+		end
+		local moved = true
+		if lo > 0 then
+			local ok, r = walk(m.rooms[route[lo].to].middle, there)
+			if done() then
+				return true
+			end
+			-- (A walk that stuck: what it stuck at is the way after the room it's in now.)
+			if not ok and Y.room_of(m, game.player.position) == here then
+				moved, last = false, "the walk stopped (" .. r .. ")"
+			end
+		end
+		here = Y.room_of(m, game.player.position)
+		if here ~= to then
+			-- The way on from the room you're in.
+			local s = nil
+			for _, x in ipairs(route) do
+				if x.from == here then
+					s = x
+				end
+			end
+			if s == nil and moved then
+				-- (Off the route: worked out anew from here.)
+				last = "off the way"
+			else
+				s = s or route[1]
+				-- Up to its edge first, by Pyreal's walk when it goes there.
+				if s.way.at ~= nil and gap(game.player.position, s.way.at) > 3 and reachable(s.way.at) then
+					walk(s.way.at, there)
+				end
+				if done() then
+					return true
+				elseif over() then
+					return false, "stopped on the way"
+				end
+				if Y.room_of(m, game.player.position) ~= s.to then
+					local ok, w = Y.pass(m, s, there)
+					if not ok and not done() then
+						if w == "stopped" then
+							return false, w
+						end
+						last = w or last
+						shut[way_key(m.block, s.way)] = os.clock()
+						pcall(function()
+							require("telemetry").event("way_shut", { block = string.format("%04X", m.block or 0), why = last,
+								drop = s.way.drop, blocked = s.way.blocked, door = s.way.door ~= nil })
+						end)
+						C.info("The way: couldn't get past %s; trying another.", last)
+					end
+				end
+			end
+		end
+	end
+	return done(), last
+end
+-- After a walk to `to` (a place, or an object's id) that Pyreal had no way for: through the dungeon as above, or, on the
+-- land with the place well below you, off the cliff toward it (when your setting allows falls). Answers true once there.
+function Y.past(to, there)
+	local p = to
+	if type(to) == "number" then
+		local ok, o = pcall(function() return game.world:get(to) end)
+		p = ok and o and o.position or nil
+	end
+	local here = game.player.position
+	if type(p) ~= "table" or here == nil then
+		return false, nil
+	end
+	if indoors(p) and indoors(here) and block(p) == block(here) then
+		return Y.through(p, there)
+	end
+	local a, b = K().meters(here), K().meters(p)
+	if not indoors(here) and not indoors(p) and share() > 0 and a ~= nil and b ~= nil and a.z ~= nil and b.z ~= nil
+		and b.z < a.z - 8 and flat(a, b) <= 600 then
+		return K().leap_toward(p, there) == true and there ~= nil and there() == true, "a cliff with no way down it"
+	end
+	return false, nil
+end
+-- Why the map has no way: with a longer drop allowed, or what was shut out.
+function Y.why_none(m, from, to)
+	local most, saved = Y.drop_most, share()
+	Y.drop_most = function() return 1000 end
+	local r = Y.route(m, from, to)
+	Y.drop_most = most
+	if r ~= nil then
+		local d = 0
+		for _, s in ipairs(r) do
+			local a, b = m.rooms[s.from].middle, m.rooms[s.to].middle
+			d = math.max(d, tonumber(s.way.drop) or 0, s.way.blocked and a and b and (a.z or 0) - (b.z or 0) or 0)
+		end
+		return string.format("the way there is down a %d m drop, more than your setting allows (Settings, \"Trips may jump down ledges that cost up to this much health\": %d%%)",
+			math.floor(d + 0.5), math.floor(saved * 100 + 0.5))
+	end
+	return "no room of this dungeon leads there from here"
+end
+function Y.forget()
+	shut = {}
+end
+C.on("session.login", Y.forget)
+
+return Y

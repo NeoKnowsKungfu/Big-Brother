@@ -1861,7 +1861,7 @@ local function rq_show_quest()
 	do
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		set("rq_script_words", "text", sc and string.format("Quest script: %d steps, at step %d. %s", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
+		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or "No quest script for this one yet.")
 		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
 		set("crier_quest_keep", "value", require("crier").keep_of(sc and sc.name or q.title))

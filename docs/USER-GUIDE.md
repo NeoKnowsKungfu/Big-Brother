@@ -986,6 +986,15 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   same way: hunting switched off or left paused partway is turned back on in about 3 seconds. It stays off when you press
   Stop Hunting, Stop Monitor or Cancel All, when Tank stops for a reason of its own (a full pack, no components), or when
   you're no longer where the fight is.
+- **Where to go.** Every hunting step, in every quest, daily and loop, looks its place up the same way: spots you saved,
+  then where Big Brother has seen the monster in the game, then the game's own data. If a place can't be got to, up to
+  two others its monsters are known at are tried.
+- **Getting there.** When Pyreal has no way planned inside a dungeon, Big Brother works one out over the dungeon's rooms:
+  doors are opened (with a key of yours when locked), ledges and pits taken as far as Settings' "Trips may jump down
+  ledges that cost up to this much health" allows, and another way round tried when one is shut. What stopped it is said.
+- **Big Brother can do it** (the Quests tab's Show list): the quests with steps to run. Most were worked out from the
+  wiki's walkthroughs and the game's data and say "not tried yet" until they have finished once for you; until then
+  nothing runs them by itself. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
   Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.

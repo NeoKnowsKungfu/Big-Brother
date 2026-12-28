@@ -1,0 +1,1287 @@
+# From the ACEmulator world data (AGPL-3.0), by tools/mkworld.py.
+1st locked gate key	Gate Guardian		00E5059E 70 -89.8 -24
+27th anniversary night club ticket		33D90012 59.3 35.4 0;8090000D 37.5 109 124;BC9F003C 180 84 0;E74E0013 60 60 32	
+2nd locked gate key	Gate Guardian		00E50434 70 -270 -42
+3rd locked gate key	Gate Guardian		00E5037D 20 -420 -48
+4th locked gate key	Gate Guardian		00E50317 80 -229.2 -54
+5th locked gate key	Gate Guardian		00E5027F 100 -338.9 -66
+a huge lump of coal	Abominable Snowman		596B0101 96.5 -13.9 0;596B0104 96.5 -83.9 0;596B010D 106.5 -163.9 0;586C033C 113.7 0 -30;586C033D 106.8 -10 -30;586C034F 130 0 -30;586C035F 137.2 -10 -30;57560283 76.6 -53.9 36;57560288 86.2 -46.4 36;5756028B 98.3 -46.4 36;57560290 114 -54.2 36;58660108 10 -23.3 0;5866010C 16.7 -10 0;58660115 30 -10 0;5866011E 40 -23.4 0;58670105 176 -72.4 -78;58670107 176 -92.3 -78;586B0101 197 -12.5 -59.9;586B0105 207 -1 -59.9;586B010D 220 -12.5 -59.9;58700109 6.2 -113.2 -12;58700112 16.7 -123.7 -12;58700118 30 -123.7 -12;5870011C 43.7 -113.3 -12;58750260 527.2 -174.4 0;58750262 527.2 -186.4 0
+a letter from the heart		0032022E 17.8 -19.2 30	
+a warning		003E01D3 141 -236.7 -30	
+a'nekshay token	Bak'tshay Lady;Bak'tshay Servant;Burning Sands Golem;Dust Golem;Guardian Armoredillo;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier	A9B2001C 73.6 83.3 97.5;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20	594E01CE 130 0 -78;594E01D7 130 -20 -78;594E01DF 130 -40 -78;594E01E6 140 -10 -78;594E01EE 140 -30 -78;594E01F6 150 0 -78;594E01FF 150 -20 -78;594E0204 150 -40 -78;57560122 1.3 -62.8 0;57560124 7.2 -47.5 0;5756012E 29.6 -76.5 0;57560130 37.9 -31.7 0;57560139 49.7 -49.6 0;5756013A 53.4 -72.8 0;57560148 65.1 -80.1 0;5756015D 100.6 -71.8 1.8;57600100 -0.8 -158 -18;57600101 -3.5 -173.7 -18;5760010A 7.8 -167.6 -18;5760010B 13.4 -180.4 -18;57600113 10.3 -251.9 -18;57600115 20 -120 -18;57600135 29 -144.2 -18;5760013F 27.3 -250.2 -18;595E0120 330 -160 -12;595E012B 340 -200 -12;595E012C 350 -140 -12;595E0144 410 -210 -12;595E0154 450 -140 -12;595E015E 460 -200 -12;595E0161 470 -160 -12;595E01B0 70 -40 0;58660110 24.8 -110 0;58660113 24.5 -144.5 0;5866012A 145.3 -95.4 0;5866012C 153.7 -223.5 0;5866012E 153.9 -238.1 0;58660138 168.3 -30 0;5866014A 169.6 -223.3 0;5866014C 168.7 -238.9 0;8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8766001B 91.7 58 52.3;8766001C 76.6 91.8 65.3;87660026 114.8 126.1 65.3;8766002A 142.4 33.9 43.6;87660034 161.4 95.5 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8765001E 88.5 125.4 63.3;87650029 135.8 20.4 66.3;8765002C 133.7 79.5 66.3;8765002E 132 128.1 63.3;87650033 162.5 59.1 66.3;586501F8 290 -290 -6;5865021F 310 -300 -6;5865028B 380 -350 -6;586502B3 415.3 -290.9 -6.1;586502BF 30 -100 0;586502D5 50 -100 0
+abayar's research notes	Fiun Abayar		
+abhorrent eater jaw	Abhorrent Eater		02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D4012A 76.6 -99.8 -96
+academy token	Sparring Golem		
+ace of eyes	DeathTail	00EA0138 120 -50 -78	
+ace of hands	DeathTail	00EA0138 120 -50 -78	
+acid axe		84930113 156.6 137.1 223.2	
+acolyte herren's key	Acolyte Herren		
+adherent's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+adjanite gem		02C10112 37 -36.4 -6	
+aerbax mask shard		2F2F0033 144 62.8 146.1	
+aerfalle's embossed token		B5F00111 140.1 -96.7 -81.2	
+aerfalle's ornate token		01F5016C 113 -94 -30	
+aerfalle's token		01F5016C 107 -94 -30	
+aetherium core fragment	Iron Blade Lieutenant		
+aetherium power core	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight;Invading Silver Scope Phalanx		
+aetherium vault key	Apostate Nexus Master		7F02019E 10.3 -111.1 6
+aetherium-infused gear	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Commander;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight		
+aged legendary key	Frozen Wight Archer;Frozen Wight Sorcerer	A9B2001C 73.6 83.3 97.5;7E640114 108 99.7 15.2;DB540105 103.3 128.3 25.6	77E80023 115.2 59.1 130.4;77E80027 100.1 149.8 137.1;77E8002A 129.9 43.5 130.4;77E8002B 141.9 68.3 130.4;77E8002C 130 72.7 130.4;77E7000F 45.6 149.6 106;77E7000F 47.7 144.8 121.7;77E70010 40.2 170 111.1;77E70018 53.2 169 111.1;93020135 2.7 -78.3 0;93020137 -1.1 -97.8 0;93020141 41.4 -110.7 0;93020195 151.8 -131.6 0;930201BC 160 -107.7 6;930201C2 180.1 -101.2 6
+aggregate crystalline shard	Aggregate Crystalline Wisp		
+aigonne's key	Archmage Aigonne		
+alb'arean ore		8954010E -60.1 254.1 -121.6;89540110 -57.7 237.1 -121.6;89540114 -63.5 215.7 -121.6	
+alchemist's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+aleesa's longbow	Aleesa Stateler		
+alizari's encoded notes	Master Alizari		
+aluvian leg	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+amulet of t'thuun		00DE0109 110 -100 -35	
+ancient arbalest		01910151 116.5 -6.5 -60	
+ancient bone		00D10D19 72.6 -63.1 -6;00D10D6A 79.7 -226.3 -6;00D10EAB 162.5 -272.1 -6	
+ancient crest	Orisis		
+ancient discoveries		015F0165 53.5 -152 -30	
+ancient dusty key	Dust Guardian		
+ancient empyrean trinket	Abhorrent Eater;Blight Rat;Gotrok Juggernaut;Gotrok Titan;Invading Bronze Gauntlet Phalanx;Invading Copper Cog Phalanx;Invading Iron Blade Phalanx;Invading Silver Scope Phalanx;Maniacal Fiun;Raven Hunter;Repugnant Eater;Ruschk Camp Leader	018A012E 119.9 -96.4 -12;7E64011E 115.5 108 15.2;A9B20117 84 83 97.5;DB540102 112 132 19.5	00480108 89.5 -190.4 -24;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;00480150 19.2 -129.7 -18;00480154 15.8 -170.1 -18;0048015B 30.5 -90.1 -18;0048015D 30.3 -110.1 -18;02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;017F0102 9.2 -264.5 0.1;017F011F 50 -255.1 0.1;017F012B 68.2 -259.9 0;017F0133 90 -240 0;017F0134 88.3 -280.2 0;017F0145 133.6 -259.5 0;017F0150 170.2 -272.7 0;017F015C 190.9 -294.2 0;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;01E4015A 22.5 -7.4 -12;01E40162 17.2 -29.9 -12;01E40176 42.1 -51.7 -12;01E4017A 50.1 -2.6 -12;01E40183 50.4 -26.7 -12;01E40190 30 -15.7 -6;01E401A3 8.4 -22.9 0;01E401A6 9.1 -51.8 0;0074013A 15.5 0.2 -107.9;0074014F 69 -59.8 -107.9;00740175 66.6 0.6 -95.9;0074017F 74.5 -30.1 -95.9;007401BA 50.5 -95.1 -89.9;007401C2 65.4 -81.1 -89.9;007401E2 69.7 -108.1 -83.9;007401F6 25.2 -49.8 -77.9;001D0100 52.5 -152.2 0;001D0106 70.3 -159.8 0;001D0111 89.7 -187.2 0;001D0128 157.6 -80.5 0;001D014A 199.9 -143.4 0;001D0194 182.7 -150.1 6;001D01AB 218.3 -149 6;001D01AD 219.3 -168.2 6;21720022 108.3 35.6 165;21720108 69.9 158.9 114.4;2172011B 96 81.7 114.4;21720122 169.6 118.2 114.4;21720134 52.7 176.5 126.4;21720148 92.3 97 126.4;21720156 104.2 86.4 126.4;2172015A 37.7 157.1 132.4
+ancient falatacot symbol	Izexi		
+ancient falatacot tome of light	Kathirik		
+ancient falatacot trinket	Aqueous Golem;Benek Niffis;Black Coral Golem;Blighted Grimy Moarsman;Blighted Verdant Moarsman;Brood Mother;Degenerate Mukkir;Degenerate Shadow;Depraved Mukkir;Depraved Shadow;Falatacot Consort;Fractured Glacial Golem	A9B2001C 73.6 83.3 97.5;00CE0104 60 -40 -24;00CE010E 90 -70 -24;00CE0115 114.4 -173.3 -23.9;00E5026B 90 -338 -65.9;00E5028B 110 -338 -65.9;00E502DD 45 -367.5 -53.9;006C013C 10.3 -190.8 -18;006C01B6 199.7 -19.8 -18;006C0212 220.3 -170.2 -18;018A012E 119.9 -96.4 -12;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2	00C60100 64.6 -131.9 -66;00C60102 61.7 -159.9 -66;00C60111 88.5 -80.3 -66;00C6011E 98.6 -70.1 -66;00C60127 97.9 -159.3 -66;00C6012C 108.3 -87.6 -66;00C60134 118.1 -49.9 -66;00C6013C 118.7 -68.8 -66;00C50100 64.6 -131.9 -66;00C50102 61.7 -159.9 -66;00C50111 88.5 -80.3 -66;00C5011E 98.6 -70.1 -66;00C50127 97.9 -159.3 -66;00C5012C 108.3 -87.6 -66;00C50134 118.1 -49.9 -66;00C5013C 118.7 -68.8 -66;57650101 38.9 -112.2 -59.9;57650103 46.7 -98.4 -59.9;57650107 61 -112.3 -59.9;57650115 40 -160.1 -35.9;57650117 39.9 -178.9 -35.9;57650119 50 -169.9 -35.9;5765011D 60.1 -160 -35.9;5765011F 60.1 -179.3 -35.9;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;007501B2 40.7 -100 -89.9;007501C3 19.8 -67.4 -83.9;007501E0 69.6 -104.4 -83.9;00750210 49.9 -89.4 -77.9;00750219 60 -53.4 -77.9;0075021F 59.8 -72.3 -77.9;0075022B 67.4 -39.4 -77.9;00750251 87.7 -70.1 -77.9;21720022 108.3 35.6 165;21720108 69.9 158.9 114.4;2172011B 96 81.7 114.4;21720122 169.6 118.2 114.4;21720134 52.7 176.5 126.4;21720148 92.3 97 126.4;21720156 104.2 86.4 126.4;2172015A 37.7 157.1 132.4;007601C3 19.8 -67.4 -84;00760210 49.9 -89.4 -78;00760219 60 -53.4 -78;00760224 60.2 -103.8 -78;0076022B 72.1 -38.3 -78;00760251 91.2 -71.7 -78;00760278 97.9 -101.3 -78;0076028B 20.2 -31 -66
+ancient goblet		0050018C 88 -688 1.6	
+ancient goblet		0050018C 88 -692 1.6	
+ancient goblet		0050018C 90 -690 1.6	
+ancient goblet		0050018C 92 -688 1.6	
+ancient goblet		0050018C 92 -692 1.6	
+ancient goblet		0050018E 88 -708 1.5	
+ancient goblet		0050018E 88 -712 1.5	
+ancient goblet		0050018E 90 -710 1.5	
+ancient goblet		0050018E 92 -708 1.5	
+ancient goblet		0050018E 92 -712 1.5	
+ancient mhoire coin	Corrupted Dread;Corrupted Pyre Oak;DeathTail;Lady Tairla Mhoire;Lord Cynreft Mhoire;Noble Remains;Pyre Champion;Pyre Minion;Pyre Skeleton;Shade of Lord Rytheran;Spectral Dread;Wight	00E70285 80 -84.1 48;00E7028C 100 -84.1 48;A9B2001C 73.6 83.3 97.5;472C001D 75.5 108.8 6;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;00EA0138 120 -50 -78	482E0007 12 159.2 7;482E0008 9 181 19.2;482E0009 26.4 22.2 9.9;482E000A 35.8 35.9 14.1;482E000A 48 47.7 10.1;482E000B 36 59.9 14.1;482E000C 36.1 83.9 14.1;482E000C 47.3 88.3 10.1;482D0003 19.8 54.7 12.1;482D0008 7.1 181.9 6.6;482D000B 31.6 51 6.1;482D000C 35 92.6 7.8;482D000E 37 133.1 6.1;482D0010 28.2 186.8 7.6;482D0011 65.3 5.8 12.1;482D0013 59.9 60 10.1;472C0002 20 28.7 3.2;472C000B 44.8 63.2 8.1;472C000C 28.5 79.1 8.1;472C0013 55.2 52.1 7.5;472C0014 55.5 82.1 7.4;472C0014 69.1 74.9 6.3;472C001C 84.5 84.7 10.1;472C0025 115 116.1 7.6;472D014A 152 161.5 -13.6;472D014E 161.9 209.4 -13.6;472D014F 163.1 179.7 -13.6;472D0150 161.7 149.1 -13.6;472D0159 172.3 191.5 -13.6;472D0160 174.2 139.4 -13.6;472D0161 183.3 208.9 -13.6;472D0174 182.2 151 -13.6;462E001D 88 97.8 0.1;462E0022 110.1 45.9 0.1;462E0026 118.2 128.2 1.9;462E002A 120.4 26.1 0.1;462E0035 157.6 118.3 4.6;462E003B 171.8 62.7 1.7;462E003E 176.6 135 3.1;452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;462F0021 106.6 15.7 228.8;482C0008 18.9 175.5 7.9
+ancient necklace		005001E1 468 -278 1.5	
+ancient necklace		005001E1 468 -282 1.5	
+ancient necklace		005001E1 470 -280 1.5	
+ancient necklace		005001E1 472 -278 1.5	
+ancient necklace		005001E1 472 -282 1.5	
+ancient necklace		005001EC 488 -278 1.5	
+ancient necklace		005001EC 488 -282 1.5	
+ancient necklace		005001EC 490 -280 1.5	
+ancient necklace		005001EC 492 -278 1.5	
+ancient necklace		005001EC 492 -282 1.5	
+ancient pyreal dagger		01360184 112.1 -190.4 -41.9	
+ancient ring		005002A0 248 -398 7.5	
+ancient ring		005002A0 248 -402 7.5	
+ancient ring		005002A0 250 -400 7.5	
+ancient ring		005002A0 252 -398 7.5	
+ancient ring		005002A0 252 -402 7.5	
+ancient ring		005002A2 248 -418 7.5	
+ancient ring		005002A2 248 -422 7.5	
+ancient ring		005002A2 250 -420 7.5	
+ancient ring		005002A2 252 -418 7.5	
+ancient ring		005002A2 252 -422 7.5	
+ancient shard of metal		013B010C 127.2 -13 -78	
+anemic atlatl	Withered Raider Prefect		00170109 6.5 -20 -24
+antiquated compass		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225;070F0103 133.3 88.3 179	
+apostate citadel barracks key	Gotrok Mining Foreman		
+apostate citadel headquarters key	Hea Apostate Warlord		
+apostate excavation laboratory key	Apostate Excavation Foreman		
+apostate master's broken mask	Apostate Nexus Master		7F02019E 10.3 -111.1 6
+apostate message shard		2176017C 86.6 110.3 102.4	
+apostate message shard	Apostate Master		
+apostate overseer's mask	Apostate Overseer		
+arena 10		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 11		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 12		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 13		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 14		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 15		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 16		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 17		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 18		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 2		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 3		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 4		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 5		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 6		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 7		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 8		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+arena 9		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+armored sclavus head	Afessa Sclavus Soldier;Sclavus Acolyte of T'thuun;Siessa Sclavus Soldier		00BA0145 60 -40 -24;00BA015D 90 -20 -24;00BA015F 90 -50 -24;00BA016D 100 -40 -24;00BA0172 100.2 -76 -24;00BA024E 90.1 -24.8 -12;00BA0254 100 -10 -12;00BA0262 110 -23.1 -12;F732002E 136 129.2 84.9;F833001D 95.8 96.6 80;00BB0148 40 -10 -30;00BB0155 70 -90 -30;00BB0163 140 -120 -30;00BB0182 0 -53.1 -18;00BB0189 0 -120 -18;00BB0195 10 -100 -18;00BB019B 20 -70 -18;00BB01A6 40.2 -59.7 -18;C4F20330 213.8 135.4 -22;C4F2033A 181.1 112.5 -22;C4F2033C 211.1 119.5 -22;C4F20349 200.7 101.9 -22;C4F20372 143.4 183.8 -16;C4F2038B 171.2 178.9 -16;C4F203A9 160 158.5 -16;C4F203AF 136 143.3 -16;CAEC0152 112.3 29.1 70;CAEC0154 110.3 43.4 70;CAEC015E 79.2 11.1 70;CAEC0160 79.8 23.1 70;CAEC0181 92.6 46.8 76;CAEC01D0 82 26.1 82;CAEC01D5 72.1 13.7 82;CAEC01E1 53.9 6.1 88;F83B0119 188.6 50.6 -40.5;F83B012C 223.4 124.1 -34.5;F83B0136 244.7 94.1 -34.5;F83B0152 225.5 44.5 -34.5;F83B0173 195.2 141.9 -25.8;F83B018C 181.9 104.3 -22.4
+armored sclavus head	Sclavus Acolyte of T'thuun		00BA0107 10 -30 -24;00BA010D 10 -90 -24;00BA012C 40 -40 -24;C4F201A4 207.3 179.7 -40;C4F201C4 166.9 139.2 -40;C4F201C9 199.9 137.9 -40;C4F201D5 199.7 123 -40;C4F201DE 200.7 101.9 -40;C4F20225 149.9 139.5 -34;C4F20236 218.7 163.3 -34;C4F20249 183.5 126.4 -34
+armored sclavus head	Sclavus Acolyte of T'thuun;Sclavus Neophyte		584E0140 160 -26.7 -11.9;584E0151 222.2 -2.2 -11.9;584E0154 222.1 -42.2 -11.9;584E015D 237.7 -2.2 -11.9;584E015F 237.7 -17.8 -11.9;584E0160 237.9 -42.2 -11.9;584E0162 237.8 -57.8 -11.9;584E016E 289.9 -29.9 -11.9;C4F20005 9.2 114.2 2.3;C4F20008 8.1 180.8 5.8;C4F2000B 46.6 58.7 2.7;C4F2000C 32.1 80.6 2.1;C4F2000F 46.7 155.9 21.9;C4F20016 60 143.4 22.4;C4F20018 59.7 169.3 21.9;C4F20019 76.4 12.4 8.3;00BA0103 1.1 -118 -24;00BA011A 19 -119.4 -24;F83B0118 173.1 69.7 -40.5
+armored tusker tusk	Armored Tusker		5948010D 59.9 -21.1 -12;59480128 80 -20 -12
+armoredillo key		004A0102 40 -30 -6	
+armory key		00BB0271 16.7 -123.3 -12	
+arrival chamber key	Apostate Reaving Master		
+arrogant penguin beak	Arrogant Penguin		
+artificer's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+artist's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+ashbane		01F5016C 107 -94 -30	
+assailer tusk	Assailer		5A490100 63.7 -44.3 -17.9
+aste soul renderer's key	Aste Soul Renderer		
+asteliary crafter's message shard	The Crafter		
+asteliary orb	The Crafter		
+attunement crystal		7E02015E 8.6 -107.5 6.2	
+attunement device bolt		F65D01F4 104.3 16.7 14.8	
+attunement device gear		F75B0118 112.5 80.8 70.8	
+attunement device spring		F85C0163 68.4 -1.5 -3.2	
+augmentation		027D0275 6 -73.3 0	
+augmented ice shard	Ruschk Crypt Guardian;Ruschk Grave Keeper;Vile Ruschk		
+aurulent key	High Priestess Xik Minru		
+avoren's skull	Thief of Dreams		
+axe of korogaith	Shadow Phantom		00450110 39.6 -30 -12
+azaxis token	Azaxis		
+azure key	Oggma		
+barbaric mukkir nest-lord's head	Barbaric Mukkir Nest-lord		
+barbed fletching tool	Mausoleum Guardian		
+barren bow	Withered Banderling Hierophant		1A13003C 183.4 86.2 0
+bastion of tukal		009F0166 99.2 -91.5 -41	
+battle lord gregor's mnemosyne	Battle Lord Gregor		
+bellows	Thieving Thrungus		
+ben ten's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+black glass array		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+black skull of xikma		00EF011D 52.2 -122.3 -42	
+black spear ice totem		004F0114 39.4 -109.6 -83.9	
+black water key	Black Water Gatekeeper		
+black water watcher's shard	Watcher of the Black Water		
+blacksmithing chest key	Ruschk Camp Leader		3DE80101 40.4 132.1 -0.3
+blank augmentation gem	Sir Bellas		
+blazing shard	Blazing Crystal		
+blight lictor's head	Blight Lictor		
+blight rat key	Large Blight Rat		
+blood fang jewel		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+blood of t'thuun		00DE0115 129.7 -99.9 -35	
+bloodmouth maw	Bloodmouth Remoran		
+bloodroot vine		315002DA 34.9 184.7 -53.5;315002EF 51.6 178.7 -53.5;315002FF 75.7 179 -53.5	
+blue blood gem fragment	Blood Golem		
+blue burning mushroom		00D40107 64.1 -220 -29.9;00D40414 1.4 -85.4 -11.9;00D4041A 11.8 -205.2 -11.9	
+blue coral	Guardian Blue Coral Golem		
+blue empyrean ring		00AF0110 26.4 -10 0	
+blue face paint recipe	Storage Crate		
+blue glow mushroom		00D20107 64.1 -220 -29.9;00D20414 1.4 -85.4 -11.9;00D2041A 11.8 -205.2 -11.9	
+blue jewel	Apostate Virindi Aggressor;Singular Virindi Servant;Vibrant Virindi Energy Cluster;Virindi Adjudicator;Virindi Consul;Virindi Desecrator;Virindi Director;Virindi Executor;Virindi Master;Virindi Observer;Virindi Paradox;Virindi Preceptor		01A60105 9.1 -67.9 -12;01A6010C 8.6 -100.4 -12;01A60110 17.3 -39.8 -12;01A60128 29.4 -92.6 -12;01A6012A 32.9 -112.5 -12;01A60132 48.1 -97.5 -12;01A60133 47.5 -113.2 -12;01A6013E 70.3 -93 -12;19360022 100.1 35.2 0;19360114 100.3 68 -83.2;1936011C 123.3 88.2 -83.2;1936016E 159.9 -56.2 -71.2;19360173 85.2 99.2 -65.2;193601A3 101.1 88.2 -59.2;193601DE 133.2 82.4 -53.2;193601FA 135.1 47.7 -53.2;5C4B0110 58.4 -109.6 -42;5C4B0112 69.9 -115.1 -42;5C4B0116 70 -140 -42;5C4B0134 89.9 -193.4 -42;5C4B0136 91.2 -214.4 -42;5C4B0145 10.8 -42 -30;5C4B0154 33.1 -67.7 -30;5C4B0156 40 -50 -30;02910116 341.7 -359.1 -24;02910133 43.5 -144 -18;02910138 38.3 -200.3 -18;0291014F 60 -183.6 -18;0291015D 60 -216.1 -18;0291015E 60.8 -240.6 -18;02910176 89.1 -168.9 -18;02910183 93.3 -250.2 -18;95E90003 3.8 70.1 60.5;95E90005 14.3 116.7 58.7;95E90009 26.6 22.2 71.2;95E9000F 43.2 148 68.5;95E90011 64.9 14.1 61.8;95E90014 49.2 93.4 72.1;95E90014 59.3 75.2 72.3;95E90015 52.9 115.3 72.4;152D000D 36.4 100 22.5;152D0011 53.8 17.8 28.9;152D0013 55.6 71.6 29.9;152D0015 66.2 112.9 32.3;152D0017 55.5 146.4 14.2;152D0019 90.3 10 43;152D001A 80.9 41.3 41;152D001E 88.1 122.7 39.4;00C90100 3.7 -23.3 -5.9;00C90102 4.3 -36.4 -5.9;00C9010F 17.7 -23.6 -5.9;00C90111 17.5 -37.2 -5.9;00C90116 80.3 -208.6 -5.9;00C9011B 89.8 -200 -5.9;00C90120 100.3 -189.4 -5.9;00C9012C 109.9 -200.1 -5.9;01400100 4.3 -40.2 -54;01400111 20 -30 -54;01400119 20 -50 -54;0140011F 32.3 -19.6 -54;01400126 30 -60 -54;01400129 39.8 -4.3 -54;0140013D 40.2 -75.7 -54;0140013F 46.5 -19.9 -54
+blue society band		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+bolt of velvet		009F0138 82.8 -87.8 -42	
+bone fragment from shikken moriyaki	Shikken Moriyaki		
+bonecrunch's chest key	Bonecrunch		
+bonecrunch's hammer		00EE0121 196.1 -106 -36	
+boney lump of flesh	Shadow Cyst		0B0C0103 108.3 156.1 278.7
+book	Geraine	93020157 90.2 -9.8 0.1	93020161 99.6 -10.5 0
+breastplate of grace		C95B0131 116.5 56.8 13.2	
+breastplate of power		C95B0131 116.5 56.8 13.2	
+breastplate of splendor		C95B0131 116.5 56.8 13.2	
+brewmaster's back cover		000201A0 73.7 -100.1 -6	
+brewmaster's front cover		00010224 60.3 -67.9 -24	
+brewmaster's pages		01EB0210 80 -199.9 -29	
+brilliant shard	Brilliant Crystal	003B0237 421.6 -212 -30	
+brogord's axe		0162018C 89.6 -162.3 6	
+broken shield		56520102 61.2 -123.3 -102;56520104 60.3 -136.2 -102;5652010A 72.8 -132.6 -101.9	
+broken stone tablet	Cracked Stone Tablet		
+broken virindi desecrator mask	Apostate Virindi Aggressor;Virindi Desecrator;Virindi Subjugator		152D000D 36.4 100 22.5;152D0011 53.8 17.8 28.9;152D0013 55.6 71.6 29.9;152D0015 66.2 112.9 32.3;152D0017 55.5 146.4 14.2;152D0019 90.3 10 43;152D001A 80.9 41.3 41;152D001E 88.1 122.7 39.4;00C90100 3.7 -23.3 -5.9;00C90102 4.3 -36.4 -5.9;00C9010F 17.7 -23.6 -5.9;00C90111 17.5 -37.2 -5.9;00C90116 80.3 -208.6 -5.9;00C9011B 89.8 -200 -5.9;00C90120 100.3 -189.4 -5.9;00C9012C 109.9 -200.1 -5.9;19360022 100.1 35.2 0;19360114 100.3 68 -83.2;1936016E 159.9 -56.2 -71.2;19360173 85.2 99.2 -65.2;193603C9 69.6 15.2 -29.2;19360404 143.5 39 -29.2;19360419 143.5 27 -29.2;19360459 143.5 5.2 -23.2;00ED0148 70.7 -230 -12;00ED0184 130 -45.4 -12;00ED0196 146.5 -12.4 -12;00ED0198 154.8 -27.9 -12;00ED01A9 149.3 -90.1 -12;00ED01B6 160.3 -70.3 -12;00ED01CD 182.6 -19.9 -12;00ED01CF 180 -100.5 -12;00A4011A 70 -120 -36;00A401CD 79.1 -70 -18;00A40230 52.7 -10 -12;00A4024B 70 -90 -12;00A402E3 20 -40 12;00A402FA 30 -90 12;00A402FF 30 -114.9 12;00A4030C 38.7 -43.8 12;00060201 55.2 -94.8 18.1;00060222 72.2 -98.4 18;00060260 95.9 -147.2 18;000602E3 80 -216 24;000602F4 92.6 -205.7 24;0006034A 60 -40 30;0006034C 60 -60 30;F1730001 17.9 16.7 36.9;00A10100 47.6 -59 -24;00A10104 71.5 -1.6 -18;00A10106 72 -15.3 -18;00A10107 69.9 -58.8 -18;00A10108 70.6 -70.9 -18;00A10133 119.7 -51.6 -18;00A1013C 137.7 -30.8 -18;00A10141 139.8 -46.3 -18
+brown society locket		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+burning veil		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+burnja token	Captain Burnja		
+burnja's board with nails	Captain Burnja		
+butterscotch suckling	Stalking Margul		0C090000 85.4 77.9 62.5;0C090000 95.9 83.2 94.8;0C090000 152.8 83.2 94.8;0D090000 3.5 79.3 64;0D090000 11.4 83.8 93.9;0A09003C 178.4 94 60;05030000 85.2 33.9 233.8;08060025 102.1 111.2 62;08060025 114.1 117.9 62;6548018C 77 -96.7 -12;65480307 92.3 -120.4 12;6548030C 100.1 -110.1 12;6548031B 79.5 -19.4 12;6548036B 101 -140.9 12
+caliginous aegis	Archon Traesis		
+candy corn	Harvest Reaper;Pumpkin Kin		
+carapace shard	Paradox-touched Olthoi Queen		
+carefully rolled scroll		77E7017D 51.5 -81.5 101.9	
+carpenter wasp wing	Carpenter Wasp		
+cartilage of old scratchy	Old Scratchy		
+castle pietrus log book		4198011D 152.1 81.9 140.1	
+cave penguin egg	Cave Penguin		
+celestial hand breastplate	Captain Donnarion		
+celestial hand gauntlets	Captain Donnarion		
+celestial hand girth	Captain Donnarion		
+celestial hand greaves	Captain Donnarion		
+celestial hand pauldrons	Captain Donnarion		
+celestial hand sollerets	Captain Donnarion		
+celestial hand supplies		400C0023 108.3 70.5 0.1	
+celestial hand supply cage key	Master Soldier		400C0023 104 66.8 0
+celestial hand tassets	Captain Donnarion		
+celestial hand vambraces	Captain Donnarion		
+cell key	Heavy Drudge Prowler		
+cellar key		76E901C2 156.2 280.3 94.8	
+chalice of morkindmity		009F013A 80 -102.6 -41	
+chapterhouse chamberlain's key	Whispering Blade Chamberlain		
+chef's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+chilled key	Burning Sands Guardian		
+chipped key	Ensorcelled Weapon		586301D4 80 -30 -29.9
+chipped message shard		58700113 27.4 -45.9 -11.1	
+chocolate gromnie	Harvest Reaper		
+chorizite pea		009F0143 87.8 -69 -42	
+citadel valley		5744015A 102.5 -7.3 -18	
+citadel valley		5844015A 102.7 -7.8 -18	
+citadel valley		5944015A 102.4 -7.3 -18	
+citadel valley		5A44015A 103 -6.7 -18	
+claw of the hopeslayer	Shade of Bael'Zharon		
+coalesced mana	Captain Argenne;Captain Ramelle		
+coat of darkness	The Unknown Warrior	7E040259 7.3 -75.7 -5.1	
+coded tanada scroll	Tanada Nanjou Jogensha		
+colored egg		00AF0165 291.6 -39.8 0.1	
+colosseum coin		A9B2001C 73.6 83.3 97.5;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20	
+contact instructions	Adept of Lightning;Bandit;Bandit Lord;Bandit Mage;Bandit Mana Hunter;Bandit Mana Hunter Boss;Brigand;Cutthroat;Mercenary;Royal Thaumaturge;Sawato Bandit;Sir Bellas		00480108 89.5 -190.4 -24;00480150 19.2 -129.7 -18;00480154 15.8 -170.1 -18;0048015B 30.5 -90.1 -18;0048015D 30.3 -110.1 -18;00480196 45.8 -119.8 -18;004801A5 50.4 -203.9 -18;004801B5 59.7 -130.8 -18;001E0126 468.6 -373 -18;001E0129 467.7 -401.6 -18;001E0130 480 -80 -18;001E0137 477.9 -97.8 -18;001E0145 479.7 -243 -18;001E0166 111 -282.1 -12;001E0168 119.7 -249.7 -12;001E017D 180 -250 -12;01E40105 24.9 -30.2 -24;01E4010B 38.3 -28.8 -24;01E4010E 52.8 -29.5 -24;01E4010F 1.2 -19.7 -18;01E4015A 22.5 -7.4 -12;01E40162 19 -32.5 -12;01E40176 40.6 -45.6 -12;01E40179 50 -0 -12;001A0103 230.3 -278.5 -12;001A012A 269.7 -279.5 -12;001A012E 206.9 -357.9 -6;001A013A 243.2 -160.2 -6;001A014D 249.4 -135.5 -6;001A0151 248.1 -208.3 -6;001A0162 256.6 -160.1 -6;001A0173 281.7 -350.8 -6;00180100 2.6 -280.8 -24;0018012A 88.1 -79.6 -6;00180146 88.7 -240 -6;00180148 87.6 -262.3 -6;00180164 139.5 -262.9 -6;00180166 139.4 -277 -6;0018016D 32.4 -145 0;0018017A 63.8 -319.9 0;00190114 78.1 -120.4 6;00190116 78.1 -138.8 6;00190167 103.4 -119.9 6;00190169 101.9 -139.2 6;0019018F 143 -938.8 6;0019019C 151 -950.3 6;001901CC 81.4 -309.8 12;001901FA 89 -293.2 12;41980029 137.8 5.8 140;4198002B 141.7 49 140;4198002E 143 135.8 140;4198002F 143.6 148.5 140;41980031 150.3 5.6 140;41980035 144.5 117.7 140;41980035 154.1 108.2 140;41980037 158.2 166.7 140;00430109 23.2 -350 -18;0043010F 25.2 -362.8 -18;0043011E 45.3 -362 -18;00430129 68.9 -338.6 -18;0043012A 67.6 -378.8 -18;0043012B 72.3 -391.1 -18;0043012C 78.9 -330.7 -18;00430138 111.1 -402.6 -18
+converter's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+copper invader lord helm	Captain Ramelle		
+copper knight medallion	Copper Legion Castellan		
+copper legion door key	Copper Legion Doorkeeper		
+copper legion quartermaster's key	Copper Legion Quartermaster		
+corrupted amber shard	A'nekshen Corrupt Storm Reaver;A'nekshen Corrupt Thorn Reaver;A'nekshen Storm Corruptor;A'nekshen Thorn Corruptor;Corrupted Guardian Wisp;Corrupted War Gromnie;Corrupting Thorn Gromnie		
+corrupted harbinger blood	Harbinger		00BC0104 20 -20 -36
+corrupted mouryou blade	Daimyo Idah		
+corrupted mouryou blade	Daimyo Idah;Daimyo Nobanuga		
+corrupted mouryou blade	Daimyo Nobanuga		
+corrupted skull		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+corrupted spectral page	Hovoros the Shadowed		
+corruptor's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0	
+coruscating olthoi scent gland	Paradox-touched Olthoi Eviscerator;Paradox-touched Olthoi Lacerator;Paradox-touched Olthoi Lancer;Paradox-touched Olthoi Noble;Paradox-touched Olthoi Ripper;Paradox-touched Olthoi Sentinel;Paradox-touched Olthoi Slasher;Paradox-touched Olthoi Swarm Eviscerator;Paradox-touched Olthoi Ward Guardian;Paradox-touched Olthoi Warrior		
+count dardante's notes		004805E0 149.9 -47.2 30	
+cove apple wine		01180107 171.3 -21 -24	
+cracked key	Whirlwind Golem		5863016F 161.5 -90 -83.9
+cracked message shard		58700106 7.1 -45.4 -11.1	
+crate of fake niffis pearls	Gronk the Hammer		
+creepy canyons		0F850022 116.3 32.4 16.5	
+crest of kings		009F0138 81.6 -89.3 -41.6	
+crimson key	Aun Siminua		
+crimson scarab	Bah'Ktar		
+crowley's champion token	Killagurg		
+crown of bone	Baron Nuvillus		
+crown of the first king		009F013A 80.6 -97.4 -40.9	
+crystal of acidic elemental essence	Caustic		
+crystal of electric elemental essence	Synnast		
+crystal of fiery elemental essence	Hyem;Inferno		
+crystal shard	Crystal of the Dark Isle		
+crystalline shard	Corroding Crystalline Wisp;Crystalline Wisp;Incalescent Crystalline Wisp;Intense Corroding Crystalline Wisp;Intense Incalescent Crystalline Wisp;Intense Shivering Crystalline Wisp;Intense Voltaic Crystalline Wisp;Shivering Crystalline Wisp;Voltaic Crystalline Wisp		00C70109 4.1 -59.9 -23.8;00C70112 -0.1 -100.9 -23.3;00C70113 9 -80 -24;00C70118 23.7 -80.3 -24;00C7011B 53.1 -72.1 -24;00C7011F 51.3 -85.4 -24;00C70124 70.8 -54.8 -24;00C70126 67.9 -103.5 -24;88030112 0.3 -264.8 -30;8803011D 17.5 -280.3 -30;88030122 29.5 -211 -29.5;88030126 28.8 -246.9 -30;88030128 34.1 -277.8 -30;8803012E 41 -185.4 -30;88030131 38.3 -222.3 -30;88030134 44 -264.3 -30;87040109 75.2 -20.9 -156;8704010F 79 -44.8 -156;87040116 79 -74.8 -156;8704011D 79 -104.8 -156;87040121 85 -121 -156;87040124 85.2 -10.9 -156;8704012D 85.2 -30.9 -156;87040136 91.7 -48.7 -156;2E6C0107 -288 147 -35.6;2E6C010D -288 117 -35.6;2E6C0111 -288 77 -35.6;2E6C0117 -288 47 -35.6;2E6C011D -280.8 131.6 -35.6;2E6C0123 -278 107 -35.6;2E6C0127 -278 87 -35.6;2E6C0130 -282.4 63 -35.6;326C0010 45 171.8 304.1;326C0013 65.6 49.7 300.1;326C001F 87.1 160 304.1;326C0021 116.5 20.2 306.1;326C002E 124.8 126 304.1;326B000A 43.9 39.5 296.5;326B0024 101.5 88.9 301;326B0029 135.4 1 300.1;326B003D 182.9 119.1 300.2;326A002A 134.1 47.5 295.9;326A003E 182.8 125.6 302.5
+crystallized essence of artifice	Essence of Artifice		008C0121 69.9 -39.3 -5.9
+crystallized essence of enchantment	Essence of Enchantment		008C0121 69.9 -39.3 -5.9
+crystallized essence of strife	Essence of Strife		008C0121 69.9 -39.3 -5.9
+crystallized essence of verdancy	Essence of Verdancy		008C0121 69.9 -39.3 -5.9
+cutters cup		009F0164 100.2 -82.2 -40.9	
+dagger of t'thuun		00DE0107 110.5 -80 -34.8	
+daimyo idah's tattered mask	Daimyo Idah		
+daimyo nobanuga's shattered helm	Daimyo Nobanuga		
+damaged shadow stone		00470107 63.5 -189.2 -30;00470326 22.3 -100.2 -5	
+damaged stone infuser	Atlan's Crafting Golem		
+damaged yalaini tome		F81E048E 74.8 93.2 -31.5	
+dardante's keep key	Doorkeeper Knight		
+dark apostate shard	Apostate Nexus Master		F93B0568 101.3 41.7 -34
+dark falatacot token of the aura of destruction		BC5D0100 14.1 106.9 0.7	
+dark falatacot token of the aura of specialization mastery		BC5D0100 14.1 106 0.7	
+dark tusker paw	Mudmouth		
+darling's collar	Darling		
+dazzling shard	Dazzling Crystal	003B01F7 170.2 -260.6 -36	
+deathtail's fang	DeathTail		
+decaying zombie brain portion	Dark Guardian;Lich Oppressor;Old Zombie;Shambling Adherent		013E0148 152 -32.1 -29.9;013E0153 147.6 -92.5 -29.9;013E0188 182.7 -22.6 -29.9;013E019E 178.2 -61.9 -29.9;013E01F3 207.4 -87.5 -29.9;013E01FE 222.6 -17.6 -29.9;013E0209 217.9 -57.6 -29.9;85880004 7.4 88.9 86.1;8588000E 42.3 122.6 86.1;85880013 64.6 67.8 86.1;85880026 98.2 124 86.1;8588002F 130.3 148.3 86.1;85880040 177.3 171.8 86.1;8689000E 29.5 142.8 107.7;86890027 108.4 164.5 76.9;86890040 170.3 172.6 67.5;8589003A 183.2 42.9 86.1;868A0032 150.5 42 65.6
+deceiver's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+decorated falatacot medallion	Abbess Kivit		
+delicate desert flower	Sath'tik Eyestalk;Sath'tik Tendril;Sath'tik Tentacle		8A63013F -50.8 143.3 -79.6;8A630141 -43.1 209.1 -79.6;8A630142 -46.9 195.5 -79.6;8A630146 -31.3 225.3 -79.6;8A630149 -36.4 135.7 -79.6;8A630152 -16.3 220.9 -79.6;8A630161 -16.6 126.1 -79.6;8A630190 -144 159.5 -73.6
+demon swarm matron token	Demon Swarm Matron		
+dericost chest key	Ruschk Aspect of Grael		
+dericost ruin key		015F018D 73.5 -86.7 -30	
+dericost token of the aura of destruction		015D0252 26.5 -42.3 37.7	
+dericost token of the aura of retribution		015D0252 27.4 -42.3 37	
+dericost tome		015F0110 7.1 -18.3 -30	
+dericost vault key	Ruschk Sadist Warchief		
+desert flower		8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8866000C 46 90.7 64.3;88660014 58.1 85.2 64.3;8866001B 88.4 67 64.3;8764000B 40.9 69.4 52.4;87640015 68 113.7 52.3;8764001A 74.9 39.5 52.4;8964000C 41.1 76.4 53.7;8964001B 75.8 49.7 53.7;8964001E 73.2 122.2 44.1;89660013 48.9 66.7 52.3;89660017 48.8 151 52.3;8966001B 93 49 64.3	
+desolate seed		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+desolation sea invasion key	Blighted Desolation Moarsman		0F33010B 28 63 5.1
+devastator tusk	Devastator		59490103 10.3 -89.9 -24;5949012B 160.3 -88.4 -24
+dire champion token	Dire Champion Golem;Dire Champion Skeleton		
+directives		5E450224 41.3 -164.1 -6	
+direlands mine commander's gem	Direlands Mine Commander		
+disgusting sea invasion key	Blighted Disgusting Moarsman		599B010A 28 111 7
+distillery ambrosia		0164010C 100.1 -27.8 -54	
+diviner pheraion's key	Diviner Pheraion		
+dodger's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+donnarion's key	Captain Donnarion		
+door key	Barrel;Bottle;Keg		
+door key	Cultist High Priest		9302013F 30.1 -110.6 0
+door key	Cultist High Priest		930201C2 182.2 -97.8 6
+door key	Frozen Wight		8B040121 89.2 -38.7 -60
+door key	Frozen Wight		8B040168 122.5 -6.7 -54
+door key	Frozen Wight Captain		8B0401BE 23.1 -51.4 -36
+door key	Frozen Wight Captain		8B040279 17.1 -61.2 -18
+door key	Frozen Wight Captain		93020100 30.4 -180 -12
+door key	Frozen Wight Sorcerer		8B04014E 65.3 -10.7 -54
+door key	Frozen Wight Sorcerer		8B040228 124.7 -57.6 -36
+door key	Gumdrop		57680307 169 -257.3 18
+door key	Quaron		
+door key	Simulacrum Shifter		58670146 175.3 -120.7 -60
+door key	Uber Penguin		57680347 192.5 -205.4 30
+door key	Uber Penguin		57680352 210.2 -195.6 30
+door key	Uber Penguin		57680364 232.1 -205.6 30
+door key	Uber Penguin		57680374 249.5 -198.4 30
+drudge fort blueprints	Drudge Biter		B89F0031 160 19.2 82.7;B89F0039 170 1.4 84;B89F0039 171.7 21.7 84
+drudge scrying orb		00EE0121 196.1 -106 -36	
+dulled message shard		5870029C 155.5 -70.3 0.1;5870029F 155.5 -130.7 0.1;587002C1 189.7 -35.5 0.1	
+east armory key	East Armory Captain		
+east gate harmonic crystal	Virindi Artificer		302F0033 148 60 8
+east temple key	Patrician Phaerix		
+eastern gate key		2D6B02E8 164.3 167.9 38.4	
+eastern temple tablet		004D044B 86 2.8 -17.9	
+eastern vault key	Vault Mistress Shilaanis Ri		
+eight of eyes	DeathTail	00EA0138 120 -50 -78	
+eight of hands	DeathTail	00EA0138 120 -50 -78	
+eldrytch web breastplate	Captain Haroush		
+eldrytch web gauntlets	Captain Haroush		
+eldrytch web girth	Captain Haroush		
+eldrytch web greaves	Captain Haroush		
+eldrytch web pauldrons	Captain Haroush		
+eldrytch web sollerets	Captain Haroush		
+eldrytch web supplies		3C0D000A 40.4 30.5 0.1	
+eldrytch web supply cage key	Master Soldier		3C0D000A 47 30.6 -0.1
+eldrytch web tassets	Captain Haroush		
+eldrytch web vambraces	Captain Haroush		
+eleonora's heart		02EB0112 80.1 -227.3 -35	
+eleonora's note		02EB0121 50 -27.5 -30	
+elysa's courage		D59A0039 181.4 5.1 371.9	
+elysa's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+elysa's determination		01E904A7 130 -70 6	
+elysa's hope		979A000F 26.4 166.8 38.1	
+elysa's resolve		01E90105 73 -158.7 -18	
+embossed ashen key	Lady Aerfalle		
+emerald door key	Spectral Emerald Gatekeeper		
+emissary's return portal		2F2F0033 144 62.8 146.1	
+empty skin	General Tarkaris		
+empyrean notebook		006E0387 212.3 -53.5 -17.9	
+empyrean sun stone		0188010B 30.7 -95.6 -24	
+enameled falatacot medallion	Abbess Tir'Livik		
+enchanted bone fragment	Dark Guardian;Lich Oppressor;Old Zombie;Shambling Adherent		013E0148 152 -32.1 -29.9;013E0153 147.6 -92.5 -29.9;013E0188 182.7 -22.6 -29.9;013E019E 178.2 -61.9 -29.9;013E01F3 207.4 -87.5 -29.9;013E01FE 222.6 -17.6 -29.9;013E0209 217.9 -57.6 -29.9;85880004 7.4 88.9 86.1;8588000E 42.3 122.6 86.1;85880013 64.6 67.8 86.1;85880026 98.2 124 86.1;8588002F 130.3 148.3 86.1;85880040 177.3 171.8 86.1;8689000E 29.5 142.8 107.7;86890027 108.4 164.5 76.9;86890040 170.3 172.6 67.5;8589003A 183.2 42.9 86.1;868A0032 150.5 42 65.6
+enchanter's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+energy infused rock		7E030860 407.4 -9.4 6.1	
+energy scintilla		575E0154 49.6 -139.6 -41.8;57610154 49.6 -139.6 -41.8	
+engorged bloodstone shard	Engorged Bloodstone		
+engorged eater jaw	Engorged Eater		00010107 42.1 -153.3 -90;00010125 55.6 -154.7 -90
+engraved a'nekshay bracers	Bak'tshay;Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Slave;Bak'tshay Soldier;Guardian Armoredillo;Reedshark Hunter;Reedshark Seeker;Tamed Armoredillo;Tamed Reaper;War Armoredillo		594E01CE 130 0 -78;594E01D7 130 -20 -78;594E01DF 130 -40 -78;594E01E6 140 -10 -78;594E01EE 140 -30 -78;594E01F6 150 0 -78;594E01FF 150 -20 -78;594E0204 150 -40 -78;57560122 -1.6 -57.4 0;57560125 12.1 -62.5 0;57560129 30 -44.2 0;5756013D 59 -40 0;57560179 143.9 -72.4 0;57560183 159 -40 0;57560189 155.9 -80.5 0;5756018C 179.5 -50.2 0;5760010A 5.9 -168 -18;5760010B 5.8 -184 -18;57600113 10.3 -251.9 -18;57600115 20 -120 -18;5760013F 27.3 -250.2 -18;57600147 40 -179.5 -18;57600162 50.3 -222.2 -18;5760017B 58.7 -270.8 -18;8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8766001B 91.7 58 52.3;8766001C 76.6 91.8 65.3;87660026 114.8 126.1 65.3;8766002A 142.4 33.9 43.6;87660034 161.4 95.5 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8765001E 88.5 125.4 63.3;87650029 135.8 20.4 66.3;8765002C 133.7 79.5 66.3;8765002E 132 128.1 63.3;87650033 162.5 59.1 66.3;8866000C 46 90.7 64.3;88660014 58.1 85.2 64.3;8866001B 88.4 67 64.3;8866001E 90.8 131.5 53.1;88660023 97.8 56.9 64.3;8866002A 128.2 29.8 53.1;8866002E 139.8 123.2 53.1;8764000B 40.9 69.4 52.4;87640015 68 113.7 52.3;8764001A 74.9 39.5 52.4;8764001E 74.7 133.3 52.3;8764002D 120 103.8 52.3;8764003C 172.3 86 53.4;8964000C 41.1 76.4 53.7;8964001B 75.8 49.7 53.7;8964001E 73.2 122.2 44.1;8964001F 81.6 149.2 31.1;89640026 107.3 139.6 53.7;8964002C 123.2 83.7 53.7
+engraved ashen key	Lord Rytheran		
+engraved falatacot medallion	Matriarch Vik'Liri Di		
+enlightened master's medallion	Enlightened Master		
+entemarre's head	Baron Entemarre		
+entryway key	Gurog Soldier		76E9017F 125.4 172.2 88.8
+esper mine commander's gem	Esper Mine Commander		
+essa soul renderer's key	Essa Soul Renderer		
+essence of conformity	Individuality		
+essence of dravann	Dravann		
+essence of loyalty	Disobedience		
+essence of night brier	NightBrier		
+essence of norshuntyr	Norshuntyr		
+essence of order	Chaos		
+essence of selflessness	Avarice		
+essence of stasis	Change		
+essence of wind fury	Wind Fury		
+essence of zerzelikyr	Zerzelikyr		
+evader's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+eviscerator pincer	Olthoi Eviscerator		027D0111 150.6 -561.8 -36;027D0113 148.3 -583.3 -36;027D011E 170.5 -582 -36
+excavation master's message shard	Apostate Excavation Master		
+exhumed bones	Exhumed Bones Piles		
+experimental bloodstone shard	Experimental Bloodstone		
+experimental shadow stone		0073015F 50 -280 -71	
+extra large tainted egg		0F330013 64 60 5	
+faded message shard		58700164 203.2 -35.5 -11.9;5870016C 203.4 -164.5 -11.9;587001AE 236.7 -35.5 -12	
+falatacot abbess head	Falatacot Abbess		
+falatacot blood prophetess trinket	Falatacot Blood Prophetess		00DA0227 273.5 -117.7 12.1
+falatacot chest key	Shadow Aspect of Grael		
+falatacot soul trap		00720100 30 -29.1 -66	
+falatacot tome		00870413 109.9 -130.2 13	
+falatacot vault key	Count Dardante		
+farmer kao's feed bag		00340287 102.2 -189 -6	
+farmer kao's gardening gloves		003401DC 148.9 -168.9 -30	
+farmer kao's shovel		0034026B 122.4 -98 -12	
+farmer kao's water bucket		00340205 62.5 -32.2 -24	
+female tusker tusk	Female Tusker		57480106 102.5 -149.5 -24;5748010D 119.9 -153.6 -24;57480110 132.5 -150.4 -24
+fine leather scraps		3BE70101 44.5 51.2 -0.3	
+fine metal scraps		3BE70101 44.7 57.5 -0.3	
+first gate key	Thug Boss		7E040449 231 -222.5 0
+first keeper's key	Keeper of the First Door		
+first lieutenant's insignia.	First Lieutenant		
+fiun crown		00EF011D 52.2 -122.3 -42	
+fiun head	Frenzied Fiun		
+five of eyes	DeathTail	00EA0138 120 -50 -78	
+five of hands	DeathTail	00EA0138 120 -50 -78	
+fleshy lump		0B0C0027 119.3 156 278.6	
+fletcher's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+forge vault key	Forge Golem		
+fossilized bone		00D10100 23.6 -109.6 -30;00D10101 23.7 -140.7 -30;00D1045B 206.4 -230.5 -30	
+four of eyes	DeathTail	00EA0138 120 -50 -78	
+four of hands	DeathTail	00EA0138 120 -50 -78	
+fractured message shard		5870010B 17.3 -45.9 -11.1	
+fragment of yaja's arm	Yaja the Shepherd		
+frozen black crystal	Targor		
+frozen present	Abominable Snowman		9F29000F 36.3 162.8 290.1
+gabille's encoded notes	Mistress Gabille		
+garaktar's blood	Ruschk Chief Garaktar		
+gardener pincer	Olthoi Gardener		02830119 70 -130 -18;02830130 99.6 -120.2 -18;02830133 110.2 -133.7 -18
+gauntlet exit		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet exit		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet exit		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 10		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 10		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 10		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 11		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 11		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 11		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 12		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 12		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 12		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 2		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 2		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 2		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 3		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 3		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 3		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 4		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 4		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 4		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 6		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 6		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 6		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 7		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 7		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 7		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 8		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 8		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 8		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlet stage 9		59600114 80 -45.2 0;59610114 80 -45.2 0	
+gauntlet stage 9		59620114 80 -45.2 0;59630114 80 -45.2 0	
+gauntlet stage 9		59640114 80 -45.2 0;59650114 80 -45.2 0	
+gauntlets of darkness	The Unknown Warrior	7E040258 7.4 -72.2 -5.1	
+gauntlets of power		009F0168 98.6 -97.6 -41	
+gear knight core fragment	Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Copper Cog Guardian;Copper Cog Lesser Lord;Copper Cog Trooper;Gold Gear Guardian;Gold Gear Lesser Lord;Gold Gear Trooper;Iron Blade Guardian;Iron Blade Lesser Lord;Iron Blade Trooper		
+gem of greater luminance		7E640112 108 116.3 15.2;A9B2011A 75 82.5 94;DB540100 105 125 20	
+gem of knowledge		018A012E 119.9 -96.4 -12;7E64011E 115.5 108 15.2;A9B20117 84 83 97.5;DB540102 112 132 19.5	
+geowulf's journal		00F00186 47 -59.3 12	
+geowulf's journal		00F00368 89.9 -82.2 24	
+geowulf's journal		00F0048A 36.7 -139 48	
+geowulf's wedding ring		00F0048A 38.8 -136.4 48	
+geraine's blackened heart	Geraine		576E0101 1.5 -123.5 -6
+geraine's crushed heart	Geraine		57700215 37.2 -122.8 24
+geraine's decaying heart	Geraine		576D0107 42.2 -17.2 -48
+geraine's halved heart	Geraine		576C0100 20 -107.9 -30
+geraine's punctured heart	Geraine		576A010B 36.8 -83.1 -12
+geraine's rotting heart	Geraine		576F021E 40 -80 6.5
+geraine's still beating heart	Geraine		576901ED 69.1 -222.3 6
+geraine's tome (1)	Geraine		576901ED 69.1 -222.3 6
+geraine's tome (2)	Geraine		576A010B 36.8 -83.1 -12
+geraine's tome (3)	Geraine		57700215 37.2 -122.8 24
+geraine's tome (4)	Geraine		576C0100 20 -107.9 -30
+geraine's tome (5)	Geraine		576D0107 42.2 -17.2 -48
+geraine's tome (6)	Geraine		576E0101 1.5 -123.5 -6
+geraine's tome (7)	Geraine		576F021E 40 -80 6.5
+gharu'ndim arm	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+giant aggregate crystalline shard	Intense Aggregate Crystalline Wisp		8803012D 40 -180 -30;88030151 90 -230 -30;88030155 101.5 -117.3 -30;8803019C 159.4 -137.5 -30
+giant blessed moarsman's severed head	Giant Blessed Moarsman		
+giant monouga rib	Giant Imprisoned Monouga		
+ginger bread pumpkin	Pumpkin Buffer		
+gladiator diemos token	Gladiator Diemos		
+glorious apple		01180107 171.3 -21 -24	
+glowing box		01380466 86.1 -74 18	
+glowing jungle lily	Blessed Moarsman;Large Blessed Moarsman		3150010C 52.8 85.7 -95.5;31500116 71.1 87.7 -95.5;3150011A 93.4 105.8 -95.5;31500124 112.5 107.9 -95.5;31500154 21.8 123.7 -77.5;31500161 41.9 168 -77.5;3150016B 43.8 106.9 -77.5;31500178 61.9 140.7 -77.5;F8380137 168.6 204.1 -8;F838015A 193 216.4 -8;F8380165 208.7 180.3 -8;F838016F 227.6 194.6 -8;F8380177 238.2 180.3 -8;F83801A8 190.6 186.8 -2
+glowing moar gland	Ardent Moar;Blessed Moar		3150010C 52.8 85.7 -95.5;31500116 71.1 87.7 -95.5;3150011A 93.4 105.8 -95.5;31500124 112.5 107.9 -95.5;31500154 21.8 123.7 -77.5;31500161 41.9 168 -77.5;3150016B 43.8 106.9 -77.5;31500178 61.9 140.7 -77.5
+glowing statue shard		00E4012A 31.5 -52.4 -29.9	
+glyph of alteration		008B0198 109.1 -212.7 0;008B01B0 116.3 -222.4 0;008B01C5 130.8 -211.5 0	
+gold aetherium core fragment	Gold Gear Lesser Lord		88510004 12 84.2 61.6
+gold invader lord helm	Captain Aurachon		
+gold key	Matted Drudge Ravener		
+gold knight medallion	Gold Legion Castellan		
+gold legion door key	Gold Legion Doorkeeper		
+gold legion quartermaster's key	Gold Legion Quartermaster		
+golden shuriken of tanada	Tanada Nanjou Shou-jen		
+goldenback tusker tusk	Goldenback Tusker		5C430101 12.9 -82 -24;5C430128 160.5 -82.7 -24
+grael's chamber		0074010E 110 1.4 -119.7	
+grael's chamber		0075010E 110 1.6 -119.7	
+grael's chamber		0076010E 109.9 1.9 -119.7	
+grazer bug	Viamontian Seeker		
+great cave penguin egg	Great Cave Penguin		
+greater unstable bosh bosh slayer token	Bosh Bosh		
+green blood gem fragment	Blood Golem		
+green empyrean ring		00AF0110 26.4 -10 0	
+green glow mushroom		00D30107 64.1 -220 -29.9;00D30414 1.4 -85.4 -11.9;00D3041A 11.8 -205.2 -11.9;00D20127 79.9 -149.9 -29.9;00D20165 119.9 -163.5 -29.9;00D2019D 160.2 -150.3 -29.9	
+green society band		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+grimy sea invasion key	Blighted Grimy Moarsman		4AF3010A 53 63 5.1
+gromnus eye	Gromnus Champion		
+guardian soldier's key	Olthoi Hive Guardian		586A0123 180.8 -189.9 0;586A0141 284.3 -133.4 0;586A01A3 409.2 -190 0
+guardian warrior's key	Olthoi Hive Guardian		586A018B 359.9 -288.2 -0
+haebrean token of the aura of hardening		27EC0016 71.3 140.6 81	
+haebrean token of the aura of invulnerability		27EC0016 71.3 141.6 81	
+half-digested virindi mask	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+halmera's encoded notes	Mistress Halmera		
+hammer of lightning	Revenant		01D401FA 57.4 -30.4 78;003C0100 64 -180.3 -72;003C0107 70.4 -197.3 -72;003C010A 76.7 -180.3 -72;003C010C 84.4 -200.2 -72;003C010E 90.2 -152.7 -72;003C011C 103.2 -180.7 -72;003C0125 109.8 -196.4 -72
+hammer of the ages		009F0143 89.2 -71.7 -41.9	
+hand of blightfinger	Blightfinger		
+hand of vagurat		017A0103 0.4 -6.7 -4.9	
+harbinger arm token	Harbinger		005D0101 0.9 -9.7 -36
+harbinger arm token	Harbinger		00700104 11 -8.6 -36
+hardened bone		00D10937 136.5 -63.4 -18;00D10BC3 261.2 -119.4 -18;00D10BE0 258.7 -263.6 -18	
+hardened ice shard	Ruschk Fiend		
+haroush's key	Captain Haroush		
+harraag's lair		0060010F 134.3 -60 -60.1	
+harvester pincer	Olthoi Harvester		02840101 239.2 -148.8 -24;02840103 254.9 -135.6 -24
+hastar's essence	Hastar the Misbegotten		
+head of big chief hagra	Big Chief Hagra		
+head of fazenda terror	Fazenda Terror		
+head of pontifex maegris	Pontifex Maegris		
+head of rheaga	Hea Rheaga		
+head of the a'mun blight lord	A'mun Blight Lord		
+head of the aerlinthe blight lord	Aerlinthe Blight Lord		
+head of the esper blight lord	Esper Blight Lord		
+head of the halaetan blight lord	Halaetan Blight Lord		
+head of the linvak blight lord	Linvak Blight Lord		
+head of the mukkir scion	Vargol the Scion		
+head of the obsidian blight lord	Obsidian Blight Lord		
+head of the paradox-touched olthoi queen	Paradox-touched Olthoi Queen		
+head of the white spear	Harrak the White Spear		
+healing machine hook		02DE015A 210.6 -99.8 -35	
+healing machine orb		03A501BD 14.8 -19.8 -29	
+healing machine pedestal		02D6025B 329.4 -199.8 -12	
+heart of archmage aigonne	Archmage Aigonne		
+helm of darkness	The Unknown Warrior	7E040258 7.2 -71.6 -5	
+helm of the crag		009F0136 78.3 -79.6 -41.6	
+helm of the simulacra	Southern Infiltrator Master		
+helm of tremb'orh	Tremb'Orh		
+hieromancer's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+hive eviscerator pincer	Olthoi Hive Eviscerator		586D016E 53.8 -352.2 -18;586D0178 66.7 -361 -18;586D01A1 113.5 -351 -18
+hive splinter	Killer Phyntos Hive		
+hive warrior pincer	Olthoi Hive Warrior		586E0100 180 -200 -47.9;586E0108 180 -280 -47.9
+hiyp the toad's pickaxe		61490101 97.7 -148.9 -54	
+holcha's head	Holcha		
+hollow minion's face	Sotiris Hollow Minion;Telumiat Hollow Minion;Terebrous Hollow Minion		02AE0104 70.1 -192.9 -12;02AE010D 100 -186.3 -12;02AE0115 119 -151.2 -12;02AE0122 131.2 -139 -12;02AE0132 140.1 -170 -12;02AE015A 19.6 -163.4 -6;02AE015D 20.1 -196.5 -6;02AE0160 30.3 -64.9 -6;02AF0108 70.9 -196.4 -72;02AF0109 140.7 -323.6 -72;02AF010F 159.7 -324.1 -72;02AF012C 53.2 -200.4 -54;02AF0155 128.7 -211.5 -54;02AF0164 153 -210.2 -54;02AF017B 157.5 -320.1 -54;02AF0187 69.4 -233.1 -48;02910119 3.7 -170 -18;02910129 16.5 -170.2 -18;02910164 67 -250.4 -18;02910168 84 -170.1 -18;02910194 111.7 -170.1 -18;029101D0 167.8 -324.8 -18;029101DA 175.6 -211.3 -18;029101E9 179.7 -307.7 -18;010A011F 226.8 -13.1 -102;010A0143 188.1 -109.8 -78;010A0146 206.5 -89.9 -78;010A0148 224.1 -51.7 -78;010A0151 222.7 -99.8 -78;010A0174 211.5 -63.2 -72;010A0175 209.1 -123.7 -72;010A017B 218.1 -78.6 -72;02C90104 102.4 -499.8 -48;02C90105 102.4 -520.2 -48;02C9010F 119.9 -517.1 -48;02C9011A 137.5 -500.7 -48;02C9011B 137.1 -519.5 -48;02C90122 112.3 -591.6 -42;02C9012F 120.7 -579.8 -42;02C9013A 127.9 -590.6 -42;00C90116 80.3 -208.6 -5.9;00C9011B 89.8 -200 -5.9;00C90120 100.3 -189.4 -5.9;00C9012C 109.9 -200.1 -5.9;00C90132 114.4 -245.6 -5.9;00C9013D 124.3 -254.3 -5.9;00C9015D 163 -199.6 -5.9;00C90160 161.7 -257.1 -5.9;00ED0100 2.5 -179.8 -12;00ED0114 30.2 -109.4 -12;00ED0129 37.3 -180 -12;00ED012D 49.7 -109.5 -12;00ED0144 60.1 -246.8 -12;00ED0152 90.9 -180.1 -12;00ED02B3 163.2 -249.8 -6;00ED02D2 178 -182.5 -6;60480140 60 -150 -18;6048016C 140 -150 -18;60480238 21.5 -128.5 6;6048027F -0.6 -159.8 12;6048028B 18.7 -139.5 12;604802C3 159.9 -138.8 12
+holy symbol	High Priest of T'thuun		
+hoshino tower		4AE30016 71.6 126.6 174.3	
+hot coal	Scold Lump		
+huge monouga rib	Huge Imprisoned Monouga		
+huge tainted egg		4AF3001B 88 60 5	
+hunter's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+ice shard	Ruschk Slayer		
+ice tachi	Mosswart Mucker		
+identification plate	Abhorrent Eater;Insatiable Eater;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater;Voracious Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18;02FE010A 91.7 -20 -48;02FE011C 20.1 -50.2 -42;02FE0123 19.2 -90.5 -42;02FE0129 29.7 -10 -42;02FE0135 30 -63.9 -42;02FE0170 -0.3 -101.4 -36;02FE0178 10.4 -78.4 -36;02FE0189 19.9 -116.7 -36;005601C4 39.3 -21.5 -6;005601C7 52.3 -1.8 -6;005601CD 67.5 -11.5 -6;005601DB 90 -30.3 -6;005601E0 98.9 -21.1 -6;005601F0 108.2 -43.2 -6;005601F4 112 -109.9 -6;005601FD 110.1 -159.4 -6
+imbued pyreal mote	Haisanix the Destroyer		
+imbued pyreal mote	Karkuul the Defiler		
+imbued pyreal mote	Vizidh the Despoiler		
+imbuer's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+imperfect ice shard	Barbaric Ruschk		
+imprinting mote		02E1010E 166.7 -274.1 -18;02E10119 179.4 -280.8 -18;02E1011D 187.9 -258.9 -18	
+infused amber shard	A'nekshen Storm Caller;A'nekshen Storm Reaver;A'nekshen Thorn Dancer;A'nekshen Thorn Reaver;Brier Wasp;Brier Wasp Hive;Brier Wasp Swarm;Emerald Hunting Gromnie;Emerald Thorn Gromnie;Guardian Wisp;NightBrier;Norshuntyr		B6490002 20.3 45.3 116.4;B6490004 18.1 89 117.5;B6490009 35.4 15.2 116.1;B649000E 24.6 121.4 118.1;B649000F 24.6 148.8 118.1;B6490012 64.4 47.7 116.1;B6490015 62.4 103.7 116.1;B6490019 79.8 16.2 116.1;B44B0009 25.4 20.2 116.1;B44B000C 27.3 93.7 116.1;B44B0014 71.8 72.1 116.1;B44B0016 70.9 140.5 116.1;B44B0019 73.8 18.2 116.1;B44B0022 118.2 25.3 116.1;B44B0024 119.7 91.4 116.1;B44B002F 120 167.4 116.1;B54B0006 16.6 122.3 116.1;B54B000C 24.3 77.7 116.1;B54B000F 25.7 164.1 116.1;B54B0015 68.8 115.3 116.1;B54B001C 72.2 76.7 116.1;B54B0020 74.8 169.3 116.1;B54B0028 118.8 172 116.1;B54B0036 144.9 124.1 116.1;B5480008 20.6 177.9 116.1;B548000E 27.1 126.6 116.1;B5480016 60.7 143.6 116.1;B5480018 65.8 169.3 117.9;B548001D 89.3 97.3 116.1;B548001E 95.6 142 116.1;B548002E 121 124.7 116.1;B548002F 141.1 167.7 116.3;B64A0011 56.8 14.2 116.1;B64A0021 97.4 19.3 116.1;B64A0023 99.3 51.5 116.1;B64A0029 142.2 15.3 116.1;B64A002C 128.6 89.3 116.1;B64A002F 140.4 145.6 116.1;B64A0033 161.1 68.7 116.1;B64A0036 157.7 122.9 116.1;B5490009 42.7 22.3 117.9;B549000C 41.9 94.1 117.9;B5490012 57.2 45.6 116.8;B5490021 101.8 17.6 117.5;B5490023 98.9 53.9 118.1;B5490025 101.5 96.6 118.1;B5490031 156.7 4.9 116.1;B5490033 144.1 49.1 118.1;B34A002A 138.4 34 116.1;B34A002B 124.2 71.2 116.1;B34A0034 152.4 94.9 116.1;B34A0036 146.7 141.7 116.1;B34A0038 155 172.2 111.7;B34A0039 168 0.6 116.1;B34A003B 175.1 60.3 116.6;B4490007 22.8 151.2 116.2;B4490021 113.5 22.3 116.1;B4490029 143.4 3.2 116.1;B449002B 136.4 65.5 116.1;B449003A 174.7 24.4 116.1;B449003B 182.3 48.8 116.1;B449003C 192 92 117.7
+iniquitous fragment	Greater Penumbral Horror		
+inner chamber key	Inner Chamber Guardian		
+inner locked gate key	Liantor		
+inner sanctum		59540164 130 -47.8 -42.1	
+insatiable eater jaw	Insatiable Eater		0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;00960142 79.8 -27.6 -114;00960144 80 -52.8 -114
+inscribed purple gem		01910162 134 -23.1 -60	
+insensate axe	Withered Revered Tumerok Shaman		00160109 7.4 -19.1 -24
+insignia badge		00330145 749.2 -317.7 -36	
+intercepted note		00820220 140.1 -44.5 18	
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Champion;Patriarch's Elite Raider;Patriarch's Executioner;Sclavus Marauder;Sclavus Raider		00CB011B 30 -30 -29.9;00CB0121 30 -69 -29.9;00CB014B 70 -30 -29.9;00CB0151 70 -69 -29.9;00CB02CF 34.8 -35 -11.9;00CB02D3 34.1 -66.5 -11.9;00CB02F9 66.2 -33.5 -11.9;00CB02FD 68.9 -68.8 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Champion;Patriarch's Elite Raider;Sclavus Marauder;Sclavus Raider		00CB01F7 320.1 -40.6 -29.9;00CB01FD 320.1 -81.2 -29.9;00CB0227 358.6 -40.1 -29.9;00CB022D 360.9 -79.3 -29.9;00CB0367 323.3 -43.9 -11.9;00CB036B 322 -77.5 -11.9;00CB0391 357.5 -42.9 -11.9;00CB0395 356.9 -77.5 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Champion;Patriarch's Executioner;Sclavus Marauder;Sclavus Raider		00CB0189 190.6 -239.8 -29.9;00CB018F 189.7 -279.9 -29.9;00CB01B9 229.3 -238.8 -29.9;00CB01BF 230.9 -279.7 -29.9;00CB031B 194.5 -244.5 -11.9;00CB031F 194.8 -276.7 -11.9;00CB0345 226.6 -243.8 -11.9;00CB0349 227.2 -275.9 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Champion;Patriarch's Inquisitor;Sclavus Marauder;Sclavus Raider		00CB0189 190.6 -239.8 -29.9;00CB018F 189.7 -279.9 -29.9;00CB01B9 229.3 -238.8 -29.9;00CB01BF 230.9 -279.7 -29.9;00CB031B 194.5 -244.5 -11.9;00CB031F 194.8 -276.7 -11.9;00CB0345 226.6 -243.8 -11.9;00CB0349 227.2 -275.9 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Patriarch's Executioner;Sclavus Marauder;Sclavus Raider		00CB01F7 320.1 -40.6 -29.9;00CB01FD 320.1 -81.2 -29.9;00CB0227 358.6 -40.1 -29.9;00CB022D 360.9 -79.3 -29.9;00CB0367 323.3 -43.9 -11.9;00CB036B 322 -77.5 -11.9;00CB0391 357.5 -42.9 -11.9;00CB0395 356.9 -77.5 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Patriarch's Inquisitor;Sclavus Marauder;Sclavus Raider		00CB011B 30 -30 -29.9;00CB0121 30 -69 -29.9;00CB014B 70 -30 -29.9;00CB0151 70 -69 -29.9;00CB02CF 34.8 -35 -11.9;00CB02D3 34.1 -66.5 -11.9;00CB02F9 66.2 -33.5 -11.9;00CB02FD 68.9 -68.8 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Patriarch's Inquisitor;Sclavus Marauder;Sclavus Raider		00CB01F7 320.1 -40.6 -29.9;00CB01FD 320.1 -81.2 -29.9;00CB0227 358.6 -40.1 -29.9;00CB022D 360.9 -79.3 -29.9;00CB0367 323.3 -43.9 -11.9;00CB036B 322 -77.5 -11.9;00CB0391 357.5 -42.9 -11.9;00CB0395 356.9 -77.5 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Sclavus Marauder;Sclavus Raider		00CB011B 30 -30 -29.9;00CB0121 30 -69 -29.9;00CB014B 70 -30 -29.9;00CB0151 70 -69 -29.9;00CB02CF 34.8 -35 -11.9;00CB02D3 34.1 -66.5 -11.9;00CB02F9 66.2 -33.5 -11.9;00CB02FD 68.9 -68.8 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Sclavus Marauder;Sclavus Raider		00CB0189 190.6 -239.8 -29.9;00CB018F 189.7 -279.9 -29.9;00CB01B9 229.3 -238.8 -29.9;00CB01BF 230.9 -279.7 -29.9;00CB031B 194.5 -244.5 -11.9;00CB031F 194.8 -276.7 -11.9;00CB0345 226.6 -243.8 -11.9;00CB0349 227.2 -275.9 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Elite Raider;Sclavus Marauder;Sclavus Raider		00CB01F7 320.1 -40.6 -29.9;00CB01FD 320.1 -81.2 -29.9;00CB0227 358.6 -40.1 -29.9;00CB022D 360.9 -79.3 -29.9;00CB0367 323.3 -43.9 -11.9;00CB036B 322 -77.5 -11.9;00CB0391 357.5 -42.9 -11.9;00CB0395 356.9 -77.5 -11.9
+invoking stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Executioner;Sclavus Marauder;Sclavus Raider		00CB0189 190.6 -239.8 -29.9;00CB018F 189.7 -279.9 -29.9;00CB01B9 229.3 -238.8 -29.9;00CB01BF 230.9 -279.7 -29.9;00CB031B 194.5 -244.5 -11.9;00CB031F 194.8 -276.7 -11.9;00CB0345 226.6 -243.8 -11.9;00CB0349 227.2 -275.9 -11.9
+jack of eyes	DeathTail	00EA0138 120 -50 -78	
+jack of hands	DeathTail	00EA0138 120 -50 -78	
+jacob's axe	Hard-Headed Skeleton		
+jade medallion of the depths	Master of the Depths		
+jester's marbles		482E0031 146.7 21.2 68	
+jester's token	Corrupted Dread;Corrupted Pyre Oak;Grave Rat;Lady Tairla Mhoire;Lord Cynreft Mhoire;Pyre Champion;Pyre Minion;Pyre Skeleton;Spectral Dread;Wight;Wight Blade Sorcerer;Wight Captain	00EA0138 120 -50 -78	482E0005 14.3 97.8 8.9;482E0007 12 159.2 7;482E0008 9 181 19.2;482E0009 26.4 22.2 9.9;482E000A 35.8 35.9 14.1;482E000A 48 47.7 10.1;482E000B 36 59.9 14.1;482E000C 36.1 83.9 14.1;472D010B 281.6 162.1 -25.6;472D0117 319.7 165.9 -25.6;472D0118 324.5 154.5 -25.6;472D0121 340.7 157.2 -25.6;472D0129 360 204.7 -25.6;472D012B 359.7 186.1 -25.6;472D012E 361.3 159.2 -25.6;472D014A 152 161.5 -13.6;482D0001 5.3 17.9 6.1;482D0003 19.8 54.7 12.1;482D0008 7.1 181.9 6.6;482D0009 39.3 23.1 6.1;482D000B 31.6 51 6.1;482D000C 35 92.6 7.8;482D000E 37 133.1 6.1;482D0010 28.2 186.8 7.6;472C0001 7.4 11.5 3.4;472C0002 20 28.7 3.2;472C000B 44.8 63.2 8.1;472C000C 28.5 79.1 8.1;472C0012 49.9 26.7 4.4;472C0013 55.2 52.1 7.5;472C0014 55.5 82.1 7.4;472C0014 69.1 74.9 6.3;462E001D 88 97.8 0.1;462E0022 110.1 45.9 0.1;462E0023 103.2 64.7 1.9;462E0026 113.2 131.2 1.5;462E002A 120.4 26.1 0.1;462E0035 157.6 118.3 4.6;462E003B 171.8 62.7 1.7;462E003E 175 137.6 2.2;452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;462F0021 106.6 15.7 228.8;482C0008 6.4 168.9 8.1;482C0008 18.9 175.5 7.9
+jitte of law		C95B0131 116.5 56.8 13.2	
+joroshi's key	Captain Joroshi		
+journal of a soldier		76E9018F 102.3 276.3 95.8	
+journal of high archon kraest		00F10151 123.6 -118.1 -70.1	
+jungle orchid	Controlled Tusker;Restrained Tusker;Virindi Subjugator		
+k'nath key	K'nath Ban'ry;K'nath Di'vda;K'nath K'ram;K'nath Ri'shc		
+key	Banderling Bloodblade		
+key	Braggart Mosswart		
+key	Drudge Hoarder		
+key	Drudge Stalker Pack Rat		
+key	Large Silver Rat		
+key	Oversized Banderling Ogre		
+key	Ravenous Mosswart		
+key i	Troublesome Mite		587A01A3 440 -70 0
+key ii	Troublesome Mite		587A01ED 510 0 0
+key iii	Troublesome Mite		587A023E 580 -70 0
+key to dardante's chest		0048059E 139.9 -16.2 24	
+key to the chest of darayavaush	Darayavaush the Red		
+key to the crypt of darayavaush	Caravaush the Chamberlain		
+king of eyes	DeathTail	00EA0138 120 -50 -78	
+king of hands	DeathTail	00EA0138 120 -50 -78	
+king's crown		EC0F002A 107.8 20.4 235.1;EC0F002A 112.4 33 235.1;EC0F002A 124.5 11.7 235.1	
+kirit zefir wing	Kirit Zefir		
+koihoatai fragment	Kaihoatai the Monitor		
+kothmox's staff	Prior Kothmox		
+kul'dir	Andrilos		
+lab guardian's key	Lab Guardian		
+lady aerfalle's charm	Lady Aerfalle		
+lady saliane's brand	Lady Saliane		
+lady tairla mhoire's signet ring		482E011F 59.6 51.1 -10.8	
+lady tairla's ancient emblem of mhoire		482E011F 59.6 51.1 -10.8	
+large aetherium power core	Gearall the Shield		
+large aetherium power core	Kierien the Watcher		
+large aetherium power core	Turgos the Hunter		
+large aetherium power core	Warmaster Lurgiss		
+large aggregate crystalline shard	Intense Aggregate Crystalline Wisp		87040112 80 -47.8 -156;87040119 80 -80 -156;87040120 79.9 -112.2 -156;87040147 88.8 -100.3 -156;87040246 139.6 -88.2 -156;87040255 150 -19.7 -156;8704025C 149.9 -47.8 -156;87040263 148.9 -75.8 -156
+large bag of food	Drudge Caretaker		
+large empyrean tome		00440136 323.2 -473.5 -17.9	
+large gold aetherium core fragment	Gold Gear Lesser Lord		88510005 11.8 108.1 61.6
+large monouga rib	Large Imprisoned Monouga		
+large tainted egg		41DD0013 64 60 5	
+large tome		56520195 82.1 -57.9 -83.9	
+large tome		57560198 209.8 -73.5 1.1	
+large tome		8B0303DA 153.3 -106.5 -29.9	
+large tome		8B0402E4 72.1 -45.5 1	
+large tome	Lord Kastellar		
+leather cap		03630153 12.8 -40.3 0.7;03640153 12.8 -40.3 0.7;03650153 12.8 -40.3 0.7;03660153 12.8 -40.3 0.7;03670153 12.8 -40.3 0.7;03680153 12.8 -40.3 0.7	
+leather gauntlets		0363014D 8.4 -21.1 0;0364014D 8.4 -21.1 0;0365014D 8.4 -21.1 0;0366014D 8.4 -21.1 0;0367014D 8.4 -21.1 0;0368014D 8.4 -21.1 0	
+leather leggings	Underminer;Underminer Leader	03630153 7.8 -41.7 0;03640153 8.1 -41.4 0;03650153 8.1 -41.1 0.1;03660153 8 -41.2 0;03670153 7.8 -41.3 0;03680153 8.5 -40.9 0	
+leatherbound journal		00EB0332 101.5 -63 0.1	
+leatherworking chest key	Ruschk Camp Leader		3AEA0101 132.1 88.1 -0.3
+legendary key		5652010F 76.8 -23.2 -100	
+legendary key		595201F2 29.9 -129.4 0.1	
+legendary key		59540132 26.8 -13.1 -42	
+legendary key		6651011D 11.6 -13.3 24.9	
+legendary key		7E030847 397.6 -16.2 6.2;7E03087E 415.9 -22.5 6.2	
+legendary key		F93B012A 209.3 183.1 -118	
+legendary key	Geraine		93020161 99.6 -10.5 0
+legendary key	Izexi		
+legendary key	Kul Bronzegear		
+legendary key	Master Bloodstone		
+legendary key	Sclavus Sentinel;Shikken Moriyaki		584E0106 341.4 -24.4 -54;584E0110 357.8 -19.7 -54;584E0112 357.7 -40.2 -54
+legendary key	Spectral Nanjou Master		
+legendary key	Spectral Nanjou Zaikan		
+legendary key	Tanada Nanjou Jogensha		
+legendary robe of utter darkness		654D0506 106.4 -3.6 1	
+leggings of darkness	The Unknown Warrior	7E040258 7.4 -74.4 -5	
+legionary pincer	Olthoi Legionary		027C015E 221.1 -172.3 -6
+lens of the filinuvekta	Benedino		
+letter to celcynd		01650144 19.9 -36.3 0	
+letter to commander jin zo	Commander Jin Zo		
+letter to nomea		00A50238 88.6 1.2 6.1	
+ley leech's medallion	Shroud Cabal Ley-Leech		
+lich's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+licorice rat	Harvest Reaper		
+life giver's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+life-attuned rynthid tentacle wand		59540147 43.4 -19.9 -41.9	
+lifeless knuckles	Withered Banderling Hierophant		1A1E002A 137.3 36.9 30
+light falatacot token of the aura of invulnerability		F4180112 32.2 17.1 170.8	
+light falatacot token of the aura of specialization mastery		F4180112 32.9 17.1 170.8	
+lilitha's broken bow		01C60111 22 -53.2 -5.9	
+link of a falatacot chain		006C011E 9.8 -0.2 -17.9;006C0145 10.4 -219.5 -17.9;006C019A 109.8 -299.6 -17.9	
+locked gate key	Fanatical Mukkir Ward Guardian		
+lorca sammel's necklace		02DD010B 10.2 -40.9 -18	
+lord cynreft mhoire's signet ring		0095010B 23.9 -6 0	
+lord cynreft's ancient emblem of mhoire		0095010B 23.9 -6 0	
+lord grymar's ancient emblem of mhoire		472C001D 75.5 108.8 6	
+lord hendrel's brand	Lord Hendrel		
+lord marsan's log book		2A940016 53.3 132.3 30	
+lord trimere's brand	Lord Trimere		
+lore of the dark spiral		00CF0101 147.2 -26.2 -71.9	
+lou ka's katar		01B70156 11.9 1.7 -11.9	
+lou ka's trident		01B70100 -1.9 -18.1 -24	
+lower catacomb prison key	Falatacot Prison Warden		
+lower chamber door key	Spectral Nanjou Kaibinn		
+lucky gold letter	Altered Drudge;Augmented Drudge;Banderling Berserker;Black Phyntos Wasp;Blighted Disgusting Moarsman;Blockade Guard;Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Burun Ruuk Adherent;Burun Ruuk Ruffian;Captain Iacollia Dimari		00C20100 64.6 -131.9 -66;00C20102 56.3 -157.6 -66;00C20106 68.7 -157.8 -66;00C2010D 93.9 -72.2 -66;00C2011C 94.4 -156.8 -66;00C2012B 105.6 -67.5 -66;00C2012C 106.1 -91.8 -66;00C20134 118.1 -49.9 -66;01430100 -3.6 -19.8 0.7;01430104 -3.6 -49.7 0.8;0143010D 10.7 -14.7 0.1;01430111 9.9 -34.6 0.1;01430115 9.5 -54.4 0;01430119 10 -67.4 0;0143011A 10.4 -79.9 0;0143011F 19.5 -5.6 0.1;5C4A0100 -0.1 -173 -18;5C4A0102 -0.1 -186.8 -18;5C4A0106 19.9 -173.6 -18;5C4A0108 19.9 -186.8 -18;5C4A010D 48.8 -159.2 -18;5C4A0116 48.9 -180.3 -18;5C4A011D 50 -200 -18;5C4A0138 69.9 -177.7 -18;5E490112 330.2 -256.1 -90;5E490119 343.7 -259.9 -90;5E490129 370 -254.7 -90;5E49013E 392 -227.7 -90;5E490141 391 -272.1 -90;5E490145 400 -240 -90;5E490148 403.4 -279.1 -90;5E490149 410.7 -220 -90;5E4B0112 330.2 -256.1 -90;5E4B0119 343.7 -259.9 -90;5E4B0129 370 -254.7 -90;5E4B013E 392 -227.7 -90;5E4B0141 391 -272.1 -90;5E4B0145 400 -240 -90;5E4B0148 403.4 -279.1 -90;5E4B0149 410.7 -220 -90;5A4A0107 24.8 -80.9 -65.9;5A4A0108 24.4 -93.5 -65.9;5A4A010E 39.2 -93.7 -66;5A4A0111 92.1 -24.5 -65.9;5A4A0114 88.9 -158.3 -66;5A4A0116 102.3 -13.9 -65.9;5A4A0118 104.9 -26.2 -66;5A4A0119 103.1 -149.7 -66;0103010D 49.6 -121.1 -30;01030113 33.1 -70.3 -24;01030115 33 -89.9 -24;01030117 33.7 -109.8 -24;01030118 28.2 -270.5 -24;01030122 41.7 -149.7 -24;01030123 43 -170.4 -24;01030124 42.6 -190.4 -24;0104010D 49.6 -121.1 -30;01040113 33.1 -70.3 -24;01040115 33 -89.9 -24;01040117 33.7 -109.8 -24;01040118 28.2 -270.5 -24;01040122 41.7 -149.7 -24;01040123 43 -170.4 -24;01040124 42.6 -190.4 -24
+lucky white rabbit's foot		00970101 163.5 -120 -48	
+lugian commander's insignia	Tukora Commander		002A0118 59.8 -100 -42;002A0136 32.4 -100.2 -36;002A017B 1.6 -22.5 -18;002A0180 16.5 -11.6 -18;002A0187 29 -9.2 -18;002A01A1 50 -105.1 -12.5;002A0204 41.7 -119.9 -12;002A0205 46.4 -40.4 -12;004B0118 59.8 -100 -42;004B0136 32.4 -100.2 -36;004B017B 1.6 -22.5 -18;004B0180 16.5 -11.6 -18;004B0187 29 -9.2 -18;004B01A1 50 -105.1 -12.5;004B0204 41.7 -119.9 -12;004B0205 46.4 -40.4 -12;00E10118 59.8 -100 -42;00E10136 32.4 -100.2 -36;00E1017B 1.6 -22.5 -18;00E10180 16.5 -11.6 -18;00E10187 29 -9.2 -18;00E101A1 50 -105.1 -12.5;00E10204 41.7 -119.9 -12;00E10205 46.4 -40.4 -12
+lugian lieutenant's insignia	Tukora Lieutenant		002A0142 40 -100 -36;002A014B 53.6 -80.5 -36;002A0159 60.6 -100.2 -36;002A018F 28.6 -129.7 -18;002A0198 40.3 -110.3 -18;002A01A1 52.8 -109 -18;002A01BD 141.5 -101.3 -18;002A01C8 139.3 -129.3 -18;004B0142 40 -100 -36;004B014B 53.6 -80.5 -36;004B0159 60.6 -100.2 -36;004B018F 28.6 -129.7 -18;004B0198 40.3 -110.3 -18;004B01A1 52.8 -109 -18;004B01BD 141.5 -101.3 -18;004B01C8 139.3 -129.3 -18;00E10142 40 -100 -36;00E1014B 53.6 -80.5 -36;00E10159 60.6 -100.2 -36;00E1018F 28.6 -129.7 -18;00E10198 40.3 -110.3 -18;00E101A1 52.8 -109 -18;00E101BD 141.5 -101.3 -18;00E101C8 139.3 -129.3 -18
+lugian scepter	Master of the Hunt		
+lugian sentinel's insignia	Tukora Sentinel		
+lugian warlord's scepter	Singular Lugian Warlord		
+lugian's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+lunnum's token		00EF011D 52.2 -122.3 -42	
+mace of hiranaith	Shadow Phantom		0045016A 441.4 -420.7 -12
+maddened fiun heart	Atavistic Fiun;Cannibal Fiun		
+magnificent bracelet		5F45013A 156 -31.4 0	
+magus's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+main key	Master Soldier		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0
+major shivering stone		0117034F 117.2 2.4 0	
+major smoldering stone		011B01B3 -2.9 -20.1 -30	
+major sparking stone		01190113 107.5 -39.9 -78	
+major stinging stone		011A039F 170.1 -45.2 -6	
+male tusker tusk	Male Tusker		5749027E 42.3 -10.4 30;57490286 57.4 -10.2 30
+mana forge key		9EE5001B 77 49.3 82.1;F92F001A 90 45 148;018A012E 119.9 -96.4 -12;7E640112 108 116.3 15.2;A9B20117 84 83 97.5;DB540100 105 125 20	
+mana-infused acid war staff of aerfalle		B5F00111 140.1 -96.7 -81.2	
+marauder's jaw	Marauder		
+mark of the overlord		01BE0101 4 -6.4 -30	
+marshmallow bat	Harvest Reaper		
+marshmallow pumpkin	Harvest Reaper		
+mask of the watcher of black water	Watcher of the Black Water		
+master vaserio's dig		1D3B000E 42.7 132.2 65.9	
+medallion of breath	Master of Breath		
+medallion of earth	Master of Earth		
+medallion of metal	Master of Metal		
+medallion of stone	Master of Stone		
+medallion of storms	Master of Storms		
+medallion of wind	Master of Wind		
+medium tainted egg		599B0015 64 108 5	
+message to the elemental artifex	Artifex of the Elements		
+message to the shadow artifex	Artifex of the Living Darkness		
+messenger's collar	Burun Messenger		
+mhoire castle treasury key	Despair Wisp;Guardian Statue;Hatred Wisp;Noble Remains;Sorrow Wisp		452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;8C03010C 89.9 -99.4 -6;8C030120 90.1 -150.2 -5.9;8C03012F 100.4 -89.9 -5.9;8C030143 100.1 -140.6 -5.9;8C030162 110 -130 -6;8C030185 120.2 -121.9 -5.9;8C030197 130 -70 -6;8C0301A3 130 -100.6 -5.9
+mhoire oubliette portal glyph	Corrupted Dread;Guardian Statue;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Sorrow Wisp;Wight;Wight Blade Sorcerer;Wight Captain		57640221 0.1 -20 0.1;57640229 10 -0.1 0.1;5764023D 20 -10 0.1;57640245 20.1 -30 0.1;5764029A 0 -9.9 12.1;576402A5 10 -0.1 12.1;576402B1 10 -29.8 12.1;576402B9 20 -10.1 12.1
+mhoire signet ring	Noble Remains		
+mi krau-li's jitte		02E601E6 79.9 -408.5 -12	
+mid-stakes gambling token		0281010F 10 3.7 0	
+middle locked gate key	Faurset		
+mirror shard	Materialized Hoshino Kei		
+moarsman blight-caller's severed head	Moarsman Blight-caller		
+monarch's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+monouga experiment log		00A20100 47.5 -57.4 -24	
+mosswart armband	Mosswart Elder		
+mosswart armband	Mosswart Worshipper		
+mossy herb		03FE010A 4.3 -4.2 -15.8	
+mu-miyah sacrificial dagger	Mu-miyah Champion;Mu-miyah Soldier;Mu-miyah Vizier		57540120 0 0 0.1;57540128 0 -20 0.1;57540152 10 -10 0.1;5754015D 10 -30 0.1;57540183 20 0 0.1;5754018D 20 -20 0.1;575401B9 30 -10 0.1;575401C1 30 -30 0.1
+mukkir head	Barbaric Mukkir;Coruscating Mukkir		
+mutilated turkey feather		596A0106 20.3 -15.2 0	
+nether-attuned rynthid tentacle wand		59540147 40 -22.6 -41.9	
+nexus-keyed mana shard		01F5015D 96.6 -93.5 -29	
+nine of eyes	DeathTail	00EA0138 120 -50 -78	
+nine of hands	DeathTail	00EA0138 120 -50 -78	
+node leech's medallion	Shroud Cabal Node-Leech		
+north armory key	North Armory Captain		
+north cloister key	Majordomo of the North Cloister		
+north gate harmonic crystal	Virindi Artificer		2F30002C 132 76 10
+northern infiltrator message shard	Northern Infiltrator Master		
+northern tumerok insignia	Tumerok North Vanguard Leader		
+note to alvirre		001C02C3 270.5 -521.3 30	
+o-yoroi coat		6651011D 8.3 -6.8 24.9	
+o-yoroi gauntlets		6651011D 10.6 -6.5 24.9	
+o-yoroi helm		6651011D 7.5 -6.6 24.9	
+o-yoroi leggings		6651011D 9.1 -6 24.9	
+o-yoroi sandals		6651011D 9.8 -6.5 24.9	
+observer's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+obsidian dagger	Mausoleum Guardian		
+offering to xik minru	Ghastly Priestess;Shambling Adherent;Sodden Cadaver;Worm Feast		00F00183 48.3 -30.1 12;00F0018D 60.1 -60 12;00F00191 60.1 -103.8 12;00F00194 60.4 -123.5 12;00F00199 68.5 -16.9 12;00F001C3 79.9 -30.1 12;00F001C7 80.2 -60 12;00F001CA 80.2 -103.5 12;D5DA0025 107.5 107.1 116
+old nectar		013B023D 43.2 -46.7 -18	
+olthoi experiment log		00A10100 48.4 -57.6 -24	
+olthoi larvae steak	Olthoi Larvae		
+olthoi ripper spine	Olthoi Ripper		
+olthoi slasher carapace	Olthoi Slasher		
+olthoi slayer carapace	Olthoi Slayer		
+orange monster seed		596B0101 96.5 -13.9 0;596B0104 96.5 -83.9 0;596B010D 106.5 -163.9 0;586C033C 113.7 0 -30;586C033D 106.8 -10 -30;586C034F 130 0 -30;57560283 76.6 -53.9 36;57560288 86.2 -46.4 36;5756028B 98.3 -46.4 36;58660108 10 -23.3 0;5866010C 16.7 -10 0;58660115 30 -10 0;58670105 176 -72.4 -78;58670107 176 -92.3 -78;586B0101 197 -12.5 -59.9;586B0105 207 -1 -59.9;586B010D 220 -12.5 -59.9	
+orders for zrikux	Zrikux		
+ornate bone key	Corrupted Dread;Despair Wisp;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Shade of Lord Rytheran;Sorrow Wisp;Spectral Dread;Wight;Wight Blade Sorcerer;Wight Captain	00E70285 80 -84.1 48;00E7028C 100 -84.1 48	482E0004 9.6 83.2 7.7;482E0007 13.8 159.8 6.8;482E0008 9 181 19.2;482E0009 26.4 22.2 9.9;482E000A 35.8 35.9 14.1;482E000B 36 59.9 14.1;482E000C 36.1 83.9 14.1;482E000C 47.3 88.3 10.1;482D0003 19.8 54.7 12.1;482D0006 19.6 140.8 2.3;482D0008 7.1 181.9 6.6;482D000B 31.6 51 6.1;482D000C 35 92.6 7.8;482D000E 37 133.1 6.1;482D0010 36.2 179.9 10.1;482D0011 65.3 5.8 12.1;472C0002 20 28.7 3.2;472C0009 47.2 9.5 4;472C0013 55.2 52.1 7.5;472C0014 55.5 82.1 7.4;472C0014 69.1 74.9 6.3;472C001C 84.5 84.7 10.1;472C0024 113.7 74.2 3.3;472C0025 116.3 116 7.7;472D014A 152 161.5 -13.6;472D014E 161.9 209.4 -13.6;472D014F 163.1 179.7 -13.6;472D0150 161.7 149.1 -13.6;472D0159 172.3 191.5 -13.6;472D0160 174.2 139.4 -13.6;472D0161 183.3 208.9 -13.6;472D0174 182.2 151 -13.6;462E001D 88 97.8 0.1;462E0022 110.1 45.9 0.1;462E0026 118.2 128.2 1.9;462E002A 143.9 28.6 2;462E0034 146.7 94.7 0.3;462E003B 171.8 62.7 1.7;462E003E 176.6 135 3.1;452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;462F0021 106.6 15.7 228.8;482C0008 18.9 175.5 7.9
+ornate falatacot medallion	Matriarch Mirta'kir		
+ornate gear marker	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Copper Cog Knight;Invading Iron Blade Knight;Invading Silver Scope Knight;Iron Blade Overseer;Iron Blade Warmaster;Turgos the Hunter	A9B2001C 73.6 83.3 97.5;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20	
+osseous mace	Dark Myrmidon		
+oswald's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+oswald's prison journal		001E019C 445.9 -107.2 -12	
+outer locked gate key	Dealith		
+pallid sea invasion key	Blighted Pallid Moarsman		13B2010B 28 63 7
+paradox queen's lair		C7B70104 -127.3 99 90.6	
+paradox-infused potion	Demerax the Sculptor		
+paradox-touched olthoi egg		00880116 50 -30 -72;00880120 50 -50 -72;00880136 60 -40 -72	
+parfarrail fragment	Parfarrail the Seer		
+pathwarden diforsa hauberk		33D90014 50 88 52	
+pathwarden diforsa leggings		33D90014 50 88 52	
+pathwarden gauntlets		33D90014 50 88 52;7D640015 61 105 12;A9B40022 99 29.5 94;DA55001D 81 104 20	
+pathwarden helm		33D90014 50 88 52;7D640015 61 105 12;A9B40022 99 29.5 94;DA55001D 81 104 20	
+pathwarden plate hauberk		A9B40022 99 29.5 94	
+pathwarden plate leggings		A9B40022 99 29.5 94	
+pathwarden robe		33D90014 50 88 52	
+pathwarden robe		7D640015 61 105 12	
+pathwarden robe		A9B40022 99 29.5 94	
+pathwarden robe		DA55001D 81 104 20	
+pathwarden scale hauberk		7D640015 61 105 12	
+pathwarden scale leggings		7D640015 61 105 12	
+pathwarden sollerets		33D90014 50 88 52;7D640015 61 105 12;A9B40022 99 29.5 94;DA55001D 81 104 20	
+pathwarden yoroi hauberk		DA55001D 81 104 20	
+pathwarden yoroi leggings		DA55001D 81 104 20	
+penguin beak	Aggressive Penguin		
+penguin wing	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+perfect ice shard	Ruschk Warlord		
+phainor's chamber key	Spirit of Protection		
+pheraion's notes		0083012F 147.5 -100 -36	
+phial of chorizite	Shadow Kresovus	009F01AB 73 -302.9 -30	009F010D 100 -60 -54
+phyntos honey	Killer Phyntos Queen;Killer Phyntos Soldier;Killer Phyntos Swarm		
+phyntos queen's abdomen	Killer Phyntos Queen		
+phyntos stinger	Agitated Phyntos Wasp		
+physician's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+piece of k'nath core	K'nath Mother		
+piece of recording device (bottom)		F85C0110 25.5 20.4 -27.2	
+piece of recording device (middle)		F75B017D 225.9 54.1 70.8	
+piece of recording device (top)		F65D0132 -14.3 47 -3.2	
+pile of gearknight parts	Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight;Invading Silver Scope Phalanx;Invading Silver Scope Squire		
+pile of random parts		7E0401CD 50.2 -250 -10.9	
+plated tusker tusk	Plated Tusker		5D450101 31.8 -113 -36;5D450108 108.6 -111.3 -36
+platinum invader lord helm	Captain Balanchi		
+platinum knight medallion	Platinum Legion Castellan		
+platinum legion door key	Platinum Legion Doorkeeper		
+platinum legion quartermaster's key	Platinum Legion Quartermaster		
+pon mi's confession	Pon Mi		
+prickly pear	Desert Phyntos Swarm		
+princely runed arbalest		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed bastone		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed dart flinger		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed dolabra		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed flamberge		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed knuckles		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed mazule		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed partizan		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed poniard		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed slashing baton		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed two handed corsesca		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+princely runed war bow		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2	
+prison key	Master Soldier		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0
+prison warden's key	Royal Prison Warden		
+pristine white mattekar hide		009F0214 70 -230.1 -4.9	
+private chamber key	Hollow Servitor		58700168 200 -100 -12
+private chambers		654D0358 110 -110 -18.2	
+prodigal tusker's token	Dark Bobo		
+progenitor crystal	Progenitor of Acid		
+progenitor crystal	Progenitor of Fire		
+progenitor crystal	Progenitor of Frost		
+progenitor crystal	Progenitor of Lightning		
+progenitor crystal	Progenitor of Shadow		
+progenitor crystal	Spectral Progenitor		
+progenitor's ichor	Mukkir Progenitor		
+protection orb	Adolescent Olthoi		
+protective drudge charm		00EE0121 196.1 -106 -36	
+pulsating bony lump		00ED01DF 210 -61.9 -12	
+pulsating spirit-trap gem	Spectral Archer;Spectral Bushi;Spectral Minion;Spectral Samurai;Spectral Voidmage		8954042C 134.5 200.2 -61.5;8954042D 142 246.6 -61.5;8954043F 148.9 224.6 -61.5;89540441 161.6 233.7 -61.5;89540446 3.4 128.2 -55.5;89540450 9.5 162.8 -55.5;89540463 9.7 97 -55.5;89540476 17.1 127.3 -55.5
+pumpkin king token	Pumpkin King		
+purple society band		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+putrid sea invasion key	Blighted Putrid Moarsman		41DD010B 28 63 5.1
+pyre shroud	Corrupted Dread;Lady Tairla Mhoire;Lord Cynreft Mhoire;Pyre Champion;Pyre Minion;Pyre Skeleton;Spectral Dread;Wight;Wight Blade Sorcerer;Wight Captain		482E0007 12 159.2 7;482E0008 9 181 19.2;482E0009 26.4 22.2 9.9;482E000A 35.8 35.9 14.1;482E000A 48 47.7 10.1;482E000B 36 59.9 14.1;482E000C 36.1 83.9 14.1;482E000C 47.3 88.3 10.1;482D0003 19.8 54.7 12.1;482D0008 7.1 181.9 6.6;482D000B 31.6 51 6.1;482D000C 35 92.6 7.8;482D000E 37 133.1 6.1;482D0010 28.2 186.8 7.6;482D0011 65.3 5.8 12.1;482D0013 59.9 60 10.1;472C0002 20 28.7 3.2;472C000C 28.5 79.1 8.1;472C0013 55.2 52.1 7.5;472C0014 55.5 82.1 7.4;472C0014 69.1 74.9 6.3;472C001C 84.5 84.7 10.1;472C0025 115 116.1 7.6;472C0035 155.2 115.9 8.8;472D014A 152 161.5 -13.6;472D014E 161.9 209.4 -13.6;472D014F 163.1 179.7 -13.6;472D0150 161.7 149.1 -13.6;472D0159 172.3 191.5 -13.6;472D0160 174.2 139.4 -13.6;472D0161 183.3 208.9 -13.6;472D0174 182.2 151 -13.6;462E001D 88 97.8 0.1;462E0022 110.1 45.9 0.1;462E0026 118.2 128.2 1.9;462E002A 120.4 26.1 0.1;462E0035 157.6 118.3 4.6;462E003B 171.8 62.7 1.7;462E003E 176.6 135 3.1;452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;462F0021 106.6 15.7 228.8;482C0008 18.9 175.5 7.9
+pyre skeleton jaw	Pyre Champion;Pyre Minion;Pyre Skeleton		482E0007 12 159.2 7;482E0008 9 181 19.2;482E000A 35.8 35.9 14.1;482E000B 36 59.9 14.1;482E000C 36.1 83.9 14.1;482E0011 70.9 22.8 10;482E0012 59.8 36 14.1;482E0013 60 60.1 14.1;482D000B 41.2 56.1 6.1;482D000C 35 92.6 7.8;482D0010 28.2 186.8 7.6;482D0013 59.9 60 10.1;482D0019 90.2 6.8 4.5;482D001B 85.7 66.4 5.6;482D001D 75.8 104.3 7;482D001E 83.9 131.8 10.1;472C0002 20 28.7 3.2;472C000C 28.5 79.1 8.1;472C0013 55.2 52.1 7.5;472C0014 69.1 74.9 6.3;472C001C 84.5 84.7 10.1;472C0025 115 116.1 7.6;472C003F 171 148.3 6.1;462E001D 88 97.8 0.1;462E0026 118.2 128.2 1.9;462E002A 120.4 26.1 0.1;462E0035 157.6 118.3 4.6;462E003B 171.8 62.7 1.7;452E0031 160 7.4 69.3;452E0039 182.1 16.2 68.6;462F0021 106.6 15.7 228.8;482C0008 18.9 175.5 7.9;8C030110 90 -110.2 -5.9;8C030120 90.1 -150.2 -5.9;8C03012F 100.4 -89.9 -5.9;8C030143 100.1 -140.6 -5.9;8C030185 120.2 -121.9 -5.9;8C0301A3 130 -100.6 -5.9;8C0301AF 130 -130.2 -5.9;8C0301BD 0.2 -23.9 0.1
+pyreal	Pumpkin Buffer		
+pyreal bar		009F013A 81.9 -102.4 -41	
+pyreal mote		02F40111 60 -94.1 -53	
+pyreal mote		02F50111 60 -94.1 -53	
+quadruple-bladed axe	General Garsh		
+quality imprinting mote		564B0122 178.8 -14.6 -36;564B0124 175.7 -29 -36	
+quarter staff of fire	Banderling Bandit		01EF0230 128.8 -99.3 -24;9EB60000 157.3 68.5 100.6
+queen of eyes	DeathTail	00EA0138 120 -50 -78	
+queen of hands	DeathTail	00EA0138 120 -50 -78	
+quintessence sickle	Guardian of the Singularity		
+rabbit hutch key	Son of Pooky		
+radiant blood breastplate	Captain Joroshi		
+radiant blood gauntlets	Captain Joroshi		
+radiant blood girth	Captain Joroshi		
+radiant blood greaves	Captain Joroshi		
+radiant blood pauldrons	Captain Joroshi		
+radiant blood sollerets	Captain Joroshi		
+radiant blood supplies		3E0A002C 131.9 75.5 0.1	
+radiant blood supply cage key	Master Soldier		3E0A002C 135.5 80.3 0
+radiant blood tassets	Captain Joroshi		
+radiant blood vambraces	Captain Joroshi		
+radiant mana infusion		C4F2012A 197.5 211.5 -51	
+radiant shard	Radiant Crystal	003B01BF 70.4 -174.5 -36	
+rampager tusk	Rampager		5B480141 33.6 -84.5 -11.9;5B480150 47.6 -83.4 -12
+rank sea invasion key	Blighted Rank Moarsman		E733010B 66.1 108.7 5
+rare crystalline shard	Crystalline Wisp		87040100 116.3 -141.1 -180;87040128 89 -24.8 -156;8704013E 89 -84.8 -156;87040176 95.2 -111 -156;8704018F 109 -54.8 -156;8704021F 130.4 -114.8 -156;8704022B 135.2 -20.9 -156;87040241 135.2 -81 -156;00C7010B 1.8 -65.6 -24;00C70112 1.8 -95.3 -24;00C70128 84.8 -2 -24;00C7013A 84.6 -158.1 -24;00C7018B 115.1 -2 -24;00C7019D 115.3 -158.1 -24;00C701B4 197.5 -66 -24;00C701BC 198.2 -96.3 -24;326C0010 45 171.8 304.1;326C0013 65.6 49.7 300.1;326C001F 87.1 160 304.1;326C0021 116.5 20.2 306.1;326C002E 124.8 126 304.1;326B000A 43.9 39.5 296.5;326B0024 101.5 88.9 301;326B0029 135.4 1 300.1;326B003D 182.9 119.1 300.2;326A002A 134.1 47.5 295.9;326A003E 182.8 125.6 302.5
+rare pink pack idol		005B0106 -0 -70 1;005B010A 10 -10 1;005B0112 10.1 -100 1	
+rare red pack idol		005B0168 59.9 -20 1;005B01B4 90 -0 1;005B01FD 119.9 -30 1	
+rat king's tail	Rat King		
+raven fragment	Greater Void Lord		
+ravenous eater jaw	Ravenous Eater		039D0127 23 -79.8 -30;039D013C 29.9 -90.3 -30;039D0149 36.8 -80.3 -30
+red blood gem fragment	Blood Golem		
+red burning mushroom		00D40127 79.9 -149.9 -29.9;00D40165 119.9 -163.5 -29.9;00D4019D 160.2 -150.3 -29.9	
+red destabilizing crystal	Mu-miyah Channeller		
+red empyrean ring		00AF0110 26.4 -10 0	
+red glow mushroom		00D30127 79.9 -149.9 -29.9;00D30165 119.9 -163.5 -29.9;00D3019D 160.2 -150.3 -29.9	
+red monster seed		2A120000 145.6 23.1 12.1;2A120000 169.6 119.2 12;2B120000 77 155.9 27.3;2B120000 141.3 147.1 19;2C120000 17 115.1 14;2C120000 46.2 47.5 16;2A110000 170.8 96.3 9.9;2B110000 122.5 40 22.6;2C110000 45.6 168 14.4	
+red society band		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+red stone		009F0161 90 -230 -42	
+red veined grub	Corrupted Dread;Guardian Statue;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Sorrow Wisp;Wight;Wight Blade Sorcerer;Wight Captain		57640110 30 -11.1 -53.9;5764016E -0.1 -20 -17.9;5764017A 9.9 -10.2 -17.9;57640186 20.1 -0.1 -17.9;5764018E 20.1 -20.4 -17.9;5764019A 29.9 -9.7 -17.9;576401DC 29.9 -30.1 -11.9;576401E3 -0 -10 -5.9
+reflection of a scrivener	Ulgrim		
+reflection of aaminah	Ulgrim		
+reflection of aukherea	Ulgrim		
+reflection of berkholt	Ulgrim		
+reflection of claude	Ulgrim		
+reflection of daryam ibn zubed	Ulgrim		
+reflection of ellimar jorning	Ulgrim		
+reflection of jaleh al-thani	Ulgrim		
+reflection of khekierea	Ulgrim		
+reflection of leopold	Ulgrim		
+reflection of muhiza bint murqidh	Ulgrim		
+reflection of sang nen-kai	Ulgrim		
+reflection of sung wenxio	Ulgrim		
+reflection of the agent of the arcanum	Ulgrim		
+reflection of the town crier	Ulgrim		
+reflection of thiuda	Ulgrim		
+reflection of yuan hanzu	Ulgrim		
+reflective shard		B96F0024 97.3 91.3 10.1	
+reforged ashbane		B5F00111 140.1 -96.7 -81.2	
+reinforced door key	Sclavus Acolyte of T'thuun		C4F203FB 165.4 212.3 -10
+reinforced ice shard	Ruschk Shatterer		
+reinforced shou-jen jika-tabi		6651011D 8 -13.3 24.9	
+reinforced shou-jen shozoku gauntlets		6651011D 7.4 -13.4 24.9	
+reinforced shou-jen shozoku jacket		6651011D 9.6 -13.4 24.9	
+reinforced shou-jen shozoku mask		6651011D 10.6 -13.5 24.9	
+reinforced shou-jen shozoku trousers		6651011D 8.7 -13.4 24.9	
+renald's old mug		ABAD0100 45.6 103 74.8	
+renegade bow	Renegade Commander Kianar		
+renegade crossbow	Renegade Commander Walanawa		
+resister's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+return to the hall of champions		00B00169 30 -1546 0;00B10169 30 -1546 0;00B20169 30 -1546 0;00B30169 30 -1546 0;00B40169 30 -1546 0	
+ring of karlun	Sir Belfelor		
+ring of remembrance		00E7011C 88.9 -178.8 0	
+ring of the summoning adepts	Summoning Chamber Adept		
+ritual chest key	Lunnum		
+ritual spear		00CC01FB 113.8 -160 -18.1	
+robes of grey dawn		009F0164 101.9 -81.4 -41	
+rock candy knath	Harvest Reaper		
+rotten egg		00AF0165 291.6 -39.8 0.1	
+rotting bandage	Mu-miyah Sentinel		002C0124 3.2 -163.5 -6;002C021F 221 -203.3 -6;002C0222 222.6 -216.7 -6;002C022A 234.8 -220 -5.9;002C02CA 282.1 -167.7 0
+royal blood	Copper Legion Castellan;General Corcima;Gold Legion Castellan;Platinum Legion Castellan;Silver Legion Castellan		
+royal runed arbalest		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed bastone		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed dart flinger		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed dolabra		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed flamberge		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed knuckles		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed mazule		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed partizan		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed poniard		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed slashing baton		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed two handed corsesca		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+royal runed war bow		004A010E 79.9 -24.3 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2	
+ruby door key	Spectral Ruby Gatekeeper		
+ruby of crimson night	Darayavaush the Red		
+ruined amulet of finesse weapons	Virulent Grievver		
+ruined amulet of heavy weapons	Drudge Stalker		01E10100 18 -70.8 -42;01E10103 40 -50 -42;01E10106 39.2 -90.2 -42;01E10139 69.9 -29.8 -33;01E10149 41.2 -60.8 -18;01E1014D 38.5 -78.6 -18;01E10157 80.1 -19.7 -21;01E1016F 8.7 -108.1 -12;029B0100 2.3 -290.3 -42;029B0105 16.9 -289.9 -42;029B0119 468.3 -407.5 -30;029B011B 479.7 -367.5 -30;029B0130 89.4 -301.8 -24;029B0139 91.1 -320.6 -24;029B015C 117 -310.8 -24;029B017A 160.1 -309 -18;01920103 33.9 -38.1 -24;01920108 50 -20 -24;0192010C 47.1 -60.9 -24;01920110 62.3 -32.9 -24;0192011A 70 -60 -24;01920122 79.4 -69.9 -24;01920123 89.5 -8.8 -24;0192014A 90 -50 -18;01A60148 71.8 -120 -10.7;01A601D5 60 -10 0;01A601DA 59.5 -29.7 6;01A60250 20.2 -49.6 6;01A602E8 49.2 -31.1 18;01A602F8 61.6 -37.6 18;02C90245 100.5 -264.5 -18;02C9025D 138.6 -275.5 -18;02C9025F 159.6 -263.4 -18;02C90265 78.2 -228.6 -6;02C9028C 159.4 -200.9 0;02C902C1 176.1 -161.4 6;02C902D6 97.1 -91.4 12;02C902F3 157.5 -89.9 12;536E01C5 101.1 -61.6 -54;536E01D6 139.5 -38.4 -54;536E01EF 79.7 -30.9 -36;536E021A 95.8 -11.2 -30;536E0223 108.9 -29.8 -30;01030100 43.6 -70.2 -30;01030102 43 -90 -30;0103010F 57.4 -70.1 -30;01030111 57 -89.9 -30;01040100 43.6 -70.2 -30;01040102 43 -90 -30;0104010F 57.4 -70.1 -30;01040111 57 -89.9 -30
+ruined amulet of light weapons	Baktak the Human Slayer;Drudge Ravener;Kerthump the Ear Taker		01CF0103 18.4 -99.6 -18;01CF010B 30 -90 -18;01CF0124 39.7 -100.2 -18;01CF012F 8.6 -92.5 -12;01CF0133 20.1 -84.7 -12;01CF0142 47.8 -70.5 -12;01CF0149 58.5 -21.4 -12;01CF0187 71.9 -90.4 -12;03A1010E 145.9 -141 -36;03A10135 79 -27 -30;03A10140 100.2 -60.7 -30;03A10146 118.1 0.7 -30;03A1014B 127.8 -9.8 -30;03A10152 153.6 -50.1 -30;03A10176 185.9 -49.4 -30;03A10179 3.6 -150.2 -24;01810125 55.9 -38.4 0;0181012D 62.4 -58 0;0181013C 74.8 -59.5 0.1;01810142 82.9 -36.2 0;0181014C 81.3 -70.9 0;0181019B 84.7 -99.3 6.1;018101B0 90 -111 6;018101BA 86.7 -135.3 6.1;02A1011A 2.3 -317.1 -36;02A10122 36.1 -317 -36;02A10124 63.8 -239 -36;02A1015C 100.8 -233.4 -36;02A10162 100.2 -246.3 -36;02A10170 268.4 -81.2 -36;02A10179 276.3 -121.5 -36;02A10190 348.7 -178.5 -36;02950101 151.6 -770.6 -42;02950111 159.3 -711.1 -36;02950157 159.9 -599.2 -24;0295015E 159.2 -518.6 -18;02950167 18.2 -11.5 -12;02950173 79.2 -28.8 -12;0295017E 98.5 -80.7 -12;0295019A 220.9 -127.3 -12;02C70108 78.1 -280.7 -18;02C7013A 9.8 -338.8 -6;02C7013D 21.1 -191 -6;02C70143 18.2 -270 -6;02C7016A 140 -198.7 -6;02C7016E 140.6 -271.2 -6;02C70173 150.3 -280.4 -6;02C7017D 149.8 -339 -6;029A0100 233.6 -89.8 -6;029A0142 267 -90.2 -6;029A0160 50.5 -29.9 0;029A0172 69.3 -208.9 0;029A017B 90.2 -42.8 0;029A017F 93.8 -80.3 0;029A019A 99.3 -119.2 0;029A01C0 110.8 -148.9 0;02980101 179.7 -392.5 -18;02980108 196.9 -380.2 -18;02980115 218.6 -393 -18;0298011A 23.2 -99.5 -12;02980126 36.5 -100 -12;02980129 58.7 -40.6 -12;02980160 3.2 -149.7 -6;02980177 30 -150 -6
+ruined amulet of light weapons	Banderling Berserker		
+ruined amulet of light weapons	Brutish Monouga		
+ruined amulet of light weapons	Ferocious Monouga		
+ruined amulet of light weapons	Lich Lord		
+ruined amulet of missile weapons	Banderling Striker		014E0100 41.5 -171.1 -36;014E010B 41.1 -126.9 -24;014E0112 54.3 -141.4 -24;014E012A 12.8 -93.4 -12;014E0133 33.3 -39.6 -12;014E015D 100.2 -126.3 -12;014E016E 40 -60 -6;014E0190 98.5 -9.7 -6;01FA0100 103.8 -40 -24;01FA0158 28.8 -121.4 -12;01FA0160 27 -153.5 -12;01FA0170 48.1 -142.3 -12;01FA0177 60 -150 -12;01FA0189 80 -130 -12;01FA019D 10 -110 -6;01FA019F 10 -130 -6;02D5012E 117.4 -132.4 -30;02D50146 119.5 -117 -18;02D50154 129.4 -130.5 -18;02D50161 138.6 -119.1 -18;02D5017E 76.8 -119.9 -12;02D50181 84.2 -130 -12;02D50191 101.8 -111.5 -12;02D50195 100.1 -124.1 -12;64490109 100.6 -93.9 -24;6449010B 100.9 -106.7 -24;6449011B 72 -150.8 -18;64490127 102 -140.8 -18;6449022F 10.2 -84.2 0;64490241 18.3 -125.2 0.1;64490248 39.5 -126.9 0;6449024D 48.2 -85.8 0;01E1010C 59.9 -48.1 -42;01E10111 59.6 -71.1 -42;01E1011D 18.2 -50.3 -30;01E10168 11.5 -91.5 -12;01E10170 21.2 -71.5 -12;01E10178 34.1 -89.4 -12;01E101E5 48.7 -48.3 -6;01E10209 81.4 -107.5 -6;01E20118 50.1 -77.7 -17.9;01E2015F 39.5 -102.5 -12;01E201B1 -1.3 -100.3 0;01E201BC 47 -92.1 0;01E201CF 72.5 -82.3 0;01EF0233 127.3 -108.9 -24;01EF025F 179.5 -97.6 -24;01EF0264 178.4 -118.7 -24;88AF0000 60.1 29.8 122;88AF0000 60.1 32.8 137.2
+ruined amulet of missile weapons	Drudge Lurker		039C0101 63.6 -175.4 -18;039C0106 77.6 -177.7 -18;039C0112 -0.9 -174.8 -6;039C011F 5.2 -160.9 -6;039C012C 5.2 -190.9 -6;039C0143 25.2 -160.9 -6;039C0167 35.2 -170.9 -6;039C0173 53.2 -90.3 -6;01850100 51.8 -121.1 -30;01850117 11.2 -73.4 -24;01850123 23.1 -23.3 -24;01850132 27.1 -73.3 -24;0185013C 39.9 -20.4 -24;01850159 69.7 2.6 -24;0185015B 73.1 -23.6 -24;0185015E 80 -10 -24;01A60148 68.2 -119.7 -10.5;01A60166 33 -57.9 -6;01A60170 40.9 -48.7 -6;01A601F3 67.2 -64.4 0;01A60215 87.9 -60.4 0;01A6021B 90.9 -79.5 0;01A60262 29.7 -64.4 6;01A602F8 59.5 -36.5 18;01B20100 3.5 -60 0;01B20103 6.5 -45.2 0;01B20113 20.2 -54.8 0;01B20130 44.4 -40.6 0;01B2013A 47.6 -12.7 0;01B2014A 54.5 -59.7 0;01B20150 57.4 -29.8 0;01B20154 59.3 -44.5 0;0192010A 50 -40 -24;0192010C 47.4 -58.9 -24;01920113 60 -60 -24;01920116 70 -20 -24;01920121 75.6 -59.7 -24;0192014A 91.7 -50.8 -18;01480100 -3.4 -31.1 -6;01480103 6.9 -16.8 -6;01480109 7.6 -41.7 -6;01480110 29.4 -31 -6;01EF02BF 142.2 -38.2 -18;01EF036D 78.8 -88.4 -6;01EF03A8 -0.5 -38 0;01EF03B3 8.6 -82.4 0;01EF03C8 29.8 -81 0;02D501BD 3.2 -110.2 -6;02D501C0 4 -130 -6;02D501E0 15.6 -70.1 -6;02D50218 50.5 -38.2 -6;02D50231 68.3 -33.3 0
+ruined amulet of missile weapons	Scrawed Grievver		
+ruined amulet of the void	Shadow		
+runic skull		01930119 371.8 -30.1 -12	
+ruschk funerary fetish	Ruschk Grave Keeper		
+ruschk iceberg key		02FE0104 63.3 -21.6 -47.1	
+ruschk scalp	Ruschk Draktehn;Ruschk Kartak;Ruschk Laktar		
+ruschk totem		43F0003C 185.2 87 98.1	
+rusty lugian axe	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater	1203000C 44.3 90.3 1.1;12030013 50.5 67.9 1.1;12030013 50.7 49.7 1.1	02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+rynthid cache key	Rynthid Dragoon		
+rynthid tentacle bow		59540147 40 -16.9 -41.9	
+rynthid tentacle dagger		59540127 20 -17.7 -42	
+rynthid tentacle greatspear		59540127 20 -22.3 -42	
+rynthid tentacle mace		59540127 17.2 -20 -42	
+rynthid tentacle spear		59540127 22.6 -20 -42	
+rynthid tentacle wand		59540147 36.6 -20 -41.9	
+rytheran's jeweled ring	Shade of Lord Rytheran		
+rytheran's master seal		482D0126 108 104 -0.3	
+rytheran's mnemosyne		00E70285 80 -84.1 48;00E7028C 100 -84.1 48	
+rytheran's untranslated journal		00D80181 308.1 -56.2 -12	
+sack of banderling artifacts	Harraag		
+sack of black opal		009F0168 101.7 -98.8 -42	
+sack of brass		009F0168 101.6 -99.9 -42	
+sack of fire opal		009F0166 99.4 -93 -41.6	
+sack of granite		009F013A 82 -97.8 -41	
+sack of green garnet		009F0164 102.2 -80.6 -41	
+sack of iron		009F0136 80.1 -76.8 -42	
+sack of steel		009F0138 81.8 -87.8 -42	
+sacred a'nekshay crystal	Bak'tshay Guard;Bak'tshay Servant;Bak'tshay Slave;Bak'tshay Soldier;Virindi Dreamslayer	57540143 0 -110 0.1;57540173 10 -100 0.1;5754017B 10 -120 0.1	8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8766001B 91.7 58 52.3;8766001C 76.6 91.8 65.3;87660026 114.8 126.1 65.3;8766002A 142.4 33.9 43.6;87660034 161.4 95.5 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8765001E 88.5 125.4 63.3;87650029 135.8 20.4 66.3;8765002C 133.7 79.5 66.3;8765002E 132 128.1 63.3;87650033 162.5 59.1 66.3;8866000C 46 90.7 64.3;88660014 58.1 85.2 64.3;8866001B 88.4 67 64.3;8866001E 90.8 131.5 53.1;88660023 97.8 56.9 64.3;8866002A 128.2 29.8 53.1;8866002E 139.8 123.2 53.1;8764000B 40.9 69.4 52.4;87640015 68 113.7 52.3;8764001A 74.9 39.5 52.4;8764001E 74.7 133.3 52.3;8764002D 120 103.8 52.3;8764003C 172.3 86 53.4;8964000C 41.1 76.4 53.7;8964001B 75.8 49.7 53.7;8964001E 73.2 122.2 44.1;8964001F 81.6 149.2 31.1;89640026 107.3 139.6 53.7;8964002C 123.2 83.7 53.7;89660013 48.9 66.7 52.3;89660017 48.8 151 52.3;8966001B 93 49 64.3;8966001D 75.7 109.1 52.3;89660027 112 155.4 52.3;8966002B 142.3 54.4 64.3;88640013 69.2 56.5 49.2;88640022 119.9 29.8 67.3;88640023 111.9 71.8 67.3;88640025 96.5 104.4 49.2;8864002D 136 107 67.3;8965000D 45.9 113.7 18.6;8965001D 82.8 105.2 56.3;8965001F 78.3 148.4 56.3;89650027 116 152.1 56.3;8965002D 128.4 107.1 56.3
+sacrificial dagger		02EE025B 147.7 -77.6 -41.9	
+sandstone armor key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier		5756015D 100.6 -71.8 1.8;575601E1 20.6 -37.6 18;575601E4 30.1 -79.4 20.5;575601E6 40 -40 18;575601EA 43.7 -71.5 18;575601EC 38.4 -90.5 20.5;575601ED 47.8 -19.1 18;575601F5 57 -28.9 18
+sandstone magic key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier		5756015D 100.6 -71.8 1.8;575601E1 20.6 -37.6 18;575601E4 30.1 -79.4 20.5;575601E6 40 -40 18;575601EA 43.7 -71.5 18;575601EC 38.4 -90.5 20.5;575601ED 47.8 -19.1 18;575601F5 57 -28.9 18
+sandstone mixed key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier		5756015D 100.6 -71.8 1.8;575601E1 20.6 -37.6 18;575601E4 30.1 -79.4 20.5;575601E6 40 -40 18;575601EA 43.7 -71.5 18;575601EC 38.4 -90.5 20.5;575601ED 47.8 -19.1 18;575601F5 57 -28.9 18
+sandstone weapon key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier		5756015D 100.6 -71.8 1.8;575601E1 20.6 -37.6 18;575601E4 30.1 -79.4 20.5;575601E6 40 -40 18;575601EA 43.7 -71.5 18;575601EC 38.4 -90.5 20.5;575601ED 47.8 -19.1 18;575601F5 57 -28.9 18
+sapphire door key	Spectral Sapphire Gatekeeper		
+sawato bandit's ledger	Sawato Bandit		00D0011D 80 -186.6 -6
+scarlet red letter	Altered Drudge;Augmented Drudge;Banderling Berserker;Black Phyntos Wasp;Blighted Disgusting Moarsman;Blockade Guard;Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Burun Ruuk Adherent;Burun Ruuk Ruffian;Captain Iacollia Dimari		00C20100 64.6 -131.9 -66;00C20102 56.3 -157.6 -66;00C20106 68.7 -157.8 -66;00C2010D 93.9 -72.2 -66;00C2011C 94.4 -156.8 -66;00C2012B 105.6 -67.5 -66;00C2012C 106.1 -91.8 -66;00C20134 118.1 -49.9 -66;01430100 -3.6 -19.8 0.7;01430104 -3.6 -49.7 0.8;0143010D 10.7 -14.7 0.1;01430111 9.9 -34.6 0.1;01430115 9.5 -54.4 0;01430119 10 -67.4 0;0143011A 10.4 -79.9 0;0143011F 19.5 -5.6 0.1;5C4A0100 -0.1 -173 -18;5C4A0102 -0.1 -186.8 -18;5C4A0106 19.9 -173.6 -18;5C4A0108 19.9 -186.8 -18;5C4A010D 48.8 -159.2 -18;5C4A0116 48.9 -180.3 -18;5C4A011D 50 -200 -18;5C4A0138 69.9 -177.7 -18;5E490112 330.2 -256.1 -90;5E490119 343.7 -259.9 -90;5E490129 370 -254.7 -90;5E49013E 392 -227.7 -90;5E490141 391 -272.1 -90;5E490145 400 -240 -90;5E490148 403.4 -279.1 -90;5E490149 410.7 -220 -90;5E4B0112 330.2 -256.1 -90;5E4B0119 343.7 -259.9 -90;5E4B0129 370 -254.7 -90;5E4B013E 392 -227.7 -90;5E4B0141 391 -272.1 -90;5E4B0145 400 -240 -90;5E4B0148 403.4 -279.1 -90;5E4B0149 410.7 -220 -90;5A4A0107 24.8 -80.9 -65.9;5A4A0108 24.4 -93.5 -65.9;5A4A010E 39.2 -93.7 -66;5A4A0111 92.1 -24.5 -65.9;5A4A0114 88.9 -158.3 -66;5A4A0116 102.3 -13.9 -65.9;5A4A0118 104.9 -26.2 -66;5A4A0119 103.1 -149.7 -66;0103010D 49.6 -121.1 -30;01030113 33.1 -70.3 -24;01030115 33 -89.9 -24;01030117 33.7 -109.8 -24;01030118 28.2 -270.5 -24;01030122 41.7 -149.7 -24;01030123 43 -170.4 -24;01030124 42.6 -190.4 -24;0104010D 49.6 -121.1 -30;01040113 33.1 -70.3 -24;01040115 33 -89.9 -24;01040117 33.7 -109.8 -24;01040118 28.2 -270.5 -24;01040122 41.7 -149.7 -24;01040123 43 -170.4 -24;01040124 42.6 -190.4 -24
+scepter of menilesh		482F0111 36 70 -10.4	
+scepter of might		009F0166 100 -90 -40.9	
+scholar's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+scrap of paper		00CA0183 17 -12.6 0.1	
+scrap of shadow essence	Kirienne Palacost		
+scratched gear	Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Copper Cog Guardian;Copper Cog Lesser Lord;Copper Cog Trooper;Gold Gear Guardian;Gold Gear Lesser Lord;Gold Gear Trooper;Iron Blade Guardian;Iron Blade Lesser Lord;Iron Blade Trooper		
+scroll of air	Air Stasis Resonator		
+scroll of earth	Earth Stasis Resonator		
+scroll of flame chain		00EE0121 196.1 -106 -36	
+scroll of water	Water Stasis Resonator		
+sealed crackling key	Simulacrum Shifter		586C02FE 350 -430 -36
+sealed sparkling key	Virindi Keeper		586C0105 5 -300 -42
+sealed tome	Lord Winstead		
+second gate key		7E040347 142.8 -196.7 0	
+second keeper's key	Keeper of the Second Door		
+seed of hope	Pumpkin Kin		
+seeds of anger	Pumpkin Kin		
+seething skull		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+seven habits of effective adventurers		001E019C 445.9 -107.2 -12	
+seven of eyes	DeathTail	00EA0138 120 -50 -78	
+seven of hands	DeathTail	00EA0138 120 -50 -78	
+shade iron ore hammer	Viamontian Ore Collector		
+shadow chest key	Mukkir Aspect of Grael		
+shadow cursed totem		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+shadow gem		6548010D 83.8 -150 -84;6548012D 96.3 -150.2 -84	
+shadow head	Twisted Shadow		
+shadow vault key	Commander Jared Kurth		
+shadowy virindi essence	Claude the Dark Archmage		
+shard of corcima's armor	General Corcima		
+shard of harraag's dagger	Harraag		
+shard of the abyssal totem	Abyssal Totem		
+shard of the apostate grand director's broken mask	Apostate Grand Director		
+shard of the black spear	Mukkir Aspect of Grael		
+shard of the black spear	Ruschk Aspect of Grael		
+shard of the black spear	Shadow Aspect of Grael		
+shard of the black totem	Black Totem		
+shard of the curator of torment's mask	Curator of Torment		
+shard of the eastern pedestal		00510391 128.6 -68.9 -30;00510397 150.9 -67.1 -30;0051039C 163.9 -81.5 -30	
+shard of the northern pedestal		00630391 128.6 -68.9 -30;00630397 150.9 -67.1 -30;0063039C 163.9 -81.5 -30	
+shard of the western pedestal		00610391 128.6 -68.9 -30;00610397 150.9 -67.1 -30;0061039C 163.9 -81.5 -30	
+shard of the white totem	White Totem		
+shattered master bloodstone shard	Master Bloodstone		
+sheets of paper	Rytheran's Apprentice		
+shield of isin dule	Shadow Proctor	0B0C0027 119.3 156 278.6	
+shield of strathelar	Degenerate Shadow;Depraved Shadow;Twisted Shadow		00CF0101 147.7 -28 -72;00CF0105 163.2 -39.5 -72;00CF0107 169.7 -28.6 -72;00CF015B 156.2 -19 -36;00CF016A 166.3 -28.6 -36;00CF0276 119 -24.8 -30;00CF02F7 170.8 -17.3 -30;00CF044F 89.4 -27.1 -24;0076021A 56.4 -60 -78;00760251 91.2 -71.7 -78;0076028D 60.5 -12.1 -66;007301C7 41.5 -180.3 -60;007303E9 20 -20 -24;0073041F -0.4 -43.2 -18;00B00152 30 -840 0.2;00B10152 30 -840 0.2;00B20152 30 -840 0.2;00B30152 30 -840 0.2;00B40152 30 -840 0.2
+shield of the simulacra	Northern Infiltrator Master		
+shield of truth		C95B0131 116.5 56.8 13.2	
+sho brain	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+shonossoar fragment	Shonossoar the Song-Keeper		
+shou-jen jika-tabi	Acolyte of Breath;Acolyte of Earth;Acolyte of Metal;Acolyte of Stone;Acolyte of Storms;Acolyte of Wind;Master of Wind;Tanada Burrows Enforcer;Tanada Nanjou Shou-jen;Tanada Neophyte		
+shou-jen shozoku jacket	Acolyte of Breath;Acolyte of Earth;Acolyte of Metal;Acolyte of Stone;Acolyte of Storms;Acolyte of Wind;Master of Wind;Tanada Burrows Enforcer;Tanada Nanjou Shou-jen;Tanada Neophyte		
+shou-jen shozoku sleeve gauntlets	Acolyte of Breath;Acolyte of Earth;Acolyte of Metal;Acolyte of Stone;Acolyte of Storms;Acolyte of Wind;Master of Wind;Tanada Burrows Enforcer;Tanada Nanjou Shou-jen;Tanada Neophyte		
+shou-jen shozoku trousers	Acolyte of Breath;Acolyte of Earth;Acolyte of Metal;Acolyte of Stone;Acolyte of Storms;Acolyte of Wind;Master of Wind;Tanada Burrows Enforcer;Tanada Nanjou Shou-jen;Tanada Neophyte		
+shriveled lump		004702CF 81.6 -155.3 -12	
+shroud of apathy	Apparition of Apathy		
+shroud of bloodlust	Apparition of Bloodlust		
+shroud of envy	Apparition of Envy		
+shroud of spite	Apparition of Spite		
+sigil of linvak tukal	Shadow Kresovus		009F0107 100 -2.9 -54
+signet fragment	Bak'tshay Keeper		58650124 460 -320 -23.9
+signet fragment	Bak'tshay Keeper		58650506 60 -10 12
+signet fragment	Bak'tshay Keeper		595E013B 400 -170 -11.9
+signet fragment	Bak'tshay Keeper		595E026B 222.8 -77.2 0
+silver invader lord helm	Captain Argenne		
+silver knight medallion	Silver Legion Castellan		
+silver legion door key	Silver Legion Doorkeeper		
+silver legion quartermaster's key	Silver Legion Quartermaster		
+silver tusker tusk	Silver Tusker		5A4A019A 91.5 -87 -42;5A4A019E 103.3 -100.4 -42;5A4A01A0 107.3 -86.5 -42
+silveran atlatl token		00800133 92 -40.8 0.9	
+silveran atlatl token		00810133 92.5 -38.8 0.9	
+silveran axe token		00800133 92 -41.2 0.9	
+silveran axe token		00810133 92.5 -39.2 0.9	
+silveran bow token		00800133 92 -41.8 0.9	
+silveran bow token		00810133 92.5 -39.8 0.9	
+silveran claw token		00800133 92 -42.2 0.9	
+silveran claw token		00810133 92.5 -40.2 0.9	
+silveran crossbow token		00800133 92 -42.8 0.9	
+silveran crossbow token		00810133 92.5 -40.8 0.9	
+silveran dagger token		00800133 92.5 -40.8 0.9	
+silveran dagger token		00810133 92 -38.8 0.9	
+silveran mace token		00800133 92.5 -41.2 0.9	
+silveran mace token		00810133 92 -39.2 0.9	
+silveran spear token		00800133 92.5 -41.8 0.9	
+silveran spear token		00810133 92 -39.8 0.9	
+silveran staff token		00800133 92.5 -42.2 0.9	
+silveran staff token		00810133 92 -40.2 0.9	
+silveran sword token		00800133 92.5 -42.8 0.9	
+silveran sword token		00810133 92 -40.8 0.9	
+silveran wand token		00800133 92.2 -43.2 0.9	
+silveran wand token		00810133 92.2 -41.2 0.9	
+sir ginazio's sword	Sword Swallower		
+six of eyes	DeathTail	00EA0138 120 -50 -78	
+six of hands	DeathTail	00EA0138 120 -50 -78	
+skeletal jawbone	Naughty Skeleton		
+skeletal jawbone	Wicked Skeleton		
+skith'kirit's key		00BB0273 26.6 -73.4 -12	
+skith'kirit's severed head	Skith'Kirit		
+slimy broad sword		01CF02A4 53.2 -53.9 30	
+slimy key		00BA0231 202.2 -112 -24	
+small empyrean key		01FE01D3 87.2 -249.8 -12	
+small olthoi venom sac	Paradox-touched Olthoi Eviscerator;Paradox-touched Olthoi Noble;Paradox-touched Olthoi Ripper;Paradox-touched Olthoi Sentinel;Paradox-touched Olthoi Slasher;Paradox-touched Olthoi Swarm Eviscerator;Paradox-touched Olthoi Ward Guardian;Paradox-touched Olthoi Warrior	A9B2001C 73.6 83.3 97.5;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20	
+small rusted key	Banderling Raider Guardian		
+small tainted egg		E733000D 32.1 108 5	
+smithy's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+snow tusker blood sample	Snow Tusker Leader		
+snow tusker leader tusk	Snow Tusker Leader		586F01C6 130 -3.1 0;586F01C8 130 -16.9 0
+soldier pincer	Olthoi Soldier		02820155 71.5 -119 -12;0282016D 100.8 -67.6 -12
+sollerets of darkness	The Unknown Warrior	7E040258 7.4 -70.4 -5.1	
+soul chalice		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+soul hunter's untranslated orders	Soul Hunter		
+soulless staff	Withered Revered Tumerok Shaman		2111000A 33.1 40.8 56
+south armory key	South Armory Captain		
+south cloister key	Majordomo of the South Cloister		
+southern infiltrator message shard	Southern Infiltrator Master		
+southern tumerok insignia	Tumerok South Vanguard Leader		
+spear of baranaith	Shadow Phantom		004503A1 79.6 -729.7 0
+spear of purity		009F0168 98.9 -102.4 -41	
+spectral nanjou master's sword	Spectral Nanjou Master		
+spectral nanjou zaikan's sword	Spectral Nanjou Zaikan		
+spiketooth's head	Spiketooth		
+spinning staff of death		004A0115 3.4 -120.3 0	
+spiny grievver leg	Burrowing Grievver		
+spiny grievver leg	Grievver Violator		
+spire chunk	Drudge Ravener;Drudge Stalker		BC9D0034 167.6 92.2 1.1
+sprinter's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+staff of aerfalle		01F5016C 107 -94 -30	
+staff of clarity		009F0136 82.2 -82.5 -41	
+sterile sword	Withered Drudge Seraph		00150109 7.3 -20.4 -24
+steward's key	Ancient Steward		
+sticky lump	Dealith		
+stolen amulet		01140116 60 -191.3 -12	
+stolen bracelet		02B9010E 182.6 -89.9 -18	
+stolen brew kettle		02E40112 19.9 -109.4 -12	
+stolen ewer		0114017F 10.3 -109.1 0	
+stolen frying pan		02B9011F 10 -65.2 -12	
+stolen necklace		039B0101 10.1 -24.9 -18	
+stolen platter		039B0150 78.9 -60 -6	
+stolen ring		02E40133 177.1 -102.5 -12	
+stone fists token	Stone Fists		
+stone of alb'arel		01EF011B 61.9 -201.3 -54;01EF012C 68.6 -218.7 -54;01EF014B 101.4 -161.9 -54	
+stone of rez'arel		01AE0227 133.8 4.1 -12;01AE0237 136.6 -23.8 -12;01AE0250 146 -0.5 -12	
+stone tablet	Cultist Cohort;Cultist High Priest;Frozen Wight;Frozen Wight Captain;Frozen Wight Sorcerer;Gurog Henchman;Gurog Minion;Gurog Soldier		93020103 43.8 -180.1 -12;9302010D 59.4 -167.6 -12;9302010E 59.5 -186.6 -12;93020116 69.9 -179.8 -12;9302011E 80.5 -173.1 -12;9302011F 77.8 -189.9 -12;93020129 102 -179.6 -12;93020135 2.7 -78.3 0
+stone tool		01370136 238.3 -77.7 -108	
+storage box		21720105 65.9 162.5 114.4;2172011D 102.1 78 114.4;21720124 174.2 115.2 114.4	
+strange mana gem		00D80167 257 -187 -12	
+summoning rituals	Kazyk Ri's Raid Commander		
+summoning rituals	Minik Ra's Raid Commander		
+summoning rituals	Nivinizk's Raid Commander		
+superb imprinting mote		008B01CE 152.6 -100.4 0;008B01D0 153.3 -120.6 0;008B01D4 163.3 -106.7 0	
+superior ashbane		01F5016C 113 -94 -30	
+supply room key	Master Soldier		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0
+sword of lost light	Guardian of the Lost Light		
+sword of soroku	Tanada Soroku		
+sycophantic penguin beak	Sycophantic Penguin		
+t'ing's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0	
+tanada consul's message shard	Consul to the Tanada		
+tanada neophyte's mask	Tanada Neophyte		
+tattered desolation moarsman ritual	Despe the Insane		
+tattered disgusting moarsman ritual	Inkitan the Crazed		
+tattered grimy moarsman ritual	Siabot the Deranged		
+tattered putrid moarsman ritual	Cloywer the Unstable		
+tattered rank moarsman ritual	Ves the Mad		
+tattered verdant moarsman ritual	Lorfne the Unhinged		
+tch'keryk the emissary's severed head	Tch'Keryk the Emissary		
+tchk'tain the tender's severed head	Tchk'Tain the Tender		
+ten of eyes	DeathTail	00EA0138 120 -50 -78	
+ten of hands	DeathTail	00EA0138 120 -50 -78	
+testament of sir coretto	Sir Coretto		
+tethana's response	Viamontian Man-at-Arms		29860006 15.8 142.1 170
+the baron's key	Undead Curator		
+the master token	The Master		
+the sword of bellenesse	Escaped Thief		
+thief of dreams message shard	Thief of Dreams		
+thief's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+thorsten's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+three of eyes	DeathTail	00EA0138 120 -50 -78	
+three of hands	DeathTail	00EA0138 120 -50 -78	
+thunder chicken token	Thunder Chicken		
+tibri's fire spear		018B0109 67.6 -109.2 -17.8	
+tihn		00010266 110 -86.7 -18	
+tinker's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+tiny tainted egg		13B20013 64 60 5	
+tiny's head	Tiny		
+titanic dericost mnemosyne	Tikchti		
+title token: guardian of the dark	Guardian of the Monolith		
+to my dear uncle		028A011F 99.9 -54.1 -54	
+token of rare armor damage boost v		D6990006 5.3 135.9 375.7	
+token of rare damage reduction v		D6990006 4.7 135.9 375.7	
+token of skill		D6990006 8 142.6 375.7	
+token of the augmentation gem		D6990006 6.5 135.9 375.7	
+token of the aura of aetheric vision		D6990007 7.9 147.2 375.7	
+token of the aura of glory		D6990007 8 146.6 375.7	
+token of the aura of mana flow		D6990006 8 143.6 375.7	
+token of the aura of mana infusion		D6990007 8 144.1 375.7	
+token of the aura of protection		D6990007 8 145.6 375.7	
+token of the aura of purity		D6990007 8 144.6 375.7	
+token of the aura of temperance		D6990007 8 146.1 375.7	
+token of the aura of the craftsman		D6990006 8 143.1 375.7	
+token of the aura of the world		D6990006 5.9 135.9 375.7	
+token of the aura of valor		D6990007 8 145.1 375.7	
+token of the draught of revitalization		D6990006 8.1 138.2 375.7	
+token of the light infused healing kit		D6990006 8 138.7 375.7	
+token of the luminous crystal of surging strength		D6990006 8 142.1 375.7	
+token of the luminous crystal of towering defense		D6990006 8 141.6 375.7	
+token of the luminous crystal of vitality		D6990006 8 139.2 375.7	
+token of the luminous pearl of blood drinking		D6990006 8 141.1 375.7	
+token of the luminous pearl of defending		D6990006 8 140.2 375.7	
+token of the luminous pearl of heart seeking 		D6990006 8 140.7 375.7	
+token of the luminous pearl of spirit drinker		D6990006 8 139.7 375.7	
+token of the new paragon		B54A001D 86 110.6 118	
+torn cloth scrap	Drudge Lurker;Drudge Prowler;Drudge Stalker		B89F0009 38.5 22.4 52.2;B89F0015 62.5 117.1 45.5;B89F001B 73 55.8 55;B89F0025 109.9 109.2 55.1;B89F002F 136.2 145.6 53.3;B89F003E 175.5 136.7 58.7;B89E0017 65.9 153.3 56.5;B89E001D 73.3 103.2 54.8;B89E0025 111.7 100.6 61.1;B89E0034 149.2 88.9 67.5;B89E003C 185.6 78.9 67.2;B99F000E 32 134.9 55.7;B99F0015 65.1 113.3 58.6;B99F001C 95.4 72.5 60.1;B99F0029 123.2 22.9 56;B99E0015 55.7 98.4 57.6;B99E0025 101.5 107.6 50.2;B99E0027 98.9 162.4 53.9
+torn journal page - page 1		01C1020D 26.8 -52.3 6.7	
+torn journal page - page 3		6AD9000F 31.6 161.9 310	
+torn journal page - page 4		4AB50100 104.4 14.3 240.1	
+torn note	Gurog Minion		76E9010C 137.4 222.7 64.8
+torn strip of parchment	Falatacot Blood Prophetess		57650103 50 -100 -60
+torture chamber key		02EB0184 122.4 -136.4 -30	
+trade note (10,000)		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+trade note (100,000)		00320141 0 -50 6;08090000 153.1 56.9 31.2;00CE0104 60 -40 -24;00CE010E 90 -70 -24;00CE0119 120 -180 -24;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+trade note (250,000)		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;00CE0104 60 -40 -24;00CE010E 90 -70 -24;00CE0115 114.4 -173.3 -23.9	
+treasure		009F0143 90 -70 -42	
+treasury key	Captain Keeson		
+tumerok hunting brace	Renegade Commander Kianar;Renegade Commander Walanawa		
+tumerok record book		4093001C 81 83.7 235.3	
+tursh scalp	Tursh		
+tusker crimsonback tusk	Tusker Crimsonback		5B4601FF 2.6 -68.6 0;5B460200 6.9 -13.5 0;5B460266 131.5 -17.7 0;5B460273 135.3 -68 0.1
+tusker experiment orb		00A00100 48.2 -58 -24	
+tusker guard tusk	Tusker Guard		5A480101 50 -10 -12;5A480108 50 -30 -12;5A48011D 70.2 -18.5 -12;5A480132 90 -10 -12;5A480139 90 -30 -12
+tusker liberator tusk	Tusker Liberator		5B47019A 3.6 -83.3 6
+tusker redeemer tusk	Tusker Redeemer		5C450140 29.3 -70.1 -12;5C450148 37.2 -84.5 -11.9;5C450150 51.4 -83.2 -12
+tusker slave tusk	Tusker Slave		5B4A0109 108.3 -148.7 -24;5B4A010E 124.9 -155.1 -23.9;5B4A0113 136.4 -149.6 -24
+twilight fragment	Xaa Xiil		
+two of eyes	DeathTail	00EA0138 120 -50 -78	
+two of hands	DeathTail	00EA0138 120 -50 -78	
+ulgrim's contest mug	Small Magma Golem;Small Mud Golem;Small Sand Golem;Small Sandstone Golem;Small Water Golem		006D0110 269.9 -137.1 -48;006D0114 309.4 -129.8 -48;006D0118 308.1 -170.5 -48;006D0119 310.1 -212.5 -48;006D011C 318.7 -120.5 -48;006D011F 317.9 -140.2 -48;006D0120 322 -169.7 -48;006D0121 330.8 -128.8 -48;29180000 158.5 65.4 56;29180000 166.4 91.2 55.6;29180000 183.3 101.7 56;EF0D0000 38.1 17.3 107.6;EF0D0000 82 101.3 107.9;EF0D0000 98.7 10.2 107.9;EF0D0000 110 22.9 107.9;EF0D0000 123.4 62.3 107.6;01470105 72.8 -7.4 -42
+ulkra's sword		009F0138 81 -91 -41	
+umbral crucible base		00E30299 230 1.8 -18	
+umbral crucible top		00E30198 50 1.8 -18	
+underminer notes	Underminer Leader		
+unfinished dericost phylactery		00710109 19.6 -50 -71.9	
+unreadable dericost tome		00F1014E 117 -113.5 -70.1	
+unreadable falatacot volume	High Priestess Xik Minru		
+untranslated bound falatacot fragment	Bound Falatacot		
+untranslated dreams of salt and ash		003703E7 431.1 -350.4 42	
+untranslated grael rebellion		00360133 373.6 -403.2 -6	
+untranslated song of grael		00350119 339.2 -229.9 -24	
+upper chamber door key	Spectral Nanjou Keibi		
+upper insatiable eater jaw	Insatiable Eater		0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;00960142 79.8 -27.6 -114;00960144 80 -52.8 -114
+ursuin's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+vanguard leader's crossbow	Tumerok South Vanguard Leader		
+varette's orders		001D01C6 20.7 -580.9 12	
+vaserio's encoded notes	Master Versario		
+vault key		00BB02B5 133.3 -63.4 -12	
+vault key	Renegade Elite Trooper		
+vault of eternal slumber		004E080D 25.8 -199.9 59.9	
+vaulter's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+viamont staging area key	Unchained Knight		
+viamontian pennant	Captain Iacollia Dimari		
+viamontian pennant	Captain Vietre Lasallia		
+viamontian torso	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater		02D40101 39.3 -100.4 -96;02D40104 49.8 -89.5 -96;02D4010F 49.9 -120.1 -96;02D40112 63.3 -100.1 -96;02D40114 63.7 -120.1 -96;02D40117 69.9 -89.8 -96;02D4012A 76.6 -99.8 -96;02D4012E 90.7 -89.6 -96;0096010A 29.7 -9.3 -114;00960117 29.8 -70.4 -114;0096011C 40.1 -22.2 -114;00960121 39.5 -40.2 -114;00960125 39.7 -56.3 -114;00960130 53.3 -40.1 -114;0096013D 59.9 -27.8 -114;0096013F 60.3 -51.8 -114;0048011D 150.2 -125.5 -24;00480134 169.8 -124.9 -24;0048013E 12.7 -110.5 -18;0048015C 25.8 -99 -18;0048016C 33.6 -171.9 -18;0048018C 46.1 -80.2 -18;004801A5 50.4 -196.6 -18;004801AC 60 -99 -18;01FE01AE 39.8 -80.1 -18;01FE01CC 60.4 -80 -12;01FE01D1 87.4 -254 -12;01FE01D6 50.2 -229.3 -6;01FE01D8 50 -243.6 -6;01FE01DD 49.7 -270 -6;01FE01E1 60.6 -99.7 -6;01FE01EA 60.1 -290.1 -6;039D0100 3.2 -60.1 -30;039D0108 2.6 -100.3 -30;039D0112 9.9 -83.5 -30;039D0123 20.5 -50.5 -30;039D0127 23 -79.8 -30;039D012B 29.8 -20.1 -30;039D013C 29.9 -90.3 -30;039D0143 30.1 -105.6 -30;01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940105 10.4 -110 0;01940107 11.7 -130.6 0;01940109 20.1 -100.2 0;0194010B 19.9 -118.5 0;0194010E 28.3 -90 0;00010101 40.2 -119.8 -90;00010105 40 -139.6 -90;00010107 42.1 -153.3 -90;0001011F 59.7 -119.9 -90;00010123 59.9 -140.2 -90;00010125 55.6 -154.7 -90;0001012A 39.9 -100 -84;0001013A 60 -100 -84;0043010E 28.1 -350.7 -18;00430110 31.3 -365.9 -18;0043011B 46.7 -349.4 -18;00430120 46.1 -370.2 -18;0043012F 83.7 -390.3 -18;00430142 129.3 -330.6 -18;00430147 138.9 -398.9 -18;00430148 151.5 -319.7 -18
+vile potion	Wight Kidnapper		
+viridian essence	A'nekshen Corrupt Storm Reaver;A'nekshen Corrupt Thorn Reaver;A'nekshen Storm Caller;A'nekshen Storm Corruptor;A'nekshen Storm Reaver;A'nekshen Thorn Corruptor;A'nekshen Thorn Dancer;A'nekshen Thorn Reaver;Brier Wasp;Brier Wasp Hive;Brier Wasp Swarm;Corrupted Guardian Wisp		B6490002 20.3 45.3 116.4;B6490004 18.1 89 117.5;B6490009 35.4 15.2 116.1;B649000E 24.6 121.4 118.1;B649000F 24.6 148.8 118.1;B6490012 64.4 47.7 116.1;B6490015 62.4 103.7 116.1;B6490019 79.8 16.2 116.1;B44B0009 25.4 20.2 116.1;B44B000C 27.3 93.7 116.1;B44B0014 71.8 72.1 116.1;B44B0016 70.9 140.5 116.1;B44B0019 73.8 18.2 116.1;B44B0022 118.2 25.3 116.1;B44B0024 119.7 91.4 116.1;B44B002F 120 167.4 116.1;B54B0006 16.6 122.3 116.1;B54B000C 24.3 77.7 116.1;B54B000F 25.7 164.1 116.1;B54B0015 68.8 115.3 116.1;B54B001C 72.2 76.7 116.1;B54B0020 74.8 169.3 116.1;B54B0028 118.8 172 116.1;B54B0036 144.9 124.1 116.1;B5480008 20.6 177.9 116.1;B548000E 27.1 126.6 116.1;B5480016 60.7 143.6 116.1;B5480018 65.8 169.3 117.9;B548001D 89.3 97.3 116.1;B548001E 95.6 142 116.1;B548002E 121 124.7 116.1;B548002F 141.1 167.7 116.3;B64A0011 56.8 14.2 116.1;B64A0021 97.4 19.3 116.1;B64A0023 99.3 51.5 116.1;B64A0029 142.2 15.3 116.1;B64A002C 128.6 89.3 116.1;B64A002F 140.4 145.6 116.1;B64A0033 161.1 68.7 116.1;B64A0036 157.7 122.9 116.1;B5490009 42.7 22.3 117.9;B549000C 41.9 94.1 117.9;B5490012 57.2 45.6 116.8;B5490021 101.8 17.6 117.5;B5490023 98.9 53.9 118.1;B5490025 101.5 96.6 118.1;B5490031 156.7 4.9 116.1;B5490033 144.1 49.1 118.1;B34A002A 138.4 34 116.1;B34A002B 124.2 71.2 116.1;B34A0034 152.4 94.9 116.1;B34A0036 146.7 141.7 116.1;B34A0038 155 172.2 111.7;B34A0039 168 0.6 116.1;B34A003B 175.1 60.3 116.6;B4490007 22.8 151.2 116.2;B4490021 113.5 22.3 116.1;B4490029 143.4 3.2 116.1;B449002B 136.4 65.5 116.1;B449003A 174.7 24.4 116.1;B449003B 182.3 48.8 116.1;B449003C 192 92 117.7
+virindi essence	Artifex of the Singularity		
+virindi message shard	Demerax the Sculptor		
+virindi message shard	The Archivist		
+virindi prison key	Virindi Jailor		56550296 140 -120 0
+virindi prison key	Virindi Jailor		56550392 290 -100 0
+virindi prison key	Virindi Jailor		5655039C 290 -230 0
+virindi research center key	Virindi Keeper		565501AA 80 0.2 0
+virindi sentinel's message shard	Virindi Sentinel		586C01D4 120 -100 -36
+visage of menilesh		00E70285 80 -84.1 48;00E7028C 100 -84.1 48	
+void crystal	Master Malsivir		
+voracious eater jaw	Voracious Eater		01940100 -0.9 -101.3 0;01940102 -0.9 -119.6 0;01940103 11.4 -88.7 0;01940107 11.7 -130.6 0;0194010E 28.3 -90 0;01940112 29.2 -130.2 0;01940113 40.7 -101.6 0;01940115 40.7 -118.1 0
+war staff of aerfalle		01F5016C 113 -94 -30	
+wardley's boots	Frozen Wight High Acolyte		
+wardley's necklace	Frozen Wight High Acolyte		
+wardley's shirt	Frozen Wight High Acolyte		
+warrior's emblem		00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24;018A01D0 139.2 -124.6 -12;00F1012D 90 -152.9 -72;05030103 84.1 40.1 225	
+watcher's message shard	Watcher in the Warren		
+wayfarer's pearl		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	
+well crafted bow		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0	
+well crafted sword		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0	
+well crafted wand		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0	
+well-balanced lugian greataxe		1203001C 92.5 85.1 30	
+west armory key	West Armory Captain		
+west gate harmonic crystal	Virindi Artificer		2E2F0023 116 59.8 16
+west temple key	Patrician Kilkitris		
+western temple tablet		004D024A 121.4 -270 -77.9	
+western vault key	Vault Mistress Niktari Xsu		
+white empyrean ring		00AF0110 26.4 -10 0	
+white stone		009F0161 90 -230 -42	
+wisp of corrupted emotion		58790112 100.1 -160.2 -41.9;58790127 120.2 -140 -41.9;58790136 140.1 -150.7 -41.9	
+worn token 	Andrilos		
+wretched crossbow	Withered Raider Prefect		1C1A000D 43.1 109.6 22
+yanshi swarm matron's claw	Yanshi Swarm Matron		
+yellow destabilizing crystal	Mu-miyah Soothsayer		
+yellow empyrean ring		00AF0110 26.4 -10 0	
+yellow monster seed		F45A0032 151.1 25.3 88.5	
+yellow society locket		596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0	
+yellow stone		009F0161 90 -230 -42	
+zefir's crystal		00760475 170 -120 0;0076048E 180 -140 0;00760495 190 -120 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047F 188.1 -159.8 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;003B023B 16.3 -80.1 -24;003B025B 112.6 -189.9 -24;003B0278 360 -193.6 -24	

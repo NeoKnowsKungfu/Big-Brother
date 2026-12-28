@@ -7,7 +7,7 @@ local Q = require("quests")
 local RQ = { list = {}, by_id = {}, ready = false, loading = false, shown = {}, picked = nil, step = 1 }
 
 RQ.FILTERS = { "Everything", "Around my level", "Ready now", "Not done yet", "Kill tasks", "Group", "Solo", "Society",
-	"Flagging", "Luminance", "Augmentation gems", "Has a walkthrough" }
+	"Flagging", "Luminance", "Augmentation gems", "Has a walkthrough", "Big Brother can do it" }
 RQ.filter, RQ.words, RQ.hide_retired = "Around my level", "", true
 -- The most rows a list shows (a window's text is limited): the rest are found by typing.
 RQ.MOST = 120
@@ -240,6 +240,8 @@ function RQ.passes(q, filter, words, level)
 		return q.tags.aug == true or string.find(q.low, "augmentation", 1, true) ~= nil
 	elseif filter == "Has a walkthrough" then
 		return #q.steps > 1
+	elseif filter == "Big Brother can do it" then
+		return require("qscript").can(q.title)
 	end
 	return true
 end
