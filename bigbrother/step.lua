@@ -555,6 +555,27 @@ end
 -- is `to` itself or the journey's own. Inside a task. Answers true, or false and why.
 -- Out of a spot the character stuck in: back the way it came a few metres (else a step to one side clear of
 -- portals and walls), so the walk tried again starts somewhere else. Answers whether it moved.
+function K.jump_over(a, list)
+	local h, pos = game.player.heading, game.player.position
+	local was = K.jumped_at
+	if h == nil or pos == nil or pos.cell == nil or (was ~= nil and os.clock() - was.t < 60 and dist(a, was) < 3) then
+		return false
+	end
+	local ux, uy = math.sin(math.rad(h)), math.cos(math.rad(h))
+	if not clear(a, { x = a.x + ux * 14, y = a.y + uy * 14, z = a.z }, list, 4) then
+		return false
+	end
+	local ok, way = pcall(function() return nav.walkable(pos, place(a.x + ux * 6, a.y + uy * 6, pos)) end)
+	if not ok or (type(way) == "table" and way.clear == false and way.why == "drop") then
+		return false
+	end
+	K.jumped_at = { x = a.x, y = a.y, z = a.z, t = os.clock() }
+	C.info("Stuck: jumping forward over what's in the way.")
+	pcall(function() pawait(nav.jump({ ms = 500, direction = "forward" })) end)
+	task.sleep(1200)
+	local b = me()
+	return b ~= nil and dist(a, b) >= 2
+end
 function K.unstick()
 	local a = me()
 	if a == nil then
@@ -562,6 +583,11 @@ function K.unstick()
 	end
 	K.mark_bad(a)
 	local list = portals(nil)
+	-- (Over it first, as Pyreal 0.6.2 does: a jump forward at half power. Not toward a portal, nor where the ground falls
+	-- away, nor twice running at one spot.)
+	if K.jump_over(a, list) then
+		return true
+	end
 	-- Back along the trail: the latest point at least 3 metres off, in sight, by no portal.
 	for i = #K.trail, 1, -1 do
 		local q = K.trail[i]

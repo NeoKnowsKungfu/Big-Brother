@@ -83,7 +83,7 @@ function Undo-FirstInstaller {
 
 # The oldest Pyreal these plugins run on; the one offered to who has none, and where its Windows download is.
 $PyrealNeeds   = '0.5.7'
-$PyrealVersion = '0.6.1'
+$PyrealVersion = '0.6.2'
 $PyrealZip     = "pyreal-$PyrealVersion-windows-x86_64.zip"
 $PyrealUrl     = "https://github.com/jacobjohnston/pyreal/releases/download/v$PyrealVersion/$PyrealZip"
 $PyrealPage    = 'https://github.com/jacobjohnston/pyreal/releases'

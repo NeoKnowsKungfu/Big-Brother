@@ -1,4 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Checked against Pyreal 0.6.2: everything Big Brother and Tank use works the same there. It also fixes 0.6.1 using more and more memory as you travel, so update Pyreal too.
+- New, from Pyreal 0.6.2: stuck on something, Big Brother and Tank jump forward over it first, then back off as before. Never toward a portal or where the ground falls away.
+- New, from Pyreal 0.6.2: fighting with a melee weapon or a bow, Tank lets go of a monster that runs more than 3 m past your attack range, instead of being run after it by the server, and chooses again.
 - Fixed: the Books callout stood at the drop in Patriarch's Valley and never went down to the fight. It walks to the fight now, and where there's no way down it runs off the ledge toward it, as you would (never under half health).
 - Fixed: after the Books fight, it goes to Captain Tulmada and talks to him as soon as he appears, and waits up to 3 minutes for him if he isn't there yet.
 - Fixed: Tank stood idle when an event's boss was just past its fighting range. Big Brother walks you closer.

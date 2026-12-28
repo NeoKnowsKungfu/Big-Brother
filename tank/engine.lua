@@ -865,8 +865,47 @@ E.travel = travel
 
 -- Get unstuck: turn to one side, run a moment, and stop.
 local stuck_side = 1
+-- (Big Brother, from Pyreal 0.6.2: over what's in the way first, a jump forward at half power; not toward a portal, nor
+-- where the ground falls away, and not twice running at one spot. Answers whether it got anywhere.)
+function E.jump_over()
+	local x, y = E.global_of(game.player.position)
+	local h = game.player.heading
+	if x == nil or h == nil then
+		return false
+	end
+	local was = E.jumped_at
+	if was ~= nil and os.clock() - was.t < 60 and math.sqrt((x - was.x) ^ 2 + (y - was.y) ^ 2) < 3 then
+		return false
+	end
+	local ux, uy = math.sin(math.rad(h)), math.cos(math.rad(h))
+	for _, p in __acx.ipairs(__acx.find({ class = "Portal", within = 18 })) do
+		local px, py = E.global_of(p.position)
+		if px ~= nil then
+			local along = (px - x) * ux + (py - y) * uy
+			local off = math.abs((px - x) * uy - (py - y) * ux)
+			if along > -2 and along < 16 and off < 4 then
+				return false
+			end
+		end
+	end
+	local pos = game.player.position
+	local ahead = pos ~= nil and pos.cell ~= nil and { cell = pos.cell, x = pos.x + ux * 6, y = pos.y + uy * 6, z = pos.z } or nil
+	local ok, way = pcall(function() return nav.walkable(pos, ahead) end)
+	if not ok or (type(way) == "table" and way.clear == false and way.why == "drop") then
+		return false
+	end
+	E.jumped_at = { x = x, y = y, t = os.clock() }
+	E.note("stuck: jumping forward over what's in the way")
+	__acx.pawait(nav.jump({ ms = 500, direction = "forward" }))
+	__acx.sleep(1200)
+	local nx, ny = E.global_of(game.player.position)
+	return nx ~= nil and math.sqrt((nx - x) ^ 2 + (ny - y) ^ 2) >= 2
+end
 local function unstick()
 	E.tally.stuck = E.tally.stuck + 1
+	if E.jump_over() then
+		return
+	end
 	local h = game.player.heading or 0
 	stuck_side = -stuck_side
 	local away = (h + 180 + 70 * stuck_side) % 360
@@ -2307,6 +2346,27 @@ local function client_refused(why)
 	return string.sub(tostring(why or ""), 1, 21) == "refused by the client"
 end
 E.client_refused = client_refused
+-- (Big Brother, from Pyreal 0.6.2: with a weapon the server runs on after a monster by itself, swing after swing. One that's
+-- got 3 m past how far you fight is let go of, rather than chased through everything between.)
+function E.let_go()
+	local id = E.swung
+	if id == nil or (E.slap ~= nil and E.slap.id == id) then
+		return false
+	end
+	local o = game.world:get(id)
+	if o == nil then
+		E.swung = nil
+		return false
+	end
+	local d = o:distance()
+	if d == nil or d <= math.max(S.metres("AttackDistance"), MELEE) + 3 then
+		return false
+	end
+	E.swung = nil
+	combat.stop()
+	E.note("let go of %s: it ran %d m off, past how far you fight", o.name or "a monster", math.floor(d))
+	return true
+end
 local function fight_step(target)
 	set_state(E.slap ~= nil and E.slap.id == target.id and "Bitch slapping" or "Fighting")
 	if E.target == nil or E.target.id ~= target.id then
@@ -2460,6 +2520,7 @@ local function fight_step(target)
 	local heights = { "high", "medium", "low" }
 	E.tally.swings = E.tally.swings + 1
 	local ok, why = __acx.pawait(combat.attack(target, { power = power, height = heights[S.get("DefaultMeleeAttackHeight")] }))
+	E.swung = ok and target.id or nil
 	if ok and type(why) == "table" and why.ended == "cancelled" and E.target ~= nil then
 		-- An attack cancelled at once, twice running: the monster has fallen (its body not yet
 		-- gone) or cannot be fought from here.
@@ -5143,6 +5204,7 @@ local function tick()
 		end
 		return
 	end
+	E.let_go()
 	if E.can("craft") and E.worn_pressing() then
 		return
 	end
