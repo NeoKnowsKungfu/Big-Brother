@@ -31,7 +31,7 @@ function fight.ready_magic(o)
 	local put; if c.wielder ~= 1 then fight.take_up(c); put = h end
 	combat.set_mode("combat"); return true, put
 end
-local env = setmetatable({ E = { note = function() end }, fight = fight, S = { get = function(k) return V[k] end, list = function() return {} end },
+local env = setmetatable({ E = { note = function() end, swap_room = function() return true end }, fight = fight, S = { get = function(k) return V[k] end, list = function() return {} end },
 	spells = { trained = function() return true end }, __acx = { ipairs = ipairs, items = function() return inv end, pawait = pawait, alone = function() end },
 	recharge = {}, is_ammo = function() return false end, is_grenade = function() return false end, wielded_weapon = held }, { __index = _G })
 local eng = read("tank/engine.lua")

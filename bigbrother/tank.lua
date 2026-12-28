@@ -115,6 +115,7 @@ function T.hunt(on, at)
 		end
 		T.act("hunt", at ~= nil and at.cell ~= nil and { at = { cell = at.cell, x = at.x, y = at.y, z = at.z } } or nil)
 	else
+		require("death").meant = nil
 		-- Hunting is monitoring and fighting: Stop Hunting stops the fighting, and the healing and buffing go on.
 		-- (Stop Monitor stops both.)
 		C.cancel()
@@ -134,6 +135,7 @@ function T.monitor(on)
 		end
 		T.act("monitor")
 	else
+		require("death").meant = nil
 		C.cancel()
 		T.act("stop")
 	end

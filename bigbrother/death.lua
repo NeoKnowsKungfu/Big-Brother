@@ -465,6 +465,19 @@ function D.died()
 	-- with nothing to change it by and only a line that had scrolled away to say so.)
 	local limit = math.floor(tonumber(C.S.death_limit) or 5)
 	local spiral = limit > 0 and #kept >= limit
+	-- What was being hunted, and where, as the deaths began: gone back to after a rest.
+	if D.going then
+		-- (On the way back from a rest: it's still that spot.)
+	elseif C.tank.mode == "hunting" and not questing then
+		local A = require("anchor")
+		if A.spot ~= nil and A.applies() then
+			D.meant = { cell = A.spot.cell, x = A.spot.x, y = A.spot.y, z = A.spot.z }
+		elseif D.meant == nil or #kept == 1 then
+			D.meant = p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
+		end
+	elseif #kept == 1 and not questing then
+		D.meant = nil
+	end
 	-- A group boss's arena: dying there is part of it, and its step goes back in (as many times as you set), so it is
 	-- no spiral, and nothing is stopped for good. Tank is held till you're up, or it would run for the arena itself.
 	if okq and QSd.running ~= nil and QSd.current_step ~= nil and QSd.current_step.op == "boss" then
@@ -485,6 +498,11 @@ function D.died()
 		end
 		local why = questing and "You died during a quest: hunting stops where you come back (Keep hunting is for hunting sessions)."
 			or string.format("Hunting is stopped: you died %d times in %d minutes. Start Hunting goes on; Hunt tab, When you die, sets how many deaths stop it.", #kept, math.floor(D.SPIRAL_SECS / 60))
+		if spiral and not questing then
+			D.stopped_why = nil
+			C.spawn("death", function() D.rest(before, #kept) end)
+			return
+		end
 		D.stopped_why = why
 		C.spawn("death", function()
 			C.toast("%s", why)
@@ -557,6 +575,79 @@ function D.died()
 		end
 		C.say("Hunting is stopped. Press Start Hunting when you are ready.")
 	end)
+end
+
+-- Too many deaths, close together: to the Marketplace (/mp, at once and no spell), where nothing can reach you; the
+-- lifestone may be in reach of what kills you (27 Dec: stopped at one by the Hell Bovines, and killed there all
+-- evening). Then, unless that's switched off, rested, buffed, and back to hunting where the deaths began. Each rest
+-- in a row is longer. Inside a task. `before`: the arrivals counted when you died; `n`: the deaths.
+D.RESTS, D.REST_AGAIN = { 5, 10, 20, 30 }, 3600
+function D.rest(before, n)
+	local back, go = D.meant, C.S.death_rest ~= false and D.meant ~= nil
+	local mins = math.floor(D.SPIRAL_SECS / 60)
+	local now_t = os.time()
+	D.rests = go and ((D.rested_at ~= nil and now_t - D.rested_at < D.REST_AGAIN) and (D.rests or 0) + 1 or 1) or 0
+	local wait = D.RESTS[math.min(math.max(D.rests, 1), #D.RESTS)]
+	local why = go and string.format("You died %d times in %d minutes. Resting in the Marketplace for %d minutes, then buffing and going back to hunting. Start Hunting goes on now; Cancel stays stopped.", n, mins, wait)
+		or string.format("Hunting is stopped: you died %d times in %d minutes. Start Hunting goes on; Hunt tab, When you die, sets how many deaths stop it.", n, mins)
+	D.stopped_why = why
+	C.toast("%s", why)
+	-- (Alive in the world is enough after half a minute: an arrival missed mustn't end the hunt for the night.)
+	if not risen(before) and not C.wait_for(function() return C.alive() and C.in_world() and not C.in_portal_space() end, 120) then
+		return
+	end
+	T.ask("bb_do", { what = "stop" })
+	pcall(function() ui.toast(why, 10) end)
+	report(go and "died %d times in %d minutes; resting in the Marketplace" or "died %d times in %d minutes; hunting stopped", n, mins)
+	-- (What was being done ends first.)
+	C.wait_for(function() return C.job == nil end, 10)
+	local ready = false
+	local ran = C.run("resting after " .. n .. " deaths", function()
+		local ok, no = false, nil
+		for _ = 1, 3 do
+			ok, no = C.recall(function() return C.type("/mp") end, 15)
+			if ok or C.cancelled or not C.alive() then
+				break
+			end
+		end
+		if not ok and not C.cancelled then
+			C.say("Death: couldn't get to the Marketplace (%s).", tostring(no))
+		end
+		if not go or C.cancelled then
+			return "stay"
+		end
+		local till = os.clock() + wait * 60
+		while os.clock() < till and not C.cancelled and C.alive() do
+			task.sleep(1000)
+			if C.ask_tank().mode == "hunting" then
+				return "stay" -- (Start Hunting pressed.)
+			end
+		end
+		if C.cancelled or not C.alive() then
+			return "stay"
+		end
+		D.rested_at = os.time()
+		local buffed, no2 = rebuff()
+		if not buffed and not C.cancelled then
+			C.say("Death: not every buff was cast (%s); going back to hunting anyway.", tostring(no2))
+		end
+		ready = not C.cancelled and C.alive()
+		return "stay"
+	end)
+	if not ran or not ready then
+		if go and T.mode() ~= "hunting" then
+			D.stopped_why = string.format("Hunting is stopped: you died %d times in %d minutes. Start Hunting goes on.", n, mins)
+		end
+		return
+	end
+	local began = os.clock()
+	C.toast("Rested: going back to hunting.")
+	D.going = true
+	pcall(function() require("callouts").go_back(back, true) end)
+	D.going = nil
+	if not C.halted(began) and T.mode() ~= "hunting" then
+		T.hunt(true, back)
+	end
 end
 
 C.on("character.death", D.died)

@@ -137,7 +137,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
   for a newer version) and with **Check for Updates**. It's information only, never code, and never turns anything on;
   it can switch a broken feature off for the versions it's broken in. Your own changes always win: guide entries you
   edited, callouts whose words or steps you changed, where you said someone stands. Settings > Updates turns it off.
-- **Keep hunting: stop after this many deaths in 10 minutes** (Hunt tab, When you die): 5 to start with, 0 for never.
+- **Keep hunting: stop after this many deaths in 10 minutes** (Hunt tab, When you die): 5 to start with, 0 for never. When it's reached, you go to the Marketplace, rest 5 minutes (longer each time it happens again within an hour), get your buffs and go back to hunting. Untick **Then rest in the Marketplace, buff, and go back to hunting by itself** to stay stopped there.
   Why hunting stopped stays at the top of the Home tab until you start it again.
 
 ## What's new in 3.6.0

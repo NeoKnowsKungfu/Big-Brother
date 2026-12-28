@@ -1,4 +1,8 @@
 # 3.8.1: essences up to a limit, balanced by element (Big Brother 3.8.1, Tank 0.4.1)
+- Fixed: with every pack full, Tank couldn't put one wand away to take up another. It dropped out of magic mode to try, over and over, and hardly healed, buffed or attacked. Now it fights, heals and buffs with the wand in your hand, swaps by way of a side pack when one has room, and says so when there's none.
+- Fixed: one failed switch into magic mode held back every spell, heals and buffs too, for a whole minute. It's tried again a second later.
+- Changed: after 5 deaths in 10 minutes (your number, Hunt tab, When you die), Big Brother no longer leaves you stopped at the lifestone, where monsters may reach you. It goes to the Marketplace, rests 5 minutes, casts your buffs and goes back to hunting by itself. Another time within the hour, it rests longer (10, 20, then 30 minutes). Untick the new box under it to stay stopped, in the Marketplace.
+- Fixed: a recall spell (the Darsh callout's first step) gave up when magic mode didn't take the first time. It's tried three times.
 - Fixed: "At most this many essences" never counted essences with no level in their name (Acid Maiden Essence, Blistered Zombie Essence, Frost Skeleton Samurai Essence), so they kept filling your packs past the limit. All of them count now.
 - New: past the limit, an essence is still picked up when you have fewer than 2 of its element (fire, cold, acid, lightning), so ten of one never keep out the one you're short of. Set your own number on the Hunt tab, under Pets; 0 keeps strictly to the limit.
 - New: the limit is on the Hunt tab too, under Pets (Carry at most this many essences), with what you carry by element.

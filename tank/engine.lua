@@ -1278,6 +1278,26 @@ local function wielded_weapon()
 end
 E.wielded_weapon = wielded_weapon
 
+-- Where the weapon held can be put away to take up another: true (the main pack has room), a side pack's id, or false.
+-- (27 Dec 17:46-22:32: every pack full, so the wand held couldn't be put away. Each step on a monster went to peace
+-- mode to try, again and again: no attacks, no heals, no buffs, 119 deaths.) (BigBrother.)
+function E.swap_room()
+	local free = game.inventory.free_slots
+	if free == nil or free > 0 then
+		return true
+	end
+	for i, p in __acx.ipairs(game.inventory.packs()) do
+		if i > 1 and (p.capacity or 0) - (p.used or 0) > 0 then
+			return p.id
+		end
+	end
+	if os.clock() - (E.no_swap_at or -1000) >= 60 then
+		E.note("every pack is full: weapons can't be swapped, so the one in hand is used")
+	end
+	E.no_swap_at = os.clock()
+	return false
+end
+
 -- Take up the weapon named for a monster, if it is not already held. Answers false when it could
 -- not be taken up.
 -- (BigBrother: `id`, the very one of that name, when it is carried.)
@@ -1304,13 +1324,17 @@ local function take_up(name, id)
 	if want == nil then
 		return false
 	end
+	local room = now == nil or E.swap_room()
+	if not room then
+		return false
+	end
 	-- Weapons are changed in peace mode, as a player changes them.
 	if (game.player.combat_mode or 1) > 1 then
 		combat.stop()
 		__acx.pawait(combat.set_mode("peace"))
 	end
 	if now ~= nil then
-		__acx.pawait(items.unwield(now.id))
+		__acx.pawait(room == true and items.unwield(now.id) or items.move(now.id, room))
 	end
 	local ok, why = __acx.pawait(items.wield(want.id))
 	E.note(ok and "taking up %s" or "could not take up %s: %s", want.name, tostring(why))
@@ -1336,8 +1360,29 @@ function E.ready_magic()
 	-- what is held stays, as ever: a monster's own weapon among them.)
 	local before = nil
 	local picked = game.player.combat_mode ~= 8 and E.picked_caster() or nil
+	local held = game.player.combat_mode ~= 8 and wielded_weapon() or nil
+	if held ~= nil and (held.class ~= "WandStaffOrb" or (picked ~= nil and picked.id ~= held.id)
+		or (name ~= "" and string.lower(held.name or "") ~= string.lower(name))) then
+		-- Another is to be taken up: only with somewhere to put this one. A caster held casts as well as any.
+		local room = E.swap_room()
+		if room == false then
+			if held.class ~= "WandStaffOrb" then
+				magic_blocked_until = os.clock() + 5
+				return false
+			end
+			picked, name = nil, held.name
+		elseif room ~= true then
+			if (game.player.combat_mode or 1) > 1 then
+				combat.stop()
+				__acx.pawait(combat.set_mode("peace"))
+			end
+			if __acx.pawait(items.move(held.id, room)) then
+				before = held
+			end
+		end
+	end
 	if picked ~= nil and picked.wielder ~= game.player.id then
-		before = wielded_weapon()
+		before = before or wielded_weapon()
 		local took, why = fight.take_up(picked)
 		if not took then
 			E.note("could not take up %s: %s", picked.name, tostring(why))
@@ -1355,7 +1400,9 @@ function E.ready_magic()
 		return true
 	end
 	E.note("not in magic stance: %s", tostring(put))
-	magic_blocked_until = os.clock() + 60
+	-- (A minute only with no caster at all. A switch that didn't go through is tried again at once: it held every heal
+	-- and buff back for that minute, with monsters at you.) (BigBrother.)
+	magic_blocked_until = os.clock() + (put == "no_caster" and 60 or 1)
 	return false
 end
 recharge.ready = E.ready_magic
@@ -2371,7 +2418,8 @@ local function fight_step(target)
 		local caster = E.mage_caster()
 		weapon_id = caster ~= nil and caster.name == weapon_name and S.get("BBCasterId") ~= 0 and caster.id or nil
 	end
-	if weapon_name ~= nil and weapon_name ~= "" and not take_up(weapon_name, weapon_id) then
+	if weapon_name ~= nil and weapon_name ~= "" and not take_up(weapon_name, weapon_id)
+		and os.clock() - (E.no_swap_at or -1000) > 1 then
 		E.note("no %s to fight %s with", weapon_name, target.name)
 	end
 	local weapon = wielded_weapon()

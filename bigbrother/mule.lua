@@ -447,6 +447,10 @@ function MU.watch_full()
 	if t.running ~= true or t.here ~= true then
 		return
 	end
+	if t.no_swap == true and os.clock() - (MU.swap_said or -100000) >= MU.FULL_AGAIN then
+		MU.swap_said = os.clock()
+		C.toast("Every pack is full, so Tank can't put one wand away to take up another. It's fighting, healing and buffing with the one in your hand. One free slot fixes it.")
+	end
 	if t.loot_off == true then
 		if os.clock() - full_said >= MU.FULL_AGAIN or (not full_told and os.clock() - full_said >= 600) then
 			full_said, full_told = os.clock(), true

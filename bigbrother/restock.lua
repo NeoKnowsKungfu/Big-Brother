@@ -389,7 +389,15 @@ end
 function cast_recall(spell, seconds)
 	return C.recall(function()
 		local fight = require("dereth.combat")
-		local ok, why = fight.ready_magic({})
+		local ok, why = false, nil
+		-- (The stance is asked for again when it didn't take: 27 Dec, three callouts ended at "not_in_magic_mode".)
+		for try = 1, 3 do
+			ok, why = fight.ready_magic({})
+			if ok or why == "no_caster" or C.cancelled or not C.alive() then
+				break
+			end
+			task.sleep(700)
+		end
 		if not ok then
 			return false, why
 		end

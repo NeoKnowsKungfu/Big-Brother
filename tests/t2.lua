@@ -3453,8 +3453,27 @@ local function die(n) asks={};for i=1,n do now=now+100;ME.health.current=0;fire(
 ok(C.S.death_limit==5 and not die(3),"three deaths in ten minutes: Keep hunting keeps hunting (stops at 5 to start with)")
 LOG={};ok(die(2) and has("Hunting is stopped: you died 5 times"),"the fifth stops it (no death spiral), and says why")
 local om=require("tank").mode;require("tank").mode=function() return "stopped" end;ok(Dd.stopped_words():find("When you die sets",1,true) or Dd.stopped_words():find("sets how many deaths",1,true),"why it stopped stays on the Home tab");require("tank").mode=function() return "hunting" end;ok(Dd.stopped_words()=="","until hunting is started again");require("tank").mode=om
-fire("ui.changed",{id="death_limit",value=0});pump(1);Dd.recent={};ok(tonumber(C.S.death_limit)==0 and not die(7),"set to 0: never stopped by deaths")
+pump(200);fire("ui.changed",{id="death_limit",value=0});pump(1);Dd.recent={};ok(tonumber(C.S.death_limit)==0 and not die(7),"set to 0: never stopped by deaths")
 fire("ui.changed",{id="death_limit",value=3});pump(1);Dd.recent={};ok(die(3),"set to 3: the third stops it");C.S.death_limit=5
+-- 27 Dec 17:56-22:32: stopped by the fifth death, at a lifestone in reach of the cows: killed there all evening, and
+-- never hunting again. Now: /mp, rested, buffed, and back to where it was hunting.
+do local Tk,CO2,Cc=require("tank"),require("callouts"),C;local oask,ohunt,ogo,orec,oat=Tk.ask,Tk.hunt,CO2.go_back,Cc.recall,Cc.ask_tank
+local asks={};local otype=Cc.type;local typed,went,hunted,buffs2={},nil,nil,0;local mode="hunting"
+Tk.ask=function(s,a) asks[#asks+1]=a and a.what or s;if a and a.what=="stop" then mode="stopped" elseif a and a.what=="buff" then mode="buffing";buffs2=buffs2+1;task.spawn(function() task.sleep(4000);mode="stopped" end) end;Cc.tank.mode=mode;return true,"ok" end
+Cc.ask_tank=function() Cc.tank.mode=mode;return Cc.tank end
+Cc.recall=function(fn) fn();return true end;Cc.type=function(l) typed[#typed+1]=l;return true end
+CO2.go_back=function(b) went=b;return true end;Tk.hunt=function(on,at) hunted=at;mode="hunting";Cc.tank.mode=mode end
+local FIELD={cell=0x1496001A,x=89.2,y=34,z=0};local opos=POS;C.S.death_limit=5
+local function spiral() for i=1,5 do mode="hunting";Cc.tank.mode=mode;POS=FIELD;now=now+20;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;fire("session.portal_enter");fire("session.portal_exit");pump(3) end end
+Dd.recent={};Dd.meant=nil;LOG={};spiral();pump(6)
+ok(typed[1]=="/mp" and has("Resting in the Marketplace for 5 minutes"),"five deaths: to the Marketplace, not left at the lifestone")
+ok(hunted==nil,"it rests first");pump(330)
+ok(buffs2==1 and went and went.cell==FIELD.cell and hunted and hunted.cell==FIELD.cell,"rested: buffed, back at the spot, hunting again by itself")
+LOG={};went,hunted=nil,nil;Dd.recent={};spiral();pump(6);ok(has("for 10 minutes, then"),"again within the hour: a longer rest")
+Cc.halt("cancel all");pump(5);pump(700);ok(hunted==nil and Dd.stopped_words()~="","Cancel: hunting stays stopped, and says so")
+C.S.death_rest=false;LOG={};typed={};Dd.recent={};spiral();pump(400);ok(typed[1]=="/mp" and hunted==nil and has("Hunting is stopped: you died 5 times"),"rest switched off: safe in the Marketplace, and stopped")
+C.S.death_rest=true;Dd.rested_at,Dd.meant=nil,nil;POS=opos
+Tk.ask,Tk.hunt,CO2.go_back,Cc.recall,Cc.ask_tank,Cc.type=oask,ohunt,ogo,orec,oat,otype end
 require("tank").ask=ot;Dd.recent={} end
 
 -- Ready for it? (Progression): your figures against a place's, a quest's or a loop's monsters (26 Dec 03:04).
