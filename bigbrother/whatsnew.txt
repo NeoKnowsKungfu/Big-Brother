@@ -1,4 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Fixed: the FO down callout. It had no steps, so it only went to Helsing. It now goes as Darsh does: in by the Den of Ghosts' portal, straight to the Forgotten One's body, his head, out by /mp, and to Helsing with it, with no fighting on the way.
+- New: a boss's body that lies somewhere in a dungeon is looked for room by room, nearest first, when nobody has told Big Brother where. Where it was is remembered, so the next time it goes straight there. Looting it yourself teaches it too.
+- Fixed: the guide had the Den of Ghosts' entrance as the spot Helsing stands at. He's by where the Desolation Beach portal leaves you (82.5N 43.5W).
 - New: respec, and Big Brother changes over with you. It sees a new way of fighting by your skills (about a minute after), switches the Hunt tab, the Gear Builder's set and cantrips and the weapon hunting uses, and says what's left for you. Your old build's gear list is kept, and comes back if you go back.
 - Tank 0.4.2-beta.6: spells of a school you no longer have trained are never tried (the ones you learned stay in your book after a respec).
 - Fixed: after a respec (or enlightening) "Can I use it?" went on judging gear by the best your old build ever had.

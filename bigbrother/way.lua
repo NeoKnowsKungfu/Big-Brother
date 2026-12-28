@@ -489,6 +489,85 @@ function Y.through(goal, there)
 	end
 	return done(), last
 end
+-- Through the dungeon you're in, room by room, the nearest not looked in first, till `there` answers true: for a body that
+-- lies somewhere in it, nobody knows where. `stop`: ends it. `most`: seconds. Inside a job (C.run). Answers true once
+-- there, or false and why.
+-- (28 Dec 13:16, FO down: nothing said where the Forgotten One dies, so the callout only went to the one who gives it.)
+Y.LOOK_MOST = 240
+function Y.search(there, stop, most)
+	local began = os.clock()
+	local home = block(game.player.position)
+	if not indoors(game.player.position) then
+		return false, "not in a dungeon"
+	end
+	local m, why = Y.map()
+	if m == nil then
+		return false, "the dungeon's rooms aren't known (" .. tostring(why) .. ")"
+	end
+	local looked, rooms = {}, 0
+	local function over()
+		return C.cancelled or not C.alive() or C.in_portal_space() or block(game.player.position) ~= home
+			or os.clock() - began > (most or Y.LOOK_MOST) or (stop ~= nil and stop() == true)
+	end
+	local function done()
+		-- (A room gone through on the way to another has been looked in too.)
+		local id = m.of[(game.player.position or {}).cell or 0]
+		if id ~= nil then
+			looked[id] = true
+		end
+		return there() == true
+	end
+	while not done() do
+		if over() then
+			return false, "looked through " .. rooms .. " rooms of it"
+		end
+		local here = Y.room_of(m, game.player.position)
+		if here == nil then
+			return false, "which room you're in can't be told"
+		end
+		looked[here] = true
+		-- The nearest room not looked in, by the ways between them.
+		local best, closed, at, goal, n = { [here] = 0 }, {}, { [here] = game.player.position }, nil, 0
+		while goal == nil do
+			local u, du = nil, math.huge
+			for id, d in pairs(best) do
+				if not closed[id] and (d < du or d == du and u ~= nil and id < u) then
+					u, du = id, d
+				end
+			end
+			if u == nil then
+				break
+			end
+			closed[u] = true
+			n = n + 1
+			if n % 8 == 0 then
+				C.breathe(1)
+			end
+			if not looked[u] and m.rooms[u].middle ~= nil then
+				goal = u
+			end
+			for _, e in ipairs(m.ways[u] or {}) do
+				local c = not closed[e.to] and cost(m, u, e, at[u]) or nil
+				if c ~= nil and du + c < (best[e.to] or math.huge) then
+					best[e.to], at[e.to] = du + c, e.w.at or m.rooms[e.to].middle
+				end
+			end
+		end
+		if goal == nil then
+			return false, "looked through all " .. rooms .. " rooms of it that can be reached"
+		end
+		looked[goal], rooms = true, rooms + 1
+		local mid = m.rooms[goal].middle
+		local function enough()
+			return done() or over()
+		end
+		if not walk(mid, enough) and not enough() then
+			Y.through(mid, enough)
+		end
+		C.breathe(1)
+	end
+	return true
+end
 -- After a walk to `to` (a place, or an object's id) that Pyreal had no way for: through the dungeon as above, or, on the
 -- land with the place well below you, off the cliff toward it (when your setting allows falls). Answers true once there.
 function Y.past(to, there)

@@ -24,13 +24,18 @@ CO.BOOKS = BOOKS
 -- when he's seen.
 local UBER = "enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E"
 CO.UBER = UBER
+-- FO down: the Den of Ghosts by its portal (82.4N 41.4W), the Forgotten One's head from his body, wherever in there he
+-- fell, then to Helsing, by where the Desolation Beach portal leaves you. (28 Dec 13:16: it had no steps, so the callout
+-- only went to the one who gives the quest.)
+local FO = "portal Den of Ghosts @ 0x4BE6002C 132.20 77.17 40.37; loot Forgotten One's Head from Forgotten One; give Forgotten One's Head > Helsing @ 82.5N 43.5W"
+CO.FO = FO
 -- The steps Books had before, put right in callouts saved with them.
 CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"] = true }
 
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
 CO.DEFAULTS = {
 	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = DARSH, on = true },
-	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = "", on = true },
+	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = FO, on = true },
 	{ name = "Books", words = "books", daily = "thuun", steps = BOOKS, on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
 	{ name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true },
@@ -80,6 +85,15 @@ function CO.cfg()
 		for _, r in ipairs(c.rules) do
 			if r.daily == "thuun" and ((r.steps or "") == "" or CO.OLD_BOOKS[r.steps]) then
 				r.steps = BOOKS
+			end
+		end
+	end
+	-- (An FO down callout with no steps of its own gets the way to his body.)
+	if not c.fo_steps then
+		c.fo_steps = true
+		for _, r in ipairs(c.rules) do
+			if r.daily == "denofghosts" and (r.steps or "") == "" then
+				r.steps = FO
 			end
 		end
 	end

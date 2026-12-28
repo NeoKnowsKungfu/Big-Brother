@@ -4138,6 +4138,35 @@ Wy.forget();doors[1].open=false;pack={};POS=P0(0,0);log={};r=run(function() retu
 -- The first way shut: the longer way round is taken.
 Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77},{a=2,b=4,at=P0(30,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3,drop=12,one_way=true}},doors={O{id=77,name="Iron Door",_d=2,open=false,locked=true}},comp=function(i) return i==2 and 3 or i==4 and 2 or 1 end};doors[1].position=P0(10,0)
 r=run(function() return Wy.past(P0(-40,-12),function() return POS.x<=-38 end) end,90);ok(r[1]==true,"one way locked: the other way round is found: "..table.concat(log,","))
+-- A body somewhere in a dungeon, nobody knows where (28 Dec, FO down): room by room, nearest first, till it's in sight; none: all looked in, and said.
+Wy.forget();local MANY={rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,0),R0(5,40,0),R0(6,60,0)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3},{a=2,b=5,at=P0(30,0),width=3},{a=5,b=6,at=P0(50,0),width=3}},comp=function() return 1 end}
+world(MANY);r=run(function() return Wy.search(function() return POS.x>=55 end) end,60);ok(r[1]==true and POS.x==60,"search: found in the far room: "..table.concat(log,","))
+world(MANY);r=run(function() return Wy.search(function() return false end) end,60);ok(r[1]==false and tostring(r[2]):find("all 5 rooms",1,true),"search: not there: every room once, then said: "..tostring(r[2]).." "..table.concat(log,","))
+world(MANY);r=run(function() return Wy.search(function() return false end,function() return #log>=2 end) end,60);ok(r[1]==false and #log==2,"search: ended when told")
+-- The callout itself: its own steps, through its portal, to the body wherever it lies, the head taken, out by /mp, to Helsing.
+do local CO,QF,Cc,RSf,Tf,Vf=require("callouts"),require("qscript"),require("core"),require("restock"),require("tank"),require("travel")
+ local keep=Cc.S.callouts;Cc.S.callouts={on=true,channels="General",general=true,darsh_spell=true,books_steps2=true,uber_bellas=true,rules={{name="FO down",words="fo down",daily="denofghosts",steps="",on=true}}}
+ local rule=CO.cfg().rules[1];local sc=CO.script(rule);ok(rule.steps==CO.FO and #sc.steps==3 and sc.steps[1].op=="portal" and sc.steps[1].at.cell==0x4BE6002C and sc.steps[2].b=="Forgotten One" and sc.steps[3].b=="Helsing" and CO.finisher(rule)=="Helsing","FO down: one saved with no steps gets the way to his body")
+ rule.steps="talk Helsing";ok(CO.cfg().rules[1].steps=="talk Helsing","FO down: steps of your own are left alone");Cc.S.callouts=keep
+ local took,typed,CORPSE=false,{},O{id=8801,name="Corpse of Forgotten One",class="Corpse",position=P0(60,0)};CORPSE.distance=function() return math.abs(POS.x-60) end
+ local f0,g0,w0,a0,rc0,ip0,ask0,ty0,to0,it0,bp0=game.world.find,game.world.get,RSf.walk_to,act,Cc.recall,QF.in_pack,Tf.ask,Cc.type,Vf.to,items,Vf.by_portal
+ game.world.find=function(_,f) local n=tostring(f.name_contains or f.name or ""):lower();if f.container==8801 then return took and {} or {O{id=8802,name="Forgotten One's Head"}} end;if n~="" and ("corpse of forgotten one"):find(n,1,true) and CORPSE.distance()<=25 then return {CORPSE} end;return {} end
+ game.world.get=function(w,id) if id==8801 then return CORPSE end return g0(w,id) end
+ RSf.walk_to=function(t,there) task.sleep(500);POS=P0(60,0);return there()~=nil end
+ act=setmetatable({use=function(id) return P(.1,function() rawset(game.inventory,"open_container",id);return true end) end},{__index=a0})
+ items=setmetatable({move=function() took=true;return P(.1,function() return true end) end},{__index=it0 or {}})
+ QF.in_pack=function(p) return took and tostring(p):find("Forgotten One's Head",1,true) and O{id=8802,name="Forgotten One's Head"} or nil end
+ Tf.ask=function() return true end;Cc.type=function(l) typed[#typed+1]=l;return true end;Cc.recall=function(f) f();return true end
+ local by=nil;Vf.by_portal=function(k) by=k;POS=P0(0,0);return true end;local tripped=false;Vf.to=function() tripped=true;return false,"no" end
+ local pd=require("packroom").dest;require("packroom").dest=function() return 9 end
+ world(MANY);rooms[6].middle=P0(60,0);local ra,rb,rw;QF.dash=true;run(function() ra=QF.DO.portal(sc.steps[1]);rb,rw=QF.DO.loot(sc.steps[2]);return true end,120);QF.dash=false
+ ok(ra==true and by.name=="Den of Ghosts" and rb==true and took and typed[#typed]=="/mp" and not tripped,"FO down: in by the Den's portal, looked through for his body, the head taken, out by /mp: "..tostring(rw).." "..table.concat(log,",").." "..table.concat(typed,","))
+ local WHf=require("where");local sp=WHf.item_spot("Forgotten One's Head");ok(sp~=nil and sp.cell==POS.cell and QF.with_places(sc,2,sc.steps[2],{}).at.cell==POS.cell,"FO down: where his body lay is kept: straight there the next time");WHf.forget_item("Forgotten One's Head")
+ QF.kb_changed();ok(QF.is_item("Forgotten One's Head"),"FO down: his head looted by hand is learned from too")
+ -- Already looted away, or not dead there: said, and out.
+ took=false;typed={};CORPSE.distance=function() return 999 end;world(MANY);QF.dash=true;run(function() rb,rw=QF.DO.loot(sc.steps[2]);return true end,200);QF.dash=false
+ ok(rb==false and tostring(rw):find("wasn't found: looked through all 5 rooms",1,true) and typed[#typed]=="/mp","FO down: no body: every room looked in, said, and out: "..tostring(rw))
+ require("packroom").dest=pd;game.world.find,game.world.get,RSf.walk_to,act,Cc.recall,QF.in_pack,Tf.ask,Cc.type,Vf.to,items,Vf.by_portal=f0,g0,w0,a0,rc0,ip0,ask0,ty0,to0,it0,bp0;rawset(game.inventory,"open_container",nil) end
 -- And every walk comes to it: restock's walk_to, given "no_path" twice, gets there.
 Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,drop=12,one_way=true}},comp=function(i) return i<=2 and 1 or 2 end}
 r=run(function() return require("restock").walk_to(function() return P0(40,-12) end,function() return POS.x>=38 end,false,"Quest") end,90);ok(r[1]==true,"every walk of Big Brother's uses it: "..tostring(r[1]).." "..tostring(r[2]))

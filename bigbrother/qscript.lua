@@ -196,13 +196,24 @@ end
 function QS.is_item(name)
 	if items_of == nil then
 		items_of = {}
-		for _, sc in pairs(QS.all()) do
-			for _, st in ipairs(sc.steps or {}) do
+		local function take(steps)
+			for _, st in ipairs(steps or {}) do
 				if (st.op == "collect" or st.op == "loot" or st.op == "grab" or st.op == "pickup") and st.a ~= nil then
 					items_of[low(st.a)] = true
 				end
 			end
 		end
+		for _, sc in pairs(QS.all()) do
+			take(sc.steps)
+		end
+		-- (And the callouts' own: the Forgotten One's head is in no script.)
+		pcall(function()
+			local CO = require("callouts")
+			for _, r in ipairs(CO.cfg().rules) do
+				local sc = CO.script(r)
+				take(sc and sc.steps)
+			end
+		end)
 	end
 	return items_of[low(name)] == true
 end
@@ -1778,7 +1789,7 @@ local function dash(s)
 		if QS.stopping or C.cancelled then
 			return false, "stopped"
 		end
-		local low_out, taken = false, false
+		local low_out, taken, searched = false, false, nil
 		local ran, ran_why = C.run("quest script: dash for " .. s.a, function()
 			local began, best, best_at = os.clock(), math.huge, os.clock()
 			pcall(function()
@@ -1805,11 +1816,32 @@ local function dash(s)
 					why = ok == false and tostring(w) or why
 				end
 				began, best_at = os.clock(), os.clock()
-				C.wait_for(function() return corpse() ~= nil or gone_wrong() end, 15)
+				if to == nil and QS.in_dungeon() then
+					-- Nowhere known for it: where he's been seen in here, else room by room till his body's in sight.
+					local seen = require("world").places(s.b, nil, math.floor(game.player.position.cell / 0x10000))[1]
+					if seen ~= nil then
+						require("travel").to(seen, function() return corpse() ~= nil or gone_wrong() end)
+					end
+					if corpse() == nil and not gone_wrong() then
+						say("looking through the dungeon for %s's body.", tostring(s.b or s.a))
+						local WY = require("way")
+						local found, w = WY.search(function() return corpse() ~= nil end, function()
+							return QS.stopping or health_share() < QS.DASH_LOW
+						end)
+						why = not found and tostring(w) or why
+						searched = not found and why or nil
+					end
+					began, best_at = os.clock(), os.clock()
+				end
+				if searched == nil then
+					C.wait_for(function() return corpse() ~= nil or gone_wrong() end, 15)
+				else
+					gone_wrong()
+				end
 			end
 			local box = corpse()
 			if box == nil then
-				why = low_out and "nearly dead before his body was in sight" or "no " .. names[1] .. " in sight there"
+				why = low_out and "nearly dead before his body was in sight" or searched ~= nil and names[1] .. " wasn't found: " .. searched or "no " .. names[1] .. " in sight there"
 			else
 				local id = box.id
 				local function far()
@@ -1855,6 +1887,10 @@ local function dash(s)
 				why = tostring(err)
 			end
 			taken = got()
+			-- (Where he lay, for the next time: straight there.)
+			if taken then
+				pcall(took, s)
+			end
 			-- Out at once, with it or without.
 			if C.alive() and not C.cancelled then
 				get_out(low_out and "/ls" or "/mp")
@@ -2155,7 +2191,7 @@ function DO.portal(s)
 	-- Not learned yet: where the game's own data puts a portal of that name (places.txt), and Big Brother learns it
 	-- once through (25 Dec: the Books callout's Patriarch's Valley portal, by Eastham's Meeting Hall).
 	if best == nil then
-		local at = require("places").place(s.a, "\tPortal\t")
+		local at = s.at ~= nil and s.at.cell ~= nil and s.at or require("places").place(s.a, "\tPortal\t")
 		if at ~= nil then
 			best = { name = s.a, from = at }
 		end
