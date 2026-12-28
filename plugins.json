@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.3",
+      "version": "3.8.2-beta.4",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.3.zip",
-      "sha256": "99b82b0849898e49d7b535b75771690e2f683b99ddcd4843746aa0fda9d5d29b",
-      "notes": "Worn items refilled in time and re-equipped when their spells ended; reward items to the Town Crier (off until switched on).",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.4.zip",
+      "sha256": "eec79983dbd8313212fe63a76177e312cac2f37b7d825cc11a3e745942fd37bf",
+      "notes": "Custom Loops: each quest's own reward settings, and Edit Selected Quest.",
       "released": "2026-12-28"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.2.zip",
       "sha256": "3f5d76894cd80c993c500dd96223d13d2c3f985644f9e9a43f00a6b37c4e1ecd",
-      "notes": "Worn items refilled in time and re-equipped when their spells ended; reward items to the Town Crier (off until switched on).",
+      "notes": "Custom Loops: each quest's own reward settings, and Edit Selected Quest.",
       "released": "2026-12-28"
     }
   ]
