@@ -4148,5 +4148,26 @@ do local ow,oh,oop=Qd.walk,Wd.open,Sd.where;local at={};Wd.open=function() retur
  ok(r[1]==false and #at==3 and at[1]~=at[2] and at[2]~=at[3] and tostring(r[2]):find("^no way there is known from here"),"a place with no way to it: two other places tried, and the first reason kept: "..#at.." "..tostring(r[2]))
  Qd.walk,Wd.open=ow,oh end
 POS=opos end
+-- 28 Dec: the suit advice from Conquest's players. Attributes first, the set counted, and a "refused" hand-in that was taken.
+do local OF,GB=require("outfit"),require("gear");local ow,os_=GB.wants,GB.my_set;GB.wants=function() return {Focus=true} end;local id=14;GB.my_set=function() return id,"Adept's" end
+local function pc(n,m,set,al,cants,cd) local p={e={name=n,mask=m,st={al=al,set=set,cd=cd},cants=cants or {}},from="x",wanted={},legs={},others=#(cants or {}),ok=true};p.base=OF.base(p,14);return p end
+local r;local function sug(pool) local a,b,c;r=nil;task.spawn(function() a,b,c=OF.suggest(pool);r={a,b,c} end);pump(3);local n={};for _,x in ipairs(r[1]) do n[x.p.e.name]=true end;return n,r[3] end
+local n,s=sug({pc("Adept Helm",1,14,300),pc("Plain Helm",1,nil,320)});ok(n["Adept Helm"] and s.n==1,"outfit: a piece of your set beats a little more armor (sets were ignored)")
+local six={};for i,m in ipairs({1,0x20,0x100,0x200,0x400}) do six[#six+1]=pc("Set"..i,m,14,300) end;six[#six+1]=pc("Set6",0x800,14,300);six[#six+1]=pc("Other6",0x800,nil,330)
+n,s=sug(six);ok(n.Other6 and s.n==5,"outfit: past 5 pieces the set adds nothing, so the better piece goes there: "..s.n)
+id=30;for _,p in ipairs(six) do if p.e.st.set then p.e.st.set=30 end end;n,s=sug(six);ok(n.Set6 and s.n==6,"outfit: with Dedication every piece counts");id=14
+n=sug({pc("Attr Boots",0x100,nil,300,{{t=4,n="Endurance"}}),pc("Ward Boots",0x100,nil,310,{{t=4,n="Leadership"}})});ok(n["Attr Boots"],"outfit: between two alike, the Legendary attribute")
+GB.wants,GB.my_set=ow,os_
+local hit=GB.matches({name="Gromnie Hide Loafers",class="Armor",ints={[28]=301,[375]=2},floats={},spells={"Legendary Endurance"}});local miss=GB.matches({name="Boots",class="Armor",ints={[28]=301,[375]=2},floats={},spells={"Legendary Leadership"}});local one=GB.matches({name="Boots",class="Armor",ints={[28]=301,[375]=1},floats={},spells={"Legendary Endurance"}})
+local function has_w(l) for _,x in ipairs(l) do if x:find("Legendary attribute and Crit Damage Resist 2",1,true) then return true end end return false end
+ok(has_w(hit) and not has_w(miss) and not has_w(one),"gear: Legendary attribute armor with CDR 2 is looked for; not without the attribute, nor at 1")
+local QSg=require("qscript");local oinv,oit,oto,oget=game.inventory.items,items,QSg.to_object,game.world.get;local stack={id=8801,name="Test Amber Shard",stack=100,container=1}
+game.inventory.items=function() return {stack} end;game.world.get=function(_,i) if i==8801 then return stack end;return oget(game.world,i) end
+local nof=game.world.find;local npc=O{id=8802,name="Kervim'telek",_d=2,position=POS};local nfi=game.world.first;game.world.first=function() return npc end;game.world.find=function(_,f) return {npc} end;QSg.to_object=function() return npc end
+items=setmetatable({give=function() return P(.2,function() stack.stack=stack.stack-(TAKES or 0);return false,"refused (0x04CD)" end) end},{__index=oit})
+local res;TAKES=50;task.spawn(function() res={QSg.DO.give({op="give",a="Test Amber Shard",b="Kervim'telek",at=POS,line="give"})} end);pump(15);local g1=res and res[1]
+TAKES=0;res=nil;task.spawn(function() res={QSg.DO.give({op="give",a="Test Amber Shard",b="Kervim'telek",at=POS,line="give"})} end);pump(15)
+ok(g1==true and res and res[1]==false,"hand-in: \"refused\" but 50 of the stack taken counts as handed in; nothing taken doesn't: "..tostring(g1).." "..tostring(res and res[1]).." "..tostring(res and res[2]))
+game.inventory.items,items,QSg.to_object,game.world.get,game.world.find,game.world.first,TAKES=oinv,oit,oto,oget,nof,nfi,nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

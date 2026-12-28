@@ -117,7 +117,7 @@ for w in npc:
     for e in sets_of(d,7):
         for a in chain(d,e):
             if a[0]==3 and a[3]: gives[a[3][0]].add((w,None))
-    for e in sets_of(d,6):
+    for e in sets_of(d,6)+[x for x in sets_of(d,1) if any(a[0]==74 for a in chain(d,x))]:
         if e[1]:
             for a in chain(d,e):
                 if a[0]==3 and a[3] and a[3][0]!=e[1]: gives[a[3][0]].add((w,e[1]))
@@ -245,11 +245,12 @@ for f in idx:
         use=[a for e in sets_of(d,7) for a in chain(d,e)]
         # kill tasks
         for a in use:
-            if a[0]==30 and a[1]:
+            if a[0] in(30,21) and a[1]:
                 q=a[1].split('@')[0].lower()
                 if q in killers:
-                    cnt=re.search(r'@(\d+)$',a[1]); lim=a[4] and a[4][0]
-                    n=int(cnt[1]) if cnt else (int(lim) if lim and lim.isdigit() else None)
+                    cnt=re.search(r'@(\d+)$',a[1]); lim=a[4] and a[4][0] if a[0]==30 else None
+                    # (Asked only whether it's done: the quest's own most is the count.)
+                    n=int(cnt[1]) if cnt else (int(lim) if lim and lim.isdigit() else Q[q][2] if q in Q and Q[q][2]>1 else None)
                     if not n or n<1 or n>2000: continue
                     ks=killers[q]; b=pick({p for k in ks for p in spots[k]},text,cs)
                     named=[k for k in ks if has(text,norm(W[k]['name']))>=0]
@@ -257,14 +258,17 @@ for f in idx:
                     names=sorted({W[k]['name'] for k in ks if any(p[0]>>16==b[1][0]>>16 for p in spots[k])}) or sorted({W[k]['name'] for k in named})
                     res.append((p,'kill',q,n,names,b[1],who))
         # gives
-        for e in sets_of(d,6):
+        # (Most later quests' people "refuse" the item and take it all the same: a Refuse emote with a TakeItems of it.)
+        for e in sets_of(d,6)+sets_of(d,1):
             i=e[1]
             if not i or i not in W or len(W[i]['name'])<4: continue
             pi=has(text,norm(W[i]['name']))
             if pi<0: continue
             ac=chain(d,e)
+            tk=[a[3] for a in ac if a[0]==74 and a[3] and a[3][0]==i]
+            if e[0]==1 and not tk: continue
             r=any(a[0] in REW for a in ac) ; g=[a[3][0] for a in ac if a[0]==3 and a[3] and a[3][0]!=i]
-            if r or g: res.append((pi,'give',i,1,g,r,who))
+            if r or g: res.append((pi,'give',i,max([1]+[x[1] for x in tk]) if e[0]==1 else 1,g,r,who,e[0]==1))
         # has the items when spoken to
         for a in use:
             if a[0]==76 and a[3] and a[3][0] in W:
@@ -290,7 +294,13 @@ for f in idx:
     if kills and (len(kills)==1):
         _,_,q,n,names,p,who=kills[0]
         steps=['talk '+who,'task %s @ %s'%(', '.join(names),at(p)),'talk '+who]; kind='kill task'
-    elif kills: why['several kill tasks']+=1; detail[title]=[k[2] for k in kills]; continue
+    elif kills:
+        # Several under one title: those with the title's own words, when that leaves one.
+        tw=set(re.findall(r'[a-z]{4,}',norm(title)))-{'kill','task','quest','hunt'}
+        mine=[k for k in kills if any(tw&set(re.findall(r'[a-z]{4,}',norm(n))) for n in k[4])]
+        if len(mine)!=1: why['several kill tasks']+=1; detail[title]=[k[2] for k in kills]; continue
+        _,_,q,n,names,p,who=mine[0]
+        steps=['talk '+who,'task %s @ %s'%(', '.join(names),at(p)),'talk '+who]; kind='kill task'
     else:
         # last hand-ins: whose reward isn't another's item
         need={r[2] for r in rest}
@@ -301,16 +311,20 @@ for f in idx:
         first='talk %s'%fin[0][6]
         for r in fin:
             try: s=obtain(r[2],r[3],text,cs,None,0,frozenset())
-            except No as e: bad=str(e); break
+            except No as e:
+                if len(fin)>1 and len(r)>7 and r[7]: continue
+                bad=str(e); break
             s=s+[('give %s > %s'%(W[r[2]]['name'],r[6])) if r[1]=='give' else 'talk '+r[6]]
             for x in s:
                 if x not in steps or x.startswith('talk'): steps.append(x)
+        if not steps and not bad: bad='none of its items has a known source'
         if bad: why['item with no known source']+=1; detail[title]=bad; continue
         if steps[0]!=first: steps.insert(0,first)
         kind='collect' if len(steps)<=3 else '%d steps'%len(steps)
     # tidy: same talk twice running
     st=[s for k,s in enumerate(steps) if k==0 or s!=steps[k-1]]
     if len(st)>14: why['too long to trust']+=1; continue
+    if all(s.startswith('talk') for s in st): why['only talking']+=1; continue
     stat[kind if kind in('kill task','collect') else 'longer']+=1
     out.append((title,kind,st))
 

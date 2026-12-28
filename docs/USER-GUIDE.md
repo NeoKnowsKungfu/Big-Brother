@@ -793,6 +793,9 @@ Five tabs of their own:
     skills, and more. **Select in Game** for one on this character; **Save Report** writes what's shown to a
     file; **Forget This Place** drops a mule or trade picked in Where.
   - **Suggest Outfit** builds the outfit (below) from this same list.
+- **Building a suit:** the Gear Builder's list has armor with a Legendary attribute and Crit Damage 2 or Crit Damage
+  Resist 2: the pieces to start from. Suggest My Outfit counts the armor set chosen in the Gear Builder: its first 5
+  pieces (every piece for Dedication).
 - **Outfit Suggestions** (the Gear Builder's Suggest My Outfit, or the Loot Sifter's Suggest Outfit): puts together every piece Big Brother has read (worn, your packs,
   your mules') into the outfit worth most, with the next best choices for each slot, and lists the pieces worth
   tinkering.

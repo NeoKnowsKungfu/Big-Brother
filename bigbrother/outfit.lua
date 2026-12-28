@@ -505,6 +505,15 @@ function O.base(p, aim)
 		v = v + p.reach * 2 + (p.reach >= aim and 30 or 0)
 	end
 	v = v - (st.lore or 0) / 40 - (st.wield or 0) / 40
+	-- Attributes first on armor: between two alike, the one with a Legendary attribute.
+	if (st.al or 0) > 0 then
+		for _, c in ipairs(p.e.cants or {}) do
+			if c.t == 4 and require("gear").is_attr(c.n) then
+				v = v + 40
+				break
+			end
+		end
+	end
 	return v
 end
 
@@ -588,8 +597,17 @@ local function gain(p, covered)
 	end
 	return g, new
 end
-local function value(p, covered)
+-- Your set: each of its first 5 pieces adds to its bonus, none past them (Dedication: every piece). `sets.n`: how many
+-- the outfit has so far.
+O.SET_PIECE = 60
+local function in_set(p, sets)
+	return sets ~= nil and p.e.st ~= nil and p.e.st.set == sets.id
+end
+local function value(p, covered, sets)
 	local g, new = gain(p, covered)
+	if in_set(p, sets) and sets.n < sets.most then
+		g = g + O.SET_PIECE / 100
+	end
 	return g * 100 + p.base + (p.from == "worn" and 5 or 0) + (p.mine and 2 or 0), new
 end
 
@@ -613,13 +631,15 @@ end
 function O.suggest(pool)
 	local G = require("gear")
 	local taken, covered, rows, used = 0, {}, {}, {}
+	local id, set_name = G.my_set()
+	local sets = { id = id, name = set_name, n = 0, most = id == G.DEDICATION and 99 or G.SET_MOST }
 	while true do
 		local best, best_m, best_new, best_v = nil, nil, nil, nil
 		for i, p in ipairs(pool) do
 			if p.ok and not used[i] then
 				local m = fits(p.e.mask, taken)
 				if m ~= nil then
-					local v, new = value(p, covered)
+					local v, new = value(p, covered, sets)
 					if best_v == nil or v > best_v then
 						best, best_m, best_new, best_v = i, m, new, v
 					end
@@ -631,6 +651,7 @@ function O.suggest(pool)
 			break
 		end
 		used[best] = true
+		sets.n = sets.n + (in_set(pool[best], sets) and 1 or 0)
 		taken = bit32.bor(taken, best_m)
 		for _, c in ipairs(best_new) do
 			covered[c.n] = c.t
@@ -654,7 +675,7 @@ function O.suggest(pool)
 			if p.ok and i ~= r.i and not used[i] then
 				local m = fits(p.e.mask, others)
 				if m ~= nil and bit32.band(m, r.slot) ~= 0 and bit32.band(m, bit32.bnot(r.slot)) == 0 then
-					local v, new = value(p, cov)
+					local v, new = value(p, cov, { id = sets.id, n = sets.n - (in_set(r.p, sets) and 1 or 0), most = sets.most })
 					alts[#alts + 1] = { p = p, v = v, new = new }
 				end
 			end
@@ -671,7 +692,7 @@ function O.suggest(pool)
 		end
 	end
 	table.sort(missing)
-	return rows, missing
+	return rows, missing, sets
 end
 
 -- The pieces with 2 or more wanted Legendary cantrips, best to tinker first.
@@ -742,7 +763,7 @@ function O.work()
 		return
 	end
 	local aim = O.aim()
-	local rows, missing = O.suggest(pool)
+	local rows, missing, sets = O.suggest(pool)
 	O.rows = {}
 	for _, r in ipairs(rows) do
 		local p = r.p
@@ -762,7 +783,8 @@ function O.work()
 	for _, r in ipairs(rows) do
 		swaps = swaps + (r.p.from ~= "worn" and 1 or 0)
 	end
-	O.status = string.format("%d slots filled from %d pieces read; %d not worn now (green). Not at Legendary yet: %s.", #rows, #pool, swaps,
+	O.status = string.format("%d slots filled from %d pieces read; %d not worn now (green). %s set: %d piece%s%s. Not at Legendary yet: %s.", #rows, #pool, swaps,
+		sets.name, sets.n, sets.n == 1 and "" or "s", sets.most < 99 and (" of " .. sets.most) or "",
 		#missing == 0 and "nothing" or table.concat(missing, ", "))
 	O.missing = missing
 	O.changed = true
@@ -791,7 +813,7 @@ function O.open()
 		return
 	end
 	win = C.ui_window{ id = "outfit", title = "Outfit Suggestions", width = 170, height = 72, resizable = true,
-		ui.label{ text = "Everything you wear and carry (and your mules') put together: the wanted cantrips first (the Gear Builder's list, best tier wins), then ratings, armor level, tinkering and lower needs. Green: not worn now.", color = DIM },
+		ui.label{ text = "Everything you wear and carry (and your mules') put together: the wanted cantrips first (the Gear Builder's list, best tier wins), then your armor set's first 5 pieces, ratings, armor level, tinkering and lower needs. Green: not worn now.", color = DIM },
 		ui.row{ ui.button{ id = "of_go", text = "Read My Gear and Suggest" },
 			C.ui_number{ id = "of_aim", text = "Tinker aim", value = O.aim(), min = 1, max = 20, step = 1 },
 			ui.button{ id = "of_close", text = "Close" }, ui.label{ id = "of_status", text = O.status, grow = 1 } },

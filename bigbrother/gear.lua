@@ -61,6 +61,19 @@ local ATTRS = {
 -- (The Conquest wiki's starter suit: Adept for mages, Hearty for melee, Dexterous for archers, with 5 Defender pieces.)
 local SET_FOR = { magic = 14, melee = 19, missile = 20 }
 local DEFENDER = 16
+-- A suit is built on armor with Legendary attributes first, the rest filled in around them (Conquest's players, 28 Dec
+-- 2026); loot armor's own ratings go to 2 (retail). Dedication is the one set worth more than 5 pieces (retail).
+local ATTR_WORDS = { "Strength", "Endurance", "Quickness", "Coordination", "Focus", "Willpower" }
+local ATTR_SPELL = "^Legendary (" .. table.concat(ATTR_WORDS, "|") .. ")$"
+G.DEDICATION, G.SET_MOST = 30, 5
+function G.is_attr(name)
+	for _, a in ipairs(ATTR_WORDS) do
+		if a == name then
+			return true
+		end
+	end
+	return false
+end
 -- Imbues: the rends, and crit strike, crippling blow and armor rend (ImbuedEffectType flags).
 local ELEMENT_RENDS, NETHER_REND, STRIKES = 0x8 + 0x10 + 0x20 + 0x40 + 0x80 + 0x100 + 0x200, 0x4000, 0x1 + 0x2 + 0x4
 local MARK = "[Gear] "
@@ -415,7 +428,7 @@ local function wishes()
 		add({ id = "wpn_slayer", group = "Weapon", text = wp[2] .. " with a slayer", where = "weapon",
 			reqs = function() return { at_least(1, 166) } end, why = "extra damage against one kind of monster" })
 		add({ id = "wpn_imbue", group = "Weapon", text = wp[2] .. " with " .. imbue_words, where = "weapon",
-			reqs = function() return { flags(imbue, 179) } end, why = f.name == "Void Magic" and "void mages need no rend to start; on Conquest Onyx adds Void Rend as a second imbue"
+			reqs = function() return { flags(imbue, 179) } end, why = f.name == "Void Magic" and "you need no rend to start; on Conquest Onyx (Void Rend) is a void wand's main imbue, with Yellow Garnet and Turquoise. A triple imbue (mixed gem bag) is wasted on void: its third, the extra strike, does nothing for you"
 				or "one main imbue (a rend, Fire Opal, Sunstone or Black Opal); secondary gems stack on it" })
 		if f.role == "magic" then
 			add({ id = "wpn_bonus", group = "Weapon", text = wp[2] .. " with a damage bonus of %d%% or more", where = "weapon", n = 10,
@@ -437,6 +450,11 @@ local function wishes()
 		reqs = function() return { exactly(set, 265), class(2) } end, why = "a whole set adds its bonus; pick the set on the right" })
 	add({ id = "set_leg", group = "Armor set", text = set_name .. " armor with a Legendary cantrip", where = "wear",
 		reqs = function() return { exactly(set, 265), class(2), spell("^Legendary ") } end, why = "set pieces worth tinkering" })
+	for _, r in ipairs({ { 374, "Crit Damage", "cd" }, { 375, "Crit Damage Resist", "cdr" } }) do
+		add({ id = "attr_" .. r[3], group = "Armor set", text = "Armor with a Legendary attribute and " .. r[2] .. " %d", where = "wear", n = 2,
+			reqs = function(n) return { class(2), spell(ATTR_SPELL), at_least(n, r[1]) } end,
+			why = "attributes first, then fill in the rest around them; 2 is the most loot armor has. Any set: a Dedication gem can make a piece without one Dedication" })
+	end
 	if set ~= DEFENDER then
 		add({ id = "set_def", group = "Armor set", text = "Defender's armor (5 for a starter suit)", where = "wear",
 			reqs = function() return { exactly(DEFENDER, 265), class(2) } end, why = "the wiki's starter suit: 5 Defender pieces with a 4-piece class set" })
@@ -477,6 +495,14 @@ local function wishes()
 	return out
 end
 
+-- The set you're building (the Gear Builder's choice, else your way of fighting's), and its name.
+function G.my_set()
+	local s = saved()
+	local f = G.char and G.char.fight
+	local id = s.set or (f and SET_FOR[f.role]) or DEFENDER
+	return id, N.SETS[id] or ("set " .. id)
+end
+
 -- What is worn --------------------------------------------------------------------------------------
 
 -- Each worn item appraised: { name, class, ints, floats, spells (names) }. Inside a task.
@@ -507,10 +533,20 @@ local function meets(q, it)
 	local k, b = q[1], q[2]
 	local function int(key) return tonumber(it.ints[tonumber(key)] or 0) or 0 end
 	if k == 0 then
+		-- ("Legendary (Focus|Willpower)", as a loot file has it: each in turn.)
+		local pats, a, list, z = { b[1] }, string.match(b[1], "^(.-)%(([^()]*|[^()]*)%)(.*)$")
+		if a ~= nil then
+			pats = {}
+			for w in string.gmatch(list, "[^|]+") do
+				pats[#pats + 1] = a .. w .. z
+			end
+		end
 		for _, s in ipairs(it.spells) do
-			local ok, hit = pcall(string.find, s, b[1])
-			if ok and hit then
-				return true
+			for _, p in ipairs(pats) do
+				local ok, hit = pcall(string.find, s, p)
+				if ok and hit then
+					return true
+				end
 			end
 		end
 		return false

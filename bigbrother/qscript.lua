@@ -2109,6 +2109,7 @@ function DO.give(s)
 		return false, why
 	end
 	require("where").saw(o)
+	local before = held(s.a)
 	heard, listening = {}, true
 	local ok, err = pawait(items.give(it.id, o.id))
 	task.sleep(3000)
@@ -2122,6 +2123,10 @@ function DO.give(s)
 	if ok == false then
 		local good, still = pcall(function() return game.world:get(it.id) end)
 		if good and (still == nil or still.container ~= it.container) and QS.in_pack(s.a, true) == nil then
+			return true
+		end
+		-- (Many retail quests' people "refuse" the item and take it all the same, some out of a stack: fewer now.)
+		if C.wait_for(function() return held(s.a) < before end, 3) then
 			return true
 		end
 	end
