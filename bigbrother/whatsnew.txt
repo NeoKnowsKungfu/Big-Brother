@@ -1,4 +1,4 @@
-# 3.8.1: essences up to a limit, balanced by element (Big Brother 3.8.1, Tank 0.4.1)
+# 3.8.1: the Quest Knowledge Base, pets that keep coming, and a hunt that lasts the night (Big Brother 3.8.1, Tank 0.4.1)
 - Fixed: Mark Done on a daily did nothing when the game had ever timed that daily: it stayed READY, going by a timer that had run out long ago. A daily you mark done counts down from then. Big Brother also asks the game for its own timer right away, and goes by that once there's a new one.
 - New: Mark Done pressed again takes the mark off.
 - Fixed: Tank could use an essence whose pet is only for show (Rare Mattekar Essence). That pet never leaves, so Tank thought a pet was out and summoned nothing more. Show pets are never used in a fight now, and one that's out no longer stops a fighting pet.
