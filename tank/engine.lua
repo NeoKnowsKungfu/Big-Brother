@@ -3113,10 +3113,19 @@ function take_from(corpse, c)
 				E.note("%s", line)
 			end
 		end
+		-- (Big Brother: stopped, or the character wanted elsewhere, partway through a corpse: the rest is left for later.)
+		if take and (not E.running or E.paused) then
+			return true
+		end
+		if take and E.on_timer(item.name) then
+			E.logk("RuleInfo", "left %s: on its timer, the game gives no more of it now", tostring(item.name))
+			take = false
+		end
 		if take then
 			if pack_full() then
 				E.logk("Loot", "no room for %s", item.name)
 			else
+				local asked_at = os.clock()
 				local took, why2 = __acx.pawait(items.move(item.id))
 				if took then
 					kept = kept + 1
@@ -3143,6 +3152,11 @@ function take_from(corpse, c)
 						E.on_loot(item.name, hit.name)
 					end
 				else
+					-- (The game's words on why come with the refusal, or just after it.)
+					wait_for(function()
+						return (E.quest_timer_at or -1) >= asked_at
+					end, 0.5)
+					E.refused(item.name, asked_at)
 					local tries, timer = E.item_tries(c, item.id)
 					why2 = timer or why2
 					if tries < S.get("CorpseLootItemMaxAttempts") then
@@ -4458,6 +4472,18 @@ function E.item_tries(c, id)
 	c.items[id] = tries
 	return tries, timer
 end
+-- (BigBrother, 28 Dec 07:13) The timer is the item's, not that one gem's: Sir Bellas's corpse holds eighteen of the same,
+-- and each was still tried once, one after another. Its name is remembered until the time the game gave is up.
+E.timers = {}
+function E.refused(name, asked_at)
+	if name ~= nil and E.quest_timer_at ~= nil and E.quest_timer_at >= asked_at then
+		E.timers[string.lower(name)] = os.clock() + math.max(60, E.quest_timer_for or 600)
+	end
+end
+function E.on_timer(name)
+	local till = E.timers[string.lower(tostring(name))]
+	return till ~= nil and os.clock() < till
+end
 function E.corpse_line(text)
 	-- (BigBrother.) Another's kill not open to the character yet: left alone a while, below.
 	if string.find(text, "do not yet have the right to loot", 1, true) then
@@ -4467,6 +4493,19 @@ function E.corpse_line(text)
 	-- this quest again in ...". Picking it up again can't work until then (Sir Bellas's second gem, tried 20 times).
 	if string.find(text, "solved this quest too recently", 1, true) or string.find(text, "You may complete this quest again in", 1, true) == 1 then
 		E.quest_timer_at = os.clock()
+		local total, span = 0, string.match(text, "quest again in ([^%.]*)")
+		for n, unit in string.gmatch(span or "", "(%d+)%s*([dhms])") do
+			total = total + tonumber(n) * (unit == "d" and 86400 or unit == "h" and 3600 or unit == "m" and 60 or 1)
+		end
+		E.quest_timer_for = total > 0 and total or nil
+		if total > 0 then
+			for k, till in pairs(E.timers) do
+				-- (The time comes on the line after the refusal: the one just refused gets it.)
+				if till > os.clock() + 590 and till <= os.clock() + 600 then
+					E.timers[k] = os.clock() + total
+				end
+			end
+		end
 	end
 	if E.corpse == nil then
 		return

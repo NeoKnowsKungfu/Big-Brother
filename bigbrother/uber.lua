@@ -364,13 +364,8 @@ function DO.boss(s)
 	local ok, why = false, nil
 	local met = {}
 	QS.hunting = true
-	T.ask("bb_do", { what = "target", monster = s.a, on = true })
-	local function hunt()
-		if C.tank.mode ~= "hunting" and C.job == nil then
-			T.ask("bb_do", { what = "hunt", quest = true })
-		end
-	end
-	T.ask("bb_do", { what = "hunt", quest = true })
+	local HO = require("hold")
+	local claim = HO.want({ name = s.a, monster = s.a, close = true })
 	say("in the arena: fighting everything, %s first. Watch for his green warnings (they pop up at the top too).", s.a)
 	while not QS.stopping and QS.give_up == nil do
 		if UB.won ~= nil then
@@ -380,7 +375,11 @@ function DO.boss(s)
 		local here = game.player.position
 		local inside = C.in_world() and C.alive() and not C.in_portal_space() and P.block(here) == arena
 		if inside then
-			hunt()
+			local on, whyoff = HO.keep(claim)
+			if not on then
+				why = whyoff
+				break
+			end
 			local m = QS.foe_near(60)
 			if m ~= nil and not met[m.name] then
 				met[m.name] = true
@@ -427,6 +426,8 @@ function DO.boss(s)
 			if not set then
 				C.info("Group boss: going back in as you are: %s.", tostring(unready))
 			end
+			-- (Out here nothing is hunted; back in, it goes on.)
+			HO.drop(claim)
 			T.ask("bb_do", { what = "monitor" })
 			local won = UB.won
 			local wait = UB.ENTER_WAIT
@@ -442,8 +443,7 @@ function DO.boss(s)
 			end
 			arena = P.block(game.player.position)
 			began = os.clock() -- (UB.BOSS_MOST is for each time in.)
-			T.ask("bb_do", { what = "target", monster = s.a, on = true })
-			T.ask("bb_do", { what = "hunt", quest = true })
+			claim = HO.want({ name = s.a, monster = s.a, close = true })
 		end
 		if os.clock() - began >= UB.BOSS_MOST then
 			why = string.format("%s still up after %d minutes", s.a, math.floor(UB.BOSS_MOST / 60))
@@ -451,8 +451,7 @@ function DO.boss(s)
 		end
 		task.sleep(1000)
 	end
-	T.ask("bb_do", { what = "monitor" })
-	T.ask("bb_do", { what = "target", monster = s.a, on = false })
+	HO.done(claim)
 	QS.hunting = false
 	UB.watch.fighting = false
 	if ok then

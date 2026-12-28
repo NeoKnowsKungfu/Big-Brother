@@ -119,6 +119,7 @@ function T.hunt(on, at)
 		require("callouts").owed = nil
 		-- Hunting is monitoring and fighting: Stop Hunting stops the fighting, and the healing and buffing go on.
 		-- (Stop Monitor stops both.)
+		require("hold").let_go("you pressed Stop Hunting")
 		C.cancel()
 		T.act("monitor")
 	end
@@ -138,6 +139,7 @@ function T.monitor(on)
 	else
 		require("death").meant = nil
 		require("callouts").owed = nil
+		require("hold").let_go("you pressed Stop Monitor")
 		C.cancel()
 		T.act("stop")
 	end

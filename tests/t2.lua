@@ -2238,6 +2238,7 @@ if Z.on then Z.stop() end;pump(3)
 local oauto,ofind2,oitems2,oto2,oinv2=automation,game.world.find,items,require("qscript").to_object,game.inventory.items;local aset={};local oeng=C.S.engine;C.S.engine=require("rynth").TANK
 automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
 local bag={};game.inventory.items=function() return bag end
+local owalk=require("qscript").walk;require("qscript").walk=function() return false,"no_path" end
 POS={cell=0x00560120,x=140,y=-12,z=-34};hunts=0;LOG={};Z.start(Q,b);pump(20)
 ok(aset.combat_roam==true and aset.combat==true and hunts==0 and Z.on and tostring(Z.status):find("Fighting Sir Bellas",1,true),"Lazy Mode: in Sir Bellas's dungeon, Pyreal's patrol roams to him and fights (not Tank, not a trip)")
 local corpse=O{id=7801,name="Corpse of Sir Bellas",_d=3};corpse.position={cell=0x00560124,x=150,y=-9,z=-34};CONTAINERS={[7801]=true}
@@ -2253,6 +2254,31 @@ bag={};game.world.find=ofind2;CONTAINERS=nil;game.inventory.open_container=nil
 automation={state=function() return {gate="allowed",on=false} end,set=function(k,v) if v then return {ok=false,why="denied_by_world"} end;return {ok=true} end}
 hunts=0;LOG={};Z.start(Q,b);pump(8);ok(hunts>=1 and has("Tank hunts instead"),"Lazy Mode: the patrol refused, Tank hunts him instead")
 Z.stop();pump(3)
+-- 28 Dec 07:13, his recording: "Fighting Sir Bellas" on the Dailies tab while nothing was cast, Pyreal's patrol and a
+-- healing Tank in each other's way, till Start Hunting was pressed. And eighteen gems on his corpse, one of them his.
+do local QSb=require("qscript");local st0,fh0=C.ask_tank,QSb.foe_at_hand;local mode,asked="monitoring",{}
+ aset={};automation={state=function(k) return {gate="allowed",on=aset[k]==true} end,set=function(k,v) aset[k]=v;return {ok=true} end}
+ C.ask_tank=function() C.tank={mode=mode,running=mode~="stopped",paused=false,state=mode=="hunting" and "Fighting" or "Healing",can_pause=true};return C.tank end
+ require("tank").ask=function(svc,a) if svc=="bb_do" then asked[#asked+1]=a.what;if a.what=="hunt" then mode="hunting" elseif a.what=="monitor" then mode="monitoring" elseif a.what=="stop" then mode="stopped" end end;return true,"ok" end
+ -- Walked to where he stands: Tank fights him, and Pyreal's own fighting is never switched on beside it.
+ QSb.walk=function() return true end;bag={};LOG={};Z.start(Q,b);pump(12)
+ ok(mode=="hunting" and not aset.combat and not aset.combat_roam,"Sir Bellas, Tank the engine: walked to him, Tank fights, no patrol beside it")
+ -- Hunting switched to monitoring by anything else: noticed and put right in seconds, not left to you.
+ mode="monitoring";pump(8);ok(Z.on and mode=="hunting","switched to monitoring in the middle of the fight: back on by itself (was: stood there, then gave up)")
+ LOG={};mode="monitoring";C.ask_tank();require("tank").hunt(false);pump(8);ok(not Z.on and mode~="hunting","you press Stop Hunting: it stops, and isn't turned back on")
+ if Z.on then Z.stop() end;pump(3)
+ -- No walk to him: the patrol looks for him, and the moment he's at you it's Tank's fight.
+ local foe=nil;QSb.foe_at_hand=function() return foe end;QSb.walk=function() return false,"no_path" end;mode="monitoring";LOG={};Z.start(Q,b);pump(14)
+ ok(aset.combat_roam==true and mode=="monitoring","no way to walk to him: the patrol looks for him")
+ foe=O{id=7850,name="Sir Bellas",_d=3};pump(8);ok(not aset.combat_roam and not aset.combat and mode=="hunting","he's at you: the patrol is off and Tank fights (28 Dec: neither did)")
+ -- His corpse: one gem, not all eighteen.
+ foe=nil;local moves,gems=0,{};for i=1,18 do gems[i]={id=7900+i,name="Blank Augmentation Gem",container=7801} end
+ game.inventory.open_container=nil;CONTAINERS={[7801]=true};game.world.find=function(_,f) if f.container then return f.container==7801 and game.inventory.open_container==7801 and gems or {} end
+  if f.monster then return {} end;if f.name_contains and ("Corpse of Sir Bellas"):find(f.name_contains,1,true) then return {corpse} end;return {} end
+ items=setmetatable({move=function(id) return P(.3,function() moves=moves+1;if moves==1 then bag[#bag+1]={id=id,name="Blank Augmentation Gem"};return true end;fire("chat.line",{kind="system",text="You have solved this quest too recently!"});error("refused",0) end) end},{__index=oitems2})
+ QSb.to_object=function(o) return o end;pump(25);ok(moves==1 and #bag==1 and not Z.on,"eighteen gems on his corpse: one taken, no other tried (tried "..moves..")")
+ if Z.on then Z.stop() end;pump(3);C.ask_tank,QSb.foe_at_hand=st0,fh0;CONTAINERS=nil;game.inventory.open_container=nil end
+require("qscript").walk=owalk
 automation,game.world.find,items,game.inventory.items=oauto,ofind2,oitems2,oinv2;require("qscript").to_object=oto2;POS=opos;C.S.engine=oeng
 Q.go_entry,require("tank").ask=og,oask;if Z.on then Z.stop() end;pump(3)
 local V=require("travel");local St=require("step");local Rr=require("restock");local oe,ow,oarr,otel=St.enter,Rr.walk_to,C.arrivals,C.teleporting;local walked=false

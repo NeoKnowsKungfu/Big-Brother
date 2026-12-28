@@ -20,4 +20,11 @@ local t3, w3 = E.item_tries({ items = {} }, 8)
 ok(t3 == 1 and w3 == nil, "long after: another item is tried as usual")
 E.corpse_line("You may complete this quest again in 1d 19h 59m 58s.")
 ok(E.item_tries({ items = {} }, 9) >= 20, "the time-left line counts too")
+-- 28 Dec 07:13: eighteen gems on one corpse, each its own id: the one refusal counts for them all, till its time is up.
+T = 1000
+E.corpse_line("You have solved this quest too recently!"); E.refused("Blank Augmentation Gem", 999)
+E.corpse_line("You may complete this quest again in 19h 59m 58s.")
+ok(E.on_timer("Blank Augmentation Gem") and not E.on_timer("Pyreal Scarab"), "one gem refused: every gem by that name is left, other loot isn't")
+T = T + 19 * 3600; ok(E.on_timer("Blank Augmentation Gem"), "19 hours on: still left"); T = T + 3600; ok(not E.on_timer("Blank Augmentation Gem"), "its time up: taken again")
+E.refused("Sturdy Iron Key", T); ok(not E.on_timer("Sturdy Iron Key"), "an item refused for another reason isn't marked")
 print("quest_timer_loot", "pass", pass, "fail", fail)

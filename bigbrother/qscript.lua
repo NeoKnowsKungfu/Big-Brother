@@ -429,7 +429,8 @@ local function fight(why, short)
 			calm = nil
 		end
 	end
-	T().ask("bb_do", { what = "monitor" })
+	-- (Back to the fight this one interrupted, when there is one; it was always switched to monitoring.)
+	require("hold").back()
 	task.sleep(1000)
 	QS.fighting = false
 end
@@ -811,13 +812,15 @@ local function open_box(id)
 	return got and inside or {}
 end
 QS.open_box = open_box
-QS.take_from = function(inside, part) return QS._take_from(inside, part) end
--- Takes every `part` item out of an open corpse: how many were taken.
-local function take_from(inside, part)
+QS.take_from = function(inside, part, most) return QS._take_from(inside, part, most) end
+-- Takes `part` items out of an open corpse, `most` of them (all, when not said): how many were taken. None more once the
+-- game says the item is on its timer: Sir Bellas's corpse holds eighteen gems and gives one.
+QS.timer_at = -100
+local function take_from(inside, part, most)
 	local n = 0
 	for _, it in ipairs(inside or {}) do
 		-- (The game said it's on its timer: no more tries, from this corpse or the next.)
-		if QS.give_up ~= nil then
+		if QS.give_up ~= nil or (most ~= nil and n >= most) then
 			break
 		end
 		if name_has(it.name, part) then
@@ -828,9 +831,15 @@ local function take_from(inside, part)
 				QS.give_up = string.format("every pack is full: the %s wasn't picked up (it would have started its timer and been lost)", tostring(it.name))
 				break
 			end
-			pawait(items.move(it.id, dest))
+			local began = os.clock()
+			local took = pawait(items.move(it.id, dest))
 			C.wait_for(function() return QS.in_pack(part) ~= nil end, 5)
-			n = n + 1
+			if QS.timer_at >= began then
+				break
+			end
+			if took ~= false then
+				n = n + 1
+			end
 		end
 	end
 	return n
@@ -1176,7 +1185,7 @@ local function seeker(part, home, radius)
 			end
 			busy_at = os.clock()
 			if not QS.stopping then
-				T().ask("bb_do", { what = "hunt", quest = true })
+				require("hold").back("hunt")
 			end
 			return
 		end
@@ -1192,7 +1201,7 @@ local function seeker(part, home, radius)
 		end
 		busy_at = os.clock()
 		if not QS.stopping then
-			T().ask("bb_do", { what = "hunt", quest = true })
+			require("hold").back("hunt")
 		end
 	end
 end
@@ -1231,16 +1240,13 @@ function DO.kill(s)
 	local patrol = (not known or rynth) and QS.in_dungeon() and QS.patrol_on(s.a) == true
 	if known and patrol then
 		tell("RynthAI is hunting %s%s, from where they stand.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
-		T().ask("bb_do", { what = "target", monster = s.a, on = true })
 	elseif known then
 		tell("hunting %s%s where they stand (%d spot%s).", s.a, s.n > 1 and (" (" .. s.n .. ")") or "", #kspots, #kspots == 1 and "" or "s")
-		T().ask("bb_do", { what = "target", monster = s.a, on = true })
-		T().ask("bb_do", { what = "hunt", quest = true })
 	elseif not patrol then
 		say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
-		T().ask("bb_do", { what = "target", monster = s.a, on = true })
-		T().ask("bb_do", { what = "hunt", quest = true })
 	end
+	local HO, ended = require("hold"), nil
+	local claim = HO.want({ name = s.a, monster = s.a, patrol = patrol })
 	local began = os.clock()
 	local patrol_looked = nil
 	local seek = known and seeker(s.a, kspots, #kspots > 1 and 20 or 30) or seeker(s.a, s.at)
@@ -1257,22 +1263,25 @@ function DO.kill(s)
 		if os.clock() - began > 1800 then
 			break
 		end
-		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt", quest = true })
+		claim.patrol = patrol
+		local on, whyoff = HO.keep(claim)
+		if not on then
+			ended = whyoff
+			break
 		end
+		patrol = claim.patrol
 	end
 	if patrol then
 		QS.end_patrol()
 	end
-	T().ask("bb_do", { what = "monitor" })
-	T().ask("bb_do", { what = "target", monster = s.a, on = false })
+	HO.done(claim)
 	task.sleep(1500)
 	QS.hunting = false
 	if count < s.n then
 		if QS.give_up ~= nil then
 			return false, string.format("%d of %d %s killed: %s", count, s.n, s.a, QS.give_up)
 		end
-		return false, string.format("%d of %d %s killed in half an hour", count, s.n, s.a)
+		return false, string.format("%d of %d %s killed%s", count, s.n, s.a, ended ~= nil and (": " .. ended) or " in half an hour")
 	end
 	return true
 end
@@ -1438,16 +1447,13 @@ function collect_body(s, held)
 	local patrol = (not spot or rynth) and QS.in_dungeon() and QS.patrol_on(s.b) == true
 	if spot and patrol then
 		tell("RynthAI is hunting %s for %d %s, from where the ones with it spawn.", s.b, s.n, s.a)
-		T().ask("bb_do", { what = "target", monster = s.b, on = true })
 	elseif spot then
 		tell("hunting %s for %d %s where the ones with it spawn.", s.b, s.n, s.a)
-		T().ask("bb_do", { what = "target", monster = s.b, on = true })
-		T().ask("bb_do", { what = "hunt", quest = true })
 	elseif not patrol then
 		tell("hunting %s for %d %s.", s.b, s.n, s.a)
-		T().ask("bb_do", { what = "target", monster = s.b, on = true })
-		T().ask("bb_do", { what = "hunt", quest = true })
 	end
+	local HO, ended = require("hold"), nil
+	local claim = HO.want({ name = string.format("%d %s", s.n, s.a), monster = s.b, patrol = patrol })
 	QS.looked = {}
 	local looked, began = QS.looked, os.clock()
 	local patrol_looked = nil
@@ -1588,7 +1594,7 @@ function collect_body(s, held)
 				-- Done with only once its contents were seen (a corpse not reached or not opened is tried again).
 				if inside ~= nil then
 					looked[o.id] = true
-					take_from(inside, s.a)
+					take_from(inside, s.a, math.max(1, s.n - held(s.a)))
 				else
 					looked[o.id] = (looked[o.id] == nil) and false or true
 				end
@@ -1600,25 +1606,31 @@ function collect_body(s, held)
 				if patrol then
 					patrol = QS.patrol_on(s.b, true) == true
 				end
+				claim.patrol = patrol
 				if not patrol then
-					T().ask("bb_do", { what = "hunt", quest = true })
+					HO.back()
 				end
 			end
 		end
-		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt", quest = true })
+		claim.patrol = patrol
+		if held(s.a) < s.n then
+			local on, whyoff = HO.keep(claim)
+			if not on then
+				ended = whyoff
+				break
+			end
+			patrol = claim.patrol
 		end
 	end
 	if patrol then
 		QS.end_patrol()
 	end
-	T().ask("bb_do", { what = "monitor" })
-	T().ask("bb_do", { what = "target", monster = s.b, on = false })
+	HO.done(claim)
 	if held(s.a) < s.n then
 		if QS.give_up ~= nil then
 			return false, string.format("%d of %d %s: %s", held(s.a), s.n, s.a, QS.give_up)
 		end
-		return false, string.format("%d of %d %s in %s", held(s.a), s.n, s.a, box >= 1200 and "twenty minutes" or require("learn").words(box))
+		return false, string.format("%d of %d %s in %s", held(s.a), s.n, s.a, ended ~= nil and (string.sub(QS.place_name(s.at or game.player.position), 1, 60) .. ": " .. ended) or box >= 1200 and "twenty minutes" or require("learn").words(box))
 	end
 	-- Where it came into your pack: hunted there first next time (seen; yours stays first).
 	if held(s.a) > had then
@@ -1794,7 +1806,7 @@ local function dash(s)
 						if got() or QS.stopping or C.cancelled or not C.alive() or QS.give_up ~= nil then
 							break
 						end
-						take_from(open_box(id), s.a)
+						take_from(open_box(id), s.a, 1)
 						why = s.a .. " wasn't on his body"
 					end
 				end
@@ -2176,7 +2188,8 @@ function DO.task(s)
 	end
 	say("hunting here for the kill task (%s) until the game says it's done.", s.a)
 	QS.hunting = true
-	T().ask("bb_do", { what = "hunt", quest = true })
+	local HO = require("hold")
+	local claim = HO.want({ name = s.a })
 	local why = nil
 	while not QS.stopping and QS.give_up == nil and not t.done do
 		task.sleep(1000)
@@ -2188,12 +2201,14 @@ function DO.task(s)
 			why = string.format("%s: %s of %s after an hour", s.a, tostring(t.k or 0), tostring(t.all or "?"))
 			break
 		end
-		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - t.began > 20 then
-			T().ask("bb_do", { what = "hunt", quest = true })
+		local on, whyoff = HO.keep(claim)
+		if not on then
+			why = s.a .. ": " .. whyoff
+			break
 		end
 	end
 	QS.task_line = nil
-	T().ask("bb_do", { what = "monitor" })
+	HO.done(claim)
 	QS.hunting = false
 	if t.done then
 		-- (Handed in by the script's next step, not again by the Quest Knowledge Base.)
@@ -2238,7 +2253,6 @@ local function next_person(s)
 	end
 	return nil
 end
-QS.CLEAR_CLOSE = 14
 QS.CLEAR_GONE, QS.CLEAR_NONE, QS.CLEAR_MOST, QS.CLEAR_WITHIN = 20, 180, 1800, 120
 -- How far you are from a place, on the map (map coordinates, or a cell's); nil when either isn't known.
 function QS.flat(at)
@@ -2306,36 +2320,14 @@ function DO.clear(s)
 	end
 	say("fighting the %s until none is left.", s.a)
 	QS.hunting = true
-	T().ask("bb_do", { what = "target", monster = s.a, on = true })
-	-- (Always: the walk here left Tank paused, though it was "hunting" when last heard.)
-	T().ask("bb_do", { what = "hunt", quest = true })
-	local began, last, idle_at = os.clock(), nil, nil
+	local HO = require("hold")
+	local claim = HO.want({ name = s.a, monster = s.a, close = true })
+	local began, last = os.clock(), nil
 	local done, why = false, nil
 	while not QS.stopping and QS.give_up == nil do
 		local foe = monster_like(s.a, QS.CLEAR_WITHIN)
 		if foe ~= nil then
 			last = os.clock()
-		end
-		-- One of them further off than Tank fights (its range drawn in after close calls: 06:21, Minik Ra 23 m off, "fights
-		-- within 20 m", and Tank idle): up to him.
-		local st = foe ~= nil and C.job == nil and C.ask_tank() or nil
-		if st ~= nil and tostring(st.state) == "Idle" and (foe:distance() or 0) > QS.CLEAR_CLOSE then
-			idle_at = idle_at or os.clock()
-			if os.clock() - idle_at >= 2 and C.vitals_hold(false) == nil then
-				idle_at = nil
-				local id = foe.id
-				local function close()
-					local okf, o = pcall(function() return game.world:get(id) end)
-					return not okf or o == nil or (o:distance() or 0) <= QS.CLEAR_CLOSE
-				end
-				C.run("quest script: closer to " .. tostring(foe.name), function()
-					require("restock").walk_to(function() return id end, close, false, "Quest", true)
-					return "hold"
-				end)
-				T().ask("bb_do", { what = "hunt", quest = true })
-			end
-		else
-			idle_at = nil
 		end
 		-- (He's here, and none of them are: won. No waiting it out; he doesn't stay long.)
 		local who = foe == nil and next_person(s) or nil
@@ -2353,13 +2345,14 @@ function DO.clear(s)
 			why = string.format("%s still about after half an hour", s.a)
 			break
 		end
-		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt", quest = true })
+		local on, whyoff = HO.keep(claim)
+		if not on then
+			why = whyoff
+			break
 		end
 		task.sleep(1000)
 	end
-	T().ask("bb_do", { what = "monitor" })
-	T().ask("bb_do", { what = "target", monster = s.a, on = false })
+	HO.done(claim)
 	QS.hunting = false
 	if done then
 		say("none of the %s left.", s.a)
@@ -2381,9 +2374,25 @@ function DO.search(s)
 		if not on then
 			return false, why
 		end
-		local began = os.clock()
-		C.wait_for(function() return lying(s.a, 80) ~= nil or QS.stopping or os.clock() - began > 1800 end, 1800)
-		QS.end_patrol()
+		local HO, began = require("hold"), os.clock()
+		local claim = HO.want({ name = "the search for " .. s.a, patrol = true })
+		QS.hunting = true
+		local whyoff = nil
+		while lying(s.a, 80) == nil and not QS.stopping and QS.give_up == nil and os.clock() - began < 1800 do
+			task.sleep(1000)
+			on, whyoff = HO.keep(claim)
+			if not on then
+				break
+			end
+		end
+		if claim.patrol then
+			QS.end_patrol()
+		end
+		HO.done(claim)
+		QS.hunting = false
+		if not on and lying(s.a, 80) == nil then
+			return false, whyoff
+		end
 		task.sleep(1500)
 	end
 	if lying(s.a, 80) == nil then
@@ -2570,6 +2579,7 @@ function QS.run(sc, from, upto)
 	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
 	QS.steps_now = sc.steps
 	QS.fighting, QS.hunting = false, false
+	require("hold").reset()
 	-- Room in your main pack first, for a script that picks something up (side packs take what can go).
 	for _, st in ipairs(sc.steps or {}) do
 		if st.op == "collect" or st.op == "loot" or st.op == "search" or st.op == "pickup" then
@@ -2618,6 +2628,8 @@ function QS.run(sc, from, upto)
 			QS.current_step, QS.step_spot, QS.give_up, QS.rewalk = s, s.at, nil, nil
 			local step_began = os.clock()
 			good, ok, why = pcall(fn, s)
+			-- (A step that ended on an error leaves no fight of its own behind.)
+			require("hold").reset()
 			QS.current_step, QS.step_spot, QS.rewalk = nil, nil, nil
 			pcall(function()
 				require("telemetry").event("step", { script = sc.name, i = i, op = s.op, ok = good and ok == true,
@@ -2844,13 +2856,13 @@ function QS.grab_carrier()
 	local inside = okb and box ~= nil and QS.open_box(box.id) or nil
 	if inside ~= nil then
 		QS.looked[corpse.id] = true
-		QS.take_from(inside, w.a)
+		QS.take_from(inside, w.a, w.n ~= nil and math.max(1, w.n - held(w.a)) or nil)
 		C.wait_for(function() return QS.got_it() end, 3)
 	end
 	if paused then
 		R.call("bb_resume")
 	elseif not QS.got_it() and not QS.stopping then
-		T().ask("bb_do", { what = "hunt", quest = true })
+		require("hold").back("hunt")
 	end
 	return QS.got_it()
 end
@@ -2862,6 +2874,7 @@ C.on("chat.line", function(e)
 	if secs == nil then
 		return
 	end
+	QS.timer_at = os.clock()
 	local step = QS.current_step
 	if QS.running ~= nil and step ~= nil and (step.op == "collect" or step.op == "loot" or step.op == "search") then
 		if secs > 0 then

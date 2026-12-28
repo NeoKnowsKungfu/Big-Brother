@@ -3227,6 +3227,7 @@ function cancel_all()
 	SUP.guiding = nil
 	-- Everything that runs for a while, stopped (C.halt): loops, the John Loop, After enlightening, callouts.
 	C.halt("cancel all")
+	require("hold").let_go("you pressed Cancel")
 	pcall(function() LP.stop() end)
 	pcall(function() require("johnloop").stop() end)
 	pcall(function() Z.stop() end)

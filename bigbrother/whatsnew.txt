@@ -1,4 +1,8 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Rebuilt: one shared "keep fighting until it's done" behind every quest step, daily, Lazy Mode boss, loop, callout and group boss, in place of seven separate copies. If hunting is switched off or left paused in the middle of a fight, it's back on in about 3 seconds. Stop Hunting, Stop Monitor and Cancel All always win, and so does Tank stopping for a full pack or no components.
+- Fixed: Sir Bellas (and any dungeon fight) could stop dead with "Monitoring: Healing". Pyreal's patrol was fighting while Tank healed, and each blocked the other. Now only one fights at a time: the patrol looks for monsters, Tank fights them.
+- Fixed: Sir Bellas's corpse holds many gems and gives you one. Once the game refuses an item because it's on its timer, everything by that name is left until the time is up. Before, each gem was tried in turn.
+- Tank stops looting partway through a corpse when it's told to stop.
 - Checked against Pyreal 0.6.2: everything Big Brother and Tank use works the same there. It also fixes 0.6.1 using more and more memory as you travel, so update Pyreal too.
 - New, from Pyreal 0.6.2: stuck on something, Big Brother and Tank jump forward over it first, then back off as before. Never toward a portal or where the ground falls away.
 - New, from Pyreal 0.6.2: fighting with a melee weapon or a bow, Tank lets go of a monster that runs more than 3 m past your attack range, instead of being run after it by the server, and chooses again.

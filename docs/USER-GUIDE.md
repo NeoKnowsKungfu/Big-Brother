@@ -972,15 +972,20 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Lazy Mode's kill tasks use the same: with nothing in sight, Big Brother goes to the nearest of the task's monsters
   about the kill spot, and back to the spot when none are about.
   Inside a dungeon, every kill step (and a collect step with no spot) uses Pyreal's own dungeon patrol (Auto-Combat with Hunting an
-  area), as soon as you're through the portal: it roams the dungeon and fights what it meets, while Tank heals and
-  buffs. Once a fight is over, Big Brother loots every corpse of the step's monster in the area in one go (the
+  area), as soon as you're through the portal: it roams the dungeon to find them. Once a fight is over, Big Brother loots every corpse of the step's monster in the area in one go (the
   patrol paused while it does), then patrols on
   until the step is done, and puts Pyreal's settings back as they were. Outside dungeons, Tank hunts as before.
   If Pyreal won't start its patrol, or it goes off partway, Big Brother says why in chat and Tank hunts instead.
+  With Tank as the engine only one of them fights: the patrol looks for monsters, and the moment one is near (15 m, in
+  sight) it is switched off and Tank fights; with nothing left to fight, the patrol goes on.
   Each tusk and pincer is in a dungeon of its own (Male Tusker in Tusker Lodge, Crimsonback in Tusker Cave...): a
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
+- Every fight Big Brother runs (quest steps, dailies, Lazy Mode bosses, loops, callouts, group bosses) is kept going the
+  same way: hunting switched off or left paused partway is turned back on in about 3 seconds. It stays off when you press
+  Stop Hunting, Stop Monitor or Cancel All, when Tank stops for a reason of its own (a full pack, no components), or when
+  you're no longer where the fight is.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
   Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.
