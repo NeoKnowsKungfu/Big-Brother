@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.1-beta.6",
+      "version": "3.8.1-beta.7",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.6.zip",
-      "sha256": "0cc5c97f2ff9b8de8ef125fe329b6be721cea5b7cae87bf3fcf3c29db374f311",
-      "notes": "Tells you when full packs stop looting, and how a mule can help. Quest Knowledge Base at the top of the Quests tab.",
+      "zip": "com.cyberchrist.bigbrother-3.8.1-beta.7.zip",
+      "sha256": "dc40832f8d1b9730363fc0113997737be0fab79d4cb460a8bd59b22cf8b615e8",
+      "notes": "Full packs no longer stop heals, buffs and attacks; after 5 deaths, rests in the Marketplace and goes back to hunting.",
       "released": "2026-12-27"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.1-beta.4",
+      "version": "0.4.1-beta.5",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.1-beta.4.zip",
-      "sha256": "dc6c876f76fdb5dbf76818a5af28f95bf777457ee064955a7f1bcc62cbb1250a",
-      "notes": "Tells you when full packs stop looting, and how a mule can help. Quest Knowledge Base at the top of the Quests tab.",
+      "zip": "com.cyberchrist.tank-0.4.1-beta.5.zip",
+      "sha256": "27d87403fadc1ce3dd13cbd3b91c5f468bca9388820aa6b86efea6554d03c9c4",
+      "notes": "Full packs no longer stop heals, buffs and attacks; after 5 deaths, rests in the Marketplace and goes back to hunting.",
       "released": "2026-12-27"
     }
   ]
