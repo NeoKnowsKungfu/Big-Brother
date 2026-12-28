@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.13",
+      "version": "3.8.2-beta.14",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.13.zip",
-      "sha256": "c5ed33c4b39c1a232b23ee124f25c253892a13049255b62fb76982b5b32680e0",
-      "notes": "3.8.2-beta.13: respec to another build is seen and switched over; Dragon Isle travel; untrained schools' spells never tried",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.14.zip",
+      "sha256": "b7e03f4431fde153dc3df9165bc48bd9b5c86e5316ea45e3a1cfe3e4603cd40d",
+      "notes": "3.8.2-beta.14: FO down goes to the Forgotten One's body, takes his head and hands it to Helsing",
       "released": "2026-12-28"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.6.zip",
       "sha256": "132ca61be7fea9f8de1c851e1a78865916737c6d56642203fe0f5497287774b3",
-      "notes": "3.8.2-beta.13: respec to another build is seen and switched over; Dragon Isle travel; untrained schools' spells never tried",
+      "notes": "3.8.2-beta.14: FO down goes to the Forgotten One's body, takes his head and hands it to Helsing",
       "released": "2026-12-28"
     }
   ]
