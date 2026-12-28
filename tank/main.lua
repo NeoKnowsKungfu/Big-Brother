@@ -170,7 +170,7 @@ local BIGBROTHER = { allow = { "com.cyberchrist.bigbrother" } }
 -- Where Tank was hunting as Big Brother takes the character (gone back to if it dies on the errand).
 function E.bb_took()
 	local p = game.player.position
-	if not E.errand and S.get("EnableCombat") and p ~= nil and p.cell ~= nil then
+	if not E.errand and not E.quest and S.get("EnableCombat") and p ~= nil and p.cell ~= nil then
 		E.bb_from = { cell = p.cell, x = p.x, y = p.y, z = p.z }
 	end
 end
@@ -653,6 +653,12 @@ function DO.hunt(args)
 	E.hunt, E.hunt_name = nil, nil
 	-- (`errand`: a fight on Big Brother's way somewhere, not a place hunted at.)
 	E.errand = type(args) == "table" and args.errand == true
+	-- (`quest`: hunting for a quest's or a loop's step, where Big Brother took you.)
+	E.quest = type(args) == "table" and args.quest == true
+	-- (`fresh`: Lazy Mode has just brought you to a kill spot. A way back from before that isn't wanted either.)
+	if E.errand or E.quest or (type(args) == "table" and args.fresh == true) then
+		E.carry_on = nil
+	end
 	if E.running then
 		whole_run()
 		S.set("EnableCombat", true)
@@ -710,6 +716,8 @@ function DO.recover(args)
 	return "going back for your body"
 end
 function DO.stop()
+	-- (Stopped: a way back from an earlier death isn't taken up by the next start, wherever that is.)
+	E.carry_on, E.after_death, E.quest = nil, nil, false
 	E.stop("stopped from Big Brother")
 	mode()
 	return "stopped"

@@ -367,10 +367,10 @@ function DO.boss(s)
 	T.ask("bb_do", { what = "target", monster = s.a, on = true })
 	local function hunt()
 		if C.tank.mode ~= "hunting" and C.job == nil then
-			T.ask("bb_do", { what = "hunt" })
+			T.ask("bb_do", { what = "hunt", quest = true })
 		end
 	end
-	T.ask("bb_do", { what = "hunt" })
+	T.ask("bb_do", { what = "hunt", quest = true })
 	say("in the arena: fighting everything, %s first. Watch for his green warnings (they pop up at the top too).", s.a)
 	while not QS.stopping and QS.give_up == nil do
 		if UB.won ~= nil then
@@ -443,7 +443,7 @@ function DO.boss(s)
 			arena = P.block(game.player.position)
 			began = os.clock() -- (UB.BOSS_MOST is for each time in.)
 			T.ask("bb_do", { what = "target", monster = s.a, on = true })
-			T.ask("bb_do", { what = "hunt" })
+			T.ask("bb_do", { what = "hunt", quest = true })
 		end
 		if os.clock() - began >= UB.BOSS_MOST then
 			why = string.format("%s still up after %d minutes", s.a, math.floor(UB.BOSS_MOST / 60))

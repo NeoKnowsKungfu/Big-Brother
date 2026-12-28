@@ -1,4 +1,5 @@
-# 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.1)
+# 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Fixed: the tusk and pincer loop was pulled out of the dungeon in the middle of taking a tusk, went back in, and was pulled out again. After a death Tank remembers to go back to where you were hunting, for up to 10 minutes; started in that time, a loop or quest had Tank cast Lifestone Recall to get there. A loop, quest or daily now drops that, and so does Cancel All.
 - Fixed: dying on a callout (Darsh) could leave you standing at your lifestone, not hunting. If you come back to life near your anchor, or near where you were hunting with monsters about, you hunt again as soon as you're up. From further off, you travel back first, as before; a trip back that stands still for 30 seconds is started over.
 - New: if you were hunting when a callout was answered, Big Brother keeps checking until you're hunting again, and starts it again if anything stopped it. Stop Hunting, Stop Monitor or Cancel All ends that.
 

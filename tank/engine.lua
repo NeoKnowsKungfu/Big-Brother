@@ -3631,6 +3631,12 @@ function carry_on_step()
 	if c ~= nil and os.clock() - c.since > 600 then
 		E.carry_on, c = nil, nil
 	end
+	-- On a quest, a loop or a trip of Big Brother's (or only monitoring, following no one): it goes nowhere of its own.
+	-- (28 Dec 03:52: killed by the cows at 03:45, the coin run started at 03:48, and Tank still had its way back to them to
+	-- take up: Lifestone Recall in the middle of taking the tusk, again and again.) (BigBrother.)
+	if c ~= nil and (E.quest or E.errand or (E.route == nil and not S.get("EnableCombat"))) then
+		E.carry_on, c = nil, nil
+	end
 	if c == nil or not E.can("nav") then
 		return false
 	end
@@ -4289,12 +4295,12 @@ function E.died()
 	-- Fallen on Big Brother's errand (a callout, a trip), that's not where it was hunting: gone back to is where it was
 	-- when Big Brother took it, else the spot hunting started at. (27 Dec 08:19: died on the Darsh callout, and Tank set
 	-- off from the cows for Darsh's fort, 42 km away.) (BigBrother.)
-	if E.errand or E.bb_paused or not S.get("EnableCombat") then
+	if E.errand or E.quest or E.bb_paused or not S.get("EnableCombat") then
 		E.fell = E.bb_from
 	else
 		E.fell = p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil
 	end
-	E.carry_on = nil
+	E.carry_on, E.errand, E.quest = nil, false, false
 	E.target = nil
 	combat.stop()
 	nav.stop()

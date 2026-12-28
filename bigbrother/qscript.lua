@@ -834,7 +834,7 @@ function QS.patrol_on(why_for, again)
 	-- auto-deposit, and not back: you stood there.
 	local R = require("rynth")
 	if R.on() then
-		local ok, said = R.call("bb_do", { what = "hunt" })
+		local ok, said = R.call("bb_do", { what = "hunt", quest = true })
 		if not ok or not R.dunhunt then
 			local why = not ok and tostring(said) or tostring(R.dunhunt_said or "its dungeon hunt didn't start")
 			C.say("Quest script: RynthAI wouldn't patrol the dungeon (%s).", why)
@@ -901,7 +901,7 @@ function QS.patrol_check(part)
 		C.say("Quest script: Pyreal's dungeon patrol went off (%s); Tank hunts %s instead.", tostring(st.reason or st.sentence or st.state or "no reason given"), part)
 		QS.end_patrol()
 		T().ask("bb_do", { what = "target", monster = part, on = true })
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 		return false
 	end
 	return true
@@ -1127,7 +1127,7 @@ local function seeker(part, home, radius)
 			end
 			busy_at = os.clock()
 			if not QS.stopping then
-				T().ask("bb_do", { what = "hunt" })
+				T().ask("bb_do", { what = "hunt", quest = true })
 			end
 			return
 		end
@@ -1143,7 +1143,7 @@ local function seeker(part, home, radius)
 		end
 		busy_at = os.clock()
 		if not QS.stopping then
-			T().ask("bb_do", { what = "hunt" })
+			T().ask("bb_do", { what = "hunt", quest = true })
 		end
 	end
 end
@@ -1186,11 +1186,11 @@ function DO.kill(s)
 	elseif known then
 		tell("hunting %s%s where they stand (%d spot%s).", s.a, s.n > 1 and (" (" .. s.n .. ")") or "", #kspots, #kspots == 1 and "" or "s")
 		T().ask("bb_do", { what = "target", monster = s.a, on = true })
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	elseif not patrol then
 		say("hunting %s%s.", s.a, s.n > 1 and (" (" .. s.n .. ")") or "")
 		T().ask("bb_do", { what = "target", monster = s.a, on = true })
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	end
 	local began = os.clock()
 	local patrol_looked = nil
@@ -1209,7 +1209,7 @@ function DO.kill(s)
 			break
 		end
 		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt" })
+			T().ask("bb_do", { what = "hunt", quest = true })
 		end
 	end
 	if patrol then
@@ -1393,11 +1393,11 @@ function collect_body(s, held)
 	elseif spot then
 		tell("hunting %s for %d %s where the ones with it spawn.", s.b, s.n, s.a)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	elseif not patrol then
 		tell("hunting %s for %d %s.", s.b, s.n, s.a)
 		T().ask("bb_do", { what = "target", monster = s.b, on = true })
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	end
 	QS.looked = {}
 	local looked, began = QS.looked, os.clock()
@@ -1552,12 +1552,12 @@ function collect_body(s, held)
 					patrol = QS.patrol_on(s.b, true) == true
 				end
 				if not patrol then
-					T().ask("bb_do", { what = "hunt" })
+					T().ask("bb_do", { what = "hunt", quest = true })
 				end
 			end
 		end
 		if not patrol and C.tank.mode ~= "hunting" and C.job == nil and held(s.a) < s.n and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt" })
+			T().ask("bb_do", { what = "hunt", quest = true })
 		end
 	end
 	if patrol then
@@ -1940,7 +1940,7 @@ function DO.task(s)
 	end
 	say("hunting here for the kill task (%s) until the game says it's done.", s.a)
 	QS.hunting = true
-	T().ask("bb_do", { what = "hunt" })
+	T().ask("bb_do", { what = "hunt", quest = true })
 	local why = nil
 	while not QS.stopping and QS.give_up == nil and not t.done do
 		task.sleep(1000)
@@ -1953,7 +1953,7 @@ function DO.task(s)
 			break
 		end
 		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - t.began > 20 then
-			T().ask("bb_do", { what = "hunt" })
+			T().ask("bb_do", { what = "hunt", quest = true })
 		end
 	end
 	QS.task_line = nil
@@ -2004,7 +2004,7 @@ function DO.clear(s)
 	QS.hunting = true
 	T().ask("bb_do", { what = "target", monster = s.a, on = true })
 	if C.tank.mode ~= "hunting" then
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	end
 	local began, last = os.clock(), nil
 	local done, why = false, nil
@@ -2023,7 +2023,7 @@ function DO.clear(s)
 			break
 		end
 		if C.tank.mode ~= "hunting" and C.job == nil and os.clock() - began > 20 then
-			T().ask("bb_do", { what = "hunt" })
+			T().ask("bb_do", { what = "hunt", quest = true })
 		end
 		task.sleep(1000)
 	end
@@ -2519,7 +2519,7 @@ function QS.grab_carrier()
 	if paused then
 		R.call("bb_resume")
 	elseif not QS.got_it() and not QS.stopping then
-		T().ask("bb_do", { what = "hunt" })
+		T().ask("bb_do", { what = "hunt", quest = true })
 	end
 	return QS.got_it()
 end

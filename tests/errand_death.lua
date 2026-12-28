@@ -24,10 +24,11 @@ local took = msrc:find("function E.bb_took", 1, true)
 if took then assert(load(cut(msrc, "function E.bb_took", "services.offer(\"bb_pause\""), "took", "t", env))() end
 assert(load(cut(msrc, 'services.offer("bb_pause"', "\n-- Big Brother got the character"), "pause", "t", env))()
 assert(load(cut(msrc, "function DO.hunt(", "-- Back for the body at"), "do", "t", env))()
+assert(load(cut(msrc, "function DO.stop(", "-- Buffs: `all`"), "stop", "t", env))()
 local function back() E.after_death = nil; E.carry_on = { since = os.clock() }; GOING = nil; env.carry_on_step(); return GOING end
 -- The callout as it went: hunting the cows, monitor, off to the fort, a fight there, paused for the walk back, dead.
 DO.monitor(); SV.bb_pause(); env.game.player.position = FORT; E.resume(); DO.hunt({ errand = true }); DO.monitor(); SV.bb_pause()
-E.died(); env.game.player.position = STONE; E.resume()
+E.died(); env.game.player.position = STONE; E.resume(); V.EnableCombat = true
 local g = back(); ok(g ~= nil and g.cell == COWS.cell, "died on the callout: back to the cows, not the fort: " .. string.format("%08X", g and g.cell or 0))
 -- Big Brother walked back to the cows and hunts: right there, going nowhere.
 env.game.player.position = COWS; E.after_death = {}; DO.hunt({ at = COWS }); ok(back() == nil, "back at the cows: stays there")
@@ -41,4 +42,16 @@ if E.never == nil and src:find("function E.never", 1, true) then env.monsters = 
 ok(E.never and E.never({ name = "Training Crystal" }, { name = "Default" }), "the Training Crystal is left alone")
 ok(E.never and not E.never({ name = "Training Crystal" }, { name = "Training Crystal" }), "unless the monster list has a row for it")
 ok(E.never and not E.never({ name = "Hell Bovine" }, { name = "Default" }), "cows aren't")
+-- 28 Dec 03:45-03:55: killed by the cows, "ready: going back", stopped, and the coin run started: a Lifestone Recall in
+-- the middle of taking each tusk, back to the cows.
+local LODGE = { cell = 0x5749027E, x = 42, y = -10, z = 30 }
+E.stop = function() E.running = false end
+E.quest, E.errand, E.after_death = false, false, nil; V.EnableCombat = true
+env.game.player.position = COWS; E.fell = COWS; E.carry_on = { since = os.clock() }
+env.game.player.position = LODGE; DO.hunt({ quest = true }); GOING = nil; env.carry_on_step(); ok(GOING == nil, "a quest's hunt: an earlier death's way back isn't taken up")
+E.carry_on = { since = os.clock() }; GOING = nil; env.carry_on_step(); ok(GOING == nil, "nor one that comes up during it")
+E.quest = false; V.EnableCombat = true; E.fell = COWS; E.after_death = { since = os.clock() }; E.carry_on = { since = os.clock() }
+DO.stop(); ok(E.carry_on == nil and E.after_death == nil, "stopped: the way back from an earlier death is dropped")
+-- Hunting on after a death, by itself: still goes back.
+DO.hunt({}); E.fell = COWS; E.stand_spot = nil; env.game.player.position = STONE; E.carry_on = { since = os.clock() }; GOING = nil; env.carry_on_step(); ok(GOING ~= nil and GOING.cell == COWS.cell, "an ordinary hunt still goes back after a death")
 print("errand_death", "pass", pass, "fail", fail)

@@ -586,7 +586,7 @@ function Z.boss(Q, e, mine)
 	-- In his dungeon (no walk there): Pyreal's patrol roams it to him and fights. Outside one (or the patrol refused):
 	-- Tank hunts, and with nothing in sight for a few seconds you're walked on to where he stands.
 	if walked or not Z.patrol(e.person) then
-		T.ask("bb_do", { what = "hunt" })
+		T.ask("bb_do", { what = "hunt", fresh = true })
 	end
 	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
 	local began, off_since = os.clock(), nil
@@ -786,7 +786,7 @@ function Z.start(Q, e, again)
 		local began = hunting_since
 		-- In a dungeon: Pyreal's patrol roams it and fights the task's monsters. Else (or refused): Tank hunts.
 		if not Z.patrol(Z.task and Z.task.monster or e.name) then
-			T.ask("bb_do", { what = "hunt" })
+			T.ask("bb_do", { what = "hunt", fresh = true })
 		end
 		Z.say(Z.patrolling and "Patrolling the dungeon until the task is done" or "Hunting until the task is done")
 		local off_since, away_since = nil, nil
