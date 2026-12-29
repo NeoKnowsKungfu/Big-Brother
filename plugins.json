@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "name": "Big Brother (test)",
+  "name": "Big Brother",
   "plugins": [
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.23",
+      "version": "3.8.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.23.zip",
-      "sha256": "4644824114acb429236751c30a0a219e44d6cd36d7828930a6808a9213859adc",
-      "notes": "Print an item, what you wear or a saved set on one line each, as Mag-Tools did (Alt+Shift+I). Update Tank too if it isn't 0.4.2-beta.7.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2.zip",
+      "sha256": "baef9ab19c806075c769e7ac849a2c1a2fb458ff8f93e29574d5ec5ff4d446b0",
+      "notes": "Big Brother's command is /bb now (/buff still works). Update Tank to 0.4.2 too.",
       "released": "2026-12-29"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.2-beta.7",
+      "version": "0.4.2",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.2-beta.7.zip",
-      "sha256": "c8c13e9f628a694a1bade022206e4d5f62cd96f979ece2e52a87cc6bc38952fa",
-      "notes": "Print an item, what you wear or a saved set on one line each, as Mag-Tools did (Alt+Shift+I). Update Tank too if it isn't 0.4.2-beta.7.",
+      "zip": "com.cyberchrist.tank-0.4.2.zip",
+      "sha256": "bc57da1ddfa316a6b7ef1576dc57ed4887986da196b8a726c8a67199e63591e2",
+      "notes": "Big Brother's command is /bb now (/buff still works). Update Tank to 0.4.2 too.",
       "released": "2026-12-29"
     }
   ]
