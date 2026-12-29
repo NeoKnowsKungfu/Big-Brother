@@ -258,9 +258,31 @@ X.NEVER_WEAPONS = { { 2, "Swords" }, { 3, "Axes" }, { 4, "Maces" }, { 5, "Spears
 	{ 12, "Casters (wands, staves, orbs)" } }
 X.NEVER_TITLES = { cantrips = "Never: these Legendaries", weapons = "Never: these weapons", names = "Never: names with" }
 X.never = { cantrips = {}, weapons = {}, names = "" }
+-- What your clicks change, not in the file yet: { what, key, v } each. What shows is the file's with these on it.
+X.never_changes = {}
+X.own, X.own_ticks, X.own_never = {}, {}, {}
 -- The Legendary cantrips there are to tick: what follows "Legendary " in each, and the words its spells start with.
+-- (The Gear Builder's, and those no build looks for.)
+X.CRAFTS = { { "Alchemy", "Alchemical" }, { "Armor Tinkering", "Armor Tinkering" }, { "Cooking", "Cooking" }, { "Deception", "Deception" },
+	{ "Fletching", "Fletching" }, { "Item Tinkering", "Item Tinkering" }, { "Lockpick", "Lockpick" }, { "Magic Item Tinkering", "Magic Item Tinkering" },
+	{ "Monster Attunement", "Monster Attunement" }, { "Person Attunement", "Person Attunement" }, { "Salvaging", "Salvaging" },
+	{ "Weapon Tinkering", "Weapon Tinkering" } }
+local catalog = nil
 function X.never_catalog()
-	return require("gear").CATALOG
+	if catalog == nil then
+		catalog = {}
+		for _, e in ipairs(require("gear").CATALOG) do
+			catalog[#catalog + 1] = e
+		end
+		for _, e in ipairs(X.CRAFTS) do
+			catalog[#catalog + 1] = e
+		end
+		table.sort(catalog, function(a, b) return a[1] < b[1] end)
+	end
+	return catalog
+end
+local function bare(w)
+	return (string.gsub(w, "%$$", ""))
 end
 local function esc(w)
 	return (string.gsub(w, "[%^%$%(%)%%%.%[%]%*%+%-%?|\\]", "\\%0"))
@@ -269,7 +291,8 @@ end
 function X.never_patterns()
 	local no, yes = {}, {}
 	for _, e in ipairs(X.never_catalog()) do
-		local words = string.gsub(e[2], "%$$", "")
+		-- ("Armor$": the ward, not Armor Tinkering.)
+		local words = e[2]
 		if X.never.cantrips[e[1]] then
 			no[#no + 1] = words
 		else
@@ -292,8 +315,8 @@ function X.never_names_pattern(s)
 	end
 	return #out > 0 and ("(" .. table.concat(out, "|") .. ")") or nil
 end
--- The three sets of rules, last in a send so they land on top.
-function X.never_sets()
+-- The three sets of rules, last in a send so they land on top. `only`: just these sections.
+function X.never_sets(only)
 	local sets = {}
 	local no, yes = X.never_patterns()
 	local r = {}
@@ -303,37 +326,179 @@ function X.never_sets()
 		end
 		r[#r + 1] = leave(spell(no))
 	end
-	sets[#sets + 1] = { title = X.NEVER_TITLES.cantrips, rules = r }
+	if only == nil or only.cantrips then
+		sets[#sets + 1] = { title = X.NEVER_TITLES.cantrips, rules = r }
+	end
 	local w = {}
 	for _, k in ipairs(X.NEVER_WEAPONS) do
 		if X.never.weapons[k[1]] then
 			w[#w + 1] = leave(exactly(k[1], 353))
 		end
 	end
-	sets[#sets + 1] = { title = X.NEVER_TITLES.weapons, rules = w }
+	if only == nil or only.weapons then
+		sets[#sets + 1] = { title = X.NEVER_TITLES.weapons, rules = w }
+	end
 	local n = X.never_names_pattern(X.never.names)
-	sets[#sets + 1] = { title = X.NEVER_TITLES.names, rules = n and { leave(named(n)) } or {} }
+	if only == nil or only.names then
+		sets[#sets + 1] = { title = X.NEVER_TITLES.names, rules = n and { leave(named(n)) } or {} }
+	end
 	return sets
 end
--- What the file says is never looted: read back from its rules (Tank's word on the file).
+-- Whether the file has been read. (29 Dec 12:19: not read yet, or being read, it was taken for a file with nothing in it; and
+-- the next save of any other tick wrote that over the Never Loot picks.)
+function X.known()
+	local i = X.info
+	return i ~= nil and i.why == nil and not i.busy and i.count ~= nil and i.ticks ~= nil
+end
+-- "^Legendary (Strength|Healing)" as the catalogue's names; nil with a word that isn't one of them.
+local function cantrips_of(p)
+	local inner = string.match(tostring(p), "^%^?Legendary (.+)$")
+	if inner == nil then
+		return nil
+	end
+	local out, any = {}, false
+	for w in string.gmatch(string.match(inner, "^%((.*)%)%$?$") or inner, "[^|]+") do
+		w = bare(w)
+		local best = nil
+		for _, e in ipairs(X.never_catalog()) do
+			local c = bare(e[2])
+			-- (The whole cantrip's name, or the words it starts with. "Armor" is the ward alone.)
+			if w == c or e[2] == c and string.sub(w, 1, #c + 1) == c .. " " and not string.find(w, "[%[%]%*%+%?%.]") then
+				best = (best == nil or #bare(e[2]) > #bare(best[2])) and e or best
+			end
+		end
+		if best == nil then
+			return nil
+		end
+		out[best[1]], any = true, true
+	end
+	return any and out or nil
+end
+-- "(Lorica|Gauntlets)" as "Lorica, Gauntlets"; nil for a pattern that's more than words.
+local function names_of(p)
+	local inner = string.match(tostring(p), "^%((.*)%)$") or tostring(p)
+	local plain = string.gsub(inner, "\\.", "")
+	if inner == "" or string.find(plain, "[%^%$%(%)%[%]%*%+%?%.{}\\]") then
+		return nil
+	end
+	return (string.gsub(string.gsub(inner, "|", ", "), "\\(.)", "%1"))
+end
+local function same_rule(a, b, number)
+	if a.action ~= b.action or a.action == 10 and number == nil and tonumber(a.count) ~= tonumber(b.count) or #a.reqs ~= #b.reqs then
+		return false
+	end
+	local function text(q, blank)
+		local t = { tostring(q[1]) }
+		for i, v in ipairs(q[2] or {}) do
+			t[#t + 1] = blank and i == 1 and "#" or tostring(tonumber(v) or v)
+		end
+		return table.concat(t, "\1")
+	end
+	local have = {}
+	for i, q in ipairs(b.reqs) do
+		have[i] = text(q, number and i == 1)
+	end
+	local n = nil
+	for i, q in ipairs(a.reqs) do
+		local hit = nil
+		for j, h in ipairs(have) do
+			if h == text(q) or number and j == 1 and h == text(q, true) then
+				hit = j
+				break
+			end
+		end
+		if hit == nil then
+			return false
+		end
+		if number and have[hit] == text(b.reqs[1], true) then
+			n = q[2][1]
+		end
+		have[hit] = "\0"
+	end
+	return true, n
+end
+-- The file's own rules (none of a tick's), read when the file has changed: what they never pick up shows ticked in Never Loot,
+-- those that say just what an Always Loot tick says show ticked there, and all are listed in the two windows. In a task.
+function X.read_own()
+	if not X.known() or X.own_rev == X.info.rev and X.own_name == X.info.name then
+		return
+	end
+	local list, from = {}, 1
+	local rev, name = X.info.rev, X.info.name
+	for _ = 1, 60 do
+		local ok, v = T.ask("bb_loot", { what = "own", from = from })
+		if not ok or type(v) ~= "table" then
+			-- (A Tank from before this: only the ticks' own rules are known.)
+			return
+		end
+		for _, r in ipairs(v.rules or {}) do
+			list[#list + 1] = { name = r[1], on = r[2], action = tonumber(r[3]), count = r[4], reqs = r[5] or {}, text = r[6] }
+		end
+		from = v.next
+		if from == nil then
+			break
+		end
+		C.breathe(4)
+	end
+	X.own, X.own_rev, X.own_name = list, rev, name
+	local nv, ticks = {}, {}
+	for _, r in ipairs(list) do
+		C.breathe(1)
+		local q = r.reqs[1]
+		if r.on and r.action == 0 and #r.reqs == 1 then
+			r.never = q[1] == 0 and { "cantrips", cantrips_of(q[2][1]) } or q[1] == 12 and tostring(q[2][2]) == "353" and { "weapons", tonumber(q[2][1]) }
+				or q[1] == 1 and tostring(q[2][2] or "1") == "1" and { "names", names_of(q[2][1]) } or nil
+			if r.never ~= nil and r.never[1] == "weapons" then
+				local there = false
+				for _, k in ipairs(X.NEVER_WEAPONS) do
+					there = there or k[1] == r.never[2]
+				end
+				r.never[2] = there and r.never[2] or nil
+			end
+			if r.never ~= nil and r.never[2] ~= nil then
+				nv[#nv + 1] = r
+			else
+				r.never = nil
+			end
+		elseif r.on and string.sub(r.name or "", 1, 7) ~= "[Gear] " then
+			for id, t in pairs(X.TICKS) do
+				-- (One rule, and nothing to choose: only then does the rule say all the tick says.)
+				if t.choice == nil and t.words == nil and id ~= "tinksalv" and id ~= "wandod" and id ~= "essmax" and ticks[id] == nil then
+					local made = t[3](X.numbers[id])
+					if #made == 1 then
+						local hit, n = same_rule(r, made[1], t.number and true or nil)
+						if hit then
+							r.tick = id
+							ticks[id] = { text = r.text, n = t.number and (t.read and t.read(n) or tonumber(n)) or nil }
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	X.own_never, X.own_ticks = nv, ticks
+	X.changed = true
+end
+local function apply_never(nv, c)
+	if c[1] == "cantrip" then
+		nv.cantrips[c[2]] = c[3]
+	elseif c[1] == "weapon" then
+		nv.weapons[c[2]] = c[3]
+	else
+		nv.names = c[3]
+	end
+end
+-- What the file says is never looted: read back from its rules (Tank's word on the file), the file's own among them.
 function X.read_never()
-	if X.never_waiting then
+	if not X.known() then
 		return
 	end
 	local nv = { cantrips = {}, weapons = {}, names = "" }
-	for _, t in ipairs(X.info and X.info.ticks or {}) do
+	for _, t in ipairs(X.info.ticks) do
 		if t[1] == X.NEVER_TITLES.cantrips then
-			local inner = string.match(tostring(t[3]), "^%^Legendary %((.*)%)$")
-			if inner ~= nil then
-				local set = {}
-				for w in string.gmatch(inner, "[^|]+") do
-					set[w] = true
-				end
-				for _, e in ipairs(X.never_catalog()) do
-					if set[(string.gsub(e[2], "%$$", ""))] then
-						nv.cantrips[e[1]] = true
-					end
-				end
+			for k in pairs(cantrips_of(t[3]) or {}) do
+				nv.cantrips[k] = true
 			end
 		elseif t[1] == X.NEVER_TITLES.weapons then
 			local k = tonumber(t[3])
@@ -341,16 +506,45 @@ function X.read_never()
 				nv.weapons[k] = true
 			end
 		elseif t[1] == X.NEVER_TITLES.names then
-			local inner = string.match(tostring(t[3]), "^%((.*)%)$")
-			if inner ~= nil then
-				nv.names = string.gsub(string.gsub(inner, "|", ", "), "\\(.)", "%1")
-			end
+			nv.names = names_of(t[3]) or ""
 		end
+	end
+	for _, r in ipairs(X.own_name == X.info.name and X.own_never or {}) do
+		if r.never[1] == "cantrips" then
+			for k in pairs(r.never[2]) do
+				nv.cantrips[k] = true
+			end
+		elseif r.never[1] == "weapons" then
+			nv.weapons[r.never[2]] = true
+		elseif not string.find(", " .. nv.names .. ", ", ", " .. r.never[2] .. ", ", 1, true) then
+			nv.names = (nv.names ~= "" and (nv.names .. ", ") or "") .. r.never[2]
+		end
+	end
+	for _, c in ipairs(X.never_changes) do
+		apply_never(nv, c)
 	end
 	X.never = nv
 end
+-- The file's own rules as rows for the two windows: those that leave things (`never`), or those that keep or salvage them.
+function X.own_rows(never)
+	local rows = {}
+	for _, r in ipairs(X.own or {}) do
+		if (r.action == 0) == never and r.on then
+			local w = {}
+			for i, q in ipairs(r.reqs) do
+				w[i] = N.words(q)
+			end
+			rows[#rows + 1] = { string.sub(tostring(r.name), 1, 60), (N.of(N.ACTIONS, r.action) or "?") .. (r.action == 10 and (" " .. tostring(r.count)) or ""),
+				string.sub(#w > 0 and table.concat(w, ";  ") or "everything", 1, 200) }
+		end
+	end
+	return rows
+end
 -- In words, for the Loot tab.
 function X.never_summary()
+	if not X.known() and next(X.never.cantrips) == nil and next(X.never.weapons) == nil and (X.never.names or "") == "" then
+		return "Not read yet: " .. X.status()
+	end
 	local parts = {}
 	local c = {}
 	for _, e in ipairs(X.never_catalog()) do
@@ -398,6 +592,7 @@ local waiting, sending = {}, false
 function X.read()
 	local ok, v = T.ask("bb_loot_info", {})
 	X.info = ok and type(v) == "table" and v or { why = tostring(v) }
+	X.read_own()
 	X.read_never()
 	X.changed = true
 	-- (Once: the essences pick-up put again with the rule for essences whose names carry no level.)
@@ -414,11 +609,21 @@ function X.read()
 	end
 end
 
--- Whether a tick is on, and its number, by the file.
+-- Whether a tick is on, and its number, by the file: by a rule the tick made, or one of the file's own that says the same.
 function X.tick(id)
 	if waiting[id] ~= nil then
 		return waiting[id]
 	end
+	if X.ticked(id) then
+		return true
+	end
+	local o = X.known() and X.own_name == X.info.name and X.own_ticks[id] or nil
+	if o ~= nil and o.n ~= nil then
+		X.numbers[id] = o.n
+	end
+	return o ~= nil
+end
+function X.ticked(id)
 	for _, t in ipairs(X.info and X.info.ticks or {}) do
 		if t[1] == TICKS[id].title and t[2] then
 			local T0 = TICKS[id]
@@ -463,6 +668,19 @@ local function send_ticks()
 			was = X.ticked_at
 			task.sleep(900)
 		until X.ticked_at == was
+		-- (Nothing is written over a file that hasn't been read.)
+		if not X.known() then
+			C.wait_for(function()
+				X.read()
+				return X.known()
+			end, 15)
+		end
+		if not X.known() then
+			sending, waiting, X.never_changes = false, {}, {}
+			X.changed = true
+			C.say("Loot file: not changed, it couldn't be read (%s).", X.status())
+			return
+		end
 		-- Every tick that is on is put again, those with an order last (or first), so a rule that has to be on top
 		-- (a cap) or below the others (leave the rest) stays there.
 		local sets, sent, all = {}, {}, {}
@@ -476,7 +694,8 @@ local function send_ticks()
 				if sent[id] ~= nil then
 					on = sent[id]
 				else
-					on = X.tick(id)
+					-- (One of the file's own rules stays where it is until you change its tick.)
+					on = X.ticked(id)
 				end
 				if sent[id] ~= nil or on then
 					all[#all + 1] = { t = t, on = on, key = (t.order or 0) * 10000 + gi * 100 + ti }
@@ -492,12 +711,43 @@ local function send_ticks()
 			local t = a.t
 			sets[#sets + 1] = { title = t.title, rules = a.on and t[3](X.numbers[t[1]], X.words[t[1]], X.choices[t[1]]) or {}, last = t.last }
 		end
-		-- Never Loot last: put on top of everything.
-		for _, nv in ipairs(X.never_sets()) do
+		-- Never Loot last: put on top of everything. Only what you changed, and what's in the file already.
+		X.read_never()
+		local secs, drop, changes = {}, {}, #X.never_changes
+		local SEC = { cantrip = "cantrips", weapon = "weapons", names = "names" }
+		for _, c in ipairs(X.never_changes) do
+			secs[SEC[c[1]]] = true
+		end
+		for _, r in ipairs(X.own_never) do
+			if secs[r.never[1]] then
+				drop[#drop + 1] = r.text
+			end
+		end
+		for id in pairs(sent) do
+			if X.own_ticks[id] ~= nil then
+				drop[#drop + 1] = X.own_ticks[id].text
+			end
+		end
+		for _, t in ipairs(X.info.ticks) do
+			for sec, title in pairs(X.NEVER_TITLES) do
+				if t[1] == title and not secs[sec] then
+					-- (The file's own rules of the kind go in with it, so they're not lost from what shows.)
+					secs[sec] = true
+					for _, r in ipairs(X.own_never) do
+						if r.never[1] == sec then
+							drop[#drop + 1] = r.text
+						end
+					end
+				end
+			end
+		end
+		for _, nv in ipairs(X.never_sets(secs)) do
 			sets[#sets + 1] = nv
 		end
-		X.never_waiting = false
-		local ok, said = T.ask("bb_loot", { what = "ticks", sets = sets })
+		local ok, said = T.ask("bb_loot", { what = "ticks", sets = sets, drop = drop })
+		for _ = 1, changes do
+			table.remove(X.never_changes, 1)
+		end
 		for id, on in pairs(sent) do
 			if waiting[id] == on then
 				waiting[id] = nil
@@ -509,21 +759,16 @@ local function send_ticks()
 		end
 		X.read()
 		X.refresh_editor()
-		if next(waiting) ~= nil or X.never_waiting then
+		if next(waiting) ~= nil or #X.never_changes > 0 then
 			send_ticks()
 		end
 	end)
 end
 -- A Never Loot change: `what` "cantrip" (a catalog name), "weapon" (a WeaponType) or "names" (the words).
 function X.set_never(what, key, v)
-	if what == "cantrip" then
-		X.never.cantrips[key] = v == true or nil
-	elseif what == "weapon" then
-		X.never.weapons[key] = v == true or nil
-	else
-		X.never.names = tostring(v or "")
-	end
-	X.never_waiting = true
+	local c = { what, key, what == "names" and tostring(v or "") or v == true or nil }
+	X.never_changes[#X.never_changes + 1] = c
+	apply_never(X.never, c)
 	X.ticked_at = os.clock()
 	X.changed = true
 	send_ticks()

@@ -2376,6 +2376,9 @@ local function refresh_loot()
 	set("lq_summary", "text", #said > 150 and (string.sub(said, 1, 147) .. "...") or said)
 	do
 		local nv = X.never_summary()
+		if SUP.ticks ~= nil then
+			put(SUP.ticks, SUP.tp, "lq_own", "rows", X.own_rows(false), "own" .. tostring(X.own_name) .. tostring(X.own_rev))
+		end
 		set("nv_summary", "text", #nv > 150 and (string.sub(nv, 1, 147) .. "...") or nv)
 		if SUP.never ~= nil then
 			for i, e in ipairs(X.never_catalog()) do
@@ -2385,6 +2388,7 @@ local function refresh_loot()
 				put(SUP.never, SUP.np, "nvw_" .. k[1], "value", X.never.weapons[k[1]] == true)
 			end
 			put(SUP.never, SUP.np, "nv_names", "value", X.never.names or "")
+			put(SUP.never, SUP.np, "nv_own", "rows", X.own_rows(true), "own" .. tostring(X.own_name) .. tostring(X.own_rev))
 		end
 	end
 	set("pet_mastery", "value", X.summon_choice())
@@ -2594,6 +2598,9 @@ local function open_ticks()
 	for _, l in ipairs(require("guide").wrap("Only these Legendaries: type the cantrips, split by commas (Void Magic, Focus, Arcane Prowess, Acid Ward). To stop the others being picked up, also tick Leave every other Legendary and untick Any Legendary, 2+ and 3+. Summoning: Only essences I can use keeps those of your mastery (Big Brother reads it, or pick one) from the level you set, and leaves every other essence; At most this many stops picking them up once you hold that many.", HINT_WIDTH)) do
 		table.insert(w, ui.label{ text = l, color = DIM })
 	end
+	table.insert(w, ui.group{ title = "Your loot file's own rules: what it keeps and salvages",
+		ui.list{ id = "lq_own", columns = { { title = "Rule", grow = 2 }, { title = "Does", width = 12 }, { title = "When", grow = 5 } }, rows = {}, height = 6 },
+		ui.label{ text = "Change these with Edit Rules (Loot tab).", color = DIM } })
 	table.insert(w, ui.button{ id = "lq_close", text = "Close" })
 	-- Shown afresh: what was set in an earlier one is forgotten.
 	SUP.tp = "lt" .. tostring(os.clock()) .. "."
@@ -2640,6 +2647,9 @@ function SUP.open_never()
 	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item whose Legendaries are all ticked ones is left. One that also has a Legendary you didn't tick is kept.", HINT_WIDTH)) do
 		table.insert(w, ui.label{ text = l, color = DIM })
 	end
+	table.insert(w, ui.group{ title = "Your loot file's own rules: what it leaves",
+		ui.list{ id = "nv_own", columns = { { title = "Rule", grow = 2 }, { title = "Does", width = 12 }, { title = "When", grow = 5 } }, rows = {}, height = 6 },
+		ui.label{ text = "Change these with Edit Rules (Loot tab).", color = DIM } })
 	table.insert(w, ui.button{ id = "nv_close", text = "Close" })
 	SUP.np = "nv" .. tostring(os.clock()) .. "."
 	SUP.never = C.ui_window(w)

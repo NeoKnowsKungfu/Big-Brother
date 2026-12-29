@@ -1,3 +1,10 @@
+# 3.8.5: Never Loot keeps your picks (Big Brother 3.8.5, Tank 0.4.3)
+- Fixed: your Never Loot picks could be wiped from your loot file. When any other loot tick or pet setting was saved before your loot file had been read (just after login), an empty Never Loot was written over yours. Nothing is written over a file that hasn't been read now.
+- Never Loot and Always Loot show what your loot file itself says, not only what was ticked here: a rule of your own that says the same as a tick shows ticked, and every other rule is listed at the bottom of the window.
+- Changing such a tick changes your loot file's own rule. Until you do, your rules stay as and where they are.
+- New in Never Loot: the crafting and other cantrips. Armor, Item, Magic Item and Weapon Tinkering, Salvaging, Alchemy, Cooking, Fletching, Lockpick, Deception, Monster and Person Attunement.
+- Fixed: Never Loot's Armor also meant Armor Tinkering.
+- Fixed: the Gear Builder's Make Profile put Never Loot and Always Loot below its own rules, or left them out when your usual rules weren't kept. They stay on top.
 # 3.8.4: the time to your next level, and the Trade Browser (Big Brother 3.8.4, Tank 0.4.2)
 - Fixed: past level 275 the time to the next level said 0m. It goes by Conquest's own figures now, all the way to 300.
 - Fixed: Ready for it? called a place "Easy for you" when it knew nothing about its monsters. It says it can't tell now.

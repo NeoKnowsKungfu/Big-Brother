@@ -535,6 +535,39 @@ do local function file() return DISK["profiles/My.utl"] end;local X=require("loo
  nv("nvc_"..ci("Strength"),false);nv("nvc_"..ci("Healing"),false);nv("nvw_2",false);nv("nv_names","");fire("ui.changed",{window="loot_ticks",id="lq_leg2",value=false});pump(8)
  ok(file()==orig4,"all off again");click("nv_close");pump(2);ok(not has("ERR"),"no errors") end
 do local n=0;local om=items and items.merge;LOG={};fire("ui.clicked",{id="bank_stack_now"});pump(4);ok(has("Stacking items of the same name"),"stack now asks Tank") end
+-- 29 Dec 12:19: Never Loot was cleared by any other tick saved before the file was read; and the file's own rules weren't shown.
+do local function file() return DISK["profiles/My.utl"] end;local X,Cx=require("loot"),require("core");local orig=file();local function has1(x) return file():find(x,1,true)~=nil end
+local cat=X.never_catalog();local function there(n) for _,e in ipairs(cat) do if e[1]==n then return true end end end
+X.set_never("cantrip","Strength",true);X.set_never("weapon",2,true);X.set_never("names",nil,"Lorica");pump(8);ok(has1("[BB] Never: these Legendaries") and has1("(Lorica)"),"picked")
+-- A login: nothing read yet; then a pet setting, the way the Hunt tab saves one.
+X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_tick("maps",true);pump(10)
+ok(has1("[BB] Never: these Legendaries") and has1("[BB] Never: these weapons") and has1("(Lorica)") and has1("[BB] Treasure maps"),"another tick saved before the file was read leaves Never Loot be")
+if NLONLY then print("pass",pass,"fail",fail);os.exit(0) end
+-- One picked before the file was read adds to what's there.
+X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_never("cantrip","Healing",true);pump(10);ok(X.never.cantrips.Strength and X.never.cantrips.Healing and X.never.weapons[2] and X.never.names=="Lorica","added to the picks, not in place of them")
+-- The file can't be read for a moment: the picks still show.
+local wasinfo=X.info;X.info={why="Tank isn't running",ticks={}};X.read_never();ok(X.never.cantrips.Strength,"a file not answering isn't an empty one");X.info={busy=true,ticks={},name="My.utl"};X.read_never();ok(X.never.cantrips.Strength,"nor one being read");X.info=wasinfo
+-- The crafts.
+for _,n in ipairs{"Armor Tinkering","Item Tinkering","Magic Item Tinkering","Weapon Tinkering","Salvaging","Cooking","Alchemy","Fletching","Lockpick","Deception"} do ok(there(n),"to tick: "..n) end
+X.set_never("cantrip","Armor Tinkering",true);pump(8);local f=file();local line=f:match("(%^Legendary %([^\r\n]*Armor Tinkering[^\r\n]*)");ok(line and line:find("Strength",1,true) and not line:find("Armor$",1,true) and f:find("|Armor$|",1,true) or f:find("(Armor$|",1,true)~=nil,"Armor Tinkering left; the Armor ward is its own: "..tostring(line))
+X.set_never("cantrip","Armor Tinkering",false);X.set_never("cantrip","Strength",false);X.set_never("cantrip","Healing",false);X.set_never("weapon",2,false);X.set_never("names",nil,"");X.set_tick("maps",false);pump(8);ok(file()==orig,"all off: the file as it was")
+-- The file's own rules.
+local Tx=require("tank");local function put(rule) local d,v;task.spawn(function() d,v=Tx.ask("bb_loot",{what="put",at=1,rule=rule}) end);pump(2);ok(d,"a rule of the player's own: "..tostring(v)) end
+put{name="no str",action=0,reqs={{0,{"^Legendary (Strength|Cooking)"}}}};put{name="no bows",action=0,reqs={{12,{"8","353"}}}};put{name="no cloaks",action=0,reqs={{1,{"Cloak","1"}}}};put{name="heavy",action=0,reqs={{3,{"900","5"}}}};put{name="my crit",action=1,reqs={{3,{"4","374"}}}};put{name="keys",action=1,reqs={{1,{"Legendary Key","1"}}}}
+task.spawn(function() Tx.ask("bb_loot",{what="save"});X.read() end);pump(4);local mine=file()
+ok(X.never.cantrips.Strength and X.never.cantrips.Cooking and X.never.weapons[8] and X.never.names=="Cloak","Never Loot shows what the file itself leaves")
+ok(X.tick("critdmg") and X.numbers.critdmg==4 and X.tick("legkey") and not X.tick("maps") and not X.tick("dmg"),"Always Loot too, with its number: "..tostring(X.numbers.critdmg))
+local r1,r2=X.own_rows(true),X.own_rows(false);ok(#r1==4 and r2[1]~=nil and r1[1][1]=="heavy" and r1[1][3]~="","all listed: "..#r1.." "..#r2)
+click("nv_open");pump(4);ok(#WIN.loot_never.nv_own.rows==4,"in the window");click("lq_open");pump(4);ok(#WIN.loot_ticks.lq_own.rows==#r2,"and the other")
+ok(file()==mine,"looking changes nothing")
+X.set_tick("maps",true);pump(8);ok(has1("no str") and has1("my crit") and not has1("[BB] Never") and has1("[BB] Treasure maps"),"another tick leaves your own rules where they are")
+X.set_never("cantrip","Strength",false);pump(8);ok(not has1("no str") and has1("[BB] Never: these Legendaries") and X.never.cantrips.Cooking and not X.never.cantrips.Strength and has1("no bows") and has1("no cloaks"),"unticked: gone from the file, its other word kept, the other rules untouched")
+X.set_tick("legkey",false);pump(8);ok(not X.tick("legkey") and not has1("Legendary Key"),"an own rule's tick can be turned off")
+-- The Gear Builder's new file.
+local d,v;task.spawn(function() d,v=Tx.ask("bb_loot",{what="create",to="NLGear",rules={{name="[Gear] x",action=1,reqs={{0,{"^Legendary "}}}}},keep=false}) end);pump(12);local g=DISK["profiles/NLGear.utl"];local p1,p2=g and g:find("[BB] Never: these Legendaries",1,true),g and g:find("[Gear] x",1,true);ok(p1 and p2 and p1<p2,"a new profile keeps Never Loot, above the gear rules: "..tostring(v))
+local gone;task.spawn(function() X.read();gone=true end);pump(4);ok(X.info.name=="NLGear.utl" and X.never.cantrips.Cooking,"and shows it");task.spawn(function() Tx.ask("bb_loot",{what="create",to="NLGear",rules={{name="[Gear] y",action=1,reqs={{0,{"^Legendary "}}}}},keep=true}) end);pump(12);g=DISK["profiles/NLGear.utl"];p1,p2=g:find("[BB] Never: these Legendaries",1,true),g:find("[Gear] y",1,true);ok(p1 and p2 and p1<p2 and not g:find("[Gear] x",1,true),"made again: still on top")
+for _,w in ipairs{"loot_never","loot_ticks"} do fire("ui.closed",{window=w}) end
+DISK["profiles/My.utl"]=orig;DISK["profiles/NLGear.utl"]=nil;Tx.set("LootProfile","My.utl");pump(6);X.info=nil;task.spawn(X.read);pump(6) end
 -- the editor
 local function ln(id) return WIN.loot and WIN.loot[id] end;local function lf(n,e) e.window="loot";fire(n,e);pump(3) end;LOG={};click("loot_edit");pump(5);ok(has("SHOW loot") and #ln("le_rules").rows==2 and ln("le_rules").rows[1][4].text=="name has Sword;  Value >= 5000" and ln("le_rules").rows[2][3]=="Salvage","editor: "..tostring(ln("le_rules").rows[1] and ln("le_rules").rows[1][4].text))
 lf("ui.selected",{id="le_rules",rows={1}});ok(ln("le_name").value=="Uno" and #ln("le_conds").rows==2 and ln("le_f1").value=="Sword","rule chosen");fire("ui.changed",{window="loot",id="le_f1",value="Ax"});fire("ui.changed",{window="loot",id="le_f1",value="Axe"});fire("ui.changed",{window="loot",id="le_name",value="Axes"});pump(3);ok(ln("le_rules").rows[1][2].text=="Axes" and ln("le_rules").rows[1][4].text:find("name has Axe") and not file():find("Axe") and ln("le_status").text:find("not saved"),"changed, not yet saved")

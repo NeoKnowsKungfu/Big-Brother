@@ -34,6 +34,7 @@ local function open(text)
 		W = { name = name, why = name .. " can't be found", at = os.clock() }
 		return W
 	end
+	B.rev = (B.rev or 0) + 1
 	local w = { name = name, at = os.clock(), busy = true, undo = was.undo, changes = 0 }
 	W = w
 	task.spawn(function()
@@ -123,6 +124,7 @@ end
 
 local function changed(w)
 	w.changes = w.changes + 1
+	B.rev = (B.rev or 0) + 1
 	w.note = nil
 end
 
@@ -248,11 +250,41 @@ function DO.switch(args)
 	changed(w)
 	return true
 end
+-- The file's own rules, those no tick made, 20 at a time from number `from`: { name, on, action, count, conditions, text }
+-- each, and where to go on from. (29 Dec 12:19: Always Loot and Never Loot show what the file itself says too.)
+function DO.own(args)
+	local w = ready()
+	local out, i = {}, math.max(1, math.floor(tonumber(args.from) or 1))
+	while i <= #w.doc.rules and #out < 20 do
+		local e = w.doc.rules[i]
+		if string.sub(e.name, 1, #MARK) ~= MARK then
+			local r = lootfile.rule(e.text)
+			local reqs = {}
+			for _, q in __acx.ipairs(r.reqs) do
+				if q[1] ~= 9999 then
+					reqs[#reqs + 1] = q
+				end
+			end
+			out[#out + 1] = { r.name, is_on(r), r.action, r.count, reqs, e.text }
+		end
+		i = i + 1
+	end
+	return { rules = out, next = i <= #w.doc.rules and i or nil, rev = B.rev }
+end
 -- The ticks: those of `sets`, each { title, rules, last }, put in place of what that title had: at the file's top,
--- or with `last` its end. With no rules, taken out. The file is saved.
+-- or with `last` its end. With no rules, taken out. The file is saved. `drop`: rules of the file's own the ticks stand
+-- for now, by their text: taken out.
 function DO.ticks(args)
 	local w = ready()
 	sync(w)
+	for _, text in __acx.ipairs(args.drop or {}) do
+		for i = #w.doc.rules, 1, -1 do
+			if w.doc.rules[i].text == text then
+				table.remove(w.doc.rules, i)
+				break
+			end
+		end
+	end
 	for _, t in __acx.ipairs(args.sets) do
 		local title = MARK .. tostring(t.title)
 		for i = #w.doc.rules, 1, -1 do
@@ -339,7 +371,7 @@ function DO.create(args)
 			task.sleep(0)
 			local there = B.E.read_file("profiles", name)
 			-- One BigBrother made (its gear rules come first) may be made again; another file is left alone.
-			local ours = there ~= nil and string.find(there, "^UTL\r?\n1\r?\n%d+\r?\n%[Gear%] ") ~= nil
+			local ours = there ~= nil and string.find(there, "\n[Gear] ", 1, true) ~= nil
 			assert(there == nil or args.replace == true or ours, name .. " is already there and was not made by the Gear Builder: pick another name")
 			task.sleep(0)
 			local doc = { rules = {}, tail = "" }
@@ -356,12 +388,33 @@ function DO.create(args)
 				end
 				task.sleep(50)
 			end
+			local ticked = 0
 			if w ~= nil and not w.busy and w.doc ~= nil then
 				doc.tail = w.doc.tail or ""
+				-- What Always Loot and Never Loot put on top stays on top, whether the usual rules are kept or not. (29 Dec 12:19:
+				-- it went below the gear rules, or was lost.)
+				local gear_seen = false
+				local top = {}
+				for _, e in __acx.ipairs(w.doc.rules) do
+					local bb = string.sub(e.name, 1, #MARK) == MARK
+					if bb and (not gear_seen or string.sub(e.name, 1, #MARK + 7) == MARK .. "Never: ") then
+						top[#top + 1] = e
+					elseif not bb and (w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] ") then
+						gear_seen = true
+					end
+				end
+				for i, e in __acx.ipairs(top) do
+					table.insert(doc.rules, i, e)
+				end
+				ticked = #top
+				local on_top = {}
+				for _, e in __acx.ipairs(top) do
+					on_top[e] = true
+				end
 				if args.keep then
 					-- (The file rebuilt keeps its usual rules, not its old gear ones.)
 					for _, e in __acx.ipairs(w.doc.rules) do
-						if w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] " then
+						if not on_top[e] and (w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] ") then
 							doc.rules[#doc.rules + 1] = e
 						end
 					end
@@ -378,7 +431,8 @@ function DO.create(args)
 			B.keep({ name = "LootProfile", value = name })
 			W = nil
 			return string.format("%s %s with %d gear rules%s, and in use", name, there and "rebuilt" or "made", made,
-				#doc.rules > made and string.format(" before your %d usual ones", #doc.rules - made) or "")
+				(ticked > 0 and string.format(" below your %d Always and Never Loot rules", ticked) or "")
+				.. (#doc.rules > made + ticked and string.format(" before your %d usual ones", #doc.rules - made - ticked) or ""))
 		end)
 		job.done, job.ok = true, ok
 		job.said = ok and said or (string.gsub(tostring(said), "^[^:]*:%d+: ", ""))
@@ -428,7 +482,7 @@ function B.info()
 	if w == nil then
 		return { why = "No loot file is chosen" }
 	end
-	local out = { name = w.name, busy = w.busy, why = w.why, note = w.note, changes = w.changes or 0, undo = w.undo ~= nil, ticks = {} }
+	local out = { name = w.name, busy = w.busy, why = w.why, note = w.note, changes = w.changes or 0, undo = w.undo ~= nil, ticks = {}, rev = B.rev }
 	if w.doc ~= nil then
 		out.count = #w.doc.rules
 		for _, e in __acx.ipairs(w.doc.rules) do

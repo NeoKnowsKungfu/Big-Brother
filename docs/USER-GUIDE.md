@@ -541,6 +541,8 @@ Base if needed, and share them.
   casters...), and **words in a name** ("Lorica, Gauntlets"). Its rules sit at the very top of your loot file.
   A cantrip tick leaves an item whose Legendaries are *all* ticked ones; an item that also has a Legendary you
   didn't tick is kept, since it has something you want.
+  Always Loot and Never Loot both read your loot file: a rule of your own that says the same as a tick shows ticked (and
+  changing the tick changes that rule), and the file's other rules are listed at the bottom, to change with **Edit Rules**.
 
 **Mules: what you keep to a mule, your junk salvaged**
 - **Add your mules** by typing a name and pressing **Add**, or by selecting the mule in the game and pressing
