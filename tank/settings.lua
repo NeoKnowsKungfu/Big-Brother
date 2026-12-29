@@ -29,7 +29,7 @@ S.defaults = {
 	-- Which of the monsters of one priority is fought first: 1 the nearest, 2 the one the
 	-- character turns least to face, 3 (VTank's default) by turning within
 	-- TargetSelectAngleRange and by distance beyond it.
-	TargetSelectMethod = 3,
+	TargetSelectMethod = 1, -- (BigBrother: the closest; VTank's 3 turned to one 9 m off with one at your side)
 	TargetSelectAngleRange = 10 / 240, -- VTank publishes no default; this is the plugin's
 	-- Debuffs before attacks: 1 debuffs the target and attacks it (VTank's default), 2 debuffs
 	-- every monster of the target's priority in range first, 3 every monster in range first.
@@ -104,6 +104,7 @@ S.defaults = {
 	BBWatchdog = true, -- Big Brother suspended by Pyreal (over its time budget): reloaded, at most 3 times in 10 minutes
 	BBDebug = false, -- Big Brother's Debug mode: the macro's log is printed to chat only when on
 	BBSlap = false, -- a monster that hits from beyond the fighting range is gone after
+	BBOwnRange = 0, -- your own attack range while Big Brother Mode keeps it shorter (0: it doesn't)
 	BBEssEach = 2, -- essences: this many of each element kept up even at the loot profile's limit on them (0: not)
 	BBEssMax = 0, -- essences: this many of each element carried at most (0: no limit)
 	BBFight = 8,
@@ -394,6 +395,15 @@ end
 S.run_only = {}
 function S.load()
 	local saved = store.character.tank_settings or {}
+	-- (BigBrother, 29 Dec 12:29: closest first. The old default, by turning, was saved with everything else: changed once;
+	-- picked again by the player, it stays.)
+	if store.character.tank_closest ~= true then
+		if saved.TargetSelectMethod == 3 then
+			saved.TargetSelectMethod = 1
+			store.character.tank_settings = saved
+		end
+		store.character.tank_closest = true
+	end
 	S.extra = {}
 	S.run_only = {}
 	for k, v in pairs(S.defaults) do

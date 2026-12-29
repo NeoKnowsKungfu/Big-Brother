@@ -266,7 +266,10 @@ C.on("chat.line", function(e)
 	if os.clock() > hear.till then
 		-- (Typed by you: known by the answer's own first line.)
 		local low = string.lower(text)
-		if string.find(low, "augmentation", 1, true) and string.find(low, ":%s*[\r\n]") or string.find(low, "^[%s%p]*%a*%s?%a*%s?augmentations?[%a ]*:?[%s%p]*$") then
+		-- ("Your augmentation prevents the tides of death...": a death's own words.)
+		if string.find(low, "^%s*your augmentation ") then
+			return
+		elseif string.find(low, "augmentation", 1, true) and string.find(low, ":%s*[\r\n]") or string.find(low, "^[%s%p]*%a*%s?%a*%s?augmentations?[%a ]*:?[%s%p]*$") then
 			hear = { till = os.clock() + 3, perks = string.find(low, "enl", 1, true) ~= nil, off = false, n = 0 }
 			AU.raw = { "(typed)" }
 		else

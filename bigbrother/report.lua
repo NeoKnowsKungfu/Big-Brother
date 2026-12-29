@@ -135,6 +135,8 @@ function Rp.collect()
 	pcall(function() add(require("idle").describe()) end)
 	head("Debuffs")
 	pcall(function() add(require("debuff").describe()) end)
+	head("Big Brother Mode")
+	pcall(function() add(require("guardian").status) end)
 	head("Conquest augmentations: what the server answered")
 	pcall(function()
 		for _, l in ipairs(require("augs").raw or {}) do
@@ -206,6 +208,21 @@ function Rp.collect()
 		add(name .. ": " .. (good and tostring(v) or ("(error) " .. tostring(v))))
 	end
 	try_add("Loot file", function() return require("loot").status() end)
+	try_add("Never Loot", function() return require("loot").never_summary() end)
+	try_add("Loot ticks saved since login", function()
+		local s = require("loot").saves
+		return #s == 0 and "none" or "\n  " .. table.concat(s, "\n  ")
+	end)
+	try_add("Monsters learned", function()
+		local n, l = 0, {}
+		for _, m in pairs(require("bestiary").book or {}) do
+			n = n + 1
+			if #l < 12 then
+				l[#l + 1] = string.format("%s (level %s; %s; %d kills)", m.name, tostring(m.level or "?"), require("bestiary").words(m), m.kills or 0)
+			end
+		end
+		return n .. (n > 0 and "\n  " .. table.concat(l, "\n  ") or "")
+	end)
 	try_add("Meta", function() return require("metas").status() end)
 	try_add("Fellowship", function() return require("fellow").status end)
 	try_add("Buffing others", function() return require("buffs").status end)

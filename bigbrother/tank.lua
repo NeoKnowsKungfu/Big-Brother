@@ -322,7 +322,7 @@ T.PAGES = {
 		{ "DebuffEachFirst", "Debuff first", "pick", { { 1, "the target" }, { 2, "by its priority" }, { 3, "all of them" } } },
 		{ "DebuffPrecastSeconds", "Recast debuffs with (seconds) left", "number", 0, 600, 5 },
 		{ "TargetLock", "Attack the one you select first", "toggle" },
-		{ "TargetSelectMethod", "Pick targets", "pick", { { 1, "nearest" }, { 2, "least turning" }, { 3, "turning, then nearest" } } },
+		{ "TargetSelectMethod", "Pick targets", "pick", { { 1, "closest" }, { 2, "least turning" }, { 3, "turning, then nearest" } } },
 		{ "TargetSelectAngleRange", "By turning, within (m)", "m", 0, 60, 1 },
 		{ "DoJiggle", "Dodge spells", "toggle" },
 		{ "BreakableTurn", "Look again after turning", "toggle" },
@@ -426,6 +426,7 @@ for _, n in pairs(T.HELP) do
 	table.insert(names, n)
 end
 table.insert(names, "BBSlap")
+table.insert(names, "BBOwnRange") -- (none from a Tank before 0.4.4: then it isn't sent)
 table.insert(names, "BBCasterId") -- which staff, of several by one name (Use Selected Wand)
 T.values = {}
 -- More settings to read, for what other parts show.

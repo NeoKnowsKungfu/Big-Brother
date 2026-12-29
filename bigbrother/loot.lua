@@ -260,7 +260,7 @@ X.NEVER_TITLES = { cantrips = "Never: these Legendaries", weapons = "Never: thes
 X.never = { cantrips = {}, weapons = {}, names = "" }
 -- What your clicks change, not in the file yet: { what, key, v } each. What shows is the file's with these on it.
 X.never_changes = {}
-X.own, X.own_ticks, X.own_never = {}, {}, {}
+X.own, X.own_ticks, X.own_never, X.saves = {}, {}, {}, {}
 -- The Legendary cantrips there are to tick: what follows "Legendary " in each, and the words its spells start with.
 -- (The Gear Builder's, and those no build looks for.)
 X.CRAFTS = { { "Alchemy", "Alchemical" }, { "Armor Tinkering", "Armor Tinkering" }, { "Cooking", "Cooking" }, { "Deception", "Deception" },
@@ -745,6 +745,19 @@ local function send_ticks()
 			sets[#sets + 1] = nv
 		end
 		local ok, said = T.ask("bb_loot", { what = "ticks", sets = sets, drop = drop })
+		-- (The last saves, for Collect Logs.)
+		local did = {}
+		for id, on in pairs(sent) do
+			did[#did + 1] = TICKS[id].title .. (on and " on" or " off")
+		end
+		for i = 1, changes do
+			local c = X.never_changes[i]
+			did[#did + 1] = "never " .. tostring(c[2] or c[1]) .. " " .. (c[1] == "names" and c[3] or c[3] and "on" or "off")
+		end
+		X.saves[#X.saves + 1] = string.format("%s %s: %s (%s)", os.date("%H:%M:%S"), tostring(X.info.name), table.concat(did, ", "), tostring(said))
+		if #X.saves > 12 then
+			table.remove(X.saves, 1)
+		end
 		for _ = 1, changes do
 			table.remove(X.never_changes, 1)
 		end

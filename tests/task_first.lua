@@ -17,7 +17,7 @@ local rows
 local M = assert(load(io.open(dir .. "/monsters.lua"):read("a"), "monsters", "t", base))()
 rows = { { name = M.DEFAULT, priority = 1, attack = true, damage = "auto", weapon = "", debuffs = { corrosion = true, destructive = true }, exvuln = "none" } }
 M.rows = function() return rows end; M.save = function(r) rows = r end
-local E = { route = nil, target = nil, attack_reach = function() return 45 end }
+local E = { SWITCH = 3, ON_YOU = 5, route = nil, target = nil, attack_reach = function() return 45 end }
 local IGN = {}
 local env = setmetatable({ E = E, S = { get = function(k) return CFG[k] end, metres = function(k) return CFG[k] or 0 end }, monsters = M, MELEE = 3, FLOOR = 5, ghosts = {}, dead_ids = {}, strikes = {},
 	is_ignored = function(id) return IGN[id] == true end, engage_distance = function() return 45 end, in_sight = function() return true end, before = function(_, a, _, b) return a < b end,

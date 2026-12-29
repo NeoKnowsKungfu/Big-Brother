@@ -326,9 +326,14 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   sight is walked to, through whatever stands between. About 25 m suits a mage; Big Brother warns you when it's
   over 35 m (the slider stops at 60). With **Nav** off, Tank stands its ground: it only fights what it can reach
   from where it stands.
+- **Which one it fights:** the closest. Only these go first: a quest's, kill task's or boss's monster (a higher priority in
+  your Monsters list), the one you select with **Attack the one you select first** on, and Bitch Slap Mode going after one
+  that hit you from out of range. It moves to another once that one is clearly closer (3 m and a quarter nearer). One behind
+  a wall waits for one it can hit. **Pick targets** (Every Other Tank Setting) can pick by turning instead.
 - **Big Brother Mode:** after close calls or deaths it makes Tank safer: heal earlier, pull fewer, stay near
   a fellow, or move to a safer spot. Your own settings come back when you turn it off, or after 45 calm
-  minutes.
+  minutes. Your attack range comes back sooner, once there's been nothing that close to fight for 45 seconds. Whatever hits
+  you from further off is fought anyway, as far as your own range goes.
 - **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.

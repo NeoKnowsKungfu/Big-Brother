@@ -1,3 +1,12 @@
+# 3.8.6: fights what hits you (Big Brother 3.8.6, Tank 0.4.4)
+- Targets: the closest one, always. What goes before it: a quest's, kill task's or boss's monster (its priority in your Monsters list), the one you select when "Attack the one you select first" is on, and Bitch Slap Mode going after one that hit you from out of range.
+- Tank keeps on one until another is clearly closer (3 m and a quarter nearer), then turns to it. Before, it stayed on the one it had with another right beside you, and within 10 m took whichever it turned to least. A monster made vulnerable by a fellow no longer beats a closer one.
+- "Pick targets" (Every Other Tank Setting) is set to closest, once; you can still pick turning.
+- Fixed: standing still, healing and never casting while monsters hit you from further off. With navigation off, Bitch Slap Mode picked the one that hit you, then dropped it as out of reach, over and over.
+- Big Brother Mode's shorter attack range is only for what it starts on. What hits you from further off is fought from where you stand, as far as your own range goes; past that, Bitch Slap Mode (if it's on) runs at it and back, as it says.
+- When Big Brother Mode has pulled your range in and there's nothing that close to fight for 45 seconds, your own range comes back until the next close call. It took 45 calm minutes before.
+- Fixed: a range Big Brother Mode had shortened stayed short after logging out.
+- Collect Logs says what Never Loot holds, which loot ticks were saved and when, Big Brother Mode's state, and the monsters learned.
 # 3.8.5: Never Loot keeps your picks (Big Brother 3.8.5, Tank 0.4.3)
 - Fixed: your Never Loot picks could be wiped from your loot file. When any other loot tick or pet setting was saved before your loot file had been read (just after login), an empty Never Loot was written over yours. Nothing is written over a file that hasn't been read now.
 - Never Loot and Always Loot show what your loot file itself says, not only what was ticked here: a rule of your own that says the same as a tick shows ticked, and every other rule is listed at the bottom of the window.

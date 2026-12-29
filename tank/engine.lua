@@ -351,13 +351,15 @@ function E.attack_reach()
 	return math.max(S.metres("AttackDistance"), MELEE)
 end
 
--- The monster to fight within `range` (the engage distance when not given) that is not being
--- left alone: the highest priority, of those one in a straight line of sight before one behind a
--- wall (a bolt or an arrow would hit the wall, and it is reached the long way round), and then
--- the first by TargetSelectMethod. The current target is kept while it is in range, unless one of
--- higher priority comes, or it has gone out of sight and one of its priority is in sight; with
--- TargetLock, the monster the player selects is fought first, unless one of higher priority is
--- about.
+-- The monster to fight within `range` (the engage distance when not given) that is not being left alone: THE CLOSEST ONE.
+-- (29 Dec 12:29: "BB should be attacking targets that are the closest unless otherwise specified with bitch slap mode, priority
+-- targets in quests or kill tasks, bosses".) What goes before closeness, and nothing else does:
+--   * its priority in the monster list (a quest's, a kill task's, a boss's row), and the monster you select with TargetLock;
+--   * one you can hit from here before one behind a wall (a bolt would hit the wall), unless it's right on you;
+--   * TargetSelectMethod 2 or 3, when the player picks turning over distance.
+-- The one being fought is let go for a closer one once that is SWITCH m, and a quarter, nearer: two the same distance off
+-- aren't swapped at every step.
+E.SWITCH, E.ON_YOU = 3, 5
 -- Back from a death and not yet buffed: only a monster right at hand (one attacking you at the lifestone) is
 -- fought. Nothing is run at until every buff is on. (BigBrother.)
 E.AFTER_DEATH_NEAR = 12
@@ -448,13 +450,13 @@ function E.choose_target(range)
 			free = false
 		end
 		if d ~= nil and d >= min and level and free and not ghosts[o.id] and p >= 0 then
-			local seen = in_sight(o)
+			local seen = d <= E.ON_YOU or in_sight(o)
 			-- In a fellow of the Tank's own (VI2's), a monster one of them has made vulnerable is
-			-- fought first.
+			-- fought first of those about as near.
 			local vuln = peered and E.vulned_by_any(o)
 			if best == nil or p > best_p or (p == best_p and seen and not best_seen)
-				or (p == best_p and seen == best_seen and vuln and not best_vuln)
-				or (p == best_p and seen == best_seen and vuln == best_vuln and before(o, d, best, best_d)) then
+				or (p == best_p and seen == best_seen and vuln ~= best_vuln and math.abs(d - best_d) <= E.SWITCH and vuln)
+				or (p == best_p and seen == best_seen and (vuln == best_vuln or math.abs(d - best_d) > E.SWITCH) and before(o, d, best, best_d)) then
 				best, best_d, best_p, best_seen, best_vuln = o, d, p, seen, vuln
 			end
 			if selected ~= nil and o.id == selected.id then
@@ -466,11 +468,13 @@ function E.choose_target(range)
 	if sel ~= nil and sel_p >= best_p then
 		return sel
 	end
-	-- The current target stays unless a monster of higher priority has come, or it is out of
-	-- sight and one of its priority is in sight.
+	-- The current target stays unless a monster of higher priority has come, one of its priority is clearly closer, or it is
+	-- out of sight and one of its priority is in sight.
 	if current ~= nil and best ~= nil and best.id ~= current.id then
 		local cp = monsters.match(current, E.meta_state).priority or 1
-		if cp > best_p or (cp == best_p and (in_sight(current) or not best_seen)) then
+		local cd = current:distance() or 0
+		local closer = best_seen and cd - best_d >= E.SWITCH and best_d <= cd * 0.75
+		if cp > best_p or (cp == best_p and not closer and (cd <= E.ON_YOU or in_sight(current) or not best_seen)) then
 			return current
 		end
 	end
@@ -2368,7 +2372,8 @@ function E.let_go()
 	return true
 end
 local function fight_step(target)
-	set_state(E.slap ~= nil and E.slap.id == target.id and "Bitch slapping" or "Fighting")
+	local slapped = E.slap ~= nil and E.slap.id == target.id
+	set_state(slapped and not E.slap.stand and "Bitch slapping" or "Fighting")
 	if E.target == nil or E.target.id ~= target.id then
 		if E.fought_last ~= target.id then
 			E.fought_last = target.id
@@ -2420,7 +2425,7 @@ local function fight_step(target)
 	-- and still out of sight, the monster is attacked: the charge decides. Someone standing across
 	-- the line beyond melee distance (a townsperson the charge would run into) is walked round
 	-- first, as a wall is.
-	local reach = math.max(S.metres("AttackDistance"), MELEE)
+	local reach = slapped and E.own_reach() or math.max(S.metres("AttackDistance"), MELEE)
 	local close = d <= MELEE + 1
 	-- Someone in the way stops a charge, not a spell: with a caster in hand it is cast over them. Before, your own
 	-- pet beside a dragon 3 m off had Tank choose the dragon and drop it ten times a second, never casting.
@@ -2435,7 +2440,7 @@ local function fight_step(target)
 		-- Navigation off: not walked to (it was chosen while in reach, and has moved off or behind a wall): left
 		-- for one that can be fought from here, and left 10 s so the next choice isn't this one again at once
 		-- (which held Tank on it, never attacking). (BigBrother.)
-		if not S.get("EnableNav") and not close and not (E.route ~= nil and E.route.kind == "follow") then
+		if not S.get("EnableNav") and not close and not (slapped and S.get("BBSlap")) and not (E.route ~= nil and E.route.kind == "follow") then
 			ignored[target.id] = os.clock() + 10
 			E.note("%s can't be fought from where you stand (%s): another for now", target.name or "a monster",
 				d > reach and "out of reach" or not in_sight(target) and "not in sight" or "someone in the way")
@@ -5007,8 +5012,15 @@ function E.slap_name(text)
 		or string.match(s, "^(.-) %a+ your .- for [%d,]+ points? of ") or string.match(s, "^(.-) %a+ you for [%d,]+ points? ")
 end
 
+-- (29 Dec 12:20, a log: Big Brother Mode had brought the attack range in from 47 m to 20 m, and cows cast at him from 47 m. With
+-- navigation off each was "going after it", then "out of reach", for two minutes: healing, and not a spell cast. One that has
+-- hit you is fought from where you stand as far as your own range goes; past that Bitch Slap Mode runs at it, navigation on
+-- or off: that's what it's for.)
+function E.own_reach()
+	return math.max(S.metres("AttackDistance"), S.metres("BBOwnRange"), MELEE)
+end
 function E.slap_heard(text, kind)
-	if not S.get("BBSlap") or (kind ~= "combat_enemy" and kind ~= "magic" and kind ~= "combat") or not E.running or E.paused or E.buff_only
+	if not S.get("BBSlap") and E.own_reach() <= E.attack_reach() or (kind ~= "combat_enemy" and kind ~= "magic" and kind ~= "combat") or not E.running or E.paused or E.buff_only
 		or not S.get("EnableCombat") or E.slap ~= nil or os.clock() - (E.slap_at or -100) < 0.5 or in_portal_space() then
 		return
 	end
@@ -5030,11 +5042,16 @@ function E.slap_heard(text, kind)
 			end
 		end
 	end
-	if best ~= nil then
+	-- (From where you stand: only with nothing closer to fight.)
+	local stand = best ~= nil and best_d <= E.own_reach()
+	if stand and E.choose_target() ~= nil then
+		return
+	end
+	if best ~= nil and (stand or S.get("BBSlap")) then
 		local p = game.player.position
-		E.slap = { id = best.id, name = name, at = os.clock() }
+		E.slap = { id = best.id, name = name, at = os.clock(), stand = stand or nil }
 		E.slap_home = E.slap_home or (p ~= nil and { place = { cell = p.cell, x = p.x, y = p.y, z = p.z }, tries = 0 }) or nil
-		E.note("%s hit from %.0f m away: going after it", name, best_d)
+		E.note(stand and "%s hit from %.0f m away: fighting it from here" or "%s hit from %.0f m away: going after it", name, best_d)
 	end
 end
 
@@ -5053,11 +5070,11 @@ function E.slap_step()
 	local home = E.slap_home
 	if home == nil then
 		return false
-	elseif not S.get("BBSlap") or not S.get("EnableCombat") or not E.can("combat") or not E.can("nav") or E.follow_first("BBFight") then
+	elseif not S.get("BBSlap") and not (E.slap ~= nil and E.slap.stand) or not S.get("EnableCombat") or not E.can("combat") or not E.can("nav") or E.follow_first("BBFight") then
 		E.slap, E.slap_home = nil, nil
 		return false
 	end
-	local near = E.choose_target(E.SLAP.hand)
+	local near = E.choose_target(not (E.slap ~= nil and E.slap.stand) and E.SLAP.hand or nil)
 	if near ~= nil and (E.slap == nil or near.id ~= E.slap.id) then
 		fight_step(near)
 		return true

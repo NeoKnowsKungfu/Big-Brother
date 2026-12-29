@@ -17,7 +17,7 @@ local LEVELS = {
 	{ calls = 3, set = { ["Recharge-Norm-HitP"] = 75, ["Recharge-NoTarg-HitP"] = 95, ApproachDistance = 10 / 240, AttackDistance = 30 / 240 },
 		words = "heal at 75%, run at monsters only within 10 m and attack only within 30 m, so fewer come at once" },
 	{ calls = 5, set = { ["Recharge-Norm-HitP"] = 85, ["Recharge-NoTarg-HitP"] = 100, ApproachDistance = 5 / 240, AttackDistance = 20 / 240 },
-		words = "heal at 85%, pull only what's within 5 m, and fight from at most 20 m" },
+		words = "heal at 85%, pull only what's within 5 m, and go for nothing past 20 m unless it hits you" },
 }
 
 local calls, deaths = {}, {}
@@ -47,6 +47,15 @@ local function remember(name)
 		C.S.bb_mode_saved[name] = T.values[name]
 	end
 end
+-- Tank told your own range while it's kept shorter, so what hits you from further off is still answered.
+local function own_range()
+	if T.values.BBOwnRange ~= nil then
+		local own = tonumber((C.S.bb_mode_saved or {}).AttackDistance) or 0
+		if tonumber(T.values.BBOwnRange) ~= own then
+			T.set("BBOwnRange", own)
+		end
+	end
+end
 local function apply(level)
 	local l = LEVELS[level]
 	for name, v in pairs(l.set) do
@@ -59,6 +68,7 @@ local function apply(level)
 		end
 	end
 	GD.level = level
+	own_range()
 	C.save()
 	C.say("Big Brother Mode: %d close calls lately. Playing safer: %s.", #recent(calls, WINDOW), l.words)
 end
@@ -68,10 +78,40 @@ function GD.restore(quiet)
 	end
 	C.S.bb_mode_saved = nil
 	GD.level = 0
+	own_range()
 	C.save()
 	if not quiet then
 		C.say("Big Brother Mode: your own vitals and ranges are back.")
 	end
+end
+
+-- Kept close with nothing that close to fight: your own ranges come back (the healing stays early), until the next close call.
+-- (29 Dec 12:25: idle for a minute and a half with cows 34 m off, "fights within 20 m", and 45 calm minutes to go.)
+GD.IDLE = 45
+local bored = nil
+function GD.ease(frac)
+	local kept = C.S.bb_mode_saved
+	local own = kept and tonumber(kept.AttackDistance)
+	local near = C.tank.mode == "hunting" and tonumber(string.match(tostring(C.tank.why_not or ""), "^Nearest monster is (%d+) m away; fights within")) or nil
+	if own == nil or near == nil or near > own * 240 or frac < 0.9 or C.job ~= nil then
+		bored = nil
+		return
+	end
+	bored = bored or now()
+	if now() - bored < GD.IDLE then
+		return
+	end
+	bored = nil
+	for _, name in ipairs({ "AttackDistance", "ApproachDistance" }) do
+		if kept[name] ~= nil then
+			T.set(name, kept[name])
+			kept[name] = nil
+		end
+	end
+	GD.level = math.min(GD.level, 1)
+	own_range()
+	C.save()
+	C.info("Big Brother Mode: nothing to fight that close, and you're healthy: your own range (%d m) is back until the next close call.", math.floor(own * 240 + 0.5))
 end
 
 -- The nearest fellow, within 60 m: their name, or nil.
@@ -206,6 +246,11 @@ function GD.tick()
 	elseif frac >= CLOSE + 0.1 then
 		below = false
 	end
+	-- (Left over from before you logged out: it was never put back.)
+	if GD.level == 0 and C.S.bb_mode_saved ~= nil and next(C.S.bb_mode_saved) ~= nil and C.tank.controls and T.values.AttackDistance ~= nil then
+		GD.restore()
+	end
+	GD.ease(frac)
 	if GD.level > 0 and now() - last_call > CALM then
 		C.info("Big Brother Mode: calm for %d minutes.", math.floor(CALM / 60))
 		GD.restore()
