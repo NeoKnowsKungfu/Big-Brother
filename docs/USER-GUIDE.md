@@ -213,9 +213,21 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 
 **Session** (Home > Combat and Earnings, `/bb session`): **Combat**, what you deal and take monster by monster (click one for
 the kinds of damage); **Earnings**, what you make an hour, now and at each hunting spot; **Kill Tasks**, their pace and time left.
-**Void Timers** (Home): your void spells left on the target, with Conquest's longer times. **Nearby** (Nav, `/bb nearby`):
+**Timers** (Home, `/bb timers`): your void spells left on the target, with Conquest's longer times, and what's left on you of
+buffs, rare gems, drinks and surges. **Nearby** (Nav, `/bb nearby`):
 everything around you by name. **Collections** (Quests, `/bb collections`): markers, titles, recalls, Facility Hub, flagging
 quests and skill credits, what you have and the way to the rest (press Read My Quests first).
+
+**Trade Browser** (Loot > Trading, `/bb trade`): everything the other side of a trade shows, a line each, with what your loot
+profile says of it; type words to search. With a trade bot (CyTrader), click an item for its price in points and MMDs. **Buy**
+asks the bot for it, waits until that alone is on its side, and puts your notes in; **Withdraw What I'm Short** takes them from
+the bank. You always press Trade yourself.
+
+**Server Lists** (Home, or Fellow > Pick One, `/bb lists`): the fellowships looking for members, with Ask to Join, and the
+leaderboards. **Cantrips I Wear** (Progression > Gear Builder, `/bb cantrips`): the best of each, and what's worn twice.
+
+**Keep a log of my chat** (Settings > Chat, off until you turn it on): 14 days, in Big Brother's data folder under `chat`. It
+stays on your PC and is never in Collect Logs.
 
 **Chat** (Settings > Chat): hide kill-task counts, banked luminance, or lines with words you choose (never a tell); and
 triggers: when a line has your words, pop up a message, stop hunting, go to the Marketplace or type a command. Other players'
@@ -751,6 +763,10 @@ Five tabs of their own:
     thing it suggests is to kill (or dispel) that caster first.
   - **Monsters Around Me:** the same for every monster near you. Use it in a place Big Brother has no figures for
     (Conquest's own dungeons and creatures, like a treasure vault): go in a little way and press it.
+    It examines each one and keeps its level and health, for all your characters; what it hits you with, what your
+    blows do to it and where it lives is added as you fight. The game tells no more of a creature than that, so one
+    only Conquest has is rated from your fights: after 15 blows at you, or 10 kills. **Save Monster List** puts it all
+    in a file (monsters-learned.txt, in Big Brother's data folder), with nothing of you in it.
   - **Where Should I Fight?:** Conquest's own hunting places first (from the ConQUESTS guide): the hardest you
     qualify for at the top, then the ones you still need a level or an enlightenment for, with what each pays an
     hour and which are UCM dungeons. Then every dungeon in the game's data whose monsters are all Easy or OK for

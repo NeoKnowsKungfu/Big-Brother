@@ -43,8 +43,12 @@ function P.tick()
 	if to ~= nil and (to ~= to or to >= 1e15) then
 		to = nil
 	end
-	if to == nil then
-		to = P.past_275(tonumber(game.player.level), tonumber(xp.total))
+	-- (29 Dec 11:58: at 276 the game gives next to nothing left, not nothing at all: "next level in 0m".)
+	local own = P.past_275(tonumber(game.player.level), tonumber(xp.total))
+	if own ~= nil then
+		to = own
+	elseif (tonumber(game.player.level) or 0) >= 275 or to ~= nil and to <= 0 then
+		to = nil
 	end
 	P.xp = { level = game.player.level, rate = rate, earned = xp.total - start.xp, to_level = to,
 		unassigned = xp.unassigned, seconds = rate > 0 and to and to / rate * 3600 or nil }
@@ -62,8 +66,9 @@ function P.past_275(level, total)
 	if need == nil or total == nil then
 		return nil
 	end
-	-- (Already past it: this isn't a world that goes by these figures.)
-	return need > total and need - total or nil
+	-- (Your total isn't between this level's and the next's: this isn't a world that goes by these figures.)
+	local from = level == 275 and 191226310247 or P.LEVELS[level]
+	return total >= from and need > total and need - total or nil
 end
 
 function P.short(n)

@@ -9,6 +9,7 @@
 -- armor (66.7 / (66.7 + armor level against its kind)), protections and resistance augmentations. Damage ratings
 -- and damage resistance ratings aren't something Pyreal reads, so they're left out of yours.
 local C = require("core")
+local BE = require("bestiary")
 local R = {}
 
 -- Damage kinds: their bit in the data, their words, and the armor profile's float (0x0A000000 + n).
@@ -30,6 +31,7 @@ R.PARTS = {
 R.VERDICTS = { [0] = "Easy", [1] = "OK", [2] = "Tough", [3] = "Too hard" }
 -- Enough of a monster's blows seen on Conquest to count them over the estimate.
 R.SEEN_ENOUGH = 15
+R.KILLS_ENOUGH = 10
 R.SEEN_MAX = 400
 
 -- ACE's chance a skill beats a difficulty.
@@ -125,7 +127,8 @@ function R.monster(name)
 			best = m
 		end
 	end
-	return best
+	-- (What the server itself said of it goes over that; one retail never had is known only by it.)
+	return BE.over(name, best)
 end
 
 -- You --------------------------------------------------------------------------------------------------------
@@ -321,7 +324,7 @@ local function seen_of(name)
 		if n >= R.SEEN_MAX then
 			return nil
 		end
-		s = { blows = 0, evaded = 0, sum = 0, most = 0, spells = 0, resisted = 0, spell_most = 0, hits = 0, misses = 0 }
+		s = { blows = 0, evaded = 0, sum = 0, most = 0, spells = 0, resisted = 0, spell_most = 0, hits = 0, misses = 0, kills = 0 }
 		book[k] = s
 	end
 	R.seen_dirty = true
@@ -345,6 +348,7 @@ function R.on_damage(e)
 		end
 	elseif e.side == "dealt" then
 		s.hits = s.hits + 1
+		s.cast = (s.cast or 0) + (e.spell ~= nil and 1 or 0)
 	end
 end
 function R.on_evaded(e)
@@ -359,17 +363,26 @@ function R.on_evaded(e)
 	end
 end
 function R.on_resisted(e)
-	local s = e and e.name and e.side == "taken" and seen_of(e.name)
-	if s then
+	local s = e and e.name and seen_of(e.name)
+	if s and e.side == "taken" then
 		s.spells, s.resisted = s.spells + 1, s.resisted + 1
+	elseif s and e.side == "dealt" then
+		s.unhurt = (s.unhurt or 0) + 1
 	end
 end
+C.on("combat.kill", function(e)
+	local s = e.own == true and e.name ~= nil and seen_of(e.name)
+	if s then
+		s.kills = (s.kills or 0) + 1
+	end
+end)
 C.on("combat.damage", R.on_damage)
 C.on("combat.evaded", R.on_evaded)
 C.on("combat.resisted", R.on_resisted)
 -- Written back now and then (a store hands back copies: a change counts once written).
 R.saved_at = 0
 function R.tick()
+	BE.tick()
 	if R.seen_dirty and os.clock() - R.saved_at > 30 then
 		R.seen_dirty, R.saved_at = false, os.clock()
 		pcall(function() store.character.bigbrother_seen = R.seen end)
@@ -411,7 +424,18 @@ function R.vs(m, me)
 	r.big, r.big_kind = big, big_kind
 	-- What Conquest showed.
 	local s = R.seen_book()[low(m.name)]
-	if s ~= nil and s.blows >= R.SEEN_ENOUGH then
+	-- (One known only from fighting it: judged by your fights alone, once there are enough, or not at all.)
+	local fought = s ~= nil and (s.blows + s.spells >= R.SEEN_ENOUGH or (s.kills or 0) >= R.KILLS_ENOUGH)
+	if m.learned ~= nil and not fought then
+		r.why[1] = BE.words(m.learned)
+		r.why[2] = string.format("too few fights with it to say (%d of %d blows at you, %d of %d kills)", s and s.blows + s.spells or 0, R.SEEN_ENOUGH, s and s.kills or 0, R.KILLS_ENOUGH)
+		if r.why[1] == "" then
+			table.remove(r.why, 1)
+		end
+		r.big, r.rate = 0, nil
+		return r
+	end
+	if s ~= nil and (s.blows >= R.SEEN_ENOUGH or m.learned ~= nil and s.blows > 0) then
 		r.seen = s
 		r.hit_you = (s.blows - s.evaded) / s.blows
 		local landed = s.blows - s.evaded
@@ -430,7 +454,12 @@ function R.vs(m, me)
 		else
 			r.you_hit = R.chance(a.value, m.melee_d)
 		end
-		if s ~= nil and (s.hits + s.misses) >= R.SEEN_ENOUGH and a.role ~= "magic" then
+		if m.learned ~= nil then
+			-- (Its defenses aren't told: only how yours went.)
+			local hit = a.role == "magic" and (s.cast or 0) or s.hits - (s.cast or 0)
+			local all = hit + (a.role == "magic" and (s.unhurt or 0) or s.misses)
+			r.you_hit = all >= R.SEEN_ENOUGH and hit / all or nil
+		elseif s ~= nil and (s.hits + s.misses) >= R.SEEN_ENOUGH and a.role ~= "magic" then
 			r.you_hit = s.hits / (s.hits + s.misses)
 		end
 	end
@@ -454,6 +483,9 @@ function R.vs(m, me)
 			spell_big = math.max(spell_big, s.spell_most)
 		end
 	end
+	if m.learned ~= nil and s.spells > 0 then
+		r.lands, spell_big = (s.spells - s.resisted) / s.spells, s.spell_most
+	end
 	r.spell, r.spell_name = spell_big, spell_name
 	-- The verdict.
 	local hp = me.health
@@ -473,7 +505,7 @@ function R.vs(m, me)
 		r.rate = math.max(r.rate, score(spell_big / hp, spell_big * r.lands * 0.3 / hp, nil))
 	end
 	-- Why, in a few words.
-	if atk > 0 then
+	if atk > 0 or r.seen then
 		r.why[#r.why + 1] = string.format("hits you %s", pct(r.hit_you))
 	end
 	if r.big > 0 then
@@ -483,12 +515,18 @@ function R.vs(m, me)
 	if r.you_hit ~= nil then
 		r.why[#r.why + 1] = string.format("you hit it %s", pct(r.you_hit))
 	end
-	if caster > 0 then
+	if caster > 0 or r.lands ~= nil then
 		r.why[#r.why + 1] = string.format("its spells land %s%s", pct(r.lands),
 			spell_big > 0 and string.format(" (%s ~%d)", string.gsub(spell_name or "spell", "^Incantation of ", ""), math.floor(spell_big + 0.5)) or "")
 	end
 	if r.seen then
 		r.why[#r.why + 1] = string.format("seen on Conquest: %d blows, biggest %d", r.seen.blows, r.seen.most)
+	end
+	if m.learned ~= nil then
+		r.why[#r.why + 1] = string.format("%d kills; %s", s.kills or 0, BE.words(m.learned))
+		r.fix = {}
+	elseif m.changed then
+		r.why[#r.why + 1] = string.format("level and health are Conquest's own (health %d)", m.health)
 	end
 	-- What would help most.
 	if atk > 0 and r.hit_you > 0.5 then
@@ -501,7 +539,7 @@ function R.vs(m, me)
 		r.fix[#r.fix + 1] = { r.big / hp, string.format("%s armor (weakest on your %s; banes on that armor) and %s", big_kind,
 			big_part or "?", words) }
 	end
-	if r.you_hit ~= nil and r.you_hit < 0.75 and a ~= nil then
+	if r.you_hit ~= nil and r.you_hit < 0.75 and a ~= nil and m.learned == nil then
 		local need = a.role == "magic" and (m.magic_d + math.log(3) / 0.07) or ((a.role == "missile" and m.missile_d or m.melee_d) + math.log(3) / 0.03)
 		r.fix[#r.fix + 1] = { 0.75 - r.you_hit, string.format("+%d %s (%d) to hit it 75%%", math.ceil(need - a.value), a.name, a.value) }
 	end
@@ -563,22 +601,27 @@ function R.find(words)
 	local hex = string.match(w, "^0x(%x%x%x%x)") or string.match(w, "^(%x%x%x%x)$")
 	if hex ~= nil and R.areas[string.upper(hex)] ~= nil then
 		local a = R.areas[string.upper(hex)]
-		return a.mons, a.name ~= "" and a.name or ("landblock " .. a.lb)
+		return R.with_met(a), a.name ~= "" and a.name or ("landblock " .. a.lb)
 	end
 	for _, a in ipairs(R.area_list) do
 		if low(a.name) == w then
-			return a.mons, a.name
+			return R.with_met(a), a.name
 		end
 	end
 	for _, a in ipairs(R.area_list) do
 		if a.name ~= "" and string.find(low(a.name), w, 1, true) then
-			return a.mons, a.name
+			return R.with_met(a), a.name
 		end
 	end
 	-- A monster.
 	local m = R.monster(words)
 	if m ~= nil then
 		return { m }, m.name
+	end
+	for k, l in pairs(BE.book or {}) do
+		if string.find(k, w, 1, true) then
+			return { R.monster(l.name) }, l.name
+		end
 	end
 	for k, list in pairs(R.by_name) do
 		C.breathe(1)
@@ -612,16 +655,36 @@ function R.script_monsters(name)
 	end
 	return out
 end
--- The monsters around you (by name, strongest of the name), and the names Big Brother has no figures for.
+-- A place's monsters, those you've met there that the data doesn't have among them.
+function R.with_met(a)
+	local out, has = {}, {}
+	for i, m in ipairs(a.mons) do
+		out[i] = m
+		has[low(m.name)] = true
+	end
+	for _, m in ipairs(BE.at(a.lb, has)) do
+		out[#out + 1] = m
+	end
+	return out
+end
+-- The monsters around you, by name, each examined (what the server says of it is kept), and the names nothing is known of.
+R.LOOK = 25 -- (the most examined at a press)
 function R.around(within)
-	local out, unknown, seen = {}, {}, {}
-	local ok, list = pcall(function() return game.world:find{ monster = true, within = within or 80 } end)
+	local out, unknown, seen, looked = {}, {}, {}, 0
+	local ok, list = pcall(function() return game.world:find{ monster = true, within = within or 80, sort = "distance" } end)
 	for _, o in ipairs(ok and list or {}) do
 		C.breathe(1)
 		local n = o.name
 		if n ~= nil and not seen[n] then
 			seen[n] = true
-			local m = (o.wcid and R.mons[o.wcid]) or R.monster(n)
+			if looked < R.LOOK then
+				looked = looked + 1
+				pcall(BE.examine, o)
+			end
+			local m = BE.over(n, o.wcid and R.mons[o.wcid] or nil)
+			if m == nil or m.learned ~= nil then
+				m = R.monster(n) or m
+			end
 			if m ~= nil then
 				out[#out + 1] = m
 			else
@@ -684,13 +747,14 @@ end
 function R.check(mons, title, unknown)
 	local me = R.me()
 	local hurt, by = R.debuffed(me, mons)
-	local rows, rate, by_name = {}, 0, {}
+	-- (rate: nil while nothing there can be judged. 29 Dec 12:03: three unknown monsters were "Easy for you".)
+	local rows, rate, by_name, unsure = {}, nil, {}, #(unknown or {})
 	for _, m in ipairs(mons) do
 		C.breathe(3)
 		local r = R.vs(m, me)
 		if hurt ~= nil then
 			local r2 = R.vs(m, hurt)
-			if r2.rate > r.rate or r2.big > r.big * 1.25 then
+			if r.rate ~= nil and m.learned == nil and (r2.rate > r.rate or r2.big > r.big * 1.25) then
 				r2.why[#r2.why + 1] = "with " .. by[1].who .. "'s " .. by[1].spell .. " on you"
 				r2.debuffed = true
 				r = r2
@@ -701,14 +765,18 @@ function R.check(mons, title, unknown)
 		if had == nil then
 			by_name[m.name] = #rows + 1
 			rows[#rows + 1] = r
-		elseif r.rate > rows[had].rate or (r.rate == rows[had].rate and r.big > rows[had].big) then
+		elseif (r.rate or -1) > (rows[had].rate or -1) or (r.rate == rows[had].rate and r.big > rows[had].big) then
 			rows[had] = r
 		end
-		rate = math.max(rate, r.rate)
+		if r.rate ~= nil then
+			rate = math.max(rate or 0, r.rate)
+		else
+			unsure = unsure + 1
+		end
 	end
 	table.sort(rows, function(x, y)
 		if x.rate ~= y.rate then
-			return x.rate > y.rate
+			return (x.rate or -1) > (y.rate or -1)
 		end
 		return x.m.level > y.m.level
 	end)
@@ -725,7 +793,7 @@ function R.check(mons, title, unknown)
 			by[1].who, table.concat(names, " and "), pct(by[1].lands), me.magic_d)
 	end
 	for _, r in ipairs(rows) do
-		if r.rate >= 2 then
+		if (r.rate or 0) >= 2 then
 			for _, f in ipairs(r.fix) do
 				if not have[f[2]] and #fixes < 4 then
 					have[f[2]] = true
@@ -734,7 +802,7 @@ function R.check(mons, title, unknown)
 			end
 		end
 	end
-	R.last = { title = title, rate = rate, rows = rows, fixes = fixes, unknown = unknown or {}, me = me }
+	R.last = { title = title, rate = rate, rows = rows, fixes = fixes, unknown = unknown or {}, me = me, unsure = unsure }
 	R.changed = true
 	return R.last
 end
@@ -878,8 +946,9 @@ function R.head(c)
 	local me = c.me
 	local armor = me.armor and string.format("armor read from %d piece%s", me.armor.pieces, me.armor.pieces == 1 and "" or "s")
 		or "armor not read yet (press Read My Armor)"
-	return string.format("%s: %s for you (level %d, health %d, Melee D %d, Missile D %d, Magic D %d; %s).", c.title,
-		R.VERDICTS[c.rate], me.level, me.health, me.melee_d, me.missile_d, me.magic_d, armor)
+	local said = c.rate == nil and "can't say yet" or R.VERDICTS[c.rate] .. " for you" .. ((c.unsure or 0) > 0 and string.format(", but %d can't be judged yet", c.unsure) or "")
+	return string.format("%s: %s (level %d, health %d, Melee D %d, Missile D %d, Magic D %d; %s).", c.title,
+		said, me.level, me.health, me.melee_d, me.missile_d, me.magic_d, armor)
 end
 
 return R

@@ -54,6 +54,53 @@ function VT.left(id)
 	return out
 end
 
+-- What else is running on you: { what, soonest to end (s), how many }. (The rares', drinks', pages' and mansion's spell numbers
+-- are Oracle of Dereth's.)
+VT.RARES = { { 3679, 3744 }, { 4131, 4142 }, { 4208, 4208 }, { 4221, 4221 }, { 5023, 5023 }, { 5025, 5026 }, { 5435, 5436 }, { 5903, 5912 } }
+local function set(...)
+	local out = {}
+	for _, x in ipairs({ ... }) do
+		out[x] = true
+	end
+	return out
+end
+VT.GROUPS = {
+	{ "Rare gems", function(id) for _, r in ipairs(VT.RARES) do if id >= r[1] and id <= r[2] then return true end end return false end },
+	{ "Drinks", set(3531, 3533, 3862, 3864, 3530, 3863) }, { "Pages of Salt and Ash", set(3869) },
+	{ "Mansion blessings", set(3896, 3894, 3897, 3895, 6146, 4099, 4025, 3323, 3324, 3325, 3237, 3831, 3830, 2995, 2993, 2997, 3829, 3977, 3978, 3979) },
+	{ "Surge of Destruction", set(5204) }, { "Surge of Regeneration", set(5208) }, { "Surge of Protection", set(5206) }, { "Cloaked in Skill", set(5753) } }
+function VT.effects()
+	local out, buffs = {}, { "Buffs", nil, 0 }
+	for i, g in ipairs(VT.GROUPS) do
+		out[i] = { g[1], nil, 0 }
+	end
+	for _, e in ipairs(game.player.enchantments or {}) do
+		local id, left = tonumber(e.spell) or 0, tonumber(e.remaining)
+		if left ~= nil and left > 0 then
+			local hit = nil
+			for i, g in ipairs(VT.GROUPS) do
+				if type(g[2]) == "function" and g[2](id) or type(g[2]) == "table" and g[2][id] then
+					hit = out[i]
+					break
+				end
+			end
+			-- (A buff: one that helps and was given for long.)
+			if hit == nil and e.beneficial == true and left > 60 then
+				hit = buffs
+			end
+			if hit ~= nil then
+				hit[2], hit[3] = math.min(hit[2] or left, left), hit[3] + 1
+			end
+		end
+	end
+	table.insert(out, 1, buffs)
+	return out
+end
+function VT.clock(s)
+	s = math.floor(s)
+	return s >= 3600 and string.format("%d:%02d:%02d", math.floor(s / 3600), math.floor(s / 60) % 60, s % 60) or string.format("%d:%02d", math.floor(s / 60), s % 60)
+end
+
 local win, words = nil, {}
 local function put(id, text, color)
 	if words[id] ~= text then
@@ -67,9 +114,15 @@ end
 function VT.open()
 	if win == nil then
 		words = {}
-		win = C.ui_window{ id = "voidtime", title = "Void Timers", width = 34, height = 9, resizable = true,
-			ui.label{ id = "vt_who", text = "Select a monster", color = "#8FC7F0" },
-			ui.label{ id = "vt_1", text = "" }, ui.label{ id = "vt_2", text = "" }, ui.label{ id = "vt_3", text = "" } }
+		local kids = { id = "voidtime", title = "Timers", width = 40, height = 18, resizable = true, ui.label{ id = "vt_who", text = "Select a monster", color = "#8FC7F0" } }
+		for i = 1, 3 do
+			kids[#kids + 1] = ui.label{ id = "vt_" .. i, text = "" }
+		end
+		kids[#kids + 1] = ui.label{ text = "On you", color = "#8FC7F0" }
+		for i = 1, #VT.GROUPS + 1 do
+			kids[#kids + 1] = ui.label{ id = "vt_e" .. i, text = "" }
+		end
+		win = C.ui_window(kids)
 	end
 	win:show()
 end
@@ -97,6 +150,10 @@ function VT.tick()
 	local left = o ~= nil and VT.left(o.id) or {}
 	for i, k in ipairs(VT.KINDS) do
 		put("vt_" .. i, k .. ": " .. (left[k] and (left[k] .. " s") or "not on it"), left[k] == nil and "#A8A29A" or left[k] <= 4 and "#E08A7A" or "#9BD49B")
+	end
+	for i, x in ipairs(VT.effects()) do
+		put("vt_e" .. i, x[1] .. ": " .. (x[2] and (VT.clock(x[2]) .. (x[3] > 1 and string.format(" (%d)", x[3]) or "")) or "-"),
+			x[2] == nil and "#A8A29A" or x[2] < 60 and "#E08A7A" or "#9BD49B")
 	end
 end
 return VT

@@ -350,7 +350,7 @@ local PAGES = {
 				{ "fellow_now", "LFG" }, { "body_go2", "Recover Body" }, { "open_portable", "Lil Brother" }),
 			buttons({ "update_check", "Check for Updates" })),
 		box("This session", label("home_xp"), label("home_run"),
-			buttons({ "ses_open", "Combat and Earnings" }, { "vt_open", "Void Timers" })),
+			buttons({ "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" })),
 		box("Supplies", label("home_stock"), label("home_marks", DIM)),
 		box("What Big Brother is doing", label("home_restock"), label("home_bank"), label("home_fellow"), label("home_buffs"), label("home_daily")),
 		box("Progress",
@@ -474,6 +474,8 @@ local PAGES = {
 				ui.row{ ui.button{ id = "lq_open", text = "Open Always Loot" }, label("lq_summary", DIM) },
 				ui.row{ ui.button{ id = "nv_open", text = "Open Never Loot" }, label("nv_summary", DIM) }),
 		}
+		table.insert(page, box("Trading", ui.row{ ui.button{ id = "trade_open", text = "Trade Browser" },
+			ui.label{ text = "All a trade bot offers, to search; its price for one, and your notes put in.", color = DIM, grow = 1 } }))
 		table.insert(page, box("Your pack", tank("pack")))
 		table.insert(page, box("Mules: what you keep to a mule, your junk salvaged",
 			ui.row{ ui.input{ id = "mule_name", text = "Mule's name", value = "", grow = 1 }, ui.button{ id = "mule_add", text = "Add" },
@@ -516,7 +518,7 @@ local PAGES = {
 			box("LFG",
 				label("fellow_status", DIM),
 				ui.row{ ui.input{ id = "fellow_keyword", text = "Fellowship name has", value = C.S.fellow_keyword, grow = 1 },
-					ui.button{ id = "fellow_now2", text = "Find and Join" }, ui.button{ id = "fellow_list", text = "List Groups" } },
+					ui.button{ id = "fellow_now2", text = "Find and Join" }, ui.button{ id = "fellow_list", text = "List Groups" }, ui.button{ id = "bd_open2", text = "Pick One" } },
 				ui.list{ id = "fellow_lines", columns = { { title = "What the server said", grow = 1 } }, rows = {}, height = 6 },
 				ui.toggle{ id = "fellow_auto", text = "Rejoin by itself", value = C.S.fellow_auto },
 				hint("Needs Character Options > Automatically Accept Fellowship Requests.")),
@@ -751,7 +753,7 @@ local PAGES = {
 				ui.label{ text = "Your defenses, health, armor and protections against a place's, a quest's or a loop's monsters; and where you could fight.", color = DIM },
 				ui.row{ ui.input{ id = "rd_find", text = "Check", value = SUP.rd_find or "", placeholder = "a place, quest, loop or monster: Coin run, Tusker Honeycombs", grow = 1 },
 					ui.button{ id = "rd_check", text = "Check" } },
-				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }, { "rd_go", "Go There" }),
+				buttons({ "rd_around", "Monsters Around Me" }, { "rd_where", "Where Should I Fight?" }, { "rd_armor", "Read My Armor" }, { "rd_go", "Go There" }, { "rd_book", "Save Monster List" }),
 				ui.row{ ui.choice{ id = "rd_spot", text = "Spot", options = { "-" }, value = "-", grow = 1 },
 					ui.button{ id = "rd_spot_go", text = "Hunt This Spot" }, ui.button{ id = "rd_spot_save", text = "Save Spot Here" } },
 				label("rd_head", ACCENT),
@@ -767,6 +769,8 @@ local PAGES = {
 					ui.toggle{ id = "pr_save", text = "Sets to a file too", value = C.S.pr_save ~= false } },
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
 					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } },
+				ui.row{ ui.button{ id = "cant_open", text = "Cantrips I Wear" },
+					ui.label{ text = "The best you wear of each, and what's worn twice for nothing.", color = DIM, grow = 1 } },
 				ui.row{ ui.button{ id = "scan_open", text = "Item Scan (trade bots)" },
 					ui.label{ text = "Looks through a trade bot's, a chest's or a vendor's items for what your build wants.", color = DIM, grow = 1 } },
 				ui.row{ ui.button{ id = "sifter_open", text = "Loot Sifter" },
@@ -2193,16 +2197,16 @@ function SUP.rd_refresh()
 		local c = SUP.RD.last
 		head = head or SUP.RD.head(c)
 		for _, r in ipairs(c.rows) do
-			rows[#rows + 1] = { r.m.name, tostring(r.m.level), { text = SUP.RD.VERDICTS[r.rate], color = COL[r.rate] }, table.concat(r.why, "; ") }
+			rows[#rows + 1] = { r.m.name, (r.m.level or 0) > 0 and tostring(r.m.level) or "?", { text = r.rate and SUP.RD.VERDICTS[r.rate] or "Not known yet", color = COL[r.rate or -1] }, table.concat(r.why, "; ") }
 		end
 		for _, n in ipairs(c.unknown) do
-			rows[#rows + 1] = { n, "?", "?", "not in Big Brother's data (a Conquest creature, or changed)" }
+			rows[#rows + 1] = { n, "?", "?", "couldn't be examined: get closer and press Monsters Around Me again" }
 		end
 		for _, f in ipairs(c.fixes) do
 			fix[#fix + 1] = { f }
 		end
 		if #fix == 0 then
-			fix[1] = { c.rate <= 1 and "Nothing stands out: you're ready for it." or "See each monster's Why." }
+			fix[1] = { c.rate == nil and "Fight a few of them, then press Monsters Around Me again: Big Brother judges them by how it goes." or c.rate <= 1 and "Nothing stands out: you're ready for it." or "See each monster's Why." }
 		end
 	elseif SUP.RD.mode == "where" and SUP.RD.places ~= nil then
 		for i, p in ipairs(SUP.RD.places) do
@@ -3053,6 +3057,10 @@ local ELSEWHERE = {
 	{ "Gear Builder: what to build towards, Make Profile, Check Selected Item, can I use it", "Progression > Gear Builder", function() GB.open() end },
 	{ "Tinkering Guide: salvage, imbues, tinker chance, plan a piece, shopping list, keep salvage", "Progression > Tinkering", function() TW.open() end },
 	{ "Item Scan: trade bots, chests, vendors, examine an item's properties", "Progression > Gear Builder", function() SC.open() end },
+	{ "Trade Browser: search a trade bot's items, prices, points, pay with MMDs", "Loot > Trading", function() require("tradebot").open() end },
+	{ "Server Lists: fellowships looking for members, leaderboards, top", "Home > This session", function() require("boards").open() end },
+	{ "Cantrips I Wear: best of each, duplicates", "Progression > Gear Builder", function() require("boards").cant_open() end },
+	{ "Timers: void spells, rares, drinks, surges, buffs left", "Home > This session", function() require("voidtime").open() end },
 	{ "Loot Sifter: all your gear and your mules' in one list to search and filter", "Progression > Gear Builder", function() SF.open() end },
 	{ "Outfit Suggestions: best gear from worn, packs and mules; pieces worth tinkering", "Progression > Gear Builder", function() OF.open() end },
 	{ "Never Loot: cantrips, weapon types, names never picked up", "Loot > Never Loot", function() SUP.open_never() end },
@@ -3880,6 +3888,7 @@ local CLICKS = {
 	rd_where = function() SUP.rd_run("where") end,
 	rd_armor = function() SUP.rd_run("armor") end,
 	rd_go = function() SUP.rd_go() end,
+	rd_book = function() require("bestiary").save_list() end,
 	rd_spot_go = function() SUP.rd_spot_go() end,
 	rd_spot_save = function()
 		local ok, why = require("spots").save_here()
@@ -5768,6 +5777,14 @@ function SUP.typed(args, words)
 		else
 			require("printout").set(what)
 		end
+	elseif w == "trade" then
+		require("tradebot").open()
+	elseif w == "lists" or w == "top" then
+		require("boards").open()
+	elseif w == "timers" then
+		require("voidtime").open()
+	elseif w == "cantrips" then
+		require("boards").cant_open()
 	elseif w == "session" then
 		require("session").open()
 	elseif w == "nearby" then

@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.3"
+C.VERSION = "3.8.4"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2"
 C.TANK = "com.cyberchrist.tank"
@@ -95,7 +95,7 @@ end
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
 	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "mule_decide", "mule_full", "aug_told", "tink",
 	-- (29 Dec: your augmentation counts were forgotten at each login; and the Chat and Spend XP settings.)
-	"cq_augs", "pr_save", "cf_tasks", "cf_lum", "cf_heal0", "cf_pk", "cf_words", "cf_rules", "xp_weights", "xp_keep",
+	"cq_augs", "pr_save", "cf_tasks", "cf_lum", "cf_heal0", "cf_pk", "cf_words", "cf_rules", "xp_weights", "xp_keep", "chat_log",
 	"pet_mastery",
 	-- (24 Dec: these had no default, so every login dropped them: your loops and where each got to, where the
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,

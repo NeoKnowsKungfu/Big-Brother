@@ -4469,5 +4469,71 @@ local PRx=require("printout");local d1,d2=PRx.pet_score({name="Fire Wisp Essence
 SE.open();CL.open();CL.near_open();VT.open();CL.tick();VT.tick();pump(5);ok(#N("nb_rows","nearby").rows==1 and N("vt_1","voidtime").text:find("Corrosion",1,true),"nearby and the void timers fill in");ok(WIN.session and WIN.collect and WIN.nearby and WIN.voidtime,"their windows open")
 for _,w in ipairs{"session","collect","nearby","voidtime"} do fire("ui.closed",{window=w}) end;CX.S.cq_augs=nil;SE.reset();SE.book=nil
 game.player,game.selection,game.world.get,game.world.find,act.appraise,act.use_on,game.inventory.items,character,act.confirm,magic.spell=opl,osel,oget,ofi,oap,ouse,oinv,och,occ,omf end
+-- 29 Dec 11:58: next level past 275, the Trade Browser, Server Lists, Cantrips I Wear, Timers, the chat log.
+do local TB,BD,CG,VT,CX,PX=require("tradebot"),require("boards"),require("chatlog"),require("voidtime"),require("core"),require("progress")
+local opl,osel,oget,oap,oinv,otr,oit,oty,osl=game.player,act.select,game.world.get,act.appraise,game.inventory.items,trade,items,CX.type,task.sleep
+local ME2={};game.player=setmetatable({},{__index=function(_,k) if ME2[k]~=nil then return ME2[k] end return opl[k] end});CX.cancelled=false
+ME2.level=276;for _,tl in ipairs{0,1,1e18} do ME2.xp={total=197217493835,to_level=tl,unassigned=0};PX.reset_xp();PX.tick();now=now+3600;ME2.xp={total=197217493835+852600000,to_level=tl,unassigned=0};PX.tick()
+ok(PX.xp.to_level==198152685223-197217493835-852600000 and PX.xp.seconds and PX.xp.seconds>300 and PX.xp.seconds<400,"276: what's left is Conquest's, whatever the game says ("..tl.."): "..tostring(PX.xp.seconds)) end
+ME2.level=300;ME2.xp={total=3e11,to_level=0};PX.reset_xp();PX.tick();ok(PX.xp.to_level==nil and PX.xp.seconds==nil,"at the top: no time made up");ME2.level=276;ME2.xp={total=5e9,to_level=0};PX.reset_xp();PX.tick();ok(PX.xp.to_level==nil,"another world's figures: none");ME2.level=100;ME2.xp={total=5e9,to_level=777};PX.reset_xp();PX.tick();ok(PX.xp.to_level==777,"below 275: the game's own")
+-- The bot.
+local OB={};local function ob(id,n,cl,st) OB[id]=O{id=id,name=n,class=cl,stack=st};return OB[id] end
+ob(0x80000010,"Fire Wand","WandStaffOrb");ob(12,"Steel Plate","Armor");ob(13,"Infinite Ivory","Misc",50)
+local NT={};local nid=500;local function note(n) nid=nid+1;NT[#NT+1]=ob(nid,"Trade Note (250,000)","Misc",n);return nid end;local n1,n2=note(3),note(20)
+game.inventory.items=function() return NT end;game.world.get=function(_,id) return OB[id] end;local TR0={partner=77,partner_name="Bot Bob",mine={},theirs={0x80000010,12,13}}
+trade={info=function() return TR0 end,add=function(id) return P(.1,function() TR0.mine[#TR0.mine+1]=id;return true end) end,accept=function() error("never") end}
+items=setmetatable({split=function(id,c) return P(.1,function() for _,x in ipairs(NT) do if x.id==id then x.stack=x.stack-c end end;note(c);return true end) end},{__index=oit})
+act.select=function() return true end;act.appraise=function() return P(.05,function() return true,{ints={[28]=300},floats={},spells={}} end) end
+local TY={};CX.type=function(x) TY[#TY+1]=x;return true end;fire("commerce.trade_opened",{partner=77});pump(8)
+ok(#TB.order==3 and TB.items[12].text and TB.items[12].text:find("AL 300",1,true),"what they offer, looked at: "..tostring(TB.items[12].text))
+TB.open();ok(#N("tb_rows","tradebot").rows==3,"listed");TB.change{window="tradebot",id="tb_find",value="steel 300"};TB.tick();ok(#N("tb_rows","tradebot").rows==1,"words sift it");TB.change{window="tradebot",id="tb_find",value=""};TB.change{window="tradebot",id="tb_kind",value="Weapons"};TB.tick();ok(#N("tb_rows","tradebot").rows==1,"kinds too");TB.change{window="tradebot",id="tb_kind",value="Everything"};TB.tick()
+local function bot(x) fire("chat.line",{kind="tell",text='Bot Bob tells you, "// '..x..'"'}) end
+TB.selected{window="tradebot",id="tb_rows",rows={1}};pump(2);ok(#TY==0,"not a bot yet: nothing said to them");bot("My points: Trade Note (250,000) [9]");ok(TB.rate==nil,"nor believed")
+bot("Adding my items");pump(2);ok(TY[1]=="/tell Bot Bob, points","asks what a note is worth: "..tostring(TY[1]));fire("chat.line",{kind="tell",text='Evil Eve tells you, "// My points: Trade Note (250,000) [900]"'});ok(TB.rate==nil,"only from who you trade with")
+bot("My points: Trade Note (250,000) [2], Pyreal Scarab [1]");ok(TB.rate==2,"two points a note")
+now=now+5;TB.selected{window="tradebot",id="tb_rows",rows={1}};pump(2);ok(TY[2]=="/tell Bot Bob, check -2147483632","the price asked by the number the bot knows: "..tostring(TY[2]));bot("Steel Plate is worth 99 points.");ok(TB.quote.points==nil,"another's price isn't its");bot("Fire Wand is worth 9 points.");ok(TB.quote.points==9 and TB.cost()==5 and TB.price_words():find("9 points, 5 MMD. You have 23.",1,true),"nine points, five notes: "..TB.price_words())
+-- Buying.
+local said;local function buy() said=nil;task.spawn(function() said=TB.buy() end) end
+TR0.mine={999};buy();pump(3);ok(said:find("Take back",1,true) and #TY==2,"your side must be empty");TR0.mine={}
+buy();pump(3);ok(TY[3]=="/tell Bot Bob, add -2147483632" and said==nil and #TR0.mine==0,"asked for; nothing paid yet");TR0.theirs={0x80000010,12};pump(3);ok(#TR0.mine==0,"nor while anything else is there");TR0.theirs={0x80000010};pump(6)
+local sum=0;for _,id in ipairs(TR0.mine) do sum=sum+OB[id].stack end;ok(sum==5 and #TR0.mine==2 and said:find("press Trade in the game yourself",1,true),"three and two split off, to the note: "..sum.." "..tostring(said))
+TR0.mine={};TR0.theirs={12};buy();pump(40);ok(#TR0.mine==0 and said:find("isn't just Fire Wand",1,true),"the wrong item put in: nothing paid: "..tostring(said))
+TB.quote.points=900;buy();pump(2);ok(said:find("You need",1,true) and #TR0.mine==0,"too dear: said");TB.price_words();local k=#TY;TB.clicked{window="tradebot",id="tb_bank"};pump(4);ok(TY[k+1]:find("^/b w n %d+$")~=nil,"what's short from the bank: "..tostring(TY[k+1]))
+TB.quote={id=13,name="Infinite Ivory",qty=10,at=0,points=0.5};TB.rate=2;TR0.theirs={13};k=#TY;buy();pump(3);ok(TY[k+1]=="/tell Bot Bob, add ^Infinite Ivory$ * 10","several, by the whole name: "..tostring(TY[k+1]));OB[14]=O{id=14,name="Infinite Ivory",class="Misc",stack=10};TR0.theirs={14};pump(6);ok(#TR0.mine>=1 and said:find("x10 for 3 MMD",1,true),"ten of them: "..tostring(said))
+TR0=nil;fire("commerce.trade_closed",{});ok(TB.partner==nil and #TB.order==3,"closed: the list stays to read");fire("ui.closed",{window="tradebot"})
+-- The server's lists.
+local f=BD.fship_line("  - Fei Vs Cows (Leader: Fei Two) [11/14] @ Viamont Staging Area v3");ok(f and f.name=="Fei Vs Cows" and f.leader=="Fei Two" and f.now==11 and f.at=="Viamont Staging Area v3","a fellowship's line");ok(BD.fship_line("[FSHIP]: Fellowships looking for members (tell any member 'xp' to join):")==nil,"not its heading")
+TY={};BD.open();pump(2);ok(TY[1]=="/fship list","asked as it opens");fire("chat.line",{kind="system",text="  - Small (Leader: Al) [2/14]\n  - Big (Leader: Bo) [13/14] @ Subway"});fire("chat.line",{kind="speech",text='Bob says, "- Fake (Leader: X) [1/9]"'});BD.tick();local fr=N("bd_frows","boards").rows;ok(#fr==2 and fr[1][1]=="Big","the fullest first")
+BD.selected{window="boards",id="bd_frows",rows={1}};local of=ME.fellowship;ME.fellowship=nil;BD.clicked{window="boards",id="bd_join"};pump(3);ok(TY[2]=="/tell Bo, xp","joins by its leader: "..tostring(TY[2]));ME.fellowship=of
+now=now+10;BD.change{window="boards",id="bd_board",value="Level"};pump(2);ok(TY[3]=="/top level","the board asked");fire("chat.line",{kind="system",text="2: 290 - Raen"});fire("chat.line",{kind="system",text="Top 25 Players by Level:"});fire("chat.line",{kind="system",text="1: 1,300 - Al (You)"});BD.tick();local t=N("bd_trows","boards").rows;ok(#t==2 and t[1][1]=="1" and t[2][3]=="290","in order, however they come")
+local ct=BD.cantrips{{name="Helm",spells={"Legendary Focus","Epic Willpower"}},{name="Ring",spells={"Major Focus","Strength Self VIII"}}};ok(#ct==2 and ct[1].n=="Focus" and ct[1].t==4 and ct[1].count==2 and ct[1].on[1]=="Helm","best of each, and what's twice")
+-- Timers.
+ME2.enchantments={{spell=3700,remaining=300,beneficial=true},{spell=5204,remaining=20,beneficial=true},{spell=4500,remaining=4000,beneficial=true},{spell=4501,remaining=3700,beneficial=true},{spell=9,remaining=999,beneficial=false},{spell=8}};local ef={};for _,x in ipairs(VT.effects()) do ef[x[1]]=x end
+ok(ef.Buffs[2]==3700 and ef.Buffs[3]==2 and ef["Rare gems"][2]==300 and ef["Surge of Destruction"][2]==20 and ef.Drinks[2]==nil and VT.clock(3700)=="1:01:40","what's left on you");VT.open();VT.tick();ok(N("vt_e1","voidtime").text=="Buffs: 1:01:40 (2)","shown: "..N("vt_e1","voidtime").text);fire("ui.closed",{window="voidtime"})
+-- The chat log.
+local os1,od1,DK=files.save_data,files.data,{};files.save_data=function(p,x) DK[p]=x;return true end;files.data=function(p) return DK[p] end
+CX.S.chat_log=nil;fire("chat.line",{kind="system",text="quiet"});CG.flush();ok(next(DK)==nil,"off until you turn it on");CX.S.chat_log=true;fire("chat.line",{kind="tell",text="hello\nthere"});CG.flush();local pth;for p,x in pairs(DK) do if p:find("part01",1,true) then pth=p;ok(x:find("tell\thello / there",1,true),"kept: "..p) end end;ok(pth~=nil,"a file")
+CG.PART=60;fire("chat.line",{kind="system",text="more of it"});CG.flush();ok(DK[(pth:gsub("part01","part02"))]~=nil and DK[pth]:find("hello",1,true),"a full file is followed by the next");files.save_data,files.data=os1,od1;CX.S.chat_log=nil
+for _,w in ipairs{"boards","cantrips"} do fire("ui.closed",{window=w}) end
+game.player,act.select,game.world.get,act.appraise,game.inventory.items,trade,items,CX.type=opl,osel,oget,oap,oinv,otr,oit,oty;PX.reset_xp() end
+-- 29 Dec 12:03: monsters learned.
+do local R,BE,CX=require("ready"),require("bestiary"),require("core");local ofi,oap,oget,opl,osd=game.world.find,act.appraise,game.world.get,game.player,files.save_data
+local ob=BE.book;BE.book={};local osn=R.seen;R.seen={};CX.cancelled=false;local rdy=false;task.spawn(function() R.load();rdy=true end);pump(20)
+local cow=O{id=71,name="Hell Bovine",class="Monster",wcid=990001};cow.health=function() return {current=5,max=9000} end;local far=O{id=72,name="Rendeath Shreth",class="Monster",wcid=990002};far.health=function() return nil end
+local rn=nil;for _,m in pairs(R.mons) do if #m.attacks>0 and m.level>50 then rn=m;break end end;local old=O{id=73,name=rn.name,class="Monster",wcid=rn.wcid};old.health=function() return {max=rn.health+500} end
+game.world.find=function() return {cow,far,old} end;game.world.get=function(_,id) return ({[71]=cow,[72]=far,[73]=old})[id] end
+act.appraise=function(id) return P(.1,function() if id==72 then return false,"too far" end return true,{ints={[25]=id==71 and 260 or rn.level},floats={},spells={}} end) end
+local c;local function go() c=nil;task.spawn(function() local m,u=R.around(80);c=R.check(m,"The monsters around you",u) end);pump(6) end
+game.world.find=function() return {cow,far} end;go();ok(c and c.rate==nil and R.head(c):find("can't say yet",1,true) and not R.head(c):find("Easy",1,true),"nothing known isn't Easy: "..tostring(c and R.head(c)))
+ok(#c.rows==1 and c.rows[1].m.level==260 and c.rows[1].m.health==9000 and c.rows[1].rate==nil and c.unknown[1]=="Rendeath Shreth" and c.rows[1].why[1]=="health 9000","examined, and kept; one too far isn't: "..tostring(c.rows[1] and c.rows[1].why[1]))
+for i=1,16 do fire("combat.damage",{side="taken",id=71,name="Hell Bovine",amount=10+i%3,type="lightning"});fire("combat.damage",{side="dealt",id=71,name="Hell Bovine",amount=500,type="nether",spell="Nether Bolt"}) end;fire("combat.kill",{id=71,name="Hell Bovine",own=true})
+fire("combat.damage",{side="taken",id=99,name="Some Player",amount=999,type="slash"});ok(BE.of("Some Player")==nil,"players aren't monsters")
+go();local w=table.concat(c.rows[1].why,"; ");ok(c.rows[1].rate~=nil and w:find("lightning up to 12",1,true) and w:find("your average blow: nether 500",1,true) and R.head(c):find("1 can't be judged yet",1,true),"judged by the fights: "..w)
+game.world.find=function() return {old} end;go();ok(c.rows[1].m.health==rn.health+500 and c.rows[1].rate~=nil and rn.health~=c.rows[1].m.health,"a retail monster changed: the server's health, retail's own left as it was")
+local f,ft;task.spawn(function() f,ft=R.find("hell bov") end);pump(3);ok(f and f[1].learned~=nil and ft=="Hell Bovine","found by name after")
+local tx,n;task.spawn(function() tx,n=BE.text() end);pump(3);ok(n==2 and tx:find("Hell Bovine|260|9000|lightning:12||",1,true),"the list: "..tostring(tx))
+local op=files.package;files.package=function(p) return p==BE.PACKAGE and "# x\nMadoshi's Skeleton|180|3000|fire:90||0102\n" or op(p) end;BE.ship=nil;ok(R.monster("Madoshi's Skeleton").level==180,"a list that ships is read");files.package=op;BE.ship=nil
+BE.dirty=true;BE.saved_at=-1e9;BE.tick();ok(store.world.bigbrother_monsters~=nil and store.world.bigbrother_monsters["hell bovine"].level==260,"kept for the world")
+game.world.find,act.appraise,game.world.get=ofi,oap,oget;BE.book=ob;R.seen=osn end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -265,6 +265,14 @@ function PR.line(o)
 		pcall(function() h = o:health() end)
 		return tostring(o.name) .. (lvl and (", Lvl " .. lvl) or "") .. (h and h.max and string.format(", health %d of %d", h.current or h.max, h.max) or "")
 	end
+	local it, said = PR.read(o)
+	if it == nil then
+		return nil, said
+	end
+	return PR.mark(said) .. PR.words(it)
+end
+-- An item appraised, as PR.words wants it, and what the loot profile said of it; or nil and why. In a task.
+function PR.read(o)
 	local ok, a = pawait(act.appraise(o.id))
 	if not ok or type(a) ~= "table" then
 		return nil, tostring(a or "the game didn't answer")
@@ -286,7 +294,7 @@ function PR.line(o)
 		end
 	end
 	local tok, said = require("tank").ask("bb_loot", { what = "test", id = o.id })
-	return PR.mark(tok and tostring(said) or nil) .. PR.words(it)
+	return it, tok and tostring(said) or nil
 end
 
 local function put(text)

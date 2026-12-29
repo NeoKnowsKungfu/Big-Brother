@@ -92,7 +92,7 @@ Forks and pull requests are welcome. When you change something:
 
 ## Credits and licenses
 
-- **The Collections lists** and the summoning essence scores come from [Oracle of Dereth](https://github.com/advis61/OracleOfDereth)
+- **The Collections lists**, the summoning essence scores, and how the Trade Browser and Server Lists read what they hear come from [Oracle of Dereth](https://github.com/advis61/OracleOfDereth)
   by Advis Eveldan, under the MIT license.
 - **Big Brother** is © CyberChrist, under the MIT license ([LICENSE](LICENSE)).
 - **Tank** is by the Dereth contributors, with tank-acx-kit's changes, both MIT; see

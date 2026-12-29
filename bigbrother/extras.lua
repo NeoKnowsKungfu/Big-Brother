@@ -3,6 +3,7 @@
 
 local C = require("core")
 local SE, VT, CF, XS, TR, CL = require("session"), require("voidtime"), require("chatfix"), require("xpspend"), require("tinkrun"), require("collect")
+local TB, BD, CG = require("tradebot"), require("boards"), require("chatlog")
 local EX = { rule = nil, new = { when = "", does = CF.DOES[1], what = "" }, thing = nil, weight = 5 }
 local DIM, ACCENT = "#A8A29A", "#8FC7F0"
 
@@ -51,6 +52,7 @@ function EX.chat_nodes()
 	end
 	out[#out + 1] = ui.row{ ui.input{ id = "cf_words", text = "Also hide lines with", value = C.S.cf_words or "", placeholder = "words; more words", grow = 1 } }
 	out[#out + 1] = ui.toggle{ id = "cf_pk", text = "Warn me when a player killer comes near", value = C.S.cf_pk == true }
+	out[#out + 1] = ui.toggle{ id = "chat_log", text = "Keep a log of my chat on this PC (14 days)", value = C.S.chat_log == true }
 	out[#out + 1] = ui.label{ text = "When a line has these words, do something:", color = ACCENT }
 	out[#out + 1] = ui.list{ id = "cf_rules", columns = { { title = "", width = 4 }, { title = "When a line has", grow = 2 }, { title = "Do", width = 24 }, { title = "With", grow = 2 } }, rows = {}, height = 5 }
 	out[#out + 1] = ui.row{ ui.input{ id = "cf_when", text = "Words", value = EX.new.when, grow = 1 }, ui.choice{ id = "cf_does", text = "", options = CF.DOES, value = EX.new.does },
@@ -61,6 +63,7 @@ end
 
 EX.CLICKS = {
 	ses_open = SE.open, vt_open = VT.open, cl_open = CL.open, nb_open = CL.near_open,
+	trade_open = TB.open, bd_open = BD.open, bd_open2 = BD.open, cant_open = BD.cant_open,
 	xs_go = function() XS.go() end,
 	xs_suggest = function() XS.suggest() end,
 	xs_set = function() if EX.thing ~= nil then XS.set(EX.thing, EX.weight) end end,
@@ -88,7 +91,7 @@ EX.CLICKS = {
 	end,
 }
 function EX.clicked(e)
-	if SE.clicked(e) or CL.clicked(e) then
+	if SE.clicked(e) or CL.clicked(e) or TB.clicked(e) or BD.clicked(e) then
 		return true
 	end
 	local fn = (e.window == nil or e.window == "main") and EX.CLICKS[e.id] or nil
@@ -99,7 +102,7 @@ function EX.clicked(e)
 	return false
 end
 function EX.selected(e)
-	if SE.selected(e) or CL.selected(e) then
+	if SE.selected(e) or CL.selected(e) or TB.selected(e) or BD.selected(e) then
 		return true
 	elseif e.id == "cf_rules" then
 		EX.rule = e.rows and e.rows[1]
@@ -110,11 +113,11 @@ function EX.selected(e)
 	return false
 end
 function EX.change(e)
-	if SE.change(e) or CL.change(e) then
+	if SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) then
 		return true
 	end
 	local id = e.id
-	if id == "cf_tasks" or id == "cf_lum" or id == "cf_heal0" or id == "cf_pk" then
+	if id == "cf_tasks" or id == "cf_lum" or id == "cf_heal0" or id == "cf_pk" or id == "chat_log" then
 		C.S[id] = e.value == true
 		C.save()
 	elseif id == "cf_words" then
@@ -142,6 +145,8 @@ function EX.closed(e)
 	SE.closed(e)
 	CL.closed(e)
 	VT.closed(e)
+	TB.closed(e)
+	BD.closed(e)
 end
 local slow = -100
 function EX.tick()
@@ -149,6 +154,9 @@ function EX.tick()
 	VT.tick()
 	CF.tick()
 	CL.tick()
+	TB.tick()
+	BD.tick()
+	CG.tick()
 	if os.clock() - slow >= 2 then
 		slow = os.clock()
 		local r = CF.rule_rows()

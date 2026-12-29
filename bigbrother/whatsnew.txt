@@ -1,3 +1,15 @@
+# 3.8.4: the time to your next level, and the Trade Browser (Big Brother 3.8.4, Tank 0.4.2)
+- Fixed: past level 275 the time to the next level said 0m. It goes by Conquest's own figures now, all the way to 300.
+- Fixed: Ready for it? called a place "Easy for you" when it knew nothing about its monsters. It says it can't tell now.
+- New: Monsters Around Me examines each monster near you and keeps its level and health, so Conquest's own creatures go into Big Brother's data, for all your characters. What they hit you with, what your blows do to them and where they live is added as you fight.
+- Conquest's own monsters are rated from your real fights: after 15 blows at you, or 10 kills. Where Conquest changed a retail monster's level or health, Conquest's figure is used.
+- New: Save Monster List (Progression > Ready for it?) puts what you've learned in a file. Nothing of you is in it, and it goes nowhere by itself.
+- New, Trade Browser (Loot > Trading, or /bb trade): everything a trade bot offers, one line each, to search and sift, with what your loot profile says of it. Click one for its price in points and MMDs.
+- Buy asks the bot for the item, waits until that alone is on its side, then puts your trade notes in, split to the right number. What you're short can be withdrawn from the bank first. You always look both sides over and press Trade yourself.
+- New, Server Lists (Home, Fellow > Pick One, or /bb lists): the fellowships looking for members, fullest first, with Ask to Join; and the server's eight leaderboards.
+- New, Cantrips I Wear (Progression > Gear Builder, or /bb cantrips): the best of each, what it's on, and what you wear twice for nothing.
+- Void Timers is Timers now (/bb timers), with what's left on you too: buffs, rare gems, drinks, pages, mansion blessings and surges.
+- New, Settings > Chat: a log of your chat, 14 days of it, if you turn it on. It stays on your PC and never goes in Collect Logs.
 # 3.8.3: more of what the old Decal plugins did (Big Brother 3.8.3, Tank 0.4.2)
 - New, the Session window (Home > Combat and Earnings, or /bb session). Combat: what you deal and take, monster by monster: damage a second, criticals, biggest hits, how often you land and avoid, by kind of damage.
 - Earnings: experience, luminance, Conquest Coins and pyreals an hour, and what each of your hunting spots brings, kept between logins. Kill Tasks: how fast each goes and how long it has left.
