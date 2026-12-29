@@ -275,6 +275,22 @@ local function idle_for(seconds)
 	end
 end
 
+-- Where a loop took you from hunting, kept with the loop until you're back there: stopped, logged out or locked up partway,
+-- it's still where the loop, or Turn In What I Have, takes you after, hunting again. (29 Dec 03:09.) L.HOME_FOR: hours
+-- it's good for.
+L.HOME_FOR = 12
+function L.keep_home(lp, at)
+	lp.home = at ~= nil and at.cell ~= nil and { cell = at.cell, x = at.x, y = at.y, z = at.z, t = os.time() } or nil
+	C.save()
+end
+function L.home_of(lp)
+	local h = lp.home
+	if type(h) == "table" and h.cell ~= nil and os.time() - (tonumber(h.t) or 0) < L.HOME_FOR * 3600 then
+		return { cell = h.cell, x = h.x, y = h.y, z = h.z }
+	end
+	return nil
+end
+
 -- Runs loop `lp` once, in a task: each item in turn, then back where you were, hunting again if you were.
 -- (A cut-off anywhere in it still ends the loop: it's said, and the loop no longer shows as running.)
 function L.run(lp, why, was_mode, from)
@@ -406,6 +422,13 @@ function L.run_body(lp, why, was_mode, from)
 	-- Back to the hunting spot after: the anchor, when hunting anchored (fights may have carried you off it).
 	local A = require("anchor")
 	local back = (was == "hunting" and A.home() ~= nil) and A.home() or game.player.position
+	local hunt_after = was == "hunting"
+	if hunt_after then
+		L.keep_home(lp, back)
+	elseif start > 1 and L.home_of(lp) ~= nil then
+		-- (Carrying on a round that took you from a hunt.)
+		back, hunt_after = L.home_of(lp), true
+	end
 	if was == "hunting" and why == L.WHY_READY then
 		L.clear_first(lp)
 	end
@@ -574,8 +597,9 @@ function L.run_body(lp, why, was_mode, from)
 	if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 		pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
 	end
-	if was == "hunting" and not L.stop_asked then
+	if hunt_after and not L.stop_asked then
 		pcall(function() T.hunt(true) end)
+		L.keep_home(lp, nil)
 	end
 	pcall(function() require("telemetry").event("loop_end", { name = lp.name, done = done, of = #(lp.items or {}) - start + 1, secs = math.floor(os.clock() - began_at),
 		not_done = table.concat(skipped, "; ") }) end)
@@ -730,7 +754,18 @@ function L.room_for_rewards(who)
 	end
 	return PR.main_free() >= L.REWARD_ROOM
 end
+-- Each item's time, in seconds; past it, it's kept and the next one is handed in.
+L.GIVE_MOST = 90
 function L.market_hand_in(list, who)
+	L.handing = true
+	local good, n = pcall(L.market_all, list, who)
+	L.handing = nil
+	if not good then
+		error(n, 0)
+	end
+	return n
+end
+function L.market_all(list, who)
 	local QS = require("qscript")
 	local began_at = os.clock()
 	local here = game.player.position
@@ -764,7 +799,7 @@ function L.market_hand_in(list, who)
 				QS.giving_for = q.sc and q.sc.name or q.name
 				require("crier").from(QS.giving_for)
 				local good
-				good, ok, why = pcall(QS.DO.give, { op = "give", a = q.item, b = q.npc, at = at, n = q.n, exact = have == QS.held_exact, line = "give " .. q.item .. " > " .. q.npc })
+				good, ok, why = C.within(L.GIVE_MOST, function() return QS.DO.give({ op = "give", a = q.item, b = q.npc, at = at, exact = have == QS.held_exact, line = "give " .. q.item .. " > " .. q.npc }) end)
 				QS.giving_for = nil
 				if not good then
 					ok, why = false, tostring(ok)
@@ -832,7 +867,7 @@ function L.held_quests(lp)
 end
 -- Turn In What I Have: straight to the NPCs with what's in your pack (a tusk or pincer collected, then off to an
 -- event), each handed in; nothing hunted. Then back where you were.
-function L.turn_in(lp)
+function L.turn_in(lp, was)
 	local QS = require("qscript")
 	L.running, L.stop_asked = lp.name .. " (turning in)", false
 	local ok, err = pcall(function()
@@ -842,7 +877,17 @@ function L.turn_in(lp)
 			L.say("%s: nothing of it in your pack to turn in.", lp.name)
 			return
 		end
-		local back = game.player.position
+		-- After: where you were hunting, hunting again; or where the loop took you from, had it been cut off.
+		local T = require("tank")
+		local back, hunt_after = game.player.position, (was or (C.tank or {}).mode) == "hunting"
+		if hunt_after then
+			back = require("anchor").home() or back
+			L.keep_home(lp, back)
+			pcall(function() T.ask("bb_do", { what = "monitor" }) end)
+			task.sleep(1500)
+		elseif L.home_of(lp) ~= nil then
+			back, hunt_after = L.home_of(lp), true
+		end
 		L.say("%s: turning in %d: %s.", lp.name, #list, table.concat((function()
 			local n = {}
 			for _, q in ipairs(list) do
@@ -886,9 +931,13 @@ function L.turn_in(lp)
 		if back ~= nil and back.cell ~= nil and C.in_world() and not L.stop_asked then
 			pcall(QS.DO.go, { op = "go", at = back, line = "go back" })
 		end
-		L.say("%s: %d of %d turned in.", lp.name, done, #list)
+		L.say("%s: %d of %d turned in%s.", lp.name, done, #list, hunt_after and not L.stop_asked and "; hunting again" or "")
+		if hunt_after and not L.stop_asked and C.alive() then
+			pcall(function() T.hunt(true) end)
+			L.keep_home(lp, nil)
+		end
 	end)
-	L.running, L.status = nil, nil
+	L.running, L.status, L.handing = nil, nil, nil
 	L.changed = true
 	if not ok then
 		C.say("Loops: turning in stopped: %s", tostring(err))

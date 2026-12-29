@@ -4524,7 +4524,8 @@ local CLICKS = {
 			return
 		end
 		LP.running = lp.name .. " (turning in)"
-		C.spawn("loop", function() LP.turn_in(lp) end)
+		local was = T.mode()
+		C.spawn("loop", function() LP.turn_in(lp, was) end)
 	end,
 	-- Pause/Resume: the loop running paused where it is (not run again by its schedule until Resume); Resume carries
 	-- the selected one on from there.

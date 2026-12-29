@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.17"
+C.VERSION = "3.8.2-beta.18"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2-beta.6"
 C.TANK = "com.cyberchrist.tank"
@@ -806,6 +806,26 @@ function C.ask_tank()
 	return C.tank
 end
 
+-- Whether an item of yours is a pack or a focus: never moved, given to anyone or put with a mule. Told by your own packs
+-- (a focus is one that holds nothing) and by its name: its class says "Foci" only for a spell component.
+-- (29 Dec 03:08: the Foci of Verdancy tried into a side pack, over and over.)
+function C.is_pack(it)
+	if it == nil then
+		return false
+	end
+	local class = tostring(it.class or "")
+	if class == "Container" or class == "Foci" or string.find(string.lower(tostring(it.name or "")), "^foci of ") ~= nil then
+		return true
+	end
+	local ok, list = pcall(function() return game.inventory.packs() end)
+	for _, p in ipairs(ok and type(list) == "table" and list or {}) do
+		if p.id == it.id then
+			return true
+		end
+	end
+	return false
+end
+
 -- The job in hand (one at a time), and whether it has been told to stop.
 C.job = nil
 C.cancelled = false
@@ -883,6 +903,30 @@ local function carry(name, fn)
 		end
 	end
 	return true, ok, answer
+end
+
+-- `fn` in a task of its own, waited for `secs` at most: true and what it answered (two values), or false and why. Given up,
+-- it's dropped as a stuck job is.
+function C.within(secs, fn)
+	local done, ok, a, b, co = false, false, nil, nil, nil
+	C.spawn("job", function()
+		co = coroutine.running()
+		ok, a, b = pcall(fn)
+		done = true
+	end)
+	if not done then
+		C.wait_for(function() return done end, secs)
+	end
+	if not done then
+		if co ~= nil then
+			dropped[co] = true
+		end
+		C.drop("it took too long")
+		return false, "it took too long"
+	elseif not ok then
+		return false, tostring(a)
+	end
+	return true, a, b
 end
 
 -- Runs `fn` as the one job, with Tank paused for it. Tank carries on afterwards only if this paused

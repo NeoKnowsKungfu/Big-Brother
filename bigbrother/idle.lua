@@ -74,6 +74,10 @@ function IW.busy()
 		end
 		return "the quest script " .. tostring(QS.running)
 	end
+	-- (Handing in at the Marketplace has a time limit for each item, and is no hunt: nothing here to get going.)
+	if L.handing then
+		return nil
+	end
 	if L.running ~= nil then
 		return "the loop " .. tostring(L.running)
 	end

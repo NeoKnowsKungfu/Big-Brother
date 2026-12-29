@@ -9,10 +9,11 @@ local PR = {}
 
 -- Main pack slots kept free while a quest or loop runs.
 PR.KEEP_FREE = 3
+-- Seconds spent making room, at most.
+PR.MOST = 45
 -- What you use (left in the main pack while anything else can go).
 PR.SUPPLY = { SpellComponent = true, HealingKit = true, ManaStone = true, Lockpick = true, Food = true, WandStaffOrb = true }
--- Never moved: packs themselves, foci.
-PR.STAY = { Container = true, Foci = true }
+-- (Never moved: packs themselves, foci: C.is_pack.)
 
 -- The packs, the main pack first: { id, name, free } each (a pack that holds nothing, a focus, left out).
 function PR.packs()
@@ -51,7 +52,7 @@ function PR.movable()
 	local first, last = {}, {}
 	for _, it in ipairs(game.inventory.items()) do
 		local worn = it.wielder ~= nil and it.wielder ~= 0 and it.wielder == me
-		if not worn and it.container == main and not PR.STAY[tostring(it.class)] then
+		if not worn and it.container == main and not C.is_pack(it) then
 			if PR.SUPPLY[tostring(it.class)] then
 				last[#last + 1] = it
 			else
@@ -77,14 +78,22 @@ function PR.make_room(want)
 	want = want or PR.KEEP_FREE
 	local moved = 0
 	local tries = 0
-	while PR.main_free() < want and tries < 40 do
+	local wont = {}          -- (Refused twice: left where it is, and the next one taken.)
+	local stop = os.clock() + PR.MOST
+	while PR.main_free() < want and tries < 40 and os.clock() < stop do
 		tries = tries + 1
 		local into = PR.side_with_room()
 		if into == nil then
 			break
 		end
 		local list = PR.movable()
-		local it = list[1]
+		local it = nil
+		for _, x in ipairs(list) do
+			if (wont[x.id] or 0) < 2 then
+				it = x
+				break
+			end
+		end
 		if it == nil then
 			break
 		end
@@ -99,6 +108,7 @@ function PR.make_room(want)
 		elseif not ok then
 			break
 		else
+			wont[id] = (wont[id] or 0) + 1
 			task.sleep(800)
 		end
 	end

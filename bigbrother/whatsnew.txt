@@ -1,4 +1,8 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Turn In What I Have goes back to hunting when it's done: where you were hunting, or, if the loop was cut off partway, where it had taken you from (kept through a restart, for 12 hours). A loop carried on after a restart does too.
+- Hand-ins: each item has 90 seconds; past that it's kept in your pack and the next is handed in. The "nothing has happened" watchdog leaves hand-ins alone.
+- Fixed: making room for rewards tried to put a focus (Foci of Verdancy) into a side pack, again and again. Packs and foci are never moved, and an item that won't go is passed over for the next.
+- Turn-ins: an item of exactly the step's name goes before one that only has it in its name, and a pack, a focus or something you're wearing is never given to anyone, or put with a mule.
 - Fixed: standing in a dungeon being hit, with Tank paused (Tusker Abode, for the Redeemer's tusk). Where Pyreal has no way planned, Big Brother asks it for the dungeon's rooms to find one; Pyreal never answered, and Big Brother waited for good. It gets its answer now, and nothing there is waited for more than seconds. This is also what looks for the Forgotten One's body, so that never worked before either.
 - Fixed: Cancel All, Stop Loop and Pause always let go now. Something stuck fast is dropped 8 seconds after you cancel; before, it could hold everything until Pyreal was closed.
 - New: a quest step that's given up but won't let go is dropped too, and the loop goes on to its next quest by itself.

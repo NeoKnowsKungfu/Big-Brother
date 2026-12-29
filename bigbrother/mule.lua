@@ -314,7 +314,7 @@ function MU.plan()
 			salvage[#salvage + 1] = it
 		elseif extra[it.id] then
 			give[#give + 1] = it
-		elseif use_profile and not NEVER[it.class or ""] and not restocked[it.name or ""] and it.name ~= "Ust"
+		elseif use_profile and not C.is_pack(it) and not NEVER[it.class or ""] and not restocked[it.name or ""] and it.name ~= "Ust"
 			and not SU.is_essence(it) then
 			ask[#ask + 1] = it
 		end

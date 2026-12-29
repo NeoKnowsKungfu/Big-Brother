@@ -364,12 +364,15 @@ end
 -- tusk, has "Tusker Slave Tusk" in it, and Brighteyes gives it back.)
 function QS.in_pack(part, exact)
 	local p = low(part)
+	local like = nil
 	for _, it in ipairs(game.inventory.items()) do
-		if exact and low(it.name) == p or not exact and item_has(it.name, p) then
+		if low(it.name) == p then
 			return it
+		elseif not exact and like == nil and item_has(it.name, p) then
+			like = it
 		end
 	end
-	return nil
+	return like
 end
 -- An item lying in the world (not in a pack or a corpse) whose name has `part`.
 local function lying(part, within)
@@ -2250,6 +2253,10 @@ function DO.give(s)
 	local it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
+	end
+	-- (Only ever what the step names; never a pack, a focus or what you're wearing, whatever its name.)
+	if C.is_pack(it) or (it.wielder ~= nil and it.wielder ~= 0) then
+		return false, tostring(it.name) .. " is a pack, a focus or worn: not given"
 	end
 	if QS.hold_of(s.a) ~= nil then
 		C.say("Keeping %s to hand in after you enlighten: at level 1 it pays far more (Hold turn-ins, Enlightenment box).", s.a)
