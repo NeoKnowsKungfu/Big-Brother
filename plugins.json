@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.21",
+      "version": "3.8.2-beta.22",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.21.zip",
-      "sha256": "aef2b3283659eaeea59874986f5fead3efb894fbba56245d30de4e414d5254ff",
-      "notes": "Update Tank too. FO: Helsing is found and handed the Head. Tank no longer leaves a callout for your route. Books: the right Captain Tulmada, and answers to 'dropping books' and 'books npc up'.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.22.zip",
+      "sha256": "3aec5f4b7866c51b840524a720a5f1cbcb32dc69daeaa9d9cd373099f295ecbb",
+      "notes": "Progression > Augmentations: Conquest's own augmentations, enlightenment perks and gear upgrades, with Read My Augs. Update Tank too if it isn't 0.4.2-beta.7.",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.7.zip",
       "sha256": "c8c13e9f628a694a1bade022206e4d5f62cd96f979ece2e52a87cc6bc38952fa",
-      "notes": "Update Tank too. FO: Helsing is found and handed the Head. Tank no longer leaves a callout for your route. Books: the right Captain Tulmada, and answers to 'dropping books' and 'books npc up'.",
+      "notes": "Progression > Augmentations: Conquest's own augmentations, enlightenment perks and gear upgrades, with Read My Augs. Update Tank too if it isn't 0.4.2-beta.7.",
       "released": "2026-12-29"
     }
   ]
