@@ -3231,7 +3231,7 @@ do local QSr,LPr,WHr=require("qscript"),require("loops"),require("where")
  QSr.load();local lp=LPr.rynthid_run();ok(#lp.items==6 and lp.on==false and lp.when=="ready","Rynthid loop: six kill tasks, off until turned on, when every one is ready")
  local all=true;for _,n in ipairs(lp.items) do local how,sc=LPr.resolve(n);all=all and how=="script" and sc.steps[2].op=="talk" and sc.steps[3].op=="task" and sc.steps[4].op=="talk" end;ok(all,"Rynthid loop: each one a quest script: talk, task, talk")
  local _,rb=LPr.resolve("Kill: Rynthid Rare Boss");ok(#QSr.timers_of(rb)==2 and rb.steps[2].a=="Hernd","Rare Boss: Hernd, and the game's timers named")
- local oc=C.S.loops;C.S.loops={list={{name="Mine",items={"x"},hours=20}}};local c=LPr.cfg();ok(#c.list==2 and c.list[2].name=="Rynthid kill tasks","Rynthid loop: added to loops you already have, once");LPr.cfg();ok(#C.S.loops.list==2,"and only once");C.S.loops=oc
+ local oc=C.S.loops;C.S.loops={list={{name="Mine",items={"x"},hours=20}}};local c=LPr.cfg();ok(#c.list==3 and c.list[2].name=="Rynthid kill tasks" and c.list[3].name=="Kill tasks: four places" and c.list[3].on==false,"Rynthid loop: added to loops you already have, once");LPr.cfg();ok(#C.S.loops.list==3,"and only once");C.S.loops=oc
  local owalk=QSr.walk;QSr.walk=function() return true end;local og,om=QSr.TASK_SILENT,QSr.TASK_MOST;QSr.TASK_SILENT=8
  local res=nil;task.spawn(function() res={QSr.DO.task({op="task",a="Rare/Boss/Berserker/Ravager/Aspect",line="t"})} end);pump(3)
  fire("chat.line",{text="You have killed 1 Rynthid Minions! You must kill 25 to complete your task.",kind="default"});pump(2);ok(res==nil,"task: another task's count doesn't end it")
@@ -4599,5 +4599,34 @@ fire("chat.line",{kind="speech",text='Bob says, "You have killed 2 Cows! Your ta
 fl={a=1,b=1,c=1};go();pump(2);ok(r and r[1]==false and r[2]:find("on its timer",1,true),"all on their timers: said")
 fl={};QS.walk=function() return false,"no_path" end;local ofa=QS.flat;QS.flat=function() return 5000 end;go();pump(3);ok(r and r[1]==false and r[2]:find("no way",1,true),"no way there: said");QS.flat=ofa
 QS.walk,Q.flag_left,Cx.ask_tank,game.world.find=ow,ofl,oat,ofi;HO.want,HO.done,HO.keep,HO.back=hw,hd,hk,hb end
+-- 29 Dec 13:23: a loop made of dailies picked from a list, never typed.
+do local LK,LPx,Q,QS=require("looppick"),require("loops"),require("quests"),require("qscript");QS.load();QS.scripts_ready=true
+local ol=C.S.loops;C.S.loops=nil;local c=LPx.cfg();LPx.changed=true
+local fp;for _,l in ipairs(c.list) do if l.name=="Kill tasks: four places" then fp=l end end;local miss={};for _,n in ipairs(fp and fp.items or {"?"}) do if LPx.resolve(n)==nil then miss[#miss+1]=n end end
+ok(fp and not fp.on and #fp.items==4 and #miss==0,"the four places' loop, off, all known: "..table.concat(miss,","))
+ok(N("lk_rows")~=nil and N("lk_find")~=nil and N("daily_find")~=nil,"the picker's list is in the window")
+local function rows() LK.changed=true;pump(8);return LK.rows end
+local function at(n) for i,r in ipairs(LK.rows) do if r.name==n then return i end end end
+fire("ui.changed",{id="lk_kind",value="Kill tasks"});rows()
+for _,n in ipairs(fp.items) do ok(at(n)~=nil,"in the picker: "..n) end
+click("lp_new");fire("ui.changed",{id="lp_name",value="My tasks"})
+for _,n in ipairs{"Tou-Tou kill tasks","Neftet kill tasks","Hoshino kill tasks"} do fire("ui.selected",{id="lk_rows",rows={at(n)}});click("lk_add") end
+ok(N("lp_items").value=="Tou-Tou kill tasks; Neftet kill tasks; Hoshino kill tasks","picked and added: "..tostring(N("lp_items").value))
+LOG={};click("lk_add");ok(has("is in it already"),"not twice")
+LOG={};click("lp_save");local my,mi;for i,l in ipairs(LPx.cfg().list) do if l.name=="My tasks" then my,mi=l,i end end;ok(my and #my.items==3 and not has("Not found"),"saved")
+fire("ui.selected",{id="lp_list",rows={mi}});pump(4);fire("ui.selected",{id="lq_list",rows={3}});click("lq_up");ok(my.items[2]=="Hoshino kill tasks" and N("lp_items").value:find("Hoshino kill tasks; Neftet",1,true),"moved up")
+click("lq_out");ok(#my.items==2 and my.items[2]=="Neftet kill tasks","taken out: "..table.concat(my.items,","))
+fire("ui.changed",{id="lk_kind",value="Everything"});fire("ui.changed",{id="lk_find",value="darsh"});rows();ok(#LK.rows>0 and #LK.rows<6 and LK.rows[1].name:lower():find("darsh"),"found by a word: "..#LK.rows)
+LK.picked=1;local was=LK.rows[1].name;rows();ok(LK.picked==1 and LK.rows[1].name==was,"the pick stays when the timers go on")
+fire("ui.changed",{id="lk_find",value=""});fire("ui.changed",{id="lk_kind",value="Big Brother does it"});rows();local allr=#LK.rows;ok(allr>40 and at("Rescuing Mouf P")==nil,"only those it does: "..allr)
+-- The Dailies list found by a word, and no "ready" said for it.
+local ot,said=C.toast,0;C.toast=function() said=said+1 end
+fire("ui.changed",{id="daily_find",value="frozen valley"});pump(8);local hit=0;for _,k in ipairs(Q.shown) do if k=="fvkt" then hit=1 end end;ok(hit==1 and #Q.shown<4,"Dailies found: "..#Q.shown)
+fire("ui.changed",{id="daily_find",value=""});fire("ui.changed",{id="daily_filter",value="Kill tasks"});pump(8);local n=0;for _,k in ipairs(Q.shown) do if k=="fvkt" or k=="toutoukt" or k=="hoshinokt" or k=="neftetkt" then n=n+1 end end;ok(n==4,"Kill tasks shown: "..n)
+fire("ui.changed",{id="daily_filter",value="Everything"});pump(8);ok(said==0,"changing what's shown says nothing is ready: "..said);C.toast=ot
+-- A place's tasks: ready when the last timer is.
+local ofl=Q.flag_left;Q.flag_left=function(f) return ({SarcophagusKillTask=0,GuardianStatueKillTask=5000})[f] or 100 end;local sc=QS.find("Hoshino kill tasks");local tf=QS.timers_of(sc);Q.flag_left=function(f) return f==tf[#tf] and 5000 or f==tf[1] and 0 or nil end
+ok(LPx.pickup_left(sc)==5000,"the last of its timers: "..tostring(LPx.pickup_left(sc)));Q.flag_left=ofl
+C.S.loops=ol;LPx.changed=true;fire("ui.selected",{id="lp_list",rows={}}) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -961,8 +961,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   giver), then by the giver Save Selected NPC, and where its monsters are Save Kill Spot Here. ConQUESTS lists
   them with what they pay.
 - **Custom loops** (Conquest tab, below Dailies): quests and dailies you pick, run one after another, every so
-  many hours. Each is a quest script by its title (the Quests tab lists them) or a daily by its name in Dailies
-  (**Add Selected Daily** adds the one selected). One that can't be done (on its timer, refused) is left and the
+  many hours. To make one: press **New Loop**, type its name, click a quest in the **Quests and dailies to add** list
+  (narrow it with **Find** or the choice beside it: what Big Brother does by itself, kill tasks, dailies, tusks and
+  pincers, everything), press **Add to Loop**, and **Save** when it holds all you want. One marked "you do it yourself"
+  has no steps, so a loop passes it over. **Move Up**, **Move Down** and **Take Out** change the quest you clicked in the
+  selected loop. **Kill tasks: four places** (Tou-Tou, Frozen Valley, Hoshino, Neftet) comes made, off until you turn
+  it on. (Names can still be typed, and **Add Selected Daily** adds the one selected in Dailies.) One that can't be done (on its timer, refused) is left and the
   next done. Turned on (**On/Off**), a loop runs when it's due, going at once even mid-hunt, and brings you back
   after, hunting again; **Run Now** runs the selected one at once (press it again to stop). Big Brother starts
   you with **Coin run: tusks and pincers**: every Tusker tusk quest (14) and Olthoi pincer quest (10: with the Worker, Warrior

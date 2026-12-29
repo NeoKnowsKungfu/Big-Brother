@@ -4,6 +4,7 @@
 local C = require("core")
 local SE, VT, CF, XS, TR, CL = require("session"), require("voidtime"), require("chatfix"), require("xpspend"), require("tinkrun"), require("collect")
 local TB, BD, CG = require("tradebot"), require("boards"), require("chatlog")
+local LK = require("looppick")
 local EX = { rule = nil, new = { when = "", does = CF.DOES[1], what = "" }, thing = nil, weight = 5 }
 local DIM, ACCENT = "#A8A29A", "#8FC7F0"
 
@@ -102,7 +103,7 @@ function EX.clicked(e)
 	return false
 end
 function EX.selected(e)
-	if SE.selected(e) or CL.selected(e) or TB.selected(e) or BD.selected(e) then
+	if (e.window == nil or e.window == "main") and LK.selected(e) or SE.selected(e) or CL.selected(e) or TB.selected(e) or BD.selected(e) then
 		return true
 	elseif e.id == "cf_rules" then
 		EX.rule = e.rows and e.rows[1]
@@ -113,7 +114,7 @@ function EX.selected(e)
 	return false
 end
 function EX.change(e)
-	if SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) then
+	if (e.window == nil or e.window == "main") and LK.change(e) or SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) then
 		return true
 	end
 	local id = e.id
@@ -157,6 +158,7 @@ function EX.tick()
 	TB.tick()
 	BD.tick()
 	CG.tick()
+	LK.tick()
 	if os.clock() - slow >= 2 then
 		slow = os.clock()
 		local r = CF.rule_rows()

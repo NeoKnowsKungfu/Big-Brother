@@ -42,6 +42,10 @@ function L.rynthid_run()
 	return { name = "Rynthid kill tasks", items = items, hours = 20, when = "ready", market = false, on = false }
 end
 
+-- The kill tasks of Tou-Tou, the Frozen Valley, Hoshino and Neftet: each place's done on one trip. Off until you turn it on.
+function L.places_run()
+	return { name = "Kill tasks: four places", items = { "Tou-Tou kill tasks", "Frozen Valley kill tasks", "Hoshino kill tasks", "Neftet kill tasks" }, hours = 20, when = "ready", market = false, on = false }
+end
 function L.cfg()
 	local c = C.S.loops
 	if type(c) ~= "table" then
@@ -76,6 +80,10 @@ function L.cfg()
 		if not have then
 			c.list[#c.list + 1] = L.rynthid_run()
 		end
+	end
+	if not c.places_added then
+		c.places_added = true
+		c.list[#c.list + 1] = L.places_run()
 	end
 	return c
 end
@@ -165,11 +173,16 @@ function L.pickup_left(sc)
 		end
 	end
 	-- Timers the script names itself (a kill task's /myquests names).
+	-- (Of several, the last to run out: a place's six tasks are ready when all six are.)
+	local longest = nil
 	for _, f in ipairs(require("qscript").timers_of(sc)) do
 		local left = require("quests").flag_left(f)
 		if left ~= nil then
-			return left
+			longest = math.max(longest or left, left)
 		end
+	end
+	if longest ~= nil then
+		return longest
 	end
 	local from = nil
 	for _, st in ipairs(sc and sc.steps or {}) do

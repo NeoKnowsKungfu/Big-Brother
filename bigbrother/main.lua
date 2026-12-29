@@ -841,7 +841,8 @@ local PAGES = {
 				hint("After enlightening: Big Brother notes your gear and skills from level 275. At the level under Then at level, it puts your gear back on, trains and specializes your skills at the Shrine of Knowledge (1 MMD a gem), then /ls and hunts, by itself. " .. "Big Brother picks up each aura's token where it lies by the Seer, hands it over and says Yes to spending the luminance. It buys from the Seer you choose under Your Seer (or the one you already walk with). Choosing a different one (say, after respecing from magic to melee) switches you on the next purchase, and the ranks bought from the old one are lost; without that choice, Big Brother always says No to switching. Enlighten Now types /enl and answers Yes to its cost (luminance and Conquest Coins), as Conquest does it; only when /enl asks nothing does it go to the Font, which needs Access to the Viridian Rise done (ConQUESTS lists it).")),
 			box("Dailies",
 				ui.row{ ui.label{ id = "daily_status", text = "", color = DIM, grow = 1 },
-					ui.choice{ id = "daily_filter", text = "Show", options = { "Everything", "Society quests", "Not society quests" }, value = SUP.daily_filter or "Everything" },
+					ui.choice{ id = "daily_filter", text = "Show", options = { "Everything", "Big Brother does it", "Kill tasks", "Society quests", "Not society quests" }, value = SUP.daily_filter or "Everything" },
+					ui.input{ id = "daily_find", text = "Find", value = SUP.daily_find or "", placeholder = "tou, valley", width = 16 },
 					ui.button{ id = "daily_read", text = "Read Timers" } },
 				ui.list{ id = "dailies", columns = { { title = "Daily", grow = 1 }, { title = "When", width = 13 }, { title = "Who", width = 34 } },
 					rows = {}, height = 14 },
@@ -861,8 +862,11 @@ local PAGES = {
 			box("Custom loops",
 				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
+				require("looppick").nodes(),
+				require("looppick").list_node(),
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
 				ui.list{ id = "lq_list", columns = { { title = "The selected loop's quests", grow = 1 }, { title = "Its reward items", width = 22 }, { title = "Never given away", width = 26 } }, rows = {}, height = 5 },
+				buttons({ "lq_up", "Move Up" }, { "lq_down", "Move Down" }, { "lq_out", "Take Out" }),
 				ui.row{ ui.button{ id = "lq_edit", text = "Edit Selected Quest" }, ui.choice{ id = "lq_crier", text = "Its reward items", options = SUP.LQ, value = SUP.LQ[1] },
 					ui.input{ id = "lq_keep", text = "Never give away", value = "", placeholder = "Healing Kit, Ring", grow = 1 } },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
@@ -870,7 +874,7 @@ local PAGES = {
 				ui.toggle{ id = "lp_market", text = "Collect every tusk and pincer first, then hand them all in at the Marketplace (Brighteyes and Black Market Behdo, in the back room)", value = true },
 				ui.toggle{ id = "lp_crier", text = "Then give the items they reward me with to the Town Crier (never notes, coins, keys or the like)", value = false },
 				SUP.pri_row("lp"),
-				buttons({ "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
+				buttons({ "lp_new", "New Loop" }, { "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }, { "lp_share", "Share" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
 				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. \"Rynthid kill tasks\" is the Rynthid Infested Plains' six kill tasks (level 180+): each taken, hunted on the plains until the game says it's done, and handed in; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
@@ -1790,6 +1794,40 @@ local function refresh_fellow()
 	end
 end
 
+-- The picked quest of the picked loop moved by `by`, or taken out (0). Saved at once.
+function SUP.lq_move(by)
+	local lp = LP.cfg().list[SUP.lp_pick or 0]
+	local i = SUP.lq_pick
+	if lp == nil or i == nil or lp.items == nil or lp.items[i] == nil then
+		C.say("Loops: click a loop, then one of its quests.")
+		return
+	elseif LP.running == lp.name then
+		C.say("Loops: %s is running. Stop it first.", lp.name)
+		return
+	end
+	if by == 0 then
+		if #lp.items == 1 then
+			C.say("Loops: that's its last one. Remove the loop instead.")
+			return
+		end
+		table.remove(lp.items, i)
+		SUP.lq_pick = nil
+	else
+		local j = i + by
+		if lp.items[j] == nil then
+			return
+		end
+		lp.items[i], lp.items[j] = lp.items[j], lp.items[i]
+		SUP.lq_pick = j
+	end
+	-- (Where it left off was counted by the old order.)
+	lp.at = nil
+	typed.lp_items = table.concat(lp.items, "; ")
+	set("lp_items", "value", typed.lp_items)
+	set("lq_list", "selected", SUP.lq_pick or 0)
+	C.save()
+	LP.changed = true
+end
 local function refresh_dailies()
 	local rows, at = {}, nil
 	Q.shown = {}
@@ -1798,7 +1836,12 @@ local function refresh_dailies()
 	local filter = SUP.daily_filter or "Everything"
 	for _, e in ipairs(all) do
 		local soc = SO.is_society(string.match(e.key or "", "^own:(.*)$") or e.name or "")
-		if filter == "Everything" or (filter == "Society quests") == soc then
+		local fits = filter == "Everything" or filter == "Society quests" and soc or filter == "Not society quests" and not soc
+			or filter == "Kill tasks" and string.find(string.lower(e.name), "kill task", 1, true) ~= nil or filter == "Big Brother does it" and Z.alone(e)
+		for w in string.gmatch(string.lower(SUP.daily_find or ""), "%S+") do
+			fits = fits and string.find(string.lower(e.name .. " " .. (e.who or "")), w, 1, true) ~= nil
+		end
+		if fits then
 			list[#list + 1] = e
 		end
 	end
@@ -1815,7 +1858,8 @@ local function refresh_dailies()
 	set_rows("dailies", rows)
 	-- A daily that has just become ready pops up (not at login, when they all would).
 	local now_ready = {}
-	for _, e in ipairs(list) do
+	-- (Of them all, not just those shown: changing what is shown makes nothing ready.)
+	for _, e in ipairs(all) do
 		if e.status == "READY" then
 			now_ready[e.key] = true
 			if SUP.ready_seen ~= nil and not SUP.ready_seen[e.key] then
@@ -4548,6 +4592,30 @@ local CLICKS = {
 			lp.on and "on" or "off: press On/Off to run it on its own",
 			#bad > 0 and (" Not found (no quest script or daily by that name): " .. table.concat(bad, ", ")) or "")
 	end,
+	-- A loop begun afresh; the one picked in the list below added; the picked loop's quests put in order.
+	lp_new = function()
+		SUP.lp_pick, SUP.lq_pick, SUP.lp_from = nil, nil, nil
+		typed.lp_name, typed.lp_items, typed.lp_hours = "", "", "20"
+		set("lp_name", "value", "")
+		set("lp_items", "value", "")
+		set("lp_hours", "value", "20")
+		set("lp_list", "selected", 0)
+		LP.changed = true
+		C.say("Loops: a new one. Type its name, add quests from the list, and press Save.")
+	end,
+	lk_add = function()
+		local items, r = require("looppick").add(LP.parse(typed.lp_items or ""))
+		if items == nil then
+			C.say("Loops: %s.", r)
+			return
+		end
+		typed.lp_items = table.concat(items, "; ")
+		set("lp_items", "value", typed.lp_items)
+		C.say("Loops: %s added (%d in it). Press Save when it's done.%s", r.name, #items, r.auto and "" or " Big Brother has no steps for it: the loop will pass it over.")
+	end,
+	lq_up = function() SUP.lq_move(-1) end,
+	lq_down = function() SUP.lq_move(1) end,
+	lq_out = function() SUP.lq_move(0) end,
 	lp_add_daily = function()
 		local d = Q.chosen ~= nil and Q.find(Q.chosen) or nil
 		if d == nil then
@@ -5354,6 +5422,10 @@ on_changed = function(e)
 	elseif id == "lazy_words" then
 		C.S.lazy_words = e.value or ""
 		C.save()
+	elseif id == "daily_find" then
+		SUP.daily_find = e.value or ""
+		shown["main.daily_find.value"] = e.value
+		Q.changed = true
 	elseif id == "daily_filter" then
 		SUP.daily_filter = e.value
 		pcall(refresh_dailies)
@@ -6014,9 +6086,11 @@ C.spawn("main", function()
 						SUP.update_asking = false
 					end)
 				end
-				if C.tank.controls and T.values.AttackDistance ~= nil then
-					T.warn_range(false)
-				end
+				try("Attack range", function()
+					if C.tank.controls and T.values.AttackDistance ~= nil then
+						T.warn_range(false)
+					end
+				end)
 				try("Window", refresh_home)
 				-- The window's pages, while it's open (and now and then while it's closed, so they're right when it opens).
 				local seen = SUP.main_open or turn % 10 == 0

@@ -1,3 +1,10 @@
+# 3.8.8: pick a loop's quests from a list (Big Brother 3.8.8, Tank 0.4.4)
+- Custom Loops: a list of every daily and quest to pick from, with Find. Click one, press Add to Loop, then Save. New Loop starts a fresh one. No more typing names exactly.
+- Click a quest in a loop, then Move Up, Move Down or Take Out.
+- New loop, off until you turn it on: "Kill tasks: four places" does the Tou-Tou, Frozen Valley, Hoshino and Neftet kill tasks one after another.
+- Dailies: a Find box, and two more choices under Show: "Kill tasks" and "Big Brother does it".
+- A place's kill tasks count as ready once the last of their timers is up.
+- Changing what the Dailies list shows doesn't pop up "Daily ready".
 # 3.8.7: more dailies (Big Brother 3.8.7, Tank 0.4.4)
 - New dailies: the kill tasks at Tou-Tou (6), the Frozen Valley (10), Hoshino (9) and Neftet (5). Lazy Mode and Do All Ready take all of a place's tasks, hunt them together, and hand them all in on one trip. One still on its timer is left out.
 - New dailies, the quests whose rewards Conquest raised: Saving Asheron, Falatacot Depot, Apostate Excavation, Rescuing Mouf P, Nexus Crawl, Virindi Rescue, Apostate Finale, Rynthid Foothold, Janthef's Release, Lost Lore, Save Karul, Castle of Lord Mhoire, Serpent Burial Grounds and Gurog Creation (Curator of Torment was there). Each with its timer and who gives it, for Go There; Janthef's Release is done for you, and any other your pack has steps for.
