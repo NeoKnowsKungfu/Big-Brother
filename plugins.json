@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2",
+      "version": "3.8.3",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2.zip",
-      "sha256": "baef9ab19c806075c769e7ac849a2c1a2fb458ff8f93e29574d5ec5ff4d446b0",
-      "notes": "Big Brother's command is /bb now (/buff still works). Update Tank to 0.4.2 too.",
+      "zip": "com.cyberchrist.bigbrother-3.8.3.zip",
+      "sha256": "c7f01effe5fd2021a12e8f5bd8e7831f9a36b55fd5e2574c6512a9c246feab8f",
+      "notes": "Session window (combat and earnings), Chat filters and triggers, Spend XP, Tinker Next Step, Collections, Nearby, Void Timers. Checked with Pyreal 0.6.3.",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2.zip",
       "sha256": "bc57da1ddfa316a6b7ef1576dc57ed4887986da196b8a726c8a67199e63591e2",
-      "notes": "Big Brother's command is /bb now (/buff still works). Update Tank to 0.4.2 too.",
+      "notes": "Session window (combat and earnings), Chat filters and triggers, Spend XP, Tinker Next Step, Collections, Nearby, Void Timers. Checked with Pyreal 0.6.3.",
       "released": "2026-12-29"
     }
   ]
