@@ -1,4 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Fixed: standing in a dungeon being hit, with Tank paused (Tusker Abode, for the Redeemer's tusk). Where Pyreal has no way planned, Big Brother asks it for the dungeon's rooms to find one; Pyreal never answered, and Big Brother waited for good. It gets its answer now, and nothing there is waited for more than seconds. This is also what looks for the Forgotten One's body, so that never worked before either.
+- New: if a step is given up but won't let go while something is hitting you, Tank fights anyway.
+- When a dungeon couldn't be got into, the reason is said.
 - New: packs. A player or a group can keep knowledge of their own (quests' steps, recorded routes, places, guide notes, callouts) in Big Brother's data folder, laid over what it comes with. Never shared, never sent; what you set yourself still wins. Big Brother comes with none (the User Guide says how they're written).
 - New: a quest step can follow a recorded run exactly, jumps, levers and doors included (packs).
 - Changed: hourly figures and some advice that weren't public were taken out of the Conquest guide.

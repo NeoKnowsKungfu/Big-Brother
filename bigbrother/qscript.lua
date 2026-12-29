@@ -1557,7 +1557,7 @@ function collect_body(s, held)
 			if not QS.in_place(s.at) then
 				local here = "somewhere else"
 				pcall(function() here = require("stalk").where() end)
-				return false, string.format("not in %s, where the %s are (you're %s); not hunting the wrong place", QS.place_name(s.at), s.b, here)
+				return false, string.format("not in %s, where the %s are (you're %s): %s; not hunting the wrong place", QS.place_name(s.at), s.b, here, tostring(why))
 			end
 			return false, why
 		end

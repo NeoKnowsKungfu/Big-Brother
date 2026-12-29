@@ -46,6 +46,39 @@ function Y.drop_most()
 	return s <= 0 and Y.SAFE_DROP or Y.SAFE_DROP + 40 * s
 end
 
+-- What a promise of Pyreal's answers, waited for `secs` at most: true and its answer, or false and why. One that never
+-- answers would hold the job, and Tank with it, for good.
+Y.WAIT = 20
+function Y.await(q, secs, there)
+	local done, ok, r = false, false, nil
+	C.spawn("the way", function()
+		ok, r = pawait(q)
+		done = true
+	end)
+	C.wait_for(function() return done or C.cancelled or (there ~= nil and there() == true) end, secs or Y.WAIT)
+	if not done then
+		return false, "no answer from Pyreal"
+	end
+	return ok, r
+end
+-- Pyreal's rooms of the dungeon you're in. Pyreal (to 0.6.2 at least) throws the answer away unless a walk is under way
+-- when it's ready, and never answers then; so a walk to where you stand is asked for right behind it, which ends after
+-- it by itself. (29 Dec 02:34, Tusker Abode: waited for an answer that never came, Tank held paused, Tusker Redeemers
+-- striking at you for minutes.)
+Y.ROOMS_WAIT = 8
+function Y.ask_rooms(there)
+	local p = game.player.position
+	local good, q = pcall(nav.rooms, p)
+	if not good then
+		return false, tostring(q)
+	end
+	local lent, walk = pcall(nav.path_to, { cell = p.cell, x = p.x, y = p.y, z = p.z }, { portals = false, recalls = false })
+	if lent then
+		C.spawn("the way", function() pawait(walk) end)
+	end
+	return Y.await(q, Y.ROOMS_WAIT, there)
+end
+
 -- The dungeon -----------------------------------------------------------------------------------------
 
 local shut = {}      -- ways that couldn't be passed: [key] = when
@@ -53,12 +86,12 @@ local function way_key(b, w)
 	return string.format("%x:%s:%s:%d:%d", b or 0, tostring(w.a), tostring(w.b), math.floor((w.at and w.at.x or 0) + 0.5), math.floor((w.at and w.at.y or 0) + 0.5))
 end
 -- The rooms about you: { block, rooms = by id, of = room id by cell, ways = by room id }, or nil and why.
-function Y.map()
+function Y.map(there)
 	if nav.rooms == nil then
 		return nil, "this Pyreal can't tell a dungeon's rooms"
 	end
 	local p = game.player.position
-	local good, ok, r = pcall(function() return pawait(nav.rooms(p)) end)
+	local good, ok, r = pcall(Y.ask_rooms, there)
 	if not good or not ok or type(r) ~= "table" or type(r.rooms) ~= "table" or #r.rooms == 0 then
 		return nil, tostring(good and r or ok)
 	end
@@ -242,7 +275,7 @@ local function walk(to, there)
 end
 local function reachable(to)
 	local s = share()
-	local ok, plan = pawait(nav.plan({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false,
+	local ok, plan = Y.await(nav.plan({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false,
 		max_fall_health_share = s > 0 and s or nil }))
 	return ok == true and type(plan) == "table"
 end
@@ -365,7 +398,10 @@ function Y.through(goal, there)
 	local function over()
 		return C.cancelled or not C.alive() or block(game.player.position) ~= block(goal) or C.in_portal_space()
 	end
-	local m, why = Y.map()
+	local m, why = Y.map(done)
+	if done() then
+		return true
+	end
 	if m == nil then
 		return false, "the dungeon's rooms aren't known (" .. tostring(why) .. ")"
 	end

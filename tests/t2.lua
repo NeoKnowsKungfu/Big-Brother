@@ -4110,7 +4110,10 @@ local onav,ofind,ofirst,oget,oinv,oact,ost,ohp=nav,game.world.find,game.world.fi
 local comp,rooms,ways,log,doors,heading,pack
 local function world(o) log,doors,pack={},o.doors or {},o.pack or {};rooms,ways,comp=o.rooms,o.ways,o.comp;POS=P0(0,0) end
 local function room_at(x,z) for i,q in ipairs(rooms) do if math.abs(q.middle.x-x)<=10 and math.abs(q.middle.z-z)<4 then return i end end end
-nav=setmetatable({rooms=function() return P(.1,function() return true,{kind="dungeon",rooms=rooms,ways=ways} end) end,
+-- (As Pyreal 0.6.2 does it: the rooms' answer is thrown away unless a walk is under way when it comes: 29 Dec, Tusker Abode.)
+local trip_till,rooms_asked=0,0;local function resume_it(c) local ok,e=coroutine.resume(c);if not ok then error(e) end end
+nav=setmetatable({rooms=function() rooms_asked=rooms_asked+1;local p={state="pending"};task.after(100,function() if os.clock()<=trip_till then local g=P(0,function() return true end);p.state,p.value="completed",{kind="dungeon",rooms=rooms,ways=ways};if p.co then local c=p.co;p.co=nil;task.after(0,function() resume_it(c) end) end end end);return p end,
+ path_to=function() trip_till=os.clock()+.15;return P(.15,function() return true end) end,
  plan=function(t) return P(.05,function() local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then return true,{seconds=5,legs={}} end;return false,"no_path" end) end,
  face=function(h) heading=h;return P(.05,function() return true end) end,
  motion=function() return P(1.5,function() log[#log+1]="run";local nx=POS.x+math.sin(math.rad(heading))*12;local a=room_at(POS.x,POS.z);
@@ -4125,6 +4128,8 @@ Wy.forget();C.S.fall_share=30
 world{rooms={R0(1,0,0),R0(2,20,0),R0(3,40,-12),R0(4,60,-12)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,drop=12,one_way=true},{a=3,b=4,at=P0(50,-12),width=3}},comp=function(i) return i<=2 and 1 or 2 end}
 r=run(function() return Wy.past(P0(60,-12),function() return POS.x>=58 end) end,60)
 ok(r[1]==true and POS.x==60 and table.concat(log,","):find("fell",1,true),"no way planned, a 12 m ledge between: walked to its edge, down, and on to the spot: "..table.concat(log,","))
+-- Pyreal never answering: not waited on for good (Tank is held paused the while).
+do local op=nav.path_to;nav.path_to=function() return P(.01,function() return false,"refused" end) end;local t0=os.clock();r=run(function() return Wy.past(P0(20,0),function() return false end) end,60);ok(r.done and r[1]==false and tostring(r[2]):find("no answer from Pyreal",1,true) and rooms_asked>0,"no answer from Pyreal: given up in seconds, and said: "..tostring(r[2]));nav.path_to=op end
 -- The same with falls not allowed: said, with the setting that would allow it, and not jumped.
 C.S.fall_share=0;POS=P0(0,0);log={};r=run(function() return Wy.past(P0(60,-12),function() return false end) end,30)
 ok(r[1]==false and tostring(r[2]):find("12 m drop, more than your setting allows",1,true) and not table.concat(log,","):find("run",1,true),"falls not allowed by your setting: not jumped, and said which setting: "..tostring(r[2]));C.S.fall_share=30
@@ -4270,5 +4275,12 @@ local inv={{id=1,name="Torn Strip",count=1},{id=2,name="Torn Strip",count=1},{id
 game.inventory.items=function() return inv end;act=setmetatable({use_on=function(a,b) tried[#tried+1]=a..b;if a==1 and b==3 then inv={{id=2,name="Torn Strip",count=1},{id=4,name="Whole Page",count=1}} end;return {await=function() return true end} end},{__index=oa})
 local CC=require("core");local ow=CC.wait_for;CC.wait_for=function(f) return f() end;local r;task.spawn(function() r={QP.DO.combine(QP.parse_step("combine Torn Strip > Torn Strip"))} end);pump(200);CC.wait_for=ow;ok(r and r[1]==true and table.concat(tried,",")=="12,13","combine: each pair till one takes: "..table.concat(tried,",").." "..tostring(r and r[2]))
 game.inventory.items,act=oi,oa end
+-- 29 Dec 02:34, Tusker Abode: the step given up, but its job stuck fast, and Tusker Redeemers striking: fought all the same.
+do local IWx,QS9,C9,T9=require("idle"),require("qscript"),require("core"),require("tank");local oa,oj,orun,osl,obusy=T9.ask,C9.job,QS9.running,QS9.struck_lately,IWx.busy;local asked={};T9.ask=function(w,a) asked[#asked+1]=tostring(a and a.what);return true end
+ local ov=C9.vitals_hold;C9.vitals_hold=function() end;local olive,oport=C9.alive,C9.in_portal_space;C9.alive=function() return true end;C9.in_portal_space=function() return false end;local ofw=game.world.first;game.world.first=function() return nil end
+ local function go(hit) asked={};QS9.running="Tusk: Tusker Redeemer Tusk";C9.job="quest script: Tusker Redeemer";QS9.struck_lately=function() return hit end;IWx.busy=function() return C9.job end
+  task.spawn(function() for _=1,45 do IWx.look();task.sleep(2000) end end);pump(92);return table.concat(asked,",") end
+ ok(go(true):find("hunt",1,true)~=nil,"stuck fast and struck at: Tank fights");ok(go(false):find("hunt",1,true)==nil,"stuck fast, nothing striking: left be")
+ T9.ask,C9.job,QS9.running,QS9.struck_lately,IWx.busy,C9.vitals_hold,C9.alive,C9.in_portal_space,game.world.first=oa,oj,orun,osl,obusy,ov,olive,oport,ofw;QS9.give_up=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
