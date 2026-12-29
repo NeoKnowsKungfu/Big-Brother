@@ -43,8 +43,27 @@ function P.tick()
 	if to ~= nil and (to ~= to or to >= 1e15) then
 		to = nil
 	end
+	if to == nil then
+		to = P.past_275(tonumber(game.player.level), tonumber(xp.total))
+	end
 	P.xp = { level = game.player.level, rate = rate, earned = xp.total - start.xp, to_level = to,
 		unassigned = xp.unassigned, seconds = rate > 0 and to and to / rate * 3600 or nil }
+end
+
+-- Conquest goes on to 300: the experience in all that each level past 275 takes (its own figures, from its wiki and Oracle of
+-- Dereth's table).
+P.LEVELS = { [276] = 194665023377, [277] = 198152685223, [278] = 201689992550, [279] = 205277652043, [280] = 208916380445, [281] = 212606904701,
+	[282] = 216349962105, [283] = 220146300445, [284] = 223996678153, [285] = 227901864460, [286] = 231862639544, [287] = 235879794689, [288] = 239954132442,
+	[289] = 244086466776, [290] = 248277623248, [291] = 252528439169, [292] = 256839763767, [293] = 261212458359, [294] = 265647396522, [295] = 270145464270,
+	[296] = 274707560226, [297] = 279334595807, [298] = 284027495403, [299] = 288787196561, [300] = 293614650176 }
+-- What's left to the next level past 275, or nil.
+function P.past_275(level, total)
+	local need = level ~= nil and level >= 275 and P.LEVELS[level + 1] or nil
+	if need == nil or total == nil then
+		return nil
+	end
+	-- (Already past it: this isn't a world that goes by these figures.)
+	return need > total and need - total or nil
 end
 
 function P.short(n)

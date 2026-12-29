@@ -28,7 +28,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.2 from Pyreal's GitHub
+3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.3 from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -45,7 +45,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.2 is the newest it has been checked against.
+- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.3 is the newest it has been checked against.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -210,6 +210,16 @@ instead, turn off **Big Brother's own look for every window and Lil Brother** (S
 
 The usual panel: **Less** and **More** switch between the full panel and a small one. To move it, type
 `/plugin huds unlock`, drag it, then lock it again.
+
+**Session** (Home > Combat and Earnings, `/bb session`): **Combat**, what you deal and take monster by monster (click one for
+the kinds of damage); **Earnings**, what you make an hour, now and at each hunting spot; **Kill Tasks**, their pace and time left.
+**Void Timers** (Home): your void spells left on the target, with Conquest's longer times. **Nearby** (Nav, `/bb nearby`):
+everything around you by name. **Collections** (Quests, `/bb collections`): markers, titles, recalls, Facility Hub, flagging
+quests and skill credits, what you have and the way to the rest (press Read My Quests first).
+
+**Chat** (Settings > Chat): hide kill-task counts, banked luminance, or lines with words you choose (never a tell); and
+triggers: when a line has your words, pop up a message, stop hunting, go to the Marketplace or type a command. Other players'
+lines can only pop up a message. **Warn me when a player killer comes near** says who and how far.
 
 **Hotkeys** (change any of them under Settings > Hotkeys):
 
@@ -715,6 +725,9 @@ Five tabs of their own:
   `/bb print <set>`), which goes to a file too. Only you see it. `+(rule)` in front: your loot profile keeps it; `-`: it
   doesn't. A weapon's brackets: average hit / most damage, attack / melee defense, with Blood Drinker 8, its cantrips and its
   tinkers used (10).
+- **Spend XP:** give what you want raised a number, 1 to 10 (**Suggest for My Build** starts you off), and **Spend XP** puts
+  your unassigned experience there, the cheapest for what it's worth to you first, for about half a minute a press (Pyreal
+  allows raises only just after your click). **Keep back** leaves that many million.
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
   how to get there.
   - **Check Selected Item:** select an item (in your pack, on a corpse, on the ground) and press it: the first skill
@@ -827,9 +840,11 @@ Five tabs of their own:
     chance at your skill for at least that many tinkers, counting the ones it has. Jewelry and clothing aren't
     tinkered.
   - **Read From** lists every character and place read, with when; **Forget It** drops one.
+- **Tinker Next Step** (Plan a Piece) puts the planned bags on a piece in your pack: by itself at 100% (or what you set), and at
+  any risk only when you press again.
 - **Tinkering:** opens the **Tinkering Guide** (also `/bb tinker`). On Conquest everyone starts with every
-  tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
-  every bag yourself, because a failed tinker destroys the item.
+  tinkering skill trained, so this is for anyone who has never tinkered. A failed tinker destroys the item,
+  so Big Brother never risks one without your press.
 
 ### Tinkering Guide
 

@@ -1,3 +1,15 @@
+# 3.8.3: more of what the old Decal plugins did (Big Brother 3.8.3, Tank 0.4.2)
+- New, the Session window (Home > Combat and Earnings, or /bb session). Combat: what you deal and take, monster by monster: damage a second, criticals, biggest hits, how often you land and avoid, by kind of damage.
+- Earnings: experience, luminance, Conquest Coins and pyreals an hour, and what each of your hunting spots brings, kept between logins. Kill Tasks: how fast each goes and how long it has left.
+- New, Settings > Chat: hide kill-task counts, banked luminance and any words you choose; do something when a line has words you set (a pop-up, stop hunting, the Marketplace, a command); a warning when a player killer comes near. Other players' words can only ever pop up a message.
+- New, Progression > Spend XP: give skills, attributes and vitals a number, and one press spends your unassigned experience by it, for half a minute. (Pyreal lets a plugin raise things only just after a click of yours.)
+- New, Tinkering Guide > Plan a Piece: Tinker Next Step puts the planned bags on for you. It goes on by itself only while the chance is 100% (or what you set); at any risk it stops and tells you, and pressing again is your yes.
+- New, Collections (Quests, or /bb collections): exploration markers, titles, recall spells, the Facility Hub, flagging quests and skill credits: which you have, the way to the rest, and the nearest one you're missing.
+- New, Nearby (Nav, or /bb nearby): everything around you by name; click to select the nearest, or walk to it.
+- New, Void Timers (Home): Corrosion, Corruption and Destructive Curse left on your target, with Conquest's longer times counted.
+- The time to the next level works past 275, on Conquest's own figures to 300. The item printout scores summoning essences.
+- Checked against Pyreal 0.6.3.
+- Fixed: your Conquest augmentation counts were forgotten at each login.
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
 - Big Brother's command is /bb now, not /buff: /bb, /bb hunt, /bb print and so on. The old /buff still works, for command buttons and macros that use it.
 - New: print an item in chat on one line, as Mag-Tools did: damage, bonuses, tinkers, cantrips, wield, difficulty, ratings, and the loot rule that keeps it. Alt+Shift+I for whatever is selected, or Print Selected Item (Loot tab, Progression > Gear Builder), or /bb print.

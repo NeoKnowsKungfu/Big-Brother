@@ -9,7 +9,7 @@ you press Start on RynthAI's panel.)
 On its own it handles restocking, banking, rejoining your fellowship, buffing other players,
 recovering from a death, travel, quests, dailies, custom loops and progression.
 
-It needs **Pyreal 0.5.7 or newer** (0.6.2 is the newest it has been checked against).
+It needs **Pyreal 0.5.7 or newer** (0.6.3 is the newest it has been checked against).
 
 ## Download and install
 
@@ -92,6 +92,8 @@ Forks and pull requests are welcome. When you change something:
 
 ## Credits and licenses
 
+- **The Collections lists** and the summoning essence scores come from [Oracle of Dereth](https://github.com/advis61/OracleOfDereth)
+  by Advis Eveldan, under the MIT license.
 - **Big Brother** is © CyberChrist, under the MIT license ([LICENSE](LICENSE)).
 - **Tank** is by the Dereth contributors, with tank-acx-kit's changes, both MIT; see
   `tank/LICENSE-*.txt`. Its bundled routes and loot profiles are other people's; see

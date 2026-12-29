@@ -90,6 +90,23 @@ function PR.spells(it)
 	return out
 end
 
+-- A summoning essence's ratings as two scores, 0 to 100% of the best there is (Oracle of Dereth's sums, MIT).
+function PR.pet_score(it)
+	if string.find(it.name, "Essence", 1, true) == nil or it.class == "Armor" or it.class == "Clothing" or it.class == "Jewelry" then
+		return nil
+	end
+	local function v(k)
+		return tonumber(it.ints[k]) or 0
+	end
+	local d, dr, c, cr, cd, cdr = v(370), v(371), v(372), v(373), v(374), v(375)
+	if d + dr + c + cr + cd + cdr == 0 then
+		return nil
+	end
+	local dmg = (0.625 * (1 + d / 100) * (0.9 - c / 100) + 2 * (1 + (d + cd) / 100) * (0.1 + c / 100) - 0.7625) * 165.9751
+	local def = (0.7625 - (0.625 * (1 - dr / 100) * (0.9 + cr / 1000) + 2 * (1 - (dr + cdr) / 100) * (0.1 - cr / 1000))) / 0.002065
+	return math.floor(dmg + 0.5), math.floor(def + 0.5)
+end
+
 -- The line. `it`: { name, class, ints, floats, spells = { { id, name, school } }, damage, variance, offense, mod, workmanship }.
 function PR.words(it)
 	local i, f, p = it.ints, it.floats, {}
@@ -220,6 +237,10 @@ function PR.words(it)
 	end
 	if #r > 0 then
 		add("[%s]", table.concat(r, ", "))
+	end
+	local dmg, def = PR.pet_score(it)
+	if dmg ~= nil then
+		add("damage score %d%%, defense score %d%%", dmg, def)
 	end
 	return head .. (#p > 0 and (", " .. table.concat(p, ", ")) or "")
 end

@@ -61,7 +61,7 @@ function Y.await(q, secs, there)
 	end
 	return ok, r
 end
--- Pyreal's rooms of the dungeon you're in. Pyreal (to 0.6.2 at least) throws the answer away unless a walk is under way
+-- Pyreal's rooms of the dungeon you're in. Pyreal (to 0.6.3 at least) throws the answer away unless a walk is under way
 -- when it's ready, and never answers then; so a walk to where you stand is asked for right behind it, which ends after
 -- it by itself. (29 Dec 02:34, Tusker Abode: waited for an answer that never came, Tank held paused, Tusker Redeemers
 -- striking at you for minutes.)

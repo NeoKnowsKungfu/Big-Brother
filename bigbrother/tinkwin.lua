@@ -59,7 +59,7 @@ local function pieces()
 		for _, it in ipairs(list or {}) do
 			local f = TK.facts(it)
 			if tinkerable(f.kind) then
-				f.where = where
+				f.where, f.id = where, it.id
 				out[#out + 1] = f
 			end
 		end
@@ -160,6 +160,8 @@ function W.refresh()
 	node("tk_shop").rows = W.shop_rows()
 	node("tk_gear").rows = W.gear_rows()
 	node("tk_note").text = W.note or "Pick a piece, then Plan It. Or select any item in the game and press Plan Selected Item."
+	node("tk_do").text = require("tinkrun").running and "Stop" or "Tinker Next Step"
+	node("tk_do_said").text = require("tinkrun").status
 	local names = piece_names()
 	node("tk_piece").options = names
 	local v = names[W.picked or 1] or names[1]
@@ -217,10 +219,12 @@ function W.open()
 				ui.row{ C.ui_number{ id = "tk_bag", text = "Your bags' workmanship", value = TK.bag_w, min = 1, max = 10, step = 1 },
 					C.ui_slider{ id = "tk_stop", text = "Stop below (%)", value = TK.stop, min = 1, max = 100, step = 5 },
 					ui.button{ id = "tk_plan_btn", text = "Plan It" } },
+				ui.row{ ui.button{ id = "tk_do", text = "Tinker Next Step" }, C.ui_slider{ id = "tk_auto", text = "Go on by itself at or above (%)", value = require("tinkrun").auto, min = 50, max = 100, step = 5 },
+					ui.label{ id = "tk_do_said", text = "", color = ACCENT, grow = 1 } },
 				ui.label{ id = "tk_note", text = "", color = ACCENT },
 				ui.list{ id = "tk_plan", columns = { { title = "#", width = 3 }, { title = "Salvage", width = 16 }, { title = "Does", width = 26 },
 					{ title = "Chance", width = 18 }, { title = "Why", grow = 1 } }, rows = {}, height = 12 },
-				ui.label{ text = "Red: below your stop. A failed tinker destroys the piece. Apply each bag yourself, and check the game's own chance first.", color = DIM } },
+				ui.label{ text = "Red: below your stop. A failed tinker destroys the piece. Below what you set above, it stops and tells you the chance; press again to risk it.", color = DIM } },
 			ui.group{ title = "Shopping List",
 				ui.label{ text = "The salvage the plan's worthwhile tinkers need, against the full bags you carry.", color = DIM },
 				ui.list{ id = "tk_shop", columns = { { title = "Salvage", width = 18 }, { title = "Skill", width = 20 }, { title = "Bags", width = 6 },
@@ -318,6 +322,19 @@ function W.clicked(e)
 		C.spawn("tinker", W.read_packs)
 	elseif id == "tk_plan_btn" then
 		C.spawn("tinker", W.plan)
+	elseif id == "tk_do" then
+		local TR = require("tinkrun")
+		TR.tell = function() W.changed = true end
+		if TR.running then
+			TR.run()
+		elseif W.piece == nil or W.steps == nil or #W.steps == 0 then
+			C.say("Tinkering: pick a piece and press Plan It first.")
+		elseif W.piece.id == nil or W.piece.where == "worn" then
+			C.say("Tinkering: that's a piece you wear. Take it off, press Read My Packs, and plan it from there.")
+		else
+			-- (Planned anew after, from how the piece stands then.)
+			TR.run(W.steps, W.piece, function() W.changed = true end)
+		end
 	elseif id == "tk_keep" then
 		local mats = {}
 		for _, r in ipairs(W.shop or {}) do
@@ -373,6 +390,8 @@ function W.change(e)
 		TK.bag_w = tonumber(e.value) or TK.bag_w
 	elseif e.id == "tk_stop" then
 		TK.stop = tonumber(e.value) or TK.stop
+	elseif e.id == "tk_auto" then
+		require("tinkrun").auto = tonumber(e.value) or 100
 	elseif e.id == "tk_loot_w" or e.id == "tk_salv_w" then
 		TK.loot_w = tonumber(e.value) or 7
 	elseif e.id == "tk_salv_to" then

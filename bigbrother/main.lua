@@ -349,7 +349,8 @@ local PAGES = {
 			buttons({ "cancel_all", "Cancel All" }, { "restock_now", "Resupply" }, { "sifter_home", "Loot Sifter" }, { "go_loot", "Profiles" },
 				{ "fellow_now", "LFG" }, { "body_go2", "Recover Body" }, { "open_portable", "Lil Brother" }),
 			buttons({ "update_check", "Check for Updates" })),
-		box("This session", label("home_xp"), label("home_run")),
+		box("This session", label("home_xp"), label("home_run"),
+			buttons({ "ses_open", "Combat and Earnings" }, { "vt_open", "Void Timers" })),
 		box("Supplies", label("home_stock"), label("home_marks", DIM)),
 		box("What Big Brother is doing", label("home_restock"), label("home_bank"), label("home_fellow"), label("home_buffs"), label("home_daily")),
 		box("Progress",
@@ -647,7 +648,7 @@ local PAGES = {
 	{ "nav", "Nav", function() return {
 		box("Find a place",
 			ui.row{ ui.input{ id = "coords", text = "Name or coordinates", value = "", placeholder = "Shoushi, or 34.1S 80.7E", grow = 1 },
-				ui.button{ id = "coords_go", text = "Go" }, ui.button{ id = "found_save", text = "Save" } },
+				ui.button{ id = "coords_go", text = "Go" }, ui.button{ id = "found_save", text = "Save" }, ui.button{ id = "nb_open", text = "Nearby" } },
 			ui.list{ id = "found", columns = { { title = "Place", grow = 1 }, { title = "What", width = 10 }, { title = "Where", width = 30 } }, rows = {}, height = 7 },
 			label("found_status", DIM)),
 		box("Hunting route", label("nav_route", ACCENT), tank("nav"),
@@ -684,7 +685,7 @@ local PAGES = {
 	{ "quests", "Quests", function()
 		return {
 			box("Quest Knowledge Base",
-				ui.row{ ui.button{ id = "kb_open", text = "Open Quest Knowledge Base" }, ui.button{ id = "share_open", text = "Share" }, ui.button{ id = "rec_open", text = "Record a Run" },
+				ui.row{ ui.button{ id = "kb_open", text = "Open Quest Knowledge Base" }, ui.button{ id = "share_open", text = "Share" }, ui.button{ id = "rec_open", text = "Record a Run" }, ui.button{ id = "cl_open", text = "Collections" },
 					ui.label{ text = "Look up any quest, NPC, item or monster, change it, keep notes.", color = DIM, grow = 1 } }),
 			box("Retail quests",
 				ui.row{ ui.input{ id = "rq_find", text = "Find", value = RQ.words, placeholder = "a quest, NPC, item or reward", grow = 1 },
@@ -745,6 +746,7 @@ local PAGES = {
 					ui.label{ text = "Select an item (in your pack, on a corpse, on the ground), then Check: its skill numbers come here.", color = DIM, grow = 1 } },
 				label("goal_head", ACCENT),
 				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
+			box("Spend XP", require("extras").spend_nodes()),
 			box("Ready for it?",
 				ui.label{ text = "Your defenses, health, armor and protections against a place's, a quest's or a loop's monsters; and where you could fight.", color = DIM },
 				ui.row{ ui.input{ id = "rd_find", text = "Check", value = SUP.rd_find or "", placeholder = "a place, quest, loop or monster: Coin run, Tusker Honeycombs", grow = 1 },
@@ -772,7 +774,7 @@ local PAGES = {
 			box("Tinkering",
 				ui.row{ ui.button{ id = "tinker_open", text = "Open Tinkering Guide" },
 					ui.label{ text = "Every salvage and what it does, your chance at each tinker, a plan for a piece you wear.", color = DIM, grow = 1 } },
-				hint("It works out the plan, the salvage it needs (and loot rules to keep it) and which of your gear is worth tinkering. It only advises: a failed tinker destroys the piece, so you apply each bag yourself.")) },
+				hint("It works out the plan, the salvage it needs (and loot rules to keep it) and which of your gear is worth tinkering. Tinker Next Step (Plan a Piece) puts the bags on for you; a failed tinker destroys the piece, so it stops and asks at any risk.")) },
 		}
 	end },
 	{ "conquest", "Conquest", function()
@@ -905,6 +907,7 @@ local PAGES = {
 		box("Vitals", ui.row{ ui.button{ id = "vitals_open", text = "Vitals" }, ui.label{ text = "When to heal, re-stam and get mana: RynthAI's Recharge window, from Big Brother (and Tank's own).", color = DIM, grow = 1 } }),
 		box("Tank", ui.row{ ui.button{ id = "tank_more2", text = "Every Other Tank Setting" }, ui.label{ text = "Everything Tank's own window has, here in Big Brother.", color = DIM, grow = 1 } }),
 		box("Fellowship", C.ui_number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
+		box("Chat", table.unpack(require("extras").chat_nodes())),
 		box("Hotkeys", hotkey_rows(),
 			hint("Each key runs a Big Brother command, as if you typed it after /bb, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
 		box("Extra Settings",
@@ -1385,7 +1388,7 @@ local function refresh_home()
 		m["Recharge-Norm-Stam"] or 0, m["Recharge-Norm-Mana"] or 0) or "Waiting for Tank")
 	set("home_stock", "text", stock)
 	local xp = x.rate and string.format("Level %s     %s XP an hour     next level in %s", tostring(x.level), P.short(x.rate),
-		(tonumber(x.level) or 0) >= 275 and x.seconds == nil and "? (the game shows no XP to the next level past 275)" or P.time(x.seconds)) or "Waiting for experience"
+		(tonumber(x.level) or 0) >= 275 and x.seconds == nil and "?" or P.time(x.seconds)) or "Waiting for experience"
 	set("home_xp", "text", xp)
 	set("xp_line", "text", xp)
 	local tally = string.format("Kills %d     Corpses %d     Kept %d     Deaths %d", t.kills or 0, t.looted or 0, t.kept or 0, t.deaths or 0)
@@ -4890,7 +4893,7 @@ local function clicked(e)
 	if C.num_step(e, on_changed) then
 		return
 	end
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -4926,7 +4929,7 @@ end
 C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -5177,6 +5180,7 @@ C.on("ui.closed", function(e)
 	TW.closed(e)
 	require("wherewin").closed(e)
 	require("sharewin").closed(e)
+	require("extras").closed(e)
 	SC.closed(e)
 	OF.closed(e)
 	SF.closed(e)
@@ -5188,7 +5192,7 @@ on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
 	end
-	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -5764,6 +5768,12 @@ function SUP.typed(args, words)
 		else
 			require("printout").set(what)
 		end
+	elseif w == "session" then
+		require("session").open()
+	elseif w == "nearby" then
+		require("collect").near_open()
+	elseif w == "collections" then
+		require("collect").open()
 	elseif w == "gear" then
 		GB.open()
 	elseif w == "tinker" or w == "tinkering" then
@@ -5786,7 +5796,7 @@ function SUP.typed(args, words)
 		C.say("%s.", T.status())
 		C.say("Restock: %s. Bank: %s. Fellowship: %s.", R.status, R.bank_status, F.status)
 	else
-		C.say("/bb hunt | monitor | stop | now | full | loot | follow | unfollow | lil | print [worn | a set's name] | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
+		C.say("/bb hunt | monitor | stop | now | full | loot | follow | unfollow | lil | session | nearby | collections | print [worn | a set's name] | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
 		C.say("/bb restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
 	end
 end
@@ -6016,6 +6026,7 @@ C.spawn("main", function()
 				try("Tinkering Guide", TW.tick)
 				try("Quest Knowledge Base", require("wherewin").tick)
 				try("Share", require("sharewin").tick)
+				try("Session", require("extras").tick)
 				try("Kill task hand-ins", require("where").tick)
 				try("Telemetry", require("telemetry").tick)
 				try("Item Scan", SC.tick)
