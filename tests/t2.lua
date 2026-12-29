@@ -4148,20 +4148,20 @@ do local CO,QF,Cc,RSf,Tf,Vf=require("callouts"),require("qscript"),require("core
  local keep=Cc.S.callouts;Cc.S.callouts={on=true,channels="General",general=true,darsh_spell=true,books_steps2=true,uber_bellas=true,rules={{name="FO down",words="fo down",daily="denofghosts",steps="",on=true}}}
  local rule=CO.cfg().rules[1];local sc=CO.script(rule);ok(rule.steps==CO.FO and #sc.steps==3 and sc.steps[1].op=="portal" and sc.steps[1].at.cell==0x4BE6002C and sc.steps[2].b=="Forgotten One" and sc.steps[3].b=="Helsing" and CO.finisher(rule)=="Helsing","FO down: one saved with no steps gets the way to his body")
  rule.steps="talk Helsing";ok(CO.cfg().rules[1].steps=="talk Helsing","FO down: steps of your own are left alone");Cc.S.callouts=keep
- local took,typed,CORPSE=false,{},O{id=8801,name="Corpse of Forgotten One",class="Corpse",position=P0(60,0)};CORPSE.distance=function() return math.abs(POS.x-60) end
+ local took,typed,CORPSE=false,{},O{id=8801,name="Corpse of The Forgotten One",class="Corpse",position=P0(60,0)};CORPSE.distance=function() return math.abs(POS.x-60) end
  local f0,g0,w0,a0,rc0,ip0,ask0,ty0,to0,it0,bp0=game.world.find,game.world.get,RSf.walk_to,act,Cc.recall,QF.in_pack,Tf.ask,Cc.type,Vf.to,items,Vf.by_portal
- game.world.find=function(_,f) local n=tostring(f.name_contains or f.name or ""):lower();if f.container==8801 then return took and {} or {O{id=8802,name="Forgotten One's Head"}} end;if n~="" and ("corpse of forgotten one"):find(n,1,true) and CORPSE.distance()<=25 then return {CORPSE} end;return {} end
+ game.world.find=function(_,f) local n=tostring(f.name_contains or f.name or ""):lower();if f.container==8801 then return took and {} or {O{id=8802,name="Forgotten One's Head"}} end;if n~="" and ("corpse of the forgotten one"):find(n,1,true) and CORPSE.distance()<=25 then return {CORPSE} end;return {} end
  game.world.get=function(w,id) if id==8801 then return CORPSE end return g0(w,id) end
  RSf.walk_to=function(t,there) task.sleep(500);POS=P0(60,0);return there()~=nil end
  act=setmetatable({use=function(id) return P(.1,function() rawset(game.inventory,"open_container",id);return true end) end},{__index=a0})
  items=setmetatable({move=function() took=true;return P(.1,function() return true end) end},{__index=it0 or {}})
- QF.in_pack=function(p) return took and tostring(p):find("Forgotten One's Head",1,true) and O{id=8802,name="Forgotten One's Head"} or nil end
+ QF.in_pack=function(p) return took and (QF.name_has("Forgotten One's Head",tostring(p)) or QF.name_has("Forgotten One's Head",tostring(p).."'s")) and O{id=8802,name="Forgotten One's Head"} or nil end
  Tf.ask=function() return true end;Cc.type=function(l) typed[#typed+1]=l;return true end;Cc.recall=function(f) f();return true end
  local by=nil;Vf.by_portal=function(k) by=k;POS=P0(0,0);return true end;local tripped=false;Vf.to=function() tripped=true;return false,"no" end
  local pd=require("packroom").dest;require("packroom").dest=function() return 9 end
  world(MANY);rooms[6].middle=P0(60,0);local ra,rb,rw;QF.dash=true;run(function() ra=QF.DO.portal(sc.steps[1]);rb,rw=QF.DO.loot(sc.steps[2]);return true end,120);QF.dash=false
  ok(ra==true and by.name=="Den of Ghosts" and rb==true and took and typed[#typed]=="/mp" and not tripped,"FO down: in by the Den's portal, looked through for his body, the head taken, out by /mp: "..tostring(rw).." "..table.concat(log,",").." "..table.concat(typed,","))
- local WHf=require("where");local sp=WHf.item_spot("Forgotten One's Head");ok(sp~=nil and sp.cell==POS.cell and QF.with_places(sc,2,sc.steps[2],{}).at.cell==POS.cell,"FO down: where his body lay is kept: straight there the next time");WHf.forget_item("Forgotten One's Head")
+ local WHf=require("where");local sp=WHf.item_spot("Forgotten One");ok(sp~=nil and sp.cell==POS.cell and QF.with_places(sc,2,sc.steps[2],{}).at.cell==POS.cell,"FO down: where his body lay is kept: straight there the next time");WHf.forget_item("Forgotten One")
  QF.kb_changed();ok(QF.is_item("Forgotten One's Head"),"FO down: his head looted by hand is learned from too")
  -- Already looted away, or not dead there: said, and out.
  took=false;typed={};CORPSE.distance=function() return 999 end;world(MANY);QF.dash=true;run(function() rb,rw=QF.DO.loot(sc.steps[2]);return true end,200);QF.dash=false
@@ -4218,5 +4218,57 @@ local w=GB.wants();ok(w.Strength and w.Coordination and w.Endurance and w["Heavy
 run(function() return look(1200) end);ok(r[1]==false and rebuilt==1,"respec: once")
 mage();run(function() look(1300);return look(1400) end);ok(r[1]==true and GB.wants().Leadership==true,"respec: back to the mage, its own list is back")
 RS.changed=och;ME.skills,ME.attributes=osk,oat;Tk.set,Tk.values,game.inventory.items=oset,ov,oinv;C.S.fights_as,C.S.build=ofa,ob;GB.char=nil;RS.look=look end
+-- 29 Dec: a pack of your own over what's shipped, and its recorded routes played back.
+do local PK,LV,QP,FO,Kp,Gp,Jp,SHp,Cp,Wp=require("pack"),require("live"),require("qscript"),require("follow"),require("kb"),require("guide"),require("johnloop"),require("share"),require("core"),require("world")
+local ofd=files.data;local DATA={["extras/pack.txt"]=[[
+pack Night Watch
+edition 3
+guide treasurevault rates = 99 coins an hour
+guide ourplan name = Our plan
+guide ourplan kind = Getting started
+guide ourplan note = Go east.
+know quest:Lost Lore :: steps = use Lost Ruins @ 34.1N 79.4E; follow deep; loot Ancient Lore from Blood Prophetess @ ~ -60.5 -30.4 -60; go 10.0N 10.0E
+callout denofghosts steps = portal Den of Ghosts; loot Forgotten One's Head from Forgotten One @ ~ 3.5 -20.25 0; give Forgotten One's Head > Helsing
+seen The Forgotten One = 0x01830101 10 20 0
+john Lost Lore = LostLoreDone_1
+keep East.nav
+nonsense here
+]],["extras/routes/deep.txt"]="d\np -60.0 -30.0 0\np -60.0 -29.95 0\np -60.0 -29.9 0\nj 90 300 walk\np -60.0 -29.88 0\nu Lever\nw 100\np -60.0 -29.85 0\n"}
+files.data=function(n) if DATA[n]~=nil then return DATA[n] end if n=="extras/pack.txt" then error("none") end return ofd and ofd(n) end
+local r;local function run(f,t) r=nil;task.spawn(function() r={f()};r.done=true end);pump(t or 5);return r end
+run(PK.load);LV.apply();ok(r[1]==true and PK.title()=="Big Brother: Night Watch" and #PK.skipped()==1,"pack: read, its name in the title, a line it can't use passed over: "..tostring(r[2]).." "..#PK.skipped())
+local v,o=nil,nil;for _,g in ipairs(Gp.all()) do if g.name=="Treasure Vault" then v=g elseif g.name=="Our plan" then o=g end end
+ok(v and v.rates=="99 coins an hour" and v.level==150 and o and o.note=="Go east.","pack: over the guide, by an entry's name, and an entry of its own")
+local sc=QP.find("Lost Lore");ok(sc and #sc.steps==4 and sc.steps[2].op=="follow" and sc.steps[3].at.inside and sc.steps[3].at.z==-60,"pack: a quest's steps, a recorded route and a spot inside among them")
+local jl=false;for _,q in ipairs(Jp.list()) do jl=jl or q.title=="Lost Lore" and q.flag=="lostloredone_1" and q.scripted end;ok(jl and #Jp.QUESTS==3,"pack: its quest joins the John Loop, Big Brother's own list unchanged")
+ok(#Wp.places("The Forgotten One",nil,0x0183)==1,"pack: where a creature stands")
+local CO=require("callouts");local keep=Cp.S.callouts;Cp.S.callouts=nil;LV.apply();local fo=nil;for _,x in ipairs(CO.cfg().rules) do if x.daily=="denofghosts" then fo=x end end
+ok(fo.steps:find("100.733",1,true) and PK.owns_callout(fo),"pack: its steps for a callout, over the shipped ones")
+run(SHp.gather,60);local leak,others=false,0;for _,x in ipairs(r[1] or {}) do if x.kind=="Callout" then if x.name=="FO down" then leak=true else others=others+1 end end end;ok(r.done and not leak and others>=3,"pack: its steps aren't offered for sharing: "..others)
+ok(PK.owns_route("east") and not PK.owns_route("mine"),"pack: its route files aren't either")
+fo.steps="talk Helsing";LV.apply();ok(fo.steps=="talk Helsing","pack: steps you wrote yourself win");Cp.S.callouts=keep
+-- The route: run in order, stopping for the jump, the lever and the wait; inside only.
+local opos,onav,of,og,oact=POS,nav,game.world.find,game.world.get,act;local log={}
+local function at(ns,ew) return {cell=0x59340105,x=(ew+101.95)*240-0x59*192,y=(ns+101.95)*240-0x34*192,z=0} end
+nav=setmetatable({move_along=function(l,op) return P(1,function() log[#log+1]="run"..#l;for i,p in ipairs(l) do POS={cell=POS.cell,x=p.x,y=p.y,z=p.z};op.on_point(i) end;return true end) end,jump=function(j) return P(.2,function() log[#log+1]="jump"..j.heading.." "..j.ms..(j.walk and " walk" or "");return true end) end,stop=function() end},{__index=onav})
+local LEV=O{id=9901,name="Lever",class="Misc",_d=2};LEV.distance=function() return 2 end;game.world.find=function(_,f) if (f.name_contains or "")=="Lever" then return {LEV} end return {} end;game.world.get=function(w,id) if id==9901 then return LEV end return og(w,id) end
+act=setmetatable({use=function() return P(.1,function() log[#log+1]="use";return true end) end},{__index=oact})
+POS=at(-60.0,-30.0);run(function() return QP.DO.follow({op="follow",a="deep"}) end,60);ok(r[1]==true and table.concat(log,","):find("^run3,jump90 300 walk,run1,use,run1$"),"follow: the points run, the jump as it was made, the lever, and on: "..table.concat(log,",").." "..tostring(r[2]))
+log={};POS=at(-60.0,-29.88);run(function() return QP.DO.follow({op="follow",a="deep"}) end,60);ok(r[1]==true and table.concat(log,",")=="run1,use,run1","follow: started partway, on from the nearest point: "..table.concat(log,","))
+POS=at(-62.0,-33.0);run(function() return QP.DO.follow({op="follow",a="deep"}) end,30);ok(r[1]==false and tostring(r[2]):find("nowhere on the route",1,true),"follow: nowhere near it: said, not run through walls: "..tostring(r[2]))
+-- Out of the dungeon: a step inside means going in again first.
+POS={cell=0xA9B40020,x=1,y=1,z=0};local _,out=QP.pin(sc.steps[3]);local _,out2=QP.pin(sc.steps[2]);ok(out==true and out2==true and QP.way_in(sc,3)==1,"a step inside, and you're outside: back in by the step that goes in")
+POS=at(-60.0,-30.0);local s3,o3=QP.pin(sc.steps[3]);ok(o3==false and s3.at.cell==POS.cell and math.abs(s3.at.x-((-30.4+101.95)*240-0x59*192))<0.01,"a spot inside, in the dungeon you're in")
+nav,game.world.find,game.world.get,act=onav,of,og,oact;POS=opos
+DATA={};run(PK.load);LV.apply();ok(r[1]==false and PK.title()=="Big Brother" and QP.find("Lost Lore")==nil and #Jp.list()==3,"no pack: Big Brother as it ships");files.data=ofd end
+-- New step words: try, a count to give, combine; a spot inside is the step's own.
+do local QP=require("qscript");local s=QP.parse_step("try use Shadow Captive @ ~ 1.5 -2.5 0");ok(s and s.op=="use" and s.try==true and s.a=="Shadow Captive" and s.at.inside==true,"try: the step after it, marked")
+s=QP.parse_step("give Tainted Aetherium Oil x1 > Aetherium Ore @ ~ 1.5 -2.5 0");ok(s and s.a=="Tainted Aetherium Oil" and s.b=="Aetherium Ore" and s.n==1,"give x1: one of the stack")
+s=QP.parse_step("give Oil > Ore");ok(s and s.n==nil,"give: no count, as before")
+s=QP.parse_step("use Lever @ ~ 1.5 -2.5 0");ok(QP.with_places({name="x",steps={s}},1,s,{})==s,"a spot inside isn't changed for where someone of that name stands")
+local inv={{id=1,name="Torn Strip",count=1},{id=2,name="Torn Strip",count=1},{id=3,name="Torn Strip",count=1}};local oi,oa=game.inventory.items,act;local tried={}
+game.inventory.items=function() return inv end;act=setmetatable({use_on=function(a,b) tried[#tried+1]=a..b;if a==1 and b==3 then inv={{id=2,name="Torn Strip",count=1},{id=4,name="Whole Page",count=1}} end;return {await=function() return true end} end},{__index=oa})
+local CC=require("core");local ow=CC.wait_for;CC.wait_for=function(f) return f() end;local r;task.spawn(function() r={QP.DO.combine(QP.parse_step("combine Torn Strip > Torn Strip"))} end);pump(200);CC.wait_for=ow;ok(r and r[1]==true and table.concat(tried,",")=="12,13","combine: each pair till one takes: "..table.concat(tried,",").." "..tostring(r and r[2]))
+game.inventory.items,act=oi,oa end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

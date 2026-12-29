@@ -1107,9 +1107,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   pack.
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki, Conquest's
   Discord and its players' notes, which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide. Hunting
-  areas carry their October requirements, what they pay an hour, what to fight with and whether they're UCM
-  dungeons. **Getting started** has the path up, what to hold before enlightening, Laban's ring path, the gear
-  ratings worth chasing, void damage over time, overpower, and opening a boss's body.
+  areas carry their October requirements, what they pay, what to fight with and whether they're UCM
+  dungeons. **Getting started** has the way up, what to hold before enlightening, void damage over time,
+  overpower, and opening a boss's body.
+- **Packs:** knowledge of your own, or your group's, laid over what Big Brother comes with. Big Brother reads
+  `extras/pack.txt` in its data folder at login: guide entries, callouts' steps, quests' steps, where people and creatures
+  stand, in the words listed at the top of `live/live.txt` and `pack.lua`; recorded runs go in `extras/routes/`, a file
+  each, and a quest's step `follow <route>` plays one back exactly, jumps included. A pack is information, never code. It is
+  never sent or offered for sharing, and what you set yourself wins over it. The window's title says which pack is in use.
 - **Conquest's rules, kept while hunting:** in a UCM dungeon (Treasure Vault, Misery of Magic, Olthoi X,
   Shadowfang, Hatred Tunnels, Temple of Riches) Conquest allows one character on one spawn, standing still.
   Hunting where you stand there, Big Brother anchors you where you start and keeps you within 15 m (your own

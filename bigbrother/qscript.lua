@@ -53,8 +53,56 @@ function QS.parse_place(text)
 	if c ~= nil then
 		return { cell = tonumber(c), x = tonumber(x), y = tonumber(y), z = tonumber(z) }
 	end
+	-- (~ 35.4S 29.3W -6: a spot in the dungeon you'll be in, by map coordinates; see QS.pin.)
+	local ns, ew, h = string.match(text, "^~%s*(%S+)%s+(%S+)%s+(%S+)$")
+	if ns ~= nil then
+		if tonumber(ns) == nil or tonumber(ew) == nil or tonumber(h) == nil then
+			return nil
+		end
+		return { inside = true, ns = tonumber(ns), ew = tonumber(ew), z = tonumber(h) }
+	end
 	local list = require("retail").coords_in(text)
 	return list[1]
+end
+-- A step inside a dungeon by coordinates alone (a ~ place, or a recorded route of a dungeon's): its place made one in
+-- the dungeon you're in. Answers the step, and whether you still have to go in first.
+function QS.pin(s)
+	if s == nil then
+		return s, false
+	end
+	local at = s.at ~= nil and s.at.inside and s.at or nil
+	local r = s.op == "follow" and require("pack").route(s.a) or nil
+	if at == nil and not (r ~= nil and r.inside) then
+		return s, false
+	end
+	local p = game.player.position
+	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100 or math.floor(p.cell / 0x10000) == require("restock").MARKET then
+		return s, true
+	end
+	if at == nil then
+		return s, false
+	end
+	local place = require("follow").place(at)
+	if place == nil or not place.loose then
+		return s, true
+	end
+	local c = {}
+	for k, v in pairs(s) do
+		c[k] = v
+	end
+	c.at = place
+	return c, false
+end
+-- The step before `i` that goes into its dungeon: the last use or portal step with a place of its own outside.
+function QS.way_in(sc, i)
+	for j = i - 1, 1, -1 do
+		local s = sc.steps[j]
+		local r = s.op == "follow" and require("pack").route(s.a) or nil
+		if s.op == "portal" or r ~= nil and not r.inside or (s.op == "use" or s.op == "go") and s.at ~= nil and not s.at.inside then
+			return j
+		end
+	end
+	return nil
 end
 function QS.parse_step(line)
 	line = trim(string.gsub(line, "%s+#.*$", ""))
@@ -66,15 +114,28 @@ function QS.parse_step(line)
 		return nil
 	end
 	op = low(op)
+	-- (try use Shadow Captive: a step that may have nothing to do; what it couldn't do doesn't end the quest.)
+	if op == "try" then
+		local s = QS.parse_step(rest)
+		if s ~= nil then
+			s.try, s.line = true, line
+		end
+		return s
+	end
 	local at = nil
 	local body, where = string.match(rest, "^(.-)%s+@%s+(.+)$")
 	if body ~= nil then
 		rest, at = body, QS.parse_place(where)
 	end
 	local s = { op = op, at = at, line = line }
-	if op == "useon" or op == "give" then
+	if op == "useon" or op == "give" or op == "combine" then
 		s.a, s.b = string.match(rest, "^(.-)%s*>%s*(.+)$")
 		s.a, s.b = trim(s.a), trim(s.b)
+		-- (give Aetherium Oil x1 > Ore: that many of a stack.)
+		local a, n = string.match(s.a, "^(.-)%s+x%s*(%d+)$")
+		if op == "give" and a ~= nil then
+			s.a, s.n = a, tonumber(n)
+		end
 	elseif op == "loot" or op == "grab" then
 		local item, from = string.match(rest, "^(.-)%s+from%s+(.+)$")
 		s.a, s.b = trim(item or rest), from and trim(from) or nil
@@ -188,14 +249,14 @@ function QS.all()
 	end
 	return all_made
 end
-local items_of = nil
+local items_of, parts_of = nil, {}
 function QS.kb_changed()
 	all_made, items_of = nil, nil
 end
 -- Whether an item is one a script collects or loots (so where you take it by hand is learned too).
 function QS.is_item(name)
 	if items_of == nil then
-		items_of = {}
+		items_of, parts_of = {}, {}
 		local function take(steps)
 			for _, st in ipairs(steps or {}) do
 				if (st.op == "collect" or st.op == "loot" or st.op == "grab" or st.op == "pickup") and st.a ~= nil then
@@ -212,10 +273,24 @@ function QS.is_item(name)
 			for _, r in ipairs(CO.cfg().rules) do
 				local sc = CO.script(r)
 				take(sc and sc.steps)
+				-- (A callout's item may be part of its name.)
+				for _, st in ipairs(sc and sc.steps or {}) do
+					if (st.op == "loot" or st.op == "grab") and #(st.a or "") >= 6 then
+						parts_of[#parts_of + 1] = st.a
+					end
+				end
 			end
 		end)
 	end
-	return items_of[low(name)] == true
+	if items_of[low(name)] == true then
+		return true
+	end
+	for _, p in ipairs(parts_of) do
+		if item_has(name, p) then
+			return true
+		end
+	end
+	return false
 end
 
 -- What the step is, in words, for the window.
@@ -258,6 +333,10 @@ local function name_has(name, part)
 	end
 end
 QS.name_has = name_has
+-- The same for an item, which may be someone's: "Forgotten One" is the Forgotten One's Head too.
+local function item_has(name, part)
+	return name_has(name, part) or name_has(name, tostring(part or "") .. "'s")
+end
 
 -- The world and the pack ---------------------------------------------------------------------------
 
@@ -286,7 +365,7 @@ end
 function QS.in_pack(part, exact)
 	local p = low(part)
 	for _, it in ipairs(game.inventory.items()) do
-		if exact and low(it.name) == p or not exact and name_has(it.name, p) then
+		if exact and low(it.name) == p or not exact and item_has(it.name, p) then
 			return it
 		end
 	end
@@ -297,7 +376,9 @@ local function lying(part, within)
 	local p = low(part)
 	local ok, list = pcall(function() return game.world:find({ name_contains = part, sort = "distance", within = within or 80, limit = 10 }) end)
 	for _, o in ipairs(ok and list or {}) do
-		if name_has(o.name, p) and (o.container == nil or o.container == 0) and o.class ~= "Npc" then
+		-- (Nor the monster itself, or its body: "Corpse of The Forgotten One" has the name in it.)
+		if item_has(o.name, p) and (o.container == nil or o.container == 0) and o.class ~= "Npc" and o.class ~= "Corpse"
+			and o.class ~= "Monster" and o.class ~= "Player" and string.sub(low(o.name), 1, 10) ~= "corpse of " then
 			return o
 		end
 	end
@@ -868,7 +949,7 @@ local function take_from(inside, part, most)
 		if QS.give_up ~= nil or (most ~= nil and n >= most) then
 			break
 		end
-		if name_has(it.name, part) then
+		if item_has(it.name, part) then
 			-- Into a pack with room: one picked up into a full main pack started its quest's timer and never came (25
 			-- Dec 23:37, the Liberator tusk). No room anywhere: not picked up at all.
 			local dest = require("packroom").dest()
@@ -1344,7 +1425,7 @@ local function held(part)
 		if i % 50 == 0 then
 			C.breathe(1)
 		end
-		if name_has(it.name, p) then
+		if item_has(it.name, p) then
 			n = n + (tonumber(it.stack) or 1)
 		end
 	end
@@ -2096,6 +2177,40 @@ function DO.useon(s)
 	task.sleep(2000)
 	return ok ~= false, tostring(err)
 end
+-- Two items of yours put together ("combine Torn Strip of Parchment > Torn Strip of Parchment"): of several by one name,
+-- each pair till one takes.
+function DO.combine(s)
+	local function list(part)
+		local out = {}
+		for _, it in ipairs(game.inventory.items()) do
+			if item_has(it.name, part) then
+				out[#out + 1] = it.id
+			end
+		end
+		return out
+	end
+	local function gone(id)
+		for _, it in ipairs(game.inventory.items()) do
+			if it.id == id then
+				return false
+			end
+		end
+		return true
+	end
+	local why = "you don't have both"
+	for _, a in ipairs(list(s.a)) do
+		for _, b in ipairs(list(s.b)) do
+			if a ~= b and not QS.stopping then
+				pawait(act.use_on(a, b))
+				if C.wait_for(function() return gone(a) or gone(b) end, 4) then
+					return true
+				end
+				why = "they didn't go together"
+			end
+		end
+	end
+	return false, why
+end
 -- Turn-ins kept for after enlightening (Enlightenment box, "Hold turn-ins for after I enlighten"; off until turned
 -- on): handed in at level 1 they pay far more (Conquest's pre-enlightenment checklist). Big Brother keeps these and
 -- hands them in itself once you've enlightened; the guide lists the rest to do by hand.
@@ -2147,7 +2262,7 @@ function DO.give(s)
 	require("where").saw(o)
 	local before = held(s.a)
 	heard, listening = {}, true
-	local ok, err = pawait(items.give(it.id, o.id))
+	local ok, err = pawait(items.give(it.id, o.id, s.n))
 	task.sleep(3000)
 	listening = false
 	for _, l in ipairs(heard) do
@@ -2613,7 +2728,8 @@ local function copy(s)
 end
 function QS.with_places(sc, i, s, keys)
 	local WH = require("where")
-	if s == nil then
+	-- (A spot inside, by coordinates: the step's own, where a person of that name may stand outside too.)
+	if s == nil or s.at ~= nil and s.at.inside then
 		return s
 	end
 	keys = keys or QS.job_keys_for(sc)
@@ -2791,10 +2907,25 @@ function QS.run(sc, from, upto)
 		QS.made_said[sc.name] = true
 		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
 	end
-	local done = false
+	local done, ins = false, {}
 	while i <= last do
 		local s, unknown = resolve(sc, sc.steps[i])
 		s = QS.with_places(sc, i, s)
+		-- Inside a dungeon you're no longer in (a death, or run again later): back in first, and on from there.
+		local out
+		s, out = QS.pin(s)
+		if out then
+			local j = QS.way_in(sc, i)
+			if j ~= nil and (ins[i] or 0) < 2 then
+				ins[i] = (ins[i] or 0) + 1
+				tell("%s: step %d is inside, and you're not: going in first.", sc.name, i)
+				i = j
+				s, unknown = resolve(sc, sc.steps[i])
+				s = QS.with_places(sc, i, s)
+			else
+				s, unknown = nil, "you're not in its dungeon"
+			end
+		end
 		local fn = s and DO[s.op]
 		local good, ok, why = false, false, unknown or ("no such step: " .. tostring(s and s.op))
 		if s ~= nil then
@@ -2817,6 +2948,10 @@ function QS.run(sc, from, upto)
 			end
 		end
 		s = s or sc.steps[i]
+		if not ok and s.try and C.alive() and not QS.stopping and not C.cancelled then
+			say("%s: nothing done at step %d (%s); on to the next.", sc.name, i, tostring(why))
+			ok = true
+		end
 		if QS.stopping or C.cancelled then
 			tell("%s stopped at step %d (%s). Run it again to carry on from there.", sc.name, i, s.line)
 			break

@@ -90,7 +90,10 @@ function Y.room_of(m, p)
 	if p == nil or p.cell == nil then
 		return nil
 	end
-	local id = m.of[p.cell]
+	-- (A place known by its offset alone has your cell, not its own: told by its being away from you in "your" cell.)
+	local me = game.player.position
+	local borrowed = me ~= nil and p.cell == me.cell and gap(p, me) > 12
+	local id = not borrowed and m.of[p.cell] or nil
 	if id ~= nil then
 		return id
 	end

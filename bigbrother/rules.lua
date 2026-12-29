@@ -20,17 +20,18 @@ RU.ucm = nil -- the UCM place you're in, its guide entry
 local at = -100
 
 -- The guide's UCM places, by landblock.
-local by_lb = nil
+local by_lb, ucms = nil, {}
 local function ucm_blocks()
 	if by_lb ~= nil then
 		return by_lb
 	end
-	by_lb = {}
+	by_lb, ucms = {}, {}
 	local ok, G = pcall(require, "guide")
 	if ok then
 		for _, g in ipairs(G.all()) do
-			if g.ucm and type(g.lbs) == "table" then
-				for _, lb in ipairs(g.lbs) do
+			if g.ucm then
+				ucms[#ucms + 1] = g
+				for _, lb in ipairs(type(g.lbs) == "table" and g.lbs or {}) do
 					by_lb[lb] = g
 				end
 			end
@@ -39,7 +40,7 @@ local function ucm_blocks()
 	return by_lb
 end
 function RU.reset()
-	by_lb = nil
+	by_lb, RU.at_block, RU.at_entry = nil, nil, nil
 end
 
 -- The UCM place `p` (default: where you are) is in, or nil.
@@ -52,18 +53,38 @@ function RU.ucm_at(p)
 	if g ~= nil then
 		return g
 	end
-	-- A UCM dungeon whose landblock isn't known: by the portal that brought you here.
-	local okp, t = pcall(function() return require("portals").through() end)
-	if okp and t ~= nil and type(t.to) == "table" and t.to.cell ~= nil and math.floor(t.to.cell / 0x10000) == math.floor(p.cell / 0x10000) then
+	-- A UCM dungeon whose landblock isn't known: by a portal of its name that leads here (the one that brought you, or
+	-- any learned), a landblock either way (these dungeons are more than one).
+	local b = math.floor(p.cell / 0x10000)
+	if RU.at_block == b then
+		return RU.at_entry
+	end
+	RU.at_block, RU.at_entry = b, nil
+	local function leads(t)
+		if type(t) ~= "table" or type(t.to) ~= "table" or t.to.cell == nil or t.to.cell % 0x10000 < 0x100 then
+			return
+		end
+		local k = math.floor(t.to.cell / 0x10000)
+		if math.abs(math.floor(k / 0x100) - math.floor(b / 0x100)) > 1 or math.abs(k % 0x100 - b % 0x100) > 1 then
+			return
+		end
 		local name = string.lower(tostring(t.name or ""))
-		for _, e in pairs(ucm_blocks()) do
-			local short = string.lower(string.match(e.name, "^([^%(]-)%s*%(") or e.name)
-			if name ~= "" and string.find(name, short, 1, true) then
-				return e
+		for _, e in ipairs(ucms) do
+			local short, other = string.match(string.lower(e.name), "^([^%(]-)%s*%((.-)%)")
+			short = short or string.lower(e.name)
+			if name ~= "" and (string.find(name, short, 1, true) or other ~= nil and string.find(name, other, 1, true)) then
+				RU.at_entry = e
 			end
 		end
 	end
-	return nil
+	pcall(function()
+		local PT = require("portals")
+		leads(PT.through())
+		for _, k in ipairs(RU.at_entry == nil and PT.list() or {}) do
+			leads(k)
+		end
+	end)
+	return RU.at_entry
 end
 
 -- How far an anchor lets you go: shorter in a UCM dungeon.

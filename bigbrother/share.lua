@@ -442,13 +442,15 @@ function SH.gather()
 	end
 	for _, r in ipairs(require("callouts").cfg().rules) do
 		C.breathe(1)
-		out[#out + 1] = row("Callout", r.name or "?", { name = r.name, words = r.words, daily = r.daily, quest = r.quest, steps = r.steps }, (r.steps or "") ~= "" and "its own steps" or require("callouts").what(r))
+		-- (A pack's steps aren't yours to pass on.)
+		local mine = not require("pack").owns_callout(r)
+		out[#out + (mine and 1 or 0)] = not mine and out[#out] or row("Callout", r.name or "?", { name = r.name, words = r.words, daily = r.daily, quest = r.quest, steps = r.steps }, (r.steps or "") ~= "" and "its own steps" or require("callouts").what(r))
 	end
 	for _, lp in ipairs(require("loops").cfg().list) do
 		out[#out + 1] = row("Loop", lp.name or "?", { name = lp.name, items = copy(lp.items), hours = lp.hours, when = lp.when, market = lp.market }, #(lp.items or {}) .. " quests")
 	end
 	for _, n in ipairs(route_names()) do
-		if n ~= "" then
+		if n ~= "" and not require("pack").owns_route(n) then
 			out[#out + 1] = row("Route", n, nil, "nav route")
 		end
 	end

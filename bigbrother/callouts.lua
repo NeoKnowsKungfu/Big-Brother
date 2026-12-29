@@ -24,10 +24,11 @@ CO.BOOKS = BOOKS
 -- when he's seen.
 local UBER = "enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E"
 CO.UBER = UBER
+-- (Whatever he drops with his name on it: his head.)
 -- FO down: the Den of Ghosts by its portal (82.4N 41.4W), the Forgotten One's head from his body, wherever in there he
 -- fell, then to Helsing, by where the Desolation Beach portal leaves you. (28 Dec 13:16: it had no steps, so the callout
 -- only went to the one who gives the quest.)
-local FO = "portal Den of Ghosts @ 0x4BE6002C 132.20 77.17 40.37; loot Forgotten One's Head from Forgotten One; give Forgotten One's Head > Helsing @ 82.5N 43.5W"
+local FO = "portal Den of Ghosts @ 0x4BE6002C 132.20 77.17 40.37; loot Forgotten One from Forgotten One; give Forgotten One > Helsing @ 82.4N 43.5W"
 CO.FO = FO
 -- The steps Books had before, put right in callouts saved with them.
 CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"] = true }
@@ -89,10 +90,10 @@ function CO.cfg()
 		end
 	end
 	-- (An FO down callout with no steps of its own gets the way to his body.)
-	if not c.fo_steps then
-		c.fo_steps = true
+	if not c.fo_steps2 then
+		c.fo_steps, c.fo_steps2 = true, true
 		for _, r in ipairs(c.rules) do
-			if r.daily == "denofghosts" and (r.steps or "") == "" then
+			if r.daily == "denofghosts" and ((r.steps or "") == "" or string.sub(r.steps, 1, 24) == string.sub(FO, 1, 24)) then
 				r.steps = FO
 			end
 		end

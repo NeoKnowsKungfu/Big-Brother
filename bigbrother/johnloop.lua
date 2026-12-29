@@ -13,6 +13,19 @@ J.QUESTS = {
 	{ "Foundry of Izexi Quest", "foundryofizexicompleted_1212" },
 	{ "Janthef's Release", "escapecompleted_0213" },
 }
+-- Big Brother's own, and those your pack has steps for (pack.lua).
+function J.quests()
+	local out, have = {}, {}
+	for _, list in ipairs({ J.QUESTS, require("pack").john }) do
+		for _, q in ipairs(list) do
+			if not have[q[1]] then
+				have[q[1]] = true
+				out[#out + 1] = q
+			end
+		end
+	end
+	return out
+end
 J.COUNTER, J.NEED = "legendaryquestcounter_0913", 30
 
 local function say(fmt, ...)
@@ -38,7 +51,7 @@ end
 function J.list()
 	local QS = require("qscript")
 	local out = {}
-	for _, q in ipairs(J.QUESTS) do
+	for _, q in ipairs(J.quests()) do
 		out[#out + 1] = { title = q[1], flag = q[2], ready = J.ready(q[2]), scripted = QS.find(q[1]) ~= nil }
 	end
 	return out
@@ -136,7 +149,7 @@ end
 
 -- In a task: John, then every scripted Legendary quest off its timer, then John again if the count reaches 30.
 function J.run()
-	J.chain({ label = "the John Loop", start = "Legendary Quests", counter = true, need = J.NEED }, J.QUESTS)
+	J.chain({ label = "the John Loop", start = "Legendary Quests", counter = true, need = J.NEED }, J.quests())
 end
 
 -- The Facility Hub's wardens (by the Steward, through the Town Network's portal): each sets a task once per

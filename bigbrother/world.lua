@@ -320,6 +320,7 @@ function W.places(part, item, b)
 	local m = seen_store()
 	for _, n in ipairs(names) do
 		take(m[n] and m[n].at)
+		take(require("pack").seen[n])
 	end
 	for _, n in ipairs(names) do
 		take(W.creature(n))

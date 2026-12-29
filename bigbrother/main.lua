@@ -67,6 +67,8 @@ local GD = require("guardian")
 require("report")
 require("world") -- (looks about for creatures from the start)
 require("respec")
+require("pack")
+require("follow")
 
 -- The window ---------------------------------------------------------------------------------------
 
@@ -991,7 +993,7 @@ local function build()
 		end
 	end
 	tabs.selected = open ~= nil and at[open] or (C.S.tank_set_up and at.home or 1)
-	local w = { id = "main", title = "Big Brother", width = 106, height = 38, resizable = true, minimize = true,
+	local w = { id = "main", title = require("pack").title(), width = 106, height = 38, resizable = true, minimize = true,
 		ui.label{ id = "head", text = "", color = DIM }, ui.tabs(tabs) }
 	rest()
 	win = C.ui_window(w)
@@ -1497,7 +1499,7 @@ local function refresh()
 	local dead_why, up_words = require("death").stopped_words(), UP.words()
 	set("home_update", "text", dead_why .. ((dead_why ~= "" and up_words ~= "") and " " or "") .. up_words)
 	set("update_words", "text", UP.last_words())
-	set("live_words", "text", require("live").words())
+	set("live_words", "text", require("live").words() .. (require("pack").words() ~= nil and " Your pack: " .. require("pack").words() or ""))
 	set("home_restock", "text", "Restock: " .. R.status)
 	set("home_bank", "text", "Bank: " .. R.bank_status)
 	set("home_fellow", "text", "Fellowship: " .. F.status)
@@ -2984,6 +2986,7 @@ local function rebuild()
 	end
 end
 require("respec").changed = function() C.spawn("main", rebuild) end
+require("pack").on_load = rebuild
 
 -- Find a Setting -----------------------------------------------------------------------------------
 

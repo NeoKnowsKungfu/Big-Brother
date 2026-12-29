@@ -19,6 +19,7 @@ LV.FEATURES = { slide = "Slide casting", callouts = "Callouts", uber = "Group bo
 local TEXT = { name = true, note = true, who = true, person = true, reward = true, portal = true, rates = true, weapon = true, via = true, via_note = true, kind = true }
 local NUMBER = { hours = true, level = true, enl = true }
 local PLACE = { npc = true, spot = true }
+local BLOCKS = { lbs = true } -- (landblocks, in hex: a dungeon's own)
 
 local function trim(s)
 	return (string.match(tostring(s or ""), "^%s*(.-)%s*$"))
@@ -43,8 +44,8 @@ end
 
 -- The file's text read: what it holds, or nil and why. A line this version can't use is passed over (`skipped`), so a
 -- newer file still serves an older Big Brother.
-function LV.parse(text)
-	if type(text) ~= "string" or #text > LV.MOST then
+function LV.parse(text, most)
+	if type(text) ~= "string" or #text > (most or LV.MOST) then
 		return nil, "it's too long"
 	end
 	local d, format = empty(), nil
@@ -112,6 +113,12 @@ function LV.parse(text)
 					val = tonumber(v)
 				elseif PLACE[field] then
 					val = require("qscript").parse_place(v)
+				elseif BLOCKS[field] then
+					val = {}
+					for h in string.gmatch(v, "%x+") do
+						val[#val + 1] = tonumber(h, 16)
+					end
+					val = #val > 0 and val or nil
 				elseif TEXT[field] then
 					val = v
 				end
@@ -136,7 +143,12 @@ end
 
 local data = nil
 -- What's in use: what was last read, kept on this PC, unless it's switched off.
+-- (With your pack over it, when there is one: pack.lua.)
 function LV.data()
+	return require("pack").over(LV.own())
+end
+local nothing = nil
+function LV.own()
 	if data == nil then
 		data = empty()
 		local ok, text = pcall(function() return store.global.bigbrother_live end)
@@ -145,7 +157,8 @@ function LV.data()
 		end
 	end
 	if C.S ~= nil and C.S.live_on == false then
-		return empty()
+		nothing = nothing or empty()
+		return nothing
 	end
 	return data
 end
@@ -155,11 +168,16 @@ function LV.off(feature)
 end
 -- `t` (a guide entry or a daily, by its key) with the live info over it. A copy is changed, never what's shipped.
 function LV.over(what, t)
-	local x = t.key ~= nil and LV.data()[what][t.key] or nil
+	local all = LV.data()[what]
+	local x = all[t.key or LV.slug(t.name)]
 	for k, v in pairs(x or {}) do
 		t[k] = v
 	end
 	return t
+end
+-- What an entry without a key goes by: its name's letters and digits ("Treasure Vault": treasurevault).
+function LV.slug(name)
+	return (string.gsub(string.lower(tostring(name or "")), "[^%w]", ""))
 end
 function LV.person(name)
 	local p = LV.data().npc[string.lower(tostring(name or ""))]
@@ -176,6 +194,7 @@ end
 -- Put to use: whatever was made from the shipped info is made again.
 function LV.apply()
 	require("kb").touch()
+	require("rules").reset()
 	require("callouts").live(LV.data().callout)
 	require("portals").add_live(LV.data().portals)
 	LV.changed = true
@@ -209,7 +228,7 @@ function LV.check(now)
 		return no(why)
 	end
 	LV.at = os.time()
-	local had = LV.data().serial
+	local had = LV.own().serial
 	-- (Never back to an older one, from a cache on the way.)
 	if d.serial <= had then
 		LV.status = "Up to date."
