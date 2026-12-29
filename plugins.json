@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.17",
+      "version": "3.8.2-beta.18",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.17.zip",
-      "sha256": "2c8f749d3f850e329ec06fe4efe5baf2f9e3a5965ce2ea5eb23b7d7f6421a43a",
-      "notes": "Cancel All, Stop Loop and Pause always let go now. Fixed: standing in a dungeon being hit with Tank paused (Tusker Abode).",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.18.zip",
+      "sha256": "b398d93e4c6604ecc39c973a4fec7b54e08b43e2652a789cbe1c66f5b4fa272e",
+      "notes": "Packs and foci are never moved or given. Turn In What I Have goes back to hunting. The watchdog leaves hand-ins alone.",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.6.zip",
       "sha256": "132ca61be7fea9f8de1c851e1a78865916737c6d56642203fe0f5497287774b3",
-      "notes": "Cancel All, Stop Loop and Pause always let go now. Fixed: standing in a dungeon being hit with Tank paused (Tusker Abode).",
+      "notes": "Packs and foci are never moved or given. Turn In What I Have goes back to hunting. The watchdog leaves hand-ins alone.",
       "released": "2026-12-29"
     }
   ]
