@@ -249,6 +249,7 @@ function QS.all()
 	end
 	return all_made
 end
+local item_has                -- (written further down; used in QS.is_item before it)
 local items_of, parts_of = nil, {}
 function QS.kb_changed()
 	all_made, items_of = nil, nil
@@ -334,7 +335,7 @@ local function name_has(name, part)
 end
 QS.name_has = name_has
 -- The same for an item, which may be someone's: "Forgotten One" is the Forgotten One's Head too.
-local function item_has(name, part)
+item_has = function(name, part)
 	return name_has(name, part) or name_has(name, tostring(part or "") .. "'s")
 end
 
@@ -360,6 +361,24 @@ QS.foe_near = foe_near
 local function named(name, within)
 	return first({ name = name, sort = "distance", within = within })
 end
+-- The same, and about as high as you are: a person of one name can stand at the top of a cliff and at its foot. (Captain
+-- Tulmada, Books: the one at the top takes the books, and stands there till someone starts it; the one in the valley, once
+-- it's won, gives the reward. 29 Dec 05:08: the first seen from the valley floor, 92 m up, was taken for the second.)
+QS.LEVEL = 30
+local function level_with(o)
+	local p = game.player.position
+	return o.position == nil or p == nil or o.position.z == nil or p.z == nil or math.abs(o.position.z - p.z) <= QS.LEVEL
+end
+local function named_here(name, within)
+	local ok, list = pcall(function() return game.world:find({ name = name, sort = "distance", within = within, limit = 10 }) end)
+	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+		if level_with(o) then
+			return o
+		end
+	end
+	return nil
+end
+QS.named_here = named_here
 -- (`exact`: that name and no other. A tusk or pincer is named exactly: "Sharp Tusker Slave Tusk", the hollow left
 -- tusk, has "Tusker Slave Tusk" in it, and Brighteyes gives it back.)
 function QS.in_pack(part, exact)
@@ -778,12 +797,18 @@ QS.NPC_WAIT = 180
 local function meet(s)
 	local place = s.at or npc_place(s.a)
 	local function seen()
-		return named(s.a, 200)
+		return named_here(s.a, 200)
+	end
+	local p = game.player.position
+	-- (Where one of that name stands far above or below isn't where this one comes.)
+	if place ~= nil and place.z ~= nil and p ~= nil and p.z ~= nil and (QS.flat(place) or math.huge) <= QS.LOCAL and math.abs(place.z - p.z) > QS.LEVEL then
+		place = nil
 	end
 	if seen() == nil and place ~= nil and (QS.flat(place) or math.huge) <= QS.LOCAL and QS.flat(place) > 20 then
 		QS.go_down_to(place, function() return seen() ~= nil or (QS.flat(place) or 0) <= 15 end, s.a)
 	end
-	if seen() == nil and (place == nil or (QS.flat(place) or math.huge) <= QS.LOCAL) then
+	local far = place ~= nil and (QS.flat(place) or math.huge) > QS.LOCAL
+	if seen() == nil and not far then
 		say("waiting for %s to turn up.", s.a)
 		local stop = os.clock() + QS.NPC_WAIT
 		while seen() == nil and os.clock() < stop and not QS.stopping and not C.cancelled and C.alive() do
@@ -791,24 +816,37 @@ local function meet(s)
 			task.sleep(1000)
 		end
 	end
-	local o = seen()
-	if o == nil then
-		return
+	-- Straight to him, past what's about (he doesn't stay long), and tried again when the walk is broken off.
+	for _ = 1, 4 do
+		local o = seen()
+		if o == nil then
+			break
+		end
+		local id = o.id
+		local function by()
+			local ok, x = pcall(function() return game.world:get(id) end)
+			return ok and x ~= nil and (x:distance() or 99) <= 3
+		end
+		if by() then
+			return true, far
+		end
+		if QS.flat(o.position) == nil or QS.flat(o.position) > QS.LOCAL or QS.stopping or C.cancelled or not C.alive() then
+			break
+		end
+		QS.go_down_to(o.position, by, s.a, true)
 	end
-	local id = o.id
-	local function by()
-		local ok, x = pcall(function() return game.world:get(id) end)
-		return ok and x ~= nil and (x:distance() or 99) <= 3
-	end
-	if not by() and QS.flat(o.position) ~= nil and QS.flat(o.position) <= QS.LOCAL then
-		QS.go_down_to(o.position, by, s.a)
-	end
+	return false, far
 end
 function DO.talk(s)
 	if QS.dash then
-		meet(s)
+		local by, far = meet(s)
 		if QS.stopping or C.cancelled then
 			return false, "stopped"
+		end
+		-- (Not here, or not to be got to: never a trip out of here to look for him. 29 Dec 05:09: off by Portal Recall and
+		-- the Marketplace, 16 minutes' walk planned, for one who had stood in this valley.)
+		if not by and not far then
+			return false, s.a .. (QS.named_here(s.a, 200) ~= nil and " is here, but couldn't be got to" or " didn't turn up")
 		end
 	end
 	local o, why = reach(s.a, s.at, 3)
@@ -2473,6 +2511,8 @@ local function next_person(s)
 	return nil
 end
 QS.CLEAR_GONE, QS.CLEAR_NONE, QS.CLEAR_MOST, QS.CLEAR_WITHIN = 20, 180, 1800, 120
+-- (With one who turns up when it's won: none left for this long and no sign of him, before he's waited for alone.)
+QS.CLEAR_THEN = 45
 -- How far you are from a place, on the map (map coordinates, or a cell's); nil when either isn't known.
 function QS.flat(at)
 	local ST = require("step")
@@ -2489,12 +2529,12 @@ QS.FOE_ON_YOU = 15
 local function on_you()
 	return QS.struck_lately() and QS.foe_at_hand(QS.FOE_ON_YOU) ~= nil
 end
-function QS.go_down_to(at, reached, what)
+function QS.go_down_to(at, reached, what, run_past)
 	local ok, why, hit = nil, nil, false
 	for round = 1, 6 do
 		hit = false
 		ok, why = QS.down_once(at, function()
-			hit = hit or (round < 6 and not reached() and on_you())
+			hit = hit or (not run_past and round < 6 and not reached() and on_you())
 			return hit or reached()
 		end, what)
 		if not hit or reached() or QS.stopping or C.cancelled or not C.alive() then
@@ -2581,11 +2621,11 @@ function DO.clear(s)
 		end
 		-- (He's here, and none of them are: won. No waiting it out; he doesn't stay long.)
 		local who = foe == nil and next_person(s) or nil
-		if who ~= nil and named(who, 200) ~= nil then
+		if who ~= nil and named_here(who, 200) ~= nil then
 			done = true
 			break
 		end
-		if last ~= nil and os.clock() - last >= QS.CLEAR_GONE then
+		if last ~= nil and os.clock() - last >= (next_person(s) ~= nil and QS.CLEAR_THEN or QS.CLEAR_GONE) then
 			done = true
 			break
 		elseif last == nil and os.clock() - began >= none then

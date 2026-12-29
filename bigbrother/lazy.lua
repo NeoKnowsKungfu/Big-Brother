@@ -590,7 +590,7 @@ function Z.boss(Q, e, mine)
 	-- In his dungeon (no walk there): Pyreal's patrol roams it to him and fights. Outside one (or the patrol refused):
 	-- Tank hunts, and with nothing in sight for a few seconds you're walked on to where he stands.
 	HO.reset()
-	Z.claim = HO.want({ name = e.person or e.name, monster = e.person, fresh = true, patrol = not walked and Z.patrol(e.person) })
+	Z.claim = HO.want({ name = e.person or e.name, monster = e.person, fresh = true, stay = e.route == nil, patrol = not walked and Z.patrol(e.person) })
 	Z.say("Fighting %s until %s is in your pack", e.person or "the boss", e.boss)
 	local began = os.clock()
 	local looted = {}
@@ -815,7 +815,7 @@ function Z.start(Q, e, again)
 		local began = hunting_since
 		-- In a dungeon: Pyreal's patrol roams it and fights the task's monsters. Else (or refused): Tank hunts.
 		HO.reset()
-		Z.claim = HO.want({ name = e.name, fresh = true, patrol = Z.patrol(Z.task and Z.task.monster or e.name) })
+		Z.claim = HO.want({ name = e.name, fresh = true, stay = e.route == nil, patrol = Z.patrol(Z.task and Z.task.monster or e.name) })
 		Z.say(Z.patrolling and "Patrolling the dungeon until the task is done" or "Hunting until the task is done")
 		local away_since = nil
 		local S = require("step")

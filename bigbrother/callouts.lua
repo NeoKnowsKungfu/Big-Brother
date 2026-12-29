@@ -20,6 +20,8 @@ CO.DARSH = DARSH
 -- no monster there is called, and never left the cliff ("I just stand at the drop").
 local BOOKS = "portal Patriarch's Valley; clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"
 CO.BOOKS = BOOKS
+-- Said when it's starting, or its reward is up. (Just "books" was said long before anyone began: 29 Dec.)
+CO.BOOKS_WORDS = "dropping books, books dropping, books npc up, books up"
 -- Uber Bellas: a group's boss (uber.lua). Ambassador Fehyin is in the middle of Hebian-To; his own spot is learned
 -- when he's seen.
 local UBER = "enter Fehyin @ 38.9S 82.6E; boss Bellas; reward Fehyin @ 38.9S 82.6E"
@@ -37,7 +39,7 @@ CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulm
 CO.DEFAULTS = {
 	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = DARSH, on = true },
 	{ name = "FO down", words = "fo down, fo is down, forgotten one", daily = "denofghosts", steps = FO, on = true },
-	{ name = "Books", words = "books", daily = "thuun", steps = BOOKS, on = true },
+	{ name = "Books", words = CO.BOOKS_WORDS, daily = "thuun", steps = BOOKS, on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
 	{ name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true },
 }
@@ -86,6 +88,15 @@ function CO.cfg()
 		for _, r in ipairs(c.rules) do
 			if r.daily == "thuun" and ((r.steps or "") == "" or CO.OLD_BOOKS[r.steps]) then
 				r.steps = BOOKS
+			end
+		end
+	end
+	-- (A Books callout still answering to any "books": to the words said as it starts.)
+	if not c.books_words then
+		c.books_words = true
+		for _, r in ipairs(c.rules) do
+			if r.daily == "thuun" and trim(low(r.words)) == "books" then
+				r.words = CO.BOOKS_WORDS
 			end
 		end
 	end
@@ -598,7 +609,7 @@ end
 -- False alarm: called, and never started. The steps wait CO.wait() seconds for it once there (QS.event_wait); behind that,
 -- whatever a callout is stuck at: CO.SPARE seconds longer in one place, with nothing of what it's for in sight, ends it
 -- too. Then back to where you were, doing what you were. (29 Dec 05:20: Books called, and nobody there to start it.)
-CO.WAIT, CO.SPARE, CO.AGAIN = 3, 60, 120
+CO.WAIT, CO.SPARE, CO.AGAIN = 3, 60, 30
 function CO.wait()
 	return math.max(1, math.min(30, tonumber(CO.cfg().wait) or CO.WAIT)) * 60
 end
@@ -718,9 +729,11 @@ function CO.answer(r, why, who)
 	else
 		CO.say("%s: Big Brother doesn't know where to go for it. Select it under Callouts and press Knowledge Base: set who gives it, where to collect its item (or hunt), and who to hand it in to.", r.name)
 	end
-	if alarm ~= nil and not done then
-		-- (Called again once it really starts: answered.)
+	-- (Not done, and not stopped by you: another call for it is answered soon, "books npc up" say.)
+	if not done and not C.halted(began_at) then
 		r.last = os.time() - 600 + CO.AGAIN
+	end
+	if alarm ~= nil and not done then
 		CO.say("%s: false alarm (%s). Back to %s.", r.name, alarm, was == "hunting" and "hunting" or "where you were")
 	else
 		CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")

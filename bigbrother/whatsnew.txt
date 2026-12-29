@@ -1,5 +1,10 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
-- New: Callouts, False alarm: when what was called hasn't started 3 minutes after you get there (yours to set, Conquest > Callouts), Big Brother gives it up, takes you back to where you were, and hunts again if you were hunting. Called again after 2 minutes, it goes again.
+- Fixed: Tank left in the middle of a callout (Books: the first boss dead, then Lifestone Recall and back to your hunting route). On Big Brother's quests, loops, callouts and trips it never goes off to your route now, nor runs your meta. (Tank 0.4.2-beta.7)
+- Fixed: Books took the Captain Tulmada at the top of the cliff, who's there until someone starts it, for the one in the valley who pays the reward, and tried to climb back up to him. And it never leaves the valley to look for him.
+- Books answers to "dropping books" and "books npc up" now, not to any "books". (Words of your own stay as they are.)
+- A callout that wasn't finished can be answered again after 30 seconds, not 10 minutes.
+- Fixed: a small error each time a new item came into your pack.
+- New: Callouts, False alarm: when what was called hasn't started 3 minutes after you get there (yours to set, Conquest > Callouts), Big Brother gives it up, takes you back to where you were, and hunts again if you were hunting. Called again after 30 seconds, it goes again.
 - Fixed: monsters on you on the way down to a callout (Books, after the jump) are fought, not ignored.
 - Turn In What I Have goes back to hunting when it's done: where you were hunting, or, if the loop was cut off partway, where it had taken you from (kept through a restart, for 12 hours). A loop carried on after a restart does too.
 - Hand-ins: each item has 90 seconds; past that it's kept in your pack and the next is handed in. The "nothing has happened" watchdog leaves hand-ins alone.

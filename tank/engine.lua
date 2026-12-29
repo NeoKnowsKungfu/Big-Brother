@@ -4308,6 +4308,17 @@ local function route_distance()
 end
 E.route_distance = route_distance
 
+-- Whether the route is walked now. Never on Big Brother's quests, loops, callouts and trips (E.quest, E.errand): the fight
+-- is where it took you. At a daily's spot with no route of its own (E.stay): not one further off than a walk goes.
+-- (29 Dec 05:25, Books: the first of the three bosses dead, "travelling back to the route", and a Lifestone Recall to the
+-- cows in the middle of it.) (BigBrother.)
+function E.walks_route()
+	if not S.get("EnableNav") or E.route == nil or E.route_done or E.quest or E.errand then
+		return false
+	end
+	return not E.stay or (route_distance() or math.huge) <= S.get("JourneyToRouteMetres")
+end
+
 -- The index of the route's waypoint nearest the character (indoors too).
 function E.nearest_point()
 	local mx, my, mz = global_of(game.player.position)
@@ -4342,7 +4353,7 @@ function far_step()
 	if not E.can("nav") then
 		return false
 	end
-	local d = (S.get("EnableNav") and E.route ~= nil and not E.route_done) and route_distance() or nil
+	local d = E.walks_route() and route_distance() or nil
 	local far = d ~= nil and d > S.get("JourneyToRouteMetres")
 	local hunt_now = E.hunt_due and E.hunt ~= nil
 	if not hunt_now and not far then
@@ -5399,7 +5410,7 @@ local function tick()
 		loot_step(corpse)
 		return
 	end
-	if S.get("EnableNav") and E.route ~= nil and not E.route_done and S.get("NavPriorityBoost") and E.route.kind ~= "follow" and E.can("nav") then
+	if E.walks_route() and S.get("NavPriorityBoost") and E.route.kind ~= "follow" and E.can("nav") then
 		nav_step()
 		return
 	end
@@ -5478,7 +5489,7 @@ local function tick()
 	if S.get("IdlePeaceMode") and (game.player.combat_mode or 1) > 1 and E.can("combat") then
 		__acx.pawait(combat.set_mode("peace"))
 	end
-	if S.get("EnableNav") and E.route ~= nil and not E.route_done and E.can("nav") then
+	if E.walks_route() and E.can("nav") then
 		nav_step()
 		return
 	end
@@ -5651,7 +5662,11 @@ function E.start(opts)
 		-- A route further off than JourneyToRouteMetres is travelled to (its first point); one
 		-- further than NavFarStopRange that cannot be is not walked (it would be run at in a
 		-- straight line).
-		local d = route_distance()
+		-- (Not off to it from where Big Brother took you.)
+		local d = nil
+		if not E.quest and not E.errand and not E.stay then
+			d = route_distance()
+		end
 		if d ~= nil and not errand and d > S.get("JourneyToRouteMetres") then
 			local first = E.route.points[1]
 			if first ~= nil and first.position ~= nil and travel(first.position, "to the route's first point") then

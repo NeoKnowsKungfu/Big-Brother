@@ -75,14 +75,14 @@ end
 
 local function ask(c)
 	c.asked = os.clock()
-	return T().ask("bb_do", c.fresh and { what = "hunt", fresh = true } or { what = "hunt", quest = true })
+	return T().ask("bb_do", c.fresh and { what = "hunt", fresh = true, stay = c.stay } or { what = "hunt", quest = true })
 end
 
--- `o`: name (what the fight is, for words), monster (fought first; nil: whatever's about), fresh (a daily's, not a
+-- `o`: stay (no route of its own there: yours, far off, isn't gone back to), name (what the fight is, for words), monster (fought first; nil: whatever's about), fresh (a daily's, not a
 -- quest step's), patrol (Pyreal's patrol does the fighting: nothing is asked of Tank), quiet (hunting is on already),
 -- close (walk up to one it wants that stands further off than Tank fights). In a task. Answers the claim.
 function H.want(o)
-	local c = { name = o.name or o.monster or "the fight", monster = o.monster, fresh = o.fresh == true, patrol = o.patrol == true,
+	local c = { name = o.name or o.monster or "the fight", monster = o.monster, fresh = o.fresh == true, stay = o.stay == true, patrol = o.patrol == true,
 		close = o.close == true, tries = 0, at = copy(game.player.position) }
 	H.claims[#H.claims + 1] = c
 	if c.monster ~= nil then

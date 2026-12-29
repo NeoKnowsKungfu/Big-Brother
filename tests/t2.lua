@@ -4324,7 +4324,7 @@ C9.S.callouts={on=true,wait=2,channels="General",general=true,darsh_spell=true,b
 local r9={name="Books",words="books",daily="thuun",steps="clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"}
 C9.tank.mode="hunting";LOG={};local fin,t0=nil,os.clock();task.spawn(function() CO9.answer(r9,"heard");fin=os.clock()-t0 end);pump(100);local early=fin;pump(60)
 ok(early==nil and fin~=nil and fin>=118 and fin<150 and has("Books: false alarm") and backs==1 and hunts==1,"false alarm: 2 minutes with nobody starting it, back and hunting: "..tostring(fin).." "..backs.." "..hunts)
-ok(not has("nothing has happened") and os.time()-r9.last>=600-CO9.AGAIN-1 and os.time()-r9.last<600,"answered again soon if it's called again: "..(os.time()-r9.last))
+ok(not has("nothing has happened") and os.time()-r9.last>=600-CO9.AGAIN-1 and os.time()-r9.last<=600-CO9.AGAIN+60,"answered again soon if it's called again: "..(os.time()-r9.last))
 C9.tank.mode="stopped";hunts,backs,fin=0,0,nil;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(200);ok(fin and backs==1 and hunts==0,"standing about before it: back there, not hunting")
 C9.tank.mode="hunting";QS9.monster_like=function() return {name="Minik Ra T'thuunixis",id=1} end;fin,LOG=nil,{};local w=CO9.watch(r9);QS9.current_step={op="clear",a="T'thuunixis"};pump(400);ok(w.why==nil and w.on,"it's on: no false alarm however long the fight");w.on=false;QS9.monster_like=oml;QS9.current_step=nil;pump(5)
 QS9.run=function(sc) QS9.running="x";local ok1=C9.run("quest script: stuck",function() pawait({state="pending"}) end);QS9.running,QS9.stopping=nil,false;return false end
@@ -4334,5 +4334,27 @@ local ofoe=QS9.foe_at_hand;local asked={};T9.ask=function(_,a) asked[#asked+1]=a
 QS9.foe_at_hand=function() return hit and {id=5} or nil end
 local got;QS9.stopping=false;task.spawn(function() got={QS9.go_down_to({ns=1,ew=1},function() return AT9.done==true end,"x")} end);pump(30);ok(got and got[1]==true and fights==1 and rounds==2,"struck at on the way down: fought, then on down: "..fights.." "..rounds)
 game.world.first,game.world.find,C9.alive,QS9.monster_like,QS9.flat,HO9.want,HO9.keep,HO9.done,CO9.go_back,T9.hunt,T9.ask,game.player,C9.tank.mode,C9.S.callouts,QS9.run,QS9.struck_lately,QS9.foe_at_hand,QS9.down_once,CO9.up=ofi,ofd,oal,oml,oflat,owant,okeep,odone,ogb,ohunt,oask,opl,omode,oc,orun,osl,ofh,odown,oup;QS9.running=nil end
+-- 29 Dec 05:08 and 05:25, Books: the Captain Tulmada at the top of the cliff (there till it starts) isn't the one who pays in
+-- the valley; the words; and never a trip out of the valley for him.
+do local QX,CX,CO9,HO9=require("qscript"),require("core"),require("callouts"),require("hold");local opl,of1,of2,og1,oal,ow,okp,odn,otr,ocl,onp=game.player,game.world.find,game.world.first,game.world.get,CX.alive,HO9.want,HO9.keep,HO9.done,QX.walk,QX.down_once,QX.NPC_WAIT
+local AT={cell=0x72C90029,x=108,y=80,z=78};game.player=setmetatable({},{__index=function(_,k) if k=="position" then return AT elseif k=="health" then return {current=300,max=300} end return opl[k] end})
+local function man(id,nm,cell,x,y,z,mon) local o=O{id=id,name=nm,class=mon and "Monster" or "Npc",position={cell=cell,x=x,y=y,z=z}};o.distance=function() local a,b=require("step").meters(o.position),require("step").meters(AT);return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(z-AT.z)^2) end;return o end
+local TOP,LOW,BOSS=man(1,"Captain Tulmada",0x72C80025,108,112,169.7),man(2,"Captain Tulmada",0x72C90029,112,84,78),man(3,"Kazyk Ri T'thuunixis",0x72C90029,100,80,78,true)
+local W={TOP};game.world.find=function(_,f) local r={};for _,x in ipairs(W) do local n=(f.name_contains or f.name or ""):lower();if (not f.monster or x==BOSS) and (n=="" or x.name:lower():find(n,1,true)) and (f.within==nil or x:distance()<=f.within) then r[#r+1]=x end end table.sort(r,function(a,b) return a:distance()<b:distance() end);return r end
+game.world.first=function(w,f) return game.world.find(w,f)[1] end;game.world.get=function(_,id) for _,x in ipairs(W) do if x.id==id then return x end end end
+CX.alive=function() return true end;CX.job,CX.cancelled=nil,false;HO9.want=function() return {} end;HO9.keep=function() return true end;HO9.done=function() end;QX.stopping,QX.give_up=false,nil
+local sc=CO9.script({name="Books",steps="clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"});QX.steps_now=sc.steps;QX.event_wait=120
+local r;task.spawn(function() r={QX.DO.clear(sc.steps[1])} end);pump(30);ok(r==nil,"the one at the top in sight: not won, it hasn't started")
+W={TOP,BOSS};pump(20);W={};pump(30);ok(r==nil,"one boss dead, no reward yet: not over at once");W={LOW};pump(3);ok(r and r[1]==true,"he's here in the valley: won")
+ok(QX.named_here("Captain Tulmada",200)==LOW,"the one down here is the one gone to")
+local trips=0;QX.walk=function() trips=trips+1;return false,"x" end;QX.down_once=function(_,there) return there() end;QX.NPC_WAIT=20;QX.dash=true;W={TOP};r=nil;task.spawn(function() r={QX.DO.talk(sc.steps[2])} end);pump(40)
+ok(r and r[1]==false and trips==0 and tostring(r[2]):find("didn't turn up",1,true),"only the one at the top: waited for, no climb and no trip: "..tostring(r and r[2]))
+W={LOW};r=nil;task.spawn(function() r={QX.DO.talk(sc.steps[2])} end);pump(30);ok(r and r[1]==false and trips==0 and tostring(r[2]):find("couldn't be got to",1,true),"here but no way to him: no trip either: "..tostring(r and r[2]))
+QX.dash,QX.event_wait,QX.steps_now=false,nil,nil;game.player,game.world.find,game.world.first,game.world.get,CX.alive,HO9.want,HO9.keep,HO9.done,QX.walk,QX.down_once,QX.NPC_WAIT=opl,of1,of2,og1,oal,ow,okp,odn,otr,ocl,onp
+local oc=CX.S.callouts;CX.S.callouts={on=true,channels="General",general=true,darsh_spell=true,books_steps2=true,fo_steps2=true,uber_bellas=true,rules={{name="Books",words="books",daily="thuun",steps="talk Somebody",on=true}}}
+local function say(t) local x=CO9.match('[General] <Tell:IIDString:1:Bob>Bob<\\Tell> says, "'..t..'"');return x and x.name end
+ok(say("Dropping books in 1")=="Books" and say("books npc up")=="Books" and say("anyone doing books?")==nil and say("ty for books")==nil,"Books: dropping books, or npc up; not any talk of books")
+CX.S.callouts={on=true,channels="General",general=true,rules={{name="Books",words="my books",daily="thuun",steps="talk Somebody",on=true}}};ok(CO9.cfg().rules[1].words=="my books","words of yours stay");CX.S.callouts=oc
+local okx,e=pcall(QX.is_item,"Some Odd Thing");ok(okx,"a new item in your pack: no error: "..tostring(e)) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

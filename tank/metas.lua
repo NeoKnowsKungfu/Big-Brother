@@ -704,7 +704,7 @@ function M.new_meta(name)
 end
 
 function M.start()
-	if M.meta ~= nil and S.get("EnableMeta") then
+	if M.meta ~= nil and S.get("EnableMeta") and not (M.held ~= nil and M.held()) then
 		M.meta:start()
 		-- A first check at once, before the macro acts.
 		M.meta:check()

@@ -1064,12 +1064,13 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   /ls, which takes you to the lifestone you're attuned to): `recall spell`, his finger from his body, then to
   Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, jumps down off the
   cliff into the valley and fights the ritual's three bosses (Kazyk Ri, Minik Ra and Nivinizk T'thuunixis) until
-  none is left (`clear T'thuunixis @ 59.2N 10.3W`), then talks to Captain Tulmada for the reward. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
+  none is left (`clear T'thuunixis @ 59.2N 10.3W`), then talks to the Captain Tulmada in the valley for the reward (the one at the top only takes the books). It answers
+  to "dropping books" and "books npc up", not to any talk of books. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.
   **False alarm**: called, but nobody starts it? Big Brother fights what's there and waits 3 minutes (yours to set), then
-  goes back to where you were and hunts again if you were hunting. Called again after 2 minutes, it goes again.
+  goes back to where you were and hunts again if you were hunting. Called again after 30 seconds, it goes again.
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.

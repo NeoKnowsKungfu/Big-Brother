@@ -491,6 +491,9 @@ function E.bb_run_meta()
 		metas.stop()
 	end
 end
+metas.held = function()
+	return E.quest or E.errand
+end
 local DO = {}
 -- The caster selected in the game, to fight and buff with.
 function DO.wand()
@@ -655,6 +658,12 @@ function DO.hunt(args)
 	E.errand = type(args) == "table" and args.errand == true
 	-- (`quest`: hunting for a quest's or a loop's step, where Big Brother took you.)
 	E.quest = type(args) == "table" and args.quest == true
+	-- (`stay`: at a daily's spot, with no route of its own.)
+	E.stay = type(args) == "table" and args.stay == true
+	-- (A meta is for your own hunting: it would walk off, or recall, in the middle of a quest.)
+	if E.quest or E.errand then
+		metas.stop()
+	end
 	-- (`fresh`: Lazy Mode has just brought you to a kill spot. A way back from before that isn't wanted either.)
 	if E.errand or E.quest or (type(args) == "table" and args.fresh == true) then
 		E.carry_on = nil
