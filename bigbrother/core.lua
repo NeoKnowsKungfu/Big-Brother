@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.16"
+C.VERSION = "3.8.2-beta.17"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2-beta.6"
 C.TANK = "com.cyberchrist.tank"
@@ -215,7 +215,9 @@ end
 
 function C.wait_for(fn, seconds)
 	local stop = os.clock() + seconds
+	C.gone()
 	while not fn() do
+		C.gone()
 		if os.clock() >= stop then
 			return false
 		end
@@ -726,6 +728,7 @@ end
 -- each refused "a plugin may send one chat line a second").
 C.typed_at = -100
 function C.type(line)
+	C.gone()
 	local wait = 1.05 - (os.clock() - C.typed_at)
 	if wait > 0 then
 		pcall(task.sleep, math.ceil(wait * 1000))
@@ -826,9 +829,60 @@ function C.cancel(why)
 		return false
 	end
 	C.cancel_why = why
+	if not C.cancelled then
+		C.cancelled_at = os.clock()
+	end
 	C.cancelled = true
 	nav.stop()
 	return true
+end
+
+-- A job that won't let go (waiting for something that never comes) is dropped: C.DROP_AFTER seconds after a cancel, or
+-- at once when C.drop() asks. What it was doing is left where it waits; should that ever wake, it ends there (C.gone),
+-- so it can't take the character from whatever runs by then.
+-- (29 Dec 02:47, Tusker Abode: Cancel All said it had, Stop Loop and Pause too, and the job went on holding everything:
+-- no loop could be stopped or started, nothing handed in, until Pyreal was closed.)
+C.DROP_AFTER, C.cancelled_at, C.dropping = 8, -100, nil
+local dropped = setmetatable({}, { __mode = "k" })
+function C.drop(why)
+	if C.job == nil then
+		return false
+	end
+	C.dropping = why or "it was stuck"
+	return true
+end
+-- Ends the task it's called in, when its job was dropped.
+function C.gone()
+	local co = coroutine.running()
+	if co ~= nil and dropped[co] then
+		error("dropped", 0)
+	end
+end
+-- `fn` in a task of its own, waited for till it's done or dropped. Answers done, ok and what it answered.
+local function carry(name, fn)
+	C.dropping = nil
+	if coroutine.isyieldable ~= nil and not coroutine.isyieldable() then
+		return true, pcall(fn)
+	end
+	local done, ok, answer, co = false, false, nil, nil
+	C.spawn("job", function()
+		co = coroutine.running()
+		ok, answer = pcall(fn)
+		done = true
+	end)
+	while not done do
+		task.sleep(50)
+		if not done and (C.dropping ~= nil or (C.cancelled and os.clock() - C.cancelled_at >= C.DROP_AFTER)) then
+			if co ~= nil then
+				dropped[co] = true
+			end
+			pcall(nav.stop)
+			C.say("%s was stuck fast; dropped.", name)
+			C.dropping = nil
+			return false
+		end
+	end
+	return true, ok, answer
 end
 
 -- Runs `fn` as the one job, with Tank paused for it. Tank carries on afterwards only if this paused
@@ -862,8 +916,11 @@ function C.run(name, fn)
 			end
 		end
 	end
-	local ok, answer = pcall(fn)
-	if not ok then
+	local done, ok, answer = carry(name, fn)
+	if not done then
+		-- (Tank left as "hold" leaves it: whoever asked for the job takes it from here.)
+		ok, answer = true, "hold"
+	elseif not ok then
 		C.say("%s stopped on an error: %s", name, tostring(answer))
 	end
 	local cancelled = C.cancelled

@@ -4275,12 +4275,18 @@ local inv={{id=1,name="Torn Strip",count=1},{id=2,name="Torn Strip",count=1},{id
 game.inventory.items=function() return inv end;act=setmetatable({use_on=function(a,b) tried[#tried+1]=a..b;if a==1 and b==3 then inv={{id=2,name="Torn Strip",count=1},{id=4,name="Whole Page",count=1}} end;return {await=function() return true end} end},{__index=oa})
 local CC=require("core");local ow=CC.wait_for;CC.wait_for=function(f) return f() end;local r;task.spawn(function() r={QP.DO.combine(QP.parse_step("combine Torn Strip > Torn Strip"))} end);pump(200);CC.wait_for=ow;ok(r and r[1]==true and table.concat(tried,",")=="12,13","combine: each pair till one takes: "..table.concat(tried,",").." "..tostring(r and r[2]))
 game.inventory.items,act=oi,oa end
--- 29 Dec 02:34, Tusker Abode: the step given up, but its job stuck fast, and Tusker Redeemers striking: fought all the same.
-do local IWx,QS9,C9,T9=require("idle"),require("qscript"),require("core"),require("tank");local oa,oj,orun,osl,obusy=T9.ask,C9.job,QS9.running,QS9.struck_lately,IWx.busy;local asked={};T9.ask=function(w,a) asked[#asked+1]=tostring(a and a.what);return true end
- local ov=C9.vitals_hold;C9.vitals_hold=function() end;local olive,oport=C9.alive,C9.in_portal_space;C9.alive=function() return true end;C9.in_portal_space=function() return false end;local ofw=game.world.first;game.world.first=function() return nil end
- local function go(hit) asked={};QS9.running="Tusk: Tusker Redeemer Tusk";C9.job="quest script: Tusker Redeemer";QS9.struck_lately=function() return hit end;IWx.busy=function() return C9.job end
-  task.spawn(function() for _=1,45 do IWx.look();task.sleep(2000) end end);pump(92);return table.concat(asked,",") end
- ok(go(true):find("hunt",1,true)~=nil,"stuck fast and struck at: Tank fights");ok(go(false):find("hunt",1,true)==nil,"stuck fast, nothing striking: left be")
- T9.ask,C9.job,QS9.running,QS9.struck_lately,IWx.busy,C9.vitals_hold,C9.alive,C9.in_portal_space,game.world.first=oa,oj,orun,osl,obusy,ov,olive,oport,ofw;QS9.give_up=nil end
+-- 29 Dec, Tusker Abode: a job waiting for what never comes. Given up by the watchdog, it's dropped; Cancel drops one too;
+-- one that lets go by itself isn't; and a dropped one that wakes does nothing more.
+do local IWx,QS9,C9=require("idle"),require("qscript"),require("core");local orun,obusy,ov,ofw,ospot=QS9.running,IWx.busy,C9.vitals_hold,game.world.first,QS9.step_spot
+ C9.vitals_hold=function() end;game.world.first=function() return nil end;QS9.step_spot=nil;QS9.running="Tusk: Tusker Redeemer Tusk";C9.job=nil
+ local never={state="pending"};local typed,oc=0,chat.command;chat.command=function() typed=typed+1 end
+ local r9;task.spawn(function() r9={C9.run("quest script: Tusker Redeemer",function() pawait(never);C9.type("/mp");return "hold" end)} end)
+ pump(2);ok(C9.job=="quest script: Tusker Redeemer" and r9==nil,"a job waiting: still the job")
+ pump(90);ok(C9.job==nil and r9 and r9[1]==true,"given up and still holding on: dropped, the loop goes on: "..tostring(C9.job))
+ never.state="completed";if never.co then task.after(0,function() local c=never.co;coroutine.resume(c) end) end;pump(5);ok(typed==0,"a dropped job that wakes does nothing more: "..typed)
+ QS9.running,QS9.give_up=nil,nil;IWx.busy=function() end
+ local n2={state="pending"};r9=nil;LOG={};task.spawn(function() r9={C9.run("a test",function() pawait(n2) end)} end);pump(1);C9.cancel("you");pump(5);local early=C9.job;pump(6);ok(early=="a test" and C9.job==nil and r9~=nil and C9.cancelled==false,"Cancel: a job that never lets go is dropped after 8 seconds")
+ r9=nil;LOG={};task.spawn(function() r9={C9.run("a test",function() C9.wait_for(function() return C9.cancelled end,60) end)} end);pump(1);C9.cancel("you");pump(2);ok(r9~=nil and C9.job==nil and not has("stuck fast"),"Cancel: one that lets go by itself just ends")
+ chat.command,QS9.running,QS9.give_up,IWx.busy,C9.vitals_hold,game.world.first,QS9.step_spot=oc,orun,nil,obusy,ov,ofw,ospot end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

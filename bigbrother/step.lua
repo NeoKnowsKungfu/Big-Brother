@@ -778,6 +778,7 @@ function K.go(to, opts)
 	return a, b
 end
 function K.walk(to, opts)
+	C.gone()
 	-- Drops off ledges that cost some health, up to the share Settings allows (0: only unhurt ones); walks with no
 	-- portals too (inside a dungeon, the way down to Sir Bellas: the setting never reached them).
 	local share = (C.S and tonumber(C.S.fall_share) or 0) / 100

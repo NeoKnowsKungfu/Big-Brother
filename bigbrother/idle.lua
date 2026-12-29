@@ -223,16 +223,15 @@ function IW.look()
 		QS.give_up = string.format("nothing happened for %d seconds, not even after getting it going", secs)
 		pcall(function() require("telemetry").event("give_up", { what = what, secs = secs }) end)
 		C.say("Big Brother: still nothing in %s; giving that step up, on to what's next.", what)
-		-- (The job won't let go, and something is striking at you: fought all the same. Whatever holds it, never stood
-		-- there being hit with Tank paused. 29 Dec, Tusker Abode.)
+		-- (A job that won't let go is dropped, so what comes next can: never stood there being hit with Tank paused, the
+		-- loop locked. 29 Dec, Tusker Abode.)
 		local held = C.job
 		if held ~= nil then
 			C.spawn("idle", function()
 				task.sleep(IW.LET_GO * 1000)
-				if C.job == held and QS.struck_lately() and C.alive() and not C.in_portal_space() then
-					C.say("Big Brother: %s is stuck fast and something is hitting you; fighting it.", tostring(held))
-					IW.last_action = "fought, the job stuck fast"
-					pcall(function() require("tank").ask("bb_do", { what = "hunt", errand = true }) end)
+				if C.job == held and C.alive() and not C.in_portal_space() then
+					IW.last_action = "the job dropped, stuck fast"
+					C.drop("the step was given up")
 				end
 			end)
 		end
