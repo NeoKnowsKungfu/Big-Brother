@@ -1,3 +1,8 @@
+# 3.8.9: turn off quests in a loop (Big Brother 3.8.9, Tank 0.4.4)
+- Custom Loops: click a loop, then one of its quests, then Quest On/Off. One that's off keeps its place but isn't done, and the loop doesn't wait for it to be ready.
+- It works while the loop runs too. A quest already being done is finished.
+- Turn In What I Have still hands in what you hold, on or off.
+- Suggest My Outfit counts a Dedication set's first 6 pieces, which give all of its bonus on Conquest. It counted every piece.
 # 3.8.8: pick a loop's quests from a list (Big Brother 3.8.8, Tank 0.4.4)
 - Custom Loops: a list of every daily and quest to pick from, with Find. Click one, press Add to Loop, then Save. New Loop starts a fresh one. No more typing names exactly.
 - Click a quest in a loop, then Move Up, Move Down or Take Out.

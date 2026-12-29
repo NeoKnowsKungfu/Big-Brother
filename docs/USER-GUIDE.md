@@ -964,7 +964,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   many hours. To make one: press **New Loop**, type its name, click a quest in the **Quests and dailies to add** list
   (narrow it with **Find** or the choice beside it: what Big Brother does by itself, kill tasks, dailies, tusks and
   pincers, everything), press **Add to Loop**, and **Save** when it holds all you want. One marked "you do it yourself"
-  has no steps, so a loop passes it over. **Move Up**, **Move Down** and **Take Out** change the quest you clicked in the
+  has no steps, so a loop passes it over. **Quest On/Off** turns the quest you clicked off without taking it out: it keeps its place, isn't done, and the loop
+  doesn't wait for it (Turn In What I Have still hands in what you hold). **Move Up**, **Move Down** and **Take Out** change the quest you clicked in the
   selected loop. **Kill tasks: four places** (Tou-Tou, Frozen Valley, Hoshino, Neftet) comes made, off until you turn
   it on. (Names can still be typed, and **Add Selected Daily** adds the one selected in Dailies.) One that can't be done (on its timer, refused) is left and the
   next done. Turned on (**On/Off**), a loop runs when it's due, going at once even mid-hunt, and brings you back

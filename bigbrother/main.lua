@@ -860,13 +860,13 @@ local PAGES = {
 				SUP.pri_row("dl"),
 				ui.row{ ui.input{ id = "daily_name", text = "New daily", value = "", grow = 1 }, ui.button{ id = "daily_add", text = "Add" } }),
 			box("Custom loops",
-				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 7 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
+				ui.list{ id = "lp_list", columns = { { title = "On", width = 7 }, { title = "Loop", width = 23 }, { title = "Quests", width = 9 }, { title = "Every", width = 8 }, { title = "Next", grow = 1 } }, rows = {}, height = 4 },
 				ui.row{ ui.input{ id = "lp_name", text = "Name", value = "", width = 24 }, ui.input{ id = "lp_hours", text = "Every (hours)", value = "20", width = 8 } },
 				require("looppick").nodes(),
 				require("looppick").list_node(),
 				ui.input{ id = "lp_items", text = "Quests and dailies, in order (; between)", value = "", placeholder = "Tusk: Female Tusker Tusk; Pincer: Harvester Pincer; Aimaru Fort: Darshmaul" },
-				ui.list{ id = "lq_list", columns = { { title = "The selected loop's quests", grow = 1 }, { title = "Its reward items", width = 22 }, { title = "Never given away", width = 26 } }, rows = {}, height = 5 },
-				buttons({ "lq_up", "Move Up" }, { "lq_down", "Move Down" }, { "lq_out", "Take Out" }),
+				ui.list{ id = "lq_list", columns = { { title = "On", width = 5 }, { title = "The selected loop's quests", grow = 1 }, { title = "Its reward items", width = 22 }, { title = "Never given away", width = 26 } }, rows = {}, height = 5 },
+				buttons({ "lq_flip", "Quest On/Off" }, { "lq_up", "Move Up" }, { "lq_down", "Move Down" }, { "lq_out", "Take Out" }),
 				ui.row{ ui.button{ id = "lq_edit", text = "Edit Selected Quest" }, ui.choice{ id = "lq_crier", text = "Its reward items", options = SUP.LQ, value = SUP.LQ[1] },
 					ui.input{ id = "lq_keep", text = "Never give away", value = "", placeholder = "Healing Kit, Ring", grow = 1 } },
 				ui.choice{ id = "lp_from", text = "Start at", options = { "The first" }, value = "The first" },
@@ -1555,7 +1555,7 @@ local function refresh()
 		local rows = {}
 		for _, lp in ipairs(LP.cfg().list) do
 			local at = LP.next_at(lp)
-			rows[#rows + 1] = { lp.paused and "Paused" or lp.on and "On" or "Off", lp.name or "", tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
+			rows[#rows + 1] = { lp.paused and "Paused" or lp.on and "On" or "Off", lp.name or "", LP.count_on(lp) < #(lp.items or {}) and string.format("%d of %d", LP.count_on(lp), #lp.items) or tostring(#(lp.items or {})), lp.when == "ready" and "ready" or (tostring(lp.hours or 20) .. " h"),
 				LP.running == lp.name and "running" or (lp.at ~= nil and tonumber(lp.at) and tonumber(lp.at) > 1) and string.format("stopped at %d of %d", lp.at, #(lp.items or {})) or lp.when == "ready" and (lp.on and (LP.ready_note[lp.name] or "checks once a minute") or "") or at == nil and (lp.last and ("last " .. os.date("%m/%d %H:%M", lp.last)) or "")
 					or at <= os.time() and "due" or os.date("%m/%d %H:%M", at) }
 		end
@@ -1575,9 +1575,10 @@ local function refresh()
 				C.breathe(1)
 				local k = CR.key(n)
 				local own, keep = CR.own(k), CR.keep_of(k)
-				qrows[i] = { n, own == nil and (CR.loop_wanted(picked) and "Given (the loop)" or "Kept (the loop)") or own and "Given" or "Kept", keep }
+				local off = LP.is_off(picked, n)
+				qrows[i] = { { text = off and "Off" or "On", color = off and DIM or GOOD }, { text = n, color = off and DIM or nil }, own == nil and (CR.loop_wanted(picked) and "Given (the loop)" or "Kept (the loop)") or own and "Given" or "Kept", keep }
 			end
-			set_rows("lq_list", #qrows > 0 and qrows or { { "Select a loop above.", "", "" } })
+			set_rows("lq_list", #qrows > 0 and qrows or { { "", "Select a loop above.", "", "" } })
 			local k = SUP.lq_name()
 			local own = nil
 			if k ~= nil then
@@ -1811,6 +1812,7 @@ function SUP.lq_move(by)
 			return
 		end
 		table.remove(lp.items, i)
+		LP.tidy_off(lp)
 		SUP.lq_pick = nil
 	else
 		local j = i + by
@@ -4582,6 +4584,7 @@ local CLICKS = {
 		local made = lp == nil
 		lp = lp or { on = false }
 		lp.name, lp.items = name, items
+		LP.tidy_off(lp)
 		lp.hours = math.max(0.25, tonumber(typed.lp_hours) or lp.hours or 20)
 		if made then
 			c.list[#c.list + 1] = lp
@@ -4612,6 +4615,18 @@ local CLICKS = {
 		typed.lp_items = table.concat(items, "; ")
 		set("lp_items", "value", typed.lp_items)
 		C.say("Loops: %s added (%d in it). Press Save when it's done.%s", r.name, #items, r.auto and "" or " Big Brother has no steps for it: the loop will pass it over.")
+	end,
+	lq_flip = function()
+		local lp = LP.cfg().list[SUP.lp_pick or 0]
+		local name = lp ~= nil and (lp.items or {})[SUP.lq_pick or 0] or nil
+		if name == nil then
+			C.say("Loops: click a loop, then one of its quests.")
+			return
+		end
+		local off = LP.flip(lp, name)
+		C.save()
+		LP.changed = true
+		C.say("Loops: %s is %s in %s.%s", name, off and "off" or "on", lp.name, off and LP.count_on(lp) == 0 and " Every quest in it is off now." or "")
 	end,
 	lq_up = function() SUP.lq_move(-1) end,
 	lq_down = function() SUP.lq_move(1) end,

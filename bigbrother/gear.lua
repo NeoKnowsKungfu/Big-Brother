@@ -64,10 +64,11 @@ local ATTRS = {
 local SET_FOR = { magic = 14, melee = 19, missile = 20 }
 local DEFENDER = 16
 -- A suit is built on armor with Legendary attributes first, the rest filled in around them (Conquest's players, 28 Dec
--- 2026); loot armor's own ratings go to 2 (retail). Dedication is the one set worth more than 5 pieces (retail).
+-- 2026); loot armor's own ratings go to 2 (retail). Dedication is the one set worth more than 5 pieces: retail
+-- 9 for all of its +15, 6 on Conquest since May 2026 (its wiki).
 local ATTR_WORDS = { "Strength", "Endurance", "Quickness", "Coordination", "Focus", "Willpower" }
 local ATTR_SPELL = "^Legendary (" .. table.concat(ATTR_WORDS, "|") .. ")$"
-G.DEDICATION, G.SET_MOST = 30, 5
+G.DEDICATION, G.SET_MOST, G.DEDICATION_MOST = 30, 5, 6
 function G.is_attr(name)
 	for _, a in ipairs(ATTR_WORDS) do
 		if a == name then

@@ -597,7 +597,7 @@ local function gain(p, covered)
 	end
 	return g, new
 end
--- Your set: each of its first 5 pieces adds to its bonus, none past them (Dedication: every piece). `sets.n`: how many
+-- Your set: each of its first 5 pieces adds to its bonus, none past them (Dedication: its first 6). `sets.n`: how many
 -- the outfit has so far.
 O.SET_PIECE = 60
 local function in_set(p, sets)
@@ -632,7 +632,7 @@ function O.suggest(pool)
 	local G = require("gear")
 	local taken, covered, rows, used = 0, {}, {}, {}
 	local id, set_name = G.my_set()
-	local sets = { id = id, name = set_name, n = 0, most = id == G.DEDICATION and 99 or G.SET_MOST }
+	local sets = { id = id, name = set_name, n = 0, most = id == G.DEDICATION and G.DEDICATION_MOST or G.SET_MOST }
 	while true do
 		local best, best_m, best_new, best_v = nil, nil, nil, nil
 		for i, p in ipairs(pool) do

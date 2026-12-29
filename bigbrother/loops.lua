@@ -206,6 +206,47 @@ function L.pickup_left(sc)
 	return nil
 end
 
+-- A quest of a loop turned off (lp.off, by its name): it stays in its place, and isn't done, waited for or counted
+-- until it's turned on. (29 Dec 13:45: pincers too hard for now.) Turning in what you hold of it still works.
+function L.is_off(lp, name)
+	return type(lp) == "table" and type(lp.off) == "table" and lp.off[tostring(name)] == true
+end
+function L.flip(lp, name)
+	lp.off = type(lp.off) == "table" and lp.off or {}
+	lp.off[name] = lp.off[name] ~= true and true or nil
+	if next(lp.off) == nil then
+		lp.off = nil
+	end
+	return lp.off ~= nil and lp.off[name] == true
+end
+-- Those turned off that aren't in it any more forgotten.
+function L.tidy_off(lp)
+	local have, off = {}, {}
+	for _, n in ipairs(lp.items or {}) do
+		have[n] = true
+	end
+	for n in pairs(type(lp.off) == "table" and lp.off or {}) do
+		off[n] = have[n]
+	end
+	lp.off = next(off) ~= nil and off or nil
+end
+function L.count_on(lp)
+	local n = 0
+	for _, it in ipairs(lp and lp.items or {}) do
+		n = n + (L.is_off(lp, it) and 0 or 1)
+	end
+	return n
+end
+-- The first that's on, from number `at` on; or nil.
+function L.next_on(lp, at)
+	for i = math.max(1, math.floor(at)), #(lp.items or {}) do
+		if not L.is_off(lp, lp.items[i]) then
+			return i
+		end
+	end
+	return nil
+end
+
 -- Seconds until one of a loop's quests is ready (0: now), or nil when it can't be done at all (not waited for).
 -- A quest script with no timer the game shows: ready the loop's hours after Big Brother last did it.
 function L.left_for(lp, name)
@@ -242,7 +283,10 @@ function L.all_ready(lp)
 	local n, of, longest = 0, 0, 0
 	for _, name in ipairs(lp.items or {}) do
 		C.breathe(2)
-		local left = L.left_for(lp, name)
+		local left = nil
+		if not L.is_off(lp, name) then
+			left = L.left_for(lp, name)
+		end
 		if left ~= nil then
 			of = of + 1
 			if left <= 0 then
@@ -329,6 +373,10 @@ function L.where(lp)
 	if lp == nil or at == nil or at < 1 or at > n or L.running == lp.name then
 		return nil
 	end
+	at = L.next_on(lp, at)
+	if at == nil then
+		return nil
+	end
 	local item = lp.items[at]
 	local step = ""
 	pcall(function()
@@ -382,12 +430,13 @@ end
 function L.start_at(lp, from)
 	local n = #(lp.items or {})
 	from = tonumber(from)
-	if from ~= nil and from >= 1 and from <= n then
-		return math.floor(from)
+	-- (One that's off: the next that's on.)
+	if from ~= nil and from >= 1 and from <= n and L.next_on(lp, from) ~= nil then
+		return L.next_on(lp, from)
 	end
 	local at = tonumber(lp.at)
-	if at ~= nil and at >= 1 and at <= n then
-		return math.floor(at)
+	if at ~= nil and at >= 1 and at <= n and L.next_on(lp, at) ~= nil then
+		return at <= 1 and 1 or L.next_on(lp, at)
 	end
 	return 1
 end
@@ -396,13 +445,14 @@ L.LEFT_OFF = "Where it left off"
 function L.start_options(lp)
 	local out = {}
 	local at = tonumber(lp and lp.at)
-	if lp ~= nil and at ~= nil and at > 1 and at <= #(lp.items or {}) then
+	at = at ~= nil and at > 1 and L.next_on(lp, at) or nil
+	if at ~= nil then
 		out[#out + 1] = string.format("%s (%d: %s)", L.LEFT_OFF, at, lp.items[at])
 	else
 		out[#out + 1] = "The first"
 	end
 	for i, name in ipairs(lp and lp.items or {}) do
-		out[#out + 1] = string.format("%d: %s", i, name)
+		out[#out + 1] = string.format("%d: %s%s", i, name, L.is_off(lp, name) and " (off)" or "")
 	end
 	return out
 end
@@ -420,6 +470,13 @@ function L.run_body(lp, why, was_mode, from)
 		require("rynth").tell_paused(true)
 		L.running, L.status = nil, nil
 		L.changed = true
+		return
+	end
+	if L.count_on(lp) == 0 then
+		lp.last = os.time()
+		L.running, L.status = nil, nil
+		L.changed = true
+		L.say("%s: every quest in it is off. Turn one on (Custom Loops, Quest On/Off).", lp.name)
 		return
 	end
 	local start = L.start_at(lp, from)
@@ -448,7 +505,7 @@ function L.run_body(lp, why, was_mode, from)
 	if start > 1 then
 		L.say("%s (%s): carrying on from %d of %d, %s.", lp.name, why or "Run Now", start, #(lp.items or {}), tostring(lp.items[start]))
 	else
-		L.say("%s (%s): %d to do.", lp.name, why or "Run Now", #(lp.items or {}))
+		L.say("%s (%s): %d to do.", lp.name, why or "Run Now", L.count_on(lp))
 	end
 	if was == "hunting" then
 		pcall(function() T.ask("bb_do", { what = "monitor" }) end)
@@ -461,14 +518,18 @@ function L.run_body(lp, why, was_mode, from)
 	local began_at = os.clock()
 	-- The order: as listed, those that failed their last 2 runs last (learn.lua), so the ones that work go first.
 	local LN = require("learn")
-	local rest = {}
+	local rest, num = {}, {}
 	for i = start, #items do
-		rest[#rest + 1] = items[i]
+		if not L.is_off(lp, items[i]) then
+			rest[#rest + 1] = items[i]
+			num[#rest] = i
+		end
 	end
 	local order, late = LN.order(rest)
 	for k, j in ipairs(order) do
-		order[k] = start + j - 1
+		order[k] = num[j]
 	end
+	local to_do = #rest
 	if late > 0 then
 		L.say("%s: %d that failed their last runs go last this round, with less time each.", lp.name, late)
 	end
@@ -482,13 +543,20 @@ function L.run_body(lp, why, was_mode, from)
 			finished = false
 			break
 		end
-		lp.at = i
-		C.save()
+		-- (Turned off while the loop runs: passed over, whatever is being done now finished.)
+		local on = not L.is_off(lp, name)
+		if on then
+			lp.at = i
+			C.save()
+		end
 		local item_began = os.clock()
 		C.breathe(math.huge)
 		L.status = string.format("%d of %d: %s", i, #lp.items, name)
 		L.changed = true
 		local how, it = L.resolve(name)
+		if not on then
+			how = "off"
+		end
 		C.breathe(math.huge)
 		require("crier").from(name)
 		local ok = false
@@ -529,7 +597,7 @@ function L.run_body(lp, why, was_mode, from)
 				local now = Q.find(it.key)
 				ok = now ~= nil and not now.ready
 			end
-		elseif how ~= "waiting" then
+		elseif how ~= "waiting" and how ~= "off" then
 			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
 		end
 		local died = C.died_at ~= nil and C.died_at >= item_began
@@ -556,7 +624,7 @@ function L.run_body(lp, why, was_mode, from)
 			lp.stopped_why = L.stop_asked and (L.stop_why or "stopped (Stop Loop or Cancel)") or "cancelled"
 			finished = false
 			break
-		elseif how ~= nil and how ~= "waiting" and not (how == "daily" and it.ready == false) then
+		elseif how ~= nil and how ~= "waiting" and how ~= "off" and not (how == "daily" and it.ready == false) then
 			local QS = require("qscript")
 			skipped[#skipped + 1] = QS.last_fail ~= nil and string.format("%s (%s)", name, QS.last_fail) or name
 		end
@@ -614,9 +682,9 @@ function L.run_body(lp, why, was_mode, from)
 		pcall(function() T.hunt(true) end)
 		L.keep_home(lp, nil)
 	end
-	pcall(function() require("telemetry").event("loop_end", { name = lp.name, done = done, of = #(lp.items or {}) - start + 1, secs = math.floor(os.clock() - began_at),
+	pcall(function() require("telemetry").event("loop_end", { name = lp.name, done = done, of = to_do, secs = math.floor(os.clock() - began_at),
 		not_done = table.concat(skipped, "; ") }) end)
-	L.say("%s: %d of %d done%s%s.", lp.name, done, #(lp.items or {}) - start + 1,
+	L.say("%s: %d of %d done%s%s.", lp.name, done, to_do,
 		#skipped > 0 and ("; not done: " .. table.concat(skipped, ", ")) or "",
 		(not finished and lp.at ~= nil) and string.format("; it carries on from %d, %s, next time", lp.at, tostring(lp.items[lp.at])) or "")
 	L.running, L.status = nil, nil
@@ -972,6 +1040,15 @@ function L.describe()
 		out[#out + 1] = string.format("%s: on=%s when=%s market=%s at=%s; stopped: %s; ready: %s; in your pack to hand in: %s",
 			tostring(lp.name), tostring(lp.on == true), tostring(lp.when or "hours"), tostring(lp.market ~= false), tostring(lp.at),
 			tostring(lp.stopped_why), L.ready_text(lp), #held > 0 and table.concat(held, ", ") or "none")
+		local off = {}
+		for _, n in ipairs(lp.items or {}) do
+			if L.is_off(lp, n) then
+				off[#off + 1] = n
+			end
+		end
+		if #off > 0 then
+			out[#out + 1] = "  turned off: " .. table.concat(off, ", ")
+		end
 		if lp.skipped and #lp.skipped > 0 then
 			out[#out + 1] = "  last round not done: " .. table.concat(lp.skipped, "; ")
 		end

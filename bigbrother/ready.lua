@@ -575,7 +575,7 @@ function R.find(words)
 				local list, seen = {}, {}
 				for _, item in ipairs(lp.items or {}) do
 					C.breathe(1)
-					for _, m in ipairs(R.script_monsters(item)) do
+					for _, m in ipairs(LP.is_off(lp, item) and {} or R.script_monsters(item)) do
 						if not seen[m] then
 							seen[m] = true
 							list[#list + 1] = m

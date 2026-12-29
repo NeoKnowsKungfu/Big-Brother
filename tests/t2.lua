@@ -2037,7 +2037,7 @@ do local kf=Cc.S.crier_keep_for;local F,M,H=CR.key("Tusk: Female Tusker Tusk"),C
  fire("ui.selected",{id="lp_list",rows={n}});pump(12);fire("ui.selected",{id="lq_list",rows={2}});pump(12)
  fire("ui.changed",{id="lq_keep",value="Ring"});pump(1);fire("ui.changed",{id="lq_crier",value="Keep them all"});pump(12)
  local rows=WIN.main.lq_list.rows
- ok(CR.keep_of(H)=="Ring" and CR.own(H)==false and #rows==2 and rows[2][2]=="Kept" and rows[2][3]=="Ring" and CR.keep_of(F)=="","loop's quests: set from Custom Loops, shown beside it")
+ ok(CR.keep_of(H)=="Ring" and CR.own(H)==false and #rows==2 and rows[2][3]=="Kept" and rows[2][4]=="Ring" and CR.keep_of(F)=="","loop's quests: set from Custom Loops, shown beside it")
  fire("ui.selected",{id="lq_list",rows={1}});pump(12);ok(WIN.main.lq_keep.value=="" and WIN.main.lq_crier.value=="As the loop","loop's quests: another quest picked shows its own")
  fire("ui.selected",{id="lq_list",rows={2}});pump(12);ok(WIN.main.lq_keep.value=="Ring","loop's quests: back to the first: its words are there")
  local WWq=require("wherewin");local oo,job,tab=WWq.open,nil,nil;WWq.open=function(j,t) job,tab=j,t end;click("lq_edit");pump(12);WWq.open=oo
@@ -4628,5 +4628,27 @@ fire("ui.changed",{id="daily_filter",value="Everything"});pump(8);ok(said==0,"ch
 local ofl=Q.flag_left;Q.flag_left=function(f) return ({SarcophagusKillTask=0,GuardianStatueKillTask=5000})[f] or 100 end;local sc=QS.find("Hoshino kill tasks");local tf=QS.timers_of(sc);Q.flag_left=function(f) return f==tf[#tf] and 5000 or f==tf[1] and 0 or nil end
 ok(LPx.pickup_left(sc)==5000,"the last of its timers: "..tostring(LPx.pickup_left(sc)));Q.flag_left=ofl
 C.S.loops=ol;LPx.changed=true;fire("ui.selected",{id="lp_list",rows={}}) end
+-- 29 Dec 13:50: a quest of a loop turned off: in its place, not done, not waited for; and on again.
+do local LPx,QSl,T9,R9=require("loops"),require("qscript"),require("tank"),require("ready")
+local ol,orun,oms,omh=C.S.loops,QSl.run,LPx.market_step,LPx.market_hand_in;C.S.loops=nil;local c=LPx.cfg();C.S.quest_wait=nil
+local I={"Tusk: Female Tusker Tusk","Pincer: Gardener Pincer","Tusk: Male Tusker Tusk","Pincer: Harvester Pincer"}
+local lp={name="Off test",items={I[1],I[2],I[3],I[4]},hours=0.25,on=false,market=false};c.list={lp};LPx.changed=true
+local ran={};QSl.run=function(sc) ran[#ran+1]=sc.name;return true end
+fire("ui.selected",{id="lp_list",rows={1}});pump(4);fire("ui.selected",{id="lq_list",rows={2}});click("lq_flip");fire("ui.selected",{id="lq_list",rows={4}});click("lq_flip");pump(60)
+ok(LPx.is_off(lp,I[2]) and LPx.is_off(lp,I[4]) and not LPx.is_off(lp,I[1]) and LPx.count_on(lp)==2 and #lp.items==4,"two off, all four still in it")
+local r=N("lq_list").rows;ok(r[2][1].text=="Off" and r[1][1].text=="On" and r[2][2].text==I[2],"the list says which");ok(N("lp_list").rows[1][3]=="2 of 4","and how many: "..tostring(N("lp_list").rows[1][3]))
+local _,_,of=LPx.all_ready(lp);ok(of==2,"those off aren't waited for: "..of)
+LOG={};LPx.running=lp.name;task.spawn(function() LPx.run(lp,"Run Now","stopped") end);pump(60);ok(table.concat(ran,",")==I[1]..","..I[3] and has("2 of 2 done") and lp.at==nil,"only those on are done: "..table.concat(ran,","))
+lp.at=4;ok(LPx.where(lp)==nil and LPx.start_at(lp)==1 and LPx.start_options(lp)[1]=="The first","left off at one now off, with none after: from the first");lp.at=2;ok(LPx.start_at(lp)==3 and LPx.start_at(lp,4)==3,"or the next that's on");lp.at=nil
+ok(LPx.start_options(lp)[3]:find("(off)",1,true) and LPx.option_index(LPx.start_options(lp)[3])==2,"Start at says it's off")
+-- Turned off while the loop is on the way.
+ran={};QSl.run=function(sc) ran[#ran+1]=sc.name;if #ran==1 then LPx.flip(lp,I[3]) end;return true end;LPx.running=lp.name;task.spawn(function() LPx.run(lp,"Run Now","stopped") end);pump(60);ok(#ran==1 and lp.at==nil and #(lp.skipped or {})==0,"turned off partway: passed over: "..#ran)
+LPx.flip(lp,I[1]);ran={};LOG={};LPx.running=lp.name;task.spawn(function() LPx.run(lp,"Run Now","stopped") end);pump(20);ok(#ran==0 and LPx.running==nil and has("every quest in it is off"),"all off: said, nothing run")
+ok((LPx.all_ready(lp))==false,"and never ready")
+fire("ui.selected",{id="lq_list",rows={2}});click("lq_flip");ok(not LPx.is_off(lp,I[2]),"on again")
+-- Kept when moved and saved; forgotten when taken out.
+fire("ui.selected",{id="lq_list",rows={4}});click("lq_up");ok(lp.items[3]==I[4] and LPx.is_off(lp,I[4]),"moved, still off");click("lp_save");ok(LPx.is_off(lp,I[4]),"saved, still off")
+fire("ui.selected",{id="lq_list",rows={3}});click("lq_out");ok(not LPx.is_off(lp,I[4]),"taken out: put back later it's on")
+QSl.run=orun;C.S.loops=ol;LPx.changed=true;fire("ui.selected",{id="lp_list",rows={}}) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
