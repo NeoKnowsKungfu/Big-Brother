@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.8.2-beta.20"
+C.VERSION = "3.8.2-beta.21"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.2-beta.7"
 C.TANK = "com.cyberchrist.tank"
@@ -213,6 +213,45 @@ end
 
 -- The world ----------------------------------------------------------------------------------------
 
+-- Whoever goes by `name`, the nearest: by the whole name, else someone (an NPC or a vendor, never a player or a monster)
+-- whose name begins with it, or has it in it as whole words: "Helsing" is "Helsing, the Ghost Hunter". Pyreal's `name` is
+-- the whole name and nothing less. (29 Dec 05:46: stood beside him, and "Helsing isn't in sight".) `ok(o)`: which will do.
+function C.person(name, within, ok)
+	name = tostring(name or "")
+	if name == "" then
+		return nil
+	end
+	local function look(q)
+		q.sort, q.within, q.limit = "distance", within, 10
+		local good, list = pcall(function() return game.world:find(q) end)
+		return good and type(list) == "table" and list or {}
+	end
+	if ok == nil then
+		local good, o = pcall(function() return game.world:first({ name = name, sort = "distance", within = within }) end)
+		if good and o ~= nil then
+			return o
+		end
+	else
+		for _, o in ipairs(look({ name = name })) do
+			if ok(o) then
+				return o
+			end
+		end
+	end
+	local part, inside = string.lower(name), nil
+	for _, o in ipairs(look({ name_contains = name })) do
+		local n = string.lower(tostring(o.name or ""))
+		local x, y = string.find(n, part, 1, true)
+		if x ~= nil and (o.class == "Npc" or o.class == "Vendor") and not string.find(string.sub(n, y + 1, y + 1), "%w")
+			and (x == 1 or not string.find(string.sub(n, x - 1, x - 1), "%w")) and (ok == nil or ok(o)) then
+			if x == 1 then
+				return o
+			end
+			inside = inside or o
+		end
+	end
+	return inside
+end
 function C.wait_for(fn, seconds)
 	local stop = os.clock() + seconds
 	C.gone()

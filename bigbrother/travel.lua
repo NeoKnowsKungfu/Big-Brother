@@ -1333,12 +1333,12 @@ end)
 -- Answers a test for V.to's `stop`: the person named within reach.
 function V.near(name, most)
 	return function()
-		local ok, o = pcall(function() return game.world:first({ name = name, sort = "distance" }) end)
+		local ok, o = pcall(C.person, name)
 		return ok and o ~= nil and (o:distance() or 99) <= (most or 3)
 	end
 end
 function V.up_to(name)
-	local o = name ~= nil and name ~= "" and game.world:first({ name = name, sort = "distance" }) or nil
+	local o = C.person(name)
 	if o ~= nil and (o:distance() or 0) > 3 then
 		R.walk_to(function() return o.id end, function() return (o:distance() or 99) <= 3 end, false, "Travel")
 	end

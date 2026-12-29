@@ -4356,5 +4356,20 @@ local function say(t) local x=CO9.match('[General] <Tell:IIDString:1:Bob>Bob<\\T
 ok(say("Dropping books in 1")=="Books" and say("books npc up")=="Books" and say("anyone doing books?")==nil and say("ty for books")==nil,"Books: dropping books, or npc up; not any talk of books")
 CX.S.callouts={on=true,channels="General",general=true,rules={{name="Books",words="my books",daily="thuun",steps="talk Somebody",on=true}}};ok(CO9.cfg().rules[1].words=="my books","words of yours stay");CX.S.callouts=oc
 local okx,e=pcall(QX.is_item,"Some Odd Thing");ok(okx,"a new item in your pack: no error: "..tostring(e)) end
+-- 29 Dec 05:46, FO: the Head in the pack, beside Helsing: "Helsing isn't in sight". Pyreal's `name` is the whole name.
+do local QX,CX,CO9=require("qscript"),require("core"),require("callouts");local opl,of1,ofi,og1,oal,ogv,oinv,owk=game.player,game.world.find,game.world.first,game.world.get,CX.alive,items.give,game.inventory.items,QX.walk
+local AT={cell=0x49E60004,x=19,y=80,z=0};game.player=setmetatable({},{__index=function(_,k) if k=="position" then return AT elseif k=="health" then return {current=300,max=300} end return opl[k] end})
+local function man(id,nm,cl,d) local o=O{id=id,name=nm,class=cl,position={cell=0x49E60004,x=19+d,y=80,z=0}};o.distance=function() return d end;return o end
+local HEL=man(1,"Helsing, the Ghost Hunter","Npc",2);local W={man(2,"Helsingfors","Npc",1),man(3,"Helsing the Bold","Player",1),man(4,"Van Helsing","Npc",1),HEL}
+game.world.find=function(_,f) local r={};for _,x in ipairs(W) do if not f.monster and not f.class and not f.container and (f.name==nil or x.name==f.name) and (f.name_contains==nil or x.name:lower():find(f.name_contains:lower(),1,true)) and (f.within==nil or x:distance()<=f.within) then r[#r+1]=x end end table.sort(r,function(a,b) return a:distance()<b:distance() end);return r end
+game.world.first=function(w,f) return game.world.find(w,f)[1] end;game.world.get=function(_,id) for _,x in ipairs(W) do if x.id==id then return x end end end;CX.alive=function() return true end;CX.job,CX.cancelled=nil,false;QX.stopping=false
+ok(CX.person("Helsing")==HEL,"Helsing is Helsing, the Ghost Hunter: not a player, Helsingfors, or Van Helsing");ok(CX.person("Ghost Hunter")==HEL and CX.person("Nobody")==nil and CX.person("")==nil,"by a part of it; nobody is nobody")
+ok(QX.named_here("Helsing",200)==HEL and require("travel").near("Helsing",3)(),"on a callout and on a trip too")
+local HEAD=O{id=50,name="Forgotten One's Head"};local PK={HEAD};game.inventory.items=function() return PK end;local gave;items.give=function(a,b) gave={a,b};PK={};return {await=function() return true end} end
+local sc=CO9.script({name="FO down",steps="portal Den of Ghosts @ 0x4BE6002C 132.20 77.17 40.37; loot Forgotten One's Head from The Forgotten One; give Forgotten One's Head > Helsing @ 82.45N 43.51W"})
+ok(CO9.begin_at(sc)==3,"the Head in the pack already: from the hand-in");W={};QX.walk=function() return true end
+local r;task.spawn(function() r={QX.DO.give(sc.steps[3])} end);pump(4);ok(r==nil,"just out of the portal: he's waited for");W={HEL};pump(20)
+ok(r and r[1]==true and gave and gave[1]==50 and gave[2]==1,"handed to him: "..tostring(r and r[2]));ok(CO9.begin_at(sc)==1,"no Head: from the first step")
+game.player,game.world.find,game.world.first,game.world.get,CX.alive,items.give,game.inventory.items,QX.walk=opl,of1,ofi,og1,oal,ogv,oinv,owk end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

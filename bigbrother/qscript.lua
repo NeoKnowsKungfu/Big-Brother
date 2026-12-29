@@ -359,7 +359,7 @@ local function foe_near(within)
 end
 QS.foe_near = foe_near
 local function named(name, within)
-	return first({ name = name, sort = "distance", within = within })
+	return C.person(name, within)
 end
 -- The same, and about as high as you are: a person of one name can stand at the top of a cliff and at its foot. (Captain
 -- Tulmada, Books: the one at the top takes the books, and stands there till someone starts it; the one in the valley, once
@@ -370,13 +370,7 @@ local function level_with(o)
 	return o.position == nil or p == nil or o.position.z == nil or p.z == nil or math.abs(o.position.z - p.z) <= QS.LEVEL
 end
 local function named_here(name, within)
-	local ok, list = pcall(function() return game.world:find({ name = name, sort = "distance", within = within, limit = 10 }) end)
-	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
-		if level_with(o) then
-			return o
-		end
-	end
-	return nil
+	return C.person(name, within, level_with)
 end
 QS.named_here = named_here
 -- (`exact`: that name and no other. A tusk or pincer is named exactly: "Sharp Tusker Slave Tusk", the hollow left
@@ -749,6 +743,7 @@ function QS.to_object(o, most)
 	return get()
 end
 -- Up to an object by name (within 3 m), from `at` or its place.
+QS.SIGHT_WAIT = 10
 local function reach(name, at, most)
 	most = most or 3
 	local near = function()
@@ -770,6 +765,8 @@ local function reach(name, at, most)
 	if not ok and not near() then
 		return nil, why or ("couldn't reach " .. name)
 	end
+	-- (Just out of a portal, people come into sight over the next seconds.)
+	C.wait_for(function() return named(name, 60) ~= nil or QS.stopping or C.cancelled end, QS.SIGHT_WAIT)
 	local o = named(name, 60)
 	if o == nil then
 		return nil, name .. " isn't in sight"
@@ -861,7 +858,7 @@ function DO.talk(s)
 		task.sleep(4000)
 		local answered = false
 		for _, l in ipairs(heard) do
-			answered = answered or string.find(l, s.a, 1, true) == 1
+			answered = answered or string.find(l, tostring(o.name or s.a), 1, true) == 1
 		end
 		if answered or QS.stopping or C.cancelled then
 			break
@@ -870,7 +867,7 @@ function DO.talk(s)
 	listening = false
 	local said = nil
 	for _, l in ipairs(heard) do
-		if string.find(l, s.a, 1, true) == 1 then
+		if string.find(l, tostring(o.name or s.a), 1, true) == 1 then
 			said = l
 		end
 	end
@@ -2311,7 +2308,7 @@ function DO.give(s)
 	task.sleep(3000)
 	listening = false
 	for _, l in ipairs(heard) do
-		if string.find(l, s.b, 1, true) == 1 then
+		if string.find(l, tostring(o.name or s.b), 1, true) == 1 then
 			C.info("%s", string.sub(l, 1, 240))
 		end
 	end

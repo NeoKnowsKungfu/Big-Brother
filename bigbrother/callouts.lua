@@ -404,6 +404,26 @@ function CO.script(r)
 	return #sc.steps > 0 and sc or nil
 end
 
+-- The step to begin at: the hand-in, when what it takes is in your pack from an earlier try; else the first. (29 Dec
+-- 05:48: the Head in the pack, and Run It Now went back for the dungeon.)
+function CO.begin_at(sc)
+	local QS = require("qscript")
+	for k = #sc.steps, 2, -1 do
+		local g = sc.steps[k]
+		if g.op == "give" and g.a ~= nil then
+			for j = 1, k - 1 do
+				local st = sc.steps[j]
+				if (st.op == "loot" or st.op == "grab" or st.op == "collect" or st.op == "pickup") and low(st.a) == low(g.a) then
+					local it = QS.in_pack(g.a)
+					return it ~= nil and not C.is_pack(it) and (tonumber(st.n) or 1) <= 1 and k or 1
+				end
+			end
+			return 1
+		end
+	end
+	return 1
+end
+
 -- With no steps of its own: steps from where you told Big Brother things are (the Quest Knowledge Base). To the quest
 -- giver if there is one; where its monster is hunted when nothing is to be collected; where its item is collected
 -- (lying there, or off the corpse someone else made); then handed in. Nil when none of that is known.
@@ -712,7 +732,7 @@ function CO.answer(r, why, who)
 		end
 		QS.event_wait, QS.no_show = r.group ~= true and CO.wait() or nil, nil
 		local w = r.group ~= true and CO.watch(r) or {}
-		local good, ok = pcall(QS.run, sc, 1)
+		local good, ok = pcall(QS.run, sc, CO.begin_at(sc))
 		w.on = false
 		alarm = QS.no_show or w.why
 		QS.event_wait, QS.no_show = nil, nil

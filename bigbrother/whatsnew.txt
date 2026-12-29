@@ -1,4 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- Fixed: the FO callout got the Head, stood beside Helsing and said he isn't in sight. His whole name is "Helsing, the Ghost Hunter", and only a whole name was looked for. Anyone in a quest, callout or trip is found by the start of their name now, or a part of it.
+- Just out of a portal, whoever you came for is given 10 seconds to come into sight.
+- A callout run again with its item already in your pack goes straight to the hand-in, not back into the dungeon.
 - Fixed: Tank left in the middle of a callout (Books: the first boss dead, then Lifestone Recall and back to your hunting route). On Big Brother's quests, loops, callouts and trips it never goes off to your route now, nor runs your meta. (Tank 0.4.2-beta.7)
 - Fixed: Books took the Captain Tulmada at the top of the cliff, who's there until someone starts it, for the one in the valley who pays the reward, and tried to climb back up to him. And it never leaves the valley to look for him.
 - Books answers to "dropping books" and "books npc up" now, not to any "books". (Words of your own stay as they are.)
