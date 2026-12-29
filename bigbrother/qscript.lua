@@ -2483,7 +2483,31 @@ end
 -- where it has no way down, off the ledge toward it. Never a trip: with no way planned, that one recalled out of the
 -- valley. Answers whether you're there.
 QS.LOCAL = 600
-function QS.go_down_to(at, there, what)
+-- What strikes at you on the way is fought, and the way gone on with. (29 Dec 05:20, Books: monsters on him from the drop
+-- down, and nothing done about them.)
+QS.FOE_ON_YOU = 15
+local function on_you()
+	return QS.struck_lately() and QS.foe_at_hand(QS.FOE_ON_YOU) ~= nil
+end
+function QS.go_down_to(at, reached, what)
+	local ok, why, hit = nil, nil, false
+	for round = 1, 6 do
+		hit = false
+		ok, why = QS.down_once(at, function()
+			hit = hit or (round < 6 and not reached() and on_you())
+			return hit or reached()
+		end, what)
+		if not hit or reached() or QS.stopping or C.cancelled or not C.alive() then
+			break
+		end
+		fight("monsters on you on the way")
+		if QS.stopping or C.cancelled or not C.alive() then
+			break
+		end
+	end
+	return ok and reached(), why
+end
+function QS.down_once(at, there, what)
 	local why = nil
 	local ran = C.run("quest script: " .. tostring(what), function()
 		for _ = 1, 4 do
@@ -2543,10 +2567,17 @@ function DO.clear(s)
 	local claim = HO.want({ name = s.a, monster = s.a, close = true })
 	local began, last = os.clock(), nil
 	local done, why = false, nil
+	-- (How long none of them may be here: a callout's false alarm time, when it's one. Said, and no stall to the watchdog.)
+	local none = tonumber(QS.event_wait) or QS.CLEAR_NONE
+	if QS.event_wait ~= nil and monster_like(s.a, QS.CLEAR_WITHIN) == nil then
+		C.info("Not started yet: fighting what's here, and waiting up to %s for it.", QS.time_words(none))
+	end
 	while not QS.stopping and QS.give_up == nil do
 		local foe = monster_like(s.a, QS.CLEAR_WITHIN)
 		if foe ~= nil then
 			last = os.clock()
+		elseif last == nil then
+			pcall(function() require("idle").progress("waiting for " .. s.a) end)
 		end
 		-- (He's here, and none of them are: won. No waiting it out; he doesn't stay long.)
 		local who = foe == nil and next_person(s) or nil
@@ -2557,8 +2588,9 @@ function DO.clear(s)
 		if last ~= nil and os.clock() - last >= QS.CLEAR_GONE then
 			done = true
 			break
-		elseif last == nil and os.clock() - began >= QS.CLEAR_NONE then
-			why = string.format("no %s here in %d minutes", s.a, math.floor(QS.CLEAR_NONE / 60))
+		elseif last == nil and os.clock() - began >= none then
+			why = string.format("no %s here in %s", s.a, QS.time_words(none))
+			QS.no_show = why
 			break
 		elseif os.clock() - began >= QS.CLEAR_MOST then
 			why = string.format("%s still about after half an hour", s.a)

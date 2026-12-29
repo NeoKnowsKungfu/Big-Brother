@@ -1068,6 +1068,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.
+  **False alarm**: called, but nobody starts it? Big Brother fights what's there and waits 3 minutes (yours to set), then
+  goes back to where you were and hunts again if you were hunting. Called again after 2 minutes, it goes again.
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.

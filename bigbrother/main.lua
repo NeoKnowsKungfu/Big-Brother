@@ -866,6 +866,7 @@ local PAGES = {
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for it, when a group boss (Uber Bellas) is called by someone in another", value = CO.cfg().leave == true },
+				C.ui_number{ id = "cl_wait", text = "False alarm: not started this long after getting there, go back (minutes)", value = CO.wait() / 60, min = 1, max = 30, step = 1 },
 				C.ui_number{ id = "cl_tries", text = "Group boss: go back in after dying, at most (times)", value = require("uber").tries(), min = 0, max = 50, step = 1 },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
 				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 30 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
@@ -5217,6 +5218,9 @@ on_changed = function(e)
 		C.save()
 		CO.changed = true
 		C.say("Callouts: %s.", e.value == true and "listening to " .. tostring(CO.cfg().channels) or "off")
+	elseif id == "cl_wait" then
+		CO.cfg().wait = tonumber(e.value)
+		C.save()
 	elseif id == "cl_tries" then
 		CO.cfg().tries = math.max(0, math.min(50, math.floor(tonumber(e.value) or 10)))
 		C.save()

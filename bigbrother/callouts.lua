@@ -595,6 +595,54 @@ function CO.go_back(back, done)
 	return false
 end
 
+-- False alarm: called, and never started. The steps wait CO.wait() seconds for it once there (QS.event_wait); behind that,
+-- whatever a callout is stuck at: CO.SPARE seconds longer in one place, with nothing of what it's for in sight, ends it
+-- too. Then back to where you were, doing what you were. (29 Dec 05:20: Books called, and nobody there to start it.)
+CO.WAIT, CO.SPARE, CO.AGAIN = 3, 60, 120
+function CO.wait()
+	return math.max(1, math.min(30, tonumber(CO.cfg().wait) or CO.WAIT)) * 60
+end
+-- Whether what the step at hand is for is about: its monster, its body, its person.
+function CO.started()
+	local QS = require("qscript")
+	local st = QS.current_step
+	if st == nil or st.op == "portal" or st.op == "recall" or st.op == "go" then
+		return false
+	end
+	for _, n in ipairs({ st.a or false, st.b or false }) do
+		if n and (QS.monster_like(n, 120) ~= nil or (st.op ~= "give" and game.world:first({ name_contains = n, within = 60 }) ~= nil)) then
+			return true
+		end
+	end
+	return false
+end
+function CO.watch(r)
+	local w = { on = true }
+	C.spawn("callout", function()
+		local QS, dist = require("qscript"), require("anchor").distance
+		local at, since = game.player.position, os.clock()
+		while w.on do
+			task.sleep(2000)
+			local p = game.player.position
+			local d = dist(at, p)
+			local ok, on = pcall(CO.started)
+			if not C.alive() or C.in_portal_space() or d == nil or d > 20 or (ok and on) then
+				at, since = p, os.clock()
+			elseif w.on and os.clock() - since >= CO.wait() + CO.SPARE then
+				w.why = "nothing happened there for " .. QS.time_words(os.clock() - since)
+				QS.give_up = w.why
+				QS.stop()
+				task.sleep(5000)
+				if w.on and C.job ~= nil then
+					C.drop("the callout was a false alarm")
+				end
+				return
+			end
+		end
+	end)
+	return w
+end
+
 function CO.answer(r, why, who)
 	local Q, Z, QS = require("quests"), require("lazy"), require("qscript")
 	local T = require("tank")
@@ -634,7 +682,7 @@ function CO.answer(r, why, who)
 	if sc == nil and (require("where").role(CO.job_key(r), "collect") ~= nil or (e == nil and r.quest == nil)) then
 		sc = CO.from_places(r)
 	end
-	local done = false
+	local done, alarm = false, nil
 	local began_at = os.clock()
 	if r.quest ~= nil and sc == nil then
 		QS.job_keys = { CO.job_key(r) }
@@ -651,7 +699,12 @@ function CO.answer(r, why, who)
 		if first_step ~= nil and (first_step.op == "recall" or first_step.op == "portal") then
 			QS.dash_back = function() pcall(QS.DO[first_step.op], first_step) end
 		end
+		QS.event_wait, QS.no_show = r.group ~= true and CO.wait() or nil, nil
+		local w = r.group ~= true and CO.watch(r) or {}
 		local good, ok = pcall(QS.run, sc, 1)
+		w.on = false
+		alarm = QS.no_show or w.why
+		QS.event_wait, QS.no_show = nil, nil
 		QS.dash, QS.dash_back = false, nil
 		QS.job_keys = nil
 		QS.fight_all = nil
@@ -665,7 +718,13 @@ function CO.answer(r, why, who)
 	else
 		CO.say("%s: Big Brother doesn't know where to go for it. Select it under Callouts and press Knowledge Base: set who gives it, where to collect its item (or hunt), and who to hand it in to.", r.name)
 	end
-	CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
+	if alarm ~= nil and not done then
+		-- (Called again once it really starts: answered.)
+		r.last = os.time() - 600 + CO.AGAIN
+		CO.say("%s: false alarm (%s). Back to %s.", r.name, alarm, was == "hunting" and "hunting" or "where you were")
+	else
+		CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
+	end
 	if done then
 		CO.done(r, "by Big Brother")
 	end

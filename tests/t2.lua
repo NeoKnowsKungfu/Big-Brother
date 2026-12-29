@@ -4313,5 +4313,26 @@ INV9={["Harvester Pincer"]=1};hunts,r=0,nil;task.spawn(function() LX.turn_in(lp,
 INV9={["Harvester Pincer"]=1,["Gardener Pincer"]=1};gave,r,hang,LOG={},nil,"Harvester Pincer",{};local seen_busy=false;task.spawn(function() LX.turn_in(lp,"stopped");r=true end);pump(40);seen_busy=IW9.busy();pump(120)
 ok(r and gave[1]=="Gardener Pincer" and #gave==1 and has("Harvester Pincer kept: it took too long"),"one that never ends: kept after its time, the next handed in: "..table.concat(gave,","));ok(seen_busy==nil and LX.handing==nil and not has("nothing has happened"),"the watchdog leaves hand-ins be: "..tostring(seen_busy))
 QSx.held_exact,QSx.held,QSx.DO.give,QSx.DO.go,T9.hunt,T9.ask,LX.npc_at,POS,C9.recall,PR9.main_free,C9.alive=ohe,ohl,og,ogo,ohunt,oask,onpc,opos,orecall,omf,oal end
+-- 29 Dec 05:20: Books called, and nobody there to start it: false alarm, back, and hunting again; a stall of any other
+-- kind too; and what strikes at you on the way down is fought.
+do local CO9,QS9,C9,T9,HO9=require("callouts"),require("qscript"),require("core"),require("tank"),require("hold")
+local ofi,ofd,oal,oml,oflat,owant,okeep,odone,ogb,ohunt,oask,opl,omode,oc,orun,osl,ofh,odown,oup=game.world.first,game.world.find,C9.alive,QS9.monster_like,QS9.flat,HO9.want,HO9.keep,HO9.done,CO9.go_back,T9.hunt,T9.ask,game.player,C9.tank.mode,C9.S.callouts,QS9.run,QS9.struck_lately,QS9.foe_at_hand,QS9.down_once,CO9.up
+C9.job,C9.cancelled=nil,false;game.world.first=function() end;game.world.find=function() return {} end;C9.alive=function() return true end;HO9.want=function() return {} end;HO9.keep=function() return true end;HO9.done=function() end
+local AT9={cell=0x72C90025,x=100,y=100,z=40};game.player=setmetatable({},{__index=function(_,k) if k=="position" then return AT9 end return opl[k] end});QS9.flat=function() return 5 end
+local hunts,backs=0,0;T9.hunt=function() hunts=hunts+1 end;T9.ask=function() return true,{} end;CO9.go_back=function() backs=backs+1;return true end
+C9.S.callouts={on=true,wait=2,channels="General",general=true,darsh_spell=true,books_steps=true,books_steps2=true,fo_steps2=true,uber_bellas=true,rules={}}
+local r9={name="Books",words="books",daily="thuun",steps="clear T'thuunixis @ 59.2N 10.3W; talk Captain Tulmada"}
+C9.tank.mode="hunting";LOG={};local fin,t0=nil,os.clock();task.spawn(function() CO9.answer(r9,"heard");fin=os.clock()-t0 end);pump(100);local early=fin;pump(60)
+ok(early==nil and fin~=nil and fin>=118 and fin<150 and has("Books: false alarm") and backs==1 and hunts==1,"false alarm: 2 minutes with nobody starting it, back and hunting: "..tostring(fin).." "..backs.." "..hunts)
+ok(not has("nothing has happened") and os.time()-r9.last>=600-CO9.AGAIN-1 and os.time()-r9.last<600,"answered again soon if it's called again: "..(os.time()-r9.last))
+C9.tank.mode="stopped";hunts,backs,fin=0,0,nil;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(200);ok(fin and backs==1 and hunts==0,"standing about before it: back there, not hunting")
+C9.tank.mode="hunting";QS9.monster_like=function() return {name="Minik Ra T'thuunixis",id=1} end;fin,LOG=nil,{};local w=CO9.watch(r9);QS9.current_step={op="clear",a="T'thuunixis"};pump(400);ok(w.why==nil and w.on,"it's on: no false alarm however long the fight");w.on=false;QS9.monster_like=oml;QS9.current_step=nil;pump(5)
+QS9.run=function(sc) QS9.running="x";local ok1=C9.run("quest script: stuck",function() pawait({state="pending"}) end);QS9.running,QS9.stopping=nil,false;return false end
+fin,LOG,backs=nil,{},0;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(230);ok(fin and backs==1 and has("false alarm (nothing happened there"),"stuck at anything else: dropped, and back: "..backs);QS9.run=orun;C9.job=nil
+local hit,fights,rounds=true,0,0;QS9.struck_lately=function() return hit end;QS9.down_once=function(at,there) rounds=rounds+1;if there() and hit then return false end;AT9.done=true;return true end
+local ofoe=QS9.foe_at_hand;local asked={};T9.ask=function(_,a) asked[#asked+1]=a and a.what;if a and a.what=="hunt" then fights=fights+1;hit=false end return true,{} end
+QS9.foe_at_hand=function() return hit and {id=5} or nil end
+local got;QS9.stopping=false;task.spawn(function() got={QS9.go_down_to({ns=1,ew=1},function() return AT9.done==true end,"x")} end);pump(30);ok(got and got[1]==true and fights==1 and rounds==2,"struck at on the way down: fought, then on down: "..fights.." "..rounds)
+game.world.first,game.world.find,C9.alive,QS9.monster_like,QS9.flat,HO9.want,HO9.keep,HO9.done,CO9.go_back,T9.hunt,T9.ask,game.player,C9.tank.mode,C9.S.callouts,QS9.run,QS9.struck_lately,QS9.foe_at_hand,QS9.down_once,CO9.up=ofi,ofd,oal,oml,oflat,owant,okeep,odone,ogb,ohunt,oask,opl,omode,oc,orun,osl,ofh,odown,oup;QS9.running=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
