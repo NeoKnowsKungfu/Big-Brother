@@ -4389,5 +4389,27 @@ ok(CO9.begin_at(sc)==3,"the Head in the pack already: from the hand-in");W={};QX
 local r;task.spawn(function() r={QX.DO.give(sc.steps[3])} end);pump(4);ok(r==nil,"just out of the portal: he's waited for");W={HEL};pump(20)
 ok(r and r[1]==true and gave and gave[1]==50 and gave[2]==1,"handed to him: "..tostring(r and r[2]));ok(CO9.begin_at(sc)==1,"no Head: from the first step")
 game.player,game.world.find,game.world.first,game.world.get,CX.alive,items.give,game.inventory.items,QX.walk=opl,of1,ofi,og1,oal,ogv,oinv,owk end
+-- 29 Dec 08:47: the item printout. His dagger, line for line.
+do local PR,CX,RB=require("printout"),require("core"),require("rebuild")
+local it={name="Khanjar",class="MeleeWeapon",damage=58,variance=0.47,offense=1.17,workmanship=8,ints={[131]=60,[353]=6,[109]=191,[158]=1,[159]=45,[160]=430},floats={[29]=1.15},
+ spells={{id=2101,name="Aura of Cragstone's Will",school=3},{id=6089,name="Legendary Blood Thirst",school=3},{id=4395,name="Aura of Incantation of Blood Drinker Self",school=3},{id=1599,name="Aura of Heart Seeker Self VI",school=3},{id=4305,name="Incantation of Focus Self",school=4}}}
+local opl=game.player;game.player=setmetatable({},{__index=function(_,k) if k=="skills" then return {} end return opl[k] end})
+local want="+(Dagger (OD +10)) Gold Khanjar (Dagger), 30.74-58, +17%a, 15%md, (99.2/68 17.0/15.0), Legendary Blood Thirst, Aura of Incantation of Blood Drinker Self, Aura of Cragstone's Will, Light Weapons 430, Diff 191, Craft 8"
+local got=PR.mark("Khanjar: keep, by the rule Dagger (OD +10)")..PR.words(it);ok(got==want,"his dagger: "..got)
+ok(PR.mark("X: left, no rule wants it")=="-" and PR.mark(nil)=="" and PR.mark("X: salvage, by the rule Steel")=="+(Steel: salvage) ","the loot profile's word")
+got=PR.words({name="Celdon Breastplate",class="Armor",ints={[131]=64,[265]=14,[28]=512,[171]=3,[179]=1024,[158]=7,[159]=1,[160]=180,[374]=2,[370]=1},floats={},spells={{id=6000,name="Legendary Focus",school=4},{id=5000,name="Incantation of Impenetrability",school=3}},workmanship=7.5})
+ok(got=="Steel Celdon Breastplate, Adept's set, AL 512, +1 Melee D, Tinks 3, Legendary Focus, Wield Lvl 180, Craft 7.5, [D 1, CD 2]","armor: "..got)
+got=PR.words({name="Fire Baton",class="WandStaffOrb",ints={[131]=73,[179]=512},floats={[152]=1.18,[29]=1.2,[144]=0.1},spells={{id=6098,name="Legendary Spirit Thirst",school=3}}});ok(got=="Ebony Fire Baton, Fire Rend, +18%vs. Monsters, 20%md, 10%mc, (25.0 20.0), Legendary Spirit Thirst","a wand: "..got)
+got=PR.words({name="War Bow",class="MissileWeapon",mod=2.4,offense=1,ints={[131]=77,[204]=22},floats={[29]=1.15},spells={}});ok(got=="Teak War Bow, +22, +140%, 15%md, (68.7 15.0)","a bow: "..got)
+ok(PR.words({name="Rock",class="Misc",ints={},floats={},spells={}})=="Rock","nothing to say of it but its name")
+-- By the buttons: the selected item, what's worn, a set with a piece that isn't on you.
+local osel,oget,oap,oinv,opr,osv=game.selection,game.world.get,act.appraise,game.inventory.items,chat.print,files.save_data;local OUT,SAVED={},nil;chat.print=function(t) OUT[#OUT+1]=t end;files.save_data=function(n,t) SAVED=n.."|"..t end
+local me=game.player.id;local function mk(id,nm,slot) local o=O{id=id,name=nm,class="Armor",wielder=me,slot=slot};o.int=function() return nil end;o.float=function() return nil end;return o end
+local A1,A2=mk(71,"Helm",1),mk(72,"Boots",256);game.world.get=function(_,id) return id==71 and A1 or id==72 and A2 or nil end;game.selection=function() return A1 end;act.appraise=function() return P(0.1,function() return true,{ints={[28]=300},floats={},spells={}} end) end
+game.inventory.items=function() return {A2,A1} end;PR.selected();pump(2);ok(OUT[#OUT]:find("Helm, AL 300",1,true),"selected: "..tostring(OUT[#OUT]));OUT={};PR.worn();pump(4)
+ok(#OUT>=4 and OUT[2]:find("Helm",1,true) and OUT[3]:find("Boots",1,true) and SAVED and SAVED:find("Helm, AL 300\n",1,true),"worn, head first, and saved: "..table.concat(OUT," | "))
+CX.S.gear_sets={Old={gear={{id=99,name="Lost Ring",slot=9},{id=71,name="Helm",slot=1}}}};OUT={};PR.set("old");pump(4);ok(OUT[2]:find("Helm",1,true) and OUT[3]=="Lost Ring: not on you" and not PR.running,"a set, by name: "..table.concat(OUT," | "))
+ok(PR.names()[1]==PR.WORN and PR.names()[2]=="Old","sets to pick");OUT={};PR.set("nope");ok(OUT[1]:find("No set called",1,true),"no such set");act.appraise=function() return P(0.1,function() return false,"too far" end) end;OUT={};PR.selected();pump(2);ok(OUT[1]:find("Couldn't look at Helm (too far)",1,true),"can't be looked at: said")
+CX.S.gear_sets=nil;game.player,game.selection,game.world.get,act.appraise,game.inventory.items,chat.print,files.save_data=opl,osel,oget,oap,oinv,opr,osv end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

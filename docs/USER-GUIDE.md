@@ -224,6 +224,7 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 | Alt+Shift+X | Cancel what Big Brother is doing |
 | Alt+Shift+N | Next step of the picked quest |
 | Alt+Shift+G | Go to the picked quest's step |
+| Alt+Shift+I | Print the selected item in chat |
 
 **Commands:** `/buff help` lists them. Among them:
 - `/buff hunt`, `monitor`, `stop`, `now`, `full`, `loot`
@@ -709,6 +710,11 @@ Five tabs of their own:
   what it takes to get to 10, 20, 30 and 65. Its price is worked out from the patch notes: the game says the real one.
   At the bottom, a line says how much luminance you hold, what the aura ranks enlightenment still needs cost,
   and how much more you need to earn.
+- **Gear Builder, Print:** an item's whole line in chat, as Mag-Tools printed it: **Print Selected Item** (Alt+Shift+I,
+  `/buff print`, or on the Loot tab), or everything you wear or a saved set (**Print It**, `/buff print worn`,
+  `/buff print <set>`), which goes to a file too. Only you see it. `+(rule)` in front: your loot profile keeps it; `-`: it
+  doesn't. A weapon's brackets: average hit / most damage, attack / melee defense, with Blood Drinker 8, its cantrips and its
+  tinkers used (10).
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
   how to get there.
   - **Check Selected Item:** select an item (in your pack, on a corpse, on the ground) and press it: the first skill

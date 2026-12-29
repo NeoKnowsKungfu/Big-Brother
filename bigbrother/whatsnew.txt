@@ -1,4 +1,6 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- New: print an item in chat on one line, as Mag-Tools did: damage, bonuses, tinkers, cantrips, wield, difficulty, ratings, and the loot rule that keeps it. Alt+Shift+I for whatever is selected, or Print Selected Item (Loot tab, Progression > Gear Builder), or /buff print.
+- New: print everything you wear, or a set you saved (Progression > Gear Builder; /buff print worn; /buff print and the set's name). It goes to a file too.
 - New, Progression > Augmentations: Conquest's own. The nine augmentations (Creature, Item, Life, Void, War, Melee, Missile, Spell Duration, Specialized Skill), the enlightenment and combat perks, and gear upgrades: what each does, what it costs, who sells it, and Go There.
 - Read My Augs asks the server for yours. Click one for what the next costs, and what it takes to get to 10, 20, 30 and 65.
 - Conquest > Bank and Character has ENL Perks (/enl augs).

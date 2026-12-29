@@ -85,7 +85,7 @@ local function pet_element_text()
 	local v = tostring(C.S and C.S.pet_element or "auto")
 	return v == "auto" and PET_ELEMENTS[1] or v
 end
-local typed = { lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "", rb_set_name = "" }
+local typed = { pr_name = "", lp_name = "", lp_items = "", lp_hours = "20", cl_name = "", cl_words = "", cl_steps = "", mule_name = "", new_item = "", bank_amount = "", new_spell = "", daily_name = "", place_name = "", route_name = "", meta_name = "", loot_name = "", coords = "", set_name = "", add_buff = "", rb_set_name = "" }
 local currency, route_kind = R.CURRENCIES[1][1], "circular"
 local picked_spell, picked_place, member = nil, nil, nil
 -- The Supplies tab: the vendor row picked.
@@ -269,6 +269,7 @@ local HOTKEYS = {
 	{ "cancel", "buff cancel", "Cancel All: everything stops", "Alt+Shift+X" },
 	{ "next", "buff next", "Next step of the picked quest (points the arrow)", "Alt+Shift+N" },
 	{ "quest", "buff quest", "Go to the picked quest's step", "Alt+Shift+G" },
+	{ "print", "buff print", "Print the selected item in chat", "Alt+Shift+I" },
 }
 local function hotkey_of(h)
 	local k = C.S.hotkeys and C.S.hotkeys[h[1]]
@@ -466,7 +467,7 @@ local PAGES = {
 		local page = {
 			box("What to loot", tank("loot"), ui.button{ id = "loot_now", text = "Loot Open Corpse" }),
 			box("Your loot file", label("loot_file", ACCENT),
-				buttons({ "loot_edit", "Edit Rules" }, { "loot_test", "Test Selected Item" }, { "loot_undo", "Undo Last Save" }),
+				buttons({ "loot_edit", "Edit Rules" }, { "loot_test", "Test Selected Item" }, { "loot_print", "Print Selected Item" }, { "loot_undo", "Undo Last Save" }),
 				ui.row{ ui.input{ id = "loot_name", text = "Save a copy as", value = "", grow = 1 }, ui.button{ id = "loot_as", text = "Save Copy and Use It" } }),
 			box("Always and never loot (both override your loot file)",
 				ui.row{ ui.button{ id = "lq_open", text = "Open Always Loot" }, label("lq_summary", DIM) },
@@ -758,6 +759,10 @@ local PAGES = {
 				ui.list{ id = "rd_fix", columns = { { title = "What would help most", grow = 1 } }, rows = {}, height = 4 },
 				hint("The monsters' figures are retail's (the game's world data); Conquest may have changed some, and its own places and creatures aren't in it: stand among them and press Monsters Around Me. What a monster really does to you on Conquest is kept as you fight it, and counts over the estimate once there's enough. Read My Armor appraises what you wear (its armor and protections, banes counted); your protection spells and augmentations are read as they are now, so buff first. Damage ratings aren't readable, so yours are left out.")),
 			box("Gear Builder",
+				ui.row{ ui.button{ id = "pr_item", text = "Print Selected Item" }, ui.choice{ id = "pr_set", text = "or a set", options = require("printout").names(), value = SUP.pr_set or require("printout").WORN, grow = 1 },
+					ui.button{ id = "pr_go", text = "Print It" } },
+				ui.row{ ui.input{ id = "pr_name", text = "Save what I wear as a set called", value = "", grow = 1 }, ui.button{ id = "pr_keep", text = "Save Set" },
+					ui.toggle{ id = "pr_save", text = "Sets to a file too", value = C.S.pr_save ~= false } },
 				ui.row{ ui.button{ id = "gear_open", text = "Open Gear Builder" },
 					ui.label{ text = "Reads your character, shows what to build towards and what you wear, and makes a loot profile of it.", color = DIM, grow = 1 } },
 				ui.row{ ui.button{ id = "scan_open", text = "Item Scan (trade bots)" },
@@ -3695,6 +3700,8 @@ local CLICKS = {
 		local ok, n = RB.save_set(typed.rb_set_name)
 		if ok then
 			C.say("After enlightening: \"%s\" saved, %d pieces. Choose it under Put this gear on.", typed.rb_set_name, n)
+			local prs = require("printout").names()
+			set("pr_set", "options", prs, table.concat(prs, "\n"))
 			local opts = RB.set_names()
 			set("rb_set", "options", opts, table.concat(opts, "\n"))
 		else
@@ -3846,6 +3853,23 @@ local CLICKS = {
 			SUP.never:close()
 			SUP.never = nil
 		end
+	end,
+	pr_item = function() require("printout").selected() end,
+	loot_print = function() require("printout").selected() end,
+	pr_go = function() require("printout").set(SUP.pr_set) end,
+	pr_keep = function()
+		local ok, n = RB.save_set(typed.pr_name)
+		if not ok then
+			C.say("Not saved: %s.", tostring(n))
+			return
+		end
+		C.say("Set \"%s\" saved, %d pieces.", typed.pr_name, n)
+		SUP.pr_set = string.gsub(string.gsub(typed.pr_name, "^%s+", ""), "%s+$", "")
+		local opts = require("printout").names()
+		set("pr_set", "options", opts, table.concat(opts, "\n"))
+		set("pr_set", "value", SUP.pr_set)
+		opts = RB.set_names()
+		set("rb_set", "options", opts, table.concat(opts, "\n"))
 	end,
 	gear_open = function() GB.open() end,
 	rd_check = function() SUP.rd_run("check") end,
@@ -5193,6 +5217,15 @@ on_changed = function(e)
 		end
 		SUP.rq_dirty = true
 		return
+	elseif id == "pr_set" then
+		shown["main.pr_set.value"] = e.value
+		SUP.pr_set = e.value
+		return
+	elseif id == "pr_save" then
+		shown["main.pr_save.value"] = e.value
+		C.S.pr_save = e.value == true
+		C.save()
+		return
 	elseif id == "au_kind" or id == "au_group" or id == "au_hide" then
 		shown["main." .. id .. ".value"] = e.value
 		if id == "au_kind" then
@@ -5721,6 +5754,16 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		page("conquest")
 	elseif w == "bank" then
 		P.run("/b b")
+	elseif w == "print" then
+		-- (/buff print: what's selected; /buff print worn; /buff print <a set's name>.)
+		local what = table.concat(words, " ", 2)
+		if what == "" then
+			require("printout").selected()
+		elseif string.lower(what) == "worn" or string.lower(what) == "gear" then
+			require("printout").worn()
+		else
+			require("printout").set(what)
+		end
 	elseif w == "gear" then
 		GB.open()
 	elseif w == "tinker" or w == "tinkering" then
@@ -5743,7 +5786,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		C.say("%s.", T.status())
 		C.say("Restock: %s. Bank: %s. Fellowship: %s.", R.status, R.bank_status, F.status)
 	else
-		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
+		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | print [worn | a set's name] | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
 		C.say("/buff restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
 	end
 end)
