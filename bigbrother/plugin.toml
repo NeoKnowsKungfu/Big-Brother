@@ -1,6 +1,6 @@
 id = "com.cyberchrist.bigbrother"
 name = "Big Brother"
-version = "3.8.2-beta.23"
+version = "3.8.2"
 api = "0.17"
 entry = "main.lua"
 description = "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience."
@@ -8,7 +8,7 @@ authors = ["CyberChrist"]
 license = "MIT"
 
 [permissions]
-"act.interactive" = "Runs what you click in its window or type after /buff."
+"act.interactive" = "Runs what you click in its window or type after /bb."
 "plugins.call" = "Works Tank, when Tank is your hunting engine: pauses it while it needs the character, and starts it again after."
 "chat.filter" = "Keeps the long /myquests list out of your chat (Big Brother reads it for your quest timers); Debug mode shows it."
 "chat.send" = "Types the bank, recall and fellowship commands, and answers players who ask for buffs."

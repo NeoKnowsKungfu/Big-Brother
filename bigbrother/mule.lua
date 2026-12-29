@@ -439,7 +439,7 @@ function MU.full_words()
 	elseif #names == 0 then
 		return head .. " A mule can do it for you: add a character of yours under Mules, log it in at the Marketplace, and Mule Now salvages your junk and gives it what you keep."
 	end
-	return head .. string.format(" Or have your mule take it: with %s logged in at the Marketplace, press Mule Now (or type /buff mule). For that every time, set When your pack is full (Hunt tab) to mule.",
+	return head .. string.format(" Or have your mule take it: with %s logged in at the Marketplace, press Mule Now (or type /bb mule). For that every time, set When your pack is full (Hunt tab) to mule.",
 		#names == 1 and names[1] or table.concat(names, " or "))
 end
 function MU.watch_full()

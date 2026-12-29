@@ -1,6 +1,7 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
-- New: print an item in chat on one line, as Mag-Tools did: damage, bonuses, tinkers, cantrips, wield, difficulty, ratings, and the loot rule that keeps it. Alt+Shift+I for whatever is selected, or Print Selected Item (Loot tab, Progression > Gear Builder), or /buff print.
-- New: print everything you wear, or a set you saved (Progression > Gear Builder; /buff print worn; /buff print and the set's name). It goes to a file too.
+- Big Brother's command is /bb now, not /buff: /bb, /bb hunt, /bb print and so on. The old /buff still works, for command buttons and macros that use it.
+- New: print an item in chat on one line, as Mag-Tools did: damage, bonuses, tinkers, cantrips, wield, difficulty, ratings, and the loot rule that keeps it. Alt+Shift+I for whatever is selected, or Print Selected Item (Loot tab, Progression > Gear Builder), or /bb print.
+- New: print everything you wear, or a set you saved (Progression > Gear Builder; /bb print worn; /bb print and the set's name). It goes to a file too.
 - New, Progression > Augmentations: Conquest's own. The nine augmentations (Creature, Item, Life, Void, War, Melee, Missile, Spell Duration, Specialized Skill), the enlightenment and combat perks, and gear upgrades: what each does, what it costs, who sells it, and Go There.
 - Read My Augs asks the server for yours. Click one for what the next costs, and what it takes to get to 10, 20, 30 and 65.
 - Conquest > Bank and Character has ENL Perks (/enl augs).
@@ -8,7 +9,7 @@
 - Fixed: the FO callout got the Head, stood beside Helsing and said he isn't in sight. His whole name is "Helsing, the Ghost Hunter", and only a whole name was looked for. Anyone in a quest, callout or trip is found by the start of their name now, or a part of it.
 - Just out of a portal, whoever you came for is given 10 seconds to come into sight.
 - A callout run again with its item already in your pack goes straight to the hand-in, not back into the dungeon.
-- Fixed: Tank left in the middle of a callout (Books: the first boss dead, then Lifestone Recall and back to your hunting route). On Big Brother's quests, loops, callouts and trips it never goes off to your route now, nor runs your meta. (Tank 0.4.2-beta.7)
+- Fixed: Tank left in the middle of a callout (Books: the first boss dead, then Lifestone Recall and back to your hunting route). On Big Brother's quests, loops, callouts and trips it never goes off to your route now, nor runs your meta.
 - Fixed: Books took the Captain Tulmada at the top of the cliff, who's there until someone starts it, for the one in the valley who pays the reward, and tried to climb back up to him. And it never leaves the valley to look for him.
 - Books answers to "dropping books" and "books npc up" now, not to any "books". (Words of your own stay as they are.)
 - A callout that wasn't finished can be answered again after 30 seconds, not 10 minutes.
@@ -31,7 +32,7 @@
 - New: a boss's body that lies somewhere in a dungeon is looked for room by room, nearest first, when nobody has told Big Brother where. Where it was is remembered, so the next time it goes straight there. Looting it yourself teaches it too.
 - Fixed: the guide had the Den of Ghosts' entrance as the spot Helsing stands at. He's by where the Desolation Beach portal leaves you (82.4N 43.5W).
 - New: respec, and Big Brother changes over with you. It sees a new way of fighting by your skills (about a minute after), switches the Hunt tab, the Gear Builder's set and cantrips and the weapon hunting uses, and says what's left for you. Your old build's gear list is kept, and comes back if you go back.
-- Tank 0.4.2-beta.6: spells of a school you no longer have trained are never tried (the ones you learned stay in your book after a respec).
+- Tank: spells of a school you no longer have trained are never tried (the ones you learned stay in your book after a respec).
 - Fixed: after a respec (or enlightening) "Can I use it?" went on judging gear by the best your old build ever had.
 - Fixed: the Gear Builder's attributes for melee, now retail's: Strength and Coordination for heavy, light and two handed, Coordination and Quickness for finesse, and Endurance.
 - Guide: the skill heads are on the Marketplace's first floor, at the back wall.

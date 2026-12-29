@@ -57,7 +57,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 ## The window
 
-Open it from Pyreal's plugin bar, with Alt+Shift+B, or by typing `/buff`. It has twelve tabs: Welcome,
+Open it from Pyreal's plugin bar, with Alt+Shift+B, or by typing `/bb`. It has twelve tabs: Welcome,
 Home, Buffs, Supplies, Loot, Fellow, Hunt, Nav, Quests, Progression, Conquest and Settings.
 
 - The **minimize** button rolls the window up to its title bar.
@@ -110,7 +110,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
 
 **Good to know**
 - After **Cancel All**, nothing heals you until you start Monitor or Hunt again.
-- **Lil Brother's Cancel** and **Alt+Shift+X** (`/buff cancel`) are the same as **Cancel All**.
+- **Lil Brother's Cancel** and **Alt+Shift+X** (`/bb cancel`) are the same as **Cancel All**.
 - Each tab's **Cancel** cancels only that tab's own thing: on the Buffs tab, buffing; on Dailies, Quests and Guide Me,
   the quest; elsewhere, Big Brother's job under way (a trip, a restock, a mule run). The hunting goes on.
 - The Hunt and Monitor buttons change the moment you click. Tank takes a moment to get going; if it hasn't
@@ -226,13 +226,13 @@ The usual panel: **Less** and **More** switch between the full panel and a small
 | Alt+Shift+G | Go to the picked quest's step |
 | Alt+Shift+I | Print the selected item in chat |
 
-**Commands:** `/buff help` lists them. Among them:
-- `/buff hunt`, `monitor`, `stop`, `now`, `full`, `loot`
-- `/buff follow`, `unfollow`, `rejoin`, `player`
-- `/buff lil`, `compact`, `window`, `next`, `quest`
-- `/buff restock`, `cancel`, `deposit`, `withdraw <pyreals>`, `bank`
-- `/buff dailies`, `gear`, `scan`, `body`, `spells`, `status`
-- `/buff go <name or coordinates>`
+**Commands:** `/bb help` lists them. (The old `/buff` still works, for buttons and macros that use it.) Among them:
+- `/bb hunt`, `monitor`, `stop`, `now`, `full`, `loot`
+- `/bb follow`, `unfollow`, `rejoin`, `player`
+- `/bb lil`, `compact`, `window`, `next`, `quest`
+- `/bb restock`, `cancel`, `deposit`, `withdraw <pyreals>`, `bank`
+- `/bb dailies`, `gear`, `scan`, `body`, `spells`, `status`
+- `/bb go <name or coordinates>`
 
 **Good to know**
 - A changed hotkey takes effect about 3 seconds after you stop typing.
@@ -543,7 +543,7 @@ Base if needed, and share them.
   your Ust and what you restock. A run says which of your weapons it kept back.
 - **What goes, and what's junk, by:** your marks, your loot profile (its Keep rules go to the mule, its Salvage
   rules are salvaged), or both.
-- **Mule Now** (by the mule list, or `/buff mule`): any time, full pack or not. It salvages the junk where you stand with your Ust, goes by /mp to the first
+- **Mule Now** (by the mule list, or `/bb mule`): any time, full pack or not. It salvages the junk where you stand with your Ust, goes by /mp to the first
   mule on the list that's logged in, gives it what you keep, and comes back.
 - **When your pack is full → mule** (Hunt tab) makes the run by itself whenever your pack fills, then goes back
   to hunting.
@@ -711,8 +711,8 @@ Five tabs of their own:
   At the bottom, a line says how much luminance you hold, what the aura ranks enlightenment still needs cost,
   and how much more you need to earn.
 - **Gear Builder, Print:** an item's whole line in chat, as Mag-Tools printed it: **Print Selected Item** (Alt+Shift+I,
-  `/buff print`, or on the Loot tab), or everything you wear or a saved set (**Print It**, `/buff print worn`,
-  `/buff print <set>`), which goes to a file too. Only you see it. `+(rule)` in front: your loot profile keeps it; `-`: it
+  `/bb print`, or on the Loot tab), or everything you wear or a saved set (**Print It**, `/bb print worn`,
+  `/bb print <set>`), which goes to a file too. Only you see it. `+(rule)` in front: your loot profile keeps it; `-`: it
   doesn't. A weapon's brackets: average hit / most damage, attack / melee defense, with Blood Drinker 8, its cantrips and its
   tinkers used (10).
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
@@ -827,7 +827,7 @@ Five tabs of their own:
     chance at your skill for at least that many tinkers, counting the ones it has. Jewelry and clothing aren't
     tinkered.
   - **Read From** lists every character and place read, with when; **Forget It** drops one.
-- **Tinkering:** opens the **Tinkering Guide** (also `/buff tinker`). On Conquest everyone starts with every
+- **Tinkering:** opens the **Tinkering Guide** (also `/bb tinker`). On Conquest everyone starts with every
   tinkering skill trained, so this is for anyone who has never tinkered. Big Brother only advises; you apply
   every bag yourself, because a failed tinker destroys the item.
 

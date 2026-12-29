@@ -89,7 +89,7 @@ do local function deep(v) if type(v)~="table" then return v end local t={} for k
 local function copying(init) local real=init;return setmetatable({},{__index=function(_,k) return deep(real[k]) end,__newindex=function(_,k,v) real[k]=deep(v) end}) end
 -- As Pyreal: every read of a store hands back a copy; a change counts only once written back.
 store={character=copying({bigbrother=dofile(ROOT.."/tests/seed_settings.lua")}),world=copying({bigbrother_portals_seeded=true}),global=copying({bigbrother_gentle=false})} end;files={package=function(p) return slurp(dir.."/"..p) end,data_list=files.data_list,package_list=files.package_list,data=function(p) if p=="buffbuddy-profiles.cfg" then return slurp(up.."/115eac7d-buffbuddy-profiles.cfg") end;return p=="buffbuddy-settings.cfg" and slurp(up.."/3cef3bdc-buffbuddy-settings.cfg") or nil end}
-commands={add=function(n,h,f) CMD=function(s) local w={};for x in s:gmatch("%S+") do w[#w+1]=x end;local was=ANSWERING;ANSWERING=true;f(s,w);ANSWERING=was end end}
+CMDS={};commands={add=function(n,h,f) CMDS[n]=f;CMD=function(s) local w={};for x in s:gmatch("%S+") do w[#w+1]=x end;local was=ANSWERING;ANSWERING=true;f(s,w);ANSWERING=was end end}
 -- ui: the documented kinds and properties, checked
 local ok_p={window="title width height resizable minimize min_width min_height max_width max_height",hud="anchor width gap align justify",textbox="value editable height width",hotkey="command text key",meter="value max style text width",slider="text value min max step enabled width",chart="width height series min max style",group="title",row="gap",tabs="selected",separator="",label="text color width",button="text enabled width",toggle="text value enabled",list="columns rows selected height width",number="text value min max step enabled",choice="text options value enabled",input="text value placeholder enabled width"}
 local nodes={}
@@ -271,11 +271,11 @@ do click("hunt_toggle");pump(3);ok(E.running,"hunting before Cancel All");LOG={}
 click("monitor_toggle");E.stop("t");start();pump(3);ok(N("hunt_toggle").text=="Stop Hunting","started from Tank itself shows hunting");click("hunt_toggle");pump(3);click("monitor_toggle");pump(3)
 -- buffs
 LOG={};click("buff_full");ok(has("buffonly=true") and buffs.force and buffs.force.margin==nil,"full buff");click("cancel");ok(buffs.force==nil and not E.running and has("Buffing cancelled"),"cancel buff")
--- 25 Dec: Lil Brother's Cancel kept attacking and buffing. Lil Brother's Cancel and Alt+Shift+X (/buff cancel) are
+-- 25 Dec: Lil Brother's Cancel kept attacking and buffing. Lil Brother's Cancel and Alt+Shift+X (/bb cancel) are
 -- Cancel All; each tab's Cancel cancels that tab's own thing: the Buffs tab's buffing (the hunting goes on), Dailies'
 -- and Quests' the quest.
 do click("hunt_toggle");pump(3);ok(E.running and not E.buff_only,"hunting before Lil Brother's Cancel");LOG={};click("p_cancel");pump(30);ok(not E.running and N("hunt_toggle").text=="Start Hunting" and N("monitor_toggle").text=="Start Monitor","Lil Brother's Cancel stops everything: "..table.concat(LOG," | "):sub(1,300))
- click("hunt_toggle");pump(3);LOG={};CMD("cancel");pump(30);ok(not E.running,"Alt+Shift+X (/buff cancel): everything")
+ click("hunt_toggle");pump(3);LOG={};CMD("cancel");pump(30);ok(not E.running,"Alt+Shift+X (/bb cancel): everything")
  click("hunt_toggle");pump(3);LOG={};click("cancel4");pump(5);ok(E.running and not E.buff_only and has("cancel_buff") or E.running,"the Buffs tab's Cancel leaves the hunting going");ok(has("Buffing cancelled") or has("No buffing to cancel"),"and says so: "..table.concat(LOG," | "):sub(1,200))
  local QSx=require("qscript");local ost=QSx.stop;local stopped=false;QSx.running="Test quest";QSx.stop=function() stopped=true;QSx.running=nil end
  LOG={};click("cancel2");pump(3);ok(not stopped and E.running,"the Buffs tab's Cancel doesn't stop a quest script")
@@ -574,7 +574,7 @@ C.S.mule_decide="both";C.S.marks={["906"]="keep"}
 -- 27 Dec: packs full, looting stopped: said, with the mule; and the mule takes the essences past the limit.
 do local SUx,Xx=require("summon"),require("loot");local ot,oset,onum,oml,ofp,ofs=C.tank,Xx.tick,Xx.numbers.essmax,MUx.list,Tk.values.OnFullPack,game.inventory.free_slots
 game.inventory.free_slots=1;Tk.values.OnFullPack="stop looting, keep hunting";C.tank={running=true,here=true,mode="hunting"};MUx.watch_full()
-LOG={};C.tank.loot_off=true;MUx.watch_full();ok(has("Your packs are full (1 free, looting needs 2)") and has("/buff mule") and has("MyMule"),"packs full: said, with your mules: "..table.concat(LOG,"|"):sub(1,400))
+LOG={};C.tank.loot_off=true;MUx.watch_full();ok(has("Your packs are full (1 free, looting needs 2)") and has("/bb mule") and has("MyMule"),"packs full: said, with your mules: "..table.concat(LOG,"|"):sub(1,400))
 LOG={};MUx.watch_full();ok(#LOG==0,"said once");C.tank.loot_off=false;MUx.watch_full();ok(has("looting again"),"room again: said");LOG={};C.tank.loot_off=true;MUx.watch_full();C.tank.loot_off=false;MUx.watch_full();ok(#LOG==0,"a slot coming and going isn't said each time")
 MUx.list=function() return {} end;ok(MUx.full_words():find("add a character of yours under Mules",1,true),"no mules: how to set one up");MUx.list=oml
 C.tank=ot;Tk.values.OnFullPack,game.inventory.free_slots=ofp,ofs
@@ -744,7 +744,7 @@ fire("ui.changed",{id="auto_waypoint",value=true});LOG={};fire("chat.line",{kind
 fire("chat.line",{kind="default",text="Waypoint set to 34.2S 80.7E."});pump(20);ok(has("Travelling to 34.2S 80.7E") and has("You are at 34.2S"),"automatic")
 LOG={};fire("chat.line",{kind="system",text="Waypoint set to 34.1S 80.7E."});fire("chat.line",{kind="system",text="Waypoint set to 1N 1E."});pump(20);ok(has("busy with") and cnt("Travelling")==1,"one at a time")
 fire("chat.line",{kind="tell",text='<Tell:IIDString:5:Vovran of the Web>Vovran of the Web<\\Tell> tells you, "travel to Aimaru Fort at 34.1S, 80.7E, east"'});pump(3);ok(N("way_told").text=="Last told to you: 34.1S 80.7E (Vovran of the Web)",N("way_told").text);LOG={};click("way_told_go");pump(20);ok(has("You are at 34.1S"),"go there")
-fire("ui.changed",{id="coords",value="12.5n, 3w"});LOG={};click("coords_go");pump(20);ok(has("You are at 12.5N 3.0W"),"typed");fire("ui.changed",{id="coords",value="nowhere"});pump(2);click("coords_go");ok(has("Nothing found") and N("found_status").text:find("Nothing by that name"),"typed wrong");LOG={};CMD("go 34.1S 80.7E");pump(20);ok(has("You are at 34.1S"),"/buff go");fire("ui.changed",{id="auto_waypoint",value=false})
+fire("ui.changed",{id="coords",value="12.5n, 3w"});LOG={};click("coords_go");pump(20);ok(has("You are at 12.5N 3.0W"),"typed");fire("ui.changed",{id="coords",value="nowhere"});pump(2);click("coords_go");ok(has("Nothing found") and N("found_status").text:find("Nothing by that name"),"typed wrong");LOG={};CMD("go 34.1S 80.7E");pump(20);ok(has("You are at 34.1S"),"/bb go");fire("ui.changed",{id="auto_waypoint",value=false})
 -- search
 files.package=function(n) return n=="places.txt" and PLACES or nil end;game.world.find=function(_,f) local o={} for _,x in ipairs(W) do if x.name:lower():find(f.name_contains,1,true) then o[#o+1]=x end end return o end
 local function typ(t) fire("ui.changed",{id="coords",value=t});pump(1) end
@@ -752,7 +752,7 @@ typ("shou");typ("shoushi");local f=N("found").rows;ok(f[1][1]=="Shoushi" and f[1
 typ("matron hive");f=N("found").rows;ok(#f==4 and f[1][2]=="Dungeon","dungeons");fire("ui.selected",{id="found",rows={2}});LOG={};click("coords_go");pump(20);ok(has("You are at "..f[2][1].." (the entrance)"),"picked row")
 click("found_save");ok(C.S.places[#C.S.places].name==f[2][1] and C.S.places[#C.S.places].place.ns,"saved");table.remove(C.S.places)
 typ("vovran");f=N("found").rows;ok(f[1] and f[1][1]=="Vovran of the Web" and f[1][2]=="Daily","a daily's person");typ("pal");f=N("found").rows;ok(f[1][2]=="In sight","in sight first");typ("34.1S 80.7E");ok(#N("found").rows==0 and N("found_status").text:find("34.1S"),"coordinates still");typ("a");ok(#N("found").rows==0,"too short");typ("%d+[");ok(#N("found").rows==0,"odd letters")
-LOG={};CMD("go shoushi");pump(20);ok(has("You are at Shoushi"),"/buff go name");LOG={};CMD("go hive");ok(has("choose one on the Nav"),"/buff go many")
+LOG={};CMD("go shoushi");pump(20);ok(has("You are at Shoushi"),"/bb go name");LOG={};CMD("go hive");ok(has("choose one on the Nav"),"/bb go many")
 -- bank
 LOG={};fire("ui.changed",{id="bank_amount",value="1,500"});fire("ui.changed",{id="currency",value="Conquest Coins"});click("bank_withdraw");ok(has("CMD /b w c 1500"),"withdraw coins");click("bank_deposit");ok(has("CMD /b d c 1500"),"deposit coins");fire("ui.changed",{id="bank_amount",value="x"});click("bank_withdraw");ok(has("Type how many"),"amount needed");click("prog_deposit");ok(has("CMD /b d"),"deposit all")
 -- routes, places
@@ -766,7 +766,7 @@ fire("ui.changed",{id="debug",value=false});LOG={};click("hunt_toggle");ok(not h
 do local kw=C.S.fellow_keyword;click("reset");ok(C.S.fellow_keyword==kw,"reset asks");click("reset");pump(5);ok(C.S.fellow_keyword=="" and C.S.tank_set_up and #C.S.buffs.magic==5,"reset");C.S.fellow_keyword=kw end
 pump(15);LOG={};
 click("loot_now");ok(has("TANK loot"),"loot open")
-LOG={};CMD("hunt start");pump(3);ok(E.running,"/buff hunt start");CMD("hunt stop");pump(3);ok(E.running and not S.get("EnableCombat"),"/buff hunt stop: monitoring");CMD("stop");pump(3);CMD("full");pump(3);ok(E.buff_only and E.running,"/buff full");CMD("stop");pump(3);ok(not E.running,"/buff stop")
+LOG={};CMD("hunt start");pump(3);ok(E.running,"/bb hunt start");CMD("hunt stop");pump(3);ok(E.running and not S.get("EnableCombat"),"/bb hunt stop: monitoring");CMD("stop");pump(3);CMD("full");pump(3);ok(E.buff_only and E.running,"/bb full");CMD("stop");pump(3);ok(not E.running,"/bb stop")
 S.values.EnableBuffing=false;S.saved.EnableBuffing=false;LOG={};click("buff_full");ok(has("buffing is switched off") and not E.running,"buffing off said");S.saved.EnableBuffing=nil;S.load()
 TANK.here=false;LOG={};click("hunt_toggle");ok(has("Plugins screen"),"tank missing said");pump(5);ok(N("head").text:find("not running"),"head says so");TANK.here=true;TANK.bb=false;LOG={};click("hunt_toggle");ok(has("needs updating"),"old tank said");TANK.bb=true;pump(5)
 LOG={};CMD("");CMD("portable");CMD("portable");ok(has("SHOW main") and has("SHOW portable"),"windows (Lil Brother toggles)");CMD("status");CMD("help")
@@ -4411,5 +4411,6 @@ ok(#OUT>=4 and OUT[2]:find("Helm",1,true) and OUT[3]:find("Boots",1,true) and SA
 CX.S.gear_sets={Old={gear={{id=99,name="Lost Ring",slot=9},{id=71,name="Helm",slot=1}}}};OUT={};PR.set("old");pump(4);ok(OUT[2]:find("Helm",1,true) and OUT[3]=="Lost Ring: not on you" and not PR.running,"a set, by name: "..table.concat(OUT," | "))
 ok(PR.names()[1]==PR.WORN and PR.names()[2]=="Old","sets to pick");OUT={};PR.set("nope");ok(OUT[1]:find("No set called",1,true),"no such set");act.appraise=function() return P(0.1,function() return false,"too far" end) end;OUT={};PR.selected();pump(2);ok(OUT[1]:find("Couldn't look at Helm (too far)",1,true),"can't be looked at: said")
 CX.S.gear_sets=nil;game.player,game.selection,game.world.get,act.appraise,game.inventory.items,chat.print,files.save_data=opl,osel,oget,oap,oinv,opr,osv end
+ok(CMDS.bb~=nil and CMDS.buff==CMDS.bb,"/bb, and the old /buff does the same");do local t=slurp(dir.."/main.lua");local n=0;for c in t:gmatch('{ "%w+", "(%w+) %w+", "[^"]+", "Alt%+Shift%+%w"') do n=n+1;ok(c=="bb","a hotkey runs /bb: "..c) end;ok(n==10,"all ten hotkeys: "..n) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -258,18 +258,18 @@ local function place_rows()
 end
 
 -- The pages, in the order of their tabs: each what it is called here, its title and its nodes.
--- The hotkeys: each runs a /buff command. { key in C.S.hotkeys, command, what it does, the default key }.
+-- The hotkeys: each runs a /bb command. { key in C.S.hotkeys, command, what it does, the default key }.
 local HOTKEYS = {
-	{ "hunt", "buff hunt", "Start or stop hunting", "Alt+Shift+H" },
-	{ "monitor", "buff monitor", "Start or stop monitoring", "Alt+Shift+M" },
-	{ "lil", "buff lil", "Show or hide Lil Brother", "Alt+Shift+L" },
-	{ "compact", "buff compact", "Lil Brother: smaller or bigger", "Alt+Shift+K" },
-	{ "window", "buff window", "Open or close Big Brother", "Alt+Shift+B" },
-	{ "restock", "buff restock", "Resupply now", "Alt+Shift+R" },
-	{ "cancel", "buff cancel", "Cancel All: everything stops", "Alt+Shift+X" },
-	{ "next", "buff next", "Next step of the picked quest (points the arrow)", "Alt+Shift+N" },
-	{ "quest", "buff quest", "Go to the picked quest's step", "Alt+Shift+G" },
-	{ "print", "buff print", "Print the selected item in chat", "Alt+Shift+I" },
+	{ "hunt", "bb hunt", "Start or stop hunting", "Alt+Shift+H" },
+	{ "monitor", "bb monitor", "Start or stop monitoring", "Alt+Shift+M" },
+	{ "lil", "bb lil", "Show or hide Lil Brother", "Alt+Shift+L" },
+	{ "compact", "bb compact", "Lil Brother: smaller or bigger", "Alt+Shift+K" },
+	{ "window", "bb window", "Open or close Big Brother", "Alt+Shift+B" },
+	{ "restock", "bb restock", "Resupply now", "Alt+Shift+R" },
+	{ "cancel", "bb cancel", "Cancel All: everything stops", "Alt+Shift+X" },
+	{ "next", "bb next", "Next step of the picked quest (points the arrow)", "Alt+Shift+N" },
+	{ "quest", "bb quest", "Go to the picked quest's step", "Alt+Shift+G" },
+	{ "print", "bb print", "Print the selected item in chat", "Alt+Shift+I" },
 }
 local function hotkey_of(h)
 	local k = C.S.hotkeys and C.S.hotkeys[h[1]]
@@ -906,7 +906,7 @@ local PAGES = {
 		box("Tank", ui.row{ ui.button{ id = "tank_more2", text = "Every Other Tank Setting" }, ui.label{ text = "Everything Tank's own window has, here in Big Brother.", color = DIM, grow = 1 } }),
 		box("Fellowship", C.ui_number{ id = "fellow_delay", text = "Wait before rejoining (seconds)", value = C.S.fellow_delay, min = 10, max = 300, step = 10 }),
 		box("Hotkeys", hotkey_rows(),
-			hint("Each key runs a Big Brother command, as if you typed it after /buff, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
+			hint("Each key runs a Big Brother command, as if you typed it after /bb, even while its windows are closed. Type a different key in its box (Ctrl or Alt with a letter, number or F1 to F24, like Alt+Shift+H or Ctrl+F5); Lil Brother's More and Less buttons, and Alt+Shift+K, switch its size.")),
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
@@ -3174,7 +3174,7 @@ end
 
 -- What the window does -----------------------------------------------------------------------------
 
--- Cancel (each tab's): that tab's own thing. Cancel All (Home tab), Lil Brother's Cancel, Alt+Shift+X and /buff
+-- Cancel (each tab's): that tab's own thing. Cancel All (Home tab), Lil Brother's Cancel, Alt+Shift+X and /bb
 -- cancel: everything.
 local cancel_all
 -- A tab's Cancel where nothing more particular is meant (Travel, Resupply, Mule, the body, Enlighten...): Big
@@ -5667,9 +5667,9 @@ on_changed = function(e)
 end
 C.on("ui.changed", on_changed)
 
--- /buff --------------------------------------------------------------------------------------------
+-- /bb --------------------------------------------------------------------------------------------
 
-commands.add("buff", "opens Big Brother; /buff help lists its commands", function(args, words)
+function SUP.typed(args, words)
 	local w = string.lower((words and words[1]) or "")
 	if w == "" then
 		win:show()
@@ -5731,7 +5731,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		local text = table.concat(words, " ", 2)
 		local place, at = V.read(text)
 		if place ~= nil or text == "" then
-			go_to(place and { place = place, words = at } or V.waypoint, "Type /buff go and a name or coordinates, or set a waypoint first.")
+			go_to(place and { place = place, words = at } or V.waypoint, "Type /bb go and a name or coordinates, or set a waypoint first.")
 		else
 			L.rows = search(text)
 			local one = #L.rows == 1 or #L.rows > 1 and L.rows[1].score == 0 and L.rows[1].rank < L.rows[2].rank
@@ -5755,7 +5755,7 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 	elseif w == "bank" then
 		P.run("/b b")
 	elseif w == "print" then
-		-- (/buff print: what's selected; /buff print worn; /buff print <a set's name>.)
+		-- (/bb print: what's selected; /bb print worn; /bb print <a set's name>.)
 		local what = table.concat(words, " ", 2)
 		if what == "" then
 			require("printout").selected()
@@ -5786,10 +5786,13 @@ commands.add("buff", "opens Big Brother; /buff help lists its commands", functio
 		C.say("%s.", T.status())
 		C.say("Restock: %s. Bank: %s. Fellowship: %s.", R.status, R.bank_status, F.status)
 	else
-		C.say("/buff hunt | monitor | stop | now | full | loot | follow | unfollow | lil | print [worn | a set's name] | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
-		C.say("/buff restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
+		C.say("/bb hunt | monitor | stop | now | full | loot | follow | unfollow | lil | print [worn | a set's name] | gear | tinker | scan | body | spells | dailies | bank | go <name or coordinates>")
+		C.say("/bb restock | cancel | mule | deposit | withdraw <pyreals> | rejoin | player | status")
 	end
-end)
+end
+commands.add("bb", "opens Big Brother; /bb help lists its commands", SUP.typed)
+-- (/buff, its name from its BuffBuddy days: kept working for command buttons and macros that have it.)
+pcall(commands.add, "buff", "the old name of /bb", SUP.typed)
 
 -- Running ------------------------------------------------------------------------------------------
 
