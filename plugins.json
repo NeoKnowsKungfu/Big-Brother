@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.5",
+      "version": "3.8.6",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.5.zip",
-      "sha256": "ae61729fbc0b0d3eed413fb25f4cdeab80d6b1ace102c11a9c2ade6eef1276b8",
-      "notes": "3.8.5: Never Loot keeps your picks, shows what your loot file says, and has the tinkering cantrips. Update Tank too (0.4.3).",
+      "zip": "com.cyberchrist.bigbrother-3.8.6.zip",
+      "sha256": "69e9b9737d56e252d86034523c71e2c28fe7f910673a36061a64f8fcd18b2214",
+      "notes": "3.8.6: the closest target first, and what hits you from further off is fought. Update Tank too (0.4.4).",
       "released": "2026-12-29"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.3.zip",
-      "sha256": "7e83440f50df667649f2368b51110bd4f27aad0ffd4d2043ea56c4bc16137c9d",
-      "notes": "3.8.5: Never Loot keeps your picks, shows what your loot file says, and has the tinkering cantrips. Update Tank too (0.4.3).",
+      "zip": "com.cyberchrist.tank-0.4.4.zip",
+      "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
+      "notes": "3.8.6: the closest target first, and what hits you from further off is fought. Update Tank too (0.4.4).",
       "released": "2026-12-29"
     }
   ]
