@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.19",
+      "version": "3.8.2-beta.20",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.19.zip",
-      "sha256": "fbef188f7199011e5a3eadcfed84ca55a26b1d4e300ae722ded745f3846b8dfc",
-      "notes": "Callouts: a false alarm (called, never started) is given up after 3 minutes, and you're taken back. Monsters on you on the way down are fought.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.20.zip",
+      "sha256": "87dbb9d3d6d9e47c07be1d8c796362ac166ff8efc2fe3b6330ca706ac6b22b05",
+      "notes": "Update Tank too. Tank no longer leaves a callout for your route. Books: the right Captain Tulmada, and answers to 'dropping books' and 'books npc up'.",
       "released": "2026-12-29"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.2-beta.6",
+      "version": "0.4.2-beta.7",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.2-beta.6.zip",
-      "sha256": "132ca61be7fea9f8de1c851e1a78865916737c6d56642203fe0f5497287774b3",
-      "notes": "Callouts: a false alarm (called, never started) is given up after 3 minutes, and you're taken back. Monsters on you on the way down are fought.",
+      "zip": "com.cyberchrist.tank-0.4.2-beta.7.zip",
+      "sha256": "c8c13e9f628a694a1bade022206e4d5f62cd96f979ece2e52a87cc6bc38952fa",
+      "notes": "Update Tank too. Tank no longer leaves a callout for your route. Books: the right Captain Tulmada, and answers to 'dropping books' and 'books npc up'.",
       "released": "2026-12-29"
     }
   ]
