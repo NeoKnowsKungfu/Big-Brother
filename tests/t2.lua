@@ -4243,7 +4243,7 @@ local sc=QP.find("Lost Lore");ok(sc and #sc.steps==4 and sc.steps[2].op=="follow
 local jl=false;for _,q in ipairs(Jp.list()) do jl=jl or q.title=="Lost Lore" and q.flag=="lostloredone_1" and q.scripted end;ok(jl and #Jp.QUESTS==3,"pack: its quest joins the John Loop, Big Brother's own list unchanged")
 ok(#Wp.places("The Forgotten One",nil,0x0183)==1,"pack: where a creature stands")
 local CO=require("callouts");local keep=Cp.S.callouts;Cp.S.callouts=nil;LV.apply();local fo=nil;for _,x in ipairs(CO.cfg().rules) do if x.daily=="denofghosts" then fo=x end end
-ok(fo.steps:find("100.733",1,true) and PK.owns_callout(fo),"pack: its steps for a callout, over the shipped ones")
+ok(fo.steps:find("20.25",1,true) and PK.owns_callout(fo),"pack: its steps for a callout, over the shipped ones")
 run(SHp.gather,60);local leak,others=false,0;for _,x in ipairs(r[1] or {}) do if x.kind=="Callout" then if x.name=="FO down" then leak=true else others=others+1 end end end;ok(r.done and not leak and others>=3,"pack: its steps aren't offered for sharing: "..others)
 ok(PK.owns_route("east") and not PK.owns_route("mine"),"pack: its route files aren't either")
 fo.steps="talk Helsing";LV.apply();ok(fo.steps=="talk Helsing","pack: steps you wrote yourself win");Cp.S.callouts=keep
