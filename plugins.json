@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.3",
+      "version": "3.8.4",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.3.zip",
-      "sha256": "c7f01effe5fd2021a12e8f5bd8e7831f9a36b55fd5e2574c6512a9c246feab8f",
-      "notes": "Session window (combat and earnings), Chat filters and triggers, Spend XP, Tinker Next Step, Collections, Nearby, Void Timers. Checked with Pyreal 0.6.3.",
+      "zip": "com.cyberchrist.bigbrother-3.8.4.zip",
+      "sha256": "3299e85cff8823acb200ce753882cc52319145d2e858ffcdf7ef3bb16b587251",
+      "notes": "3.8.4: the time to your next level past 275, monsters learned from Monsters Around Me, the Trade Browser, Server Lists",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2.zip",
       "sha256": "bc57da1ddfa316a6b7ef1576dc57ed4887986da196b8a726c8a67199e63591e2",
-      "notes": "Session window (combat and earnings), Chat filters and triggers, Spend XP, Tinker Next Step, Collections, Nearby, Void Timers. Checked with Pyreal 0.6.3.",
+      "notes": "3.8.4: the time to your next level past 275, monsters learned from Monsters Around Me, the Trade Browser, Server Lists",
       "released": "2026-12-29"
     }
   ]
