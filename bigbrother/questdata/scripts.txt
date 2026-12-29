@@ -412,3 +412,78 @@ timer KillTaskRynthidSorcerers0813, KillTaskRynthidSorcererCompleted0813
 talk Wido @ 0x30320014 59.76 74.06 132.03
 task Sorcerer @ 62.5S 64.9W
 talk Wido @ 0x30320014 59.76 74.06 132.03
+
+# The kill tasks Conquest raised in February 2026, all of a place taken, hunted together and handed in on one trip. Every 20
+# hours. Givers, counts, timers and places: the ACEmulator project's world data. Tou-Tou: the guards of one name stand side
+# by side, each with his own task. Only the ones in the town's ruins count, not those round its edge: hunted from pillar to
+# pillar.
+@@ Tou-Tou kill tasks
+timer KillTaskTouTouGrievversCompleted0812, KillTaskTouTouMargulsCompleted0812, KillTaskTouTouFlyersCompleted0812, KillTaskTouTouPillarsCompleted0812, KillTaskTouTouKnightsCompleted0812, KillTaskTouTouShadowsCompleted0812
+try talk Royal Guard @ 0xF559003D 189.354 108.783 20.006
+try talk Umbral Guard @ 0xF559003D 188.107 110.621 20.005
+try talk Umbral Guard @ 0xF559003D 187.045 112.187 20.005
+try talk Royal Guard @ 0xF559003D 184.934 115.53 20.005
+try talk Royal Guard @ 0xF559003D 183.924 117.673 20.005
+try talk Royal Guard @ 0xF559003E 182.025 121.615 20.005
+tasks Grievver Shredder = KillTaskTouTouGrievversCompleted0812; Devourer Margul = KillTaskTouTouMargulsCompleted0812; Shadow Flyer = KillTaskTouTouFlyersCompleted0812; Shadowy Pillar = KillTaskTouTouPillarsCompleted0812; Void Lord = KillTaskTouTouKnightsCompleted0812; Panumbris Shadow = KillTaskTouTouShadowsCompleted0812 @ 0xF65C003D 185.51 116.381 20.0 | 0xF75C001D 85.529 107.301 20.0 | 0xF75C001A 76.08 26.855 20.0 | 0xF65C0039 177.588 16.968 20.0
+try talk Royal Guard @ 0xF559003D 189.354 108.783 20.006
+try talk Umbral Guard @ 0xF559003D 188.107 110.621 20.005
+try talk Umbral Guard @ 0xF559003D 187.045 112.187 20.005
+try talk Royal Guard @ 0xF559003D 184.934 115.53 20.005
+try talk Royal Guard @ 0xF559003D 183.924 117.673 20.005
+try talk Royal Guard @ 0xF559003E 182.025 121.615 20.005
+
+# The valley west of the cabin: they roam all over it.
+@@ Frozen Valley kill tasks
+timer KillTaskGurogMinionCompleted1110, KillTaskGurogHenchmanCompleted1110, KillTaskGurogSoldierCompleted1110, SnowTuskerKillTask, SnowTuskerKillWarriorTask, SnowTuskerKillLeaderTask, FrozenWightKillTask, FrostGolemKillTask, FrozenDreadKillTask, FrozenCrystalKillTask
+try talk Gregoria, Gurog Destroyer @ 0x7AE80002 9.155 32.093 120.005
+try talk Hunter @ 0x7AE80002 14.308 32.167 120.005
+try talk Leilah @ 0x7AE80002 18.393 25.706 120.005
+try talk George @ 0x7AE80001 15.868 16.588 120.005
+try talk Kumiko @ 0x7AE80001 18.413 13.343 120.005
+try talk Boone @ 0x7AE80001 15.456 11.149 120.005
+tasks Gurog Minion = KillTaskGurogMinionCompleted1110; Gurog Henchman = KillTaskGurogHenchmanCompleted1110; Gurog Soldier = KillTaskGurogSoldierCompleted1110; Snow Tusker = SnowTuskerKillTask; Snow Tusker Warrior = SnowTuskerKillWarriorTask; Snow Tusker Leader = SnowTuskerKillLeaderTask; Frozen Wight = FrozenWightKillTask; Frost Golem = FrostGolemKillTask; Frozen Dread = FrozenDreadKillTask; Frozen Crystal = FrozenCrystalKillTask @ 83.3N 5.3W | 83.5N 6.2W | 83.9N 6.1W | 84.2N 6.2W
+try talk Gregoria, Gurog Destroyer @ 0x7AE80002 9.155 32.093 120.005
+try talk Hunter @ 0x7AE80002 14.308 32.167 120.005
+try talk Leilah @ 0x7AE80002 18.393 25.706 120.005
+try talk George @ 0x7AE80001 15.868 16.588 120.005
+try talk Kumiko @ 0x7AE80001 18.413 13.343 120.005
+try talk Boone @ 0x7AE80001 15.456 11.149 120.005
+
+# Hoshino's three towns, from the tent's nearest, by where the sarcophagi stand.
+@@ Hoshino kill tasks
+timer KillTaskSpectralMinionsCompleted0812, KillTaskGolemSamuraiCompleted0812, KillTaskSpectralArchersCompleted0812, SarcophagusKillTask, KillTaskSpectralBloodmagesCompleted0812, KillTaskSpectralClawsBladesCompleted0812, KillTaskSpectralNinjasCompleted0812, KillTaskSpectralSamuraiCompleted0812, KillTaskSpectralBushiCompleted0812
+try talk Aun Kirtal @ 0x49E4002B 141.777 63.086 12.006
+try talk Lieutenant Aurin @ 0x49E4002B 140.72 62.546 12.007
+try talk Sergeant Trebuus @ 0x49E4002B 141.301 49.382 12.007
+try talk Sergeant Freng @ 0x49E4002B 133.94 52.366 12.007
+try talk Lord Eorlinde @ 0x49E40101 134.744 57.282 11.706
+try talk Griffon @ 0x49E40101 133.248 57.421 11.705
+try talk Hanamoto Aki'ko @ 0x49E40101 128.98 57.083 11.705
+try talk Lieutenant Takamaki @ 0x49E40101 132.986 62.355 11.705
+try talk Corporal Irashi @ 0x49E40101 131.965 61.631 11.705
+tasks Spectral Minion = KillTaskSpectralMinionsCompleted0812; Golem Samurai = KillTaskGolemSamuraiCompleted0812; Spectral Archer = KillTaskSpectralArchersCompleted0812; Sarcophagus/Sarcophagi = SarcophagusKillTask; Spectral Bloodmage/Spectral Voidmage = KillTaskSpectralBloodmagesCompleted0812; Spectral Claw/Spectral Blade/Claw Master = KillTaskSpectralClawsBladesCompleted0812; Spectral Nanjou = KillTaskSpectralNinjasCompleted0812; Spectral Samurai = KillTaskSpectralSamuraiCompleted0812; Spectral Bushi = KillTaskSpectralBushiCompleted0812 @ 0x4CE30012 61.4 36.7 60.1 | 0x4CE30013 57.6 64.6 60.0 | 0x4CE20030 129.2 181.0 75.7 | 0x4CE1001D 87.8 109.6 54.0 | 0x4CE10002 10.5 39.0 77.0 | 0x4BE10012 62.1 38.2 72.3 | 0x4AE10031 159.3 6.2 59.3
+try talk Aun Kirtal @ 0x49E4002B 141.777 63.086 12.006
+try talk Lieutenant Aurin @ 0x49E4002B 140.72 62.546 12.007
+try talk Sergeant Trebuus @ 0x49E4002B 141.301 49.382 12.007
+try talk Sergeant Freng @ 0x49E4002B 133.94 52.366 12.007
+try talk Lord Eorlinde @ 0x49E40101 134.744 57.282 11.706
+try talk Griffon @ 0x49E40101 133.248 57.421 11.705
+try talk Hanamoto Aki'ko @ 0x49E40101 128.98 57.083 11.705
+try talk Lieutenant Takamaki @ 0x49E40101 132.986 62.355 11.705
+try talk Corporal Irashi @ 0x49E40101 131.965 61.631 11.705
+
+# The Lost City of Neftet, north of the encampment.
+@@ Neftet kill tasks
+timer KilltaskDesertAreaGolemWait_0511, KilltaskDesertAreaReedsharkWait_0511, KilltaskDesertAreaMumiyahWait_0511, KilltaskDesertAreaArmoredilloWait_0511, DesertCactusKillTask
+try talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.162 8.005
+try talk Sir Hassim bin Tamarek @ 0x87630015 63.108 113.125 10.41
+try talk Sir Adarl @ 0x87630016 61.479 131.33 9.128
+try talk Dame Tularin @ 0x87630017 50.952 145.589 8.251
+try talk Sir Unell bin Rakke @ 0x87630006 20.288 137.837 8.314
+tasks Burning Sands Golem/Dust Golem = KilltaskDesertAreaGolemWait_0511; Reedshark/Reaper = KilltaskDesertAreaReedsharkWait_0511; Mu-miyah = KilltaskDesertAreaMumiyahWait_0511; Armoredillo = KilltaskDesertAreaArmoredilloWait_0511; Desert Cactus/Desert Cacti = DesertCactusKillTask @ 0x8764002D 120.0 103.813 52.3 | 0x8765000B 24.398 54.964 52.3 | 0x87650012 60.449 42.089 52.3 | 0x8766001B 91.724 57.975 52.3 | 0x8866000C 46.025 90.746 64.295 | 0x89650027 115.964 152.134 56.295 | 0x8964000C 41.112 76.391 53.661 | 0x88640013 69.214 56.506 49.235
+try talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.162 8.005
+try talk Sir Hassim bin Tamarek @ 0x87630015 63.108 113.125 10.41
+try talk Sir Adarl @ 0x87630016 61.479 131.33 9.128
+try talk Dame Tularin @ 0x87630017 50.952 145.589 8.251
+try talk Sir Unell bin Rakke @ 0x87630006 20.288 137.837 8.314

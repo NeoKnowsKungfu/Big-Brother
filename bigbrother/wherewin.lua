@@ -49,7 +49,7 @@ WW.named_in = named_in
 -- What the window is for: { key, label, items, monsters }.
 function WW.for_daily(e)
 	local QS = require("qscript")
-	local items, monsters = named_in(QS.find(e.name or ""))
+	local items, monsters = named_in(QS.find(e.script or e.name or ""))
 	local t = nil
 	-- A kill task's monsters (Hell Bovines) from its name.
 	local m = string.match(e.name or "", "^(.-) kill task")
@@ -88,7 +88,7 @@ function WW.for_callout(r)
 			sc = require("qscript").find(r.quest)
 		else
 			local e = require("quests").find(r.daily or "")
-			sc = e and require("qscript").find(e.name) or nil
+			sc = e and require("qscript").find(e.script or e.name) or nil
 		end
 	end
 	local items, monsters = named_in(sc)

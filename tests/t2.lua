@@ -417,7 +417,7 @@ do local Qs=require("quests");local b;for _,k in ipairs(Qs.KNOWN) do if k.key=="
 local Qs=require("quests");MYQ={'darshmaulkilled - 4 solves ('..(os.time()-3600*5)..')"Kill the warlord" -1 72000','icegianttask - 2 solves ('..(os.time()-80000)..')"Ice" -1 72000','somethingdaily - 1 solves ('..(os.time()-100)..')"" -1 72000','onceonly - 1 solves (1700000000)"x" 1 72000','pickup - 3 solves ('..os.time()..')"" -1 0'}
 click("daily_read");pump(15);local rows=N("dailies").rows;local function row(n) for i,r in ipairs(rows) do if r[1].text==n then return r,i end end end
 ok(row("Ice Giants kill task")[2]=="READY" and select(2,row("Ice Giants kill task"))==1,"ready first");ok(row("Aimaru Fort: Darshmaul")[2]:find("in 14h 5",1,true) or row("Aimaru Fort: Darshmaul")[2]:find("in 15h",1,true),"timer");ok(row("somethingdaily") and not row("onceonly") and not row("pickup"),"others by their timers");ok(Qs.status:find("3 timers"),"status")
-ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 1.6M lum, 240 coins, 115 MMD, 4.8B XP","home count (John Loop's 150 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
+ok(N("home_daily").text=="Dailies: 1 of 3 ready, about 1.8M lum, 240 coins, 115 MMD, 4.8B XP","home count (John Loop's 150 coins among them), and what the ready ones pay: "..N("home_daily").text);ok(row("Stipend: Anti Parazi (6 days)") and row("Stipend: Monroe (4 days)") and row("Treasure maps (two a day)"),"stipends and maps tracked")
 local _,i=row("Aimaru Fort: Darshmaul");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");pump(20);ok(has("Travelling to Vovran") and has("You are at Vovran") and C.job==nil,"go to npc")
 _,i=row("somethingdaily");fire("ui.selected",{id="dailies",rows={i}});LOG={};click("daily_npc");ok(has("doesn't know where that NPC is yet"),"no npc yet");W[2].position={cell=9,x=1,y=1,z=1};SEL=W[2];click("daily_set_npc");click("daily_set_spot");S.set("Route","a.nav");pump(14);click("daily_set_route");pump(3);S.set("Route","");pump(14);LOG={};click("daily_npc");pump(20);ok(has("You are at Pal"),"saved npc");LOG={};click("daily_spot");pump(20);ok(S.saved.Route=="a.nav","route set with the spot");S.set("Route","")
 ok(has("TANK start combat=true") and has("Hunting here."),"Go Hunt: at the kill spot, hunting starts")
@@ -3034,7 +3034,7 @@ ok(not QSw.find("Cow Tipping").steps[1].line:find("0x",1,true) and QSw.find("Cow
 ok(QSw.all()["Cow Tipping"]~=nil,"kb: known to loops and callouts by its title")
 local ran=nil;local orun=QSw.run;QSw.run=function(sc) ran=sc;return true end;kc("kb_do");QSw.run=orun;ok(ran and ran.name=="Cow Tipping","kb: Do It runs it")
 -- Notes: yours, kept, found, never in the report or chat.
-LOG={};kv("kb_notes","secret: the bell is behind the barn");pump(8);ok(KB.notes("quest:Cow Tipping"):find("barn",1,true) and store.world.bigbrother_where.jobs["quest:Cow Tipping"].notes~=nil,"kb: notes kept as you type")
+LOG={};kv("kb_notes","secret: the bell is behind the barn");pump(16);ok(KB.notes("quest:Cow Tipping"):find("barn",1,true) and store.world.bigbrother_where.jobs["quest:Cow Tipping"].notes~=nil,"kb: notes kept as you type")
 kv("kb_find","behind the barn");pump(20);ok(KB.shown[1] and KB.shown[1].name=="Cow Tipping","kb: found by your own notes")
 kv("kb_find","");kv("kb_filter","Mine");pump(200);local mine={};for _,e in ipairs(KB.shown) do mine[e.name]=true end;ok(mine["Cow Tipping"] and not mine["Dragon culling"],"kb: Mine lists only what you changed")
 kv("kb_filter","Everything")
@@ -4576,5 +4576,28 @@ local tx,n;task.spawn(function() tx,n=BE.text() end);pump(3);ok(n==2 and tx:find
 local op=files.package;files.package=function(p) return p==BE.PACKAGE and "# x\nMadoshi's Skeleton|180|3000|fire:90||0102\n" or op(p) end;BE.ship=nil;ok(R.monster("Madoshi's Skeleton").level==180,"a list that ships is read");files.package=op;BE.ship=nil
 BE.dirty=true;BE.saved_at=-1e9;BE.tick();ok(store.world.bigbrother_monsters~=nil and store.world.bigbrother_monsters["hell bovine"].level==260,"kept for the world")
 game.world.find,act.appraise,game.world.get=ofi,oap,oget;BE.book=ob;R.seen=osn end
+-- 29 Dec 12:52: Conquest's raised quests and kill tasks on the dailies' list; a place's tasks done on one trip.
+do local Q,QS,Z,Cx,G9=require("quests"),require("qscript"),require("lazy"),require("core"),require("guide");QS.load()
+local K={};for _,k in ipairs(Q.KNOWN) do ok(K[k.key]==nil,"no two of a key: "..k.key);K[k.key]=k end
+for _,n in ipairs{"curator","savingasheron","falatacotdepot","apostateexcavation","moufp","nexuscrawl","virindirescue","apostatefinale","foothold","janthef","lostlore","karul","castlemhoire","serpentburial","gurogcreation","toutoukt","hoshinokt","fvkt","neftetkt"} do ok(K[n] and #K[n].words>0 and K[n].hours==20,"a daily: "..n) end
+local T={["Tou-Tou kill tasks"]={6,6},["Frozen Valley kill tasks"]={10,6},["Hoshino kill tasks"]={9,9},["Neftet kill tasks"]={5,5}}
+for n,x in pairs(T) do local sc=QS.find(n);local tl,tk,bad=0,0,0;for _,st in ipairs(sc and sc.steps or {}) do if st.op=="talk" then tl=tl+1;ok(st.try and st.at and st.at.cell,"a giver's own place") elseif st.op=="tasks" then tk=#QS.parse_tasks(st.a);for _,p in ipairs(QS.parse_tasks(st.a)) do if not p.flag then bad=bad+1 end end;ok(#st.round>=4,"places to go round: "..#st.round) end end
+ ok(tl==x[2]*2 and tk==x[1] and bad==0 and #QS.timers_of(sc)==x[1],n..": all taken, hunted, all handed in: "..tl.." "..tk) end
+ok(Z.alone({key="toutoukt",name="Tou-Tou kill tasks"}) and Z.alone({key="x",name="y",script="Janthef's Release"}) and not Z.alone({key="moufp",name="Rescuing Mouf P"}),"Lazy Mode does those with steps")
+-- Whose monster, and of guards of one name the right one.
+local L=QS.parse_tasks("Snow Tusker = A; Snow Tusker Warrior = B; Gurog Henchman = C; Shadow Flyer; Panumbris Shadow; Mu-miyah = D");local function w(n) local t=QS.task_of(L,n);return t and t.a end
+ok(w("Snow Tuskers")=="Snow Tusker" and w("Snow Tusker Warriors")=="Snow Tusker Warrior" and w("Gurog Henchmen")=="Gurog Henchman" and w("Shadow Flyers")=="Shadow Flyer" and w("Panumbris Shadows")=="Panumbris Shadow" and w("Mu-miyah Lords")=="Mu-miyah" and w("Drudge")==nil,"each kill is its own task's")
+local ofi=game.world.find;local g={};for i,y in ipairs{100,102.2,108} do g[i]=O{id=800+i,name="Royal Guard",class="Npc",position={cell=0xF559003D,x=180,y=y,z=20}} end;game.world.find=function(_,q) return g end
+ok(QS.one_at("Royal Guard",{cell=0xF559003D,x=180,y=102,z=20}).id==802 and QS.one_at("Royal Guard",{cell=0xF559003D,x=180,y=108.5,z=20}).id==803,"the guard at the step's place, not the first of the name");table.remove(g);table.remove(g);ok(QS.one_at("Royal Guard",{cell=0xF559003D,x=180,y=102,z=20})==nil,"only one: as ever");game.world.find=function() return {} end
+-- The hunt.
+local ow,ofl,HO,oat=QS.walk,Q.flag_left,require("hold"),Cx.ask_tank;local hw,hd,hk,hb=HO.want,HO.done,HO.keep,HO.back;HO.want=function() return {} end;HO.done=function() end;HO.keep=function() return true end;HO.back=function() end
+local WK={};QS.walk=function(at) WK[#WK+1]=at.x or at.ns;now=now+3;return true end;local fl={b=500};Q.flag_left=function(f) return fl[f] end;Cx.ask_tank=function() return {state="Idle"} end;QS.stopping=false;QS.give_up=nil
+local st=QS.parse_step("tasks Cow = a; Goat = b; Pig = c @ 10.0N 10.0E | 20.0N 20.0E | 30.0N 30.0E");ok(#st.round==3 and st.at~=nil,"the places read");local r;local function go() r=nil;task.spawn(function() r={QS.DO.tasks(st)} end) end
+go();pump(20);ok(r==nil and #WK>=3 and WK[1]==10 and WK[2]==20 and WK[3]==30,"nothing about: round the places in turn: "..table.concat(WK,","))
+fire("chat.line",{kind="system",text="You have killed 1 Cows! You must kill 2 to complete your task."});for i=1,9 do fire("combat.kill",{id=i,name="Pig",own=true}) end;pump(3);ok(r==nil,"one still to do")
+fire("chat.line",{kind="speech",text='Bob says, "You have killed 2 Cows! Your task is complete!"'});pump(3);ok(r==nil,"not on a player's word");fire("chat.line",{kind="system",text="You have killed 2 Cows! Your task is complete!"});pump(5);ok(r and r[1]==true,"done: the Goats on their timer and the Pigs not given left out: "..tostring(r and r[2]))
+fl={a=1,b=1,c=1};go();pump(2);ok(r and r[1]==false and r[2]:find("on its timer",1,true),"all on their timers: said")
+fl={};QS.walk=function() return false,"no_path" end;local ofa=QS.flat;QS.flat=function() return 5000 end;go();pump(3);ok(r and r[1]==false and r[2]:find("no way",1,true),"no way there: said");QS.flat=ofa
+QS.walk,Q.flag_left,Cx.ask_tank,game.world.find=ow,ofl,oat,ofi;HO.want,HO.done,HO.keep,HO.back=hw,hd,hk,hb end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

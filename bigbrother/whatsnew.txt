@@ -1,3 +1,8 @@
+# 3.8.7: more dailies (Big Brother 3.8.7, Tank 0.4.4)
+- New dailies: the kill tasks at Tou-Tou (6), the Frozen Valley (10), Hoshino (9) and Neftet (5). Lazy Mode and Do All Ready take all of a place's tasks, hunt them together, and hand them all in on one trip. One still on its timer is left out.
+- New dailies, the quests whose rewards Conquest raised: Saving Asheron, Falatacot Depot, Apostate Excavation, Rescuing Mouf P, Nexus Crawl, Virindi Rescue, Apostate Finale, Rynthid Foothold, Janthef's Release, Lost Lore, Save Karul, Castle of Lord Mhoire, Serpent Burial Grounds and Gurog Creation (Curator of Torment was there). Each with its timer and who gives it, for Go There; Janthef's Release is done for you, and any other your pack has steps for.
+- Quest steps: "tasks" hunts several kill tasks together (User Guide, Quests).
+- Of several people of one name side by side (Tou-Tou's Royal Guards), the one the step means is talked to, not the nearest.
 # 3.8.6: fights what hits you (Big Brother 3.8.6, Tank 0.4.4)
 - Targets: the closest one, always. What goes before it: a quest's, kill task's or boss's monster (its priority in your Monsters list), the one you select when "Attack the one you select first" is on, and Bitch Slap Mode going after one that hit you from out of range.
 - Tank keeps on one until another is clearly closer (3 m and a quarter nearer), then turns to it. Before, it stayed on the one it had with another right beside you, and within 10 m took whichever it turned to least. A monster made vulnerable by a fellow no longer beats a closer one.

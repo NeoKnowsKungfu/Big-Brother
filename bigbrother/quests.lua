@@ -56,6 +56,44 @@ Q.KNOWN = {
 	-- saved the first time (Save Selected NPC), the hunting spot with Save Spot Here; then Lazy Mode does it.
 	{ key = "hellbovines", name = "Hell Bovines kill task", words = { "hellbovine" }, hours = 20,
 		who = "Dec Kane, by the Cow lifestone (the Secret Cow Level, northwest Direlands)", person = "Dec Kane" },
+	-- Conquest, February 2026: more luminance, coins and the rest for these (its wiki's Patch:2026-02). Asked for on the list
+	-- 29 Dec 12:52. Who and where: the ACEmulator project's world data; `script`: the quest's own title, for its steps.
+	{ key = "toutoukt", name = "Tou-Tou kill tasks", words = { "killtasktoutou" }, hours = 20,
+		who = "The Royal and Umbral Guards, Tou-Tou Outpost 30.3S 94.8E (six tasks, level 180+)", npc = { cell = 0xF559003D, x = 185.0, y = 113.5, z = 20.01 } },
+	{ key = "fvkt", name = "Frozen Valley kill tasks", words = { "killtaskgurog", "snowtuskerkill", "frozenwightkilltask", "frozendreadkilltask", "frozencrystalkilltask", "frostgolemkilltask" }, hours = 20,
+		who = "Gregoria, Hunter, Leilah, Kumiko, George and Boone, the cabin at 83.8N 4.3W (ten tasks, level 200+)", npc = { cell = 0x7AE80002, x = 9.16, y = 32.09, z = 120.01 }, person = "Gregoria" },
+	{ key = "hoshinokt", name = "Hoshino kill tasks", words = { "killtaskspectral", "killtaskgolemsamurai", "sarcophaguskilltask" }, hours = 20,
+		who = "The Royal Tent, 80.7N 43.0W (nine tasks, level 200+)", npc = { cell = 0x49E4002B, x = 138.2, y = 64.0, z = 12.01 }, person = "Aun Kirtal" },
+	{ key = "neftetkt", name = "Neftet kill tasks", words = { "killtaskdesertarea", "desertcactuskilltask" }, hours = 20,
+		who = "The encampment near Neftet, 22.2S 6.2E (five tasks, level 200+)", npc = { cell = 0x8763000E, x = 34.32, y = 136.16, z = 8.01 }, person = "Sir Ibreh" },
+	{ key = "savingasheron", name = "Saving Asheron", words = { "saveasheroncompleted" }, hours = 20, who = "Kor-Gursha, on Bur (Rithwic, Glystaene Cottages, then the Portal to Bur 67.4N 30.5E); a group",
+		npc = { ns = 67.4, ew = 30.5 }, person = "Kor-Gursha" },
+	{ key = "falatacotdepot", name = "Falatacot Depot Quest", words = { "falatacotdepotquest_completed" }, hours = 20, who = "Neelic, Linvak Tukal 22.2S 8.6E",
+		npc = { cell = 0xA21E0026, x = 99.35, y = 132.98, z = 569.01 }, person = "Neelic" },
+	{ key = "apostateexcavation", name = "Apostate Excavation", script = "Apostate Excavation Investigation", words = { "gearknightexcavationcomplete" }, hours = 20,
+		who = "Felizio Calmasi, Cragstone 25.7N 48.8E", npc = { cell = 0xBC9F001D, x = 76.75, y = 115.99, z = 54.01 }, person = "Felizio" },
+	{ key = "moufp", name = "Rescuing Mouf P", words = { "moufreward" }, hours = 20, who = "Uber P, the Isle of Ruin 94.6N 53.2W (from Fiun Outpost); a group",
+		npc = { cell = 0x3CF5003E, x = 173.87, y = 136.15, z = -0.1 }, person = "Uber P" },
+	{ key = "nexuscrawl", name = "Nexus Crawl", words = { "nexuscrawlcompleted" }, hours = 20, who = "Ned the Clever, Zaikhal 13.4N 0.9E",
+		npc = { cell = 0x80900163, x = 107.09, y = 34.14, z = 123.7 }, person = "Ned the Clever" },
+	{ key = "virindirescue", name = "Virindi Rescue", words = { "virindirescuecompleted" }, hours = 20, who = "Omarah, Plateau Village 44.2N 43.2W; a group",
+		npc = { cell = 0x49B60127, x = 84.0, y = 132.0, z = 236.0 }, person = "Omarah" },
+	{ key = "apostatefinale", name = "Apostate Finale", words = { "apostatefinalecompleted" }, hours = 20, who = "Emissary of Asheron, the Direlands Gear Knight Resistance Camp; a group",
+		npc = { cell = 0x95D6001C, x = 73.51, y = 80.08, z = 100.0 }, person = "Emissary of Asheron" },
+	{ key = "foothold", name = "Rynthid Foothold (Rynthid Recall)", script = "Rynthid Foothold", words = { "rynthidfoothold", "genesiscompleted" }, hours = 20,
+		who = "Vision of Horror, by the Rynthid plains 61.6S 63.3W; a group", npc = { cell = 0x3032001C, x = 72.29, y = 77.32, z = 132.03 }, person = "Vision of Horror" },
+	{ key = "janthef", name = "Janthef's Release", words = { "escapecompleted" }, hours = 20, who = "Nekshla, the encampment near Neftet 22.2S 6.2E",
+		npc = { cell = 0x8763000E, x = 26.7, y = 122.99, z = 8.06 }, person = "Nekshla" },
+	{ key = "lostlore", name = "Lost Lore", words = { "lostlorepagecompleted" }, hours = 20, who = "Popkin of the Gate, Cragstone 26.2N 47.1E",
+		npc = { ns = 26.2, ew = 47.1 }, person = "Popkin" },
+	{ key = "karul", name = "Save Karul", words = { "deconstructioncompleted" }, hours = 20, who = "Lieutenant Roothe, the Royal Tent at Hoshino 80.7N 43.0W",
+		npc = { cell = 0x49E4002B, x = 125.6, y = 64.07, z = 12.01 }, person = "Lieutenant Roothe" },
+	{ key = "castlemhoire", name = "Castle of Lord Mhoire Quest", words = { "cleansingthethronewaiting" }, hours = 20, who = "Shade of Antemy, Mhoire Castle (from the Graveyard, 64.6S 44.1W); a group",
+		npc = { ns = -64.6, ew = -44.1 }, person = "Shade of Antemy" },
+	{ key = "serpentburial", name = "Serpent Burial Grounds Quest", words = { "serpentburialgroundsdone" }, hours = 20, who = "Kraytuss Nallah, Stonehold 68.8N 21.7W; a group",
+		npc = { cell = 0x64D50014, x = 65.89, y = 92.35, z = 78.0 }, person = "Kraytuss" },
+	{ key = "gurogcreation", name = "Gurog Creation", words = { "gurogcreationcompleted" }, hours = 20, who = "Fayza, Xarabydun 41.9S 15.9E",
+		npc = { ns = -41.9, ew = 15.9 }, person = "Fayza" },
 	{ key = "ubertusker", name = "Uber Tusker Arena (ENL 2+, group)", words = { "ubertusker", "jhango" }, hours = 116,
 		who = "Jhango, Throne of the Tusker King" },
 }
@@ -377,7 +415,7 @@ function Q.build_list(hidden)
 	local function entry(key, name, k)
 		local i = D.info[key] or {}
 		local e = { key = key, name = name, who = i.who or k and k.who or "", npc = i.npc or k and k.npc,
-			spot = i.spot or k and k.spot, route = i.route, portal = not i.here and k and k.portal or nil, here = i.here, person = k and k.person, market = k and k.market, boss = k and k.boss, saved = i.npc ~= nil,
+			spot = i.spot or k and k.spot, route = i.route, portal = not i.here and k and k.portal or nil, here = i.here, person = k and k.person, market = k and k.market, boss = k and k.boss, script = k and k.script, saved = i.npc ~= nil,
 			hidden = i.hidden, done = i.done, hours = require("kb").fact("daily:" .. key, "hours") or k and k.hours or 20 }
 		-- What you told Big Brother of it (the Quest Knowledge Base) over the list's own: who gives it, where it's hunted,
 		-- who it's handed in to.

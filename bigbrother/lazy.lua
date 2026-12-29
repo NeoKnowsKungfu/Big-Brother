@@ -675,7 +675,7 @@ function Z.start(Q, e, again)
 	-- The John Loop is thirty quests, not one task: its own runner does every scripted one off its timer.
 	-- A daily with a quest script of its own (a boss and a hand-in, not a kill count): the script does it.
 	local QS = require("qscript")
-	local sc = QS.find(e.name or "")
+	local sc = QS.find(e.script or e.name or "")
 	if sc ~= nil and e.boss == nil then
 		if QS.running ~= nil then
 			QS.stop()
@@ -933,7 +933,7 @@ function Z.alone(e)
 	if e == nil or e.count ~= nil then
 		return false
 	end
-	if e.key == "johnloop" or require("qscript").find(e.name or "") ~= nil then
+	if e.key == "johnloop" or require("qscript").find(e.script or e.name or "") ~= nil then
 		return true
 	end
 	return e.npc ~= nil and (e.spot ~= nil or e.boss ~= nil) and (e.person ~= nil or (e.who or "") ~= "")

@@ -128,6 +128,13 @@ function QS.parse_step(line)
 		rest, at = body, QS.parse_place(where)
 	end
 	local s = { op = op, at = at, line = line }
+	if op == "tasks" then
+		-- tasks A = Timer; B = Timer @ place | place | place
+		s.round = {}
+		for w in string.gmatch(where or "", "[^|]+") do
+			s.round[#s.round + 1] = QS.parse_place(trim(w))
+		end
+	end
 	if op == "useon" or op == "give" or op == "combine" then
 		s.a, s.b = string.match(rest, "^(.-)%s*>%s*(.+)$")
 		s.a, s.b = trim(s.a), trim(s.b)
@@ -744,8 +751,38 @@ function QS.to_object(o, most)
 end
 -- Up to an object by name (within 3 m), from `at` or its place.
 QS.SIGHT_WAIT = 10
+-- Of two or more of exactly this name about, the one nearest `at` (within 15 m of it); nil when there's no choosing to do.
+function QS.one_at(name, at)
+	local ok, list = pcall(function() return game.world:find({ name = name, within = 60, sort = "distance", limit = 10 }) end)
+	if not ok or type(list) ~= "table" or #list < 2 then
+		return nil
+	end
+	local ST = require("step")
+	local a = ST.meters(at)
+	local best, bd = nil, 15
+	for _, o in ipairs(list) do
+		local p = o.position ~= nil and o.name == name and ST.meters(o.position) or nil
+		if a ~= nil and p ~= nil then
+			local d = math.sqrt((a.x - p.x) ^ 2 + (a.y - p.y) ^ 2)
+			if d < bd then
+				best, bd = o, d
+			end
+		end
+	end
+	return best
+end
 local function reach(name, at, most)
 	most = most or 3
+	-- (Several of one name side by side, each with a task of his own: Tou-Tou's Royal Guards. The one at the step's place.)
+	local function named(who, within)
+		if at ~= nil and at.cell ~= nil then
+			local one = QS.one_at(who, at)
+			if one ~= nil then
+				return one
+			end
+		end
+		return C.person(who, within)
+	end
 	local near = function()
 		local o = named(name, 60)
 		return o ~= nil and (o:distance() or 99) <= most
@@ -2476,6 +2513,194 @@ function DO.task(s)
 		return true
 	end
 	return false, why or QS.give_up or "stopped"
+end
+-- tasks <Monster words>[/<other words>...][ = <its timer>]; ... @ place [| place ...]: several kill tasks you've been given,
+-- hunted together round the places until the game says each is done, so one trip does them all. One whose timer is still
+-- running is left out from the start; one whose kills aren't counted (TASKS_DEAF of them) wasn't given, and is let go. What's
+-- done is handed in by the steps after, though another wasn't got done in TASKS_MOST seconds. (29 Dec 12:52.)
+QS.TASKS_MOST, QS.TASKS_DEAF, QS.TASKS_ROAM = 7200, 8, 150
+function QS.parse_tasks(a)
+	local out = {}
+	for part in string.gmatch(a or "", "[^;]+") do
+		local what, flag = string.match(part, "^(.-)%s*=%s*(%S+)%s*$")
+		what = trim(what or part)
+		if what ~= "" then
+			out[#out + 1] = { a = what, words = task_words(what), flag = flag, deaf = 0 }
+		end
+	end
+	return out
+end
+-- Whose of the tasks a monster is: the longest words its name has ("Snow Tusker Warriors" isn't the Snow Tuskers').
+function QS.task_of(list, name)
+	local n = string.gsub(string.lower(name or ""), "henchmen", "henchman")
+	local best, len = nil, 0
+	for _, t in ipairs(list) do
+		for _, w in ipairs(t.words) do
+			if #w > len and string.find(n, w, 1, true) then
+				best, len = t, #w
+			end
+		end
+	end
+	return best
+end
+QS.tasks_on = nil
+C.on("chat.line", function(e)
+	local T0 = QS.tasks_on
+	if T0 == nil then
+		return
+	end
+	local okZ, Z = pcall(require, "lazy")
+	if not okZ or (Z.spoken and Z.spoken(e, e.text or "")) then
+		return
+	end
+	for line in string.gmatch(e.text or "", "[^\r\n]+") do
+		local k, name, all, done = Z.progress(string.gsub(line, "%s+$", ""))
+		local t = k ~= nil and QS.task_of(T0.list, name) or nil
+		if t ~= nil then
+			T0.heard = os.clock()
+			t.k, t.all, t.deaf = k, all, 0
+			if (done or all ~= nil and k >= all) and not t.done then
+				t.done = true
+				say("kill task done: %d %s.", k, name)
+			end
+		end
+	end
+end)
+C.on("combat.kill", function(e)
+	local T0 = QS.tasks_on
+	local t = T0 ~= nil and e.own == true and QS.task_of(T0.list, e.name) or nil
+	if t ~= nil and t.k == nil and not t.done then
+		t.deaf = t.deaf + 1
+	end
+end)
+local function tasks_left(list)
+	local n = {}
+	for _, t in ipairs(list) do
+		if not t.done and not t.out then
+			n[#n + 1] = t.a
+		end
+	end
+	return n
+end
+function DO.tasks(s)
+	local list, left_out = QS.parse_tasks(s.a), {}
+	if #list == 0 then
+		return false, "no monsters named in: " .. s.line
+	end
+	local Q = require("quests")
+	for _, t in ipairs(list) do
+		local wait = t.flag ~= nil and Q.flag_left(t.flag) or nil
+		if wait ~= nil and wait > 0 then
+			t.out = true
+			left_out[#left_out + 1] = t.a
+		end
+	end
+	if #left_out == #list then
+		return false, "every one of these tasks is on its timer"
+	end
+	local T0 = { list = list, began = os.clock() }
+	QS.tasks_on = T0
+	local round = s.round ~= nil and #s.round > 0 and s.round or { s.at }
+	local i, bad = 1, {}
+	-- To the next place there's a way to; false once there's none.
+	local function onward(first)
+		for _ = 1, #round do
+			if QS.stopping or not C.alive() then
+				return true
+			end
+			if not first then
+				i = i % #round + 1
+			end
+			first = false
+			if not bad[i] then
+				local ok = QS.walk(round[i], function()
+					return false
+				end, "the kill tasks")
+				if ok or (QS.flat(round[i]) or 1e9) <= 40 then
+					return true
+				end
+				bad[i] = not QS.stopping and C.alive() or nil
+			end
+		end
+		return false
+	end
+	if not onward(true) then
+		QS.tasks_on = nil
+		return false, "there's no way to where they're hunted"
+	end
+	say("hunting for %s until the game says each is done.%s", table.concat(tasks_left(list), ", "),
+		#left_out > 0 and (" On its timer: " .. table.concat(left_out, ", ") .. ".") or "")
+	QS.hunting = true
+	local HO = require("hold")
+	local claim = HO.want({ name = "the kill tasks" })
+	local why, busy_at = nil, os.clock()
+	while not QS.stopping and QS.give_up == nil do
+		task.sleep(1000)
+		for _, t in ipairs(list) do
+			if not t.done and not t.out and t.deaf >= QS.TASKS_DEAF then
+				t.out = true
+				say("%d %s killed and none counted: that task isn't yours just now. Left out.", t.deaf, t.a)
+			end
+		end
+		if #tasks_left(list) == 0 then
+			break
+		end
+		if T0.heard == nil and os.clock() - T0.began >= QS.TASK_SILENT then
+			why = string.format("no kill count from the game in %d minutes (the tasks weren't given, or they're on their timers)", math.floor(QS.TASK_SILENT / 60))
+			break
+		elseif os.clock() - T0.began >= QS.TASKS_MOST then
+			why = string.format("not done in %d hours: %s", QS.TASKS_MOST / 3600, table.concat(tasks_left(list), ", "))
+			break
+		end
+		-- Nothing to do here: to the nearest one still wanted, else on to the next place.
+		local st = C.ask_tank()
+		local state = tostring(st and st.state or "")
+		if state ~= "Idle" and state ~= "Paused" and state ~= "" or foe_at_hand(8) ~= nil then
+			busy_at = os.clock()
+		elseif os.clock() - busy_at >= SEEK_AFTER then
+			local good, near = pcall(function() return game.world:find({ monster = true, within = QS.TASKS_ROAM, sort = "distance" }) end)
+			local pick = nil
+			for _, o in ipairs(good and near or {}) do
+				local t = QS.task_of(list, o.name)
+				if t ~= nil and not t.done and not t.out and not T0[o.id] then
+					pick = o
+					break
+				end
+			end
+			if pick ~= nil then
+				-- (Each gone to once: one that can't be got to isn't tried for ever.)
+				T0[pick.id] = true
+				QS.walk(pick.position, function() return (pick:distance() or 99) <= 12 end, pick.name)
+			elseif not onward() then
+				why = "there's no way to any of the places they're hunted"
+				break
+			end
+			busy_at = os.clock()
+			if not QS.stopping then
+				HO.back("hunt")
+			end
+		end
+		local on, whyoff = HO.keep(claim)
+		if not on then
+			why = whyoff
+			break
+		end
+	end
+	QS.tasks_on = nil
+	HO.done(claim)
+	QS.hunting = false
+	local done = 0
+	for _, t in ipairs(list) do
+		done = done + (t.done and 1 or 0)
+	end
+	if QS.stopping or done == 0 then
+		return false, why or QS.give_up or (QS.stopping and "stopped" or "none of them was yours to do")
+	end
+	if why ~= nil then
+		say("%s. Handing in the %d done.", why, done)
+	end
+	pcall(function() require("where").pending = nil end)
+	return true
 end
 -- timer <name>[, <name>...]: the game's own timers for this quest (as /myquests names them), so a loop knows when
 -- it's ready. Nothing to do when run.

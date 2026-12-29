@@ -218,6 +218,9 @@ buffs, rare gems, drinks and surges. **Nearby** (Nav, `/bb nearby`):
 everything around you by name. **Collections** (Quests, `/bb collections`): markers, titles, recalls, Facility Hub, flagging
 quests and skill credits, what you have and the way to the rest (press Read My Quests first).
 
+**Tou-Tou, Frozen Valley, Hoshino and Neftet kill tasks** (Conquest > Dailies): Lazy Mode takes every task the place has, hunts
+them together, and hands them all in on one trip. One still on its timer is left out.
+
 **Trade Browser** (Loot > Trading, `/bb trade`): everything the other side of a trade shows, a line each, with what your loot
 profile says of it; type words to search. With a trade bot (CyTrader), click an item for its price in points and MMDs. **Buy**
 asks the bot for it, waits until that alone is on its side, and puts your notes in; **Withdraw What I'm Short** takes them from
@@ -1095,6 +1098,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   on from there at once. And if you were hunting when it was answered, Big Brother keeps checking that you're hunting
   again after, until you stop it yourself.
   `clear <Monster> [@ place]` fights them until none is left about (a boss fight a crowd is in).
+  `tasks A; B; C = <timer> @ place | place` hunts several kill tasks at once, going round the places, until the game says each
+  is done; one on its timer is left out.
   `task <Monster>[/<other>...] @ place` hunts a kill task you've been given until the game says it's done (by the
   game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
   a quest so a loop knows when it's ready. A `portal` step
