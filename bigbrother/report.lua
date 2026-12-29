@@ -135,6 +135,12 @@ function Rp.collect()
 	pcall(function() add(require("idle").describe()) end)
 	head("Debuffs")
 	pcall(function() add(require("debuff").describe()) end)
+	head("Conquest augmentations: what the server answered")
+	pcall(function()
+		for _, l in ipairs(require("augs").raw or {}) do
+			add(tostring(l))
+		end
+	end)
 	head("Loops and hand-ins")
 	pcall(function() add(require("loops").describe()) end)
 	head("What Big Brother learned (quests and loops)")

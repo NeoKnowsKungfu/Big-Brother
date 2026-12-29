@@ -702,8 +702,11 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 
 Five tabs of their own:
 
-- **Augmentations:** every XP augmentation and luminance aura, with what it does, its cost and whom to see
+- **Augmentations:** Conquest's own (Creature, Item, Life, Void, War, Melee, Missile, Spell Duration, Specialized Skill;
+  enlightenment and combat perks; gear upgrades), every XP augmentation and luminance aura, with what it does, its cost and whom to see
   (**Go There**, **Point the Arrow**). Filter by kind and group, and hide the ones you've finished.
+  **Read My Augs** asks the server for your Conquest ones (`/augs` and `/enl augs`); click one for what the next costs and
+  what it takes to get to 10, 20, 30 and 65. Its price is worked out from the patch notes: the game says the real one.
   At the bottom, a line says how much luminance you hold, what the aura ranks enlightenment still needs cost,
   and how much more you need to earn.
 - **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and

@@ -1,4 +1,8 @@
 # 3.8.2: hunting comes back after a callout, whatever happens on it (Big Brother 3.8.2, Tank 0.4.2)
+- New, Progression > Augmentations: Conquest's own. The nine augmentations (Creature, Item, Life, Void, War, Melee, Missile, Spell Duration, Specialized Skill), the enlightenment and combat perks, and gear upgrades: what each does, what it costs, who sells it, and Go There.
+- Read My Augs asks the server for yours. Click one for what the next costs, and what it takes to get to 10, 20, 30 and 65.
+- Conquest > Bank and Character has ENL Perks (/enl augs).
+- Fixed: a quest, loop or trip stuck near your hunting spot was taken for waiting on respawns, and never let go.
 - Fixed: the FO callout got the Head, stood beside Helsing and said he isn't in sight. His whole name is "Helsing, the Ghost Hunter", and only a whole name was looked for. Anyone in a quest, callout or trip is found by the start of their name now, or a part of it.
 - Just out of a portal, whoever you came for is given 10 seconds to come into sight.
 - A callout run again with its item already in your pack goes straight to the hand-in, not back into the dungeon.

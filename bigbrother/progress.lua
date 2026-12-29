@@ -73,7 +73,7 @@ end
 
 -- The server's commands, and the figures read out of what it answers.
 P.BANK = { { "bank", "Balance", "/b b" }, { "deposit", "Deposit All", "/b d" }, { "lhs", "Lum Sent", "/lhs" }, { "lhr", "Lum Received", "/lhr" } }
-P.CHARACTER = { { "augs", "Augs", "/augs" }, { "aug_info", "Aug Detail", "/aug info" }, { "enl", "ENL Rank", "/top enl" },
+P.CHARACTER = { { "augs", "Augs", "/augs" }, { "aug_info", "Aug Detail", "/aug info" }, { "enl_augs", "ENL Perks", "/enl augs" }, { "enl", "ENL Rank", "/top enl" },
 	{ "qb", "QB Rank", "/top qb" }, { "quests", "Quests", "/myquests" }, { "qstlist", "Account Quests", "/myqstlist" } }
 P.MORE = { { "fi", "Fix Invisible", "/fi" } }
 P.FIGURES = { "Enlightenment", "Luminance", "Pyreals", "Conquest Coins", "Soul Fragments", "Event Tokens", "Legendary Keys" }
@@ -112,6 +112,7 @@ function P.run(command)
 	end
 	P.lines = {}
 	hearing = hearing + 1
+	require("augs").expect(command)
 	local ok, why = C.type(command)
 	P.status = ok and ("Asked " .. command) or tostring(why)
 	local reading = command == "/myquests"

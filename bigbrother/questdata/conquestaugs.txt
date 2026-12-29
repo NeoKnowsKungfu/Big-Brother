@@ -1,0 +1,34 @@
+# Conquest's own augmentations and lasting bonuses, from the AC Conquest Wiki (conquestac.fandom.com, CC BY-SA), read 29 Dec 2026.
+# kind	group	name	effect	cost	most (0: no most known)	shared	npc	where	place	word of whom to look for	how
+cq	Conquest augmentations	Creature Magic	+1 effective level to your creature spells, each.	25	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Item Magic	+1 armor level and +1 attack and melee defense from your item spells, and +0.5 to Blood and Spirit Drinker, each.	100	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Life Magic	Life spells and protections +0.3% each for the first 10, +0.1% each after; +1 to heals and revitalizes; +0.1 to surges.	75	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Void Magic	+1 damage and +2% void spell damage, each (2% since July 2026).	50	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	War Magic	+1 damage and +2% war spell damage, each (2% since June 2026).	50	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Melee Damage	+1 melee damage, each. Your higher one of Melee and Missile strengthens Dirty Fighting too.	50	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Missile Damage	+1 missile damage, each. Your higher one of Melee and Missile strengthens Dirty Fighting too.	50	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Spell Duration	Your spells last 5% longer, each: void damage over time, Dirty Fighting's bleeds and Aetheria's regeneration and affliction too.	30	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Conquest augmentations	Specialized Skill	Raises the most skill credits you can have specialized.	125	0		The Spirit Keeper	Marketplace		Spirit Keeper	tier
+cq	Enlightenment perks	Gem of the Berserker	+1 Damage Rating, each.	2 Tokens of Enlightenment	4		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of the Bulwark	+1 Damage Reduction Rating, each.	2 Tokens of Enlightenment	4		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of the Devastation	+1 Critical Damage Rating, each.	2 Tokens of Enlightenment	4		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of the Warding	+1 Critical Damage Reduction Rating, each.	2 Tokens of Enlightenment	4		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of Aptitude	+1 skill credit, each.	4 Tokens of Enlightenment	5		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of Artifice	+1% imbue success, each.	2 Tokens of Enlightenment	10		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of Refinement	+1 salvage unit an item, each.	2 Tokens of Enlightenment	10		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of Thorsten's Benediction	A stamina gem for good (+200 stamina).	4 Tokens of Enlightenment	1		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Enlightenment perks	Gem of Nuhmudira's Benediction	A mana gem for good (+100 mana).	4 Tokens of Enlightenment	1		Archivist Vyrenthis	Marketplace		Vyrenthis	
+cq	Combat perks	Gem of Cleaving Strikes	Melee attacks hit 1 more target. The tokens come at enlightenments 10, 25, 50 and 75: four of these five.	1 Pristine Token	1		Ascendant Maldrake	Marketplace		Maldrake	
+cq	Combat perks	Gem of Splitting Arrows	Missiles hit 1 more target. The tokens come at enlightenments 10, 25, 50 and 75: four of these five.	1 Pristine Token	1		Ascendant Maldrake	Marketplace		Maldrake	
+cq	Combat perks	Gem of Spell Chaining	War spells chain to 1 more target nearby. The tokens come at enlightenments 10, 25, 50 and 75: four of these five.	1 Pristine Token	1		Ascendant Maldrake	Marketplace		Maldrake	
+cq	Combat perks	Gem of Corruption	Void spells go to 1 more target nearby; damage over time jumps on to others. The tokens come at enlightenments 10, 25, 50 and 75: four of these five.	1 Pristine Token	1		Ascendant Maldrake	Marketplace		Maldrake	
+cq	Combat perks	Gem of the Surging	Your Aetheria surges act 1 level higher. The tokens come at enlightenments 10, 25, 50 and 75: four of these five.	1 Pristine Token	1		Ascendant Maldrake	Marketplace		Maldrake	
+cq	Enlightenment	Enlightenment	Each: +1 to every attribute and trained skill, +1% XP and luminance, 20,000 more luminance a day to send; +1 damage and damage reduction rating every 25. Level 300; the auras from the 11th, Master of a society from the 31st. The Enlightenment box has it all.	100 coins and 1 million luminance times its number (more past 25)	100		The Font, or /enl				enl
+cq	Gear	Destroyer's Jewel	Tries to put the Heroic Destroyer set on loot-made magical jewelry.	5,000 Conquest Coins	0		Urza the Salvager	Marketplace		Urza	item
+cq	Gear	Defender's Jewel	Tries to put the Heroic Protector set on loot-made magical jewelry.	5,000 Conquest Coins	0		Urza the Salvager	Marketplace		Urza	item
+cq	Gear	Foolproof Green Jade	+5 vitality on a piece of armor. Takes a tink; one a piece, on top of its other imbues.	250 Conquest Coins	0		Urza the Salvager	Marketplace		Urza	item
+cq	Gear	Archmage's Bane Charm	A loot-made magical shield or two-handed weapon absorbs magic.	300 Conquest Coins	0		Urza the Salvager	Marketplace		Urza	item
+cq	Gear	Ring upgrades	Enlightenments 1 to 10: a task each, and each adds ratings to one loot-made ring (PvE only), a Proof set among them. Not with a Heroic set on it.	A task for each enlightenment	0		Laban	the tent at Hoshino		Laban	item
+cq	Gear	Ring augmentations	More for a ring, for Ancient Tablets (Sand Shallows, live events, Uber Slave Master).	Ancient Tablets	0		Timruk	the Royal Tent, Neftet		Timruk	item
+cq	Gear	Silver Clasp of Vitality	+8 vitality. Undershirt or pants only.	Dragon Trophies	0		Gokku, Dragon's Bane	Sawato Swamp	-23.4 52.7	Gokku	item
+cq	Gear	Spectral Plating Kit	+20 armor level on a piece of armor. Takes no tink.	3 Soul-Imbued Steel	0		Junichiro	the tent at Hoshino		Junichiro	item

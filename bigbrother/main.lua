@@ -729,11 +729,11 @@ local PAGES = {
 					ui.choice{ id = "au_group", text = "", options = AU.groups(), value = AU.group },
 					ui.toggle{ id = "au_hide", text = "Hide the ones I've finished", value = AU.hide_done } },
 				ui.list{ id = "au_list", columns = { { title = "Augmentation", width = 28 }, { title = "What it does", grow = 1 }, { title = "Cost", width = 16 },
-					{ title = "You", width = 8 }, { title = "From", width = 24 } }, rows = {}, height = 12 },
+					{ title = "You", width = 8 }, { title = "From", width = 24 } }, rows = {}, height = 10 },
 				label("au_sel", ACCENT),
-				label("au_about", DIM),
-				buttons({ "au_go", "Go There" }, { "au_arrow", "Point the Arrow" }, { "au_up", "I Have One More" }, { "au_down", "One Less" }, { "cancel11", "Cancel" }),
-				hint("Your counts are read from your character where the game says them; for the rest, tell Big Brother with I Have One More. Rows from the Asheron's Call Community Wiki (CC BY-SA)."),
+				ui.list{ id = "au_about", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
+				buttons({ "au_go", "Go There" }, { "au_arrow", "Point the Arrow" }, { "au_read", "Read My Augs" }, { "au_up", "I Have One More" }, { "au_down", "One Less" }, { "cancel11", "Cancel" }),
+				hint("Your counts are read from your character where the game says them; for the rest, tell Big Brother with I Have One More. Conquest's own come from its /augs and /enl augs (Read My Augs asks for both). Their luminance is worked out from Conquest's patch notes; the game says the real price before you pay, and takes it from your bank. Rows from the Asheron's Call Community Wiki and the AC Conquest Wiki (CC BY-SA)."),
 				label("au_total", DIM), label("au_lum", ACCENT)),
 			box("Skill Goals",
 				ui.label{ text = "What it takes to reach a number in a skill: buffs, cantrips, augmentations and gear.", color = DIM },
@@ -2288,9 +2288,9 @@ local function refresh_progression()
 	SUP.au_shown = AU.rows()
 	for i, r in ipairs(SUP.au_shown) do
 		local a = r.a
-		local you = r.have == nil and "-" or string.format("%d/%d", r.have, a.most)
-		rows[i] = { a.name, string.sub(a.effect, 1, 120), string.sub(a.cost, 1, 40),
-			{ text = you, color = r.have ~= nil and r.have >= a.most and GOOD or r.have ~= nil and r.have > 0 and WARN or nil },
+		local you = r.have == nil and (a.kind == "cq" and a.how ~= "item" and "?" or "-") or a.most <= 0 and tostring(r.have) or string.format("%d/%d", r.have, a.most)
+		rows[i] = { a.name, string.sub(a.effect, 1, 120), string.sub(AU.cost_of(a), 1, 40),
+			{ text = you, color = r.have ~= nil and a.most > 0 and r.have >= a.most and GOOD or r.have ~= nil and r.have > 0 and WARN or nil },
 			a.npc .. (a.where ~= "" and (", " .. a.where) or "") }
 		if a == AU.picked then
 			at = i
@@ -2303,15 +2303,20 @@ local function refresh_progression()
 	local a = AU.picked
 	if a ~= nil then
 		local n, read = AU.have(a)
-		set("au_sel", "text", a.name .. (n ~= nil and string.format("   %d of %d%s", n, a.most, read and "" or " (as you told Big Brother)") or ""))
-		set("au_about", "text", string.format("%s Cost: %s. From %s%s.%s", a.effect, a.cost, a.npc ~= "" and a.npc or "?",
-			a.where ~= "" and (", " .. a.where) or "", a.shared and " The most is shared across the whole group." or ""))
+		set("au_sel", "text", a.name .. (n ~= nil and string.format(a.most > 0 and "   %d of %d%s" or "   %d%s%s", n, a.most > 0 and a.most or "", read and "" or " (as you told Big Brother)") or ""))
+		local facts = { { a.effect ~= "" and a.effect or a.name } }
+		for _, l in ipairs(a.how == "tier" and AU.plan(a) or { "Cost: " .. a.cost .. "." }) do
+			facts[#facts + 1] = { l }
+		end
+		facts[#facts + 1] = { string.format("From %s%s.%s", a.npc ~= "" and a.npc or "?", a.where ~= "" and (", " .. a.where) or "",
+			a.shared and " The most is shared across the whole group." or "") }
+		set_rows("au_about", facts)
 	else
 		set("au_sel", "text", "Pick an augmentation above.")
-		set("au_about", "text", "")
+		set_rows("au_about", {})
 	end
 	local done, all = AU.totals()
-	set("au_total", "text", string.format("Done: %d of %d steps across every augmentation and aura listed.", done, all))
+	set("au_total", "text", string.format("Done: %d of %d steps across every retail augmentation and aura.", done, all))
 	-- What the auras enlightenment needs still cost, against the luminance you hold.
 	local held, need, ranks = AU.luminance()
 	local function m(v)
@@ -4364,8 +4369,35 @@ local CLICKS = {
 		end
 		Z.start(Q, guide_lazy_entry(picked_guide))
 	end,
+	au_read = function()
+		C.spawn("augs", function()
+			C.toast("Asking the server for your augmentations...")
+			local n, perks = AU.read()
+			if n == nil then
+				return
+			end
+			C.say("Your augmentations: %s; enlightenment perks: %s.%s", n > 0 and n .. " kinds read" or "none read", perks > 0 and perks .. " read" or "none read",
+				(n == 0 or perks == 0) and " If the server did answer, send Collect Logs: its words are in it." or "")
+		end)
+	end,
 	au_go = function()
 		local a = AU.picked
+		if a ~= nil and a.how == "enl" then
+			MK.arrow(EN.PORTAL, "Temple of the Font portal")
+			C.say("The Enlightenment box (Conquest) does it for you. The arrow points at the Temple of the Font portal.")
+			return
+		end
+		if a ~= nil and a.kind == "cq" and a.word ~= nil then
+			local at = a.place or require("where").person_known(a.word)
+			if a.where == "Marketplace" then
+				Q.visit({ name = a.npc, person = a.word, market = true })
+			elseif at ~= nil then
+				Q.travel(at, a.npc, a.word)
+			else
+				C.say("%s: %s. Where exactly isn't known yet: go once, and Big Brother keeps the spot.", a.npc, a.where)
+			end
+			return
+		end
 		if a == nil or a.place == nil then
 			C.say("Where %s stands isn't known.", a and a.npc or "they")
 			return
@@ -4375,7 +4407,12 @@ local CLICKS = {
 	end,
 	au_arrow = function()
 		local a = AU.picked
-		if a == nil then
+		if a ~= nil and a.word ~= nil and a.place == nil then
+			local at = require("where").person_known(a.word)
+			if at == nil or not MK.arrow(at, a.npc .. ": " .. a.name) then
+				C.say("%s: %s. The exact spot isn't known yet; Go There finds them.", a.npc, a.where)
+			end
+		elseif a == nil then
 			C.say("Click an augmentation in the list first.")
 		elseif a.place == nil then
 			C.say("Where %s stands isn't known, so there's nothing to point at.", a.npc or "they")

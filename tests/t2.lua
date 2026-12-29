@@ -1052,10 +1052,27 @@ fire("ui.selected",{id="rq_steps",rows={3}});pump(2);ok(#N("rq_text").value>200,
 Q.begin();Q.hear("DefeatHoshinoKeiCompleted_0113 - 2 solves ("..(os.time()-3600)..") \"done\" -1 72000");Q.finish();SUP_=nil;pump(35)
 ok(N("rq_facts").text:find("in 1[89]h",1),"timer from /myquests: "..tostring(N("rq_facts").text))
 LOG={};click("rq_arrow");ok(not has("can't draw") or true,"arrow asked")
-N("tabs").selected=10;pump(20);ok(AU.ready and #N("au_list").rows>40,"augmentations listed: "..#N("au_list").rows)
+AU.kind="XP augmentations";N("tabs").selected=10;pump(20);ok(AU.ready and #N("au_list").rows>30,"augmentations listed: "..#N("au_list").rows)
 fire("ui.selected",{id="au_list",rows={1}});for _=1,20 do pump(1);if N("au_sel").text:find("Might",1,true) then break end end;ok(N("au_sel").text:find("Might of the Seventh Mule",1,true),"aug picked: "..tostring(N("au_sel").text))
 click("au_up");pump(12);ok(C.S.aug_told["Might of the Seventh Mule"]==1 or N("au_sel").text:find("of 5",1,true),"aug counted")
 N("tabs").selected=1 end
+-- 29 Dec 08:12: Conquest's own augmentations, in Progression > Augmentations.
+do local AU,CX=require("augs"),require("core");files.package=function(p) return slurp(dir.."/"..p) end;CX.S.cq_augs=nil
+AU.ready=false;AU.load();local by={};for _,a in ipairs(AU.list) do if a.kind=="cq" then by[a.name]=a end end;local CR,IT=by["Creature Magic"],by["Item Magic"]
+ok(CR and IT and by["Gem of Aptitude"].most==5 and by["Gem of Cleaving Strikes"].npc=="Ascendant Maldrake" and CR.word=="Spirit Keeper","Conquest's own are listed")
+ok(AU.price(0)==2.5e6 and AU.price(14)==4.25e6 and AU.price(15)==6e6 and AU.price(30)==12e6 and AU.price(60)==30e6 and math.abs(AU.cost_to(0,10)-30625000)<1,"each tier's price, 5% more for each inside it")
+for l,w in pairs{["Creature: 12"]="Creature Magic12",["[AUG] Creature Magic (+1 level each): 1,012"]="Creature Magic1012",["  - Life Magic Augmentations = 4"]="Life Magic4",["Max Specialized Credits: 2"]="Specialized Skill2",["Spell Duration: +3"]="Spell Duration3",["War Magic: 7/65"]="War Magic7"} do local n,c=AU.line(l);ok(tostring(n)..tostring(c)==w,"read: "..l.." -> "..tostring(n)..tostring(c)) end
+ok(AU.line("Melee Defense: 4")==nil and AU.line("Infused Creature Magic: 1")==nil and AU.line("Creature")==nil and AU.line("Critical Damage Reduction: 2/4",true)=="Gem of the Warding" and select(2,AU.line("Cleave: Not Unlocked",true))==0 and select(2,AU.line("Cleave: Unlocked",true))==1,"what isn't one isn't read; perks by words")
+fire("chat.line",{text="Creature: 99"});ok(AU.have(CR)==nil,"no answer asked for: nothing is read")
+fire("chat.line",{text='Bob says, "Augmentations:"'});fire("chat.line",{text="Creature: 98"});ok(AU.have(CR)==nil,"nor from what players say")
+AU.expect("/augs");for _,l in ipairs{"---------","Advanced Augmentation Levels:","Creature: 12","Item: 3","Luminance Auras","Specialization: 5"} do fire("chat.line",{text=l}) end
+ok(AU.have(CR)==12 and AU.have(IT)==3 and AU.have(by["Specialized Skill"])==nil,"/augs read; retail's auras under their own heading aren't");local pl=table.concat(AU.plan(CR)," ");ok(pl:find("4.0 million",1,true) and pl:find("To 20: about 45 million luminance and 200 coins",1,true),"what it takes: "..pl)
+fire("chat.line",{text="You have successfully increased your Creature casting abilities by 1."});ok(AU.have(CR)==13,"a totem used counts at once")
+pump(8);fire("chat.line",{text="Advanced Augmentation Levels:"});fire("chat.line",{text="Creature: 14"});ok(AU.have(CR)==14,"typed by you: read too")
+AU.kind,AU.group="Conquest's own","Every group";AU.picked=CR;N("tabs").selected=10;AU.changed=true;pump(20);local r1=N("au_list").rows[1];ok(r1[1]=="Creature Magic" and (r1[4].text or r1[4])=="14" and r1[3]:find("25 coins, 4.2",1,true) or r1[3]:find("4.3",1,true),"shown: "..tostring(r1[1]).." "..tostring(r1[3]).." "..tostring(r1[4].text))
+ok(N("au_sel").text=="Creature Magic   14" and N("au_about").rows[#N("au_about").rows][1]:find("The Spirit Keeper, Marketplace",1,true),"picked: "..N("au_sel").text.." "..#N("au_about").rows)
+local Q=require("quests");local ov=Q.visit;local went;Q.visit=function(e) went=e end;click("au_go");ok(went and went.person=="Spirit Keeper" and went.market,"Go There: to the Spirit Keeper");Q.visit=ov
+AU.tell(CR,1);ok(AU.have(CR)==15,"told by hand");local d,all=AU.totals();ok(d<=all,"retail's total stays its own");AU.kind,AU.picked="XP augmentations",nil;AU.changed=true;pump(20);N("tabs").selected=1;CX.S.cq_augs=nil end
 do local total=0;local function add(v) if type(v)=="string" then total=total+#v elseif type(v)=="table" then for k,x in pairs(v) do if k~="_k" and k~="_p" then add(x) end end end end
 for id,n in pairs(WIN.main) do if type(n)=="table" then for k,v in pairs(n) do if k=="text" or k=="value" or k=="rows" or k=="options" or k=="placeholder" or k=="title" or k=="columns" then add(v) end end end end
 print("WINDOW TEXT",total) end
@@ -1332,9 +1349,9 @@ local Tx=require("tank");local sets={};local os2=Tx.set;Tx.set=function(n,v) set
 task.spawn(function() QSx.run({name="t",steps={{op="wait",n=0,line="wait 0"}}}) end);pump(10)
 ok(sets[1]=="EnableLooting=false" and sets[#sets]=="EnableLooting=true","no looting while a quest script runs (as chosen), and back after: "..table.concat(sets," "))
 Tx.set=os2;Tx.values.EnableLooting=ol end
-do local STq=require("step");STq.STALL=99;local np=nav.path_to;local n=0;nav.path_to=function(t) return P(25,function() L("NAV to slow");return true,{} end) end
+do local STq=require("step");STq.STALL=99;require("idle").IDLE=999;local np=nav.path_to;local n=0;nav.path_to=function(t) return P(25,function() L("NAV to slow");return true,{} end) end
  AT="hunt";LOG={};PLAN=function() n=n+1;if n==1 then return true,{seconds=200,legs={}} end;return true,{seconds=30,legs={}} end
- require("quests").travel({ns=10,ew=10},"the far place");pump(90);ok(has("a quicker way from here") and has("You are at the far place"),"planned again partway, as turning round does: a much quicker way is taken");STq.STALL=15
+ require("quests").travel({ns=10,ew=10},"the far place");pump(90);ok(has("a quicker way from here") and has("You are at the far place"),"planned again partway, as turning round does: a much quicker way is taken");STq.STALL=15;require("idle").IDLE=30
  nav.path_to=np;PLAN=nil end
 do local oal=game.player.allegiance
  game.player.allegiance={name="Night Watch",members=42,followers=3,rank=4,monarch={id=1,name="Kingpin",online=true,level=275,rank=9,loyalty=300,leadership=310,passed_up=5e9},
@@ -4279,11 +4296,12 @@ game.inventory.items,act=oi,oa end
 -- one that lets go by itself isn't; and a dropped one that wakes does nothing more.
 do local IWx,QS9,C9=require("idle"),require("qscript"),require("core");local orun,obusy,ov,ofw,ospot=QS9.running,IWx.busy,C9.vitals_hold,game.world.first,QS9.step_spot
  C9.vitals_hold=function() end;game.world.first=function() return nil end;QS9.step_spot=nil;QS9.running="Tusk: Tusker Redeemer Tusk";C9.job=nil
+ local Ah,ohome=require("anchor"),require("anchor").home;Ah.home=function() return game.player.position end;ok(IWx.waiting()==nil,"a quest stuck by your hunting spot isn't waiting on respawns");QS9.running=nil;ok(IWx.waiting()~=nil,"hunting there is");QS9.running="Tusk: Tusker Redeemer Tusk"
  local never={state="pending"};local typed,oc=0,chat.command;chat.command=function() typed=typed+1 end
  local r9;task.spawn(function() r9={C9.run("quest script: Tusker Redeemer",function() pawait(never);C9.type("/mp");return "hold" end)} end)
  pump(2);ok(C9.job=="quest script: Tusker Redeemer" and r9==nil,"a job waiting: still the job")
  pump(90);ok(C9.job==nil and r9 and r9[1]==true,"given up and still holding on: dropped, the loop goes on: "..tostring(C9.job))
- never.state="completed";if never.co then task.after(0,function() local c=never.co;coroutine.resume(c) end) end;pump(5);ok(typed==0,"a dropped job that wakes does nothing more: "..typed)
+ never.state="completed";if never.co then task.after(0,function() local c=never.co;coroutine.resume(c) end) end;pump(5);ok(typed==0,"a dropped job that wakes does nothing more: "..typed);Ah.home=ohome
  QS9.running,QS9.give_up=nil,nil;IWx.busy=function() end
  local n2={state="pending"};r9=nil;LOG={};task.spawn(function() r9={C9.run("a test",function() pawait(n2) end)} end);pump(1);C9.cancel("you");pump(5);local early=C9.job;pump(6);ok(early=="a test" and C9.job==nil and r9~=nil and C9.cancelled==false,"Cancel: a job that never lets go is dropped after 8 seconds")
  r9=nil;LOG={};task.spawn(function() r9={C9.run("a test",function() C9.wait_for(function() return C9.cancelled end,60) end)} end);pump(1);C9.cancel("you");pump(2);ok(r9~=nil and C9.job==nil and not has("stuck fast"),"Cancel: one that lets go by itself just ends")
@@ -4328,7 +4346,7 @@ ok(not has("nothing has happened") and os.time()-r9.last>=600-CO9.AGAIN-1 and os
 C9.tank.mode="stopped";hunts,backs,fin=0,0,nil;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(200);ok(fin and backs==1 and hunts==0,"standing about before it: back there, not hunting")
 C9.tank.mode="hunting";QS9.monster_like=function() return {name="Minik Ra T'thuunixis",id=1} end;fin,LOG=nil,{};local w=CO9.watch(r9);QS9.current_step={op="clear",a="T'thuunixis"};pump(400);ok(w.why==nil and w.on,"it's on: no false alarm however long the fight");w.on=false;QS9.monster_like=oml;QS9.current_step=nil;pump(5)
 QS9.run=function(sc) QS9.running="x";local ok1=C9.run("quest script: stuck",function() pawait({state="pending"}) end);QS9.running,QS9.stopping=nil,false;return false end
-fin,LOG,backs=nil,{},0;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(230);ok(fin and backs==1 and has("false alarm (nothing happened there"),"stuck at anything else: dropped, and back: "..backs);QS9.run=orun;C9.job=nil
+require("idle").IDLE=999;fin,LOG,backs=nil,{},0;task.spawn(function() CO9.answer(r9,"heard");fin=true end);pump(230);require("idle").IDLE=30;ok(fin and backs==1 and has("false alarm (nothing happened there"),"stuck at anything else: dropped, and back: "..backs);QS9.run=orun;C9.job=nil
 local hit,fights,rounds=true,0,0;QS9.struck_lately=function() return hit end;QS9.down_once=function(at,there) rounds=rounds+1;if there() and hit then return false end;AT9.done=true;return true end
 local ofoe=QS9.foe_at_hand;local asked={};T9.ask=function(_,a) asked[#asked+1]=a and a.what;if a and a.what=="hunt" then fights=fights+1;hit=false end return true,{} end
 QS9.foe_at_hand=function() return hit and {id=5} or nil end

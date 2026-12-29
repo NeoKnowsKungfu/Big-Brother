@@ -114,6 +114,10 @@ function IW.waiting()
 		end
 		return nil
 	end
+	-- (Your hunting spot is for hunting: a job or a quest's step stuck near it isn't waiting on respawns, and was never dropped.)
+	if C.job ~= nil or (QS.running ~= nil and not QS.hunting) then
+		return nil
+	end
 	local A = require("anchor")
 	if A.home() ~= nil then
 		local d = dist(A.home(), p)
