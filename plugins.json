@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.4",
+      "version": "3.8.5",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.4.zip",
-      "sha256": "3299e85cff8823acb200ce753882cc52319145d2e858ffcdf7ef3bb16b587251",
-      "notes": "3.8.4: the time to your next level past 275, monsters learned from Monsters Around Me, the Trade Browser, Server Lists",
+      "zip": "com.cyberchrist.bigbrother-3.8.5.zip",
+      "sha256": "ae61729fbc0b0d3eed413fb25f4cdeab80d6b1ace102c11a9c2ade6eef1276b8",
+      "notes": "3.8.5: Never Loot keeps your picks, shows what your loot file says, and has the tinkering cantrips. Update Tank too (0.4.3).",
       "released": "2026-12-29"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.2.zip",
-      "sha256": "bc57da1ddfa316a6b7ef1576dc57ed4887986da196b8a726c8a67199e63591e2",
-      "notes": "3.8.4: the time to your next level past 275, monsters learned from Monsters Around Me, the Trade Browser, Server Lists",
+      "zip": "com.cyberchrist.tank-0.4.3.zip",
+      "sha256": "7e83440f50df667649f2368b51110bd4f27aad0ffd4d2043ea56c4bc16137c9d",
+      "notes": "3.8.5: Never Loot keeps your picks, shows what your loot file says, and has the tinkering cantrips. Update Tank too (0.4.3).",
       "released": "2026-12-29"
     }
   ]
