@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.7",
+      "version": "3.8.8",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.7.zip",
-      "sha256": "567d33e8a4e0dcfa132ac1b961240e0535b15d1b9815789eaf2b2c2b8eb4eaff",
-      "notes": "3.8.7: 18 more dailies; Tou-Tou, Frozen Valley, Hoshino and Neftet kill tasks done on one trip each.",
+      "zip": "com.cyberchrist.bigbrother-3.8.8.zip",
+      "sha256": "452f01b853af836ead9d2fceb50b307e2f538a87c4e413e7811f6ac2fddcd622",
+      "notes": "3.8.8: pick a loop's quests from a list; the four places' kill tasks as a loop; Find in Dailies.",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.4.zip",
       "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.8.7: 18 more dailies; Tou-Tou, Frozen Valley, Hoshino and Neftet kill tasks done on one trip each.",
+      "notes": "3.8.8: pick a loop's quests from a list; the four places' kill tasks as a loop; Find in Dailies.",
       "released": "2026-12-29"
     }
   ]
