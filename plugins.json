@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.2-beta.16",
+      "version": "3.8.2-beta.17",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.16.zip",
-      "sha256": "8628232b30657029c772731d2c7d697e8fb0211f6d5abd568a43da160d5eb33f",
-      "notes": "Fixed: standing in a dungeon being hit with Tank paused, where Pyreal has no way planned (Tusker Abode). FO's body search too.",
+      "zip": "com.cyberchrist.bigbrother-3.8.2-beta.17.zip",
+      "sha256": "2c8f749d3f850e329ec06fe4efe5baf2f9e3a5965ce2ea5eb23b7d7f6421a43a",
+      "notes": "Cancel All, Stop Loop and Pause always let go now. Fixed: standing in a dungeon being hit with Tank paused (Tusker Abode).",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.2-beta.6.zip",
       "sha256": "132ca61be7fea9f8de1c851e1a78865916737c6d56642203fe0f5497287774b3",
-      "notes": "Fixed: standing in a dungeon being hit with Tank paused, where Pyreal has no way planned (Tusker Abode). FO's body search too.",
+      "notes": "Cancel All, Stop Loop and Pause always let go now. Fixed: standing in a dungeon being hit with Tank paused (Tusker Abode).",
       "released": "2026-12-29"
     }
   ]
