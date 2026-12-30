@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,10 +33,10 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.0.zip",
-      "sha256": "d0f8585e60b369c0f53b22942a3a21243d1fd73541e7bd5cb12cc3f16216a61c",
-      "notes": "3.9.0: stops beside NPCs instead of running into them; callouts say why they weren't answered.",
-      "released": "2026-12-29"
+      "zip": "com.cyberchrist.bigbrother-3.9.1.zip",
+      "sha256": "0a22d389af4cfc7e4feb4b3d6e3924a6ff7a8940daf84cabc7620a070c6ec0da",
+      "notes": "3.9.1: goes back to a quest after dying on it; talks to each NPC of the same name.",
+      "released": "2026-12-30"
     },
     {
       "id": "com.cyberchrist.tank",
@@ -67,8 +67,8 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.4.zip",
       "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.9.0: stops beside NPCs instead of running into them; callouts say why they weren't answered.",
-      "released": "2026-12-29"
+      "notes": "3.9.1: goes back to a quest after dying on it; talks to each NPC of the same name.",
+      "released": "2026-12-30"
     }
   ]
 }
