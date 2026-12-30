@@ -1109,6 +1109,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
   a quest so a loop knows when it's ready. A `portal` step
   can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
+- **Dying on a quest**: a quest script, a daily with one, or a quest in a loop is gone back to. Big Brother heals, casts
+  the buffs you lost, travels to the step it was on and carries on. **Go back to a quest after dying on it, at most**
+  (Quests tab, Settings) sets how many times a run, 0 for never. It needs **When you die** set to keep hunting, and the
+  deaths that stop a hunt (Hunt tab) stop this too. A callout goes back to hunting instead.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Once its daily is done, it isn't answered again until

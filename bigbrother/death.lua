@@ -491,6 +491,16 @@ function D.died()
 		end)
 		return
 	end
+	local again = okq and not spiral and QSd.goes_back()
+	local quest, nth, of = okq and QSd.running, 0, 0
+	if again then
+		QSd.fall()
+		D.holding = true
+		nth, of = QSd.backs, QSd.back_tries()
+	elseif spiral and okq and QSd.running ~= nil then
+		pcall(function() require("society").stop_all("you died") end)
+		QSd.stop()
+	end
 	if C.death_keeps_hunting(how) and (questing or spiral) then
 		T.ask("bb_do", { what = "stop" })
 		if spiral then
@@ -509,6 +519,10 @@ function D.died()
 		if owed then
 			why = "You died on the callout. Going back to hunting."
 		end
+		if again then
+			owed = true
+			why = string.format("You died. Going back to %s once you're up, healed and buffed (%d of %d).", tostring(quest), nth, of)
+		end
 		D.stopped_why = not owed and why or nil
 		D.holding = true
 		C.spawn("death", function()
@@ -517,7 +531,7 @@ function D.died()
 				-- (Tank, back to life, would go back on its own: stopped again. Said again too, now you can see it.)
 				T.ask("bb_do", { what = "stop" })
 				pcall(function() ui.toast(why, 10) end)
-				report(owed and "died on a callout, and went back to hunting" or questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
+				report(again and "died during a quest, and went back to it" or owed and "died on a callout, and went back to hunting" or questing and "died during a quest; hunting stopped where you came back" or "died %d times in %d minutes; hunting stopped", #kept, math.floor(D.SPIRAL_SECS / 60))
 			end
 			D.holding = nil
 		end)

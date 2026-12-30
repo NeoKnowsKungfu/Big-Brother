@@ -171,6 +171,8 @@ function K.mark_bad(p)
 	end
 end
 local function bad_near(c)
+	-- (Asked for each of many spots in a row, against up to 200 marks.)
+	C.breathe(3)
 	local now = os.time()
 	for _, b in ipairs(bad_list()) do
 		if now - b.at < BAD_FOR and level(c, b) and dist(c, b) < BAD_ROOM then

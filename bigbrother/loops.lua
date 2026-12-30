@@ -600,7 +600,8 @@ function L.run_body(lp, why, was_mode, from)
 		elseif how ~= "waiting" and how ~= "off" then
 			skipped[#skipped + 1] = name .. " (" .. tostring(it) .. ")"
 		end
-		local died = C.died_at ~= nil and C.died_at >= item_began
+		-- (Gone back to after it: how that went counts, not the death.)
+		local died = QS.went_back ~= true and C.died_at ~= nil and C.died_at >= item_began
 		-- Learned from: how long it took, and how it ended (not when it was on its timer, or stopped).
 		if how == "script" or how == "daily" then
 			if not (L.stop_asked or C.cancelled) or ok then

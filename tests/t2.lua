@@ -4665,5 +4665,36 @@ QS.run=function() task.sleep(1000);return true end;task.spawn(function() CO.answ
 fire("ui.selected",{id="cl_list",rows={1}});for i,r in ipairs(CO.cfg().rules) do if r==b then fire("ui.selected",{id="cl_list",rows={i}}) end end;click("cl_undone");ok(b.done_at==nil,"the button does it")
 CO.changed=true;pump(60);local seen;for _,r in ipairs(N("cl_list").rows) do if r[2]=="FO down" then seen=r[5].text end end;ok(seen and seen:find("ready in",1,true),"the list shows it: "..tostring(seen))
 QS.run,CO.go_back=orun,ogb;CO.not_done(fo);C.S.callouts=oc;CO.busy=nil;CO.changed=true end
+-- 30 Dec 00:21: died on the Tou-Tou kill tasks and never went back; and one Royal Guard asked for all four.
+do local QS,D,T,L=require("qscript"),require("death"),require("tank"),require("loops");QS.load()
+local sc=QS.find("Tou-Tou kill tasks");local g={};for i,s in ipairs(sc.steps) do if s.op=="talk" and s.a=="Royal Guard" then g[#g+1]=i end end
+local WH=require("where");local opk=WH.person_known;WH.person_known=function(n) return {cell=0xF559003D,x=1,y=1,z=20} end
+local seen,n={},0;for k=1,4 do local at=QS.with_places(sc,g[k],sc.steps[g[k]]).at;if not seen[at.x.."/"..at.y] then seen[at.x.."/"..at.y]=true;n=n+1 end end
+ok(#g==8 and n==4,"four Royal Guards, four places: "..n)
+local one={name="x",steps={{op="talk",a="Lone Guard",at={cell=0xF559003D,x=9,y=9,z=20},line="talk Lone Guard"}}};ok(QS.with_places(one,1,one.steps[1]).at.x==1,"one of his name: where he was last seen, as before");WH.person_known=opk
+-- The way back.
+local function S(op,at) return {op=op,a="Z",at=at,line=op.." Z"} end;local P1={cell=0xF559003D,x=9,y=9,z=20}
+ok(QS.back_at({name="q",steps={S("talk",P1),S("recall"),S("portal"),S("kill",P1)}},4)==4,"a fight that says where: straight to it")
+local obp=QS.best_place;QS.best_place=function() return nil end
+ok(QS.back_at({name="q",steps={S("talk",P1),S("recall"),S("portal"),S("clear")}},4)==2,"one that doesn't: by its recall and portal again")
+ok(QS.back_at({name="q",steps={S("talk",P1),S("clear")}},2)==nil,"no way known: never hunted at the lifestone");ok(QS.back_at({name="q",steps={S("clear"),S("give")}},2)==2,"a hand-in: to him")
+QS.best_place=obp
+-- Dying on a step: up, ready, the step again; what was done stays done.
+local omr,okh,oh,och,oba=D.make_ready,C.S.death,D.holding,QS.with_places,QS.back_at;local ready=0;D.make_ready=function() ready=ready+1;return true end
+C.S.death=C.DEATH_KEEP;C.S.death_limit=0;QS.with_places=function(_,_,s) return s end;C.job=nil
+local oDO=QS.DO.wait;local calls,deaths=0,1
+local function die() C.died_at=os.clock();D.recent={};fire("character.death",{}) end
+QS.DO.wait=function(s) calls=calls+1;if calls<=deaths then now=now+20;die();local t=os.clock()+30;while not QS.stopping and os.clock()<t do task.sleep(500) end;return false,"stopped" end;return true end
+local q={name="Zz death test",steps={{op="wait",a="1",line="wait 1"},{op="wait",a="2",line="wait 2"}}}
+local r;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,40 do pump(3) end
+ok(r==true and calls==3 and ready==1 and QS.went_back and has("Zz death test is done"),"died once: back to it, and done: calls="..calls.." ready="..ready.." r="..tostring(r).." "..table.concat(LOG," | "):sub(1,400))
+ok(has("going back to") and not has("hunting stops where"),"and said so, not that it stopped")
+calls,deaths,r,ready=0,99,nil,0;C.S.qs_backs=2;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,110 do pump(3) end
+ok(r==false and ready==2 and QS.running==nil,"only so many times: ready="..ready.." calls="..calls.." running="..tostring(QS.running))
+calls,deaths,r,ready=0,99,nil,0;C.S.qs_backs=0;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,12 do pump(3) end;ok(QS.fell==nil and ready==0 and has("hunting stops where you come back"),"0: as before, it ends there");QS.stop();for _=1,20 do pump(3) end
+calls,r,ready=0,nil,0;C.S.qs_backs=3;D.make_ready=function() ready=ready+1;QS.stop();return true end;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,40 do pump(3) end
+ok(r==false and ready==1 and QS.running==nil,"Cancel while getting ready stops it: ready="..ready)
+D.make_ready=function() return true end;C.S.death=C.DEATH_STOP;ok(not QS.goes_back(),"set to stop when you die: not gone back to")
+QS.DO.wait,D.make_ready,C.S.death,QS.with_places=oDO,omr,okh,och;C.S.qs_backs,C.S.death_limit=nil,nil;D.recent={};D.holding=oh;C.died_at=nil;QS.went_back=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

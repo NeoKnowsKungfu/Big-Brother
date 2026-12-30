@@ -1,3 +1,7 @@
+# 3.9.1: back to a quest after dying on it (Big Brother 3.9.1, Tank 0.4.4)
+- Dying during a quest, a kill task run or a loop no longer ends it. Big Brother heals, casts any buffs you lost, goes back to the step it was on and carries on. Kill tasks already done stay done.
+- Quests, Settings: "Go back to a quest after dying on it, at most": 3 times to start with, 0 for never. It needs When you die set to keep hunting, and 5 deaths in 10 minutes still stop it.
+- Several NPCs of one name (Tou-Tou's Royal Guards) are each talked to. It asked the same one again and again, so only 2 of the 6 tasks were given.
 # 3.9.0: no more running at NPCs; callouts say why they weren't answered (Big Brother 3.9.0, Tank 0.4.4)
 - Walking up to an NPC or vendor stops about 2 m short of them. When a portal led to them (Edric Thane), it ran on into them for a while before talking.
 - Callouts: the list has a "Ready?" column: "Ready", or when it was done and when it's ready again. It showed only the time it was last tried.

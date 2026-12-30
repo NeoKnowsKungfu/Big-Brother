@@ -2595,7 +2595,14 @@ function DO.tasks(s)
 			left_out[#left_out + 1] = t.a
 		end
 	end
-	if #left_out == #list then
+	-- (Done before a death broke the step off: they stay done.)
+	local kept = QS.tasks_kept ~= nil and QS.tasks_kept.line == s.line and QS.tasks_kept.done or {}
+	for _, t in ipairs(list) do
+		if kept[t.a] then
+			t.done, t.out = true, nil
+		end
+	end
+	if #left_out == #list and next(kept) == nil then
 		return false, "every one of these tasks is on its timer"
 	end
 	local T0 = { list = list, began = os.clock() }
@@ -2690,9 +2697,12 @@ function DO.tasks(s)
 	HO.done(claim)
 	QS.hunting = false
 	local done = 0
+	local keep = { line = s.line, done = {} }
 	for _, t in ipairs(list) do
 		done = done + (t.done and 1 or 0)
+		keep.done[t.a] = t.done or nil
 	end
+	QS.tasks_kept = QS.fell and keep or nil
 	if QS.stopping or done == 0 then
 		return false, why or QS.give_up or (QS.stopping and "stopped" or "none of them was yours to do")
 	end
@@ -3027,6 +3037,22 @@ local function copy(s)
 	end
 	return r
 end
+function QS.namesakes(sc, s)
+	local function who(st)
+		return st.op == "talk" and st.a or st.op == "give" and st.b or nil
+	end
+	local name, at = who(s), s.at
+	if name == nil or at == nil or at.cell == nil then
+		return false
+	end
+	for _, st in ipairs(sc.steps or {}) do
+		local o = st.at
+		if who(st) == name and o ~= nil and o.cell ~= nil and (o.cell ~= at.cell or o.x ~= at.x or o.y ~= at.y) then
+			return true
+		end
+	end
+	return false
+end
 function QS.with_places(sc, i, s, keys)
 	local WH = require("where")
 	-- (A spot inside, by coordinates: the step's own, where a person of that name may stand outside too.)
@@ -3045,6 +3071,11 @@ function QS.with_places(sc, i, s, keys)
 			end
 		end
 		return found
+	end
+	-- (Several of one name, each at a place of his own in these steps: that's where he is. 30 Dec 00:21: once one Royal
+	-- Guard was met, where he stood was taken for all four, and he was asked four times.)
+	if (s.op == "talk" or s.op == "give") and QS.namesakes(sc, s) then
+		return s
 	end
 	local out = s
 	local function set(field, v)
@@ -3142,6 +3173,95 @@ end
 
 -- `from`, `upto`: steps from..upto-1 only (Do All runs every script's first step, then their middles, then their
 -- hand-ins). Nil: from where the script was left, to its end.
+-- After a death on a quest script: back to it, instead of the script ending there. (30 Dec 00:21: died on the Tou-Tou
+-- kill tasks, and that was that.) So many times a run (Quests, Settings; 0: never), and only where dying is set to keep
+-- hunting; not on a callout (back to hunting from those) nor in a group boss's arena (uber.lua goes back in itself).
+QS.BACKS = 3
+function QS.back_tries()
+	return math.max(0, math.floor(tonumber(C.S.qs_backs) or QS.BACKS))
+end
+function QS.goes_back()
+	return QS.running ~= nil and not (QS.stopping and not QS.fell) and C.death_keeps_hunting(C.S.death) and (QS.backs or 0) < QS.back_tries()
+		and require("callouts").busy == nil and not (QS.current_step ~= nil and QS.current_step.op == "boss")
+end
+-- Said by death.lua as you die: the step under way ends, as when it's stopped.
+function QS.fall()
+	QS.backs = (QS.backs or 0) + 1
+	QS.fell, QS.stopping = true, true
+	QS.end_patrol()
+end
+-- Up again, healed, the buffs that are gone cast. Answers true, or false and why not.
+function QS.rise(sc)
+	local D = require("death")
+	QS.rising, QS.hunting = true, false
+	local function up()
+		return C.alive() and C.in_world() and not C.in_portal_space() and D.holding ~= true and C.job == nil
+	end
+	local good, no = false, "you died"
+	while QS.fell do
+		QS.fell, QS.stopping = nil, false
+		local n = QS.backs
+		-- (Dead still, for a moment.)
+		task.sleep(3000)
+		C.wait_for(function() return up() or QS.stopping or QS.fell end, 120)
+		if QS.stopping and not QS.fell then
+			no = "stopped"
+			break
+		elseif not QS.fell then
+			if not up() then
+				no = "you died, and didn't come back to life in two minutes"
+				break
+			end
+			pcall(function() require("idle").progress("getting ready after a death") end)
+			tell("%s: you died. Healing, casting any buffs you lost, and going back to it (%d of %d).", sc.name, n, QS.back_tries())
+			local set, unready = D.make_ready()
+			if QS.fell then
+				-- (Killed again meanwhile: up again, while there are tries left.)
+			elseif QS.stopping then
+				no = "stopped"
+			elseif not C.alive() then
+				no = "you died again"
+			else
+				if not set then
+					C.info("Quests: going back as you are: %s.", tostring(unready))
+				end
+				require("tank").ask("bb_do", { what = "monitor" })
+				good = true
+			end
+		end
+	end
+	QS.rising = false
+	return good, no
+end
+-- The step to go on from, from step `i` on: that one, when it says where it is; for a fight or a pick-up that doesn't,
+-- the way there again, from the first of the portals, recalls and walks before it. Nil and why, with none known: a
+-- lifestone is no place to hunt.
+local GETS_THERE = { portal = true, recall = true, go = true, use = true, follow = true, enter = true }
+local AT_A_PLACE = { kill = true, collect = true, task = true, tasks = true, loot = true, grab = true, pickup = true, clear = true, search = true,
+	use = true, useon = true, follow = true }
+function QS.back_at(sc, i)
+	local s = sc.steps[i] ~= nil and resolve(sc, sc.steps[i]) or nil
+	if s == nil or not AT_A_PLACE[s.op] then
+		return i
+	end
+	s = QS.with_places(sc, i, s)
+	if s.at ~= nil or s.round ~= nil and #s.round > 0 then
+		return i
+	end
+	for j = i - 1, 1, -1 do
+		local p = sc.steps[j]
+		if GETS_THERE[p.op] then
+			while j > 1 and GETS_THERE[sc.steps[j - 1].op] do
+				j = j - 1
+			end
+			return j
+		elseif p.at ~= nil and AT_A_PLACE[p.op] then
+			return j
+		end
+	end
+	return nil, "you died, and the way back to it isn't known"
+end
+
 function QS.run(sc, from, upto)
 	if QS.running ~= nil then
 		tell("%s is running; Cancel stops it.", QS.running)
@@ -3182,7 +3302,7 @@ function QS.run(sc, from, upto)
 	C.spawn("quest script guard", function()
 		while QS.running == mine do
 			task.sleep(1000)
-			if QS.running == mine and not QS.stopping and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
+			if QS.running == mine and not QS.stopping and not QS.rising and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
 				fight("attacked during a step")
 			end
 		end
@@ -3200,6 +3320,10 @@ function QS.run(sc, from, upto)
 	local i = from or at_of(sc.name)
 	if i > #sc.steps then
 		i = 1
+	end
+	QS.fell, QS.backs, QS.went_back, QS.rising = nil, 0, nil, false
+	if i == 1 then
+		QS.tasks_kept = nil
 	end
 	local last = math.min(#sc.steps, (upto or (#sc.steps + 1)) - 1)
 	tell("%s, from step %d of %d.", sc.name, i, #sc.steps)
@@ -3249,9 +3373,37 @@ function QS.run(sc, from, upto)
 			end
 		end
 		s = s or sc.steps[i]
-		if not ok and s.try and C.alive() and not QS.stopping and not C.cancelled then
+		-- You died on it: up, healed and buffed, and back to it.
+		local again = nil
+		if QS.fell then
+			local ready, no = QS.rise(sc, s)
+			if ready then
+				again, no = QS.back_at(sc, ok and i + 1 or i)
+			end
+			if again == nil then
+				QS.went_back = nil
+				if not QS.stopping then
+					QS.last_fail = no or "you died"
+					tell("%s stopped at step %d (%s): %s. Run it again to carry on from there.", sc.name, i, s.line, QS.last_fail)
+					break
+				end
+			else
+				ins = {}
+				QS.went_back = true
+				if again > last then
+					i = again
+					set_at(sc.name, i)
+					break
+				end
+				set_at(sc.name, ok and i + 1 or i)
+			end
+		end
+		if again == nil and not ok and s.try and C.alive() and not QS.stopping and not C.cancelled then
 			say("%s: nothing done at step %d (%s); on to the next.", sc.name, i, tostring(why))
 			ok = true
+		end
+		if again ~= nil and not QS.stopping then
+			ok, i = true, again - 1
 		end
 		if QS.stopping or C.cancelled then
 			tell("%s stopped at step %d (%s). Run it again to carry on from there.", sc.name, i, s.line)
@@ -3263,7 +3415,9 @@ function QS.run(sc, from, upto)
 			break
 		end
 		i = i + 1
-		set_at(sc.name, i)
+		if again == nil then
+			set_at(sc.name, i)
+		end
 	end
 	QS.reached = i
 	if i > #sc.steps then
@@ -3282,7 +3436,7 @@ function QS.run(sc, from, upto)
 	if was_stopped and not QS.keep_monitor then
 		pcall(function() require("tank").act("stop") end)
 	end
-	QS.running, QS.stopping = nil, false
+	QS.running, QS.stopping, QS.fell, QS.rising = nil, false, nil, false
 	QS.changed = true
 	return done
 end
@@ -3309,6 +3463,7 @@ function QS.end_patrol()
 end
 function QS.stop()
 	if QS.running ~= nil then
+		QS.fell = nil
 		QS.stopping = true
 		QS.end_patrol()
 	end

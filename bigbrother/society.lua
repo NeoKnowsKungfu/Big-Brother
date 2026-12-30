@@ -720,9 +720,13 @@ function SO.stop_all(why)
 	end
 end
 C.on("character.death", function()
+	-- (One that's gone back to after a death goes on: qscript.lua; death.lua says when it isn't.)
+	local QSd = require("qscript")
+	if QSd.fell or QSd.goes_back() then
+		return
+	end
 	SO.stop_all("you died")
 	-- (Not a group's boss: dying in his arena is part of it, and its own step goes back in while it's open.)
-	local QSd = require("qscript")
 	if QSd.running ~= nil and QSd.current_step ~= nil and QSd.current_step.op == "boss" then
 		return
 	end
