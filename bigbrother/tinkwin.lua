@@ -37,11 +37,23 @@ function W.salvage_rows()
 		if want == nil or want[e.on] then
 			local chance = "-"
 			if e.skill ~= "" and e.on ~= "none" then
-				chance = pct((TK.chance(you[e.skill] or 0, e.mat, 6, 10, 0, e.imbue ~= nil, you.lum, you.smith)))
+				-- (A trinket's: its minor and moderate, which go as a tinker does.)
+				chance = pct((TK.chance(you[e.skill] or 0, e.mat, 6, 10, 0, e.imbue ~= nil and e.on ~= "trinket", you.lum, you.smith)))
 			end
 			rows[#rows + 1] = { e.name .. (e.conquest and " *" or ""), e.skill ~= "" and e.skill or "-", ON_WORDS[e.on] or e.on, e.does, chance }
 			W.salv_shown[#rows] = e
 		end
+	end
+	return rows
+end
+
+-- The Trinkets page: each material, what it gives at each size, and your chance.
+W.trink_w = 6
+function W.trinket_rows()
+	local you, rows = TK.you(), {}
+	for i, t in ipairs(TK.TRINKET) do
+		local easy, hard = TK.trinket_chance(t[1], "minor", you, W.trink_w, TK.bag_w), TK.trinket_chance(t[1], "major", you, W.trink_w, TK.bag_w)
+		rows[i] = { t[1], t[2], t[3], t[4], t[5], pct(easy), pct(hard) }
 	end
 	return rows
 end
@@ -156,6 +168,7 @@ function W.refresh()
 		return
 	end
 	node("tk_salvage").rows = W.salvage_rows()
+	node("tk_trink").rows = W.trinket_rows()
 	node("tk_plan").rows = W.plan_rows()
 	node("tk_shop").rows = W.shop_rows()
 	node("tk_gear").rows = W.gear_rows()
@@ -195,6 +208,15 @@ function W.open()
 	local rules = { title = "How It Works" }
 	for _, r in ipairs(TK.RULES) do
 		rules[#rules + 1] = ui.label{ text = r, color = DIM }
+	end
+	local trinkets = { title = "Trinkets",
+		ui.label{ text = "What a material adds to a trinket (compass, goggles, mechanical scarab, puzzle box, pocket watch, top).", color = ACCENT },
+		ui.row{ C.ui_number{ id = "tk_trink_w", text = "The trinket's workmanship", value = W.trink_w, min = 1, max = 10, step = 1 },
+			ui.label{ text = "Your bags' workmanship is the one on Plan a Piece.", color = DIM, grow = 1 } },
+		ui.list{ id = "tk_trink", columns = { { title = "Salvage", width = 14 }, { title = "Gives", width = 28 }, { title = "Minor", grow = 1 }, { title = "Moderate", width = 10 },
+			{ title = "Major", width = 8 }, { title = "Minor, Mod. chance", width = 20 }, { title = "Major chance", width = 14 } }, rows = {}, height = 7 } }
+	for _, r in ipairs(TK.TRINKET_RULES) do
+		trinkets[#trinkets + 1] = ui.label{ text = r, color = DIM }
 	end
 	win = C.ui_window{ id = "tinker", title = "Tinkering Guide", width = 132, height = 46, resizable = true,
 		ui.label{ id = "tk_you", text = "", color = ACCENT },
@@ -239,7 +261,7 @@ function W.open()
 					ui.label{ text = "Which of what you wear (and what's in your packs, once read) is worth tinkering. Lower workmanship is easier to tinker.", color = DIM, grow = 1 } },
 				ui.list{ id = "tk_gear", columns = { { title = "Piece", width = 26 }, { title = "Kind", width = 8 }, { title = "Work", width = 5 },
 					{ title = "Tinkers", width = 8 }, { title = "Imbued", width = 7 }, { title = "OD", width = 5 }, { title = "Verdict", width = 15 }, { title = "Why", grow = 1 } }, rows = {}, height = 14 } },
-			ui.group(rules) },
+			ui.group(trinkets), ui.group(rules) },
 	}
 	win:show()
 	W.changed = true
@@ -388,6 +410,8 @@ function W.change(e)
 		W.picked = tonumber(string.match(tostring(e.value or ""), "^(%d+)%.")) or 1
 	elseif e.id == "tk_bag" then
 		TK.bag_w = tonumber(e.value) or TK.bag_w
+	elseif e.id == "tk_trink_w" then
+		W.trink_w = tonumber(e.value) or 6
 	elseif e.id == "tk_stop" then
 		TK.stop = tonumber(e.value) or TK.stop
 	elseif e.id == "tk_auto" then

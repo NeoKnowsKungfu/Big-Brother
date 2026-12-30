@@ -894,6 +894,10 @@ Five tabs of their own:
 
 - **Salvage:** every kind of salvage, what it does, which skill applies it, what it goes on and whether it's an
   imbue. Filter by Armor, Weapons, Casters, Jewelry or Imbues.
+- **Trinkets:** what the six trinket materials add at minor, moderate and major (Diamond damage, Gromnie Hide damage
+  reduction, Ruby health, Amber stamina, Sapphire mana, Pyreal experience), the steps with an Item Tinkering
+  Armature, who sells the armatures, the limits and your chance. A guide only: you apply it yourself. The rules are
+  retail's, not yet confirmed on Conquest.
 - **Plan a Piece:** pick something you wear and press **Plan It**. Not worn? Select it in the game (in your
   pack, in a trade window, on the ground) and press **Plan Selected Item**, or press **Read My Packs** to list
   every weapon, wand and armor in your packs (they show in Your Gear too). Each step shows the salvage, what it does and

@@ -4863,5 +4863,13 @@ local all="";for n,t in pairs(F) do if n:find("longlog/.-part") then all=all..t 
 ok(all:find("BB kept one",1,true) and all:find("game Helsing gives you",1,true) and all:find("state level",1,true),"long log: what was said, the game's lines, how you are: "..all:sub(1,600));ok(not all:find("says hi",1,true) and not all:find("Tell:",1,true) and not all:find("Hell Bovines! You",1,true),"long log: not what players say, nor each kill")
 local names,er;local odt=os.date;os.date=function(f,t) return t~=nil and "2000-01-01 00:00:00" or odt(f) end;task.spawn(function() local g;g,names=pcall(LL.export,"Me","x") end);pump(12);os.date=odt;ok(type(names)=="table" and #names==1 and F[names[1]]:find("kept one",1,true),"long log: the last day in one file for Collect Logs")
 fire("ui.changed",{id="long_log",value=false});pump(5);LL.buffer={};C.say("after");ok(#LL.buffer==0,"long log: off again");files.data,files.save_data=od,osv end
+-- 30 Dec 08:16: trinkets in the Tinkering Guide.
+do local TK,W=require("tinker"),require("tinkwin");local you={["Item Tinkering"]=400,lum=0,smith=1}
+local mi,ma=TK.trinket_chance("Diamond","minor",you,6,10),TK.trinket_chance("Diamond","major",you,6,10)
+ok(mi>0.9 and math.abs(ma-(mi/3+0.05))<1e-9 and ma<0.39,"trinkets: a minor as a tinker, a major as an imbue: "..mi.." "..ma)
+for _,t in ipairs(TK.TRINKET) do ok(TK.salvage(t[1])~=nil and TK.salvage(t[1]).on=="trinket","trinkets: "..t[1].." is known") end
+W.open();W.changed=true;pump(12);local t=WIN.tinker.tk_trink;ok(t~=nil and #t.rows==6 and t.rows[1][5]=="+3","trinkets: the page is filled")
+fire("ui.changed",{window="tinker",id="tk_trink_w",value=1});pump(12);local lo=W.trinket_rows()[1][7];fire("ui.changed",{window="tinker",id="tk_trink_w",value=10});pump(12);local hi=W.trinket_rows()[1][7]
+ok(W.trink_w==10 and tonumber(lo:match("%d+"))>=tonumber(hi:match("%d+")),"trinkets: its workmanship counts: "..lo.." "..hi) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

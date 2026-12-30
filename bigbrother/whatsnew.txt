@@ -1,3 +1,6 @@
+# 3.9.9: trinkets in the Tinkering Guide (Big Brother 3.9.9, Tank 0.4.6)
+- Progression, Tinkering, new page "Trinkets": what each of the six materials adds at minor, moderate and major, the steps, where the armatures are sold, the limits, and your chance.
+- Their chance on the Salvage page is right now: minor and moderate go as a tinker, up to 100%. All were shown as imbues, a third of that; only a major is one.
 # 3.9.8: Uber Bellas's portal, and a long log for overnight runs (Big Brother 3.9.8, Tank 0.4.6)
 - Uber Bellas: the portal by Ambassador Fehyin is taken whatever it's called. One named "Portal to ...", or one already in your learned portals, was passed over, and you stood there.
 - It goes straight into the portal, and notices when you got in some other way.

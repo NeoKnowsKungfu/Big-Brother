@@ -97,12 +97,12 @@ TK.SALVAGE = {
 	{ M.Hematite, "Hematite", MI, "jewelry", "Imbue: Warrior's Vitality", "jewel" },
 	{ M.Malachite, "Malachite", MI, "jewelry", "Imbue: Warrior's Vigor", "jewel" },
 	-- Trinkets (Item Tinkering armatures)
-	{ M.Amber, "Amber", I, "trinket", "Armature: Augmented Stamina", "jewel" },
-	{ M.Diamond, "Diamond", I, "trinket", "Armature: Augmented Damage", "jewel" },
-	{ M.GromnieHide, "Gromnie Hide", I, "trinket", "Armature: Augmented Damage Reduction", "jewel" },
-	{ M.Pyreal, "Pyreal", I, "trinket", "Armature: Augmented Understanding", "jewel" },
-	{ M.Ruby, "Ruby", I, "trinket", "Armature: Augmented Health", "jewel" },
-	{ M.Sapphire, "Sapphire", I, "trinket", "Armature: Augmented Mana", "jewel" },
+	{ M.Amber, "Amber", I, "trinket", "Trinket: stamina +10 / +20 / +30 (Trinkets page)", "jewel" },
+	{ M.Diamond, "Diamond", I, "trinket", "Trinket: damage rating +1 / +2 / +3 (Trinkets page)", "jewel" },
+	{ M.GromnieHide, "Gromnie Hide", I, "trinket", "Trinket: damage reduction rating +1 / +2 / +3 (Trinkets page)", "jewel" },
+	{ M.Pyreal, "Pyreal", I, "trinket", "Trinket: experience +2% / +4% / +6% (Trinkets page)", "jewel" },
+	{ M.Ruby, "Ruby", I, "trinket", "Trinket: health +5 / +10 / +15 (Trinkets page)", "jewel" },
+	{ M.Sapphire, "Sapphire", I, "trinket", "Trinket: mana +10 / +20 / +30 (Trinkets page)", "jewel" },
 	-- Any item
 	{ M.Moonstone, "Moonstone", I, "any", "Maximum mana +500" },
 	{ M.Linen, "Linen", I, "any", "Burden 25% less" },
@@ -133,6 +133,32 @@ end
 TK.BY_MAT, TK.BY_NAME = BY_MAT, BY_NAME
 function TK.salvage(name_or_mat)
 	return type(name_or_mat) == "number" and BY_MAT[name_or_mat] or BY_NAME[string.lower(tostring(name_or_mat or ""))]
+end
+
+-- Trinkets: a material on an Item Tinkering Armature, then that on the trinket. { name, spell, minor, moderate, major }.
+-- (The retail wiki's Trinket Imbuing and guide to gearcrafting; the armatures' own words in the game's data. Minor and
+-- moderate go as a tinker does, up to 100%; only a major as an imbue, 33% at most and 5% for each Charmed Smith.)
+TK.TRINKET = {
+	{ "Diamond", "Augmented Damage", "+1 damage rating", "+2", "+3" },
+	{ "Gromnie Hide", "Augmented Damage Reduction", "+1 damage reduction rating", "+2", "+3" },
+	{ "Ruby", "Augmented Health", "+5 health", "+10", "+15" },
+	{ "Amber", "Augmented Stamina", "+10 stamina", "+20", "+30" },
+	{ "Sapphire", "Augmented Mana", "+10 mana", "+20", "+30" },
+	{ "Pyreal", "Augmented Understanding", "+2% experience", "+4%", "+6%" },
+}
+TK.TRINKET_RULES = {
+	"1. Buy an Item Tinkering Armature. Minor and Moderate: most town shopkeepers. Major: a society stronghold's quartermaster.",
+	"2. Use a full bag (100) of the material on it. That prepares the armature and leaves you the bag.",
+	"3. Use the same bag on the prepared armature. That uses the bag up.",
+	"4. Use the finished armature on the trinket. It has to be a magical one from loot, not a quest trinket.",
+	"A trinket takes one Minor, one Moderate and one Major. The same kind twice doesn't add up: only the higher counts, so pick three different ones.",
+	"A failure can destroy the trinket. Do the Major first, before you've put anything else into it.",
+	"A Major also raises the trinket's spellcraft and the Arcane Lore it asks for by 25.",
+	"These are retail's rules: not confirmed on Conquest yet, so try them on a trinket you can lose.",
+}
+-- The chance of one, on a trinket of workmanship `item_w` with nothing done to it yet.
+function TK.trinket_chance(name, tier, you, item_w, bag_w)
+	return (TK.chance(you[I] or 0, TK.salvage(name).mat, item_w, bag_w, 0, tier == "major", you.lum, you.smith))
 end
 
 -- The rules worth knowing, for the reference page.
