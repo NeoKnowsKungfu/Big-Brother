@@ -734,8 +734,19 @@ function K.person_at(to)
 	end
 	return nil
 end
--- The test that ends a walk to `to` beside the person standing there (nil when `to` is no place).
+-- The test that ends a walk to `to` beside the person standing there, or who `to` is (nil when it's neither). (29 Dec
+-- 23:51: reached by a portal, Edric Thane was walked to by his id, which had no such end: run at until Pyreal gave up.)
 local function beside_person(to)
+	if type(to) == "number" then
+		local ok, o = pcall(function() return game.world:get(to) end)
+		if not ok or o == nil or not PEOPLE[o.class] then
+			return nil
+		end
+		return function()
+			local good, d = pcall(function() return game.world:get(to):distance() end)
+			return good and d ~= nil and d <= K.TALK
+		end
+	end
 	local t = type(to) == "table" and K.meters(to) or nil
 	if t == nil then
 		return nil

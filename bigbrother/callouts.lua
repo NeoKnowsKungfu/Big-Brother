@@ -340,12 +340,63 @@ function CO.done(r, how)
 	C.info("Callouts: %s done (%s); not answered again for %d hours.", r.name, how, CO.hours(r))
 end
 
+-- Since when a daily isn't ready, by whom, and for how long yet: "done 05:26, ready in 1h 37m"; "the game's timer:
+-- ready in 6h 5m". (29 Dec 23:49: "on its timer" alone looked like a callout marked done and never gone to.)
+function CO.why_not(r, e)
+	local words = require("qscript").time_words
+	local left = "ready in " .. words(math.max(60, e.left or 0))
+	if r.done_at ~= nil and os.time() - r.done_at < CO.hours(r) * 3600 then
+		return "done " .. os.date("%H:%M", r.done_at) .. ", " .. left
+	elseif e.marked and e.done ~= nil then
+		return "marked done " .. os.date("%H:%M", e.done) .. ", " .. left
+	end
+	return "the game's timer: " .. left
+end
+-- What the list shows of a callout: whether it would be answered now, by its timers.
+function CO.state(r)
+	local e = require("quests").find(r.daily or "")
+	local words = require("qscript").time_words
+	if CO.busy == r.name then
+		return "Going now", true
+	elseif e ~= nil and e.ready == false then
+		return CO.why_not(r, e), false
+	end
+	local left = math.max(r.done_at ~= nil and (r.done_at + CO.hours(r) * 3600 - os.time()) or 0, (tonumber(r.wait_until) or 0) - os.time())
+	if left > 0 then
+		return "ready in " .. words(left), false
+	end
+	return "Ready", true
+end
+-- A callout said to be done that wasn't: answered again at the next call, unless the game's own timer says no.
+function CO.not_done(r)
+	local Q = require("quests")
+	r.done_at, r.wait_until, r.last = nil, nil, nil
+	Q.unmark(Q.find(r.daily or ""))
+	C.save()
+	CO.changed, Q.changed = true, true
+	local e = Q.find(r.daily or "")
+	if e ~= nil and e.ready == false then
+		C.say("Callouts: %s: the mark is off, but the game itself has it on a timer (%s).", r.name, CO.why_not(r, e))
+	else
+		C.say("Callouts: %s: not done. It's answered at the next call.", r.name)
+	end
+end
+-- Whether a run that went through all its steps was paid. A last step that only talks proves nothing (Captain Tulmada
+-- answers whoever talks to him): it takes his "gives you", or the game's stamp, since the run began.
+function CO.paid(r, sc, since)
+	local last = sc.steps[#sc.steps]
+	if last == nil or last.op ~= "talk" then
+		return true
+	end
+	return (r.done_at or 0) >= since or (CO.stamped or 0) >= since
+end
+
 -- Why a callout can't be answered now, or nil.
 function CO.blocked(r)
 	local Q = require("quests")
 	local e = Q.find(r.daily or "")
 	if e ~= nil and e.ready == false then
-		return e.name .. " isn't ready (on its timer)"
+		return e.name .. " isn't ready (" .. CO.why_not(r, e) .. ")"
 	end
 	-- (26 Dec 06:51: "I already did the quest and BB should know that": done, by Big Brother or by hand, counts.)
 	local left = r.done_at ~= nil and (r.done_at + CO.hours(r) * 3600 - os.time()) or 0
@@ -732,6 +783,7 @@ function CO.answer(r, why, who)
 		end
 		QS.event_wait, QS.no_show = r.group ~= true and CO.wait() or nil, nil
 		local w = r.group ~= true and CO.watch(r) or {}
+		local since = os.time()
 		local good, ok = pcall(QS.run, sc, CO.begin_at(sc))
 		w.on = false
 		alarm = QS.no_show or w.why
@@ -740,6 +792,10 @@ function CO.answer(r, why, who)
 		QS.job_keys = nil
 		QS.fight_all = nil
 		done = good and ok == true
+		if done and not CO.paid(r, sc, since) then
+			done = false
+			CO.say("%s: %s gave you nothing, so it isn't marked done.", r.name, tostring(sc.steps[#sc.steps].a))
+		end
 	elseif e ~= nil then
 		Z.start(Q, e)
 		task.sleep(2000)
@@ -799,6 +855,9 @@ C.on("chat.line", function(e)
 			end
 		end
 		return
+	end
+	if CO.busy ~= nil and string.find(text, "You've stamped", 1, true) ~= nil then
+		CO.stamped = os.time()
 	end
 	if CO.busy ~= nil then
 		local secs = require("qscript").again_seconds(text)

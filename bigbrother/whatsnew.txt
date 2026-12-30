@@ -1,3 +1,9 @@
+# 3.9.0: no more running at NPCs; callouts say why they weren't answered (Big Brother 3.9.0, Tank 0.4.4)
+- Walking up to an NPC or vendor stops about 2 m short of them. When a portal led to them (Edric Thane), it ran on into them for a while before talking.
+- Callouts: the list has a "Ready?" column: "Ready", or when it was done and when it's ready again. It showed only the time it was last tried.
+- A callout that isn't answered says why the same way: "done 05:49, ready in 9h 26m", or "the game's timer".
+- A callout that ends by talking to someone (Books) is marked done only when they give you something. Talking to Captain Tulmada was enough before.
+- Not Done, under Callouts, takes a wrong mark off.
 # 3.8.9: turn off quests in a loop (Big Brother 3.8.9, Tank 0.4.4)
 - Custom Loops: click a loop, then one of its quests, then Quest On/Off. One that's off keeps its place but isn't done, and the loop doesn't wait for it to be ready.
 - It works while the loop runs too. A quest already being done is finished.

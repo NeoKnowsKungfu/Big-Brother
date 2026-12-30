@@ -637,6 +637,13 @@ end
 function Q.chosen_entry()
 	return picked()
 end
+-- The mark taken off (a daily marked done that wasn't): as the game last said.
+function Q.unmark(e)
+	if e ~= nil and D.info[e.key] ~= nil then
+		D.info[e.key].done = nil
+		save()
+	end
+end
 function Q.mark_done()
 	local e = picked()
 	if e == nil then

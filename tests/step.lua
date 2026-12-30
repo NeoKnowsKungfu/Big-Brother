@@ -6,7 +6,7 @@ local function res(co,...) local ok,e=coroutine.resume(co,...);assert(ok,e and d
 task={sleep=function(ms) q[#q+1]={coroutine.running(),now+math.max(16,ms)/1000};coroutine.yield() end,spawn=function(f) res(coroutine.create(f)) end}
 local me,PORT,OBJ,took,log,arr,move=nil,{},{},nil,{},0,nil
 local BLOCK=0x57560000;local function pos(x,y) return {cell=BLOCK+0x150,x=x,y=y,z=0} end
-C={spawn=function(_,f) task.spawn(f) end,info=function(s) log[#log+1]=s end,arrivals=function() return arr end,cancelled=false,wait_for=function(f,s) local t=now+s;while not f() do if now>t then return false end;task.sleep(100) end return true end}
+C={gone=function() end,in_portal_space=function() return false end,breathe=function() end,S={},spawn=function(_,f) task.spawn(f) end,info=function(s) log[#log+1]=s end,arrivals=function() return arr end,cancelled=false,wait_for=function(f,s) local t=now+s;while not f() do if now>t then return false end;task.sleep(100) end return true end}
 local mod;function require(n) assert(n=="core");return C end
 function pawait(p) while not p.done do task.sleep(16) end;return p.ok,p.r end
 local function start(target,range) if move then move.done,move.ok,move.r=true,false,"replaced" end;local p={target=target,range=range};move=p;return p end
@@ -100,8 +100,8 @@ do
  local ofind=game.world.find
  game.world.find=function(_,f) local o={};for _,x in pairs(OBJ) do o[#o+1]=x end;return o end
  clear();local npc=O(1,"Gem Collector","Npc",60,60);npc.distance=function(o) return math.sqrt((o.position.x-me.x)^2+(o.position.y-me.y)^2) end
- local function walk(opts) me={x=85,y=60.1};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false
-  task.spawn(function() ok,r=K.go(pos(60,60),opts);done=true end)
+ local function walk(opts,to) me={x=85,y=60.1};took,arr,move,log,q=nil,0,nil,{},{};local done,ok,r=false
+  task.spawn(function() ok,r=K.go(to or pos(60,60),opts);done=true end)
   local t0=now;while not done and now-t0<60 do now=now+.02
    if move then local tx,ty=at(move.target);local d=math.sqrt((tx-me.x)^2+(ty-me.y)^2);if d<=move.range then move.done,move.ok,move.r=true,true,{};move=nil else local st=math.min(d,.1);me.x,me.y=me.x+(tx-me.x)/d*st,me.y+(ty-me.y)/d*st end end
    local due={};for i=#q,1,-1 do if q[i][2]<=now then due[#due+1]=table.remove(q,i) end end;for _,e in ipairs(due) do res(e[1]) end end
@@ -112,6 +112,9 @@ do
  local ok2,d2=walk({portals=false,to_spot=true})
  good=ok2 and d2<1
  print(good and "pass" or "FAIL","told to, it goes to the spot itself",ok2,string.format("%.1f m",d2));if not good then BAD=true end
+ -- 29 Dec 23:51: Edric Thane, walked to by his id: run at.
+ local ok3,d3=walk({portals=false},1);good=ok3 and d3<=K.TALK+0.2 and d3>=1.2
+ print(good and "pass" or "FAIL","a walk to a person by his id stops beside him",ok3,string.format("%.1f m from him",d3));if not good then BAD=true end
  game.world.find=ofind
 end
 os.exit(BAD and 1 or 0)

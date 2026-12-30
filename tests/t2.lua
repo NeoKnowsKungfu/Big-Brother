@@ -4650,5 +4650,20 @@ fire("ui.selected",{id="lq_list",rows={2}});click("lq_flip");ok(not LPx.is_off(l
 fire("ui.selected",{id="lq_list",rows={4}});click("lq_up");ok(lp.items[3]==I[4] and LPx.is_off(lp,I[4]),"moved, still off");click("lp_save");ok(LPx.is_off(lp,I[4]),"saved, still off")
 fire("ui.selected",{id="lq_list",rows={3}});click("lq_out");ok(not LPx.is_off(lp,I[4]),"taken out: put back later it's on")
 QSl.run=orun;C.S.loops=ol;LPx.changed=true;fire("ui.selected",{id="lp_list",rows={}}) end
+-- 29 Dec 23:49: "not actually doing the callouts but marking them as completed?": done only when paid; and why it isn't gone to, said.
+do local CO,Q,QS=require("callouts"),require("quests"),require("qscript");local oc,orun,ogb=C.S.callouts,QS.run,CO.go_back;C.S.callouts=nil;CO.go_back=function() end
+local b,fo;for _,r in ipairs(CO.cfg().rules) do if r.daily=="thuun" then b=r elseif r.daily=="denofghosts" then fo=r end end
+local G=require("guide");for _,g in ipairs(G.all()) do if (g.key=="thuun" or g.key=="denofghosts") and Q.find(g.key)==nil then Q.add_guide(g) end end;Q.unmark(Q.find("thuun"));Q.unmark(Q.find("denofghosts"));CO.busy=nil;CO.stamped=nil
+QS.run=function() task.sleep(3000);return true end
+LOG={};task.spawn(function() CO.answer(b,"heard on General") end);pump(20);ok(b.done_at==nil and has("gave you nothing") and not Q.find("thuun").marked,"Books: talked to, nothing given: not marked done: "..table.concat(LOG," | "):sub(1,300))
+b.last=nil;ok(CO.state(b)=="Ready","and still ready: "..tostring(CO.state(b)))
+QS.run=function() task.sleep(3000);fire("chat.line",{kind="default",text="Captain Tulmada gives you Pack T'thuun."});task.sleep(1000);return true end
+LOG={};task.spawn(function() CO.answer(b,"heard on General") end);pump(20);ok(b.done_at~=nil and has("Books: done"),"paid: done")
+local w=tostring(CO.blocked(b));ok(w:find("done %d%d:%d%d, ready in") and CO.state(b):find("done ",1,true),"and says when, and until when: "..w)
+QS.run=function() task.sleep(3000);fire("chat.line",{kind="default",text="You've stamped thuunbooks!"});return true end;CO.not_done(b);ok(b.done_at==nil and CO.state(b)=="Ready","Not Done takes it off");task.spawn(function() CO.answer(b,"x") end);pump(20);ok(b.done_at~=nil,"the game's stamp counts too")
+QS.run=function() task.sleep(1000);return true end;task.spawn(function() CO.answer(fo,"x") end);pump(20);ok(fo.done_at~=nil,"a hand-in taken is done as before")
+fire("ui.selected",{id="cl_list",rows={1}});for i,r in ipairs(CO.cfg().rules) do if r==b then fire("ui.selected",{id="cl_list",rows={i}}) end end;click("cl_undone");ok(b.done_at==nil,"the button does it")
+CO.changed=true;pump(60);local seen;for _,r in ipairs(N("cl_list").rows) do if r[2]=="FO down" then seen=r[5].text end end;ok(seen and seen:find("ready in",1,true),"the list shows it: "..tostring(seen))
+QS.run,CO.go_back=orun,ogb;CO.not_done(fo);C.S.callouts=oc;CO.busy=nil;CO.changed=true end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

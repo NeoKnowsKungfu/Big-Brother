@@ -884,10 +884,10 @@ local PAGES = {
 				C.ui_number{ id = "cl_wait", text = "False alarm: not started this long after getting there, go back (minutes)", value = CO.wait() / 60, min = 1, max = 30, step = 1 },
 				C.ui_number{ id = "cl_tries", text = "Group boss: go back in after dying, at most (times)", value = require("uber").tries(), min = 0, max = 50, step = 1 },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
-				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 30 }, { title = "Last", width = 9 } }, rows = {}, height = 6 },
+				ui.list{ id = "cl_list", columns = { { title = "On", width = 4 }, { title = "Callout", width = 14 }, { title = "Words", grow = 1 }, { title = "Daily or quest", width = 26 }, { title = "Ready?", width = 34 } }, rows = {}, height = 6 },
 				ui.row{ ui.input{ id = "cl_name", text = "Name", value = "", width = 16 }, ui.input{ id = "cl_words", text = "Words (comma between)", value = "", grow = 1, placeholder = "darsh, darshmaul" } },
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
-				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
+				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_undone", "Not Done" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
 				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Any daily (above) or any quest (Quests tab) becomes a callout with its Add to Callouts button: a quest is done by its quest script, or as a kill task by Lazy Mode. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
@@ -1599,12 +1599,13 @@ local function refresh()
 		set("lp_resume", "text", LP.running ~= nil and "Pause" or "Resume")
 		set("lp_resume", "enabled", LP.running ~= nil or where ~= nil or (sel ~= nil and sel.paused == true))
 	end
-	if CO.changed then
-		CO.changed = false
+	if CO.changed or (SUP.cl_at or -100) + 30 < os.clock() then
+		CO.changed, SUP.cl_at = false, os.clock()
 		local rows = {}
 		for _, r in ipairs(CO.cfg().rules) do
-			rows[#rows + 1] = { r.on ~= false and "On" or "Off", r.name or "", r.words or "", CO.what(r),
-				r.last and os.date("%H:%M", r.last) or "" }
+			C.breathe(1)
+			local state, ready = CO.state(r)
+			rows[#rows + 1] = { r.on ~= false and "On" or "Off", r.name or "", r.words or "", CO.what(r), { text = state, color = ready and GOOD or DIM } }
 		end
 		set_rows("cl_list", #rows > 0 and rows or { { "", "No callouts yet", "", "", "" } })
 		local lines = {}
@@ -4858,6 +4859,14 @@ local CLICKS = {
 		C.save()
 		CO.changed = true
 		C.say("Callouts: %s removed.", r.name or "?")
+	end,
+	cl_undone = function()
+		local r = CO.cfg().rules[SUP.cl_pick or 0]
+		if r == nil then
+			C.say("Callouts: select one first.")
+			return
+		end
+		CO.not_done(r)
 	end,
 	cl_here = function()
 		local p = game.player.position
