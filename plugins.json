@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.9",
+      "version": "3.9.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.9.zip",
-      "sha256": "9d4eab1c8329ca12ff4aa5c354dbd9a11f023e6ccee2aea1e70782d12dcb0a18",
-      "notes": "3.8.9: turn quests in a loop off and on.",
+      "zip": "com.cyberchrist.bigbrother-3.9.0.zip",
+      "sha256": "d0f8585e60b369c0f53b22942a3a21243d1fd73541e7bd5cb12cc3f16216a61c",
+      "notes": "3.9.0: stops beside NPCs instead of running into them; callouts say why they weren't answered.",
       "released": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.4.zip",
       "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.8.9: turn quests in a loop off and on.",
+      "notes": "3.9.0: stops beside NPCs instead of running into them; callouts say why they weren't answered.",
       "released": "2026-12-29"
     }
   ]
