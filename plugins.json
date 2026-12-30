@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.5",
+      "version": "3.9.6",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.5.zip",
-      "sha256": "de44f3ebc7c71dd123194280e8cb502786e08e81d40eb34e77a0c8cdd3828059",
-      "notes": "3.9.5: the respec planner: what it costs, and doing it at the Shrine of Knowledge",
+      "zip": "com.cyberchrist.bigbrother-3.9.6.zip",
+      "sha256": "c25b8b2a4cb99f26b2b3f25fb4b385e30db7aa8b83023475d7453ae2b39bb65b",
+      "notes": "3.9.6: callouts for a body really run for it: no stopping to heal, and dying doesn't end them",
       "released": "2026-12-30"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.4.zip",
-      "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.9.5: the respec planner: what it costs, and doing it at the Shrine of Knowledge",
+      "zip": "com.cyberchrist.tank-0.4.5.zip",
+      "sha256": "0085343c396aaf53a658b7793492039f84b4a064c8a7cc0767eef0daa416a598",
+      "notes": "3.9.6: callouts for a body really run for it: no stopping to heal, and dying doesn't end them",
       "released": "2026-12-30"
     }
   ]
