@@ -329,7 +329,7 @@ local PAGES = {
 				{ { text = "Hunt", color = ACCENT }, "Your weapon; how each monster is fought; pets; metas; Bitch Slap Mode; what to do when you die (DAFUQ)" },
 				{ { text = "Nav", color = ACCENT }, "Routes, places, and the portals Big Brother knows; Ctrl+click the game's map to travel there" },
 				{ { text = "Quests", color = ACCENT }, "Every quest: walkthroughs, your timers, Go There; Do It runs kill tasks for you" },
-				{ { text = "Progression", color = ACCENT }, "Augmentations and auras; Skill Goals; the Gear Builder; the Loot Sifter and Outfit Suggestions; the Tinkering Guide" },
+				{ { text = "Progression", color = ACCENT }, "Augmentations and auras; Respec and skill goals; the Gear Builder; the Loot Sifter and Outfit Suggestions; the Tinkering Guide" },
 				{ { text = "Conquest", color = ACCENT }, "Your society; enlightenment, and putting things back after it; dailies and Do All Ready; Custom loops (the coin run); Callouts; ConQUESTS; the bank" },
 				{ { text = "Settings", color = ACCENT }, "Vitals and resting; Every Other Tank Setting; hotkeys; Extra Settings (pop-ups, Debug mode, this tab); What's New; Bugs? Contact Me!" },
 			} }),
@@ -583,7 +583,7 @@ local PAGES = {
 					return { ui.row(r1), ui.row(r2) }
 				end)() },
 				buttons({ "arm_save", "Save" }, { "arm_remove", "Remove" }),
-				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: a ring spell when enough are close (Ring at, More fighting options). Streaks: streak spells in place of bolts. Damage: auto picks the best element. Extra vuln: an element's vulnerability cast as well. Pet: the pet summoned for it (pauto: Tank picks; none: no pet for it).")),
+				hint("Click a monster in the list to change it, or type a name (part of one works: Bovine covers every kind) and Save. Everything else is how every monster without a row is fought. Priority: higher is fought first; Leave it alone never fights it. Rings: when enough are close. Streaks: in place of bolts. Damage: auto picks the best element. Pet: auto lets Tank pick; none means no pet for it.")),
 			box("What comes first (the higher slider wins)", tank("first"), label("first_words", ACCENT),
 				hint("Follow matters only while you follow someone: high, you go after them before fighting or looting.")),
 			box("Cast on every monster first", ui.row(d1), ui.row(d2),
@@ -600,7 +600,7 @@ local PAGES = {
 				ui.toggle{ id = "ess_drop_used", text = "Drop used-up essences on the ground while hunting", value = C.S.ess_drop_used ~= false },
 				ui.toggle{ id = "ess_drop_extra", text = "Drop extras too: those past the most of each element (gone for good)", value = C.S.ess_drop_extra == true },
 				ui.row{ ui.label{ id = "ess_spare", text = "", color = DIM, grow = 1 }, ui.button{ id = "ess_drop", text = "Drop Them Now" } },
-				hint("Pets are summoned only from essences of this mastery (with RynthAI hunting, Big Brother summons them; with Tank, Tank does). Pet element auto picks the essence whose element gets the most through to the monster (by Pyreal's weakness table; a server's own creatures, as Conquest's Hell Bovines, aren't in it, and get your highest level), or always summons the element you pick. Pick yours if Big Brother can't read it (my mastery). The pick-up switch adds the same rule as Always Loot > Summoning: your mastery's essences from that level, and every other essence left on the corpse.")),
+				hint("Pets are summoned only from essences of this mastery. Pet element auto picks the essence that gets the most through to the monster (your highest level where its weakness isn't known, as Conquest's own creatures); or always summons the element you pick. Pick your mastery here if Big Brother can't read it. The pick-up switch is the same rule as Always Loot > Summoning.")),
 			box("Metas",
 				label("meta_status", ACCENT),
 				ui.list{ id = "metas", columns = { { title = "Meta", grow = 1 }, { title = "From", width = 12 }, { title = "Now", width = 12 } }, rows = {}, height = 6 },
@@ -631,10 +631,10 @@ local PAGES = {
 				ui.toggle{ id = "slide_defend", text = "Watch for a monster's bolts and slide out of their way", value = C.S.slide_defend ~= false },
 				ui.toggle{ id = "slide_debug", text = "Debug logging: each cast and slide in chat, and a summary every 10 casts", value = C.S.slide_debug == true },
 				label("slide_status", DIM),
-				hint("Never in PvP: Conquest bans plugins that act for you in PvP. It does nothing while you're PK or PK Lite, nothing when the target isn't a monster, and nothing for ten minutes after a player hits you. Tank or RynthAI still choose and cast the spells; Big Brother only moves you during the cast, and never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates. The timings are starting points: with Debug logging on, the summary compares slid casts with standing ones so you can tune them.")),
+				hint("Never in PvP: it does nothing while you're PK or PK Lite, when the target isn't a monster, or for ten minutes after a player hits you. Tank or RynthAI still cast the spells; Big Brother only moves you during the cast, never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
-				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: then Tank goes back to your route, or to whoever you follow (to where you fell if they can't be found), or hunts around the lifestone (or where you fell, if nothing's there). Get my body: back to your body first. If nothing was left on it (Clutch of the Miser, or the game says you don't need to recover it), the body is skipped. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
+				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: back to your route, whoever you follow, or where you were hunting. Get my body: back to your body first; skipped if nothing was left on it. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
 			box("DAFUQ: what just killed me",
@@ -742,15 +742,16 @@ local PAGES = {
 				buttons({ "au_go", "Go There" }, { "au_arrow", "Point the Arrow" }, { "au_read", "Read My Augs" }, { "au_up", "I Have One More" }, { "au_down", "One Less" }, { "cancel11", "Cancel" }),
 				hint("Your counts are read from your character where the game says them; for the rest, tell Big Brother with I Have One More. Conquest's own come from its /augs and /enl augs (Read My Augs asks for both). Their luminance is worked out from Conquest's patch notes; the game says the real price before you pay, and takes it from your bank. Rows from the Asheron's Call Community Wiki and the AC Conquest Wiki (CC BY-SA)."),
 				label("au_total", DIM), label("au_lum", ACCENT)),
-			box("Skill Goals",
-				ui.label{ text = "What it takes to reach a number in a skill: buffs, cantrips, augmentations and gear.", color = DIM },
+			box("Respec",
+				table.unpack(require("replan").nodes{
+				ui.label{ text = "Skill goals: what it takes to reach a number in a skill.", color = ACCENT },
 				ui.row{ ui.choice{ id = "goal_skill", text = "Skill", options = GL.names(), value = GL.skill },
 					ui.input{ id = "goal_target", text = "Reach", value = GL.target and tostring(GL.target) or "", placeholder = "type a number, like 408", width = 12 },
 					ui.toggle{ id = "goal_base", text = "Base", value = GL.base } },
 				ui.row{ ui.button{ id = "goal_check", text = "Check Selected Item" }, ui.button{ id = "goal_last", text = "Use Last Checked Item" },
-					ui.label{ text = "Select an item (in your pack, on a corpse, on the ground), then Check: its skill numbers come here.", color = DIM, grow = 1 } },
+					ui.label{ text = "Select an item, then Check: its skill numbers come here.", color = DIM, grow = 1 } },
 				label("goal_head", ACCENT),
-				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 9 }),
+				ui.list{ id = "goal_rows", columns = { { title = "Way", grow = 3 }, { title = "Gives", grow = 4 }, { title = "You", grow = 2 } }, rows = {}, height = 7 } })),
 			box("Spend XP", require("extras").spend_nodes()),
 			box("Ready for it?",
 				ui.label{ text = "Your defenses, health, armor and protections against a place's, a quest's or a loop's monsters; and where you could fight.", color = DIM },
@@ -764,7 +765,7 @@ local PAGES = {
 				ui.list{ id = "rd_rows", columns = { { title = "Monster or place", grow = 2 }, { title = "Level", width = 6 }, { title = "For you", width = 13 },
 					{ title = "Why", grow = 5 } }, rows = {}, height = 10 },
 				ui.list{ id = "rd_fix", columns = { { title = "What would help most", grow = 1 } }, rows = {}, height = 4 },
-				hint("The monsters' figures are retail's (the game's world data); Conquest may have changed some, and its own places and creatures aren't in it: stand among them and press Monsters Around Me. What a monster really does to you on Conquest is kept as you fight it, and counts over the estimate once there's enough. Read My Armor appraises what you wear (its armor and protections, banes counted); your protection spells and augmentations are read as they are now, so buff first. Damage ratings aren't readable, so yours are left out.")),
+				hint("The monsters' figures are retail's; Conquest's own places and creatures aren't in them, so stand among those and press Monsters Around Me. What a monster really does to you is kept as you fight it, and counts over the estimate. Read My Armor appraises what you wear; protection spells and augmentations are read as they are now, so buff first. Damage ratings can't be read and are left out.")),
 			box("Gear Builder",
 				ui.row{ ui.button{ id = "pr_item", text = "Print Selected Item" }, ui.choice{ id = "pr_set", text = "or a set", options = require("printout").names(), value = SUP.pr_set or require("printout").WORN, grow = 1 },
 					ui.button{ id = "pr_go", text = "Print It" } },
@@ -4118,8 +4119,9 @@ local CLICKS = {
 		for line in string.gmatch(text, "[^\r\n]+") do
 			local head = string.match(line, "^#%s*(.+)$")
 			-- A window holds 64 KB of text: the newest releases, as many as fit with room to spare.
-			size = size + #line
-			if head ~= nil and size > 44000 then
+			-- (Cut inside a release too: one long one went past it.)
+			size = size + #line + 8
+			if head ~= nil and size > 40000 or size > 48000 then
 				rows[#rows + 1] = { "" }
 				rows[#rows + 1] = { { text = "Older releases: on the GitHub releases page, and in whatsnew.txt in Big Brother's folder.", color = DIM } }
 				break

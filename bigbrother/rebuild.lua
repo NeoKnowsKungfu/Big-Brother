@@ -234,6 +234,11 @@ end
 
 -- The Shrine's gem for training (or specializing) a skill, from its stock: { id, name } or nil.
 function RB.gem_for(stock, skill, spec)
+	-- (The game's own names: "War Magic Gem of Enlightenment" specializes.)
+	local row = spec and require("replan").gem(stock, "spec", skill)
+	if row then
+		return row
+	end
 	local s = low(skill)
 	for _, row in ipairs(stock or {}) do
 		local n = low(row.name)
@@ -310,7 +315,7 @@ function RB.skills(train, spec)
 	end
 	local info = vendor.info() or {}
 	local stock = info.stock or {}
-	local done, failed = 0, {}
+	local done, failed, need_click = 0, {}, false
 	local function each(list, spec_it)
 		for _, n in ipairs(list) do
 			if C.cancelled then
@@ -319,6 +324,10 @@ function RB.skills(train, spec)
 			local row = RB.gem_for(stock, n, spec_it)
 			if row == nil then
 				failed[#failed + 1] = string.format("%s (the Shrine sells no gem to %s it that I could tell)", n, spec_it and "specialize" or "train")
+				-- (Training takes only credits, and Pyreal wants your click for it: left ready in the Respec box.)
+				C.S.rp_skills = type(C.S.rp_skills) == "table" and C.S.rp_skills or {}
+				C.S.rp_skills[n] = math.max(C.S.rp_skills[n] or 0, spec_it and 2 or 1)
+				need_click = true
 			else
 				step(string.format("%s %s with the %s.", spec_it and "specializing" or "training", n, row.name))
 				if vendor.info() == nil then
@@ -335,6 +344,9 @@ function RB.skills(train, spec)
 	end
 	each(todo_t, false)
 	each(todo_s, true)
+	if need_click then
+		C.say("After enlightening: Progression > Respec has your skills set: press Respec for Me there (Pyreal needs your click to train a skill).")
+	end
 	if #failed > 0 then
 		local names = {}
 		for _, row in ipairs(stock) do

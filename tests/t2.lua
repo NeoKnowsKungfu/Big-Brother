@@ -1143,7 +1143,7 @@ LOG={};fire("map.clicked",{position={ns=10,ew=-20},button="left",modifiers={alt=
 fire("ui.changed",{id="hkey_hunt",value="alt+shift+j"});ok(C.S.hotkeys.hunt=="Alt+Shift+J","hotkey changed");fire("ui.changed",{id="hkey_monitor",value="Q"});ok(C.S.hotkeys.monitor==nil,"a key without Ctrl or Alt is refused")
 for _=1,8 do pump(4);if N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J" then break end end;ok(N("hk_hunt") and N("hk_hunt").key=="Alt+Shift+J","window declared again with the new key")
 host=nil;markers=nil;N("tabs").selected=1 end
-do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Skill Goals|Spend XP|Ready for it?|Gear Builder|Tinkering","Progression has six tabs: "..table.concat(t,"|"))
+do local t={};for _,g in ipairs(N("prog_tabs")) do t[#t+1]=g.title end;ok(table.concat(t,"|")=="Augmentations|Respec|Spend XP|Ready for it?|Gear Builder|Tinkering","Progression has six tabs: "..table.concat(t,"|"))
 do local AUx=require("augs");local held,need,ranks=AUx.luminance();ok(ranks==65 and need==19000000,"the auras enlightenment needs: 65 ranks, 19 million luminance: "..tostring(ranks).." "..tostring(need)) end
 ME.luminance={earned=16000000,max=50000000};N("tabs").selected=10;pump(12);ok(tostring(N("au_lum").text):find("you hold 16.0 million; the 65 aura ranks enlightenment still needs cost 19.0 million. 3.0 million more to earn",1,true),"the luminance still to earn: "..tostring(N("au_lum").text));ME.luminance=nil
 fire("ui.selected",{id="prog_tabs",rows={2}});pump(2);ok(N("goal_rows")~=nil,"Skill Goals page") end
@@ -4751,5 +4751,62 @@ M={};IN.forget();for x=0,60,7 do at(x);QS.attacked() end;put(20,62);local went;R
 went=nil;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"not again at once");now=now+30;ME.health.current=ME.health.max*0.3;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"low on health: healed first, not run with Tank held");ME.health.current=ME.health.max
 M={};put(10,62);now=now+30;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"ten: fought where you are")
 T.ask,Wx.find,nav.sight,T.values.AttackDistance,V.to,RS.walk_to,POS,C.job,ME.health.current=oask,ofind,osee,oatt,oto,ow,opos,ojob,oh;IN.forget();QS.stopping=false;T.values=oval end
+-- 30 Dec 03:28: the respec planner: what it costs, and doing it at the Shrine of Knowledge.
+do local RP=require("replan");local Cx=require("core");local Rx=require("restock");local Tx=require("tank")
+local K={"items","vendor","character"};local sv={};for _,k in ipairs(K) do sv[k]=_G[k] end
+local oi,osk,oat,oau,ocr,ouse,oon,orv,oty,oask,opi=game.inventory.items,ME.skills,ME.attributes,ME.augmentations,ME.skill_credits,act.use,act.use_on,Rx.reach_vendor,Cx.type,Tx.ask,game.player_int
+local ojob=Cx.job;Cx.job=nil;local oask2=Cx.ask_tank;Cx.ask_tank=function() return {running=false} end;local oh=Cx.hunting;Cx.hunting=function() return false end
+local inn={strength=32,endurance=52,coordination=12,quickness=42,focus=102,self=102}
+local maxed=true
+local function attrs() ME.attributes={};for i,k in ipairs({"strength","endurance","quickness","coordination","focus","self"}) do ME.attributes[i]={id=i,name=k,base=inn[k]+190,current=inn[k]+190,cost=maxed and 0 or 5000} end end;attrs()
+ME.augmentations={};game.player_int=function(k) if k==390 then return 2 end return opi and opi(k) end
+local tr={["War Magic"]=0,["Void Magic"]=2,["Life Magic"]=1,["Arcane Lore"]=1,["Heavy Weapons"]=0,["Two Handed Combat"]=0,["Magic Defense"]=1,["Melee Defense"]=2,["Item Tinkering"]=2,["Magic Item Tinkering"]=0,["Dual Wield"]=0}
+local L={[0]="untrained","trained","specialized"};ME.skills={};local ids=0;for n,r in pairs(tr) do ids=ids+1;ME.skills[#ME.skills+1]={id=ids,name=n,training=L[r],base=300} end
+local function sk(n) for _,x in ipairs(ME.skills) do if x.name==n then return x end end end
+ME.skill_credits=2;Cx.S.rp_want,Cx.S.rp_skills,Cx.S.rp_now,Cx.S.rp_price,Cx.S.cq_augs=nil,nil,nil,nil,Cx.S.cq_augs
+local now,how=RP.innates();ok(RP.words(now)=="32 / 52 / 12 / 42 / 102 / 102" and how=="read from your character","respec: innates read when raised to their most: "..RP.words(now))
+maxed=false;attrs();ok(RP.innates()==nil,"respec: not guessed when they aren't");Cx.S.rp_now="32/52/12/42/102/102";ok(RP.words(RP.innates())=="32 / 52 / 12 / 42 / 102 / 102","respec: typed, any separator")
+local p=RP.plan();ok(p.nothing and p.mmd==0 and p.credits==2,"respec: nothing wanted, nothing to pay")
+for k,v in pairs({strength=102,endurance=92,coordination=102,quickness=22,focus=12,self=12}) do RP.want(k,v) end
+p=RP.plan();ok(#p.moves==20 and p.mmd==40 and #p.wrong==0 and RP.words(p.after)=="102 / 92 / 102 / 22 / 12 / 12","respec: mage to melee innates: 20 moves, 40 MMDs: "..#p.moves.." "..RP.words(p.after).." "..tostring(p.wrong[1]))
+RP.want("endurance",102);p=RP.plan();ok(p.wrong[1]~=nil and p.wrong[1]:find("2 innate augmentations",1,true),"respec: more than the sum: says what's missing: "..tostring(p.wrong[1]));RP.want("endurance",92)
+ok(RP.want_skill("Arcane Lore",0)==false and RP.want_skill("Magic Item Tinkering",2)==false and RP.want_skill("Item Tinkering",1)==false,"respec: what can't be done isn't taken")
+RP.want_skill("Two Handed Combat",2);p=RP.plan();ok(p.credits==2-16 and p.wrong[1]=="14 skill credits short.","respec: credits short: "..tostring(p.wrong[1]))
+RP.want_skill("Void Magic",0);RP.want_skill("Dual Wield",2);p=RP.plan()
+ok(p.credits==2-16+28-4 and #p.wrong==0 and #p.drops==2 and #p.trains==2 and #p.specs==2 and p.mmd==44 and p.spec==16+4+20,"respec: void dropped (2 gems), two handed and dual wield up: 44 MMDs, "..p.credits.." credits left, "..p.spec.." specialized")
+ok(RP.base_after("Two Handed Combat",300,p.now,p.after)==300+54,"respec: the base it comes to: "..RP.base_after("Two Handed Combat",300,p.now,p.after))
+local cr=RP.cost_rows(p);local tot;for _,r in ipairs(cr) do if type(r[1])=="table" and r[1].text=="In all" then tot=r[3].text end end;ok(tot=="44 MMDs","respec: the total is shown")
+-- the odd innate: a gem always moves what it can
+local mv,at=RP.moves({strength=35,endurance=40,coordination=40,quickness=40,focus=100,self=75},{strength=60,endurance=40,coordination=40,quickness=40,focus=75,self=75});ok(#mv<=3 and math.abs(at.strength-60)<=5,"respec: as near as gems go: "..at.strength)
+-- the Shrine
+local PACK,nid,log,credits={{id=5000,name="Trade Note (250,000)",stack=10},{id=5001,name="Old Wand",wielder=ME.id or 1,slot=0x1000000}},6000,{},0
+if ME.id==nil then PACK[2].wielder=game.player.id end
+game.inventory.items=function() return PACK end
+local stock={};local function st(n) stock[#stock+1]={id=9000+#stock,name=n,price=1} end
+for _,k in ipairs({"Strength","Endurance","Coordination","Quickness","Focus","Self"}) do st("Gem of Raising "..k);st("Gem of Lowering "..k) end
+for n in pairs(tr) do st(n.." Gem of Forgetfulness");st(n.." Gem of Enlightenment") end
+local spent=0;local V={id=77,name="Shrine of Knowledge",stock=stock,currency={name="Trade Notes (250,000)"}}
+vendor={info=function() return V end,buy=function(o) return P(0.1,function() for _,r in ipairs(o) do for _,s in ipairs(stock) do if s.id==r.id and PACK[1].stack>=1 then PACK[1].stack=PACK[1].stack-1;spent=spent+1;nid=nid+1;PACK[#PACK+1]={id=nid,name=s.name} end end end return true end) end}
+Rx.reach_vendor=function() return true end
+Cx.type=function(t) log[#log+1]=t;local n=t:match("^/b w n (%d+)");if n then PACK[1].stack=PACK[1].stack+tonumber(n) end return true end
+local function pop(id) for i,x in ipairs(PACK) do if x.id==id then table.remove(PACK,i);return x.name end end end
+local function nm(id) for _,x in ipairs(PACK) do if x.id==id then return x.name end end end
+items=setmetatable({unwield=function(id) for _,x in ipairs(PACK) do if x.id==id then x.wielder=nil end end return P(0.1,function() return true end) end},{__index=sv.items})
+act.use_on=function(a,b) return P(0.1,function() local f=nm(a):match("Lowering (%a+)");local t=nm(b):match("Raising (%a+)");if f and t then pop(a);pop(b);nid=nid+1;PACK[#PACK+1]={id=nid,name=f.." to "..t.." Gem"} end return true end) end
+local yes=0;act.use=function(id) return P(0.1,function() if require("rebuild").using then yes=yes+1 end;local n=nm(id);local f,t=n:match("^(%a+) to (%a+) Gem");if f then f,t=f:lower(),t:lower();local q=math.min(10,inn[f]-12,102-inn[t]);inn[f]=inn[f]-q;inn[t]=inn[t]+q;attrs();pop(id);return true end
+ local s=n:match("^(.-) Gem of Forget");if s then if PACK[2].name=="Old Wand" and PACK[2].wielder then return true end local x=sk(s);if x.training=="specialized" then x.training="trained";ME.skill_credits=ME.skill_credits+12 else x.training="untrained";ME.skill_credits=ME.skill_credits+16 end;pop(id);return true end
+ s=n:match("^(.-) Gem of Enlight");if s and sk(s).training=="trained" then sk(s).training="specialized";ME.skill_credits=ME.skill_credits-(s=="Dual Wield" and 2 or 8);pop(id) end return true end) end
+local trained=0;character=setmetatable({train_skill=function(id) return P(0.1,function() for _,x in ipairs(ME.skills) do if x.id==id then x.training="trained";trained=trained+1;ME.skill_credits=ME.skill_credits-(x.name=="Dual Wield" and 2 or 8) end end return true end) end},{__index=sv.character})
+LOG={};fire("ui.clicked",{window="main",id="rp_go"});pump(5);ok(not RP.running and spent==0 and has("Press again to do it"),"respec: asks first")
+fire("ui.clicked",{window="main",id="rp_go"});pump(150);ok(RP.waiting and trained==0,"respec: gems done, waits for the click to train: "..RP.status);ok(log[1]=="/b w n 34","respec: the MMDs it's short of from the bank: "..tostring(log[1]))
+fire("ui.clicked",{window="main",id="rp_train"});pump(40)
+ok(not RP.running and RP.words(inn)=="102 / 92 / 102 / 22 / 12 / 12","respec: innates moved: "..RP.words(inn).." "..RP.status)
+ok(sk("Void Magic").training=="untrained" and sk("Two Handed Combat").training=="specialized" and sk("Dual Wield").training=="specialized" and ME.skill_credits==10 and trained==2,"respec: skills as wanted, "..ME.skill_credits.." credits left")
+ok(spent==44 and PACK[1].stack==0 and #PACK==2 and yes==24,"respec: 44 MMDs spent, as it said; no gem left over: "..spent.." "..#PACK.." "..yes);ok(RP.words(RP.innates())=="102 / 92 / 102 / 22 / 12 / 12" and RP.plan().nothing and has("Respec: done"),"respec: what was typed kept in step; nothing left to do")
+-- dearer than it said: nothing bought
+Cx.S.rp_price=1;RP.want("endurance",82);RP.want("quickness",32);for _,s in ipairs(stock) do s.price=3 end;spent=0;fire("ui.clicked",{window="main",id="rp_go"});pump(2);fire("ui.clicked",{window="main",id="rp_go"});pump(30);ok(spent==0 and RP.status:find("a gem is 3 MMD now, not 1",1,true),"respec: dearer: stops and says: "..RP.status)
+pump(60);local N1=N("rp_cost").rows;ok(N1 and #N1>=3 and N("rp_skills").rows[1]~=nil,"respec: the lists are filled")
+for _,k in ipairs(K) do _G[k]=sv[k] end;game.inventory.items,ME.skills,ME.attributes,ME.augmentations,ME.skill_credits,act.use,act.use_on,Rx.reach_vendor,Cx.type,Tx.ask,game.player_int=oi,osk,oat,oau,ocr,ouse,oon,orv,oty,oask,opi
+Cx.job,Cx.ask_tank,Cx.hunting=ojob,oask2,oh;Cx.S.rp_want,Cx.S.rp_skills,Cx.S.rp_now,Cx.S.rp_price=nil,nil,nil,nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

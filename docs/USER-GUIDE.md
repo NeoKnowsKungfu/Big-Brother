@@ -755,7 +755,17 @@ Five tabs of their own:
 - **Spend XP:** give what you want raised a number, 1 to 10 (**Suggest for My Build** starts you off), and **Spend XP** puts
   your unassigned experience there, the cheapest for what it's worth to you first, for about half a minute a press (Pyreal
   allows raises only just after your click). **Keep back** leaves that many million.
-- **Skill Goals:** where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
+- **Respec:** set what you want to be and see what it costs before you pay for it.
+  - **Innates:** Big Brother reads them when your attributes are raised to their most; otherwise type them as Pyreal's
+    Character window shows them (Profile tab, "Innate attributes"). Moving 10 points takes two gems: one lowers, one raises.
+  - **Skills:** click one, then **Specialized**, **Trained** or **Untrained**. Each step down is a gem, and so is
+    specializing. Training costs only skill credits. Credits and XP put into a dropped skill come back.
+  - **What it takes** adds it up: MMDs, skill credits left, specialized credits against your limit, and what stands in the
+    way. Gems were 1 MMD each when last seen; the Shrine's price is checked on the spot, and nothing is bought if it's gone up.
+  - **Respec for Me** (press twice) goes to the Shrine of Knowledge and does it. When there's a skill to train it waits for
+    you to press **Train Now**, because Pyreal needs your click for that. If anything stops it, press it again to go on.
+  - Take off gear that needs a skill you're dropping. It puts your weapon away itself.
+- **Skill goals** (under Respec): where your skills could go (training, quest bonuses, enlightenment, buffs and cantrips) and
   how to get there.
   - **Check Selected Item:** select an item (in your pack, on a corpse, on the ground) and press it: the first skill
     number it asks that you don't reach comes in, and the rest are said in chat. No trip to the Gear Builder.

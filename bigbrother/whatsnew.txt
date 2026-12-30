@@ -1,3 +1,9 @@
+# 3.9.5: the respec planner (Big Brother 3.9.5, Tank 0.4.4)
+- Progression > Respec (it was Skill Goals, which is still in it): set the innates you want and what each skill should be. It says what it takes: gems, MMDs, skill credits, specialized credits against your limit, and each skill's base afterwards.
+- Respec for Me goes to the Shrine of Knowledge in the Marketplace and does it: takes any MMDs you're short of from the bank, drops, moves innates, then specializes. It says the price and asks for a second press first.
+- Training a skill needs your click in Pyreal: it stops there and asks for Train Now.
+- Stopped partway, or something refused? Press Respec for Me again: it goes on from what's left.
+- After enlightening: the Shrine's gems are found by the game's own names (Gem of Enlightenment). Skills it can't train without your click are left set in Respec.
 # 3.9.4: fights its way in; Big Brother Mode changes only what you let it (Big Brother 3.9.4, Tank 0.4.4)
 - Going to a kill task's monsters, a kill spot or a lazy daily, Big Brother hunts from the edge inwards. It ran into the middle of them to its spot before it fought.
 - Being cursed counts as being attacked. Only losing health did, so it ran on for up to 20 seconds with a pack behind it.
