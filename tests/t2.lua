@@ -3692,39 +3692,15 @@ for i=#l,1,-1 do if l[i]==surf then table.remove(l,i) end end;V.to,POS=oto,opos 
 -- and "Keep hunting" hunted there: 18 deaths, and the 11 tusks and pincers collected were never handed in.
 do local Dd=require("death");local QSx=require("qscript");local ot=require("tank").ask;local asks={};local orun=QSx.running
 require("tank").ask=function(s,a) asks[#asks+1]=a and a.what or s;return true,"ok" end
-C.S.death=C.DEATH_KEEP;Dd.recent={};QSx.running="Pincer: Hive Eviscerator Pincer";now=now+100
+C.S.death=C.DEATH_KEEP;QSx.running="Pincer: Hive Eviscerator Pincer";now=now+100
 ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3)
 local stopped=false;for _,a in ipairs(asks) do if a=="stop" then stopped=true end end
 ok(stopped,"death during a quest or loop: hunting stopped where you come back, not Keep hunting at the lifestone")
-QSx.running=orun;asks={};Dd.recent={};C.S.death=C.DEATH_KEEP
--- three deaths in ten minutes while keeping hunting: stopped
-local function die(n) asks={};for i=1,n do now=now+100;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3) end;for _,a in ipairs(asks) do if a=="stop" then return true end end;return false end
--- 27 Dec 01:55: three deaths stopped a hunt set to Keep hunting, with nothing to change it by.
-ok(C.S.death_limit==5 and not die(3),"three deaths in ten minutes: Keep hunting keeps hunting (stops at 5 to start with)")
-LOG={};ok(die(2) and has("Hunting is stopped: you died 5 times"),"the fifth stops it (no death spiral), and says why")
-local om=require("tank").mode;require("tank").mode=function() return "stopped" end;ok(Dd.stopped_words():find("When you die sets",1,true) or Dd.stopped_words():find("sets how many deaths",1,true),"why it stopped stays on the Home tab");require("tank").mode=function() return "hunting" end;ok(Dd.stopped_words()=="","until hunting is started again");require("tank").mode=om
-pump(200);fire("ui.changed",{id="death_limit",value=0});pump(1);Dd.recent={};ok(tonumber(C.S.death_limit)==0 and not die(7),"set to 0: never stopped by deaths")
-fire("ui.changed",{id="death_limit",value=3});pump(1);Dd.recent={};ok(die(3),"set to 3: the third stops it");C.S.death_limit=5
--- 27 Dec 17:56-22:32: stopped by the fifth death, at a lifestone in reach of the cows: killed there all evening, and
--- never hunting again. Now: /mp, rested, buffed, and back to where it was hunting.
-do local Tk,CO2,Cc=require("tank"),require("callouts"),C;local oask,ohunt,ogo,orec,oat=Tk.ask,Tk.hunt,CO2.go_back,Cc.recall,Cc.ask_tank
-local asks={};local otype=Cc.type;local typed,went,hunted,buffs2={},nil,nil,0;local mode="hunting"
-Tk.ask=function(s,a) asks[#asks+1]=a and a.what or s;if a and a.what=="stop" then mode="stopped" elseif a and a.what=="buff" then mode="buffing";buffs2=buffs2+1;task.spawn(function() task.sleep(4000);mode="stopped" end) end;Cc.tank.mode=mode;return true,"ok" end
-Cc.ask_tank=function() Cc.tank.mode=mode;return Cc.tank end
-Cc.recall=function(fn) fn();return true end;Cc.type=function(l) typed[#typed+1]=l;return true end
-CO2.go_back=function(b) went=b;return true end;Tk.hunt=function(on,at) hunted=at;mode="hunting";Cc.tank.mode=mode end
-local FIELD={cell=0x1496001A,x=89.2,y=34,z=0};local opos=POS;C.S.death_limit=5
-local function spiral() for i=1,5 do mode="hunting";Cc.tank.mode=mode;POS=FIELD;now=now+20;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;fire("session.portal_enter");fire("session.portal_exit");pump(3) end end
-Dd.recent={};Dd.meant=nil;LOG={};spiral();pump(6)
-ok(typed[1]=="/mp" and has("Resting in the Marketplace for 5 minutes"),"five deaths: to the Marketplace, not left at the lifestone")
-ok(hunted==nil,"it rests first");pump(330)
-ok(buffs2==1 and went and went.cell==FIELD.cell and hunted and hunted.cell==FIELD.cell,"rested: buffed, back at the spot, hunting again by itself")
-LOG={};went,hunted=nil,nil;Dd.recent={};spiral();pump(6);ok(has("for 10 minutes, then"),"again within the hour: a longer rest")
-Cc.halt("cancel all");pump(5);pump(700);ok(hunted==nil and Dd.stopped_words()~="","Cancel: hunting stays stopped, and says so")
-C.S.death_rest=false;LOG={};typed={};Dd.recent={};spiral();pump(400);ok(typed[1]=="/mp" and hunted==nil and has("Hunting is stopped: you died 5 times"),"rest switched off: safe in the Marketplace, and stopped")
-C.S.death_rest=true;Dd.rested_at,Dd.meant=nil,nil;POS=opos
-Tk.ask,Tk.hunt,CO2.go_back,Cc.recall,Cc.ask_tank,Cc.type=oask,ohunt,ogo,orec,oat,otype end
-require("tank").ask=ot;Dd.recent={} end
+QSx.running=orun;asks={};C.S.death=C.DEATH_KEEP
+-- 30 Dec 02:16: no number of deaths in any number of minutes stops hunting.
+local function die(n,gap) asks={};for i=1,n do now=now+gap;ME.health.current=0;fire("character.death",{deaths=1});pump(3);ME.health.current=100;pump(3) end;for _,a in ipairs(asks) do if a=="stop" then return true end end;return false end
+LOG={};ok(not die(25,20) and not has("Hunting is stopped") and not has("Resting"),"25 deaths in under ten minutes: hunting goes on");ok(Dd.stopped_words()=="","nothing on the Home tab about it");ok(N("death_limit")==nil and N("death_rest")==nil,"and the setting's gone")
+require("tank").ask=ot;end
 
 -- 28 Dec 03:42: hunting, a callout, dead on it; back to life near the anchor and left standing, hunting off.
 do local CO3,Ta,Qa,An,Dd3=require("callouts"),require("tank"),require("qscript"),require("anchor"),require("death")
@@ -4088,7 +4064,7 @@ ok(r.done_at~=nil and CO.busy==nil and has("Uber Bellas: done"),"uber: Fehyin's 
 ok(tostring(CO.blocked(r)):find("ready again in",1,true),"uber: then on its timer: "..tostring(CO.blocked(r)))
 CO.hours(r);ok(CO.hours(r)==116,"uber: 4 days 20 hours ("..CO.hours(r)..")")
 local G=require("guide");local g;for _,x in ipairs(G.all()) do if x.key=="uberbellas" then g=x end end;local hit;for _,w in ipairs(g.words) do hit=hit or ("bellasprimaryrewardclaimed"):find(w,1,true) end;ok(hit,"uber: the guide's words match the game's own stamp")
-C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(12);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="town" and not has("USE 9003") and has("is set to 0") and CO.busy==nil,"uber: set to 0, not back in: "..table.concat(LOG," | "):sub(1,500))
+C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(12);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="arena","uber: 0 is no limit: back in");C.S.callouts.tries=1;fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(60);ok(where=="town" and has("is set to 1") and CO.busy==nil,"uber: set to 1, not back in a second time: "..table.concat(LOG," | "):sub(1,500))
 QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
 -- Live info (27 Dec 01:44): the world's facts put right from GitHub with no new version; yours always wins.
 do local LV,CO,G,Qq,Px,WH,SL=require("live"),require("callouts"),require("guide"),require("quests"),require("portals"),require("where"),require("slide")
@@ -4621,8 +4597,8 @@ LK.picked=1;local was=LK.rows[1].name;rows();ok(LK.picked==1 and LK.rows[1].name
 fire("ui.changed",{id="lk_find",value=""});fire("ui.changed",{id="lk_kind",value="Big Brother does it"});rows();local allr=#LK.rows;ok(allr>40 and at("Rescuing Mouf P")==nil,"only those it does: "..allr)
 -- The Dailies list found by a word, and no "ready" said for it.
 local ot,said=C.toast,0;C.toast=function() said=said+1 end
-fire("ui.changed",{id="daily_find",value="frozen valley"});pump(8);local hit=0;for _,k in ipairs(Q.shown) do if k=="fvkt" then hit=1 end end;ok(hit==1 and #Q.shown<4,"Dailies found: "..#Q.shown)
-fire("ui.changed",{id="daily_find",value=""});fire("ui.changed",{id="daily_filter",value="Kill tasks"});pump(8);local n=0;for _,k in ipairs(Q.shown) do if k=="fvkt" or k=="toutoukt" or k=="hoshinokt" or k=="neftetkt" then n=n+1 end end;ok(n==4,"Kill tasks shown: "..n)
+fire("ui.changed",{id="daily_find",value="frozen valley"});pump(60);local hit=0;for _,k in ipairs(Q.shown) do if k=="fvkt" then hit=1 end end;ok(hit==1 and #Q.shown<4,"Dailies found: "..#Q.shown)
+fire("ui.changed",{id="daily_find",value=""});fire("ui.changed",{id="daily_filter",value="Kill tasks"});pump(60);local n=0;for _,k in ipairs(Q.shown) do if k=="fvkt" or k=="toutoukt" or k=="hoshinokt" or k=="neftetkt" then n=n+1 end end;ok(n==4,"Kill tasks shown: "..n)
 fire("ui.changed",{id="daily_filter",value="Everything"});pump(8);ok(said==0,"changing what's shown says nothing is ready: "..said);C.toast=ot
 -- A place's tasks: ready when the last timer is.
 local ofl=Q.flag_left;Q.flag_left=function(f) return ({SarcophagusKillTask=0,GuardianStatueKillTask=5000})[f] or 100 end;local sc=QS.find("Hoshino kill tasks");local tf=QS.timers_of(sc);Q.flag_left=function(f) return f==tf[#tf] and 5000 or f==tf[1] and 0 or nil end
@@ -4677,24 +4653,34 @@ local function S(op,at) return {op=op,a="Z",at=at,line=op.." Z"} end;local P1={c
 ok(QS.back_at({name="q",steps={S("talk",P1),S("recall"),S("portal"),S("kill",P1)}},4)==4,"a fight that says where: straight to it")
 local obp=QS.best_place;QS.best_place=function() return nil end
 ok(QS.back_at({name="q",steps={S("talk",P1),S("recall"),S("portal"),S("clear")}},4)==2,"one that doesn't: by its recall and portal again")
-ok(QS.back_at({name="q",steps={S("talk",P1),S("clear")}},2)==nil,"no way known: never hunted at the lifestone");ok(QS.back_at({name="q",steps={S("clear"),S("give")}},2)==2,"a hand-in: to him")
+QS.fell_at=nil;ok(QS.back_at({name="q",steps={S("talk",P1),S("clear")}},2)==nil,"no way known: never hunted at the lifestone");ok(QS.back_at({name="q",steps={S("clear"),S("give")}},2)==2,"a hand-in: to him")
 QS.best_place=obp
 -- Dying on a step: up, ready, the step again; what was done stays done.
 local omr,okh,oh,och,oba=D.make_ready,C.S.death,D.holding,QS.with_places,QS.back_at;local ready=0;D.make_ready=function() ready=ready+1;return true end
-C.S.death=C.DEATH_KEEP;C.S.death_limit=0;QS.with_places=function(_,_,s) return s end;C.job=nil
+C.S.death=C.DEATH_KEEP;QS.with_places=function(_,_,s) return s end;C.job=nil
 local oDO=QS.DO.wait;local calls,deaths=0,1
-local function die() C.died_at=os.clock();D.recent={};fire("character.death",{}) end
+local function die() C.died_at=os.clock();fire("character.death",{}) end
 QS.DO.wait=function(s) calls=calls+1;if calls<=deaths then now=now+20;die();local t=os.clock()+30;while not QS.stopping and os.clock()<t do task.sleep(500) end;return false,"stopped" end;return true end
 local q={name="Zz death test",steps={{op="wait",a="1",line="wait 1"},{op="wait",a="2",line="wait 2"}}}
 local r;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,40 do pump(3) end
-ok(r==true and calls==3 and ready==1 and QS.went_back and has("Zz death test is done"),"died once: back to it, and done: calls="..calls.." ready="..ready.." r="..tostring(r).." "..table.concat(LOG," | "):sub(1,400))
+ok(not has("nothing has happened"),"getting ready isn't taken for being stuck");ok(r==true and calls==3 and ready==1 and QS.went_back and has("Zz death test is done"),"died once: back to it, and done: calls="..calls.." ready="..ready.." r="..tostring(r).." "..table.concat(LOG," | "):sub(1,400))
 ok(has("going back to") and not has("hunting stops where"),"and said so, not that it stopped")
-calls,deaths,r,ready=0,99,nil,0;C.S.qs_backs=2;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,110 do pump(3) end
+calls,deaths,r,ready=0,99,nil,0;C.S.quest_tries=2;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,110 do pump(3) end
 ok(r==false and ready==2 and QS.running==nil,"only so many times: ready="..ready.." calls="..calls.." running="..tostring(QS.running))
-calls,deaths,r,ready=0,99,nil,0;C.S.qs_backs=0;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,12 do pump(3) end;ok(QS.fell==nil and ready==0 and has("hunting stops where you come back"),"0: as before, it ends there");QS.stop();for _=1,20 do pump(3) end
-calls,r,ready=0,nil,0;C.S.qs_backs=3;D.make_ready=function() ready=ready+1;QS.stop();return true end;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,40 do pump(3) end
+ok(has("all 2 tries"),"and says that's the number set")
+calls,deaths,r,ready=0,12,nil,0;C.S.quest_tries=0;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,260 do pump(3) end;ok(r==true and ready==12,"0: no limit, 12 deaths running and still done: ready="..ready.." r="..tostring(r).." calls="..calls);deaths=99
+calls,r,ready=0,nil,0;C.S.quest_tries=0;D.make_ready=function() ready=ready+1;QS.stop();return true end;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,40 do pump(3) end
 ok(r==false and ready==1 and QS.running==nil,"Cancel while getting ready stops it: ready="..ready)
+-- Dead again while getting ready.
+calls,deaths,r=0,1,nil;local mr=0;D.make_ready=function() mr=mr+1;if mr==1 then ME.health.current=0;task.spawn(function() task.sleep(5000);ME.health.current=100 end);return false,"you died" end;return true end;LOG={};task.spawn(function() r=QS.run(q,1) end);for _=1,60 do pump(3) end;ok(r==true and mr==2,"killed again while getting ready: up again, and back: "..mr);ME.health.current=100
+-- Back to where you fell, when the steps don't say.
+local ow,wat=QS.walk,nil;QS.best_place=function() return nil end;QS.walk=function(p) wat=p;return true end;QS.fell_at=P1;ok(QS.back_at({name="q",steps={S("talk",P1),S("clear")}},2)==2 and wat.cell==P1.cell,"no place in the steps: to where you died");QS.walk,QS.best_place,QS.fell_at=ow,obp,nil
+-- Lazy Mode's own dailies, on the way to one.
+do local Z,Q=require("lazy"),require("quests");local os2=Z.start;local again;D.make_ready=function() return true end
+Z.on,Z.e,Z.got,Z.task,Z.falls,Z.patrolling=true,{name="Zz daily",key="zz"},true,{monster="Zz"},0,false;Z.start=function(_,e,a,b) again=b;again.e=e end;C.tank.mode="monitoring"
+ok(Z.goes_back() and not Z.hunting(),"on the way to a daily");LOG={};now=now+20;die();for _=1,20 do pump(3) end;ok(again and again.got and again.task.monster=="Zz" and Z.on and Z.falls==1 and has("Going back to Zz daily"),"died on the way to a daily: gone back to, its task kept")
+Z.start=os2;Z.on,Z.e,Z.went_back=false,nil,nil end
 D.make_ready=function() return true end;C.S.death=C.DEATH_STOP;ok(not QS.goes_back(),"set to stop when you die: not gone back to")
-QS.DO.wait,D.make_ready,C.S.death,QS.with_places=oDO,omr,okh,och;C.S.qs_backs,C.S.death_limit=nil,nil;D.recent={};D.holding=oh;C.died_at=nil;QS.went_back=nil end
+QS.DO.wait,D.make_ready,C.S.death,QS.with_places=oDO,omr,okh,och;C.S.quest_tries=0;D.holding=oh;C.died_at=nil;QS.went_back=nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

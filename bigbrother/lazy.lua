@@ -668,7 +668,60 @@ function Z.known_spot(monster)
 	end
 	return spot_at
 end
-function Z.start(Q, e, again)
+-- Dying on a daily Lazy Mode is doing: while Tank hunts it, Tank goes back to where it fell and Lazy Mode goes on;
+-- before that (on the way, at the giver) or on a patrol, Lazy Mode goes back itself, as often as quests may.
+Z.falls = 0
+function Z.hunting()
+	return Z.on and hunting_since ~= nil and not Z.patrolling and C.tank.mode == "hunting"
+end
+function Z.name()
+	return Z.e ~= nil and Z.e.name or "the daily"
+end
+function Z.goes_back()
+	return Z.on and Z.e ~= nil and Z.e.boss == nil and not Z.hunting() and C.death_keeps_hunting(C.S.death)
+		and require("callouts").busy == nil and require("qscript").may_go_back(Z.falls)
+end
+-- Answers which death of the run this is. `p`: where you died.
+function Z.fall(p)
+	Z.falls = Z.falls + 1
+	local e, n = Z.e, Z.falls
+	local back = { task = Z.task, got = Z.got, at = hunting_since ~= nil and p ~= nil and p.cell ~= nil and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil }
+	-- (The try under way ends; Lazy Mode stays on, so a loop goes on waiting for it.)
+	run = run + 1
+	local mine = run
+	HO.drop(Z.claim)
+	Z.claim = nil
+	end_patrol()
+	hunting_since = nil
+	Z.say("Died; going back to %s once you're up, healed and buffed", e.name)
+	Z.rising = true
+	C.spawn("lazy", function()
+		local D = require("death")
+		task.sleep(3000)
+		C.wait_for(function() return stopped(mine) or C.alive() and C.in_world() and not C.in_portal_space() and D.holding ~= true and C.job == nil end, 900)
+		if not stopped(mine) then
+			D.make_ready()
+		end
+		if run == mine then
+			Z.rising = false
+		end
+		if stopped(mine) then
+			return
+		elseif not C.alive() then
+			if Z.goes_back() then
+				Z.task, Z.got = back.task, back.got
+				Z.fall(back.at)
+			else
+				finish(mine, "Lazy Mode stopped: you died.")
+			end
+			return
+		end
+		Z.went_back = true
+		Z.start(require("quests"), e, true, back)
+	end)
+	return n
+end
+function Z.start(Q, e, again, back)
 	if e == nil then
 		return
 	end
@@ -721,7 +774,10 @@ function Z.start(Q, e, again)
 	end
 	run = run + 1
 	local mine = run
-	Z.on, Z.key, Z.done_line, Z.task = true, e.key, nil, nil
+	Z.on, Z.key, Z.done_line, Z.task, Z.e, Z.got = true, e.key, nil, back and back.task or nil, e, back and back.got or nil
+	if back == nil then
+		Z.falls, Z.went_back = 0, nil
+	end
 	counted = nil
 	Z.say("Going to %s", e.name)
 	C.say("Lazy Mode on for %s. Press Lazy Mode again to stop.", e.name)
@@ -734,7 +790,10 @@ function Z.start(Q, e, again)
 		end
 		-- 1. The task.
 		Z.say("Going to get the task")
-		local said, why = talk(Q, e, mine)
+		local said, why = {}, nil
+		if not Z.got then
+			said, why = talk(Q, e, mine)
+		end
 		if stopped(mine) then
 			return
 		elseif said == nil then
@@ -746,6 +805,7 @@ function Z.start(Q, e, again)
 			finish(mine, "Lazy Mode stopped: the NPC won't give the task now. They said: %s", string.sub(words, 1, 200))
 			return
 		end
+		Z.got = true
 		for _, l in ipairs(said) do
 			Z.task = Z.task or Z.task_of(l)
 		end
@@ -791,6 +851,13 @@ function Z.start(Q, e, again)
 			local ok, why = QSk.walk(at, function() return QSk.dungeon_spot(at) and QSk.inside_of(at) or QSk.seen_like(Z.task.monster, 40) ~= nil end, Z.task.monster)
 			if not ok and not stopped(mine) then
 				finish(mine, "Lazy Mode stopped: couldn't get to where the %s are (%s).", Z.task.many or Z.task.monster, tostring(why))
+				return
+			end
+		elseif back ~= nil and back.at ~= nil then
+			-- (None saved: where you were hunting when you died.)
+			local ok, why2 = require("qscript").walk(back.at, nil, "where you died")
+			if not ok and not stopped(mine) then
+				finish(mine, "Lazy Mode stopped: couldn't get back to where you died (%s).", tostring(why2))
 				return
 			end
 		else

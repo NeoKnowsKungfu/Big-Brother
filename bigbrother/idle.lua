@@ -101,6 +101,9 @@ end
 
 -- Waiting on respawns where it should be, in words; or nil. A monster in range with nothing done to it is no wait.
 function IW.waiting()
+	if require("qscript").rising or require("lazy").rising then
+		return "getting ready after a death"
+	end
 	if monster_in_range() ~= nil then
 		return nil
 	end

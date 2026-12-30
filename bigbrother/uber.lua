@@ -67,7 +67,7 @@ function UB.with(who)
 	return false
 end
 
--- How many times to go back in after dying (Callouts: Go back in after dying).
+-- How many times to go back in after dying, 0 for no limit (Callouts: Go back in after dying).
 function UB.tries()
 	local c = C.S.callouts
 	return math.max(0, math.min(50, math.floor(tonumber(type(c) == "table" and c.tries) or UB.BACK_IN)))
@@ -412,11 +412,11 @@ function DO.boss(s)
 			for _, st in ipairs(QS.steps_now or {}) do
 				step = st.op == "enter" and st or step
 			end
-			if step == nil or backs > UB.tries() then
+			if step == nil or (UB.tries() > 0 and backs > UB.tries()) then
 				why = string.format("out of the arena %d time%s, and Go back in after dying is set to %d", backs, backs == 1 and "" or "s", UB.tries())
 				break
 			end
-			say("out of the arena; healing, casting any buffs you lost and going back in while it's open (%d of %d).", backs, UB.tries())
+			say("out of the arena; healing, casting any buffs you lost and going back in while it's open (%s).", QS.nth(backs, UB.tries()))
 			QS.hunting = false
 			C.cancelled = false
 			local set, unready = require("death").make_ready()

@@ -137,7 +137,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
   for a newer version) and with **Check for Updates**. It's information only, never code, and never turns anything on;
   it can switch a broken feature off for the versions it's broken in. Your own changes always win: guide entries you
   edited, callouts whose words or steps you changed, where you said someone stands. Settings > Updates turns it off.
-- **Keep hunting: stop after this many deaths in 10 minutes** (Hunt tab, When you die): 5 to start with, 0 for never. When it's reached, you go to the Marketplace, rest 5 minutes (longer each time it happens again within an hour), get your buffs and go back to hunting. Untick **Then rest in the Marketplace, buff, and go back to hunting by itself** to stay stopped there.
+- **Deaths never stop a hunt** by themselves: with **When you die** set to keep hunting, it goes on however often you die. (Tank's own **Stop after deaths** is there if you want a number for a hunt; 0, as it comes, is never.)
   Why hunting stopped stays at the top of the Home tab until you start it again.
 
 ## What's new in 3.6.0
@@ -1109,10 +1109,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   game's own "You have killed..." count, every monster there fought), and `timer <name>` names the game's timer for
   a quest so a loop knows when it's ready. A `portal` step
   can use a portal Big Brother hasn't taken yet, from where the game's own data puts it.
-- **Dying on a quest**: a quest script, a daily with one, or a quest in a loop is gone back to. Big Brother heals, casts
-  the buffs you lost, travels to the step it was on and carries on. **Go back to a quest after dying on it, at most**
-  (Quests tab, Settings) sets how many times a run, 0 for never. It needs **When you die** set to keep hunting, and the
-  deaths that stop a hunt (Hunt tab) stop this too. A callout goes back to hunting instead.
+- **Dying on a quest**: a quest, a daily, or a quest in a loop is gone back to. Big Brother heals, casts the buffs you
+  lost, travels to the step it was on and carries on. **Go back to a quest after dying on it, at most** (Quests tab,
+  Settings) is the only thing that stops that: 0, as it comes, is no limit; any other number is how many times a run.
+  It needs **When you die** set to keep hunting. A callout goes back to hunting instead.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Once its daily is done, it isn't answered again until

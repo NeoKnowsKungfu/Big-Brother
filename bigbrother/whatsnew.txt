@@ -1,3 +1,10 @@
+# 3.9.2: only your number stops it after deaths (Big Brother 3.9.2, Tank 0.4.4)
+- Gone: "stop after this many deaths in 10 minutes", and the rest in the Marketplace that came with it. No number of deaths in any time stops hunting.
+- "Go back to a quest after dying on it, at most": 0 is now no limit, and it starts at 0. Any other number is exactly how many times a run. When it's used up, Big Brother says so.
+- "Group boss: go back in after dying, at most" works the same: 0 is no limit.
+- Dying on the way to a Lazy Mode daily, or dying again while getting ready, doesn't end it any more either.
+- When a quest's steps don't say where they are, it goes back to where you died.
+- Healing and buffing after a death is no longer taken for being stuck.
 # 3.9.1: back to a quest after dying on it (Big Brother 3.9.1, Tank 0.4.4)
 - Dying during a quest, a kill task run or a loop no longer ends it. Big Brother heals, casts any buffs you lost, goes back to the step it was on and carries on. Kill tasks already done stay done.
 - Quests, Settings: "Go back to a quest after dying on it, at most": 3 times to start with, 0 for never. It needs When you die set to keep hunting, and 5 deaths in 10 minutes still stop it.

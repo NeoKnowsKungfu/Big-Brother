@@ -3174,20 +3174,27 @@ end
 -- `from`, `upto`: steps from..upto-1 only (Do All runs every script's first step, then their middles, then their
 -- hand-ins). Nil: from where the script was left, to its end.
 -- After a death on a quest script: back to it, instead of the script ending there. (30 Dec 00:21: died on the Tou-Tou
--- kill tasks, and that was that.) So many times a run (Quests, Settings; 0: never), and only where dying is set to keep
+-- kill tasks, and that was that.) So many times a run (Quests, Settings; 0: no
+-- limit, to start with), and only where dying is set to keep
 -- hunting; not on a callout (back to hunting from those) nor in a group boss's arena (uber.lua goes back in itself).
-QS.BACKS = 3
 function QS.back_tries()
-	return math.max(0, math.floor(tonumber(C.S.qs_backs) or QS.BACKS))
+	return math.max(0, math.floor(tonumber(C.S.quest_tries) or 0))
+end
+-- `n` deaths so far, and whether one more try is within what you set.
+function QS.may_go_back(n)
+	return QS.back_tries() == 0 or (n or 0) < QS.back_tries()
+end
+function QS.nth(n, of)
+	return (of or 0) > 0 and string.format("%d of %d", n, of) or string.format("death %d", n)
 end
 function QS.goes_back()
-	return QS.running ~= nil and not (QS.stopping and not QS.fell) and C.death_keeps_hunting(C.S.death) and (QS.backs or 0) < QS.back_tries()
+	return QS.running ~= nil and not (QS.stopping and not QS.fell) and C.death_keeps_hunting(C.S.death) and QS.may_go_back(QS.backs)
 		and require("callouts").busy == nil and not (QS.current_step ~= nil and QS.current_step.op == "boss")
 end
 -- Said by death.lua as you die: the step under way ends, as when it's stopped.
 function QS.fall()
 	QS.backs = (QS.backs or 0) + 1
-	QS.fell, QS.stopping = true, true
+	QS.fell, QS.stopping, QS.fell_at = true, true, game.player.position
 	QS.end_patrol()
 end
 -- Up again, healed, the buffs that are gone cast. Answers true, or false and why not.
@@ -3203,24 +3210,28 @@ function QS.rise(sc)
 		local n = QS.backs
 		-- (Dead still, for a moment.)
 		task.sleep(3000)
-		C.wait_for(function() return up() or QS.stopping or QS.fell end, 120)
+		C.wait_for(function() return up() or QS.stopping or QS.fell end, 900)
 		if QS.stopping and not QS.fell then
 			no = "stopped"
 			break
 		elseif not QS.fell then
 			if not up() then
-				no = "you died, and didn't come back to life in two minutes"
+				no = "you died, and didn't come back to life in 15 minutes"
 				break
 			end
 			pcall(function() require("idle").progress("getting ready after a death") end)
-			tell("%s: you died. Healing, casting any buffs you lost, and going back to it (%d of %d).", sc.name, n, QS.back_tries())
+			tell("%s: you died. Healing, casting any buffs you lost, and going back to it (%s).", sc.name, QS.nth(n, QS.back_tries()))
 			local set, unready = D.make_ready()
 			if QS.fell then
 				-- (Killed again meanwhile: up again, while there are tries left.)
 			elseif QS.stopping then
 				no = "stopped"
 			elseif not C.alive() then
+				-- (Dead again before it was ready: that counts as a try too, and up again.)
 				no = "you died again"
+				if QS.may_go_back(QS.backs) then
+					QS.backs, QS.fell = QS.backs + 1, true
+				end
 			else
 				if not set then
 					C.info("Quests: going back as you are: %s.", tostring(unready))
@@ -3231,11 +3242,12 @@ function QS.rise(sc)
 		end
 	end
 	QS.rising = false
+	QS.give_up = nil
 	return good, no
 end
 -- The step to go on from, from step `i` on: that one, when it says where it is; for a fight or a pick-up that doesn't,
--- the way there again, from the first of the portals, recalls and walks before it. Nil and why, with none known: a
--- lifestone is no place to hunt.
+-- the way there again, from the first of the portals, recalls and walks before it; with none, where you fell. Nil and why,
+-- when that can't be reached: a lifestone is no place to hunt.
 local GETS_THERE = { portal = true, recall = true, go = true, use = true, follow = true, enter = true }
 local AT_A_PLACE = { kill = true, collect = true, task = true, tasks = true, loot = true, grab = true, pickup = true, clear = true, search = true,
 	use = true, useon = true, follow = true }
@@ -3259,7 +3271,14 @@ function QS.back_at(sc, i)
 			return j
 		end
 	end
-	return nil, "you died, and the way back to it isn't known"
+	local at, ok, why = QS.fell_at, false, nil
+	if at ~= nil and at.cell ~= nil then
+		ok, why = QS.walk({ cell = at.cell, x = at.x, y = at.y, z = at.z }, nil, "where you died")
+	end
+	if ok then
+		return i
+	end
+	return nil, "you died, and couldn't get back to where that was (" .. tostring(why or "place not known") .. ")"
 end
 
 function QS.run(sc, from, upto)
