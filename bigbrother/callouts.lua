@@ -216,6 +216,39 @@ local function has_word(said, word)
 	return string.find(s, "[%s]" .. w .. "[%s]") ~= nil
 end
 
+-- Whether a line with a callout's one-word name in it only talks of it: a question, thanks, or somebody called that. "Darsh
+-- down" always calls. A phrase of several words ("fo down", or your own) is meant as it stands, and isn't judged.
+-- (30 Dec 09:04: "Darsh, I thought somebody said you dont play?!", to a player named Darsh, was heard as his body; as were
+-- "what is darsh weak to?" and "ty for darsh :)". Only its timer kept Big Brother from leaving the hunt for it.)
+local STATE = { down = true, dead = true, dying = true, killed = true, dropped = true, dropping = true, going = true, up = true, corpse = true, body = true }
+local ASKS = { is = true, was = true, did = true, has = true, who = true, whos = true, what = true, whats = true, when = true, where = true, why = true,
+	how = true, does = true, can = true, any = true, anyone = true, anybody = true, someone = true, wheres = true, whens = true }
+local THANKS = { ty = true, tyvm = true, thx = true, thanks = true, thank = true, tysm = true }
+function CO.talk(said, word)
+	word = low(word)
+	if string.find(word, "%s") then
+		return false
+	end
+	-- The sentence it's in, and how that ends.
+	for part, mark in string.gmatch(low(said) .. ".", "([^%.!%?]*)([%.!%?]+)") do
+		if has_word(part, word) then
+			local words, at = {}, nil
+			for w in string.gmatch((string.gsub(part, "'", "")), "%w+") do
+				words[#words + 1] = w
+				at = at or w == word and #words or nil
+			end
+			at = at or 1
+			local state = STATE[words[at + 1] or ""] or STATE[words[at + 2] or ""] or false
+			local asked = string.find(mark, "?", 1, true) ~= nil
+			if state then
+				return asked and (ASKS[words[1]] == true or #words <= at + 1)
+			end
+			return asked or THANKS[words[1]] == true or string.find(part, "^%s*" .. string.gsub(word, "%W", "%%%0") .. "%s*,") ~= nil
+		end
+	end
+	return false
+end
+
 -- The callout a chat line calls, or nil.
 function CO.match(text)
 	local c = CO.cfg()
@@ -235,7 +268,7 @@ function CO.match(text)
 	for _, r in ipairs(c.rules) do
 		if r.on ~= false then
 			for _, w in ipairs(list(r.words)) do
-				if has_word(said, w) then
+				if has_word(said, w) and not CO.talk(said, w) then
 					return r, channel, said, who
 				end
 			end

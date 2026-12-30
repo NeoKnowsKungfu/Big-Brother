@@ -4906,5 +4906,11 @@ SE.keep();local k,kp=SE.money.lum,SE.kept;SE.reset();SE.who=nil;SE.whose();ok(SE
 SE.who="Somebody Else";SE.all.kills=3;SE.whose();ok(SE.all.kills==0,"session: another character's begins anew")
 os.time=ost;POS,ME.fellowship,C.S.stalk_on,C.S.stalk_who,C.S.report_on,C.tank=op,of,on,ow,os_,ot;C.died_at=nil;SE.reset()
 ok(require("tinker").salvage("Green Jade").on=="armor" and require("tinker").salvage("Green Jade").conquest,"tinkering: Green Jade has a use on Conquest") end
+-- 30 Dec 09:04: talk of a callout isn't one; the lines as they were said.
+do local CO=require("callouts");local C=require("core");local oc=C.S.callouts;C.S.callouts=nil;CO.cfg()
+local function G(t) return '[General] <Tell:IIDString:0:Pal>Pal<\\Tell> says, "'..t..'"' end
+for _,t in ipairs{"darsh down","Darsh down","darsh going down","Darsh down at Aimaru!","DARSH","darsh is down","darsh down, anyone need?","gg. darsh down","darshmaul dead","killing darsh in 2","FO down","FO down?","books npc up","dropping books"} do ok(CO.match(G(t))~=nil,"callouts: a call: "..t) end
+for _,t in ipairs{"Darsh, I thought somebody said you dont play?!","what is darsh weak to?","ty for darsh :)","anyone able to take down darsh?","go... darsh? FO? brood head? VR? housh infl,. master? deimoss?","is darsh down?","darsh down?","ty for books","nope, don't play"} do ok(CO.match(G(t))==nil,"callouts: only talk: "..t) end
+C.S.callouts=oc end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

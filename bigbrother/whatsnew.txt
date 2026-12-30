@@ -1,3 +1,6 @@
+# 3.10.1: callouts tell talk from a call (Big Brother 3.10.1, Tank 0.4.6)
+- "Darsh down" is a callout; "what is darsh weak to?", "ty for darsh" and a line to a player named Darsh aren't any more. Phrases of several words count as before, yours too.
+
 # 3.10.0: the way to you, and "bb report in" (Big Brother 3.10.0, Tank 0.4.6)
 - Stalk Me Mode (Settings) also tells whoever asks the way to you from the Marketplace: which portals, which way to run and how far, and the dungeon's portal. Only portals anyone can use. A toggle, on to start with.
 - New: "bb report in". Someone allowed tells you that and is told how your session goes in one line; "bb report in extended" adds earnings an hour, what your loot profile kept, what you killed most, and your dailies on cooldown and ready. Off until you turn it on, in the same box. /bb report in shows you your own.

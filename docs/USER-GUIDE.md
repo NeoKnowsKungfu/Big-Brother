@@ -1148,7 +1148,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   gives you the reward (also when you did it by hand: Captain Tulmada for Books, Vovran for Darsh), and when the
   game says it's on its timer. Tick **Answer callouts in chat** to turn it on; set
   **Channels to listen to** (General, Conquest's global chat, Allegiance and Fellowship to start). Each callout has a name, its words
-  (whole words, comma between; any one of them calls it) and a daily: select the daily in Dailies above, then
+  (whole words, comma between; any one of them calls it; a one-word name in a question, in thanks or as somebody's name is taken for talk, "Darsh down" for a call) and a daily: select the daily in Dailies above, then
   Save. Darsh goes by the **Lifestone Recall spell** (to where you linked, right outside Aimaru Fort; not
   /ls, which takes you to the lifestone you're attuned to): `recall spell`, his finger from his body, then to
   Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, jumps down off the
