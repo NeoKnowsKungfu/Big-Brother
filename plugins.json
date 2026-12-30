@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.8",
+      "version": "3.9.9",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.8.zip",
-      "sha256": "8ea5081c446ffe1018b0b52141e6f427bbe9269e32661f29093f185951e6e44f",
-      "notes": "3.9.8: Uber Bellas's portal; a long log for overnight runs (off to start with)",
+      "zip": "com.cyberchrist.bigbrother-3.9.9.zip",
+      "sha256": "0e3a6218ceba9aee5a27f4616c0f1c8262839564a5e7a578b8ba6d70240baf18",
+      "notes": "Trinkets in the Tinkering Guide",
       "released": "2026-12-30"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.6.zip",
       "sha256": "5240f807ed37eb9c7461de05da8269c342b04040120bebf136977f92c019332c",
-      "notes": "3.9.8: Uber Bellas's portal; a long log for overnight runs (off to start with)",
+      "notes": "Trinkets in the Tinkering Guide",
       "released": "2026-12-30"
     }
   ]
