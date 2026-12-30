@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.9.2"
+C.VERSION = "3.9.3"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.4"
 C.TANK = "com.cyberchrist.tank"
@@ -93,7 +93,7 @@ end
 
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
-	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "mule_decide", "mule_full", "aug_told", "tink",
+	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "qs_left", "mule_decide", "mule_full", "aug_told", "tink",
 	-- (29 Dec: your augmentation counts were forgotten at each login; and the Chat and Spend XP settings.)
 	"cq_augs", "pr_save", "cf_tasks", "cf_lum", "cf_heal0", "cf_pk", "cf_words", "cf_rules", "xp_weights", "xp_keep", "chat_log",
 	"pet_mastery",

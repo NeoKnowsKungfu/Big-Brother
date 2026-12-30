@@ -380,6 +380,9 @@ function L.where(lp)
 	local item = lp.items[at]
 	local step = ""
 	pcall(function()
+		if lp.mid ~= item then
+			return
+		end
 		local QS = require("qscript")
 		local sc = QS.find(item)
 		local i = sc and C.S.qs_at and tonumber(C.S.qs_at[sc.name]) or nil
@@ -400,6 +403,18 @@ function L.not_done(lp)
 end
 -- Pause (the Pause/Resume button): the loop running stops where it is, as Stop Loop does, and isn't run again by
 -- its schedule or "when ready" until you press Resume (or Run Now). Answers the loop's name, or nil.
+-- The loop's quests moved about or changed: where it left off found again by the quest's name.
+function L.reindex(lp)
+	local name = lp.at ~= nil and (lp.mid or type(lp.left) == "table" and lp.left[1]) or nil
+	lp.at = nil
+	for i, n in ipairs(lp.items or {}) do
+		if n == name then
+			lp.at = i
+			return
+		end
+	end
+	lp.mid, lp.left, lp.round = nil, nil, nil
+end
 function L.pause()
 	if L.running == nil then
 		return nil
@@ -427,6 +442,27 @@ end
 
 -- Where a run starts: `from` (an item's number, chosen under Start at), else where the last run left off (lp.at,
 -- kept in your settings: a Stop, a death, a logout or a server restart partway carries on there), else the first.
+-- The quests left of a round broken off, by their numbers now: those left then, and any put in the loop since.
+function L.left_of(lp)
+	local num, out, had = {}, {}, {}
+	for i, n in ipairs(lp.items or {}) do
+		num[n] = num[n] or i
+	end
+	for _, n in ipairs(lp.round) do
+		had[n] = true
+	end
+	for _, n in ipairs(lp.left) do
+		if num[n] ~= nil and not L.is_off(lp, n) then
+			out[#out + 1] = num[n]
+		end
+	end
+	for i, n in ipairs(lp.items or {}) do
+		if not had[n] and not L.is_off(lp, n) then
+			out[#out + 1] = i
+		end
+	end
+	return out
+end
 function L.start_at(lp, from)
 	local n = #(lp.items or {})
 	from = tonumber(from)
@@ -479,6 +515,9 @@ function L.run_body(lp, why, was_mode, from)
 		L.say("%s: every quest in it is off. Turn one on (Custom Loops, Quest On/Off).", lp.name)
 		return
 	end
+	-- Going on with a round broken off (Resume, or run again): the same quests that were left, in the same order, and the
+	-- one under way from the step it was at. (Start at another quest: from there, as listed.)
+	local going_on = tonumber(lp.at) ~= nil and (from == nil or why == "Resume")
 	local start = L.start_at(lp, from)
 	-- (A fresh round starts the interval again; carrying on partway doesn't.)
 	if start == 1 then
@@ -525,19 +564,51 @@ function L.run_body(lp, why, was_mode, from)
 			num[#rest] = i
 		end
 	end
-	local order, late = LN.order(rest)
-	for k, j in ipairs(order) do
-		order[k] = num[j]
+	local order, late
+	local left = going_on and type(lp.left) == "table" and type(lp.round) == "table" and L.left_of(lp) or {}
+	if #left > 0 then
+		order, late = left, 0
+	else
+		order, late = LN.order(rest)
+		for k, j in ipairs(order) do
+			order[k] = num[j]
+		end
+		lp.round = {}
+		for k, n in ipairs(items) do
+			lp.round[k] = n
+		end
 	end
-	local to_do = #rest
+	local mid = going_on and lp.mid or nil
+	local mid_lazy, mid_wait = lp.mid_lazy, lp.mid_wait
+	-- (Collected earlier in this round, or by you meanwhile, and not handed in yet: handed in with the rest.)
+	if going_on and lp.market ~= false then
+		local ahead = {}
+		for _, i in ipairs(order) do
+			ahead[i] = true
+		end
+		for i, n in ipairs(items) do
+			C.breathe(3)
+			local how, it = L.resolve(n)
+			local give_i, npc = nil, nil
+			if how == "script" and not ahead[i] and not L.is_off(lp, n) then
+				give_i, npc = L.market_step(it)
+			end
+			local st = give_i ~= nil and it.steps[give_i] or nil
+			if st ~= nil and st.a ~= nil and (QS.exact_items(it.name) and QS.held_exact or QS.held)(st.a) >= (st.n or 1) then
+				to_hand[#to_hand + 1] = { name = n, sc = it, from = give_i, item = st.a, n = st.n or 1, npc = npc }
+			end
+		end
+	end
+	local to_do = #order
 	if late > 0 then
 		L.say("%s: %d that failed their last runs go last this round, with less time each.", lp.name, late)
 	end
 	pcall(function() require("telemetry").event("loop", { name = lp.name, from = start, of = #items, why = why or "Run Now", late = late }) end)
 	require("crier").begin("loop", require("crier").loop_wanted(lp), nil, lp)
-	for _, i in ipairs(order) do
+	for k, i in ipairs(order) do
 		local name = items[i]
 		if L.stop_asked or C.halted(began_at) then
+			lp.at, lp.mid = i, nil
 			lp.stopped_why = L.stop_asked and not C.halted(began_at) and (L.stop_why or "stopped (Stop Loop, Cancel, or something of Big Brother's)") or "cut off"
 			L.stop_asked = true
 			finished = false
@@ -546,7 +617,11 @@ function L.run_body(lp, why, was_mode, from)
 		-- (Turned off while the loop runs: passed over, whatever is being done now finished.)
 		local on = not L.is_off(lp, name)
 		if on then
-			lp.at = i
+			lp.at, lp.mid, lp.mid_lazy, lp.mid_wait = i, name, nil, nil
+			lp.left = {}
+			for m = k, #order do
+				lp.left[#lp.left + 1] = items[order[m]]
+			end
 			C.save()
 		end
 		local item_began = os.clock()
@@ -563,6 +638,16 @@ function L.run_body(lp, why, was_mode, from)
 		local give_i, npc = nil, nil
 		-- On the timer the game told of: not gone to (it stood trying to pick up a pincer still on its timer).
 		local wait = how == "script" and QS.wait_left(it.name, "pickup") or nil
+		-- The quest it was paused in: from its step. (Its timer may have begun as it was picked up, before the pause: that
+		-- doesn't count. One begun since does: you did it yourself.)
+		local step = 1
+		if how == "script" and mid == name then
+			step = QS.step_of(it.name)
+			step = step <= #it.steps and step or 1
+			if step > 1 and mid_wait then
+				wait = nil
+			end
+		end
 		if wait ~= nil then
 			skipped[#skipped + 1] = string.format("%s (on its timer: ready in %s)", name, QS.time_words(wait))
 			how = "waiting"
@@ -573,16 +658,19 @@ function L.run_body(lp, why, was_mode, from)
 		if how == "script" and give_i ~= nil then
 			-- Collected now, handed in with the rest at the Marketplace at the end (one trip for them all).
 			QS.fight_all = lp.fight_all
-			local good = pcall(QS.run, it, 1, give_i)
-			QS.fight_all = nil
 			local st = it.steps[give_i]
+			if step >= give_i and (QS.exact_items(it.name) and QS.held_exact or QS.held)(st.a) < (st.n or 1) then
+				step = 1
+			end
+			local good = pcall(QS.run, it, step, give_i)
+			QS.fight_all = nil
 			if good and (QS.exact_items(it.name) and QS.held_exact or QS.held)(st.a) >= (st.n or 1) then
 				ok = true
 				to_hand[#to_hand + 1] = { name = name, sc = it, from = give_i, item = st.a, n = st.n or 1, npc = npc }
 			end
 		elseif how == "script" then
 			QS.fight_all = lp.fight_all
-			local good, res = pcall(QS.run, it, 1)
+			local good, res = pcall(QS.run, it, step)
 			QS.fight_all = nil
 			ok = good and res == true
 		elseif how == "daily" then
@@ -590,7 +678,7 @@ function L.run_body(lp, why, was_mode, from)
 				skipped[#skipped + 1] = name .. " (on its timer)"
 			else
 				QS.fight_all = Z.fight_for(it)
-				Z.start(Q, it)
+				Z.start(Q, it, nil, mid == name and mid_lazy or nil)
 				task.sleep(2000)
 				idle_for(5)
 				QS.fight_all = nil
@@ -606,6 +694,13 @@ function L.run_body(lp, why, was_mode, from)
 		if how == "script" or how == "daily" then
 			if not (L.stop_asked or C.cancelled) or ok then
 				LN.record(name, ok, os.clock() - item_began, (not ok) and (died and "died" or require("qscript").last_fail) or nil)
+			end
+		end
+		if not ok and (died or L.stop_asked or C.cancelled) then
+			lp.mid_wait = how == "script" and QS.wait_left(it.name, "pickup") ~= nil or nil
+			if how == "daily" and Z.e ~= nil and Z.e.key == it.key and Z.got then
+				local p = Z.hunted and (died and C.S.body or game.player.position) or nil
+				lp.mid_lazy = { got = true, task = Z.task, at = p and p.cell and { cell = p.cell, x = p.x, y = p.y, z = p.z } or nil }
 			end
 		end
 		if died then
@@ -629,14 +724,14 @@ function L.run_body(lp, why, was_mode, from)
 			local QS = require("qscript")
 			skipped[#skipped + 1] = QS.last_fail ~= nil and string.format("%s (%s)", name, QS.last_fail) or name
 		end
-		lp.at = i + 1
+		lp.at, lp.mid = order[k + 1] or #items + 1, nil
 		C.save()
 	end
 	-- The whole round done: the next starts at the first.
 	lp.skipped = skipped
 	lp.ended_at = os.time()
 	if finished then
-		lp.at, lp.stopped_why = nil, nil
+		lp.at, lp.stopped_why, lp.mid, lp.left, lp.round = nil, nil, nil, nil, nil
 		C.save()
 	else
 		lp.stopped_why = lp.stopped_why or "stopped"

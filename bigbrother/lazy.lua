@@ -775,7 +775,8 @@ function Z.start(Q, e, again, back)
 	run = run + 1
 	local mine = run
 	Z.on, Z.key, Z.done_line, Z.task, Z.e, Z.got = true, e.key, nil, back and back.task or nil, e, back and back.got or nil
-	if back == nil then
+	Z.hunted = false
+	if back == nil or not again then
 		Z.falls, Z.went_back = 0, nil
 	end
 	counted = nil
@@ -879,6 +880,7 @@ function Z.start(Q, e, again, back)
 		end
 		Z.done_line = nil
 		hunting_since = os.clock()
+		Z.hunted = true
 		local began = hunting_since
 		-- In a dungeon: Pyreal's patrol roams it and fights the task's monsters. Else (or refused): Tank hunts.
 		HO.reset()

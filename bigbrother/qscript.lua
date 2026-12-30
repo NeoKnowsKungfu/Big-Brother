@@ -2702,7 +2702,7 @@ function DO.tasks(s)
 		done = done + (t.done and 1 or 0)
 		keep.done[t.a] = t.done or nil
 	end
-	QS.tasks_kept = QS.fell and keep or nil
+	QS.tasks_kept = (QS.fell or QS.stopping or C.cancelled) and keep or nil
 	if QS.stopping or done == 0 then
 		return false, why or QS.give_up or (QS.stopping and "stopped" or "none of them was yours to do")
 	end
@@ -3251,7 +3251,7 @@ end
 local GETS_THERE = { portal = true, recall = true, go = true, use = true, follow = true, enter = true }
 local AT_A_PLACE = { kill = true, collect = true, task = true, tasks = true, loot = true, grab = true, pickup = true, clear = true, search = true,
 	use = true, useon = true, follow = true }
-function QS.back_at(sc, i)
+function QS.back_at(sc, i, no_walk)
 	local s = sc.steps[i] ~= nil and resolve(sc, sc.steps[i]) or nil
 	if s == nil or not AT_A_PLACE[s.op] then
 		return i
@@ -3272,13 +3272,47 @@ function QS.back_at(sc, i)
 		end
 	end
 	local at, ok, why = QS.fell_at, false, nil
-	if at ~= nil and at.cell ~= nil then
-		ok, why = QS.walk({ cell = at.cell, x = at.x, y = at.y, z = at.z }, nil, "where you died")
+	if at ~= nil and at.cell ~= nil and not no_walk then
+		ok, why = QS.walk({ cell = at.cell, x = at.x, y = at.y, z = at.z }, nil, "where you left off")
 	end
 	if ok then
 		return i
 	end
-	return nil, "you died, and couldn't get back to where that was (" .. tostring(why or "place not known") .. ")"
+	return nil, "couldn't get back to where you left off (" .. tostring(why or "place not known") .. ")"
+end
+
+-- A script broken off partway (paused, stopped, a failed step): where you stood, and the kill tasks done, kept under its
+-- name for when it's gone on with. (30 Dec 02:32: pause a loop, do something by hand, and resume from anywhere.)
+QS.LEFT_TASKS, QS.LEFT_FOR = 12 * 3600, 3 * 86400
+local function leave_off(name, at)
+	local all = type(C.S.qs_left) == "table" and C.S.qs_left or {}
+	for k, v in pairs(all) do
+		if type(v) ~= "table" or os.time() - (tonumber(v.when) or 0) > QS.LEFT_FOR then
+			all[k] = nil
+		end
+	end
+	all[name] = at ~= nil and at.cell ~= nil and { at = { cell = at.cell, x = at.x, y = at.y, z = at.z }, tasks = QS.tasks_kept, when = os.time() } or nil
+	C.S.qs_left = all
+	C.save()
+end
+-- Going on with step `i` from wherever you are now: the step to begin at (its way there first, when it needs one).
+-- Nil and why, when where you left off can't be reached.
+local function rejoin(sc, i)
+	local left = type(C.S.qs_left) == "table" and C.S.qs_left[sc.name] or nil
+	QS.fell_at = left ~= nil and left.at or nil
+	if left == nil then
+		return QS.back_at(sc, i, true) or i
+	end
+	QS.tasks_kept = os.time() - left.when < QS.LEFT_TASKS and left.tasks or nil
+	local p = game.player.position
+	if p ~= nil and p.cell ~= nil then
+		local inside = p.cell % 0x10000 >= 0x100
+		if inside == (left.at.cell % 0x10000 >= 0x100) and (inside and math.floor(p.cell / 0x10000) == math.floor(left.at.cell / 0x10000)
+			or not inside and QS.dist(p, left.at) <= 60) then
+			return i -- (There still.)
+		end
+	end
+	return QS.back_at(sc, i)
 end
 
 function QS.run(sc, from, upto)
@@ -3346,13 +3380,30 @@ function QS.run(sc, from, upto)
 	end
 	local last = math.min(#sc.steps, (upto or (#sc.steps + 1)) - 1)
 	tell("%s, from step %d of %d.", sc.name, i, #sc.steps)
+	QS.fell_at = nil
+	local run_began, astray = os.clock(), nil
+	if i > 1 and i <= last then
+		local j, no = rejoin(sc, i)
+		if j == nil then
+			astray = no
+		else
+			i = j
+		end
+	end
+	if at_of(sc.name) ~= i then
+		set_at(sc.name, i)
+	end
 	if QS.untried(sc) and not (QS.made_said or {})[sc.name] then
 		QS.made_said = QS.made_said or {}
 		QS.made_said[sc.name] = true
 		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
 	end
 	local done, ins = false, {}
-	while i <= last do
+	if astray ~= nil and not QS.stopping then
+		QS.last_fail = astray
+		tell("%s: %s.", sc.name, astray)
+	end
+	while i <= last and astray == nil do
 		local s, unknown = resolve(sc, sc.steps[i])
 		s = QS.with_places(sc, i, s)
 		-- Inside a dungeon you're no longer in (a death, or run again later): back in first, and on from there.
@@ -3439,6 +3490,15 @@ function QS.run(sc, from, upto)
 		end
 	end
 	QS.reached = i
+	if i > last then
+		if type(C.S.qs_left) == "table" then
+			C.S.qs_left[sc.name] = nil
+		end
+	elseif astray == nil then
+		-- (Dead, and not gone back to: where you fell, not the lifestone.)
+		local fell = not QS.went_back and (C.died_at or -1) >= run_began and (QS.fell_at or C.S.body)
+		leave_off(sc.name, fell or game.player.position)
+	end
 	if i > #sc.steps then
 		set_at(sc.name, 1)
 		-- Kept: a quest done once (Investigating the Societies, an initiation), for the Society path.

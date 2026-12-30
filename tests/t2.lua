@@ -4682,5 +4682,38 @@ ok(Z.goes_back() and not Z.hunting(),"on the way to a daily");LOG={};now=now+20;
 Z.start=os2;Z.on,Z.e,Z.went_back=false,nil,nil end
 D.make_ready=function() return true end;C.S.death=C.DEATH_STOP;ok(not QS.goes_back(),"set to stop when you die: not gone back to")
 QS.DO.wait,D.make_ready,C.S.death,QS.with_places=oDO,omr,okh,och;C.S.quest_tries=0;D.holding=oh;C.died_at=nil;QS.went_back=nil end
+-- 30 Dec 02:32: pause a loop at any point, go off and do something by hand, and resume from anywhere.
+do local LPx,QS,Z=require("loops"),require("qscript"),require("lazy");local ol,ofind,omh,oheld,ohe,owait=C.S.loops,QS.find,LPx.market_hand_in,QS.held,QS.held_exact,C.S.quest_wait;C.S.loops=nil;local c=LPx.cfg();C.S.quest_wait={};C.S.qs_at={};C.S.qs_left=nil
+local P1={cell=0x20010001,x=20,y=20,z=0};local opos=POS;local did,hold={},nil
+local oDO,ow=QS.DO.wait,QS.walk;QS.DO.wait=function(s) did[#did+1]=s.a;if s.a==hold then while not QS.stopping do task.sleep(500) end;return false,"stopped" end;return true end
+local function W(a) return {op="wait",a=a,line="wait "..a} end
+local A={name="Zz one",steps={W("a1"),W("a2"),W("a3")}};local B={name="Zz two",steps={W("b1"),W("b2")}};local D={name="Zz three",steps={W("c1")}}
+QS.find=function(n) return n=="Zz one" and A or n=="Zz two" and B or n=="Zz three" and D or ofind(n) end
+local lp={name="Pause test",items={"Zz one","Zz two","Zz three"},hours=20,on=false,market=false};c.list={lp};LPx.changed=true;C.job=nil;C.cancelled=false;POS=P1
+local function go(fn) task.spawn(fn);for _=1,16 do pump(3) end end
+hold="b2";LPx.running=lp.name;go(function() LPx.run(lp,"Run Now","stopped") end);ok(table.concat(did,",")=="a1,a2,a3,b1,b2","under way: "..table.concat(did,","))
+LPx.pause();for _=1,8 do pump(3) end;ok(LPx.running==nil and lp.paused and lp.at==2 and lp.mid=="Zz two","paused in the second quest");ok((LPx.where(lp) or ""):find("its step 2 of 2",1,true),"and it says at which step: "..tostring(LPx.where(lp)))
+ok(C.S.qs_left["Zz two"] and C.S.qs_left["Zz two"].at.cell==P1.cell,"where you stood is kept")
+-- By hand meanwhile: somewhere else entirely, and another quest done with Big Brother.
+POS={cell=0xAABB0001,x=5,y=5,z=0};hold=nil;did={};go(function() QS.run(D,1) end);ok(did[1]=="c1" and lp.at==2,"another quest run while it's paused, and it stays paused")
+did={};go(function() LPx.resume(lp,"stopped") end);ok(table.concat(did,",")=="b2,c1" and lp.at==nil and lp.mid==nil and not lp.paused,"resumed at the step it was paused at, then the rest: "..table.concat(did,","))
+-- The step hunts, and doesn't say where: back to where it was paused, from anywhere; not walked to when still there.
+local wat;QS.walk=function(p) wat=p;return true end;local obp=QS.best_place;QS.best_place=function() return nil end;local ocl=QS.DO.clear;QS.DO.clear=function() did[#did+1]="hunt";if hold=="hunt" then while not QS.stopping do task.sleep(500) end;return false end;return true end
+A.steps={W("a1"),{op="clear",a="Zz",line="clear Zz"},W("a3")};lp.items={"Zz one","Zz two"};lp.at,lp.mid,lp.left,lp.round=nil,nil,nil,nil;hold="hunt";did={};POS=P1;LPx.running=lp.name;go(function() LPx.run(lp,"Run Now","stopped") end);LPx.pause();for _=1,8 do pump(3) end
+POS={cell=0xAABB0001,x=5,y=5,z=0};hold=nil;did={};go(function() LPx.resume(lp,"stopped") end);ok(wat and wat.cell==P1.cell and did[1]=="hunt" and did[2]=="a3","resumed from far off: back to where it was, then on: "..table.concat(did,","))
+hold="hunt";did={};POS=P1;LPx.running=lp.name;go(function() LPx.run(lp,"Run Now","stopped") end);LPx.pause();for _=1,8 do pump(3) end;wat,hold,did=nil,nil,{};go(function() LPx.resume(lp,"stopped") end);ok(wat==nil and did[1]=="hunt","still there: no walk")
+QS.DO.clear,QS.best_place=ocl,obp
+-- Done by hand while paused: its timer began since, so it isn't done twice. Begun before the pause: gone on with.
+A.steps={W("a1"),W("a2")};hold="a2";did={};LPx.running=lp.name;go(function() LPx.run(lp,"Run Now","stopped") end);LPx.pause();for _=1,8 do pump(3) end;C.S.quest_wait["Zz one"]={pickup=os.time()+9999};hold,did=nil,{};go(function() LPx.resume(lp,"stopped") end);ok(did[1]=="b1","done by hand meanwhile: passed over: "..table.concat(did,","))
+C.S.quest_wait={};hold="a2";did={};LPx.running=lp.name;task.spawn(function() LPx.run(lp,"Run Now","stopped") end);for _=1,16 do pump(3) end;C.S.quest_wait["Zz one"]={pickup=os.time()+9999};LPx.pause();for _=1,8 do pump(3) end;hold,did=nil,{};go(function() LPx.resume(lp,"stopped") end);ok(did[1]=="a2","its timer began before the pause: gone on with: "..table.concat(did,","));C.S.quest_wait={}
+-- Collected before the pause: handed in with the rest after it.
+local handed;LPx.market_hand_in=function(l) handed={};for _,h in ipairs(l) do handed[#handed+1]=h.name end;return #l end;QS.held=function() return 1 end;QS.held_exact=QS.held
+local T1,T2=ofind("Tusk: Female Tusker Tusk"),ofind("Tusk: Male Tusker Tusk");local orun=QS.run;did={};QS.run=function(sc) did[#did+1]=sc.name;if #did==2 and hold then while not LPx.stop_asked do task.sleep(500) end;return false end;return true end
+lp.items={T1.name,T2.name,"Zz two"};lp.market=true;lp.at,lp.mid,lp.left,lp.round=nil,nil,nil,nil;QS.held=function(n) return n==T1.steps[LPx.market_step(T1)].a and 1 or (hold==nil and 1 or 0) end;QS.held_exact=QS.held;hold="x"
+LPx.running=lp.name;go(function() LPx.run(lp,"Run Now","stopped") end);LPx.pause();for _=1,8 do pump(3) end;ok(lp.at==2 and handed==nil,"paused with one collected");hold,did=nil,{};go(function() LPx.resume(lp,"stopped") end);ok(handed and #handed==2 and handed[1]==T1.name and did[1]==T2.name,"resumed: the one collected before is handed in too: "..table.concat(handed or {},","))
+QS.run=orun
+-- The list changed while paused.
+lp.items={"Zz one","Zz two","Zz three"};lp.at,lp.mid,lp.left,lp.round=2,"Zz two",{"Zz two","Zz three"},{"Zz one","Zz two","Zz three"};lp.items={"Zz two","Zz one","Zz three","Zz four"};LPx.reindex(lp);ok(lp.at==1 and table.concat(LPx.left_of(lp),",")=="1,3,4","moved and added to while paused: "..tostring(lp.at).." "..table.concat(LPx.left_of(lp),","))
+QS.find,LPx.market_hand_in,QS.held,QS.held_exact,QS.DO.wait,QS.walk=ofind,omh,oheld,ohe,oDO,ow;C.S.loops,C.S.quest_wait,POS=ol,owait,opos;C.S.qs_left=nil;LPx.changed=true end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

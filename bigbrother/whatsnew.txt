@@ -1,3 +1,10 @@
+# 3.9.3: pause a loop and resume it from anywhere (Big Brother 3.9.3, Tank 0.4.4)
+- Custom Loops, Resume: the quest a loop was paused in goes on from the step it was at. It started that quest over before, though the line under the buttons said otherwise.
+- Resume works from anywhere: when the step needs you somewhere, Big Brother takes you back to where you were first.
+- Kill tasks already done, and items collected but not handed in yet, still count after a pause.
+- A quest you did yourself while the loop was paused is passed over when its timer has begun.
+- Moving a loop's quests about, or adding one, no longer loses where it was paused.
+- A quest run by itself (Do It All) goes back to where you left off the same way.
 # 3.9.2: only your number stops it after deaths (Big Brother 3.9.2, Tank 0.4.4)
 - Gone: "stop after this many deaths in 10 minutes", and the rest in the Marketplace that came with it. No number of deaths in any time stops hunting.
 - "Go back to a quest after dying on it, at most": 0 is now no limit, and it starts at 0. Any other number is exactly how many times a run. When it's used up, Big Brother says so.

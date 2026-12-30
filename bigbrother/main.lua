@@ -1823,7 +1823,7 @@ function SUP.lq_move(by)
 		SUP.lq_pick = j
 	end
 	-- (Where it left off was counted by the old order.)
-	lp.at = nil
+	LP.reindex(lp)
 	typed.lp_items = table.concat(lp.items, "; ")
 	set("lp_items", "value", typed.lp_items)
 	set("lq_list", "selected", SUP.lq_pick or 0)
@@ -4585,6 +4585,9 @@ local CLICKS = {
 		lp = lp or { on = false }
 		lp.name, lp.items = name, items
 		LP.tidy_off(lp)
+		if not made and LP.running ~= lp.name then
+			LP.reindex(lp)
+		end
 		lp.hours = math.max(0.25, tonumber(typed.lp_hours) or lp.hours or 20)
 		if made then
 			c.list[#c.list + 1] = lp

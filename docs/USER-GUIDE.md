@@ -997,9 +997,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   **Where a loop stopped:** the list's Next column says "stopped at 9 of 21", and with the loop selected the line
   under the buttons says which quest, which step of its script, why it stopped and when. **Resume** carries on from
   there. While a loop runs the same button is **Pause**: the loop stops where it is and shows Paused, and its
-  schedule (or "when ready") doesn't start it again until you press Resume (or Run Now, which starts it over). After a round, the same line lists the quests that weren't done, and why.
+  schedule (or "when ready") doesn't start it again until you press Resume or Run Now. Go anywhere and do anything
+  meanwhile, logging out too. **Resume** goes back to where you were and on from the same step, with the kill tasks
+  done and the items collected still counted; a quest you did yourself meanwhile is passed over when its timer has
+  begun. To start one over instead, pick it under **Start at** and press Run Now. After a round, the same line lists the quests that weren't done, and why.
   A loop remembers where it is. If it stops partway (you press Stop, you die, you log out, the server restarts),
-  the next run carries on at the quest it stopped in, not the first. **Start at** (below the quests) shows where
+  the next run carries on at the step of the quest it stopped in, not the first. **Start at** (below the quests) shows where
   it left off and lets you pick any quest in the loop to begin from instead. Once a whole round is done, the next
   starts at the first again.
   Carrying a tusk or pincer already (collected, then off to something else)? **Turn In What I Have** takes each
