@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.1",
+      "version": "3.9.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.1.zip",
-      "sha256": "0a22d389af4cfc7e4feb4b3d6e3924a6ff7a8940daf84cabc7620a070c6ec0da",
-      "notes": "3.9.1: goes back to a quest after dying on it; talks to each NPC of the same name.",
+      "zip": "com.cyberchrist.bigbrother-3.9.2.zip",
+      "sha256": "43754ce7eafcc49ce325dc5cca3058bdf54443cfec60189d3241485b1c054e8d",
+      "notes": "3.9.2: only the number you set stops it after deaths; 0 is no limit.",
       "released": "2026-12-30"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.4.zip",
       "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.9.1: goes back to a quest after dying on it; talks to each NPC of the same name.",
+      "notes": "3.9.2: only the number you set stops it after deaths; 0 is no limit.",
       "released": "2026-12-30"
     }
   ]
