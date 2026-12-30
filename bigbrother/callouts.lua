@@ -781,6 +781,13 @@ function CO.answer(r, why, who)
 		if first_step ~= nil and (first_step.op == "recall" or first_step.op == "portal") then
 			QS.dash_back = function() pcall(QS.DO[first_step.op], first_step) end
 		end
+		QS.body_run = nil
+		for _, st in ipairs(QS.dash and sc.steps or {}) do
+			if st.op == "loot" or st.op == "grab" then
+				QS.body_run = { item = st.a, since = os.clock() }
+				break
+			end
+		end
 		QS.event_wait, QS.no_show = r.group ~= true and CO.wait() or nil, nil
 		local w = r.group ~= true and CO.watch(r) or {}
 		local since = os.time()
@@ -788,7 +795,7 @@ function CO.answer(r, why, who)
 		w.on = false
 		alarm = QS.no_show or w.why
 		QS.event_wait, QS.no_show = nil, nil
-		QS.dash, QS.dash_back = false, nil
+		QS.dash, QS.dash_back, QS.body_run = false, nil, nil
 		QS.job_keys = nil
 		QS.fight_all = nil
 		done = good and ok == true

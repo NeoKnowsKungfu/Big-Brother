@@ -1939,7 +1939,20 @@ local function get_out(first_way)
 	end
 	return false
 end
+local dash_run
+-- (No stopping to heal on the way in or out. 30 Dec 04:45: on the Forgotten One's, Tank cast Heal Self at every scratch,
+-- three seconds standing still each, until they had you.)
 local function dash(s)
+	T().ask("bb_do", { what = "no_heals", on = true, secs = 240 })
+	local good, ok, why = pcall(dash_run, s)
+	require("stance").peace_for(0)
+	T().ask("bb_do", { what = "no_heals", on = false })
+	if not good then
+		error(ok, 0)
+	end
+	return ok, why
+end
+dash_run = function(s)
 	local names = s.b ~= nil and { "Corpse of " .. s.b, s.b } or { "Corpse of" }
 	local function corpse()
 		for i, n in ipairs(names) do
@@ -1970,6 +1983,7 @@ local function dash(s)
 		end
 		-- Where you land, before going in: the body in sight, and healed if you're not.
 		healed(0.8, 10)
+		T().ask("bb_do", { what = "no_heals", on = true, secs = 240 })
 		C.wait_for(function() return corpse() ~= nil or QS.stopping or C.cancelled end, QS.DASH_WAIT)
 		if QS.stopping or C.cancelled then
 			return false, "stopped"
@@ -1977,6 +1991,8 @@ local function dash(s)
 		local low_out, taken, searched = false, false, nil
 		local ran, ran_why = C.run("quest script: dash for " .. s.a, function()
 			local began, best, best_at = os.clock(), math.huge, os.clock()
+			-- (And left in it: "Stay in combat mode" took the stance back two seconds later.)
+			require("stance").peace_for(240)
 			pcall(function()
 				if (tonumber(game.player.combat_mode) or 1) ~= 1 then
 					pawait(combat.set_mode("peace"))
@@ -3238,9 +3254,18 @@ end
 function QS.nth(n, of)
 	return (of or 0) > 0 and string.format("%d of %d", n, of) or string.format("death %d", n)
 end
+-- On a callout for a body someone else made (Darsh, the Forgotten One): gone back to as well, while the body can still be
+-- there, or with its item in your pack, to hand it in. (30 Dec 05:01: "the most important thing is getting his finger
+-- before his body decays and turning it back in".)
+QS.BODY_FOR = 900
+QS.body_run = nil -- { item, since }
+function QS.body_on()
+	local b = QS.body_run
+	return b ~= nil and (QS.in_pack(b.item) ~= nil or os.clock() - b.since < QS.BODY_FOR)
+end
 function QS.goes_back()
 	return QS.running ~= nil and not (QS.stopping and not QS.fell) and C.death_keeps_hunting(C.S.death) and QS.may_go_back(QS.backs)
-		and require("callouts").busy == nil and not (QS.current_step ~= nil and QS.current_step.op == "boss")
+		and (require("callouts").busy == nil or QS.body_on()) and not (QS.current_step ~= nil and QS.current_step.op == "boss")
 end
 -- Said by death.lua as you die: the step under way ends, as when it's stopped.
 function QS.fall()
@@ -3306,6 +3331,17 @@ function QS.back_at(sc, i, no_walk)
 	local s = sc.steps[i] ~= nil and resolve(sc, sc.steps[i]) or nil
 	if s == nil or not AT_A_PLACE[s.op] then
 		return i
+	end
+	-- (A callout's body: its item in hand, on to the hand-in; else by the callout's own quick way in again.)
+	if QS.body_run ~= nil and (s.op == "loot" or s.op == "grab") then
+		if QS.in_pack(s.a) ~= nil then
+			return i + 1
+		end
+		local j = i
+		while j > 1 and GETS_THERE[sc.steps[j - 1].op] do
+			j = j - 1
+		end
+		return j
 	end
 	s = QS.with_places(sc, i, s)
 	if s.at ~= nil or s.round ~= nil and #s.round > 0 then

@@ -2972,7 +2972,9 @@ local gwf=game.world.find;game.world.find=function(w,f) if f.container==7711 the
 local st={op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"}
 local function go() local r,w;QSw.dash=true;QSw.dash_back=function() LOGD[#LOGD+1]="spell";CO1._d=150 end;task.spawn(function() r,w=QSw.DO.loot(st) end);pump(240);QSw.dash=false;return r,w,table.concat(LOGD," ") end
 start(150);hits=function(d) return d<60 and 0.45 or 1 end
-local r,w,l=go();ok(r==true and not l:find("hunt",1,true) and l:find("run.*open.*take.*/mp")~=nil and not l:find("/ls",1,true),"darsh: hurt at the gate: runs on, loots, /mp, no fight: "..l.." "..tostring(w))
+local STt,opf,PL=require("stance"),require("stance").peace_for,{};STt.peace_for=function(n) PL[#PL+1]=n;opf(n) end
+local r,w,l=go();STt.peace_for=opf;ok(PL[1]==240 and PL[#PL]==0,"darsh: peace kept for the run, then as before");ok(l:find("no_heals.*run.*/mp.*no_heals")~=nil,"darsh: Tank told not to stop for heals, then to again: "..l)
+ok(r==true and not l:find("hunt",1,true) and l:find("run.*open.*take.*/mp")~=nil and not l:find("/ls",1,true),"darsh: hurt at the gate: runs on, loots, /mp, no fight: "..l.." "..tostring(w))
 start(150);local n=0;hits=function(d) if d<90 and n<2 then n=n+1;return 0.15 end return HP end
 r,w,l=go();ok(r==true and l:find("/ls.*spell.*run.*take.*/mp")~=nil and not l:find("hunt",1,true),"darsh: nearly dead on the way: out by /ls, healed, back in, looted: "..l.." "..tostring(w))
 start(150);hits=function(d) return d<90 and 0.1 or 1 end;r,w,l=go();local _,outs=l:gsub("/ls","");ok(r==false and outs==3 and tostring(w):find("nearly dead",1,true),"darsh: three goes, then given up: "..outs.." "..tostring(w))
@@ -4808,5 +4810,20 @@ Cx.S.rp_price=1;RP.want("endurance",82);RP.want("quickness",32);for _,s in ipair
 pump(60);local N1=N("rp_cost").rows;ok(N1 and #N1>=3 and N("rp_skills").rows[1]~=nil,"respec: the lists are filled")
 for _,k in ipairs(K) do _G[k]=sv[k] end;game.inventory.items,ME.skills,ME.attributes,ME.augmentations,ME.skill_credits,act.use,act.use_on,Rx.reach_vendor,Cx.type,Tx.ask,game.player_int=oi,osk,oat,oau,ocr,ouse,oon,orv,oty,oask,opi
 Cx.job,Cx.ask_tank,Cx.hunting=ojob,oask2,oh;Cx.S.rp_want,Cx.S.rp_skills,Cx.S.rp_now,Cx.S.rp_price=nil,nil,nil,nil end
+-- 30 Dec 05:01: Darsh: dead on the way in, in again while his body can be there; dead with the finger, on to the hand-in.
+do local QS,D,CO=require("qscript"),require("death"),require("callouts");local sv={D.make_ready,C.S.death,D.holding,QS.with_places,QS.in_pack,QS.DO.recall,QS.DO.loot,QS.DO.give,CO.busy,C.S.quest_tries,CO.owed}
+D.make_ready=function() return true end;C.S.death=C.DEATH_KEEP;QS.with_places=function(_,_,s) return s end;C.job=nil;C.S.quest_tries=0;CO.busy="Darsh"
+local have,log,dies,how=false,{},0,nil;QS.in_pack=function() return have and {id=1,name="Darshmaul's Finger"} or nil end
+local function die() now=now+20;C.died_at=os.clock();fire("character.death",{});local t=os.clock()+20;while not QS.stopping and os.clock()<t do task.sleep(500) end end
+QS.DO.recall=function() log[#log+1]="in";return true end
+QS.DO.loot=function() if have then return true end;log[#log+1]="dash";if #log/2<=dies then if how=="after" then have=true end;die();return have,"you died on the way to it" end;if how=="gone" then return false,"no Corpse of Darshmaul in sight there" end;have=true;return true end
+QS.DO.give=function() log[#log+1]="give";return have,"none" end
+local sc={name="Callout: Zz",steps={{op="recall",a="spell",line="recall spell"},{op="loot",a="Darshmaul's Finger",b="Darshmaul",at={ns=-34.1,ew=80.7},line="loot"},{op="give",a="Darshmaul's Finger",b="Vovran",line="give"}}}
+local function go(d,h) dies,how,have,log=d,h,false,{};C.S.qs_at={};local r;QS.body_run={item="Darshmaul's Finger",since=os.clock()};LOG={};task.spawn(function() r=QS.run(sc,1) end);for _=1,70 do pump(3) end;QS.body_run=nil;return r,table.concat(log," ") end
+local r,l=go(2);ok(r==true and l=="in dash in dash in dash give","darsh: dead twice on the way: in again by the recall each time, then handed in: "..l.." "..tostring(r))
+r,l=go(1,"after");ok(r==true and l=="in dash give","darsh: dead with the finger in the pack: straight to Vovran: "..l)
+r,l=go(1,"gone");ok(r==false and l=="in dash in dash","darsh: his body's gone: it ends: "..l.." "..tostring(r))
+QS.body_run={item="Zz",since=os.clock()-QS.BODY_FOR-1};ok(not QS.body_on(),"darsh: not for ever: his body's long gone");have=true;ok(QS.body_on(),"but always with the item in hand");QS.body_run=nil;ok(not QS.body_on(),"other callouts: as before")
+D.make_ready,C.S.death,D.holding,QS.with_places,QS.in_pack,QS.DO.recall,QS.DO.loot,QS.DO.give,CO.busy,C.S.quest_tries,CO.owed=table.unpack(sv,1,11);C.died_at=nil;QS.went_back=nil;C.S.qs_at={} end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

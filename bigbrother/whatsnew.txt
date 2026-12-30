@@ -1,3 +1,8 @@
+# 3.9.6: callouts for a body (Darsh, the Forgotten One) really run for it (Big Brother 3.9.6, Tank 0.4.5)
+- On the run in, Tank doesn't stop you to heal any more. It cast a heal each time you were under its mark, standing still for about 3 seconds each.
+- Peace mode is kept for the run, so picking up and /mp are quicker. "Stay in combat mode" took it back two seconds in.
+- Dying with the item in your pack: it goes straight on to hand it in. It gave the callout up before.
+- Dying on the way in: it heals up and goes in again while the body can still be there (15 minutes from the call), as many times as "Go back to a quest after dying on it" allows.
 # 3.9.5: the respec planner (Big Brother 3.9.5, Tank 0.4.4)
 - Progression > Respec (it was Skill Goals, which is still in it): set the innates you want and what each skill should be. It says what it takes: gems, MMDs, skill credits, specialized credits against your limit, and each skill's base afterwards.
 - Respec for Me goes to the Shrine of Knowledge in the Marketplace and does it: takes any MMDs you're short of from the bank, drops, moves innates, then specializes. It says the price and asks for a second press first.

@@ -731,6 +731,12 @@ function DO.stop()
 	mode()
 	return "stopped"
 end
+-- A run for a body (Big Brother's callouts): no stopping to heal while it's paused for that, until told otherwise or
+-- `secs` have gone.
+function DO.no_heals(args)
+	E.no_heals_till = args.on == true and os.clock() + (tonumber(args.secs) or 180) or nil
+	return args.on == true and "no heals while Big Brother runs" or "healing as usual"
+end
 -- Buffs: `all` casts every one again; otherwise those missing or under five minutes.
 function DO.buff(args)
 	assert(S.get("EnableBuffing"), "buffing is switched off")

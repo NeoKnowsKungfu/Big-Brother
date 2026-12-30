@@ -298,6 +298,10 @@ function R.wanted()
 		for k in pairs(MOVES) do
 			w[k] = nil
 		end
+		-- (A run for a body: no stopping to heal or buff either.)
+		if os.clock() < (R.no_heals_till or 0) then
+			w.vitals, w.self_buff = nil, nil
+		end
 	end
 	return w
 end
@@ -764,6 +768,12 @@ function DO.follow(args)
 	R.following = name
 	local _, how = (args and args.hunt) and DO.hunt() or DO.monitor()
 	return true, string.format("following %s and %s", name, (args and args.hunt) and "hunting" or "healing and buffing")
+end
+
+function DO.no_heals(args)
+	R.no_heals_till = args.on == true and os.clock() + (tonumber(args.secs) or 180) or nil
+	R.apply()
+	return true, args.on == true and "no heals while Big Brother runs" or "healing as usual"
 end
 
 function R.call(service, args)

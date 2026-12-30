@@ -5132,7 +5132,8 @@ local function tick()
 		E.parked = true
 		-- Paused while Big Brother walks you (a trip, a quest script): still healed when hurt, the walk
 		-- stopping for the spell. Nothing else (no fights, buffs or loot: Big Brother has the controls).
-		if E.bb_paused and recharge.low("health", "Recharge-Norm-HitP") and can_heal() and E.can("heal")
+		-- Except on a run for a body, where stopping to heal is what kills you (no_heals, for so long at most).
+		if E.bb_paused and os.clock() >= (E.no_heals_till or 0) and recharge.low("health", "Recharge-Norm-HitP") and can_heal() and E.can("heal")
 			and not in_portal_space() and (share("health") or 1) > 0 then
 			set_state("Healing")
 			heal_step(math.max(S.share("Recharge-Norm-HitP") + 0.1, S.share("Recharge-NoTarg-HitP")))

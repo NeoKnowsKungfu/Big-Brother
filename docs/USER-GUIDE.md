@@ -1130,7 +1130,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Dying on a quest**: a quest, a daily, or a quest in a loop is gone back to. Big Brother heals, casts the buffs you
   lost, travels to the step it was on and carries on. **Go back to a quest after dying on it, at most** (Quests tab,
   Settings) is the only thing that stops that: 0, as it comes, is no limit; any other number is how many times a run.
-  It needs **When you die** set to keep hunting. A callout goes back to hunting instead.
+  It needs **When you die** set to keep hunting. A callout goes back to hunting instead, except one that takes an item off
+  a body someone else made (Darsh, the Forgotten One): with the item in your pack it goes on to hand it in, and without it,
+  it goes in again for up to 15 minutes from the call. On that run nothing stops to fight or heal; under 25% health it gets
+  out by /ls, heals and goes back in, up to 3 times.
 - **Callouts** (Conquest tab, below Dailies): when someone calls a daily on a channel you listen to ("Darsh",
   "FO down", "Books", "Ice Giants"), Big Brother goes at once, even mid-hunt: it does the daily, takes you back
   to where you were, and hunts again if you were hunting. Once its daily is done, it isn't answered again until
