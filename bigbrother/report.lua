@@ -127,7 +127,7 @@ function Rp.collect()
 	head("Group boss (Uber Bellas): what the last run met and heard")
 	pcall(function()
 		local UB = require("uber")
-		for _, l in ipairs(#UB.story > 0 and UB.story or { "No run since login." }) do
+		for _, l in ipairs(#UB.story > 0 and UB.story or C.S.uber_story ~= nil and #C.S.uber_story > 0 and C.S.uber_story or { "No run yet." }) do
 			add(l)
 		end
 	end)
@@ -310,6 +310,10 @@ function Rp.collect()
 	local who = string.gsub(tostring(p.name), "[^%w]", "")
 	local name = "big-brother-report-" .. who .. "-" .. os.date("%Y%m%d-%H%M") .. ".txt"
 	files.save_data(name, table.concat(out, "\n") .. "\n")
+	local long = C.S.long_log == true and require("longlog").export(who, os.date("%Y%m%d-%H%M")) or {}
+	if #long > 0 then
+		name = name .. " and " .. table.concat(long, ", ")
+	end
 	return string.format("Logs collected in %s, in %%APPDATA%%\\Pyreal\\plugin-data\\com.cyberchrist.bigbrother. Send it to CyberChrist on Discord%s.", name,
 		ok and type(log) == "table" and (", with " .. tostring(log.file) .. " from ...\\plugin-data\\com.cyberchrist.tank") or "")
 end

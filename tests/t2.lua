@@ -4027,6 +4027,7 @@ game.world.find=function(_,f) return see(f or {}) end;game.world.first=function(
 QSx.walk=function(p,there) TOLD[#TOLD+1]="walk";where="town";POS=at("town",120);return true end
 QSx.to_object=function(o) return o end;QSx.in_dungeon=function() return where=="arena" end
 C.type=function(l) L("TYPE "..l);return true end
+local STu=require("step");local oen=STu.enter;local orunC=C.run;C.run=function(n,f) C.job=n;local a,b=f();C.job=nil;return a~=false,b end;STu.enter=function(id) L("USE "..id);if id==9003 or id==9004 then task.sleep(1500);where="arena";POS=at("arena",10);return true end;return false,"no" end
 local ASKED=0;require("tank").ask=function(n,a) if n=="bb_do" then L("DO "..tostring(a.what).." "..tostring(a.monster or "").." "..tostring(a.on)) ;if a.what=="hunt" then C.tank.mode="hunting" elseif a.what=="monitor" then C.tank.mode="monitoring" end;return true,{} end;return ota(n,a) end
 act.use=function(id) L("USE "..id);if id==9003 then where="arena";POS=at("arena",10) end;return P(.01,function() return true end) end
 game.player_int=function(k) if k==390 then return 2 end;if k==134 then return 2 end end;game.player.level=259
@@ -4047,22 +4048,22 @@ C.tank.mode="hunting";LOG={};call("LF2M for Uber Bellas, 150 coin reward, xp on 
 ok(has("QUIT") and has("TYPE /tell Caller, xp"),"uber: your fellowship left and the caller told xp: "..table.concat(LOG," | "):sub(1,300))
 ok(C.tank.mode=="hunting","uber: still hunting while it waits for the invite")
 fire("social.question",{question=5,type="fellowship",text="Stranger"});pump(1);ok(#ANS==0,"uber: a stranger's invite is left for you")
-fire("social.question",{question=6,type="fellowship",text="Caller"});pump(8);ok(ANS[1]=="6true","uber: the caller's invite is answered Yes")
+fire("social.question",{question=6,type="fellowship",text="Caller"});pump(14);ok(ANS[1]=="6true","uber: the caller's invite is answered Yes")
 -- By Fehyin: talked to, the town's own portal not taken, waiting for his.
 ok(has("USE 9001") and not has("USE 9002") and has("waiting for the way in"),"uber: Fehyin talked to; the Town Network portal by him isn't taken: "..table.concat(LOG," | "):sub(1,600))
 objs[#objs+1]={id=9003,name="Unstable Portal",class="Portal",at="town",position=at("town",122)};LOG={}
 objs[#objs+1]={id=9100,name="Sir Bellas",class="Monster",at="arena",position=at("arena",14)};local boss=objs[#objs]
-pump(12);ok(has("USE 9003") and where=="arena" and C.S.uber_portals.fehyin=="Unstable Portal","uber: his portal taken when it opens, and its name learned")
+pump(18);ok(has("USE 9003") and where=="arena" and C.S.uber_portals.fehyin=="Unstable Portal","uber: his portal taken when it opens, and its name learned")
 ok(has("DO target Bellas true") and has("DO hunt"),"uber: in the arena, Bellas first, hunting: "..tostring(C.tank.mode)..tostring(C.job).." "..table.concat(LOG," | "):sub(1,700))
 fire("chat.line",{kind="default",text="Sir Bellas begins to channel the storm!"});pump(1);ok(table.concat(UB.story,"|"):find("channel the storm",1,true),"uber: his warnings are kept")
 -- Nobody in sight between his phases: still in it.
 boss.at="gone";LOG={};pump(40);ok(QSx.running~=nil and not has("is beaten") and not has("DO monitor"),"uber: none of him in sight between phases is no end")
 -- Dead (the lifestone), then back in by the same way.
-fire("character.death",{});where,POS="town",at("town",120);LOG={};local Dx=require("death");local omr=Dx.make_ready;Dx.make_ready=function() L("READY");return true end;pump(50);ok(has("going back in") and has("(1 of 10)") and has("READY") and has("USE 9003") and has("DO hunt") and where=="arena","uber: out of the arena: back in while it's open: "..table.concat(LOG," | "):sub(1,400))
+fire("character.death",{});where,POS="town",at("town",120);LOG={};local Dx=require("death");local omr=Dx.make_ready;Dx.make_ready=function() L("READY");return true end;pump(62);ok(has("going back in") and has("(1 of 10)") and has("READY") and has("USE 9003") and has("DO hunt") and where=="arena","uber: out of the arena: back in while it's open: "..table.concat(LOG," | "):sub(1,400))
 -- 27 Dec 00:51: "make it possible to set somewhere to try x number of times": eight more deaths, back in each time (no
 -- "died 3 times in 10 minutes" stop), then the number set is the end of it.
 ok(N("cl_tries_typed")~=nil or N("cl_tries")~=nil,"uber: Go back in after dying is under Callouts")
-for d=2,9 do pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="arena" and has("("..d.." of 10)") and not has("hunting stopped"),"uber: death "..d..": back in: "..table.concat(LOG," | "):sub(1,300)) end
+for d=2,9 do pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(62);ok(where=="arena" and has("("..d.." of 10)") and not has("hunting stopped"),"uber: death "..d..": back in: "..table.concat(LOG," | "):sub(1,300)) end
 fire("ui.changed",{id="cl_tries",value=12});pump(1);ok(UB.tries()==12 and C.S.callouts.tries==12,"uber: your own number is kept")
 Dx.make_ready=omr
 -- 27 Dec 01:03: "I have an augmentation that does not strip my buffs when I die": only the missing buffs are asked for.
@@ -4076,8 +4077,8 @@ ok(r.done_at~=nil and CO.busy==nil and has("Uber Bellas: done"),"uber: Fehyin's 
 ok(tostring(CO.blocked(r)):find("ready again in",1,true),"uber: then on its timer: "..tostring(CO.blocked(r)))
 CO.hours(r);ok(CO.hours(r)==116,"uber: 4 days 20 hours ("..CO.hours(r)..")")
 local G=require("guide");local g;for _,x in ipairs(G.all()) do if x.key=="uberbellas" then g=x end end;local hit;for _,w in ipairs(g.words) do hit=hit or ("bellasprimaryrewardclaimed"):find(w,1,true) end;ok(hit,"uber: the guide's words match the game's own stamp")
-C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(12);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(50);ok(where=="arena","uber: 0 is no limit: back in");C.S.callouts.tries=1;fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(60);ok(where=="town" and has("is set to 1") and CO.busy==nil,"uber: set to 1, not back in a second time: "..table.concat(LOG," | "):sub(1,500))
-QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
+C.S.callouts.tries=0;r.done_at,r.last,r.wait_until=nil,nil,nil;for i=#objs,1,-1 do if objs[i].id==9101 then table.remove(objs,i) end end;where,POS="town",at("town",120);CO.busy=r.name;LOG={};task.spawn(function() CO.answer(r) end);pump(20);ok(where=="arena","uber: a second run, in");pump(16);fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(62);ok(where=="arena","uber: 0 is no limit: back in");C.S.callouts.tries=1;fire("character.death",{});where,POS="town",at("town",120);LOG={};pump(60);ok(where=="town" and has("is set to 1") and CO.busy==nil,"uber: set to 1, not back in a second time: "..table.concat(LOG," | "):sub(1,500))
+C.run=orunC;STu.enter=oen;QSx.running=nil;C.S.callouts,game.world.find,game.world.first,act.use,QSx.walk,QSx.to_object,QSx.in_dungeon,C.type,POS,game.player_int,social,ME.fellowship,game.player.level,UB.ENTER_WAIT,UB.GONE,require("tank").ask=oc,of,ofi,ouse,ow,oto,oind,oct,opos,opi,osoc,ofship,olv,oent,ob,ota end
 -- Live info (27 Dec 01:44): the world's facts put right from GitHub with no new version; yours always wins.
 do local LV,CO,G,Qq,Px,WH,SL=require("live"),require("callouts"),require("guide"),require("quests"),require("portals"),require("where"),require("slide")
 local f=assert(io.open(ROOT.."/live/live.txt"));local shipped=f:read("a");f:close();local d,why=LV.parse(shipped)
@@ -4836,5 +4837,31 @@ local r,done;task.spawn(function() r=V.to(COWS);done=true end);pump(40);ok(asked
 -- Anywhere else, Pyreal's own recalls are in the plan and the walk both.
 Px.through=function() return nil end;asked,log,POS={}, {},HEL;R.no_recall=nil;R.walk_to=function() return true end;task.spawn(function() r=V.to(COWS) end);pump(20);ok(asked[1]=="true","elsewhere: its recalls count: "..tostring(asked[1]))
 nav.plan,Px.through,POS,R.walk_to,Cx.recall,Cx.type,C.S.lifestone,C.S.ls_tie,V.chain=onp,opt,opos,owk,orc,oty,ols,otie,och;R.in_trip,R.no_recall=nil,nil end
+-- 30 Dec 06:27: Uber Bellas: stood by Fehyin and never went in. His portal, whatever it's called; and touched on the way.
+do local UB,QS,ST,P=require("uber"),require("qscript"),require("step"),require("portals");local sv={game.world.find,QS.to_object,QS.in_dungeon,ST.enter,act.use,POS,QS.walk,P.list,C.S.uber_portals,ME.fellowship,UB.ENTER_WAIT}
+local T={cell=0xE64E002F,x=120,y=161,z=20};local A={cell=0x00570101,x=10,y=0,z=0};POS=T;ME.fellowship={name="Uber",members={{name="Caller"}}}
+local W;game.world.find=function(_,f) local o={};if POS~=T then return o end;for _,x in ipairs(W) do if (not f.class or x.class==f.class) and (not f.name_contains or x.name:lower():find(f.name_contains:lower(),1,true)) then o[#o+1]=O(x) end end return o end
+QS.to_object=function(o) return o end;QS.in_dungeon=function() return POS==A end;QS.walk=function() return true end;UB.ENTER_WAIT=60
+local U;ST.enter=function(id) U[#U+1]=id;task.sleep(1000);if id==1 then POS=A;return true end;return false,"no" end;act.use=function() return P0 and nil or P0 end
+act.use=function(id) return P==nil and nil or (function() local d=false;return setmetatable({},{}) end)() end;act.use=sv[5]
+local function run(name,known,open) W={{id=2,name="Ambassador Fehyin",class="Npc",position=T},{id=3,name="Portal to Town Network",class="Portal",position=T}};if open then W[#W+1]={id=1,name=name,class="Portal",position=T} end
+P.list=function() return known or {} end;C.S.uber_portals=nil;POS=T;U={};local r,w;task.spawn(function() r,w=UB_enter({op="enter",a="Fehyin",at=T,line="enter Fehyin"}) end);pump(10);if not open then W[#W+1]={id=1,name=name,class="Portal",position=T};pump(10) end;pump(10);return r,w end
+UB_enter=QS.DO.enter
+ok(run("Portal to Sir Bellas")==true and U[1]==1,"uber: a portal called \"Portal to ...\" that isn't a town's: in by it")
+ok(run("Fiun Rift",{{name="Fiun Rift",from=T,to=nil}})==true,"uber: one already in the learned list, where it leads unknown: in by it")
+ok(run("Fiun Rift",nil,true)==true,"uber: open already when you came: in by it")
+ok(run("Portal to Zaikhal")==nil and #U==0,"uber: a town's portal still isn't his");ok(run("Gateway")==nil and #U==0,"uber: nor a player's")
+ok(table.concat(UB.story,"|"):find("Gateway.-passed over %(a player's%)"),"uber: each portal seen, and why it was passed over, is in the logs")
+POS=T;W={{id=2,name="Ambassador Fehyin",class="Npc",position=T}};local r;task.spawn(function() r=QS.DO.enter({op="enter",a="Fehyin",at=T,line="enter Fehyin"}) end);pump(8);fire("session.portal_exit",{});POS=A;pump(6);ok(r==true,"uber: in some other way (by hand): noticed, not waited out")
+UB_enter=nil;QS.stopping=true;pump(5);QS.stopping=false
+game.world.find,QS.to_object,QS.in_dungeon,ST.enter,act.use,POS,QS.walk,P.list,C.S.uber_portals,ME.fellowship,UB.ENTER_WAIT=table.unpack(sv,1,11);UB.watch=nil end
+-- 30 Dec 06:30: the long log: off unless turned on; Big Brother's, Tank's and the game's lines, not what players say; in Collect Logs.
+do local LL=require("longlog");LL.HOURS=1e6;local od,osv=files.data,files.save_data;local F={};files.save_data=function(n,t) F[n]=t end;files.data=function(n) return F[n] end
+ok(C.S.long_log==false,"long log: off to start with");LL.buffer={};C.say("nothing kept");fire("chat.line",{kind="default",text="Something happens."});ok(#LL.buffer==0,"long log: off keeps nothing")
+fire("ui.changed",{id="long_log",value=true});C.say("kept one");fire("chat.line",{kind="default",text="Helsing gives you 25 Conquest Coins."});fire("chat.line",{kind="channel",text="[General] somebody says hi"});fire("chat.line",{kind="27",text="<Tell:IIDString:1:X>X<\\Tell> says, \"hi\""});fire("chat.line",{kind="default",text="You have killed 5 Hell Bovines! You must kill 50000"});pump(130)
+local all="";for n,t in pairs(F) do if n:find("longlog/.-part") then all=all..t end end
+ok(all:find("BB kept one",1,true) and all:find("game Helsing gives you",1,true) and all:find("state level",1,true),"long log: what was said, the game's lines, how you are: "..all:sub(1,600));ok(not all:find("says hi",1,true) and not all:find("Tell:",1,true) and not all:find("Hell Bovines! You",1,true),"long log: not what players say, nor each kill")
+local names,er;local odt=os.date;os.date=function(f,t) return t~=nil and "2000-01-01 00:00:00" or odt(f) end;task.spawn(function() local g;g,names=pcall(LL.export,"Me","x") end);pump(12);os.date=odt;ok(type(names)=="table" and #names==1 and F[names[1]]:find("kept one",1,true),"long log: the last day in one file for Collect Logs")
+fire("ui.changed",{id="long_log",value=false});pump(5);LL.buffer={};C.say("after");ok(#LL.buffer==0,"long log: off again");files.data,files.save_data=od,osv end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

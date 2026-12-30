@@ -1,3 +1,9 @@
+# 3.9.8: Uber Bellas's portal, and a long log for overnight runs (Big Brother 3.9.8, Tank 0.4.6)
+- Uber Bellas: the portal by Ambassador Fehyin is taken whatever it's called. One named "Portal to ...", or one already in your learned portals, was passed over, and you stood there.
+- It goes straight into the portal, and notices when you got in some other way.
+- Collect Logs says which portals it saw by him and what it made of each, and keeps that past a logout.
+- Settings, Extra Settings: "Keep a long log for overnight runs", off to start with. 7 days on this PC of what Big Brother, Tank and the game say, and how you are every 5 minutes; not what players say, nor each kill. Collect Logs then adds the last 24 hours in files of their own.
+- What's New shows the newest releases only when the list is too long for a window.
 # 3.9.7: back to hunting after a hand-in (Big Brother 3.9.7, Tank 0.4.5)
 - After handing something in near where the last portal put you down (Helsing, Vovran), it set off on foot for another dungeon's portal. It planned the trip with a recall and then walked it without one. Now it recalls and goes back to hunting.
 # 3.9.6: callouts for a body (Darsh, the Forgotten One) really run for it (Big Brother 3.9.6, Tank 0.4.5)

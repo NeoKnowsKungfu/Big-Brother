@@ -342,6 +342,9 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   edge inwards. It runs on past a few, but stops and fights once 8 are close (Quests, Settings: **Running past: stop and
   fight once this many are on me**), or as soon as you're hit or cursed. With more than 15 on you (**Fighting: fall back
   from more than**) it backs off the way it came and fights them there. 0 turns either off.
+- **Long log** (Settings, Extra Settings; off to start with): for overnight runs. Keeps what Big Brother, Tank and the game
+  say, and how you are every 5 minutes, for 7 days on your PC, through logouts and restarts. What players say isn't in it,
+  nor each blow and kill. With it on, Collect Logs adds the last 24 hours in files of their own.
 - **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.

@@ -1026,6 +1026,16 @@ do
 	services.offer("bb_loot", bbloot.act, BIGBROTHER)
 	-- For Big Brother's Collect Logs: the last of the log and the errors, and the whole kept log written to Tank's
 	-- own data folder (over some frames).
+	-- (The lines since line number `since`, for Big Brother's long log. Writes nothing.)
+	services.offer("bb_lines", function(args)
+		local all, n = E.log or {}, E.log_n or 0
+		local fresh = math.min(#all, math.max(0, n - (tonumber(type(args) == "table" and args.since) or 0)), 300)
+		local out = {}
+		for i = #all - fresh + 1, #all do
+			out[#out + 1] = string.sub(tostring(all[i]), 1, 180)
+		end
+		return { lines = out, at = n }
+	end, BIGBROTHER)
 	services.offer("bb_log", function(args)
 		local n = math.min(tonumber(type(args) == "table" and args.lines) or 200, 300)
 		local log, all = {}, E.log or {}

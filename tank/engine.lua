@@ -139,6 +139,7 @@ function write(fmt, ...)
 	end
 	local line = string.format("%7.1f %s", os.clock() - (E.tally.started or 0), text)
 	table.insert(E.log, line)
+	E.log_n = (E.log_n or 0) + 1
 	while #E.log > 300 do
 		table.remove(E.log, 1)
 	end

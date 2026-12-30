@@ -30,6 +30,11 @@ local function note(fmt, ...)
 	while #UB.story > 150 do
 		table.remove(UB.story, 1)
 	end
+	-- (Kept past a login: a run's story is wanted after an update as well.)
+	C.S.uber_story = UB.story
+	if not (UB.watch and UB.watch.fighting) then
+		C.save()
+	end
 end
 
 -- Whether a line calls a group together (against one that only talks of it): "LF2M for Uber Bellas", "running uber
@@ -141,36 +146,56 @@ local function portals_by(at)
 	end
 	return out
 end
--- Whether a portal is one of the town's own: learned standing here before, to the Town Network, or a player's.
-local function town_own(o)
+-- Whether a portal can't be his: a player's, or one of the town's own, and why. (Any "Portal to ..." was taken for the
+-- town's, and any learned here, wherever it led: his own would have been passed over under such a name, with you left
+-- standing by him. 30 Dec 06:27: "why you were just standing at NPC and not going in".)
+local function not_his(o)
 	local n = low(o.name)
-	if n == "gateway" or string.find(n, "town network", 1, true) or string.find(n, "^portal to ") then
-		return true
+	if n == "gateway" then
+		return "a player's"
+	elseif string.find(n, "town network", 1, true) then
+		return "the Town Network's"
 	end
-	for _, k in ipairs(P.list()) do
-		if low(k.name) == n and P.block(k.from) == P.block(o.position) then
-			return true
+	for _, t in ipairs(require("towns")) do
+		if low(t[1]) == n then
+			return "to a town"
 		end
 	end
-	return false
+	for _, k in ipairs(P.list()) do
+		if low(k.name) == n and k.to ~= nil and k.to.cell ~= nil then
+			if k.to.cell % 0x10000 < 0x100 then
+				return "leads outdoors"
+			elseif P.block(k.from) == P.block(o.position) and (UB.arenas or {})[P.block(k.to)] == nil then
+				return "one of the town's"
+			end
+		end
+	end
+	return nil
 end
 -- The portal that opened by the NPC at `at`: the one taken before; else one not there when you came (`before`: ids);
--- else one that isn't the town's own. `wrong`: ids that led elsewhere. Nil when there's none yet.
+-- else one that isn't the town's own. `wrong`: ids that led elsewhere. Nil when there's none yet. Each one seen is noted
+-- once, with what was made of it.
+local noted = {}
 function UB.portal(part, at, before, wrong)
 	local known = (C.S.uber_portals or {})[low(part)]
 	local fresh, other = nil, nil
 	for _, o in ipairs(portals_by(at)) do
-		if not (wrong and wrong[o.id]) then
-			if known ~= nil and low(o.name) == low(known) then
-				return o
+		local why = wrong and wrong[o.id] and "led elsewhere" or nil
+		if why == nil and known ~= nil and low(o.name) == low(known) then
+			return o
+		end
+		why = why or not_his(o)
+		if why == nil then
+			if before ~= nil and not before[o.id] then
+				fresh = fresh or o
+			else
+				other = other or o
 			end
-			if not town_own(o) then
-				if before ~= nil and not before[o.id] then
-					fresh = fresh or o
-				else
-					other = other or o
-				end
-			end
+		end
+		if not noted[o.id] then
+			noted[o.id] = true
+			note("portal seen: %s, %d m from %s, %s: %s", tostring(o.name), math.floor(QS.dist(o.position, at) or 0), part,
+				before ~= nil and before[o.id] and "there when you came" or "opened since", why == nil and "his" or "passed over (" .. why .. ")")
 		end
 	end
 	return fresh or other
@@ -272,8 +297,33 @@ function DO.enter(s)
 	end
 	local at = person(s.a).position
 	local before, wrong = {}, {}
-	for _, o in ipairs(portals_by(at)) do
-		before[o.id] = true
+	noted = {}
+	-- (The town about still loading as you arrive: what shows in the first few seconds was there already.)
+	local look = os.clock()
+	repeat
+		for _, o in ipairs(portals_by(at)) do
+			before[o.id] = true
+		end
+		task.sleep(500)
+	until os.clock() - look >= 3 or QS.stopping
+	local home, before_in = P.block(at), C.arrivals()
+	-- Inside: another place than his, indoors, and landed. (Taken by it on the way up to it counts as well: that was
+	-- missed, and the step stood waiting for a way in, in the arena.)
+	local function inside()
+		return not C.in_portal_space() and P.block(game.player.position) ~= home and QS.in_dungeon()
+	end
+	local function through(name)
+		if name ~= nil then
+			C.S.uber_portals = C.S.uber_portals or {}
+			C.S.uber_portals[low(s.a)] = name
+		end
+		name = name or "another way"
+		UB.arenas = UB.arenas or {}
+		UB.arenas[P.block(game.player.position)] = true
+		C.save()
+		note("inside, by %s", tostring(name))
+		say("inside, by %s.", tostring(name))
+		return true
 	end
 	local began, talked, tries, told = os.clock(), -1000, 0, false
 	local f = fellowship()
@@ -281,6 +331,10 @@ function DO.enter(s)
 		-- (Standing here is the step: people gather, someone fetches the jaw. The idle watchdog leaves it be.)
 		if f ~= nil and fellowship() == nil then
 			return false, "you're no longer in the fellowship"
+		end
+		-- (Taken in some other way: by hand, or a portal touched.)
+		if C.arrivals() > before_in and inside() then
+			return through(nil)
 		end
 		local door = UB.portal(s.a, at, before, wrong)
 		if door == nil then
@@ -293,26 +347,37 @@ function DO.enter(s)
 			door = UB.portal(s.a, at, before, wrong)
 		end
 		if door ~= nil then
-			local from, name, id = P.block(game.player.position), door.name, door.id
-			note("portal: %s", tostring(name))
-			local near = QS.to_object(door, 3)
-			if near ~= nil then
-				heard, listening = {}, true
-				pawait(act.use(id))
-				C.wait_for(function() return P.block(game.player.position) ~= from and not C.in_portal_space() end, 20)
-				listening = false
+			local name, id = door.name, door.id
+			local arrivals = C.arrivals()
+			local function taken()
+				return C.teleporting ~= nil and C.teleporting(arrivals) or C.arrivals() > arrivals or C.in_portal_space()
 			end
-			if P.block(game.player.position) ~= from then
-				if QS.in_dungeon() then
-					C.S.uber_portals = C.S.uber_portals or {}
-					C.S.uber_portals[low(s.a)] = name
-					C.save()
-					say("inside, by %s.", tostring(name))
-					return true
+			note("going in by %s", tostring(name))
+			say("%s is open: going in.", tostring(name))
+			-- Straight into it (kept off every other portal), the way every trip takes one; else used from beside it.
+			heard, listening = {}, true
+			local went, no = nil, nil
+			C.run("group boss: going in", function()
+				local good, ok, w = pcall(require("step").enter, id)
+				went, no = good and ok == true, good and w or ok
+				if not went and not C.cancelled and not taken() then
+					pawait(act.use(id))
+					C.wait_for(function() return taken() or inside() end, 6)
 				end
+				return "hold"
+			end)
+			if went or taken() then
+				C.wait_for(function() return inside() or not C.in_portal_space() and P.block(game.player.position) ~= home end, 45)
+			end
+			listening = false
+			if inside() then
+				return through(name)
+			elseif not C.in_portal_space() and P.block(game.player.position) ~= home then
 				wrong[id] = true
+				note("%s led outdoors", tostring(name))
 				return false, tostring(name) .. " led somewhere else, outdoors"
 			end
+			note("not in by %s: %s; the game said: %s", tostring(name), tostring(no), table.concat(heard, " / "):sub(1, 200))
 			tries = tries + 1
 			local last = heard[#heard]
 			if tries >= 6 then
@@ -329,6 +394,7 @@ function DO.enter(s)
 			say("by %s, waiting for the way in to open (up to %d minutes). Whoever leads hands in the Insatiable Eater Jaw.", s.a, math.floor(UB.ENTER_WAIT / 60))
 		end
 		if os.clock() - began >= UB.ENTER_WAIT then
+			note("no way in seen by %s in %d minutes", s.a, math.floor(UB.ENTER_WAIT / 60))
 			return false, string.format("no way in opened by %s in %d minutes", s.a, math.floor(UB.ENTER_WAIT / 60))
 		end
 		task.sleep(1000)

@@ -160,6 +160,7 @@ function EX.tick()
 	CG.tick()
 	LK.tick()
 	RP.tick()
+	require("longlog").tick()
 	if os.clock() - slow >= 2 then
 		slow = os.clock()
 		local r = CF.rule_rows()
