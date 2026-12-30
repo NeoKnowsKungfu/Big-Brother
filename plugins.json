@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.4",
+      "version": "3.9.5",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.4.zip",
-      "sha256": "37439137085b18b5b9da2d8b7801acc335f34d78c670de043619c9ff1372f53b",
-      "notes": "3.9.4: fights its way in from the edge; Big Brother Mode changes only what you let it",
+      "zip": "com.cyberchrist.bigbrother-3.9.5.zip",
+      "sha256": "de44f3ebc7c71dd123194280e8cb502786e08e81d40eb34e77a0c8cdd3828059",
+      "notes": "3.9.5: the respec planner: what it costs, and doing it at the Shrine of Knowledge",
       "released": "2026-12-30"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.4.zip",
       "sha256": "5b2b293c76ae2ac209c36980003ca9d65f7df9ebf66ca295375aaa88063456c6",
-      "notes": "3.9.4: fights its way in from the edge; Big Brother Mode changes only what you let it",
+      "notes": "3.9.5: the respec planner: what it costs, and doing it at the Shrine of Knowledge",
       "released": "2026-12-30"
     }
   ]
