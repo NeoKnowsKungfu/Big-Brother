@@ -20,7 +20,42 @@ function SE.reset()
 	SE.fought, SE.last = 0, nil
 	SE.money = { since = os.clock(), xp = 0, lum = 0, coins = 0, pyreals = 0, hunted = 0 }
 	SE.held, SE.xp0 = nil, nil
+	SE.deaths, SE.kept, SE.tally = 0, nil, nil
 	SE.changed = true
+end
+-- The session goes on through a reload, a crash or a relog of the same character within half an hour (an overnight run's
+-- figures began again at each), and begins anew with another one.
+SE.RESUME = 1800
+function SE.keep()
+	local m = SE.money
+	SE.kept_at = os.clock()
+	pcall(function()
+		store.character.bigbrother_session = { at = os.time(), secs = os.clock() - m.since, xp = m.xp, lum = m.lum, coins = m.coins,
+			pyreals = m.pyreals, hunted = m.hunted, kills = SE.all.kills, deaths = SE.deaths, kept = SE.kept }
+	end)
+end
+function SE.whose()
+	local me = game.player.name
+	if me == nil or me == SE.who then
+		return
+	end
+	if SE.who ~= nil then
+		SE.reset()
+	end
+	SE.who, SE.kept_at = me, os.clock()
+	local ok, s = pcall(function() return store.character.bigbrother_session end)
+	if ok and type(s) == "table" and os.time() - (tonumber(s.at) or 0) <= SE.RESUME then
+		local m = SE.money
+		m.since = m.since - (tonumber(s.secs) or 0)
+		for _, k in ipairs({ "xp", "lum", "coins", "pyreals", "hunted" }) do
+			m[k] = m[k] + (tonumber(s[k]) or 0)
+		end
+		SE.all.kills, SE.deaths = SE.all.kills + (tonumber(s.kills) or 0), SE.deaths + (tonumber(s.deaths) or 0)
+		if s.kept ~= nil then
+			SE.kept = (SE.kept or 0) + s.kept
+		end
+		SE.changed = true
+	end
 end
 local function of(name)
 	name = tostring(name or "?")
@@ -298,6 +333,10 @@ function SE.money_rows()
 		rows[#rows + 1] = { x[1], P.short(m[x[2]]), P.short(SE.rate(m[x[2]], secs)) }
 	end
 	rows[#rows + 1] = { "Kills", tostring(SE.all.kills), P.short(SE.rate(SE.all.kills, secs)) }
+	rows[#rows + 1] = { "Deaths", tostring(SE.deaths), P.short(SE.rate(SE.deaths, secs)) }
+	if SE.kept ~= nil then
+		rows[#rows + 1] = { "Items your loot profile kept", tostring(SE.kept), P.short(SE.rate(SE.kept, secs)) }
+	end
 	return rows
 end
 
@@ -307,7 +346,22 @@ function SE.tick()
 	local now = os.clock()
 	local dt = at ~= nil and math.min(5, math.max(0, now - at)) or 0
 	at = now
+	SE.whose()
+	-- Deaths, as Death notes them; and what the loot profile took, from Tank's own count (it starts at nothing with Tank).
+	if C.died_at ~= SE.died then
+		SE.died = C.died_at
+		SE.deaths = SE.deaths + (C.died_at ~= nil and 1 or 0)
+	end
+	local t = C.tank and tonumber(C.tank.kept) or nil
+	if t ~= nil then
+		SE.kept = (SE.kept or 0) + (SE.tally ~= nil and (t >= SE.tally and t - SE.tally or t) or 0)
+		SE.tally = t
+	end
+	if now - (SE.kept_at or now) >= 60 then
+		SE.keep()
+	end
 	local hunting = C.tank ~= nil and C.tank.running and C.tank.mode == "hunting" and not C.tank.paused or require("qscript").hunting == true
+	SE.hunting = hunting
 	if hunting then
 		if now - spot_at >= 5 then
 			spot_at = now
@@ -345,6 +399,9 @@ function SE.tick()
 	SE.show()
 end
 C.on("session.logout", function()
+	if SE.who ~= nil then
+		SE.keep()
+	end
 	if SE.book ~= nil then
 		save_spots()
 	end
@@ -396,7 +453,7 @@ function SE.open()
 				ui.label{ id = "ses_one", text = "Click a monster for what it hits you with.", color = ACCENT } },
 			ui.group{ title = "Earnings",
 				ui.label{ id = "ses_since", text = "", color = ACCENT },
-				ui.list{ id = "ses_money", columns = { { title = "Earned", grow = 1 }, { title = "So far", width = 14 }, { title = "An hour", width = 14 } }, rows = {}, height = 6 },
+				ui.list{ id = "ses_money", columns = { { title = "Earned", grow = 1 }, { title = "So far", width = 14 }, { title = "An hour", width = 14 } }, rows = {}, height = 8 },
 				ui.label{ text = "Your hunting spots, what each brings an hour (after 5 minutes there):", color = DIM },
 				ui.list{ id = "ses_spots", columns = { { title = "Spot", grow = 1 }, { title = "Time", width = 9 }, { title = "XP", width = 9 }, { title = "Luminance", width = 10 },
 					{ title = "Coins", width = 8 }, { title = "Pyreals", width = 9 }, { title = "Kills", width = 7 } }, rows = {}, height = 12 },
@@ -415,6 +472,7 @@ function SE.clicked(e)
 	end
 	if e.id == "ses_reset" or e.id == "ses_reset2" then
 		SE.reset()
+		SE.keep()
 		SE.show(true)
 	elseif e.id == "ses_forget" then
 		local x = (SE.shown or {})[SE.picked or 0]

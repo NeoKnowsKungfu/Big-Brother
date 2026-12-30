@@ -1502,7 +1502,7 @@ do
  local you0=TK.you;TK.you=function() return you end
  click("tinker_open");pump(3)
  ok(WIN.tinker~=nil and WIN.tinker.tk_salvage~=nil and #WIN.tinker.tk_salvage.rows>60,"Tinkering Guide opens with every salvage")
- fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows==11 then break end end;ok(#WIN.tinker.tk_salvage.rows==11,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
+ fire("ui.changed",{window="tinker",id="tk_filter",value="Armor"});for _=1,20 do pump(1);if #WIN.tinker.tk_salvage.rows==12 then break end end;ok(#WIN.tinker.tk_salvage.rows==12,"the Armor filter: "..#WIN.tinker.tk_salvage.rows)
  fire("ui.clicked",{window="tinker",id="tk_plan_btn"});for _=1,20 do pump(1);if #WIN.tinker.tk_plan.rows==20 and #WIN.tinker.tk_shop.rows>=1 then break end end
  ok(#WIN.tinker.tk_plan.rows==20 and WIN.tinker.tk_plan.rows[20][2]=="Zircon (FP)","Plan It: the chest's 20 steps, Zircon last")
  ok(#WIN.tinker.tk_shop.rows>=1,"the shopping list")
@@ -4871,5 +4871,40 @@ for _,t in ipairs(TK.TRINKET) do ok(TK.salvage(t[1])~=nil and TK.salvage(t[1]).o
 W.open();W.changed=true;pump(12);local t=WIN.tinker.tk_trink;ok(t~=nil and #t.rows==6 and t.rows[1][5]=="+3","trinkets: the page is filled")
 fire("ui.changed",{window="tinker",id="tk_trink_w",value=1});pump(12);local lo=W.trinket_rows()[1][7];fire("ui.changed",{window="tinker",id="tk_trink_w",value=10});pump(12);local hi=W.trinket_rows()[1][7]
 ok(W.trink_w==10 and tonumber(lo:match("%d+"))>=tonumber(hi:match("%d+")),"trinkets: its workmanship counts: "..lo.." "..hi) end
+-- 30 Dec 08:24: the way to you from the Marketplace, and "bb report in".
+do local C,SK,WT,RI,SE,Po,Q=require("core"),require("stalk"),require("wayto"),require("reportin"),require("session"),require("portals"),require("quests")
+local function TL(n,t) fire("chat.line",{kind="tell",text='<Tell:IIDString:5:'..n..'>'..n..'<\\Tell> tells you, "'..t..'"'}) end
+local function words(p) local r,why;C.spawn("t",function() r,why=WT.words(p) end);pump(6);return r,why end
+local op,of,ol,on,ow,os_,ot=POS,ME.fellowship,Po.list,C.S.stalk_on,C.S.stalk_who,C.S.report_on,C.tank
+local L0=ol()
+local r=words({cell=2847146009,x=90,y=10,z=94});ok(r and r:find("^/mp > Town Network > Holtburg portal"),"way: Holtburg by the Town Network: "..tostring(r))
+r=words({cell=2847146009+0x2000000,x=90,y=10,z=94});ok(r and r:find("Holtburg portal > run %d+ m E to 42%.%dN, 35%.%dE"),"way: which way to run, and how far: "..tostring(r))
+r=words({cell=1414988034,x=130,y=-40,z=-6});ok(r and r:find("Colossus Foundry portal$"),"way: a dungeon ends with its portal: "..tostring(r))
+r=words({cell=0x57560130,x=0,y=0,z=0});ok(r and r:find("Marketplace"),"way: at the Marketplace")
+local why;r,why=words({cell=0xEEEE0130,x=0,y=0,z=0});ok(r==nil and why~=nil,"way: a dungeon nobody knows: says so, makes nothing up: "..tostring(r))
+Po.list=function() return {{name="Portal to Secret Den",from={cell=0x57560130,x=1,y=1,z=0},to={cell=0xEEEE0130,x=0,y=0,z=0},min=80},{name="Bob's Gateway",from={cell=0x57560130,x=1,y=1,z=0},to={cell=0xEEED0130,x=0,y=0,z=0}}} end
+r=words({cell=0xEEEE0130,x=0,y=0,z=0});ok(r=="/mp > Secret Den portal (level 80+)","way: by a portal seen, with its level: "..tostring(r))
+r=words({cell=0xEEED0130,x=0,y=0,z=0});ok(r==nil,"way: never by a player's Gateway");Po.list=ol
+-- Asked.
+ME.fellowship={name="F",members={{id=60,name="Pal"}}};C.S.stalk_who="fellowship only";C.S.stalk_on=true;C.S.stalk_way=true;POS={cell=2847146009,x=90,y=10,z=94};now=now+100
+local ost=os.time;local tt=ost()+500;os.time=function(...) if select("#",...)>0 then return ost(...) end return tt end
+LOG={};TL("Pal","where are you?");pump(14);ok(has("CMD /tell Pal, I'm 42.1N") and has("CMD /tell Pal, To me from the MP: /mp > Town Network > Holtburg portal"),"way: told after the place: "..table.concat(LOG," | "):sub(1,400))
+tt=tt+100;C.S.stalk_way=false;LOG={};TL("Pal","where?");pump(14);ok(has("I'm 42.1N") and not has("To me from the MP"),"way: a toggle");C.S.stalk_way=true
+tt=tt+100;C.S.stalk_word="mp";LOG={};TL("Pal","To me from the MP: /mp > Town Network.");pump(14);ok(not has("CMD /tell"),"way: another Big Brother's answer isn't answered");C.S.stalk_word="where"
+ok(RI.asks("BB report in")=="short" and RI.asks("bb report in extended")=="long" and RI.asks("bb report in.")=="short" and RI.asks("please bb report in")==nil and RI.asks("bb reporting")==nil,"report: the words")
+C.S.report_on=false;LOG={};TL("Pal","bb report in");pump(10);ok(not has("CMD /tell"),"report: off until turned on")
+fire("ui.changed",{id="report_on",value=true});ok(C.S.report_on==true,"report: its toggle")
+SE.reset();C.tank=setmetatable({kept=5},{__index=ot});SE.tick();C.tank.kept=9;SE.tick();ok(SE.kept==4,"session: what the loot profile kept: "..tostring(SE.kept));C.tank.kept=2;SE.tick();ok(SE.kept==6,"session: Tank's count begun again")
+C.died_at=now+1;SE.tick();SE.tick();ok(SE.deaths==1,"session: a death once");for i=1,7 do fire("combat.kill",{name="Cow",own=true}) end;SE.gain("coins",45);SE.gain("lum",1200000)
+LOG={};TL("Stranger","bb report in");pump(10);ok(not has("CMD /tell"),"report: only who may ask")
+LOG={};TL("Pal","bb report in");pump(14);ok(cnt("CMD /tell Pal")==1 and has("7 kills") and has("1 death.") and has("1.2M luminance") and has("45 Conquest Coins"),"report: one line: "..table.concat(LOG," | "):sub(1,500))
+SE.money.since=SE.money.since-3600;LOG={};TL("Pal","bb report in extended");pump(60);ok(cnt("CMD /tell Pal")>=4 and has(SE.kept.." items kept by my loot profile") and has("Most killed: Cow 7") and has("Dailies on cooldown"),"report: in full: "..table.concat(LOG," | "):sub(1,1400))
+LOG={};TL("Pal","bb report in");pump(14);ok(cnt("CMD /tell")==0,"report: once in 30 seconds")
+local good=true;C.spawn("t",function() local ok_,q=Q.known,Q.list;local L={};local K={};for i=1,60 do K[i]={key="k"..i};L[i]={key="k"..i,name="Some Daily Number "..i,left=i*900} end;L[61]={key="flag",name="Raw Flag",left=50};Q.known=function() return K end;Q.list=function() return L end;for _,l in ipairs(RI.lines(true)) do good=good and #l<=RI.MOST and not l:find("Raw Flag") end;good=good and RI.lines(true)[4]:find("and %d+ more%.$")~=nil;Q.known,Q.list=ok_,q end);pump(6);ok(good,"report: no line too long, no raw quest flags")
+-- Kept through a reload.
+SE.keep();local k,kp=SE.money.lum,SE.kept;SE.reset();SE.who=nil;SE.whose();ok(SE.money.lum==k and SE.all.kills==7 and SE.deaths==1 and SE.kept==kp,"session: goes on after a reload");tt=tt+3600;SE.reset();SE.who=nil;SE.whose();ok(SE.all.kills==0,"session: not an hour later")
+SE.who="Somebody Else";SE.all.kills=3;SE.whose();ok(SE.all.kills==0,"session: another character's begins anew")
+os.time=ost;POS,ME.fellowship,C.S.stalk_on,C.S.stalk_who,C.S.report_on,C.tank=op,of,on,ow,os_,ot;C.died_at=nil;SE.reset()
+ok(require("tinker").salvage("Green Jade").on=="armor" and require("tinker").salvage("Green Jade").conquest,"tinkering: Green Jade has a use on Conquest") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

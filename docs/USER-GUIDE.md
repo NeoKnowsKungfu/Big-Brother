@@ -897,7 +897,7 @@ Five tabs of their own:
 - **Trinkets:** what the six trinket materials add at minor, moderate and major (Diamond damage, Gromnie Hide damage
   reduction, Ruby health, Amber stamina, Sapphire mana, Pyreal experience), the steps with an Item Tinkering
   Armature, who sells the armatures, the limits and your chance. A guide only: you apply it yourself. The rules are
-  retail's, not yet confirmed on Conquest.
+  the AC Community Wiki's; Conquest's wiki tells of no change to them.
 - **Plan a Piece:** pick something you wear and press **Plan It**. Not worn? Select it in the game (in your
   pack, in a trade window, on the ground) and press **Plan Selected Item**, or press **Read My Packs** to list
   every weapon, wand and armor in your packs (they show in Your Gear too). Each step shows the salvage, what it does and
@@ -1324,6 +1324,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
 - **Stalk Me Mode:** players who tell you a word you choose get your map coordinates and the dungeon or town
   you're near. You choose who may ask (fellowship, allegiance, names you list, or anyone). Each player is
   answered at most every 30 seconds, and Big Brother tells you each time.
+  With **And the way to me from the Marketplace** on, they also get the way from /mp: the portals, which way to run
+  and how far (in a straight line), and the dungeon's portal. Never your recalls, mansion or a Gateway.
+- **bb report in:** off by default, in the same box, for the same players. They tell you `bb report in` and get one
+  line: time, kills, deaths, XP, luminance and coins. `bb report in extended` adds earnings an hour, the items your
+  loot profile kept (counted with Tank), what you killed most, and your dailies on cooldown and ready. `/bb report in`
+  and `/bb report in extended` show you your own. The figures are the Session window's; Start Over there begins anew.
 - **Pyreal's own automation:** since Pyreal 0.5.0-preview.7, Pyreal's own features (the RynthAi dashboard:
   Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow and Assist, the hunts) come first. While one is on,
   Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on, Big

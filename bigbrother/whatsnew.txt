@@ -1,3 +1,9 @@
+# 3.10.0: the way to you, and "bb report in" (Big Brother 3.10.0, Tank 0.4.6)
+- Stalk Me Mode (Settings) also tells whoever asks the way to you from the Marketplace: which portals, which way to run and how far, and the dungeon's portal. Only portals anyone can use. A toggle, on to start with.
+- New: "bb report in". Someone allowed tells you that and is told how your session goes in one line; "bb report in extended" adds earnings an hour, what your loot profile kept, what you killed most, and your dailies on cooldown and ready. Off until you turn it on, in the same box. /bb report in shows you your own.
+- The Session window counts deaths and what your loot profile kept, and goes on through a reload or a relog within half an hour instead of starting again.
+- Tinkering Guide, checked against the wikis: Green Jade isn't useless on Conquest (+5 vitality on armor); where the trinket materials are sold and for how much; Conquest's other armor, clothing and amulet additions.
+
 # 3.9.9: trinkets in the Tinkering Guide (Big Brother 3.9.9, Tank 0.4.6)
 - Progression, Tinkering, new page "Trinkets": what each of the six materials adds at minor, moderate and major, the steps, where the armatures are sold, the limits, and your chance.
 - Their chance on the Salvage page is right now: minor and moderate go as a tinker, up to 100%. All were shown as imbues, a third of that; only a major is one.

@@ -57,6 +57,7 @@ TK.SALVAGE = {
 	{ M.Peridot, "Peridot", A, "armor", "Imbue: Melee Defense +1", "armor" },
 	{ M.Zircon, "Zircon", A, "armor", "Imbue: Magic Defense +1", "armor" },
 	{ M.YellowTopaz, "Yellow Topaz", A, "armor", "Imbue: Missile Defense +1", "armor" },
+	{ M.GreenJade, "Green Jade", "", "armor", "+5 vitality, once a piece; counts as a tinker", "armor", true },
 	-- Weapons: the main imbues (one a weapon)
 	{ M.RedGarnet, "Red Garnet", W, "weapon", "Imbue: Fire Rending", "main" },
 	{ M.Aquamarine, "Aquamarine", W, "weapon", "Imbue: Cold Rending", "main" },
@@ -119,7 +120,7 @@ TK.SALVAGE = {
 	{ M.Sandstone, "Sandstone", "", "any", "Removes Retained" },
 	{ M.Ivory, "Ivory", "", "any", "Unattunes some quest items" },
 	-- No use
-	{ M.Amethyst, "Amethyst", "", "none", "No use" }, { M.GreenJade, "Green Jade", "", "none", "No use" },
+	{ M.Amethyst, "Amethyst", "", "none", "No use" },
 	{ M.Obsidian, "Obsidian", "", "none", "No use" }, { M.Serpentine, "Serpentine", "", "none", "No use" },
 	{ M.TigerEye, "Tiger Eye", "", "none", "No use" }, { M.Tourmaline, "Tourmaline", "", "none", "No use" },
 	{ M.WhiteJade, "White Jade", "", "none", "No use" },
@@ -154,7 +155,8 @@ TK.TRINKET_RULES = {
 	"A trinket takes one Minor, one Moderate and one Major. The same kind twice doesn't add up: only the higher counts, so pick three different ones.",
 	"A failure can destroy the trinket. Do the Major first, before you've put anything else into it.",
 	"A Major also raises the trinket's spellcraft and the Arcane Lore it asks for by 25.",
-	"These are retail's rules: not confirmed on Conquest yet, so try them on a trinket you can lose.",
+	"On Conquest: Urza's Assistant (Marketplace) sells a sealed bag of each of the six for 10 MMDs. No foolproof bag of them is sold.",
+	"The rules are the AC Community Wiki's. Conquest's wiki tells of no change to them, but doesn't confirm them either.",
 }
 -- The chance of one, on a trinket of workmanship `item_w` with nothing done to it yet.
 function TK.trinket_chance(name, tier, you, item_w, bag_w)
@@ -178,6 +180,12 @@ TK.RULES = {
 	"A wand's OD (over damage): its damage bonus vs monsters plus its Spirit Thirst (Major 3, Epic 5, Legendary 7), over",
 	"  the best natural roll of +18%. OD7 is the most. Tinker wands of OD5 and up.",
 	"Yellow Garnet and Turquoise: the Marketplace's 3rd floor vendor (or players, for MMDs). Onyx: there, or the Colosseum.",
+	"Armor on Conquest also takes these, on top of the usual imbues:",
+	"  Green Jade: +5 vitality, counts as a tinker. Urza's Assistant 20 MMDs, or foolproof from Urza the Salvager for 250 coins.",
+	"  Impen Gem (Thorsten's Tears): no tinker. Spectral Plating Kit (3 Soul-Imbued Steel to Junichiro, Hoshino tent): +20 AL, no tinker.",
+	"  Dedication Set Gem (Thorsten's Tears): makes a piece with no set part of the Dedication set, counts as a tinker.",
+	"Under clothes: Silver Clasp of Vitality (Gokku), +8 vitality. An amulet: Immortal's Amulet Charm (Urza's Assistant, 150 MMDs),",
+	"  +25 vitality, but it can fail and destroy the amulet.",
 	"Your skill counts its buffs: cast your tinkering buffs (or a Divine Craftsman's Crystal) before tinkering.",
 }
 

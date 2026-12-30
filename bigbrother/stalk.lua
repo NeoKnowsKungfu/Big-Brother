@@ -252,27 +252,47 @@ C.on("chat.line", function(e)
 		end
 		return
 	end
-	if not C.S.stalk_on or e.kind ~= "tell" then
+	if e.kind ~= "tell" then
 		return
 	end
 	local name, words = SK.tell_of(e.text)
-	if name == nil or not SK.asks(words) then
+	if name == nil then
+		return
+	end
+	local report = require("reportin").asks(words)
+	if report ~= nil and C.S.report_on ~= true or report == nil and (not C.S.stalk_on or not SK.asks(words) or SK.ours(words)) then
+		if report ~= nil then
+			C.info("Report in: %s asked, and it's off (Settings, Stalk Me Mode).", name)
+		end
 		return
 	end
 	if not SK.allowed(name) then
-		C.info("Stalk Me Mode: %s asked where you are and isn't allowed to (%s).", name, tostring(C.S.stalk_who))
+		C.info(report and "Report in: %s asked and isn't allowed to (%s)." or "Stalk Me Mode: %s asked where you are and isn't allowed to (%s).", name, tostring(C.S.stalk_who))
 		return
 	end
-	local now = os.time()
-	if now < (asked[low(name)] or 0) then
+	local now, key = os.time(), low(name) .. (report or "")
+	if now < (asked[key] or 0) then
 		return
 	end
-	asked[low(name)] = now + COOLDOWN
+	asked[key] = now + COOLDOWN
+	if report ~= nil then
+		C.spawn("report in", function()
+			task.sleep(0)
+			for _, l in ipairs(require("reportin").lines(report == "long")) do
+				C.type(string.format("/tell %s, %s", name, l))
+			end
+			C.say("Report in: told %s how your session goes%s.", name, report == "long" and ", in full" or "")
+		end)
+		return
+	end
 	C.spawn("stalk", function()
 		task.sleep(0)
 		local ok, where = pcall(SK.where)
 		where = ok and where or "somewhere I can't read right now"
 		C.type(string.format("/tell %s, I'm %s.", name, where))
+		if C.S.stalk_way ~= false then
+			C.type(string.format("/tell %s, %s", name, SK.way_line()))
+		end
 		table.insert(SK.answered, 1, { name = name, at = os.date("%H:%M"), where = where })
 		while #SK.answered > 5 do
 			table.remove(SK.answered)
@@ -280,5 +300,18 @@ C.on("chat.line", function(e)
 		C.say("Stalk Me Mode: told %s you are %s.", name, where)
 	end)
 end)
+-- The way to you from the Marketplace, as it's told. Inside a task.
+local WAY = "To me from the MP: "
+function SK.way_line()
+	local ok, w, why = pcall(function() return require("wayto").words() end)
+	if ok and w ~= nil then
+		return WAY .. w .. "."
+	end
+	return WAY .. "no way I can give you (" .. (ok and why or "couldn't work it out") .. ")."
+end
+-- An answer of another Big Brother's, never answered in turn (your word could be one in it).
+function SK.ours(words)
+	return string.sub(tostring(words or ""), 1, #WAY) == WAY
+end
 
 return SK
