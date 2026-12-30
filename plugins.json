@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.8.0",
+      "version": "3.11.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.8.0.zip",
-      "sha256": "92d323a6636a307bd8b812dee0f4c9329677bcdd9dd79d921c63e25da334bd03",
-      "notes": "Uber Bellas callouts, live info, and updates from this screen. See What's New in Big Brother's Settings.",
-      "released": "2026-12-27"
+      "zip": "com.cyberchrist.bigbrother-3.11.0.zip",
+      "sha256": "0106faedcb51ae2d2c9bb049d71d1ac2ec5312a4386fa055c0b4c2013d563c78",
+      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
+      "released": "2026-12-30"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.0",
+      "version": "0.4.7",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,10 +65,10 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.0.zip",
-      "sha256": "6d1674ddfa05698224f530d8a790a47eec4b488cbf001bf907ccf0fc866b321f",
-      "notes": "Uber Bellas callouts, live info, and updates from this screen. See What's New in Big Brother's Settings.",
-      "released": "2026-12-27"
+      "zip": "com.cyberchrist.tank-0.4.7.zip",
+      "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
+      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
+      "released": "2026-12-30"
     }
   ]
 }
