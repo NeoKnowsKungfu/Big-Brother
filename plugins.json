@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.10.0",
+      "version": "3.10.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.10.0.zip",
-      "sha256": "4905946f7f8e46c6618775150d319e4338b2d51577a47efe44fb11a7a80de554",
-      "notes": "The way to you, and bb report in",
+      "zip": "com.cyberchrist.bigbrother-3.10.1.zip",
+      "sha256": "f2091dcbbdcb7616087b4a264c8f6cbe188862b2f2c9205925058b101cfed45c",
+      "notes": "Callouts tell talk from a call",
       "released": "2026-12-30"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.6.zip",
       "sha256": "5240f807ed37eb9c7461de05da8269c342b04040120bebf136977f92c019332c",
-      "notes": "The way to you, and bb report in",
+      "notes": "Callouts tell talk from a call",
       "released": "2026-12-30"
     }
   ]
