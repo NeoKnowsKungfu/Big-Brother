@@ -4825,5 +4825,16 @@ r,l=go(1,"after");ok(r==true and l=="in dash give","darsh: dead with the finger 
 r,l=go(1,"gone");ok(r==false and l=="in dash in dash","darsh: his body's gone: it ends: "..l.." "..tostring(r))
 QS.body_run={item="Zz",since=os.clock()-QS.BODY_FOR-1};ok(not QS.body_on(),"darsh: not for ever: his body's long gone");have=true;ok(QS.body_on(),"but always with the item in hand");QS.body_run=nil;ok(not QS.body_on(),"other callouts: as before")
 D.make_ready,C.S.death,D.holding,QS.with_places,QS.in_pack,QS.DO.recall,QS.DO.loot,QS.DO.give,CO.busy,C.S.quest_tries,CO.owed=table.unpack(sv,1,11);C.died_at=nil;QS.went_back=nil;C.S.qs_at={} end
+-- 30 Dec 05:26: handed in to Helsing, by where the last portal landed: back to the cows by /ls, not on foot to a dungeon.
+do local V,R,Px,Cx=require("travel"),require("restock"),require("portals"),require("core");local onp,opt,opos,owk,orc,oty,ols,otie,och=nav.plan,Px.through,POS,R.walk_to,Cx.recall,Cx.type,C.S.lifestone,C.S.ls_tie,V.chain
+local HEL={cell=0x49E60015,x=60,y=96,z=0};local COWS={cell=0x1396002B,x=125,y=70,z=0};POS=HEL;C.S.lifestone={cell=0x1396002B,x=128,y=71,z=0};C.S.ls_tie=nil;V.chain=function() return nil end
+Px.through=function() return {name="Desolation Beach Portal",to={cell=0x49E60004,x=19,y=80,z=0}} end;R.in_trip,R.no_recall=nil,nil;Cx.cancelled=false
+local asked,log={},{};nav.plan=function(_,o) asked[#asked+1]=tostring(o and o.recalls);return P(.1,function() if o and o.recalls==false then if POS==HEL then return true,{seconds=1500,legs={}} end end return true,{seconds=20,legs={}} end) end
+R.walk_to=function() log[#log+1]=POS==HEL and "walk from Helsing" or "walk at the cows";return POS~=HEL,"x","stuck" end
+Cx.type=function(l) log[#log+1]=l;return true end;Cx.recall=function(f) f();POS={cell=0x1396002B,x=128,y=71,z=0};return true end
+local r,done;task.spawn(function() r=V.to(COWS);done=true end);pump(40);ok(asked[1]=="false","handed in where the last portal lands: planned without recalls, as it's walked");ok(r==true and table.concat(log,"|")=="/ls|walk at the cows","back to the cows by /ls: "..table.concat(log,"|"))
+-- Anywhere else, Pyreal's own recalls are in the plan and the walk both.
+Px.through=function() return nil end;asked,log,POS={}, {},HEL;R.no_recall=nil;R.walk_to=function() return true end;task.spawn(function() r=V.to(COWS) end);pump(20);ok(asked[1]=="true","elsewhere: its recalls count: "..tostring(asked[1]))
+nav.plan,Px.through,POS,R.walk_to,Cx.recall,Cx.type,C.S.lifestone,C.S.ls_tie,V.chain=onp,opt,opos,owk,orc,oty,ols,otie,och;R.in_trip,R.no_recall=nil,nil end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

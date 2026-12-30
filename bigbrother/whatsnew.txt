@@ -1,3 +1,5 @@
+# 3.9.7: back to hunting after a hand-in (Big Brother 3.9.7, Tank 0.4.5)
+- After handing something in near where the last portal put you down (Helsing, Vovran), it set off on foot for another dungeon's portal. It planned the trip with a recall and then walked it without one. Now it recalls and goes back to hunting.
 # 3.9.6: callouts for a body (Darsh, the Forgotten One) really run for it (Big Brother 3.9.6, Tank 0.4.5)
 - On the run in, Tank doesn't stop you to heal any more. It cast a heal each time you were under its mark, standing still for about 3 seconds each.
 - Peace mode is kept for the run, so picking up and /mp are quicker. "Stay in combat mode" took it back two seconds in.

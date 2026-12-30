@@ -1120,7 +1120,13 @@ function V.to_rest(goal, place, stop)
 			end
 		end
 		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
-		local ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+		-- (Planned as it will be walked: no recalls when the walk may use none. 30 Dec 05:26, the Forgotten One's head handed
+		-- in where the Desolation Beach portal lands: the plan was a recall and a minute's walk, the walk was told no
+		-- recalls, and it set off for another dungeon's portal.)
+		local function how()
+			return { max_fall_health_share = share > 0 and share or nil, recalls = not R.no_recall and true or false }
+		end
+		local ok, plan = pawait(nav.plan(place, how()))
 		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
 		-- before anything else. Taken at once for "no way", it recalled you to the Marketplace from 20 m outside
 		-- Tusker Abode's entrance, where the Facility Hub's portal had put you.
@@ -1133,7 +1139,7 @@ function V.to_rest(goal, place, stop)
 			if stop ~= nil and stop() == true then
 				return true
 			end
-			ok, plan = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+			ok, plan = pawait(nav.plan(place, how()))
 		end
 		if R.no_recall then
 			-- A recall on this trip already led nowhere: not another (it lands where the last one did).
@@ -1179,7 +1185,7 @@ function V.to_rest(goal, place, stop)
 						if walking and os.clock() - looked_at >= 6 then
 							looked_at = os.clock()
 							local left = seconds - (os.clock() - started)
-							local good, fresh = pawait(nav.plan(place, share > 0 and { max_fall_health_share = share } or nil))
+							local good, fresh = pawait(nav.plan(place, how()))
 							local now_s = good and type(fresh) == "table" and tonumber(fresh.seconds) or nil
 							local hubs2, better2 = V.hubs(goal, tried)
 							if walking and ((now_s ~= nil and left > 30 and now_s < left * V.BETTER and left - now_s > 20)
