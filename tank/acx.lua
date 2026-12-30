@@ -358,7 +358,7 @@ function M.items()
 end
 
 -- Of the monsters `list`, those that are no one's pet. The client calls a summoned creature a monster, and refuses
--- every attack on it; it is known by its name, its owner's and then its own ("Madoshi's K'nath"), where the owner
+-- every attack on it; it is known by its name, its owner's and then its own ("Alaric's K'nath"), where the owner
 -- is the character or a player in sight. (Added for BigBrother.)
 local pet_of, pet_n = {}, 0
 function M.not_pets(list)

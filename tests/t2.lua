@@ -2236,10 +2236,10 @@ do local V=require("travel");local ofi=game.world.first
 local far=O{id=5201,name="Portal to Town Network",class="Portal"};far.distance=function() return 5300 end
 game.world.first=function(w,f) if f.name_contains=="Town Network" then if f.within==nil or f.within>=5300 then return far end return nil end return ofi(w,f) end
 ok(V.network_portal()==nil,"travel: a Town Network portal 5.3 km off isn't taken (/mp first, its portal behind the drop)");game.world.first=ofi end
--- The coin run and the John Loop from the cows lifestone, with Madoshi's own 152 portals (his 23:13 report): Pyreal
+-- The coin run and the John Loop from the cows lifestone, with 152 learned portals: Pyreal
 -- planned "/ls, then a 5.2 km run to a portal" at a low time, and it was taken over /mp and the Town Network
 do local V=require("travel");local Pr=require("portals");local Cr=require("core");local ol,opl=Pr.list,game.player
-local list={};for line in io.lines(ROOT.."/tests/madoshi-portals.txt") do local k=Pr.parse(line);if k then list[#list+1]=k end end
+local list={};for line in io.lines(ROOT.."/tests/learned-portals.txt") do local k=Pr.parse(line);if k then list[#list+1]=k end end
 Pr.list=function() return list end
 game.player=setmetatable({},{__index=function(_,k) if k=="position" then return {cell=328597547,x=128.3,y=71.7,z=0} elseif k=="level" then return 184 end return ME[k] end})
 Cr.S.lifestone={cell=328597547,x=128.303,y=71.687,z=0.005};Cr.S.ls_tie={cell=3813998635,x=133.96,y=68.511,z=7.714}
@@ -2857,7 +2857,7 @@ local words={};package.loaded["dereth.botwords"]={run=function(line,o) words[#wo
 POS={cell=0xA9B40019,x=80,y=60,z=10};Tt.values.Route="Cows.nav";R.route_loaded=nil;Tt.ask("bb_do",{what="hunt"})
 ok(words[#words]=="/vt nav load Cows" and on.combat_route==true and not on.combat_roam,"engine: the Hunt tab's route loaded into RynthAI and hunted along")
 Tt.values.Route="";Tt.ask("bb_do",{what="stop"});ok(not on.combat_route,"engine: stopped: off the route")
-R.loot_profile("Madoshi-Gear.utl");ok(words[#words]=="/vt loot load Madoshi-Gear","engine: the loot file loaded into RynthAI's Auto-Loot")
+R.loot_profile("My-Gear.utl");ok(words[#words]=="/vt loot load My-Gear","engine: the loot file loaded into RynthAI's Auto-Loot")
 package.loaded["dereth.botwords"]=nil
 -- A feature the player turned on stays theirs.
 on.follow=true;Tt.ask("bb_do",{what="stop"});ok(on.follow==true,"engine: the player's own Follow left alone")
@@ -4043,7 +4043,7 @@ LOG={};call("what's the timer on Uber Bellas?");pump(3);ok(not has("TYPE") and n
 game.player.level=150;ME.fellowship=nil;LOG={};call("LFM for Uber Bellas, xp me");pump(3);ok(has("asks level 180") and not has("TYPE"),"uber: under level 180: not going: "..table.concat(LOG," | "):sub(1,500));game.player.level=259
 -- Called by someone in another fellowship, ticked: left, "xp" told, the invite answered Yes (only theirs).
 C.S.callouts.leave=true;ME.fellowship={name="Cows",members={{name="Somebody"}}}
-local ANS={};social={fellowship_quit=function() L("QUIT");ME.fellowship=nil;return P(.01,function() return true end) end,answer=function(q,y) ANS[#ANS+1]=q..tostring(y);ME.fellowship={name="Uber",members={{name="Caller"},{name="Madoshi"}}};return P(.01,function() return true end) end}
+local ANS={};social={fellowship_quit=function() L("QUIT");ME.fellowship=nil;return P(.01,function() return true end) end,answer=function(q,y) ANS[#ANS+1]=q..tostring(y);ME.fellowship={name="Uber",members={{name="Caller"},{name="Alaric"}}};return P(.01,function() return true end) end}
 C.tank.mode="hunting";LOG={};call("LF2M for Uber Bellas, 150 coin reward, xp on me!");pump(2)
 ok(has("QUIT") and has("TYPE /tell Caller, xp"),"uber: your fellowship left and the caller told xp: "..table.concat(LOG," | "):sub(1,300))
 ok(C.tank.mode=="hunting","uber: still hunting while it waits for the invite")
@@ -4562,7 +4562,7 @@ go();local w=table.concat(c.rows[1].why,"; ");ok(c.rows[1].rate~=nil and w:find(
 game.world.find=function() return {old} end;go();ok(c.rows[1].m.health==rn.health+500 and c.rows[1].rate~=nil and rn.health~=c.rows[1].m.health,"a retail monster changed: the server's health, retail's own left as it was")
 local f,ft;task.spawn(function() f,ft=R.find("hell bov") end);pump(3);ok(f and f[1].learned~=nil and ft=="Hell Bovine","found by name after")
 local tx,n;task.spawn(function() tx,n=BE.text() end);pump(3);ok(n==2 and tx:find("Hell Bovine|260|9000|lightning:12||",1,true),"the list: "..tostring(tx))
-local op=files.package;files.package=function(p) return p==BE.PACKAGE and "# x\nMadoshi's Skeleton|180|3000|fire:90||0102\n" or op(p) end;BE.ship=nil;ok(R.monster("Madoshi's Skeleton").level==180,"a list that ships is read");files.package=op;BE.ship=nil
+local op=files.package;files.package=function(p) return p==BE.PACKAGE and "# x\nAlaric's Skeleton|180|3000|fire:90||0102\n" or op(p) end;BE.ship=nil;ok(R.monster("Alaric's Skeleton").level==180,"a list that ships is read");files.package=op;BE.ship=nil
 BE.dirty=true;BE.saved_at=-1e9;BE.tick();ok(store.world.bigbrother_monsters~=nil and store.world.bigbrother_monsters["hell bovine"].level==260,"kept for the world")
 game.world.find,act.appraise,game.world.get=ofi,oap,oget;BE.book=ob;R.seen=osn end
 -- 29 Dec 12:52: Conquest's raised quests and kill tasks on the dailies' list; a place's tasks done on one trip.

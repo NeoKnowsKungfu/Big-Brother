@@ -2,7 +2,7 @@ ROOT=ROOT or (arg and arg[0] and arg[0]:match("^(.*)/tests/[^/]*$")) or (arg and
 
 local SK,INV={["Void Magic"]=1},{};S={v={Weapon="",CasterWeapon="My Wand"}};S.get=function(k) return S.v[k] end;S.list=function() return {} end
 spells={trained=function(n) return SK[n]~=nil end};__acx={ipairs=ipairs,items=function() return INV end,pawait=function() return true end}
-game={player={id=1,name="Madoshi"}};E={note=function(f,...) NOTE=string.format(f,...) end};function is_ammo() return false end;function is_grenade() return false end
+game={player={id=1,name="Alaric"}};E={note=function(f,...) NOTE=string.format(f,...) end};function is_ammo() return false end;function is_grenade() return false end
 fight={take_up=function(n) TOOK=n;return true end};items={wield=function(i) TOOK=i;return true end,unwield=function() end}
 function E.mage_caster()
 	if S.get("Weapon") ~= "" or not (spells.trained("War Magic") or spells.trained("Void Magic")) then
@@ -115,5 +115,5 @@ SK={};E.put_away=nil;assert(E.mage_caster()==nil);print("a fighter arms as befor
 local A=io.open(ROOT.."/tank/acx.lua"):read("a");local i=A:find("local pet_of",1,true);local j=select(2,A:find("\nend\n",A:find("return out\nend",i,true)-1));local M={}
 game.world={first=function(_,f) if f.name=="Bob" then return {class="Player"} end end}
 local f=load("local M=...\n"..A:sub(i,j).."\nreturn M");f(M)
-local r=M.not_pets{{id=1,name="Madoshi's K'nath"},{id=2,name="Bob's Golem"},{id=3,name="Asheron's Guard"},{id=4,name="Biaka"},{id=5}}
+local r=M.not_pets{{id=1,name="Alaric's K'nath"},{id=2,name="Bob's Golem"},{id=3,name="Asheron's Guard"},{id=4,name="Biaka"},{id=5}}
 assert(#r==3 and r[1].id==3 and r[2].id==4);print("pets left alone")

@@ -440,7 +440,7 @@ function SU.wanted()
 end
 
 SU.fighters = {}
--- Whether a pet of yours that fights is out ("Madoshi's ...").
+-- Whether a pet of yours that fights is out ("Alaric's ...").
 function SU.pet_out()
 	local me = game.player.name
 	if me == nil then

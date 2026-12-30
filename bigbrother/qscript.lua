@@ -352,7 +352,7 @@ local function first(q)
 	local ok, o = pcall(function() return game.world:first(q) end)
 	return ok and o or nil
 end
--- A monster within `within` that isn't one of your own pets ("Madoshi's Elemental" counted as a monster at you, and
+-- A monster within `within` that isn't one of your own pets ("Alaric's Elemental" counted as a monster at you, and
 -- a step waited on it).
 local function foe_near(within)
 	local me = low(tostring(game.player.name or "")) .. "'s "

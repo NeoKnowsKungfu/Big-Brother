@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "3.10.2"
+C.VERSION = "3.11.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.4.6"
+C.TANK_VERSION = "0.4.7"
 C.TANK = "com.cyberchrist.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -390,7 +390,7 @@ end
 -- When the game last said "You have been teleported too recently" (heard in travel.lua).
 C.too_recent_at = -100
 -- When the game last said "You're too busy!" (or "You can only move or use one item at a time"), and when it last
--- said you're recalling ("Madoshi is recalling to the lifestone"): heard in travel.lua.
+-- said you're recalling ("Alaric is recalling to the lifestone"): heard in travel.lua.
 C.busy_at, C.recalling_at, C.landed_at = -100, -100, -100
 -- Whether a recall has begun since `t` (the game's "<you> is recalling to", portal space) or landed.
 local function begun_since(t, before)

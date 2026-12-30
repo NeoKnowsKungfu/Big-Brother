@@ -36,11 +36,11 @@ do
 	local a = src:find("function E.read_file%(dir, name%)")
 	local b = src:find("\nreturn E", a, true)
 	local env = setmetatable({}, { __index = _G })
-	local V = { Route = "", LootProfile = "Madoshi-Gear.utl", Meta = "" }
+	local V = { Route = "", LootProfile = "My-Gear.utl", Meta = "" }
 	local reads, spawned, metas = 0, {}, 0
 	env.S = { get = function(k) return V[k] end }
 	env.E = { note = function() end, on_load_meta = function() metas = metas + 1 end }
-	env.files = { data = function(p) reads = reads + 1; if p == "profiles/Madoshi-Gear.utl" or p == "profiles/Other.utl" then return "rules" end end,
+	env.files = { data = function(p) reads = reads + 1; if p == "profiles/My-Gear.utl" or p == "profiles/Other.utl" then return "rules" end end,
 		package = function() return nil end }
 	local made = 0
 	env.lootfile = { load = function(text) made = made + 1; return { count = 36, n = made } end }

@@ -18,7 +18,7 @@ __acx = { ipairs = ipairs,
 	skills = function() return { { name = "Summoning", current = 500 } } end,
 	find = function(q) if q.monster then return { mob } end return { pet } end,
 	pawait = function(r) return r end, sleep = function() end }
-game = { player_int = function() return 0 end, player = { name = "Madoshi", position = { 0, 0 } } }
+game = { player_int = function() return 0 end, player = { name = "Alaric", position = { 0, 0 } } }
 local cool_till = -1
 act = { appraise = function() end, use = function()
 	uses = uses + 1
@@ -27,8 +27,8 @@ act = { appraise = function() end, use = function()
 	cool_till = now + 45
 	-- The wall is the way the monster is (it stands round the corner): facing it, the pet can't come out.
 	local h = faced[#faced]
-	if h == nil or math.abs(h - 90) < 1 then heard("Couldn't spawn Madoshi's Blazing Wisp"); return true end
-	pet = { id = 50, name = "Madoshi's Blazing Wisp", class = "Monster" }
+	if h == nil or math.abs(h - 90) < 1 then heard("Couldn't spawn Alaric's Blazing Wisp"); return true end
+	pet = { id = 50, name = "Alaric's Blazing Wisp", class = "Monster" }
 	return true
 end }
 nav = { face = function(b) faced[#faced + 1] = b; return true end }
@@ -55,14 +55,14 @@ ok(P.test(nil, nil) ~= nil, "the reason says why not: " .. tostring(P.test(nil, 
 P.E.in_sight=function(o) return true end;P.forget()
 for t = 400, 410 do now = t; P.step(nil, nil) end
 ok(uses >= 1, "in sight: summoned")
--- Two essences, the first cooling down (26 Dec 05:48, Madoshi: the Lightning Spectre Essence was waited on every
+-- Two essences, the first cooling down (26 Dec 05:48, Alaric: the Lightning Spectre Essence was waited on every
 -- 15 s while the Lightning Zombie Essences in a side pack were ready, and worked by hand): the next one is used at once.
 P.forget();pet=nil;uses=0;faced={};local used={}
 local two={ { id = 1, name = "Lightning Spectre Essence (180)", appraised = true, uses = 50, int = function() return nil end },
 	{ id = 2, name = "Lightning Zombie Essence (180)", appraised = true, uses = 50, int = function() return nil end } }
 __acx.items=function() return two end
 local cool={[1]=1e9}
-act.use=function(id) used[#used+1]=id;if (cool[id] or -1)>now then P.heard("You have used this item too recently");return true end;pet={id=51,name="Madoshi's Zombie",class="Monster"};return true end
+act.use=function(id) used[#used+1]=id;if (cool[id] or -1)>now then P.heard("You have used this item too recently");return true end;pet={id=51,name="Alaric's Zombie",class="Monster"};return true end
 for t = 600, 615 do now = t; P.step(nil, nil) end
 ok(used[1]==1 and used[2]==2,"an essence cooling down: the next one you carry is used at once ("..table.concat(used,",")..")")
 ok(#used==2,"and the cooling one isn't tried again meanwhile ("..#used..")")
@@ -72,11 +72,11 @@ two={ { id = 5, name = "Rare Mattekar Essence", appraised = true, int = function
 pet=nil;act.use=function(id) used[#used+1]=id;return true end
 for t=1000,1040 do now=t;P.step(nil,nil) end;ok(#used==0,"an essence of a pet for show is never used in a fight ("..#used..")")
 two[2]={ id = 6, name = "Charred Zombie Essence", appraised = true, uses = 50, int = function() return nil end }
-pet={id=52,name="Madoshi's Rare Mattekar",class="Monster"};act.use=function(id) used[#used+1]=id;pet={id=53,name="Madoshi's Charred Zombie",class="Monster"};return true end
+pet={id=52,name="Alaric's Rare Mattekar",class="Monster"};act.use=function(id) used[#used+1]=id;pet={id=53,name="Alaric's Charred Zombie",class="Monster"};return true end
 for t=1050,1060 do now=t;P.step(nil,nil) end;ok(used[1]==6 and #used==1,"with a show pet out a fighter is still summoned, once: "..table.concat(used,","))
 -- The game's own count of the cooldown: used the moment it's over, not a minute later.
 P.forget();P.cooling,P.used_at={},{};used={};pet=nil;two={ { id = 7, name = "Acid Zombie Essence (180)", appraised = true, uses = 9, cooldown = 20, int = function() return nil end } }
-local first=nil;act.use=function(id) used[#used+1]=id;first=first or now;pet={id=54,name="Madoshi's Zombie",class="Monster"};return true end
+local first=nil;act.use=function(id) used[#used+1]=id;first=first or now;pet={id=54,name="Alaric's Zombie",class="Monster"};return true end
 for t=2000,2060 do now=t;two[1].cooldown=math.max(0,2020-t);P.step(nil,nil) end
 ok(first==2020 and #used==1,"summoned the second its cooldown is over: "..tostring(first))
 -- The element the row asks for isn't carried: the next best, not nothing.

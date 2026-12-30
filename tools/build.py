@@ -60,13 +60,9 @@ def main():
         meta['release'].update(version=ver, sha256=hashlib.sha256(data).hexdigest(), size=len(data))
         open(jpath, 'w', encoding='utf-8').write(json.dumps(meta))
 
-    ps1 = os.path.join(files, 'Setup.ps1')
-    text = open(ps1, encoding='utf-8').read()
-    text, n = re.subn(r"It should list Tank \S+ and Big Brother \S+\.",
-                      'It should list Tank %s and Big Brother %s.' % (tank, bb), text)
-    if n != 1:
-        sys.exit('Setup.ps1: the version line was not found')
-    open(ps1, 'w', encoding='utf-8').write(text)
+    # Where Pyreal's Plugins screen gets updates from; a fork's own address goes here.
+    with open(os.path.join(files, 'source.txt'), 'w', encoding='utf-8') as f:
+        f.write('https://raw.githubusercontent.com/NeoKnowsKungfu/Big-Brother/plugins/plugins.json\n')
 
     # The .exe carries the setup folder as payload.zip.
     exe_src = os.path.join(ROOT, 'installer', 'exe')
