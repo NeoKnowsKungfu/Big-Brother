@@ -1154,7 +1154,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Vovran. Books goes to Eastham and through the Patriarch's Valley portal by the Meeting Hall, jumps down off the
   cliff into the valley and fights the ritual's three bosses (Kazyk Ri, Minik Ra and Nivinizk T'thuunixis) until
   none is left (`clear T'thuunixis @ 59.2N 10.3W`), then talks to the Captain Tulmada in the valley for the reward (the one at the top only takes the books). It answers
-  to "dropping books" and "books npc up", not to any talk of books. In steps, `recall` is /ls and `recall spell` the spell. With no steps of its own the daily is done as Lazy Mode does it (others need
+  to "dropping books" and "books npc up", not to any talk of books. In steps, `recall` is /ls and `recall spell` the spell. **Curator** answers "cur down" and "cur going down" (not "cur hot", which warns that
+  his guards are up): the Subway's Rynthid Plains portal, the Catacombs of Torment (open only while the four crystals are down),
+  the Inner Sanctum, his mask's shard, then Morgethais. If he's still alive you wait by the drop, up to 7 minutes. The weapon
+  and key across the lava are left to you. With no steps of its own the daily is done as Lazy Mode does it (others need
   their giver and kill spot saved). For a boss someone else killed, give the callout its own steps, quest
   script steps with ; between, e.g. `go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing`;
   **Add Where I Stand** adds a `go` to where you are (inside a dungeon too). **Run It Now** tries one at once.

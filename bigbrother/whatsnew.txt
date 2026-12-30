@@ -1,3 +1,8 @@
+# 3.10.2: the Curator of Torment callout (Big Brother 3.10.2, Tank 0.4.6)
+- New callout: "cur down", "cur going down", "curator dead" and the like. By the Subway's Rynthid Plains portal into the Catacombs, through the Inner Sanctum portal, a shard from his body, out, and to Morgethais. "Cur hot" is a warning that his guards are up, so it isn't answered; nor is the Uber Curator.
+- A dungeon's boss that's still alive when you get there is waited for by the drop instead of run at.
+- A portal from one part of a dungeon to another is taken now. Big Brother thought itself there already.
+
 # 3.10.1: callouts tell talk from a call (Big Brother 3.10.1, Tank 0.4.6)
 - "Darsh down" is a callout; "what is darsh weak to?", "ty for darsh" and a line to a player named Darsh aren't any more. Phrases of several words count as before, yours too.
 

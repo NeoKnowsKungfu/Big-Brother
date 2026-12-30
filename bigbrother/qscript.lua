@@ -1921,6 +1921,7 @@ end
 -- slide), peace mode (picking up and recalling are quicker in it), straight to the corpse, the item, and out by /mp at
 -- once. Nearly dead before it's there: out by /ls, healed, and in again, three times in all.
 QS.DASH_LOW, QS.DASH_TRIES, QS.DASH_MOST, QS.DASH_WAIT = 0.25, 3, 90, 8
+QS.DASH_ALIVE = 420 -- seconds waited where you land for a dungeon's boss still being killed ("cur going down")
 local function health_share()
 	local h = game.player.health
 	return h ~= nil and (h.max or 0) > 0 and (h.current or 0) / h.max or 1
@@ -1987,6 +1988,32 @@ dash_run = function(s)
 		C.wait_for(function() return corpse() ~= nil or QS.stopping or C.cancelled end, QS.DASH_WAIT)
 		if QS.stopping or C.cancelled then
 			return false, "stopped"
+		end
+		-- Called while he's still being killed: not run at, but waited for where the portal left you.
+		if corpse() == nil and s.b ~= nil and QS.in_dungeon() and QS.monster_like(s.b, QS.LOOT_SIGHT) ~= nil then
+			say("%s is still alive: waiting here till he's dead.", s.b)
+			T().ask("bb_do", { what = "no_heals", on = false })
+			local gone_at, low = nil, false
+			C.wait_for(function()
+				if QS.monster_like(s.b, QS.LOOT_SIGHT) ~= nil then
+					gone_at = nil
+				else
+					gone_at = gone_at or os.clock()
+				end
+				low = health_share() < 0.5
+				return corpse() ~= nil or low or gone_at ~= nil and os.clock() - gone_at > 10 or QS.stopping or C.cancelled or not C.alive()
+			end, QS.DASH_ALIVE)
+			if QS.stopping or C.cancelled or not C.alive() then
+				return false, C.alive() and "stopped" or "you died waiting for him to be killed"
+			elseif corpse() == nil then
+				C.run("quest script: out", function()
+					get_out("/ls")
+					return "hold"
+				end)
+				return false, low and "you were being killed where you waited, and he was still alive"
+					or gone_at ~= nil and "he was gone, and left no body" or "he wasn't dead after " .. QS.time_words(QS.DASH_ALIVE)
+			end
+			T().ask("bb_do", { what = "no_heals", on = true, secs = 240 })
 		end
 		local low_out, taken, searched = false, false, nil
 		local ran, ran_why = C.run("quest script: dash for " .. s.a, function()

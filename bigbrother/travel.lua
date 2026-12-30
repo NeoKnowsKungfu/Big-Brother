@@ -753,6 +753,10 @@ function V.at_landing(k)
 		return false
 	end
 	if to.cell % 0x10000 >= 0x100 then
+		-- (A portal from one part of a dungeon to another, as the Curator's Inner Sanctum: being in the dungeon isn't being there.)
+		if k.from ~= nil and P.block(k.from) == P.block(to) and P.block(here) == P.block(to) and here.x ~= nil and to.x ~= nil then
+			return (here.x - to.x) ^ 2 + (here.y - to.y) ^ 2 <= 60 ^ 2 and math.abs((here.z or 0) - (to.z or 0)) <= 8
+		end
 		return P.block(here) == P.block(to)
 	end
 	local d = require("anchor").distance(to, here)
@@ -788,7 +792,7 @@ end
 function V.by_portal(k)
 	local why = nil
 	-- Already where it leaves you, or got there meanwhile (a recall of your own partway): nothing to take.
-	local landing = { name = k.name, to = V.landing_of(k) }
+	local landing = { name = k.name, from = k.from, to = V.landing_of(k) }
 	if V.at_landing(landing) then
 		C.info("Travel: already where %s leaves you.", tostring(k.name))
 		return true, "already there"

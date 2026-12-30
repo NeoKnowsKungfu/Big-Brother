@@ -1593,7 +1593,7 @@ do local CO=require("callouts");local Qc=require("quests");local Zc=require("laz
 C.S.callouts={on=false,channels="Global",rules={{name="Darsh",words="darsh",daily="aimaru",steps="recall; loot X from Y",on=true}}};ok(CO.cfg().rules[1].steps==CO.DARSH and CO.script(CO.cfg().rules[1]).steps[1].op=="recall" and #CO.script(CO.cfg().rules[1]).steps==3,"callouts: Darsh goes by the Lifestone Recall spell (2.23.2's /ls one changed too)")
 do local QSd=require("qscript");local V=require("travel");local ols=V.ls_spell;local typed0={};local spelled=0;V.ls_spell=function() spelled=spelled+1;return true end
 local st=QSd.parse_step("recall spell");task.spawn(function() QSd.DO.recall(st) end);pump(5);ok(spelled==1,"recall spell: the Lifestone Recall spell, not /ls");V.ls_spell=ols end
-C.S.callouts=nil;local c=CO.cfg();c.rules[1].steps="";ok(#c.rules==5 and not c.on,"callouts: five to start with (Darsh, FO down, Books, Ice Giants, Uber Bellas), off until turned on")
+C.S.callouts=nil;local c=CO.cfg();c.rules[1].steps="";ok(#c.rules==6 and not c.on,"callouts: six to start with (Darsh, FO down, Books, Ice Giants, Uber Bellas, Curator), off until turned on")
 local G=function(w,t) return "["..w.."] <Tell:IIDString:1:Bob>Bob<\\Tell> says, \""..t.."\"" end
 ok(CO.match(G("General","Darsh down at Aimaru!"))~=nil and CO.match(G("General","Darsh down at Aimaru!")).name=="Darsh","callouts: Darsh heard on General")
 ok(CO.match(G("Trade","Darsh down"))==nil,"callouts: not on a channel you don't listen to")
@@ -4912,5 +4912,29 @@ local function G(t) return '[General] <Tell:IIDString:0:Pal>Pal<\\Tell> says, "'
 for _,t in ipairs{"darsh down","Darsh down","darsh going down","Darsh down at Aimaru!","DARSH","darsh is down","darsh down, anyone need?","gg. darsh down","darshmaul dead","killing darsh in 2","FO down","FO down?","books npc up","dropping books"} do ok(CO.match(G(t))~=nil,"callouts: a call: "..t) end
 for _,t in ipairs{"Darsh, I thought somebody said you dont play?!","what is darsh weak to?","ty for darsh :)","anyone able to take down darsh?","go... darsh? FO? brood head? VR? housh infl,. master? deimoss?","is darsh down?","darsh down?","ty for books","nope, don't play"} do ok(CO.match(G(t))==nil,"callouts: only talk: "..t) end
 C.S.callouts=oc end
+-- 30 Dec 10:12: the Curator of Torment.
+do local CO,QS,V,C=require("callouts"),require("qscript"),require("travel"),require("core");local oc=C.S.callouts
+C.S.callouts={on=true,channels="General",general=true,rules={{name="Darsh",words="darsh",daily="aimaru",steps="recall spell",on=true}}};CO.cfg();CO.cfg()
+local n,r=0,nil;for _,x in ipairs(C.S.callouts.rules) do if x.daily=="curator" then n=n+1;r=x end end;ok(n==1 and r.on,"curator: added once to callouts kept from before")
+local function G(t) return '[General] <Tell:IIDString:0:Pal>Pal<\\Tell> says, "'..t..'"' end
+for _,t in ipairs{"cur going down","cur down","Cur is down","curator dead","FO down, cur going down"} do local m=CO.match(G(t));ok(m~=nil and m.daily=="curator","curator: called: "..t) end
+for _,t in ipairs{"CUR HOTTT","Cur is hot","curator hot","is cur down?","uber curator going down","uber cur down","running curator now - thanks","occur down there"} do ok(CO.match(G(t))==nil,"curator: not called: "..t) end
+local sc=CO.script(r);ok(sc and #sc.steps==4 and sc.steps[1].op=="portal" and sc.steps[1].a=="Catacombs of Torment" and sc.steps[1].at.cell==0x2D310025 and sc.steps[2].a=="Inner Sanctum" and sc.steps[2].at.cell==0x59540636 and sc.steps[3].op=="loot" and sc.steps[3].a=="Shard of the Curator of Torment's Mask" and sc.steps[3].b=="Curator of Torment" and sc.steps[4].op=="give","curator: his steps read: "..tostring(sc and #sc.steps).." "..tostring(sc and sc.steps[3] and sc.steps[3].a).." / "..tostring(sc and sc.steps[3] and sc.steps[3].b))
+-- The Inner Sanctum: one part of the dungeon to another.
+local op=POS;local k={name="Inner Sanctum",from={cell=0x59540636,x=146.38,y=-144.89,z=-21.66},to={cell=0x59540144,x=30,y=-130,z=-41.99}}
+POS={cell=0x59540817,x=360,y=-170,z=0};ok(not V.at_landing(k),"curator: at the top of the Catacombs isn't in the Sanctum")
+POS={cell=0x59540141,x=28,y=-110,z=-42};ok(V.at_landing(k),"curator: in the Sanctum is")
+ok(V.at_landing({name="Catacombs of Torment",from={cell=0x2D310025,x=1,y=1,z=0},to={cell=0x59540817,x=360,y=-170,z=0}}),"a portal from outside: anywhere in its dungeon, as before");POS=op
+-- Still alive as you land.
+local of,om,oin,og,ow_,op2,oask,orec,orun=game.world.find,QS.monster_like,QS.in_dungeon,QS.in_pack,QS.loot_spot,QS.DASH_WAIT,require("tank").ask,C.recall,C.run
+local alive,body,ran,out=true,nil,0,0;QS.DASH_WAIT=1
+QS.monster_like=function() return alive and {name="Curator of Torment"} or nil end;QS.in_dungeon=function() return true end;QS.in_pack=function() return nil end
+game.world.find=function(_,f) if type(f)=="table" and f.name_contains=="Corpse of Curator of Torment" and body then return {body} end;return {} end
+C.recall=function() out=out+1;return true end;C.run=function(name,fn) if name:find("dash") then ran=ran+1;return true end;fn();return true end
+local function go(st) local a,w,done;QS.dash=true;C.spawn("t",function() a,w=QS.DO.loot(st);done=true end);pump(20);return function() return done,a,w end end
+local st=sc.steps[3];local f=go(st);ok(not f() and ran==0,"curator alive: waited for, not run at")
+alive=false;body={id=9,name="Corpse of Curator of Torment",class="Corpse",distance=function() return 20 end};pump(12);ok(ran>=1,"curator dead: then in for his body")
+pump(200);body=nil;alive=true;ran=0;f=go(st);alive=false;pump(40);local d,a,w=f();ok(d and a==false and ran==0 and out>=1 and tostring(w):find("no body"),"curator gone without a body: out, and said: "..tostring(w))
+QS.dash=false;game.world.find,QS.monster_like,QS.in_dungeon,QS.in_pack,QS.loot_spot,QS.DASH_WAIT,C.recall,C.run=of,om,oin,og,ow_,op2,orec,orun;C.S.callouts=oc end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

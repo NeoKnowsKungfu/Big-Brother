@@ -35,6 +35,16 @@ CO.FO = FO
 -- The steps Books had before, put right in callouts saved with them.
 CO.OLD_BOOKS = { ["portal Patriarch's Valley; clear Falatacot; talk Captain Tulmada"] = true }
 
+-- Cur going down: the Curator of Torment. By the Subway's Rynthid Plains portal to the Catacombs' (62.3S 65.5W; open only
+-- while the four crystals are down), its Inner Sanctum portal near the top (where Conquest put it in April), the shard of
+-- his mask from his body, and to Morgethais at the camp above. "Cur hot" is a warning on Conquest, not a call: his guards
+-- have just come (its wiki's Glossary). (30 Dec 10:12.)
+local CUR = "portal Catacombs of Torment @ 0x2D310025 104.96 105.61 131.83; portal Inner Sanctum @ 0x59540636 146.38 -144.89 -21.66; "
+	.. "loot Shard of the Curator of Torment's Mask from Curator of Torment @ 0x59540141 28.4 -99.7 -41.9; "
+	.. "give Shard of the Curator of Torment's Mask > Morgethais @ 0x30320014 50.39 76.54 132.01"
+CO.CUR = CUR
+CO.CUR_WORDS = "cur down, cur going down, cur is down, cur is going down, cur dead, cur is dead, curator down, curator going down, curator is down, curator is going down, curator dead, curator is dead"
+
 -- Starting callouts, for dailies Big Brother lists; their words and steps are yours to change.
 CO.DEFAULTS = {
 	{ name = "Darsh", words = "darsh, darshmaul", daily = "aimaru", steps = DARSH, on = true },
@@ -42,6 +52,7 @@ CO.DEFAULTS = {
 	{ name = "Books", words = CO.BOOKS_WORDS, daily = "thuun", steps = BOOKS, on = true },
 	{ name = "Ice Giants", words = "ice giants, ice giant", daily = "icegiants", steps = "", on = true },
 	{ name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true },
+	{ name = "Curator", words = CO.CUR_WORDS, daily = "curator", steps = CUR, on = true },
 }
 
 local function low(s)
@@ -118,6 +129,17 @@ function CO.cfg()
 		end
 		if not have then
 			c.rules[#c.rules + 1] = { name = "Uber Bellas", words = "uber bellas, uber bella, uber bella's", daily = "uberbellas", steps = UBER, group = true, on = true }
+		end
+	end
+	-- (The Curator, once, the same way.)
+	if not c.curator then
+		c.curator = true
+		local have = false
+		for _, r in ipairs(c.rules) do
+			have = have or r.daily == "curator"
+		end
+		if not have then
+			c.rules[#c.rules + 1] = { name = "Curator", words = CO.CUR_WORDS, daily = "curator", steps = CUR, on = true }
 		end
 	end
 	return c
@@ -217,7 +239,7 @@ local function has_word(said, word)
 end
 
 -- Whether a line with a callout's one-word name in it only talks of it: a question, thanks, or somebody called that. "Darsh
--- down" always calls. A phrase of several words ("fo down", or your own) is meant as it stands, and isn't judged.
+-- down" always calls. A phrase of several words ("fo down", or your own) is meant as it stands, unless it's asked ("is fo down?").
 -- (30 Dec 09:04: "Darsh, I thought somebody said you dont play?!", to a player named Darsh, was heard as his body; as were
 -- "what is darsh weak to?" and "ty for darsh :)". Only its timer kept Big Brother from leaving the hunt for it.)
 local STATE = { down = true, dead = true, dying = true, killed = true, dropped = true, dropping = true, going = true, up = true, corpse = true, body = true }
@@ -227,6 +249,13 @@ local THANKS = { ty = true, tyvm = true, thx = true, thanks = true, thank = true
 function CO.talk(said, word)
 	word = low(word)
 	if string.find(word, "%s") then
+		-- ("is cur down?" asks; a phrase that's a question itself is meant so.)
+		for part, mark in string.gmatch(low(said) .. ".", "([^%.!%?]*)([%.!%?]+)") do
+			if has_word(part, word) then
+				local one = string.match((string.gsub(part, "'", "")), "%w+") or ""
+				return string.find(mark, "?", 1, true) ~= nil and ASKS[one] == true and string.match(word, "%w+") ~= one
+			end
+		end
 		return false
 	end
 	-- The sentence it's in, and how that ends.
@@ -268,7 +297,8 @@ function CO.match(text)
 	for _, r in ipairs(c.rules) do
 		if r.on ~= false then
 			for _, w in ipairs(list(r.words)) do
-				if has_word(said, w) and not CO.talk(said, w) then
+				-- (An uber boss by the same name is another: "uber curator going down".)
+				if has_word(said, w) and not CO.talk(said, w) and (string.find(w, "uber", 1, true) ~= nil or not has_word(said, "uber " .. w)) then
 					return r, channel, said, who
 				end
 			end
@@ -807,12 +837,25 @@ function CO.answer(r, why, who)
 		QS.fight_all = e ~= nil and Z.fight_for(e) or nil
 		-- (Its places: the Quest Knowledge Base's, for its daily or quest, over the steps' own.)
 		QS.job_keys = { CO.job_key(r) }
-		-- (The body someone else made: a dash for it, no fighting on the way. Back in the way the callout went: its
-		-- first step, when that's a recall or a portal.)
+		-- (The body someone else made: a dash for it, no fighting on the way. Back in the way the callout went.)
 		QS.dash, QS.dash_back = r.group ~= true, nil
-		local first_step = sc.steps[1]
-		if first_step ~= nil and (first_step.op == "recall" or first_step.op == "portal") then
-			QS.dash_back = function() pcall(QS.DO[first_step.op], first_step) end
+		-- (Every recall and portal it begins with: the Curator lies behind two.)
+		local ways = {}
+		for _, st in ipairs(sc.steps) do
+			if st.op ~= "recall" and st.op ~= "portal" then
+				break
+			end
+			ways[#ways + 1] = st
+		end
+		if #ways > 0 then
+			QS.dash_back = function()
+				for _, st in ipairs(ways) do
+					local fine, went = pcall(QS.DO[st.op], st)
+					if not fine or went == false or QS.stopping or C.cancelled then
+						return
+					end
+				end
+			end
 		end
 		QS.body_run = nil
 		for _, st in ipairs(QS.dash and sc.steps or {}) do
