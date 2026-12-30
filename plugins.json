@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.9.6",
+      "version": "3.9.7",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.9.6.zip",
-      "sha256": "c25b8b2a4cb99f26b2b3f25fb4b385e30db7aa8b83023475d7453ae2b39bb65b",
-      "notes": "3.9.6: callouts for a body really run for it: no stopping to heal, and dying doesn't end them",
+      "zip": "com.cyberchrist.bigbrother-3.9.7.zip",
+      "sha256": "8dda1ce932c5b5bdbad2f6b4f15569e2fc574995c42b4f9022d45fc56b305b1d",
+      "notes": "3.9.7: back to hunting by recall after a hand-in",
       "released": "2026-12-30"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.5.zip",
       "sha256": "0085343c396aaf53a658b7793492039f84b4a064c8a7cc0767eef0daa416a598",
-      "notes": "3.9.6: callouts for a body really run for it: no stopping to heal, and dying doesn't end them",
+      "notes": "3.9.7: back to hunting by recall after a hand-in",
       "released": "2026-12-30"
     }
   ]
