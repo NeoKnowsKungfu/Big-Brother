@@ -609,6 +609,8 @@ local PAGES = {
 				ui.row{ T.nodes("meta")[1], ui.choice{ id = "meta_state", text = "State", options = { "-" }, value = "-", grow = 1 }, ui.button{ id = "meta_go", text = "Go to State" } }),
 			box("Big Brother Mode: play it safe",
 				ui.toggle{ id = "bb_mode", text = "Big Brother Mode: watch how close to death you get, and play safer when it's often", value = C.S.bb_mode == true },
+				ui.toggle{ id = "bb_heal", text = "It may heal me earlier after close calls", value = C.S.bb_heal ~= false },
+				ui.toggle{ id = "bb_range", text = "It may shorten my attack range after close calls (off: only suggests it)", value = C.S.bb_range == true },
 				ui.toggle{ id = "bb_stick", text = "When it gets rough, stick with the nearest fellow and hunt with them", value = C.S.bb_stick ~= false },
 				ui.toggle{ id = "bb_move", text = "After dying twice in one place within the hour, go to my fallback spot instead", value = C.S.bb_move ~= false },
 				ui.toggle{ id = "bb_escape", text = "Get out of a fight I'm losing: recall to safety, heal and rebuff, then go back as after a death", value = C.S.bb_escape == true },
@@ -617,7 +619,7 @@ local PAGES = {
 				ui.choice{ id = "bb_escape_how", text = "Get out by", options = GD.ESCAPES, value = C.S.bb_escape_how or GD.ESCAPES[1] },
 				ui.row{ ui.label{ id = "bbm_fallback", text = "", color = DIM, grow = 1 }, ui.button{ id = "bb_fallback_here", text = "Save Fallback Spot Here" } },
 				label("bbm_status", DIM),
-				hint("It only ever makes Tank safer: heal earlier, pull fewer, fight closer. Your own settings come back when you turn it off, or after 45 calm minutes. Getting out works on its own, Big Brother Mode on or off: once your health has dropped that low that many times in two minutes while hunting, it recalls, heals, casts every buff, and goes back to the fight as if you'd died (your route, who you follow, or where you were hunting).")),
+				hint("It changes only what you tick here, and your own settings come back when you turn it off or after 45 calm minutes. Getting out works with Big Brother Mode on or off: it recalls, heals, casts every buff, then goes back as after a death.")),
 			box("Slide casting (PvE only, never PvP)",
 				ui.toggle{ id = "slide_on", text = "Slide casting: while casting at a monster, slide back and to one side, and step out of the way of its bolts", value = C.S.slide_on == true },
 				ui.row{ ui.choice{ id = "slide_dir", text = "Slide", options = SUP.SL.DIRS, value = C.S.slide_dir or "Alternating", grow = 1 },
@@ -706,6 +708,8 @@ local PAGES = {
 				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
 				label("rq_script_words", DIM),
 				C.ui_number{ id = "quest_tries", text = "Go back to a quest after dying on it, at most (times; 0: no limit)", value = QS.back_tries(), min = 0, max = 999, step = 1 },
+				ui.row{ C.ui_number{ id = "qs_crowd", text = "Running past: stop and fight once this many are on me (0: never)", value = require("inroad").crowd(), min = 0, max = 60, step = 1 },
+					C.ui_number{ id = "qs_most", text = "Fighting: fall back from more than (0: never)", value = require("inroad").most(), min = 0, max = 100, step = 1 } },
 				ui.row{ ui.toggle{ id = "qs_loot", text = "Loot while doing quest scripts", value = C.S.qs_loot == true },
 					ui.toggle{ id = "qs_fight_all", text = "Fight everything on the way (off: run past, fighting only when hurt; a daily can choose its own under Conquest > Dailies)", value = C.S.qs_fight_all == true },
 					C.ui_slider{ id = "qs_hurt", text = "Hurt below (%)", value = tonumber(C.S.qs_hurt) or 60, min = 20, max = 95, step = 5 } },
@@ -876,7 +880,7 @@ local PAGES = {
 				buttons({ "lp_new", "New Loop" }, { "lp_save", "Save" }, { "lp_add_daily", "Add Selected Daily" }, { "lp_flip", "On/Off" }, { "lp_remove", "Remove" }, { "lp_run", "Run Now" }, { "lp_resume", "Resume" }),
 				buttons({ "lp_turnin", "Turn In What I Have" }, { "lp_share", "Share" }),
 				ui.label{ id = "lp_status", text = "", color = DIM },
-				hint("A loop runs its quests and dailies one after another. Add a quest script by its title (each tusk and pincer is one: \"Tusk: ...\", \"Pincer: ...\") or a daily by its name. For a tusk or pincer, Big Brother takes the Facility Hub's portal to its dungeon and goes straight to where the ones that drop it stand. With the Marketplace switch on, it collects them all first and hands them all in at the end, in the Marketplace's back room. Anything that can't be done right now (on its timer, refused) is skipped. Turned on, a loop runs every so many hours, even mid-hunt, then brings you back and hunts again. With Run when every quest in it is ready, it waits until all its quests are off their timers instead (one trip), finishes the fight first (or /mp after 2 minutes), then comes back to hunt. \"Coin run: tusks and pincers\" is every tusk and pincer quest, about 70 coins a day; it stays off until you turn it on. \"Rynthid kill tasks\" is the Rynthid Infested Plains' six kill tasks (level 180+): each taken, hunted on the plains until the game says it's done, and handed in; it stays off until you turn it on. If a loop stops partway (you press Stop, you die, you log out, the server restarts), the next run carries on where it stopped. Start at picks any quest to begin from. Turn In What I Have hands in what you're carrying. Select a loop to edit it; Save makes a new one when the name is new.")),
+				hint("A loop runs its quests and dailies one after another. Add them from the picker above, or type a quest script's title or a daily's name. For a tusk or pincer, Big Brother takes the Facility Hub's portal and goes straight to where its monsters stand; with the Marketplace switch on, it collects them all first and hands them in together. What can't be done right now is skipped. Turned on, a loop runs every so many hours, even mid-hunt, or when every quest in it is ready, then brings you back and hunts again. The ready-made loops stay off until you turn them on. Stopped partway, the next run carries on where it stopped. Turn In What I Have hands in what you're carrying. Save makes a new loop when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
 				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for it, when a group boss (Uber Bellas) is called by someone in another", value = CO.cfg().leave == true },
@@ -888,7 +892,7 @@ local PAGES = {
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
 				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_undone", "Not Done" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
-				hint("When a word of a callout is said on a channel you listen to, and its daily is ready, Big Brother goes at once: it runs the callout's own steps if it has some (quest script steps: go, loot Item from Monster, give Item > Person...), else the daily as Lazy Mode does it (its script, or its kill task with the giver and kill spot saved). Then it takes you back to where you were and hunts again if you were hunting. It doesn't answer while you're dead, busy (a restock, a trip, another daily) or within 10 minutes of the last time. Fight everything on the way is the daily's own choice, above. Any daily (above) or any quest (Quests tab) becomes a callout with its Add to Callouts button: a quest is done by its quest script, or as a kill task by Lazy Mode. Select a callout to edit it; Save makes a new one when the name is new.")),
+				hint("When a word of a callout is said on a channel you listen to and its daily is ready, Big Brother goes: by the callout's own steps if it has some, else as Lazy Mode does it. Then it takes you back and hunts again if you were hunting. It doesn't answer while you're dead or busy, or within 10 minutes of the last time. Add to Callouts (on a daily above, or a quest on the Quests tab) makes one. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
@@ -5164,9 +5168,9 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { quest_tries = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
-	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
+	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_heal = true, bb_range = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
 -- Saved, and Tank told, once a slider stops moving.
 local settling = 0
@@ -5760,6 +5764,8 @@ on_changed = function(e)
 		elseif id == "bb_mode" then
 			GD.set(e.value == true)
 			C.say(e.value and "Big Brother Mode is on: Big Brother is watching your health." or "Big Brother Mode is off.")
+		elseif id == "bb_heal" or id == "bb_range" then
+			GD.allow(id, e.value == true)
 		elseif id == "show_welcome" or id == "vendor" then
 			C.spawn("main", rebuild)
 		elseif id == "debug" then

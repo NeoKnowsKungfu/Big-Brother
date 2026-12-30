@@ -285,9 +285,10 @@ end)
 -- Runs `start` (which begins one of BigBrother's trips) and waits for that trip to end. Answers whether it began.
 -- A trip (to the giver or the kill spot); a monster that comes at you on the way is fought as quest scripts do
 -- (Fight everything on the way, chosen for this daily), and the trip taken up again.
-local function trip(start)
+local function trip(start, fight_in)
 	local QS = require("qscript")
-	for _ = 1, 10 do
+	local IN = require("inroad")
+	for _ = 1, fight_in and 200 or 10 do
 		for _ = 1, 60 do
 			if C.job == nil then
 				break
@@ -303,8 +304,11 @@ local function trip(start)
 		local met = false
 		while C.job ~= nil do
 			task.sleep(500)
-			if not met and Z.on and QS.attacked() then
-				met = true
+			IN.on = fight_in or nil
+			local at_you = not met and Z.on and QS.attacked()
+			IN.on = nil
+			if at_you then
+				met = QS.why_attacked or true
 				C.cancel("a fight on the way")
 			end
 		end
@@ -314,7 +318,7 @@ local function trip(start)
 			local Q = require("quests")
 			return not (Q.last_trip ~= nil and Q.last_trip.arrived == false)
 		end
-		QS.fight("on the way")
+		QS.fight("on the way", nil, met == "in reach" and IN.reach() or met == "a crowd" and 15 or nil)
 		if not Z.on then
 			return true
 		end
@@ -840,7 +844,7 @@ function Z.start(Q, e, again, back)
 			local in_dungeon = e.spot.cell ~= nil and QSk.dungeon_spot(e.spot) and function() return QSk.inside_of(e.spot) end or nil
 			if QSk.dungeon_spot(e.spot) and QSk.inside_of(e.spot) then
 				-- (Inside already.)
-			elseif not trip(function() return Q.go_entry(e, "spot", nil, in_dungeon) end) and not stopped(mine) and not Z.there(e.spot) then
+			elseif not trip(function() return Q.go_entry(e, "spot", nil, in_dungeon) end, in_dungeon == nil) and not stopped(mine) and not Z.there(e.spot) then
 				finish(mine, "Lazy Mode stopped: didn't reach the hunting spot for %s.", e.name)
 				return
 			end

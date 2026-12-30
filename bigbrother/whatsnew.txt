@@ -1,3 +1,8 @@
+# 3.9.4: fights its way in; Big Brother Mode changes only what you let it (Big Brother 3.9.4, Tank 0.4.4)
+- Going to a kill task's monsters, a kill spot or a lazy daily, Big Brother hunts from the edge inwards. It ran into the middle of them to its spot before it fought.
+- Being cursed counts as being attacked. Only losing health did, so it ran on for up to 20 seconds with a pack behind it.
+- Quests, Settings, two new numbers: "Running past: stop and fight once this many are on me" (8) and "Fighting: fall back from more than" (15). 0 turns either off.
+- Big Brother Mode: what it may change is up to you, each by its own toggle: heal me earlier (on), and shorten my attack range (off: it only suggests it). Turning one off puts your own setting back at once.
 # 3.9.3: pause a loop and resume it from anywhere (Big Brother 3.9.3, Tank 0.4.4)
 - Custom Loops, Resume: the quest a loop was paused in goes on from the step it was at. It started that quest over before, though the line under the buttons said otherwise.
 - Resume works from anywhere: when the step needs you somewhere, Big Brother takes you back to where you were first.

@@ -333,10 +333,15 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   your Monsters list), the one you select with **Attack the one you select first** on, and Bitch Slap Mode going after one
   that hit you from out of range. It moves to another once that one is clearly closer (3 m and a quarter nearer). One behind
   a wall waits for one it can hit. **Pick targets** (Every Other Tank Setting) can pick by turning instead.
-- **Big Brother Mode:** after close calls or deaths it makes Tank safer: heal earlier, pull fewer, stay near
-  a fellow, or move to a safer spot. Your own settings come back when you turn it off, or after 45 calm
+- **Big Brother Mode:** after close calls or deaths it can play safer. Each thing it may change is its own toggle: heal
+  you earlier (on), shorten your attack range so fewer come at once (off: it only suggests it), stay near a fellow, or
+  move to a safer spot. Turn a toggle off and your own setting is back at once. Your own settings come back when you turn it off, or after 45 calm
   minutes. Your attack range comes back sooner, once there's been nothing that close to fight for 45 seconds. Whatever hits
   you from further off is fought anyway, as far as your own range goes.
+- **Fighting your way in:** going to a kill spot, a kill task's monsters or your lazy daily, Big Brother hunts from the
+  edge inwards. It runs on past a few, but stops and fights once 8 are close (Quests, Settings: **Running past: stop and
+  fight once this many are on me**), or as soon as you're hit or cursed. With more than 15 on you (**Fighting: fall back
+  from more than**) it backs off the way it came and fights them there. 0 turns either off.
 - **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.

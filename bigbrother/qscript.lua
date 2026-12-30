@@ -462,6 +462,13 @@ end
 C.on("combat.damage", struck)
 C.on("combat.evaded", struck)
 C.on("combat.resisted", struck)
+-- (A curse does no harm to see, and is the first sign they're after you.)
+C.on("chat.line", function(e)
+	local t = e.text or ""
+	if string.find(t, " cast ", 1, true) ~= nil and string.find(t, " on you", 1, true) ~= nil and string.sub(t, 1, 4) ~= "You " then
+		struck_at = os.clock()
+	end
+end)
 function QS.struck_lately()
 	return os.clock() - struck_at <= QS.STRUCK_FOR
 end
@@ -527,6 +534,11 @@ local function attacked()
 		QS.why_attacked = "blocked"
 		return true
 	end
+	local why = require("inroad").met()
+	if why ~= nil then
+		QS.why_attacked = why
+		return true
+	end
 	return false
 end
 -- Your loot priority for quest scripts, loops and dailies: "loot" (Loot above Fight), "even", or "fight". Loot first
@@ -544,7 +556,7 @@ QS.fighting = false
 -- `short`: only the way cleared (blocked on a walk): over once nothing is within QS.CROWD_AT m for a moment, or after
 -- QS.SHORT_FIGHT seconds, and the walk goes on; the rest of the group is left behind.
 QS.SHORT_FIGHT = 20
-local function fight(why, short)
+local function fight(why, short, reach)
 	if QS.fighting then
 		local began = os.clock()
 		while QS.fighting and not QS.stopping and os.clock() - began < 200 do
@@ -555,9 +567,14 @@ local function fight(why, short)
 	QS.fighting = true
 	say("fighting (%s).", why)
 	T().ask("bb_do", { what = "hunt", errand = true })
+	local IN = require("inroad")
 	local calm, began = nil, os.clock()
 	while not QS.stopping and os.clock() - began < 180 do
 		task.sleep(1000)
+		if not short and IN.give_ground() then
+			T().ask("bb_do", { what = "hunt", errand = true })
+			calm = nil
+		end
 		-- (One carrying the step's item fell, and Loot is above Fight: its corpse first.)
 		if QS.carrier ~= nil and QS.loot_priority() == "loot" then
 			break
@@ -569,9 +586,18 @@ local function fight(why, short)
 		-- Tunnels: monsters behind walls 15 m off kept a "fight" going three minutes with Tank idle, you standing there).
 		local st = C.ask_tank()
 		local idle = tostring(st and st.state or "") == "Idle"
-		if idle or QS.foe_at_hand(short and QS.CROWD_AT or 15) == nil then
+		local clear = true
+		if reach ~= nil then
+			clear = IN.near(reach) == nil
+		else
+			clear = QS.foe_at_hand(short and QS.CROWD_AT or 15) == nil
+		end
+		if idle or clear then
 			calm = calm or os.clock()
 			if os.clock() - calm > (short and 1 or 3) then
+				if idle then
+					IN.pass()
+				end
 				break
 			end
 		else
@@ -583,7 +609,7 @@ local function fight(why, short)
 	task.sleep(1000)
 	QS.fighting = false
 end
-QS.fight = function(why, short) fight(why, short) end
+QS.fight = function(why, short, reach) fight(why, short, reach) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
 -- again. Answers true, or false and why.
 -- A portal, from Big Brother's portal data or in sight, within `within` m of `at` (same landblock, about the same
@@ -672,7 +698,8 @@ local function walk(place, there, what)
 			return p ~= nil and QS.dist(p, place) <= keep
 		end
 	end
-	for _ = 1, 25 do
+	-- (Fighting the way in to a hunting ground is as many fights as it takes.)
+	for _ = 1, require("inroad").on and 400 or 25 do
 		if QS.stopping then
 			return false, "stopped"
 		end
@@ -712,7 +739,9 @@ local function walk(place, there, what)
 			return false, "stopped"
 		end
 		if met and not (there ~= nil and there()) then
-			fight((met == "blocked" and "clearing the way to " or "on the way to ") .. what, met == "blocked")
+			local IN = require("inroad")
+			fight((met == "blocked" and "clearing the way to " or met == "in reach" and "the way in to " or "on the way to ") .. what, met == "blocked",
+				met == "in reach" and IN.reach() or met == "a crowd" and 15 or nil)
 		elseif there == nil or there() then
 			return ok ~= false, why
 		elseif not ok then
@@ -2609,20 +2638,35 @@ function DO.tasks(s)
 	QS.tasks_on = T0
 	local round = s.round ~= nil and #s.round > 0 and s.round or { s.at }
 	local i, bad = 1, {}
+	-- One still wanted, in reach and in sight: hunted from here, not walked up to the middle of them.
+	local IN = require("inroad")
+	local short_of = false
+	local function wanted()
+		for _, o in ipairs(IN.foes(IN.reach())) do
+			local t = QS.task_of(list, o.name)
+			if t ~= nil and not t.done and not t.out and in_sight(o) then
+				return true
+			end
+		end
+		return false
+	end
 	-- To the next place there's a way to; false once there's none.
 	local function onward(first)
 		for _ = 1, #round do
 			if QS.stopping or not C.alive() then
 				return true
 			end
-			if not first then
+			-- (Stopped short of the last place, at its edge: on to it, not the next.)
+			if not first and not short_of then
 				i = i % #round + 1
 			end
-			first = false
+			first, short_of = false, false
 			if not bad[i] then
 				local ok = QS.walk(round[i], function()
-					return false
+					short_of = wanted()
+					return short_of
 				end, "the kill tasks")
+				short_of = short_of and (QS.flat(round[i]) or 0) > 20
 				if ok or (QS.flat(round[i]) or 1e9) <= 40 then
 					return true
 				end
@@ -2659,6 +2703,10 @@ function DO.tasks(s)
 			why = string.format("not done in %d hours: %s", QS.TASKS_MOST / 3600, table.concat(tasks_left(list), ", "))
 			break
 		end
+		if IN.give_ground() then
+			HO.moved(claim)
+			HO.back("hunt")
+		end
 		-- Nothing to do here: to the nearest one still wanted, else on to the next place.
 		local st = C.ask_tank()
 		local state = tostring(st and st.state or "")
@@ -2677,7 +2725,10 @@ function DO.tasks(s)
 			if pick ~= nil then
 				-- (Each gone to once: one that can't be got to isn't tried for ever.)
 				T0[pick.id] = true
-				QS.walk(pick.position, function() return (pick:distance() or 99) <= 12 end, pick.name)
+				QS.walk(pick.position, function()
+					local d = pick:distance() or 99
+					return d <= 12 or d <= IN.reach() and in_sight(pick)
+				end, pick.name)
 			elseif not onward() then
 				why = "there's no way to any of the places they're hunted"
 				break
@@ -3430,7 +3481,11 @@ function QS.run(sc, from, upto)
 			-- (For the idle watchdog: the step at hand, and where its monsters are; a give-up of its is this step's.)
 			QS.current_step, QS.step_spot, QS.give_up, QS.rewalk = s, s.at, nil, nil
 			local step_began = os.clock()
+			local IN = require("inroad")
+			IN.forget()
+			IN.on = (s.op == "tasks" or s.op == "task" or s.op == "clear") and require("callouts").busy == nil or nil
 			good, ok, why = pcall(fn, s)
+			IN.on = nil
 			-- (A step that ended on an error leaves no fight of its own behind.)
 			require("hold").reset()
 			QS.current_step, QS.step_spot, QS.rewalk = nil, nil, nil

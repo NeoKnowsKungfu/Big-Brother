@@ -268,7 +268,7 @@ function DQ.advice()
 		return nil
 	end
 	local S = C.S
-	local also = not S.bb_mode and " Big Brother Mode (same box) also heals earlier and pulls fewer when you keep dying in one place." or ""
+	local also = not S.bb_mode and " Big Brother Mode (same box) also heals earlier when it's close, and has a toggle to pull fewer." or ""
 	local deaths_words = used == 1 and "your last death" or string.format("your last %d deaths", used)
 	if quick == used then
 		return { text = string.format("in %s you went from full health to dead in about %d seconds: too fast for any recall to get you out. Fight closer (a shorter Attack range pulls fewer at once).%s", deaths_words, fast, also) }

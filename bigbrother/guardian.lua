@@ -13,12 +13,33 @@ local CALM = 45 * 60 -- with no close call for this long, the settings go back
 local DEATH_WINDOW = 60 * 60
 -- Each level: what it asks of Tank. Fractions of the range as Tank keeps them (meters / 240).
 local LEVELS = {
-	{ calls = 2, set = { ["Recharge-Norm-HitP"] = 65, ["Recharge-NoTarg-HitP"] = 90 }, words = "heal earlier (at 65% in a fight)" },
+	{ calls = 2, set = { ["Recharge-Norm-HitP"] = 65, ["Recharge-NoTarg-HitP"] = 90 }, heal = "heal earlier (at 65% in a fight)" },
 	{ calls = 3, set = { ["Recharge-Norm-HitP"] = 75, ["Recharge-NoTarg-HitP"] = 95, ApproachDistance = 10 / 240, AttackDistance = 30 / 240 },
-		words = "heal at 75%, run at monsters only within 10 m and attack only within 30 m, so fewer come at once" },
+		heal = "heal at 75%", range = "run at monsters only within 10 m and attack only within 30 m, so fewer come at once" },
 	{ calls = 5, set = { ["Recharge-Norm-HitP"] = 85, ["Recharge-NoTarg-HitP"] = 100, ApproachDistance = 5 / 240, AttackDistance = 20 / 240 },
-		words = "heal at 85%, pull only what's within 5 m, and go for nothing past 20 m unless it hits you" },
+		heal = "heal at 85%", range = "pull only what's within 5 m, and go for nothing past 20 m unless it hits you" },
 }
+
+-- What it may change is the player's to say, each by its own toggle: healing earlier (bb_heal, on), a shorter range
+-- (bb_range, off). (30 Dec 03:33: "It should always be the player's choice to accept suggestions".)
+local function may(name)
+	if string.find(name, "HitP", 1, true) then
+		return C.S.bb_heal ~= false
+	end
+	return C.S.bb_range == true
+end
+-- A level in words: what it does, by your toggles; and what it only suggests.
+function GD.words(level)
+	local l = LEVELS[level]
+	local does, says = {}, {}
+	for _, k in ipairs({ { l.heal, C.S.bb_heal ~= false }, { l.range, C.S.bb_range == true } }) do
+		if k[1] ~= nil then
+			local t = k[2] and does or says
+			t[#t + 1] = k[1]
+		end
+	end
+	return table.concat(does, ", "), table.concat(says, ", ")
+end
 
 local calls, deaths = {}, {}
 -- Getting out of a fight going badly: how, the dips under the mark (seconds), and whether one is under way.
@@ -62,7 +83,7 @@ local function apply(level)
 		local cur = tonumber(T.values[name])
 		-- Only ever safer than what the player set: higher heal marks, shorter pulls.
 		local safer = cur == nil or (string.find(name, "HitP") and v > cur) or (not string.find(name, "HitP") and v < cur)
-		if safer then
+		if safer and may(name) then
 			remember(name)
 			T.set(name, v)
 		end
@@ -70,7 +91,9 @@ local function apply(level)
 	GD.level = level
 	own_range()
 	C.save()
-	C.say("Big Brother Mode: %d close calls lately. Playing safer: %s.", #recent(calls, WINDOW), l.words)
+	local does, says = GD.words(level)
+	C.say("Big Brother Mode: %d close calls lately. %s%s", #recent(calls, WINDOW), does ~= "" and "Playing safer: " .. does .. "." or "Your settings are left as they are.",
+		says ~= "" and " It would also help to " .. says .. " (yours to choose: Hunt tab, Big Brother Mode)." or "")
 end
 function GD.restore(quiet)
 	for name, v in pairs(C.S.bb_mode_saved or {}) do
@@ -271,9 +294,31 @@ function GD.tick()
 	end
 	local n, d = #recent(calls, WINDOW), #recent(deaths, DEATH_WINDOW)
 	GD.status = string.format("Watching. Close calls in the last 15 minutes: %d. Deaths in the last hour: %d. %s", n, d,
-		GD.level == 0 and "Your own settings." or ("Playing safer: " .. LEVELS[GD.level].words .. "."))
+		GD.level == 0 and "Your own settings." or (select(1, GD.words(GD.level)) ~= "" and "Playing safer: " .. select(1, GD.words(GD.level)) .. "." or "Your own settings."))
 end
 
+-- One of its two toggles turned: what it had changed of that kind goes back at once.
+function GD.allow(id, on)
+	C.S[id] = on
+	if on and GD.level > 0 then
+		apply(GD.level)
+		return
+	end
+	local kept = C.S.bb_mode_saved
+	if not on and kept ~= nil then
+		for _, name in ipairs({ "Recharge-Norm-HitP", "Recharge-NoTarg-HitP", "AttackDistance", "ApproachDistance" }) do
+			if kept[name] ~= nil and not may(name) then
+				T.set(name, kept[name])
+				kept[name] = nil
+			end
+		end
+		own_range()
+		if next(kept) == nil then
+			C.S.bb_mode_saved = nil
+		end
+	end
+	C.save()
+end
 -- Turned on or off.
 function GD.set(on)
 	C.S.bb_mode = on

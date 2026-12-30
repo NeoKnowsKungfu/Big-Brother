@@ -989,7 +989,7 @@ ok(has("Not hunting yet: no weapon") and not C.hunting(),"hunt now: no weapon, n
 click("why_hunt");pump(3);local WR=WIN.why.why_list.rows;local wrow;for _,r in ipairs(WR) do if r[2]=="A weapon to fight with" then wrow=r end end
 ok(wrow and #WR>=10,"why window: the checks, the weapon among them")
 click("hunt_toggle");pump(5);ok(C.hunting() or has("Hunt"),"hunt now: pressed again, hunts anyway");click("hunt_toggle");pump(4);game.inventory.items=oi end
-do local GDm=require("guardian");local TV=require("tank").values;fire("ui.changed",{id="bb_mode",value=true});pump(2);S.set("Recharge-Norm-HitP",50);S.set("ApproachDistance",20/240);pump(12)
+do local GDm=require("guardian");local TV=require("tank").values;fire("ui.changed",{id="bb_range",value=true});fire("ui.changed",{id="bb_mode",value=true});pump(2);S.set("Recharge-Norm-HitP",50);S.set("ApproachDistance",20/240);pump(12)
 local function close() ME.health.current=20;pump(3);ME.health.current=100;pump(25) end
 LOG={};close();close();pump(10);ok(has("Playing safer: heal earlier (at 65% in a fight)") and S.get("Recharge-Norm-HitP")==65,"big brother mode: two close calls, heal earlier: "..tostring(S.get("Recharge-Norm-HitP")))
 close();pump(10);ok(S.get("Recharge-Norm-HitP")==75 and math.abs(S.get("ApproachDistance")-10/240)<1e-6,"big brother mode: three, pull fewer")
@@ -1004,6 +1004,16 @@ hold("Nearest monster is 60 m away; fights within 20 m",60);pump(6);ok(m("Attack
 hold("Nearest monster is 34 m away; fights within 20 m",50);pump(12);ok(m("AttackDistance")==47 and m("BBOwnRange")==0 and S.get("Recharge-Norm-HitP")>50,"your own range back, the healing still early: "..m("AttackDistance"))
 C.S.bb_mode_saved={AttackDistance=47/240,["Recharge-Norm-HitP"]=50};S.set("AttackDistance",20/240);pump(6);GDm.level=0;pump(14);ok(m("AttackDistance")==47 and C.S.bb_mode_saved==nil,"left short at logout: put back")
 C.tank.why_not,C.tank.mode=ow,om;fire("ui.changed",{id="bb_mode",value=false});S.set("Recharge-Norm-HitP",50);S.set("ApproachDistance",20/240);pump(8) end
+-- 30 Dec 03:33: each thing Big Brother Mode may change is its own toggle; the range off as it comes.
+do local GDm=require("guardian");local function m(k) return math.floor(S.get(k)*240+.5) end
+fire("ui.changed",{id="bb_range",value=false});fire("ui.changed",{id="bb_heal",value=true});S.set("Recharge-Norm-HitP",50);S.set("AttackDistance",47/240);S.set("ApproachDistance",20/240);pump(12)
+fire("ui.changed",{id="bb_mode",value=true});pump(2);GDm.level=0;LOG={};for i=1,3 do GDm.died({cell=0x77790010}) end;GDm.move=false;pump(12)
+ok(m("AttackDistance")==47 and m("ApproachDistance")==20 and S.get("Recharge-Norm-HitP")==85,"range toggle off: your range is left alone, the healing earlier: "..m("AttackDistance"))
+ok(has("yours to choose: Hunt tab, Big Brother Mode"),"the shorter range only suggested")
+fire("ui.changed",{id="bb_range",value=true});pump(12);ok(m("AttackDistance")==20,"turned on: the range too")
+fire("ui.changed",{id="bb_range",value=false});pump(12);ok(m("AttackDistance")==47 and m("ApproachDistance")==20 and S.get("Recharge-Norm-HitP")==85,"turned off: your range back at once")
+fire("ui.changed",{id="bb_heal",value=false});pump(12);ok(S.get("Recharge-Norm-HitP")==50 and C.S.bb_mode_saved==nil,"healing off too: your own mark back")
+fire("ui.changed",{id="bb_heal",value=true});fire("ui.changed",{id="bb_mode",value=false});pump(8);ok(require("core").S.bb_range==false,"off is how it comes") end
 do local ofp4=files.package;files.package=function(n) if n=="main.lua" then local f=io.open(ROOT.."/bigbrother/main.lua");local t=f:read("a");f:close();return t end;return ofp4 and ofp4(n) end;fire("ui.changed",{id="search_q",value="debug mode"});pump(12);local SR=N("search_results").rows;local di;for i,r in ipairs(SR) do if type(r[1])=="string" and r[1]:find("^Debug mode") then di=i end end
 ok(di and SR[di][2]=="Settings > Extra Settings","find: debug mode is on Settings, in Extra Settings: "..tostring(di and SR[di][2]))
 LOG={};fire("ui.selected",{id="search_results",rows={di}});ok(N("tabs")[N("tabs").selected].title=="Settings" and has("is on the Settings tab, in Extra Settings"),"find: goes there")
@@ -4715,5 +4725,31 @@ QS.run=orun
 -- The list changed while paused.
 lp.items={"Zz one","Zz two","Zz three"};lp.at,lp.mid,lp.left,lp.round=2,"Zz two",{"Zz two","Zz three"},{"Zz one","Zz two","Zz three"};lp.items={"Zz two","Zz one","Zz three","Zz four"};LPx.reindex(lp);ok(lp.at==1 and table.concat(LPx.left_of(lp),",")=="1,3,4","moved and added to while paused: "..tostring(lp.at).." "..table.concat(LPx.left_of(lp),","))
 QS.find,LPx.market_hand_in,QS.held,QS.held_exact,QS.DO.wait,QS.walk=ofind,omh,oheld,ohe,oDO,ow;C.S.loops,C.S.quest_wait,POS=ol,owait,opos;C.S.qs_left=nil;LPx.changed=true end
+-- 30 Dec 03:24: Tou-Tou's crater, run through at full health and cursed all the way, then dead in six seconds.
+do local IN,QS,T,Wx,V,RS=require("inroad"),require("qscript"),require("tank"),game.world,require("travel"),require("restock");local oval=T.values;T.values=T.values or {};local ofind,osee,oatt,oto,ow,opos,ojob,oh=Wx.find,nav.sight,T.values.AttackDistance,V.to,RS.walk_to,POS,C.job,ME.health.current
+local M,X={},0;C.job=nil;C.S.qs_crowd,C.S.qs_most,C.S.fights_as=nil,nil,nil;T.values.AttackDistance=20/240;POS={cell=0xF65C0011,x=0,y=60,z=20}
+local function put(n,x,name) for i=1,n do M[#M+1]={id=77000+#M,name=name or "Void Lord",class="Monster",monster=true,x=x+i*0.5} end end
+Wx.find=function(_,f) local o={};for _,m in ipairs(M) do local d=math.abs(m.x-POS.x);m.distance=function() return math.abs(m.x-POS.x) end;m.position={cell=POS.cell,x=m.x,y=60,z=20};if d<=(f.within or 1e9) and (f.name==nil or f.name==m.name) then o[#o+1]=m end end;table.sort(o,function(a,b) return a:distance()<b:distance() end);return o end
+nav.sight=function() return true end
+local function at(x) POS={cell=0xF65C0011,x=x,y=60,z=20};now=now+1 end
+IN.forget();IN.on=nil;put(3,40);ME.health.current=ME.health.max
+at(30);ok(not QS.attacked(),"three standing about, on the way to somewhere: run past, as before")
+IN.on=true;at(10);ok(not QS.attacked(),"the way in: out of reach yet (18 m of 20)");at(24);ok(QS.attacked() and QS.why_attacked=="in reach","in reach and in sight: stopped and fought, health full")
+nav.sight=function() return false end;at(25);now=now+2;ok(not QS.attacked(),"behind a hill: not stopped for");nav.sight=function() return true end
+IN.pass();at(26);ok(not QS.attacked(),"one Tank couldn't fight isn't stopped for over and over");now=now+40;at(26);ok(QS.attacked(),"for half a minute")
+-- A crowd on a walk elsewhere: cursed is enough, before any health is lost.
+IN.on=nil;M={};put(9,40);IN.forget();at(30);now=now+10;at(30);ok(not QS.attacked(),"nine that leave you be: run past");fire("chat.line",{kind="magic",text="Void Lord cast Belly of Lead on you"});at(31);ok(QS.attacked() and QS.why_attacked=="a crowd","cursed, with nine about: stopped to fight at full health")
+C.S.qs_crowd=0;at(32);ok(not QS.attacked(),"set to 0: never");C.S.qs_crowd=nil;local ind=QS.in_dungeon;QS.in_dungeon=function() return true end;at(33);ok(not QS.attacked(),"in a dungeon at full health: run past, as you wanted for tusks");ME.health.current=ME.health.max*0.8;at(34);ok(QS.attacked(),"until it costs you health");QS.in_dungeon=ind;ME.health.current=ME.health.max
+-- The whole way in: a field of sixty from 40 m on. Never among them: the most within 15 m as it goes.
+M={};for i=0,59 do M[#M+1]={id=78000+i,name="Void Lord",x=40+i*2} end;IN.forget();at(0);local worst,kills=0,0
+local oask=T.ask;T.ask=function(s,a) if a and a.what=="hunt" then local r=20;for i=#M,1,-1 do if math.abs(M[i].x-POS.x)<=r then table.remove(M,i);kills=kills+1 end end end;return true,"ok" end
+V.to=function(p,there) while POS.x<p.x do at(POS.x+2);local c=0;for _,m in ipairs(M) do if math.abs(m.x-POS.x)<=15 then c=c+1 end end;worst=math.max(worst,c);if there() then return true end;task.sleep(100) end;return true end
+IN.on=true;local r;task.spawn(function() r=QS.walk({cell=0xF65C0011,x=150,y=60,z=20},nil,"the kill tasks") end);for _=1,90 do pump(3) end;IN.on=nil
+ok(r==true and kills>=50 and worst<=2,"sixty in the way: fought from the edge in, never more than 2 within 15 m: worst="..worst.." kills="..kills.." r="..tostring(r))
+-- Too many at once: back to where there were few.
+M={};IN.forget();for x=0,60,7 do at(x);QS.attacked() end;put(20,62);local went;RS.walk_to=function(f) went=f();return true end;at(60);now=now+30;local g;task.spawn(function() g=IN.give_ground() end);pump(5);ok(g and went and went.x<=40,"twenty at once: back the way you came: "..tostring(went and went.x))
+went=nil;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"not again at once");now=now+30;ME.health.current=ME.health.max*0.3;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"low on health: healed first, not run with Tank held");ME.health.current=ME.health.max
+M={};put(10,62);now=now+30;task.spawn(function() g=IN.give_ground() end);pump(3);ok(not g,"ten: fought where you are")
+T.ask,Wx.find,nav.sight,T.values.AttackDistance,V.to,RS.walk_to,POS,C.job,ME.health.current=oask,ofind,osee,oatt,oto,ow,opos,ojob,oh;IN.forget();QS.stopping=false;T.values=oval end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
