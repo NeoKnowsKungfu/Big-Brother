@@ -1,0 +1,403 @@
+# From the ACEmulator world data (AGPL-3.0), by tools/mkfacts.py.
+1st locked gate	1st Locked Gate	door	1st Locked Gate Key	
+2nd locked gate	2nd Locked Gate	door	2nd Locked Gate Key	
+3rd locked gate	3rd Locked Gate	door	3rd Locked Gate Key	
+4th locked gate	4th Locked Gate	door	4th Locked Gate Key	
+5th locked gate	5th Locked Gate	door	5th Locked Gate Key	
+academy library	Academy Library	door	Academy Library Key	7202024C 64.7 -90 0;7203024C 64.7 -90 0;7204024C 64.7 -90 0;7302024C 64.7 -90 0;7303024C 64.7 -90 0;7F03024C 64.7 -90 0;7F04024C 64.7 -90 0;8002024C 64.7 -90 0;8003024C 64.7 -90 0;8004024C 64.7 -90 0;8602024C 64.7 -90 0;8603024C 64.7 -90 0;8604024C 64.7 -90 0;8702024C 64.7 -90 0;8703024C 64.7 -90 0;8C04024C 64.7 -90 0;8D02024C 64.7 -90 0;8D03024C 64.7 -90 0;8D04024C 64.7 -90 0;8E02024C 64.7 -90 0
+academy researcher	Academy Researcher	thing		72020278 70.9 -87.9 0;72030278 70.9 -87.9 0;72040278 70.9 -87.9 0;73020278 70.9 -87.9 0;73030278 70.9 -87.9 0;7F030278 70.9 -87.9 0;7F040278 70.9 -87.9 0;80020278 70.9 -87.9 0;80030278 70.9 -87.9 0;80040278 70.9 -87.9 0;86020278 70.9 -87.9 0;86030278 70.9 -87.9 0;86040278 70.9 -87.9 0;87020278 70.9 -87.9 0;87030278 70.9 -87.9 0;8C040278 70.9 -87.9 0;8D020278 70.9 -87.9 0;8D030278 70.9 -87.9 0;8D040278 70.9 -87.9 0;8E020278 70.9 -87.9 0
+academy shopkeep	Academy Shopkeep	thing		036302DA 81.3 -68.5 0;036402DA 81.3 -68.5 0;036502DA 81.3 -68.5 0;036602DA 81.3 -68.5 0;036702DA 81.3 -68.5 0;036802DA 81.3 -68.5 0;7202032A 70.7 -59.1 12;7203032A 70.7 -59.1 12;7204032A 70.7 -59.1 12;7302032A 70.7 -59.1 12;7303032A 70.7 -59.1 12;7F03032A 70.7 -59.1 12;7F04032A 70.7 -59.1 12;8002032A 70.7 -59.1 12;8003032A 70.7 -59.1 12;8004032A 70.7 -59.1 12;8602032A 70.7 -59.1 12;8603032A 70.7 -59.1 12;8604032A 70.7 -59.1 12;8702032A 70.7 -59.1 12;8703032A 70.7 -59.1 12;8C04032A 70.7 -59.1 12;8D02032A 70.7 -59.1 12;8D03032A 70.7 -59.1 12;8D04032A 70.7 -59.1 12;8E02032A 70.7 -59.1 12
+acid	Acid	thing		576C0100 20 -110 -30;576C0101 20 -120 -30;576C0102 30 -120 -30;576C0103 40 -60 -30;576C0104 50 -60 -30;576C0105 60 -50 -30;576C0106 60 -60 -30;576C0107 70 -90 -30;C7B70105 -84.9 99 90.4;C7B70106 -91.9 91.9 90.4;C7B70107 -99 84.8 90.4;C7B70108 -106.1 77.8 90.4;C7B70109 -77.8 91.9 90.4;C7B7010A -84.9 84.8 90.4;C7B7010B -91.9 77.8 90.4;C7B7010C -99 70.7 90.4;654D0100 140 -40 -65.9;654D0101 140 -50 -65.9;654D0102 140 -60 -65.9;654D0103 140 -70 -65.9;654D0104 150 -40 -65.9;654D0105 150 -50 -65.9;654D0106 150 -60 -65.9;654D0107 150 -70 -65.9;24C00150 -114 63 111.7;24C00165 -74 63 106.5;24C0016A -74 53 106.5;24C0016D -74 43 106.5;24C0017A -64 63 106.5;24C00182 -64 53 106.5;24C0018A -64 43 106.5;24C001A6 -54 63 106.5;F93B0367 129.6 27.6 -64;F93B0368 136.6 34.6 -64;F93B0369 143.7 41.7 -64;F93B036A 150.8 48.8 -64;F93B036B 122.5 34.6 -64;F93B036C 129.6 41.7 -64;F93B036D 136.6 48.8 -64;F93B0371 115.4 41.7 -64
+acid pool	Acid Pool	thing		
+acolyte herren's chest	Acolyte Herren's Chest	chest	Acolyte Herren's Key	
+aetherium vault	Aetherium Vault	door	Aetherium Vault Key	7F02019C 10 -94 6
+ahurenga	Ahurenga	thing		00070138 55.1 -140 3
+aigonne's door	Aigonne's Door	door	Aigonne's Key	
+al-arqas	Al-Arqas	thing		0007011A 30 -84.9 3
+al-jalima	Al-Jalima	thing		0007010E 5.1 -59.9 3;84880000 189.5 69.5 86;85880000 124.8 102 89;85890000 141.2 21.1 86
+alean the steel forger	Alean the Steel Forger	thing		CD96003D 178.8 119.1 20
+altar of asheron	Altar of Asheron	thing		01FD0102 90 -110 -24;018A0296 9 -46.3 6
+altar of bael'zharon	Altar of Bael'Zharon	thing		0139018A 110 0 -54;01EA0116 60 -60 -6;01F901DF 49.2 -60 12;0146014E 40.2 -50.1 -60;018A0296 13.5 -51 6;644A0267 90 -70 -18
+aluvian	Aluvian	thing		00070143 70 -55.1 3.1
+aluvian pathwarden chest	Aluvian Pathwarden Chest	chest	Pathwarden Supply Key	A9B40022 99 29.5 94
+ancient chest	Ancient Chest	chest		482D0126 108 104 -0.3
+ancient reliquary	Ancient Reliquary	chest	Dericost Chest Key;Falatacot Chest Key;Shadow Chest Key	00760475 170 -120 0;0076047A 170 -130 0;0076048E 180 -140 0;00760495 190 -120 0;0076049A 190 -130 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;0074054C 219.2 -120.6 0;00750479 172 -160.1 -0;0075047B 179.9 -152 -0;0075047D 180.6 -168.4 -0;0075047F 188.1 -159.8 -0
+annex	Annex	thing		00070145 70 -84.9 3.1
+archmage	Archmage	thing		0191012F 6.4 -12.4 -60;33110000 58.9 53.3 12;42DE0000 17.9 67 0;4FC30000 116.7 81.8 0;7DAE0000 178.4 114.4 140.9;B69B0000 74.9 114.2 54;C75F0000 82 80.5 6;CF180000 13.3 163.1 0;23DA0102 112.1 87.3 6;3EC50100 9.4 58.3 8;49F0010B 115 89.7 170.1;69D70102 153.2 108 250;6BE20100 179.4 83.7 84;72170106 36.1 110 201.2;75B80102 85.5 178.7 127.2;7ACA0117 65.9 32.9 200;7C73011B 114 59.8 18;86130101 37.2 58.2 261.7;89F40100 26.4 133.9 -0.3;8CDD0109 106.8 150.4 68;91540100 81.5 107.9 12;AD580100 153.3 9.9 58;AED90104 181 30.4 19;BF3E0100 38.5 60.3 44;CE9C0100 107.6 181.8 4;E3370108 149.9 130.3 106.5;E3550100 61.8 59.4 4
+archmage moldurg	Archmage Moldurg	thing		C9E30105 79.8 58.5 14.3
+armor chest	Armor Chest	chest	Sandstone Armor Key	575601ED 46 -22.6 18;575601ED 46 -16 18;575601EE 46.1 -32.6 18;575601EE 46.1 -25.9 18
+armor quartermaster's chest	Armor Quartermaster's Chest	chest	Adept's Treasure Key;Initiate's Treasure Key;Knight's Treasure Key;Lord's Treasure Key	00B70121 124 -134 -24;00B80121 124 -134 -24;00B90121 124 -134 -24
+armoredillo	Armoredillo	thing		0007016F 95.1 -78.3 1.4
+armory door	Armory Door	door	Armory Key;East Armory Key;North Armory Key;South Armory Key	
+arrival chamber	Arrival Chamber	door	Arrival Chamber Key	3FB1010C 376 -314.2 -51.6
+arshid's golden chest	Arshid's Golden Chest	chest	Arshid's Golden Key;Gan-Zo's Golden Key;Golden Key;Monty's Golden Key	018A016C 129.8 -96.6 -12;7E64011E 115.5 108 15.2
+arwic	Arwic	thing		00070154 84.9 -40 3
+aste soul renderer's chest	Aste Soul Renderer's Chest	chest	Aste Soul Renderer's Key	
+auroch	Auroch	thing		0007015E 75 -174.9 1.4
+baishi	Baishi	thing		00070179 119.9 -84.9 3
+banderling	Banderling	thing		00070118 25 -55.1 0.7
+barkeep aliece landlig	Barkeep Aliece Landlig	thing		5B9C0104 87.3 159.2 14
+barracks door	Barracks Door	door	Apostate Citadel Barracks Key	28420102 112 -600 -6
+beldin the gem dealer	Beldin the Gem Dealer	thing		B86F003C 180.1 85.4 12
+black marrow reliquary	Black Marrow Reliquary	chest		00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1
+black water threshold	Black Water Threshold	door	Black Water Key	C661012A 182 184.8 -11.5
+blacksmith	Blacksmith	thing		23DA0024 97.9 74.2 2;49F0010B 110.5 90.5 170.1
+blacksmithing supplies	Blacksmithing Supplies	chest	Blacksmithing Chest Key	3BE70101 44.7 57.5 -0.3
+blight rat chest	Blight Rat Chest	chest	Blight Rat Key	482F0111 36 70 -10.4
+blue flame	Blue Flame	thing		8C0303A8 108 -110 0
+bluespire	Bluespire	thing		00070136 55.1 -120 3
+bonecrunch's chest	Bonecrunch's Chest	chest	Bonecrunch's Chest Key	
+book shelf	Book Shelf	thing		4AB50100 104.4 14.3 240.1
+bookcase	Bookcase	chest		58700164 203.2 -35.5 -11.9;5870016C 203.4 -164.5 -11.9;587001AE 236.7 -35.5 -12;587001B6 236.6 -164.5 -11.9;5870029C 155.5 -70.3 0.1;5870029F 155.5 -130.7 0.1;587002C1 189.7 -35.5 0.1;587002CA 190.2 -164.5 0.1
+bookcase	Bookcase	switch		58700164 197.5 -35.3 -11.9;5870016C 197.5 -164.7 -11.9;587001AE 242.5 -35.2 -12;587001B6 242.5 -164.7 -11.9;5870029B 155.3 -62.5 0.1;5870029D 155.3 -77.4 0.1;5870029E 155.3 -122.6 0.1;587002A0 155.3 -137.4 0.1;57560292 114.2 -72.3 36;7E0401CA 48.4 -221.9 -12;7E0401CC 51.9 -241.6 -12
+bowyer	Bowyer	thing		F6820102 175.9 77.1 63.6
+burnt and twisted stump	Burnt and Twisted Stump	chest	Lord Grymar Mhoire's Key	472C001D 75.5 108.8 6
+burun	Burun	thing		00070137 55.1 -135 0.7
+carenzi	Carenzi	thing		00070182 144.9 -65 1.4
+cathedral portal	Cathedral Portal	thing		71C8001C 84 84 96;72CA0026 108 132 96;73C80024 108 84 96
+cave door	Cave Door	door	Cave Door Key	B89F0105 182.5 27.6 84.1
+celestial hand breastplate chest	Celestial Hand Breastplate Chest	chest	Celestial Hand Breastplate Key	00B70106 55.9 -49.5 -24
+celestial hand gauntlets chest	Celestial Hand Gauntlets Chest	chest	Celestial Hand Gauntlets Key	00B70105 56.1 -35.2 -24
+celestial hand girth chest	Celestial Hand Girth Chest	chest	Celestial Hand Girth Key	00B70106 56 -47.1 -24
+celestial hand greaves chest	Celestial Hand Greaves Chest	chest	Celestial Hand Greaves Key	00B70105 56.1 -37.5 -24
+celestial hand helm chest	Celestial Hand Helm Chest	chest	Celestial Hand Helm Key	00B70106 56 -52 -24
+celestial hand pauldrons chest	Celestial Hand Pauldrons Chest	chest	Celestial Hand Pauldrons Key	00B70105 56 -44.7 -24
+celestial hand sollerets chest	Celestial Hand Sollerets Chest	chest	Celestial Hand Sollerets Key	00B70104 56.1 -32.9 -24
+celestial hand tassets chest	Celestial Hand Tassets Chest	chest	Celestial Hand Tassets Key	00B70105 56 -40 -24
+celestial hand vambraces chest	Celestial Hand Vambraces Chest	chest	Celestial Hand Vambraces Key	00B70105 56 -42.4 -24
+cell door	Cell Door	door	Virindi Prison Key	565502A7 145.2 -120 0;5655039D 290 -235.2 0;5655039F 295.2 -100 0
+cellar door	Cellar Door	door	Cellar Key	76E90125 88 235 76.9;76E90134 168 235 76.9
+chest	Chest	chest	Armoredillo Key;Gold Key;Key	004A0115 3.4 -120.3 0;004A015E 60 -85.5 0;004A016B 63.6 -170.1 0;004A0196 80 -115.3 0;004A01D9 136.4 -119.7 0;01CF0103 17.6 -104.4 -18;01CF010B 34.3 -90.7 -18;01CF01D0 12.9 -71 -6;01CF0263 5.3 -105.4 18;01CF02A4 53.2 -53.9 30;01380466 86.1 -74 18;02DD010B 10.2 -40.9 -18;43EE003F 174.9 164.1 93.4;7E040347 137.2 -196.7 0;7E040347 142.8 -196.7 0;7E040350 148.4 -196.7 0;7E040350 154.3 -196.7 0;7E04035F 160 -196.7 0;7E040372 165.4 -196.7 0;7E040372 171.4 -196.7 0;7E040418 207.3 -196.7 0;01590143 96.2 -59.5 -6;0164010C 100.1 -27.8 -54;01650144 19.9 -36.3 0;01660140 110.1 -46.2 12;0168011D 68 -123.8 -6
+chest of darayavaush	Chest of Darayavaush	chest	Key to the Chest of Darayavaush	
+chicken	Chicken	thing		0007013A 55.1 -165 0.7
+chittick	Chittick	thing		00070159 78.4 -115.1 1.4
+chorizite chest	Chorizite Chest	chest		57560111 103.4 -73.2 -12;57560144 70 -66.7 0;577102BD 326.8 -213.2 -36;584D02C8 270 -96.5 -6;5856025F 226.8 -95.9 -24;58630143 251.5 -110 -114;58660134 160 -244.4 0;58670215 134.2 -190.3 0;586C026D 240.1 -202.9 -36;586D016E 46.3 -354.9 -18;586E0108 184.6 -277.7 -48;586F0105 229.6 -250.8 -18;58700139 166.2 0 -12;58750108 -0.2 -14.1 0;5876021D 271 -210.5 6;587701F8 178.4 -117.1 0.1;5951011D 130 -170.3 0;595201D3 256.2 -90.1 -24;665E0100 23.5 -76.2 -20;67570264 173.3 2 0;5764016E 3.4 -16.6 -18;58620338 86 -277.4 0;58740121 -4.1 -115.9 0;59540517 220 -133.9 -30;654D0114 86.7 -46 -60;895405EF 56.8 116.6 -25;8C0303E2 123.3 -206.7 0;93020100 26.5 -180 -12
+chorizite pillar	Chorizite Pillar	thing		58730102 16.5 -85 0;5873010A 26.9 -74.8 0;5873010D 28.2 -100 0;5873010F 40 -66.3 0;58730111 38.4 -90 0;58730113 50 -66.3 0;58730114 50 -83.7 0;58730122 76.5 -15 0;5872011E 16.1 -126.3 0;5872011E 23.9 -126.3 0;5872011F 16.1 -140 0;5872011F 23.9 -140 0;58720120 16.1 -150 0;58720120 23.9 -150 0;5872015E 103.5 0 0;5872015F 103.5 -10 0;58700168 196 -103.1 -12;58700168 196 -97 -12;5870018B 217.3 -76.1 -12;5870018B 222.7 -76.1 -12;5870018D 220 -100 -12;5870018F 217.5 -123.8 -12;5870018F 222.6 -123.8 -12;587001B2 243.4 -102.4 -12;587101FE 176.1 -20 0;587101FE 183.9 -20 0;587101FF 176.1 -30 0;587101FF 183.9 -30 0;58710200 176.1 -40 0;58710200 183.9 -40 0;58710203 176.7 -144 0;58710203 183.5 -144 0
+claude the archmage	Claude the Archmage	thing		11350100 15.1 83.4 71.7
+colosseum coin collector	Colosseum Coin Collector	thing		00AF0139 53 -10 0
+colosseum vault	Colosseum Vault	chest	Colosseum Vault Key	00AF0110 26.4 -10 0
+commander presk's treasury	Commander Presk's Treasury	door	Treasury Key	59510109 54.8 -80 0
+contract broker	Contract Broker	thing		33D9001A 88.7 38.2 55.2;7D64001B 81.8 63.6 15.6;A9B40162 114.2 35 94;DA550177 126.4 113.4 20
+copper legion door	Copper Legion Door	door	Copper Legion Door Key	001802B8 190 -480 12
+copper legion quartermaster's chest	Copper Legion Quartermaster's Chest	chest	Copper Legion Quartermaster's Key	00180100 -4 -280 -24
+copper-locked door	Copper-Locked Door	door	Joroshi's Key	00E0010D 106 -370 -12
+coral encrusted chest	Coral Encrusted Chest	chest	Desolation Sea Invasion Key;Disgusting Sea Invasion Key;Grimy Sea Invasion Key;Pallid Sea Invasion Key	0F330013 64 60 5;13B20013 64 60 5;41DD0013 64 60 5;4AF3001B 88 60 5;599B0015 64 108 5;E733000D 32.1 108 5
+corpse	Corpse	chest		5E450224 41.3 -164.1 -6
+corpse	Corpse	thing		5E450212 31.2 -151.2 -6;5E450215 30.4 -157.4 -6;5E450217 30.7 -164.1 -6;5E450220 38.6 -154.6 -6;5E450229 41.5 -169.5 -6;5E45022A 38.9 -166.3 -6;5E45023A 50.8 -159.6 -6;5E45023B 46.2 -161.3 -6;001C02C3 270.5 -521.3 30;001D01C6 20.7 -580.9 12;F9300124 69.7 159.4 38.4;F930018D -21.3 148.5 50.4;F93001CE 24.5 133.9 50.4;F9300213 40.4 97.3 50.4;F9300357 44.2 164.7 68.4;F93003B3 -7.8 131.2 74.4;F93004B2 69.9 62.5 74.4;F930050B 98.9 100.5 74.4;76E901C2 156.2 280.3 94.8
+corpse of ainea besu	Corpse of Ainea Besu	chest		
+corpse of phlynt	Corpse of Phlynt	chest		
+corrupted flame	Corrupted Flame	thing		57540131 0 -50 0.1;57540134 0 -60 0.1;5754013C 0 -80 0.1;57540161 10 -50 0.1;57540169 10 -70 0.1;57540199 20 -60 0.1;575401A1 20 -80 0.1;575401C5 30 -50 0.1
+count dardante's chest	Count Dardante's Chest	chest	Key to Dardante's Chest	004805E0 149.9 -47.2 30
+cragstone	Cragstone	thing		00070130 55.1 -30 3
+creed	Creed	thing		48230100 154.8 10.4 130
+crystal	Crystal	thing		87040100 116.3 -141.1 -180;87040100 119.2 -137 -180;87040100 123 -140.3 -180;87040128 89 -24.8 -156;8704013E 89 -84.8 -156;87040176 95.2 -111 -156;8704018F 109 -54.8 -156;870401CD 115.2 -51 -156;00C7010B 1.8 -65.6 -24;00C70112 1.8 -95.3 -24;00C70128 84.8 -2 -24;00C7013A 84.6 -158.1 -24;00C7018B 115.1 -2 -24;00C7019D 115.3 -158.1 -24;00C701B4 197.5 -66 -24;00C701BC 198.2 -96.3 -24;5861013A 56 -4.9 3.1;5861013A 61.6 -0.3 3.1;5861013B 61 -10.3 3.1;5861013B 64.5 -13.4 3.1;5861014C 65.3 4.3 3.1;5861014C 74.7 4.3 3.1;5861015D 70 -130 4.8;58610164 70 -200 5;326C0010 45 171.8 304.1;326C0013 65.6 49.7 300.1;326C001F 87.1 160 304.1;326C0021 116.5 20.2 306.1;326C002E 124.8 126 304.1;326B000A 43.9 39.5 296.5;326B0024 101.5 88.9 301;326B0029 135.4 1 300.1;326B003D 182.9 119.1 300.2;326A002A 134.1 47.5 295.9;326A003E 182.8 125.6 302.5;00070154 84.8 -35 0.7
+danby's outpost	Danby's Outpost	thing		0007015D 84.9 -160.1 3
+dark tusker shrine	Dark Tusker Shrine	thing		EA6C0159 191.6 151 -11.2;EA6C015A 198.5 148 -11.2
+degel parson the scrivener	Degel Parson the Scrivener	thing		CE95013A 153.1 64.7 23
+dericost ruin door	Dericost Ruin Door	door	Dericost Ruin Key	015F0120 24.8 -20 -30
+dericost vault	Dericost Vault	door	Dericost Vault Key	
+diviner pheraion's chest	Diviner Pheraion's Chest	chest	Diviner Pheraion's Key	0083012F 147.5 -100 -36
+djusufa bint huqis the jeweler	Djusufa bint Huqis the Jeweler	thing		8090011C 52.7 112.9 124
+dobblar	Dobblar	thing		
+doll	Doll	thing		00070136 58.3 -115.1 0.7
+door	Door	door	Ancient Dusty Key;Azure Key;Celestial Hand Supply Cage Key;Chapterhouse Chamberlain's Key	01930148 24.8 -10 0;01930161 55.2 -20 0;0193017E 304.8 -10 0;01930197 335.2 -20 0;586A0120 165.2 -190 0.1;586A015A 300 -115.2 0.1;586A018C 360 -304.8 0.1;586A01A6 424.8 -190 0.1;3C0D000A 40.6 33.4 0.1;3C0D000A 43.2 30.8 0.1;3E0A002C 132.5 77.5 0.1;3E0A002C 133.2 73.8 0.1;400C0023 106.1 68.6 0.1;400C0024 106.1 72.3 0.1;58630171 174.8 -90 -84;586301D2 80 -5.2 -30;5870010E 20 -84.8 -12;5870010E 20 -75.2 -12;0052011B 50 -312 -11.9;01CF02A6 50 -54.8 30;02DE01FF 50.1 -104.2 -6;5866018A 235.2 -10 0;5867013E 155.2 -120 -60;595E02BA 400 -155.2 0;9302010C 60 -164.8 -11.9;93020111 60 -195.2 -11.9;93020114 70 -164.8 -11.9;9302011A 70 -195.2 -11.9;9302011D 80 -164.8 -11.9;93020122 80 -195.2 -11.9;9302013E 24.8 -120 0.1;930201B8 145.2 -100 6.1;8B04012A 140 -44.8 -60;8B040145 55.2 -20 -54;8B0401FD 70 -125.3 -36;8B040268 100 -74.8 -24;8B0402E3 64.8 -60 0;4FF1012A 80.8 116.1 79.2;76E9017D 128 175 88.8
+door i	Door I	door	Key I	587A01FC 510 -95.2 0
+door ii	Door II	door	Key II	587A01FC 510 -104.8 0
+door iii	Door III	door	Key III	587A01FD 510 -114.8 0
+drudge	Drudge	thing		0007011F 35 -84.9 0.7
+dryreach	Dryreach	thing		00070151 84.9 -10 3
+east temple doors	East Temple Doors	door	East Temple Key	00EF0155 60 -35.2 -36
+eastern facility gate	Eastern Facility Gate	door	Eastern Gate Key	2D6B02E8 166 169 38.4
+eastern vault	Eastern Vault	door	Eastern Vault Key	004D044F 90 -35.1 -17.9
+eastham	Eastham	thing		00070152 84.9 -20 3
+eastwatch	Eastwatch	thing		0007015E 84.9 -170 3
+eater	Eater	thing		0007012F 55.1 -25 0.7
+eldrytch web breastplate chest	Eldrytch Web Breastplate Chest	chest	Eldrytch Web Breastplate Key	00B80106 55.9 -50.3 -24
+eldrytch web gauntlets chest	Eldrytch Web Gauntlets Chest	chest	Eldrytch Web Gauntlets Key	00B80105 55.9 -35.2 -24
+eldrytch web girth chest	Eldrytch Web Girth Chest	chest	Eldrytch Web Girth Key	00B80106 55.9 -47.8 -24
+eldrytch web greaves chest	Eldrytch Web Greaves Chest	chest	Eldrytch Web Greaves Key	00B80105 55.9 -37.5 -24
+eldrytch web helm chest	Eldrytch Web Helm Chest	chest	Eldrytch Web Helm Key	00B80106 55.9 -52.7 -24
+eldrytch web pauldrons chest	Eldrytch Web Pauldrons Chest	chest	Eldrytch Web Pauldrons Key	00B80106 56 -45.2 -24
+eldrytch web sollerets chest	Eldrytch Web Sollerets Chest	chest	Eldrytch Web Sollerets Key	00B80104 55.9 -32.7 -24
+eldrytch web tassets chest	Eldrytch Web Tassets Chest	chest	Eldrytch Web Tassets Key	00B80105 55.9 -40 -24
+eldrytch web vambraces chest	Eldrytch Web Vambraces Chest	chest	Eldrytch Web Vambraces Key	00B80105 55.9 -42.5 -24
+elemental	Elemental	thing		00070159 75.1 -115.1 0.7
+emerald door	Emerald Door	door	Emerald Door Key	576601B7 150 -54.8 -11.9
+empty dye pot	Empty Dye Pot	thing		43F0003C 183.3 87.5 98
+enlightenment and rebirth	Enlightenment and Rebirth	thing		596B012E 15.5 -116.7 6
+equipment quartermaster's chest	Equipment Quartermaster's Chest	chest	Adept's Treasure Key;Initiate's Treasure Key;Knight's Treasure Key;Lord's Treasure Key	00B70121 124 -132 -24;00B80121 124 -132 -24;00B90121 124 -132 -24
+essa soul renderer's chest	Essa Soul Renderer's Chest	chest	Essa Soul Renderer's Key	
+essence lock	Essence Lock	thing		2E6C0001 18.8 22 56.2;2D6B0143 111 174 -3.6;2D6B016E 141 194 -3.6;2D6B0181 141 144 -3.6;2D6B01A2 161 164 -3.6
+excavation master's laboratory	Excavation Master's Laboratory	door	Apostate Excavation Laboratory Key	39600158 266 -111 -15.6
+exquisite casino chest	Exquisite Casino Chest	chest	Casino Exquisite Keyring;Exquisite Casino Key	A9B2001C 73.6 83.3 97.5;7E640114 108 99.7 15.2;DB540105 103.3 128.3 25.6
+facility hub	Facility Hub	thing		00070135 55.1 -99.9 3
+falatacot vault	Falatacot Vault	door	Falatacot Vault Key	
+festival stone	Festival Stone	thing		0E340000 183.8 156 33.7;277A0000 185.5 184 380;480F0000 131.8 173 120;60D60000 39 32.1 178;79650000 156 60 50;7F7F0000 11 30.8 60;90D10000 112.2 30.8 277.9;937B0000 84 12 60;94580000 155.8 180 24.1;9A220000 68.4 90.7 131.3;A45D0000 84.1 41.3 26;ADB40000 36 108.1 27.9;B56F0000 84.5 108.5 22;B5A20000 188.1 186.6 44;B9800000 132 35.5 64;BC170000 184.4 129.7 172.7;C2A90000 175.9 89.6 108;C38C0000 36 108 40;DE550000 133 35.5 13.1;E13D0000 132 10 157.2
+fire	Fire	thing		58600114 20.5 -79.8 0.9;5860011F 16.3 -169.4 0.9;58600126 26.6 -100.2 0.9;58600138 44.7 -189.2 0.9;58600148 59.3 -117.3 0.9;5860014D 60.2 -150 0.9;586001C9 192.8 -70 1.9;586001CB 186.1 -109.3 0.9
+first gate	First Gate	door	First Gate Key	7E0403C8 190 -218.1 0.1
+first keeper's door	First Keeper's Door	door	First Keeper's Key	
+fiun	Fiun	thing		0007015C 84.9 -155 0.7
+fiun outpost	Fiun Outpost	thing		0007013B 55.1 -170 3
+flame	Flame	thing		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0
+fleshy trove	Fleshy Trove	chest	Boney Lump of Flesh	0B0C0027 119.3 156 278.6
+forge vault	Forge Vault	chest	Forge Vault Key	
+fort tethana	Fort Tethana	thing		0007013E 70 -5.1 3
+freehold	Freehold	thing		00070183 144.9 -80.1 3
+galvanic chest	Galvanic Chest	chest		58680104 10.2 -80 -0;586801D8 250.2 -80 -0
+gan-zo's golden chest	Gan-Zo's Golden Chest	chest	Arshid's Golden Key;Gan-Zo's Golden Key;Golden Key;Monty's Golden Key	018A012E 119.9 -96.4 -12;DB540102 112 132 19.5
+gargoyle	Gargoyle	thing		8C030375 100 -37 0;8C030376 100 -53 0;8C03037E 96.5 -113.5 0;8C03037F 97 -127 0;8C030381 98 -152 0;8C03039C 110 -37 0;8C0303A4 106 -66.5 0;8C0303A4 114 -66.5 0
+gauntlet armor chest	Gauntlet Armor Chest	chest	Gauntlet Treasure Key	596B0101 96.5 -13.9 0;596B0102 96.5 -23 0;596B0102 96.5 -18.4 0;596B0104 96.5 -83.9 0;596B0105 96.5 -93 0;596B0105 96.5 -88.4 0;596B010D 106.5 -163.9 0;596B010E 106.5 -173 0
+gauntlet magic chest	Gauntlet Magic Chest	chest	Gauntlet Treasure Key	596B0101 102.5 -13.7 0;596B0102 102.5 -22.8 0;596B0102 102.5 -18.3 0;596B0104 102.5 -83.7 0;596B0105 102.5 -92.8 0;596B0105 102.5 -88.3 0;596B010D 112.5 -163.7 0;596B010E 112.5 -172.8 0
+gauntlet ticket vendor	Gauntlet Ticket Vendor	thing		596B0106 110 3.6 0;596B0109 110 -66.4 0;596B0111 120 -146.4 0
+gauntlet vault	Gauntlet Vault	chest	Gauntlet Vault Key	596B0108 110 -20 0;596B010B 110 -90 0;596B0113 120 -170 0
+gauntlet weapon chest	Gauntlet Weapon Chest	chest	Gauntlet Treasure Key	596B0101 99.4 -13.7 0;596B0102 99.4 -22.9 0;596B0102 99.4 -18.3 0;596B0104 99.4 -83.7 0;596B0105 99.4 -92.9 0;596B0105 99.4 -88.3 0;596B010D 109.4 -163.7 0;596B010E 109.4 -172.9 0
+gearknight	Gearknight	thing		00070130 55.1 -35 0.7
+gharu'ndim	Gharu'ndim	thing		00070133 55.1 -70 3.1
+gharu'ndim pathwarden chest	Gharu'ndim Pathwarden Chest	chest	Pathwarden Supply Key	7D640015 61 105 12
+ghost	Ghost	thing		0007016F 95.1 -81.6 0.7
+glenden wood	Glenden Wood	thing		0007012E 55.1 -10 3
+gold legion door	Gold Legion Door	door	Gold Legion Door Key	00190216 90 -896 12
+gold legion quartermaster's chest	Gold Legion Quartermaster's Chest	chest	Gold Legion Quartermaster's Key	0019019F 164 -960 6
+gold-locked door	Gold-Locked Door	door	Haroush's Key	00E0016F 130 -314.5 -6
+golden gromnie	Golden Gromnie	thing		61430100 8 2.1 -6
+golem	Golem	thing		00070139 55.2 -145 0.7
+grand casino chest	Grand Casino Chest	chest	Grand Casino Golden Keyring;Grand Casino Key	7E640112 108 116.3 15.2;A9B2011A 75 82.5 94;DB540100 105 125 20
+great frost tree	Great Frost Tree	thing		4AF2002D 133.9 110.8 44.8
+greenspire	Greenspire	thing		00070137 55.1 -130 3
+grievver	Grievver	thing		00070136 55.2 -124.9 0.7
+gromnie	Gromnie	thing		00070183 144.9 -75.1 1.4
+guardian statue	Guardian Statue	thing		
+headquarters door	Headquarters Door	door	Apostate Citadel Headquarters Key	28420197 30 -305.5 6
+healer	Healer	thing		BE6C0000 74.3 102.8 42;CA540000 17.6 25.8 36;23DA0103 117.1 87.3 2;49F0010B 110.6 84.9 170.1;77DF0102 182.2 60 364;89F40100 25.9 129.5 -0.3;A22B0106 120.8 60.2 134.8;BB920100 10.3 81.9 32;D05E0107 161.6 11.6 27.6;E337010D 150.7 135.2 102.8
+hebian-to	Hebian-to	thing		0007017C 130 -55.1 3
+hisham al-evv	Hisham al-Evv	thing		C4B60002 17.3 42.3 318
+hollow minion	Hollow Minion	thing		0007016F 95.1 -75 0.7
+holtburg	Holtburg	thing		00070131 55.1 -40 3
+hurnmel the smith	Hurnmel the Smith	thing		482D0104 84.1 137.7 -14.7
+idol	Idol	thing		0007011E 44.9 -65 0.7
+ingot	Ingot	thing		585E0123 96.9 -64.5 0;585E0124 95.5 -67.2 0;585E0124 95.8 -73 0;585E0124 98.5 -74.4 0
+inner chamber door	Inner Chamber Door	door	Inner Chamber Key	006E0386 204.7 -50 -17.9
+inner locked gate	Inner Locked Gate	door	Inner Locked Gate Key	D2D4016F 62 198 -77.5
+iron chest	Iron Chest	chest		0032022E 17.8 -19.2 30
+iron door	Iron Door	door	Iron Key;Small Empyrean Key	01FE015D 35.5 -50 -24;58640119 160 -274.8 -12
+isparian	Isparian	thing		00070136 61.7 -115.1 1.4
+jeweler	Jeweler	thing		F6820000 81.9 28.6 63.4
+jibril ibn rashid	Jibril ibn Rashid	thing		83880000 40 61.9 86
+jungle orchid	Jungle Orchid	thing		F1730001 17.9 16.7 36.9
+kara	Kara	thing		00070181 140 -55.1 3
+ketnan	Ketnan	thing		F784039F 376.8 530.1 0.4
+khayyaban	Khayyaban	thing		00070115 20 -84.9 3
+kifandal the imbuer	Kifandal the Imbuer	thing		A21E015F 56.1 104.8 639.6
+knight's stash	Knight's Stash	chest		29860007 16.5 145.5 170
+koga hideki	Koga Hideki	thing		B817003F 176.5 165.6 49.9
+kryst	Kryst	thing		00070181 144.9 -60 3
+lab door	Lab Door	door	Lab Guardian's Key	00A40114 70 -64.8 -36;00A4028A 10 -74.8 0;00A40387 120 -44.8 12
+lady jaera's tomb	Lady Jaera's Tomb	chest		01390216 80 -20 -42
+lady of aerlinthe's chest	Lady of Aerlinthe's Chest	chest		01F5016C 107 -94 -30
+lady of aerlinthe's embossed chest	Lady of Aerlinthe's Embossed Chest	chest	Embossed Ashen Key	B5F00111 140.1 -96.7 -81.2
+lady of aerlinthe's ornate chest	Lady of Aerlinthe's Ornate Chest	chest		01F5016C 113 -94 -30
+large chest	Large Chest	chest		013B010C 127.2 -13 -78;013B023D 43.2 -46.7 -18
+leatherworking supplies	Leatherworking Supplies	chest	Leatherworking Chest Key	3BE70101 44.5 51.2 -0.3
+legendary armor chest	Legendary Armor Chest	chest	Legendary Key	57560283 76.6 -53.9 36;57560283 76.6 -49.4 36;57560284 76.6 -63.2 36;57560284 76.6 -58.5 36;5866010C 16.7 -10 0;5866010C 20 -10 0;5866010C 23.3 -10 0;58660115 26.7 -10 0;58660115 30 -10 0;58660115 33.3 -10 0;58670105 183.9 -72.4 -78;58670105 183.9 -67.7 -78;58670107 183.8 -92.5 -78;58670107 183.8 -87.8 -78;586B0101 197 -12.5 -59.9;586B0101 197 -9.5 -59.9;586B0101 197 -6.5 -59.9;586B0101 200 -12.5 -59.9;586B0101 200 -9.5 -59.9;586B0101 200 -6.5 -59.9;586C033C 113.7 0 -30;586C0344 116.8 0 -30;586C0344 120 0 -30;5870011C 43.7 -113.3 -12;5870011C 43.7 -110 -12;5870011C 43.7 -106.6 -12;5870011D 43.7 -123.4 -12;5870011D 43.7 -120 -12;5870011D 43.7 -116.8 -12;58750260 533.2 -174.4 0;58750260 533.2 -171.4 0;58750260 533.2 -168.4 0;58750261 533.2 -183.4 0;58750261 533.2 -180.4 0;58750262 533.2 -186.4 0;58760104 14.8 -126.6 -42;5876010D 20 -126.6 -42;5878015E 315.9 -307.4 -60;5878015E 318.2 -309.6 -60;5878015E 322.3 -313.8 -60;59510104 16 -70 0;59510104 16 -67 0;59510104 24 -70 0;59510104 24 -67 0;595201FE 45 -130 0.1;595201FE 50 -135 0.1;595201FE 50 -125 0.1;595201FE 55 -130 0.1;6651011C 6 -4 24.1;6651011C 10 -4 24.1;584E010C 354.4 -33.9 -53.9;584E010C 354.4 -30 -53.9;584E010C 354.4 -26.1 -53.9;5856012D 200 -20 -30;58560130 205 -20 -30;58560130 210 -20 -30;58630102 103 -100 -138;58630105 105.5 -102.7 -138;58630105 105.5 -97.5 -138;67570163 33 -216.2 0.1;6757017B 46.8 -88 0.1;6757023E 150 -156.3 0.1;584D0125 160 -47 -24;F93B011F 216.5 165.4 -118;F93B011F 218.9 167.8 -118;F93B0120 221.4 170.3 -118;F93B0120 226 174.9 -118;F93B0121 228.4 177.4 -118;F93B0121 230.9 179.8 -118;9302014A 76.5 -10 0.1;9302014D 76.5 -20 0.1;93020150 76.5 -30 0.1;93020154 90 3.5 0.1;93020179 110 3.5 0.1;93020186 123.5 -10 0.1;93020189 123.5 -20 0.1;9302018C 123.5 -30 0.1;8C03016E 116.6 -61.9 -5.9;8C03016E 116.6 -58.8 -5.9;8C03016E 118.8 -56.6 -5.9;8C03016E 123.5 -61.9 -5.9;584F0411 119.7 -164.3 60.1;584F0411 123.2 -164.3 60.1;59540131 26.7 4 -42;59540131 31.1 4 -42;79E90105 -147 102 78.5;79E90106 -147 99 78.5;79E9010F -129 102 78.5;79E90110 -129 99 78.5;7E030845 397.8 -3.7 6;7E030846 396.1 -11.6 6;7E030846 396.1 -8.5 6;58640121 166.8 -306.3 -12;58640121 169.9 -306.3 -12;59530180 297.3 -142.3 0;59530180 297.3 -137.8 0;76E90197 121.8 333.9 94.8;76E901A2 126 333.9 94.8;56520107 65.5 -26.6 -101.9;5652011E 86.7 -5.5 -101.9;57660102 21.8 -134.5 -35.9;57660102 21.8 -125.5 -35.9;58620110 267.9 -23.2 -30;58620110 271.8 -23.2 -30;654C0687 113.6 -152.9 0;654C068E 116.2 -151.4 0;654D04E5 100 0 0.1;654D050E 110 -10 0.1
+legendary chest	Legendary Chest	chest	Aged Legendary Key;Durable Legendary Key	C6A90024 98.7 89.7 42;C6A90024 101.2 92.8 42;C6A90024 105.4 92.8 42
+legendary magic chest	Legendary Magic Chest	chest	Legendary Key	586C033D 106.8 -10 -30;586C033D 110 -10 -30;586C033D 113.1 -10 -30;586C035F 137.2 -7.7 -30;586C035F 140 -10 -30;586C035F 143 -7.7 -30;57560288 86.2 -46.4 36;57560288 92.1 -46.4 36;5756028B 98.3 -46.4 36;5756028B 103.6 -46.4 36;58660108 10 -23.3 0;58660108 10 -20 0;58660108 10 -16.6 0;58660109 10 -33.2 0;58660109 10 -30 0;58660109 10 -26.6 0;58670105 177.8 -65.5 -78;58670105 182.4 -65.5 -78;58670107 177.4 -94.4 -78;58670107 182.6 -94.4 -78;586B010D 220 -12.5 -59.9;586B010D 220 -9.5 -59.9;586B010D 220 -6.5 -59.9;586B010D 223 -12.5 -59.9;586B010D 223 -9.5 -59.9;586B010D 223 -6.5 -59.9;58700112 16.7 -123.7 -12;58700112 20 -123.7 -12;58700112 23.4 -123.7 -12;58700118 26.7 -123.7 -12;58700118 30 -123.7 -12;58700118 33.4 -123.7 -12;58750260 527.2 -174.4 0;58750260 527.2 -171.4 0;58750260 527.2 -168.4 0;58750261 527.2 -183.4 0;58750261 527.2 -180.4 0;58750262 527.2 -186.4 0;58760100 -4.2 -133.2 -42;58760101 -4.2 -140 -42;58780160 316.1 -332.5 -60;58780160 320.3 -328.2 -60;58780160 322.5 -326.1 -60;59510106 16.1 -93.1 0;59510106 16.1 -90 0;59510106 23.8 -93.1 0;59510106 23.8 -90 0;595201E6 5 -130 0.1;595201E6 10 -135 0.1;595201E6 10 -125 0.1;595201E6 15 -130 0.1;66510118 1.3 -4 24.1;66510118 1.3 4 24.1;584E010C 348.8 -33.9 -53.9;584E010C 348.8 -30 -53.9;584E010C 348.8 -26.1 -53.9;5856012F 200 -40 -30;5856012F 205 -40 -30;58560132 210 -40 -30;58630100 103 -80 -138;58630103 105.5 -76.6 -138;58630103 105.5 -82.4 -138;67570163 30 -216.2 0.1;6757017B 46.8 -85 0.1;6757023E 146.3 -160 0.1;584D012B 166.5 -47 -24;F93B0121 228.5 188.8 -118;F93B0121 230.9 186.4 -118;F93B0130 221.4 196 -118;F93B0130 226 191.3 -118;F93B013B 216.4 200.9 -118;F93B013B 218.8 198.5 -118;9302014A 80 -13.5 0.1;9302014D 80 -23.5 0.1;93020150 80 -33.5 0.1;93020154 86.5 0.1 0.1;93020179 106.5 0.1 0.1;93020186 120 -6.5 0.1;93020189 120 -16.5 0.1;9302018C 120 -26.5 0.1;8C03014B 106.8 -61.7 -5.9;8C03014B 106.8 -58.4 -5.9;8C03014B 111.6 -56.7 -5.9;8C03014B 113.3 -61.7 -5.9;584F0411 119.7 -155.7 60.1;584F0411 123.2 -155.7 60.1;59540126 15.8 -13.4 -42;59540126 15.8 -6.7 -42;79E90104 -147 111 78.5;79E90104 -144 114 78.5;79E9010E -132 114 78.5;79E9010E -129 111 78.5;7E03087C 420.8 -2.3 6;7E03087D 424 -11.9 6;7E03087D 424 -8.6 6;56520105 65.5 -13.2 -101.9;5652011E 94.5 -13.7 -101.9;56520120 86.3 -34.5 -101.9;5864011E 157.4 -324.4 -12;5864011E 162.7 -324.4 -12;59530180 302.7 -142.4 0;59530180 302.7 -137.7 0;57660101 12.8 -134.5 -35.9;57660101 12.8 -125.5 -35.9;58620110 268 -16.8 -30;58620110 271.8 -16.9 -30;654C0688 111 -158.8 0;654D04ED 100 -30 0.1;654D0514 110 -20 0.1;76E90197 115.2 333.8 94.8
+legendary weapon chest	Legendary Weapon Chest	chest	Legendary Key	57560290 114 -54.2 36;57560290 114 -49.7 36;57560291 114 -63.3 36;57560291 114 -58.7 36;5866011E 40 -23.4 0;5866011E 40 -20 0;5866011E 40 -16.7 0;5866011F 40 -33.3 0;5866011F 40 -30 0;5866011F 40 -26.6 0;58670105 176 -72.4 -78;58670105 176 -67.7 -78;58670107 176 -92.3 -78;58670107 176 -87.8 -78;586B0105 207 -1 -59.9;586B0105 207 2.5 -59.9;586B0105 210 -1 -59.9;586B0105 210 2.5 -59.9;586B0105 213 -1 -59.9;586B0105 213 2.5 -59.9;586C034F 130 0 -30;586C034F 133.1 0 -30;586C035E 136.1 0 -30;58700109 6.2 -113.2 -12;58700109 6.2 -110 -12;58700109 6.2 -106.9 -12;5870010A 6.2 -116.7 -12;5870010A 6.2 -123.2 -12;5870010A 6.2 -120 -12;58750260 530.2 -174.4 0;58750260 530.2 -171.4 0;58750260 530.2 -168.4 0;58750261 530.2 -183.4 0;58750261 530.2 -180.4 0;58750262 530.2 -186.4 0;5876010D 24 -133.2 -42;5876010E 24 -140 -42;58780156 297.1 -314.3 -60;58780156 299.5 -311.9 -60;58780156 301.9 -309.6 -60;58780156 304.2 -307.3 -60;59510103 7.2 -83.6 0;59510103 7.2 -76.3 0;595201F0 25 -110 0.1;595201F0 30 -105 0.1;595201F0 35 -110 0.1;595201F1 30 -115 0.1;6651011C 6 4 24.1;6651011C 10 4 24.1;584E010C 351.6 -33.9 -53.9;584E010C 351.6 -30 -53.9;584E010C 351.6 -26.1 -53.9;5856012E 200 -30 -30;5856012E 205 -30 -30;58560131 210 -30 -30;58630101 103 -90 -138;58630104 105.5 -92.8 -138;58630104 105.5 -87.5 -138;67570174 36 -216.2 0.1;6757017A 46.8 -82 0.1;6757023E 150 -163.7 0.1;584D0125 163.3 -47 -24;F93B0139 196.8 185.3 -118;F93B0139 199.2 187.7 -118;F93B013A 201.6 190.1 -118;F93B013A 206.3 194.8 -118;F93B013B 208.7 197.2 -118;F93B013B 211.1 199.6 -118;9302014A 80 -6.6 0.1;9302014D 80 -16.6 0.1;93020150 80 -26.5 0.1;93020154 93.5 -0.1 0.1;93020179 113.5 -0.1 0.1;93020186 120 -13.5 0.1;93020189 120 -23.5 0.1;9302018C 120 -33.5 0.1;8C030124 96.9 -58.6 -5.9;8C030124 97 -62 -5.9;8C030124 101.6 -56.8 -5.9;8C030124 103.5 -62.1 -5.9;584F0411 116.2 -164.3 60.1;584F0411 116.2 -155.7 60.1;59540146 44.2 -6.7 -42;59540146 44.2 -11.3 -42;79E90105 -147 105 78.5;79E90105 -147 108 78.5;79E9010F -129 105 78.5;79E9010F -129 108 78.5;7E030845 401.9 0.3 6;7E03087C 416.3 2.2 6;56520105 73.5 -5.5 -101.9;56520107 73.2 -34.5 -101.9;56520120 94.5 -26.8 -101.9;58640111 147 -306.3 -12;58640111 150.1 -306.3 -12;58640111 153.2 -306.3 -12;59530180 300 -142.4 0;59530180 300 -137.7 0;76E901A2 129.9 333.8 94.8;76E901B1 134.4 333.8 94.8;57660102 17.2 -134.5 -35.9;57660102 17.2 -125.5 -35.9;58620110 273.2 -18.5 -30;58620110 273.2 -22 -30;654C068E 120.2 -150.2 0;654D049F 80 -10 0.1;654D04C6 90 0 0.1
+lever	Lever	switch		58670188 216.7 -121.6 -16.9;586701AD 35 -193.5 1.2;586701AD 35 -186.8 1.2;586701C4 71.6 -90 1.2;586701C7 74.9 -116.9 1.2;586701CB 71.6 -190 1.2;586701FB 105.5 -177.5 1.2;58670202 110 -198.2 1.2;595E01CA 78.2 -130 1.1;595E01CB 91.8 -10 1.1;595E0263 180 -121.8 1.2;584D0131 184.9 -85.3 -22.3;7E0402DD 240.8 -371.6 -4.5;7E0403E6 188.4 -341.9 1.5;654D0376 151.4 -34.3 -16.4
+ley line	Ley Line	thing		C4F20128 194.6 218.2 -51.1
+lightning trap	Lightning Trap	switch		01390216 79.7 -23.9 -39.4;01390216 79.7 -16.2 -39.4;013902AA 10 -60 -27.7;013902BF 30 -60 -27.6;013902D9 70 -70 -25.7;0139033C 81.1 -107.7 -16.4;013E037D 69.9 -279.7 -10.9
+lintareal	Lintareal	thing		21700031 154.5 4 178
+linvak tukal	Linvak Tukal	thing		0007015C 84.9 -150.1 3
+living vault	Living Vault	chest	Ritual Spear	
+locked door	Locked Door	door	Slimy Key	00BA010E 10 -104.9 -24
+locked door	Locked Door	thing		00B6010B 30 -44.5 -11.9;00B6010E 30 -194.9 -12;00B60111 30 -334.9 -12;00B60126 220 -44.9 -12;00B60129 220 -194.9 -12;00B6012C 220 -334.9 -12;00AF015D 200 -54.9 0;00AF0166 290 -54.9 0;00AF016F 380 -54.9 0
+locked gate	Locked Gate	door	Locked Gate Key;Viamont Staging Area Key	0054022F 15 -170 -60
+lord of menilesh's engraved chest	Lord of Menilesh's Engraved Chest	chest	Engraved Ashen Key	00E70285 80 -84.1 48;00E7028C 100 -84.1 48
+lord's sanctum	Lord's Sanctum	door	Key to the Lord's Sanctum	
+lower catacomb prison door	Lower Catacomb Prison Door	door	Lower Catacomb Prison Key	
+lower chamber door	Lower Chamber Door	door	Lower Chamber Door Key	584F01B2 144.7 -30 0.1;584F01B4 144.7 -190 0.1
+lugian	Lugian	thing		00070131 65 -44.9 0.7
+lunnum's chest	Lunnum's Chest	chest	Ritual Chest Key	00EF011D 52.2 -122.3 -42
+lytelthorpe	Lytelthorpe	thing		0007012F 55.1 -20 3
+mad cow	Mad Cow	thing		00AF015C 198.6 -39.8 0.2;11340000 86.9 108.3 158.9;25810000 89.1 76.9 298.2;3F310000 66 123.3 159.9;49B60000 29.3 113.7 296;5B9C0000 105.9 115.6 102.7;64D50000 74.7 76.1 125.2;7D640000 77.7 81 75.9;80900000 64.1 86.5 196.8;97220000 92.7 92.3 172.8;9E430000 32 159.1 149;A1A40000 72.3 101.8 154.9;A9B40000 90.7 89.9 173.3;BA170000 78.4 58.3 172.8;BC9F0000 84.4 75.1 155.1;C6A90000 55.7 58.6 103;C95B0000 104.9 91.6 79;CD410000 109.9 121.5 152.8;DA3B0000 147.3 56.6 79;DA550000 88 86.5 75.4;E5320000 114 123.3 149.9;E6320000 94.1 60 151.4;E74E0000 71.4 84.4 155.1
+magic chest	Magic Chest	chest	Sandstone Magic Key	575601F4 63.9 -22.6 18;575601F4 64 -17.6 18;575601F5 63.7 -32.6 18;575601F5 63.8 -27.6 18
+magic trap	Magic trap	switch		013902C8 40 -50.2 -27.5
+main door	Main Door	door	Main Key	8A03017B 80 -123.9 0;8A03020B 220 -333.8 0;8A03029B 350 -133.9 0
+mana forge advanced equipment chest	Mana Forge Advanced Equipment Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 9.4 13.8 117.7;8090015E 14.9 13.9 117.7;BB9F0114 133.9 105.6 63.7;BB9F0114 133.9 110.4 63.7;E44D0100 185.3 123.1 17.7;E44D0100 185.3 119.2 17.7
+mana forge armor chest	Mana Forge Armor Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 6.4 16.1 117.7;8090015E 6.4 20.3 117.7;BB9F0114 136 113.5 63.7;BB9F0114 139.9 113.4 63.7;E44D0100 178.1 110.1 17.7;E44D0100 182.1 110.1 17.7
+mana forge chest	Mana Forge Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 7.5 30.5 117.7;8090015E 13.9 30.6 117.7;80900161 9.7 33 124;80900161 14.4 33 124;BB9F0114 150.4 109.8 63.7;BB9F0114 150.5 106 63.7;BB9F0117 153.1 105.6 70;BB9F0117 153.3 110.3 70.1;E44D0100 175.1 126.1 17.7;E44D0100 182.2 126.1 17.7;E44D0103 177.8 129.4 24;E44D0103 182.5 129.2 24.1
+mana forge magic chest	Mana Forge Magic Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 17.5 23.8 117.7;8090015E 17.6 28 117.7;BB9F0114 143.1 102.5 63.7;BB9F0114 147.3 102.6 63.7;E44D0100 174.6 121.4 17.7
+mana forge mixed equipment chest	Mana Forge Mixed Equipment Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 17.5 20 117.7;8090015E 17.5 16 117.7;BB9F0114 136 102.5 63.7;BB9F0114 139.8 102.5 63.7;E44D0100 185.4 112.1 17.7;E44D0100 185.4 115.8 17.7
+mana forge weapon chest	Mana Forge Weapon Chest	chest	Braced Mana Forge Key;Fortified Mana Forge Key;Mana Forge Key;Reinforced Mana Forge Key	8090015E 6.4 25.9 117.7;BB9F0114 144 113.5 63.7;BB9F0114 148.1 113.4 63.7;E44D0100 174.7 115.9 17.7;E44D0100 174.7 112.1 17.7
+mansion	Mansion	thing		3ED00000 121 76.9 38;3FB40000 25 53.6 0;41C80000 97 101.7 10;42A60000 96.9 53.7 80;42CC0000 96.8 77.6 18;42D00000 96.8 101.2 42;49930000 115.5 144.8 4;4B980000 144.9 77.8 38;53E80000 96.6 77.8 74;569C0000 96.7 53.7 28;5BCD0000 96.7 77.5 164;64940000 97.3 125.2 2;6F910000 71.1 139.1 106;788C0000 72.8 77.8 154;7AA60000 120.8 77.3 70;83820000 97.2 53.5 154;84170000 68.2 96.9 208;845B0000 52.8 94.9 18;84620000 96.6 77.2 20;84F80000 71.4 138.3 20;859B0000 120.9 101.1 114;89180000 95.2 66.1 296;8A0E0000 96.8 102.8 226;8A920000 72.7 29.8 124;8BAB0000 96.8 77.2 58;8CB30000 97.1 101.3 74;8EA10000 48.6 101.8 92;8F0C0000 48.5 101.8 6;8FBF0000 118.7 113.7 126;923F0000 96.8 77.4 68;962C0000 144.6 77.7 32;99A20000 144.6 53.6 104;9A300000 96.8 101.8 50;9E7E0000 96.5 125.6 32;A0510000 72.1 125.2 120;A06A0000 72.7 53.2 28;A44F0000 30 143 76;A5C00000 121 100.7 102;A65A0000 53.8 119.1 64;A7770000 96.9 77.2 36;A8DA0000 72.7 101.8 54;A8E30000 49 28.4 92;A9A10000 72.5 124.7 142;AA910000 144.9 52.8 64;AB440000 96.4 76.3 54
+margul	Margul	thing		00070149 65 -115.1 0.7
+marionette	Marionette	thing		0007016E 95.1 -65 0.7
+marketplace	Marketplace	thing		00070158 84.9 -100 3
+master celdiseth the archmage	Master Celdiseth the Archmage	thing		9AEB0102 86.2 131.2 19.2
+mattekar	Mattekar	thing		0007013B 65 -174.9 1.4
+mayoi	Mayoi	thing		00070172 110 -55.1 3
+merchant	Merchant	thing		013A023D 106.8 -49.8 6;013A0293 121.1 -42.4 12;8A0401D5 106.8 -89.8 6;8A040212 121.1 -82.4 12;7ACA0110 34 36 200;8CDD0100 111.4 158.5 72;ABB30102 81.2 107.2 65.2;CFA00102 35 61.7 1.2
+mhoire carved cenotaph	Mhoire Carved Cenotaph	thing		472D0177 182 127 -13.5
+middle locked gate	Middle Locked Gate	door	Middle Locked Gate Key	D2D401F1 62 63.1 -59.5
+missive	Missive	thing		87550100 57 134.8 9.7
+mite	Mite	thing		00070177 115 -55.1 0.7
+mixed equipment chest	Mixed Equipment Chest	chest	Sandstone Mixed Key	57560226 143.8 -20.9 18;57560226 143.9 -17.5 18;57560227 143.8 -32.5 18;57560227 143.8 -27.5 18
+moar	Moar	thing		00070113 15 -55.1 0.7
+moarsman	Moarsman	thing		0007012F 55.1 -15 0.7
+monouga	Monouga	thing		00070174 115 -84.9 0.7
+monty's golden chest	Monty's Golden Chest	chest	Arshid's Golden Key;Gan-Zo's Golden Key;Golden Key;Monty's Golden Key	018A0135 116.3 -100.2 -12;A9B20117 84 83 97.5
+mosswart	Mosswart	thing		0007016D 95.1 -58.3 0.7
+mukkir	Mukkir	thing		0007010F 5.2 -74.9 1.4
+nanto	Nanto	thing		00070174 109.9 -84.9 3
+neydisa	Neydisa	thing		00070139 55.1 -150 3
+niffis	Niffis	thing		00070139 55.1 -154.9 0.7
+noble crossbow chest	Noble Crossbow Chest	chest		0281013C 23.7 -40 0
+noble treasure chest	Noble Treasure Chest	chest		0281010F 10 3.7 0
+north cloister	North Cloister	door	North Cloister Key	
+northern facility gate	Northern Facility Gate	door	Northern Gate Key	2D6B029F 136 189 38.4
+note	Note	thing		25E1000E 36 128.7 40.7
+old chest	Old Chest	chest		00010266 110 -86.7 -18;01FE0116 13.4 2.6 -24;02D6025B 329.4 -199.8 -12;02DE015A 210.6 -99.8 -35;03A501BD 14.8 -19.8 -29;01140116 60 -191.3 -12;0114017F 10.3 -109.1 0;02B9010E 182.6 -89.9 -18;02B9011F 10 -65.2 -12;02E40112 19.9 -109.4 -12;02E40133 177.1 -102.5 -12;039B0101 10.1 -24.9 -18;039B0150 78.9 -60 -6
+old footlocker	Old Footlocker	chest	Old Footlocker Key	C95B0131 116.5 56.8 13.2
+old lascare's journal	Old Lascare's Journal	thing		3AED0100 39.5 58.2 88.1
+olthoi	Olthoi	thing		0007011D 44.9 -58.4 0.7
+olthoi cistern	Olthoi Cistern	thing		C7B7010E -65.5 85.8 92.2
+open book	Open Book	thing		7E0401DB 65.5 -243.7 -11
+ore deposit	Ore Deposit	thing		200F01AC -94.9 -237 -59.6;200F01B3 -89 -323.3 -59.6;200F01C6 -83.9 -206.9 -58.8;200F01C7 -82.1 -225.9 -59.6;200F01C8 -77.9 -240.5 -58.8;200F01F0 -67.2 -224.4 -59.6;200F020C -70.4 -583.1 -58.8;200F0221 -55 -267.2 -58.8
+oswald's chest	Oswald's Chest	chest		5F45013A 156 -31.4 0
+outer locked gate	Outer Locked Gate	door	Outer Locked Gate Key	D2D4028C 62 7.3 -41.6
+pack	Pack	thing		01C1020D 26.8 -52.3 6.7;6AD9000F 31.6 161.9 310
+panhsj	Panhsj	thing		87630101 30.1 127 7.7
+penguin	Penguin	thing		0007015C 84.9 -145 0.7
+phainor's chamber	Phainor's Chamber	door	Phainor's Chamber Key	5862013A 174.8 -70 -24
+phyntos wasp	Phyntos Wasp	thing		0007011F 44.9 -78.3 1.4
+pillar of fire	Pillar of Fire	thing		
+pillar of frost	Pillar of Frost	thing		
+plateau village	Plateau Village	thing		0007012E 60 -5.1 3
+platinum legion door	Platinum Legion Door	door	Platinum Legion Door Key	001A027B 104.1 -110.1 12
+platinum legion quartermaster's chest	Platinum Legion Quartermaster's Chest	chest	Platinum Legion Quartermaster's Key	001A01B2 13.1 -250 6;001A01B6 30 -233.2 6;001A01BA 30 -266.8 6
+pool of glacial water	Pool of Glacial Water	thing		018E0112 227.2 -7.1 -23.9
+portal energy	Portal Energy	thing		595201E6 9.9 -130 -0.1;595201F0 29.9 -110.1 -0.1;595201F2 29.9 -129.4 0.1;595201FE 49.9 -130.2 -0.1;57710399 170 -108.9 -11.9;5771039A 170 -120 -12;58670140 171.5 -120 -58
+presents	Presents	thing		38F70031 144.1 11.2 2.1
+pressure plate	Pressure Plate	thing		7E040275 38.1 -230 -5.9;7E0403BF 190 -176.8 0
+prickly pear	Prickly Pear	switch		8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8766001B 91.7 58 52.3;8766001C 76.6 91.8 65.3;87660026 114.8 126.1 65.3;8766002A 142.4 33.9 43.6;87660034 161.4 95.5 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8765001E 88.5 125.4 63.3;87650029 135.8 20.4 66.3;8765002C 133.7 79.5 66.3;8765002E 132 128.1 63.3;87650033 162.5 59.1 66.3;8866000C 46 90.7 64.3;88660014 58.1 85.2 64.3;8866001B 88.4 67 64.3;8866001E 90.8 131.5 53.1;88660023 97.8 56.9 64.3;8866002A 128.2 29.8 53.1;8866002E 139.8 123.2 53.1;8764000B 40.9 69.4 52.4;87640015 68 113.7 52.3;8764001A 74.9 39.5 52.4;8764001E 74.7 133.3 52.3;8764002D 120 103.8 52.3;8764003C 172.3 86 53.4;8964000C 41.1 76.4 53.7;8964001B 75.8 49.7 53.7;8964001E 73.2 122.2 44.1;8964001F 81.6 149.2 31.1;89640026 107.3 139.6 53.7;8964002C 123.2 83.7 53.7;89660013 48.9 66.7 52.3;89660017 48.8 151 52.3;8966001B 93 49 64.3;8966001D 75.7 109.1 52.3;89660027 112 155.4 52.3;8966002B 142.3 54.4 64.3;88640013 69.2 56.5 49.2;88640022 119.9 29.8 67.3;88640023 111.9 71.8 67.3;88640025 96.5 104.4 49.2;8864002D 136 107 67.3;8965000D 45.9 113.7 18.6;8965001D 82.8 105.2 56.3;8965001F 78.3 148.4 56.3;89650027 116 152.1 56.3;8965002D 128.4 107.1 56.3
+prison guard's corpse	Prison Guard's Corpse	thing		001E012B 481.4 -49.4 -18
+prison warden's chest	Prison Warden's Chest	chest	Prison Warden's Key	001E019C 445.9 -107.2 -12
+private chamber	Private Chamber	door	Private Chamber Key	58700158 185.2 -100 -12
+pumpkin	Pumpkin	thing		A2A5000F 34.2 160.1 97.5
+qalaba'r	Qalaba'r	thing		00070118 30 -55.1 3
+rabbit	Rabbit	thing		0007015E 84.9 -165.1 0.7
+rabbit hutch	Rabbit Hutch	chest	Rabbit Hutch Key	
+radiant blood breastplate chest	Radiant Blood Breastplate Chest	chest	Radiant Blood Breastplate Key	00B90106 56 -50.6 -24
+radiant blood gauntlets chest	Radiant Blood Gauntlets Chest	chest	Radiant Blood Gauntlets Key	00B90105 56.1 -36.3 -24
+radiant blood girth chest	Radiant Blood Girth Chest	chest	Radiant Blood Girth Key	00B90106 56 -48.2 -24
+radiant blood greaves chest	Radiant Blood Greaves Chest	chest	Radiant Blood Greaves Key	00B90105 56.1 -38.9 -24
+radiant blood helm chest	Radiant Blood Helm Chest	chest	Radiant Blood Helm Key	00B90106 56 -53.1 -24
+radiant blood pauldrons chest	Radiant Blood Pauldrons Chest	chest	Radiant Blood Pauldrons Key	00B90106 56.1 -45.9 -24
+radiant blood sollerets chest	Radiant Blood Sollerets Chest	chest	Radiant Blood Sollerets Key	00B90104 56.1 -33.7 -24
+radiant blood tassets chest	Radiant Blood Tassets Chest	chest	Radiant Blood Tassets Key	00B90105 56 -41.5 -24
+radiant blood vambraces chest	Radiant Blood Vambraces Chest	chest	Radiant Blood Vambraces Key	00B90105 56 -43.7 -24
+redspire	Redspire	thing		0007015A 84.9 -130 3
+reinforced door	Reinforced Door	door	Door Key;Main Key;Prison Key;Reinforced Door Key	8A030104 120 -54.9 -11.9;8A030106 120 -65.2 -11.9;8A030107 130 -54.8 -11.9;8A030109 130 -65.1 -11.9;8A03010E 260 -264.9 -12;8A030110 260 -275.2 -12;8A030111 270 -264.8 -12;8A030113 270 -275.1 -12;5768030A 174.8 -260 18.1;57680344 184.7 -200 30.1;5768034A 195.3 -200 30.1;5768034B 204.8 -200 30.1;5768035B 215.3 -200 30.1;5768035C 224.8 -200 30.1;5768036C 235.3 -200 30.1;5768036D 244.7 -200 30.1;575E01B9 80 -13.3 -29.9;575E01BA 80 -7.1 -29.9;576101B9 80 -13.3 -29.9;576101BA 80 -7.1 -29.9;8B040146 64.8 -20 -54;8B040147 60 -15.3 -54;880202DE 314.8 -30 0;C4F2021A 138.5 156 -34
+remoran	Remoran	thing		00070151 75.1 -5.1 1.4
+researcher's chest	Researcher's Chest	chest	Adept's Treasure Key;Initiate's Treasure Key;Knight's Treasure Key;Lord's Treasure Key	00B70121 124 -128 -24;00B80121 124 -128 -24;00B90121 124 -128 -24
+rheaga's journal	Rheaga's Journal	thing		
+rift	Rift	thing		00070154 75 -44.9 0.7
+rithwic	Rithwic	thing		00070153 84.9 -30.1 3
+rock	Rock	thing		7E030140 100.5 -252.4 -6
+rossu morta quartermaster	Rossu Morta Quartermaster	thing		00800133 92.9 -38.5 0
+royal chest	Royal Chest	chest		003E01D3 141 -236.7 -30;027D0275 6 -73.3 0;028A011F 99.9 -54.1 -54
+ruby door	Ruby Door	door	Ruby Door Key	5766014B 104.8 -120 -23.9
+ruschk	Ruschk	thing		00070110 15 -84.9 0.7
+ruschk fire	Ruschk Fire	thing		3EF00039 168.7 10.4 4;3EF00039 168.9 2.5 4;3EF00039 175.9 5.7 4
+rynthid cache	Rynthid Cache	chest	Rynthid Cache Key	58770101 11.7 -134.9 -18;58770102 11.7 -138.9 -18;58770105 11.8 -161.7 -18;58770106 12 -165.5 -18
+samsur	Samsur	thing		0007011D 40 -55.1 3
+sanamar	Sanamar	thing		00070159 84.9 -120 3
+sapphire door	Sapphire Door	door	Sapphire Door Key	57660272 334.8 -30 0.1
+sawato	Sawato	thing		00070183 140 -84.9 3
+scarecrow	Scarecrow	thing		0007011F 44.8 -81.7 0.7
+sclavus	Sclavus	thing		00070172 105 -55.1 0.7
+scold	Scold	thing		5861014E 70.1 -22.1 0
+sealed door	Sealed Door	door	Sealed Crackling Key;Sealed Sparkling Key	586C03EB 190 -294.8 -12;586C03EB 190 -285.2 -12
+sealed treasury vault	Sealed Treasury Vault	chest	Mhoire Castle Treasury Key	8C030127 102.2 -70.4 -6;8C030152 110.1 -82 -6;8C030171 117.5 -70.5 -6
+sealed vault	Sealed Vault	chest	Lady Tairla Mhoire's Key;Lord Cynreft Mhoire's Key	482E011F 59.6 51.1 -10.8
+second gate	Second Gate	door	Second Gate Key	7E0403C0 190 -185.2 0.1;7E0403C2 190 -198 0.1
+second keeper's door	Second Keeper's Door	door	Second Keeper's Key	
+shade iron ore deposit	Shade Iron Ore Deposit	switch		
+shadow	Shadow	thing		00070131 58.3 -44.8 0.7
+shadow vault	Shadow Vault	door	Shadow Vault Key	00730155 50 -225 -72
+sho pathwarden chest	Sho Pathwarden Chest	chest	Pathwarden Supply Key	DA55001D 81 104 20
+shopkeeper	Shopkeeper	thing		2DDA001D 91.6 106.1 29.4;30DA0027 117.1 159.1 2;32DB001C 88.8 81.8 40;23DA0109 102.5 91.1 2;49F0010B 115.2 86.1 170.1
+shoushi	Shoushi	thing		0007016D 100 -55.1 3
+shreth	Shreth	thing		00070131 61.6 -44.9 1.4
+sifida bint naril the scribe	Sifida bint Naril the Scribe	thing		934B01F7 94.2 31.5 -19.6
+sigil keeper	Sigil Keeper	thing		02F30111 56.3 -94.2 -54
+silencia the archmage	Silencia the Archmage	thing		90D00000 59 107.2 297.2
+silver legion door	Silver Legion Door	door	Silver Legion Door Key	001B025B 256 -340 18
+silver legion quartermaster's chest	Silver Legion Quartermaster's Chest	chest	Silver Legion Quartermaster's Key	001B0189 80 -524 0
+silver-locked door	Silver-Locked Door	door	Donnarion's Key	00E001A7 160 -236 0
+silyun	Silyun	thing		0007013A 55.1 -160 3
+simulacrum	Simulacrum	thing		0007017E 134.9 -84.9 0.7
+siraluun	Siraluun	thing		0007017C 125.1 -55.1 0.7
+skeleton	Skeleton	thing		00070152 84.9 -15 0.7
+skith'kirit's chambers	Skith'Kirit's Chambers	door	Skith'Kirit's Key	
+sleech	Sleech	thing		0007015B 84.9 -135 0.7
+slithis	Slithis	thing		0007010E 5.1 -65 1.4
+small skeletal falatacot reliquary	Small Skeletal Falatacot Reliquary	chest	Skeletal Falatacot Key	
+snowman	Snowman	thing		00070159 81.8 -115.1 0.7;60D60000 24.6 156.7 175.1;63D80000 141.8 133.6 241.4;C3270000 115.7 83.5 330.3;6EDB0102 60 135.5 270
+something	Something	thing		6757013C 10 -230.1 0;6757015F 33.2 -200 0;67570185 50 -250 0;67570191 60.5 -190 0;6757019F 60.5 -240 0;675701C7 79.5 -190 0;675701D5 79.5 -240 0;5766011B 70.1 -34.4 -24;57660123 70 -73.4 -24;5766014A 96.7 -80 -24;5766014C 113.2 -20 -24;5766014E 105.6 -40 -24;57660164 130.1 -22.2 -24;5766016B 129.9 -75.5 -24;5766016D 126.9 -110 -24
+south cloister	South Cloister	door	South Cloister Key	
+southern facility gate	Southern Facility Gate	door	Southern Gate Key	2D6B02C6 146 149 38.4
+spell trap	Spell Trap	thing		5874014D 39.7 -40.1 0;5874016B 56.5 -41 0;5874016B 56.6 -37.6 0;5874016C 56.5 -46.5 0;58740180 77.5 -40.3 0;5874018E 88.4 -43.3 0;5874018E 88.5 -40.1 0;587401B3 125.4 -40.5 0
+stabilizing machine	Stabilizing Machine	thing		88040180 17.9 -4 -240;88040180 22.2 2.2 -240;8804029A 17.9 -4 -120;8804029A 22.2 2.2 -120;880403B4 17.9 -4 0;880403B4 22.2 2.2 0;880404CE 17.9 -4 120;880404CE 22.2 2.2 120;89020180 17.9 -4 0;89020180 22.2 2.2 0
+statue	Statue	thing		0007011E 44.9 -75 0.7
+steel chest	Steel Chest	chest		018A01E1 145.4 -108.4 -12;018A01E1 145.5 -111.7 -12
+stone doors	Stone Doors	door	Steward's Key	008B01AE 120 -195.2 0
+stonehold	Stonehold	thing		00070151 80 -5.1 3
+sturdy steel chest	Sturdy Steel Chest	chest		004A010E 79.9 -24.3 -6;004A010E 84.3 -22.2 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2;61470165 306 -150 0;61480165 306 -150 0;018A01E2 145.5 -118.5 -12;018A01E2 145.6 -121.6 -12;15680143 151.9 2.6 -46;1568046A 183.9 38.3 5;01160147 50.4 -147.4 -72;1A520100 36.1 81.7 -6.3
+t'thuun	T'thuun	thing		72C9001B 92.1 56.8 78.1
+the overlord's chest	The Overlord's Chest	chest		01BE0101 4 -6.4 -30
+thrungus	Thrungus	thing		0007015A 84.9 -125 0.7
+timaru	Timaru	thing		0007013B 60 -174.9 3
+to sanamar	To Sanamar	thing		30DA0007 3 164 6.8;30DA002F 124 164 2;32DB0014 68.2 76.7 40;32DB002B 142 67 43.2;2DDA0025 97 101 27.6;31DA003F 174 165 38.5;35DB0015 70 115 23.8
+torture chamber door	Torture Chamber Door	door	Torture Chamber Key	02EB0111 80 -215.2 -36
+tou-tou	Tou-Tou	thing		0007016F 99.9 -84.9 3;F65C002B 134.4 55.6 20;F75C000B 46.1 65.7 20
+treasure chest	Treasure Chest	chest		7202012B 206.4 -240.1 -12;7202013B 127.3 -130 -6;72020151 147.7 -135.9 -6;72020153 145.9 -145.6 -6;72020170 160.1 -193.8 -6;720201C4 21.5 -111.4 0;720201D6 22.5 -140.4 0;72020231 57.8 2.2 0;7203012B 206.4 -240.1 -12;7203013B 127.3 -130 -6;72030151 147.7 -135.9 -6;72030153 145.9 -145.6 -6;72030170 160.1 -193.8 -6;720301C4 21.5 -111.4 0;720301D6 22.5 -140.4 0;72030231 57.8 2.2 0;7204012B 206.4 -240.1 -12;7204013B 127.3 -130 -6;72040151 147.7 -135.9 -6;72040153 145.9 -145.6 -6;72040170 160.1 -193.8 -6;720401C4 21.5 -111.4 0;720401D6 22.5 -140.4 0;72040231 57.8 2.2 0;7302012B 206.4 -240.1 -12;7302013B 127.3 -130 -6;73020151 147.7 -135.9 -6;73020153 145.9 -145.6 -6;73020170 160.1 -193.8 -6;730201C4 21.5 -111.4 0;730201D6 22.5 -140.4 0;73020231 57.8 2.2 0;7303012B 206.4 -240.1 -12;7303013B 127.3 -130 -6;73030151 147.7 -135.9 -6;73030153 145.9 -145.6 -6;73030170 160.1 -193.8 -6;730301C4 21.5 -111.4 0;730301D6 22.5 -140.4 0;73030231 57.8 2.2 0;7F03012B 206.4 -240.1 -12;7F03013B 127.3 -130 -6;7F030151 147.7 -135.9 -6;7F030153 145.9 -145.6 -6;7F030170 160.1 -193.8 -6;7F0301C4 21.5 -111.4 0;7F0301D6 22.5 -140.4 0;7F030231 57.8 2.2 0;7F04012B 206.4 -240.1 -12;7F04013B 127.3 -130 -6;7F040151 147.7 -135.9 -6;7F040153 145.9 -145.6 -6;7F040170 160.1 -193.8 -6;7F0401C4 21.5 -111.4 0;7F0401D6 22.5 -140.4 0;7F040231 57.8 2.2 0;8002012B 206.4 -240.1 -12;8002013B 127.3 -130 -6;80020151 147.7 -135.9 -6;80020153 145.9 -145.6 -6;80020170 160.1 -193.8 -6;800201C4 21.5 -111.4 0;800201D6 22.5 -140.4 0;80020231 57.8 2.2 0;8003012B 206.4 -240.1 -12;8003013B 127.3 -130 -6;80030151 147.7 -135.9 -6;80030153 145.9 -145.6 -6;80030170 160.1 -193.8 -6;800301C4 21.5 -111.4 0;800301D6 22.5 -140.4 0;80030231 57.8 2.2 0;8004012B 206.4 -240.1 -12;8004013B 127.3 -130 -6;80040151 147.7 -135.9 -6;80040153 145.9 -145.6 -6;80040170 160.1 -193.8 -6;800401C4 21.5 -111.4 0;800401D6 22.5 -140.4 0;80040231 57.8 2.2 0;8602012B 206.4 -240.1 -12;8602013B 127.3 -130 -6;86020151 147.7 -135.9 -6;86020153 145.9 -145.6 -6;86020170 160.1 -193.8 -6;860201C4 21.5 -111.4 0;860201D6 22.5 -140.4 0;86020231 57.8 2.2 0;8603012B 206.4 -240.1 -12;8603013B 127.3 -130 -6;86030151 147.7 -135.9 -6;86030153 145.9 -145.6 -6;86030170 160.1 -193.8 -6;860301C4 21.5 -111.4 0;860301D6 22.5 -140.4 0;86030231 57.8 2.2 0;8604012B 206.4 -240.1 -12;8604013B 127.3 -130 -6;86040151 147.7 -135.9 -6;86040153 145.9 -145.6 -6;86040170 160.1 -193.8 -6;860401C4 21.5 -111.4 0;860401D6 22.5 -140.4 0;86040231 57.8 2.2 0;8702012B 206.4 -240.1 -12;8702013B 127.3 -130 -6;87020151 147.7 -135.9 -6;87020153 145.9 -145.6 -6;87020170 160.1 -193.8 -6;870201C4 21.5 -111.4 0;870201D6 22.5 -140.4 0;87020231 57.8 2.2 0;8703012B 206.4 -240.1 -12;8703013B 127.3 -130 -6;87030151 147.7 -135.9 -6;87030153 145.9 -145.6 -6;87030170 160.1 -193.8 -6;870301C4 21.5 -111.4 0;870301D6 22.5 -140.4 0;87030231 57.8 2.2 0;8C04012B 206.4 -240.1 -12;8C04013B 127.3 -130 -6;8C040151 147.7 -135.9 -6;8C040153 145.9 -145.6 -6;8C040170 160.1 -193.8 -6;8C0401C4 21.5 -111.4 0;8C0401D6 22.5 -140.4 0;8C040231 57.8 2.2 0;8D02012B 206.4 -240.1 -12;8D02013B 127.3 -130 -6;8D020151 147.7 -135.9 -6;8D020153 145.9 -145.6 -6;8D020170 160.1 -193.8 -6;8D0201C4 21.5 -111.4 0;8D0201D6 22.5 -140.4 0;8D020231 57.8 2.2 0;8D03012B 206.4 -240.1 -12;8D03013B 127.3 -130 -6;8D030151 147.7 -135.9 -6;8D030153 145.9 -145.6 -6;8D030170 160.1 -193.8 -6;8D0301C4 21.5 -111.4 0;8D0301D6 22.5 -140.4 0;8D030231 57.8 2.2 0;8D04012B 206.4 -240.1 -12;8D04013B 127.3 -130 -6;8D040151 147.7 -135.9 -6;8D040153 145.9 -145.6 -6;8D040170 160.1 -193.8 -6;8D0401C4 21.5 -111.4 0;8D0401D6 22.5 -140.4 0;8D040231 57.8 2.2 0;8E02012B 206.4 -240.1 -12;8E02013B 127.3 -130 -6;8E020151 147.7 -135.9 -6;8E020153 145.9 -145.6 -6;8E020170 160.1 -193.8 -6;8E0201C4 21.5 -111.4 0;8E0201D6 22.5 -140.4 0;8E020231 57.8 2.2 0
+tufa	Tufa	thing		00070110 5.1 -80 3
+tulip	Tulip	thing		B36F001B 94.3 71.3 20.3;B36F001B 94.4 65.7 20.3;B36F001C 94.4 75.2 20.3;B36F001C 94.8 79.6 20.3;B36F0023 110.4 66.6 20.3;B36F0023 110.4 70.4 20.3;B36F0024 110.4 74.4 20.3;B36F0024 110.4 79.6 20.3
+tumerok	Tumerok	thing		00070115 25 -84.9 0.7
+tumerok vault	Tumerok Vault	chest	Vault Key	
+tusker	Tusker	thing		00070154 81.7 -44.8 0.7
+undead	Undead	thing		00070181 135 -55.1 0.7
+unknown	Unknown	thing		472C0014 55.5 82.1 7.4;472C0035 155.2 115.9 8.8;4CE10002 10.5 39 77;4CE1001D 87.8 109.6 54;F65C0039 177.6 17 20;F65C003D 185.5 116.4 20;F75C001A 76.1 26.9 20;F75C001D 85.5 107.3 20;482D0025 105.9 105.7 6.1;482E000C 47.3 88.3 10.1;4AE10031 159.3 6.2 59.3;4BE10012 62.1 38.2 72.3;4CE20030 129.2 181 75.7;4CE30013 57.6 64.6 60
+upper chamber door	Upper Chamber Door	door	Upper Chamber Door Key	584F0244 185.3 -110 6.1
+ursuin	Ursuin	thing		00070179 124.9 -84.9 0.7
+uziz	Uziz	thing		00070110 10 -84.9 3;A25E002E 130.8 131.3 20;A25F0034 157.7 87.8 20;A260003C 179.4 84.1 20;A3610019 93.8 2.5 16.4
+vault door	Vault Door	door	Vault Key	
+vellum	Vellum	thing		596B0109 113.3 -70 0
+very mad cow	Very Mad Cow	thing		00AF015C 199.9 -39.8 0.2
+viamontian pathwarden chest	Viamontian Pathwarden Chest	chest	Pathwarden Supply Key	33D90014 50 88 52
+vine	Vine	thing		31500104 141.8 137.2 -101.5;31500105 142.1 126.8 -101.5;31500106 142 116.8 -101.5;31500107 152.2 136.9 -101.5;31500108 152.1 126.9 -101.5;31500109 152.1 117 -101.5;3150010A 152.1 106.9 -101.5;3150013D 32.1 147 -83.5
+virindi	Virindi	thing		0007016F 104.9 -84.9 0.7
+virindi research center	Virindi Research Center	door	Virindi Research Center Key	56550190 68.2 -40 0
+wall of fire	Wall of Fire	thing		
+weapon chest	Weapon Chest	chest	Sandstone Weapon Key	57560222 126.1 -22.6 18;57560222 126.1 -15.9 18;57560223 126.1 -27.5 18;57560223 126.1 -32.6 18
+weapon quartermaster's chest	Weapon Quartermaster's Chest	chest	Adept's Treasure Key;Initiate's Treasure Key;Knight's Treasure Key;Lord's Treasure Key	00B70121 124 -130 -24;00B80121 124 -130 -24;00B90121 124 -130 -24
+west temple doors	West Temple Doors	door	West Temple Key	00EF013B 40 -35.2 -36
+western facility gate	Western Facility Gate	door	Western Gate Key	2D6B027D 116 169 38.4
+western vault	Western Vault	door	Western Vault Key	004D0174 90 -285.1 -77.9
+westwatch	Westwatch	thing		0007015B 84.9 -140.1 3
+wharu fetish	Wharu Fetish	thing		24C0011F -23.9 23 94.4
+whispering blade quartermaster	Whispering Blade Quartermaster	thing		00810133 92.8 -35.3 0
+wine cellar door	Wine Cellar Door	door	Wine Cellar Key	01180237 95.2 -290 6
+wine chest	Wine Chest	chest		01180107 171.3 -21 -24
+wisp	Wisp	thing		0007011D 35 -55.1 0.7
+wreen	Wreen	thing		596B0111 123.3 -150 0
+wylreda the scribe	Wylreda the Scribe	thing		C88C0114 80 136.8 22
+xarabydun	Xarabydun	thing		00070113 20.1 -55.1 3
+xik minru's reserve	Xik Minru's Reserve	chest	Aurulent Key	D5DA000D 25.6 106.2 116;D5DA000D 25.6 110.5 116;D5DA0022 106.2 25.4 116;D5DA0022 109.6 25.4 116;D5DA0028 105.8 190.9 116;D5DA0028 109.7 191 116;D5DA003D 190.7 109.7 116;D5DA003D 190.7 106.3 116
+yanshi	Yanshi	thing		0007017E 130 -84.9 3;B4700021 112 10 42
+yaraq	Yaraq	thing		0007011F 40 -84.9 3
+yaruldi's hoard	Yaruldi's Hoard	chest		6548010D 83.8 -150 -84;6548011F 89.9 -156.2 -84;6548012D 96.3 -150.2 -84
+zabien	Zabien	thing		596B0106 113.3 0 0
+zaikhal	Zaikhal	thing		0007010E 10.1 -55.1 3
+zalphoos the shopkeeper	Zalphoos the Shopkeeper	thing		95970100 83.5 105.9 223.7
+zefir	Zefir	thing		00070152 84.9 -25 0.7

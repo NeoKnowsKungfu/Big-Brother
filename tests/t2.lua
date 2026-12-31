@@ -5071,5 +5071,52 @@ KB.script=function(t) return t=="Tusk: Tusker Redeemer Tusk" and {name=t,steps={
 local rec;LN.of=function() return rec end;local function f() return QS.find("Tusk: Tusker Redeemer Tusk").lent==true end
 rec=nil;local a=f();rec={fails=0,runs={{ok=true}}};local b=f();rec={fails=2,runs={{ok=true},{},{}}};local c=f();rec={fails=0,runs={{ok=true},{},{},{ok=true,lent=true}}};local d=f();rec={fails=1,runs={{ok=true},{}}};local e=f()
 ok(a and not b and c and d and not e and own~=nil,"pack: its steps only where Big Brother's own don't work: "..table.concat({tostring(a),tostring(b),tostring(c),tostring(d),tostring(e)},","));KB.script,LN.of=ok0,of end
+-- 31 Dec 08:01: "it should be able to do this quest without having to go through a troubleshooting session": scripts worked
+-- out from a write-up, the Slave Master's own, and the trip to Neftet.
+do local M,QS,RQ,V,R,C2=require("maker"),require("qscript"),require("retail"),require("travel"),require("restock"),require("core")
+ok(V.reckon({cell=0x57560126,x=90,y=-20,z=0})==nil and V.reckon({cell=0x016C0126,x=90,y=-20,z=0})==nil,"travel: the Marketplace and the Trade Depot stand nowhere on the land: "..tostring(V.reckon({cell=0x57560126,x=90,y=-20,z=0})).." "..tostring(V.reckon({cell=0x016C0126,x=90,y=-20,z=0})))
+-- A better way found on the walk uses up no try; and a trip that fails says why.
+do local sp,sw,sh,st=nav.plan,R.walk_to,V.hubs,V.SETTLE;V.SETTLE=0;local oPOS=POS;POS={cell=0x87630001,x=10,y=10,z=0};local goal={cell=0x8763003F,x=180,y=180,z=0};local n=0
+R.walk_to=function() n=n+1;return false,nil,"no_path" end;V.hubs=function() return {},math.huge end
+local r,w,d;task.spawn(function() r,w=V.to_rest(goal,goal);d=true end);pump(120);ok(d and r==false and w~=nil and w~="nil","travel: a trip that fails says why: "..tostring(w))
+nav.plan,R.walk_to,V.hubs,V.SETTLE,POS=sp,sw,sh,st,oPOS end
+-- The steps read.
+local s=QS.parse_step("unless NeftetTempleFlagComplete unless [Scrying Rod] talk Nephthys @ 0x87630101 30 131 7.7")
+ok(s.op=="talk" and s.a=="Nephthys" and s.skip_flag=="NeftetTempleFlagComplete" and s.skip_item=="Scrying Rod" and s.at.cell==0x87630101,"unless: a timer and an item, both kept")
+local sc=QS.find("Slave Master Quest");ok(sc~=nil and #sc.steps==16,"Slave Master: its script, 16 steps: "..tostring(sc and #sc.steps))
+local bad;for _,x in ipairs(sc.steps) do if QS.DO[x.op]==nil or ((x.op=="seek" or x.op=="sweep" or x.op=="round") and #(x.round or {})<4) then bad=x.line end end;ok(bad==nil,"Slave Master: every step is one Big Brother does: "..tostring(bad))
+-- In the Temple: the same landblock as the Marketplace, told apart by the portal taken.
+local oP=POS;POS={cell=0x57560161,x=95,y=-112,z=0};local sw=sc.steps[10];local _,out=QS.pin(sw);ok(out==true,"Slave Master: at the Marketplace, the Temple's still to be gone into")
+QS.not_market=C2.arrivals();local p,out2=QS.pin(sw);ok(out2==false and p.round[1].cell==0x57560161 and p.round[1].x==100.6 and #p.round==11,"Slave Master: in by its portal, its places are the Temple's")
+QS.not_market=nil;ok(QS.way_in(sc,10)==9,"Slave Master: out of it, back in by its portal step");POS=oP
+-- Seek: the item used at each spot till the thing shows.
+local sWalk,sPack,sFind,sUse=QS.walk,QS.in_pack,game.world.find,act.use;local at,shown,used=nil,false,{}
+QS.walk=function(p) at=p;POS={cell=p.cell,x=p.x,y=p.y,z=p.z};return true end;QS.in_pack=function(n) return n=="Scrying Rod" and {id=77,name=n} or nil end
+act.use=function(id) used[#used+1]=at.cell;if id==77 and at.cell==0x88660014 then shown=true end;return P(0.1,function() return true end) end
+game.world.find=function(_,q) if q.name_contains=="Mu-miyah Device" and shown then return {{id=5,name="Mu-miyah Device",class="Npc",distance=function() return 5 end}} end;return {} end
+local r,why,done;task.spawn(function() r,why=QS.DO.seek(sc.steps[2]);done=true end);pump(200);ok(done and r==true and #used==5,"seek: twice at each spot, and found at the third: "..#used.." "..tostring(why))
+shown=false;act.use=function() return P(0.1,function() return true end) end;done=nil;task.spawn(function() r,why=QS.DO.seek(sc.steps[2]);done=true end);pump(300);ok(done and r==false and why:find("any of its 4 places"),"seek: nowhere: said so")
+-- Round: each room till both are held.
+local col={};local oc,om=QS.DO.collect,QS.monster_like;local have={};QS.in_pack=function(n) return have[n] and {id=1,name=n} or nil end
+QS.monster_like=function(n) local c=POS.cell;return (n=="Mu-miyah Channeller" and c==0x57600299 or n=="Mu-miyah Soothsayer" and c==0x57600499) and {id=9,name=n} or nil end
+QS.DO.collect=function(x) col[#col+1]=x.a;have[x.a]=true;return true end;done=nil;task.spawn(function() r,why=QS.DO.round(sc.steps[5]);done=true end);pump(60)
+ok(done and r==true and #col==2,"round: the two found in different rooms, both crystals had: "..table.concat(col,", "));QS.DO.collect,QS.monster_like=oc,om
+QS.walk,QS.in_pack,game.world.find,act.use,POS=sWalk,sPack,sFind,sUse,oP
+-- Worked out from a write-up.
+task.spawn(function() RQ.load() end);pump(60)
+local function mk(id) local a,b,d;task.spawn(function() a,b=M.make(RQ.by_id[id]);d=true end);for _=1,60 do if d then break end;pump(5) end;local t={};for _,x in ipairs(a and a.steps or {}) do t[#t+1]=x.line end;return a,table.concat(t,"\n") end
+local a,t=mk(82);ok(a and #a.steps==13 and a.yours_to_do==0 and t:find("combine Incomplete Brewmaster's Bible > Brewmaster's Back Cover",1,true) and t:find("give Rand's Brewmaster's Bible > Rand",1,true),"maker: the Brewmaster Quest, 13 steps, none yours")
+a,t=mk(47);ok(a and t:find("collect Assailer Tusk x1 from",1,true) and t:find("give Assailer Tusk > Brighteyes, the Tailor",1,true),"maker: the tusk got, and handed to Brighteyes, the Tailor")
+a,t=mk(749);ok(a and #a.steps==3 and t:find("task .*Storm Reaver") ,"maker: a kill task, with every kind the game counts")
+local un=RQ.by_id[82];ok(M.status(un):find("13 steps, all for Big Brother",1,true),"maker: said in the Quests tab: "..M.status(un))
+-- Yours: said, waited for, and Next Step goes on; in a loop nobody's there, so it fails at once.
+QS.assist=nil;local h,hw;done=nil;task.spawn(function() h,hw=M.hand("Pull the lever","x");done=true end);pump(2);ok(done and h==false,"yours: nobody to ask: not waited for")
+QS.assist=true;QS.steps_now,QS.now_i={{op="you",a="x"},{op="go"}},1;LOG={};done=nil;task.spawn(function() h=M.hand("Pull the lever");done=true end);pump(10);ok(not done and QS.hands and table.concat(LOG," "):find("Your turn: Pull the lever",1,true),"yours: said and waited for")
+ok(M.pressed(),"yours: Next Step is for it");pump(3);ok(done and h==true and not QS.hands and not M.pressed(),"yours: and on");QS.assist,QS.steps_now,QS.now_i=nil,nil,nil
+-- Run: a step that doesn't come off is asked for, then the next.
+local so,sr=QS.DO.useitem,QS.DO.have;local ran={};QS.DO.useitem=function(x) ran[#ran+1]=x.a;return x.a~="B","no B" end;local oj=C2.job;C2.job=nil;QS.running=nil;QS.assist=true;LOG={}
+local fin;task.spawn(function() fin=QS.run({name="Test worked",worked=true,steps={{op="useitem",a="A",line="useitem A"},{op="useitem",a="B",line="useitem B",hint="B is by the well"},{op="useitem",a="C",line="useitem C"}}},1) end);pump(20)
+ok(M.waiting~=nil and table.concat(LOG," "):find("B is by the well",1,true),"worked script: the step that failed is yours, with the write-up's words");M.pressed();pump(20);ok(fin==true and #ran==3,"worked script: and on to its end: "..#ran)
+QS.DO.useitem=so;QS.assist=nil;C2.job=oj end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

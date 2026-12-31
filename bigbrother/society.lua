@@ -398,7 +398,7 @@ end
 SO.FIRST = { { title = "Investigating the Societies", word = "Jondor Torgren" } }
 
 -- Goes to the start of a quest from the index (a test, an initiation) and talks to who gives it.
-function SO.go_quest(title)
+function SO.go_quest(title, assist)
 	local RQ = require("retail")
 	local q = nil
 	for _, it in ipairs(RQ.list) do
@@ -422,9 +422,21 @@ function SO.go_quest(title)
 	local QS = require("qscript")
 	local way = s and s.name or C.S.so_join or SO.NAMES[1]
 	local sc = QS.find(title, way)
+	if sc == nil and assist then
+		-- None written: worked out now from its write-up.
+		sc = require("maker").make(q)
+		if sc ~= nil then
+			tell("%s: %s.", title, require("maker").words(sc))
+		end
+	end
 	if sc ~= nil then
 		QS.sent = nil
-		local done = QS.run(sc)
+		QS.assist = assist == true
+		local fine, done = pcall(QS.run, sc)
+		QS.assist = nil
+		if not fine then
+			error(done, 0)
+		end
 		if not done and QS.sent ~= nil then
 			-- Sent elsewhere first (to Jondor Torgren): that quest's script, then this one from its start.
 			local word = QS.sent

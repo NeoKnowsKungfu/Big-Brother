@@ -731,6 +731,11 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     lines each; see the top of that file.
 
 **Good to know**
+- **Do It All on a quest with no script:** Big Brother works the steps out from the write-up and its world data,
+  does what it can, and hands you the rest: chat says **Your turn** and what to do. It goes on when you press
+  **Next Step**, or by itself when what comes next is in front of you. The line above the buttons says how many
+  steps it made and how many are yours. Quests that are a puzzle, need two teams, or need lockpicking still need
+  you. If one goes wrong, stop it with Cancel and send Collect Logs.
 - Big Brother hides the long /myquests list from your chat; Debug mode shows it.
 - Lazy Mode only runs kill tasks. Other quests are pointed to Guide Me.
 - Steps with no known place just show their walkthrough. Save This Spot fills the gap for next time, for all

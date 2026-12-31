@@ -49,6 +49,7 @@ local RB = require("rebuild")
 local SO = require("society")
 local QS = require("qscript")
 local CO = require("callouts")
+require("maker") -- (its steps: seek, sweep, round, you)
 require("uber") -- (its steps: enter, boss, reward)
 local LP = require("loops")
 local UP = require("update")
@@ -1936,7 +1937,7 @@ local function rq_show_quest()
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
-			or "No quest script for this one yet.")
+			or require("maker").status(q))
 		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
 		set("crier_quest_keep", "value", require("crier").keep_of(sc and sc.name or q.title))
 	end
@@ -4329,6 +4330,9 @@ local CLICKS = {
 		end
 	end,
 	rq_next = function()
+		if require("maker").pressed() then
+			return
+		end
 		if RQ.picked == nil then
 			return
 		end
@@ -4385,7 +4389,7 @@ local CLICKS = {
 		end
 		SUP.guiding = { q = q }
 		SUP.rq_step = 1
-		C.say("Guide Me: %s. Press Guide Me again to stop.", q.title)
+		C.say("Guide Me: %s. Press Guide Me again to stop. (Guide Me only takes you there; Do It All does the steps.)", q.title)
 		guide_step()
 	end,
 	rq_script = function()
@@ -4406,11 +4410,7 @@ local CLICKS = {
 		end
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		if sc == nil then
-			C.say("No quest script for %s yet. Guide Me takes you through it step by step.", q.title)
-			return
-		end
-		C.spawn("qscript", function() SO.go_quest(q.title) end)
+		C.spawn("qscript", function() SO.go_quest(q.title, true) end)
 	end,
 	qsp_add = function()
 		local h = SUP.qsp_by and SUP.qsp_by[SUP.qsp_pick or ""]

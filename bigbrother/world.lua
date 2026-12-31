@@ -133,6 +133,50 @@ local function load_ways()
 	end
 	ways = out
 end
+-- The dungeon portals of just that name: { { name, from, to, b } }.
+local by_portal = nil
+function W.portal_named(name)
+	load_ways()
+	if by_portal == nil then
+		local t = {}
+		for b, list in pairs(ways) do
+			C.breathe(0.5)
+			for _, k in ipairs(list) do
+				local e = { name = k.name, from = k.from, to = k.to, b = b, way = k }
+				local n = low(k.name)
+				-- ("Portal to X", "X Portal" and "The X" are X too.)
+				local bare = string.gsub(string.gsub(string.gsub(n, "^portal to ", ""), " portal$", ""), "^the ", "")
+				t[n] = t[n] or {}
+				table.insert(t[n], e)
+				if bare ~= n and #bare > 3 then
+					t[bare] = t[bare] or {}
+					table.insert(t[bare], e)
+				end
+			end
+		end
+		by_portal = t
+	end
+	return by_portal[low(name)] or {}
+end
+-- The dungeon portal standing at map coordinates as a write-up gives them (a tenth of a degree is 24 m), or nil.
+W.AT_COORDS = 0.25
+function W.portal_at(p)
+	W.portal_named("")
+	local V, best, bd = require("travel"), nil, W.AT_COORDS
+	for _, list in pairs(by_portal) do
+		C.breathe(0.5)
+		for _, e in ipairs(list) do
+			if not (e.from.cell % 0x10000 >= 0x100 and not require("stalk").is_building(block(e.from))) then
+				local ns, ew = V.reckon(e.from)
+				local d = ns ~= nil and math.max(math.abs(ns - p.ns), math.abs(ew - p.ew)) or 99
+				if d < bd then
+					best, bd = e, d
+				end
+			end
+		end
+	end
+	return best
+end
 -- The portals known to lead into landblock `b`: Big Brother's own (taken or seen, the most up to date) first, then the
 -- game's data; only those that take your level.
 function W.ways_into(b)

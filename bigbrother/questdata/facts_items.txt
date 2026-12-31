@@ -1,0 +1,1485 @@
+# From the ACEmulator world data (AGPL-3.0), by tools/mkfacts.py.
+1st locked gate key	1st Locked Gate Key	Gate Guardian			
+2nd locked gate key	2nd Locked Gate Key	Gate Guardian			
+3rd locked gate key	3rd Locked Gate Key	Gate Guardian			
+4th locked gate key	4th Locked Gate Key	Gate Guardian			
+5th locked gate key	5th Locked Gate Key	Gate Guardian			
+a book of quests for young explorers	A Book of Quests for Young Explorers				Flinrala Ryndmad;Mara al-Luq;Oi-Tong Ye;Warden
+a formal request	A Formal Request				Ookami Kiri
+a letter from the heart	A Letter From the Heart		0032022E 17.8 -19.2 30	Iron Chest=0032022E 17.8 -19.2 30	
+a message from scorus	A Message from Scorus				Scorus
+a note on ancient goblets	A Note on Ancient Goblets				House Golem
+a note on ancient necklaces	A Note on Ancient Necklaces				House Golem
+a note on ancient rings	A Note on Ancient Rings				House Golem
+a page of the book of eibhil	A Page of the Book of Eibhil				Asheron
+a warning	A Warning		003E01D3 141 -236.7 -30	Royal Chest=003E01D3 141 -236.7 -30	
+a'nekshay bracer collecting (level 200+)	A'nekshay Bracer Collecting (Level 200+)				T'ing Setsuko
+a'nekshay token	A'nekshay Token	Bak'tshay Lady;Bak'tshay Servant;Burning Sands Golem;Dust Golem;Guardian Armoredillo;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier	A9B2001C 73.6 83.3 97.5;A9B2011A 75 82.5 94;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;DB540105 103.3 128.3 25.6	Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20	Bemeth the Gatherer;Dame Tularin;Fahneph;Hammah al Rundik;Sir Adarl;Sir Hassim bin Tamarek
+abayar's research notes	Abayar's Research Notes	Fiun Abayar			
+abhorrent eater jaw	Abhorrent Eater Jaw	Abhorrent Eater			
+abyssal gateway token	Abyssal Gateway Token				Hoshar ibn Jalaq
+academy exit token	Academy Exit Token				Jonathan
+academy library key	Academy Library Key				Academy Blacksmith
+academy researcher	Academy Researcher		72020278 70.9 -87.9 0;72030278 70.9 -87.9 0;72040278 70.9 -87.9 0;73020278 70.9 -87.9 0;73030278 70.9 -87.9 0;7F030278 70.9 -87.9 0;7F040278 70.9 -87.9 0;80020278 70.9 -87.9 0		
+academy shopkeep	Academy Shopkeep		036302DA 81.3 -68.5 0;036402DA 81.3 -68.5 0;036502DA 81.3 -68.5 0;036602DA 81.3 -68.5 0;036702DA 81.3 -68.5 0;036802DA 81.3 -68.5 0;7202032A 70.7 -59.1 12;7203032A 70.7 -59.1 12		
+academy token	Academy Token	Sparring Golem			
+account of the spear of mukkir	Account of the Spear of Mukkir				Sarkin Killcrane
+ace of eyes	Ace of Eyes	DeathTail			Jester
+ace of hands	Ace of Hands	DeathTail			Jester
+acid	Acid		576C0100 20 -110 -30;576C0101 20 -120 -30;576C0102 30 -120 -30;C7B70105 -84.9 99 90.4;C7B70106 -91.9 91.9 90.4;C7B70107 -99 84.8 90.4;654D0100 140 -40 -65.9;654D0101 140 -50 -65.9;654D0102 140 -60 -65.9;24C00150 -114 63 111.7;24C00165 -74 63 106.5;24C0016A -74 53 106.5;F93B0367 129.6 27.6 -64;F93B0368 136.6 34.6 -64;F93B0369 143.7 41.7 -64		
+acid axe	Acid Axe		84930113 156.6 137.1 223.2		
+acolyte herren's key	Acolyte Herren's Key	Acolyte Herren			
+adjanite gem	Adjanite Gem		02C10112 37 -36.4 -6		
+adventurer's token	Adventurer's Token				Bound Wisp;Ordas Myr;Sharia Blackmist
+aerbax mask shard	Aerbax Mask Shard		2F2F0033 144 62.8 146.1		
+aerbax's defeat	Aerbax's Defeat				Leopold
+aetheric resonator	Aetheric Resonator				Ned the Clever
+aetherium core fragment	Aetherium Core Fragment	Iron Blade Lieutenant			
+aetherium power core	Aetherium Power Core	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight;Invading Silver Scope Phalanx			
+aetherium research notes	Aetherium Research Notes				Ned the Clever
+aetherium vault key	Aetherium Vault Key	Apostate Nexus Master			
+aetherium-infused gear	Aetherium-infused Gear	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Commander;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight			
+aged legendary key	Aged Legendary Key	Frozen Wight Archer;Frozen Wight Sorcerer	A9B2001C 73.6 83.3 97.5;7E640114 108 99.7 15.2;DB540105 103.3 128.3 25.6	Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6	Aangesilus;Aethelswith;Ancient Altar;Archmage Ichihiri;Behdo Yii;Bemeth the Gatherer
+aggregate crystalline shard	Aggregate Crystalline Shard	Aggregate Crystalline Wisp			
+ahurenga	Ahurenga		00070138 55.1 -140 3		
+aigonne's key	Aigonne's Key	Archmage Aigonne			
+al-arqas	Al-Arqas		0007011A 30 -84.9 3		
+al-jalima	Al-Jalima		0007010E 5.1 -59.9 3;84880000 189.5 69.5 86;85880000 124.8 102 89;85890000 141.2 21.1 86		
+alb'arean ore	Alb'arean Ore		8954010E -60.1 254.1 -121.6;89540110 -57.7 237.1 -121.6;89540114 -63.5 215.7 -121.6		
+alchemist's crystal	Alchemist's Crystal		00760475 170 -120 0;0076047A 170 -130 0;0076048E 180 -140 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047B 179.9 -152 -0;0075047D 180.6 -168.4 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Ancient Reliquary=00740538 162.1 -138.3 0;Ancient Reliquary=0074053E 181.4 -158.6 0;Ancient Reliquary=00750479 172 -160.1 -0;Ancient Reliquary=0075047B 179.9 -152 -0;Ancient Reliquary=00760475 170 -120 0;Ancient Reliquary=0076047A 170 -130 0;Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+alean the steel forger	Alean the Steel Forger		CD96003D 178.8 119.1 20		
+aleesa's longbow	Aleesa's Longbow	Aleesa Stateler			
+aligned mana stone	Aligned Mana Stone				Cypher the Apprentice
+alizari's encoded notes	Alizari's Encoded Notes	Master Alizari			
+altar of asheron	Altar of Asheron		01FD0102 90 -110 -24;018A0296 9 -46.3 6		
+altar of bael'zharon	Altar of Bael'Zharon		0139018A 110 0 -54;01EA0116 60 -60 -6;01F901DF 49.2 -60 12;0146014E 40.2 -50.1 -60;018A0296 13.5 -51 6;644A0267 90 -70 -18		
+altered dark remoran fin	Altered Dark Remoran Fin				Aisley Swiftfoot;Erline the Fleet;Rheda the Watcher
+aluvian	Aluvian		00070143 70 -55.1 3.1		
+amulet of the green crystal	Amulet of the Green Crystal				Altar of the Green Crystal
+ancient arbalest	Ancient Arbalest		01910151 116.5 -6.5 -60		
+ancient arm bone	Ancient Arm Bone	Ronin Shimakawa			
+ancient crest	Ancient Crest	Orisis			
+ancient discoveries	Ancient Discoveries		015F0165 53.5 -152 -30		
+ancient dusty key	Ancient Dusty Key	Dust Guardian			
+ancient falatacot symbol	Ancient Falatacot Symbol	Izexi			
+ancient falatacot tome of light	Ancient Falatacot Tome of Light	Kathirik			
+ancient journal	Ancient Journal				Ancient Stones
+ancient mhoire coin	Ancient Mhoire Coin	Corrupted Dread;Corrupted Pyre Oak;DeathTail;Lady Tairla Mhoire;Lord Cynreft Mhoire;Noble Remains;Pyre Champion;Pyre Minion;Pyre Skeleton;Shade of Lord Rytheran;Spectral Dread;Wight	00E70285 80 -84.1 48;00E7028C 100 -84.1 48;A9B2001C 73.6 83.3 97.5;A9B2011A 75 82.5 94;472C001D 75.5 108.8 6;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;DB540105 103.3 128.3 25.6;482E011F 59.6 51.1 -10.8	Burnt and Twisted Stump=472C001D 75.5 108.8 6;Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20;Lord of Menilesh's Engraved Chest=00E70285 80 -84.1 48;Lord of Menilesh's Engraved Chest=00E7028C 100 -84.1 48;Sealed Vault=482E011F 59.6 51.1 -10.8	Guardian Statue;Guliant;Jailer;Lo Shoen;Shade of Antemy;Shade of Fordroth
+ancient pyreal dagger	Ancient Pyreal Dagger		01360184 112.1 -190.4 -41.9		
+ancient shard of metal	Ancient Shard of Metal		013B010C 127.2 -13 -78	Large Chest=013B010C 127.2 -13 -78	
+ancient skull	Ancient Skull	Ronin Hirachi			
+ancient temple	Ancient Temple		00320141 0 -50 6;08090000 153.1 56.9 31.2;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+anemic atlatl	Anemic Atlatl	Withered Raider Prefect			
+annex	Annex		00070145 70 -84.9 3.1		
+apostate citadel barracks key	Apostate Citadel Barracks Key	Gotrok Mining Foreman			
+apostate citadel headquarters key	Apostate Citadel Headquarters Key	Hea Apostate Warlord			
+apostate excavation laboratory key	Apostate Excavation Laboratory Key	Apostate Excavation Foreman			
+apostate grand director's mask	Apostate Grand Director's Mask				Emissary of Asheron
+apostate master's broken mask	Apostate Master's Broken Mask	Apostate Nexus Master			
+apostate message shard	Apostate Message Shard	Apostate Master	2176017C 86.6 110.3 102.4		
+apostate orders	Apostate Orders				Aruq ibn Balthar;Diyas al-Yat
+apostate overseer's mask	Apostate Overseer's Mask	Apostate Overseer			
+arbitrator's augmentation token	Arbitrator's Augmentation Token				Master Arbitrator
+arcane pyramid	Arcane Pyramid				Jester
+archmage	Archmage		0191012F 6.4 -12.4 -60;33110000 58.9 53.3 12;42DE0000 17.9 67 0;4FC30000 116.7 81.8 0;7DAE0000 178.4 114.4 140.9;B69B0000 74.9 114.2 54;C75F0000 82 80.5 6;CF180000 13.3 163.1 0		
+archmage aigonne's notes	Archmage Aigonne's Notes	Archmage Aigonne			
+archmage moldurg	Archmage Moldurg		C9E30105 79.8 58.5 14.3		
+armored tusker tusk	Armored Tusker Tusk	Armored Tusker			
+armoredillo	Armoredillo		0007016F 95.1 -78.3 1.4		
+armoredillo egg	Armoredillo Egg				Gharon al-Bhavarn
+armoredillo hide collection bag	Armoredillo Hide Collection Bag				Captain K'rank
+armoredillo hunting: lost city of neftet (level 200+)	Armoredillo Hunting: Lost City of Neftet (Level 200+)				Dame Tularin
+armoredillo key	Armoredillo Key		004A0102 40 -30 -6		
+arrival chamber key	Arrival Chamber Key	Apostate Reaving Master			
+arrow	Arrow	Aste Soul Harrier;Ensorcelled Weapon;Frozen Wight Archer			
+arwic	Arwic		00070154 84.9 -40 3		
+asheron's departure journal	Asheron's Departure Journal				Portal Servitor
+assailer tusk	Assailer Tusk	Assailer			
+assassin's cowl	Assassin's Cowl	Selaina the Subtle			
+assassin's edge	Assassin's Edge	Selaina the Subtle			
+asteliary crafter's message shard	Asteliary Crafter's Message Shard	The Crafter			
+asteliary orb	Asteliary Orb	The Crafter			
+atlan axe	Atlan Axe				Silencia's Magma Golem
+atlan bow	Atlan Bow				Silencia's Magma Golem
+atlan mace	Atlan Mace				Silencia's Magma Golem
+atlan two handed sword	Atlan Two Handed Sword				Silencia's Magma Golem
+atlan wand	Atlan Wand				Silencia's Magma Golem
+atlan's coded notebook	Atlan's Coded Notebook				Bretself the Translator
+attuned essence gem	Attuned Essence Gem				Sir Draithon
+attunement crystal	Attunement Crystal		7E02015E 8.6 -107.5 6.2		
+attunement device bolt	Attunement Device Bolt		F65D01F4 104.3 16.7 14.8		
+attunement device gear	Attunement Device Gear		F75B0118 112.5 80.8 70.8		
+attunement device spring	Attunement Device Spring		F85C0163 68.4 -1.5 -3.2		
+augmentation	Augmentation		027D0275 6 -73.3 0	Royal Chest=027D0275 6 -73.3 0	
+auroch	Auroch		0007015E 75 -174.9 1.4		
+aurulent key	Aurulent Key	High Priestess Xik Minru			
+avoren's skull	Avoren's Skull	Thief of Dreams			
+axe head helm	Axe Head Helm				Jacob Durstan
+axe of korogaith	Axe of Korogaith	Shadow Phantom			
+axe of winter flame	Axe of Winter Flame				Shade of Farelaith
+azure key	Azure Key	Oggma			
+baby drudge crate	Baby Drudge Crate				Ma-Kii
+baby pet token	Baby Pet Token				Larinne Kerendova
+baby thrungus crate	Baby Thrungus Crate				Elise Du Ricard
+bag of life stone chips	Bag of Life Stone Chips				Hermit
+baishi	Baishi		00070179 119.9 -84.9 3		
+ball of fire	Ball of Fire				Jailer
+banderling	Banderling		00070118 25 -55.1 0.7		
+bar of curved metal	Bar of Curved Metal		58680104 10.2 -80 -0	Galvanic Chest=58680104 10.2 -80 -0	
+barbaric mukkir nest-lord's head	Barbaric Mukkir Nest-lord's Head	Barbaric Mukkir Nest-lord			
+barbed fletching tool	Barbed Fletching Tool	Mausoleum Guardian			
+barkeep aliece landlig	Barkeep Aliece Landlig		5B9C0104 87.3 159.2 14		
+barren bow	Barren Bow	Withered Banderling Hierophant			
+baton	Baton	Master Vivimancer;Royal Vivimancer;Vivimancer Adept			
+battle axe	Battle Axe	High Tumerok;Tumerok Fighter;Tumerok Gladiator;Tumerok Officer;Tumerok Warrior;Undead Curator;Undead Miner			
+battle lord gregor's mnemosyne	Battle Lord Gregor's Mnemosyne	Battle Lord Gregor			
+beacon gem	Beacon Gem				Elena Du Furza
+beldin the gem dealer	Beldin the Gem Dealer		B86F003C 180.1 85.4 12		
+bellows	Bellows	Thieving Thrungus			
+benedino's letter	Benedino's Letter	Benedino			
+black ball	Black Ball	The Black Breath			
+black fire atlan stone	Black Fire Atlan Stone				Pagrok the Stone Collector
+black gateway token	Black Gateway Token				Soju Bo-Ki
+black page of salt and ash	Black Page of Salt and Ash				Black Book of Salt and Ash;Lohrn;Royal Guard;Sergeant Freng;Sir Unell bin Rakke;Slubbley
+black skull of xikma	Black Skull of Xikma		00EF011D 52.2 -122.3 -42	Lunnum's Chest=00EF011D 52.2 -122.3 -42	
+black spear	Black Spear	Ruschk Aspect of Grael;Shadow Aspect of Grael			
+black spear ice totem	Black Spear Ice Totem		004F0114 39.4 -109.6 -83.9		
+black spear of mukkir strength	Black Spear of Mukkir Strength				Varetha
+black spear of ruschk protection	Black Spear of Ruschk Protection				Lord Pyrovor
+black water key	Black Water Key	Black Water Gatekeeper			
+black water watcher's shard	Black Water Watcher's Shard	Watcher of the Black Water			
+blackened house mhoire cloak	Blackened House Mhoire Cloak	Hovoros the Shadowed			
+blacksmith	Blacksmith		23DA0024 97.9 74.2 2;49F0010B 110.5 90.5 170.1		
+blacksmithing chest key	Blacksmithing Chest Key	Ruschk Camp Leader			
+blade of the realm	Blade of the Realm	Degenerate Shadow;Depraved Shadow;New Aluvian Champion;Twisted Shadow			Jin Ghao
+blank augmentation gem	Blank Augmentation Gem	Sir Bellas			Fiun Rehlyun;Operations Specialist
+blazing shard	Blazing Shard	Blazing Crystal			
+blessed spear of the mosswart gods	Blessed Spear of the Mosswart Gods				Ahumba
+blight lictor's head	Blight Lictor's Head	Blight Lictor			
+blight rat key	Blight Rat Key	Large Blight Rat			
+blood pearl	Blood Pearl				Shrine of the Blood Pearl
+bloodroot vine	Bloodroot Vine		315002DA 34.9 184.7 -53.5;315002EF 51.6 178.7 -53.5;315002FF 75.7 179 -53.5		
+bloodscorch	BloodScorch	Lord Cynreft Mhoire			
+bloodstone report	Bloodstone Report				Kuyiza bint Zayi the Translator
+blue blood gem fragment	Blue Blood Gem Fragment	Blood Golem			
+blue coral	Blue Coral	Guardian Blue Coral Golem			
+blue face paint recipe	Blue Face Paint Recipe	Storage Crate			
+blue flame	Blue Flame		8C0303A8 108 -110 0		
+bluespire	Bluespire		00070136 55.1 -120 3		
+board with nail	Board with Nail	Drudge Lurker;Drudge Prowler;Drudge Ravener;Drudge Stalker			
+bone fragment from shikken moriyaki	Bone Fragment from Shikken Moriyaki	Shikken Moriyaki			
+bonecrunch's chest key	Bonecrunch's Chest Key	Bonecrunch			
+boney lump of flesh	Boney Lump of Flesh	Shadow Cyst			
+book	Book	Geraine	93020157 90.2 -9.8 0.1		
+book 1: the apostates	Book 1: The Apostates				Kuyiza bint Zayi the Translator
+book 4: further manipulations of time	Book 4: Further Manipulations of Time				Kuyiza bint Zayi the Translator
+book of xik minru	Book of Xik Minru				Fanzen San the Translator;Sarkin Killcrane
+book shelf	Book Shelf		4AB50100 104.4 14.3 240.1		
+bottle a	Bottle A		7E0401D1 60.1 -217.3 -11;7E0401D1 63.5 -217.2 -11		
+bottle c	Bottle C		7E0401D1 61 -217.3 -11		
+bottle d	Bottle D		7E0401D1 61.4 -217.3 -11.1		
+bowyer	Bowyer		F6820102 175.9 77.1 63.6		
+braced mana forge key	Braced Mana Forge Key				Aun Aemaua;Aun Kimintari;Emissary of Asheron;Ethan Wintermaine;Issk;Jester
+bracelet of passage	Bracelet of Passage	Viamontian Portal Mage			
+branith's shirt	Branith's Shirt		01F8039A 96.8 -123.5 6		
+branith's staff	Branith's Staff		01F801BA 231.3 -120 -6		
+breastplate of karlun	Breastplate of Karlun				Sir Ginazio
+brew kettle	Brew Kettle				Rand
+brewmaster's back cover	Brewmaster's Back Cover		000201A0 73.7 -100.1 -6		
+brewmaster's bible	Brewmaster's Bible				Rand
+brewmaster's front cover	Brewmaster's Front Cover		00010224 60.3 -67.9 -24		
+brewmaster's pages	Brewmaster's Pages		01EB0210 80 -199.9 -29		
+brewmaster's spine	Brewmaster's Spine		02D50103 51.3 -158.4 -42		
+brightly glowing data crystal	Brightly Glowing Data Crystal				An Empyrean device
+brilliant shard	Brilliant Shard	Brilliant Crystal			
+broad sword	Broad Sword	Commander Jin Zo;High Tumerok;Tumerok Fighter;Tumerok Gladiator;Tumerok Officer;Whispering Blade Chamberlain	018A016C 129.8 -96.6 -12;7E64011E 115.5 108 15.2	Arshid's Golden Chest=018A016C 129.8 -96.6 -12;Arshid's Golden Chest=7E64011E 115.5 108 15.2	
+brogord's axe	Brogord's Axe		0162018C 89.6 -162.3 6		
+broken key	Broken Key	Bushi Gatekeeper;Claw Master Gatekeeper;Samurai Gatekeeper			
+broken lever (lower)	Broken Lever (Lower)	Spectral Archer;Spectral Blade Adept;Spectral Blade Master;Spectral Bloodmage;Spectral Bushi;Spectral Claw Adept;Spectral Claw Master;Spectral Minion;Spectral Nanjou Shou-jen;Spectral Samurai			
+broken lever (middle)	Broken Lever (Middle)	Spectral Archer;Spectral Blade Adept;Spectral Blade Master;Spectral Bloodmage;Spectral Bushi;Spectral Claw Adept;Spectral Claw Master;Spectral Minion;Spectral Nanjou Shou-jen;Spectral Samurai			
+broken lever (upper)	Broken Lever (Upper)	Spectral Archer;Spectral Blade Adept;Spectral Blade Master;Spectral Bloodmage;Spectral Bushi;Spectral Claw Adept;Spectral Claw Master;Spectral Minion;Spectral Nanjou Shou-jen;Spectral Samurai			
+broken occultus seal	Broken Occultus Seal				Balior
+broken shield	Broken Shield		56520102 61.2 -123.3 -102;56520103 62.4 -128.4 -102;56520104 60.3 -136.2 -102		
+broken stone tablet	Broken Stone Tablet	Cracked Stone Tablet			
+broken virindi desecrator mask	Broken Virindi Desecrator Mask	Apostate Virindi Aggressor;Virindi Desecrator;Virindi Subjugator			
+brood mother's reckoning	Brood Mother's Reckoning				Statue
+burnja token	Burnja Token	Captain Burnja			
+burnja's board with nails	Burnja's Board with Nails	Captain Burnja			
+burun	Burun		00070137 55.1 -135 0.7		
+butter knife of slaying	Butter Knife of Slaying				Chow Doun
+butterscotch suckling	Butterscotch Suckling	Stalking Margul			
+caliginous aegis	Caliginous Aegis	Archon Traesis			
+candy corn	Candy Corn	Harvest Reaper;Pumpkin Kin			
+canon of the eldrytch web	Canon of the Eldrytch Web				Qurakh al-Taal
+carapace shard	Carapace Shard	Paradox-touched Olthoi Queen			
+carefully rolled scroll	Carefully rolled scroll		77E7017D 51.5 -81.5 101.9		
+carenzi	Carenzi		00070182 144.9 -65 1.4		
+carpenter wasp wing	Carpenter Wasp Wing	Carpenter Wasp			
+cartilage of old scratchy	Cartilage of Old Scratchy	Old Scratchy			
+castle pietrus log book	Castle Pietrus Log Book		4198011D 152.1 81.9 140.1		
+cathedral portal	Cathedral Portal		71C8001C 84 84 96;72CA0026 108 132 96;73C80024 108 84 96		
+cave door key	Cave Door Key				Hoogan
+cave penguin egg	Cave Penguin Egg	Cave Penguin			
+cavernous olthoi chasm	Cavernous Olthoi Chasm		00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=018A01D0 139.2 -124.6 -12;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+celestial hand commendation ribbon	Celestial Hand Commendation Ribbon				Alderic;Aurellia du Cinghalle;Commendations Officer;Dark Reshan;Eccai Marinni;Edweena
+celestial hand letter of introduction	Celestial Hand Letter of Introduction				Candrus Steady-Hand
+celestial hand supplies	Celestial Hand Supplies		400C0023 108.3 70.5 0.1		
+celestial hand supply cage key	Celestial Hand Supply Cage Key	Master Soldier			
+celestial hand trade token	Celestial Hand Trade Token				Alderic;Aurellia du Cinghalle;Commendations Officer;Dark Reshan;Eccai Marinni;Edweena
+cell key	Cell Key	Heavy Drudge Prowler			
+cellar key	Cellar Key		76E901C2 156.2 280.3 94.8		
+cestus	Cestus	Undead Curator;Undead Miner			
+champion of sanamar token	Champion of Sanamar Token				Grand Knight
+champion of silyun token	Champion of Silyun Token				Grand Mother
+channeled tanada medallion	Channeled Tanada Medallion				Diyas al-Yat
+chapterhouse chamberlain's key	Chapterhouse Chamberlain's Key	Whispering Blade Chamberlain			
+charred falatacot journal	Charred Falatacot Journal		C4F203F9 166.8 212.5 -9.9		
+chicken	Chicken		0007013A 55.1 -165 0.7		
+chilled key	Chilled Key	Burning Sands Guardian			
+chilling ebony staff	Chilling Ebony Staff	Orisis			
+chipped message shard	Chipped Message Shard		58700113 27.4 -45.9 -11.1		
+chittick	Chittick		00070159 78.4 -115.1 1.4		
+chorizite pillar	Chorizite Pillar		58730102 16.5 -85 0;5873010A 26.9 -74.8 0;5873010D 28.2 -100 0;5872011E 16.1 -126.3 0;5872011E 23.9 -126.3 0;5872011F 16.1 -140 0;58700168 196 -103.1 -12;58700168 196 -97 -12;5870018B 217.3 -76.1 -12;587101FE 176.1 -20 0;587101FE 183.9 -20 0;587101FF 176.1 -30 0		
+ciandra's stone infuser instructions	Ciandra's Stone Infuser Instructions				Ciandra, Arcanum Alchemist
+circle of raven might	Circle of Raven Might	Archon Greis			
+claude the archmage	Claude the Archmage		11350100 15.1 83.4 71.7		
+claw of the hopeslayer	Claw of the Hopeslayer	Shade of Bael'Zharon			
+club	Club	Drudge Lurker;Drudge Prowler;Drudge Stalker;Tumerok Scout;Withered Banderling Paragon	01C201A2 18.8 -72.7 0.1		
+coat of the zaikhal defender	Coat of the Zaikhal Defender				Jun Sawashima
+coded tanada scroll	Coded Tanada Scroll	Tanada Nanjou Jogensha			
+collegium occultus ring	Collegium Occultus Ring				Roderick
+colosseum coin	Colosseum Coin		A9B2001C 73.6 83.3 97.5;A9B2011A 75 82.5 94;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;DB540105 103.3 128.3 25.6	Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20	Master Arbitrator;Spectral Fountain
+colosseum coin collector	Colosseum Coin Collector		00AF0139 53 -10 0		
+colosseum ticket	Colosseum Ticket				Colosseum Ticket Vendor
+contact instructions	Contact Instructions	Adept of Lightning;Bandit;Bandit Lord;Bandit Mage;Bandit Mana Hunter;Bandit Mana Hunter Boss;Brigand;Cutthroat;Mercenary;Royal Thaumaturge;Sawato Bandit;Sir Bellas			
+contract broker	Contract Broker		33D9001A 88.7 38.2 55.2;7D64001B 81.8 63.6 15.6;A9B40162 114.2 35 94;DA550177 126.4 113.4 20		
+contract for hamud's demise	Contract for Hamud's Demise				Ivory Crafter
+contract for kill: rynthid rare boss	Contract for Kill: Rynthid Rare Boss				Hernd
+copper invader lord helm	Copper Invader Lord Helm	Captain Ramelle			
+copper knight medallion	Copper Knight Medallion	Copper Legion Castellan			
+copper legion door key	Copper Legion Door Key	Copper Legion Doorkeeper			
+copper legion quartermaster's key	Copper Legion Quartermaster's Key	Copper Legion Quartermaster			
+copy of soul hunter's orders	Copy of Soul Hunter's Orders				Hasin Lin
+copy of tanada house of water orders	Copy of Tanada House of Water Orders				Meshenq
+coral's heart	Coral's Heart				Shrine of the Coral's Heart
+corcima castle copper ward portal gem	Corcima Castle Copper Ward Portal Gem	Captain Ramelle;Copper Legion Bodyguard			
+corcima castle gold ward portal gem	Corcima Castle Gold Ward Portal Gem	Captain Aurachon;Gold Legion Bodyguard			
+corcima castle platinum ward portal gem	Corcima Castle Platinum Ward Portal Gem	Captain Balanchi;Platinum Legion Bodyguard			
+corcima castle silver ward portal gem	Corcima Castle Silver Ward Portal Gem	Captain Argenne;Silver Legion Bodyguard			
+corpse	Corpse		5E450212 31.2 -151.2 -6;5E450215 30.4 -157.4 -6;5E450217 30.7 -164.1 -6;001C02C3 270.5 -521.3 30;001D01C6 20.7 -580.9 12;F9300124 69.7 159.4 38.4;F930018D -21.3 148.5 50.4;F93001CE 24.5 133.9 50.4;76E901C2 156.2 280.3 94.8		
+corrupted amber shard	Corrupted Amber Shard	A'nekshen Corrupt Storm Reaver;A'nekshen Corrupt Thorn Reaver;A'nekshen Storm Corruptor;A'nekshen Thorn Corruptor;Corrupted Guardian Wisp;Corrupted War Gromnie;Corrupting Thorn Gromnie			
+corrupted amber: girth of the corrupted soul.	Corrupted Amber: Girth of the Corrupted Soul.				Vvermurgor
+corrupted flame	Corrupted Flame	Corrupted Conflagration	57540131 0 -50 0.1;57540134 0 -60 0.1;5754013C 0 -80 0.1		
+corrupted harbinger blood	Corrupted Harbinger Blood	Harbinger			
+corrupted mana shard	Corrupted Mana Shard				Corrupted Mana Shard
+corrupted spectral page	Corrupted Spectral Page	Hovoros the Shadowed			
+coruscating olthoi scent gland	Coruscating Olthoi Scent Gland	Paradox-touched Olthoi Eviscerator;Paradox-touched Olthoi Lacerator;Paradox-touched Olthoi Lancer;Paradox-touched Olthoi Noble;Paradox-touched Olthoi Ripper;Paradox-touched Olthoi Sentinel;Paradox-touched Olthoi Slasher;Paradox-touched Olthoi Swarm Eviscerator;Paradox-touched Olthoi Ward Guardian;Paradox-touched Olthoi Warrior			
+count dardante's notes	Count Dardante's Notes		004805E0 149.9 -47.2 30	Count Dardante's Chest=004805E0 149.9 -47.2 30	
+cove apple wine	Cove Apple Wine		01180107 171.3 -21 -24	Wine Chest=01180107 171.3 -21 -24	
+cragstone	Cragstone		00070130 55.1 -30 3		
+crate of fake niffis pearls	Crate of Fake Niffis Pearls	Gronk the Hammer			
+creed	Creed		48230100 154.8 10.4 130		
+crest of kings	Crest of Kings				Aurutis
+crimson key	Crimson Key	Aun Siminua			
+crimson night gem setting	Crimson Night Gem Setting				Maqudh al Nishadina
+crimson scarab	Crimson Scarab	Bah'Ktar			
+crown of bone	Crown of Bone	Baron Nuvillus			
+crumpled note	Crumpled Note		01990157 93.3 -105.4 -5		
+crypt of adhorix portal gem	Crypt of Adhorix Portal Gem	Eternal Harvester			
+crystal	Crystal		87040100 116.3 -141.1 -180;87040100 119.2 -137 -180;87040100 123 -140.3 -180;00C7010B 1.8 -65.6 -24;00C70112 1.8 -95.3 -24;00C70128 84.8 -2 -24;5861013A 56 -4.9 3.1;5861013A 61.6 -0.3 3.1;5861013B 61 -10.3 3.1;326C0010 45 171.8 304.1;326C0013 65.6 49.7 300.1;326C001F 87.1 160 304.1;326B000A 43.9 39.5 296.5;326B0024 101.5 88.9 301;326B0029 135.4 1 300.1;326A002A 134.1 47.5 295.9;326A003E 182.8 125.6 302.5;00070154 84.8 -35 0.7		
+crystal of acidic elemental essence	Crystal of Acidic Elemental Essence	Caustic			
+crystal of electric elemental essence	Crystal of Electric Elemental Essence	Synnast			
+crystal of fiery elemental essence	Crystal of Fiery Elemental Essence	Hyem;Inferno			
+crystal shard	Crystal Shard	Crystal of the Dark Isle			
+crystalline shard	Crystalline Shard	Corroding Crystalline Wisp;Crystalline Wisp;Incalescent Crystalline Wisp;Intense Corroding Crystalline Wisp;Intense Incalescent Crystalline Wisp;Intense Shivering Crystalline Wisp;Intense Voltaic Crystalline Wisp;Shivering Crystalline Wisp;Voltaic Crystalline Wisp			
+crystallized essence of artifice	Crystallized Essence of Artifice	Essence of Artifice			
+crystallized essence of enchantment	Crystallized Essence of Enchantment	Essence of Enchantment			
+crystallized essence of strife	Crystallized Essence of Strife	Essence of Strife			
+crystallized essence of verdancy	Crystallized Essence of Verdancy	Essence of Verdancy			
+cull the drudges	Cull the Drudges				Jarvis Hammerstone
+dagger	Dagger	Tumerok Scout			
+daimyo idah's tattered mask	Daimyo Idah's Tattered Mask	Daimyo Idah			
+daimyo nobanuga's shattered helm	Daimyo Nobanuga's Shattered Helm	Daimyo Nobanuga			
+damaged celestial hand commendation ribbon	Damaged Celestial Hand Commendation Ribbon				Corpse of Celestial Hand Agent
+damaged eldrytch web commendation ribbon	Damaged Eldrytch Web Commendation Ribbon				Corpse of Eldrytch Web Agent
+damaged radiant blood commendation ribbon	Damaged Radiant Blood Commendation Ribbon				Corpse of Radiant Blood Agent
+damaged shadow stone	Damaged Shadow Stone		00470107 63.5 -189.2 -30;00470326 22.3 -100.2 -5		
+damaged stone infuser	Damaged Stone Infuser	Atlan's Crafting Golem			
+damaged yalaini tome	Damaged Yalaini Tome		F81E048E 74.8 93.2 -31.5		
+danby's outpost	Danby's Outpost		0007015D 84.9 -160.1 3		
+dardante's keep key	Dardante's Keep Key	Doorkeeper Knight			
+dark apostate shard	Dark Apostate Shard	Apostate Nexus Master			
+dark monolith	Dark Monolith				Dark Monolith
+dark monolith caverns	Dark Monolith Caverns	Apostate Virindi Aggressor;Raven Augur;Raven Conscript;Raven Hunter;Renegade Virindi;Virindi Adjudicator;Virindi Consul;Virindi Desecrator;Virindi Subjugator			
+dark towers	Dark Towers		00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=018A01D0 139.2 -124.6 -12;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+dark tusker paw	Dark Tusker Paw	Mudmouth			
+dark tusker shrine	Dark Tusker Shrine		EA6C0159 191.6 151 -11.2;EA6C015A 198.5 148 -11.2		
+darling's collar	Darling's Collar	Darling			Xsao Lann
+dazzling shard	Dazzling Shard	Dazzling Crystal			
+deadly chorizite arrow	Deadly Chorizite Arrow	Bandit Mana Hunter Boss;Thug			
+decaying zombie brain portion	Decaying Zombie Brain Portion	Dark Guardian;Lich Oppressor;Old Zombie;Shambling Adherent			
+deck of eyes	Deck of Eyes				Jester
+deck of hands	Deck of Hands				Jester
+decorated falatacot medallion	Decorated Falatacot Medallion	Abbess Kivit			
+degel parson the scrivener	Degel Parson the Scrivener		CE95013A 153.1 64.7 23		
+delicate bloodstone wand	Delicate Bloodstone Wand				Sir Donovan
+delicate desert flower	Delicate Desert Flower	Sath'tik Eyestalk;Sath'tik Tendril;Sath'tik Tentacle			
+dericost ruin key	Dericost Ruin Key		015F018D 73.5 -86.7 -30		
+dericost tome	Dericost Tome		015F0110 7.1 -18.3 -30		
+dericost vault key	Dericost Vault Key	Ruschk Sadist Warchief			
+deru avatar's gem	Deru Avatar's Gem				Avatar of the Deru
+desert flower	Desert Flower		8766000B 34.6 56.9 65.3;8766000C 37.7 95.4 52.3;8766001A 83.7 26.8 52.3;8765000B 24.4 55 52.3;8765000E 36.8 121 52.3;87650012 60.4 42.1 52.3;8866000C 46 90.7 64.3;88660014 58.1 85.2 64.3;8866001B 88.4 67 64.3;8764000B 40.9 69.4 52.4;87640015 68 113.7 52.3;8764001A 74.9 39.5 52.4;8964000C 41.1 76.4 53.7;8964001B 75.8 49.7 53.7;8964001E 73.2 122.2 44.1;89660013 48.9 66.7 52.3;89660017 48.8 151 52.3;8966001B 93 49 64.3;88640013 69.2 56.5 49.2;88640022 119.9 29.8 67.3;88640023 111.9 71.8 67.3;8965000D 45.9 113.7 18.6;8965001D 82.8 105.2 56.3;8965001F 78.3 148.4 56.3		
+desolation sea invasion key	Desolation Sea Invasion Key	Blighted Desolation Moarsman			
+devastator tusk	Devastator Tusk	Devastator			
+diplomatic message from harlune	Diplomatic Message from Harlune				Roderick
+dire champion token	Dire Champion Token	Dire Champion Golem;Dire Champion Skeleton			
+directives	Directives		5E450224 41.3 -164.1 -6	Corpse=5E450224 41.3 -164.1 -6	Meshenq
+direlands mine commander's gem	Direlands Mine Commander's Gem	Direlands Mine Commander			
+discus	Discus	Mite Warrior Princess;Mite Warrior Queen			
+disgusting sea invasion key	Disgusting Sea Invasion Key	Blighted Disgusting Moarsman			
+dispatch to captain argenne	Dispatch to Captain Argenne	Captain Argenne			
+dispatch to captain aurachon	Dispatch to Captain Aurachon	Captain Aurachon			
+dispatch to captain balanchi	Dispatch to Captain Balanchi	Captain Balanchi			
+dispatch to captain ramelle	Dispatch to Captain Ramelle	Captain Ramelle			
+dispatch to general corcima	Dispatch to General Corcima	General Corcima			
+distillery ambrosia	Distillery Ambrosia		0164010C 100.1 -27.8 -54	Chest=0164010C 100.1 -27.8 -54	
+diviner pheraion's key	Diviner Pheraion's Key	Diviner Pheraion			
+djusufa bint huqis the jeweler	Djusufa bint Huqis the Jeweler		8090011C 52.7 112.9 124		
+dojiro sangi's ring	Dojiro Sangi's Ring				Dojiro Sangi
+doll	Doll		00070136 58.3 -115.1 0.7		
+donnarion's key	Donnarion's Key	Captain Donnarion			
+door key	Door Key	Barrel;Bottle;Cultist High Priest;Frozen Wight;Frozen Wight Captain;Frozen Wight Sorcerer;Gumdrop;Keg;Quaron;Simulacrum Shifter;Uber Penguin			Quaron
+dream beacon	Dream Beacon		9667000A 27.7 43 16.9;9667000A 29.4 47.2 17.1;9667000A 35.9 40.6 15.5		
+drudge	Drudge		0007011F 35 -84.9 0.7		
+drudge fort blueprints	Drudge Fort Blueprints	Drudge Biter			
+drugged meat	Drugged Meat				Colton Reeyan
+dryreach	Dryreach		00070151 84.9 -10 3		
+dull dagger	Dull Dagger		013B010C 127.2 -13 -78	Large Chest=013B010C 127.2 -13 -78	
+east armory key	East Armory Key	East Armory Captain			
+east gate harmonic crystal	East Gate Harmonic Crystal	Virindi Artificer			
+east temple key	East Temple Key	Patrician Phaerix			
+eastern gate key	Eastern Gate Key		2D6B02E8 164.3 167.9 38.4		
+eastern temple tablet	Eastern Temple Tablet		004D044B 86 2.8 -17.9;004D044B 89.9 2.8 -17.9;004D044B 93.8 2.8 -17.9		
+eastern vault key	Eastern Vault Key	Vault Mistress Shilaanis Ri			
+eastern vault notes	Eastern Vault Notes				Shan Zhen
+eastham	Eastham		00070152 84.9 -20 3		
+eastwatch	Eastwatch		0007015E 84.9 -170 3		
+eater	Eater		0007012F 55.1 -25 0.7		
+eight of eyes	Eight of Eyes	DeathTail			Jester
+eight of hands	Eight of Hands	DeathTail			Jester
+elder spirits seal fragment	Elder Spirits Seal Fragment				Melaverre
+eldrytch web commendation ribbon	Eldrytch Web Commendation Ribbon				Aisley Swiftfoot;Commendations Officer;Fort Commander;Garain di Spesi;Jonathan
+eldrytch web letter of introduction	Eldrytch Web Letter of Introduction				Kousu Temo
+eldrytch web supplies	Eldrytch Web Supplies		3C0D000A 40.4 30.5 0.1		
+eldrytch web supply cage key	Eldrytch Web Supply Cage Key	Master Soldier			
+eldrytch web trade token	Eldrytch Web Trade Token				Aisley Swiftfoot;Commendations Officer;Fort Commander;Garain di Spesi;Jonathan;Promotions Officer
+elemental	Elemental		00070159 75.1 -115.1 0.7		
+elemental talisman	Elemental Talisman		00ED026D 360.2 -187.8 -12		
+eleonora's heart	Eleonora's Heart		02EB0112 80.1 -227.3 -35		
+eleonora's note	Eleonora's Note		02EB0121 50 -27.5 -30		
+elysa's courage	Elysa's Courage		D59A0039 181.4 5.1 371.9		
+elysa's determination	Elysa's Determination		01E904A7 130 -70 6		
+elysa's hope	Elysa's Hope		979A000F 26.4 166.8 38.1		
+elysa's resolve	Elysa's Resolve		01E90105 73 -158.7 -18		
+embossed ashen key	Embossed Ashen Key	Lady Aerfalle			
+emerald door key	Emerald Door Key	Spectral Emerald Gatekeeper			
+empowered amber: pauldrons of life	Empowered Amber: Pauldrons of Life				Kervim'telek;Vvermurgor
+empowered amber: sollerets of life	Empowered Amber: Sollerets of Life				Kervim'telek;Vvermurgor
+empowered empyrean robe	Empowered Empyrean Robe				Collector Golem
+empowered helm of the perfect light	Empowered Helm of the Perfect Light				Emissary of Asheron
+empowered k'nath core	Empowered K'nath Core				Strange Pillar
+empowered robe of the perfect light	Empowered Robe of the Perfect Light				Lady Daenerah
+empty dye pot	Empty Dye Pot		43F0003C 183.3 87.5 98		
+empty skin	Empty Skin	General Tarkaris			
+empyrean notebook	Empyrean Notebook		006E0387 212.3 -53.5 -17.9		
+empyrean portalspace stabilizer	Empyrean Portalspace Stabilizer				Emissary of Asheron
+empyrean spherule	Empyrean Spherule				Asheron;Emissary of Asheron
+empyrean sun stone	Empyrean Sun Stone		0188010B 30.7 -95.6 -24;0188010B 31.3 -98.7 -24;0188010C 41.5 -91.6 -24		
+enameled falatacot medallion	Enameled Falatacot Medallion	Abbess Tir'Livik			
+enchanted bone fragment	Enchanted Bone Fragment	Dark Guardian;Lich Oppressor;Old Zombie;Shambling Adherent			
+enchanted decanter	Enchanted Decanter		545B0100 -2.1 -29.5 0;545B0100 1.8 -28.4 0;545B0101 -1.4 -36.5 0		
+enchanted mana stone	Enchanted Mana Stone				Cara the Apprentice
+enchanted seedling	Enchanted Seedling		31500270 138.1 126.8 -65.3		
+energy infused rock	Energy Infused Rock		7E030860 407.4 -9.4 6.1;7E030860 409.2 -12.1 6.1;7E030860 410.1 -7.5 6.1		
+energy scintilla	Energy Scintilla		575E0154 49.6 -139.6 -41.8;57610154 49.6 -139.6 -41.8		
+engorged bloodstone shard	Engorged Bloodstone Shard	Engorged Bloodstone			
+engorged eater jaw	Engorged Eater Jaw	Engorged Eater			
+engraved a'nekshay bracers	Engraved A'nekshay Bracers	Bak'tshay;Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Slave;Bak'tshay Soldier;Guardian Armoredillo;Reedshark Hunter;Reedshark Seeker;Tamed Armoredillo;Tamed Reaper;War Armoredillo			
+engraved ashen key	Engraved Ashen Key	Lord Rytheran			
+engraved falatacot medallion	Engraved Falatacot Medallion	Matriarch Vik'Liri Di			
+enhanced black fire atlan stone	Enhanced Black Fire Atlan Stone		B5F00111 140.1 -96.7 -81.2	Lady of Aerlinthe's Embossed Chest=B5F00111 140.1 -96.7 -81.2	
+enlightened master's medallion	Enlightened Master's Medallion	Enlightened Master			
+enlightenment and rebirth	Enlightenment and Rebirth		596B012E 15.5 -116.7 6		
+entemarre's head	Entemarre's Head	Baron Entemarre			
+entryway key	Entryway Key	Gurog Soldier			
+esper mine commander's gem	Esper Mine Commander's Gem	Esper Mine Commander			
+essence lock	Essence Lock		2E6C0001 18.8 22 56.2;2D6B0143 111 174 -3.6;2D6B016E 141 194 -3.6;2D6B0181 141 144 -3.6		
+essence of conformity	Essence of Conformity	Individuality			
+essence of dravann	Essence of Dravann	Dravann			
+essence of loyalty	Essence of Loyalty	Disobedience			
+essence of order	Essence of Order	Chaos			
+essence of selflessness	Essence of Selflessness	Avarice			
+essence of stasis	Essence of Stasis	Change			
+eviscerator pincer	Eviscerator Pincer	Olthoi Eviscerator			
+excavation master's message shard	Excavation Master's Message Shard	Apostate Excavation Master			
+execution log of strathelar modification	Execution Log of Strathelar Modification		01EE0628 100.9 -200 42		
+experimental shadow stone	Experimental Shadow Stone		0073015F 50 -280 -71		
+explorer finesse weapons gem	Explorer Finesse Weapons Gem		90580130 59.2 58.9 0.5;937F0101 152.2 82.3 34.4;B470014F 128.5 76.2 42.6;C88C0144 19.2 148.4 22.9;E53E0103 85.8 5.7 120.6		
+explorer heavy weapons gem	Explorer Heavy Weapons Gem		90580130 58.7 59.5 0.5;937F0101 152.6 81.6 34.4;B470014F 129 76.3 42.6;C88C0144 19.6 148.7 22.9;E53E0103 86.3 5.7 120.6		
+explorer light weapons gem	Explorer Light Weapons Gem		90580130 59.6 58.3 0.5;937F0101 152 83 34.4;B470014F 128 76.2 42.6;C88C0144 18.8 148 22.9;E53E0103 85.3 5.7 120.6		
+exquisite atlatl handle	Exquisite Atlatl Handle				Havala bint Mylos
+exquisite bone handle	Exquisite Bone Handle				Yuan Hanzu
+extra large tainted egg	Extra Large Tainted Egg		0F330013 64 60 5	Coral Encrusted Chest=0F330013 64 60 5	
+eye of t'thuun	Eye of T'thuun				Shrine of the Eye of T'thuun
+eyeslayer (giant)	Eyeslayer (Giant)				Ivory Crafter
+eyeslayer (huge)	Eyeslayer (Huge)				Ivory Crafter
+eyeslayer (large)	Eyeslayer (Large)				Ivory Crafter
+facility hub	Facility Hub		00070135 55.1 -99.9 3		
+facility hub portal gem	Facility Hub Portal Gem				Celcynd the Dour;Dai Ya the Scholar;Flinrala Ryndmad;Jilsaya bint Dah;Jonathan;Lord Aleval
+faintly glowing data crystal	Faintly Glowing Data Crystal				An Empyrean device
+fake niffis pearl	Fake Niffis Pearl				Shanrek the Forger
+falatacot blood prophetess trinket	Falatacot Blood Prophetess Trinket	Falatacot Blood Prophetess			
+falatacot chest key	Falatacot Chest Key	Shadow Aspect of Grael			
+falatacot tome	Falatacot Tome		00870413 109.9 -130.2 13		
+falatacot vault key	Falatacot Vault Key	Count Dardante			
+farelaith's untranslated journal	Farelaith's Untranslated Journal				Shade of Farelaith
+farmer's basement portal gem	Farmer's Basement Portal Gem				Farmer Ar'Oyd
+female tusker tusk	Female Tusker Tusk	Female Tusker			
+fertilized fly trap	Fertilized Fly Trap				Dionaea
+fertilized pitcher plant	Fertilized Pitcher Plant				Sara Sen
+fertilized sundew	Fertilized Sundew				Drozer
+festival stone	Festival Stone		0E340000 183.8 156 33.7;277A0000 185.5 184 380;480F0000 131.8 173 120;60D60000 39 32.1 178;79650000 156 60 50;7F7F0000 11 30.8 60;90D10000 112.2 30.8 277.9;937B0000 84 12 60		
+final gate key	Final Gate Key				Freed Temple Exarch
+finding imprinting motes	Finding Imprinting Motes				Golem Constructor
+fine atlatl handle	Fine Atlatl Handle				Havala bint Mylos
+fine bone handle	Fine Bone Handle				Yuan Hanzu
+fine leather scraps	Fine Leather Scraps		3BE70101 44.5 51.2 -0.3	Leatherworking Supplies=3BE70101 44.5 51.2 -0.3	
+fine metal scraps	Fine Metal Scraps		3BE70101 44.7 57.5 -0.3	Blacksmithing Supplies=3BE70101 44.7 57.5 -0.3	
+finger bone of mishfain	Finger Bone of Mishfain				Shrine of the Finger Bone of Mishfain
+fire	Fire		58600114 20.5 -79.8 0.9;5860011F 16.3 -169.4 0.9;58600126 26.6 -100.2 0.9		
+fire arrow	Fire Arrow	Oversized Banderling Ogre			
+fire spear	Fire Spear	Banderling Rogue			
+first gate key	First Gate Key	Thug Boss			
+first keeper's key	First Keeper's Key	Keeper of the First Door			
+first lieutenant's insignia.	First Lieutenant's Insignia.	First Lieutenant			
+fist of enlightenment	Fist of Enlightenment				Tanada Han-Tu
+fiun	Fiun		0007015C 84.9 -155 0.7		
+fiun crown	Fiun Crown		00EF011D 52.2 -122.3 -42	Lunnum's Chest=00EF011D 52.2 -122.3 -42	
+fiun hatchet	Fiun Hatchet		43EE003F 174.9 164.1 93.4	Chest=43EE003F 174.9 164.1 93.4	
+fiun outpost	Fiun Outpost		0007013B 55.1 -170 3		
+five of eyes	Five of Eyes	DeathTail			Jester
+five of hands	Five of Hands	DeathTail			Jester
+flame	Flame		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0		
+fleet strike gauntlets	Fleet Strike Gauntlets				Tomo Genza
+fleshy lump	Fleshy Lump		0B0C0027 119.3 156 278.6	Fleshy Trove=0B0C0027 119.3 156 278.6	
+floating candle	Floating Candle	Harvest Reaper;Pumpkin Buffer			
+focused splinter of anger	Focused Splinter of Anger				Virindi Delegate
+focused splinter of hatred	Focused Splinter of Hatred				Virindi Delegate
+focused splinter of misery	Focused Splinter of Misery				Virindi Delegate
+folded missive	Folded Missive				Sayuji Jina
+forge vault key	Forge Vault Key	Forge Golem			
+fort tethana	Fort Tethana		0007013E 70 -5.1 3		
+fort tethana portal gem	Fort Tethana Portal Gem	Viamontian Man-at-Arms			
+fortified mana forge key	Fortified Mana Forge Key				Black Ferah;Collector Golem;Emissary of Asheron;Isin Dule;Ler Rhan
+four of eyes	Four of Eyes	DeathTail			Jester
+four of hands	Four of Hands	DeathTail			Jester
+fragment of yaja's arm	Fragment of Yaja's Arm	Yaja the Shepherd			
+freehold	Freehold		00070183 144.9 -80.1 3		
+frozen black crystal	Frozen Black Crystal	Targor			
+frozen present	Frozen Present	Abominable Snowman			
+gabille's encoded notes	Gabille's Encoded Notes	Mistress Gabille			
+garaktar's blood	Garaktar's Blood	Ruschk Chief Garaktar			
+gardener pincer	Gardener Pincer	Olthoi Gardener			
+gargoyle	Gargoyle		8C030375 100 -37 0;8C030376 100 -53 0;8C03037E 96.5 -113.5 0		
+gauntlet coin	Gauntlet Coin				Master of the Gauntlet
+gauntlet ticket vendor	Gauntlet Ticket Vendor		596B0106 110 3.6 0;596B0109 110 -66.4 0;596B0111 120 -146.4 0		
+gauntlet treasure key	Gauntlet Treasure Key				Farmer Ar'Oyd;Master of the Gauntlet
+gear crossbow	Gear Crossbow	Invading Copper Cog Knight;Invading Iron Blade Phalanx;Invading Silver Scope Squire			Ordas Myr
+gear knight core fragment	Gear Knight Core Fragment	Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Copper Cog Guardian;Copper Cog Lesser Lord;Copper Cog Trooper;Gold Gear Guardian;Gold Gear Lesser Lord;Gold Gear Trooper;Iron Blade Guardian;Iron Blade Lesser Lord;Iron Blade Trooper			
+gear shield	Gear Shield				Nurino
+gearknight	Gearknight		00070130 55.1 -35 0.7		
+gem of ardent loyalty	Gem of Ardent Loyalty				Guard Chandler Hammett
+gem of greater luminance	Gem of Greater Luminance		7E640112 108 116.3 15.2;A9B2011A 75 82.5 94;DB540100 105 125 20	Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20	Lohrn;Royal Guard;Sergeant Freng;Sir Unell bin Rakke;Slubbley
+gem of harbinger's acid barrier	Gem of Harbinger's Acid Barrier				Emissary of Asheron;Issk
+gem of harbinger's frost barrier	Gem of Harbinger's Frost Barrier				Emissary of Asheron;Issk
+gem of stillness	Gem of Stillness				Behdo Yii
+geowulf's journal	Geowulf's Journal		00F00186 47 -59.3 12;00F00368 89.9 -82.2 24;00F0048A 36.7 -139 48		
+geowulf's wedding ring	Geowulf's Wedding Ring		00F0048A 38.8 -136.4 48		
+geraine's blackened heart	Geraine's Blackened Heart	Geraine			
+geraine's crushed heart	Geraine's Crushed Heart	Geraine			
+geraine's decaying heart	Geraine's Decaying Heart	Geraine			
+geraine's halved heart	Geraine's Halved Heart	Geraine			
+geraine's punctured heart	Geraine's Punctured Heart	Geraine			
+geraine's rotting heart	Geraine's Rotting Heart	Geraine			
+geraine's still beating heart	Geraine's Still Beating Heart	Geraine			
+geraine's tome (1)	Geraine's Tome (1)	Geraine			
+geraine's tome (2)	Geraine's Tome (2)	Geraine			
+geraine's tome (3)	Geraine's Tome (3)	Geraine			
+geraine's tome (4)	Geraine's Tome (4)	Geraine			
+geraine's tome (5)	Geraine's Tome (5)	Geraine			
+geraine's tome (6)	Geraine's Tome (6)	Geraine			
+geraine's tome (7)	Geraine's Tome (7)	Geraine			
+gharu'ndim	Gharu'ndim		00070133 55.1 -70 3.1		
+ghost	Ghost		0007016F 95.1 -81.6 0.7		
+giant aggregate crystalline shard	Giant Aggregate Crystalline Shard	Intense Aggregate Crystalline Wisp			
+giant blessed moarsman's severed head	Giant Blessed Moarsman's Severed Head	Giant Blessed Moarsman			
+giant monouga rib	Giant Monouga Rib	Giant Imprisoned Monouga			
+gladiator diemos statue	Gladiator Diemos Statue				Master Arbitrator
+gladiator diemos token	Gladiator Diemos Token	Gladiator Diemos			
+glenden wood	Glenden Wood		0007012E 55.1 -10 3		
+glenden wood recall orb	Glenden Wood Recall Orb				Londigul Ellic the Armorer
+glorious apple	Glorious Apple		01180107 171.3 -21 -24	Wine Chest=01180107 171.3 -21 -24	
+glowing apostate shard	Glowing Apostate Shard				Emissary of Asheron
+glowing box	Glowing Box		01380466 86.1 -74 18	Chest=01380466 86.1 -74 18	
+glowing data crystal	Glowing Data Crystal				An Empyrean device
+glowing jungle lily	Glowing Jungle Lily	Blessed Moarsman;Large Blessed Moarsman			
+glowing moar gland	Glowing Moar Gland	Ardent Moar;Blessed Moar			
+glyph of alteration	Glyph of Alteration		008B0198 109.1 -212.7 0;008B0198 111.8 -210.7 0;008B0199 106.6 -221.5 0		
+gold aetherium core fragment	Gold Aetherium Core Fragment	Gold Gear Lesser Lord			
+gold invader lord helm	Gold Invader Lord Helm	Captain Aurachon			
+gold key	Gold Key	Matted Drudge Ravener			
+gold knight medallion	Gold Knight Medallion	Gold Legion Castellan			
+gold legion door key	Gold Legion Door Key	Gold Legion Doorkeeper			
+gold legion quartermaster's key	Gold Legion Quartermaster's Key	Gold Legion Quartermaster			
+golden gromnie	Golden Gromnie		61430100 8 2.1 -6		
+golden key	Golden Key				Cara the Apprentice
+golden pumpkin	Golden Pumpkin				Majestic Pumpkin
+goldenback tusker tusk	Goldenback Tusker Tusk	Goldenback Tusker			
+golem	Golem		00070139 55.2 -145 0.7		
+golem hunting: lost city of neftet (level 200+)	Golem Hunting: Lost City of Neftet (Level 200+)				Sir Ibreh bin Kassim
+gonjoku den trade agreement	Gonjoku Den Trade Agreement				Gonjoku Den
+gonjoku den trade proposal	Gonjoku Den Trade Proposal				Anton Sillezi
+gonjoku's mana infusion	Gonjoku's Mana Infusion				Gonjoku Den
+grand casino key	Grand Casino Key				Hermit;Mareeno Donn
+grand mother's medallion	Grand Mother's Medallion				Grand Mother
+grazer bug	Grazer Bug	Viamontian Seeker			
+great cave penguin egg	Great Cave Penguin Egg	Great Cave Penguin			
+great frost tree	Great Frost Tree		4AF2002D 133.9 110.8 44.8		
+greater mukkir slayer stone	Greater Mukkir Slayer Stone				Hoshar ibn Jalaq
+green blood gem fragment	Green Blood Gem Fragment	Blood Golem			
+green mire yari	Green Mire Yari				Hiro Ishigame
+green mire yoroi cuirass	Green Mire Yoroi Cuirass				Hiro Ishigame
+greenspire	Greenspire		00070137 55.1 -130 3		
+grievver	Grievver		00070136 55.2 -124.9 0.7		
+grievver spike	Grievver Spike	Spiked Grievver			
+grimy sea invasion key	Grimy Sea Invasion Key	Blighted Grimy Moarsman			
+gromnie	Gromnie		00070183 144.9 -75.1 1.4		
+gromnus eye	Gromnus Eye	Gromnus Champion			
+guardian soldier's key	Guardian Soldier's Key	Olthoi Hive Guardian			
+guardian warrior's key	Guardian Warrior's Key	Olthoi Hive Guardian			
+guide to chat	Guide to Chat				Wordsmith
+hagrafash tooth necklace	Hagrafash Tooth Necklace				Shrine of Hagrafash's Tooth Necklace
+halmera's encoded notes	Halmera's Encoded Notes	Mistress Halmera			
+hammer of lightning	Hammer of Lightning	Revenant			
+hamud's last testament	Hamud's Last Testament				Hamud ibn Rafik
+hamud's pyreal katar	Hamud's Pyreal Katar				Hamud ibn Rafik
+hand of blightfinger	Hand of Blightfinger	Blightfinger			
+hand of vagurat	Hand of Vagurat		017A0103 0.4 -6.7 -4.9		
+harbinger arm token	Harbinger Arm Token	Harbinger			
+harbinger blood infusion	Harbinger Blood Infusion				Issk
+harbinger's foci	Harbinger's Foci				Emissary of Asheron
+haroush's key	Haroush's Key	Captain Haroush			
+harvester pincer	Harvester Pincer	Olthoi Harvester			
+hastar's essence	Hastar's Essence	Hastar the Misbegotten			
+head of big chief hagra	Head of Big Chief Hagra	Big Chief Hagra			
+head of fazenda terror	Head of Fazenda Terror	Fazenda Terror			
+head of pontifex maegris	Head of Pontifex Maegris	Pontifex Maegris			
+head of rheaga	Head of Rheaga	Hea Rheaga			
+head of the a'mun blight lord	Head of the A'mun Blight Lord	A'mun Blight Lord			
+head of the aerlinthe blight lord	Head of the Aerlinthe Blight Lord	Aerlinthe Blight Lord			
+head of the esper blight lord	Head of the Esper Blight Lord	Esper Blight Lord			
+head of the halaetan blight lord	Head of the Halaetan Blight Lord	Halaetan Blight Lord			
+head of the linvak blight lord	Head of the Linvak Blight Lord	Linvak Blight Lord			
+head of the mukkir scion	Head of the Mukkir Scion	Vargol the Scion			
+head of the obsidian blight lord	Head of the Obsidian Blight Lord	Obsidian Blight Lord			
+head of the white spear	Head of the White Spear	Harrak the White Spear			
+healer	Healer		BE6C0000 74.3 102.8 42;CA540000 17.6 25.8 36;23DA0103 117.1 87.3 2;49F0010B 110.6 84.9 170.1;77DF0102 182.2 60 364;89F40100 25.9 129.5 -0.3;A22B0106 120.8 60.2 134.8;BB920100 10.3 81.9 32		
+healing machine hook	Healing Machine Hook		02DE015A 210.6 -99.8 -35	Old Chest=02DE015A 210.6 -99.8 -35	
+healing machine orb	Healing Machine Orb		03A501BD 14.8 -19.8 -29	Old Chest=03A501BD 14.8 -19.8 -29	
+healing machine pedestal	Healing Machine Pedestal		02D6025B 329.4 -199.8 -12	Old Chest=02D6025B 329.4 -199.8 -12	
+healing machine recipe	Healing Machine Recipe				Scorus
+heart of archmage aigonne	Heart of Archmage Aigonne	Archmage Aigonne			
+hebian-to	Hebian-to		0007017C 130 -55.1 3		
+helm of isin dule	Helm of Isin Dule	Captain Faalx;Dealith;Faurset;Isin Dule's Captain;Isin Dule's Lieutenant;Liantor;Lieutenant Beraxis;Lieutenant Shenza;Lieutenant Yezusthule;Panumbral Soldier;Umbral Soldier			Kiriel Shadowborn
+helm of the simulacra	Helm of the Simulacra	Southern Infiltrator Master			
+helm of tremb'orh	Helm of Tremb'Orh	Tremb'Orh			
+hero of sanamar token	Hero of Sanamar Token				Grand Knight
+hero of silyun token	Hero of Silyun Token				Grand Mother
+high archon kraest's instructions	High Archon Kraest's Instructions	Archon Merille			
+hisham al-evv	Hisham al-Evv		C4B60002 17.3 42.3 318		
+hive eviscerator pincer	Hive Eviscerator Pincer	Olthoi Hive Eviscerator			
+hive splinter	Hive Splinter	Killer Phyntos Hive			
+hive warrior pincer	Hive Warrior Pincer	Olthoi Hive Warrior			
+hiyp the toad's pickaxe	Hiyp the Toad's pickaxe		61490101 97.7 -148.9 -54		
+holcha's head	Holcha's Head	Holcha			
+holiday present	Holiday Present				Holiday Present;Raymond
+hollow minion	Hollow Minion		0007016F 95.1 -75 0.7		
+holtburg	Holtburg		00070131 55.1 -40 3		
+holy symbol	Holy Symbol	High Priest of T'thuun			
+hot coal	Hot Coal	Scold Lump			
+house mhoire cloak	House Mhoire Cloak	Corrupted Pyre Oak;DeathTail;Lady Tairla Mhoire			
+huge monouga rib	Huge Monouga Rib	Huge Imprisoned Monouga			
+huge tainted egg	Huge Tainted Egg		4AF3001B 88 60 5	Coral Encrusted Chest=4AF3001B 88 60 5	
+hulking bunny slippers	Hulking Bunny Slippers				William Witty
+hurnmel the smith	Hurnmel the Smith		482D0104 84.1 137.7 -14.7		
+ice tachi	Ice Tachi	Mosswart Mucker			
+idol	Idol		0007011E 44.9 -65 0.7		
+idol of black crystal	Idol of black Crystal				Altar of the Black Crystal
+idol of the recluse	Idol of the Recluse				El'Yst Maggann;Lingering Spirit of the Recluse
+imbued pyreal mote	Imbued Pyreal Mote	Haisanix the Destroyer;Karkuul the Defiler;Vizidh the Despoiler			
+imprinting mote	Imprinting Mote		02E1010E 166.7 -274.1 -18;02E10119 179.4 -280.8 -18;02E1011D 187.9 -258.9 -18		
+inactive blank golem	Inactive Blank Golem				Golem Constructor
+inanimate zombie butler	Inanimate Zombie Butler				Ungrim the Unpleasant Smelling
+inert mucor	Inert Mucor				Torgluuk, High Shaman of Kor-Gursha
+infused amber shard	Infused Amber Shard	A'nekshen Storm Caller;A'nekshen Storm Reaver;A'nekshen Thorn Dancer;A'nekshen Thorn Reaver;Brier Wasp;Brier Wasp Hive;Brier Wasp Swarm;Emerald Hunting Gromnie;Emerald Thorn Gromnie;Guardian Wisp;NightBrier;Norshuntyr			Aangesilus;Brellegia;Doriathazaar;Kervim'telek;Swift
+ingot	Ingot		585E0123 96.9 -64.5 0;585E0124 95.5 -67.2 0;585E0124 95.8 -73 0		Messenger for The Stranger
+iniquitous fragment	Iniquitous Fragment	Greater Penumbral Horror			
+inner burial chamber portal sending gem	Inner Burial Chamber Portal Sending Gem	Ruschk Crypt Guardian			
+inner chamber key	Inner Chamber Key	Inner Chamber Guardian			
+inner locked gate key	Inner Locked Gate Key	Liantor			
+insatiable eater jaw	Insatiable Eater Jaw	Insatiable Eater			
+inscribed purple gem	Inscribed Purple Gem		01910162 134 -23.1 -60		
+insensate axe	Insensate Axe	Withered Revered Tumerok Shaman			
+insignia badge	Insignia Badge		00330145 749.2 -317.7 -36		
+instructions	Instructions		1A7302B2 64.8 85.4 232.5;1A7302E1 107.2 30.4 232.5;1A7302F4 115.5 38 232.5		Bretself the Translator
+instructions for essence recovery	Instructions for Essence Recovery				Talar the Apprentice
+invitation to the battle burrows	Invitation to the Battle Burrows	Bandit Mage;Elite Zharalim Agent;Mercenary;Raven Augur;Raven Conscript;Thief;Zharalim			
+invoking stone	Invoking Stone	Falatacot Marauder;Falatacot Raider;Moarsman Marauder;Moarsman Raider;Patriarch's Champion;Patriarch's Elite Raider;Patriarch's Executioner;Patriarch's Inquisitor;Sclavus Marauder;Sclavus Raider			
+isin dule's orders	Isin Dule's Orders				Bretself the Translator
+isparian	Isparian		00070136 61.7 -115.1 1.4		
+isparian wand	Isparian Wand				Silencia's Magma Golem
+jack of eyes	Jack of Eyes	DeathTail			Jester
+jack of hands	Jack of Hands	DeathTail			Jester
+jacob's axe	Jacob's Axe	Hard-Headed Skeleton			
+jade medallion of the depths	Jade Medallion of the Depths	Master of the Depths			
+jambiya	Jambiya	Tumerok Scout			
+jester prison key	Jester Prison Key				Jailer;Lord Cynreft Mhoire
+jester's marbles	Jester's Marbles		482E0031 146.7 21.2 68		
+jester's marker	Jester's Marker				Jester's Marker
+jester's token	Jester's Token	Corrupted Dread;Corrupted Pyre Oak;Grave Rat;Lady Tairla Mhoire;Lord Cynreft Mhoire;Pyre Champion;Pyre Minion;Pyre Skeleton;Spectral Dread;Wight;Wight Blade Sorcerer;Wight Captain			Spectral Fountain
+jeweler	Jeweler		F6820000 81.9 28.6 63.4		
+jibril ibn rashid	Jibril ibn Rashid		83880000 40 61.9 86		
+jitte	Jitte	Tumerok Scout			
+joroshi's key	Joroshi's Key	Captain Joroshi			
+journal of a soldier	Journal of a Soldier		76E9018F 102.3 276.3 95.8		Mortified Soldier
+journal of high archon kraest	Journal of High Archon Kraest				Sarkin Killcrane
+journal of maegris	Journal of Maegris	Pontifex Maegris			
+jungle orchid	Jungle Orchid	Controlled Tusker;Restrained Tusker;Virindi Subjugator	F1730001 17.9 16.7 36.9		
+k'nath core	K'nath Core				Jester;Master's Lectern
+kara	Kara		00070181 140 -55.1 3		
+katar	Katar	Tumerok Scout			
+ketnan	Ketnan		F784039F 376.8 530.1 0.4		
+key i	Key I	Troublesome Mite			
+key ii	Key II	Troublesome Mite			
+key iii	Key III	Troublesome Mite			
+key to dardante's chest	Key to Dardante's Chest		0048059E 139.9 -16.2 24		
+key to the chest of darayavaush	Key to the Chest of Darayavaush	Darayavaush the Red			
+key to the crypt of darayavaush	Key to the Crypt of Darayavaush	Caravaush the Chamberlain			
+khayyaban	Khayyaban		00070115 20 -84.9 3		
+kifandal the imbuer	Kifandal the Imbuer		A21E015F 56.1 104.8 639.6		
+kilif zefir sites	Kilif Zefir Sites				Hadiya bint Anan
+king of eyes	King of Eyes	DeathTail			Jester
+king of hands	King of Hands	DeathTail			Jester
+king's crown	King's Crown		EC0F002A 107.8 20.4 235.1;EC0F002A 109.8 30.2 235.1;EC0F002A 111.9 16.1 235.1		
+king's crown infusion	King's Crown Infusion				Jilna Fullgood
+kite shield	Kite Shield	Shadow Captain;Shadow Commander;Tumerok Champion;Tumerok Champion Renegade;Tumerok Savage	6344011F 25.6 -20.6 0.1		
+knife	Knife	Tumerok Scout	01810231 83.6 -130.3 18.1		
+koga hideki	Koga Hideki		B817003F 176.5 165.6 49.9		
+koihoatai fragment	Koihoatai Fragment	Kaihoatai the Monitor			
+kothmox's staff	Kothmox's Staff	Prior Kothmox			
+kryst	Kryst		00070181 144.9 -60 3		
+lab guardian's key	Lab Guardian's Key	Lab Guardian			
+lady aerfalle's charm	Lady Aerfalle's Charm	Lady Aerfalle			
+lady jaera's wand	Lady Jaera's Wand			Lady Jaera's Tomb=01390216 80 -20 -42	
+lady saliane's brand	Lady Saliane's Brand	Lady Saliane			
+lady tairla mhoire's signet ring	Lady Tairla Mhoire's Signet Ring		482E011F 59.6 51.1 -10.8	Sealed Vault=482E011F 59.6 51.1 -10.8	
+lady tairla's ancient emblem of mhoire	Lady Tairla's Ancient Emblem of Mhoire		482E011F 59.6 51.1 -10.8	Sealed Vault=482E011F 59.6 51.1 -10.8	
+large aetherium power core	Large Aetherium Power Core	Gearall the Shield;Kierien the Watcher;Turgos the Hunter;Warmaster Lurgiss			
+large aggregate crystalline shard	Large Aggregate Crystalline Shard	Intense Aggregate Crystalline Wisp			
+large bag of food	Large Bag of Food	Drudge Caretaker			
+large corrupted mana shard	Large Corrupted Mana Shard				Large Corrupted Mana Shard
+large gold aetherium core fragment	Large Gold Aetherium Core Fragment	Gold Gear Lesser Lord			
+large monouga rib	Large Monouga Rib	Large Imprisoned Monouga			
+large tainted egg	Large Tainted Egg		41DD0013 64 60 5	Coral Encrusted Chest=41DD0013 64 60 5	
+large tome	Large Tome	Lord Kastellar	57560198 209.8 -73.5 1.1;56520195 82.1 -57.9 -83.9;8B0303DA 153.3 -106.5 -29.9;8B0402E4 72.1 -45.5 1		
+last known location of muldaveus	Last Known Location of Muldaveus				Mancanza the Wanderer
+lavus	Lavus		01FE0116 13.4 2.6 -24	Old Chest=01FE0116 13.4 2.6 -24	
+laylana's love letter	Laylana's Love Letter				Laylana
+leather cap	Leather Cap		03630153 12.8 -40.3 0.7;03640153 12.8 -40.3 0.7;03650153 12.8 -40.3 0.7;03660153 12.8 -40.3 0.7;03670153 12.8 -40.3 0.7;03680153 12.8 -40.3 0.7;720201B6 22.2 -40.2 0.7;720301B6 22.2 -40.2 0.7		
+leather gauntlets	Leather Gauntlets	Acolyte Herren;Filinuvekta Hieromancer;Fledgling;Lord Winstead;Olthoi Soldier;Shroud Cabal Forager;Shroud Cabal Ley-Leech;Shroud Cabal Node-Leech	0363014D 8.4 -21.1 0;0364014D 8.4 -21.1 0;0365014D 8.4 -21.1 0;0366014D 8.4 -21.1 0;0367014D 8.4 -21.1 0;0368014D 8.4 -21.1 0;720201B0 18.4 -21.1 0;720301B0 18.4 -21.1 0		
+leather leggings	Leather Leggings	Acolyte Herren;Assassin;Celestial Hand Scout;Commander Jin Zo;Eldrytch Web Scout;Escaped Thief;Fledgling;Radiant Blood Scout;Shroud Cabal Forager;Underminer;Underminer Leader;Whispering Blade Chamberlain	03630153 7.8 -41.7 0;03640153 8.1 -41.4 0;03650153 8.1 -41.1 0.1;03660153 8 -41.2 0;03670153 7.8 -41.3 0;03680153 8.5 -40.9 0;720201B6 17.8 -41.7 -0;720301B6 17.8 -41.7 -0		
+leatherworking chest key	Leatherworking Chest Key	Ruschk Camp Leader			
+legendary key	Legendary Key	Geraine;Izexi;Kul Bronzegear;Master Bloodstone;Sclavus Sentinel;Shikken Moriyaki;Spectral Nanjou Master;Spectral Nanjou Zaikan;Tanada Nanjou Jogensha	6651011D 11.6 -13.3 24.9;6651011D 11.6 -6.8 24.9;595201F2 29.9 -129.4 0.1;7E030847 397.6 -16.2 6.2;7E030847 400.8 -19.4 6.2;7E030847 403.9 -22.2 6.2;5652010F 76.8 -23.2 -100;5652010F 76.8 -16.7 -100;5652010F 83.3 -23.2 -100;59540132 26.8 -13.1 -42;59540132 26.9 -6.8 -42;59540132 33.2 -13.2 -42;F93B012A 209.3 183.1 -118;F93B012A 214.3 188.2 -118;F93B012A 214.4 178 -118		Adrenkus;Amethyst Annex;Aspect of Avarice;Commander Presk;Freed Temple Exarch;Grularr Wa'ydo
+legionary pincer	Legionary Pincer	Olthoi Legionary			
+lesser mukkir slayer stone	Lesser Mukkir Slayer Stone				Lamorda Loschi
+letter from mouf	Letter from Mouf				Mouf
+letter from mouf and uber p	Letter from Mouf and Uber P				Uber P
+letter from uber p	Letter from Uber P				Uber P
+letter to bretself the translator	Letter to Bretself the Translator				Bretself the Translator
+letter to celcynd	Letter to Celcynd		01650144 19.9 -36.3 0	Chest=01650144 19.9 -36.3 0	
+letter to commander jin zo	Letter to Commander Jin Zo	Commander Jin Zo			
+letter to may'ad ibn ibsar, from larinne kerendova	Letter to May'ad ibn Ibsar, from Larinne Kerendova				Larinne Kerendova
+letter to nen ai, from larinne kerendova	Letter to Nen Ai, from Larinne Kerendova				Larinne Kerendova
+letter to renald the eldest, from larinne kerendova	Letter to Renald the Eldest, from Larinne Kerendova				Larinne Kerendova
+letter to turien di furza, from larinne kerendova	Letter to Turien Di Furza, from Larinne Kerendova				Larinne Kerendova
+ley leech's medallion	Ley Leech's Medallion	Shroud Cabal Ley-Leech			
+ley line	Ley Line		C4F20128 194.6 218.2 -51.1		
+ley-leech's orders	Ley-Leech's Orders	Shroud Cabal Ley-Leech			
+life infused nightbloom	Life Infused Nightbloom				Blossoming Nightbloom
+life-attuned shadowfire stone	Life-attuned Shadowfire Stone				Shade of Farelaith
+lifeless knuckles	Lifeless Knuckles	Withered Banderling Hierophant			
+lightning cloud	Lightning Cloud				Mysterious Portal
+lilitha's broken bow	Lilitha's Broken Bow		01C60111 22 -53.2 -5.9		
+lintareal	Lintareal		21700031 154.5 4 178		
+linvak tukal	Linvak Tukal		0007015C 84.9 -150.1 3		
+list of deliveries	List of Deliveries				Raymond
+lo raen's list of tasks	Lo Raen's List of Tasks				Lo Raen
+lo shoen's rat bait	Lo Shoen's Rat Bait				Lo Shoen's Pack
+locked door	Locked Door		00B6010B 30 -44.5 -11.9;00B6010E 30 -194.9 -12;00B60111 30 -334.9 -12;00AF015D 200 -54.9 0;00AF0166 290 -54.9 0;00AF016F 380 -54.9 0		
+locked gate key	Locked Gate Key	Fanatical Mukkir Ward Guardian			
+lorca sammel's gauntlets	Lorca Sammel's Gauntlets				Lorca Sammel
+lorca sammel's necklace	Lorca Sammel's Necklace		02DD010B 10.2 -40.9 -18	Chest=02DD010B 10.2 -40.9 -18	
+lord grymar's ancient emblem of mhoire	Lord Grymar's Ancient Emblem of Mhoire		472C001D 75.5 108.8 6	Burnt and Twisted Stump=472C001D 75.5 108.8 6	
+lord hendrel's brand	Lord Hendrel's Brand	Lord Hendrel			
+lord marsan's log book	Lord Marsan's Log Book		2A940016 53.3 132.3 30		
+lord trimere's brand	Lord Trimere's Brand	Lord Trimere			
+lore of the dark spiral	Lore of the Dark Spiral		00CF0101 147.2 -26.2 -71.9		
+lou ka's katar	Lou Ka's Katar		01B70156 11.9 1.7 -11.9		
+lou ka's trident	Lou Ka's Trident		01B70100 -1.9 -18.1 -24		
+low-stakes gambling token	Low-Stakes Gambling Token				Collector
+lower catacomb prison key	Lower Catacomb Prison Key	Falatacot Prison Warden			
+lubziklan al-luq trade agreement	Lubziklan al-Luq Trade Agreement				Lubziklan al-Luq
+lubziklan al-luq trade proposal	Lubziklan al-Luq Trade Proposal				Anton Sillezi
+lucky gold letter	Lucky Gold Letter	Altered Drudge;Augmented Drudge;Banderling Berserker;Black Phyntos Wasp;Blighted Disgusting Moarsman;Blockade Guard;Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Burun Ruuk Adherent;Burun Ruuk Ruffian;Captain Iacollia Dimari			
+lugian	Lugian		00070131 65 -44.9 0.7		
+lugian axe	Lugian Axe	Guardian of Linvak Tukal;Hea Tnakarea;Kerthump the Ear Taker;Tiatus Smithy;Tukora Commander;Tukora Lieutenant;Watcher's Guard	1203000C 37.8 80.6 1.1;12030015 51.8 106.3 1.1;1203001B 79.4 55.1 1.2		
+lugian scepter	Lugian Scepter	Master of the Hunt			
+lugian warlord's scepter	Lugian Warlord's Scepter	Singular Lugian Warlord			
+luminance, and the paths of the empyrean	Luminance, and the Paths of the Empyrean				Nalicana
+luminous amber of the 10th tier paragon	Luminous Amber of the 10th Tier Paragon				Summercrown
+luminous amber of the 11th tier paragon	Luminous Amber of the 11th Tier Paragon				Summercrown
+luminous amber of the 12th tier paragon	Luminous Amber of the 12th Tier Paragon				Summercrown
+luminous amber of the 13th tier paragon	Luminous Amber of the 13th Tier Paragon				Summercrown
+luminous amber of the 15th tier paragon	Luminous Amber of the 15th Tier Paragon				Summercrown
+luminous amber of the 16th tier paragon	Luminous Amber of the 16th Tier Paragon				Summercrown
+luminous amber of the 17th tier paragon	Luminous Amber of the 17th Tier Paragon				Summercrown
+luminous amber of the 18th tier paragon	Luminous Amber of the 18th Tier Paragon				Summercrown
+luminous amber of the 1st tier paragon	Luminous Amber of the 1st Tier Paragon				Summercrown
+luminous amber of the 20th tier paragon	Luminous Amber of the 20th Tier Paragon				Summercrown
+luminous amber of the 21st tier paragon	Luminous Amber of the 21st Tier Paragon				Summercrown
+luminous amber of the 22nd tier paragon	Luminous Amber of the 22nd Tier Paragon				Summercrown
+luminous amber of the 23rd tier paragon	Luminous Amber of the 23rd Tier Paragon				Summercrown
+luminous amber of the 25th tier paragon	Luminous Amber of the 25th Tier Paragon				Summercrown
+luminous amber of the 26th tier paragon	Luminous Amber of the 26th Tier Paragon				Summercrown
+luminous amber of the 27th tier paragon	Luminous Amber of the 27th Tier Paragon				Summercrown
+luminous amber of the 28th tier paragon	Luminous Amber of the 28th Tier Paragon				Summercrown
+luminous amber of the 2nd tier paragon	Luminous Amber of the 2nd Tier Paragon				Summercrown
+luminous amber of the 30th tier paragon	Luminous Amber of the 30th Tier Paragon				Summercrown
+luminous amber of the 31st tier paragon	Luminous Amber of the 31st Tier Paragon				Summercrown
+luminous amber of the 32nd tier paragon	Luminous Amber of the 32nd Tier Paragon				Summercrown
+luminous amber of the 33rd tier paragon	Luminous Amber of the 33rd Tier Paragon				Summercrown
+luminous amber of the 35th tier paragon	Luminous Amber of the 35th Tier Paragon				Summercrown
+luminous amber of the 36th tier paragon	Luminous Amber of the 36th Tier Paragon				Summercrown
+luminous amber of the 37th tier paragon	Luminous Amber of the 37th Tier Paragon				Summercrown
+luminous amber of the 38th tier paragon	Luminous Amber of the 38th Tier Paragon				Summercrown
+luminous amber of the 3rd tier paragon	Luminous Amber of the 3rd Tier Paragon				Summercrown
+luminous amber of the 40th tier paragon	Luminous Amber of the 40th Tier Paragon				Summercrown
+luminous amber of the 41st tier paragon	Luminous Amber of the 41st Tier Paragon				Summercrown
+luminous amber of the 42nd tier paragon	Luminous Amber of the 42nd Tier Paragon				Summercrown
+luminous amber of the 43rd tier paragon	Luminous Amber of the 43rd Tier Paragon				Summercrown
+luminous amber of the 45th tier paragon	Luminous Amber of the 45th Tier Paragon				Summercrown
+luminous amber of the 46th tier paragon	Luminous Amber of the 46th Tier Paragon				Summercrown
+luminous amber of the 47th tier paragon	Luminous Amber of the 47th Tier Paragon				Summercrown
+luminous amber of the 48th tier paragon	Luminous Amber of the 48th Tier Paragon				Summercrown
+luminous amber of the 50th tier paragon	Luminous Amber of the 50th Tier Paragon				Summercrown
+luminous amber of the 5th tier paragon	Luminous Amber of the 5th Tier Paragon				Summercrown
+luminous amber of the 6th tier paragon	Luminous Amber of the 6th Tier Paragon				Summercrown
+luminous amber of the 7th tier paragon	Luminous Amber of the 7th Tier Paragon				Summercrown
+luminous amber of the 8th tier paragon	Luminous Amber of the 8th Tier Paragon				Summercrown
+lunnum's token	Lunnum's Token		00EF011D 52.2 -122.3 -42	Lunnum's Chest=00EF011D 52.2 -122.3 -42	
+lytelthorpe	Lytelthorpe		0007012F 55.1 -20 3		
+mace	Mace	Tumerok Scout;Tumerok Warrior;Undead Curator;Undead Miner;Withered Banderling Paragon			
+mace of hiranaith	Mace of Hiranaith	Shadow Phantom			
+mace of winter flame	Mace of Winter Flame				Shade of Farelaith
+mad cow	Mad Cow		00AF015C 198.6 -39.8 0.2;11340000 86.9 108.3 158.9;25810000 89.1 76.9 298.2;3F310000 66 123.3 159.9;49B60000 29.3 113.7 296;5B9C0000 105.9 115.6 102.7;64D50000 74.7 76.1 125.2;7D640000 77.7 81 75.9		
+maddened fiun heart	Maddened Fiun Heart	Atavistic Fiun;Cannibal Fiun			
+magnificent bracelet	Magnificent Bracelet		5F45013A 156 -31.4 0	Oswald's Chest=5F45013A 156 -31.4 0	
+main key	Main Key	Master Soldier			
+major shivering stone	Major Shivering Stone		0117034F 117.2 2.4 0		
+major smoldering stone	Major Smoldering Stone		011B01B3 -2.9 -20.1 -30		
+major sparking stone	Major Sparking Stone		01190113 107.5 -39.9 -78		
+major stinging stone	Major Stinging Stone		011A039F 170.1 -45.2 -6		
+male tusker tusk	Male Tusker Tusk	Male Tusker			
+malsivir's journal	Malsivir's Journal	Master Malsivir			
+mana forge key	Mana Forge Key		9EE5001B 77 49.3 82.1;F92F001A 90 45 148;018A012E 119.9 -96.4 -12;018A0135 116.3 -100.2 -12;018A016C 129.8 -96.6 -12;7E640112 108 116.3 15.2;7E64011E 115.5 108 15.2;A9B20117 84 83 97.5;A9B2011A 75 82.5 94;DB540100 105 125 20;DB540102 112 132 19.5	Arshid's Golden Chest=018A016C 129.8 -96.6 -12;Arshid's Golden Chest=7E64011E 115.5 108 15.2;Freebooter Keep Supply Crate=F92F001A 90 45 148;Gan-Zo's Golden Chest=018A012E 119.9 -96.4 -12;Gan-Zo's Golden Chest=DB540102 112 132 19.5;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20;Monty's Golden Chest=018A0135 116.3 -100.2 -12;Monty's Golden Chest=A9B20117 84 83 97.5;Northwatch Castle Supply Crate=9EE5001B 77 49.3 82.1	Aerlinthe Altar;Arcanum Mana-smith;Aruq ibn Balthar;Asheron;Atamarr;Cypher the Apprentice
+mana infused nightbloom	Mana Infused Nightbloom				Blossoming Nightbloom
+mana potion	Mana Potion		7202012B 206.4 -240.1 -12;7202013B 127.3 -130 -6;72020151 147.7 -135.9 -6;7203012B 206.4 -240.1 -12;7203013B 127.3 -130 -6;72030151 147.7 -135.9 -6;7204012B 206.4 -240.1 -12;7204013B 127.3 -130 -6;72040151 147.7 -135.9 -6;7302012B 206.4 -240.1 -12;7302013B 127.3 -130 -6;73020151 147.7 -135.9 -6;7303012B 206.4 -240.1 -12;7303013B 127.3 -130 -6;73030151 147.7 -135.9 -6;7F03012B 206.4 -240.1 -12;7F03013B 127.3 -130 -6;7F030151 147.7 -135.9 -6;7F04012B 206.4 -240.1 -12;7F04013B 127.3 -130 -6;7F040151 147.7 -135.9 -6;8002012B 206.4 -240.1 -12;8002013B 127.3 -130 -6;80020151 147.7 -135.9 -6	Treasure Chest=7202012B 206.4 -240.1 -12;Treasure Chest=7202013B 127.3 -130 -6;Treasure Chest=7203012B 206.4 -240.1 -12;Treasure Chest=7203013B 127.3 -130 -6;Treasure Chest=7204012B 206.4 -240.1 -12;Treasure Chest=7204013B 127.3 -130 -6	
+mansion	Mansion		3ED00000 121 76.9 38;3FB40000 25 53.6 0;41C80000 97 101.7 10;42A60000 96.9 53.7 80;42CC0000 96.8 77.6 18;42D00000 96.8 101.2 42;49930000 115.5 144.8 4;4B980000 144.9 77.8 38		
+marauder's jaw	Marauder's Jaw	Marauder			
+margul	Margul		00070149 65 -115.1 0.7		
+marionette	Marionette		0007016E 95.1 -65 0.7		
+mark of the overlord	Mark of the Overlord		01BE0101 4 -6.4 -30	The Overlord's Chest=01BE0101 4 -6.4 -30	
+marked candy wrapper	Marked Candy Wrapper				Mr. P
+marketplace	Marketplace		00070158 84.9 -100 3		
+mask of the watcher of black water	Mask of the Watcher of Black Water	Watcher of the Black Water			
+master celdiseth the archmage	Master Celdiseth the Archmage		9AEB0102 86.2 131.2 19.2		
+master's treasure key	Master's Treasure Key				Promotions Officer
+mattekar	Mattekar		0007013B 65 -174.9 1.4		
+may'ad ibn ibsar's reply	May'ad ibn Ibsar's Reply				Ma'yad ibn Ibsar
+mayoi	Mayoi		00070172 110 -55.1 3		
+medallion of breath	Medallion of Breath	Master of Breath			
+medallion of earth	Medallion of Earth	Master of Earth			
+medallion of metal	Medallion of Metal	Master of Metal			
+medallion of stone	Medallion of Stone	Master of Stone			
+medallion of storms	Medallion of Storms	Master of Storms			
+medallion of the sword	Medallion of the Sword				Master Seijuro
+medallion of wind	Medallion of Wind	Master of Wind			
+medium tainted egg	Medium Tainted Egg		599B0015 64 108 5	Coral Encrusted Chest=599B0015 64 108 5	
+merchant	Merchant		013A023D 106.8 -49.8 6;013A0293 121.1 -42.4 12;8A0401D5 106.8 -89.8 6;8A040212 121.1 -82.4 12;7ACA0110 34 36 200;8CDD0100 111.4 158.5 72;ABB30102 81.2 107.2 65.2;CFA00102 35 61.7 1.2		
+message from isin dule to asheron	Message from Isin Dule to Asheron				Isin Dule
+message from ler rhan to black ferah	Message from Ler Rhan to Black Ferah				Ler Rhan
+message from ler rhan to ter shen.	Message from Ler Rhan to Ter Shen.				Ler Rhan
+message to the elemental artifex	Message to the Elemental Artifex	Artifex of the Elements			
+messenger's collar	Messenger's Collar	Burun Messenger			
+messenger's journal	Messenger's Journal				Lost Messenger's Corpse
+metal pipe	Metal Pipe		586801D8 250.2 -80 -0	Galvanic Chest=586801D8 250.2 -80 -0	
+metal round shield	Metal Round Shield		01CF02A4 53.2 -53.9 30	Chest=01CF02A4 53.2 -53.9 30	
+mhoire carved cenotaph	Mhoire Carved Cenotaph		472D0177 182 127 -13.5		
+mhoire castle treasury key	Mhoire Castle Treasury Key	Despair Wisp;Guardian Statue;Hatred Wisp;Noble Remains;Sorrow Wisp			Spectral Fountain
+mhoire oubliette portal glyph	Mhoire Oubliette Portal Glyph	Corrupted Dread;Guardian Statue;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Sorrow Wisp;Wight;Wight Blade Sorcerer;Wight Captain			
+mhoire signet ring	Mhoire Signet Ring	Noble Remains			Spectral Fountain
+mhoire sword of courage	Mhoire Sword of Courage				Guardian of Mhoire
+mhoire sword of virtue	Mhoire Sword of Virtue				Guardian of Mhoire
+mi krau-li's improved jitte	Mi Krau-Li's Improved Jitte				Mi Krau-Li
+mi krau-li's jitte	Mi Krau-Li's Jitte		02E601E6 79.9 -408.5 -12		
+mi krau-li's remastered jitte	Mi Krau-Li's Remastered Jitte				Mi Krau-Li
+mid-stakes gambling token	Mid-Stakes Gambling Token		0281010F 10 3.7 0	Noble Treasure Chest=0281010F 10 3.7 0	Collector;Lord Aleval
+middle gate key	Middle Gate Key				Ancient Altar
+middle locked gate key	Middle Locked Gate Key	Faurset			
+mirror shard	Mirror Shard	Materialized Hoshino Kei			
+missive	Missive		87550100 57 134.8 9.7		
+mite	Mite		00070177 115 -55.1 0.7		
+mite queen's staff	Mite Queen's Staff	Mite Warrior Queen			
+mitts of the hunter	Mitts of the Hunter	Archon Ingfall			
+moar	Moar		00070113 15 -55.1 0.7		
+moarsman	Moarsman		0007012F 55.1 -15 0.7		
+moarsman blight-caller's severed head	Moarsman Blight-caller's Severed Head	Moarsman Blight-caller			
+monouga	Monouga		00070174 115 -84.9 0.7		
+monouga laboratory portal attunement gem	Monouga Laboratory Portal Attunement Gem				Corporal Liao Chen
+morning star	Morning Star	Darcusch the Barbarian;High Tumerok;Tumerok Fighter;Tumerok Gladiator;Tumerok Officer			
+mosswart	Mosswart		0007016D 95.1 -58.3 0.7		
+mossy herb	Mossy Herb		03FE010A 4.3 -4.2 -15.8		
+mote and crystals needed for the golem construction	Mote and Crystals needed for the Golem Construction		D5990148 161.2 174.3 385.4		
+mukkir	Mukkir		0007010F 5.2 -74.9 1.4		
+mukkir aspect slayer title token	Mukkir Aspect Slayer Title Token				Varetha
+mukkir nest portal gem	Mukkir Nest Portal Gem	Barbaric Mukkir;Portal Keeper;Viamontian Hand;Viamontian Lord			
+mukkir slayer stone	Mukkir Slayer Stone				Soju Bo-Ki
+muldaveus sightings	Muldaveus Sightings				Mancanza the Wanderer
+mutilated turkey feather	Mutilated Turkey Feather		596A0106 20.3 -15.2 0		
+mystical mug	Mystical Mug				Ulgrim the Unpleasant
+nanto	Nanto		00070174 109.9 -84.9 3		
+necklace of the golden flame	Necklace of the Golden Flame				Riordin Nightbane
+nekode	Nekode	Shadow Captain;Shadow Commander;Shroud Cabal Ley-Leech;Shroud Cabal Node-Leech			
+nen ai's reply	Nen Ai's Reply				Nen Ai
+nexus crawler's mask	Nexus Crawler's Mask				Ned the Clever
+nexus-keyed mana shard	Nexus-keyed Mana Shard		01F5015D 96.6 -93.5 -29		
+neydisa	Neydisa		00070139 55.1 -150 3		
+niffis	Niffis		00070139 55.1 -154.9 0.7		
+nine of eyes	Nine of Eyes	DeathTail			Jester
+nine of hands	Nine of Hands	DeathTail			Jester
+node leech's medallion	Node Leech's Medallion	Shroud Cabal Node-Leech			
+node-leech's orders	Node-Leech's Orders	Shroud Cabal Node-Leech			
+north armory key	North Armory Key	North Armory Captain			
+north cloister key	North Cloister Key	Majordomo of the North Cloister			
+north gate harmonic crystal	North Gate Harmonic Crystal	Virindi Artificer			
+northern infiltrator message shard	Northern Infiltrator Message Shard	Northern Infiltrator Master			
+northern tumerok insignia	Northern Tumerok Insignia	Tumerok North Vanguard Leader			
+northern vault notes	Northern Vault Notes				Shan Zhen
+note	Note		25E1000E 36 128.7 40.7		
+note from wardley	Note from Wardley		76EA0025 106 119.4 191.9		
+note scrawled in blood	Note Scrawled in Blood		5F460205 109 -176 0.1		
+note to a generous host	Note to a generous host		001E012B 481.4 -49.4 -18		
+note to alvirre	Note to Alvirre		001C02C3 270.5 -521.3 30		
+observations and instructions: dojiro sangi	Observations and Instructions: Dojiro Sangi				Diyas al-Yat
+observations: harraag	Observations: Harraag				Diyas al-Yat;Ennio di Cinghalle
+obsidian dagger	Obsidian Dagger	Mausoleum Guardian			
+offering to xik minru	Offering to Xik Minru	Ghastly Priestess;Shambling Adherent;Sodden Cadaver;Worm Feast			
+official agents of the arcanum notice	Official Agents of the Arcanum Notice				Agent of the Arcanum
+oil of rendering	Oil of Rendering				Jonathan
+old footlocker key	Old Footlocker Key				Sergeant Huang
+old lascare's journal	Old Lascare's Journal		3AED0100 39.5 58.2 88.1		
+old nectar	Old Nectar		013B023D 43.2 -46.7 -18	Large Chest=013B023D 43.2 -46.7 -18	
+olthoi	Olthoi		0007011D 44.9 -58.4 0.7		
+olthoi cistern	Olthoi Cistern		C7B7010E -65.5 85.8 92.2		
+open book	Open Book		7E0401DB 65.5 -243.7 -11		
+orange monster seed	Orange Monster Seed		596B0101 96.5 -13.9 0;596B0101 99.4 -11.5 0;596B0101 102.5 -13.7 0;586C033C 113.7 0 -30;586C033D 106.8 -10 -30;586C033D 110 -10 -30;57560283 76.6 -53.9 36;57560283 76.6 -49.4 36;57560284 76.6 -63.2 36;58660108 10 -23.3 0;58660108 10 -20 0;58660108 10 -16.6 0;58670105 176 -72.4 -78;58670105 176 -67.7 -78;58670105 180 -65.5 -78;586B0101 197 -12.5 -59.9;586B0101 197 -9.5 -59.9;586B0101 197 -6.5 -59.9;58700109 6.2 -113.2 -12;58700109 6.2 -110 -12;58700109 6.2 -106.9 -12;58750260 527.2 -174.4 0;58750260 527.2 -171.4 0;58750260 527.2 -168.4 0	Gauntlet Armor Chest=596B0101 96.5 -13.9 0;Gauntlet Armor Chest=596B0102 96.5 -23 0;Gauntlet Magic Chest=596B0101 102.5 -13.7 0;Gauntlet Magic Chest=596B0102 102.5 -22.8 0;Gauntlet Weapon Chest=596B0101 99.4 -13.7 0;Gauntlet Weapon Chest=596B0102 99.4 -22.9 0;Legendary Armor Chest=57560283 76.6 -49.4 36;Legendary Armor Chest=57560283 76.6 -53.9 36;Legendary Armor Chest=5866010C 16.7 -10 0;Legendary Armor Chest=5866010C 20 -10 0;Legendary Armor Chest=58670105 183.9 -67.7 -78;Legendary Armor Chest=58670105 183.9 -72.4 -78	
+orange monster sprout	Orange Monster Sprout				Drozer
+orders for zrikux	Orders for Zrikux	Zrikux			
+ore deposit	Ore Deposit		200F01AC -94.9 -237 -59.6;200F01B3 -89 -323.3 -59.6;200F01C6 -83.9 -206.9 -58.8		
+ornate bone key	Ornate Bone Key	Corrupted Dread;Despair Wisp;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Shade of Lord Rytheran;Sorrow Wisp;Spectral Dread;Wight;Wight Blade Sorcerer;Wight Captain	00E70285 80 -84.1 48;00E7028C 100 -84.1 48	Lord of Menilesh's Engraved Chest=00E70285 80 -84.1 48;Lord of Menilesh's Engraved Chest=00E7028C 100 -84.1 48	
+ornate falatacot medallion	Ornate Falatacot Medallion	Matriarch Mirta'kir			
+ornate gear marker	Ornate Gear Marker	Gearall the Shield;Invading Bronze Gauntlet Knight;Invading Copper Cog Knight;Invading Iron Blade Knight;Invading Silver Scope Knight;Iron Blade Overseer;Iron Blade Warmaster;Turgos the Hunter	A9B2001C 73.6 83.3 97.5;A9B2011A 75 82.5 94;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;DB540105 103.3 128.3 25.6	Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20	Atamarr
+ornate nekode	Ornate Nekode				Frest Greelving
+oswald's dagger	Oswald's Dagger				Devana bint Hamudi
+oswald's dirk	Oswald's Dirk		5F45013A 156 -31.4 0	Oswald's Chest=5F45013A 156 -31.4 0	
+oswald's prison journal	Oswald's Prison Journal		001E019C 445.9 -107.2 -12	Prison Warden's Chest=001E019C 445.9 -107.2 -12	
+our bitter winter	Our Bitter Winter				Edobar the Esoteric;Gallatria du Ressetta
+outer locked gate key	Outer Locked Gate Key	Dealith			
+overlord's sword	Overlord's Sword	Tiyol Ibn Yufaj			
+pack	Pack		01C1020D 26.8 -52.3 6.7;6AD9000F 31.6 161.9 310		
+pack t'thuun	Pack T'thuun				Captain Tulmada
+pack tower guardian	Pack Tower Guardian				Asheron's Servant
+pallid sea invasion key	Pallid Sea Invasion Key	Blighted Pallid Moarsman			
+panhsj	Panhsj		87630101 30.1 127 7.7		
+pants	Pants	Armorer Xao Fen;Commander Jin Zo;New Aluvian Champion;Rou Beh the Bowyer;Selaina the Subtle;The Unknown Warrior;Thug;Thug Boss;Townsperson;Whispering Blade Chamberlain	63440121 27.1 -99.6 0		
+paradox-infused potion	Paradox-infused Potion	Demerax the Sculptor			
+paradox-touched olthoi weapon token	Paradox-touched Olthoi Weapon Token				Ethan Wintermaine
+parfarrail fragment	Parfarrail Fragment	Parfarrail the Seer			
+partially-eaten cookie	Partially-eaten Cookie				Mr. P
+pathwarden supply key	Pathwarden Supply Key				Pathwarden Koro Ijida;Pathwarden Qanara bint Qolosh;Pathwarden Thierra Molanti
+pathwarden trinket	Pathwarden Trinket		33D90014 50 88 52;7D640015 61 105 12;A9B40022 99 29.5 94;DA55001D 81 104 20	Aluvian Pathwarden Chest=A9B40022 99 29.5 94;Gharu'ndim Pathwarden Chest=7D640015 61 105 12;Sho Pathwarden Chest=DA55001D 81 104 20;Viamontian Pathwarden Chest=33D90014 50 88 52	
+penguin	Penguin		0007015C 84.9 -145 0.7		
+phainor's chamber key	Phainor's Chamber Key	Spirit of Protection			
+pheraion's notes	Pheraion's Notes		0083012F 147.5 -100 -36	Diviner Pheraion's Chest=0083012F 147.5 -100 -36	
+phial of chorizite	Phial of Chorizite	Shadow Kresovus			
+phyntos honey	Phyntos Honey	Killer Phyntos Queen;Killer Phyntos Soldier;Killer Phyntos Swarm			
+phyntos queen's abdomen	Phyntos Queen's Abdomen	Killer Phyntos Queen			
+phyntos wasp	Phyntos Wasp		0007011F 44.9 -78.3 1.4		
+pickaxe	Pickaxe	Charred Miner;Undead Curator;Undead Miner			
+piece of k'nath core	Piece of K'nath Core	K'nath Mother			
+piece of paper	Piece of Paper				Pile of Stained Papers;Researcher Tharin
+piece of recording device (bottom)	Piece of Recording Device (Bottom)		F85C0110 25.5 20.4 -27.2		
+piece of recording device (middle)	Piece of Recording Device (Middle)		F75B017D 225.9 54.1 70.8		
+piece of recording device (top)	Piece of Recording Device (Top)		F65D0132 -14.3 47 -3.2		
+pile of gearknight parts	Pile of Gearknight Parts	Invading Bronze Gauntlet Knight;Invading Bronze Gauntlet Phalanx;Invading Bronze Gauntlet Squire;Invading Copper Cog Knight;Invading Copper Cog Phalanx;Invading Copper Cog Squire;Invading Iron Blade Knight;Invading Iron Blade Phalanx;Invading Iron Blade Squire;Invading Silver Scope Knight;Invading Silver Scope Phalanx;Invading Silver Scope Squire			
+pile of random parts	Pile of random parts		7E0401CD 50.2 -250 -10.9		
+plateau village	Plateau Village		0007012E 60 -5.1 3		
+plated tusker tusk	Plated Tusker Tusk	Plated Tusker			
+platemail hauberk of the ogre	Platemail Hauberk of the Ogre	Oversized Banderling Ogre			
+platinum invader lord helm	Platinum Invader Lord Helm	Captain Balanchi			
+platinum knight medallion	Platinum Knight Medallion	Platinum Legion Castellan			
+platinum legion door key	Platinum Legion Door Key	Platinum Legion Doorkeeper			
+platinum legion quartermaster's key	Platinum Legion Quartermaster's Key	Platinum Legion Quartermaster			
+pleading letter	Pleading Letter				Laylana
+plucked eye of t'thuun	Plucked Eye of T'thuun				Eye-covered Tentacles of T'thuun
+pon mi's confession	Pon Mi's confession	Pon Mi			
+poniard	Poniard	Master Malsivir;Mistress Gabille;Mistress Halmera;Royal Inquisitor;Royal Thaumaturge;Viamontian Counselor;Viamontian Mage;Viamontian Ore Collector;Viamontian Portal Mage;Viamontian War Wizard;Viamontian Warcaster;Whispering Blade Guard			
+pool of glacial water	Pool of Glacial Water		018E0112 227.2 -7.1 -23.9		
+portable igloo	Portable Igloo				Elijah
+portal energy	Portal Energy		595201E6 9.9 -130 -0.1;595201F0 29.9 -110.1 -0.1;595201F2 29.9 -129.4 0.1;57710399 170 -108.9 -11.9;5771039A 170 -120 -12;58670140 171.5 -120 -58		
+potion of healing	Potion of Healing		7202012B 206.4 -240.1 -12;7202013B 127.3 -130 -6;72020151 147.7 -135.9 -6;7203012B 206.4 -240.1 -12;7203013B 127.3 -130 -6;72030151 147.7 -135.9 -6;7204012B 206.4 -240.1 -12;7204013B 127.3 -130 -6;72040151 147.7 -135.9 -6;7302012B 206.4 -240.1 -12;7302013B 127.3 -130 -6;73020151 147.7 -135.9 -6;7303012B 206.4 -240.1 -12;7303013B 127.3 -130 -6;73030151 147.7 -135.9 -6;7F03012B 206.4 -240.1 -12;7F03013B 127.3 -130 -6;7F030151 147.7 -135.9 -6;7F04012B 206.4 -240.1 -12;7F04013B 127.3 -130 -6;7F040151 147.7 -135.9 -6;8002012B 206.4 -240.1 -12;8002013B 127.3 -130 -6;80020151 147.7 -135.9 -6	Treasure Chest=7202012B 206.4 -240.1 -12;Treasure Chest=7202013B 127.3 -130 -6;Treasure Chest=7203012B 206.4 -240.1 -12;Treasure Chest=7203013B 127.3 -130 -6;Treasure Chest=7204012B 206.4 -240.1 -12;Treasure Chest=7204013B 127.3 -130 -6	
+pragmatic guide to atlan weapons	Pragmatic Guide to Atlan Weapons				Lord Aleval
+presents	Presents		38F70031 144.1 11.2 2.1		
+pressure plate	Pressure Plate		7E040275 38.1 -230 -5.9;7E0403BF 190 -176.8 0		
+prickly pear	Prickly Pear	Desert Phyntos Swarm			
+prickly pear collecting (level 200+)	Prickly Pear Collecting (Level 200+)				Hammah al Rundik
+principles of the celestial hand	Principles of the Celestial Hand				Joku Shunja
+prison guard's corpse	Prison Guard's Corpse		001E012B 481.4 -49.4 -18		
+prison key	Prison Key	Master Soldier			
+prison warden's key	Prison Warden's Key	Royal Prison Warden			
+prison warden's orders	Prison Warden's Orders	Royal Prison Warden			
+prodigal tusker's token	Prodigal Tusker's Token	Dark Bobo			
+progenitor crystal	Progenitor Crystal	Progenitor of Acid;Progenitor of Fire;Progenitor of Frost;Progenitor of Lightning;Progenitor of Shadow;Spectral Progenitor			
+progenitor's ichor	Progenitor's Ichor	Mukkir Progenitor			
+protection orb	Protection Orb	Adolescent Olthoi			
+puffy shirt	Puffy Shirt	Bandit;Soldier			
+pulsating bony lump	Pulsating Bony Lump		00ED01DF 210 -61.9 -12		
+pulsating spirit-trap gem	Pulsating Spirit-trap Gem	Spectral Archer;Spectral Bushi;Spectral Minion;Spectral Samurai;Spectral Voidmage			
+pumpkin	Pumpkin		A2A5000F 34.2 160.1 97.5		
+pumpkin backpack	Pumpkin Backpack				Majestic Pumpkin
+pumpkin cookie cutter	Pumpkin Cookie Cutter	Harvest Reaper;Pumpkin Buffer;Pumpkin Kin			
+pumpkin follower	Pumpkin Follower		F45A0032 151.1 25.3 88.5		
+purified quiddity ingot	Purified Quiddity Ingot				Pool of Water;Vat of Olthoi Jelly;Well of Blood
+putrid sea invasion key	Putrid Sea Invasion Key	Blighted Putrid Moarsman			
+pyre skeleton jaw	Pyre Skeleton Jaw	Pyre Champion;Pyre Minion;Pyre Skeleton			
+pyreal	Pyreal	Pumpkin Buffer			Collector;Frest Greelving;Lorca Sammel;Lubziklan al-Luq;Pagrok the Stone Collector;Portal Guardian
+pyreal mote	Pyreal Mote		02F40111 60 -94.1 -53;02F50111 60 -94.1 -53		
+qalaba'r	Qalaba'r		00070118 30 -55.1 3		
+quadruple-bladed axe	Quadruple-bladed Axe	General Garsh			
+quality imprinting mote	Quality Imprinting Mote		564B0122 178.8 -14.6 -36;564B0124 175.7 -29 -36;564B0126 188.6 -11.5 -36		
+quarter staff	Quarter Staff	Olthoi Swarm Eviscerator	018A01E1 145.4 -108.4 -12;018A01E1 145.5 -111.7 -12	Steel Chest=018A01E1 145.4 -108.4 -12;Steel Chest=018A01E1 145.5 -111.7 -12	
+quarter staff of fire	Quarter Staff of Fire	Banderling Bandit			
+queen of eyes	Queen of Eyes	DeathTail			Jester
+queen of hands	Queen of Hands	DeathTail			Jester
+quick strike gauntlets	Quick Strike Gauntlets				Tomo Genza
+quiddity ingot	Quiddity Ingot				Aun Aemaua;Emissary of Asheron
+quintessence sickle	Quintessence Sickle	Guardian of the Singularity			
+rabbit	Rabbit		0007015E 84.9 -165.1 0.7		
+rabbit hutch key	Rabbit Hutch Key	Son of Pooky			
+radiant blood commendation ribbon	Radiant Blood Commendation Ribbon				Akahana;Aldoro di Belleforte;Commendations Officer;Fort Commander;Rheda the Watcher
+radiant blood letter of introduction	Radiant Blood Letter of Introduction				Jawaq ibn Janath
+radiant blood supplies	Radiant Blood Supplies		3E0A002C 131.9 75.5 0.1		
+radiant blood supply cage key	Radiant Blood Supply Cage Key	Master Soldier			
+radiant blood trade token	Radiant Blood Trade Token				Akahana;Aldoro di Belleforte;Commendations Officer;Fort Commander;Promotions Officer;Rheda the Watcher
+radiant mana infusion	Radiant Mana Infusion		C4F2012A 197.5 211.5 -51		
+radiant shard	Radiant Shard	Radiant Crystal			
+raider lightning arrow	Raider Lightning Arrow	Armored Siessa Sclavus Veteran;Master Archer			
+rampager tusk	Rampager Tusk	Rampager			
+rank sea invasion key	Rank Sea Invasion Key	Blighted Rank Moarsman			
+rare crystalline shard	Rare Crystalline Shard	Crystalline Wisp			
+rat king's tail	Rat King's Tail	Rat King			
+raven fragment	Raven Fragment	Greater Void Lord			
+ravenous eater jaw	Ravenous Eater Jaw	Ravenous Eater			
+red blood gem fragment	Red Blood Gem Fragment	Blood Golem			
+red destabilizing crystal	Red Destabilizing Crystal	Mu-miyah Channeller			
+red monster seed	Red Monster Seed		2A120000 145.6 23.1 12.1;2A120000 169.6 119.2 12;2B120000 77 155.9 27.3;2B120000 141.3 147.1 19;2C120000 17 115.1 14;2C120000 46.2 47.5 16;2A110000 170.8 96.3 9.9;2B110000 122.5 40 22.6;2C110000 45.6 168 14.4		
+red monster sprout	Red Monster Sprout				Dionaea
+red stone	Red Stone				Bag of Stones
+red veined grub	Red Veined Grub	Corrupted Dread;Guardian Statue;Hatred Wisp;Pyre Champion;Pyre Minion;Pyre Skeleton;Sorrow Wisp;Wight;Wight Blade Sorcerer;Wight Captain			
+redspire	Redspire		0007015A 84.9 -130 3		
+reedshark hunting: lost city of neftet (level 200+)	Reedshark Hunting: Lost City of Neftet (Level 200+)				Sir Hassim bin Tamarek
+reefhunter's reckoning	Reefhunter's Reckoning				Statue
+reflection of a scrivener	Reflection of a Scrivener	Ulgrim			
+reflection of aaminah	Reflection of Aaminah	Ulgrim			
+reflection of aukherea	Reflection of Aukherea	Ulgrim			
+reflection of berkholt	Reflection of Berkholt	Ulgrim			
+reflection of claude	Reflection of Claude	Ulgrim			
+reflection of ellimar jorning	Reflection of Ellimar Jorning	Ulgrim			
+reflection of jaleh al-thani	Reflection of Jaleh al-Thani	Ulgrim			
+reflection of khekierea	Reflection of Khekierea	Ulgrim			
+reflection of leopold	Reflection of Leopold	Ulgrim			
+reflection of sang nen-kai	Reflection of Sang Nen-Kai	Ulgrim			
+reflection of sung wenxio	Reflection of Sung Wenxio	Ulgrim			
+reflection of the agent of the arcanum	Reflection of the Agent of the Arcanum	Ulgrim			
+reflection of the town crier	Reflection of the Town Crier	Ulgrim			
+reflection of thiuda	Reflection of Thiuda	Ulgrim			
+reflective shard	Reflective Shard		B96F0024 97.3 91.3 10.1		
+reinforced door key	Reinforced Door Key	Sclavus Acolyte of T'thuun			
+reinforced mana forge key	Reinforced Mana Forge Key				Jyotsana;Lady Dan'eel Trianna;Lady Kiara Trianna;Lady Mashal Trianna;Lady Sherath Trianna;Mhoire Soldier
+remoran	Remoran		00070151 75.1 -5.1 1.4		
+renald the eldest refusal	Renald the Eldest Refusal				Renald the Eldest
+renald the eldest trade proposal	Renald the Eldest Trade Proposal				Anton Sillezi
+renald the eldest's reply	Renald the Eldest's Reply				Renald the Eldest
+renald's old mug	Renald's Old Mug		ABAD0100 45.6 103 74.8		
+renegade bow	Renegade Bow	Renegade Commander Kianar			
+renegade crossbow	Renegade Crossbow	Renegade Commander Walanawa			
+renlen's grace	Renlen's Grace				Grand Knight
+repaired shadow stone	Repaired Shadow Stone				Ciandra, Arcanum Alchemist
+repaired stone infuser	Repaired Stone Infuser				Ciandra, Arcanum Alchemist
+replica sword of bellenesse	Replica Sword of Bellenesse				Bhravarn ibn Salizim
+research notes	Research Notes				Kuyiza bint Zayi the Translator;Marcus Manfried
+resister's crystal	Resister's Crystal		00760475 170 -120 0;0076047A 170 -130 0;0076048E 180 -140 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047B 179.9 -152 -0;0075047D 180.6 -168.4 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Ancient Reliquary=00740538 162.1 -138.3 0;Ancient Reliquary=0074053E 181.4 -158.6 0;Ancient Reliquary=00750479 172 -160.1 -0;Ancient Reliquary=0075047B 179.9 -152 -0;Ancient Reliquary=00760475 170 -120 0;Ancient Reliquary=0076047A 170 -130 0;Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+restoring the training academies	Restoring the Training Academies		03630153 7.1 -36.9 0.9;03640153 7.1 -36.9 0.9;03650153 7.1 -36.9 0.9;03660153 7.1 -36.9 0.9;03670153 7.1 -36.9 0.9;03680153 7.1 -36.9 0.9;720201B6 17.8 -37.9 0.1;720301B6 17.8 -37.9 0.1		
+rift	Rift		00070154 75 -44.9 0.7		
+rift closing device	Rift Closing Device				Kaywin
+rift opening device	Rift Opening Device				Kaywin
+ring of karlun	Ring of Karlun	Sir Belfelor			
+ring of remembrance	Ring of Remembrance		00E7011C 88.9 -178.8 0		
+ring of the summoning adepts	Ring of the Summoning Adepts	Summoning Chamber Adept			
+ring of the whispering blade	Ring of the Whispering Blade				Harkwull the Discreet
+rithwic	Rithwic		00070153 84.9 -30.1 3		
+ritual chest key	Ritual Chest Key	Lunnum			
+rock	Rock	Lugian Launcher	7E030140 100.5 -252.4 -6		
+rose of celdon	Rose of Celdon				Roderick
+rose quartz wedding ring	Rose Quartz Wedding Ring				Branwyn
+rossu morta chapterhouse recall orb	Rossu Morta Chapterhouse Recall Orb				Jathaq al-Nishadina
+rossu morta quartermaster	Rossu Morta Quartermaster		00800133 92.9 -38.5 0		
+rossu morta token	Rossu Morta Token				Meerana du Renari
+round shield	Round Shield	Armored Guardian;Pyre Champion			
+royal blood	Royal Blood	Copper Legion Castellan;General Corcima;Gold Legion Castellan;Platinum Legion Castellan;Silver Legion Castellan			
+royal olthoi jelly	Royal Olthoi Jelly				Pool of Goo
+royal runed slashing baton	Royal Runed Slashing Baton		004A010E 79.9 -24.3 -6;004A010E 84.3 -22.2 -6;004A0250 48.2 -126.1 12;634C010D 94.2 -105.8 -48;634C01B5 94.4 -154.4 -36;0083012F 147.5 -100 -36;0C6B0000 40.3 16.8 -0.1;13430000 105 183 75.2;193F0000 39.4 178.1 95.2;52D90000 63.3 128.5 41.2;61470165 306 -150 0	Diviner Pheraion's Chest=0083012F 147.5 -100 -36;Sturdy Steel Chest=004A010E 79.9 -24.3 -6;Sturdy Steel Chest=004A010E 84.3 -22.2 -6;Sturdy Steel Chest=0C6B0000 40.3 16.8 -0.1;Sturdy Steel Chest=634C010D 94.2 -105.8 -48;Sturdy Steel Chest=634C01B5 94.4 -154.4 -36	
+royal summons	Royal Summons				Oswent the Pale
+ruby door key	Ruby Door Key	Spectral Ruby Gatekeeper			
+ruby of crimson night	Ruby of Crimson Night	Darayavaush the Red			
+ruined amulet of finesse weapons	Ruined Amulet of Finesse Weapons	Virulent Grievver			
+ruined amulet of heavy weapons	Ruined Amulet of Heavy Weapons	Drudge Stalker			
+ruined amulet of light weapons	Ruined Amulet of Light Weapons	Baktak the Human Slayer;Banderling Berserker;Brutish Monouga;Drudge Ravener;Ferocious Monouga;Kerthump the Ear Taker;Lich Lord			
+ruined amulet of missile weapons	Ruined Amulet of Missile Weapons	Banderling Striker;Drudge Lurker;Scrawed Grievver			
+ruined amulet of the two hander	Ruined Amulet of the Two Hander	Rampager			
+ruined amulet of the void	Ruined Amulet of the Void	Shadow			
+ruminations and warnings on portal creation	Ruminations and Warnings on Portal Creation				Golem Warden of Metos
+ruminations on portal creation	Ruminations on Portal Creation				Felscuda
+runic skull	Runic Skull		01930119 371.8 -30.1 -12		
+ruschk	Ruschk		00070110 15 -84.9 0.7		
+ruschk fire	Ruschk Fire		3EF00039 168.7 10.4 4;3EF00039 168.9 2.5 4;3EF00039 175.9 5.7 4		
+ruschk funerary fetish	Ruschk Funerary Fetish	Ruschk Grave Keeper			
+ruschk hunter leggings	Ruschk Hunter Leggings				Seneschal Dalmour
+ruschk iceberg key	Ruschk Iceberg Key		02FE0104 63.3 -21.6 -47.1		
+ruschk scalp	Ruschk Scalp	Ruschk Draktehn;Ruschk Kartak;Ruschk Laktar			
+ruschk totem	Ruschk Totem		43F0003C 185.2 87 98.1		
+ruschk trials	Ruschk Trials				Ruschk Challenger
+rusty lugian axe	Rusty Lugian Axe	Abhorrent Eater;Bloated Eater;Eater;Engorged Eater;Especially Famished Eater;Famished Eater;Insatiable Eater;Lola;Marauder;Rabid Eater;Ravenous Eater;Repugnant Eater	1203000C 44.3 90.3 1.1;12030013 50.5 67.9 1.1;12030013 50.7 49.7 1.1		
+rytheran's jeweled ring	Rytheran's Jeweled Ring	Shade of Lord Rytheran			
+rytheran's journal	Rytheran's Journal				Danira the Dusty
+rytheran's master seal	Rytheran's Master Seal		482D0126 108 104 -0.3	Ancient Chest=482D0126 108 104 -0.3	
+sack of banderling artifacts	Sack of Banderling Artifacts	Harraag			
+sacred deep water	Sacred Deep Water				Shrine of the Sacred Deep Water
+sacrificial dagger	Sacrificial Dagger		02EE025B 147.7 -77.6 -41.9		
+sacrificial goblet	Sacrificial Goblet		007C0134 69.5 -30 -18		
+sacrificial knife	Sacrificial Knife		007C0134 69 -30 -17.9		
+salvage	Salvage		018A012E 119.9 -96.4 -12;018A0135 116.3 -100.2 -12;018A016C 129.8 -96.6 -12;7E64011E 115.5 108 15.2;A9B20117 84 83 97.5;DB540102 112 132 19.5	Arshid's Golden Chest=018A016C 129.8 -96.6 -12;Arshid's Golden Chest=7E64011E 115.5 108 15.2;Gan-Zo's Golden Chest=018A012E 119.9 -96.4 -12;Gan-Zo's Golden Chest=DB540102 112 132 19.5;Monty's Golden Chest=018A0135 116.3 -100.2 -12;Monty's Golden Chest=A9B20117 84 83 97.5	Guard Fassel;Guard Lo Pan;Neelic;Pathwarden Koro Ijida;Pathwarden Qanara bint Qolosh;Pathwarden Thierra Molanti
+samsur	Samsur		0007011D 40 -55.1 3		
+sanamar	Sanamar		00070159 84.9 -120 3		
+sandstone armor key	Sandstone Armor Key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier			
+sandstone magic key	Sandstone Magic Key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier			
+sandstone mixed key	Sandstone Mixed Key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier			
+sandstone weapon key	Sandstone Weapon Key	Bak'tshay Guard;Bak'tshay Lady;Bak'tshay Servant;Bak'tshay Soldier;Mu-miyah Champion;Mu-miyah Grand Vizier;Mu-miyah Guardian;Mu-miyah Lord;Mu-miyah Sentinel;Mu-miyah Slave Master;Mu-miyah Vizier			
+sapphire door key	Sapphire Door Key	Spectral Sapphire Gatekeeper			
+sawato	Sawato		00070183 140 -84.9 3		
+sawato bandit's ledger	Sawato Bandit's Ledger	Sawato Bandit			
+sawato bandit's mask	Sawato Bandit's Mask				Sergeant Huang
+scarecrow	Scarecrow		0007011F 44.8 -81.7 0.7		
+scarlet red letter	Scarlet Red Letter	Altered Drudge;Augmented Drudge;Banderling Berserker;Black Phyntos Wasp;Blighted Disgusting Moarsman;Blockade Guard;Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Burun Ruuk Adherent;Burun Ruuk Ruffian;Captain Iacollia Dimari			
+scepter of menilesh	Scepter of Menilesh		482F0111 36 70 -10.4	Blight Rat Chest=482F0111 36 70 -10.4	
+scepter of might	Scepter of Might				Aurutis
+scintillating apostate shard	Scintillating Apostate Shard	Apostate Nexus Master			
+sclavus	Sclavus		00070172 105 -55.1 0.7		
+scold	Scold		5861014E 70.1 -22.1 0		
+scrap of shadow essence	Scrap of Shadow Essence	Kirienne Palacost			
+scratched gear	Scratched Gear	Bronze Gauntlet Guardian;Bronze Gauntlet Lesser Lord;Bronze Gauntlet Trooper;Copper Cog Guardian;Copper Cog Lesser Lord;Copper Cog Trooper;Gold Gear Guardian;Gold Gear Lesser Lord;Gold Gear Trooper;Iron Blade Guardian;Iron Blade Lesser Lord;Iron Blade Trooper			
+scroll of air	Scroll of Air	Air Stasis Resonator			
+scroll of bur recall	Scroll of Bur Recall				Oswent the Pale
+scroll of earth	Scroll of Earth	Earth Stasis Resonator			
+scroll of glenden wood recall	Scroll of Glenden Wood Recall				Londigul Ellic the Armorer
+scroll of prophecy	Scroll of Prophecy				Shrine of the Scroll of Prophecy
+scroll of water	Scroll of Water	Water Stasis Resonator			
+scrying rod	Scrying Rod				Nephthys
+sdolin buk!	Sdolin Buk!		02D50103 49.2 -158.2 -42		
+sealed crackling key	Sealed Crackling Key	Simulacrum Shifter			
+sealed letter	Sealed Letter				Colton Reeyan
+sealed missive	Sealed Missive				Ookami Kiri
+sealed scroll for commander presk	Sealed Scroll for Commander Presk				Raksaa
+sealed scroll for raksaa	Sealed Scroll for Raksaa				Commander Presk
+sealed sparkling key	Sealed Sparkling Key	Virindi Keeper			
+sealed tome	Sealed Tome	Lord Winstead			
+second gate key	Second Gate Key		7E040347 142.8 -196.7 0	Chest=7E040347 142.8 -196.7 0	
+second keeper's key	Second Keeper's Key	Keeper of the Second Door			
+seed of essence	Seed of Essence				Bulb of Harvests;Bulb of Mornings;Bulb of Twilight
+seed of hope	Seed of Hope	Pumpkin Kin			
+seeds of anger	Seeds of Anger	Pumpkin Kin			
+seven habits of effective adventurers	Seven Habits of Effective Adventurers		001E019C 445.9 -107.2 -12	Prison Warden's Chest=001E019C 445.9 -107.2 -12	
+seven of eyes	Seven of Eyes	DeathTail			Jester
+seven of hands	Seven of Hands	DeathTail			Jester
+shade iron ore hammer	Shade Iron Ore Hammer	Viamontian Ore Collector			
+shadow	Shadow		00070131 58.3 -44.8 0.7		
+shadow aspect slayer title token	Shadow Aspect Slayer Title Token				Abbess Zik'Lir
+shadow chest key	Shadow Chest Key	Mukkir Aspect of Grael			
+shadow gem	Shadow Gem		6548010D 83.8 -150 -84;6548011F 89.9 -156.2 -84;6548012D 96.3 -150.2 -84	Yaruldi's Hoard=6548010D 83.8 -150 -84;Yaruldi's Hoard=6548011F 89.9 -156.2 -84	
+shadow stalker title token	Shadow Stalker Title Token				Sarkin Killcrane
+shadow vault key	Shadow Vault Key	Commander Jared Kurth			
+shadownether stone	Shadownether Stone				Shade of Farelaith
+shadowy virindi essence	Shadowy Virindi Essence	Claude the Dark Archmage			
+shaped arm bone	Shaped Arm Bone	Ronin Ginmura			
+shard of corcima's armor	Shard of Corcima's Armor	General Corcima			
+shard of harraag's dagger	Shard of Harraag's Dagger	Harraag			Guard Winterborn
+shard of the abyssal totem	Shard of the Abyssal Totem	Abyssal Totem			
+shard of the apostate grand director's broken mask	Shard of the Apostate Grand Director's Broken Mask	Apostate Grand Director			
+shard of the black spear	Shard of the Black Spear	Mukkir Aspect of Grael;Ruschk Aspect of Grael;Shadow Aspect of Grael			
+shard of the black totem	Shard of the Black Totem	Black Totem			
+shard of the curator of torment's mask	Shard of the Curator of Torment's Mask	Curator of Torment			
+shard of the white totem	Shard of the White Totem	White Totem			
+shattered aetherium core sample	Shattered Aetherium Core Sample				Large Shattered Aetherium Core
+shattered master bloodstone shard	Shattered Master Bloodstone Shard	Master Bloodstone			
+sheets of paper	Sheets of Paper	Rytheran's Apprentice			
+shendolain crystal atlatl	Shendolain Crystal Atlatl				Gersan the Sureshot
+shendolain crystal bow	Shendolain Crystal Bow				Gersan the Sureshot
+shendolain crystal crossbow	Shendolain Crystal Crossbow				Gersan the Sureshot
+shield of isin dule	Shield of Isin Dule	Captain Faalx;Isin Dule's Captain;Isin Dule's Lieutenant;Lieutenant Beraxis;Lieutenant Shenza;Lieutenant Yezusthule;Panumbral Soldier;Shadow Proctor;The Unknown Warrior;Umbral Soldier	0B0C0027 119.3 156 278.6	Fleshy Trove=0B0C0027 119.3 156 278.6	
+shield of perfect light	Shield of Perfect Light				Asheron's Servant
+shield of sanamar	Shield of Sanamar				Turien Di Furza
+shield of silyun	Shield of Silyun				Lucari di Bellenesse
+shield of the simulacra	Shield of the Simulacra	Northern Infiltrator Master			
+shimmering apostate shard	Shimmering Apostate Shard	Apostate Nexus Master			
+shonossoar fragment	Shonossoar Fragment	Shonossoar the Song-Keeper			
+shopkeeper	Shopkeeper		2DDA001D 91.6 106.1 29.4;30DA0027 117.1 159.1 2;32DB001C 88.8 81.8 40;23DA0109 102.5 91.1 2;49F0010B 115.2 86.1 170.1		
+short sword	Short Sword	Tumerok Scout;Undead Curator;Undead Miner			
+shoushi	Shoushi		0007016D 100 -55.1 3		
+shreth	Shreth		00070131 61.6 -44.9 1.4		
+shriveled lump	Shriveled Lump		004702CF 81.6 -155.3 -12		
+shroud of apathy	Shroud of Apathy	Apparition of Apathy			
+shroud of bloodlust	Shroud of Bloodlust	Apparition of Bloodlust			
+shroud of envy	Shroud of Envy	Apparition of Envy			
+shroud of spite	Shroud of Spite	Apparition of Spite			
+sickle	Sickle	Andrilos;Enraged Ancient Soul;Falatacot Blood Elder;Falatacot Blood Prophetess;Falatacot Consort;Falatacot Marauder;Falatacot Prison Warden;Falatacot Raider;Falatacot Zealot;Izexi;Simulacrum Doppelganger;Simulacrum Emulat			
+sifida bint naril the scribe	Sifida bint Naril the Scribe		934B01F7 94.2 31.5 -19.6		
+sigil keeper	Sigil Keeper		02F30111 56.3 -94.2 -54		
+sigil of linvak tukal	Sigil of Linvak Tukal	Shadow Kresovus			
+signet fragment	Signet Fragment	Bak'tshay Keeper			
+silencia the archmage	Silencia the Archmage		90D00000 59 107.2 297.2		
+silifi	Silifi	High Tumerok;Tumerok Fighter;Tumerok Gladiator;Tumerok Officer;Tumerok Warrior	6344011F 26 -19.3 0		
+silver atlatl	Silver Atlatl				Frest Greelving
+silver invader lord helm	Silver Invader Lord Helm	Captain Argenne			
+silver knight medallion	Silver Knight Medallion	Silver Legion Castellan			
+silver legion door key	Silver Legion Door Key	Silver Legion Doorkeeper			
+silver legion quartermaster's key	Silver Legion Quartermaster's Key	Silver Legion Quartermaster			
+silver tusker tusk	Silver Tusker Tusk	Silver Tusker			
+silyun	Silyun		0007013A 55.1 -160 3		
+simi	Simi	Tumerok Scout			
+simulacrum	Simulacrum		0007017E 134.9 -84.9 0.7		
+sir ginazio's sword	Sir Ginazio's Sword	Sword Swallower			
+siraluun	Siraluun		0007017C 125.1 -55.1 0.7		
+six of eyes	Six of Eyes	DeathTail			Jester
+six of hands	Six of Hands	DeathTail			Jester
+skeleton	Skeleton		00070152 84.9 -15 0.7		
+sketch of a viamontian	Sketch of a Viamontian				Janda Sulifiya
+skith'kirit's severed head	Skith'Kirit's Severed Head	Skith'Kirit			
+skull of mishfain	Skull of Mishfain				Shrine of the Skull of Mishfain
+sleech	Sleech		0007015B 84.9 -135 0.7		
+slimy broad sword	Slimy Broad Sword		01CF02A4 53.2 -53.9 30	Chest=01CF02A4 53.2 -53.9 30	
+slimy key	Slimy Key		00BA0231 202.2 -112 -24		
+slippers	Slippers	Bandit;Gronk the Hammer			
+slithis	Slithis		0007010E 5.1 -65 1.4		
+small empyrean key	Small Empyrean Key		01FE01D3 87.2 -249.8 -12		
+small olthoi grub	Small Olthoi Grub		5E46018A 131.4 -41.7 -42;5E46018A 133.8 -43.7 -42;5E460246 59.6 -130 -30		
+small olthoi venom sac	Small Olthoi Venom Sac	Paradox-touched Olthoi Eviscerator;Paradox-touched Olthoi Noble;Paradox-touched Olthoi Ripper;Paradox-touched Olthoi Sentinel;Paradox-touched Olthoi Slasher;Paradox-touched Olthoi Swarm Eviscerator;Paradox-touched Olthoi Ward Guardian;Paradox-touched Olthoi Warrior	A9B2001C 73.6 83.3 97.5;A9B2011A 75 82.5 94;7E640112 108 116.3 15.2;7E640114 108 99.7 15.2;DB540100 105 125 20;DB540105 103.3 128.3 25.6	Exquisite Casino Chest=7E640114 108 99.7 15.2;Exquisite Casino Chest=A9B2001C 73.6 83.3 97.5;Exquisite Casino Chest=DB540105 103.3 128.3 25.6;Grand Casino Chest=7E640112 108 116.3 15.2;Grand Casino Chest=A9B2011A 75 82.5 94;Grand Casino Chest=DB540100 105 125 20	
+small ruschk ice totem	Small Ruschk Ice Totem				Ruschk Ice Totem
+small rusted key	Small Rusted Key	Banderling Raider Guardian			
+small sack of penguin treats	Small Sack of Penguin Treats				Larinne Kerendova
+small tainted egg	Small Tainted Egg		E733000D 32.1 108 5	Coral Encrusted Chest=E733000D 32.1 108 5	
+snow tusker blood sample	Snow Tusker Blood Sample	Snow Tusker Leader			
+snow tusker leader tusk	Snow Tusker Leader Tusk	Snow Tusker Leader			
+snowman	Snowman		00070159 81.8 -115.1 0.7;60D60000 24.6 156.7 175.1;63D80000 141.8 133.6 241.4;C3270000 115.7 83.5 330.3;6EDB0102 60 135.5 270		
+soldier pincer	Soldier Pincer	Olthoi Soldier			
+sollerets	Sollerets	Archon Greis;Archon Ingfall;Archon Traesis;Duplicitous Simulacrum;Gear Hunter;Raven Augur;Raven Conscript;Raven Hunter;Shroud Cabal Ley-Leech;Shroud Cabal Node-Leech	6344011F 26.4 -20.1 0		
+something	Something		6757013C 10 -230.1 0;6757015F 33.2 -200 0;67570185 50 -250 0;5766011B 70.1 -34.4 -24;57660123 70 -73.4 -24;5766014A 96.7 -80 -24		
+son of pooky's den	Son of Pooky's Den	White Rabbit			
+soul hunter's orders	Soul Hunter's Orders				Fanzen San the Translator
+soul hunter's untranslated orders	Soul Hunter's Untranslated Orders	Soul Hunter			
+soulless staff	Soulless Staff	Withered Revered Tumerok Shaman			
+south armory key	South Armory Key	South Armory Captain			
+south cloister key	South Cloister Key	Majordomo of the South Cloister			
+southern infiltrator message shard	Southern Infiltrator Message Shard	Southern Infiltrator Master			
+southern tumerok insignia	Southern Tumerok Insignia	Tumerok South Vanguard Leader			
+sparkling apostate shard	Sparkling Apostate Shard	Apostate Nexus Master			
+spear	Spear	Tumerok Scout;Tumerok Warrior			
+spear of baalfroth, the slayer	Spear of Baalfroth, the Slayer				Shrine of the Spear of Baalforth, the Slayer
+spear of baranaith	Spear of Baranaith	Shadow Phantom			
+spear of purity	Spear of Purity				Aurutis
+spear of winter flame	Spear of Winter Flame				Shade of Farelaith
+spectral amber shard	Spectral Amber Shard				Spectral Fountain
+spectral nanjou master's sword	Spectral Nanjou Master's Sword	Spectral Nanjou Master			
+spectral nanjou zaikan's sword	Spectral Nanjou Zaikan's Sword	Spectral Nanjou Zaikan			
+spell trap	Spell Trap		5874014D 39.7 -40.1 0;5874016B 56.5 -41 0;5874016B 56.6 -37.6 0		
+spiketooth's head	Spiketooth's Head	Spiketooth			
+spinning staff of death	Spinning Staff of Death		004A0115 3.4 -120.3 0	Chest=004A0115 3.4 -120.3 0	
+spire chunk	Spire Chunk	Drudge Ravener;Drudge Stalker			
+spirit crystal	Spirit Crystal				Amethyst Annex;Jade Annex;Ruby Annex;Sapphire Annex
+sprouting pumpkin vine	Sprouting Pumpkin Vine				Majestic Pumpkin
+stabilizing machine	Stabilizing Machine		88040180 17.9 -4 -240;88040180 22.2 2.2 -240;8804029A 17.9 -4 -120;89020180 17.9 -4 0;89020180 22.2 2.2 0		
+staff of clarity	Staff of Clarity				Aurutis
+staff of red crystal	Staff of Red Crystal				Altar of the Red Crystal
+stamina potion	Stamina Potion		7202012B 206.4 -240.1 -12;7202013B 127.3 -130 -6;72020151 147.7 -135.9 -6;7203012B 206.4 -240.1 -12;7203013B 127.3 -130 -6;72030151 147.7 -135.9 -6;7204012B 206.4 -240.1 -12;7204013B 127.3 -130 -6;72040151 147.7 -135.9 -6;7302012B 206.4 -240.1 -12;7302013B 127.3 -130 -6;73020151 147.7 -135.9 -6;7303012B 206.4 -240.1 -12;7303013B 127.3 -130 -6;73030151 147.7 -135.9 -6;7F03012B 206.4 -240.1 -12;7F03013B 127.3 -130 -6;7F030151 147.7 -135.9 -6;7F04012B 206.4 -240.1 -12;7F04013B 127.3 -130 -6;7F040151 147.7 -135.9 -6;8002012B 206.4 -240.1 -12;8002013B 127.3 -130 -6;80020151 147.7 -135.9 -6	Treasure Chest=7202012B 206.4 -240.1 -12;Treasure Chest=7202013B 127.3 -130 -6;Treasure Chest=7203012B 206.4 -240.1 -12;Treasure Chest=7203013B 127.3 -130 -6;Treasure Chest=7204012B 206.4 -240.1 -12;Treasure Chest=7204013B 127.3 -130 -6	
+statue	Statue		0007011E 44.9 -75 0.7		
+steady strike bow	Steady Strike Bow				Captain Nyino
+sterile sword	Sterile Sword	Withered Drudge Seraph			
+steward's key	Steward's Key	Ancient Steward			
+sticky lump	Sticky Lump	Dealith			
+stolen amulet	Stolen Amulet		01140116 60 -191.3 -12	Old Chest=01140116 60 -191.3 -12	
+stolen bracelet	Stolen Bracelet		02B9010E 182.6 -89.9 -18	Old Chest=02B9010E 182.6 -89.9 -18	
+stolen brew kettle	Stolen Brew Kettle		02E40112 19.9 -109.4 -12	Old Chest=02E40112 19.9 -109.4 -12	
+stolen ewer	Stolen Ewer		0114017F 10.3 -109.1 0	Old Chest=0114017F 10.3 -109.1 0	
+stolen frying pan	Stolen Frying Pan		02B9011F 10 -65.2 -12	Old Chest=02B9011F 10 -65.2 -12	
+stolen necklace	Stolen Necklace		039B0101 10.1 -24.9 -18	Old Chest=039B0101 10.1 -24.9 -18	
+stolen platter	Stolen Platter		039B0150 78.9 -60 -6	Old Chest=039B0150 78.9 -60 -6	
+stolen ring	Stolen Ring		02E40133 177.1 -102.5 -12	Old Chest=02E40133 177.1 -102.5 -12	
+stone of alb'arel	Stone of Alb'arel		01EF011B 61.9 -201.3 -54;01EF012C 68.6 -218.7 -54;01EF014B 101.4 -161.9 -54		
+stone of rez'arel	Stone of Rez'arel		01AE0227 133.8 4.1 -12;01AE0237 136.6 -23.8 -12;01AE0237 143.7 -23.5 -12		
+stone tablet	Stone Tablet	Cultist Cohort;Cultist High Priest;Frozen Wight;Frozen Wight Captain;Frozen Wight Sorcerer;Gurog Henchman;Gurog Minion;Gurog Soldier			
+stone tablet collecting (level 200+)	Stone Tablet Collecting (Level 200+)				Taylarn bint Tulani
+stone tool	Stone Tool		01370136 238.3 -77.7 -108		
+stonehold	Stonehold		00070151 80 -5.1 3		
+storage box	Storage Box		21720105 65.9 162.5 114.4;2172011D 102.1 78 114.4;21720124 174.2 115.2 114.4		
+story of lunnum's pyre	Story of Lunnum's Pyre				Fiun Gaya
+strange jewel	Strange Jewel				Ancient Stones
+strange purple crystal from the shadows	Strange Purple Crystal from The Shadows				Strange Crystal
+strengthened mana forge key	Strengthened Mana Forge Key				Captain Tulmada;Emissary of Asheron;Hermit;Kuyiza bint Zayi the Translator;Riordin Nightbane
+sturdy bloodstone wand	Sturdy Bloodstone Wand				Sir Donovan
+summoning rituals	Summoning Rituals	Kazyk Ri's Raid Commander;Minik Ra's Raid Commander;Nivinizk's Raid Commander			
+superb atlatl handle	Superb Atlatl Handle				Havala bint Mylos
+superb bone handle	Superb Bone Handle				Yuan Hanzu
+superb imprinting mote	Superb Imprinting Mote		008B01CE 152.6 -100.4 0;008B01D0 153.3 -120.6 0;008B01D4 158.7 -109.5 0		
+supply room key	Supply Room Key	Master Soldier			
+swift strike gauntlets	Swift Strike Gauntlets				Tomo Genza
+sword of frozen fury	Sword of Frozen Fury				Sword of Frozen Fury
+sword of lost light	Sword of Lost Light	Guardian of the Lost Light			
+sword of soroku	Sword of Soroku	Tanada Soroku			
+t'thuun	T'thuun		72C9001B 92.1 56.8 78.1		
+tachi	Tachi	Disgraced Nanjou Shou-jen;Gear Hunter;General Tarkaris;High Tumerok;Master's Acolyte;Mosswart Gladiator;Sawato Bandit;Shadow Captain;Shadow Commander;Tanada Nanjou Gunjinn;Tanada Nanjou Shou-jen;Tanada Nanjou Tureinaa			
+tainted aetherium oil	Tainted Aetherium Oil				Ilte Krongal
+tanada consul's message shard	Tanada Consul's Message Shard	Consul to the Tanada			
+tanada gate medallion	Tanada Gate Medallion				Meshenq
+tanada house of water orders	Tanada House of Water Orders				Diyas al-Yat
+tattered desolation moarsman ritual	Tattered Desolation Moarsman Ritual	Despe the Insane			
+tattered disgusting moarsman ritual	Tattered Disgusting Moarsman Ritual	Inkitan the Crazed			
+tattered grimy moarsman ritual	Tattered Grimy Moarsman Ritual	Siabot the Deranged			
+tattered putrid moarsman ritual	Tattered Putrid Moarsman Ritual	Cloywer the Unstable			
+tattered rank moarsman ritual	Tattered Rank Moarsman Ritual	Ves the Mad			
+tattered verdant moarsman ritual	Tattered Verdant Moarsman Ritual	Lorfne the Unhinged			
+tch'keryk the emissary's severed head	Tch'Keryk the Emissary's Severed Head	Tch'Keryk the Emissary			
+tchk'tain the tender's severed head	Tchk'Tain the Tender's Severed Head	Tchk'Tain the Tender			
+temple horn	Temple Horn				Shrine of the Temple Horn
+ten of eyes	Ten of Eyes	DeathTail			Jester
+ten of hands	Ten of Hands	DeathTail			Jester
+tenets of the radiant blood	Tenets of the Radiant Blood				Vierana du Canamorra
+testament of sir coretto	Testament of Sir Coretto	Sir Coretto			
+tethana's price	Tethana's Price				Arwyth Margyle
+tethana's response	Tethana's Response	Viamontian Man-at-Arms			
+tetsubo	Tetsubo	Iron Golem Samurai;Iron Golem Sekkou			
+tetsubo slugger	Tetsubo Slugger				Frest Greelving
+the baron's key	The Baron's Key	Undead Curator			
+the creation of blighted moarsmen	The Creation of Blighted Moarsmen	Cloywer the Unstable;Despe the Insane;Inkitan the Crazed;Lorfne the Unhinged;Siabot the Deranged;Ves the Mad			
+the grael rebellion	The Grael Rebellion				Edobar the Esoteric;Gallatria du Ressetta;Ssavish
+the jester	The Jester				Jester
+the master token	The Master Token	The Master			
+the orphanage	The Orphanage		00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=018A01D0 139.2 -124.6 -12;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	
+the plan	The Plan				Jarvis Hammerstone
+the queen's missive	The Queen's Missive				Jin Ghao
+the sisters of light	The Sisters of Light				Bretself the Translator
+the song of grael	The Song of Grael				Edobar the Esoteric;Gallatria du Ressetta;Ssavish
+the story of the lost sisters	The Story of the Lost Sisters				Fanzen San the Translator
+the sword of bellenesse	The Sword of Bellenesse	Escaped Thief			
+the thrungus - part i	The Thrungus - Part I		039B0110 3.5 -30.2 -12		
+the thrungus - part ii	The Thrungus - Part II		02E401A9 157.2 -46.7 0		
+the thrungus - part iii	The Thrungus - Part III		01140129 93.2 -177.8 -12		
+the thrungus - part iv	The Thrungus - Part IV		02B90151 128.8 -63.6 -12		
+thief's list	Thief's List				Ruschk Camp Leader
+three of eyes	Three of Eyes	DeathTail			Jester
+three of hands	Three of Hands	DeathTail			Jester
+thrungus	Thrungus		0007015A 84.9 -125 0.7		
+thrungus hovel locations	Thrungus Hovel Locations				Portal Guardian
+thunder chicken token	Thunder Chicken Token	Thunder Chicken			
+thunder turkey leg	Thunder Turkey Leg	Thunder Turkey			
+tibri's fire spear	Tibri's Fire Spear		018B0109 67.6 -109.2 -17.8		
+tihn	Tihn		00010266 110 -86.7 -18	Old Chest=00010266 110 -86.7 -18	
+timaru	Timaru		0007013B 60 -174.9 3		
+tiny tainted egg	Tiny Tainted Egg		13B20013 64 60 5	Coral Encrusted Chest=13B20013 64 60 5	
+tiny's head	Tiny's Head	Tiny			
+tipped pack cow	Tipped Pack Cow				Dwennon
+titan mana charge	Titan Mana Charge		018A01E1 145.4 -108.4 -12;018A01E1 145.5 -111.7 -12	Steel Chest=018A01E1 145.4 -108.4 -12;Steel Chest=018A01E1 145.5 -111.7 -12	
+titanic dericost mnemosyne	Titanic Dericost Mnemosyne	Tikchti			
+title token: guardian of the dark	Title Token: Guardian of the Dark	Guardian of the Monolith			
+to my dear uncle	To My Dear Uncle		028A011F 99.9 -54.1 -54	Royal Chest=028A011F 99.9 -54.1 -54	
+to sanamar	To Sanamar		30DA0007 3 164 6.8;30DA002F 124 164 2;32DB0014 68.2 76.7 40;32DB002B 142 67 43.2;2DDA0025 97 101 27.6;31DA003F 174 165 38.5;35DB0015 70 115 23.8		
+token of the new paragon	Token of the New Paragon		B54A001D 86 110.6 118		
+tomb rubble	Tomb Rubble				Tomb Rubble
+tome of blood and bone	Tome of Blood and Bone				Ssavashka the Devoted
+torch	Torch		2E6C0105 -263.9 95.8 -48.1;2E6C0151 -241.7 99.9 -35.6;2E6C0151 -233.1 93.8 -35.6;8A0201C2 57.8 -61.4 0		
+torn cloth scrap	Torn Cloth Scrap	Drudge Lurker;Drudge Prowler;Drudge Stalker			
+torn journal page - page 1	Torn Journal Page - Page 1		01C1020D 26.8 -52.3 6.7		
+torn journal page - page 3	Torn Journal Page - Page 3		6AD9000F 31.6 161.9 310		
+torn journal page - page 4	Torn Journal Page - Page 4		4AB50100 104.4 14.3 240.1		
+torn note	Torn Note	Gurog Minion			Mortified Soldier
+torn strip of parchment	Torn Strip of Parchment	Falatacot Blood Prophetess	5765014A 20.7 -37.7 -23.9;57650357 44.5 -112.5 -5.9		
+torture chamber key	Torture Chamber Key		02EB0184 122.4 -136.4 -30		
+tou-tou	Tou-Tou		0007016F 99.9 -84.9 3;F65C002B 134.4 55.6 20;F75C000B 46.1 65.7 20		
+trade contacts	Trade Contacts				Anton Sillezi
+trade note (10,000)	Trade Note (10,000)		00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=018A01D0 139.2 -124.6 -12;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	Behdo Yii;Bretself the Translator
+trade note (100)	Trade Note (100)				Dame Brinna O'Shea
+trade note (100,000)	Trade Note (100,000)		00320141 0 -50 6;08090000 153.1 56.9 31.2;05030103 84.1 40.1 225;070F0103 133.3 88.3 179;0D090101 11.8 84.8 85.1	Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	Behdo Yii;Clemenza;Lila Fiori;Riordin Nightbane
+trade note (15,000)	Trade Note (15,000)				Renald the Eldest
+trade note (250,000)	Trade Note (250,000)		00760475 170 -120 0;0076047A 170 -130 0;0076048E 180 -140 0;00740538 162.1 -138.3 0;0074053E 181.4 -158.6 0;00740546 198.1 -101.8 0;00750479 172 -160.1 -0;0075047B 179.9 -152 -0;0075047D 180.6 -168.4 -0;00320141 0 -50 6;08090000 153.1 56.9 31.2;018A01D0 139.2 -124.6 -12;05030103 84.1 40.1 225;070F0103 133.3 88.3 179	Ancient Reliquary=00740538 162.1 -138.3 0;Ancient Reliquary=0074053E 181.4 -158.6 0;Ancient Reliquary=00750479 172 -160.1 -0;Ancient Reliquary=0075047B 179.9 -152 -0;Ancient Reliquary=00760475 170 -120 0;Ancient Reliquary=0076047A 170 -130 0;Black Marrow Reliquary=00320141 0 -50 6;Black Marrow Reliquary=018A01D0 139.2 -124.6 -12;Black Marrow Reliquary=05030103 84.1 40.1 225;Black Marrow Reliquary=070F0103 133.3 88.3 179;Black Marrow Reliquary=08090000 153.1 56.9 31.2;Black Marrow Reliquary=0D090101 11.8 84.8 85.1	Aangesilus;Adrenkus;Agent of the Arcanum;Aruq ibn Balthar;Aun Aemaua;Aun Kimintari
+trade note (50,000)	Trade Note (50,000)				Behdo Yii;Clemenza
+trade note (75,000)	Trade Note (75,000)				Behdo Yii;Clemenza
+translated black water watcher's shard	Translated Black Water Watcher's Shard				Diyas al-Yat
+translated dericost tome	Translated Dericost Tome				Kuyiza bint Zayi the Translator
+translated orders for zrikux	Translated Orders for Zrikux				Fanzen San the Translator;Neelic
+translated tomb writings	Translated Tomb Writings				Kuyiza bint Zayi the Translator
+treasury key	Treasury Key	Captain Keeson			
+trothyr's shield	Trothyr's Shield		01FD0107 60 -110 -18		
+trothyr's war hammer	Trothyr's War Hammer		01FD0107 61.9 -109.4 -18		
+true strike bow	True Strike Bow				Captain Anrayl
+tufa	Tufa		00070110 5.1 -80 3		
+tulip	Tulip		B36F001B 94.3 71.3 20.3;B36F001B 94.4 65.7 20.3;B36F001C 94.4 75.2 20.3		
+tumerok	Tumerok		00070115 25 -84.9 0.7		
+tumerok hunting brace	Tumerok Hunting Brace	Renegade Commander Kianar;Renegade Commander Walanawa			
+tumerok record book	Tumerok Record Book		4093001C 81 83.7 235.3		
+turban	Turban		BB6C0000 88.2 180.5 6;EB1D0120 245.9 197.7 -43.1;EB1D012B 256.8 167.3 -43.1;EB1D012E 253.5 160.4 -43.1		
+turien di furza's reply	Turien Di Furza's Reply				Turien Di Furza
+tursh scalp	Tursh Scalp	Tursh			
+tusker	Tusker		00070154 81.7 -44.8 0.7		
+tusker crimsonback tusk	Tusker Crimsonback Tusk	Tusker Crimsonback			
+tusker guard tusk	Tusker Guard Tusk	Tusker Guard			
+tusker liberator tusk	Tusker Liberator Tusk	Tusker Liberator			
+tusker redeemer tusk	Tusker Redeemer Tusk	Tusker Redeemer			
+tusker slave tusk	Tusker Slave Tusk	Tusker Slave			
+twilight fragment	Twilight Fragment	Xaa Xiil			
+two of eyes	Two of Eyes	DeathTail			Jester
+two of hands	Two of Hands	DeathTail			Jester
+ulgrim's contest mug	Ulgrim's Contest Mug	Small Magma Golem;Small Mud Golem;Small Sand Golem;Small Sandstone Golem;Small Water Golem			
+undead	Undead		00070181 135 -55.1 0.7		
+undelivered package	Undelivered Package				Raymond
+underminer notes	Underminer Notes	Underminer Leader			
+unerring strike bow	Unerring Strike Bow				Captain Sovano
+unknown	Unknown		472C0014 55.5 82.1 7.4;472C0035 155.2 115.9 8.8;4CE10002 10.5 39 77;4CE1001D 87.8 109.6 54;F65C0039 177.6 17 20;F65C003D 185.5 116.4 20;F75C001A 76.1 26.9 20;F75C001D 85.5 107.3 20;482D0025 105.9 105.7 6.1;482E000C 47.3 88.3 10.1;4AE10031 159.3 6.2 59.3;4BE10012 62.1 38.2 72.3		
+unreadable falatacot volume	Unreadable Falatacot Volume	High Priestess Xik Minru			
+unstable mana stone	Unstable Mana Stone				Edweena
+untranslated bound falatacot fragment	Untranslated Bound Falatacot Fragment	Bound Falatacot			
+upper insatiable eater jaw	Upper Insatiable Eater Jaw	Insatiable Eater			
+ursuin	Ursuin		00070179 124.9 -84.9 0.7		
+ursuin cub kennel	Ursuin Cub Kennel				Tamara Mistrunner
+uziz	Uziz		00070110 10 -84.9 3;A25E002E 130.8 131.3 20;A25F0034 157.7 87.8 20;A260003C 179.4 84.1 20;A3610019 93.8 2.5 16.4		
+vanguard leader's crossbow	Vanguard Leader's Crossbow	Tumerok South Vanguard Leader			
+varette's orders	Varette's Orders		001D01C6 20.7 -580.9 12		
+vaserio's encoded notes	Vaserio's Encoded Notes	Master Versario			
+vault key	Vault Key	Renegade Elite Trooper			
+vellum	Vellum		596B0109 113.3 -70 0		
+very mad cow	Very Mad Cow		00AF015C 199.9 -39.8 0.2		
+vestibule lock	Vestibule Lock				Sarkin Killcrane
+viamont staging area key	Viamont Staging Area Key	Unchained Knight			
+viamontian guardian bracelet	Viamontian Guardian Bracelet				Portal Guardian
+viamontian pennant	Viamontian Pennant	Captain Iacollia Dimari;Captain Vietre Lasallia			
+vigor infused nightbloom	Vigor Infused Nightbloom				Blossoming Nightbloom
+vile potion	Vile Potion	Wight Kidnapper			
+vine	Vine		31500104 141.8 137.2 -101.5;31500105 142.1 126.8 -101.5;31500106 142 116.8 -101.5		
+viridian essence	Viridian Essence	A'nekshen Corrupt Storm Reaver;A'nekshen Corrupt Thorn Reaver;A'nekshen Storm Caller;A'nekshen Storm Corruptor;A'nekshen Storm Reaver;A'nekshen Thorn Corruptor;A'nekshen Thorn Dancer;A'nekshen Thorn Reaver;Brier Wasp;Brier Wasp Hive;Brier Wasp Swarm;Corrupted Guardian Wisp			
+viridian rise deru portal sending gem	Viridian Rise Deru Portal Sending Gem	NightBrier;Norshuntyr;Wind Fury;Zerzelikyr			Kervim'telek
+virindi	Virindi		0007016F 104.9 -84.9 0.7		
+virindi desecrator mask	Virindi Desecrator Mask				Vincadi
+virindi essence	Virindi Essence	Artifex of the Singularity			
+virindi message shard	Virindi Message Shard	Demerax the Sculptor;The Archivist			
+virindi prison key	Virindi Prison Key	Virindi Jailor			
+virindi research center key	Virindi Research Center Key	Virindi Keeper			
+virindi sentinel's message shard	Virindi Sentinel's Message Shard	Virindi Sentinel			
+void crystal	Void Crystal	Master Malsivir			Balior
+voracious eater jaw	Voracious Eater Jaw	Voracious Eater			
+war hammer	War Hammer	Tumerok Warrior			
+wardley's boots	Wardley's Boots	Frozen Wight High Acolyte			
+wardley's necklace	Wardley's Necklace	Frozen Wight High Acolyte			
+wardley's shirt	Wardley's Shirt	Frozen Wight High Acolyte			
+watcher token	Watcher Token				Shuthoth
+watcher's message shard	Watcher's Message Shard	Watcher in the Warren			
+watery token	Watery Token				Water Guardian
+well crafted bow	Well Crafted Bow		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0		
+well crafted sword	Well Crafted Sword		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0		
+well crafted wand	Well Crafted Wand		8A03017D 83.1 -136.9 0;8A03020D 223 -347 0;8A03029D 353 -147 0		
+well-balanced lugian greataxe	Well-Balanced Lugian Greataxe		1203001C 92.5 85.1 30		Mine Chamberlain
+west armory key	West Armory Key	West Armory Captain			
+west gate harmonic crystal	West Gate Harmonic Crystal	Virindi Artificer			
+west temple key	West Temple Key	Patrician Kilkitris			
+western temple tablet	Western Temple Tablet		004D024A 121.4 -270 -77.9		
+western vault key	Western Vault Key	Vault Mistress Niktari Xsu			
+western vault notes	Western Vault Notes				Shan Zhen
+westwatch	Westwatch		0007015B 84.9 -140.1 3		
+wharu fetish	Wharu Fetish		24C0011F -23.9 23 94.4		Aun Kimintari
+whispering blade chapterhouse recall orb	Whispering Blade Chapterhouse Recall Orb				Varlanna
+whispering blade gloves	Whispering Blade Gloves	Commander Jin Zo;Whispering Blade Chamberlain;Whispering Blade Guard;Whispering Blade Mage			Hashina
+whispering blade introduction	Whispering Blade Introduction				Garmasi
+whispering blade quartermaster	Whispering Blade Quartermaster		00810133 92.8 -35.3 0		
+whispering blade token	Whispering Blade Token				Eddred the Wolf
+white gateway token	White Gateway Token				Lamorda Loschi
+white stone	White Stone				Bag of Stones
+wine cellar key	Wine Cellar Key				Lubziklan al-Luq
+wisp	Wisp		0007011D 35 -55.1 0.7		
+wisp of corrupted emotion	Wisp of Corrupted Emotion		58790112 100.1 -160.2 -41.9;58790127 120.2 -140 -41.9;58790136 140.1 -150.7 -41.9		
+words of the high matriarch	Words of the High Matriarch				Fanzen San the Translator
+worn token	Worn Token	Andrilos			
+wreen	Wreen		596B0111 123.3 -150 0		
+wretched crossbow	Wretched Crossbow	Withered Raider Prefect			
+wylreda the scribe	Wylreda the Scribe		C88C0114 80 136.8 22		
+xarabydun	Xarabydun		00070113 20.1 -55.1 3		
+yaja's reach	Yaja's Reach				Sarkin Killcrane
+yanshi	Yanshi		0007017E 130 -84.9 3;B4700021 112 10 42		
+yanshi swarm matron's claw	Yanshi Swarm Matron's Claw	Yanshi Swarm Matron			
+yaoji	Yaoji	Tanada Burrows Enforcer;Tumerok Scout			
+yaraq	Yaraq		0007011F 40 -84.9 3		
+yari	Yari	Tumerok Scout;Tumerok Warrior			
+yellow destabilizing crystal	Yellow Destabilizing Crystal	Mu-miyah Soothsayer			
+yellow monster seed	Yellow Monster Seed		F45A0032 151.1 25.3 88.5		
+yellow monster sprout	Yellow Monster Sprout				Sara Sen
+yellow stone	Yellow Stone				Bag of Stones
+yoroi cuirass	Yoroi Cuirass	Commander Jin Zo;Whispering Blade Chamberlain			
+zabien	Zabien		596B0106 113.3 0 0		
+zaikhal	Zaikhal		0007010E 10.1 -55.1 3		
+zalphoos the shopkeeper	Zalphoos the Shopkeeper		95970100 83.5 105.9 223.7		
+zefir	Zefir		00070152 84.9 -25 0.7		

@@ -1,3 +1,11 @@
+# 3.12.0: quest scripts for the quests that had none (Big Brother 3.12.0, Tank 0.4.7)
+- Do It All now works on quests with no script. Big Brother reads the quest's write-up and works out the steps: who to talk to, what to kill or collect and from what, which portal, what to combine or use, and what to hand to whom. Places come from the world data and what it has seen itself.
+- Directions in a write-up ("south hall, down the ramp") aren't steps: it finds its own way to what comes next.
+- A step it can't work out, or that fails, is yours: it says what to do and why, waits, and goes on when you press Next Step or when what comes next is in front of you.
+- These scripts are new and mostly untried. Lazy Mode, loops and callouts don't use them. Puzzles, two-team dungeons and lockpick-only quests still need you.
+- Slave Master Quest: a full script. The Scrying Rod at each of the device's four spots, both crystals from the Sand Caves' changing rooms, the Temple cleared to open its doors, the Grand Vizier, the Lady, the Slave Master, the bookcase and Hatshepsut. Parts whose timer you already have are skipped.
+- Trips to Neftet: the Marketplace was taken for a place next to Neftet, so trips went round by it and gave up. Fixed. Finding a better way during a trip no longer uses up a try, and a failed trip says why.
+
 # 3.11.5: down the pit, and no more pushing at people (Big Brother 3.11.5, Tank 0.4.7)
 - Drops inside dungeons (Tusker Abode, Tusker Holding): walked to the edge and hopped off gently, only as far as needed to land where the way goes on. At a run it could clear the pit, or overshoot the bridge.
 - Inside a dungeon, a way without a fall is taken over one with. With falls allowed, the way off the bridge could be off its side.

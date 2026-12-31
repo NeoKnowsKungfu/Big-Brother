@@ -49,10 +49,21 @@ local function reckon(p)
 		return ns, ew
 	end
 	local block = math.floor(p.cell / 0x10000)
+	-- (The Marketplace stands nowhere on the land. The Temple at Neftet has its landblock number, and by the place list the
+	-- Marketplace stood there: 31 Dec 07:50, a trip to Neftet went round by "/mp, Trade Depot, The Marketplace of Dereth".)
+	if block == R.MARKET then
+		return nil
+	end
 	local ok, dg = pcall(function() return require("stalk").dungeon_of(block) end)
 	if ok and dg then
 		return dg.ns, dg.ew
 	elseif ok and dg == false then
+		-- (A building stands on the land at its own landblock's spot; a dungeon the list lacks doesn't.)
+		local SK, x, y = require("stalk"), p.x or 0, p.y or 0
+		if p.cell % 0x10000 >= 0x100 and (x < 0 or x > 192 or y < 0 or y > 192
+			or SK.buildings ~= nil and not SK.is_building(block)) then
+			return nil
+		end
 		return ((block % 0x100) * 192 + (p.y or 0)) / UNIT - 101.95, (math.floor(block / 0x100) * 192 + (p.x or 0)) / UNIT - 101.95
 	end
 	return nil
@@ -1101,7 +1112,9 @@ function V.to_rest(goal, place, stop)
 	local tried, last, strays = {}, "no way there is known", 0
 	local stalled, raw_stalled = false, false
 	local replans = 0
-	for _ = 1, 10 do
+	local rounds = 0
+	while rounds < 10 do
+		rounds = rounds + 1
 		local replanned = false
 		if C.cancelled then
 			return false, "cancelled"
@@ -1212,11 +1225,13 @@ function V.to_rest(goal, place, stop)
 			if replan then
 				replans = replans + 1
 				replanned = true
+				-- (A better way found is no failed try: it doesn't use one up.)
+				rounds = rounds - 1
 				there, raw = false, "replan"
 			elseif there then
 				return true
 			end
-			last = err
+			last = err or last
 			raw_stalled = raw == "stalled"
 			if C.arrivals() > arrivals and strays < 2 then
 				-- A portal on the way took the character: every way is open again.

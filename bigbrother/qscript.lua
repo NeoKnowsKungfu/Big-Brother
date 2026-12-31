@@ -61,6 +61,11 @@ function QS.parse_place(text)
 		end
 		return { inside = true, ns = tonumber(ns), ew = tonumber(ew), z = tonumber(h) }
 	end
+	-- (in 100.6 -71.8 1.75: a spot in the dungeon you'll be in, by its own offsets, whichever landblock the server has it in.)
+	local lx, ly, lz = string.match(text, "^in%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)$")
+	if tonumber(lx) ~= nil and tonumber(ly) ~= nil and tonumber(lz) ~= nil then
+		return { inside = true, x = tonumber(lx), y = tonumber(ly), z = tonumber(lz) }
+	end
 	local list = require("retail").coords_in(text)
 	return list[1]
 end
@@ -72,17 +77,27 @@ function QS.pin(s)
 	end
 	local at = s.at ~= nil and s.at.inside and s.at or nil
 	local r = s.op == "follow" and require("pack").route(s.a) or nil
+	if at == nil and s.round ~= nil and s.round[1] ~= nil and s.round[1].inside then
+		at = s.round[1]
+	end
 	if at == nil and not (r ~= nil and r.inside) then
 		return s, false
 	end
 	local p = game.player.position
-	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100 or math.floor(p.cell / 0x10000) == require("restock").MARKET then
+	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100
+		or math.floor(p.cell / 0x10000) == require("restock").MARKET and QS.not_market ~= C.arrivals() then
 		return s, true
 	end
 	if at == nil then
 		return s, false
 	end
-	local place = require("follow").place(at)
+	local function put(x)
+		if x.x ~= nil then
+			return { cell = p.cell, x = x.x, y = x.y, z = x.z, loose = true }
+		end
+		return require("follow").place(x)
+	end
+	local place = put(at)
 	if place == nil or not place.loose then
 		return s, true
 	end
@@ -90,7 +105,15 @@ function QS.pin(s)
 	for k, v in pairs(s) do
 		c[k] = v
 	end
-	c.at = place
+	if s.at ~= nil then
+		c.at = place
+	end
+	if s.round ~= nil then
+		c.round = {}
+		for i, x in ipairs(s.round) do
+			c.round[i] = x.inside and put(x) or x
+		end
+	end
 	return c, false
 end
 -- The step before `i` that goes into its dungeon: the last use or portal step with a place of its own outside.
@@ -122,13 +145,24 @@ function QS.parse_step(line)
 		end
 		return s
 	end
+	-- unless <Timer> <step>, unless [Item] <step>: passed over while that quest timer runs, or while you hold the item.
+	if op == "unless" then
+		local item, line2 = string.match(rest, "^%[([^%]]+)%]%s+(.+)$")
+		local flag, line3 = string.match(rest, "^(%S+)%s+(.+)$")
+		local s = QS.parse_step(line2 or line3 or "")
+		if s ~= nil then
+			s.skip_item = item or s.skip_item
+			s.skip_flag = item == nil and flag or s.skip_flag
+		end
+		return s
+	end
 	local at = nil
 	local body, where = string.match(rest, "^(.-)%s+@%s+(.+)$")
 	if body ~= nil then
 		rest, at = body, QS.parse_place(where)
 	end
 	local s = { op = op, at = at, line = line }
-	if op == "tasks" then
+	if op == "tasks" or op == "seek" or op == "sweep" or op == "round" then
 		-- tasks A = Timer; B = Timer @ place | place | place
 		s.round = {}
 		for w in string.gmatch(where or "", "[^|]+") do
@@ -2461,6 +2495,10 @@ function DO.portal(s)
 			best = { name = s.a, from = at }
 		end
 	end
+	-- (Its place given, and the one learned is of another name: "Temple" is no "Temple of the Three".)
+	if best ~= nil and s.at ~= nil and s.at.cell ~= nil and low(best.name) ~= low(s.a) and low(require("portals").short(best.name)) ~= low(s.a) then
+		best = { name = s.a, from = s.at }
+	end
 	if best == nil then
 		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
 	end
@@ -2471,6 +2509,11 @@ function DO.portal(s)
 	end)
 	if not ran then
 		return false, tostring(busy)
+	end
+	-- (A dungeon that shares the Marketplace's landblock: the Temple at Neftet. In by its own portal, it isn't the Marketplace.)
+	local p = game.player.position
+	if ok and p ~= nil and p.cell ~= nil and math.floor(p.cell / 0x10000) == require("restock").MARKET then
+		QS.not_market = C.arrivals()
 	end
 	return ok, why
 end
@@ -3468,7 +3511,7 @@ function QS.run(sc, from, upto)
 	C.spawn("quest script guard", function()
 		while QS.running == mine do
 			task.sleep(1000)
-			if QS.running == mine and not QS.stopping and not QS.rising and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
+			if QS.running == mine and not QS.stopping and not QS.rising and not QS.hands and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
 				fight("attacked during a step")
 			end
 		end
@@ -3516,7 +3559,17 @@ function QS.run(sc, from, upto)
 		QS.last_fail = astray
 		tell("%s: %s.", sc.name, astray)
 	end
+	require("maker").begin(sc)
 	while i <= last and astray == nil do
+		while i <= last and require("maker").passed(sc.steps[i]) do
+			say("%s: step %d of %d already done.", sc.name, i, #sc.steps)
+			i = i + 1
+			set_at(sc.name, i)
+		end
+		if i > last then
+			break
+		end
+		QS.now_i = i
 		local s, unknown = resolve(sc, sc.steps[i])
 		s = QS.with_places(sc, i, s)
 		-- Inside a dungeon you're no longer in (a death, or run again later): back in first, and on from there.
@@ -3588,6 +3641,10 @@ function QS.run(sc, from, upto)
 		if again == nil and not ok and s.try and C.alive() and not QS.stopping and not C.cancelled then
 			say("%s: nothing done at step %d (%s); on to the next.", sc.name, i, tostring(why))
 			ok = true
+		end
+		-- A script worked out from a write-up: what didn't come off is yours, and on from there.
+		if again == nil and not ok and sc.worked and QS.assist and s.op ~= "you" and C.alive() and not QS.stopping and not C.cancelled then
+			ok, why = require("maker").hand(require("maker").plain(s), tostring(why))
 		end
 		if again ~= nil and not QS.stopping then
 			ok, i = true, again - 1
