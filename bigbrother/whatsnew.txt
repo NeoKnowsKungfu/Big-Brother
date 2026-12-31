@@ -1,3 +1,7 @@
+# 3.11.1: only the server's answer (Big Brother 3.11.1, Tank 0.4.7)
+- Conquest, Bank and Character: the buttons show just what the server answered, a name and its figure to a line. Fights, spells, kills and chat meanwhile are left out. The Fellow tab's List Groups does the same.
+- Deposit All lists what went in, or says there was nothing to deposit, in place of a line for every currency you had none of.
+
 # 3.11.0: the public release (Big Brother 3.11.0, Tank 0.4.7)
 - Everything since 3.8.1, tidied up for everyone. Checked against Pyreal 0.6.3, the newest.
 

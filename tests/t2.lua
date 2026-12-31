@@ -4936,5 +4936,20 @@ local st=sc.steps[3];local f=go(st);ok(not f() and ran==0,"curator alive: waited
 alive=false;body={id=9,name="Corpse of Curator of Torment",class="Corpse",distance=function() return 20 end};pump(12);ok(ran>=1,"curator dead: then in for his body")
 pump(200);body=nil;alive=true;ran=0;f=go(st);alive=false;pump(40);local d,a,w=f();ok(d and a==false and ran==0 and out>=1 and tostring(w):find("no body"),"curator gone without a body: out, and said: "..tostring(w))
 QS.dash=false;game.world.find,QS.monster_like,QS.in_dungeon,QS.in_pack,QS.loot_spot,QS.DASH_WAIT,C.recall,C.run=of,om,oin,og,ow_,op2,orec,orun;C.S.callouts=oc end
+-- 31 Dec 04:31: the bank's answer and nothing of the fight around it; the lines as his logs have them.
+do local PX=require("progress");local function say(k,t) fire("chat.line",{kind=k,text=t}) end
+local function fight() say("combat_enemy","Hell Bovine blisters your lower leg for 4 points of acid damage!");say("combat","You receive 33 points of periodic healing.");say("magic","Surge of Regeneration has expired.");say("spellcasting",'You say, "Malar Zhapaj"');say("default","You've banked 3 Luminance.");say("default","Hell Bovine is dessicated by your attack!");say("default","Stella is now level 212!");say("default","You have killed 12 Hell Bovines! You must kill 100 to complete your task.");say("error","You're too busy!");say("27",'[General] Bob says, "Luminance: 5"') end
+local ocmd=PX.run;pump(12);PX.values={}
+PX.run("/b b");fight();for _,x in ipairs{"[BANK] Your balances:","[BANK] Pyreals: 179,773,554","[BANK] Luminance: 3,477,246","[BANK] Daily Transfer: 0 / 8,040,000 (+40,000 enlightenment)","[BANK] Event Tokens [Dragon Coins] (non-transferable): 1"} do say("system",x);fight() end;say("system","No pyreals found to deposit")
+local L=PX.lines;local n0=0;for _,r in ipairs(L) do if r[1]=="Pyreals" and r[2]=="179,773,554" then n0=1 end end
+local all="";for _,r in ipairs(L) do all=all..r[1].."="..r[2].."; " end
+ok(n0==1 and not all:find("Bovine") and not all:find("Zhapaj") and not all:find("Stella") and not all:find("deposit") and all:find("Luminance=3,477,246",1,true) and all:find("Daily Transfer=0 / 8,040,000 (+40,000 enlightenment)",1,true) and all:find("Event Tokens [Dragon Coins] (non-transferable)=1",1,true),"bank: only its answer: "..all)
+ok(PX.values.Luminance=="3,477,246","bank: the figure at the top is the bank's, not a kill's or a player's: "..tostring(PX.values.Luminance));pump(12);ok(PX.status:find("^Balance, ") ~=nil,"bank: which button, and when: "..PX.status)
+PX.run("/b d");fight();for _,x in ipairs{"No pyreals found to deposit","Deposited 12,500,000 pyreals worth of trade notes","No Dragon Coins found to deposit","Deposited 30 Conquest Coins","Deposited all Pyreals, Trade Notes, Peas, Luminance, Conquest Coins, Soul Fragments, Event Tokens, and Keys!"} do say("system",x) end
+ok(#PX.lines==2 and PX.lines[1][1]:find("12,500,000") and PX.lines[2][1]=="Deposited 30 Conquest Coins","deposit: what went in: "..#PX.lines);pump(12)
+PX.run("/b d");say("system","No pyreals found to deposit");say("system","No Conquest Coins found to deposit");pump(12);ok(#PX.lines==1 and PX.lines[1][1]:find("Nothing to deposit"),"deposit: nothing: said once")
+PX.run("/b d");say("system","Cannot deposit while busy. Complete your movement and try again!");ok(#PX.lines==1 and PX.lines[1][1]:find("busy"),"deposit: refused: why");pump(12)
+PX.run("/augs");fight();say("default","Advanced Augmentation Levels:");say("default","Creature: 14\nItem: 3");fight();ok(#PX.lines==3 and PX.lines[2][1]=="Creature" and PX.lines[2][2]=="14","augs: headings and figures: "..#PX.lines);pump(12)
+PX.run("/top enl");fight();pump(12);ok(#PX.lines==0 and PX.status:find("said nothing back"),"no answer: said so") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -911,7 +911,7 @@ local PAGES = {
 					ui.button{ id = "bank_stack_now", text = "Stack Now" } },
 				ui.label{ text = "Character", color = ACCENT }, ui.row(character), ui.row(more),
 				ui.label{ text = "What the server said", color = ACCENT }, label("prog_status", DIM),
-				ui.list{ id = "prog_lines", columns = { { title = "Line", grow = 1 } }, rows = {}, height = 9 }),
+				ui.list{ id = "prog_lines", columns = { { title = "What", grow = 1 }, { title = "", grow = 1 } }, rows = {}, height = 9 }),
 			},
 		}
 	end },

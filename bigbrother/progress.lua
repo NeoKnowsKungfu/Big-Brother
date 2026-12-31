@@ -102,25 +102,75 @@ P.CHARACTER = { { "augs", "Augs", "/augs" }, { "aug_info", "Aug Detail", "/aug i
 P.MORE = { { "fi", "Fix Invisible", "/fi" } }
 P.FIGURES = { "Enlightenment", "Luminance", "Pyreals", "Conquest Coins", "Soul Fragments", "Event Tokens", "Legendary Keys" }
 
+-- What the server answers, and nothing else said meanwhile. (31 Dec 04:31: Balance pressed in a fight showed the fight.)
+-- The game marks every line with its kind: an answer is "system", "default" (or "help", a command it doesn't know); fights,
+-- spells, the game's own notices and players' talk have kinds of their own.
+local KINDS = { system = true, default = true, broadcast = true, help = true }
+-- "default" is also where these come: kills and cheers ("...!"), and the rest by their words.
+local NOISE = { "^You've banked ", "^You've earned ", "^You have killed ", "^You have entered the ", " gives you ", "^You give ", "^Added .+ to your map",
+	"^Debited ", "^You can repeat ", "^\".*\" %-%- ", " solves %(", " tells you, \"", " says, \"", "^Welcome to ", "^You receive " }
+-- A command whose answer is known by its look; anything else is kept only if none of that comes.
+local LOOKS = { ["/b b"] = "^%[[Bb][Aa][Nn][Kk]%]" }
+local QUIET = 1.5           -- seconds without a line of it: the answer is over
 local hearing, quests = 0, false
+local now_asked, last, maybe, empty = nil, nil, {}, false
+
+function P.noise(kind, line)
+	if kind ~= nil and not KINDS[kind] then
+		return true
+	end
+	if kind ~= "system" and string.find(line, "!%s*$") and not string.find(line, "^%[") then
+		return true
+	end
+	for _, p in ipairs(NOISE) do
+		if string.find(line, p) then
+			return true
+		end
+	end
+	return false
+end
+-- "[BANK] Luminance: 3,477,246" as { "Luminance", "3,477,246" }; a line that isn't a name and a figure whole.
+function P.row(line)
+	line = string.gsub(line, "^%[%a+%]:?%s*", "")
+	local what, value = string.match(line, "^%s*(.-):%s+(.*%d.*)$")
+	if what ~= nil and what ~= "" and #what <= 60 then
+		return { what, string.sub(value, 1, 120) }
+	end
+	return { string.sub(line, 1, 200), "" }
+end
+
 C.on("chat.line", function(e)
-	if hearing == 0 or e.kind == "tell" or string.find(e.text or "", "^%[") and (string.find(e.text, "[Big Brother]", 1, true)
-		or string.find(e.text, "[Tank]", 1, true)) then
+	if hearing == 0 then
 		return
 	end
 	local Q = quests and require("quests") or nil
 	for line in string.gmatch(e.text or "", "[^\r\n]+") do
-		if #P.lines < 120 then
-			table.insert(P.lines, { string.sub(line, 1, 200) })
-		end
 		if Q ~= nil then
-			Q.hear(line)
-		else
-			local low = string.lower(line)
-			for _, f in ipairs(P.FIGURES) do
-				local v = string.match(low, string.lower(f) .. "[^%d%-]*([%d,]+)")
-				if v ~= nil then
-					P.values[f] = v
+			if e.kind ~= "tell" then
+				Q.hear(line)
+			end
+			if KINDS[e.kind or "system"] and string.find(line, " solves %(") and #P.lines < 120 then
+				P.lines[#P.lines + 1] = P.row(line)
+			end
+		elseif not P.noise(e.kind, line) and not string.find(line, "[Big Brother]", 1, true) and not string.find(line, "[Tank]", 1, true)
+			and (last == nil or os.clock() - last <= QUIET) then
+			local look = LOOKS[now_asked]
+			if look ~= nil and not string.find(line, look) then
+				maybe[#maybe + 1] = P.row(line)
+			elseif string.find(line, "^No .+ to deposit") or string.find(line, "^Deposited all ") then
+				-- (Said of every currency at each deposit: what did go in is told by its own line.)
+				empty = true
+			elseif not string.find(line, "^%[%a+%] Your balances[%a ]*:%s*$") and string.find(line, "[%w]") then
+				last = os.clock()
+				if #P.lines < 120 then
+					P.lines[#P.lines + 1] = P.row(line)
+				end
+				local low = string.lower(line)
+				for _, f in ipairs(P.FIGURES) do
+					local v = string.match(low, string.lower(f) .. "[^%d%-]*([%d,]+)")
+					if v ~= nil then
+						P.values[f] = v
+					end
 				end
 			end
 		end
@@ -136,9 +186,19 @@ function P.run(command)
 	end
 	P.lines = {}
 	hearing = hearing + 1
+	local mine = {}
+	P.asking, now_asked, last, maybe, empty = mine, command, nil, {}, false
+	local name = command
+	for _, list in ipairs({ P.BANK, P.CHARACTER, P.MORE }) do
+		for _, c in ipairs(list) do
+			if c[3] == command then
+				name = c[2]
+			end
+		end
+	end
 	require("augs").expect(command)
 	local ok, why = C.type(command)
-	P.status = ok and ("Asked " .. command) or tostring(why)
+	P.status = ok and ("Asked: " .. name) or tostring(why)
 	local reading = command == "/myquests"
 	if reading then
 		quests = true
@@ -146,7 +206,14 @@ function P.run(command)
 	end
 	task.after(reading and 8000 or 5000, function()
 		hearing = hearing - 1
-		P.status = command .. " at " .. os.date("%H:%M:%S")
+		if P.asking == mine and ok then
+			if #P.lines == 0 and #maybe > 0 then
+				P.lines = maybe
+			elseif #P.lines == 0 and empty then
+				P.lines = { { "Nothing to deposit: it's all in the bank.", "" } }
+			end
+			P.status = name .. ", " .. os.date("%H:%M:%S") .. (#P.lines == 0 and ": the server said nothing back" or "")
+		end
 		if reading then
 			quests = false
 			require("quests").finish()
