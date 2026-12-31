@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.11.0",
+      "version": "3.11.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,10 +33,10 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.11.0.zip",
-      "sha256": "0106faedcb51ae2d2c9bb049d71d1ac2ec5312a4386fa055c0b4c2013d563c78",
-      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
-      "released": "2026-12-30"
+      "zip": "com.cyberchrist.bigbrother-3.11.1.zip",
+      "sha256": "469a4aad92d450a688363f1d2802163ffd2ae053465fe44388979e2affbc5c19",
+      "notes": "Only the server's answer under Bank and Character",
+      "released": "2026-12-31"
     },
     {
       "id": "com.cyberchrist.tank",
@@ -67,8 +67,8 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.7.zip",
       "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
-      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
-      "released": "2026-12-30"
+      "notes": "Only the server's answer under Bank and Character",
+      "released": "2026-12-31"
     }
   ]
 }
