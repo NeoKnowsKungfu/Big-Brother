@@ -884,7 +884,8 @@ local PAGES = {
 				hint("A loop runs its quests and dailies one after another. Add them from the picker above, or type a quest script's title or a daily's name. For a tusk or pincer, Big Brother takes the Facility Hub's portal and goes straight to where its monsters stand; with the Marketplace switch on, it collects them all first and hands them in together. What can't be done right now is skipped. Turned on, a loop runs every so many hours, even mid-hunt, or when every quest in it is ready, then brings you back and hunts again. The ready-made loops stay off until you turn them on. Stopped partway, the next run carries on where it stopped. Turn In What I Have hands in what you're carrying. Save makes a new loop when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
-				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for it, when a group boss (Uber Bellas) is called by someone in another", value = CO.cfg().leave == true },
+				ui.toggle{ id = "cl_pause", text = "Answer during a loop or quest too: it's paused, then goes on where it was", value = CO.cfg().pause == true },
+				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for a group boss (Uber Bellas) called by someone in another", value = CO.cfg().leave == true },
 				C.ui_number{ id = "cl_wait", text = "False alarm: not started this long after getting there, go back (minutes)", value = CO.wait() / 60, min = 1, max = 30, step = 1 },
 				C.ui_number{ id = "cl_tries", text = "Group boss: go back in after dying, at most (times; 0: no limit)", value = require("uber").tries(), min = 0, max = 50, step = 1 },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -893,7 +894,7 @@ local PAGES = {
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
 				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_undone", "Not Done" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
-				hint("When a word of a callout is said on a channel you listen to and its daily is ready, Big Brother goes: by the callout's own steps if it has some, else as Lazy Mode does it. Then it takes you back and hunts again if you were hunting. It doesn't answer while you're dead or busy, or within 10 minutes of the last time. Add to Callouts (on a daily above, or a quest on the Quests tab) makes one. Select a callout to edit it; Save makes a new one when the name is new.")),
+				hint("When a word of a callout is said on a channel you listen to and its daily is ready, Big Brother goes: by the callout's own steps if it has some, else as Lazy Mode does it. Then it takes you back and hunts again if you were hunting. It doesn't answer while dead or busy, or within 10 minutes of the last time. Add to Callouts (on a daily above, or a quest on the Quests tab) makes one. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
@@ -4898,7 +4899,7 @@ local CLICKS = {
 			C.say("Callouts: select one first.")
 			return
 		end
-		local no = CO.blocked(r)
+		local no = CO.blocked(r, true)
 		if no ~= nil and not string.find(no, "minutes ago", 1, true) and not string.find(no, "timer", 1, true) then
 			C.say("Callouts: %s can't go now: %s.", r.name, no)
 			return
@@ -5422,6 +5423,9 @@ on_changed = function(e)
 		C.save()
 	elseif id == "cl_tries" then
 		CO.cfg().tries = math.max(0, math.min(50, math.floor(tonumber(e.value) or 10)))
+		C.save()
+	elseif id == "cl_pause" then
+		CO.cfg().pause = e.value == true
 		C.save()
 	elseif id == "cl_leave" then
 		CO.cfg().leave = e.value == true

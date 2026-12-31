@@ -3453,7 +3453,7 @@ function QS.run(sc, from, upto)
 		end
 	end
 	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
-	QS.steps_now = sc.steps
+	QS.steps_now, QS.sc_now, QS.part_now = sc.steps, sc, upto
 	QS.fighting, QS.hunting = false, false
 	require("hold").reset()
 	-- Room in your main pack first, for a script that picks something up (side packs take what can go).

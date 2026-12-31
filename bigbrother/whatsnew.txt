@@ -1,3 +1,9 @@
+# 3.11.2: callouts during a loop (Big Brother 3.11.2, Tank 0.4.7)
+- Callouts, new toggle: Answer during a loop or quest too. The loop is paused, the callout done, and the loop goes on at the step it was at, with no Resume to press; also after a false alarm or a death. Off until you tick it. Works for custom loops, a quest run by itself, and a Lazy Mode task. Cancel All during the callout leaves it paused.
+- A body being looted or an item handed over is finished first. Not answered while handing in at the Marketplace or coming back from a death. The John Loop and Do All Ready aren't paused.
+- Run It Now pauses and carries on the same way, whatever the toggle says.
+- A loop paused in its first quest forgot it had taken you from a hunt, and didn't hunt again at the end. Fixed.
+
 # 3.11.1: only the server's answer (Big Brother 3.11.1, Tank 0.4.7)
 - Conquest, Bank and Character: the buttons show just what the server answered, a name and its figure to a line. Fights, spells, kills and chat meanwhile are left out. The Fellow tab's List Groups does the same.
 - Deposit All lists what went in, or says there was nothing to deposit, in place of a line for every currency you had none of.

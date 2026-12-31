@@ -493,9 +493,9 @@ function D.died()
 		end
 		-- (On a callout answered while hunting: it's gone back to by itself, so nothing says it stopped for good.)
 		local CO = require("callouts")
-		local owed = questing and CO.busy ~= nil and CO.owed ~= nil
+		local owed = questing and CO.busy ~= nil and (CO.owed ~= nil or CO.held ~= nil)
 		if owed then
-			why = "You died on the callout. Going back to hunting."
+			why = string.format("You died on the callout. Going back to %s.", CO.held or "hunting")
 		end
 		if again then
 			owed = true

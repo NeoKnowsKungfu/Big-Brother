@@ -534,7 +534,7 @@ function L.run_body(lp, why, was_mode, from)
 	local hunt_after = was == "hunting"
 	if hunt_after then
 		L.keep_home(lp, back)
-	elseif start > 1 and L.home_of(lp) ~= nil then
+	elseif (start > 1 or why == "Resume") and L.home_of(lp) ~= nil then
 		-- (Carrying on a round that took you from a hunt.)
 		back, hunt_after = L.home_of(lp), true
 	end

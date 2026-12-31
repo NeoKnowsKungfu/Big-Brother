@@ -4951,5 +4951,54 @@ PX.run("/b d");say("system","No pyreals found to deposit");say("system","No Conq
 PX.run("/b d");say("system","Cannot deposit while busy. Complete your movement and try again!");ok(#PX.lines==1 and PX.lines[1][1]:find("busy"),"deposit: refused: why");pump(12)
 PX.run("/augs");fight();say("default","Advanced Augmentation Levels:");say("default","Creature: 14\nItem: 3");fight();ok(#PX.lines==3 and PX.lines[2][1]=="Creature" and PX.lines[2][2]=="14","augs: headings and figures: "..#PX.lines);pump(12)
 PX.run("/top enl");fight();pump(12);ok(#PX.lines==0 and PX.status:find("said nothing back"),"no answer: said so") end
+-- 31 Dec 04:57: Books called in the middle of a tusk loop: with the toggle on the loop is paused, the callout done, and
+-- the loop carried on at the same step, with no Resume to press.
+do local CO,L,QS,AS,Dx,Zx=require("callouts"),require("loops"),require("qscript"),require("aside"),require("death"),require("lazy")
+local sv={C.S.callouts,C.S.loops,QS.find,QS.DO.tlong,CO.go_back,CO.script,QS.back_at,L.HANDLE,Dx.make_ready,QS.DO.tcall,L.home_of}
+C.S.callouts=nil;C.S.loops=nil;L.running=nil;QS.running=nil;C.job=nil;Zx.on=false;Zx.all_on=false;CO.busy=nil;Dx.holding=nil;CO.owed=nil
+local at_step,calls,backs,mode={},0,0,"ok"
+local function st(op,n) return {op=op,a=n,line=op.." "..n} end
+local loopsc={name="T Tusk",steps={st("tlong","one"),st("tlong","two"),st("tlong","three")}}
+local callsc={name="Callout: Books",steps={st("tcall","go")}}
+QS.find=function(t) if t=="T Tusk" then return loopsc end return sv[3](t) end
+QS.back_at=function(sc,i) return i end
+QS.DO.tlong=function(s) at_step[#at_step+1]=s.a;for _=1,10 do task.sleep(1000);if QS.stopping or C.cancelled then return false,"stopped" end end return true end
+QS.DO.tcall=function(s) calls=calls+1;for _=1,5 do task.sleep(1000);if QS.stopping or C.cancelled then return false,"stopped" end end
+ if mode=="alarm" then QS.no_show="nobody started it";return false,"nobody" end return true end
+CO.script=function() return callsc end;CO.go_back=function() backs=backs+1;return true end
+local c=CO.cfg();c.on=true;local b;for _,r in ipairs(c.rules) do if r.daily=="thuun" then b=r end end
+local lp={name="T Loop",on=true,items={"T Tusk"},hours=20,when="hours",last=os.time(),market=false};table.insert(L.cfg().list,lp)
+local function fresh() b.done_at,b.last,b.wait_until=nil,nil,nil;pcall(function() local Q=require("quests");Q.unmark(Q.find("thuun")) end);LOG={} end
+local function call() fire("chat.line",{text='[General] <Tell:IIDString:1:Bob>Bob<\\Tell> says, "books npc up"',kind="channel"}) end
+local function start() at_step={};lp.at,lp.mid,lp.left,lp.round,lp.paused=nil,nil,nil,nil,nil;QS.start_over("T Tusk");L.running=lp.name;task.spawn(function() L.run(lp,nil,"monitoring") end);for _=1,40 do pump(1);if #at_step>=2 then break end end;pump(3) end
+local function say() return table.concat(LOG," | "):sub(1,700) end
+fresh();start();ok(#at_step==2 and L.running=="T Loop","aside: the loop is at its second step ("..#at_step..") "..say())
+call();pump(4);ok(calls==0 and L.running=="T Loop" and has("tick Answer during a loop or quest too"),"aside: toggle off: not answered, and says how: "..say())
+fire("ui.changed",{id="cl_pause",value=true});ok(CO.cfg().pause==true,"aside: the toggle is kept")
+at_step={};fresh();call();pump(5);ok(calls==1 and L.running==nil and has("pausing T Loop"),"aside: on: paused and gone to it: "..say())
+pump(12);ok(L.running=="T Loop" and at_step[1]=="two" and lp.paused==nil and has("carrying on with T Loop"),"aside: then the loop at the same step by itself: "..tostring(at_step[1]).." "..say())
+pump(35);ok(L.running==nil and lp.at==nil and at_step[#at_step]=="three","aside: and it finishes its round: "..say())
+-- A false alarm carries on too; Cancel All during it doesn't.
+mode="alarm";fresh();start();at_step={};b.last=nil;call();pump(20);ok(has("false alarm") and L.running=="T Loop" and at_step[1]=="two","aside: a false alarm: on with the loop: "..say())
+mode="ok";L.stop();pump(15);fresh();start();at_step={};b.last=nil;call();pump(4);C.halt("cancelled");QS.stop();pump(20)
+ok(CO.busy==nil and L.running==nil and #at_step==0 and has("stays paused") and L.where(lp)~=nil,"aside: Cancel All: it stays paused, Resume has it: "..say())
+-- Run It Now does it whatever the toggle says.
+CO.cfg().pause=false;fresh();start();for i,r in ipairs(CO.cfg().rules) do if r==b then fire("ui.selected",{id="cl_list",rows={i}}) end end;at_step={};b.last=nil;click("cl_test");pump(20);ok(has("carrying on with T Loop") and at_step[1]=="two","aside: Run It Now pauses it and carries on: "..say())
+L.stop();pump(15)
+-- Handing in, coming back from a death, the John Loop: left alone, and why.
+CO.cfg().pause=true;fresh();L.running="T Loop";L.stop_asked=false;L.handing=true;ok(tostring(CO.blocked(b)):find("handing in"),"aside: not mid hand-in: "..tostring(CO.blocked(b)));L.handing=nil
+Dx.holding=true;ok(tostring(CO.blocked(b)):find("coming back"),"aside: nor coming back from a death");Dx.holding=nil;L.running=nil
+local J=require("johnloop");J.running,J.label=true,"the John Loop";ok(tostring(CO.blocked(b)):find("John Loop"),"aside: nor the John Loop");J.running=false
+-- A quest run by itself; a short step (a tusk being looted) finishes first.
+QS.start_over("T Tusk");loopsc.steps[1]=st("loot","tusk");local ol=QS.DO.loot;local looted;QS.DO.loot=function() for _=1,8 do task.sleep(1000);if QS.stopping then return false,"stopped" end end looted=true;return true end
+fresh();at_step={};task.spawn(function() QS.run(loopsc) end);pump(3);call();pump(30);ok(looted and at_step[1]=="two" and at_step[2]=="two" and has("Books: done"),"aside: a quest by itself: the loot finished, then on at step 2: "..say());QS.stop();pump(15);QS.DO.loot=ol
+-- Died on the callout: readied, then on with it.
+local ready=0;Dx.make_ready=function() ready=ready+1;return true end;loopsc.steps[1]=st("tlong","one");fresh();start();at_step={};b.last=nil;call();pump(4);C.died_at=os.clock();pump(20)
+ok(ready>=1 and L.running=="T Loop" and at_step[1]=="two","aside: died on it: healed and buffed, then on: "..ready.." "..say());L.stop();pump(15)
+-- Paused in its very first quest, having come from a hunt: the hunt is still gone back to at the end.
+C.died_at=nil;local T=require("tank");local oh,hunts=T.hunt,0;T.hunt=function() hunts=hunts+1;return true end;local od=QS.DO.go;QS.DO.go=function() return true end
+fresh();start();lp.home={cell=0x12340001,x=1,y=1,z=0,t=os.time()};b.last=nil;call();pump(60);ok(L.running==nil and lp.at==nil and hunts==1,"aside: the loop over, hunting again: "..hunts.." "..say());T.hunt,QS.DO.go=oh,od
+L.running=nil;QS.start_over("T Tusk")
+C.S.callouts,C.S.loops,QS.find,QS.DO.tlong,CO.go_back,CO.script,QS.back_at=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7];Dx.make_ready=sv[9];QS.DO.tcall=nil;CO.busy,CO.held=nil,nil;CO.changed=true;L.changed=true end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

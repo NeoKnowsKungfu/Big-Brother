@@ -1165,13 +1165,17 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   **Not Done** takes the mark off one that wasn't really done.
   **False alarm**: called, but nobody starts it? Big Brother fights what's there and waits 3 minutes (yours to set), then
   goes back to where you were and hunts again if you were hunting. Called again after 30 seconds, it goes again.
+  **Answer during a loop or quest too** (off to start): a custom loop, a quest run by itself or a Lazy Mode task is paused
+  where it is, the callout done, and it goes on at the same step, also after a false alarm or a death. Cancel All during
+  the callout leaves it paused; Resume carries it on. Not while handing in at the Marketplace, coming back from a death,
+  or during the John Loop or Do All Ready. **Run It Now** pauses and carries on the same way, ticked or not.
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.
   **Uber Bellas** is a group's boss, so it's answered only when someone is calling a group ("LFM", "xp me", "need 2",
   "1 spot open"), not when it's only talked about. Big Brother first tells the caller "xp" and waits up to 90 seconds
   for the invite, while you hunt on; no invite, and nothing changes. In another fellowship already, it goes only with
-  **Leave my fellowship for it** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
+  **Leave my fellowship for a group boss** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
   (whoever leads hands in the Insatiable Eater Jaw; it waits up to 20 minutes), and in the arena it hunts, Sir Bellas
   first. His green warnings pop up at the top: what they ask of you is yours to do. After a
   death it heals, casts any buffs you lost (none with the Enduring Enchantment augmentation) and goes back in while the portal is open, as many times as **Group boss: go back in after

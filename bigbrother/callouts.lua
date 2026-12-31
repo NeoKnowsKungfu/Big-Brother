@@ -454,8 +454,8 @@ function CO.paid(r, sc, since)
 	return (r.done_at or 0) >= since or (CO.stamped or 0) >= since
 end
 
--- Why a callout can't be answered now, or nil.
-function CO.blocked(r)
+-- Why a callout can't be answered now, or nil. (`by_hand`: Run It Now, which pauses what's running whatever the toggle says.)
+function CO.blocked(r, by_hand)
 	local Q = require("quests")
 	local e = Q.find(r.daily or "")
 	if e ~= nil and e.ready == false then
@@ -479,11 +479,13 @@ function CO.blocked(r)
 	if require("where").busy then
 		return "handing in a kill task"
 	end
-	local Z, QS, J = require("lazy"), require("qscript"), require("johnloop")
-	if Z.on or Z.all_on or QS.running ~= nil or J.running or require("loops").running ~= nil then
-		return "Lazy Mode or a quest script is running"
+	local held, no = require("aside").what()
+	if no ~= nil then
+		return no
+	elseif held ~= nil and not by_hand and CO.cfg().pause ~= true then
+		return held.name .. " is running (tick Answer during a loop or quest too, under Callouts, to have it paused for one)"
 	end
-	if C.job ~= nil then
+	if held == nil and C.job ~= nil then
 		return "busy with " .. tostring(C.job)
 	end
 	local h = game.player.health
@@ -812,8 +814,21 @@ function CO.answer(r, why, who)
 	r.last = os.time()
 	C.save()
 	C.breathe(math.huge)
+	-- A loop, quest or task under way: paused where it is, and gone on with after. (Before `began_at`: its stop is ours.)
+	local AS = require("aside")
+	local held = AS.what()
+	if held ~= nil then
+		CO.held = held.name
+		CO.say("%s: pausing %s for it.", r.name, held.name)
+		if not AS.pause(held) then
+			CO.say("%s: not going: %s didn't stop in time. Press Resume (or run it again) to carry it on.", r.name, held.name)
+			CO.busy, CO.held, CO.changed = nil, nil, true
+			return
+		end
+		CO.up()
+	end
 	local back = game.player.position
-	local was = C.tank.mode
+	local was = held ~= nil and "monitoring" or C.tank.mode
 	CO.say("%s (%s): going.", r.name, why or "Run It Now")
 	CO.owed = was == "hunting" and { at = back, from = os.clock() } or nil
 	if was == "hunting" then
@@ -893,7 +908,7 @@ function CO.answer(r, why, who)
 		r.last = os.time() - 600 + CO.AGAIN
 	end
 	if alarm ~= nil and not done then
-		CO.say("%s: false alarm (%s). Back to %s.", r.name, alarm, was == "hunting" and "hunting" or "where you were")
+		CO.say("%s: false alarm (%s). Back to %s.", r.name, alarm, was == "hunting" and "hunting" or held ~= nil and held.name or "where you were")
 	else
 		CO.say("%s: %s.", r.name, done and "done" or "not done (see what Big Brother said above)")
 	end
@@ -902,9 +917,14 @@ function CO.answer(r, why, who)
 	end
 	-- Back where you were, and hunting again (not after Cancel All).
 	if C.halted(began_at) then
-		CO.busy = nil
-		CO.changed = true
+		if held ~= nil then
+			CO.say("cancelled, so %s stays paused where it was.", held.name)
+		end
+		CO.busy, CO.held, CO.changed = nil, nil, true
 		return
+	end
+	if held ~= nil and (C.died_at or -1) >= began_at and CO.up() then
+		pcall(require("death").make_ready)
 	end
 	if was == "hunting" and (C.died_at or -1) >= began_at and CO.up() and CO.hunt_from_here(back) then
 		CO.say("you died on it: hunting on from here.")
@@ -916,8 +936,28 @@ function CO.answer(r, why, who)
 	if was == "hunting" and not C.halted(began_at) then
 		pcall(T.hunt, true, back)
 	end
-	CO.busy = nil
-	CO.changed = true
+	if held ~= nil then
+		CO.carry_on(held, began_at)
+	end
+	CO.busy, CO.held, CO.changed = nil, nil, true
+end
+-- What was paused for a callout, gone on with. (Cancelled on the way back, or out of the world: left paused, and said.)
+function CO.carry_on(held, began_at)
+	C.wait_for(function() return C.job == nil end, 10)
+	if C.halted(began_at) or not C.alive() or not C.in_world() then
+		CO.say("%s stays paused where it was.", held.name)
+		return
+	end
+	local on, home = require("aside").resume(held)
+	if on then
+		CO.say("carrying on with %s.", held.name)
+	elseif home ~= nil then
+		-- (Its round was over already, and it was on its way back to your hunt.)
+		CO.go_back(home, true)
+		if not C.halted(began_at) then
+			pcall(require("tank").hunt, true, home)
+		end
+	end
 end
 
 -- Done by hand, or by Big Brother: the one who finishes a callout's steps gives you its reward ("Captain Tulmada gives
