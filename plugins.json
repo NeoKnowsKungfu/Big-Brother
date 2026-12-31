@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.11.3",
+      "version": "3.11.4",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.11.3.zip",
-      "sha256": "3f2ba78a50722f285a4de3a49df8ac3742c2c588a6a356d75cabcf2ed3bbe125",
-      "notes": "Steps out of acid, magma and poisoned air",
+      "zip": "com.cyberchrist.bigbrother-3.11.4.zip",
+      "sha256": "82a574de350e3e22cc21b87d1100d6f3632fd21b9186f8a36cdd2d512f69a570",
+      "notes": "Goes on from where a jump lands; jumps back up out of a pit",
       "released": "2026-12-31"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.7.zip",
       "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
-      "notes": "Steps out of acid, magma and poisoned air",
+      "notes": "Goes on from where a jump lands; jumps back up out of a pit",
       "released": "2026-12-31"
     }
   ]
