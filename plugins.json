@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.11.1",
+      "version": "3.11.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.11.1.zip",
-      "sha256": "469a4aad92d450a688363f1d2802163ffd2ae053465fe44388979e2affbc5c19",
-      "notes": "Only the server's answer under Bank and Character",
+      "zip": "com.cyberchrist.bigbrother-3.11.2.zip",
+      "sha256": "9c301f5278adff1423126ffca95e18b75ddab047e2775471bb1a00170c8e7e1e",
+      "notes": "Callouts can pause a loop or quest and carry it on after",
       "released": "2026-12-31"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.7.zip",
       "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
-      "notes": "Only the server's answer under Bank and Character",
+      "notes": "Callouts can pause a loop or quest and carry it on after",
       "released": "2026-12-31"
     }
   ]
