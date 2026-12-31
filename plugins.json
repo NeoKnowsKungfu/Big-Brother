@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.12.0",
+      "version": "3.12.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.12.0.zip",
-      "sha256": "7607a478118c27d7926cd0b68e979c002bf711848c5df8e81c14a0afdf2bb7b1",
-      "notes": "Do It All works out steps for quests with no script; Slave Master Quest script; trips to Neftet fixed",
+      "zip": "com.cyberchrist.bigbrother-3.12.1.zip",
+      "sha256": "83aa111641c73a310756601e2e8d62a465d65f5f614871421058104798660cd8",
+      "notes": "Fights its way in after a death; heals and strikes in turn; restock in a quest waited for",
       "released": "2026-12-31"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.7",
+      "version": "0.4.8",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.7.zip",
-      "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
-      "notes": "Do It All works out steps for quests with no script; Slave Master Quest script; trips to Neftet fixed",
+      "zip": "com.cyberchrist.tank-0.4.8.zip",
+      "sha256": "228d5d4d6ba9e40777b6551ba617a2174b5a26be3db8e08509a377c30717dc39",
+      "notes": "Fights its way in after a death; heals and strikes in turn; restock in a quest waited for",
       "released": "2026-12-31"
     }
   ]
