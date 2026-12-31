@@ -1,3 +1,7 @@
+# 3.11.4: Tusker Abode's pit (Big Brother 3.11.4, Tank 0.4.7)
+- The Tusker Redeemer tusk: down the pit in Tusker Abode, Big Brother landed on the bridge, took the jump for one that hadn't worked, and jumped again, off the bridge to the very bottom. Now it goes on from wherever a jump lands it. This goes for every dungeon with a drop like it.
+- At the bottom of a pit all the same: it jumps back up to the ledge or bridge the way goes on from, if your Jump skill reaches it, before trying the doorways down there.
+
 # 3.11.3: out of the acid (Big Brother 3.11.3, Tank 0.4.7)
 - Buffing, waiting or casting in a pool of acid, magma or poisoned air: Big Brother walks you back out the way you came, and buffing or hunting goes on from there. It knows where the retail pools are (the Olthoi Warrior Nest has 11), and learns one it doesn't know after it burns you twice in the same place.
 - Left alone: walking through one on the way somewhere, a hand-to-hand fight while your health is above 60%, and you playing by hand. Settings > Extra Settings, Step out of acid, magma and poisoned air (on).

@@ -95,7 +95,7 @@ function Y.map(there)
 	if not good or not ok or type(r) ~= "table" or type(r.rooms) ~= "table" or #r.rooms == 0 then
 		return nil, tostring(good and r or ok)
 	end
-	local m = { block = block(p), rooms = {}, of = {}, ways = {} }
+	local m = { block = block(p), rooms = {}, of = {}, ways = {}, near = {} }
 	for i, room in ipairs(r.rooms) do
 		if i % 40 == 0 then
 			C.breathe(1)
@@ -114,6 +114,9 @@ function Y.map(there)
 			if not w.one_way then
 				table.insert(m.ways[w.b], { w = w, to = w.a })
 			end
+			m.near[w.a], m.near[w.b] = m.near[w.a] or {}, m.near[w.b] or {}
+			table.insert(m.near[w.a], w.b)
+			table.insert(m.near[w.b], w.a)
 		end
 	end
 	return m
@@ -331,7 +334,9 @@ function Y.pass(m, s, there)
 	local z0 = game.player.position.z or 0
 	local function past()
 		local p = game.player.position
-		return Y.room_of(m, p) == s.to or (p ~= nil and (tonumber(w.drop) or 0) > 0 and (p.z or 0) < z0 - 2)
+		-- (Come down at all, wherever it landed: the way on is worked out from there. 31 Dec 06:08, Tusker Abode's pit: a jump
+		-- falls past the level right below, onto the bridge; taken for one that hadn't worked, it jumped again, off the bridge.)
+		return p ~= nil and (Y.room_of(m, p) == s.to or (p.z or 0) < z0 - 2)
 	end
 	if w.door ~= nil or door_near(at) ~= nil then
 		local d = type(w.door) == "number" and select(2, pcall(function() return game.world:get(w.door) end)) or door_near(at)
@@ -385,6 +390,80 @@ function Y.pass(m, s, there)
 	return past(), w.blocked and "something standing in a doorway" or "a ledge that couldn't be stepped off"
 end
 
+-- Up out of a pit, as a player does it: a jump at full power onto a ledge or bridge above that the way on leads from.
+-- (Pyreal's rooms tell of no jumps up; from the bottom of Tusker Abode's pit every doorway was pushed at instead.)
+Y.JUMPS = 5                        -- tries at one ledge; two ledges at most
+-- How high your jump goes, in metres (the game's own reckoning, unburdened), less a little.
+function Y.jump_up()
+	local skill = 0
+	for _, sk in ipairs(game.player.skills or {}) do
+		if sk.name == "Jump" then
+			skill = tonumber(sk.current) or 0
+		end
+	end
+	return math.min(12, (skill / (skill + 1300) * 22.2) * 0.9)
+end
+function Y.climb(m, to, tried, there)
+	local p, high = game.player.position, Y.jump_up()
+	local list = {}
+	-- (Only what opens onto where you are, a few rooms off: not a floor above, with solid rock between.)
+	local by, edge = { [Y.room_of(m, p) or 0] = true }, { Y.room_of(m, p) }
+	for _ = 1, 4 do
+		local nxt = {}
+		for _, id in ipairs(edge) do
+			for _, k in ipairs(m.near[id] or {}) do
+				if not by[k] then
+					by[k] = true
+					nxt[#nxt + 1] = k
+				end
+			end
+		end
+		edge = nxt
+	end
+	for id in pairs(by) do
+		local q = m.rooms[id] ~= nil and m.rooms[id].middle or nil
+		if q ~= nil and not tried[id] and (q.z or 0) - (p.z or 0) > 1 and (q.z or 0) - (p.z or 0) <= high and flat(p, q) <= 18 then
+			C.breathe(3)
+			local way = id == to and {} or Y.route(m, id, to)
+			local good = way ~= nil
+			for _, s in ipairs(way or {}) do
+				good = good and not s.way.blocked
+			end
+			if good then
+				list[#list + 1] = { id = id, at = q, d = flat(p, q) }
+			end
+		end
+	end
+	table.sort(list, function(a, b) return a.d < b.d or a.d == b.d and a.id < b.id end)
+	for i = 1, math.min(2, #list) do
+		local up = list[i]
+		tried[up.id] = true
+		C.info("The way: down in a pit; jumping up to where the way goes on (%d m up).", math.floor((up.at.z or 0) - (p.z or 0) + 0.5))
+		for try = 1, Y.JUMPS do
+			local a = game.player.position
+			if C.cancelled or not C.alive() or (there ~= nil and there() == true) then
+				return false
+			end
+			local h = face(up.at)
+			-- (Right under it, or a jump that hit it from below: some way back first, a little further each time.)
+			if flat(a, up.at) < 3 or try > 1 then
+				pcall(function() pawait(nav.motion("backward", 250 + 200 * try)) end)
+				h = face(up.at)
+			end
+			if portal_ahead(up.at, math.max(6, flat(game.player.position, up.at))) ~= nil then
+				break
+			end
+			pcall(function() pawait(nav.jump({ ms = 1000, heading = h, direction = "forward" })) end)
+			landed()
+			local b = game.player.position
+			if b ~= nil and (b.z or 0) > (a.z or 0) + 1 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 -- To `goal` (a place inside the dungeon you're in), whatever it takes of the above. Inside a job (C.run). `there` ends it
 -- as soon as it answers true. Answers true, or false and what stopped it, in words.
 function Y.through(goal, there)
@@ -409,7 +488,7 @@ function Y.through(goal, there)
 	if to == nil then
 		return false, "that spot isn't in any room of this dungeon"
 	end
-	local said, tried_door = false, nil
+	local said, tried_door, climbed = false, nil, {}
 	for _ = 1, Y.STEPS do
 		if done() then
 			return true
@@ -444,6 +523,21 @@ function Y.through(goal, there)
 			end
 		end
 		local route = Y.route(m, here, to)
+		-- (No way on but past something standing in a doorway: up out of here first, where a jump reaches.)
+		local pushed = route == nil
+		for _, x in ipairs(route or {}) do
+			local a, b = m.rooms[x.from].middle, m.rooms[x.to].middle
+			pushed = pushed or x.way.blocked == true and not (a ~= nil and b ~= nil and (a.z or 0) - (b.z or 0) > 1.5)
+		end
+		if here ~= to and pushed and Y.climb(m, to, climbed, there) then
+			here = Y.room_of(m, game.player.position)
+			route = here ~= nil and Y.route(m, here, to) or nil
+		end
+		if done() then
+			return true
+		elseif over() then
+			return false, C.cancelled and "cancelled" or "stopped on the way"
+		end
 		if route ~= nil and #route == 0 then
 			return false, last
 		elseif route == nil then

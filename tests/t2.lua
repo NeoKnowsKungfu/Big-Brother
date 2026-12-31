@@ -4190,6 +4190,28 @@ Wy.forget();doors[1].open=false;pack={};POS=P0(0,0);log={};r=run(function() retu
 -- The first way shut: the longer way round is taken.
 Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77},{a=2,b=4,at=P0(30,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3,drop=12,one_way=true}},doors={O{id=77,name="Iron Door",_d=2,open=false,locked=true}},comp=function(i) return i==2 and 3 or i==4 and 2 or 1 end};doors[1].position=P0(10,0)
 r=run(function() return Wy.past(P0(-40,-12),function() return POS.x<=-38 end) end,90);ok(r[1]==true,"one way locked: the other way round is found: "..table.concat(log,","))
+-- 31 Dec 06:08, Tusker Abode: jumped down to the bridge, as it should, then off the bridge to the pit's bottom: it had
+-- landed past the level it was going to, took the jump for one that hadn't worked, and jumped again.
+do local BR={R0(1,0,0),R0(2,20,0),{id=3,cells={0x09990131},size=1},{id=4,cells={0x09990132},middle={cell=0x09990132,x=40,y=0,z=-12},size=9},{id=5,cells={0x09990133},middle={cell=0x09990133,x=40,y=0,z=-18},size=50},{id=6,cells={0x09990134},middle={cell=0x09990134,x=60,y=0,z=-12},size=50},{id=7,cells={0x09990135},middle={cell=0x09990135,x=20,y=0,z=-18},size=50}}
+ local function W() return {{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,blocked=true},{a=3,b=4,at={cell=0x09990132,x=40,y=0,z=-6},width=9,blocked=true},{a=4,b=5,at={cell=0x09990133,x=40,y=0,z=-12.1},width=9,blocked=true},{a=4,b=6,at={cell=0x09990134,x=50,y=0,z=-12},width=3},{a=5,b=7,at={cell=0x09990135,x=30,y=0,z=-17},width=3,blocked=true}} end
+ local function to(i) local q=BR[i].middle;POS={cell=q.cell,x=q.x,y=0,z=q.z} end
+ local om,oj,ow,osk=nav.motion,nav.jump,require("step").walk,ME.skills;local bottoms,can=0,true;local function here() local c=POS.cell;for i,q in ipairs(BR) do if q.cells[1]==c then return i end end end
+ local function off() local h=here();if h==2 then to(4);log[#log+1]="bridge" elseif h==4 then to(5);bottoms=bottoms+1;log[#log+1]="bottom" end end
+ nav.motion=function() return P(1.5,function() log[#log+1]="run";off();return true end) end
+ nav.jump=function(o) return P(.3,function() log[#log+1]="jump";if here()==5 then if can and (o.ms or 0)>=700 then to(4);log[#log+1]="up" end else off() end;return true end) end
+ local C2={[1]=1,[2]=1,[4]=2,[6]=2,[5]=3,[7]=4};local function abode() Wy.forget();world{rooms=BR,ways=W(),comp=function(i) return C2[i] end};BR[1].middle,BR[2].middle=P0(0,0),P0(20,0) end
+ require("step").walk=function(t) task.sleep(500);local a,b=here(),nil;for i,q in ipairs(BR) do if q.middle and math.abs(q.middle.x-t.x)<=10 and math.abs(q.middle.z-t.z)<3 then b=i end end;if a and b and C2[a]==C2[b] then to(b);log[#log+1]="walk "..b;return true end;return false,"no_path" end
+ nav.plan=function(t) return P(.05,function() local a,b=here(),nil;for i,q in ipairs(BR) do if q.middle and math.abs(q.middle.x-t.x)<=10 and math.abs(q.middle.z-t.z)<3 then b=i end end;if a and b and C2[a]==C2[b] then return true,{seconds=5,legs={}} end;return false,"no_path" end) end
+ local goal=BR[6].middle;local function at_goal() return here()==6 end
+ abode();r=run(function() return Wy.past(goal,at_goal) end,120);ok(r[1]==true and bottoms==0,"bridge: down to the bridge, once, and along it to where it goes (to the bottom "..bottoms.." times): "..table.concat(log,","))
+ -- At the bottom all the same: jumped back up onto the bridge, as a player does, not pushed at every doorway first.
+ ME.skills={{name="Jump",current=600}};abode();to(5);bottoms=0;local t0=now;r=run(function() local a=Wy.past(goal,at_goal);t0=now-t0;return a end,120)
+ ok(r[1]==true and table.concat(log,","):find("up",1,true) and t0<30,"bridge: at the bottom: jumped back up and on ("..t0.." s): "..table.concat(log,","))
+ -- A jump that can't be made (too low a skill): not tried; one that doesn't come off: given up, not for ever.
+ ME.skills={{name="Jump",current=50}};abode();to(5);r=run(function() return Wy.past(goal,at_goal) end,300);ok(r.done and r[1]==false and not table.concat(log,","):find("up",1,true),"bridge: too high for your Jump: not up: "..tostring(r[2]))
+ ME.skills={{name="Jump",current=600}};can=false;abode();to(5);t0=now;r=run(function() local a,b=Wy.past(goal,at_goal);t0=now-t0;return a,b end,400);local j=0;for _,l in ipairs(log) do if l=="jump" then j=j+1 end end;ok(r.done and r[1]==false and j<=16,"bridge: no jump gets up: given up after "..j.." jumps, "..t0.." s: "..tostring(r[2]))
+ nav.motion,nav.jump,require("step").walk,ME.skills=om,oj,ow,osk;nav.plan=nil
+ nav.plan=function(t) return P(.05,function() local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then return true,{seconds=5,legs={}} end;return false,"no_path" end) end end
 -- A body somewhere in a dungeon, nobody knows where (28 Dec, FO down): room by room, nearest first, till it's in sight; none: all looked in, and said.
 Wy.forget();local MANY={rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,0),R0(5,40,0),R0(6,60,0)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3},{a=2,b=5,at=P0(30,0),width=3},{a=5,b=6,at=P0(50,0),width=3}},comp=function() return 1 end}
 world(MANY);r=run(function() return Wy.search(function() return POS.x>=55 end) end,60);ok(r[1]==true and POS.x==60,"search: found in the far room: "..table.concat(log,","))

@@ -1068,6 +1068,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
+- **Pits:** after a jump down inside a dungeon, the way goes on from wherever you landed (the bridge in Tusker Abode's pit). At the
+  bottom of a pit, Big Brother jumps back up to the ledge or bridge the way goes on from, when your Jump skill reaches it.
 - **Out of the acid:** burned while standing still in acid, magma or poisoned air (buffing, waiting, casting), Big Brother walks
   you back out the way you came, and what was going on goes on there. It doesn't go round pools on the way somewhere, and a
   hand-to-hand fight is finished first while your health is above 60%. Settings > Extra Settings turns it off. With RynthAI
