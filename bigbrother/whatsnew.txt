@@ -1,3 +1,11 @@
+# 3.11.5: down the pit, and no more pushing at people (Big Brother 3.11.5, Tank 0.4.7)
+- Drops inside dungeons (Tusker Abode, Tusker Holding): walked to the edge and hopped off gently, only as far as needed to land where the way goes on. At a run it could clear the pit, or overshoot the bridge.
+- Inside a dungeon, a way without a fall is taken over one with. With falls allowed, the way off the bridge could be off its side.
+- A way that couldn't be passed is tried again the next time you come in. It was left out for ten minutes, so a second try stood at the entrance.
+- Walking to a person always ends about 2 m from them, however the walk goes. Big Brother could push at them for minutes (Edric Thane).
+- Your pack's quest steps are read properly at start-up. They're used for quests Big Brother's own steps haven't managed; the ones that work for you keep their own.
+- Collect Logs says how it went through a dungeon: where you stood, each drop, what wouldn't pass.
+
 # 3.11.4: Tusker Abode's pit (Big Brother 3.11.4, Tank 0.4.7)
 - The Tusker Redeemer tusk: down the pit in Tusker Abode, Big Brother landed on the bridge, took the jump for one that hadn't worked, and jumped again, off the bridge to the very bottom. Now it goes on from wherever a jump lands it. This goes for every dungeon with a drop like it.
 - At the bottom of a pit all the same: it jumps back up to the ledge or bridge the way goes on from, if your Jump skill reaches it, before trying the doorways down there.

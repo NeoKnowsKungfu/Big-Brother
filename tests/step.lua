@@ -115,6 +115,14 @@ do
  -- 29 Dec 23:51: Edric Thane, walked to by his id: run at.
  local ok3,d3=walk({portals=false},1);good=ok3 and d3<=K.TALK+0.2 and d3>=1.2
  print(good and "pass" or "FAIL","a walk to a person by his id stops beside him",ok3,string.format("%.1f m from him",d3));if not good then BAD=true end
+ -- 31 Dec 07:11: Edric Thane again, pushed at for minutes: the game's own reading of the distance no use, or a class of
+ -- its own; two of one name, the one it's to behind the other; and a walk nobody watches (dodged portals five times).
+ OBJ[1].distance=function() return nil end;local ok4,d4=walk({portals=false},1);good=ok4 and d4<=K.TALK+0.4 and d4>=1.2
+ print(good and "pass" or "FAIL","no distance from the game: still stops beside him",ok4,string.format("%.1f m",d4));if not good then BAD=true end
+ OBJ[1].class="Misc";local ok5,d5=walk({portals=false},1);good=ok5 and d5<=K.TALK+0.4 and d5>=1.2
+ print(good and "pass" or "FAIL","an odd class: still stops beside him",ok5,string.format("%.1f m",d5));if not good then BAD=true end
+ OBJ[1].class="Npc";O(2,"Gem Collector","Npc",64,60);BLOCKED=function(x) return x<65 end;local ok6,d6=walk({portals=false},1);BLOCKED=nil;good=ok6 and d6>5
+ print(good and "pass" or "FAIL","one of his name stands before him: stops beside that one",ok6,string.format("%.1f m from the other",d6));if not good then BAD=true end
  game.world.find=ofind
 end
 os.exit(BAD and 1 or 0)

@@ -208,13 +208,12 @@ function QS.find(title, way)
 	-- (Steps you wrote in the Quest Knowledge Base, or that came with it, over the script's own.)
 	local KB = require("kb")
 	local made = way ~= nil and KB.script(title .. " / " .. way) or KB.script(title)
-	if made ~= nil then
+	local shipped = way ~= nil and scripts[title .. " / " .. way] or scripts[title]
+	-- (A pack's steps, or the live info's: not over Big Brother's own that work for you.)
+	if made ~= nil and (made.yours or shipped == nil or not require("learn").works(shipped.name)) then
 		return made
 	end
-	if way ~= nil and scripts[title .. " / " .. way] ~= nil then
-		return scripts[title .. " / " .. way]
-	end
-	return scripts[title]
+	return shipped
 end
 -- Whether there's a script for a quest of that title (one way or another).
 function QS.can(title)

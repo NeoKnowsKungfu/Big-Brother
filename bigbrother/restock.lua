@@ -218,7 +218,10 @@ function R.walk_to(target, there, far, label, early)
 				return false, "cancelled"
 			end
 			passed = w2
-			if not require("step").drop_toward(to) and not (why == "stuck") then
+			-- (Off any edge straight toward it only where the dungeon's rooms aren't known: the way there knows its own drops.
+			-- 31 Dec 06:40: stepped off 3, 6 and 10 m toward a spot 100 m off, by Tusker Abode's pit.)
+			local blind = w2 == nil or string.find(tostring(w2), "aren't known", 1, true) ~= nil
+			if not (blind and require("step").drop_toward(to)) and not (why == "stuck") then
 				return false, passed or "no way there is known from here", none and why or "no_path"
 			end
 		end

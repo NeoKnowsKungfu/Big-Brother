@@ -694,7 +694,7 @@ function L.run_body(lp, why, was_mode, from)
 		-- Learned from: how long it took, and how it ended (not when it was on its timer, or stopped).
 		if how == "script" or how == "daily" then
 			if not (L.stop_asked or C.cancelled) or ok then
-				LN.record(name, ok, os.clock() - item_began, (not ok) and (died and "died" or require("qscript").last_fail) or nil)
+				LN.record(name, ok, os.clock() - item_began, (not ok) and (died and "died" or require("qscript").last_fail) or nil, how == "script" and it.lent or nil)
 			end
 		end
 		if not ok and (died or L.stop_asked or C.cancelled) then

@@ -79,6 +79,35 @@ function Y.ask_rooms(there)
 	return Y.await(q, Y.ROOMS_WAIT, there)
 end
 
+-- What it met on the way, for Collect Logs: where you stood, the way chosen, each drop, each thing not passed.
+Y.notes = {}
+function Y.note(fmt, ...)
+	local ok, t = pcall(string.format, fmt, ...)
+	local p = game.player.position or {}
+	Y.notes[#Y.notes + 1] = string.format("%s at %X %.1f %.1f %.1f: %s", os.date("%H:%M:%S"), p.cell or 0, p.x or 0, p.y or 0, p.z or 0, ok and t or tostring(fmt))
+	if #Y.notes > 80 then
+		table.remove(Y.notes, 1)
+	end
+end
+local function spot(q)
+	return q ~= nil and string.format("%.1f %.1f %.1f", q.x or 0, q.y or 0, q.z or 0) or "none"
+end
+function Y.note_route(m, here, to, route)
+	if route == nil then
+		Y.note("room %s to %s: no way", tostring(here), tostring(to))
+		return
+	end
+	local out = {}
+	for _, x in ipairs(route) do
+		local w = x.way
+		if (w.blocked or (tonumber(w.drop) or 0) > 1) and #out < 6 then
+			out[#out + 1] = string.format("%s>%s %s%sopening %s, stand %s then %s", tostring(x.from), tostring(x.to), w.blocked and "blocked " or "",
+				w.drop and string.format("drop %.1f ", tonumber(w.drop) or 0) or "", spot(w.at), spot(m.rooms[x.from].middle), spot(m.rooms[x.to].middle))
+		end
+	end
+	Y.note("room %s to %s: %d rooms; %s", tostring(here), tostring(to), #route, #out > 0 and table.concat(out, " | ") or "all walked")
+end
+
 -- The dungeon -----------------------------------------------------------------------------------------
 
 local shut = {}      -- ways that couldn't be passed: [key] = when
@@ -271,9 +300,7 @@ local function portal_ahead(to, most)
 	return nil
 end
 local function walk(to, there)
-	local s = share()
-	local ok, r = K().walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false,
-		max_fall_health_share = s > 0 and s or nil })
+	local ok, r = K().walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false })
 	return ok == true, tostring(r)
 end
 local function reachable(to)
@@ -324,8 +351,53 @@ function Y.open_door(d)
 	end
 	return false, string.format("a locked door (%s)", tostring(d.name or "Door"))
 end
+-- Down a drop, as a player does it: walked to its edge, and a small hop off it at a walk, only as strong as it takes to
+-- come down on `land`. (At a run, or with a longer jump, you clear Tusker Abode's 10 m pit altogether, or come down past
+-- the bridge in it. 31 Dec 06:39.) Answers true once down.
+Y.WALK, Y.HOPS = 3.12, { 50, 100, 150, 200, 300 } -- (metres a second at a walk; how long the jump is held, ms)
+function Y.hop_far(ms, drop)
+	local h = math.max(0.35, Y.jump_up() * ms / 1000)
+	return Y.WALK * (math.sqrt(2 * h / 9.8) + math.sqrt(2 * (h + drop) / 9.8))
+end
+function Y.hop(aim, drop, past)
+	local last = flat(game.player.position, aim)
+	for _ = 1, 6 do
+		face(aim)
+		pcall(function() pawait(nav.motion("forward", 600, { walk = true })) end)
+		landed()
+		if past() then
+			return true
+		end
+		local d = flat(game.player.position, aim)
+		if last - d < 0.3 then
+			break
+		end
+		last = d
+	end
+	for try = 1, 2 do
+		local d, best, off = flat(game.player.position, aim), 1, math.huge
+		for i, ms in ipairs(Y.HOPS) do
+			local o = math.abs(Y.hop_far(ms, drop) - d)
+			if o < off then
+				best, off = i, o
+			end
+		end
+		local ms = Y.HOPS[math.min(#Y.HOPS, best + try - 1)]
+		Y.note("hop: %.1f m to where it should land, %d m down, jump held %d ms", d, math.floor(drop + 0.5), ms)
+		local h = face(aim)
+		pcall(function() pawait(nav.jump({ ms = ms, heading = h, walk = true, direction = "forward" })) end)
+		landed()
+		if past() then
+			return true
+		end
+		if C.cancelled or not C.alive() then
+			return false
+		end
+	end
+	return false
+end
 -- Through one way, from the near side of it. Answers true once past, or false and what stopped you.
-function Y.pass(m, s, there)
+function Y.pass(m, s, there, route)
 	local w, next_mid = s.way, m.rooms[s.to].middle
 	local at = w.at or next_mid
 	if at == nil then
@@ -366,6 +438,27 @@ function Y.pass(m, s, there)
 			return false, "a drop, and you're under half health"
 		end
 		C.info("The way: down a drop of about %d m toward where it goes.", math.floor(math.max(tonumber(w.drop) or 0, down)))
+	end
+	-- A drop, or an opening nobody can stand past (a pit's): off its edge at a walk, to land where the way goes on.
+	if (tonumber(w.drop) or 0) > 1.5 or w.blocked and (down > 1.5 or next_mid == nil and (at.z or 0) - z0 < 1) then
+		local land, on = nil, false
+		for _, x in ipairs(route or {}) do
+			on = on or x == s
+			local q = on and m.rooms[x.to].middle or nil
+			if q ~= nil then
+				land = land or (z0 - (q.z or 0) > 1.5 and flat(q, at) <= 9) and q or nil
+				break
+			end
+		end
+		if land ~= nil or next_mid == nil or down > 1.5 then
+			local to_z = land or next_mid
+			if Y.hop(land or at, math.max(1.5, tonumber(w.drop) or 0, to_z ~= nil and z0 - (to_z.z or 0) or 6), past) then
+				return true
+			end
+		end
+		if C.cancelled or not C.alive() or (there ~= nil and there()) then
+			return false, "stopped"
+		end
 	end
 	for try = 1, 3 do
 		local p0 = game.player.position
@@ -435,6 +528,16 @@ function Y.climb(m, to, tried, there)
 		end
 	end
 	table.sort(list, function(a, b) return a.d < b.d or a.d == b.d and a.id < b.id end)
+	if #list == 0 then
+		local up = {}
+		for id in pairs(by) do
+			local q = m.rooms[id] ~= nil and m.rooms[id].middle or nil
+			if q ~= nil and (q.z or 0) - (p.z or 0) > 1 and #up < 5 then
+				up[#up + 1] = spot(q)
+			end
+		end
+		Y.note("nowhere to jump up to (your jump: %.1f m); above here: %s", high, #up > 0 and table.concat(up, " | ") or "nothing")
+	end
 	for i = 1, math.min(2, #list) do
 		local up = list[i]
 		tried[up.id] = true
@@ -477,6 +580,12 @@ function Y.through(goal, there)
 	local function over()
 		return C.cancelled or not C.alive() or block(game.player.position) ~= block(goal) or C.in_portal_space()
 	end
+	-- (Come in anew: what couldn't be passed last time is tried again. 31 Dec 06:45: back in a minute later, with the pit
+	-- still left out, it stood at the entrance: "no room of this dungeon leads there from here".)
+	if Y.arrived ~= C.arrivals() then
+		Y.arrived = C.arrivals()
+		shut = {}
+	end
 	local m, why = Y.map(done)
 	if done() then
 		return true
@@ -488,7 +597,7 @@ function Y.through(goal, there)
 	if to == nil then
 		return false, "that spot isn't in any room of this dungeon"
 	end
-	local said, tried_door, climbed = false, nil, {}
+	local said, tried_door, climbed, reopened = false, nil, {}, false
 	for _ = 1, Y.STEPS do
 		if done() then
 			return true
@@ -523,6 +632,13 @@ function Y.through(goal, there)
 			end
 		end
 		local route = Y.route(m, here, to)
+		if route == nil and not reopened then
+			-- (Nothing left but what was shut out before: that, once more.)
+			reopened, shut = true, {}
+			route = Y.route(m, here, to)
+		end
+		reopened = true
+		Y.note_route(m, here, to, route)
 		-- (No way on but past something standing in a doorway: up out of here first, where a jump reaches.)
 		local pushed = route == nil
 		for _, x in ipairs(route or {}) do
@@ -603,7 +719,8 @@ function Y.through(goal, there)
 					return false, "stopped on the way"
 				end
 				if Y.room_of(m, game.player.position) ~= s.to then
-					local ok, w = Y.pass(m, s, there)
+					local ok, w = Y.pass(m, s, there, route)
+					Y.note("%s %s to %s", ok and "past" or "not past", tostring(s.from), tostring(s.to))
 					if not ok and not done() then
 						if w == "stopped" then
 							return false, w

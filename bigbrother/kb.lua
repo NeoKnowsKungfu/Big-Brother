@@ -283,7 +283,7 @@ function KB.script(title)
 		for _, st in ipairs(s ~= nil and steps or {}) do
 			st.full, st.line = st.line, string.match(st.line, "^(.-)%s+@%s") or (st.op == "go" and "go there") or st.line
 		end
-		made[k] = steps ~= nil and { name = s and s.title or title, steps = steps, yours = s ~= nil } or false
+		made[k] = steps ~= nil and { name = s and s.title or title, steps = steps, yours = s ~= nil, lent = s == nil } or false
 	end
 	return made[k] or nil
 end

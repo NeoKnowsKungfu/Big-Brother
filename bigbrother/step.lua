@@ -782,21 +782,118 @@ function K.go(to, opts)
 		early = mine
 	end
 	opts.early = nil
+	opts.to_spot_kept = opts.to_spot
 	opts.to_spot = nil
+	local guard = K.guard_person(to, opts.to_spot_kept)
+	opts.to_spot_kept = nil
 	local ok, a, b = pcall(K.walk, to, opts)
 	early = was
+	if guard ~= nil then
+		guard.on = false
+	end
 	if not ok then
 		error(a, 0)
 	end
+	-- (Ended by the guard: there, whatever word the walk came back with.)
+	if guard ~= nil and guard.there then
+		return true, "there"
+	end
 	return a, b
+end
+-- Never run at a person: whichever way a walk goes, and whatever the game calls who it's to, it ends once they're
+-- within K.TALK metres by where you both stand. (31 Dec 07:11, the trip to Edric Thane: pushed at him for minutes. The
+-- walk's own end is looked at only while that walk is watched, by one reading of the distance; this looks by itself.)
+-- One of the same name nearer than the one it's to is as good: some stand in twos.
+local NOBODY = { Player = true, Monster = true, Portal = true, Corpse = true, Door = true }
+function K.guard_person(to, spot)
+	if spot then
+		return nil
+	end
+	local g = { on = true }
+	local id, name = type(to) == "number" and to or nil, nil
+	local t = type(to) == "table" and K.meters(to) or nil
+	if id ~= nil then
+		local ok, o = pcall(function() return game.world:get(id) end)
+		if not ok or o == nil or NOBODY[o.class] or (o.container or 0) ~= 0 then
+			return nil
+		end
+		name = o.name
+	end
+	local function off(o)
+		local a, m = me(), o ~= nil and o.position ~= nil and K.meters(o.position) or nil
+		return a ~= nil and m ~= nil and level(a, m) and dist(a, m) or nil
+	end
+	local looked, last = -100, nil
+	local function at_them()
+		if id == nil then
+			-- (To a spot: who stands on it, once near.)
+			local a = me()
+			if a == nil or t == nil or dist(a, t) > 12 then
+				return nil
+			end
+			if last == nil and os.clock() - looked >= 1 then
+				looked = os.clock()
+				last = K.person_at(to)
+			end
+			return last ~= nil and off(last) or nil
+		end
+		local ok, o = pcall(function() return game.world:get(id) end)
+		local d = ok and off(o) or nil
+		if (d == nil or d > K.TALK) and name ~= nil and os.clock() - looked >= 0.3 then
+			looked = os.clock()
+			local good, list = pcall(function() return game.world:find({ name = name, sort = "distance", within = 6, limit = 4 }) end)
+			for _, x in ipairs(good and type(list) == "table" and list or {}) do
+				local e = x.name == name and x.id ~= id and not NOBODY[x.class] and off(x) or nil
+				if e ~= nil and (d == nil or e < d) then
+					d = e
+				end
+			end
+		end
+		return d
+	end
+	C.spawn("step", function()
+		while g.on do
+			task.sleep(150)
+			local d = g.on and at_them() or nil
+			if d ~= nil and d <= K.TALK then
+				if not g.there then
+					g.there = true
+					local ok, o = pcall(function() return id ~= nil and game.world:get(id) or last end)
+					C.info(string.format("Stopped beside %s (%.1f m; the game's own reading %s, a %s).", tostring(ok and o and o.name or name), d,
+						tostring(ok and o and select(2, pcall(function() return string.format("%.1f", o:distance()) end)) or "?"), tostring(ok and o and o.class or "?")))
+				end
+				nav.stop()
+			end
+		end
+	end)
+	return g
+end
+-- What a walk to `to` may cost in falls: inside one dungeon, none when there's a way without any. (31 Dec 06:40, Tusker
+-- Abode: falls allowed, Pyreal's way off the bridge was a step off its side, to the pit's very bottom.) A share of your
+-- health, or nil. In a task.
+function K.falls(to)
+	local share = math.min(0.5, (C.S and tonumber(C.S.fall_share) or 0) / 100)
+	if share <= 0 then
+		return nil
+	end
+	local p, q = game.player.position, to
+	if type(to) == "number" then
+		local ok, o = pcall(function() return game.world:get(to) end)
+		q = ok and o and o.position or nil
+	end
+	if p == nil or p.cell == nil or type(q) ~= "table" or q.cell == nil or p.cell % 0x10000 < 0x100 or q.cell % 0x10000 < 0x100
+		or math.floor(p.cell / 0x10000) ~= math.floor(q.cell / 0x10000) then
+		return share
+	end
+	local ok, plan = require("way").await(nav.plan(to, { portals = false, recalls = false, max_fall_health_share = 0 }), 8)
+	return ok == true and type(plan) == "table" and 0 or share
 end
 function K.walk(to, opts)
 	C.gone()
 	-- Drops off ledges that cost some health, up to the share Settings allows (0: only unhurt ones); walks with no
 	-- portals too (inside a dungeon, the way down to Sir Bellas: the setting never reached them).
-	local share = (C.S and tonumber(C.S.fall_share) or 0) / 100
-	if opts.max_fall_health_share == nil and share > 0 then
-		opts.max_fall_health_share = math.min(0.5, share)
+	if opts.max_fall_health_share == nil then
+		opts.max_fall_health_share = K.falls(to)
 	end
 	local before = opts.portals == false and C.arrivals() or nil
 	local dodges, staged = 0, false

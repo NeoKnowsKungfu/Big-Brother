@@ -4210,6 +4210,17 @@ do local BR={R0(1,0,0),R0(2,20,0),{id=3,cells={0x09990131},size=1},{id=4,cells={
  -- A jump that can't be made (too low a skill): not tried; one that doesn't come off: given up, not for ever.
  ME.skills={{name="Jump",current=50}};abode();to(5);r=run(function() return Wy.past(goal,at_goal) end,300);ok(r.done and r[1]==false and not table.concat(log,","):find("up",1,true),"bridge: too high for your Jump: not up: "..tostring(r[2]))
  ME.skills={{name="Jump",current=600}};can=false;abode();to(5);t0=now;r=run(function() local a,b=Wy.past(goal,at_goal);t0=now-t0;return a,b end,400);local j=0;for _,l in ipairs(log) do if l=="jump" then j=j+1 end end;ok(r.done and r[1]==false and j<=16,"bridge: no jump gets up: given up after "..j.." jumps, "..t0.." s: "..tostring(r[2]))
+ -- 31 Dec 06:39: at a run, or with a strong jump, the pit is cleared altogether; it takes a small hop at a walk.
+ do local held;can=true;nav.motion=function(_,_,o) return P(.6,function() return true end) end
+  nav.jump=function(o) return P(.3,function() log[#log+1]="jump "..tostring(o.ms)..(o.walk and " walk" or " run");if here()==2 and o.walk and o.ms<=300 then to(4) end;return true end) end
+  ME.skills={{name="Jump",current=300}};abode();r=run(function() return Wy.past(goal,at_goal) end,120);ok(r[1]==true,"bridge: hopped off its edge at a walk: "..table.concat(log,","))
+  -- Not passed, and come back in: tried again, not left out for ten minutes.
+  local works=false;nav.jump=function(o) return P(.3,function() log[#log+1]="jump";if works and here()==2 and o.walk then to(4) end;return true end) end
+  abode();r=run(function() return Wy.past(goal,at_goal) end,200);ok(r.done and r[1]==false,"bridge: the pit not passed");works=true;to(1);log={}
+  r=run(function() return Wy.past(goal,at_goal) end,200);ok(r[1]==true,"bridge: asked again, the pit is tried again: "..tostring(r[2]).." "..table.concat(log,","))
+  ok(#Wy.notes>0 and table.concat(Wy.notes,"\n"):find("blocked opening",1,true) and table.concat(Wy.notes,"\n"):find("hop: ",1,true),"bridge: noted for Collect Logs: "..tostring(Wy.notes[#Wy.notes])) end
+ -- A way without a fall is taken over one with.
+ do local pl=nav.plan;local asked={};nav.plan=function(t,o) asked[#asked+1]=o.max_fall_health_share;return P(.05,function() return true,{seconds=1,legs={}} end) end;local a;task.spawn(function() a=require("step").falls(goal) end);pump(2);nav.plan=function(t,o) return P(.05,function() return false,"no_path" end) end;local b;task.spawn(function() b=require("step").falls(goal) end);pump(2);nav.plan=pl;ok(a==0 and asked[1]==0 and b==0.3,"falls: none when there's a way without: "..tostring(a)..", else as set: "..tostring(b)) end
  nav.motion,nav.jump,require("step").walk,ME.skills=om,oj,ow,osk;nav.plan=nil
  nav.plan=function(t) return P(.05,function() local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then return true,{seconds=5,legs={}} end;return false,"no_path" end) end end
 -- A body somewhere in a dungeon, nobody knows where (28 Dec, FO down): room by room, nearest first, till it's in sight; none: all looked in, and said.
@@ -5054,5 +5065,11 @@ fire("chat.line",{kind="default",text="You suffer 45 damage from the liquid magm
 local tries=0;K.go=function() tries=tries+1;return false,"stuck" end;now=now+300;POS=a2(30);pump(4);LOG={};for _=1,5 do burn(45);pump(2) end;ok(tries>0 and tries<=8 and has("Couldn't find a way out"),"hot: no way out: said once, tried again later: "..tries)
 ok(H.burn("You suffer 47 damage from acid!")==47 and H.burn("The frigid air chills you for 4 points of damage!")==nil,"hot: a chill of 4 isn't worth leaving for")
 POS,K.go,C.tank,QS.running,C.S.hot_out,C.job,R.on,ME.combat_mode,C.ask_tank,ME.health,C.run=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7],sv[8],sv[9],sv[10],sv[11];H.block=nil;files.package=ofp end
+-- A pack's steps: not over Big Brother's own that work for you; over the ones that never have.
+do local LN,KB,QS=require("learn"),require("kb"),require("qscript");local ok0,of=KB.script,LN.of;local own=QS.find("Tusk: Tusker Redeemer Tusk")
+KB.script=function(t) return t=="Tusk: Tusker Redeemer Tusk" and {name=t,steps={{op="follow",a="x",line="x"}},lent=true} or nil end
+local rec;LN.of=function() return rec end;local function f() return QS.find("Tusk: Tusker Redeemer Tusk").lent==true end
+rec=nil;local a=f();rec={fails=0,runs={{ok=true}}};local b=f();rec={fails=2,runs={{ok=true},{},{}}};local c=f();rec={fails=0,runs={{ok=true},{},{},{ok=true,lent=true}}};local d=f();rec={fails=1,runs={{ok=true},{}}};local e=f()
+ok(a and not b and c and d and not e and own~=nil,"pack: its steps only where Big Brother's own don't work: "..table.concat({tostring(a),tostring(b),tostring(c),tostring(d),tostring(e)},","));KB.script,LN.of=ok0,of end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

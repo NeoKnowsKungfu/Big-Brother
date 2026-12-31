@@ -1123,12 +1123,12 @@ function V.to_rest(goal, place, stop)
 				return true
 			end
 		end
-		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
+		local share = require("step").falls(place) or 0
 		-- (Planned as it will be walked: no recalls when the walk may use none. 30 Dec 05:26, the Forgotten One's head handed
 		-- in where the Desolation Beach portal lands: the plan was a recall and a minute's walk, the walk was told no
 		-- recalls, and it set off for another dungeon's portal.)
 		local function how()
-			return { max_fall_health_share = share > 0 and share or nil, recalls = not R.no_recall and true or false }
+			return { max_fall_health_share = share, recalls = not R.no_recall and true or false }
 		end
 		local ok, plan = pawait(nav.plan(place, how()))
 		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
@@ -1341,18 +1341,29 @@ end)
 
 -- The last few steps to the person of that name, when they are in sight.
 -- Answers a test for V.to's `stop`: the person named within reach.
+-- Metres to an object: the game's reading, or by where you both stand on one level, whichever is less.
+function V.off(o)
+	local ok, d = pcall(function() return o:distance() end)
+	d = ok and tonumber(d) or 99
+	local K = require("step")
+	local a, b = K.meters(game.player.position), o ~= nil and o.position ~= nil and K.meters(o.position) or nil
+	if a ~= nil and b ~= nil and math.abs((a.z or 0) - (b.z or 0)) < 3 then
+		d = math.min(d, math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2))
+	end
+	return d
+end
 function V.near(name, most)
 	return function()
 		local ok, o = pcall(C.person, name)
-		return ok and o ~= nil and (o:distance() or 99) <= (most or 3)
+		return ok and o ~= nil and V.off(o) <= (most or 3)
 	end
 end
 function V.up_to(name)
 	local o = C.person(name)
-	if o ~= nil and (o:distance() or 0) > 3 then
-		R.walk_to(function() return o.id end, function() return (o:distance() or 99) <= 3 end, false, "Travel")
+	if o ~= nil and V.off(o) > 3 then
+		R.walk_to(function() return o.id end, function() return V.off(o) <= 3 end, false, "Travel")
 	end
-	return o ~= nil and (o:distance() or 99) <= 5
+	return o ~= nil and V.off(o) <= 5
 end
 
 return V

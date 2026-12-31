@@ -47,12 +47,12 @@ function LN.of(name)
 end
 
 -- A run's end: whether it was done, in how many seconds, and why not.
-function LN.record(name, ok, secs, why)
+function LN.record(name, ok, secs, why, lent)
 	if name == nil then
 		return
 	end
 	local q = quest(name)
-	q.runs[#q.runs + 1] = { t = os.time(), ok = ok == true, secs = math.floor((secs or 0) + 0.5), why = why and tostring(why) or nil }
+	q.runs[#q.runs + 1] = { t = os.time(), ok = ok == true, secs = math.floor((secs or 0) + 0.5), why = why and tostring(why) or nil, lent = lent or nil }
 	while #q.runs > LN.KEEP do
 		table.remove(q.runs, 1)
 	end
@@ -65,6 +65,18 @@ function LN.record(name, ok, secs, why)
 	pcall(function()
 		require("telemetry").event("quest", { name = name, ok = ok == true, secs = math.floor(secs or 0), why = why or "", fails = q.fails })
 	end)
+end
+
+-- Whether Big Brother's own steps for a quest work: its last good run was by them (not a pack's: `lent`), and it hasn't
+-- failed twice since.
+function LN.works(name)
+	local q = LN.of(name)
+	for i = q ~= nil and (q.fails or 0) < 2 and #q.runs or 0, 1, -1 do
+		if q.runs[i].ok then
+			return not q.runs[i].lent
+		end
+	end
+	return false
 end
 
 -- The good runs' seconds, the slowest first.

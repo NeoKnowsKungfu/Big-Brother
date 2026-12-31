@@ -134,6 +134,16 @@ function Rp.collect()
 	head("Idle watchdog")
 	pcall(function() add(require("idle").describe()) end)
 	pcall(function() add(require("hot").describe()) end)
+	pcall(function()
+		local n = require("way").notes
+		if #n > 0 then
+			add("")
+			add("=== The way through dungeons, the last " .. #n .. " notes ===")
+			for _, l in ipairs(n) do
+				add(l)
+			end
+		end
+	end)
 	head("Debuffs")
 	pcall(function() add(require("debuff").describe()) end)
 	head("Big Brother Mode")

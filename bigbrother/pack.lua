@@ -35,6 +35,8 @@ function PK.load()
 		return false, "no pack"
 	end
 	local QS, rest = require("qscript"), {}
+	-- (Its quests follow recorded runs: a step nobody knew yet at start-up, so all of them were passed over, "0 quests".)
+	require("follow")
 	for line in string.gmatch(text, "[^\r\n]+") do
 		C.breathe(1)
 		local word, v = string.match(line, "^%s*(%a+)%s+(.-)%s*$")
