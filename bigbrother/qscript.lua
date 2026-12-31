@@ -765,13 +765,25 @@ local function walk(place, there, what)
 				return true
 			end
 		end
+		-- (A restock trip has the character: waited for, and on from the vendor. 31 Dec 09:36: a quest's search for a thing
+		-- at four places ended in one second, "busy with the restock trip" at each.)
+		if not ran and string.find(tostring(ran_why), "restock trip", 1, true) then
+			say("waiting for the restock trip.")
+			C.wait_for(function()
+				pcall(function() require("idle").progress("restocking") end)
+				return C.job == nil or QS.stopping
+			end, 1200)
+			ran, met = C.job == nil or QS.stopping, "restocked"
+		end
 		if not ran then
 			return false, tostring(ran_why)
 		end
 		if C.cancelled or QS.stopping then
 			return false, "stopped"
 		end
-		if met and not (there ~= nil and there()) then
+		if met == "restocked" then
+			-- (Round again.)
+		elseif met and not (there ~= nil and there()) then
 			local IN = require("inroad")
 			fight((met == "blocked" and "clearing the way to " or met == "in reach" and "the way in to " or "on the way to ") .. what, met == "blocked",
 				met == "in reach" and IN.reach() or met == "a crowd" and 15 or nil)
@@ -3381,6 +3393,14 @@ function QS.rise(sc)
 				if not set then
 					C.info("Quests: going back as you are: %s.", tostring(unready))
 				end
+				-- (What the deaths cost, said once each time it changes: no pets, at 20% less of everything.)
+				pcall(function()
+					local _, why = require("summon").devices()
+					if string.find(tostring(why), "vitae", 1, true) and require("enlighten").vitae() and QS.vitae_said ~= why then
+						QS.vitae_said = why
+						C.say("The deaths' vitae is telling: %s No pets until it's worked off (experience does that).", (string.gsub(why, ": buffs or vitae%?$", ".")):gsub("^%l", string.upper))
+					end
+				end)
 				require("tank").ask("bb_do", { what = "monitor" })
 				good = true
 			end
@@ -3560,6 +3580,7 @@ function QS.run(sc, from, upto)
 		tell("%s: %s.", sc.name, astray)
 	end
 	require("maker").begin(sc)
+	local died_on = {}
 	while i <= last and astray == nil do
 		while i <= last and require("maker").passed(sc.steps[i]) do
 			say("%s: step %d of %d already done.", sc.name, i, #sc.steps)
@@ -3598,7 +3619,13 @@ function QS.run(sc, from, upto)
 			local step_began = os.clock()
 			local IN = require("inroad")
 			IN.forget()
-			IN.on = (s.op == "tasks" or s.op == "task" or s.op == "clear") and require("callouts").busy == nil or nil
+			-- Fought in: to a hunting ground; to a thing looked for among monsters (31 Dec 08:43, the Slave Master's device);
+			-- and to any step you died on, so the next try isn't the same run into the same crowd.
+			IN.on = (s.op == "tasks" or s.op == "task" or s.op == "clear" or s.op == "seek" or s.op == "sweep" or died_on[i])
+				and require("callouts").busy == nil and QS.body_run == nil or nil
+			if died_on[i] and IN.on then
+				say("%s: you died on this step, so the way there is fought, not run.", sc.name)
+			end
 			good, ok, why = pcall(fn, s)
 			IN.on = nil
 			-- (A step that ended on an error leaves no fight of its own behind.)
@@ -3616,6 +3643,7 @@ function QS.run(sc, from, upto)
 		-- You died on it: up, healed and buffed, and back to it.
 		local again = nil
 		if QS.fell then
+			died_on[i] = not ok or nil
 			local ready, no = QS.rise(sc, s)
 			if ready then
 				again, no = QS.back_at(sc, ok and i + 1 or i)

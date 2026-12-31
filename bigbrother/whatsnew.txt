@@ -1,3 +1,10 @@
+# 3.12.1: fights its way in, and hits back (Big Brother 3.12.1, Tank 0.4.8)
+- Slave Master: the way to the Mu-miyah Device is fought from the edge in. It was run, into the middle of Neftet's monsters, and you died there each time.
+- Any quest: die on a step, and the next try fights its way there. It used to make the same run again.
+- With Big Brother Mode healing earlier than your own mark, Tank now heals and strikes in turn while monsters are on you. It could heal without a break, kill nothing, and lose. Under your own mark it always heals.
+- A restock in the middle of a quest is waited for, and the quest goes on from the vendor. It ended the quest, then walked you back among the monsters with nothing running.
+- When vitae keeps your pets away, chat says so.
+
 # 3.12.0: quest scripts for the quests that had none (Big Brother 3.12.0, Tank 0.4.7)
 - Do It All now works on quests with no script. Big Brother reads the quest's write-up and works out the steps: who to talk to, what to kill or collect and from what, which portal, what to combine or use, and what to hand to whom. Places come from the world data and what it has seen itself.
 - Directions in a write-up ("south hall, down the ramp") aren't steps: it finds its own way to what comes next.

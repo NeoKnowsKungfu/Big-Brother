@@ -70,6 +70,13 @@ local function remember(name)
 end
 -- Tank told your own range while it's kept shorter, so what hits you from further off is still answered.
 local function own_range()
+	-- (And your own heal mark, while it's kept higher: between the two, Tank heals and strikes in turn.)
+	if T.values.BBOwnHeal ~= nil then
+		local own = tonumber((C.S.bb_mode_saved or {})["Recharge-Norm-HitP"]) or 0
+		if tonumber(T.values.BBOwnHeal) ~= own then
+			T.set("BBOwnHeal", own)
+		end
+	end
 	if T.values.BBOwnRange ~= nil then
 		local own = tonumber((C.S.bb_mode_saved or {}).AttackDistance) or 0
 		if tonumber(T.values.BBOwnRange) ~= own then

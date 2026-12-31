@@ -3245,6 +3245,28 @@ local function heal_step(to)
 	E.last_heal = os.clock()
 end
 
+-- Whether this step went to healing. While Big Brother Mode keeps the heal mark over your own (BBOwnHeal: yours) and
+-- monsters are on you, between the two marks it's a heal, then a blow, in turn: at 85%, struck by five at once, the mark
+-- was never reached, so it healed and healed, killed nothing, and died (31 Dec 09:09). Under your own mark, healed always.
+function E.heal_first(h)
+	if not (recharge.low("health", "Recharge-Norm-HitP") and can_heal() and E.can("heal")) then
+		E.heal_turn = nil
+		return false
+	end
+	local own = (tonumber(S.get("BBOwnHeal")) or 0) / 100
+	if own > 0 and h ~= nil and h >= own and own < S.share("Recharge-Norm-HitP") and monster_near(8) then
+		E.heal_turn = not E.heal_turn
+		if E.heal_turn then
+			heal_step(math.min(h + 0.01, 1))
+		end
+		return E.heal_turn
+	end
+	E.heal_turn = nil
+	heal_step(math.max(S.share("Recharge-Norm-HitP") + 0.1, S.share("Recharge-NoTarg-HitP")))
+	return true
+end
+-- (end heal_first)
+
 -- Stamina or mana under the marks the two settings name: one use of VTank's list for it. Answers
 -- true when it tried something.
 local function recharge_step(mark_stam, mark_mana)
@@ -5179,8 +5201,7 @@ local function tick()
 		return
 	end
 	local h = share("health")
-	if recharge.low("health", "Recharge-Norm-HitP") and can_heal() and E.can("heal") then
-		heal_step(math.max(S.share("Recharge-Norm-HitP") + 0.1, S.share("Recharge-NoTarg-HitP")))
+	if E.heal_first(h) then
 		return
 	end
 	-- A heavy vulnerability on the character is dispelled next.

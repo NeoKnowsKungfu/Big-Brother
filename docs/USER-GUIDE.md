@@ -707,6 +707,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     actually holding you up (striking at you, even blows you evade, while the walk gets nowhere for 5 seconds),
     it fights just until the way is clear (20 seconds at most) and walks on. A fight ends as soon as Tank is idle
     or nothing it can see is left within reach.
+    A step you died on, or one that looks for something among monsters, is different: the way there is fought from
+    the edge in.
   - **Per daily:** at the bottom of Conquest > Dailies, select a daily and tick or untick **Fight everything on
     the way (the selected daily)**. Lazy Mode and Do All Ready use that daily's choice: for its quest script
     (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and

@@ -5118,5 +5118,16 @@ local so,sr=QS.DO.useitem,QS.DO.have;local ran={};QS.DO.useitem=function(x) ran[
 local fin;task.spawn(function() fin=QS.run({name="Test worked",worked=true,steps={{op="useitem",a="A",line="useitem A"},{op="useitem",a="B",line="useitem B",hint="B is by the well"},{op="useitem",a="C",line="useitem C"}}},1) end);pump(20)
 ok(M.waiting~=nil and table.concat(LOG," "):find("B is by the well",1,true),"worked script: the step that failed is yours, with the write-up's words");M.pressed();pump(20);ok(fin==true and #ran==3,"worked script: and on to its end: "..#ran)
 QS.DO.useitem=so;QS.assist=nil;C2.job=oj end
+-- 31 Dec 08:43-09:38, the Slave Master: fifteen deaths on the same walk, run in among them each time and then only healing.
+do local M,QS,IN,GD,T,C2,RS=require("maker"),require("qscript"),require("inroad"),require("guardian"),require("tank"),require("core"),require("restock")
+local oj=C2.job;C2.job=nil;local od,orise,oback=QS.DO.useitem,QS.rise,QS.back_at;local oseek=QS.DO.seek;local ons={};QS.running=nil
+QS.DO.seek=function() ons[#ons+1]=IN.on==true;return true end;QS.DO.useitem=function() ons[#ons+1]=IN.on==true;if #ons==2 then QS.fell,QS.stopping=true,true;return false,"died" end;return true end
+QS.rise=function() QS.fell,QS.stopping=nil,false;return true end;QS.back_at=function(_,i) return i end
+local at={cell=0x8964001B,x=87,y=69,z=53};task.spawn(function() QS.run({name="Test in",steps={{op="seek",a="X with Y",line="seek",round={at,at}},{op="useitem",a="A",at=at,line="useitem A"},{op="useitem",a="B",at=at,line="useitem B"}}},1) end);pump(60)
+ok(ons[1]==true,"seek: the way there is fought, not run");ok(#ons==4 and ons[2]==false and ons[3]==true,"a step you died on: the next try fights its way in: "..tostring(#ons).." "..tostring(ons[2]).." "..tostring(ons[3]));ok(ons[4]==false,"and the step after it goes as ever")
+QS.DO.useitem,QS.DO.seek,QS.rise,QS.back_at=od,oseek,orise,oback
+-- A restock trip comes in the middle: waited for, then on with the walk.
+local V=require("travel");local oto=V.to;local went=0;V.to=function() went=went+1;return true end;C2.job="the restock trip";QS.stopping=false;local r,w,d;task.spawn(function() r,w=QS.walk(at,nil,"x");d=true end);pump(10);ok(not d and went==0,"restock under way: the quest's walk waits for it: "..tostring(w))
+C2.job=nil;pump(10);ok(d and r==true and went==1,"and goes on after it: "..tostring(w));V.to=oto;C2.job=oj end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

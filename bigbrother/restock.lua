@@ -562,6 +562,12 @@ function R.trip(reason)
 		if C.cancelled or err == "you died" then
 			return "stay"
 		end
+		-- (A quest under way goes back by itself, fighting its way in. Walked back to where it was, you stood among them
+		-- with nothing running: 31 Dec 09:38, dead a minute after "done, and back".)
+		if require("qscript").running ~= nil then
+			step("Restock: done. The quest goes on from here.")
+			return
+		end
 		local back, err2 = go_back(origin)
 		if not back then
 			R.status = "Restock: not back where you started: " .. tostring(err2)
