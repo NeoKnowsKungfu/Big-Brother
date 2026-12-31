@@ -5000,5 +5000,37 @@ C.died_at=nil;local T=require("tank");local oh,hunts=T.hunt,0;T.hunt=function() 
 fresh();start();lp.home={cell=0x12340001,x=1,y=1,z=0,t=os.time()};b.last=nil;call();pump(60);ok(L.running==nil and lp.at==nil and hunts==1,"aside: the loop over, hunting again: "..hunts.." "..say());T.hunt,QS.DO.go=oh,od
 L.running=nil;QS.start_over("T Tusk")
 C.S.callouts,C.S.loops,QS.find,QS.DO.tlong,CO.go_back,CO.script,QS.back_at=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7];Dx.make_ready=sv[9];QS.DO.tcall=nil;CO.busy,CO.held=nil,nil;CO.changed=true;L.changed=true end
+-- 31 Dec 05:59: stood in the acid of the Olthoi Warrior Nest, buffing: walked out the way it came, then on with it.
+do local H,K,QS,R=require("hot"),require("step"),require("qscript"),require("rynth")
+local sv={POS,K.go,C.tank,QS.running,C.S.hot_out,C.job,R.on,ME.combat_mode,C.ask_tank,ME.health,C.run}
+local st={mode="hunting",state="Buffing",here=true,running=true,can_pause=true};C.tank=st;C.ask_tank=function() C.tank=st;return st end;R.on=function() return false end
+local ran;C.run=function(n,f) ran=n;C.job=n;f();C.job=nil;return true end
+C.job=nil;C.S.hot_out=nil;QS.running=nil;ME.health={current=300,max=400};ME.combat_mode=8
+local function at(x,y) return {cell=0x66780114,x=x,y=y,z=-11.995} end
+H.block=nil;local ofp=files.package;files.package=function(n) local f=io.open(ROOT.."/bigbrother/"..n);local t=f and f:read("a");if f then f:close() end;return t end
+local went;K.go=function(to,o) went=to;ok(o.portals==false and o.recalls==false,"hot: walked, no portals or recalls");for i=1,20 do POS=at(POS.x+(to.x-POS.x)*0.2,POS.y+(to.y-POS.y)*0.2);if o.early() then break end end;return true end
+local function burn(n,k) fire("chat.line",{kind=k or "default",text="You suffer "..n.." damage from acid!"}) end
+POS=at(16,-90);pump(1);ok(#H.pools==11,"hot: the Warrior Nest's 11 pools are known: "..#H.pools)
+for x=17,32 do POS=at(x,-92);pump(1) end;LOG={};ok(ran==nil,"hot: walking through it unburned: left alone")
+burn(45,"27");pump(3);ok(ran==nil,"hot: someone's chat line about it isn't a burn")
+burn(45);pump(3);ok(ran=="stepping out of the acid" and went and POS.x<25 and H.hot(K.meters(POS))==nil,"hot: buffing in it: out the way it came ("..tostring(went and went.x)..", now "..POS.x..") "..table.concat(LOG," | "))
+ran=nil;pump(10);ok(ran==nil,"hot: out of it: stays there")
+-- Left alone: playing by hand, walking, a job, the toggle off, RynthAI.
+local function again(what) pump(8);ran=nil;POS=at(32,-92);what();pump(3);burn(45);pump(3);return ran end
+ok(again(function() st.mode="monitoring" end)==nil,"hot: you standing there yourself: left alone");st.mode="hunting"
+ok(again(function() C.S.hot_out=false end)==nil,"hot: turned off: left alone");C.S.hot_out=nil
+ok(again(function() C.job="a trip" end)==nil,"hot: on a trip: the trip goes on");C.job=nil
+ok(again(function() R.on=function() return true end end)==nil,"hot: RynthAI: Pyreal's own does it");R.on=function() return false end
+ok(again(function() ME.combat_mode,st.state=2,"Fighting" end)==nil,"hot: fighting hand to hand in good health: the fight first");st.state="Buffing"
+pump(8);now=now+300;ok(again(function() end)~=nil,"hot: and on, out again")
+-- A pool the data doesn't have: known once it's burned you twice where you stand.
+local function a2(x) return {cell=0x01230105,x=x,y=-50,z=0} end;went=nil;ran=nil;now=now+300
+for x=10,30,2 do POS=a2(x);pump(1) end;K.go=function(to) went=to;POS=a2(to.x);return true end;pump(2)
+fire("chat.line",{kind="default",text="You suffer 45 damage from the liquid magma!"});pump(1);ok(went==nil,"hot: unknown floor, burned once: not yet")
+fire("chat.line",{kind="default",text="You suffer 45 damage from the liquid magma!"});pump(2);ok(went~=nil and went.x<=26,"hot: twice: back the way it came: "..tostring(went and went.x))
+-- No way out: said, and not tried over and over.
+local tries=0;K.go=function() tries=tries+1;return false,"stuck" end;now=now+300;POS=a2(30);pump(4);LOG={};for _=1,5 do burn(45);pump(2) end;ok(tries>0 and tries<=8 and has("Couldn't find a way out"),"hot: no way out: said once, tried again later: "..tries)
+ok(H.burn("You suffer 47 damage from acid!")==47 and H.burn("The frigid air chills you for 4 points of damage!")==nil,"hot: a chill of 4 isn't worth leaving for")
+POS,K.go,C.tank,QS.running,C.S.hot_out,C.job,R.on,ME.combat_mode,C.ask_tank,ME.health,C.run=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7],sv[8],sv[9],sv[10],sv[11];H.block=nil;files.package=ofp end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -1068,6 +1068,10 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
+- **Out of the acid:** burned while standing still in acid, magma or poisoned air (buffing, waiting, casting), Big Brother walks
+  you back out the way you came, and what was going on goes on there. It doesn't go round pools on the way somewhere, and a
+  hand-to-hand fight is finished first while your health is above 60%. Settings > Extra Settings turns it off. With RynthAI
+  fighting, Pyreal's own Escape Acid and Lava does it.
 - Every fight Big Brother runs (quest steps, dailies, Lazy Mode bosses, loops, callouts, group bosses) is kept going the
   same way: hunting switched off or left paused partway is turned back on in about 3 seconds. It stays off when you press
   Stop Hunting, Stop Monitor or Cancel All, when Tank stops for a reason of its own (a full pack, no components), or when

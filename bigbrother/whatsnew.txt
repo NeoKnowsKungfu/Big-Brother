@@ -1,3 +1,7 @@
+# 3.11.3: out of the acid (Big Brother 3.11.3, Tank 0.4.7)
+- Buffing, waiting or casting in a pool of acid, magma or poisoned air: Big Brother walks you back out the way you came, and buffing or hunting goes on from there. It knows where the retail pools are (the Olthoi Warrior Nest has 11), and learns one it doesn't know after it burns you twice in the same place.
+- Left alone: walking through one on the way somewhere, a hand-to-hand fight while your health is above 60%, and you playing by hand. Settings > Extra Settings, Step out of acid, magma and poisoned air (on).
+
 # 3.11.2: callouts during a loop (Big Brother 3.11.2, Tank 0.4.7)
 - Callouts, new toggle: Answer during a loop or quest too. The loop is paused, the callout done, and the loop goes on at the step it was at, with no Resume to press; also after a false alarm or a death. Off until you tick it. Works for custom loops, a quest run by itself, and a Lazy Mode task. Cancel All during the callout leaves it paused.
 - A body being looted or an item handed over is finished first. Not answered while handing in at the Marketplace or coming back from a death. The John Loop and Do All Ready aren't paused.

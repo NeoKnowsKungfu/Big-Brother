@@ -57,6 +57,7 @@ local SU = require("summon")
 local AN = require("anchor")
 local DB = require("debuff")
 local IW = require("idle")
+require("hot")
 local LDR = require("lildraw")
 local BUI = require("bbui")
 C.on_tank = function(st)
@@ -940,6 +941,7 @@ local PAGES = {
 			hint("Off: Big Brother speaks only to answer you or when something goes wrong. Turn it on (and restart Pyreal) if something misbehaves, to see what happened."),
 			ui.row{ ui.button{ id = "bb_reload", text = "Reload Big Brother" },
 				ui.toggle{ id = "bb_watchdog", text = "If Pyreal suspends Big Brother or Tank, reload it", value = C.S.bb_watchdog ~= false, grow = 1 } },
+			ui.toggle{ id = "hot_out", text = "Step out of acid, magma and poisoned air", value = C.S.hot_out ~= false },
 			hint("Pyreal suspends a plugin that runs past its time budget 3 times in a minute. Reload Big Brother types /plugin reload com.cyberchrist.bigbrother; while Big Brother is suspended its buttons can't work, so Tank watches for it and reloads it; and Big Brother does the same for Tank, then sets it back to hunting or monitoring (each at most 3 times in 10 minutes).")),
 		box("Stalk Me Mode",
 			ui.toggle{ id = "stalk_on", text = "Tell players where I am when they send me the word", value = C.S.stalk_on == true },
@@ -5177,7 +5179,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_heal = true, bb_range = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 

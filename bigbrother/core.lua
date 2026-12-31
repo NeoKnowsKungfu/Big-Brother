@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.11.2"
+C.VERSION = "3.11.3"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.4.7"
 C.TANK = "com.cyberchrist.tank"
@@ -114,7 +114,7 @@ local function defaults()
 	local s = {
 		restock_auto = true, vendor = "Master Raiden Stormcaller", return_by = "lifestone", walk_back = true, big_brain = false,
 		vendor_bank = true, withdraw_limit = 250000,
-		bank_auto = true, bank_seconds = 300, bank_stack = true, bb_watchdog = true,
+		bank_auto = true, bank_seconds = 300, bank_stack = true, bb_watchdog = true, hot_out = true,
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "", stalk_way = true, report_on = false,
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
