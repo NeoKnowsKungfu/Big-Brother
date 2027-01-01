@@ -1,3 +1,7 @@
+# 3.20.1: walks to what it picks up (Big Brother 3.20.1, Tank 0.5.0)
+- A quest item lying on the ground was picked up from wherever you stood once it was in sight, even through a wall, and the game ran you straight into that wall ("can't be picked up - action cancelled"). It's walked to by the real way now, then picked up, and tried again if a monster breaks it off. (Alfrin's Stolen Supplies, the seed bags in the Drudge Hideout.)
+- Stopping a quest during a pickup works at once.
+
 # 3.20.0: help with kill quests (Big Brother 3.20.0, Tank 0.5.0)
 - For players whose packs carry the same help key; without one nothing changes. Settings, Stalk Me Mode, "Help with Kill Quests": type who to call and press Call Them and Start. Their Big Brothers come to you, join your fellowship, fight beside you until your quest is done, then go back to what they were doing. What's ready for them too is taken on the way and handed in.
 - Coming when you're called is off until you turn it on.

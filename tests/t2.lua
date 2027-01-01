@@ -5436,5 +5436,16 @@ going=false;pump(8);ok(HP.calling==nil and told("/tell Friend, [BB] Done, thank 
 pcall(HP.open);HP.changed=true;HP.tick();ok(not has("ERR"),"its window")
 ME.fellowship=of;QS.run,QS.start_over,CO.go_back,CO.up,AS.what,T.hunt,T.ask,C.tank.mode,game.world.first=table.unpack(o,1,9);social,UB.with,HP.ready,F.expect,CO.busy,CO.owed,C.job,QS.walk=table.unpack(o,11,18)
 C.type,PK.help_key,PK.help_quests=otype,nil,{};C.S.help_on=false end
+-- 1 Jan 2027, the drudges' Hideout: a bag seen through a wall is walked to, not picked up from where you stand.
+do local QS,C=require("qscript"),require("core");local of,og,oi,om,ot,ost,ofa,osl=game.world.find,game.world.get,game.inventory.items,items,QS.to_object,QS.stopping,QS.fight,QS.struck_lately
+local d,inv,moves,walks=12,{},{},0;local bag=O{id=3301,name="Bag of Corn Seed",class="Misc",position={cell=0x019E0143,x=33.4,y=-26.6,z=6}};bag.distance=function() return d end
+game.world.find=function(_,q) if q.name_contains=="Bag of Corn Seed" then return {bag} end return {} end;game.world.get=function(w,id) if id==3301 then return bag end return og(w,id) end;game.inventory.items=function() return inv end
+QS.stopping=false;QS.fight=function() end;QS.to_object=function(o,m) walks=walks+1;d=1.5;return o end
+items=setmetatable({move=function(id) return P(.2,function() moves[#moves+1]=d;if d>2 or #moves==1 and breaks then fire("chat.line",{text="The Bag of Corn Seed can't be picked up - action cancelled",kind="error"});return true end;inv={{id=3301,name="Bag of Corn Seed",stack=1}};return true end) end},{__index=om})
+local function go() local r;local t0=os.clock();task.spawn(function() r={QS.DO.pickup({op="pickup",a="Bag of Corn Seed"})};r.secs=os.clock()-t0 end);pump(60);return r or {} end
+local r=go();ok(r[1]==true and walks==1 and moves[1]==1.5,"walked up to, then picked up: "..tostring(r[2]).." from "..tostring(moves[1]))
+inv,moves,walks,d,breaks={},{},0,12,true;r=go();ok(r[1]==true and #moves==2 and r.secs<15,"broken off once (a push): tried again, not waited out: "..#moves.." "..tostring(r.secs))
+inv,moves,walks,d,breaks={},{},0,12,nil;QS.to_object=function() walks=walks+1;return nil end;r=go();ok(r[1]==false and #moves==0 and walks==3 and r[2]:find("couldn't get to",1,true),"no way to it: said, and not run at through the wall: "..tostring(r[2]))
+game.world.find,game.world.get,game.inventory.items,items,QS.to_object,QS.stopping,QS.fight,QS.struck_lately=of,og,oi,om,ot,ost,ofa,osl end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
