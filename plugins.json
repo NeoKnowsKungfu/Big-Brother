@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.15.0",
+      "version": "3.16.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.15.0.zip",
-      "sha256": "14c7e66f27e83711ecd339ae89825faea42c80866142a5017677b0456efe9db3",
-      "notes": "3.15.0: one Do It button does the whole quest, by its steps or its kill count",
+      "zip": "com.cyberchrist.bigbrother-3.16.0.zip",
+      "sha256": "5564099ceba90040274fec3aa8ecb1ca0cd27bd62cfb116d0fc8970e136ca4be",
+      "notes": "3.16.0: a short loot file that keeps only the best; Never Loot means never; Nexus Crawl",
       "released": "2027-01-01"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.9",
+      "version": "0.5.0",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.9.zip",
-      "sha256": "c1b78e59d0b41095b6759fd97b4deb6e41dee45374fc916e48b3b87c611fd164",
-      "notes": "3.15.0: one Do It button does the whole quest, by its steps or its kill count",
+      "zip": "com.cyberchrist.tank-0.5.0.zip",
+      "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
+      "notes": "3.16.0: a short loot file that keeps only the best; Never Loot means never; Nexus Crawl",
       "released": "2027-01-01"
     }
   ]
