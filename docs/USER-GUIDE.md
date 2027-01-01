@@ -28,7 +28,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.4 from Pyreal's GitHub
+3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.5 from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal

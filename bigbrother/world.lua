@@ -58,12 +58,14 @@ end
 local function text_of(n)
 	if n ~= kept_n then
 		C.breathe(math.huge)
-		kept_n, kept_text = n, read("world" .. n .. ".txt")
+		local text = read("world" .. n .. ".txt")
+		kept_n, kept_text = n, text
 		C.breathe(math.huge)
+		return text
 	end
 	return kept_text
 end
-local found = {}
+local found, found_n = {}, 0
 -- Every placing of the creature of just that name: a list (empty when the data has none).
 function W.creature(name)
 	name = low(name)
@@ -81,27 +83,41 @@ function W.creature(name)
 			out = spots(string.sub(text, j + 1, (string.find(text, "\n", j + 1, true) or #text + 1) - 1))
 		end
 	end
+	found_n = found_n + 1
+	if found_n > 150 then
+		found, found_n = {}, 1
+	end
 	found[name] = out
 	return out
+end
+-- What can be read again when it's asked for, let go of (memory.lua).
+function W.slim()
+	found, found_n, kept_n, kept_text = {}, 0, nil, nil
+	W.slim_items()
 end
 -- (`from`, `lies` and `at` below: the creatures' names, where it lies, and where its carriers stand.)
 -- Where a quest's item comes from: { from = { creature names }, lies = { places on the ground } }, or nil.
 local items_text = nil
+function W.slim_items()
+	items_text = nil
+end
 function W.item(name)
 	name = low(name)
 	if name == "" then
 		return nil
 	end
-	if items_text == nil then
+	local text = items_text
+	if text == nil then
 		C.breathe(math.huge)
-		items_text = read("items.txt")
+		text = read("items.txt")
+		items_text = text
 		C.breathe(math.huge)
 	end
-	local i, j = string.find(items_text, "\n" .. name .. "\t", 1, true)
+	local i, j = string.find(text, "\n" .. name .. "\t", 1, true)
 	if i == nil then
 		return nil
 	end
-	local line = string.sub(items_text, j + 1, (string.find(items_text, "\n", j + 1, true) or #items_text + 1) - 1)
+	local line = string.sub(text, j + 1, (string.find(text, "\n", j + 1, true) or #text + 1) - 1)
 	local men, lies, at = string.match(line, "^([^\t]*)\t([^\t]*)\t?(.*)$")
 	-- (`at`: where those that carry it stand, when others of the name don't.)
 	local out = { from = {}, lies = spots(lies), at = spots(at) }

@@ -797,7 +797,7 @@ local function walk(place, there, what)
 					met = QS.why_attacked or true
 					return true
 				end
-				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(10) == nil) then
+				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or QS.foe_at_hand(10) == nil) then
 					return true
 				end
 				-- (One fell that carries what the quest needs, on the way to wherever: its corpse, then on.)

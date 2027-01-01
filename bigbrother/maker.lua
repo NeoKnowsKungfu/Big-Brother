@@ -471,12 +471,13 @@ local SKIP = { "dialog", "reward", "title", "notes", "lore", "map", "trivia", "m
 
 local texts = {}
 local function fact(file, name)
-	if texts[file] == nil then
+	local t = texts[file]
+	if t == nil then
 		C.breathe(math.huge)
-		texts[file] = files.package("questdata/facts_" .. file .. ".txt") or ""
+		t = files.package("questdata/facts_" .. file .. ".txt") or ""
+		texts[file] = t
 		C.breathe(math.huge)
 	end
-	local t = texts[file]
 	local i, j = string.find(t, "\n" .. low(name) .. "\t", 1, true)
 	C.breathe(0.3)
 	if i == nil then
@@ -488,10 +489,16 @@ local function fact(file, name)
 	end
 	return f
 end
+-- A file's text, held by whoever asked though it's let go of meanwhile (M.slim).
+local function whole(file)
+	while texts[file] == nil do
+		fact(file, "?")
+	end
+	return texts[file]
+end
 -- (The items' file whole, for the Knowledge Base to look names up in.)
 function M.items_text()
-	fact("items", "-")
-	return texts.items
+	return whole("items")
 end
 local function list(text)
 	local out = {}
@@ -512,23 +519,65 @@ local function spots(text)
 	return out
 end
 -- What's used, by the landblock it stands in: { name, kind, keys, at }.
-local by_block = nil
+-- (Looked up in the text, a landblock at a time, and the last few kept: all of it as tables was 4 MB of Pyreal's 64 for a
+-- plugin. 1 Jan 08:58: "stopped: out of memory".)
+local blocks, blocks_n = {}, 0
 local function objects_in(b)
-	if by_block == nil then
-		fact("objects", "?")
-		local t = {}
-		for l in string.gmatch(texts.objects, "[^\n]+") do
-			C.breathe(1)
-			local _, name, kind, keys, at = string.match(l, "^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")
-			for _, p in ipairs(spots(at)) do
-				local k = W.block(p)
-				t[k] = t[k] or {}
-				table.insert(t[k], { name = name, kind = kind, keys = list(keys), at = p })
+	if blocks[b] ~= nil then
+		return blocks[b]
+	end
+	local text, out, seen = whole("objects"), {}, {}
+	local hex = string.format("%04X", b or 0)
+	for _, lead in ipairs({ "\t", ";" }) do
+		local from = 1
+		while true do
+			C.breathe(0.5)
+			local i = string.find(text, lead .. hex, from, true)
+			if i == nil then
+				break
+			end
+			-- (Back to where its line begins.)
+			local a, back = 1, i
+			while back > 1 do
+				local lo = math.max(1, back - 400)
+				local nl = string.match(string.sub(text, lo, back - 1), "^.*()\n")
+				if nl ~= nil then
+					a = lo + nl
+					break
+				end
+				back = lo
+			end
+			local z = string.find(text, "\n", i, true) or #text + 1
+			from = z
+			if not seen[a] then
+				seen[a] = true
+				local _, name, kind, keys, at = string.match(string.sub(text, a, z - 1), "^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")
+				for x in string.gmatch(at or "", "[^;]+") do
+					local p = string.sub(x, 1, 4) == hex and b ~= 7 and W.spot(x) or nil
+					if p ~= nil and W.block(p) == b then
+						out[#out + 1] = { name = name, kind = kind, keys = list(keys), at = p, line = a }
+					end
+				end
+				C.breathe(3)
 			end
 		end
-		by_block = t
 	end
-	return by_block[b] or {}
+	-- (In the file's order, as they were.)
+	local nth = {}
+	for i, o in ipairs(out) do
+		nth[o] = i
+	end
+	table.sort(out, function(x, y)
+		if x.line ~= y.line then
+			return x.line < y.line
+		end
+		return nth[x] < nth[y]
+	end)
+	if blocks_n >= 40 then
+		blocks, blocks_n = {}, 0
+	end
+	blocks[b], blocks_n = out, blocks_n + 1
+	return out
 end
 
 -- The doors of a landblock that take a key; and a door's own keys, by its name and where it stands. In a task.
@@ -574,7 +623,7 @@ for w in string.gmatch("key book note letter page map gem crystal hunter collect
 	GENERIC[w] = true
 end
 -- All a name is: { name, person = { at, takes, hands }, item = { from, lies, chests, hands }, mobs, ways, object }, or nil.
-local known = {}
+local known, known_n = {}, 0
 function M.what(name)
 	local k = low(name)
 	if #k < 3 then
@@ -639,7 +688,7 @@ function M.what(name)
 			break
 		end
 	end
-	known[k] = out or false
+	known[k], known_n = out or false, known_n + 1
 	return out
 end
 
@@ -889,9 +938,8 @@ end
 local takers = nil
 local function load_takers()
 	if takers == nil then
-		fact("people", "?")
 		local t = {}
-		for l in string.gmatch(texts.people, "[^\n]+") do
+		for l in string.gmatch(whole("people"), "[^\n]+") do
 			C.breathe(1)
 			local name, _, takes = string.match(l, "^[^\t]*\t([^\t]*)\t([^\t]*)\t([^\t]*)")
 			for x in string.gmatch(takes or "", "[^;]+") do
@@ -959,7 +1007,6 @@ function meet(now, p, text)
 end
 
 local function key_for(now, name)
-	objects_in(0)
 	for i = #now.blocks, 1, -1 do
 		for _, o in ipairs(objects_in(now.blocks[i])) do
 			for _, k in ipairs(o.keys) do
@@ -1295,15 +1342,42 @@ function M.known_script(title)
 	return nil
 end
 -- The script for a quest of the Quests tab's list. In a task. Or nil and why.
+-- (What was looked up for it is let go of once it adds up, and the last M.KEEP quests' steps are kept: kept for good, a few
+-- hundred quests' worth filled the 64 MB Pyreal gives a plugin.)
+M.KEEP, M.KNOWN_MOST = 25, 250
+local making, order = 0, {}
+local make_one
 function M.make(q)
 	if made[q.id] ~= nil then
 		return made[q.id]
 	end
+	making = making + 1
+	local ok, sc, why = pcall(make_one, q)
+	making = making - 1
+	if not ok then
+		error(sc, 0)
+	end
+	if sc ~= nil then
+		order[#order + 1] = q.id
+		if #order > M.KEEP then
+			made[table.remove(order, 1)] = nil
+		end
+	end
+	if known_n > M.KNOWN_MOST then
+		M.slim()
+	end
+	return sc, why
+end
+make_one = function(q)
 	local now = { out = {}, got = {}, given = {}, said = {}, met = {}, whats = {}, used = {}, blocks = {}, did = 0 }
 	local lines = {}
 	local parts, body = RQ.walkthrough(q), false
 	for _, s in ipairs(parts) do
-		body = body or not string.find(low(s.title), "overview", 1, true) and not string.find(low(s.title), "dialog", 1, true) and #sentences(s.text) > 2
+		-- (Cut into sentences once, a part at a time, in an entry of its own when it's long.)
+		C.breathe(#s.text > 1500 and math.huge or 8)
+		s.cut = sentences(s.text)
+		C.breathe(#s.text > 1500 and math.huge or 8)
+		body = body or not string.find(low(s.title), "overview", 1, true) and not string.find(low(s.title), "dialog", 1, true) and #s.cut > 2
 	end
 	for _, s in ipairs(parts) do
 		local t = low(s.title)
@@ -1314,7 +1388,7 @@ function M.make(q)
 		if string.find(t, "walkthrough", 1, true) or string.find(t, "part", 1, true) then
 			skip = false
 		end
-		for _, text in ipairs(skip and {} or sentences(s.text)) do
+		for _, text in ipairs(skip and {} or s.cut) do
 			C.breathe(3)
 			lines[#lines + 1] = text
 			-- (All it names, before any of it is worked out.)
@@ -1415,6 +1489,7 @@ function M.make(q)
 	end
 	local hard = false
 	for i, x in ipairs(now.out) do
+		C.breathe(4)
 		if type(x) == "table" then
 			hint = hint ~= nil and #hint < 300 and hint .. ". " .. x.a or hint or x.a
 			hard = hard or x.hard
@@ -1470,7 +1545,16 @@ function M.words(sc)
 	return string.format("worked out from its write-up: %d steps%s", #sc.steps, n > 0 and string.format(", %d of them yours (Big Brother says when)", n) or ", all for Big Brother")
 end
 function M.forget()
-	made, known, texts, by_block, takers = {}, {}, {}, nil, nil
+	made, order = {}, {}
+	M.slim()
+end
+-- What can be read again when it's asked for, let go of (memory.lua, when Big Brother holds a lot).
+function M.slim()
+	texts = {}
+	-- (Not in the middle of working one out: it goes by who's who.)
+	if making == 0 then
+		known, known_n, blocks, blocks_n, takers = {}, 0, {}, 0, nil
+	end
 end
 
 return M

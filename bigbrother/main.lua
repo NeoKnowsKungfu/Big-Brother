@@ -71,6 +71,7 @@ require("world") -- (looks about for creatures from the start)
 require("respec")
 require("pack")
 require("follow")
+require("memory")
 
 -- The window ---------------------------------------------------------------------------------------
 

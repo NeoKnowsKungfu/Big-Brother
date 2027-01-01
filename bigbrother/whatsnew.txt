@@ -1,3 +1,8 @@
+# 3.19.0: lighter on memory, and a check of everything (Big Brother 3.19.0, Tank 0.5.0)
+- "Big Brother: stopped: out of memory": Pyreal gives each plugin 64 MB, and Big Brother kept whatever it looked up for a quest for as long as you played. It keeps only the last of it now, and lets go of the rest when the quest is over or when a lot is held.
+- Collect Logs says how much memory Big Brother holds, the most it held, and what it was doing then.
+- With Fight above Loot, a monster that carried a loop's tusk or pincer and fell while you were on the way stopped the walk with an error. Fixed.
+
 # 3.18.2: quest corpses looted as they fall, everywhere (Big Brother 3.18.2, Tank 0.5.0)
 - Every quest step loots what the quest needs by itself: on a walk, on a route, in a fight, and on the way to get a door's key. Your looting switch plays no part. (Nexus Crawl: Masters killed on the way to the key's spot were left, and it was only taken from a later one.)
 - With Loot above Fight (the usual), a quest's corpse is opened unless you're hurt (Quests' "Hurt below"). It waited for your health and stamina to be back up first, which in a room that keeps filling took many kills.

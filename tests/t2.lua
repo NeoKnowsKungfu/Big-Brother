@@ -3113,7 +3113,7 @@ WH.set_role("daily:edric","hunt",{at={cell=0xAB120078,x=1,y=1,z=1},what="Bronze 
 LVk.data=old;KB.touch()
 -- Collect Logs: how many places are yours, not where.
 C.S.my_spots={["cow"]={{cell=0xAB12DEAD,x=1,y=2,z=3}}};ok(KB.is_mine({kind="monster",name="Cow"}),"kb: a monster's spots")
-do local ow,txt=files.save_data,nil;files.save_data=function(n,t) txt=t;return true end;C.spawn("rep",function() pcall(require("report").collect) end);pump(60);files.save_data=ow
+do local ow,txt=files.save_data,nil;files.save_data=function(n,t) if txt==nil or #t>#txt then txt=t end;return true end;C.spawn("rep",function() pcall(require("report").collect) end);pump(60);files.save_data=ow
 ok(txt~=nil and txt:find("my_spots = 1 of the player's own",1,true) and not txt:find("barn",1,true) and not txt:lower():find("ab12dead",1,true) and not txt:find("Farmer Jane",1,true),"kb: Collect Logs has none of your places, steps or notes "..tostring(txt and #txt)) end
 C.S.my_spots,C.S.qs_at=osp,oqs;POS=nil;WWk.words="";WWk.job=nil;fire("ui.closed",{window="where"});SEL=nil end
 for _,k in ipairs({"kill_first","task_names","ess_capped"}) do local f=false;for _,x in ipairs(C.KEPT) do f=f or x==k end;ok(f,"kept from one login to the next: "..k) end
@@ -5375,5 +5375,24 @@ ok(QS.can_loot(),"loot first: only being hurt keeps you from it");ME.health.curr
 ND.corpse,ND.glean=sv[6],sv[7];local l;task.spawn(function() l=ND.list() end);pump(10);ok(l and #l>=1,"its needs known while it's getting one of them: "..tostring(l and #l))
 QS.sc_now=QS.find("Tusk: Silver Tusker Tusk");l=nil;task.spawn(function() l=ND.list() end);pump(5);ok(l and #l==0,"a loop's tusk: as it was")
 QS.running,QS.sc_now,QS.want,QS.attacked,V.to,_,_,QS.stopping,QS.grabbing,QS.carrier,QS.foe_at_hand,C.vitals_hold=table.unpack(sv,1,12) end
+-- 1 Jan 08:58, "stopped: out of memory": cleared early, and let go of what can be read again.
+do local ME,M,W=require("memory"),require("maker"),require("world");local ogc,held,QS=collectgarbage,20,require("qscript")
+collectgarbage=function(what) assert(what=="count","Pyreal lets a plugin only count");return held*1024 end
+local sl,om,orr=0,M.slim,QS.running;M.slim=function() sl=sl+1;om() end;ME.slim_at,ME.used_at,ME.most=os.clock()-1000,os.clock()-2000,0;QS.running=nil
+ME.look();ok(sl==0,"20 MB, nothing used since: left be");held=45;QS.running="Some quest";ME.look();ok(sl==1 and ME.most==45 and ME.most_for=="Some quest","45 MB: let go of, and what was on noted")
+ME.look();ok(sl==1,"not again at once");held=25;QS.running=nil;ME.used_at=os.clock()+0.001;pump(60);ok(sl==1,"a minute after the quest: kept");pump(90);ok(sl==2,"two minutes after: let go of: "..sl);ok(ME.words():find("45.0 the most",1,true),ME.words())
+M.slim,QS.running,collectgarbage=om,orr,ogc
+-- many quests worked out: the last few kept
+local RQ=require("retail");local n,dn=0,false;local first;task.spawn(function() RQ.load();for i=1,60 do local sc=M.make(RQ.list[i*5]);if sc then n=n+1;first=first or sc end end;dn=true end);for _=1,200 do if dn then break end;pump(5) end
+local kept=0;for i=1,60 do if M.known_script(RQ.list[i*5].title) then kept=kept+1 end end;ok(dn and n>M.KEEP and kept<=M.KEEP+1 and kept>=M.KEEP-2,"steps kept of "..n..": "..kept)
+-- the facts the same after it, and a landblock's things as they were
+local a,b,c;task.spawn(function() a=M.what("Aetherium Vault Key").item.from[1];M.slim();W.slim();b=M.what("Aetherium Vault Key").item.from[1];c=M.doors_in(0x7F02) end);pump(30)
+ok(a=="Apostate Nexus Master" and b==a and c and #c>=1 and c[1].keys[1]=="Aetherium Vault Key","read again as they were: "..tostring(b).." "..tostring(c and #c)) end
+-- Fight above Loot, and one carrying the step's item falls on a walk: an undefined name stopped the walk with an error (QA, 1 Jan).
+do local QS=require("qscript");local V,C=require("travel"),require("core");local ov,ow,oc,og,op,os2,ogr=V.to,QS.want,QS.carrier,QS.grab_carrier,C.S.qs_fight_pri,QS.stopping,C.S.qs_loot_pri
+C.S.qs_fight_pri,C.S.qs_loot_pri=9,5;QS.stopping=false;QS.want={a="Silver Tusker Tusk",n=1,b="Silver Tusker"};QS.carrier={name="Silver Tusker",at=os.clock()};local grabbed=0
+QS.grab_carrier=function() grabbed=grabbed+1;QS.carrier=nil end;V.to=function(_,e) for _=1,3 do task.sleep(300);if e() then return true end end return true end
+local p=game.player.position;local r;task.spawn(function() r={pcall(QS.walk,{cell=p.cell,x=p.x+30,y=p.y,z=p.z},nil,"a spot")} end);pump(20);ok(r and r[1]==true and grabbed==1,"fight above loot: its corpse taken on the way, no error: "..tostring(r and r[2]))
+V.to,QS.want,QS.carrier,QS.grab_carrier,C.S.qs_fight_pri,QS.stopping,C.S.qs_loot_pri=ov,ow,oc,og,op,os2,ogr end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
