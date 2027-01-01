@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.13.0",
+      "version": "3.13.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,10 +33,10 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.13.0.zip",
-      "sha256": "1af03275ff8e2bda69f4a63411d99020a48f58f45a549c6e8113b79da5142b3b",
-      "notes": "Guide Me guides every step; twice the quest items in the data; keys, doors and chests",
-      "released": "2026-12-31"
+      "zip": "com.cyberchrist.bigbrother-3.13.1.zip",
+      "sha256": "e4256bfe705c0a12e53813f93764fd7ab949856586c084a2c8af15e5d8f79995",
+      "notes": "Looks before taking a portal it has never seen; way back into 200 dungeons; waits for the quest giver's item",
+      "released": "2027-01-01"
     },
     {
       "id": "com.cyberchrist.tank",
@@ -67,8 +67,8 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.8.zip",
       "sha256": "228d5d4d6ba9e40777b6551ba617a2174b5a26be3db8e08509a377c30717dc39",
-      "notes": "Guide Me guides every step; twice the quest items in the data; keys, doors and chests",
-      "released": "2026-12-31"
+      "notes": "Looks before taking a portal it has never seen; way back into 200 dungeons; waits for the quest giver's item",
+      "released": "2027-01-01"
     }
   ]
 }
