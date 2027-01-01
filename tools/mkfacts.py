@@ -72,7 +72,9 @@ for w,d in W.items():
     g=spots.get(w,()) ; c=M.chest.get(w,())
     if not(dr or g or c or nm(w) in hands): continue
     e=T[nm(w)]
-    e[0]|={nm(x) for x in dr}; e[1]|=set(g); e[2]|=set(c); e[3]|=hands.get(nm(w),set())
+    # (What's in a chest doesn't lie there.)
+    g=set(g)-{p for x in c for p in spots[x]}
+    e[0]|={nm(x) for x in dr}; e[1]|=g; e[2]|=set(c); e[3]|=hands.get(nm(w),set())
 L=[]
 for n,(dr,g,c,h) in T.items():
     ch=[]
@@ -94,10 +96,10 @@ for w,d in W.items():
         kind='thing'
     if kind=='door' and not lock: continue
     if kind in('switch','thing','chest') and not (said(d['name']) or lock): continue
-    e=O[(nm(w),kind)]; e[0]|=spots[w]; e[1]|=keys.get(lock,set()) if lock else set()
+    e=O[(nm(w),kind,lock if kind!='switch' else '')]; e[0]|=spots[w]; e[1]|=keys.get(lock,set()) if lock else set()
 L=[]
-for (n,k),(g,ky,_) in O.items():
+for (n,k,_l),(g,ky,_) in O.items():
     if len(n)<3: continue
     L.append('%s\t%s\t%s\t%s\t%s'%(n.lower(),n,k,';'.join(sorted(ky)[:4]),';'.join(pt(p) for p in thin(g,8,45))))
 save('facts_objects.txt',L)
-print(collections.Counter(k for _,k in O))
+print(collections.Counter(k for _,k,_l in O))

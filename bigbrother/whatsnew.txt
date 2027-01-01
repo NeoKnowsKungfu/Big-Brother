@@ -1,3 +1,10 @@
+# 3.13.0: Guide Me guides the whole quest (Big Brother 3.13.0, Tank 0.4.8)
+- Guide Me goes by the quest's steps now: it takes you to each one, says what to do there, and goes on once it's done (they've talked to you, the item is in your pack, it's handed in, the monster is dead). Next Step skips ahead. Stopped, it takes up where you left it. It went only by the places a write-up names, so on many quests it took you to the giver and ended there.
+- Do It All does those same steps for you.
+- The quest data had gaps: most of the game's older keys, chests, items and quest givers were missing. They're in now: about twice as many quest items, which key opens which door, and what's in a chest. More quests can be worked out, and the steps are better.
+- Quest items that are in a chest are taken from it, not looked for on the ground (the Tainted Eggs of Moarsmen on the Shores, the Spinning Staff of Death).
+- Start Script Over works for the quests worked out from a write-up, and for Guide Me.
+
 # 3.12.1: fights its way in, and hits back (Big Brother 3.12.1, Tank 0.4.8)
 - Slave Master: the way to the Mu-miyah Device is fought from the edge in. It was run, into the middle of Neftet's monsters, and you died there each time.
 - Any quest: die on a step, and the next try fights its way there. It used to make the same run again.

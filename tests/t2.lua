@@ -1160,9 +1160,10 @@ C.S.items.taper.on=true;C.S.items.taper.low=10;C.S.items.taper.target=3000;INV["
 do local RQ=require("retail");local Zm=require("lazy");files.package=function(p) return slurp(dir.."/"..p) end
 local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});local row;for _=1,8 do pump(5);for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;if row then break end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
 ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_lazy");ok(has("only does kill tasks") and not Zm.on,"Lazy Mode refuses a quest that isn't a kill task")
-click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
+-- (A quest with no steps to go by: by the places its walkthrough names.)
+local ogs=require("maker").guide_script;require("maker").guide_script=function() return nil,"no steps" end;click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
 CMD("next");pump(2);ok(N("rq_mode").text:find("step 2 of",1,true),"Next Step goes on to step 2, even without a place");C.cancel();pump(3)
-local n=#N("rq_steps").rows;for _=3,n do CMD("next");pump(1);C.cancel();pump(2) end;LOG={};CMD("next");ok(has("that was the last step") and N("rq_mode").text=="","Guide Me ends after the last step")
+local n=#N("rq_steps").rows;for _=3,n do CMD("next");pump(1);C.cancel();pump(2) end;LOG={};CMD("next");ok(has("that was the last step") and N("rq_mode").text=="","Guide Me ends after the last step");require("maker").guide_script=ogs
 ok(pick("Floeshark Kill Task"),"picked a kill task");LOG={};click("rq_lazy");pump(2);ok(Zm.on and Zm.key and Zm.key:find("^retail:"),"Lazy Mode runs a retail kill task: "..tostring(Zm.key));Zm.stop();C.cancel();pump(5);N("tabs").selected=1 end
 do local Zm=require("lazy");pump(12);N("tabs").selected=11;pump(12);LOG={};fire("ui.selected",{id="guide",rows={1}});pump(2);click("guide_lazy");pump(2);ok(has("Lazy Mode on for"),"Do It (Lazy Mode) on a ConQUESTS entry");Zm.stop();C.cancel();pump(5) end
 do local R3=require("restock");C.S.bank_auto=false;C.S.restock_ask=true;C.S.restock_auto=true;for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;C.S.items.taper.on=true;C.S.items.taper.low=500;C.S.items.taper.target=1000;INV["Prismatic Taper"]=10
@@ -5129,5 +5130,23 @@ QS.DO.useitem,QS.DO.seek,QS.rise,QS.back_at=od,oseek,orise,oback
 -- A restock trip comes in the middle: waited for, then on with the walk.
 local V=require("travel");local oto=V.to;local went=0;V.to=function() went=went+1;return true end;C2.job="the restock trip";QS.stopping=false;local r,w,d;task.spawn(function() r,w=QS.walk(at,nil,"x");d=true end);pump(10);ok(not d and went==0,"restock under way: the quest's walk waits for it: "..tostring(w))
 C2.job=nil;pump(10);ok(d and r==true and went==1,"and goes on after it: "..tostring(w));V.to=oto;C2.job=oj end
+-- 31 Dec 18:49, a player in Al-Arqas: "the click guide me and it just takes them to the start quest NPC and stops".
+do local M,QS,RQ,C2=require("maker"),require("qscript"),require("retail"),require("core")
+local function until_(f) for _=1,80 do if f() then return end;pump(5) end end
+local a,d;task.spawn(function() a=M.make(RQ.by_id[2]);d=true end);until_(function() return d end);local t={};for _,x in ipairs(a and a.steps or {}) do t[#t+1]=x.line end;t=table.concat(t,"\n")
+ok(t:find("useon Jilsaya's Key > Door @ 0x01590150",1,true) and t:find("loot Distillery Ambrosia from Chest @ 0x0159",1,true) and t:find("give Distillery Ambrosia > Jilsaya bint Dah",1,true),"Abandoned Shops: the key on its door, the chest, and handed in:\n"..t)
+local oj,ow,oin,oheld,oat=C2.job,QS.walk,QS.in_pack,QS.held,C.S.qs_at;C.S.qs_at={};C2.job=nil;QS.running=nil;local went,have={},{};QS.walk=function(p) went[#went+1]=p.cell;POS={cell=p.cell,x=p.x,y=p.y,z=p.z};return true end
+QS.in_pack=function(n) return have[n] and {id=1,name=n} or nil end;QS.held=function(n) return have[n] and 1 or 0 end;local op=QS.DO.portal;local through=0;QS.DO.portal=function() through=through+1;return true end
+LOG={};local opos=POS;POS={cell=0x90580001,x=1,y=1,z=0};local r;d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(20)
+local function said(x) return table.concat(LOG," "):find(x,1,true)~=nil end
+ok(not d and went[1]==0x90580130 and said("step 1 of 5: Talk to Jilsaya bint Dah") and M.guides("Abandoned Shops Quest"),"Guide Me: to the giver, told what to do, and it waits: "..tostring(M.guiding))
+ok(M.status(RQ.by_id[2]):find("Your turn",1,true)~=nil,"shown in the Quests tab")
+fire("chat.line",{text="Jilsaya bint Dah gives you Jilsaya's Key."});pump(12);ok(through==1 and said("step 3 of 5: Use Jilsaya's Key on the Door"),"she gave the key: on by itself, through the portal, to the door: "..tostring(M.guiding))
+ok(M.pressed(),"Next Step");pump(12);ok(said("step 4 of 5: Take Distillery Ambrosia from the Chest"),"the chest: "..tostring(M.guiding));have["Distillery Ambrosia"]=true;pump(12)
+ok(said("step 5 of 5") or said("Give Distillery Ambrosia to Jilsaya"),"taken: on by itself: "..tostring(M.guiding))
+have["Distillery Ambrosia"]=nil;pump(12);if not d then M.pressed();pump(12) end;ok(d and r==true and said("that was the last step"),"handed in: done: "..tostring(M.guiding));ok(M.guiding==nil and not QS.hands and QS.running==nil,"and it's over")
+-- Stopped, and taken up again where it was.
+LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(20);M.pressed();pump(12);QS.stop();pump(12);ok(d and r==false,"stopped");LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(12);ok(said("from step 3"),"again: from where it was left");QS.stop();pump(12)
+QS.walk,QS.in_pack,QS.held,QS.DO.portal,POS,C.S.qs_at,C2.job=ow,oin,oheld,op,opos,oat,oj;QS.stopping=false end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

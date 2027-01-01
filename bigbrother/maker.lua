@@ -233,18 +233,22 @@ local function sign(st)
 end
 -- Yours to do: said, and waited for till Next Step is pressed, or what comes after is in front of you. Only where you
 -- asked for the quest yourself (QS.assist): a loop has nobody there to do it.
-function M.hand(words, why)
+function M.hand(words, why, ready, label)
 	if not QS.assist then
 		return false, why or "a step for you: " .. words
 	end
 	local i = QS.now_i or 0
-	local name, seen = sign((QS.steps_now or {})[i + 1])
+	local nx = (QS.steps_now or {})[i + 1]
+	local name, seen = nil, ready
+	if seen == nil then
+		name, seen = sign(nx ~= nil and nx.op == "guide" and nx.st or nx)
+	end
 	local was = seen ~= nil and seen()
 	M.next, M.waiting, QS.hands = false, words, true
 	QS.changed = true
-	local line = string.format("Your turn%s: %s", why ~= nil and " (" .. why .. ")" or "", words)
+	local line = string.format("%s%s: %s", label or "Your turn", why ~= nil and " (" .. why .. ")" or "", words)
 	C.say("%s", line)
-	C.say(name ~= nil and "Big Brother carries on once you're at %s, or when you press Next Step (Quests tab)." or "Press Next Step (Quests tab) when it's done; Big Brother carries on from there.", tostring(name))
+	C.say(ready ~= nil and "Big Brother goes on by itself once that's done, or when you press Next Step (Quests tab)." or name ~= nil and "Big Brother carries on once you're at %s, or when you press Next Step (Quests tab)." or "Press Next Step (Quests tab) when it's done; Big Brother carries on from there.", tostring(name))
 	pcall(function() ui.toast(string.sub(line, 1, 180), 10) end)
 	local ok = false
 	while not over() do
@@ -275,17 +279,154 @@ function M.pressed()
 	return true
 end
 -- A step in plain words.
-local SAYS = { talk = "Talk to %s", kill = "Kill %s", collect = "Get %s", loot = "Get %s", pickup = "Pick up %s", use = "Use %s", portal = "Take the %s portal",
-	seek = "Find %s", sweep = "Clear out the %s", round = "Get %s", clear = "Kill every %s", go = "Go to the place" }
+local SAYS = { useitem = "Use the %s", sweep = "Clear out the %s", task = "Kill what the task asks for: %s", have = "Have %s with you", wait = "Wait %s", search = "Look for %s", recall = "Recall: %s", follow = "Follow the way: %s", enter = "Go into %s", boss = "Kill %s", you = "%s", talk = "Talk to %s", kill = "Kill %s", collect = "Get %s", loot = "Get %s", pickup = "Pick up %s", use = "Use %s", portal = "Take the %s portal",
+	seek = "Find %s", round = "Get %s", clear = "Kill every %s", go = "Go to the place" }
 function M.plain(s)
 	local out
 	if s.op == "give" then
 		out = string.format("Give %s to %s", s.a, s.b)
+	elseif s.op == "useon" then
+		out = string.format("Use %s on the %s", s.a, s.b)
+	elseif s.op == "combine" then
+		out = string.format("Use %s on %s, both in your pack", s.a, s.b)
+	elseif s.op == "loot" and (s.b or "") ~= "" then
+		out = string.format("Take %s from the %s", s.a, s.b)
 	else
 		out = string.format(SAYS[s.op] or (s.op .. " %s"), tostring(s.a or "")) .. ((s.n or 1) > 1 and " x" .. s.n or "") .. (s.op == "collect" and (s.b or "") ~= "" and " from " .. s.b or "")
 	end
 	local ok, w = pcall(WH.words, s.at)
-	return out .. (s.at ~= nil and ok and type(w) == "string" and w ~= "" and " (" .. w .. ")" or "") .. (s.hint ~= nil and ". The write-up: " .. s.hint or "")
+	return out .. (s.at ~= nil and ok and type(w) == "string" and w ~= "" and w ~= "indoors" and " (" .. w .. ")" or "") .. (s.hint ~= nil and ". The write-up: " .. s.hint or "")
+end
+-- Guide Me: every step of the quest's script, in turn: taken to where it is, told what to do there, and on once it's done,
+-- or when Next Step is pressed. What's done there is the player's. (31 Dec, a player in Al-Arqas: Guide Me took him to the
+-- quest's giver and said that was the last step: it went only by the places its write-up names.)
+M.GUIDE = "Guide: "
+local spoke = { at = -1e9, who = "" }
+C.on("chat.line", function(e)
+	local who = string.match(tostring(e.text or ""), "^(.-) tells you, ") or string.match(tostring(e.text or ""), "^(.-) gives you ")
+	if who ~= nil and QS.hands then
+		spoke = { at = os.clock(), who = low(string.gsub(who, "<.->", "")) }
+	end
+end)
+local kills = {}
+C.on("combat.kill", function(e)
+	if QS.hands and M.guiding ~= nil then
+		kills[#kills + 1] = low(type(e) == "table" and (e.name or e.target_name or e.monster) or "")
+	end
+end)
+-- Whether a step has been done since you were told of it: a function, or nil when nothing shows it.
+local function done_sign(st)
+	local op, began = st.op, os.clock()
+	if op == "collect" or op == "loot" or op == "pickup" or op == "have" or op == "grab" or op == "round" then
+		if op == "round" then
+			return nil
+		end
+		return function() return QS.held(st.a) >= (st.n or 1) end
+	elseif op == "give" then
+		local had = QS.in_pack(st.a) ~= nil
+		return function()
+			local has = QS.in_pack(st.a) ~= nil
+			local gone = had and not has
+			had = had or has
+			return gone
+		end
+	elseif op == "talk" then
+		-- (A moment more, for all they have to say and give.)
+		return function() return spoke.at > began and os.clock() - spoke.at > 3 and string.find(spoke.who, low(st.a), 1, true) ~= nil end
+	elseif op == "kill" then
+		local from = #kills
+		return function()
+			local n = 0
+			for i = from + 1, #kills do
+				n = n + (string.find(kills[i], low(st.a), 1, true) and 1 or 0)
+			end
+			return n >= (st.n or 1)
+		end
+	elseif op == "use" or op == "portal" or op == "useitem" or op == "recall" then
+		local before = C.arrivals()
+		return function() return C.arrivals() > before and not C.in_portal_space() end
+	end
+	return nil
+end
+local GOES = { go = true, portal = true, recall = true, enter = true, follow = true }
+local NEAR = { talk = 4, give = 4, use = 4, useon = 4, pickup = 4, loot = 5 }
+function QS.DO.guide(s)
+	local st = QS.resolve(s.of, s.st)
+	local i, n = QS.now_i or 1, #(QS.steps_now or {})
+	local words = M.plain(st)
+	M.guiding = string.format("Guide Me, step %d of %d: %s", i, n, words)
+	QS.changed = true
+	local ready = done_sign(st)
+	if (st.op == "collect" or st.op == "loot" or st.op == "pickup" or st.op == "have") and ready ~= nil and ready() then
+		C.say("Guide Me, step %d of %d: you already have the %s.", i, n, st.a)
+		return true
+	end
+	if GOES[st.op] then
+		C.say("Guide Me, step %d of %d: %s. Taking you.", i, n, words)
+		local ok, why = QS.DO[st.op](st)
+		if ok or over() or why == "stopped" then
+			return ok, why
+		end
+		return M.hand(words, tostring(why), ready, string.format("Guide Me, step %d of %d", i, n))
+	end
+	local p, out = QS.pin(st)
+	local at = not out and (p.at or p.round ~= nil and p.round[1]) or nil
+	local trouble = nil
+	if at ~= nil then
+		local near = NEAR[st.op] or 15
+		if not (QS.in_place(at) and QS.dist(game.player.position, at) <= near) then
+			C.say("Guide Me, step %d of %d: %s. Taking you there.", i, n, words)
+			QS.step_spot = at
+			local ok, why = QS.walk(at, function() return QS.in_place(at) and QS.dist(game.player.position, at) <= near end, st.a or "the next step")
+			if over() or not ok and why == "stopped" then
+				return false, "stopped"
+			elseif not ok then
+				trouble = "couldn't get you all the way: " .. tostring(why)
+			end
+		end
+	end
+	return M.hand(words, trouble, ready, string.format("Guide Me, step %d of %d", i, n))
+end
+-- The script Guide Me goes by: the quest's own, each step guided. In a task. Or nil and why.
+function M.guide_script(q, way)
+	local sc = QS.find(q.title, way)
+	local why = nil
+	if sc == nil then
+		sc, why = M.make(q)
+	end
+	if sc == nil then
+		return nil, why
+	end
+	local steps = {}
+	for i, st in ipairs(sc.steps) do
+		steps[i] = { op = "guide", st = st, of = sc, a = st.a, line = st.line or "", skip_flag = st.skip_flag, skip_item = st.skip_item }
+	end
+	return { name = M.GUIDE .. q.title, steps = steps, guide = true }
+end
+-- Guide Me on a quest: true once it's through; false when stopped; nil when there are no steps to guide by. In a task.
+function M.guide(q, way)
+	local sc, why = M.guide_script(q, way)
+	if sc == nil then
+		return nil, why
+	end
+	local from = QS.step_of(sc.name)
+	C.say("Guide Me: %s, %d steps%s. It takes you to each and says what to do; do it, and it goes on. Next Step skips ahead; Guide Me again stops.",
+		q.title, #sc.steps, from > 1 and string.format(", from step %d where you left it (Start Script Over: from the first)", from) or "")
+	QS.assist = true
+	local fine, done = pcall(QS.run, sc)
+	QS.assist, M.guiding = nil, nil
+	QS.changed = true
+	if not fine then
+		error(done, 0)
+	end
+	if done == true then
+		C.say("Guide Me: that was the last step of %s.", q.title)
+	end
+	return done == true
+end
+-- Whether Guide Me is under way, on this quest when one is named.
+function M.guides(title)
+	return QS.running ~= nil and (title ~= nil and QS.running == M.GUIDE .. title or title == nil and string.sub(tostring(QS.running), 1, #M.GUIDE) == M.GUIDE)
 end
 function QS.DO.you(s)
 	return M.hand(s.a)
@@ -407,7 +548,7 @@ function M.what(name)
 			if old ~= nil and #old.from > 0 then
 				e.item.from = old.from
 			end
-			for _, x in ipairs(old ~= nil and #e.item.lies == 0 and old.lies or {}) do
+			for _, x in ipairs(old ~= nil and i == nil and old.lies or {}) do
 				if W.block(x) ~= 7 then
 					table.insert(e.item.lies, x)
 				end
@@ -759,6 +900,19 @@ function meet(now, p, text)
 	now.met[low(p.name)], now.person = true, p
 end
 
+local function key_for(now, name)
+	objects_in(0)
+	for i = #now.blocks, 1, -1 do
+		for _, o in ipairs(objects_in(now.blocks[i])) do
+			for _, k in ipairs(o.keys) do
+				if low(k) == low(name) then
+					return o
+				end
+			end
+		end
+	end
+	return nil
+end
 local function read_one(text, now)
 	local names = M.names(text)
 	-- (Part of a name this quest has used whole: "Danira" for Danira the Dusty.)
@@ -971,7 +1125,13 @@ local function read_one(text, now)
 					second = second or x.what
 				end
 			end
-			if second ~= nil and o == nil then
+			-- (A key: on what it opens, the one in the dungeon this part is in first.)
+			local lock = it ~= nil and second == nil and (o == nil or o.name == it.name) and key_for(now, it.name) or nil
+			if lock ~= nil then
+				if obtain(now, it, 1) then
+					add(now, "useon %s > %s @ %s", it.name, lock.name, where_text(lock.at))
+				end
+			elseif second ~= nil and o == nil then
 				if obtain(now, it, 1) and obtain(now, second, 1) then
 					add(now, "combine %s > %s", it.name, second.name)
 				end

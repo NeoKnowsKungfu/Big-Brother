@@ -689,8 +689,11 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   heading and stops short of a portal it isn't meant to take; one that took you anyway is kept further from
   after that, and the way into it isn't taken again. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
   **Save This Spot** for steps nobody wrote down. **Clear Marks** takes the marks down.
-- **Guide Me:** for any quest, takes you to each step in turn, points the arrow and shows that step's
-  walkthrough. Do what the step asks, then **Next Step** (Alt+Shift+N). Press Guide Me again to stop.
+- **Guide Me:** for any quest, takes you to each of its steps in turn and says what to do there (chat, and the line
+  above the steps). Do it, and it goes on by itself once it can see it's done: they've talked to you, the item is in
+  your pack, it's handed in, the monster is dead. Else press **Next Step** (Alt+Shift+N). Press Guide Me again to
+  stop; it takes up where you left it (**Start Script Over**: from the first step). **Do It All** does the steps for
+  you instead. A quest whose write-up gives no steps is guided by the places it names.
 - **Do It (Lazy Mode):** runs a kill task by itself (167 of them): gets it from the giver, hunts where the
   walkthrough says (or at a spot you saved) until the game counts it done, and hands it in.
 
@@ -739,7 +742,7 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   steps it made and how many are yours. Quests that are a puzzle, need two teams, or need lockpicking still need
   you. If one goes wrong, stop it with Cancel and send Collect Logs.
 - Big Brother hides the long /myquests list from your chat; Debug mode shows it.
-- Lazy Mode only runs kill tasks. Other quests are pointed to Guide Me.
+- Lazy Mode only runs kill tasks. Other quests are pointed to Do It All and Guide Me.
 - Steps with no known place just show their walkthrough. Save This Spot fills the gap for next time, for all
   your characters on the world.
 - The walkthroughs are the wiki's, so they can be out of date or describe retail rather than Conquest.

@@ -3201,6 +3201,7 @@ function QS.namesakes(sc, s)
 	end
 	return false
 end
+QS.resolve = resolve
 function QS.with_places(sc, i, s, keys)
 	local WH = require("where")
 	-- (A spot inside, by coordinates: the step's own, where a person of that name may stand outside too.)

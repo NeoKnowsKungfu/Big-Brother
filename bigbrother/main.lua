@@ -1938,6 +1938,9 @@ local function rq_show_quest()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or require("maker").status(q))
+		if SUP.guiding == nil then
+			set("rq_mode", "text", require("maker").guiding or "")
+		end
 		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
 		set("crier_quest_keep", "value", require("crier").keep_of(sc and sc.name or q.title))
 	end
@@ -4387,10 +4390,25 @@ local CLICKS = {
 			C.say("Guide Me off.")
 			return
 		end
-		SUP.guiding = { q = q }
-		SUP.rq_step = 1
-		C.say("Guide Me: %s. Press Guide Me again to stop. (Guide Me only takes you there; Do It All does the steps.)", q.title)
-		guide_step()
+		-- By the quest's steps; without any, the places its walkthrough names, as before.
+		if require("maker").guides() then
+			QS.stop()
+			C.say("Guide Me off.")
+			return
+		elseif QS.running ~= nil then
+			C.say("A quest script is running (%s). Cancel stops it; then Guide Me.", tostring(QS.running))
+			return
+		end
+		C.spawn("guide", function()
+			local s = SO.mine()
+			local done, why = require("maker").guide(q, s and s.name or C.S.so_join or C.S.so_society)
+			if done == nil then
+				SUP.guiding = { q = q }
+				SUP.rq_step = 1
+				C.say("Guide Me: %s, by the places its walkthrough names (%s). Press Guide Me again to stop.", q.title, tostring(why))
+				guide_step()
+			end
+		end)
 	end,
 	rq_script = function()
 		local q = RQ.picked
@@ -4436,9 +4454,10 @@ local CLICKS = {
 		local q = RQ.picked
 		local s = SO.mine()
 		local sc = q and QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		if sc ~= nil then
-			QS.start_over(sc.name)
-			C.say("%s will start from its first step.", sc.name)
+		if q ~= nil then
+			QS.start_over(sc ~= nil and sc.name or q.title)
+			QS.start_over(require("maker").GUIDE .. q.title)
+			C.say("%s will start from its first step.", q.title)
 		end
 	end,
 	rq_lazy = function()
@@ -4452,7 +4471,7 @@ local CLICKS = {
 			return
 		end
 		if not q.tags.kill then
-			C.say("Lazy Mode only does kill tasks, and %s isn't one. Guide Me takes you through it step by step.", q.title)
+			C.say("Lazy Mode only does kill tasks, and %s isn't one. Do It All does its steps; Guide Me takes you to each and tells you what to do.", q.title)
 			return
 		end
 		local e = rq_lazy_entry(q)
