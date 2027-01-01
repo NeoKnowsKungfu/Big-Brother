@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.17.0",
+      "version": "3.18.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.17.0.zip",
-      "sha256": "c6eff7db491c1326d28e860887fc8411d5b7e778c3e2d894032a3caf9a12b8e7",
-      "notes": "3.17.0: a quick loot file for whatever suit you're building",
+      "zip": "com.cyberchrist.bigbrother-3.18.0.zip",
+      "sha256": "b210f630fccea02c77efe8fd23cc5c5f0b9cccd114f341fe6f00e501efb60aa8",
+      "notes": "Quests take the items and keys they need off corpses, get a locked door's own key and open it, and fight when held up.",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.0.zip",
       "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "3.17.0: a quick loot file for whatever suit you're building",
+      "notes": "Quests take the items and keys they need off corpses, get a locked door's own key and open it, and fight when held up.",
       "released": "2027-01-01"
     }
   ]
