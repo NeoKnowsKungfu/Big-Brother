@@ -1,3 +1,9 @@
+# 3.16.0: a loot file that keeps only the best (Big Brother 3.16.0, Tank 0.5.0)
+- Gear Builder, "Only the best: a short loot file": one button makes a loot file that picks up only armor, clothing and jewelry with 2 or more of the Legendaries you want; pieces of the set you're building with 2 or more Legendaries and workmanship 9 or less; high damage casters with a good Legendary; and rares and Pyreal peas. Each number is yours to change. Your other loot files stay as they are. (The Gear Builder's usual profile keeps anything with just one, which fills your packs.)
+- Never Loot means never: it kept an item that also had a single Legendary you hadn't ticked, whatever else was on it. You now say how many others save an item; 0 is never, and the short file sets that.
+- Always Loot has a tick for Pyreal peas.
+- Nexus Crawl (150+, alone: a Virindi mask, experience and luminance) has steps written for it: the crystal in the pit, the lever, the vault and its key.
+
 # 3.15.0: one Do It button for quests (Big Brother 3.15.0, Tank 0.4.9)
 - The Quests tab has one Do It button in place of Do It (Lazy Mode) and Do It All (Quest Script). It does the whole quest: goes there, talks, fights, loots, uses keys and doors, and hands it in. A kill task is hunted till the game says it's done. Press it again to stop; it goes on from there.
 - Guide Me is as it was: it takes you to each step, and you do it.

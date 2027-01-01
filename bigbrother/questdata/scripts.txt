@@ -508,3 +508,17 @@ kill Bak'tshay Lady @ in 148.76 -90.0 20.52
 kill Mu-miyah Slave Master @ in 94.94 -62.44 36.01
 use Bookcase @ in 114.24 -72.28 36.0
 talk Hatshepsut @ in 79.87 -72.49 36.01
+
+# 150+, alone: Ned's listening device into the Apostate Nexus, and the Nexus Crawler's Mask. Places, the lever that works the
+# door over the acid, and the vault's key from the ACEmulator project's world data; the way from the wiki.
+@@ Nexus Crawl
+talk Ned the Clever @ 0x80900163 107.09 34.14 123.70 ~~ He gives you the Aetheric Resonator.
+portal Nexus Portal @ 0x1C4D0000 98.60 49.60 0.20
+use Apostate Nexus Gateway @ 0x0110028A 40.00 -140.00 12.06 ~~ The blue crystal at the bottom of the second acid pit. Jump down into that pit, not over it, and use the crystal.
+try use Lever @ 0x7F0201E8 80.00 -196.00 6.06 ~~ It works the door past the acid.
+collect Apostate Master's Broken Mask x1 from Apostate Nexus Master @ 0x7F02019E 10.34 -111.13 6.03
+collect Aetherium Vault Key x1 from Apostate Nexus Master @ 0x7F02019E 10.34 -111.13 6.03
+useon Aetherium Vault Key > Aetherium Vault @ 0x7F02019C 10.00 -94.00 6.00
+give Aetheric Resonator > Apostate Aetherium Deposit @ 0x7F020107 40.00 -20.00 0.06
+talk Ned the Clever @ 0x80900163 107.09 34.14 123.70 ~~ The experience and luminance.
+give Apostate Master's Broken Mask > Ned the Clever @ 0x80900163 107.09 34.14 123.70 ~~ He makes it the Nexus Crawler's Mask.

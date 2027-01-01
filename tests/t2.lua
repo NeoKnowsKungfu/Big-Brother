@@ -863,6 +863,37 @@ local cnt=select(2,f:gsub("%[Gear%] Caster with a slayer",""));pump(8);fire("ui.
 do local g=store.character.bigbrother_gear;g.made={};store.character.bigbrother_gear=g end;LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(has("Mad-Gear.utl rebuilt"),"gear: one it made is rebuilt even when it forgot making it")
 WIN.gear.gb_file.value="Typed Name";LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(DISK["profiles/Typed Name.utl"] and S.get("LootProfile")=="Typed Name.utl","gear: the name as typed, unsent")
 DISK["profiles/Taken.utl"]="UTL\r\n1\r\n0\r\n";fire("ui.changed",{window="gear",id="gb_file",value="Taken"});LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(has("not made by the Gear Builder"),"gear: someone's file not written over")
+-- 1 Jan 05:47: only the best, and nothing else. The file made, and its rules tried on things, first match as the game does.
+do local X=require("loot");local Cc=require("core");pump(10);local on0=Cc.S.never_need;local nc=X.never.cantrips;local okn=X.known;X.known=function() return true end;X.never={cantrips={["Deception"]=true,["Healing"]=true},weapons={},names="Lorica"}
+local tv=Cc.tank and Cc.tank.version;fire("ui.changed",{window="gear",id="gs_set",value="Adept's"});LOG={};fire("ui.clicked",{window="gear",id="gs_make"});pump(14);local f=DISK["profiles/Mad-Strict.utl"];ok(f and S.get("LootProfile")=="Mad-Strict.utl" and not f:find("\r\nTwo\r\n",1,true) and not f:find("[Gear] Caster with a slayer",1,true),"strict: made, in use, nothing of the old file in it: "..tostring(f and #f).." "..tostring(has("Mad-Strict")));ok(Cc.S.never_need==0,"strict: never is never")
+local rs=GB.strict_rules();ok(type(rs)=="table" and rs[1].name=="[BB] Never: names with" and rs[#rs].name:find("[Gear] Caster",1,true)==1,"strict: never first, casters last")
+local function it(name,class,spells,ints,floats,work) local i={[158]=0,[109]=100};for k,v in pairs(ints or {}) do i[k]=v end;return {name=name,class=class,spells=spells,ints=i,floats=floats or {},work=work} end
+local function verdict(x) for _,r in ipairs(rs) do local all=true;for _,q in ipairs(r.reqs) do all=all and GB.meets(q,x) end;if all then return r.action==0 and "left" or "kept",r.name end end;return "left","no rule" end
+local function is(want,x,why) local v,by=verdict(x);ok(v==want,"strict: "..why..": "..v.." ("..by..")") end
+local L=function(...) local t={};for i,w in ipairs({...}) do t[i]="Legendary "..w end;return t end
+is("left",it("Greaves","Armor",L("Focus")),"one wanted Legendary")
+is("kept",it("Greaves","Armor",L("Focus","Void Magic Aptitude")),"two wanted")
+is("kept",it("Ring","Jewelry",L("Focus","Acid Ward")),"two wanted, jewelry")
+is("left",it("Ring","Jewelry",L("Focus","Fealty")),"one wanted, one not")
+is("left",it("Greaves","Armor",L("Focus","Void Magic Aptitude","Deception Prowess")),"two wanted and a Never Loot one: never")
+is("left",it("Lorica Helm","Armor",L("Focus","Void Magic Aptitude")),"two wanted, a Never Loot name")
+is("kept",it("Adept Coat","Armor",L("Fealty","Leadership"),{[265]=14},nil,9),"Adept's, two of any, workmanship 9")
+is("left",it("Adept Coat","Armor",L("Fealty","Leadership"),{[265]=14},nil,10),"Adept's, workmanship 10")
+is("left",it("Adept Coat","Armor",L("Fealty"),{[265]=14},nil,5),"Adept's with one")
+is("left",it("Wise Coat","Armor",L("Fealty","Leadership"),{[265]=21},nil,5),"another set, two not wanted")
+is("left",it("Coat","Armor",{},{[370]=2,[374]=2,[28]=700}),"ratings and armor level alone")
+local void={[45]=1024,[159]=43,[160]=300,[158]=2}
+is("kept",it("Nether Staff","WandStaffOrb",L("Defender"),void,{[152]=1.16}),"a 16% nether caster with Defender")
+is("left",it("Nether Staff","WandStaffOrb",{"Epic Defender"},void,{[152]=1.18}),"18%, no Legendary")
+is("left",it("Nether Staff","WandStaffOrb",L("Defender"),void,{[152]=1.09}),"9% with Defender")
+is("kept",it("Nether Staff","WandStaffOrb",L("Spirit Thirst"),void,{[152]=1.10}),"10% and Legendary Spirit Thirst: 17%")
+is("left",it("Nether Staff","WandStaffOrb",L("Fealty"),void,{[152]=1.18}),"18% with one of no use")
+is("kept",it("Pyreal Pea","SpellComponent",{}),"Pyreal peas");is("left",it("Skeleton Essence (180)","Misc",{}),"essences, not ticked")
+is("kept",it("Hieroglyph","Gem",{},{[218103850]=100686604}),"rares")
+fire("ui.changed",{window="gear",id="gs_min",value=3});fire("ui.changed",{window="gear",id="gs_k_legkey",value=true});rs=GB.strict_rules();is("left",it("Greaves","Armor",L("Focus","Void Magic Aptitude")),"asked for three: two is left");is("kept",it("Durable Legendary Key","Key",{}),"legendary keys, ticked");fire("ui.changed",{window="gear",id="gs_min",value=2})
+-- Never Loot by itself: how many others save it.
+Cc.S.never_need=1;ok(#X.never_sets({cantrips=true})[1].rules==2,"never: one other saves it, as it was");Cc.S.never_need=0;local r0=X.never_sets({cantrips=true})[1].rules;ok(#r0==1 and r0[1].action==0,"never: 0, no exceptions");Cc.S.never_need=2;ok(X.never_sets({cantrips=true})[1].rules[1].reqs[2][1]==9,"never: two others")
+Cc.S.never_need=on0;X.known=okn;X.never={cantrips=nc,weapons={},names=""} end
 ME.skills[1].id=43;ME.skills[5].id=6;ME.skills[3].id=14;ME.attributes={{id=1,name="strength",base=100,current=150},{id=5,name="focus",base=200,current=250}};local opi=game.player_int;game.player_int=function(k) if k==188 then return 1 end end
 AP2[901]={ints={[158]=1,[159]=43,[160]=550,[270]=7,[271]=0,[272]=180,[109]=400,[110]=5,[188]=3,[115]=280,[176]=7,[171]=4,[273]=3,[274]=1,[275]=140},floats={},spells={}};local osel=game.selection;game.selection=function() return {id=901,name="Big Wand"} end
 fire("ui.clicked",{window="gear",id="gb_read"});pump(3);fire("ui.clicked",{window="gear",id="gb_check_btn"});pump(3);local CK=G.gb_check.rows;local function ck(w) for _,r in ipairs(CK) do if r[2]==w then return r end end end
@@ -5255,5 +5286,6 @@ local r,why=inT(function() return V.to({cell=0x01590150,x=114.8,y=-60,z=-6}) end
 through=0;POS={cell=0x90580011,x=50,y=90,z=5};r,why=inT(function() return V.by_portal({name=scan.name,from=scan.from,to=scan.to}) end);ok(r==true and through==771 and recalls==0,"Do It All's own portal step likewise: "..tostring(why).." "..recalls)
 POS={cell=0x01590150,x=100,y=-60,z=-6};ok(not V.beside(scan),"from inside a dungeon: never beside one on the land");POS={cell=0x90560018,x=51,y=190,z=27};ok(not V.beside(scan),"180 m off: no")
 P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to=olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk end
+do local QS,L=require("qscript"),require("learn");local n=QS.find("Nexus Crawl");ok(n and #n.steps==10 and n.steps[3].a=="Apostate Nexus Gateway" and n.steps[3].hint and n.steps[4].try and not n.made and n.steps[7].b=="Aetherium Vault","Nexus Crawl: steps written for it") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

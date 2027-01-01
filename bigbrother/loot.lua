@@ -224,6 +224,7 @@ X.GROUPS = {
 	} },
 	{ "Other finds", {
 		{ "rare", "Rares", function() return { keep(exactly(100686604, 218103850)), keep(exactly(23308, 218103850)) } end },
+		{ "peas", "Pyreal peas", function() return { keep(named("^Pyreal Peas?$")) } end },
 		{ "aetheria", "Aetheria", function() return { keep(named("Aetheria")) } end },
 		{ "cloak", "Cloaks", function() return { keep(named("Cloak"), class(CLOTHING)) } end },
 		{ "essence", "Pet essences 180+", function() return { keep(named("Essence \\((180|200)\\)")) } end },
@@ -315,14 +316,34 @@ function X.never_names_pattern(s)
 	end
 	return #out > 0 and ("(" .. table.concat(out, "|") .. ")") or nil
 end
+function X.never_need()
+	return math.max(0, math.min(5, math.floor(tonumber(C.S.never_need) or 1)))
+end
+-- Changed: the cantrips' rules put again.
+function X.set_never_need(n)
+	C.S.never_need = math.floor(tonumber(n) or 1)
+	C.save()
+	for _, e in ipairs(X.never_catalog()) do
+		if X.never.cantrips[e[1]] then
+			X.set_never("cantrip", e[1], true)
+			break
+		end
+	end
+	X.changed = true
+end
 -- The three sets of rules, last in a send so they land on top. `only`: just these sections.
 function X.never_sets(only)
 	local sets = {}
 	local no, yes = X.never_patterns()
 	local r = {}
 	if no ~= nil then
-		if yes ~= nil then
+		-- (Kept anyway with so many others you didn't tick: yours to say, 0 for never. 1 Jan: "never anything on the Never loot
+		-- list, no matter if its 2 or more": one other was enough, and so it kept what nothing else wanted.)
+		local need = X.never_need()
+		if yes ~= nil and need == 1 then
 			r[#r + 1] = keep(spell(no), spell(yes))
+		elseif yes ~= nil and need > 1 then
+			r[#r + 1] = keep(spell(no), spells(yes, need))
 		end
 		r[#r + 1] = leave(spell(no))
 	end

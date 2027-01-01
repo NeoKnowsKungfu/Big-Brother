@@ -595,12 +595,13 @@ end
 
 local CLASS_OF = { Armor = 2, Clothing = 3, Jewelry = 4, WandStaffOrb = 31, MeleeWeapon = 1, MissileWeapon = 9 }
 -- Whether a worn item meets one condition (the wield conditions are not asked: it is worn).
-local function meets(q, it)
+local meets
+function meets(q, it)
 	local k, b = q[1], q[2]
 	local function int(key) return tonumber(it.ints[tonumber(key)] or 0) or 0 end
 	if k == 0 then
 		-- ("Legendary (Focus|Willpower)", as a loot file has it: each in turn.)
-		local pats, a, list, z = { b[1] }, string.match(b[1], "^(.-)%(([^()]*|[^()]*)%)(.*)$")
+		local pats, a, list, z = { b[1] }, string.match(b[1], "^(.-)%(([^()]*)%)(.*)$")
 		if a ~= nil then
 			pats = {}
 			for w in string.gmatch(list, "[^|]+") do
@@ -617,6 +618,10 @@ local function meets(q, it)
 		end
 		return false
 	elseif k == 1 then
+		-- (Words as they are, or a file's pattern: "(Lorica|Cloak)", "^Pyreal Peas?$".)
+		if string.find(b[1], "[%^%$|]") ~= nil or string.find(b[1], "^%(.*%)$") ~= nil then
+			return meets({ 0, { b[1] } }, { spells = { it.name } })
+		end
 		return string.find(string.lower(it.name), string.lower(b[1]), 1, true) ~= nil
 	elseif k == 7 then
 		return (it.class_id or CLASS_OF[it.class or ""]) == tonumber(b[1])
@@ -628,6 +633,18 @@ local function meets(q, it)
 		return int(b[2]) == tonumber(b[1])
 	elseif k == 11 then
 		return bit32.band(int(b[2]), tonumber(b[1])) ~= 0
+	elseif k == 4 then
+		-- (Workmanship, by its loot file number.)
+		local v = tonumber(it.floats[tonumber(b[2])]) or tonumber(b[2]) == 167772169 and tonumber(it.work) or 0
+		return v <= tonumber(b[1]) + 0.00005
+	elseif k == 9 then
+		local n = 0
+		for _, s in ipairs(it.spells) do
+			if meets({ 0, { b[1] } }, { spells = { s } }) and not ((b[2] or "") ~= "" and meets({ 0, { b[2] } }, { spells = { s } })) then
+				n = n + 1
+			end
+		end
+		return n >= (tonumber(b[3]) or 1)
 	elseif k == 5 then
 		return (tonumber(it.floats[tonumber(b[2])] or 0) or 0) >= tonumber(b[1]) - 0.00005
 	end
@@ -779,6 +796,136 @@ function G.rules()
 		return nil, "turn something on first"
 	end
 	return out
+end
+
+-- The short file --------------------------------------------------------------------------------------
+-- Only the best, and nothing else (1 Jan 05:47: "I think I am grabbing too many items ... only pick up items that have two or
+-- more legendary cantrips that I am looking for, never anything on the Never loot list ... adept gear with good workmanship
+-- (no higher than 9) with 2 or more ... high damage caster weapons, but only ones with 1 or more"). One rule counts the
+-- cantrips on an item, where the profile above has a rule for each, any one of which keeps it.
+G.meets = meets
+-- The cantrips that are good on a weapon whatever your list says, by how you fight.
+local ON_WEAPON = { magic = { "Spirit Thirst", "Defender", "Hermetic Link" }, melee = { "Blood Thirst", "Heart Thirst", "Defender", "Swift Hunter" },
+	missile = { "Blood Thirst", "Heart Thirst", "Defender", "Swift Hunter" } }
+-- What else it can keep: the Always Loot ticks, and whether they're on to start with.
+G.STRICT_KEEPS = { { "rare", "Rares", true }, { "peas", "Pyreal peas", true }, { "summon", "Essences I can use", false }, { "legkey", "Legendary keys", false } }
+function G.strict()
+	local s = saved()
+	local f = G.char and G.char.fight
+	s.strict = type(s.strict) == "table" and s.strict or {}
+	local t = s.strict
+	t.min, t.setmin, t.work, t.dmg = t.min or 2, t.setmin or 2, t.work or 9, t.dmg or 15
+	t.keep = type(t.keep) == "table" and t.keep or {}
+	for _, k in ipairs(G.STRICT_KEEPS) do
+		if t.keep[k[1]] == nil then
+			t.keep[k[1]] = k[3]
+		end
+	end
+	return t, t.set or s.set or (f and SET_FOR[f.role]) or DEFENDER
+end
+-- The cantrips it counts on armor, clothing and jewelry: those you want that aren't on your Never Loot list. Their names, and
+-- the words their spells start with.
+function G.strict_counts()
+	local want, never = G.wants(), require("loot").never.cantrips
+	local names, words = {}, {}
+	for _, e in ipairs(G.catalog_all()) do
+		if want[e[1]] and not never[e[1]] and e.where ~= "weapon" then
+			names[#names + 1], words[#words + 1] = e[1], e[2]
+		end
+	end
+	return names, words
+end
+local function any_of(words)
+	return "^Legendary (" .. table.concat(words, "|") .. ")"
+end
+-- Its rules, in order; or nil and why.
+function G.strict_rules()
+	local X = require("loot")
+	if G.char == nil then
+		return nil, "press Read Character and Gear first"
+	elseif not X.known() then
+		return nil, "your loot file is still being read, for your Never Loot list: try again in a moment"
+	end
+	local t, set = G.strict()
+	local names, words = G.strict_counts()
+	if #words < t.min then
+		return nil, "fewer cantrips are wanted than it has to find on one piece: pick more in the Legendary cantrips list"
+	end
+	local out = {}
+	local function put(name, r)
+		r.name = name
+		out[#out + 1] = r
+	end
+	-- What's never picked up, over everything.
+	for _, sec in ipairs({ "names", "weapons", "cantrips" }) do
+		for _, s in ipairs(X.never_sets({ [sec] = true })) do
+			for _, r in ipairs(s.rules) do
+				put("[BB] " .. s.title, r)
+			end
+		end
+	end
+	for _, k in ipairs(G.STRICT_KEEPS) do
+		local tick = X.TICKS[k[1]]
+		if t.keep[k[1]] and tick ~= nil then
+			for _, r in ipairs(tick[3](X.numbers[k[1]], X.words[k[1]], X.choices[k[1]]) or {}) do
+				put("[BB] " .. tick.title, r)
+			end
+		end
+	end
+	local function usables(name, where, cls, reqs)
+		for _, u in ipairs(usable(where)) do
+			local r = {}
+			if cls ~= nil then
+				r[1] = class(cls)
+			end
+			for _, q in ipairs(reqs) do
+				r[#r + 1] = q
+			end
+			for _, q in ipairs(u) do
+				r[#r + 1] = q
+			end
+			put(MARK .. name, { action = 1, reqs = r })
+		end
+	end
+	local count = { 9, { any_of(words), "", tostring(t.min) } }
+	for _, c in ipairs({ { 2, "Armor" }, { 3, "Clothing" }, { 4, "Jewelry" } }) do
+		usables(string.format("%s with %d+ wanted Legendaries", c[2], t.min), "any", c[1], { count })
+	end
+	local setname = N.SETS[set] or ("Set " .. set)
+	usables(string.format("%s armor, %d+ Legendaries, workmanship %d or less", setname, t.setmin, t.work), "any", 2,
+		{ exactly(set, 265), { 9, { "^Legendary ", "", tostring(t.setmin) } }, { 4, { tostring(t.work), "167772169" } } })
+	local f = G.char.fight
+	if f ~= nil then
+		-- On a weapon: one you want, or one that's good on any.
+		local w, have = {}, {}
+		local never = X.never.cantrips
+		for _, x in ipairs(words) do
+			w[#w + 1] = x
+		end
+		for _, x in ipairs(ON_WEAPON[f.role]) do
+			if not never[x] and not have[x] then
+				w[#w + 1], have[x] = x, true
+			end
+		end
+		local leg = spell(any_of(w))
+		if f.role == "magic" then
+			local function wand(name, pct, q)
+				local r = { q, decimal(1 + pct / 100 - 0.0005, 152) }
+				if f.name == "Void Magic" then
+					r[#r + 1] = exactly(1024, 45)
+				end
+				usables(name, "weapon", nil, r)
+			end
+			wand(string.format("Caster, %d%%+ damage, with a good Legendary", t.dmg), t.dmg, leg)
+			-- (Legendary Spirit Thirst is 7% more of it.)
+			if t.dmg > 7 and have["Spirit Thirst"] then
+				wand(string.format("Caster, %d%%+ damage by its Legendary Spirit Thirst", t.dmg), t.dmg - 7, spell("^Legendary Spirit Thirst"))
+			end
+		else
+			usables("Weapon with a good Legendary", "weapon", nil, { leg })
+		end
+	end
+	return out, names
 end
 
 -- What stands between the character and an item --------------------------------------------------------
@@ -979,7 +1126,15 @@ function G.refresh()
 	G.cnames = cnames
 	local cc = G.cantrip_counts
 	node("gb_ccount").text = cc and string.format("%d Legendary cantrips worn; %d wanted that you don't wear yet.", cc.worn, cc.looking) or ""
+	node("gs_words").text = G.strict_words()
 	G.changed = false
+end
+function G.strict_words()
+	if G.char == nil then
+		return "Press Read Character and Gear first."
+	end
+	local names = G.strict_counts()
+	return string.format("Counts these %d (Want It / Don't Want It in the list above changes them): %s", #names, table.concat(names, ", "))
 end
 
 function G.open()
@@ -1025,6 +1180,22 @@ function G.open()
 				C.ui_number{ id = "gb_value", text = "At least / set", value = typed.n, min = 0, max = 100000000, step = 1 } },
 			ui.row{ ui.choice{ id = "gb_where", text = "On", options = WHERES, value = typed.where }, ui.button{ id = "gb_add", text = "Add" },
 				ui.label{ text = "Property numbers: see Edit Rules' list, e.g. 370 damage rating, 28 armor level.", color = "#A8A29A", grow = 1 } } },
+		ui.group{ title = "Only the best: a short loot file (nothing else is picked up)",
+			ui.row{ C.ui_number{ id = "gs_min", text = "Armor, clothing, jewelry: wanted Legendaries on it, at least", value = G.strict().min, min = 1, max = 5, step = 1 },
+				C.ui_number{ id = "gs_dmg", text = "Casters: damage bonus % at least, and a good Legendary", value = G.strict().dmg, min = 1, max = 40, step = 1 } },
+			ui.row{ ui.choice{ id = "gs_set", text = "And this set", options = names, value = N.SETS[select(2, G.strict())] or names[1] },
+				C.ui_number{ id = "gs_setmin", text = "Legendaries of any kind, at least", value = G.strict().setmin, min = 1, max = 5, step = 1 },
+				C.ui_number{ id = "gs_work", text = "Workmanship, at most", value = G.strict().work, min = 1, max = 10, step = 1 } },
+			ui.row((function()
+				local r = { ui.label{ text = "Also:", color = "#A8A29A" } }
+				for _, k in ipairs(G.STRICT_KEEPS) do
+					r[#r + 1] = ui.toggle{ id = "gs_k_" .. k[1], text = k[2], value = G.strict().keep[k[1]] == true }
+				end
+				return r
+			end)()),
+			ui.label{ id = "gs_words", text = "", color = "#A8A29A" },
+			ui.row{ ui.button{ id = "gs_make", text = "Make Short File and Use It" },
+				ui.label{ text = "Never Loot goes on top of it, with no exceptions. Your other files aren't changed.", color = "#A8A29A", grow = 1 } } },
 		ui.group{ title = "Make a loot profile of what is turned on",
 			ui.row{ ui.input{ id = "gb_file", text = "Profile name", value = G.file_name(), grow = 1 },
 				ui.toggle{ id = "gb_keep", text = "Then your usual loot file's rules", value = s.keep ~= false } },
@@ -1051,6 +1222,41 @@ end
 
 local function picked()
 	return G.wished and G.wished[G.picked or 0] or nil
+end
+
+-- A loot file made by Tank of `rules`, and used. `how`: keep (the usual file's rules after them), only (nothing else in it).
+function G.make(file, rules, how)
+	local s = saved()
+	local name = string.match(file, "^%s*(.-)%s*$")
+	local full = string.lower(string.sub(name, -4)) == ".utl" and name or name .. ".utl"
+	G.status = "Making " .. full .. "..."
+	G.changed = true
+	C.spawn("gear", function()
+		local ok, said = T.ask("bb_loot", { what = "create", to = name, rules = rules, keep = how.keep == true, only = how.only, replace = s.made[full] == true })
+		-- Tank makes it over some frames; asked how it went until it is done.
+		if ok then
+			ok, said = false, "Tank did not finish making it"
+			for _ = 1, 120 do
+				task.sleep(500)
+				local asked, st = T.ask("bb_loot", { what = "made" })
+				if asked and type(st) == "table" and st.done then
+					ok, said = st.ok, st.said
+					break
+				end
+			end
+		end
+		if not ok and string.find(tostring(said), "nothing to do", 1, true) then
+			said = "Tank needs updating: install the Tank that came with this Big Brother"
+		end
+		if ok then
+			s.made[full] = true
+			save()
+		end
+		G.status = ok and ("Done: " .. tostring(said) .. ". Edit Rules on the Loot tab shows them; Test Selected Item tries one.") or ("Not made: " .. tostring(said))
+		C.say("Gear Builder: %s.", tostring(said))
+		G.changed = true
+		require("loot").read()
+	end)
 end
 
 function G.clicked(e)
@@ -1140,36 +1346,24 @@ function G.clicked(e)
 			s.file = typed_name
 			save()
 		end
-		local name = string.match(s.file or G.file_name(), "^%s*(.-)%s*$")
-		local full = string.lower(string.sub(name, -4)) == ".utl" and name or name .. ".utl"
-		G.status = "Making " .. full .. "..."
-		G.changed = true
-		C.spawn("gear", function()
-			local ok, said = T.ask("bb_loot", { what = "create", to = name, rules = rules, keep = s.keep ~= false, replace = s.made[full] == true })
-			-- Tank makes it over some frames; asked how it went until it is done.
-			if ok then
-				ok, said = false, "Tank did not finish making it"
-				for _ = 1, 120 do
-					task.sleep(500)
-					local asked, st = T.ask("bb_loot", { what = "made" })
-					if asked and type(st) == "table" and st.done then
-						ok, said = st.ok, st.said
-						break
-					end
-				end
-			end
-			if not ok and string.find(tostring(said), "nothing to do", 1, true) then
-				said = "Tank needs updating: install the Tank that came with this Big Brother"
-			end
-			if ok then
-				s.made[full] = true
-				save()
-			end
-			G.status = ok and ("Done: " .. tostring(said) .. ". Edit Rules on the Loot tab shows them; Test Selected Item tries one.") or ("Not made: " .. tostring(said))
-			C.say("Gear Builder: %s.", tostring(said))
-			G.changed = true
-			require("loot").read()
-		end)
+		G.make(s.file or G.file_name(), rules, { keep = s.keep ~= false })
+	elseif id == "gs_make" then
+		local have = C.tank and C.tank.version
+		if have ~= nil and require("update").newer("0.5.0", tostring(have)) then
+			C.say("Gear Builder: this needs Tank 0.5.0, and yours is %s. Update Tank first (sign-in screen, Plugins, Refresh, Update by Tank).", tostring(have))
+			return true
+		end
+		-- (A Never Loot list with "one other saves it" would keep what this file is meant to leave.)
+		if C.S.never_need ~= 0 then
+			C.S.never_need = 0
+			C.save()
+		end
+		local rules, why = G.strict_rules()
+		if rules == nil then
+			C.say("Gear Builder: %s.", why)
+			return true
+		end
+		G.make((string.gsub(game.player.name or "My", "[^%w]", "")) .. "-Strict", rules, { only = true })
 	elseif id == "gb_close" then
 		win:close()
 		win = nil
@@ -1186,6 +1380,25 @@ function G.change(e)
 	if id == "gb_cshow" then
 		G.cshow, G.cpicked = v, nil
 		G.changed = true
+		return true
+	end
+	local part = string.match(tostring(id), "^gs_(%a+)$")
+	if part == "min" or part == "dmg" or part == "setmin" or part == "work" then
+		G.strict()[part] = math.floor(tonumber(v) or 2)
+		save()
+		return true
+	elseif part == "set" then
+		local names, ids = set_names()
+		for i, n in ipairs(names) do
+			if n == v then
+				G.strict().set = ids[i]
+			end
+		end
+		save()
+		return true
+	elseif string.find(tostring(id), "^gs_k_") then
+		G.strict().keep[string.sub(id, 6)] = v == true
+		save()
 		return true
 	end
 	if id == "gb_n" then

@@ -2706,9 +2706,10 @@ function SUP.open_never()
 	grid("Weapons of these kinds", wp)
 	table.insert(w, ui.group{ title = "Names with these words",
 		ui.input{ id = "nv_names", text = "", value = X.never.names or "", placeholder = "Lorica, Gauntlets, Cloak", grow = 1 } })
-	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item whose Legendaries are all ticked ones is left. One that also has a Legendary you didn't tick is kept.", HINT_WIDTH)) do
+	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item with it is left. With the number below, one that also has that many Legendaries you didn't tick is kept anyway; at 0 it never is.", HINT_WIDTH)) do
 		table.insert(w, ui.label{ text = l, color = DIM })
 	end
+	table.insert(w, C.ui_number{ id = "nv_need", text = "Keep it anyway with this many other Legendaries (0: never)", value = X.never_need(), min = 0, max = 5, step = 1 })
 	table.insert(w, ui.group{ title = "Your loot file's own rules: what it leaves",
 		ui.list{ id = "nv_own", columns = { { title = "Rule", grow = 2 }, { title = "Does", width = 12 }, { title = "When", grow = 5 } }, rows = {}, height = 6 },
 		ui.label{ text = "Change these with Edit Rules (Loot tab).", color = DIM } })
@@ -5598,6 +5599,8 @@ on_changed = function(e)
 	elseif string.find(id, "^nvw_") then
 		shown[SUP.np .. id .. ".value"] = e.value
 		X.set_never("weapon", tonumber(string.sub(id, 5)), e.value == true)
+	elseif id == "nv_need" then
+		X.set_never_need(e.value)
 	elseif id == "nv_names" then
 		shown[SUP.np .. id .. ".value"] = e.value
 		X.set_never("names", nil, e.value or "")

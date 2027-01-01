@@ -391,13 +391,16 @@ function DO.create(args)
 			local ticked = 0
 			if w ~= nil and not w.busy and w.doc ~= nil then
 				doc.tail = w.doc.tail or ""
+				-- (`only`: just what was sent, nothing of the file in use. BigBrother's short file.)
 				-- What Always Loot and Never Loot put on top stays on top, whether the usual rules are kept or not. (29 Dec 12:19:
 				-- it went below the gear rules, or was lost.)
 				local gear_seen = false
 				local top = {}
 				for _, e in __acx.ipairs(w.doc.rules) do
 					local bb = string.sub(e.name, 1, #MARK) == MARK
-					if bb and (not gear_seen or string.sub(e.name, 1, #MARK + 7) == MARK .. "Never: ") then
+					if args.only then
+						-- (Left out.)
+					elseif bb and (not gear_seen or string.sub(e.name, 1, #MARK + 7) == MARK .. "Never: ") then
 						top[#top + 1] = e
 					elseif not bb and (w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] ") then
 						gear_seen = true
@@ -411,7 +414,7 @@ function DO.create(args)
 				for _, e in __acx.ipairs(top) do
 					on_top[e] = true
 				end
-				if args.keep then
+				if args.keep and not args.only then
 					-- (The file rebuilt keeps its usual rules, not its old gear ones.)
 					for _, e in __acx.ipairs(w.doc.rules) do
 						if not on_top[e] and (w.name ~= name or string.sub(e.name, 1, 7) ~= "[Gear] ") then
@@ -430,7 +433,7 @@ function DO.create(args)
 			task.sleep(0)
 			B.keep({ name = "LootProfile", value = name })
 			W = nil
-			return string.format("%s %s with %d gear rules%s, and in use", name, there and "rebuilt" or "made", made,
+			return string.format("%s %s with %d %srules%s, and in use", name, there and "rebuilt" or "made", made, args.only and "" or "gear ",
 				(ticked > 0 and string.format(" below your %d Always and Never Loot rules", ticked) or "")
 				.. (#doc.rules > made + ticked and string.format(" before your %d usual ones", #doc.rules - made - ticked) or ""))
 		end)
