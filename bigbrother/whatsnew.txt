@@ -1,3 +1,7 @@
+# 3.13.2: what Conquest has moved (Big Brother 3.13.2, Tank 0.4.8)
+- Big Brother keeps track of portals and quest people it has seen somewhere else than the original game has them. Export What's Moved (next to Export Portals) puts them in a small file; Collect Logs has them too. Nothing is sent: pass it to CyberChrist if you like, and it can be put right for everyone through the live info, with no new version.
+- A portal you have scanned is used where Conquest has put it, and Big Brother knows where it must lead even before you've taken it (the Abandoned Shops portal in Al-Arqas).
+
 # 3.13.1: looks before it takes a portal it has never seen (Big Brother 3.13.1, Tank 0.4.8)
 - A portal known only from the game's own data is looked at before Big Brother goes in. Conquest's Treasure Vault portal stands where the Abandoned Shops portal should, so the Abandoned Shops Quest went into the Treasure Vault, then to the Marketplace and the lifestone looking for a door in the other dungeon. Now it says which portal is there and hands you the step. With both there, it takes the right one from its own side.
 - Coming out of a portal in the wrong dungeon is noticed at once, and said.

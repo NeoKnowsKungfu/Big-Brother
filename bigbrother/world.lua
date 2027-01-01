@@ -161,6 +161,18 @@ function W.portal_named(name)
 	end
 	return by_portal[low(name)] or {}
 end
+-- Every dungeon portal of the game's data. In a task.
+function W.all_portals()
+	load_ways()
+	local out = {}
+	for b, list in pairs(ways) do
+		C.breathe(0.3)
+		for _, k in ipairs(list) do
+			out[#out + 1] = { name = k.name, from = k.from, to = k.to, b = b }
+		end
+	end
+	return out
+end
 -- Whether an indoor place is in a house on the land: within its landblock's square (0 to 192 m), and no dungeon known to
 -- be in that landblock. (The Abandoned Shops' portal stands in a house by Al-Arqas the place list doesn't have: once out,
 -- there was no way back in, and so for some 200 dungeons.)
@@ -178,6 +190,19 @@ function W.leads(name, from)
 		end
 	end
 	return nil
+end
+-- The dungeon every portal of that name leads to, wherever one stands (a place inside it); nil when they differ.
+function W.leads_all(name)
+	local to = nil
+	for _, e in ipairs(W.portal_named(name)) do
+		if e.to ~= nil then
+			if to ~= nil and block(to) ~= block(e.to) then
+				return nil
+			end
+			to = to or e.to
+		end
+	end
+	return to
 end
 -- The dungeon portal standing at map coordinates as a write-up gives them (a tenth of a degree is 24 m), or nil.
 W.AT_COORDS = 0.25

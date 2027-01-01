@@ -2496,6 +2496,9 @@ function DO.recall(s)
 	return ok, why
 end
 -- Through a learned portal by its name: to where it stands (another floor, the Subway), then through it.
+local function indoors_to(s)
+	return require("world").leads_all(s.a)
+end
 function DO.portal(s)
 	local V = require("travel")
 	local best = V.portal_called(s.a)
@@ -2518,6 +2521,10 @@ function DO.portal(s)
 	local ran, busy = C.run("quest script: " .. best.name, function()
 		if best.unseen and best.to == nil then
 			best.to = require("world").leads(s.a, best.from)
+		end
+		-- (Scanned, never taken: where it leads is the data's, wherever this server has put it.)
+		if not best.unseen and best.to == nil and s.at ~= nil and indoors_to(s) ~= nil then
+			best = { name = best.name, from = best.from, to = indoors_to(s), min = best.min, max = best.max }
 		end
 		ok, why = V.by_portal(best)
 		return "hold"

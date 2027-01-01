@@ -5166,5 +5166,18 @@ P2.list=function() return {} end;V.learned=function(k) taken=k;return false,"you
 POS={cell=0x8F560001,x=60,y=150,z=20};game.world.find=function(_,q) return q.class=="Portal" and {por("The Treasure Vault",63.29,172.08)} or {} end;r,why=inT(function() return V.by_portal(k()) end);ok(r==false and taken and taken.name=="The Treasure Vault","one of another name never taken before: tried once, and where it came out is looked at: "..tostring(why))
 P2.list=olist;game.world.find,V.learned,POS=ofind,olearned,oPOS
 ok(M.plain({op="portal",a="Abandoned Shops Portal"})=="Take the Abandoned Shops portal" and M.plain({op="useon",a="K",b="Door",hint="Go left."})=="Use K on the Door. The write-up: Go left","said plainly") end
+-- 1 Jan 03:39: what Conquest has moved, found by any player, for everyone.
+do local MV,P2,WH,W,QS,V,LV=require("moved"),require("portals"),require("where"),require("world"),require("qscript"),require("travel"),require("live")
+local function inT(f,n) local d,a,b;task.spawn(function() a,b=f();d=true end);for _=1,(n or 60) do if d then break end;pump(3) end;return a,b,d end
+local olist=P2.list;local L={{name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}},{name="Abandoned Shops Portal",from={cell=0x90570011,x=60,y=170,z=28}},
+{name="Surface",from={cell=0x01C90231,x=80,y=-20,z=0}},{name="Graveyard",from={cell=0x01C901D1,x=64,y=-76,z=-6},seed=true},{name="Abandoned Shops Portal",from={cell=0x8F560102,x=63,y=172.5,z=28.8}}}
+P2.list=function() return L end;local r,_,d=inT(MV.portals);ok(d and #r==2 and r[1].why:find("stands where the game's data has Abandoned Shops Portal",1,true) and r[2].line:find("portal Abandoned Shops Portal|",1,true)==1,"moved: the one replaced and the one moved; not Surface, a shipped one, or one where it should be: "..tostring(r and #r))
+local pd=WH.data();local op=pd.people;pd.people={a={name="Jilsaya bint Dah",at={cell=0x90580130,x=54,y=54,z=0},by=WH.SEEN},b={name="Nephthys",at={cell=0x12340001,x=5,y=5,z=0},by=WH.SEEN},c={name="Jilsaya bint Dah",at={cell=0x12340001,x=5,y=5,z=0},by=WH.YOU or "you"},e={name="Jilsaya bint Dah",at={cell=0x22220001,x=5,y=5,z=0},by=WH.SEEN}}
+local q=inT(MV.people);ok(q and #q>=1 and #q<=2 and (q[1].line..(q[2] and q[2].line or "")):find("npc Jilsaya bint Dah = 0x22220001",1,true),"moved: someone seen elsewhere; never a place the player set: "..tostring(q and #q))
+local tx,n=inT(MV.text);local dd=LV.parse("format 1\nserial 2027010101\n"..tx);ok(dd and #dd.portals==2 and #(dd.skipped or {})==0,"moved: every line is one the live info takes as it stands: "..tostring(dd and #dd.skipped))
+pd.people=op
+local oby=V.by_portal;local got;V.by_portal=function(k) got=k;return true end;local oc=V.portal_called;V.portal_called=function() return L[2] end
+inT(function() return QS.DO.portal(QS.parse_step("portal Abandoned Shops Portal @ 0x8F560102 63.00 172.50 28.80")) end);ok(got and got.from.cell==0x90570011 and got.to and got.to.cell==0x0159018F and not got.unseen,"a portal scanned where Conquest put it: used there, and where it must lead is known")
+V.by_portal,V.portal_called,P2.list=oby,oc,olist end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

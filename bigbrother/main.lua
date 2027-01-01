@@ -681,7 +681,7 @@ local PAGES = {
 				{ "cancel5", "Cancel" })),
 		box("Portals",
 			ui.row{ ui.label{ id = "scan_status", text = "", grow = 1 }, ui.button{ id = "portal_scan", text = "Scan Portals" },
-				ui.button{ id = "portal_export", text = "Export Portals" } },
+				ui.button{ id = "portal_export", text = "Export Portals" }, ui.button{ id = "moved_export", text = "Export What's Moved", tooltip = "Portals and people Big Brother has seen somewhere else than the original game has them, in a small file. Nothing is sent: pass it to CyberChrist if you like, and it can be put right for everyone." } },
 			ui.toggle{ id = "learn_portals", text = "Learn each portal I go through", value = C.S.learn_portals },
 			ui.list{ id = "portals", columns = { { title = "Portal", grow = 1 }, { title = "Where it is", width = 18 }, { title = "Leads to", width = 18 } }, rows = {}, height = 6 },
 			ui.row{ ui.button{ id = "portal_go", text = "Go There" }, ui.button{ id = "portal_remove", text = "Forget" } }),
@@ -3919,6 +3919,18 @@ local CLICKS = {
 		C.S.bb_fallback = { cell = p.cell, x = p.x, y = p.y, z = p.z }
 		C.save()
 		C.say("Big Brother Mode: your fallback spot is here. Somewhere easier than your usual spot, like the Crater Village dragons.")
+	end,
+	moved_export = function()
+		C.spawn("moved", function()
+			local ok, name, n = pcall(require("moved").export)
+			if not ok then
+				C.say("Export failed: %s", tostring(name))
+			elseif n == 0 then
+				C.say("Nothing seen yet that Conquest has moved.")
+			else
+				C.say("%d things Conquest has moved are in %s, in Big Brother's data folder. Send it to CyberChrist to have them put right for everyone.", n, name)
+			end
+		end)
 	end,
 	portal_export = function()
 		local ok, name, n = pcall(W.export)

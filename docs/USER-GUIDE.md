@@ -655,6 +655,9 @@ you take there are learned like any portal, and trips use them (for example the 
 - **Scan Portals** reads every portal you walk past: walk past each one without touching it, on every floor,
   then press Stop Scan.
 - **Export Portals** writes them to a file to share.
+- **Export What's Moved** writes a small file of the portals and quest people Big Brother has seen somewhere else
+  than the original game has them. Nothing is sent by itself: pass the file to CyberChrist and it can be put right for
+  everyone through the live info, with no update to install.
 
 **Good to know**
 - A portal it has only scanned, which shows no coordinates, is used only when its name says the town it leads

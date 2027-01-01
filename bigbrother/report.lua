@@ -263,6 +263,13 @@ function Rp.collect()
 	end)
 	task.sleep(0)
 
+	head("What Conquest has moved, as Big Brother has seen it (lines for the live info file)")
+	do
+		local good, text, n = pcall(function() return require("moved").text() end)
+		add(good and ((n or 0) > 0 and text or "Nothing seen yet.") or "(error) " .. tostring(text))
+	end
+	task.sleep(0)
+
 	head("Portals learned")
 	for _, k in ipairs(require("portals").list()) do
 		add(require("portals").line(k))
