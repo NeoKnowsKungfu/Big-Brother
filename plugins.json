@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.11.0",
+      "version": "3.19.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.11.0.zip",
-      "sha256": "0106faedcb51ae2d2c9bb049d71d1ac2ec5312a4386fa055c0b4c2013d563c78",
-      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
-      "released": "2026-12-30"
+      "zip": "com.cyberchrist.bigbrother-3.19.0.zip",
+      "sha256": "5b535f8831c81b3f189e4ee54c64c92ade4deffadda9835c67dbb40de3b0b67f",
+      "notes": "The Quest Knowledge Base runs every quest with one Do It button; quests loot what they need, open locked doors with their own key, and go on by themselves; quick loot files for a suit; lighter on memory.",
+      "released": "2027-01-01"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.4.7",
+      "version": "0.5.0",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,10 +65,10 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.4.7.zip",
-      "sha256": "466873ec86acf50146c9bfb42fd4c255e7d5c74ca678c4591297ad0058ae296d",
-      "notes": "Big Brother 3.11.0 with Tank 0.4.7: everything since 3.8.1. Update both.",
-      "released": "2026-12-30"
+      "zip": "com.cyberchrist.tank-0.5.0.zip",
+      "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
+      "notes": "The Quest Knowledge Base runs every quest with one Do It button; quests loot what they need, open locked doors with their own key, and go on by themselves; quick loot files for a suit; lighter on memory.",
+      "released": "2027-01-01"
     }
   ]
 }
