@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.18.1",
+      "version": "3.18.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.18.1.zip",
-      "sha256": "4de54fdcfbab2d07a74a9bd74f3a50d0ab30a044d475a76b797385d5e2f3533e",
-      "notes": "A quest goes on by itself when someone you show an item to teleports you (Subway, in Nexus Crawl).",
+      "zip": "com.cyberchrist.bigbrother-3.18.2.zip",
+      "sha256": "0c5d9df58e2afe1c952be30af6b348accaf7a6d899e4e12766846b597f714b75",
+      "notes": "Quests loot the corpses they need as they fall, on walks, routes and in fights, whether looting is on or not.",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.0.zip",
       "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "A quest goes on by itself when someone you show an item to teleports you (Subway, in Nexus Crawl).",
+      "notes": "Quests loot the corpses they need as they fall, on walks, routes and in fights, whether looting is on or not.",
       "released": "2027-01-01"
     }
   ]
