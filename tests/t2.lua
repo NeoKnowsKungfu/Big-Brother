@@ -5296,5 +5296,61 @@ through=0;POS={cell=0x90580011,x=50,y=90,z=5};r,why=inT(function() return V.by_p
 POS={cell=0x01590150,x=100,y=-60,z=-6};ok(not V.beside(scan),"from inside a dungeon: never beside one on the land");POS={cell=0x90560018,x=51,y=190,z=27};ok(not V.beside(scan),"180 m off: no")
 P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to=olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk end
 do local QS,L=require("qscript"),require("learn");local n=QS.find("Nexus Crawl");ok(n and #n.steps==10 and n.steps[3].a=="Apostate Nexus Gateway" and n.steps[3].hint and n.steps[4].try and not n.made and n.steps[7].b=="Aetherium Vault","Nexus Crawl: steps written for it") end
+-- Nexus Crawl, 1 Jan 08:01: the Masters' corpses left, the vault's door locked, and a pack's steps that leave half out.
+do local QS,ND,M,F,Kk=require("qscript"),require("needs"),require("maker"),require("follow"),require("kb")
+local r;local function run(f,t) r=nil;task.spawn(function() r={pcall(f)};if r[1] then table.remove(r,1) else r={false,r[2]} end;r.done=true end);pump(t or 5);r=r or {nil,"never ended"} end
+-- a pack's four steps, filled
+local ours=QS.find("Nexus Crawl");local function S(t) local l={};for i,x in ipairs(t) do l[i]=QS.parse_step(x) end return l end
+local th={name="Nexus Crawl",lent=true,steps=S{"talk Ned the Clever","portal Nexus Portal","follow deep","give Aetheric Resonator > Apostate Aetherium Deposit"}}
+local f=ND.filled(th,ours);local ops={};for i,x in ipairs(f.steps) do ops[i]=x.op end
+ok(table.concat(ops," ")=="talk portal follow collect give talk give" and f.steps[4].a=="Apostate Master's Broken Mask" and f.steps[6].a=="Ned the Clever" and f.steps[7].b=="Ned the Clever","a pack's steps with what they leave out: "..table.concat(ops," "))
+ok(#th.steps==4,"the pack's own untouched");local same=ND.filled(f,ours);ok(#same.steps==7,"nothing missing: as they are: "..#same.steps)
+local tk=QS.find("Tusk: Silver Tusker Tusk");local tt={name=tk.name,lent=true,steps={QS.parse_step("portal Somewhere"),tk.steps[1],tk.steps[2]}};ok(ND.filled(tt,tk)==tt,"a tusk's: as they are")
+-- the door, its key, and the corpses
+local oP,oget,ofind,ofirst,oact,oitems,owalk,obox,otake,ocol,orun,osc,oto=POS,game.world.get,game.world.find,game.world.first,act,game.inventory.items,QS.walk,QS.open_box,QS._take_from,QS.DO.collect,QS.running,QS.sc_now,QS.to_object
+local otf=QS.take_from
+POS={cell=0x7F02019C,x=11,y=-95,z=6};local bag={{id=1,name="Virindi Singularity Key",stack=1}};game.inventory.items=function() return bag end
+local door={id=7001,name="Aetherium Vault",class="Door",open=false,position={cell=0x7F02019C,x=10,y=-94,z=6},distance=function() return 2 end}
+local corpses={};local function corpse(id,n) return {id=id,name="Corpse of "..n,class="Corpse",position=POS,distance=function() return 2 end} end
+game.world.find=function(_,q) if q.class=="Door" then return {door} elseif q.name_contains=="Corpse of" then return corpses end return {} end
+game.world.get=function(_,id) if id==7001 then return door end for _,c in ipairs(corpses) do if c.id==id then return c end end return nil end
+local used={};act=setmetatable({use=function(id) return P(.1,function() return true end) end,use_on=function(k,d) return P(.1,function() used[#used+1]=k;if k==55 then door.open=true end return true end) end},{__index=oact})
+QS.to_object=function(o) return o end;local inside={};QS.open_box=function(id) return inside[id] end
+QS.take_from=function(l,part,most) local n=0;for _,x in ipairs(l) do if x.name==part and n<most then n=n+1;bag[#bag+1]=x end end return n end
+QS.running,QS.sc_now,QS.stopping,QS.want="Nexus Crawl",f,false,nil
+run(function() return ND.list() end,20);local has={};for _,w in ipairs(r[1]) do has[w.item]=true end
+ok(has["Aetherium Vault Key"] and has["Apostate Master's Broken Mask"],"needed: the mask, and the vault's key no step names")
+corpses={corpse(1,"Apostate Nexus Hollow Minion"),corpse(2,"Apostate Nexus Master")};inside[2]={{id=55,name="Aetherium Vault Key",stack=1},{id=56,name="Apostate Master's Broken Mask",stack=1},{id=57,name="Junk",stack=1}}
+run(function() return ND.glean() end,30);ok(r[1]==true and #bag==3 and QS.held_exact("Aetherium Vault Key")==1 and QS.held_exact("Apostate Master's Broken Mask")==1,"the Master's corpse: key and mask, nothing else: "..#bag)
+run(function() return ND.unlock(5) end,30);ok(r[1]==true and #used==1 and used[1]==55,"the door: its own key, no other: "..table.concat(used,","))
+-- not held: got first
+bag={{id=1,name="Virindi Singularity Key",stack=1}};door.open=false;used={};corpses={};local asked
+QS.DO.collect=function(s) asked=s;bag[2]={id=55,name="Aetherium Vault Key",stack=1};return true end
+run(function() return ND.unlock(5) end,60);ok(r[1]==true and asked and asked.a=="Aetherium Vault Key" and asked.b=="Apostate Nexus Master" and math.floor(asked.at.cell/0x10000)==0x7F02 and used[1]==55,"no key: the Master hunted for it, then the door: "..tostring(r[2]))
+-- way.lua never tries another's key
+bag={{id=1,name="Virindi Singularity Key",stack=1}};door.open=false;used={};run(function() return require("way").open_door(door) end,30);ok(r[1]==false and #used==0 and tostring(r[2]):find("takes the Aetherium Vault Key",1,true),"another door's key isn't tried: "..tostring(r[2]))
+-- a loop's tusk: nothing of the sort
+QS.sc_now=tk;run(function() return ND.list() end,20);ok(#r[1]<=1,"a tusk script: its own item at most: "..#r[1])
+-- the route, stopped at the vault's door
+QS.sc_now=f;local PK=require("pack");local oroute,onav=PK.route,nav;local DX=((0x7F)*192)/240-101.95;local DY=((0x02)*192)/240-101.95
+local R={};for i=1,4 do R[i]={k="p",ew=DX+10/240,ns=DY+(-98+i*2)/240,z=6} end;R.inside=true;PK.route=function() return R end
+POS={cell=0x7F02019C,x=10,y=-96,z=6}
+nav=setmetatable({stop=function() end,move_along=function(l,op) return P(.3,function() for i,p in ipairs(l) do if p.y>-94.5 and not door.open then return false,"door_shut: Aetherium Vault is locked, the server says" end POS={cell=POS.cell,x=p.x,y=p.y,z=p.z};op.on_point(i) end return true end) end},{__index=onav})
+local oatt,ostep,opast=QS.attacked,require("step").walk,require("way").past;QS.attacked=function() return false end
+require("step").walk=function(to) if to.y>-94.5 and not door.open then return false,"door_shut" end POS={cell=POS.cell,x=to.x,y=to.y,z=to.z};return true end;require("way").past=function() return false,"a locked door" end
+run(function() return QS.DO.follow({op="follow",a="deep"}) end,90);ok(r[1]==true and door.open and used[1]==55 and POS.y>-91,"the route: stopped at the vault, its key got, and on to the end: "..tostring(r[2]).." y="..tostring(POS.y))
+-- set upon while it's held up: fought, not stood under
+door.open=true;POS={cell=0x7F02019C,x=10,y=-96,z=6};local fights,stuck1=0,true;local ofi=QS.fight;QS.fight=function() fights=fights+1;stuck1=false end
+nav.move_along=function(l,op) return P(.2,function() if stuck1 then return false,"stuck" end for i,p in ipairs(l) do POS={cell=POS.cell,x=p.x,y=p.y,z=p.z};op.on_point(i) end return true end) end
+QS.attacked=function() QS.why_attacked="hurt";return stuck1 end;require("step").walk=function(to,o) for _=1,20 do task.sleep(500);if o.early and o.early() then return false,"early" end end return false,"stuck" end
+run(function() return QS.DO.follow({op="follow",a="deep"}) end,120);ok(r[1]==true and fights>=1,"held up and set upon: fought: "..fights.." "..tostring(r[2]))
+QS.fight,QS.attacked,require("step").walk,require("way").past,PK.route,nav=ofi,oatt,ostep,opast,oroute,onav
+POS,game.world.get,game.world.find,game.world.first,act,game.inventory.items,QS.walk,QS.open_box,QS.DO.collect,QS.running,QS.sc_now,QS.to_object,QS.take_from=oP,oget,ofind,ofirst,oact,oitems,owalk,obox,ocol,orun,osc,oto,otf end
+-- a fight: broken off for the corpse that matters, then gone on with
+do local QS,ND=require("qscript"),require("needs");local oc,og,oj,ost,ofo,oT=ND.corpse,ND.glean,ND.looked,QS.struck_lately,game.world.find,QS.DO;local left,gl=true,0
+ND.corpse=function() return left and {id=1} or nil end;ND.glean=function() if left then gl=gl+1;left=false end return true end
+local foes=true;QS.struck_lately=function() return foes end;game.world.find=function(_,q) if q.monster then return foes and {{id=9,name="Hollow Minion",class="Monster",position=POS,distance=function() return 3 end}} or {} end return {} end
+local d=false;task.spawn(function() QS.fight("test");d=true end);pump(15);ok(gl==1 and not d,"the corpse looked in, and the fight gone on with: "..gl.." "..tostring(d));foes=false;pump(40);ok(d and not QS.fighting,"then over")
+ND.corpse,ND.glean,QS.struck_lately,game.world.find=oc,og,ost,ofo end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

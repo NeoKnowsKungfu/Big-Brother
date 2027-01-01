@@ -259,6 +259,13 @@ function QS.find(title, way)
 	local shipped = way ~= nil and scripts[title .. " / " .. way] or scripts[title]
 	-- (A pack's steps, or the live info's: not over Big Brother's own that work for you.)
 	if made ~= nil and (made.yours or shipped == nil or not require("learn").works(shipped.name)) then
+		-- (A pack's or the live info's, where there are steps written here too: what theirs leave out, added.)
+		if made.lent and shipped ~= nil and not shipped.made then
+			if made.full == nil then
+				made.full = require("needs").filled(made, shipped)
+			end
+			return made.full
+		end
 		return made
 	end
 	return shipped
@@ -603,7 +610,7 @@ QS.fighting = false
 -- `short`: only the way cleared (blocked on a walk): over once nothing is within QS.CROWD_AT m for a moment, or after
 -- QS.SHORT_FIGHT seconds, and the walk goes on; the rest of the group is left behind.
 QS.SHORT_FIGHT = 20
-local function fight(why, short, reach)
+local function fight(why, short, reach, no_loot)
 	if QS.fighting then
 		local began = os.clock()
 		while QS.fighting and not QS.stopping and os.clock() - began < 200 do
@@ -616,8 +623,18 @@ local function fight(why, short, reach)
 	T().ask("bb_do", { what = "hunt", errand = true })
 	local IN = require("inroad")
 	local calm, began = nil, os.clock()
-	while not QS.stopping and os.clock() - began < 180 do
+	local ND, gleaned, fell = require("needs"), os.clock(), false
+	-- (Three minutes; ten while they're still at you: left at three, 1 Jan 07:58, with the Master and a dozen more round you.)
+	while not QS.stopping and os.clock() - began < (QS.struck_lately() and 600 or 180) do
 		task.sleep(1000)
+		-- (One fell that carries what the quest needs: its corpse now, by your loot priority, unless you're hurt; then back to it.)
+		if not no_loot and QS.want == nil and os.clock() - gleaned > 4 then
+			gleaned = os.clock()
+			if QS.loot_priority() == "loot" and not hurt() and C.vitals_hold(false) == nil and ND.corpse() ~= nil then
+				fell = true
+				break
+			end
+		end
 		if not short and IN.give_ground() then
 			T().ask("bb_do", { what = "hunt", errand = true })
 			calm = nil
@@ -655,6 +672,12 @@ local function fight(why, short, reach)
 	require("hold").back()
 	task.sleep(1000)
 	QS.fighting = false
+	if not no_loot then
+		pcall(ND.glean)
+		if fell and not QS.stopping and C.alive() and QS.struck_lately() then
+			return fight(why, short, reach)
+		end
+	end
 end
 QS.fight = function(why, short, reach) fight(why, short, reach) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
@@ -1889,6 +1912,7 @@ function collect_body(s, held)
 				if inside ~= nil then
 					looked[o.id] = true
 					take_from(inside, s.a, math.max(1, s.n - held(s.a)))
+					pcall(require("needs").also, o, inside)
 				else
 					looked[o.id] = (looked[o.id] == nil) and false or true
 				end
@@ -3604,7 +3628,7 @@ function QS.run(sc, from, upto)
 		while QS.running == mine do
 			task.sleep(1000)
 			if QS.running == mine and not QS.stopping and not QS.rising and not QS.hands and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
-				fight("attacked during a step")
+				fight("attacked during a step", nil, nil, true)
 			end
 		end
 	end)
@@ -3646,7 +3670,7 @@ function QS.run(sc, from, upto)
 		QS.made_said[sc.name] = true
 		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
 	end
-	local done, ins = false, {}
+	local done, ins, doors = false, {}, {}
 	if astray ~= nil and not QS.stopping then
 		QS.last_fail = astray
 		tell("%s: %s.", sc.name, astray)
@@ -3662,6 +3686,7 @@ function QS.run(sc, from, upto)
 		if i > last then
 			break
 		end
+		pcall(require("needs").glean)
 		QS.now_i = i
 		local s, unknown = resolve(sc, sc.steps[i])
 		s = QS.with_places(sc, i, s)
@@ -3709,6 +3734,20 @@ function QS.run(sc, from, upto)
 			end)
 			if not good then
 				why, ok = tostring(ok), false
+			end
+		end
+		-- Stopped by a locked door whose key is known: the key got, the door opened, and the step again.
+		if s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled and string.find(tostring(why), "locked", 1, true)
+			and (doors[i] or 0) < 2 then
+			doors[i] = (doors[i] or 0) + 1
+			local okd, open, no = pcall(require("needs").unlock)
+			if okd and open and not QS.stopping then
+				good, ok, why = pcall(fn, s)
+				if not good then
+					why, ok = tostring(ok), false
+				end
+			elseif okd and no ~= nil then
+				why = no
 			end
 		end
 		s = s or sc.steps[i]

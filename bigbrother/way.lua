@@ -173,7 +173,24 @@ function Y.room_of(m, p)
 	end
 	return best
 end
+-- What was found shut is tried again (a door unlocked since).
+function Y.reopen()
+	shut = {}
+end
 local function key_for(door)
+	-- (The game's data says which key it takes: that one, or none. 1 Jan 07:58: the Aetherium Vault tried with a Virindi
+	-- Singularity Key.)
+	local okk, keys = pcall(require("maker").door_keys, door and door.name, door and door.position)
+	if okk and #keys > 0 then
+		for _, it in ipairs(game.inventory.items()) do
+			for _, k in ipairs(keys) do
+				if string.lower(it.name or "") == string.lower(k) then
+					return it, true
+				end
+			end
+		end
+		return nil, false, keys[1]
+	end
 	-- A key named for the door ("Sapphire Door Key" for the Sapphire Door), else any key or lockpick in your pack.
 	local name, any = string.lower(tostring(door and door.name or "")), nil
 	for _, it in ipairs(game.inventory.items()) do
@@ -335,7 +352,10 @@ function Y.open_door(d)
 			return true
 		end
 		if try == 1 then
-			local key, sure = key_for(d)
+			local key, sure, takes = key_for(d)
+			if takes ~= nil then
+				return false, string.format("a locked door (%s, which takes the %s)", tostring(d.name or "Door"), takes)
+			end
 			if key ~= nil then
 				C.info("The way: %s is locked; trying %s on it.", tostring(d.name or "a door"), tostring(key.name))
 				pawait(act.use_on(key.id, id))

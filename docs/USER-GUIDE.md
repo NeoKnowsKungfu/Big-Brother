@@ -701,6 +701,9 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   walkthrough says, or at a spot you saved) and handed in. Any other goes by its steps. Press it again to stop.
   What's in your way is fought when it hurts you, holds you up or crowds you; what the quest asks you to kill is hunted.
   **Fight everything on the way**, below the buttons, fights the rest too.
+- **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
+  as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
+  door that stops you has its key hunted, if you haven't it, and is opened.
 - **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
@@ -1110,7 +1113,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   then where Big Brother has seen the monster in the game, then the game's own data. If a place can't be got to, up to
   two others its monsters are known at are tried.
 - **Getting there.** When Pyreal has no way planned inside a dungeon, Big Brother works one out over the dungeon's rooms:
-  doors are opened (with a key of yours when locked), ledges and pits taken as far as Settings' "Trips may jump down
+  doors are opened (with their own key when locked), ledges and pits taken as far as Settings' "Trips may jump down
   ledges that cost up to this much health" allows, and another way round tried when one is shut. What stopped it is said.
 - **Big Brother can do it** (the Quests tab's Show list): the quests with steps to run. Most were worked out from the
   wiki's walkthroughs and the game's data and say "not tried yet" until they have finished once for you; until then

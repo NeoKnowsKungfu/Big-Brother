@@ -1,3 +1,10 @@
+# 3.18.0: quest items off corpses, and locked doors (Big Brother 3.18.0, Tank 0.5.0)
+- While a quest runs, the corpse of a monster that carries something the quest still needs is opened as it falls, whatever step it's on, and only that is taken. That counts the keys of the locked doors in the dungeon you're in. It doesn't need looting to be on. (Nexus Crawl: the Masters' corpses were left, with the vault's key on them.)
+- A locked door that stops a quest: Big Brother knows which key it takes. It uses that one, or hunts the monster that carries it, comes back, opens the door and goes on. A key that belongs to some other door is no longer tried.
+- Held up at a door or on a route while monsters are on you: it fights them where you stand.
+- A fight on a quest isn't cut off at three minutes while they're still hitting you (ten at most).
+- Steps from your own pack that leave out an item or the last talk of a quest get those added.
+
 # 3.17.0: a quick loot file for whatever suit you're building (Big Brother 3.17.0, Tank 0.5.0)
 - Gear Builder, "Quick loot file for a suit": say what you're building, and one button makes a loot file that picks up only that. First a base suit (pieces with 2 or more of the Legendaries your build wants), then a set suit, or both at once.
 - It starts from how you fight: Adept's for mages, Dexterous for archers, Hearty for melee and Dedication from level 225; weapons of your own kind. Choose any other set, and a second one (five of Defender's, say).

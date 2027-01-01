@@ -531,6 +531,27 @@ local function objects_in(b)
 	return by_block[b] or {}
 end
 
+-- The doors of a landblock that take a key; and a door's own keys, by its name and where it stands. In a task.
+function M.doors_in(b)
+	local out = {}
+	for _, o in ipairs(objects_in(b)) do
+		if o.kind == "door" and #o.keys > 0 then
+			out[#out + 1] = o
+		end
+	end
+	return out
+end
+function M.door_keys(name, at)
+	if at == nil or at.cell == nil then
+		return {}
+	end
+	for _, o in ipairs(M.doors_in(W.block(at))) do
+		if low(o.name) == low(name) and math.abs(o.at.x - at.x) < 4 and math.abs(o.at.y - at.y) < 4 and math.abs((o.at.z or 0) - (at.z or 0)) < 4 then
+			return o.keys
+		end
+	end
+	return {}
+end
 local function forms(name)
 	local out = { name }
 	local function add(x)
