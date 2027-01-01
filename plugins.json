@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.14.1",
+      "version": "3.15.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.14.1.zip",
-      "sha256": "2568e5ea1f2ccbe3a3e5bdd6a9ba72ee6d59f5bee7aa220932aa7a1068e5970f",
-      "notes": "3.14.1: walks the last stretch to a portal over a map square's edge, and goes in",
+      "zip": "com.cyberchrist.bigbrother-3.15.0.zip",
+      "sha256": "14c7e66f27e83711ecd339ae89825faea42c80866142a5017677b0456efe9db3",
+      "notes": "3.15.0: one Do It button does the whole quest, by its steps or its kill count",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.9.zip",
       "sha256": "c1b78e59d0b41095b6759fd97b4deb6e41dee45374fc916e48b3b87c611fd164",
-      "notes": "3.14.1: walks the last stretch to a portal over a map square's edge, and goes in",
+      "notes": "3.15.0: one Do It button does the whole quest, by its steps or its kill count",
       "released": "2027-01-01"
     }
   ]
