@@ -139,8 +139,9 @@ local function run_points(name, r, i, j)
 		C.spawn("quest script route", function()
 			while going do
 				task.sleep(400)
-				if going and (over() or QS.attacked()) then
-					met = not over() and (QS.why_attacked or true) or nil
+				local corpse = going and not over() and require("needs").due()
+				if going and (over() or corpse or QS.attacked()) then
+					met = not over() and (corpse and "corpse" or QS.why_attacked or true) or nil
 					pcall(nav.stop, p)
 					return
 				end
@@ -245,7 +246,11 @@ function F.run(name, r)
 			end
 			i = math.max(i, at + 1)
 			if met ~= nil and not over() then
-				QS.fight(met == "blocked" and "clearing the way" or "on the route " .. name, met == "blocked")
+				if met == "corpse" then
+					pcall(require("needs").glean)
+				else
+					QS.fight(met == "blocked" and "clearing the way" or "on the route " .. name, met == "blocked")
+				end
 				-- (A fight moves you: on from the nearest point, never one further on than was next.)
 				local k, kd = F.start(r)
 				if k ~= nil and kd <= NEAR and k < i then

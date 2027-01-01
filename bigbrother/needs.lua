@@ -23,16 +23,20 @@ local function item(name)
 	return w ~= nil and w.item or nil
 end
 
+-- Whether this script's corpses are its own business while it collects: a loop's tusk is only on one the game names.
+local function its_own(sc)
+	return string.find(sc.name, "^%a+: ") ~= nil and QS.want ~= nil
+end
 -- The items still needed: { item, n, from = { monsters } }. In a task; made once for a step and a landblock.
 local kept = nil
 function ND.list()
 	local sc, b = QS.sc_now, block(game.player.position)
-	if QS.running == nil or sc == nil then
+	if QS.running == nil or sc == nil or its_own(sc) then
 		return {}
 	end
 	if kept == nil or kept.sc ~= sc or kept.b ~= b then
 		local out, have = {}, {}
-		local function add(name, n)
+		local function add(name, n, who)
 			name = tostring(name or "")
 			if name == "" or string.find(name, "[", 1, true) or have[low(name)] then
 				return
@@ -40,13 +44,14 @@ function ND.list()
 			have[low(name)] = true
 			C.breathe(6)
 			local it = item(name)
-			if it ~= nil and #(it.from or {}) > 0 then
-				out[#out + 1] = { item = name, n = n or 1, from = it.from }
+			-- (Who the step says has it, when the game's data doesn't.)
+			if it ~= nil and #(it.from or {}) > 0 or (who or "") ~= "" then
+				out[#out + 1] = { item = name, n = n or 1, from = it ~= nil and it.from or {}, who = who }
 			end
 		end
 		for _, st in ipairs(sc.steps or {}) do
 			if st.op == "collect" or st.op == "give" then
-				add(st.a, type(st.n) == "number" and st.n or 1)
+				add(st.a, type(st.n) == "number" and st.n or 1, st.op == "collect" and st.b or nil)
 			elseif st.op == "useon" then
 				add(st.a, 1)
 			end
@@ -73,11 +78,12 @@ end
 local function of(want, corpse)
 	local who, all = string.match(low(corpse.name), "^corpse of (.+)$"), {}
 	for _, w in ipairs(want) do
+		local has = w.who ~= nil and who ~= nil and string.find(who, low(w.who), 1, true) ~= nil
 		for _, m in ipairs(w.from) do
-			if low(m) == who then
-				all[#all + 1] = w
-				break
-			end
+			has = has or low(m) == who
+		end
+		if has then
+			all[#all + 1] = w
 		end
 	end
 	return all
@@ -108,10 +114,23 @@ function ND.corpse()
 	end
 	return nil
 end
+-- Whether there's one to go to now. Asked all the time on a walk or in a fight: looked for every two seconds.
+local asked, was = -100, false
+function ND.due()
+	if ND.busy or QS.grabbing or QS.running == nil or QS.stopping or not C.alive() then
+		return false
+	end
+	if os.clock() - asked >= 2 then
+		asked = os.clock()
+		was = (QS.loot_priority() ~= "fight" or QS.foe_at_hand(12) == nil) and QS.can_loot() and ND.corpse() ~= nil
+	end
+	return was
+end
 -- Takes them, corpse after corpse. In a task, outside a job. Answers whether anything was taken.
 ND.busy = false
 function ND.glean()
-	if ND.busy or QS.running == nil or QS.stopping or QS.want ~= nil or not C.alive() then
+	asked, was = os.clock(), false
+	if ND.busy or QS.running == nil or QS.stopping or not C.alive() then
 		return false
 	end
 	ND.busy = true
@@ -119,7 +138,7 @@ function ND.glean()
 	local ok, err = pcall(function()
 		for _ = 1, 6 do
 			local corpse, all = ND.corpse()
-			if corpse == nil or QS.stopping or C.vitals_hold(false) ~= nil then
+			if corpse == nil or QS.stopping or not QS.can_loot() then
 				return
 			end
 			ND.looked[corpse.id] = (ND.looked[corpse.id] or 0) + 1

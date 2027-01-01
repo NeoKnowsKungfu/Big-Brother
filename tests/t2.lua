@@ -5348,10 +5348,10 @@ QS.fight,QS.attacked,require("step").walk,require("way").past,PK.route,nav=ofi,o
 POS,game.world.get,game.world.find,game.world.first,act,game.inventory.items,QS.walk,QS.open_box,QS.DO.collect,QS.running,QS.sc_now,QS.to_object,QS.take_from=oP,oget,ofind,ofirst,oact,oitems,owalk,obox,ocol,orun,osc,oto,otf end
 -- a fight: broken off for the corpse that matters, then gone on with
 do local QS,ND=require("qscript"),require("needs");local oc,og,oj,ost,ofo,oT=ND.corpse,ND.glean,ND.looked,QS.struck_lately,game.world.find,QS.DO;local left,gl=true,0
-ND.corpse=function() return left and {id=1} or nil end;ND.glean=function() if left then gl=gl+1;left=false end return true end
-local foes=true;QS.struck_lately=function() return foes end;game.world.find=function(_,q) if q.monster then return foes and {{id=9,name="Hollow Minion",class="Monster",position=POS,distance=function() return 3 end}} or {} end return {} end
+ND.corpse=function() return left and {id=1} or nil end;ND.glean=function() if left then gl=gl+1;left=false;task.sleep(2100) end return true end
+local orun,ohp=QS.running,ME.health.current;QS.running="a quest";ME.health.current=ME.health.max;local foes=true;QS.struck_lately=function() return foes end;game.world.find=function(_,q) if q.monster then return foes and {{id=9,name="Hollow Minion",class="Monster",position=POS,distance=function() return 3 end}} or {} end return {} end
 local d=false;task.spawn(function() QS.fight("test");d=true end);pump(15);ok(gl==1 and not d,"the corpse looked in, and the fight gone on with: "..gl.." "..tostring(d));foes=false;pump(40);ok(d and not QS.fighting,"then over")
-ND.corpse,ND.glean,QS.struck_lately,game.world.find=oc,og,ost,ofo end
+ND.corpse,ND.glean,QS.struck_lately,game.world.find,QS.running,ME.health.current=oc,og,ost,ofo,orun,ohp end
 -- 1 Jan 08:26, Nexus Crawl: Subway looks at the Resonator, the game says "refused", and you're taken on.
 do local QS,Cx=require("qscript"),require("core");local oi,og,oa,ot,ol,oit,ost,orr=game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running
 local res={id=61,name="Aetheric Resonator",stack=1,wielder=0,container=5};local sub=O{id=62,name="Subway",class="Npc"};sub.position=POS;sub.distance=function() return 1 end
@@ -5362,5 +5362,18 @@ local function go() local r;task.spawn(function() r={QS.DO.give({op="give",a="Ae
 local a=go();ok(a[1]==true and landed,"shown, given back and taken on 4 s later: done: "..tostring(a[2]))
 after=1;landed=false;a=go();ok(a[1]==true and landed,"taken on at once: done");after=nil;landed=false;a=go();ok(a[1]==false and tostring(a[2]):find("0x04CD",1,true),"given back and nothing else: not handed in, as before: "..tostring(a[1]))
 game.world.first,game.world.find,game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running=ofi,ofd,oi,og,oa,ot,ol,oit,ost,orr end
+-- 1 Jan 08:33: the Masters killed on the way to the key's spot, left: a walk, in the middle of getting the key, stops for one.
+do local QS,ND,C=require("qscript"),require("needs"),require("core");local V=require("travel")
+local sv={QS.running,QS.sc_now,QS.want,QS.attacked,V.to,ND.corpse,ND.glean,QS.stopping,QS.grabbing,QS.carrier,QS.foe_at_hand,C.vitals_hold,game.player.stamina and game.player.stamina.current}
+QS.running,QS.sc_now,QS.want,QS.stopping,QS.grabbing,QS.carrier="Nexus Crawl",QS.find("Nexus Crawl"),{a="Aetherium Vault Key",n=1,b="Apostate Nexus Master"},false,false,nil
+local here,gl,arrived=false,0,false;ND.corpse=function() return here and {id=5} or nil end;ND.glean=function() gl=gl+1;here=false;task.sleep(2100);return true end
+V.to=function(_,e) for i=1,12 do task.sleep(500);if i==4 and gl==0 then here=true end;if e() then return true end end;arrived=true;return true end
+C.vitals_hold=function() return "stamina 23%: heals first" end;local hp=ME.health.current;ME.health.current=ME.health.max
+local p=game.player.position;local r;task.spawn(function() r={QS.walk({cell=p.cell,x=p.x+40,y=p.y,z=p.z},nil,"the Master's spot")} end);pump(40)
+ok(r and r[1]==true and gl==1 and arrived,"walking there: stopped for the corpse, low stamina or not, then on: "..gl.." "..tostring(r and r[2]))
+ok(QS.can_loot(),"loot first: only being hurt keeps you from it");ME.health.current=ME.health.max*0.3;ok(not QS.can_loot(),"hurt: healed first");ME.health.current=hp
+ND.corpse,ND.glean=sv[6],sv[7];local l;task.spawn(function() l=ND.list() end);pump(10);ok(l and #l>=1,"its needs known while it's getting one of them: "..tostring(l and #l))
+QS.sc_now=QS.find("Tusk: Silver Tusker Tusk");l=nil;task.spawn(function() l=ND.list() end);pump(5);ok(l and #l==0,"a loop's tusk: as it was")
+QS.running,QS.sc_now,QS.want,QS.attacked,V.to,_,_,QS.stopping,QS.grabbing,QS.carrier,QS.foe_at_hand,C.vitals_hold=table.unpack(sv,1,12) end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

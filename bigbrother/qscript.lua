@@ -475,6 +475,14 @@ local function hurt()
 	local h = game.player.health
 	return h ~= nil and (h.max or 0) > 0 and h.current < h.max * (tonumber(C.S.qs_hurt) or 60) / 100
 end
+-- Well enough to stop at a quest's corpse: not hurt (Quests' own line). With Loot above Fight that's all it takes: waiting for
+-- full vitals, in a room that keeps filling up, was never. (1 Jan 08:33, Nexus Crawl: Masters dead at your feet, unopened.)
+function QS.can_loot()
+	if QS.loot_priority() == "loot" and not require("rynth").on() then
+		return not hurt()
+	end
+	return C.vitals_hold(false) == nil
+end
 -- Hurt counts any monster in casting or bow range (35 m): archers and mages hit from well past 6 m, and the
 -- Spectral ones at the Ninja Academy's portal killed you while you stood there.
 -- "Fight everything on the way" is chosen per daily (Conquest > Dailies), else Quests' own setting: QS.fight_all,
@@ -628,9 +636,9 @@ local function fight(why, short, reach, no_loot)
 	while not QS.stopping and os.clock() - began < (QS.struck_lately() and 600 or 180) do
 		task.sleep(1000)
 		-- (One fell that carries what the quest needs: its corpse now, by your loot priority, unless you're hurt; then back to it.)
-		if not no_loot and QS.want == nil and os.clock() - gleaned > 4 then
+		if not no_loot and os.clock() - gleaned > 3 then
 			gleaned = os.clock()
-			if QS.loot_priority() == "loot" and not hurt() and C.vitals_hold(false) == nil and ND.corpse() ~= nil then
+			if QS.loot_priority() == "loot" and ND.due() then
 				fell = true
 				break
 			end
@@ -769,7 +777,8 @@ local function walk(place, there, what)
 		end
 	end
 	-- (Fighting the way in to a hunting ground is as many fights as it takes.)
-	for _ = 1, require("inroad").on and 400 or 25 do
+	local ND = require("needs")
+	for _ = 1, require("inroad").on and 400 or 40 do
 		if QS.stopping then
 			return false, "stopped"
 		end
@@ -789,6 +798,11 @@ local function walk(place, there, what)
 					return true
 				end
 				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(10) == nil) then
+					return true
+				end
+				-- (One fell that carries what the quest needs, on the way to wherever: its corpse, then on.)
+				if ND.due() then
+					met = "corpse"
 					return true
 				end
 				return false
@@ -820,6 +834,8 @@ local function walk(place, there, what)
 		end
 		if met == "restocked" then
 			-- (Round again.)
+		elseif met == "corpse" and not (there ~= nil and there()) then
+			pcall(ND.glean)
 		elseif met and not (there ~= nil and there()) then
 			local IN = require("inroad")
 			fight((met == "blocked" and "clearing the way to " or met == "in reach" and "the way in to " or "on the way to ") .. what, met == "blocked",
@@ -1885,7 +1901,7 @@ function collect_body(s, held)
 		local pri = QS.loot_priority()
 		local wait_r = pri == "loot" and nil or pri == "even" and (rynth and 6 or 8) or (rynth and 10 or 20)
 		local break_r = pri == "loot" and nil or pri == "even" and 4 or (rynth and 5 or 12)
-		if #todo > 0 and (wait_r == nil or foe_at_hand(wait_r) == nil) and C.vitals_hold(false) == nil and QS.give_up == nil then
+		if #todo > 0 and (wait_r == nil or foe_at_hand(wait_r) == nil) and QS.can_loot() and QS.give_up == nil then
 			local paused = false
 			if rynth then
 				local okp, did = R.call("bb_pause")
