@@ -709,11 +709,37 @@ function V.far_side(o, k)
 	local before = C.arrivals()
 	R.walk_to(function() return spot end, function() return C.teleporting(before) end, false, "Travel")
 end
+-- Whether you're by where portal `k` stands, to walk the rest: in its landblock, or within V.BY metres of it over the edge of
+-- the next one. (1 Jan 04:29: the Abandoned Shops' portal in sight up the hill, the landblock's edge between: "couldn't get to
+-- it", and elsewhere the same check recalled to the Marketplace from right beside a portal.)
+V.BY = 90
+function V.beside(k)
+	local here, at = game.player.position, k and k.from
+	if here == nil or here.cell == nil or at == nil or at.cell == nil then
+		return false
+	elseif P.block(here) == P.block(at) then
+		return true
+	end
+	local W, ST = require("world"), require("stalk")
+	local function on_land(p)
+		return p.cell % 0x10000 < 0x100 or ST.is_building(P.block(p)) or W.house(p)
+	end
+	if here.x == nil or at.x == nil or P.block(here) == R.MARKET or P.block(at) == R.MARKET or not on_land(here) or not on_land(at) then
+		return false
+	end
+	local function metres(p)
+		local b = P.block(p)
+		return math.floor(b / 256) * 192 + p.x, b % 256 * 192 + p.y
+	end
+	local ax, ay = metres(here)
+	local bx, by = metres(at)
+	return (ax - bx) ^ 2 + (ay - by) ^ 2 <= V.BY ^ 2
+end
 function V.learned(k)
 	if k.gem then
 		return V.by_hub_gem()
 	end
-	if P.block(game.player.position) ~= P.block(k.from) then
+	if not V.beside(k) then
 		local ok, where = V.recall_to(k)
 		-- (Said not to have gone, but landed there anyway, or landing: on from there, not another recall.)
 		if not ok then
@@ -907,7 +933,7 @@ function V.by_portal(k)
 	if k.unseen then
 		local function look()
 			local named, other = V.at_spot(k)
-			return named ~= nil or other ~= nil and (other:distance() or 99) <= 12
+			return V.beside(k) and (named ~= nil or other ~= nil and (other:distance() or 99) <= 12)
 		end
 		if not look() then
 			local went, w = V.to(k.from, look)
@@ -948,13 +974,13 @@ function V.by_portal(k)
 		return true, "already there"
 	end
 	for try = 1, 3 do
-		if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
+		if not V.beside(k) and P.block(k.from) ~= R.MARKET then
 			V.to(k.from, function()
 				if V.at_landing(landing) then
 					return true
 				end
 				local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
-				return o ~= nil
+				return o ~= nil and V.beside(k)
 			end)
 			if C.cancelled then
 				return false, "cancelled"
@@ -1088,6 +1114,9 @@ function V.deep(b)
 				return true
 			end
 			local function seen()
+				if not V.beside(k) then
+					return false
+				end
 				local ok, o = pcall(function() return game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 40 }) end)
 				if ok and o ~= nil and P.same(o.position, k.from) then
 					return true
@@ -1095,12 +1124,13 @@ function V.deep(b)
 				local named, other = V.at_spot(k)
 				return named ~= nil or k.data and other ~= nil and (other:distance() or 99) <= 12
 			end
-			if P.block(game.player.position) ~= P.block(k.from) then
+			if not V.beside(k) then
 				local _, why = V.to(k.from, seen)
 				if C.cancelled then
 					return false, "cancelled"
-				elseif P.block(game.player.position) ~= P.block(k.from) then
-					failed, last = k, string.format("couldn't get to the %s portal (%s)", k.name, tostring(why))
+				elseif not V.beside(k) then
+					failed, last = k, string.format("couldn't get to %s (%s)", string.find(string.lower(k.name), "portal", 1, true) and k.name or "the " .. k.name .. " portal",
+						tostring(why or "the trip ended short of it"))
 					break
 				end
 			end
@@ -1447,7 +1477,7 @@ function V.to_rest(goal, place, stop)
 				C.info("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
 				went = true
 				for i, k in ipairs(hub.chain) do
-					if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
+					if i > 1 and not V.beside(k) then
 						went, why, raw = false, "the last portal didn't lead where " .. k.name .. " stands", "stray"
 						break
 					end

@@ -5242,5 +5242,18 @@ ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch an
 game.inventory.items,act.use,C.recall=oitems,ouse,orc;P2.list,ME.level,POS=olist,olv,oPOS;WH.data().portals=oU;fire("ui.closed",{window="where"}) end
 -- Pyreal 0.6.5: a creature in the way.
 do local K=require("step");ok(K.reason("blocked: Drudge Slinker")=="stuck" and K.blocker.name=="Drudge Slinker" and K.reason("no_path")=="no_path" and K.blocker==nil,"a walk a creature stopped: as stuck, and who it was known") end
+-- 1 Jan 04:29: the portal in sight from the next landblock. Only the walking and the going in are stood in for.
+do local V,P2,C2,R=require("travel"),require("portals"),require("core"),require("restock")
+local function inT(f,n) local d,a,b;task.spawn(function() a,b=f();d=true end);for _=1,(n or 80) do if d then break end;pump(3) end;return a,b,d end
+local scan={name="Abandoned Shops Portal",from={cell=0x90570018,x=51.35,y=180.48,z=27.94},to={cell=0x0159018F,x=180.2,y=-51.2,z=0},min=40}
+local olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk=P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to;ME.level=293;P2.list=function() return {scan} end
+POS={cell=0x90580011,x=50,y=90,z=5};ok(not V.beside(scan),"100 m off over the edge: not by it");local po={id=771,name="Abandoned Shops Portal",class="Portal",position=scan.from,distance=function() return 47 end}
+game.world.find=function(_,q) return q.class=="Portal" and (not q.name or q.name==po.name) and {po} or {} end;game.world.first=function(_,q) return q.class=="Portal" and po or nil end
+local steps,recalls,through=0,0,0;V.to_rest=function(_,_,stop) for y=80,0,-10 do POS={cell=0x90580011,x=50,y=y,z=8};steps=steps+1;if stop and stop() then return true end end;return true end
+V.recall_to=function() recalls=recalls+1;return false,"the Marketplace" end;V.journey_through=function() return nil end;V.through=function(o) through=o.id;POS={cell=0x0159018F,x=180,y=-51,z=0};return true end
+local r,why=inT(function() return V.to({cell=0x01590150,x=114.8,y=-60,z=-6}) end);ok(r==true and through==771 and recalls==0 and steps>0,"the portal in sight up the hill, the landblock's edge between: on to it and in, no recall: "..tostring(why).." "..recalls.." "..through)
+through=0;POS={cell=0x90580011,x=50,y=90,z=5};r,why=inT(function() return V.by_portal({name=scan.name,from=scan.from,to=scan.to}) end);ok(r==true and through==771 and recalls==0,"Do It All's own portal step likewise: "..tostring(why).." "..recalls)
+POS={cell=0x01590150,x=100,y=-60,z=-6};ok(not V.beside(scan),"from inside a dungeon: never beside one on the land");POS={cell=0x90560018,x=51,y=190,z=27};ok(not V.beside(scan),"180 m off: no")
+P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to=olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

@@ -1,3 +1,6 @@
+# 3.14.1: the last stretch to a portal (Big Brother 3.14.1, Tank 0.4.9)
+- A trip to a portal near the edge of a map square stopped short once the portal was in sight ("couldn't get to the portal"), or went off to the Marketplace from beside it. It walks the rest and goes in now (the Abandoned Shops portal, from down the hill).
+
 # 3.14.0: the Quest Knowledge Base runs the quests (Big Brother 3.14.0, Tank 0.4.9)
 - Every quest's page in the Quest Knowledge Base is filled in now: who gives it, each portal, person, door, monster and item in it and where they are, all its steps, and the write-up. Quests whose steps Big Brother works out from the write-up are there too (they showed "not set").
 - It works both ways. Do It All, Guide Me, Lazy Mode, loops and trips go by that page. Select a line, stand at the spot and press Selected Row: Where I Stand, and every one of them goes there from then on. Change a step, and that's what runs.
