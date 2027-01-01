@@ -49,6 +49,7 @@ local RB = require("rebuild")
 local SO = require("society")
 local QS = require("qscript")
 local CO = require("callouts")
+require("maker") -- (its steps: seek, sweep, round, you)
 require("uber") -- (its steps: enter, boss, reward)
 local LP = require("loops")
 local UP = require("update")
@@ -57,6 +58,7 @@ local SU = require("summon")
 local AN = require("anchor")
 local DB = require("debuff")
 local IW = require("idle")
+require("hot")
 local LDR = require("lildraw")
 local BUI = require("bbui")
 C.on_tank = function(st)
@@ -69,6 +71,7 @@ require("world") -- (looks about for creatures from the start)
 require("respec")
 require("pack")
 require("follow")
+require("memory")
 
 -- The window ---------------------------------------------------------------------------------------
 
@@ -679,7 +682,7 @@ local PAGES = {
 				{ "cancel5", "Cancel" })),
 		box("Portals",
 			ui.row{ ui.label{ id = "scan_status", text = "", grow = 1 }, ui.button{ id = "portal_scan", text = "Scan Portals" },
-				ui.button{ id = "portal_export", text = "Export Portals" } },
+				ui.button{ id = "portal_export", text = "Export Portals" }, ui.button{ id = "moved_export", text = "Export What's Moved", tooltip = "Portals and people Big Brother has seen somewhere else than the original game has them, in a small file. Nothing is sent: pass it to CyberChrist if you like, and it can be put right for everyone." } },
 			ui.toggle{ id = "learn_portals", text = "Learn each portal I go through", value = C.S.learn_portals },
 			ui.list{ id = "portals", columns = { { title = "Portal", grow = 1 }, { title = "Where it is", width = 18 }, { title = "Leads to", width = 18 } }, rows = {}, height = 6 },
 			ui.row{ ui.button{ id = "portal_go", text = "Go There" }, ui.button{ id = "portal_remove", text = "Forget" } }),
@@ -705,7 +708,7 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
-				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
+				buttons({ "rq_do", "Do It" }, { "rq_guide", "Guide Me" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
 				label("rq_script_words", DIM),
 				C.ui_number{ id = "quest_tries", text = "Go back to a quest after dying on it, at most (times; 0: no limit)", value = QS.back_tries(), min = 0, max = 999, step = 1 },
 				ui.row{ C.ui_number{ id = "qs_crowd", text = "Running past: stop and fight once this many are on me (0: never)", value = require("inroad").crowd(), min = 0, max = 60, step = 1 },
@@ -718,7 +721,7 @@ local PAGES = {
 				ui.row{ ui.input{ id = "crier_keep", text = "Never give away from any quest (names with)", value = C.S.crier_keep or "", placeholder = "Healing Kit, Portal Gem", grow = 1 } },
 				SUP.pri_row("qs"),
 				label("rq_mode", ACCENT),
-				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
+				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It does the whole quest: goes there, talks, fights, loots and hands it in; press it again to stop. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
 			box("Where the monsters stand",
 				ui.choice{ id = "qsp_step", text = "Step", options = SUP.qsp_names or { "(loading)" }, value = SUP.qsp_pick or "(loading)", grow = 1 },
@@ -884,7 +887,8 @@ local PAGES = {
 				hint("A loop runs its quests and dailies one after another. Add them from the picker above, or type a quest script's title or a daily's name. For a tusk or pincer, Big Brother takes the Facility Hub's portal and goes straight to where its monsters stand; with the Marketplace switch on, it collects them all first and hands them in together. What can't be done right now is skipped. Turned on, a loop runs every so many hours, even mid-hunt, or when every quest in it is ready, then brings you back and hunts again. The ready-made loops stay off until you turn them on. Stopped partway, the next run carries on where it stopped. Turn In What I Have hands in what you're carrying. Save makes a new loop when the name is new.")),
 			box("Callouts",
 				ui.row{ ui.toggle{ id = "cl_on", text = "Answer callouts in chat: go at once, then back to where I was (hunting again if I was)", value = CO.cfg().on == true, grow = 1 } },
-				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for it, when a group boss (Uber Bellas) is called by someone in another", value = CO.cfg().leave == true },
+				ui.toggle{ id = "cl_pause", text = "Answer during a loop or quest too: it's paused, then goes on where it was", value = CO.cfg().pause == true },
+				ui.toggle{ id = "cl_leave", text = "Leave my fellowship for a group boss (Uber Bellas) called by someone in another", value = CO.cfg().leave == true },
 				C.ui_number{ id = "cl_wait", text = "False alarm: not started this long after getting there, go back (minutes)", value = CO.wait() / 60, min = 1, max = 30, step = 1 },
 				C.ui_number{ id = "cl_tries", text = "Group boss: go back in after dying, at most (times; 0: no limit)", value = require("uber").tries(), min = 0, max = 50, step = 1 },
 				ui.input{ id = "cl_channels", text = "Channels to listen to", value = CO.cfg().channels or "", placeholder = "General, Allegiance, Fellowship" },
@@ -893,13 +897,13 @@ local PAGES = {
 				ui.input{ id = "cl_steps", text = "Its own steps (optional, ; between)", value = "", placeholder = "go 82.4N 41.4W; loot Head from Forgotten One; give Head > Helsing" },
 				buttons({ "cl_save", "Save (Daily: the one selected above)" }, { "cl_flip", "On/Off" }, { "cl_remove", "Remove" }, { "cl_here", "Add Where I Stand" }, { "cl_test", "Run It Now" }, { "cl_undone", "Not Done" }, { "cl_where", "Knowledge Base" }, { "cl_share", "Share" }),
 				ui.list{ id = "cl_log", columns = { { title = "Heard and done", grow = 1 } }, rows = {}, height = 5 },
-				hint("When a word of a callout is said on a channel you listen to and its daily is ready, Big Brother goes: by the callout's own steps if it has some, else as Lazy Mode does it. Then it takes you back and hunts again if you were hunting. It doesn't answer while you're dead or busy, or within 10 minutes of the last time. Add to Callouts (on a daily above, or a quest on the Quests tab) makes one. Select a callout to edit it; Save makes a new one when the name is new.")),
+				hint("When a word of a callout is said on a channel you listen to and its daily is ready, Big Brother goes: by the callout's own steps if it has some, else as Lazy Mode does it. Then it takes you back and hunts again if you were hunting. It doesn't answer while dead or busy, or within 10 minutes of the last time. Add to Callouts (on a daily above, or a quest on the Quests tab) makes one. Select a callout to edit it; Save makes a new one when the name is new.")),
 			box("ConQUESTS",
 				ui.row{ ui.choice{ id = "guide_kind", text = "", options = G.KINDS, value = G.kind },
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
 				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 14 },
 				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
-				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It (Lazy Mode)" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
+				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
 			box("Bank and Character",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
@@ -911,7 +915,7 @@ local PAGES = {
 					ui.button{ id = "bank_stack_now", text = "Stack Now" } },
 				ui.label{ text = "Character", color = ACCENT }, ui.row(character), ui.row(more),
 				ui.label{ text = "What the server said", color = ACCENT }, label("prog_status", DIM),
-				ui.list{ id = "prog_lines", columns = { { title = "Line", grow = 1 } }, rows = {}, height = 9 }),
+				ui.list{ id = "prog_lines", columns = { { title = "What", grow = 1 }, { title = "", grow = 1 } }, rows = {}, height = 9 }),
 			},
 		}
 	end },
@@ -939,6 +943,7 @@ local PAGES = {
 			hint("Off: Big Brother speaks only to answer you or when something goes wrong. Turn it on (and restart Pyreal) if something misbehaves, to see what happened."),
 			ui.row{ ui.button{ id = "bb_reload", text = "Reload Big Brother" },
 				ui.toggle{ id = "bb_watchdog", text = "If Pyreal suspends Big Brother or Tank, reload it", value = C.S.bb_watchdog ~= false, grow = 1 } },
+			ui.toggle{ id = "hot_out", text = "Step out of acid, magma and poisoned air", value = C.S.hot_out ~= false },
 			hint("Pyreal suspends a plugin that runs past its time budget 3 times in a minute. Reload Big Brother types /plugin reload com.cyberchrist.bigbrother; while Big Brother is suspended its buttons can't work, so Tank watches for it and reloads it; and Big Brother does the same for Tank, then sets it back to hunting or monitoring (each at most 3 times in 10 minutes).")),
 		box("Stalk Me Mode",
 			ui.toggle{ id = "stalk_on", text = "Tell players where I am when they send me the word", value = C.S.stalk_on == true },
@@ -1933,7 +1938,10 @@ local function rq_show_quest()
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
-			or "No quest script for this one yet.")
+			or require("sheet").counts(q) and "A kill task: Do It gets it, hunts till the game says it's done, and hands it in." or require("maker").status(q))
+		if SUP.guiding == nil then
+			set("rq_mode", "text", require("maker").guiding or "")
+		end
 		set("crier_quest", "value", require("crier").wanted(sc and sc.name or q.title))
 		set("crier_quest_keep", "value", require("crier").keep_of(sc and sc.name or q.title))
 	end
@@ -2013,7 +2021,8 @@ local function rq_lazy_entry(q)
 		end
 	end
 	local who = string.match(q.who or "", "^([^,]+)") or q.who
-	return { key = "retail:" .. q.id, name = q.title, who = who or "", person = who, npc = q.place, spot = spot, retail = true }
+	-- (Who gives it, who takes it in and where it's hunted, as its page of the Quest Knowledge Base has them.)
+	return require("sheet").dress({ key = "retail:" .. q.id, name = q.title, who = who or "", person = who, npc = q.place, spot = spot, retail = true }, q.title)
 end
 CO.quest_entry = rq_lazy_entry
 -- A ConQUESTS entry as Lazy Mode takes it: its daily, where it is one, else the entry itself.
@@ -2698,9 +2707,10 @@ function SUP.open_never()
 	grid("Weapons of these kinds", wp)
 	table.insert(w, ui.group{ title = "Names with these words",
 		ui.input{ id = "nv_names", text = "", value = X.never.names or "", placeholder = "Lorica, Gauntlets, Cloak", grow = 1 } })
-	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item whose Legendaries are all ticked ones is left. One that also has a Legendary you didn't tick is kept.", HINT_WIDTH)) do
+	for _, l in ipairs(require("guide").wrap("A cantrip ticked: an item with it is left. With the number below, one that also has that many Legendaries you didn't tick is kept anyway; at 0 it never is.", HINT_WIDTH)) do
 		table.insert(w, ui.label{ text = l, color = DIM })
 	end
+	table.insert(w, C.ui_number{ id = "nv_need", text = "Keep it anyway with this many other Legendaries (0: never)", value = X.never_need(), min = 0, max = 5, step = 1 })
 	table.insert(w, ui.group{ title = "Your loot file's own rules: what it leaves",
 		ui.list{ id = "nv_own", columns = { { title = "Rule", grow = 2 }, { title = "Does", width = 12 }, { title = "When", grow = 5 } }, rows = {}, height = 6 },
 		ui.label{ text = "Change these with Edit Rules (Loot tab).", color = DIM } })
@@ -3913,6 +3923,18 @@ local CLICKS = {
 		C.save()
 		C.say("Big Brother Mode: your fallback spot is here. Somewhere easier than your usual spot, like the Crater Village dragons.")
 	end,
+	moved_export = function()
+		C.spawn("moved", function()
+			local ok, name, n = pcall(require("moved").export)
+			if not ok then
+				C.say("Export failed: %s", tostring(name))
+			elseif n == 0 then
+				C.say("Nothing seen yet that Conquest has moved.")
+			else
+				C.say("%d things Conquest has moved are in %s, in Big Brother's data folder. Send it to CyberChrist to have them put right for everyone.", n, name)
+			end
+		end)
+	end,
 	portal_export = function()
 		local ok, name, n = pcall(W.export)
 		C.say(ok and "Exported %d portals to %s in Big Brother's data folder. Send it to CyberChrist to share them with everyone." or "Export failed: %s",
@@ -4294,7 +4316,7 @@ local CLICKS = {
 		local q, st = RQ.picked, SUP.rq_steps and SUP.rq_steps[SUP.rq_step]
 		local ok, sc = pcall(function() return require("qscript").find(q.title, st and st.title or nil) end)
 		if ok and sc ~= nil then
-			C.say("This quest has a script: Do It All (Quest Script) does every step, there and back. Go There only takes you to this one.")
+			C.say("Do It does every step of this quest, there and back. Go There only takes you to this one.")
 		end
 	end,
 	rq_arrow = function()
@@ -4326,6 +4348,9 @@ local CLICKS = {
 		end
 	end,
 	rq_next = function()
+		if require("maker").pressed() then
+			return
+		end
 		if RQ.picked == nil then
 			return
 		end
@@ -4380,34 +4405,25 @@ local CLICKS = {
 			C.say("Guide Me off.")
 			return
 		end
-		SUP.guiding = { q = q }
-		SUP.rq_step = 1
-		C.say("Guide Me: %s. Press Guide Me again to stop.", q.title)
-		guide_step()
-	end,
-	rq_script = function()
-		local q = RQ.picked
-		if q == nil then
-			C.say("Pick a quest first.")
+		-- By the quest's steps; without any, the places its walkthrough names, as before.
+		if require("maker").guides() then
+			QS.stop()
+			C.say("Guide Me off.")
+			return
+		elseif QS.running ~= nil then
+			C.say("A quest script is running (%s). Cancel stops it; then Guide Me.", tostring(QS.running))
 			return
 		end
-		-- The Facility Hub's wardens: every scripted task not yet done, in turn (its runner, like the John Loop).
-		if q.title == "Facility Hub Quests" then
-			local J = require("johnloop")
-			if J.running then
-				J.stop()
-			else
-				C.spawn("john", J.hub)
+		C.spawn("guide", function()
+			local s = SO.mine()
+			local done, why = require("maker").guide(q, s and s.name or C.S.so_join or C.S.so_society)
+			if done == nil then
+				SUP.guiding = { q = q }
+				SUP.rq_step = 1
+				C.say("Guide Me: %s, by the places its walkthrough names (%s). Press Guide Me again to stop.", q.title, tostring(why))
+				guide_step()
 			end
-			return
-		end
-		local s = SO.mine()
-		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		if sc == nil then
-			C.say("No quest script for %s yet. Guide Me takes you through it step by step.", q.title)
-			return
-		end
-		C.spawn("qscript", function() SO.go_quest(q.title) end)
+		end)
 	end,
 	qsp_add = function()
 		local h = SUP.qsp_by and SUP.qsp_by[SUP.qsp_pick or ""]
@@ -4433,34 +4449,19 @@ local CLICKS = {
 		local q = RQ.picked
 		local s = SO.mine()
 		local sc = q and QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		if sc ~= nil then
-			QS.start_over(sc.name)
-			C.say("%s will start from its first step.", sc.name)
+		if q ~= nil then
+			QS.start_over(sc ~= nil and sc.name or q.title)
+			QS.start_over(require("maker").GUIDE .. q.title)
+			C.say("%s will start from its first step.", q.title)
 		end
 	end,
-	rq_lazy = function()
-		local q = RQ.picked
-		if q == nil then
+	-- The whole quest, whichever way suits it: its steps, or hunting its kill count (sheet.lua).
+	rq_do = function()
+		if RQ.picked == nil then
 			C.say("Pick a quest first.")
 			return
 		end
-		if Z.on then
-			Z.stop()
-			return
-		end
-		if not q.tags.kill then
-			C.say("Lazy Mode only does kill tasks, and %s isn't one. Guide Me takes you through it step by step.", q.title)
-			return
-		end
-		local e = rq_lazy_entry(q)
-		if e.npc == nil then
-			C.say("Where %s's giver stands isn't known. Go to them once, then Save This Spot on the first step, or use Guide Me.", q.title)
-			return
-		end
-		if e.spot == nil then
-			C.say("No hunting spot is known for %s: Lazy Mode will hunt where it gets the task. Stand where to hunt and press Save This Spot to set one.", q.title)
-		end
-		Z.start(Q, e)
+		require("sheet").do_it(RQ.picked)
 	end,
 	guide_lazy = function()
 		if picked_guide == nil then
@@ -4898,7 +4899,7 @@ local CLICKS = {
 			C.say("Callouts: select one first.")
 			return
 		end
-		local no = CO.blocked(r)
+		local no = CO.blocked(r, true)
 		if no ~= nil and not string.find(no, "minutes ago", 1, true) and not string.find(no, "timer", 1, true) then
 			C.say("Callouts: %s can't go now: %s.", r.name, no)
 			return
@@ -5176,7 +5177,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true,
+local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_heal = true, bb_range = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5423,6 +5424,9 @@ on_changed = function(e)
 	elseif id == "cl_tries" then
 		CO.cfg().tries = math.max(0, math.min(50, math.floor(tonumber(e.value) or 10)))
 		C.save()
+	elseif id == "cl_pause" then
+		CO.cfg().pause = e.value == true
+		C.save()
 	elseif id == "cl_leave" then
 		CO.cfg().leave = e.value == true
 		C.save()
@@ -5596,6 +5600,8 @@ on_changed = function(e)
 	elseif string.find(id, "^nvw_") then
 		shown[SUP.np .. id .. ".value"] = e.value
 		X.set_never("weapon", tonumber(string.sub(id, 5)), e.value == true)
+	elseif id == "nv_need" then
+		X.set_never_need(e.value)
 	elseif id == "nv_names" then
 		shown[SUP.np .. id .. ".value"] = e.value
 		X.set_never("names", nil, e.value or "")

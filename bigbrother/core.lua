@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "3.11.0"
+C.VERSION = "3.19.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.4.7"
+C.TANK_VERSION = "0.5.0"
 C.TANK = "com.cyberchrist.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.
@@ -114,11 +114,11 @@ local function defaults()
 	local s = {
 		restock_auto = true, vendor = "Master Raiden Stormcaller", return_by = "lifestone", walk_back = true, big_brain = false,
 		vendor_bank = true, withdraw_limit = 250000,
-		bank_auto = true, bank_seconds = 300, bank_stack = true, bb_watchdog = true,
+		bank_auto = true, bank_seconds = 300, bank_stack = true, bb_watchdog = true, hot_out = true,
 		stalk_on = false, stalk_word = "where", stalk_who = "fellowship only", stalk_names = "", stalk_way = true, report_on = false,
 		fellow_auto = false, fellow_keyword = "",
 		buff_answer = false, buff_keyword = "buff", buff_access = "fellowship", buff_profile = "full", buffs = {},
-		enl_auto = false, enl_resume = 0, qs_loot = false, long_log = false, bb_heal = true, bb_range = false, quest_tries = 0, qs_crowd = 8, qs_most = 15, qs_fight_all = false, qs_hurt = 60, crier_on = false, crier_keep = "", ess_drop_used = true, ess_drop_extra = false, live_on = true, qs_fight_pri = 5, qs_loot_pri = 9, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, sift_auto = false, fall_share = 0, keep_combat = true, anchor_on = true, anchor_leash = 30, pet_element = "auto", map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, bb_escape = false, bb_escape_pct = 35, bb_escape_times = 2, bb_escape_how = "/ls", fellow_delay = 10,
+		enl_auto = false, enl_resume = 0, qs_loot = false, never_need = 1, long_log = false, bb_heal = true, bb_range = false, quest_tries = 0, qs_crowd = 8, qs_most = 15, qs_fight_all = false, qs_hurt = 60, crier_on = false, crier_keep = "", ess_drop_used = true, ess_drop_extra = false, live_on = true, qs_fight_pri = 5, qs_loot_pri = 9, death = "stop hunting, stay where I come back", restock_ask = true, toasts = true, sift_auto = false, fall_share = 0, keep_combat = true, anchor_on = true, anchor_leash = 30, pet_element = "auto", map_click = true, lil_compact = false, hotkeys = {}, tank_set_up = false, show_welcome = true, auto_waypoint = false, learn_portals = true, lazy_words = "", lazy_leash = 60, corpse_recovery = false, corpse_buff = true, death_report = "", body_done = "", body_deaths = 0, buff_set = "Default", buff_sets = {}, buff_trust = true, buff_wheels = true, buff_tries = 3, quiet = false, debug = false, bb_mode = false, bb_stick = true, bb_move = true, bb_escape = false, bb_escape_pct = 35, bb_escape_times = 2, bb_escape_how = "/ls", fellow_delay = 10,
 		-- Slide casting (slide.lua): PvE only, off until turned on.
 		slide_on = false, slide_dir = "Alternating", slide_ms = 600, slide_delay = 250, slide_every = 1, slide_pause = 0,
 		slide_turn = false, slide_defend = true, slide_debug = false, enl_hold = false,

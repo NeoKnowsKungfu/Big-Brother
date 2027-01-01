@@ -61,6 +61,11 @@ function QS.parse_place(text)
 		end
 		return { inside = true, ns = tonumber(ns), ew = tonumber(ew), z = tonumber(h) }
 	end
+	-- (in 100.6 -71.8 1.75: a spot in the dungeon you'll be in, by its own offsets, whichever landblock the server has it in.)
+	local lx, ly, lz = string.match(text, "^in%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)$")
+	if tonumber(lx) ~= nil and tonumber(ly) ~= nil and tonumber(lz) ~= nil then
+		return { inside = true, x = tonumber(lx), y = tonumber(ly), z = tonumber(lz) }
+	end
 	local list = require("retail").coords_in(text)
 	return list[1]
 end
@@ -72,17 +77,27 @@ function QS.pin(s)
 	end
 	local at = s.at ~= nil and s.at.inside and s.at or nil
 	local r = s.op == "follow" and require("pack").route(s.a) or nil
+	if at == nil and s.round ~= nil and s.round[1] ~= nil and s.round[1].inside then
+		at = s.round[1]
+	end
 	if at == nil and not (r ~= nil and r.inside) then
 		return s, false
 	end
 	local p = game.player.position
-	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100 or math.floor(p.cell / 0x10000) == require("restock").MARKET then
+	if p == nil or p.cell == nil or p.cell % 0x10000 < 0x100
+		or math.floor(p.cell / 0x10000) == require("restock").MARKET and QS.not_market ~= C.arrivals() then
 		return s, true
 	end
 	if at == nil then
 		return s, false
 	end
-	local place = require("follow").place(at)
+	local function put(x)
+		if x.x ~= nil then
+			return { cell = p.cell, x = x.x, y = x.y, z = x.z, loose = true }
+		end
+		return require("follow").place(x)
+	end
+	local place = put(at)
 	if place == nil or not place.loose then
 		return s, true
 	end
@@ -90,7 +105,15 @@ function QS.pin(s)
 	for k, v in pairs(s) do
 		c[k] = v
 	end
-	c.at = place
+	if s.at ~= nil then
+		c.at = place
+	end
+	if s.round ~= nil then
+		c.round = {}
+		for i, x in ipairs(s.round) do
+			c.round[i] = x.inside and put(x) or x
+		end
+	end
 	return c, false
 end
 -- The step before `i` that goes into its dungeon: the last use or portal step with a place of its own outside.
@@ -105,6 +128,20 @@ function QS.way_in(sc, i)
 	return nil
 end
 function QS.parse_step(line)
+	-- (use Lever @ place ~~ Go left at the fork: the write-up's own words for it, for Guide Me.)
+	local plain, hint = string.match(line, "^(.-)%s+~~%s+(.+)$")
+	if plain ~= nil then
+		local s = QS.parse_step(plain)
+		if s ~= nil then
+			s.hint = trim(hint)
+		end
+		return s
+	end
+	-- (you <what's yours to do>: words, whatever's in them.)
+	local yours = string.match(line, "^%s*you:?%s+(.+)$")
+	if yours ~= nil then
+		return { op = "you", a = trim(yours), line = "you " .. trim(yours) }
+	end
 	line = trim(string.gsub(line, "%s+#.*$", ""))
 	if line == "" or string.sub(line, 1, 1) == "#" then
 		return nil
@@ -122,13 +159,24 @@ function QS.parse_step(line)
 		end
 		return s
 	end
+	-- unless <Timer> <step>, unless [Item] <step>: passed over while that quest timer runs, or while you hold the item.
+	if op == "unless" then
+		local item, line2 = string.match(rest, "^%[([^%]]+)%]%s+(.+)$")
+		local flag, line3 = string.match(rest, "^(%S+)%s+(.+)$")
+		local s = QS.parse_step(line2 or line3 or "")
+		if s ~= nil then
+			s.skip_item = item or s.skip_item
+			s.skip_flag = item == nil and flag or s.skip_flag
+		end
+		return s
+	end
 	local at = nil
 	local body, where = string.match(rest, "^(.-)%s+@%s+(.+)$")
 	if body ~= nil then
 		rest, at = body, QS.parse_place(where)
 	end
 	local s = { op = op, at = at, line = line }
-	if op == "tasks" then
+	if op == "tasks" or op == "seek" or op == "sweep" or op == "round" then
 		-- tasks A = Timer; B = Timer @ place | place | place
 		s.round = {}
 		for w in string.gmatch(where or "", "[^|]+") do
@@ -208,13 +256,19 @@ function QS.find(title, way)
 	-- (Steps you wrote in the Quest Knowledge Base, or that came with it, over the script's own.)
 	local KB = require("kb")
 	local made = way ~= nil and KB.script(title .. " / " .. way) or KB.script(title)
-	if made ~= nil then
+	local shipped = way ~= nil and scripts[title .. " / " .. way] or scripts[title]
+	-- (A pack's steps, or the live info's: not over Big Brother's own that work for you.)
+	if made ~= nil and (made.yours or shipped == nil or not require("learn").works(shipped.name)) then
+		-- (A pack's or the live info's, where there are steps written here too: what theirs leave out, added.)
+		if made.lent and shipped ~= nil and not shipped.made then
+			if made.full == nil then
+				made.full = require("needs").filled(made, shipped)
+			end
+			return made.full
+		end
 		return made
 	end
-	if way ~= nil and scripts[title .. " / " .. way] ~= nil then
-		return scripts[title .. " / " .. way]
-	end
-	return scripts[title]
+	return shipped
 end
 -- Whether there's a script for a quest of that title (one way or another).
 function QS.can(title)
@@ -421,6 +475,14 @@ local function hurt()
 	local h = game.player.health
 	return h ~= nil and (h.max or 0) > 0 and h.current < h.max * (tonumber(C.S.qs_hurt) or 60) / 100
 end
+-- Well enough to stop at a quest's corpse: not hurt (Quests' own line). With Loot above Fight that's all it takes: waiting for
+-- full vitals, in a room that keeps filling up, was never. (1 Jan 08:33, Nexus Crawl: Masters dead at your feet, unopened.)
+function QS.can_loot()
+	if QS.loot_priority() == "loot" and not require("rynth").on() then
+		return not hurt()
+	end
+	return C.vitals_hold(false) == nil
+end
 -- Hurt counts any monster in casting or bow range (35 m): archers and mages hit from well past 6 m, and the
 -- Spectral ones at the Ninja Academy's portal killed you while you stood there.
 -- "Fight everything on the way" is chosen per daily (Conquest > Dailies), else Quests' own setting: QS.fight_all,
@@ -556,7 +618,7 @@ QS.fighting = false
 -- `short`: only the way cleared (blocked on a walk): over once nothing is within QS.CROWD_AT m for a moment, or after
 -- QS.SHORT_FIGHT seconds, and the walk goes on; the rest of the group is left behind.
 QS.SHORT_FIGHT = 20
-local function fight(why, short, reach)
+local function fight(why, short, reach, no_loot)
 	if QS.fighting then
 		local began = os.clock()
 		while QS.fighting and not QS.stopping and os.clock() - began < 200 do
@@ -569,8 +631,18 @@ local function fight(why, short, reach)
 	T().ask("bb_do", { what = "hunt", errand = true })
 	local IN = require("inroad")
 	local calm, began = nil, os.clock()
-	while not QS.stopping and os.clock() - began < 180 do
+	local ND, gleaned, fell = require("needs"), os.clock(), false
+	-- (Three minutes; ten while they're still at you: left at three, 1 Jan 07:58, with the Master and a dozen more round you.)
+	while not QS.stopping and os.clock() - began < (QS.struck_lately() and 600 or 180) do
 		task.sleep(1000)
+		-- (One fell that carries what the quest needs: its corpse now, by your loot priority, unless you're hurt; then back to it.)
+		if not no_loot and os.clock() - gleaned > 3 then
+			gleaned = os.clock()
+			if QS.loot_priority() == "loot" and ND.due() then
+				fell = true
+				break
+			end
+		end
 		if not short and IN.give_ground() then
 			T().ask("bb_do", { what = "hunt", errand = true })
 			calm = nil
@@ -608,6 +680,12 @@ local function fight(why, short, reach)
 	require("hold").back()
 	task.sleep(1000)
 	QS.fighting = false
+	if not no_loot then
+		pcall(ND.glean)
+		if fell and not QS.stopping and C.alive() and QS.struck_lately() then
+			return fight(why, short, reach)
+		end
+	end
 end
 QS.fight = function(why, short, reach) fight(why, short, reach) end
 -- To `place`, ending early once `there` says so; a monster that comes at you is fought and the walk taken up
@@ -699,7 +777,8 @@ local function walk(place, there, what)
 		end
 	end
 	-- (Fighting the way in to a hunting ground is as many fights as it takes.)
-	for _ = 1, require("inroad").on and 400 or 25 do
+	local ND = require("needs")
+	for _ = 1, require("inroad").on and 400 or 40 do
 		if QS.stopping then
 			return false, "stopped"
 		end
@@ -718,7 +797,12 @@ local function walk(place, there, what)
 					met = QS.why_attacked or true
 					return true
 				end
-				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or foe_at_hand(10) == nil) then
+				if QS.carrier ~= nil and QS.want ~= nil and (QS.loot_priority() ~= "fight" or QS.foe_at_hand(10) == nil) then
+					return true
+				end
+				-- (One fell that carries what the quest needs, on the way to wherever: its corpse, then on.)
+				if ND.due() then
+					met = "corpse"
 					return true
 				end
 				return false
@@ -732,13 +816,27 @@ local function walk(place, there, what)
 				return true
 			end
 		end
+		-- (A restock trip has the character: waited for, and on from the vendor. 31 Dec 09:36: a quest's search for a thing
+		-- at four places ended in one second, "busy with the restock trip" at each.)
+		if not ran and string.find(tostring(ran_why), "restock trip", 1, true) then
+			say("waiting for the restock trip.")
+			C.wait_for(function()
+				pcall(function() require("idle").progress("restocking") end)
+				return C.job == nil or QS.stopping
+			end, 1200)
+			ran, met = C.job == nil or QS.stopping, "restocked"
+		end
 		if not ran then
 			return false, tostring(ran_why)
 		end
 		if C.cancelled or QS.stopping then
 			return false, "stopped"
 		end
-		if met and not (there ~= nil and there()) then
+		if met == "restocked" then
+			-- (Round again.)
+		elseif met == "corpse" and not (there ~= nil and there()) then
+			pcall(ND.glean)
+		elseif met and not (there ~= nil and there()) then
 			local IN = require("inroad")
 			fight((met == "blocked" and "clearing the way to " or met == "in reach" and "the way in to " or "on the way to ") .. what, met == "blocked",
 				met == "in reach" and IN.reach() or met == "a crowd" and 15 or nil)
@@ -1803,7 +1901,7 @@ function collect_body(s, held)
 		local pri = QS.loot_priority()
 		local wait_r = pri == "loot" and nil or pri == "even" and (rynth and 6 or 8) or (rynth and 10 or 20)
 		local break_r = pri == "loot" and nil or pri == "even" and 4 or (rynth and 5 or 12)
-		if #todo > 0 and (wait_r == nil or foe_at_hand(wait_r) == nil) and C.vitals_hold(false) == nil and QS.give_up == nil then
+		if #todo > 0 and (wait_r == nil or foe_at_hand(wait_r) == nil) and QS.can_loot() and QS.give_up == nil then
 			local paused = false
 			if rynth then
 				local okp, did = R.call("bb_pause")
@@ -1830,6 +1928,7 @@ function collect_body(s, held)
 				if inside ~= nil then
 					looked[o.id] = true
 					take_from(inside, s.a, math.max(1, s.n - held(s.a)))
+					pcall(require("needs").also, o, inside)
 				else
 					looked[o.id] = (looked[o.id] == nil) and false or true
 				end
@@ -2411,15 +2510,30 @@ function DO.give(s)
 		return false, why
 	end
 	require("where").saw(o)
-	local before = held(s.a)
+	local before, trips = held(s.a), C.arrivals()
 	heard, listening = {}, true
 	local ok, err = pawait(items.give(it.id, o.id, s.n))
 	task.sleep(3000)
+	-- (Looked at, and given back: "You allow Subway to examine your Aetheric Resonator.", and the game answers "refused
+	-- (0x04CD)". Some take you somewhere for showing it: a moment for that to begin.)
+	if ok == false and not C.teleporting(trips) then
+		for _, l in ipairs(heard) do
+			if string.find(l, "^You allow .+ to examine your ") ~= nil then
+				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before end, 7)
+				break
+			end
+		end
+	end
 	listening = false
 	for _, l in ipairs(heard) do
 		if string.find(l, tostring(o.name or s.b), 1, true) == 1 then
 			C.info("%s", string.sub(l, 1, 240))
 		end
+	end
+	-- (It took you somewhere: that's what it was shown for. 1 Jan 08:26, Nexus Crawl: taken for a failure, and the quest
+	-- stopped on the other side each time. Through portal space first, so nothing is asked of the game in it.)
+	if C.landing(trips) then
+		return true
 	end
 	-- (Taken and paid for, though the game answers "refused (0x04CD)": it's gone from your pack, so it's handed in.)
 	if ok == false then
@@ -2451,27 +2565,58 @@ function DO.recall(s)
 	return ok, why
 end
 -- Through a learned portal by its name: to where it stands (another floor, the Subway), then through it.
+local function indoors_to(s)
+	return require("world").leads_all(s.a)
+end
 function DO.portal(s)
 	local V = require("travel")
-	local best = V.portal_called(s.a)
+	if string.find(low(s.a), "facility hub", 1, true) and V.hub_gem() ~= nil then
+		local there = nil
+		local free = C.run("quest script: Facility Hub", function()
+			there = V.by_hub_gem()
+			return "hold"
+		end)
+		if free and (there or C.cancelled) then
+			return there == true, "cancelled"
+		end
+	end
+	-- (Where it stands on this server: yours, then found; else the step's own.)
+	local now = require("world").portal_now(s.a, indoors_to(s), s.at)
+	local best = now ~= nil and { name = now.name, from = now.from, to = now.to, min = now.min, max = now.max, unseen = now.by == require("where").YOU or nil } or V.portal_called(s.a)
 	-- Not learned yet: where the game's own data puts a portal of that name (places.txt), and Big Brother learns it
 	-- once through (25 Dec: the Books callout's Patriarch's Valley portal, by Eastham's Meeting Hall).
 	if best == nil then
 		local at = s.at ~= nil and s.at.cell ~= nil and s.at or require("places").place(s.a, "\tPortal\t")
 		if at ~= nil then
-			best = { name = s.a, from = at }
+			best = { name = s.a, from = at, unseen = true }
 		end
+	end
+	-- (Its place given, and the one learned is of another name: "Temple" is no "Temple of the Three".)
+	if best ~= nil and s.at ~= nil and s.at.cell ~= nil and low(best.name) ~= low(s.a) and low(require("portals").short(best.name)) ~= low(s.a) then
+		best = { name = s.a, from = s.at, unseen = true }
 	end
 	if best == nil then
 		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
 	end
 	local ok, why = false, nil
 	local ran, busy = C.run("quest script: " .. best.name, function()
+		if best.unseen and best.to == nil then
+			best.to = require("world").leads(s.a, best.from)
+		end
+		-- (Scanned, never taken: where it leads is the data's, wherever this server has put it.)
+		if not best.unseen and best.to == nil and s.at ~= nil and indoors_to(s) ~= nil then
+			best = { name = best.name, from = best.from, to = indoors_to(s), min = best.min, max = best.max }
+		end
 		ok, why = V.by_portal(best)
 		return "hold"
 	end)
 	if not ran then
 		return false, tostring(busy)
+	end
+	-- (A dungeon that shares the Marketplace's landblock: the Temple at Neftet. In by its own portal, it isn't the Marketplace.)
+	local p = game.player.position
+	if ok and p ~= nil and p.cell ~= nil and math.floor(p.cell / 0x10000) == require("restock").MARKET then
+		QS.not_market = C.arrivals()
 	end
 	return ok, why
 end
@@ -3147,7 +3292,38 @@ function QS.namesakes(sc, s)
 	end
 	return false
 end
+QS.resolve = resolve
+-- What a step is about, for a place of your own for it in this quest: the door, the item, the monster; and where the steps
+-- have it.
+function QS.thing_of(s)
+	if s.op == "useon" then
+		return s.b
+	elseif s.op == "talk" or s.op == "give" or s.op == "portal" or s.op == "go" or s.op == "you" then
+		return nil
+	end
+	return (s.a or "") ~= "" and s.a or nil
+end
+function QS.thing_was(s)
+	return s.at or s.round ~= nil and s.round[1] or nil
+end
 function QS.with_places(sc, i, s, keys)
+	if s == nil then
+		return s
+	end
+	keys = keys or QS.job_keys_for(sc)
+	local name = QS.thing_of(s)
+	local yours = name ~= nil and require("where").thing(keys, name, QS.thing_was(s)) or nil
+	if yours ~= nil then
+		local out = copy(s)
+		out.at = yours
+		if s.round ~= nil and #s.round > 0 then
+			out.at, out.round = s.at ~= nil and yours or nil, { yours }
+		end
+		return out
+	end
+	return QS.known_places(sc, i, s, keys)
+end
+function QS.known_places(sc, i, s, keys)
 	local WH = require("where")
 	-- (A spot inside, by coordinates: the step's own, where a person of that name may stand outside too.)
 	if s == nil or s.at ~= nil and s.at.inside then
@@ -3198,6 +3374,11 @@ function QS.with_places(sc, i, s, keys)
 			if at ~= nil then
 				set("at", at)
 			end
+		end
+	elseif s.op == "portal" then
+		local now = require("world").portal_now(s.a or "", require("world").leads_all(s.a or ""), s.at)
+		if now ~= nil then
+			set("at", now.from)
 		end
 	elseif s.op == "loot" or s.op == "pickup" or s.op == "grab" then
 		local r = WH.role(keys, "collect")
@@ -3339,6 +3520,14 @@ function QS.rise(sc)
 				if not set then
 					C.info("Quests: going back as you are: %s.", tostring(unready))
 				end
+				-- (What the deaths cost, said once each time it changes: no pets, at 20% less of everything.)
+				pcall(function()
+					local _, why = require("summon").devices()
+					if string.find(tostring(why), "vitae", 1, true) and require("enlighten").vitae() and QS.vitae_said ~= why then
+						QS.vitae_said = why
+						C.say("The deaths' vitae is telling: %s No pets until it's worked off (experience does that).", (string.gsub(why, ": buffs or vitae%?$", ".")):gsub("^%l", string.upper))
+					end
+				end)
 				require("tank").ask("bb_do", { what = "monitor" })
 				good = true
 			end
@@ -3448,12 +3637,12 @@ function QS.run(sc, from, upto)
 	-- Tank's on the way (Do All Ready asked once for all of them).
 	if not QS.no_ask then
 		local PA = require("pyauto")
-		if not PA.clear("travel", "Do It All") or not PA.clear("tank", "Do It All") then
+		if not PA.clear("travel", "Do It") or not PA.clear("tank", "Do It") then
 			return false
 		end
 	end
 	QS.running, QS.stopping, QS.last_fail = sc.name, false, nil
-	QS.steps_now = sc.steps
+	QS.steps_now, QS.sc_now, QS.part_now = sc.steps, sc, upto
 	QS.fighting, QS.hunting = false, false
 	require("hold").reset()
 	-- Room in your main pack first, for a script that picks something up (side packs take what can go).
@@ -3469,8 +3658,8 @@ function QS.run(sc, from, upto)
 	C.spawn("quest script guard", function()
 		while QS.running == mine do
 			task.sleep(1000)
-			if QS.running == mine and not QS.stopping and not QS.rising and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
-				fight("attacked during a step")
+			if QS.running == mine and not QS.stopping and not QS.rising and not QS.hands and C.job == nil and not QS.dashing and not QS.fighting and not QS.hunting and attacked() then
+				fight("attacked during a step", nil, nil, true)
 			end
 		end
 	end)
@@ -3512,12 +3701,24 @@ function QS.run(sc, from, upto)
 		QS.made_said[sc.name] = true
 		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
 	end
-	local done, ins = false, {}
+	local done, ins, doors = false, {}, {}
 	if astray ~= nil and not QS.stopping then
 		QS.last_fail = astray
 		tell("%s: %s.", sc.name, astray)
 	end
+	require("maker").begin(sc)
+	local died_on = {}
 	while i <= last and astray == nil do
+		while i <= last and require("maker").passed(sc.steps[i]) do
+			say("%s: step %d of %d already done.", sc.name, i, #sc.steps)
+			i = i + 1
+			set_at(sc.name, i)
+		end
+		if i > last then
+			break
+		end
+		pcall(require("needs").glean)
+		QS.now_i = i
 		local s, unknown = resolve(sc, sc.steps[i])
 		s = QS.with_places(sc, i, s)
 		-- Inside a dungeon you're no longer in (a death, or run again later): back in first, and on from there.
@@ -3546,7 +3747,13 @@ function QS.run(sc, from, upto)
 			local step_began = os.clock()
 			local IN = require("inroad")
 			IN.forget()
-			IN.on = (s.op == "tasks" or s.op == "task" or s.op == "clear") and require("callouts").busy == nil or nil
+			-- Fought in: to a hunting ground; to a thing looked for among monsters (31 Dec 08:43, the Slave Master's device);
+			-- and to any step you died on, so the next try isn't the same run into the same crowd.
+			IN.on = (s.op == "tasks" or s.op == "task" or s.op == "clear" or s.op == "seek" or s.op == "sweep" or died_on[i])
+				and require("callouts").busy == nil and QS.body_run == nil or nil
+			if died_on[i] and IN.on then
+				say("%s: you died on this step, so the way there is fought, not run.", sc.name)
+			end
 			good, ok, why = pcall(fn, s)
 			IN.on = nil
 			-- (A step that ended on an error leaves no fight of its own behind.)
@@ -3560,10 +3767,25 @@ function QS.run(sc, from, upto)
 				why, ok = tostring(ok), false
 			end
 		end
+		-- Stopped by a locked door whose key is known: the key got, the door opened, and the step again.
+		if s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled and string.find(tostring(why), "locked", 1, true)
+			and (doors[i] or 0) < 2 then
+			doors[i] = (doors[i] or 0) + 1
+			local okd, open, no = pcall(require("needs").unlock)
+			if okd and open and not QS.stopping then
+				good, ok, why = pcall(fn, s)
+				if not good then
+					why, ok = tostring(ok), false
+				end
+			elseif okd and no ~= nil then
+				why = no
+			end
+		end
 		s = s or sc.steps[i]
 		-- You died on it: up, healed and buffed, and back to it.
 		local again = nil
 		if QS.fell then
+			died_on[i] = not ok or nil
 			local ready, no = QS.rise(sc, s)
 			if ready then
 				again, no = QS.back_at(sc, ok and i + 1 or i)
@@ -3589,6 +3811,10 @@ function QS.run(sc, from, upto)
 		if again == nil and not ok and s.try and C.alive() and not QS.stopping and not C.cancelled then
 			say("%s: nothing done at step %d (%s); on to the next.", sc.name, i, tostring(why))
 			ok = true
+		end
+		-- A script worked out from a write-up: what didn't come off is yours, and on from there.
+		if again == nil and not ok and sc.worked and QS.assist and s.op ~= "you" and C.alive() and not QS.stopping and not C.cancelled then
+			ok, why = require("maker").hand(require("maker").plain(s), tostring(why))
 		end
 		if again ~= nil and not QS.stopping then
 			ok, i = true, again - 1

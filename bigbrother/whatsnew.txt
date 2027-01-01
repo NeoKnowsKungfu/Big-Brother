@@ -1,3 +1,114 @@
+# 3.19.0: lighter on memory, and a check of everything (Big Brother 3.19.0, Tank 0.5.0)
+- "Big Brother: stopped: out of memory": Pyreal gives each plugin 64 MB, and Big Brother kept whatever it looked up for a quest for as long as you played. It keeps only the last of it now, and lets go of the rest when the quest is over or when a lot is held.
+- Collect Logs says how much memory Big Brother holds, the most it held, and what it was doing then.
+- With Fight above Loot, a monster that carried a loop's tusk or pincer and fell while you were on the way stopped the walk with an error. Fixed.
+
+# 3.18.2: quest corpses looted as they fall, everywhere (Big Brother 3.18.2, Tank 0.5.0)
+- Every quest step loots what the quest needs by itself: on a walk, on a route, in a fight, and on the way to get a door's key. Your looting switch plays no part. (Nexus Crawl: Masters killed on the way to the key's spot were left, and it was only taken from a later one.)
+- With Loot above Fight (the usual), a quest's corpse is opened unless you're hurt (Quests' "Hurt below"). It waited for your health and stamina to be back up first, which in a room that keeps filling took many kills.
+
+# 3.18.1: shown an item and taken somewhere (Big Brother 3.18.1, Tank 0.5.0)
+- Someone who looks at an item, gives it back and teleports you (Subway and the Aetheric Resonator, in Nexus Crawl): the game calls that "refused", and the quest stopped there until Do It was pressed again. It waits for you to land now and goes on.
+
+# 3.18.0: quest items off corpses, and locked doors (Big Brother 3.18.0, Tank 0.5.0)
+- While a quest runs, the corpse of a monster that carries something the quest still needs is opened as it falls, whatever step it's on, and only that is taken. That counts the keys of the locked doors in the dungeon you're in. Looting needn't be on. (Nexus Crawl: the Masters' corpses were left, with the vault's key on them.)
+- A locked door that stops a quest: Big Brother knows which key it takes. It uses that one, or hunts the monster that carries it, comes back, opens the door and goes on. A key that belongs to some other door is no longer tried.
+- Held up at a door or on a route while monsters are on you: it fights them where you stand.
+- A fight on a quest isn't cut off at three minutes while they're still hitting you (ten at most).
+- Steps from your own pack that leave out an item or the last talk of a quest get those added.
+
+# 3.17.0: a quick loot file for whatever suit you're building (Big Brother 3.17.0, Tank 0.5.0)
+- Gear Builder, "Quick loot file for a suit": say what you're building, and one button makes a loot file that picks up only that. First a base suit (pieces with 2 or more of the Legendaries your build wants), then a set suit, or both at once.
+- It starts from how you fight: Adept's for mages, Dexterous for archers, Hearty for melee and Dedication from level 225; weapons of your own kind. Choose any other set, and a second one (five of Defender's, say).
+- Dedication is built with gems on pieces that have no set, so for it those pieces are picked up too.
+- "Count only those I don't wear yet" looks for just what your suit is missing.
+- Each suit is a file of its own name (Name-Base, Name-Hearty): keep several and pick between them on the Loot tab.
+
+# 3.16.0: a loot file that keeps only the best (Big Brother 3.16.0, Tank 0.5.0)
+- Gear Builder, "Only the best: a short loot file": one button makes a loot file that picks up only armor, clothing and jewelry with 2 or more of the Legendaries you want; pieces of the set you're building with 2 or more Legendaries and workmanship 9 or less; high damage casters with a good Legendary; and rares and Pyreal peas. Each number is yours to change. Your other loot files stay as they are. (The Gear Builder's usual profile keeps anything with just one, which fills your packs.)
+- Never Loot means never: it kept an item that also had a single Legendary you hadn't ticked, whatever else was on it. You now say how many others save an item; 0 is never, and the short file sets that.
+- Always Loot has a tick for Pyreal peas.
+- Nexus Crawl (150+, alone: a Virindi mask, experience and luminance) has steps written for it: the crystal in the pit, the lever, the vault and its key.
+
+# 3.15.0: one Do It button for quests (Big Brother 3.15.0, Tank 0.4.9)
+- The Quests tab has one Do It button in place of Do It (Lazy Mode) and Do It All (Quest Script). It does the whole quest: goes there, talks, fights, loots, uses keys and doors, and hands it in. A kill task is hunted till the game says it's done. Press it again to stop; it goes on from there.
+- Guide Me is as it was: it takes you to each step, and you do it.
+- A Quests tab kill task goes by its page of the Quest Knowledge Base too: who gives it, who takes it in and where it's hunted. (The kill count hunt kept to its own places.)
+- Do It in the Quest Knowledge Base and in the Conquest guide work the same way.
+
+# 3.14.1: the last stretch to a portal (Big Brother 3.14.1, Tank 0.4.9)
+- A trip to a portal near the edge of a map square stopped short once the portal was in sight ("couldn't get to the portal"), or went off to the Marketplace from beside it. It walks the rest and goes in now (the Abandoned Shops portal, from down the hill).
+
+# 3.14.0: the Quest Knowledge Base runs the quests (Big Brother 3.14.0, Tank 0.4.9)
+- Every quest's page in the Quest Knowledge Base is filled in now: who gives it, each portal, person, door, monster and item in it and where they are, all its steps, and the write-up. Quests whose steps Big Brother works out from the write-up are there too (they showed "not set").
+- It works both ways. Do It All, Guide Me, Lazy Mode, loops and trips go by that page. Select a line, stand at the spot and press Selected Row: Where I Stand, and every one of them goes there from then on. Change a step, and that's what runs.
+- A portal you've scanned is used for the trip into its dungeon, even though a scan doesn't say where it leads. (Guide Me still went to the Abandoned Shops' old spot after the new portal was scanned.)
+- The Abandoned Shops portal's new place by the Agent of the Arcanum in Al-Arqas comes with this version, for everyone.
+- Portals can be looked up in the Knowledge Base, and every quest item: who hands it out, what carries it, which chest it's in.
+- Export for Everyone (bottom of the Knowledge Base) writes what you changed of a quest to a small file, never your notes. Send it to CyberChrist and it can be put right for everyone with no new version. Nothing is sent by itself.
+- Facility Hub Portal Gem: with one in your pack, every trip, loop and quest that needs the Facility Hub uses it first. If it's missing or doesn't work, it's the Town Network's portal as before.
+- Lazy Mode on a quest with no kill count does its steps instead of refusing.
+- Checked against Pyreal 0.6.4 and 0.6.5. They say who's in the way when a creature stops a walk; Big Brother and Tank know that now and try again, where a trip would have been given up.
+- From Conquest's patch notes of 28 December: Creepy Canyons is Creeper Canyons (either name works), takes level 80 and up, and is in the Conquest guide with what a Stomper gives.
+
+# 3.13.2: what Conquest has moved (Big Brother 3.13.2, Tank 0.4.8)
+- Big Brother keeps track of portals and quest people it has seen somewhere else than the original game has them. Export What's Moved (next to Export Portals) puts them in a small file; Collect Logs has them too. Nothing is sent: pass it to CyberChrist if you like, and it can be put right for everyone through the live info, with no new version.
+- A portal you have scanned is used where Conquest has put it, and Big Brother knows where it must lead even before you've taken it (the Abandoned Shops portal in Al-Arqas).
+
+# 3.13.1: looks before it takes a portal it has never seen (Big Brother 3.13.1, Tank 0.4.8)
+- A portal known only from the game's own data is looked at before Big Brother goes in. Conquest's Treasure Vault portal stands where the Abandoned Shops portal should, so the Abandoned Shops Quest went into the Treasure Vault, then to the Marketplace and the lifestone looking for a door in the other dungeon. Now it says which portal is there and hands you the step. With both there, it takes the right one from its own side.
+- Coming out of a portal in the wrong dungeon is noticed at once, and said.
+- Some 200 dungeons have their portal inside a house the place list doesn't have; Big Brother had no way back into those once outside. It has now.
+- Guide Me waits for what a quest giver hands you (Jilsaya's Key) before it moves on, not just for their greeting.
+
+# 3.13.0: Guide Me guides the whole quest (Big Brother 3.13.0, Tank 0.4.8)
+- Guide Me goes by the quest's steps now: it takes you to each one, says what to do there, and goes on once it's done (they've talked to you, the item is in your pack, it's handed in, the monster is dead). Next Step skips ahead. Stopped, it takes up where you left it. It went only by the places a write-up names, so on many quests it took you to the giver and ended there.
+- Do It All does those same steps for you.
+- The quest data had gaps: most of the game's older keys, chests, items and quest givers were missing. They're in now: about twice as many quest items, which key opens which door, and what's in a chest. More quests can be worked out, and the steps are better.
+- Quest items that are in a chest are taken from it, not looked for on the ground (the Tainted Eggs of Moarsmen on the Shores, the Spinning Staff of Death).
+- Start Script Over works for the quests worked out from a write-up, and for Guide Me.
+
+# 3.12.1: fights its way in, and hits back (Big Brother 3.12.1, Tank 0.4.8)
+- Slave Master: the way to the Mu-miyah Device is fought from the edge in. It was run, into the middle of Neftet's monsters, and you died there each time.
+- Any quest: die on a step, and the next try fights its way there. It used to make the same run again.
+- With Big Brother Mode healing earlier than your own mark, Tank now heals and strikes in turn while monsters are on you. It could heal without a break, kill nothing, and lose. Under your own mark it always heals.
+- A restock in the middle of a quest is waited for, and the quest goes on from the vendor. It ended the quest, then walked you back among the monsters with nothing running.
+- When vitae keeps your pets away, chat says so.
+
+# 3.12.0: quest scripts for the quests that had none (Big Brother 3.12.0, Tank 0.4.7)
+- Do It All now works on quests with no script. Big Brother reads the quest's write-up and works out the steps: who to talk to, what to kill or collect and from what, which portal, what to combine or use, and what to hand to whom. Places come from the world data and what it has seen itself.
+- Directions in a write-up ("south hall, down the ramp") aren't steps: it finds its own way to what comes next.
+- A step it can't work out, or that fails, is yours: it says what to do and why, waits, and goes on when you press Next Step or when what comes next is in front of you.
+- These scripts are new and mostly untried. Lazy Mode, loops and callouts don't use them. Puzzles, two-team dungeons and lockpick-only quests still need you.
+- Slave Master Quest: a full script. The Scrying Rod at each of the device's four spots, both crystals from the Sand Caves' changing rooms, the Temple cleared to open its doors, the Grand Vizier, the Lady, the Slave Master, the bookcase and Hatshepsut. Parts whose timer you already have are skipped.
+- Trips to Neftet: the Marketplace was taken for a place next to Neftet, so trips went round by it and gave up. Fixed. Finding a better way during a trip no longer uses up a try, and a failed trip says why.
+
+# 3.11.5: down the pit, and no more pushing at people (Big Brother 3.11.5, Tank 0.4.7)
+- Drops inside dungeons (Tusker Abode, Tusker Holding): walked to the edge and hopped off gently, only as far as needed to land where the way goes on. At a run it could clear the pit, or overshoot the bridge.
+- Inside a dungeon, a way without a fall is taken over one with. With falls allowed, the way off the bridge could be off its side.
+- A way that couldn't be passed is tried again the next time you come in. It was left out for ten minutes, so a second try stood at the entrance.
+- Walking to a person always ends about 2 m from them, however the walk goes. Big Brother could push at them for minutes (Edric Thane).
+- Your pack's quest steps are read properly at start-up. They're used for quests Big Brother's own steps haven't managed; the ones that work for you keep their own.
+- Collect Logs says how it went through a dungeon: where you stood, each drop, what wouldn't pass.
+
+# 3.11.4: Tusker Abode's pit (Big Brother 3.11.4, Tank 0.4.7)
+- The Tusker Redeemer tusk: down the pit in Tusker Abode, Big Brother landed on the bridge, took the jump for one that hadn't worked, and jumped again, off the bridge to the very bottom. Now it goes on from wherever a jump lands it. This goes for every dungeon with a drop like it.
+- At the bottom of a pit all the same: it jumps back up to the ledge or bridge the way goes on from, if your Jump skill reaches it, before trying the doorways down there.
+
+# 3.11.3: out of the acid (Big Brother 3.11.3, Tank 0.4.7)
+- Buffing, waiting or casting in a pool of acid, magma or poisoned air: Big Brother walks you back out the way you came, and buffing or hunting goes on from there. It knows where the retail pools are (the Olthoi Warrior Nest has 11), and learns one it doesn't know after it burns you twice in the same place.
+- Left alone: walking through one on the way somewhere, a hand-to-hand fight while your health is above 60%, and you playing by hand. Settings > Extra Settings, Step out of acid, magma and poisoned air (on).
+
+# 3.11.2: callouts during a loop (Big Brother 3.11.2, Tank 0.4.7)
+- Callouts, new toggle: Answer during a loop or quest too. The loop is paused, the callout done, and the loop goes on at the step it was at, with no Resume to press; also after a false alarm or a death. Off until you tick it. Works for custom loops, a quest run by itself, and a Lazy Mode task. Cancel All during the callout leaves it paused.
+- A body being looted or an item handed over is finished first. Not answered while handing in at the Marketplace or coming back from a death. The John Loop and Do All Ready aren't paused.
+- Run It Now pauses and carries on the same way, whatever the toggle says.
+- A loop paused in its first quest forgot it had taken you from a hunt, and didn't hunt again at the end. Fixed.
+
+# 3.11.1: only the server's answer (Big Brother 3.11.1, Tank 0.4.7)
+- Conquest, Bank and Character: the buttons show just what the server answered, a name and its figure to a line. Fights, spells, kills and chat meanwhile are left out. The Fellow tab's List Groups does the same.
+- Deposit All lists what went in, or says there was nothing to deposit, in place of a line for every currency you had none of.
+
 # 3.11.0: the public release (Big Brother 3.11.0, Tank 0.4.7)
 - Everything since 3.8.1, tidied up for everyone. Checked against Pyreal 0.6.3, the newest.
 

@@ -826,6 +826,9 @@ function Z.start(Q, e, again, back)
 				Z.task = { monster = h.what, many = h.what }
 			end
 		end
+		if Z.task == nil and (e.hunts or "") ~= "" then
+			Z.task = { monster = e.hunts, many = e.hunts }
+		end
 		if Z.task ~= nil then
 			Z.task.monster = Z.real(Z.task.monster)
 			C.info("Lazy Mode: %s.", Z.first_words((Z.task.count ~= nil and (Z.task.count .. " ") or "") .. Z.task.many))

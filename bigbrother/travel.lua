@@ -49,10 +49,21 @@ local function reckon(p)
 		return ns, ew
 	end
 	local block = math.floor(p.cell / 0x10000)
+	-- (The Marketplace stands nowhere on the land. The Temple at Neftet has its landblock number, and by the place list the
+	-- Marketplace stood there: 31 Dec 07:50, a trip to Neftet went round by "/mp, Trade Depot, The Marketplace of Dereth".)
+	if block == R.MARKET then
+		return nil
+	end
 	local ok, dg = pcall(function() return require("stalk").dungeon_of(block) end)
 	if ok and dg then
 		return dg.ns, dg.ew
 	elseif ok and dg == false then
+		-- (A building stands on the land at its own landblock's spot; a dungeon the list lacks doesn't.)
+		local SK, x, y = require("stalk"), p.x or 0, p.y or 0
+		if p.cell % 0x10000 >= 0x100 and (x < 0 or x > 192 or y < 0 or y > 192
+			or SK.buildings ~= nil and not SK.is_building(block) and not require("world").house(p)) then
+			return nil
+		end
 		return ((block % 0x100) * 192 + (p.y or 0)) / UNIT - 101.95, (math.floor(block / 0x100) * 192 + (p.x or 0)) / UNIT - 101.95
 	end
 	return nil
@@ -96,6 +107,49 @@ end
 
 -- Seconds: to walk to a portal in the landblock you're in (any floor), and for a recall with the walk after it.
 local TO_PORTAL, MARKET_WALK, HOPS = 25, 45, 3
+-- The Facility Hub by the gem its quests' givers hand out (Facility Hub Portal Gem, used from the pack, over and over): first, before the Marketplace, the Town Network and its portal there. (1 Jan:
+-- "use the gem first when needing to travel to the facility hub and then fallback to the portal in the town network".)
+V.HUB_BLOCK, V.HUB_GEM = 0x8A02, "Facility Hub Portal Gem"
+V.HUB_AT = { cell = 0x8A020212, x = 58.64, y = -89.92, z = 6 }
+V.hub_failed = -1e9 -- (not tried again for five minutes once it didn't work)
+function V.hub_gem()
+	if os.clock() - V.hub_failed < 300 or (game.player.level or 1) < 10 or P.block(game.player.position) == V.HUB_BLOCK then
+		return nil
+	end
+	local ok, list = pcall(game.inventory.items)
+	for _, it in ipairs(ok and type(list) == "table" and list or {}) do
+		if it.name == V.HUB_GEM then
+			return it
+		end
+	end
+	return nil
+end
+-- To the Hub by it. In C.run. True once there; false and why (and the old way is taken).
+function V.by_hub_gem()
+	local it = V.hub_gem()
+	if it == nil then
+		return false, "no " .. V.HUB_GEM
+	end
+	C.info("Travel: using your %s.", V.HUB_GEM)
+	-- (Its cooldown is half a minute: used a moment ago, waited out.)
+	local wait = 31 - (os.clock() - (V.hub_used or -1e9))
+	if wait > 0 then
+		C.wait_for(function() return C.cancelled end, wait)
+	end
+	if C.cancelled then
+		return false, "cancelled"
+	end
+	local ok, why = C.recall(function() return pawait(act.use(it.id)) end, 20)
+	if C.cancelled then
+		return false, "cancelled"
+	elseif ok and P.block(game.player.position) == V.HUB_BLOCK then
+		V.hub_used = os.clock()
+		return true
+	end
+	V.hub_failed = os.clock()
+	C.say("Travel: the %s didn't take you there (%s); going by the Town Network.", V.HUB_GEM, tostring(ok and "it led elsewhere" or why))
+	return false, tostring(why)
+end
 -- The quickest chain of learned portals to `place`: from here, or from the Marketplace (/mp), and on through the
 -- portals where those lead (the Subway's, say), up to HOPS of them. Answers { chain = { portal, ... }, seconds },
 -- or nil.
@@ -113,6 +167,12 @@ function V.chain(place)
 	local mb = V.mansion_block()
 	if mb ~= nil and reach[mb] == nil then
 		reach[mb] = { s = RECALL + MARKET_WALK - TO_PORTAL, chain = {} }
+	end
+	-- (The Facility Hub by its gem, from wherever you are.)
+	if reach[V.HUB_BLOCK] == nil and V.hub_gem() ~= nil then
+		local p = game.player.position
+		local gem = { name = "your " .. V.HUB_GEM, gem = true, from = { cell = p.cell, x = p.x, y = p.y, z = p.z }, to = V.HUB_AT }
+		reach[V.HUB_BLOCK] = { s = RECALL + 5, chain = { gem } }
 	end
 	local ports = {}
 	for _, k in ipairs(P.list()) do
@@ -569,7 +629,8 @@ end)
 -- Abandoned Mine it went out by the Surface portal and ran for Arwic, and once into the Insatiable Vault, never by
 -- the Augmentation Realm's portal at all.)
 function V.journey_through(k, before)
-	if k.from == nil or k.from.cell == nil or nav == nil or nav.path_to == nil then
+	if k.from == nil or k.from.cell == nil or nav == nil or nav.path_to == nil or k.crowd then
+		-- (Another portal right beside it: never walked up to, only used, from its far side.)
 		return nil
 	end
 	local target = k.from
@@ -632,8 +693,53 @@ function V.landed_wrong(k)
 	local name = ok and type(d) == "table" and d.name or nil
 	return "you came out " .. (name and ("in " .. name) or "somewhere else") .. ", not where " .. k.name .. " leads (another portal took you, or it sent you there)"
 end
+-- Two portals all but in one place: to a spot on this one's side of the two, clear of both, to use it from there.
+function V.far_side(o, k)
+	local _, other = V.at_spot(k)
+	if other == nil or other.position == nil or o.position == nil then
+		return
+	end
+	local a, b = o.position, other.position
+	local dx, dy = a.x - b.x, a.y - b.y
+	local d = math.sqrt(dx * dx + dy * dy)
+	if d < 0.05 then
+		dx, dy, d = 1, 0, 1
+	end
+	local spot = { cell = a.cell, x = a.x + dx / d * 2.5, y = a.y + dy / d * 2.5, z = a.z }
+	local before = C.arrivals()
+	R.walk_to(function() return spot end, function() return C.teleporting(before) end, false, "Travel")
+end
+-- Whether you're by where portal `k` stands, to walk the rest: in its landblock, or within V.BY metres of it over the edge of
+-- the next one. (1 Jan 04:29: the Abandoned Shops' portal in sight up the hill, the landblock's edge between: "couldn't get to
+-- it", and elsewhere the same check recalled to the Marketplace from right beside a portal.)
+V.BY = 90
+function V.beside(k)
+	local here, at = game.player.position, k and k.from
+	if here == nil or here.cell == nil or at == nil or at.cell == nil then
+		return false
+	elseif P.block(here) == P.block(at) then
+		return true
+	end
+	local W, ST = require("world"), require("stalk")
+	local function on_land(p)
+		return p.cell % 0x10000 < 0x100 or ST.is_building(P.block(p)) or W.house(p)
+	end
+	if here.x == nil or at.x == nil or P.block(here) == R.MARKET or P.block(at) == R.MARKET or not on_land(here) or not on_land(at) then
+		return false
+	end
+	local function metres(p)
+		local b = P.block(p)
+		return math.floor(b / 256) * 192 + p.x, b % 256 * 192 + p.y
+	end
+	local ax, ay = metres(here)
+	local bx, by = metres(at)
+	return (ax - bx) ^ 2 + (ay - by) ^ 2 <= V.BY ^ 2
+end
 function V.learned(k)
-	if P.block(game.player.position) ~= P.block(k.from) then
+	if k.gem then
+		return V.by_hub_gem()
+	end
+	if not V.beside(k) then
 		local ok, where = V.recall_to(k)
 		-- (Said not to have gone, but landed there anyway, or landing: on from there, not another recall.)
 		if not ok then
@@ -663,6 +769,13 @@ function V.learned(k)
 				return o
 			end
 		end
+		-- (By the name the server has given it since.)
+		local new = P.other_name(k.name)
+		for _, o in ipairs(new ~= nil and game.world:find({ class = "Portal", name_contains = new, sort = "distance", limit = 20 }) or {}) do
+			if o.position ~= nil and P.same(o.position, k.from) then
+				return o
+			end
+		end
 		return nil
 	end
 	-- To where it stands, until it is in sight: a floor away it is not.
@@ -681,10 +794,13 @@ function V.learned(k)
 	if o == nil and not C.teleporting(before) then
 		return false, k.name .. " is not where it was"
 	end
+	if k.crowd and o ~= nil then
+		V.far_side(o, k)
+	end
 	P.entered = nil
 	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
 	local e = P.entered
-	if took and e ~= nil and not e.unsure and e.name ~= k.name then
+	if took and e ~= nil and not e.unsure and e.name ~= k.name and string.lower(P.short(e.name or "")) ~= string.lower(P.other_name(k.name) or "\1") then
 		-- Looked at as it went in: the wrong one. Learned: that portal reaches further than thought, and the way
 		-- in that led to it is marked, so the next try keeps clear and comes another way.
 		pcall(function()
@@ -730,10 +846,14 @@ end
 -- The learned portal best called `word` ("Graveyard"), or nil.
 function V.portal_called(word)
 	local want, best, rank = string.lower(word), nil, nil
+	local other = P.other_name(word)
 	for _, k in ipairs(P.list()) do
 		local short = string.lower(P.short(k.name))
 		local full = string.lower(k.name)
-		if string.find(short, want, 1, true) or string.find(full, want, 1, true) then
+		if other ~= nil and short == string.lower(other) then
+			-- (Under its other name.)
+			best, rank = k, 0
+		elseif string.find(short, want, 1, true) or string.find(full, want, 1, true) then
 			local n = (short == want or full == want) and 0 or #short
 			if rank == nil or n < rank then
 				best, rank = k, n
@@ -789,8 +909,64 @@ end
 -- Through a learned portal, going first to where it stands when that isn't the Marketplace (the Subway, say).
 -- Inside C.run. Answers true, or false and why.
 -- Taken by the wrong portal (one beside it), it goes back and tries again, up to three times.
+-- The portals standing where `k` should: the one of its name, and the nearest of another name within 5 m of it.
+function V.at_spot(k)
+	local named, other = nil, nil
+	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 60, sort = "distance", limit = 20 }) end)
+	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+		local p = o.position
+		if p ~= nil and P.block(p) == P.block(k.from) and (p.x - k.from.x) ^ 2 + (p.y - k.from.y) ^ 2 < 25 then
+			if string.lower(P.short(o.name)) == string.lower(P.short(k.name)) then
+				named = named or o
+			else
+				other = other or o
+			end
+		end
+	end
+	return named, other
+end
 function V.by_portal(k)
 	local why = nil
+	-- Known only from the game's own data, never seen here: looked at before it's walked into. (1 Jan 02:37: Conquest's
+	-- Treasure Vault stands where retail has the Abandoned Shops' portal. Walked onto the spot, it took him there, and then
+	-- by /mp and /ls in search of a door that was in the other dungeon.)
+	if k.unseen then
+		local function look()
+			local named, other = V.at_spot(k)
+			return V.beside(k) and (named ~= nil or other ~= nil and (other:distance() or 99) <= 12)
+		end
+		if not look() then
+			local went, w = V.to(k.from, look)
+			if C.cancelled then
+				return false, "cancelled"
+			elseif not went and not look() then
+				return false, "could not get to " .. k.name .. " (" .. tostring(w) .. ")"
+			end
+		end
+		local named, other = nil, nil
+		C.wait_for(function()
+			named, other = V.at_spot(k)
+			return named ~= nil or C.cancelled
+		end, 4)
+		-- (One of another name, not yet known to lead elsewhere: this server's name for it, perhaps. Once, and where it comes
+		-- out is looked at.)
+		local guess = named == nil and other ~= nil and k.to ~= nil and not V.elsewhere(other, P.block(k.to))
+		if guess then
+			named, other = other, nil
+		end
+		if named == nil then
+			nav.stop()
+			if other ~= nil then
+				return false, string.format("on this server the %s portal stands where %s should, and no %s is in sight", P.short(other.name), k.name, k.name), "other"
+			end
+			return false, "no " .. k.name .. " stands where the game's data has it", "other"
+		end
+		local p = named.position
+		k = { name = named.name, from = { cell = p.cell, x = p.x, y = p.y, z = p.z }, to = k.to, crowd = other ~= nil }
+		if guess then
+			return V.learned(k)
+		end
+	end
 	-- Already where it leaves you, or got there meanwhile (a recall of your own partway): nothing to take.
 	local landing = { name = k.name, from = k.from, to = V.landing_of(k) }
 	if V.at_landing(landing) then
@@ -798,13 +974,13 @@ function V.by_portal(k)
 		return true, "already there"
 	end
 	for try = 1, 3 do
-		if P.block(game.player.position) ~= P.block(k.from) and P.block(k.from) ~= R.MARKET then
+		if not V.beside(k) and P.block(k.from) ~= R.MARKET then
 			V.to(k.from, function()
 				if V.at_landing(landing) then
 					return true
 				end
 				local o = game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 30 })
-				return o ~= nil
+				return o ~= nil and V.beside(k)
 			end)
 			if C.cancelled then
 				return false, "cancelled"
@@ -828,13 +1004,22 @@ end
 
 -- Into the dungeon `dg` ({ name, at = its entrance }) whose inside is the landblock `block`: travels to the
 -- entrance, and through the portal standing there. Answers true once inside, or false and why.
-local function entrance_portal(dg)
+function V.elsewhere(o, block)
+	for _, l in ipairs(P.list()) do
+		if l.name == o.name and l.to ~= nil and l.to.cell ~= nil and l.to.cell % 0x10000 >= 0x100 and P.same(l.from, o.position) then
+			return P.block(l.to) ~= block
+		end
+	end
+	return false
+end
+local function entrance_portal(dg, block)
 	local best, best_d = nil, nil
 	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 60, sort = "distance", limit = 20 }) end)
 	for _, o in ipairs(ok and list or {}) do
 		if o.position ~= nil and P.block(o.position) == P.block(dg.at) then
 			local d = math.sqrt((o.position.x - dg.at.x) ^ 2 + (o.position.y - dg.at.y) ^ 2)
-			if d < 6 and (best_d == nil or d < best_d) then
+			-- (Not one learned to lead into another dungeon: this server's own, where the game's data has the entrance.)
+			if d < 6 and (best_d == nil or d < best_d) and not (block ~= nil and V.elsewhere(o, block)) then
 				best, best_d = o, d
 			end
 		end
@@ -844,7 +1029,6 @@ end
 -- The Facility Hub (its landblock) and the dungeons it has a portal of the dungeon's own name to, each dropping you
 -- right outside the entrance. Not yet taken, such a portal wasn't known: Tusker Lacuna's trip took the hub's
 -- Tusker Abode portal (learned, its drop the nearest known) and walked on from there.
-V.HUB_BLOCK = 0x8A02
 V.HUB_DUNGEONS = {}
 for _, n in ipairs({ "Tusker Abode", "Tusker Armory", "Tusker Barracks", "Tusker Burrow", "Tusker Cave", "Tusker Cavern",
 	"Tusker Habitat", "Tusker Holding", "Tusker Honeycombs", "Tusker Lacuna", "Tusker Lodge", "Tusker Pits",
@@ -930,19 +1114,32 @@ function V.deep(b)
 				return true
 			end
 			local function seen()
+				if not V.beside(k) then
+					return false
+				end
 				local ok, o = pcall(function() return game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 40 }) end)
-				return ok and o ~= nil and P.same(o.position, k.from)
+				if ok and o ~= nil and P.same(o.position, k.from) then
+					return true
+				end
+				local named, other = V.at_spot(k)
+				return named ~= nil or k.data and other ~= nil and (other:distance() or 99) <= 12
 			end
-			if P.block(game.player.position) ~= P.block(k.from) then
+			if not V.beside(k) then
 				local _, why = V.to(k.from, seen)
 				if C.cancelled then
 					return false, "cancelled"
-				elseif P.block(game.player.position) ~= P.block(k.from) then
-					failed, last = k, string.format("couldn't get to the %s portal (%s)", k.name, tostring(why))
+				elseif not V.beside(k) then
+					failed, last = k, string.format("couldn't get to %s (%s)", string.find(string.lower(k.name), "portal", 1, true) and k.name or "the " .. k.name .. " portal",
+						tostring(why or "the trip ended short of it"))
 					break
 				end
 			end
-			local took, why = V.learned(k)
+			local took, why
+			if k.data then
+				took, why = V.by_portal({ name = k.name, from = k.from, to = k.to, unseen = true })
+			else
+				took, why = V.learned(k)
+			end
 			if C.cancelled then
 				return false, "cancelled"
 			elseif not took then
@@ -962,7 +1159,7 @@ end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
 	-- The Facility Hub's portal of the dungeon's name first, where there is one (it drops you at the entrance).
-	if P.block(game.player.position) ~= block and entrance_portal(dg) == nil then
+	if P.block(game.player.position) ~= block and entrance_portal(dg, block) == nil then
 		pcall(V.by_hub, dg, block)
 		if C.cancelled then
 			return false, "cancelled"
@@ -976,8 +1173,8 @@ function V.into(dg, block)
 		if inside() then
 			return true
 		end
-		if entrance_portal(dg) == nil then
-			V.to(dg.at, function() return inside() or entrance_portal(dg) ~= nil end)
+		if entrance_portal(dg, block) == nil then
+			V.to(dg.at, function() return inside() or entrance_portal(dg, block) ~= nil end)
 			if C.cancelled then
 				return false, "cancelled"
 			end
@@ -985,7 +1182,7 @@ function V.into(dg, block)
 				return true
 			end
 		end
-		local o = entrance_portal(dg)
+		local o = entrance_portal(dg, block)
 		if o == nil then
 			return false, "couldn't find the portal at " .. dg.name .. "'s entrance"
 		end
@@ -1049,19 +1246,30 @@ function V.to(goal, stop)
 	-- Inside a dungeon (a stronghold, say) from outside it: to its entrance, through it, then on inside. (Planned
 	-- from outside, a spot within it is no place on the map, and the way there was a long walk to nowhere.)
 	local inside = place.cell ~= nil and place.cell % 0x10000 >= 0x100 and math.floor(place.cell / 0x10000) or nil
+	if inside == V.HUB_BLOCK and P.block(game.player.position) ~= inside and V.hub_gem() ~= nil then
+		V.by_hub_gem()
+		if C.cancelled then
+			return false, "cancelled"
+		end
+	end
 	-- (Never into a dungeon while already on the way into one: an entrance listed inside another dungeon that
 	-- led back to the same one sent a trip round and round, "going in by its entrance" each time.)
 	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside and V.entering == nil
 		and not require("stalk").is_building(inside) then
 		local ok, dg = pcall(function() return require("stalk").dungeon_of(inside) end)
 		local known = ok and type(dg) == "table" and dg.at ~= nil
+		-- (Its portal found somewhere else on this server than the place list has the entrance: by that one.)
+		local moved = known and require("world").moved_into(inside)
 		if known or require("world").chain_into(inside) ~= nil then
 			V.entering = known and dg.name or "a dungeon"
 			local good, went, why = true, false, nil
-			if known then
+			if moved then
+				good, went, why = pcall(V.deep, inside)
+			end
+			if good and not went and not C.cancelled and known then
 				good, went, why = pcall(V.into, dg, inside)
 			end
-			if good and not went and not C.cancelled and not (known and string.find(tostring(why), "refused", 1, true) ~= nil) then
+			if good and not went and not moved and not C.cancelled and not (known and string.find(tostring(why), "refused", 1, true) ~= nil) then
 				-- (No entrance in the place list, or it didn't get in by it: the portals known to lead there.)
 				local why1 = why
 				good, went, why = pcall(V.deep, inside)
@@ -1101,7 +1309,9 @@ function V.to_rest(goal, place, stop)
 	local tried, last, strays = {}, "no way there is known", 0
 	local stalled, raw_stalled = false, false
 	local replans = 0
-	for _ = 1, 10 do
+	local rounds = 0
+	while rounds < 10 do
+		rounds = rounds + 1
 		local replanned = false
 		if C.cancelled then
 			return false, "cancelled"
@@ -1123,12 +1333,12 @@ function V.to_rest(goal, place, stop)
 				return true
 			end
 		end
-		local share = math.min(0.5, (tonumber(C.S.fall_share) or 0) / 100)
+		local share = require("step").falls(place) or 0
 		-- (Planned as it will be walked: no recalls when the walk may use none. 30 Dec 05:26, the Forgotten One's head handed
 		-- in where the Desolation Beach portal lands: the plan was a recall and a minute's walk, the walk was told no
 		-- recalls, and it set off for another dungeon's portal.)
 		local function how()
-			return { max_fall_health_share = share > 0 and share or nil, recalls = not R.no_recall and true or false }
+			return { max_fall_health_share = share, recalls = not R.no_recall and true or false }
 		end
 		local ok, plan = pawait(nav.plan(place, how()))
 		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
@@ -1212,11 +1422,13 @@ function V.to_rest(goal, place, stop)
 			if replan then
 				replans = replans + 1
 				replanned = true
+				-- (A better way found is no failed try: it doesn't use one up.)
+				rounds = rounds - 1
 				there, raw = false, "replan"
 			elseif there then
 				return true
 			end
-			last = err
+			last = err or last
 			raw_stalled = raw == "stalled"
 			if C.arrivals() > arrivals and strays < 2 then
 				-- A portal on the way took the character: every way is open again.
@@ -1265,7 +1477,7 @@ function V.to_rest(goal, place, stop)
 				C.info("Travel: %s, then on foot (about %s).", V.chain_words(hub), hub.seconds < 90 and "a minute" or string.format("%d minutes", math.ceil(hub.seconds / 60)))
 				went = true
 				for i, k in ipairs(hub.chain) do
-					if i > 1 and P.block(game.player.position) ~= P.block(k.from) then
+					if i > 1 and not V.beside(k) then
 						went, why, raw = false, "the last portal didn't lead where " .. k.name .. " stands", "stray"
 						break
 					end
@@ -1286,7 +1498,10 @@ function V.to_rest(goal, place, stop)
 				return false, "cancelled"
 			elseif not went then
 				last = tostring(why)
-				if raw == "stray" and strays < 2 then
+				if type(hub) == "table" and hub.chain ~= nil and hub.chain[1] ~= nil and hub.chain[1].gem and P.block(game.player.position) ~= V.HUB_BLOCK then
+					-- (The gem didn't work: the learned portals again, without it.)
+					tried.chain = nil
+				elseif raw == "stray" and strays < 2 then
 					-- The same way again. (Marked by its key, "chain" for a chain of portals: cleared by the hub itself,
 					-- it never was, and a trip the Augmentation Realm's portal put in the Insatiable Vault went off by the
 					-- Town Network and your lifestone instead.)
@@ -1341,18 +1556,29 @@ end)
 
 -- The last few steps to the person of that name, when they are in sight.
 -- Answers a test for V.to's `stop`: the person named within reach.
+-- Metres to an object: the game's reading, or by where you both stand on one level, whichever is less.
+function V.off(o)
+	local ok, d = pcall(function() return o:distance() end)
+	d = ok and tonumber(d) or 99
+	local K = require("step")
+	local a, b = K.meters(game.player.position), o ~= nil and o.position ~= nil and K.meters(o.position) or nil
+	if a ~= nil and b ~= nil and math.abs((a.z or 0) - (b.z or 0)) < 3 then
+		d = math.min(d, math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2))
+	end
+	return d
+end
 function V.near(name, most)
 	return function()
 		local ok, o = pcall(C.person, name)
-		return ok and o ~= nil and (o:distance() or 99) <= (most or 3)
+		return ok and o ~= nil and V.off(o) <= (most or 3)
 	end
 end
 function V.up_to(name)
 	local o = C.person(name)
-	if o ~= nil and (o:distance() or 0) > 3 then
-		R.walk_to(function() return o.id end, function() return (o:distance() or 99) <= 3 end, false, "Travel")
+	if o ~= nil and V.off(o) > 3 then
+		R.walk_to(function() return o.id end, function() return V.off(o) <= 3 end, false, "Travel")
 	end
-	return o ~= nil and (o:distance() or 99) <= 5
+	return o ~= nil and V.off(o) <= 5
 end
 
 return V

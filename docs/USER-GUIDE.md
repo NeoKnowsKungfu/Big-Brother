@@ -28,7 +28,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.3 from Pyreal's GitHub
+3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.5 from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -45,7 +45,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.3 is the newest it has been checked against.
+- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.5 is the newest it has been checked against.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -655,6 +655,9 @@ you take there are learned like any portal, and trips use them (for example the 
 - **Scan Portals** reads every portal you walk past: walk past each one without touching it, on every floor,
   then press Stop Scan.
 - **Export Portals** writes them to a file to share.
+- **Export What's Moved** writes a small file of the portals and quest people Big Brother has seen somewhere else
+  than the original game has them. Nothing is sent by itself: pass the file to CyberChrist and it can be put right for
+  everyone through the live info, with no update to install.
 
 **Good to know**
 - A portal it has only scanned, which shows no coordinates, is used only when its name says the town it leads
@@ -682,19 +685,26 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   /myquests, and your timers update by themselves whenever the server sends a new list.
 - **Getting there:** **Go There** travels to the quest giver (exact spots for about 400 of them) or to the
   coordinates a step gives; a step that says "Talk to <someone>" before any coordinates goes to that person
-  first. Go There takes you to one step only: on a quest with a script, **Do It All** does every step.
+  first. Go There takes you to one step only: on a quest with a script, **Do It** does every step.
   Places walled in by mountains (the Graveyard) are entered by their portal. Where portals stand in a row (the
   Subway), Big Brother lines up so the straight way in passes no other, and checks which portal it went
   through: the wrong one, and it goes back and tries again. Every walk watches the way the character is really
   heading and stops short of a portal it isn't meant to take; one that took you anyway is kept further from
   after that, and the way into it isn't taken again. **Point the Arrow**, **Mark on Map** (map, radar and world), **Next Step**, and
   **Save This Spot** for steps nobody wrote down. **Clear Marks** takes the marks down.
-- **Guide Me:** for any quest, takes you to each step in turn, points the arrow and shows that step's
-  walkthrough. Do what the step asks, then **Next Step** (Alt+Shift+N). Press Guide Me again to stop.
-- **Do It (Lazy Mode):** runs a kill task by itself (167 of them): gets it from the giver, hunts where the
-  walkthrough says (or at a spot you saved) until the game counts it done, and hands it in.
-
-- **Do It All (Quest Script):** for a quest with a script, Big Brother does the whole thing: travels, talks to
+- **Guide Me:** for any quest, takes you to each of its steps in turn and says what to do there (chat, and the line
+  above the steps). Do it, and it goes on by itself once it can see it's done: they've talked to you, the item is in
+  your pack, it's handed in, the monster is dead. Else press **Next Step** (Alt+Shift+N). Press Guide Me again to
+  stop; it takes up where you left it (**Start Script Over**: from the first step). **Do It** does the steps for
+  you instead. A quest whose write-up gives no steps is guided by the places it names.
+- **Do It:** does the whole quest. A kill task is got from its giver, hunted until the game counts it done (where the
+  walkthrough says, or at a spot you saved) and handed in. Any other goes by its steps. Press it again to stop.
+  What's in your way is fought when it hurts you, holds you up or crowds you; what the quest asks you to kill is hunted.
+  **Fight everything on the way**, below the buttons, fights the rest too.
+- **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
+  as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
+  door that stops you has its key hunted, if you haven't it, and is opened.
+- **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
   again carries on from there; **Start Script Over** goes back to the first step. Scripted so far: Investigating
@@ -707,6 +717,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     actually holding you up (striking at you, even blows you evade, while the walk gets nowhere for 5 seconds),
     it fights just until the way is clear (20 seconds at most) and walks on. A fight ends as soon as Tank is idle
     or nothing it can see is left within reach.
+    A step you died on, or one that looks for something among monsters, is different: the way there is fought from
+    the edge in.
   - **Per daily:** at the bottom of Conquest > Dailies, select a daily and tick or untick **Fight everything on
     the way (the selected daily)**. Lazy Mode and Do All Ready use that daily's choice: for its quest script
     (the John Loop's scripts all follow the John Loop's choice) and for the walks of a kill task to its giver and
@@ -731,8 +743,12 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     lines each; see the top of that file.
 
 **Good to know**
+- **Do It on a quest nobody wrote steps for:** Big Brother works the steps out from the write-up and its world data,
+  does what it can, and hands you the rest: chat says **Your turn** and what to do. It goes on when you press
+  **Next Step**, or by itself when what comes next is in front of you. The line above the buttons says how many
+  steps it made and how many are yours. Quests that are a puzzle, need two teams, or need lockpicking still need
+  you. If one goes wrong, stop it with Cancel and send Collect Logs.
 - Big Brother hides the long /myquests list from your chat; Debug mode shows it.
-- Lazy Mode only runs kill tasks. Other quests are pointed to Guide Me.
 - Steps with no known place just show their walkthrough. Save This Spot fills the gap for next time, for all
   your characters on the world.
 - The walkthroughs are the wiki's, so they can be out of date or describe retail rather than Conquest.
@@ -831,6 +847,19 @@ Five tabs of their own:
     attributes, your trained defenses, your specialized skills, the seven wards). Wanted ones are looked for by the
     loot profile you make (Make Profile and Use It). Any Legendary cantrip you wear that Big Brother doesn't list
     yet is added to the list by itself.
+- **Quick loot file for a suit** (Gear Builder): choose what you're building, then **Make It and Use It**. The file picks up
+  only that.
+  - **A base suit** comes first: armor, clothing and jewelry with at least so many (2) of the Legendaries your build wants,
+    until every one is covered. **Count only those I don't wear yet** narrows it to what's missing.
+  - **A set suit** next: pieces of the set with so many (2) Legendaries of any kind, and workmanship no higher than you say
+    (lower tinkers better). It suggests a set by how you fight: Adept's for mages, Dexterous for archers, Hearty for melee
+    (Dedication from level 225). Choose any other, and a second one to go with it. Dedication comes from gems put on pieces
+    with no set, so for it those are picked up too.
+  - **Weapons for my build too**: your own kind of weapon, with a Legendary that's wanted or good on a weapon; for casters,
+    of so much damage bonus.
+  - **Also**: rares, Pyreal peas, essences, legendary keys, as you tick them.
+  Never Loot goes on top with no exceptions. **Want It** and **Don't Want It** change which Legendaries count. Each suit is a
+  file of its own name: pick between them on the Loot tab.
 - **Item Scan** (by Open Gear Builder): **Scan My Gear** lists everything you wear and carry, worn first: every
   cantrip by tier, the stats that matter (ratings, armor level, a caster's bonuses, set, Arcane Lore and wield
   needs), your loot profile's verdict and whether you can use it. Click a piece for all its numbers; **Save
@@ -963,9 +992,11 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   every Legendary quest it has a script for, one after another, skipping any still on its own timer: **Ninja
   Academy**, **Foundry of Izexi** and **Janthef's Release** so far. Your count towards 30 is the server's own
   (from Pyreal's quest list), told as it goes; at 30 it goes back to John for the reward. A quest that stops
-  part-way (a death, a door that won't open) stops the loop where you are: its step is in Quests, and Do It All
+  part-way (a death, a door that won't open) stops the loop where you are: its step is in Quests, and Do It
   there carries on from it. Lazy Mode again stops the loop.
-- **The Facility Hub** (Quests: pick Facility Hub Quests, then Do It All): the Hub's wardens each set a task once
+- **Facility Hub Portal Gem**: with one in your pack (some quest givers hand it out), every trip, loop and quest that
+  needs the Hub uses it first. Without it, or when it doesn't work, it's the Town Network's portal.
+- **The Facility Hub** (Quests: pick Facility Hub Quests, then Do It): the Hub's wardens each set a task once
   per character. Big Brother does every one it has a script for that you haven't done (the warden's own flag)
   and are the warden's level for: talks to the warden, goes, gets the piece he wants to see (and has it mended or
   traded where the task says), and shows it to him. Scripted: Mosswart Camp (Ice Tachi), Hunter's Leap (Lilitha's
@@ -973,7 +1004,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Forgotten (Mi Krau-Li's Jitte), Mountain Sewer (Ancient Arbalest), Suntik (Acid Axe), Banderling Camp (Quarter
   Staff of Fire), Skeleton Fort (Axe Head Helm), Castle of Baron Nuvillus (Crown of Bone) and Bellig Tower Base
   (Hammer of Lightning). The rest (Colier, Glenden Wood, Eastham, Dryreach and the others with keys, rescues or
-  several dungeons) are by hand for now. Each is also under Quests as its own script. Do It All again stops it.
+  several dungeons) are by hand for now. Each is also under Quests as its own script. Do It again stops it.
 - **Do All Ready** (beside Lazy Mode): every ready daily Lazy Mode can do by itself, one after another: those
   with a script, and kill tasks with their giver saved (Save Selected NPC) and a kill spot saved (Save Kill Spot
   Here). One Lazy Mode stops on (the giver refuses, hunting stops) is left and the next one done. Press it again
@@ -1068,6 +1099,12 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   step goes in by that dungeon's entrance (by the Facility Hub's portal of the dungeon's own name, which drops
   you right outside it), and never hunts in another one. If it ends up in the wrong place, it
   stops and says where it is and where it should be.
+- **Pits:** a drop is walked up to and hopped off gently, and a way without a fall is taken when there is one. After a jump down inside a dungeon, the way goes on from wherever you landed (the bridge in Tusker Abode's pit). At the
+  bottom of a pit, Big Brother jumps back up to the ledge or bridge the way goes on from, when your Jump skill reaches it.
+- **Out of the acid:** burned while standing still in acid, magma or poisoned air (buffing, waiting, casting), Big Brother walks
+  you back out the way you came, and what was going on goes on there. It doesn't go round pools on the way somewhere, and a
+  hand-to-hand fight is finished first while your health is above 60%. Settings > Extra Settings turns it off. With RynthAI
+  fighting, Pyreal's own Escape Acid and Lava does it.
 - Every fight Big Brother runs (quest steps, dailies, Lazy Mode bosses, loops, callouts, group bosses) is kept going the
   same way: hunting switched off or left paused partway is turned back on in about 3 seconds. It stays off when you press
   Stop Hunting, Stop Monitor or Cancel All, when Tank stops for a reason of its own (a full pack, no components), or when
@@ -1076,14 +1113,14 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   then where Big Brother has seen the monster in the game, then the game's own data. If a place can't be got to, up to
   two others its monsters are known at are tried.
 - **Getting there.** When Pyreal has no way planned inside a dungeon, Big Brother works one out over the dungeon's rooms:
-  doors are opened (with a key of yours when locked), ledges and pits taken as far as Settings' "Trips may jump down
+  doors are opened (with their own key when locked), ledges and pits taken as far as Settings' "Trips may jump down
   ledges that cost up to this much health" allows, and another way round tried when one is shut. What stopped it is said.
 - **Big Brother can do it** (the Quests tab's Show list): the quests with steps to run. Most were worked out from the
   wiki's walkthroughs and the game's data and say "not tried yet" until they have finished once for you; until then
   nothing runs them by itself. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
-  Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.
+  Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items, monsters and portals.
   Type a part of a name in **Find**, or choose **Mine** to see only what you've changed. Click one to open it.
   - **What you change is yours alone.** It stays on this PC, for all your characters on that world. It's never sent,
     never said in chat, and Collect Logs leaves it out. It's always used before anything else.
@@ -1097,7 +1134,17 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   - **My notes**: anything you like. Find looks in them too.
   - **Kill tasks**: every one you've had, how far along it is and who takes it in.
 
-  **Who and where** has four rows (a person, an item or a monster has one: where it is):
+  - **Write-up**: the quest's own.
+  - **Export for Everyone** writes what you changed of it (never your notes) to quest-fixes.txt in Big Brother's data
+    folder. Nothing is sent by itself: pass it to CyberChrist and it can be put right for everyone, with no new version.
+
+  **Everything that runs a quest goes by its page here**: Do It, Guide Me, Lazy Mode, loops, callouts and trips. Where
+  nobody wrote a quest's steps, Big Brother works them out from its write-up and they're shown here too. Change a
+  place or a step and that's what they all do from then on.
+
+  **Who and where** has four rows first (a person, an item, a monster or a portal has one: where it is), then a row
+  for everything else its steps go to: each portal, person, door, item and monster. Select one, stand at the spot and
+  press **Selected Row: Where I Stand** (by a portal or a door, its own place is taken):
   - **Quest giver** and **Hand in to**: click the NPC in the game and press **Selected NPC Gives It** or
     **Selected NPC Takes It In** (or type their name in the box, standing by them).
   - **Hunt**: stand where its monsters are and press **Hunt Here** (the monster's name in the box, or the
@@ -1165,13 +1212,17 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   **Not Done** takes the mark off one that wasn't really done.
   **False alarm**: called, but nobody starts it? Big Brother fights what's there and waits 3 minutes (yours to set), then
   goes back to where you were and hunts again if you were hunting. Called again after 30 seconds, it goes again.
+  **Answer during a loop or quest too** (off to start): a custom loop, a quest run by itself or a Lazy Mode task is paused
+  where it is, the callout done, and it goes on at the same step, also after a false alarm or a death. Cancel All during
+  the callout leaves it paused; Resume carries it on. Not while handing in at the Marketplace, coming back from a death,
+  or during the John Loop or Do All Ready. **Run It Now** pauses and carries on the same way, ticked or not.
   It doesn't answer a daily still on its timer, while you're dead or busy (a restock, a trip, another daily),
   or within 10 minutes of the last time; what it heard and did is listed under the callouts. Each daily's
   Fight everything on the way choice is used.
   **Uber Bellas** is a group's boss, so it's answered only when someone is calling a group ("LFM", "xp me", "need 2",
   "1 spot open"), not when it's only talked about. Big Brother first tells the caller "xp" and waits up to 90 seconds
   for the invite, while you hunt on; no invite, and nothing changes. In another fellowship already, it goes only with
-  **Leave my fellowship for it** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
+  **Leave my fellowship for a group boss** ticked. Then: to Ambassador Fehyin in Hebian-To, through the portal that opens by him
   (whoever leads hands in the Insatiable Eater Jaw; it waits up to 20 minutes), and in the arena it hunts, Sir Bellas
   first. His green warnings pop up at the top: what they ask of you is yours to do. After a
   death it heals, casts any buffs you lost (none with the Enduring Enchantment augmentation) and goes back in while the portal is open, as many times as **Group boss: go back in after
@@ -1203,7 +1254,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   whatever the loot file says (Loot > Always loot > Blank augmentation gems), and stops once the gem is in your
   pack.
 - **ConQUESTS guide:** Conquest's quests, bosses, hunting areas and Marketplace notes from the Conquest wiki, Conquest's
-  Discord and its players' notes, which you can edit and add to. **Do It (Lazy Mode)** runs a kill task entry straight from the guide. Hunting
+  Discord and its players' notes, which you can edit and add to. **Do It** runs a kill task entry straight from the guide. Hunting
   areas carry their October requirements, what they pay, what to fight with and whether they're UCM
   dungeons. **Getting started** has the way up, what to hold before enlightening, void damage over time,
   overpower, and opening a boss's body.
@@ -1337,7 +1388,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   Auto-Heal, Auto-Buff, Auto-Loot, Auto-Combat, Follow and Assist, the hunts) come first. While one is on,
   Tank's heals, buffs, looting or fights in that work are refused, and while Follow or a hunt is on, Big
   Brother's trips are too. Pyreal also turns Auto-Heal on with Auto-Buff, Auto-Loot or Auto-Combat and leaves
-  it on. Before Start Hunt, Start Monitor, a trip or Do It All, Big Brother finds the one in the way and says
+  it on. Before Start Hunt, Start Monitor, a trip or Do It, Big Brother finds the one in the way and says
   which, and turns it off. (Big Brother is in control: one in the way is turned off at once, and at login those
   left on from a RynthAI session are turned off while Tank is the engine.)
   While Tank runs, one turned on partway (the dashboard's Run starts Auto-Heal) is turned off and said. A

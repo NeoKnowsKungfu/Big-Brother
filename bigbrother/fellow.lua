@@ -62,7 +62,7 @@ C.on("chat.line", function(e)
 		return
 	end
 	for line in string.gmatch(t, "[^\r\n]+") do
-		if #F.lines < 120 then
+		if #F.lines < 120 and not require("progress").noise(e.kind, line) then
 			table.insert(F.lines, { string.sub(line, 1, 200) })
 		end
 	end

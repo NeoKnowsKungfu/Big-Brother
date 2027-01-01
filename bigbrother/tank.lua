@@ -426,6 +426,7 @@ for _, n in pairs(T.HELP) do
 	table.insert(names, n)
 end
 table.insert(names, "BBSlap")
+table.insert(names, "BBOwnHeal") -- (none from a Tank before 0.4.8)
 table.insert(names, "BBOwnRange") -- (none from a Tank before 0.4.4: then it isn't sent)
 table.insert(names, "BBCasterId") -- which staff, of several by one name (Use Selected Wand)
 T.values = {}

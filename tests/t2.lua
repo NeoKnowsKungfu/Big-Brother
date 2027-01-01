@@ -707,7 +707,7 @@ mf("ui.changed",{id="me_state",value="Fight"});ok(#mn("me_rules").rows==1 and mn
 fire("ui.closed",{window="metas"});LOG={};local w0=WIN.metas;pump(8);ok(WIN.metas==w0 and not has("SHOW metas"),"closed stays closed");click("meta_none");pump(5);ok(S.get("Meta")=="","none in use");start=rs;tabs.selected=oldtab;ok(#errs==0,"no errors "..tostring(errs[1])) end
 -- portals learned
 local of0=game.world.find;game.world.find=function(_,f) local o={};for _,x in ipairs(W) do if f.class and x.class==f.class and (not f.name or x.name==f.name) and (not x.at or x.at==AT) then o[#o+1]=x end end return o end
-local Po=require("portals");local PX;local cell={mp=0x57560200,crater=0xC6A90010,hunt=77,tn=0x00070100,ls=327685};ok(#Po.list()==0,"none yet (those the earlier tests walked by were recalls)")
+local Po=require("portals");do local sp=require("kb").shipped();ok(#sp.portals==4 and #Po.list()==4 and Po.list()[1].to~=nil,"what Conquest moved comes with Big Brother, for those who've had it a while too: "..#Po.list());SHIPPED_PORTALS=sp.portals;sp.portals={};Po.put_back({}) end;local PX;local cell={mp=0x57560200,crater=0xC6A90010,hunt=77,tn=0x00070100,ls=327685};ok(#Po.list()==0,"none yet (those the earlier tests walked by were recalls)")
 local function at(w) AT=w end;local ppos=ME.position;
 W[3]=O{id=71,name="Portal to Crater",class="Portal",at="mp2",position={cell=0x57560199,x=10,y=10,z=12},_d=2}
 local realme=getmetatable(ME) and getmetatable(ME).__index
@@ -863,6 +863,46 @@ local cnt=select(2,f:gsub("%[Gear%] Caster with a slayer",""));pump(8);fire("ui.
 do local g=store.character.bigbrother_gear;g.made={};store.character.bigbrother_gear=g end;LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(has("Mad-Gear.utl rebuilt"),"gear: one it made is rebuilt even when it forgot making it")
 WIN.gear.gb_file.value="Typed Name";LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(DISK["profiles/Typed Name.utl"] and S.get("LootProfile")=="Typed Name.utl","gear: the name as typed, unsent")
 DISK["profiles/Taken.utl"]="UTL\r\n1\r\n0\r\n";fire("ui.changed",{window="gear",id="gb_file",value="Taken"});LOG={};fire("ui.clicked",{window="gear",id="gb_make"});pump(10);ok(has("not made by the Gear Builder"),"gear: someone's file not written over")
+-- 1 Jan 05:47: only the best, and nothing else. The file made, and its rules tried on things, first match as the game does.
+do local X=require("loot");local Cc=require("core");pump(10);local on0=Cc.S.never_need;local nc=X.never.cantrips;local okn=X.known;X.known=function() return true end;X.never={cantrips={["Deception"]=true,["Healing"]=true},weapons={},names="Lorica"}
+local tv=Cc.tank and Cc.tank.version;fire("ui.changed",{window="gear",id="gs_set",value="Adept's"});LOG={};fire("ui.clicked",{window="gear",id="gs_make"});pump(14);local f=DISK["profiles/Mad-Base-Adepts.utl"];ok(f and S.get("LootProfile")=="Mad-Base-Adepts.utl" and not f:find("\r\nTwo\r\n",1,true) and not f:find("[Gear] Caster with a slayer",1,true),"strict: made, in use, nothing of the old file in it: "..tostring(f and #f).." "..tostring(has("Mad-Base-Adepts")));ok(Cc.S.never_need==0,"strict: never is never")
+local rs=GB.strict_rules();ok(type(rs)=="table" and rs[1].name=="[BB] Never: names with" and rs[#rs].name:find("[Gear] Caster",1,true)==1,"strict: never first, casters last")
+local function it(name,class,spells,ints,floats,work) local i={[158]=0,[109]=100};for k,v in pairs(ints or {}) do i[k]=v end;return {name=name,class=class,spells=spells,ints=i,floats=floats or {},work=work} end
+local function verdict(x) for _,r in ipairs(rs) do local all=true;for _,q in ipairs(r.reqs) do all=all and GB.meets(q,x) end;if all then return r.action==0 and "left" or "kept",r.name end end;return "left","no rule" end
+local function is(want,x,why) local v,by=verdict(x);ok(v==want,"strict: "..why..": "..v.." ("..by..")") end
+local L=function(...) local t={};for i,w in ipairs({...}) do t[i]="Legendary "..w end;return t end
+is("left",it("Greaves","Armor",L("Focus")),"one wanted Legendary")
+is("kept",it("Greaves","Armor",L("Focus","Void Magic Aptitude")),"two wanted")
+is("kept",it("Ring","Jewelry",L("Focus","Acid Ward")),"two wanted, jewelry")
+is("left",it("Ring","Jewelry",L("Focus","Fealty")),"one wanted, one not")
+is("left",it("Greaves","Armor",L("Focus","Void Magic Aptitude","Deception Prowess")),"two wanted and a Never Loot one: never")
+is("left",it("Lorica Helm","Armor",L("Focus","Void Magic Aptitude")),"two wanted, a Never Loot name")
+is("kept",it("Adept Coat","Armor",L("Fealty","Leadership"),{[265]=14},nil,9),"Adept's, two of any, workmanship 9")
+is("left",it("Adept Coat","Armor",L("Fealty","Leadership"),{[265]=14},nil,10),"Adept's, workmanship 10")
+is("left",it("Adept Coat","Armor",L("Fealty"),{[265]=14},nil,5),"Adept's with one")
+is("left",it("Wise Coat","Armor",L("Fealty","Leadership"),{[265]=21},nil,5),"another set, two not wanted")
+is("left",it("Coat","Armor",{},{[370]=2,[374]=2,[28]=700}),"ratings and armor level alone")
+local void={[45]=1024,[159]=43,[160]=300,[158]=2}
+is("kept",it("Nether Staff","WandStaffOrb",L("Defender"),void,{[152]=1.16}),"a 16% nether caster with Defender")
+is("left",it("Nether Staff","WandStaffOrb",{"Epic Defender"},void,{[152]=1.18}),"18%, no Legendary")
+is("left",it("Nether Staff","WandStaffOrb",L("Defender"),void,{[152]=1.09}),"9% with Defender")
+is("kept",it("Nether Staff","WandStaffOrb",L("Spirit Thirst"),void,{[152]=1.10}),"10% and Legendary Spirit Thirst: 17%")
+is("left",it("Nether Staff","WandStaffOrb",L("Fealty"),void,{[152]=1.18}),"18% with one of no use")
+is("kept",it("Pyreal Pea","SpellComponent",{}),"Pyreal peas");is("left",it("Skeleton Essence (180)","Misc",{}),"essences, not ticked")
+is("kept",it("Hieroglyph","Gem",{},{[218103850]=100686604}),"rares")
+fire("ui.changed",{window="gear",id="gs_min",value=3});fire("ui.changed",{window="gear",id="gs_k_legkey",value=true});rs=GB.strict_rules();is("left",it("Greaves","Armor",L("Focus","Void Magic Aptitude")),"asked for three: two is left");is("kept",it("Durable Legendary Key","Key",{}),"legendary keys, ticked");fire("ui.changed",{window="gear",id="gs_min",value=2})
+-- Any build: a base suit, another set, melee, and a file each.
+local plan=function(id) fire("ui.changed",{window="gear",id="gs_plan",value=GB.plan_words(id)});rs=GB.strict_rules() end
+plan("base");ok(WIN.gear.gs_file.value=="Mad-Base","suit: its own file name: "..tostring(WIN.gear.gs_file.value));is("left",it("Adept Coat","Armor",L("Fealty","Leadership"),{[265]=14},nil,5),"a base suit: a set piece without two wanted");is("kept",it("Greaves","Armor",L("Focus","Void Magic Aptitude"),nil,nil,10),"a base suit: two wanted")
+plan("set");fire("ui.changed",{window="gear",id="gs_settwo",value="Defender's"});rs=GB.strict_rules();ok(WIN.gear.gs_file.value=="Mad-Adepts","suit: the set's file name");is("left",it("Greaves","Armor",L("Focus","Void Magic Aptitude")),"a set suit: no set");is("kept",it("Coat","Armor",L("Fealty","Leadership"),{[265]=16},nil,5),"a set suit: the second set")
+LOG={};fire("ui.clicked",{window="gear",id="gs_make"});pump(14);ok(DISK["profiles/Mad-Adepts.utl"] and DISK["profiles/Mad-Base-Adepts.utl"] and S.get("LootProfile")=="Mad-Adepts.utl","suit: a file each, both kept")
+local fc,lv=GB.char.fight,GB.char.level;GB.char.fight={name="Heavy Weapons",id=44,role="melee",value=500};GB.char.level=180;GB.strict().set=nil;ok(select(2,GB.strict())==19,"melee: Hearty to start");GB.char.level=290;ok(select(2,GB.strict())==30,"melee, 225 and up: Dedication");fire("ui.changed",{window="gear",id="gs_settwo",value="No other set"});rs=GB.strict_rules()
+is("kept",it("Greaves","Armor",L("Acid Ward","Flame Ward"),{[265]=0},nil,7),"Dedication: a piece with no set for its gem");is("left",it("Greaves","Armor",L("Acid Ward","Flame Ward"),{[265]=14},nil,7),"Dedication: not one of another set");is("kept",it("Axe","MeleeWeapon",L("Blood Thirst"),{[159]=44,[160]=400,[158]=2}),"melee: its own weapon with Blood Thirst");is("left",it("Nether Staff","WandStaffOrb",L("Spirit Thirst"),void,{[152]=1.18}),"melee: no casters")
+fire("ui.changed",{window="gear",id="gs_weapons",value=false});rs=GB.strict_rules();is("left",it("Axe","MeleeWeapon",L("Blood Thirst"),{[159]=44,[160]=400,[158]=2}),"weapons off");fire("ui.changed",{window="gear",id="gs_weapons",value=true});GB.char.fight,GB.char.level=fc,lv
+fire("ui.changed",{window="gear",id="gs_missing",value=true});local nm=GB.strict_counts();local has1=false;for _,x in ipairs(nm) do has1=has1 or x=="Void Magic" end;ok(not has1 and #nm>0,"only what isn't worn yet: Void Magic is worn");fire("ui.changed",{window="gear",id="gs_missing",value=false});plan("both")
+-- Never Loot by itself: how many others save it.
+Cc.S.never_need=1;ok(#X.never_sets({cantrips=true})[1].rules==2,"never: one other saves it, as it was");Cc.S.never_need=0;local r0=X.never_sets({cantrips=true})[1].rules;ok(#r0==1 and r0[1].action==0,"never: 0, no exceptions");Cc.S.never_need=2;ok(X.never_sets({cantrips=true})[1].rules[1].reqs[2][1]==9,"never: two others")
+Cc.S.never_need=on0;X.known=okn;X.never={cantrips=nc,weapons={},names=""} end
 ME.skills[1].id=43;ME.skills[5].id=6;ME.skills[3].id=14;ME.attributes={{id=1,name="strength",base=100,current=150},{id=5,name="focus",base=200,current=250}};local opi=game.player_int;game.player_int=function(k) if k==188 then return 1 end end
 AP2[901]={ints={[158]=1,[159]=43,[160]=550,[270]=7,[271]=0,[272]=180,[109]=400,[110]=5,[188]=3,[115]=280,[176]=7,[171]=4,[273]=3,[274]=1,[275]=140},floats={},spells={}};local osel=game.selection;game.selection=function() return {id=901,name="Big Wand"} end
 fire("ui.clicked",{window="gear",id="gb_read"});pump(3);fire("ui.clicked",{window="gear",id="gb_check_btn"});pump(3);local CK=G.gb_check.rows;local function ck(w) for _,r in ipairs(CK) do if r[2]==w then return r end end end
@@ -1159,11 +1199,12 @@ for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;LOG={};click("
 C.S.items.taper.on=true;C.S.items.taper.low=10;C.S.items.taper.target=3000;INV["Prismatic Taper"]=2000;ok(#R2.needed(nil,nil,true)==1 and #R2.needed(nil,nil,false)==0,"Restock Now fills to target; the automatic trip waits for Low") end
 do local RQ=require("retail");local Zm=require("lazy");files.package=function(p) return slurp(dir.."/"..p) end
 local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});local row;for _=1,8 do pump(5);for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;if row then break end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
-ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_lazy");ok(has("only does kill tasks") and not Zm.on,"Lazy Mode refuses a quest that isn't a kill task")
-click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
+ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_do");pump(3);ok(not Zm.on and require("qscript").running=="Defeat Hoshino Kei","Do It on a quest that isn't a kill task: its steps, one after another");click("rq_do");ok(has("Stopping Defeat Hoshino Kei"),"pressed again: stopped");C.cancel();pump(20);require("qscript").start_over("Defeat Hoshino Kei")
+-- (A quest with no steps to go by: by the places its walkthrough names.)
+local ogs=require("maker").guide_script;require("maker").guide_script=function() return nil,"no steps" end;click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
 CMD("next");pump(2);ok(N("rq_mode").text:find("step 2 of",1,true),"Next Step goes on to step 2, even without a place");C.cancel();pump(3)
-local n=#N("rq_steps").rows;for _=3,n do CMD("next");pump(1);C.cancel();pump(2) end;LOG={};CMD("next");ok(has("that was the last step") and N("rq_mode").text=="","Guide Me ends after the last step")
-ok(pick("Floeshark Kill Task"),"picked a kill task");LOG={};click("rq_lazy");pump(2);ok(Zm.on and Zm.key and Zm.key:find("^retail:"),"Lazy Mode runs a retail kill task: "..tostring(Zm.key));Zm.stop();C.cancel();pump(5);N("tabs").selected=1 end
+local n=#N("rq_steps").rows;for _=3,n do CMD("next");pump(1);C.cancel();pump(2) end;LOG={};CMD("next");ok(has("that was the last step") and N("rq_mode").text=="","Guide Me ends after the last step");require("maker").guide_script=ogs
+ok(pick("Floeshark Kill Task"),"picked a kill task");ok(N("rq_script_words").text:find("A kill task",1,true),"said what Do It will do: "..N("rq_script_words").text);do local WH=require("where");local q=RQ.picked;local CO=require("callouts");local e0=CO.quest_entry(q);local jk="quest:"..q.title;WH.set_role(jk,"hunt",{at={cell=0x11110022,x=5,y=6,z=7},what="Floeshark"});WH.set_role(jk,"giver",{name="Zed the Giver",at={cell=0x22220022,x=1,y=2,z=3}});WH.set_role(jk,"turnin",{name="Zoe the Taker",at={cell=0x33330022,x=1,y=2,z=3}});local e=CO.quest_entry(q);ok(e.spot.cell==0x11110022 and e.npc.cell==0x22220022 and e.person=="Zed the Giver" and Zm.hand_entry(e).npc.cell==0x33330022 and e.hunts=="Floeshark","a kill task goes by its Knowledge Base page");for _,r in ipairs(WH.ROLES) do WH.clear_role(jk,r) end;require("qscript").clear_spots("Floeshark");WH.forget_person("Zed the Giver");WH.forget_person("Zoe the Taker");local e1=CO.quest_entry(q);ok(e1.person==e0.person and e1.npc~=nil,"cleared: Big Brother's again") end;LOG={};click("rq_do");pump(2);ok(Zm.on and Zm.key and Zm.key:find("^retail:"),"Do It runs a retail kill task by its count: "..tostring(Zm.key));Zm.stop();C.cancel();pump(5);N("tabs").selected=1 end
 do local Zm=require("lazy");pump(12);N("tabs").selected=11;pump(12);LOG={};fire("ui.selected",{id="guide",rows={1}});pump(2);click("guide_lazy");pump(2);ok(has("Lazy Mode on for"),"Do It (Lazy Mode) on a ConQUESTS entry");Zm.stop();C.cancel();pump(5) end
 do local R3=require("restock");C.S.bank_auto=false;C.S.restock_ask=true;C.S.restock_auto=true;for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;C.S.items.taper.on=true;C.S.items.taper.low=500;C.S.items.taper.target=1000;INV["Prismatic Taper"]=10
 R3.reset();R3.asked_at=nil;AT="hunt";LOG={};CMD("hunt start");pump(130);ok(has("Restock due: low on Prismatic Taper") and not has("CMD /mp") and C.job==nil,"asks before a trip instead of going: "..tostring(C.hunting()).." "..table.concat(LOG," | "):sub(1,400))
@@ -3072,7 +3113,7 @@ WH.set_role("daily:edric","hunt",{at={cell=0xAB120078,x=1,y=1,z=1},what="Bronze 
 LVk.data=old;KB.touch()
 -- Collect Logs: how many places are yours, not where.
 C.S.my_spots={["cow"]={{cell=0xAB12DEAD,x=1,y=2,z=3}}};ok(KB.is_mine({kind="monster",name="Cow"}),"kb: a monster's spots")
-do local ow,txt=files.save_data,nil;files.save_data=function(n,t) txt=t;return true end;C.spawn("rep",function() pcall(require("report").collect) end);pump(60);files.save_data=ow
+do local ow,txt=files.save_data,nil;files.save_data=function(n,t) if txt==nil or #t>#txt then txt=t end;return true end;C.spawn("rep",function() pcall(require("report").collect) end);pump(60);files.save_data=ow
 ok(txt~=nil and txt:find("my_spots = 1 of the player's own",1,true) and not txt:find("barn",1,true) and not txt:lower():find("ab12dead",1,true) and not txt:find("Farmer Jane",1,true),"kb: Collect Logs has none of your places, steps or notes "..tostring(txt and #txt)) end
 C.S.my_spots,C.S.qs_at=osp,oqs;POS=nil;WWk.words="";WWk.job=nil;fire("ui.closed",{window="where"});SEL=nil end
 for _,k in ipairs({"kill_first","task_names","ess_capped"}) do local f=false;for _,x in ipairs(C.KEPT) do f=f or x==k end;ok(f,"kept from one login to the next: "..k) end
@@ -4190,6 +4231,39 @@ Wy.forget();doors[1].open=false;pack={};POS=P0(0,0);log={};r=run(function() retu
 -- The first way shut: the longer way round is taken.
 Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77},{a=2,b=4,at=P0(30,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3,drop=12,one_way=true}},doors={O{id=77,name="Iron Door",_d=2,open=false,locked=true}},comp=function(i) return i==2 and 3 or i==4 and 2 or 1 end};doors[1].position=P0(10,0)
 r=run(function() return Wy.past(P0(-40,-12),function() return POS.x<=-38 end) end,90);ok(r[1]==true,"one way locked: the other way round is found: "..table.concat(log,","))
+-- 31 Dec 06:08, Tusker Abode: jumped down to the bridge, as it should, then off the bridge to the pit's bottom: it had
+-- landed past the level it was going to, took the jump for one that hadn't worked, and jumped again.
+do local BR={R0(1,0,0),R0(2,20,0),{id=3,cells={0x09990131},size=1},{id=4,cells={0x09990132},middle={cell=0x09990132,x=40,y=0,z=-12},size=9},{id=5,cells={0x09990133},middle={cell=0x09990133,x=40,y=0,z=-18},size=50},{id=6,cells={0x09990134},middle={cell=0x09990134,x=60,y=0,z=-12},size=50},{id=7,cells={0x09990135},middle={cell=0x09990135,x=20,y=0,z=-18},size=50}}
+ local function W() return {{a=1,b=2,at=P0(10,0),width=3},{a=2,b=3,at=P0(30,0),width=3,blocked=true},{a=3,b=4,at={cell=0x09990132,x=40,y=0,z=-6},width=9,blocked=true},{a=4,b=5,at={cell=0x09990133,x=40,y=0,z=-12.1},width=9,blocked=true},{a=4,b=6,at={cell=0x09990134,x=50,y=0,z=-12},width=3},{a=5,b=7,at={cell=0x09990135,x=30,y=0,z=-17},width=3,blocked=true}} end
+ local function to(i) local q=BR[i].middle;POS={cell=q.cell,x=q.x,y=0,z=q.z} end
+ local om,oj,ow,osk=nav.motion,nav.jump,require("step").walk,ME.skills;local bottoms,can=0,true;local function here() local c=POS.cell;for i,q in ipairs(BR) do if q.cells[1]==c then return i end end end
+ local function off() local h=here();if h==2 then to(4);log[#log+1]="bridge" elseif h==4 then to(5);bottoms=bottoms+1;log[#log+1]="bottom" end end
+ nav.motion=function() return P(1.5,function() log[#log+1]="run";off();return true end) end
+ nav.jump=function(o) return P(.3,function() log[#log+1]="jump";if here()==5 then if can and (o.ms or 0)>=700 then to(4);log[#log+1]="up" end else off() end;return true end) end
+ local C2={[1]=1,[2]=1,[4]=2,[6]=2,[5]=3,[7]=4};local function abode() Wy.forget();world{rooms=BR,ways=W(),comp=function(i) return C2[i] end};BR[1].middle,BR[2].middle=P0(0,0),P0(20,0) end
+ require("step").walk=function(t) task.sleep(500);local a,b=here(),nil;for i,q in ipairs(BR) do if q.middle and math.abs(q.middle.x-t.x)<=10 and math.abs(q.middle.z-t.z)<3 then b=i end end;if a and b and C2[a]==C2[b] then to(b);log[#log+1]="walk "..b;return true end;return false,"no_path" end
+ nav.plan=function(t) return P(.05,function() local a,b=here(),nil;for i,q in ipairs(BR) do if q.middle and math.abs(q.middle.x-t.x)<=10 and math.abs(q.middle.z-t.z)<3 then b=i end end;if a and b and C2[a]==C2[b] then return true,{seconds=5,legs={}} end;return false,"no_path" end) end
+ local goal=BR[6].middle;local function at_goal() return here()==6 end
+ abode();r=run(function() return Wy.past(goal,at_goal) end,120);ok(r[1]==true and bottoms==0,"bridge: down to the bridge, once, and along it to where it goes (to the bottom "..bottoms.." times): "..table.concat(log,","))
+ -- At the bottom all the same: jumped back up onto the bridge, as a player does, not pushed at every doorway first.
+ ME.skills={{name="Jump",current=600}};abode();to(5);bottoms=0;local t0=now;r=run(function() local a=Wy.past(goal,at_goal);t0=now-t0;return a end,120)
+ ok(r[1]==true and table.concat(log,","):find("up",1,true) and t0<30,"bridge: at the bottom: jumped back up and on ("..t0.." s): "..table.concat(log,","))
+ -- A jump that can't be made (too low a skill): not tried; one that doesn't come off: given up, not for ever.
+ ME.skills={{name="Jump",current=50}};abode();to(5);r=run(function() return Wy.past(goal,at_goal) end,300);ok(r.done and r[1]==false and not table.concat(log,","):find("up",1,true),"bridge: too high for your Jump: not up: "..tostring(r[2]))
+ ME.skills={{name="Jump",current=600}};can=false;abode();to(5);t0=now;r=run(function() local a,b=Wy.past(goal,at_goal);t0=now-t0;return a,b end,400);local j=0;for _,l in ipairs(log) do if l=="jump" then j=j+1 end end;ok(r.done and r[1]==false and j<=16,"bridge: no jump gets up: given up after "..j.." jumps, "..t0.." s: "..tostring(r[2]))
+ -- 31 Dec 06:39: at a run, or with a strong jump, the pit is cleared altogether; it takes a small hop at a walk.
+ do local held;can=true;nav.motion=function(_,_,o) return P(.6,function() return true end) end
+  nav.jump=function(o) return P(.3,function() log[#log+1]="jump "..tostring(o.ms)..(o.walk and " walk" or " run");if here()==2 and o.walk and o.ms<=300 then to(4) end;return true end) end
+  ME.skills={{name="Jump",current=300}};abode();r=run(function() return Wy.past(goal,at_goal) end,120);ok(r[1]==true,"bridge: hopped off its edge at a walk: "..table.concat(log,","))
+  -- Not passed, and come back in: tried again, not left out for ten minutes.
+  local works=false;nav.jump=function(o) return P(.3,function() log[#log+1]="jump";if works and here()==2 and o.walk then to(4) end;return true end) end
+  abode();r=run(function() return Wy.past(goal,at_goal) end,200);ok(r.done and r[1]==false,"bridge: the pit not passed");works=true;to(1);log={}
+  r=run(function() return Wy.past(goal,at_goal) end,200);ok(r[1]==true,"bridge: asked again, the pit is tried again: "..tostring(r[2]).." "..table.concat(log,","))
+  ok(#Wy.notes>0 and table.concat(Wy.notes,"\n"):find("blocked opening",1,true) and table.concat(Wy.notes,"\n"):find("hop: ",1,true),"bridge: noted for Collect Logs: "..tostring(Wy.notes[#Wy.notes])) end
+ -- A way without a fall is taken over one with.
+ do local pl=nav.plan;local asked={};nav.plan=function(t,o) asked[#asked+1]=o.max_fall_health_share;return P(.05,function() return true,{seconds=1,legs={}} end) end;local a;task.spawn(function() a=require("step").falls(goal) end);pump(2);nav.plan=function(t,o) return P(.05,function() return false,"no_path" end) end;local b;task.spawn(function() b=require("step").falls(goal) end);pump(2);nav.plan=pl;ok(a==0 and asked[1]==0 and b==0.3,"falls: none when there's a way without: "..tostring(a)..", else as set: "..tostring(b)) end
+ nav.motion,nav.jump,require("step").walk,ME.skills=om,oj,ow,osk;nav.plan=nil
+ nav.plan=function(t) return P(.05,function() local a,b=room_at(POS.x,POS.z),room_at(t.x,t.z);if a and b and comp(a)==comp(b) then return true,{seconds=5,legs={}} end;return false,"no_path" end) end end
 -- A body somewhere in a dungeon, nobody knows where (28 Dec, FO down): room by room, nearest first, till it's in sight; none: all looked in, and said.
 Wy.forget();local MANY={rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,0),R0(5,40,0),R0(6,60,0)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3},{a=2,b=5,at=P0(30,0),width=3},{a=5,b=6,at=P0(50,0),width=3}},comp=function() return 1 end}
 world(MANY);r=run(function() return Wy.search(function() return POS.x>=55 end) end,60);ok(r[1]==true and POS.x==60,"search: found in the far room: "..table.concat(log,","))
@@ -4936,5 +5010,389 @@ local st=sc.steps[3];local f=go(st);ok(not f() and ran==0,"curator alive: waited
 alive=false;body={id=9,name="Corpse of Curator of Torment",class="Corpse",distance=function() return 20 end};pump(12);ok(ran>=1,"curator dead: then in for his body")
 pump(200);body=nil;alive=true;ran=0;f=go(st);alive=false;pump(40);local d,a,w=f();ok(d and a==false and ran==0 and out>=1 and tostring(w):find("no body"),"curator gone without a body: out, and said: "..tostring(w))
 QS.dash=false;game.world.find,QS.monster_like,QS.in_dungeon,QS.in_pack,QS.loot_spot,QS.DASH_WAIT,C.recall,C.run=of,om,oin,og,ow_,op2,orec,orun;C.S.callouts=oc end
+-- 31 Dec 04:31: the bank's answer and nothing of the fight around it; the lines as his logs have them.
+do local PX=require("progress");local function say(k,t) fire("chat.line",{kind=k,text=t}) end
+local function fight() say("combat_enemy","Hell Bovine blisters your lower leg for 4 points of acid damage!");say("combat","You receive 33 points of periodic healing.");say("magic","Surge of Regeneration has expired.");say("spellcasting",'You say, "Malar Zhapaj"');say("default","You've banked 3 Luminance.");say("default","Hell Bovine is dessicated by your attack!");say("default","Stella is now level 212!");say("default","You have killed 12 Hell Bovines! You must kill 100 to complete your task.");say("error","You're too busy!");say("27",'[General] Bob says, "Luminance: 5"') end
+local ocmd=PX.run;pump(12);PX.values={}
+PX.run("/b b");fight();for _,x in ipairs{"[BANK] Your balances:","[BANK] Pyreals: 179,773,554","[BANK] Luminance: 3,477,246","[BANK] Daily Transfer: 0 / 8,040,000 (+40,000 enlightenment)","[BANK] Event Tokens [Dragon Coins] (non-transferable): 1"} do say("system",x);fight() end;say("system","No pyreals found to deposit")
+local L=PX.lines;local n0=0;for _,r in ipairs(L) do if r[1]=="Pyreals" and r[2]=="179,773,554" then n0=1 end end
+local all="";for _,r in ipairs(L) do all=all..r[1].."="..r[2].."; " end
+ok(n0==1 and not all:find("Bovine") and not all:find("Zhapaj") and not all:find("Stella") and not all:find("deposit") and all:find("Luminance=3,477,246",1,true) and all:find("Daily Transfer=0 / 8,040,000 (+40,000 enlightenment)",1,true) and all:find("Event Tokens [Dragon Coins] (non-transferable)=1",1,true),"bank: only its answer: "..all)
+ok(PX.values.Luminance=="3,477,246","bank: the figure at the top is the bank's, not a kill's or a player's: "..tostring(PX.values.Luminance));pump(12);ok(PX.status:find("^Balance, ") ~=nil,"bank: which button, and when: "..PX.status)
+PX.run("/b d");fight();for _,x in ipairs{"No pyreals found to deposit","Deposited 12,500,000 pyreals worth of trade notes","No Dragon Coins found to deposit","Deposited 30 Conquest Coins","Deposited all Pyreals, Trade Notes, Peas, Luminance, Conquest Coins, Soul Fragments, Event Tokens, and Keys!"} do say("system",x) end
+ok(#PX.lines==2 and PX.lines[1][1]:find("12,500,000") and PX.lines[2][1]=="Deposited 30 Conquest Coins","deposit: what went in: "..#PX.lines);pump(12)
+PX.run("/b d");say("system","No pyreals found to deposit");say("system","No Conquest Coins found to deposit");pump(12);ok(#PX.lines==1 and PX.lines[1][1]:find("Nothing to deposit"),"deposit: nothing: said once")
+PX.run("/b d");say("system","Cannot deposit while busy. Complete your movement and try again!");ok(#PX.lines==1 and PX.lines[1][1]:find("busy"),"deposit: refused: why");pump(12)
+PX.run("/augs");fight();say("default","Advanced Augmentation Levels:");say("default","Creature: 14\nItem: 3");fight();ok(#PX.lines==3 and PX.lines[2][1]=="Creature" and PX.lines[2][2]=="14","augs: headings and figures: "..#PX.lines);pump(12)
+PX.run("/top enl");fight();pump(12);ok(#PX.lines==0 and PX.status:find("said nothing back"),"no answer: said so") end
+-- 31 Dec 04:57: Books called in the middle of a tusk loop: with the toggle on the loop is paused, the callout done, and
+-- the loop carried on at the same step, with no Resume to press.
+do local CO,L,QS,AS,Dx,Zx=require("callouts"),require("loops"),require("qscript"),require("aside"),require("death"),require("lazy")
+local sv={C.S.callouts,C.S.loops,QS.find,QS.DO.tlong,CO.go_back,CO.script,QS.back_at,L.HANDLE,Dx.make_ready,QS.DO.tcall,L.home_of}
+C.S.callouts=nil;C.S.loops=nil;L.running=nil;QS.running=nil;C.job=nil;Zx.on=false;Zx.all_on=false;CO.busy=nil;Dx.holding=nil;CO.owed=nil
+local at_step,calls,backs,mode={},0,0,"ok"
+local function st(op,n) return {op=op,a=n,line=op.." "..n} end
+local loopsc={name="T Tusk",steps={st("tlong","one"),st("tlong","two"),st("tlong","three")}}
+local callsc={name="Callout: Books",steps={st("tcall","go")}}
+QS.find=function(t) if t=="T Tusk" then return loopsc end return sv[3](t) end
+QS.back_at=function(sc,i) return i end
+QS.DO.tlong=function(s) at_step[#at_step+1]=s.a;for _=1,10 do task.sleep(1000);if QS.stopping or C.cancelled then return false,"stopped" end end return true end
+QS.DO.tcall=function(s) calls=calls+1;for _=1,5 do task.sleep(1000);if QS.stopping or C.cancelled then return false,"stopped" end end
+ if mode=="alarm" then QS.no_show="nobody started it";return false,"nobody" end return true end
+CO.script=function() return callsc end;CO.go_back=function() backs=backs+1;return true end
+local c=CO.cfg();c.on=true;local b;for _,r in ipairs(c.rules) do if r.daily=="thuun" then b=r end end
+local lp={name="T Loop",on=true,items={"T Tusk"},hours=20,when="hours",last=os.time(),market=false};table.insert(L.cfg().list,lp)
+local function fresh() b.done_at,b.last,b.wait_until=nil,nil,nil;pcall(function() local Q=require("quests");Q.unmark(Q.find("thuun")) end);LOG={} end
+local function call() fire("chat.line",{text='[General] <Tell:IIDString:1:Bob>Bob<\\Tell> says, "books npc up"',kind="channel"}) end
+local function start() at_step={};lp.at,lp.mid,lp.left,lp.round,lp.paused=nil,nil,nil,nil,nil;QS.start_over("T Tusk");L.running=lp.name;task.spawn(function() L.run(lp,nil,"monitoring") end);for _=1,40 do pump(1);if #at_step>=2 then break end end;pump(3) end
+local function say() return table.concat(LOG," | "):sub(1,700) end
+fresh();start();ok(#at_step==2 and L.running=="T Loop","aside: the loop is at its second step ("..#at_step..") "..say())
+call();pump(4);ok(calls==0 and L.running=="T Loop" and has("tick Answer during a loop or quest too"),"aside: toggle off: not answered, and says how: "..say())
+fire("ui.changed",{id="cl_pause",value=true});ok(CO.cfg().pause==true,"aside: the toggle is kept")
+at_step={};fresh();call();pump(5);ok(calls==1 and L.running==nil and has("pausing T Loop"),"aside: on: paused and gone to it: "..say())
+pump(12);ok(L.running=="T Loop" and at_step[1]=="two" and lp.paused==nil and has("carrying on with T Loop"),"aside: then the loop at the same step by itself: "..tostring(at_step[1]).." "..say())
+pump(35);ok(L.running==nil and lp.at==nil and at_step[#at_step]=="three","aside: and it finishes its round: "..say())
+-- A false alarm carries on too; Cancel All during it doesn't.
+mode="alarm";fresh();start();at_step={};b.last=nil;call();pump(20);ok(has("false alarm") and L.running=="T Loop" and at_step[1]=="two","aside: a false alarm: on with the loop: "..say())
+mode="ok";L.stop();pump(15);fresh();start();at_step={};b.last=nil;call();pump(4);C.halt("cancelled");QS.stop();pump(20)
+ok(CO.busy==nil and L.running==nil and #at_step==0 and has("stays paused") and L.where(lp)~=nil,"aside: Cancel All: it stays paused, Resume has it: "..say())
+-- Run It Now does it whatever the toggle says.
+CO.cfg().pause=false;fresh();start();for i,r in ipairs(CO.cfg().rules) do if r==b then fire("ui.selected",{id="cl_list",rows={i}}) end end;at_step={};b.last=nil;click("cl_test");pump(20);ok(has("carrying on with T Loop") and at_step[1]=="two","aside: Run It Now pauses it and carries on: "..say())
+L.stop();pump(15)
+-- Handing in, coming back from a death, the John Loop: left alone, and why.
+CO.cfg().pause=true;fresh();L.running="T Loop";L.stop_asked=false;L.handing=true;ok(tostring(CO.blocked(b)):find("handing in"),"aside: not mid hand-in: "..tostring(CO.blocked(b)));L.handing=nil
+Dx.holding=true;ok(tostring(CO.blocked(b)):find("coming back"),"aside: nor coming back from a death");Dx.holding=nil;L.running=nil
+local J=require("johnloop");J.running,J.label=true,"the John Loop";ok(tostring(CO.blocked(b)):find("John Loop"),"aside: nor the John Loop");J.running=false
+-- A quest run by itself; a short step (a tusk being looted) finishes first.
+QS.start_over("T Tusk");loopsc.steps[1]=st("loot","tusk");local ol=QS.DO.loot;local looted;QS.DO.loot=function() for _=1,8 do task.sleep(1000);if QS.stopping then return false,"stopped" end end looted=true;return true end
+fresh();at_step={};task.spawn(function() QS.run(loopsc) end);pump(3);call();pump(30);ok(looted and at_step[1]=="two" and at_step[2]=="two" and has("Books: done"),"aside: a quest by itself: the loot finished, then on at step 2: "..say());QS.stop();pump(15);QS.DO.loot=ol
+-- Died on the callout: readied, then on with it.
+local ready=0;Dx.make_ready=function() ready=ready+1;return true end;loopsc.steps[1]=st("tlong","one");fresh();start();at_step={};b.last=nil;call();pump(4);C.died_at=os.clock();pump(20)
+ok(ready>=1 and L.running=="T Loop" and at_step[1]=="two","aside: died on it: healed and buffed, then on: "..ready.." "..say());L.stop();pump(15)
+-- Paused in its very first quest, having come from a hunt: the hunt is still gone back to at the end.
+C.died_at=nil;local T=require("tank");local oh,hunts=T.hunt,0;T.hunt=function() hunts=hunts+1;return true end;local od=QS.DO.go;QS.DO.go=function() return true end
+fresh();start();lp.home={cell=0x12340001,x=1,y=1,z=0,t=os.time()};b.last=nil;call();pump(60);ok(L.running==nil and lp.at==nil and hunts==1,"aside: the loop over, hunting again: "..hunts.." "..say());T.hunt,QS.DO.go=oh,od
+L.running=nil;QS.start_over("T Tusk")
+C.S.callouts,C.S.loops,QS.find,QS.DO.tlong,CO.go_back,CO.script,QS.back_at=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7];Dx.make_ready=sv[9];QS.DO.tcall=nil;CO.busy,CO.held=nil,nil;CO.changed=true;L.changed=true end
+-- 31 Dec 05:59: stood in the acid of the Olthoi Warrior Nest, buffing: walked out the way it came, then on with it.
+do local H,K,QS,R=require("hot"),require("step"),require("qscript"),require("rynth")
+local sv={POS,K.go,C.tank,QS.running,C.S.hot_out,C.job,R.on,ME.combat_mode,C.ask_tank,ME.health,C.run}
+local st={mode="hunting",state="Buffing",here=true,running=true,can_pause=true};C.tank=st;C.ask_tank=function() C.tank=st;return st end;R.on=function() return false end
+local ran;C.run=function(n,f) ran=n;C.job=n;f();C.job=nil;return true end
+C.job=nil;C.S.hot_out=nil;QS.running=nil;ME.health={current=300,max=400};ME.combat_mode=8
+local function at(x,y) return {cell=0x66780114,x=x,y=y,z=-11.995} end
+H.block=nil;local ofp=files.package;files.package=function(n) local f=io.open(ROOT.."/bigbrother/"..n);local t=f and f:read("a");if f then f:close() end;return t end
+local went;K.go=function(to,o) went=to;ok(o.portals==false and o.recalls==false,"hot: walked, no portals or recalls");for i=1,20 do POS=at(POS.x+(to.x-POS.x)*0.2,POS.y+(to.y-POS.y)*0.2);if o.early() then break end end;return true end
+local function burn(n,k) fire("chat.line",{kind=k or "default",text="You suffer "..n.." damage from acid!"}) end
+POS=at(16,-90);pump(1);ok(#H.pools==11,"hot: the Warrior Nest's 11 pools are known: "..#H.pools)
+for x=17,32 do POS=at(x,-92);pump(1) end;LOG={};ok(ran==nil,"hot: walking through it unburned: left alone")
+burn(45,"27");pump(3);ok(ran==nil,"hot: someone's chat line about it isn't a burn")
+burn(45);pump(3);ok(ran=="stepping out of the acid" and went and POS.x<25 and H.hot(K.meters(POS))==nil,"hot: buffing in it: out the way it came ("..tostring(went and went.x)..", now "..POS.x..") "..table.concat(LOG," | "))
+ran=nil;pump(10);ok(ran==nil,"hot: out of it: stays there")
+-- Left alone: playing by hand, walking, a job, the toggle off, RynthAI.
+local function again(what) pump(8);ran=nil;POS=at(32,-92);what();pump(3);burn(45);pump(3);return ran end
+ok(again(function() st.mode="monitoring" end)==nil,"hot: you standing there yourself: left alone");st.mode="hunting"
+ok(again(function() C.S.hot_out=false end)==nil,"hot: turned off: left alone");C.S.hot_out=nil
+ok(again(function() C.job="a trip" end)==nil,"hot: on a trip: the trip goes on");C.job=nil
+ok(again(function() R.on=function() return true end end)==nil,"hot: RynthAI: Pyreal's own does it");R.on=function() return false end
+ok(again(function() ME.combat_mode,st.state=2,"Fighting" end)==nil,"hot: fighting hand to hand in good health: the fight first");st.state="Buffing"
+pump(8);now=now+300;ok(again(function() end)~=nil,"hot: and on, out again")
+-- A pool the data doesn't have: known once it's burned you twice where you stand.
+local function a2(x) return {cell=0x01230105,x=x,y=-50,z=0} end;went=nil;ran=nil;now=now+300
+for x=10,30,2 do POS=a2(x);pump(1) end;K.go=function(to) went=to;POS=a2(to.x);return true end;pump(2)
+fire("chat.line",{kind="default",text="You suffer 45 damage from the liquid magma!"});pump(1);ok(went==nil,"hot: unknown floor, burned once: not yet")
+fire("chat.line",{kind="default",text="You suffer 45 damage from the liquid magma!"});pump(2);ok(went~=nil and went.x<=26,"hot: twice: back the way it came: "..tostring(went and went.x))
+-- No way out: said, and not tried over and over.
+local tries=0;K.go=function() tries=tries+1;return false,"stuck" end;now=now+300;POS=a2(30);pump(4);LOG={};for _=1,5 do burn(45);pump(2) end;ok(tries>0 and tries<=8 and has("Couldn't find a way out"),"hot: no way out: said once, tried again later: "..tries)
+ok(H.burn("You suffer 47 damage from acid!")==47 and H.burn("The frigid air chills you for 4 points of damage!")==nil,"hot: a chill of 4 isn't worth leaving for")
+POS,K.go,C.tank,QS.running,C.S.hot_out,C.job,R.on,ME.combat_mode,C.ask_tank,ME.health,C.run=sv[1],sv[2],sv[3],sv[4],sv[5],sv[6],sv[7],sv[8],sv[9],sv[10],sv[11];H.block=nil;files.package=ofp end
+-- A pack's steps: not over Big Brother's own that work for you; over the ones that never have.
+do local LN,KB,QS=require("learn"),require("kb"),require("qscript");local ok0,of=KB.script,LN.of;local own=QS.find("Tusk: Tusker Redeemer Tusk")
+KB.script=function(t) return t=="Tusk: Tusker Redeemer Tusk" and {name=t,steps={{op="follow",a="x",line="x"}},lent=true} or nil end
+local rec;LN.of=function() return rec end;local function f() return QS.find("Tusk: Tusker Redeemer Tusk").lent==true end
+rec=nil;local a=f();rec={fails=0,runs={{ok=true}}};local b=f();rec={fails=2,runs={{ok=true},{},{}}};local c=f();rec={fails=0,runs={{ok=true},{},{},{ok=true,lent=true}}};local d=f();rec={fails=1,runs={{ok=true},{}}};local e=f()
+ok(a and not b and c and d and not e and own~=nil,"pack: its steps only where Big Brother's own don't work: "..table.concat({tostring(a),tostring(b),tostring(c),tostring(d),tostring(e)},","));KB.script,LN.of=ok0,of end
+-- 31 Dec 08:01: "it should be able to do this quest without having to go through a troubleshooting session": scripts worked
+-- out from a write-up, the Slave Master's own, and the trip to Neftet.
+do local M,QS,RQ,V,R,C2=require("maker"),require("qscript"),require("retail"),require("travel"),require("restock"),require("core")
+ok(V.reckon({cell=0x57560126,x=90,y=-20,z=0})==nil and V.reckon({cell=0x016C0126,x=90,y=-20,z=0})==nil,"travel: the Marketplace and the Trade Depot stand nowhere on the land: "..tostring(V.reckon({cell=0x57560126,x=90,y=-20,z=0})).." "..tostring(V.reckon({cell=0x016C0126,x=90,y=-20,z=0})))
+-- A better way found on the walk uses up no try; and a trip that fails says why.
+do local sp,sw,sh,st=nav.plan,R.walk_to,V.hubs,V.SETTLE;V.SETTLE=0;local oPOS=POS;POS={cell=0x87630001,x=10,y=10,z=0};local goal={cell=0x8763003F,x=180,y=180,z=0};local n=0
+R.walk_to=function() n=n+1;return false,nil,"no_path" end;V.hubs=function() return {},math.huge end
+local r,w,d;task.spawn(function() r,w=V.to_rest(goal,goal);d=true end);pump(120);ok(d and r==false and w~=nil and w~="nil","travel: a trip that fails says why: "..tostring(w))
+nav.plan,R.walk_to,V.hubs,V.SETTLE,POS=sp,sw,sh,st,oPOS end
+-- The steps read.
+local s=QS.parse_step("unless NeftetTempleFlagComplete unless [Scrying Rod] talk Nephthys @ 0x87630101 30 131 7.7")
+ok(s.op=="talk" and s.a=="Nephthys" and s.skip_flag=="NeftetTempleFlagComplete" and s.skip_item=="Scrying Rod" and s.at.cell==0x87630101,"unless: a timer and an item, both kept")
+local sc=QS.find("Slave Master Quest");ok(sc~=nil and #sc.steps==16,"Slave Master: its script, 16 steps: "..tostring(sc and #sc.steps))
+local bad;for _,x in ipairs(sc.steps) do if QS.DO[x.op]==nil or ((x.op=="seek" or x.op=="sweep" or x.op=="round") and #(x.round or {})<4) then bad=x.line end end;ok(bad==nil,"Slave Master: every step is one Big Brother does: "..tostring(bad))
+-- In the Temple: the same landblock as the Marketplace, told apart by the portal taken.
+local oP=POS;POS={cell=0x57560161,x=95,y=-112,z=0};local sw=sc.steps[10];local _,out=QS.pin(sw);ok(out==true,"Slave Master: at the Marketplace, the Temple's still to be gone into")
+QS.not_market=C2.arrivals();local p,out2=QS.pin(sw);ok(out2==false and p.round[1].cell==0x57560161 and p.round[1].x==100.6 and #p.round==11,"Slave Master: in by its portal, its places are the Temple's")
+QS.not_market=nil;ok(QS.way_in(sc,10)==9,"Slave Master: out of it, back in by its portal step");POS=oP
+-- Seek: the item used at each spot till the thing shows.
+local sWalk,sPack,sFind,sUse=QS.walk,QS.in_pack,game.world.find,act.use;local at,shown,used=nil,false,{}
+QS.walk=function(p) at=p;POS={cell=p.cell,x=p.x,y=p.y,z=p.z};return true end;QS.in_pack=function(n) return n=="Scrying Rod" and {id=77,name=n} or nil end
+act.use=function(id) used[#used+1]=at.cell;if id==77 and at.cell==0x88660014 then shown=true end;return P(0.1,function() return true end) end
+game.world.find=function(_,q) if q.name_contains=="Mu-miyah Device" and shown then return {{id=5,name="Mu-miyah Device",class="Npc",distance=function() return 5 end}} end;return {} end
+local r,why,done;task.spawn(function() r,why=QS.DO.seek(sc.steps[2]);done=true end);pump(200);ok(done and r==true and #used==5,"seek: twice at each spot, and found at the third: "..#used.." "..tostring(why))
+shown=false;act.use=function() return P(0.1,function() return true end) end;done=nil;task.spawn(function() r,why=QS.DO.seek(sc.steps[2]);done=true end);pump(300);ok(done and r==false and why:find("any of its 4 places"),"seek: nowhere: said so")
+-- Round: each room till both are held.
+local col={};local oc,om=QS.DO.collect,QS.monster_like;local have={};QS.in_pack=function(n) return have[n] and {id=1,name=n} or nil end
+QS.monster_like=function(n) local c=POS.cell;return (n=="Mu-miyah Channeller" and c==0x57600299 or n=="Mu-miyah Soothsayer" and c==0x57600499) and {id=9,name=n} or nil end
+QS.DO.collect=function(x) col[#col+1]=x.a;have[x.a]=true;return true end;done=nil;task.spawn(function() r,why=QS.DO.round(sc.steps[5]);done=true end);pump(60)
+ok(done and r==true and #col==2,"round: the two found in different rooms, both crystals had: "..table.concat(col,", "));QS.DO.collect,QS.monster_like=oc,om
+QS.walk,QS.in_pack,game.world.find,act.use,POS=sWalk,sPack,sFind,sUse,oP
+-- Worked out from a write-up.
+task.spawn(function() RQ.load() end);pump(60)
+local function mk(id) local a,b,d;task.spawn(function() a,b=M.make(RQ.by_id[id]);d=true end);for _=1,60 do if d then break end;pump(5) end;local t={};for _,x in ipairs(a and a.steps or {}) do t[#t+1]=x.line end;return a,table.concat(t,"\n") end
+local a,t=mk(82);ok(a and #a.steps==13 and a.yours_to_do==0 and t:find("combine Incomplete Brewmaster's Bible > Brewmaster's Back Cover",1,true) and t:find("give Rand's Brewmaster's Bible > Rand",1,true),"maker: the Brewmaster Quest, 13 steps, none yours")
+a,t=mk(47);ok(a and t:find("collect Assailer Tusk x1 from",1,true) and t:find("give Assailer Tusk > Brighteyes, the Tailor",1,true),"maker: the tusk got, and handed to Brighteyes, the Tailor")
+a,t=mk(749);ok(a and #a.steps==3 and t:find("task .*Storm Reaver") ,"maker: a kill task, with every kind the game counts")
+local un=RQ.by_id[82];ok(M.status(un):find("13 steps, all for Big Brother",1,true),"maker: said in the Quests tab: "..M.status(un))
+-- Yours: said, waited for, and Next Step goes on; in a loop nobody's there, so it fails at once.
+QS.assist=nil;local h,hw;done=nil;task.spawn(function() h,hw=M.hand("Pull the lever","x");done=true end);pump(2);ok(done and h==false,"yours: nobody to ask: not waited for")
+QS.assist=true;QS.steps_now,QS.now_i={{op="you",a="x"},{op="go"}},1;LOG={};done=nil;task.spawn(function() h=M.hand("Pull the lever");done=true end);pump(10);ok(not done and QS.hands and table.concat(LOG," "):find("Your turn: Pull the lever",1,true),"yours: said and waited for")
+ok(M.pressed(),"yours: Next Step is for it");pump(3);ok(done and h==true and not QS.hands and not M.pressed(),"yours: and on");QS.assist,QS.steps_now,QS.now_i=nil,nil,nil
+-- Run: a step that doesn't come off is asked for, then the next.
+local so,sr=QS.DO.useitem,QS.DO.have;local ran={};QS.DO.useitem=function(x) ran[#ran+1]=x.a;return x.a~="B","no B" end;local oj=C2.job;C2.job=nil;QS.running=nil;QS.assist=true;LOG={}
+local fin;task.spawn(function() fin=QS.run({name="Test worked",worked=true,steps={{op="useitem",a="A",line="useitem A"},{op="useitem",a="B",line="useitem B",hint="B is by the well"},{op="useitem",a="C",line="useitem C"}}},1) end);pump(20)
+ok(M.waiting~=nil and table.concat(LOG," "):find("B is by the well",1,true),"worked script: the step that failed is yours, with the write-up's words");M.pressed();pump(20);ok(fin==true and #ran==3,"worked script: and on to its end: "..#ran)
+QS.DO.useitem=so;QS.assist=nil;C2.job=oj end
+-- 31 Dec 08:43-09:38, the Slave Master: fifteen deaths on the same walk, run in among them each time and then only healing.
+do local M,QS,IN,GD,T,C2,RS=require("maker"),require("qscript"),require("inroad"),require("guardian"),require("tank"),require("core"),require("restock")
+local oj=C2.job;C2.job=nil;local od,orise,oback=QS.DO.useitem,QS.rise,QS.back_at;local oseek=QS.DO.seek;local ons={};QS.running=nil
+QS.DO.seek=function() ons[#ons+1]=IN.on==true;return true end;QS.DO.useitem=function() ons[#ons+1]=IN.on==true;if #ons==2 then QS.fell,QS.stopping=true,true;return false,"died" end;return true end
+QS.rise=function() QS.fell,QS.stopping=nil,false;return true end;QS.back_at=function(_,i) return i end
+local at={cell=0x8964001B,x=87,y=69,z=53};task.spawn(function() QS.run({name="Test in",steps={{op="seek",a="X with Y",line="seek",round={at,at}},{op="useitem",a="A",at=at,line="useitem A"},{op="useitem",a="B",at=at,line="useitem B"}}},1) end);pump(60)
+ok(ons[1]==true,"seek: the way there is fought, not run");ok(#ons==4 and ons[2]==false and ons[3]==true,"a step you died on: the next try fights its way in: "..tostring(#ons).." "..tostring(ons[2]).." "..tostring(ons[3]));ok(ons[4]==false,"and the step after it goes as ever")
+QS.DO.useitem,QS.DO.seek,QS.rise,QS.back_at=od,oseek,orise,oback
+-- A restock trip comes in the middle: waited for, then on with the walk.
+local V=require("travel");local oto=V.to;local went=0;V.to=function() went=went+1;return true end;C2.job="the restock trip";QS.stopping=false;local r,w,d;task.spawn(function() r,w=QS.walk(at,nil,"x");d=true end);pump(10);ok(not d and went==0,"restock under way: the quest's walk waits for it: "..tostring(w))
+C2.job=nil;pump(10);ok(d and r==true and went==1,"and goes on after it: "..tostring(w));V.to=oto;C2.job=oj end
+-- 31 Dec 18:49, a player in Al-Arqas: "the click guide me and it just takes them to the start quest NPC and stops".
+do local M,QS,RQ,C2=require("maker"),require("qscript"),require("retail"),require("core")
+local function until_(f) for _=1,80 do if f() then return end;pump(5) end end
+local a,d;task.spawn(function() a=M.make(RQ.by_id[2]);d=true end);until_(function() return d end);local t={};for _,x in ipairs(a and a.steps or {}) do t[#t+1]=x.line end;t=table.concat(t,"\n")
+ok(t:find("useon Jilsaya's Key > Door @ 0x01590150",1,true) and t:find("loot Distillery Ambrosia from Chest @ 0x0159",1,true) and t:find("give Distillery Ambrosia > Jilsaya bint Dah",1,true),"Abandoned Shops: the key on its door, the chest, and handed in:\n"..t)
+local oj,ow,oin,oheld,oat=C2.job,QS.walk,QS.in_pack,QS.held,C.S.qs_at;C.S.qs_at={};C2.job=nil;QS.running=nil;local went,have={},{};QS.walk=function(p) went[#went+1]=p.cell;POS={cell=p.cell,x=p.x,y=p.y,z=p.z};return true end
+QS.in_pack=function(n) return have[n] and {id=1,name=n} or nil end;QS.held=function(n) return have[n] and 1 or 0 end;local op=QS.DO.portal;local through=0;QS.DO.portal=function() through=through+1;return true end
+LOG={};local opos=POS;POS={cell=0x90580001,x=1,y=1,z=0};local r;d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(20)
+local function said(x) return table.concat(LOG," "):find(x,1,true)~=nil end
+ok(not d and went[1]==0x90580130 and said("step 1 of 5: Talk to Jilsaya bint Dah") and M.guides("Abandoned Shops Quest"),"Guide Me: to the giver, told what to do, and it waits: "..tostring(M.guiding))
+ok(M.status(RQ.by_id[2]):find("Your turn",1,true)~=nil,"shown in the Quests tab")
+fire("chat.line",{text="Jilsaya bint Dah tells you, \"Welcome.\""});pump(12);ok(through==0,"her greeting isn't the key: still with her");have["Jilsaya's Key"]=true;pump(12);ok(through==1 and said("step 3 of 5: Use Jilsaya's Key on the Door"),"she gave the key: on by itself, through the portal, to the door: "..tostring(M.guiding))
+ok(M.pressed(),"Next Step");pump(12);ok(said("step 4 of 5: Take Distillery Ambrosia from the Chest"),"the chest: "..tostring(M.guiding));have["Distillery Ambrosia"]=true;pump(12)
+ok(said("step 5 of 5") or said("Give Distillery Ambrosia to Jilsaya"),"taken: on by itself: "..tostring(M.guiding))
+have["Distillery Ambrosia"]=nil;pump(12);if not d then M.pressed();pump(12) end;ok(d and r==true and said("that was the last step"),"handed in: done: "..tostring(M.guiding));ok(M.guiding==nil and not QS.hands and QS.running==nil,"and it's over")
+-- Stopped, and taken up again where it was.
+LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(20);M.pressed();pump(12);QS.stop();pump(12);ok(d and r==false,"stopped");LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(12);ok(said("from step 3"),"again: from where it was left");QS.stop();pump(12)
+QS.walk,QS.in_pack,QS.held,QS.DO.portal,POS,C.S.qs_at,C2.job=ow,oin,oheld,op,opos,oat,oj;QS.stopping=false end
+-- 1 Jan 02:37, the Abandoned Shops: Conquest's Treasure Vault portal stands where retail has theirs.
+do local M,QS,V,W,P2,C2,RS=require("maker"),require("qscript"),require("travel"),require("world"),require("portals"),require("core"),require("restock")
+local function inT(f,n) local d,a,b,c;task.spawn(function() a,b,c=f();d=true end);for _=1,(n or 40) do if d then break end;pump(3) end;return a,b,c,d end
+local oPOS,ofind,oto,olearned=POS,game.world.find,V.to,V.learned;POS={cell=0x8F560001,x=60,y=150,z=20}
+local c=inT(function() return W.chain_into(0x0159) end);ok(type(c)=="table" and c[1].name=="Abandoned Shops Portal","a dungeon whose portal is in a house on the land: a way in is known from anywhere")
+local to=inT(function() return W.leads("Abandoned Shops Portal",{cell=0x8F560102,x=63,y=172.5,z=28.8}) end);ok(to and to.cell==0x0159018F,"and where it leads")
+local function por(n,x,y) return {id=#n,name=n,class="Portal",position={cell=0x8F560102,x=x,y=y,z=28.8},distance=function() return 9 end} end
+local here={};game.world.find=function(_,q) return q.class=="Portal" and here or {} end;local walked,taken=0,nil
+V.to=function(_,stop) walked=walked+1;return stop()==true,"x" end;V.learned=function(k) taken=k;return true end
+local k=function() return {name="Abandoned Shops Portal",from={cell=0x8F560102,x=63,y=172.5,z=28.8},to=to,unseen=true} end
+local olist=P2.list;local vault={name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}};P2.list=function() return {vault} end;here={por("The Treasure Vault",63.29,172.08)};local r,why,raw,d=inT(function() return V.by_portal(k()) end);ok(d and r==false and taken==nil and why:find("The Treasure Vault portal stands where",1,true) or d and r==false and taken==nil and why:find("Treasure Vault",1,true),"another portal in its place: not gone into, and said: "..tostring(why))
+here={por("The Treasure Vault",63.29,172.08),por("Abandoned Shops Portal",63,172.5)};r=inT(function() return V.by_portal(k()) end);ok(r==true and taken and taken.name=="Abandoned Shops Portal" and taken.crowd and taken.to.cell==0x0159018F,"both there: its own taken, from its side, and where it must lead is known")
+taken=nil;here={por("Abandoned Shops",63.4,172)};r=inT(function() return V.by_portal(k()) end);ok(r==true and taken.name=="Abandoned Shops" and not taken.crowd and taken.from.x==63.4,"only its own, as this server names and places it")
+game.world.find,V.to,V.learned,POS=ofind,oto,olearned,oPOS
+P2.list=function() return {} end;V.learned=function(k) taken=k;return false,"you came out somewhere else","stray" end;taken=nil;walked=0
+POS={cell=0x8F560001,x=60,y=150,z=20};game.world.find=function(_,q) return q.class=="Portal" and {por("The Treasure Vault",63.29,172.08)} or {} end;r,why=inT(function() return V.by_portal(k()) end);ok(r==false and taken and taken.name=="The Treasure Vault","one of another name never taken before: tried once, and where it came out is looked at: "..tostring(why))
+P2.list=olist;game.world.find,V.learned,POS=ofind,olearned,oPOS
+ok(M.plain({op="portal",a="Abandoned Shops Portal"})=="Take the Abandoned Shops portal" and M.plain({op="useon",a="K",b="Door",hint="Go left."})=="Use K on the Door. The write-up: Go left","said plainly") end
+-- 1 Jan 03:39: what Conquest has moved, found by any player, for everyone.
+do local MV,P2,WH,W,QS,V,LV=require("moved"),require("portals"),require("where"),require("world"),require("qscript"),require("travel"),require("live")
+local function inT(f,n) local d,a,b;task.spawn(function() a,b=f();d=true end);for _=1,(n or 60) do if d then break end;pump(3) end;return a,b,d end
+local olist=P2.list;local L={{name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}},{name="Abandoned Shops Portal",from={cell=0x90570011,x=60,y=170,z=28}},
+{name="Surface",from={cell=0x01C90231,x=80,y=-20,z=0}},{name="Graveyard",from={cell=0x01C901D1,x=64,y=-76,z=-6},seed=true},{name="Abandoned Shops Portal",from={cell=0x8F560102,x=63,y=172.5,z=28.8}}}
+P2.list=function() return L end;local r,_,d=inT(MV.portals);ok(d and #r==2 and r[1].why:find("stands where the game's data has Abandoned Shops Portal",1,true) and r[2].line:find("portal Abandoned Shops Portal|",1,true)==1,"moved: the one replaced and the one moved; not Surface, a shipped one, or one where it should be: "..tostring(r and #r))
+local pd=WH.data();local op=pd.people;pd.people={a={name="Jilsaya bint Dah",at={cell=0x90580130,x=54,y=54,z=0},by=WH.SEEN},b={name="Nephthys",at={cell=0x12340001,x=5,y=5,z=0},by=WH.SEEN},c={name="Jilsaya bint Dah",at={cell=0x12340001,x=5,y=5,z=0},by=WH.YOU or "you"},e={name="Jilsaya bint Dah",at={cell=0x22220001,x=5,y=5,z=0},by=WH.SEEN}}
+local q=inT(MV.people);ok(q and #q>=1 and #q<=2 and (q[1].line..(q[2] and q[2].line or "")):find("npc Jilsaya bint Dah = 0x22220001",1,true),"moved: someone seen elsewhere; never a place the player set: "..tostring(q and #q))
+local tx,n=inT(MV.text);local dd=LV.parse("format 1\nserial 2027010101\n"..tx);ok(dd and #dd.portals==2 and #(dd.skipped or {})==0,"moved: every line is one the live info takes as it stands: "..tostring(dd and #dd.skipped))
+pd.people=op
+table.remove(L);local oby=V.by_portal;local got;V.by_portal=function(k) got=k;return true end;local oc=V.portal_called;V.portal_called=function() return L[2] end
+inT(function() return QS.DO.portal(QS.parse_step("portal Abandoned Shops Portal @ 0x8F560102 63.00 172.50 28.80")) end);ok(got and got.from.cell==0x90570011 and got.to and got.to.cell==0x0159018F and not got.unseen,"a portal scanned where Conquest put it: used there, and where it must lead is known")
+V.by_portal,V.portal_called,P2.list=oby,oc,olist end
+-- 1 Jan 03:43: the Knowledge Base is where a quest's page is, and what's set there is where everything goes. Nothing stubbed
+-- between the two.
+do local KB,WH,W,QS,V,P2,M,QP,WWk=require("kb"),require("where"),require("world"),require("qscript"),require("travel"),require("portals"),require("maker"),require("sheet"),require("wherewin")
+local function inT(f,n) local d,a,b,c;task.spawn(function() a,b,c=f();d=true end);for _=1,(n or 80) do if d then break end;pump(3) end;return a,b,c,d end
+local olist,olv,oPOS,oU=P2.list,ME.level,POS,WH.data().portals;ME.level=293;POS={cell=0x90570010,x=40,y=180,z=28}
+local vault={name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}}
+local scan={name="Abandoned Shops Portal",from={cell=0x90570018,x=51.35,y=180.48,z=27.94},min=40}
+P2.list=function() return {vault,scan} end
+local c=inT(function() return W.chain_into(0x0159) end);ok(c and #c==1 and c[1].from.cell==0x90570018 and c[1].to.cell==0x0159018F and not c[1].data,"a portal scanned, its destination not known: the way into its dungeon is by it, not the game's old spot")
+ok(inT(function() return W.moved_into(0x0159) end)==true,"and the trip knows it was moved")
+P2.list=function() return {vault} end;c=inT(function() return W.chain_into(0x0159) end);ok(c and c[1].from.cell==0x8F560102,"not scanned: where the data has it")
+P2.list=function() return {vault,scan} end
+-- The trip itself: inside, from outside, with the door's own place.
+local legs={};local oby,ol,oto=V.by_portal,V.learned,V.to_rest;V.learned=function(k) legs[#legs+1]=k.name.."@"..string.format("%X",k.from.cell);POS={cell=0x0159018F,x=180,y=-51,z=0};return true end;V.to_rest=function() return true end
+inT(function() return V.to({cell=0x01590150,x=114.8,y=-60,z=-6}) end);ok(legs[1]=="Abandoned Shops Portal@90570018" and #legs==1,"Guide Me from step 3, as at 03:39: in by the scanned portal: "..table.concat(legs,","));V.by_portal,V.learned,V.to_rest=oby,ol,oto;POS={cell=0x90570010,x=40,y=180,z=28}
+-- The page.
+M.forget();QP.none={};WWk.open(WWk.for_quest("Abandoned Shops Quest"));pump(60)
+local RW=function() return WIN.where.wh_roles.rows end
+local function row(l,n) for i,r in ipairs(RW()) do if r[1]==l and (n==nil or string.find(r[2],n,1,true)) then return i,r end end end
+ok(RW()[1][2]=="Jilsaya bint Dah" and RW()[1][3]~="not set","page: who gives it, off its worked-out steps: "..tostring(RW()[1][2]).." "..tostring(RW()[1][3]))
+local pi,pr=row("Portal","Abandoned Shops");ok(pi and pr[4]=="seen in game" and pr[3]:find("31.6S",1,true),"page: its portal, where you found it: "..tostring(pr and pr[3]).." "..tostring(pr and pr[4]))
+local di,dr=row("Use","Door");ok(di and dr[2]:find("Jilsaya's Key",1,true),"page: the door and its key")
+ok(#WIN.where.kb_steps.rows==5 and WIN.where.kb_steps.rows[2][3]:find("31.6S",1,true),"page: the steps, each where it goes: "..#WIN.where.kb_steps.rows.." "..tostring(WIN.where.kb_steps.rows[2] and WIN.where.kb_steps.rows[2][3]))
+ok((WIN.where.kb_text.value or ""):find("Jilsaya",1,true) and WIN.where.kb_whose.text:find("Worked out",1,true),"page: the write-up")
+-- Set the portal and the door where you stand: the steps go there.
+local function kc(id) fire("ui.clicked",{window="where",id=id});pump(12) end
+POS={cell=0x90570022,x=100,y=30,z=5};fire("ui.selected",{window="where",id="wh_roles",rows={pi}});kc("wh_here");pi,pr=row("Portal","Abandoned Shops");ok(pr and pr[4]=="yours" and WH.portal_spot("Abandoned Shops").cell==0x90570022,"page: the portal set where you stand: "..tostring(pr and pr[4]))
+c=inT(function() return W.chain_into(0x0159) end);ok(c and c[1].from.cell==0x90570022,"and every trip goes by yours")
+local sc=QP.script("Abandoned Shops Quest");local AQ;for _,q in ipairs(require("retail").list) do if q.title=="Abandoned Shops Quest" then AQ=q end end;local function at(i) return inT(function() return QS.with_places(sc,i,sc.steps[i]) end).at end
+ok(at(2).cell==0x90570022,"the step too");POS={cell=0x01590160,x=90,y=-60,z=-6};di=row("Use","Door");fire("ui.selected",{window="where",id="wh_roles",rows={di}});kc("wh_here")
+local hit;for i,st in ipairs(sc.steps) do if st.op=="useon" then hit=i;break end end;ok(at(hit).cell==0x01590160 and sc.steps[hit].at.cell~=0x01590160,"a door set where you stand: this quest's step goes there")
+local GS=inT(function() return M.guide_script(AQ) end);ok(GS and GS.steps[hit].of==sc,"Guide Me by the same steps")
+POS={cell=0x0159018F,x=180,y=-51,z=0};local wg;local owl=QS.walk;QS.walk=function(p) wg=p;return false,"stopped" end;local oi=QS.now_i;QS.now_i=hit;inT(function() return QS.DO.guide(GS.steps[hit]) end);QS.walk,QS.now_i=owl,oi;ok(wg and wg.cell==0x01590160,"and to where the page has it")
+-- For everyone: lines the live info takes, no notes.
+KB.set_notes("quest:Abandoned Shops Quest","my secret");local ls=inT(function() return QP.lines(WWk.job) end);local tx=table.concat(ls or {},"\n");local dd=require("live").parse("format 1\nserial 2027010199\n"..tx);ok(dd and #(dd.skipped or {})==0 and #dd.portals==1 and dd.portals[1].from.cell==0x90570022 and dd.portals[1].to.cell==0x0159018F and dd.know["quest:abandoned shops quest"].steps and not tx:find("secret"),"for everyone: "..#(ls or {}).." lines, all read back: "..tostring(dd and dd.skipped and dd.skipped[1]))
+local gs=KB.good_steps(dd.know["quest:abandoned shops quest"].steps);ok(gs and #gs==5 and gs[hit].at.cell==0x01590160 and gs[hit].hint==sc.steps[hit].hint,"the steps whole, with the write-up's words for them")
+-- Clear, and steps of your own kept with them.
+fire("ui.selected",{window="where",id="wh_roles",rows={(row("Portal","Abandoned Shops"))}});kc("wh_clear");ok(WH.portal_spot("Abandoned Shops")==nil,"cleared: as found again")
+fire("ui.selected",{window="where",id="kb_steps",rows={5}});kc("kb_s_del");local mine=QS.find("Abandoned Shops Quest");ok(mine and mine.yours and #mine.steps==4 and mine.steps[hit].hint==sc.steps[hit].hint,"a worked-out step taken off: the rest are yours, whole: "..tostring(mine and #mine.steps));kc("kb_restore");ok(QS.find("Abandoned Shops Quest")==nil and WH.thing({"quest:Abandoned Shops Quest"},"Door",sc.steps[hit].at)==nil,"and Big Brother's own again")
+local rs=QS.parse_step("you: Solve it; then @ the #3 door ~~ look up");ok(rs.op=="you" and rs.a=="Solve it; then @ the #3 door" and rs.hint=="look up","your turn, any words")
+KB.set_steps("Zed Quest",{"round A from B; C from D @ 1.0N 2.0E | 3.0N 4.0E"});ok(#(KB.script("Zed Quest") or {steps={}}).steps==1,"a step with ; of its own stays one");KB.set_steps("Zed Quest",nil)
+-- Items and portals of the game's data are found too.
+inT(function() return KB.search("jilsaya's key",KB.FILTERS[1]) end);local a;for _,e in ipairs(KB.shown) do a=a or e.kind=="item" and e.name end;ok(a=="Jilsaya's Key","an item of the quests: found: "..tostring(a))
+WWk.open(WWk.for_entry({kind="item",name="Jilsaya's Key",jk="item:jilsaya's key"}));pump(20);ok((row("Given by","Jilsaya bint Dah")),"its page: who hands it out");WWk.open(WWk.for_entry({kind="person",name="Jilsaya bint Dah",jk="person:jilsaya bint dah"}));pump(20);ok((row("Hands out","Jilsaya's Key")),"and hers: what she hands out")
+inT(function() return KB.search("abandoned shops","Portals") end);ok(KB.shown[1] and KB.shown[1].kind=="portal" and #KB.shown==1,"a portal: found, once")
+WWk.open(WWk.for_entry(KB.shown[1]));pump(20);ok(RW()[1][1]=="Stands" and RW()[1][3]:find("31.6S",1,true) and RW()[2] and RW()[2][1]=="Leads to","its page: "..tostring(RW()[1][3]))
+WH.job("quest:Abandoned Shops Quest",true).notes=nil
+-- Renamed by the server: found by either name, and its level.
+P2.list=function() return {{name="Creepy Canyons",from={cell=29950449,x=123,y=-17,z=-6},min=80}} end;local rk=V.portal_called("creeper canyons");ok(rk and rk.name=="Creepy Canyons" and P2.other_name("Creeper Canyons")=="Creepy Canyons" and P2.other_name("Creepy Canyons Portal")=="Creeper Canyons","a portal the server renamed: by either name")
+P2.list=function() return {vault,scan} end;c=inT(function() return W.ways_into(0x0159) end);local old=0;for _,k in ipairs(c) do old=old+(k.from.cell==0x8F560102 and 1 or 0) end;ok(c[1].from.cell==0x90570018 and old==0,"the old spot, another portal standing there: no way in");P2.list=function() return {scan} end;c=inT(function() return W.ways_into(0x0159) end);ok(#c==2 and c[1].from.cell==0x90570018 and c[2].data,"nothing known to stand there: still tried, last")
+-- The Facility Hub gem.
+local oitems,ouse,orc=game.inventory.items,act.use,C.recall;local pack={{id=991,name="Facility Hub Portal Gem"}};game.inventory.items=function() return pack end;local used=0;act.use=function(id) used=used+(id==991 and 1 or 0);return P(.1,function() return true end) end
+local lands=0x8A020212;C.recall=function(f) f();POS={cell=lands,x=58,y=-90,z=6};return true end
+local hubp={name="Tusker Burrow",from={cell=0x8A020111,x=20,y=-20,z=0},to={cell=0xF8800010,x=50,y=50,z=10}};local mk={name="Portal to Town Network",from={cell=0x57560199,x=1,y=1,z=0},to={cell=0x00070100,x=1,y=1,z=0}};local tn={name="Portal to Facility Hub",from={cell=0x000700FE,x=53,y=-100,z=0},to={cell=0x8A020212,x=58,y=-90,z=6}}
+P2.list=function() return {hubp,mk,tn} end;V.hub_failed,V.hub_used=-1e9,nil;POS={cell=0x90570010,x=40,y=180,z=28}
+local ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and #ch.chain==2 and ch.chain[1].gem and ch.chain[2]==hubp,"a gem in the pack: the Facility Hub by it first: "..tostring(ch and V.chain_words(ch)))
+local ht=inT(function() return V.by_hub_gem() end);ok(ht==true and used==1 and V.hub_gem()==nil,"used, and there")
+POS={cell=0x90570010,x=40,y=180,z=28};local r=inT(function() return QS.DO.portal(QS.parse_step("portal Portal to Facility Hub")) end);pump(40);ok(used==2 and r==true,"a step to the Hub: by the gem: "..used)
+POS={cell=0x90570010,x=40,y=180,z=28};V.hub_used=nil;C.recall=function(f) f();return false,"didn't take" end;r=inT(function() return V.by_hub_gem() end);ok(r==false and V.hub_gem()==nil,"it doesn't work: said, and not tried again for a while")
+ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and #ch.chain==3 and ch.chain[1]==mk,"and the Town Network's portal is the way, as before");V.hub_failed=-1e9;pack={};ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and ch.chain[1]==mk,"no gem: likewise")
+game.inventory.items,act.use,C.recall=oitems,ouse,orc;P2.list,ME.level,POS=olist,olv,oPOS;WH.data().portals=oU;fire("ui.closed",{window="where"}) end
+-- Pyreal 0.6.5: a creature in the way.
+do local K=require("step");ok(K.reason("blocked: Drudge Slinker")=="stuck" and K.blocker.name=="Drudge Slinker" and K.reason("no_path")=="no_path" and K.blocker==nil,"a walk a creature stopped: as stuck, and who it was known") end
+-- 1 Jan 04:29: the portal in sight from the next landblock. Only the walking and the going in are stood in for.
+do local V,P2,C2,R=require("travel"),require("portals"),require("core"),require("restock")
+local function inT(f,n) local d,a,b;task.spawn(function() a,b=f();d=true end);for _=1,(n or 80) do if d then break end;pump(3) end;return a,b,d end
+local scan={name="Abandoned Shops Portal",from={cell=0x90570018,x=51.35,y=180.48,z=27.94},to={cell=0x0159018F,x=180.2,y=-51.2,z=0},min=40}
+local olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk=P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to;ME.level=293;P2.list=function() return {scan} end
+POS={cell=0x90580011,x=50,y=90,z=5};ok(not V.beside(scan),"100 m off over the edge: not by it");local po={id=771,name="Abandoned Shops Portal",class="Portal",position=scan.from,distance=function() return 47 end}
+game.world.find=function(_,q) return q.class=="Portal" and (not q.name or q.name==po.name) and {po} or {} end;game.world.first=function(_,q) return q.class=="Portal" and po or nil end
+local steps,recalls,through=0,0,0;V.to_rest=function(_,_,stop) for y=80,0,-10 do POS={cell=0x90580011,x=50,y=y,z=8};steps=steps+1;if stop and stop() then return true end end;return true end
+V.recall_to=function() recalls=recalls+1;return false,"the Marketplace" end;V.journey_through=function() return nil end;V.through=function(o) through=o.id;POS={cell=0x0159018F,x=180,y=-51,z=0};return true end
+local r,why=inT(function() return V.to({cell=0x01590150,x=114.8,y=-60,z=-6}) end);ok(r==true and through==771 and recalls==0 and steps>0,"the portal in sight up the hill, the landblock's edge between: on to it and in, no recall: "..tostring(why).." "..recalls.." "..through)
+through=0;POS={cell=0x90580011,x=50,y=90,z=5};r,why=inT(function() return V.by_portal({name=scan.name,from=scan.from,to=scan.to}) end);ok(r==true and through==771 and recalls==0,"Do It All's own portal step likewise: "..tostring(why).." "..recalls)
+POS={cell=0x01590150,x=100,y=-60,z=-6};ok(not V.beside(scan),"from inside a dungeon: never beside one on the land");POS={cell=0x90560018,x=51,y=190,z=27};ok(not V.beside(scan),"180 m off: no")
+P2.list,ME.level,POS,game.world.find,game.world.first,V.to_rest,V.through,V.recall_to,V.journey_through,R.walk_to=olist,olv,oPOS,ofind,ofirst,orest,othru,orec,ojt,owk end
+do local QS,L=require("qscript"),require("learn");local n=QS.find("Nexus Crawl");ok(n and #n.steps==10 and n.steps[3].a=="Apostate Nexus Gateway" and n.steps[3].hint and n.steps[4].try and not n.made and n.steps[7].b=="Aetherium Vault","Nexus Crawl: steps written for it") end
+-- Nexus Crawl, 1 Jan 08:01: the Masters' corpses left, the vault's door locked, and a pack's steps that leave half out.
+do local QS,ND,M,F,Kk=require("qscript"),require("needs"),require("maker"),require("follow"),require("kb")
+local r;local function run(f,t) r=nil;task.spawn(function() r={pcall(f)};if r[1] then table.remove(r,1) else r={false,r[2]} end;r.done=true end);pump(t or 5);r=r or {nil,"never ended"} end
+-- a pack's four steps, filled
+local ours=QS.find("Nexus Crawl");local function S(t) local l={};for i,x in ipairs(t) do l[i]=QS.parse_step(x) end return l end
+local th={name="Nexus Crawl",lent=true,steps=S{"talk Ned the Clever","portal Nexus Portal","follow deep","give Aetheric Resonator > Apostate Aetherium Deposit"}}
+local f=ND.filled(th,ours);local ops={};for i,x in ipairs(f.steps) do ops[i]=x.op end
+ok(table.concat(ops," ")=="talk portal follow collect give talk give" and f.steps[4].a=="Apostate Master's Broken Mask" and f.steps[6].a=="Ned the Clever" and f.steps[7].b=="Ned the Clever","a pack's steps with what they leave out: "..table.concat(ops," "))
+ok(#th.steps==4,"the pack's own untouched");local same=ND.filled(f,ours);ok(#same.steps==7,"nothing missing: as they are: "..#same.steps)
+local tk=QS.find("Tusk: Silver Tusker Tusk");local tt={name=tk.name,lent=true,steps={QS.parse_step("portal Somewhere"),tk.steps[1],tk.steps[2]}};ok(ND.filled(tt,tk)==tt,"a tusk's: as they are")
+-- the door, its key, and the corpses
+local oP,oget,ofind,ofirst,oact,oitems,owalk,obox,otake,ocol,orun,osc,oto=POS,game.world.get,game.world.find,game.world.first,act,game.inventory.items,QS.walk,QS.open_box,QS._take_from,QS.DO.collect,QS.running,QS.sc_now,QS.to_object
+local otf=QS.take_from
+POS={cell=0x7F02019C,x=11,y=-95,z=6};local bag={{id=1,name="Virindi Singularity Key",stack=1}};game.inventory.items=function() return bag end
+local door={id=7001,name="Aetherium Vault",class="Door",open=false,position={cell=0x7F02019C,x=10,y=-94,z=6},distance=function() return 2 end}
+local corpses={};local function corpse(id,n) return {id=id,name="Corpse of "..n,class="Corpse",position=POS,distance=function() return 2 end} end
+game.world.find=function(_,q) if q.class=="Door" then return {door} elseif q.name_contains=="Corpse of" then return corpses end return {} end
+game.world.get=function(_,id) if id==7001 then return door end for _,c in ipairs(corpses) do if c.id==id then return c end end return nil end
+local used={};act=setmetatable({use=function(id) return P(.1,function() return true end) end,use_on=function(k,d) return P(.1,function() used[#used+1]=k;if k==55 then door.open=true end return true end) end},{__index=oact})
+QS.to_object=function(o) return o end;local inside={};QS.open_box=function(id) return inside[id] end
+QS.take_from=function(l,part,most) local n=0;for _,x in ipairs(l) do if x.name==part and n<most then n=n+1;bag[#bag+1]=x end end return n end
+QS.running,QS.sc_now,QS.stopping,QS.want="Nexus Crawl",f,false,nil
+run(function() return ND.list() end,20);local has={};for _,w in ipairs(r[1]) do has[w.item]=true end
+ok(has["Aetherium Vault Key"] and has["Apostate Master's Broken Mask"],"needed: the mask, and the vault's key no step names")
+corpses={corpse(1,"Apostate Nexus Hollow Minion"),corpse(2,"Apostate Nexus Master")};inside[2]={{id=55,name="Aetherium Vault Key",stack=1},{id=56,name="Apostate Master's Broken Mask",stack=1},{id=57,name="Junk",stack=1}}
+run(function() return ND.glean() end,30);ok(r[1]==true and #bag==3 and QS.held_exact("Aetherium Vault Key")==1 and QS.held_exact("Apostate Master's Broken Mask")==1,"the Master's corpse: key and mask, nothing else: "..#bag)
+run(function() return ND.unlock(5) end,30);ok(r[1]==true and #used==1 and used[1]==55,"the door: its own key, no other: "..table.concat(used,","))
+-- not held: got first
+bag={{id=1,name="Virindi Singularity Key",stack=1}};door.open=false;used={};corpses={};local asked
+QS.DO.collect=function(s) asked=s;bag[2]={id=55,name="Aetherium Vault Key",stack=1};return true end
+run(function() return ND.unlock(5) end,60);ok(r[1]==true and asked and asked.a=="Aetherium Vault Key" and asked.b=="Apostate Nexus Master" and math.floor(asked.at.cell/0x10000)==0x7F02 and used[1]==55,"no key: the Master hunted for it, then the door: "..tostring(r[2]))
+-- way.lua never tries another's key
+bag={{id=1,name="Virindi Singularity Key",stack=1}};door.open=false;used={};run(function() return require("way").open_door(door) end,30);ok(r[1]==false and #used==0 and tostring(r[2]):find("takes the Aetherium Vault Key",1,true),"another door's key isn't tried: "..tostring(r[2]))
+-- a loop's tusk: nothing of the sort
+QS.sc_now=tk;run(function() return ND.list() end,20);ok(#r[1]<=1,"a tusk script: its own item at most: "..#r[1])
+-- the route, stopped at the vault's door
+QS.sc_now=f;local PK=require("pack");local oroute,onav=PK.route,nav;local DX=((0x7F)*192)/240-101.95;local DY=((0x02)*192)/240-101.95
+local R={};for i=1,4 do R[i]={k="p",ew=DX+10/240,ns=DY+(-98+i*2)/240,z=6} end;R.inside=true;PK.route=function() return R end
+POS={cell=0x7F02019C,x=10,y=-96,z=6}
+nav=setmetatable({stop=function() end,move_along=function(l,op) return P(.3,function() for i,p in ipairs(l) do if p.y>-94.5 and not door.open then return false,"door_shut: Aetherium Vault is locked, the server says" end POS={cell=POS.cell,x=p.x,y=p.y,z=p.z};op.on_point(i) end return true end) end},{__index=onav})
+local oatt,ostep,opast=QS.attacked,require("step").walk,require("way").past;QS.attacked=function() return false end
+require("step").walk=function(to) if to.y>-94.5 and not door.open then return false,"door_shut" end POS={cell=POS.cell,x=to.x,y=to.y,z=to.z};return true end;require("way").past=function() return false,"a locked door" end
+run(function() return QS.DO.follow({op="follow",a="deep"}) end,90);ok(r[1]==true and door.open and used[1]==55 and POS.y>-91,"the route: stopped at the vault, its key got, and on to the end: "..tostring(r[2]).." y="..tostring(POS.y))
+-- set upon while it's held up: fought, not stood under
+door.open=true;POS={cell=0x7F02019C,x=10,y=-96,z=6};local fights,stuck1=0,true;local ofi=QS.fight;QS.fight=function() fights=fights+1;stuck1=false end
+nav.move_along=function(l,op) return P(.2,function() if stuck1 then return false,"stuck" end for i,p in ipairs(l) do POS={cell=POS.cell,x=p.x,y=p.y,z=p.z};op.on_point(i) end return true end) end
+QS.attacked=function() QS.why_attacked="hurt";return stuck1 end;require("step").walk=function(to,o) for _=1,20 do task.sleep(500);if o.early and o.early() then return false,"early" end end return false,"stuck" end
+run(function() return QS.DO.follow({op="follow",a="deep"}) end,120);ok(r[1]==true and fights>=1,"held up and set upon: fought: "..fights.." "..tostring(r[2]))
+QS.fight,QS.attacked,require("step").walk,require("way").past,PK.route,nav=ofi,oatt,ostep,opast,oroute,onav
+POS,game.world.get,game.world.find,game.world.first,act,game.inventory.items,QS.walk,QS.open_box,QS.DO.collect,QS.running,QS.sc_now,QS.to_object,QS.take_from=oP,oget,ofind,ofirst,oact,oitems,owalk,obox,ocol,orun,osc,oto,otf end
+-- a fight: broken off for the corpse that matters, then gone on with
+do local QS,ND=require("qscript"),require("needs");local oc,og,oj,ost,ofo,oT=ND.corpse,ND.glean,ND.looked,QS.struck_lately,game.world.find,QS.DO;local left,gl=true,0
+ND.corpse=function() return left and {id=1} or nil end;ND.glean=function() if left then gl=gl+1;left=false;task.sleep(2100) end return true end
+local orun,ohp=QS.running,ME.health.current;QS.running="a quest";ME.health.current=ME.health.max;local foes=true;QS.struck_lately=function() return foes end;game.world.find=function(_,q) if q.monster then return foes and {{id=9,name="Hollow Minion",class="Monster",position=POS,distance=function() return 3 end}} or {} end return {} end
+local d=false;task.spawn(function() QS.fight("test");d=true end);pump(15);ok(gl==1 and not d,"the corpse looked in, and the fight gone on with: "..gl.." "..tostring(d));foes=false;pump(40);ok(d and not QS.fighting,"then over")
+ND.corpse,ND.glean,QS.struck_lately,game.world.find,QS.running,ME.health.current=oc,og,ost,ofo,orun,ohp end
+-- 1 Jan 08:26, Nexus Crawl: Subway looks at the Resonator, the game says "refused", and you're taken on.
+do local QS,Cx=require("qscript"),require("core");local oi,og,oa,ot,ol,oit,ost,orr=game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running
+local res={id=61,name="Aetheric Resonator",stack=1,wielder=0,container=5};local sub=O{id=62,name="Subway",class="Npc"};sub.position=POS;sub.distance=function() return 1 end
+local ofi,ofd=game.world.first,game.world.find;game.world.first=function() return sub end;game.world.find=function(_,q) return {sub} end;game.inventory.items=function() return {res} end;game.world.get=function(_,id) return id==61 and res or sub end
+local n,after,landed=0,4,false;Cx.arrivals=function() return n end;Cx.teleporting=function(b) return n>b end;Cx.landing=function(b,g) if n>b then landed=true;return true end return false end;QS.stopping=false
+items=setmetatable({give=function() return P(.2,function() fire("chat.line",{text="You allow Subway to examine your Aetheric Resonator.",kind="system"});if after then task.spawn(function() task.sleep(after*1000);n=n+1 end) end;return false,"refused (0x04CD)" end) end},{__index=oit})
+local function go() local r;task.spawn(function() r={QS.DO.give({op="give",a="Aetheric Resonator",b="Subway",n=1,line="give"})} end);pump(40);return r or {} end
+local a=go();ok(a[1]==true and landed,"shown, given back and taken on 4 s later: done: "..tostring(a[2]))
+after=1;landed=false;a=go();ok(a[1]==true and landed,"taken on at once: done");after=nil;landed=false;a=go();ok(a[1]==false and tostring(a[2]):find("0x04CD",1,true),"given back and nothing else: not handed in, as before: "..tostring(a[1]))
+game.world.first,game.world.find,game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running=ofi,ofd,oi,og,oa,ot,ol,oit,ost,orr end
+-- 1 Jan 08:33: the Masters killed on the way to the key's spot, left: a walk, in the middle of getting the key, stops for one.
+do local QS,ND,C=require("qscript"),require("needs"),require("core");local V=require("travel")
+local sv={QS.running,QS.sc_now,QS.want,QS.attacked,V.to,ND.corpse,ND.glean,QS.stopping,QS.grabbing,QS.carrier,QS.foe_at_hand,C.vitals_hold,game.player.stamina and game.player.stamina.current}
+QS.running,QS.sc_now,QS.want,QS.stopping,QS.grabbing,QS.carrier="Nexus Crawl",QS.find("Nexus Crawl"),{a="Aetherium Vault Key",n=1,b="Apostate Nexus Master"},false,false,nil
+local here,gl,arrived=false,0,false;ND.corpse=function() return here and {id=5} or nil end;ND.glean=function() gl=gl+1;here=false;task.sleep(2100);return true end
+V.to=function(_,e) for i=1,12 do task.sleep(500);if i==4 and gl==0 then here=true end;if e() then return true end end;arrived=true;return true end
+C.vitals_hold=function() return "stamina 23%: heals first" end;local hp=ME.health.current;ME.health.current=ME.health.max
+local p=game.player.position;local r;task.spawn(function() r={QS.walk({cell=p.cell,x=p.x+40,y=p.y,z=p.z},nil,"the Master's spot")} end);pump(40)
+ok(r and r[1]==true and gl==1 and arrived,"walking there: stopped for the corpse, low stamina or not, then on: "..gl.." "..tostring(r and r[2]))
+ok(QS.can_loot(),"loot first: only being hurt keeps you from it");ME.health.current=ME.health.max*0.3;ok(not QS.can_loot(),"hurt: healed first");ME.health.current=hp
+ND.corpse,ND.glean=sv[6],sv[7];local l;task.spawn(function() l=ND.list() end);pump(10);ok(l and #l>=1,"its needs known while it's getting one of them: "..tostring(l and #l))
+QS.sc_now=QS.find("Tusk: Silver Tusker Tusk");l=nil;task.spawn(function() l=ND.list() end);pump(5);ok(l and #l==0,"a loop's tusk: as it was")
+QS.running,QS.sc_now,QS.want,QS.attacked,V.to,_,_,QS.stopping,QS.grabbing,QS.carrier,QS.foe_at_hand,C.vitals_hold=table.unpack(sv,1,12) end
+-- 1 Jan 08:58, "stopped: out of memory": cleared early, and let go of what can be read again.
+do local ME,M,W=require("memory"),require("maker"),require("world");local ogc,held,QS=collectgarbage,20,require("qscript")
+collectgarbage=function(what) assert(what=="count","Pyreal lets a plugin only count");return held*1024 end
+local sl,om,orr=0,M.slim,QS.running;M.slim=function() sl=sl+1;om() end;ME.slim_at,ME.used_at,ME.most=os.clock()-1000,os.clock()-2000,0;QS.running=nil
+ME.look();ok(sl==0,"20 MB, nothing used since: left be");held=45;QS.running="Some quest";ME.look();ok(sl==1 and ME.most==45 and ME.most_for=="Some quest","45 MB: let go of, and what was on noted")
+ME.look();ok(sl==1,"not again at once");held=25;QS.running=nil;ME.used_at=os.clock()+0.001;pump(60);ok(sl==1,"a minute after the quest: kept");pump(90);ok(sl==2,"two minutes after: let go of: "..sl);ok(ME.words():find("45.0 the most",1,true),ME.words())
+M.slim,QS.running,collectgarbage=om,orr,ogc
+-- many quests worked out: the last few kept
+local RQ=require("retail");local n,dn=0,false;local first;task.spawn(function() RQ.load();for i=1,60 do local sc=M.make(RQ.list[i*5]);if sc then n=n+1;first=first or sc end end;dn=true end);for _=1,200 do if dn then break end;pump(5) end
+local kept=0;for i=1,60 do if M.known_script(RQ.list[i*5].title) then kept=kept+1 end end;ok(dn and n>M.KEEP and kept<=M.KEEP+1 and kept>=M.KEEP-2,"steps kept of "..n..": "..kept)
+-- the facts the same after it, and a landblock's things as they were
+local a,b,c;task.spawn(function() a=M.what("Aetherium Vault Key").item.from[1];M.slim();W.slim();b=M.what("Aetherium Vault Key").item.from[1];c=M.doors_in(0x7F02) end);pump(30)
+ok(a=="Apostate Nexus Master" and b==a and c and #c>=1 and c[1].keys[1]=="Aetherium Vault Key","read again as they were: "..tostring(b).." "..tostring(c and #c)) end
+-- Fight above Loot, and one carrying the step's item falls on a walk: an undefined name stopped the walk with an error (QA, 1 Jan).
+do local QS=require("qscript");local V,C=require("travel"),require("core");local ov,ow,oc,og,op,os2,ogr=V.to,QS.want,QS.carrier,QS.grab_carrier,C.S.qs_fight_pri,QS.stopping,C.S.qs_loot_pri
+C.S.qs_fight_pri,C.S.qs_loot_pri=9,5;QS.stopping=false;QS.want={a="Silver Tusker Tusk",n=1,b="Silver Tusker"};QS.carrier={name="Silver Tusker",at=os.clock()};local grabbed=0
+QS.grab_carrier=function() grabbed=grabbed+1;QS.carrier=nil end;V.to=function(_,e) for _=1,3 do task.sleep(300);if e() then return true end end return true end
+local p=game.player.position;local r;task.spawn(function() r={pcall(QS.walk,{cell=p.cell,x=p.x+30,y=p.y,z=p.z},nil,"a spot")} end);pump(20);ok(r and r[1]==true and grabbed==1,"fight above loot: its corpse taken on the way, no error: "..tostring(r and r[2]))
+V.to,QS.want,QS.carrier,QS.grab_carrier,C.S.qs_fight_pri,QS.stopping,C.S.qs_loot_pri=ov,ow,oc,og,op,os2,ogr end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

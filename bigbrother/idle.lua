@@ -69,7 +69,7 @@ function IW.busy()
 	if QS.running ~= nil then
 		local st = QS.current_step
 		-- (Waiting for a group's way in to open, and a boss's arena between his phases, are the step itself.)
-		if st ~= nil and (st.op == "wait" or st.op == "enter" or st.op == "boss") then
+		if st ~= nil and (st.op == "wait" or st.op == "enter" or st.op == "boss" or st.op == "you" or QS.hands) then
 			return nil
 		end
 		return "the quest script " .. tostring(QS.running)

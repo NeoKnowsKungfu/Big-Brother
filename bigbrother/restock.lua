@@ -218,7 +218,10 @@ function R.walk_to(target, there, far, label, early)
 				return false, "cancelled"
 			end
 			passed = w2
-			if not require("step").drop_toward(to) and not (why == "stuck") then
+			-- (Off any edge straight toward it only where the dungeon's rooms aren't known: the way there knows its own drops.
+			-- 31 Dec 06:40: stepped off 3, 6 and 10 m toward a spot 100 m off, by Tusker Abode's pit.)
+			local blind = w2 == nil or string.find(tostring(w2), "aren't known", 1, true) ~= nil
+			if not (blind and require("step").drop_toward(to)) and not (why == "stuck") then
 				return false, passed or "no way there is known from here", none and why or "no_path"
 			end
 		end
@@ -230,7 +233,7 @@ function R.walk_to(target, there, far, label, early)
 			return false, "the way from here went nowhere", why
 		end
 		if try < TRIES then
-			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
+			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", require("step").blocker ~= nil and require("step").blocker.name .. " in the way" or why, try + 1, TRIES)
 			if why == "stuck" then
 				-- Not the same way into the same corner: out of it first.
 				stuck = (stuck or 0) + 1
@@ -558,6 +561,12 @@ function R.trip(reason)
 		end
 		if C.cancelled or err == "you died" then
 			return "stay"
+		end
+		-- (A quest under way goes back by itself, fighting its way in. Walked back to where it was, you stood among them
+		-- with nothing running: 31 Dec 09:38, dead a minute after "done, and back".)
+		if require("qscript").running ~= nil then
+			step("Restock: done. The quest goes on from here.")
+			return
 		end
 		local back, err2 = go_back(origin)
 		if not back then

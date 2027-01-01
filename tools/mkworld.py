@@ -52,7 +52,7 @@ def load():
         for m in re.finditer(r"\((0x[0-9A-Fa-f]+),\s*(\d+),\s*(0x[0-9A-Fa-f]+),\s*([-\d.eE]+),\s*([-\d.eE]+),\s*([-\d.eE]+),",open(p,encoding='utf-8',errors='replace').read()):
             I[int(m[2])].append((int(m[3],16),float(m[4]),float(m[5]),float(m[6])))
     Q={}
-    for f in glob.glob(ACE+'/patches/Database/Patches/8 QuestDefDB/*.sql'):
+    for f in glob.glob(ACE+'/base/Database/3-Core/8 QuestDefDB/SQL/*.sql')+glob.glob(ACE+'/patches/Database/Patches/8 QuestDefDB/*.sql'):
         m=re.search(r"VALUES \('((?:[^']|'')*)', (-?\d+), (-?\d+), '((?:[^']|'')*)'",open(f,encoding='utf-8',errors='replace').read())
         if m: Q[un(m[1]).lower()]=(un(m[1]),int(m[2]),int(m[3]),un(m[4]))
     pickle.dump((W,dict(I),Q),open(CACHE,'wb')); return W,dict(I),Q
@@ -84,6 +84,9 @@ for w,d in W.items():
     if d['type']==20:
         for k in kids(w):
             if k!=w and W[k]['type'] not in(CREA,20): chest[k].add(w)
+def lying(i):
+    "where it lies about: not what's in a chest"
+    return spots.get(i,set())-{p for x in chest.get(i,()) for p in spots[x]}
 def sets_of(d,cat,key=None):
     return [e for e in d['emotes'] if e[0]==cat and (key is None or (e[2] or '').lower()==key.lower())]
 def chain(d,e,seen=None):
@@ -213,8 +216,8 @@ def obtain(i,n,text,cs,N,depth,used):
                 c=common({W[w]['name'] for w in here})
                 if not c or len(c)<4: c=max(here,key=lambda w:len([p for p in spots[w] if p[0]>>16==blk])); c=W[c]['name']
                 return ['collect %s x%d from %s @ %s'%(nm,n,c,at(b[1]))]
-    if i in spots and n<=3 and W[i]['type']!=20:
-        b=pick(spots[i],text,cs)
+    if lying(i) and n<=3 and W[i]['type']!=20:
+        b=pick(lying(i),text,cs)
         if b and b[0]>-1: return ['pickup %s @ %s'%(nm,at(b[1]))]*1
     if i in gives:
         opts=sorted(gives[i],key=lambda g:(has(text,norm(W[g[0]]['name']))<0,g[1] is not None))
@@ -321,6 +324,10 @@ for f in idx:
         if bad: why['item with no known source']+=1; detail[title]=bad; continue
         if steps[0]!=first: steps.insert(0,first)
         kind='collect' if len(steps)<=3 else '%d steps'%len(steps)
+    # "Hive Warrior Pincer" isn't the Warrior Pincer too.
+    mine={m[1] for s in steps for m in [re.match(r'(?:give (.+?) > |(?:collect|pickup|loot) (.+?)(?: x\d+)?(?: from | @ ))',s)] if m and m[1]}
+    part={a for a in mine if any(a!=b and b.endswith(' '+a) for b in mine) and len(re.findall(r'(?<![a-z] )'+re.escape(norm(a)),text))==0}
+    if part: steps=[s for s in steps if not any(s.startswith('give %s > '%a) or re.match(r'(?:collect|pickup|loot) %s(?: x\d+)?(?: from | @ )'%re.escape(a),s) for a in part)]
     # tidy: same talk twice running
     st=[s for k,s in enumerate(steps) if k==0 or s!=steps[k-1]]
     if len(st)>14: why['too long to trust']+=1; continue

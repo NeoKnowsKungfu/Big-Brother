@@ -30,6 +30,17 @@ give Aetherium Power Core > T'ing Douzen @ 0x21700029 129.40 18.51 178.00
 talk Large Shattered Aetherium Core @ 0x21710016 52.72 121.80 152.60
 give Shattered Aetherium Core Sample > T'ing Douzen @ 0x21700029 129.40 18.51 178.00
 
+@@ Alfrin's Stolen Supplies
+talk Alfrin @ 0xA9B40169 108.56 45.20 94.00
+pickup Bag of Corn Seed @ 0x019E0143 33.40 -26.61 6.00
+give Bag of Corn Seed > Alfrin @ 0xA9B40169 108.56 45.20 94.00
+pickup Bag of Rye Seed @ 0x019E011E 23.20 -33.32 0.01
+give Bag of Rye Seed > Alfrin @ 0xA9B40169 108.56 45.20 94.00
+pickup Bag of Wheat Seed @ 0x019E011B 22.66 -21.74 0.01
+give Bag of Wheat Seed > Alfrin @ 0xA9B40169 108.56 45.20 94.00
+collect Robber Baron Head x1 from Drudge Robber Baron @ 0x019E013B 17.11 -27.17 6.00
+give Robber Baron Head > Alfrin @ 0xA9B40169 108.56 45.20 94.00
+
 @@ Altered Drudge Kill Task
 talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
 task Altered Drudge @ 0xB89E003E 183.32 143.74 74.01
@@ -57,7 +68,7 @@ talk Jarvis Hammerstone @ 0xBD9F000C 26.21 73.74 40.01
 
 @@ Bandits of the Creepy Chambers
 talk Xanda Har @ 0x3F320012 70.12 44.13 0.01
-pickup Spinning Staff of Death @ 0x004A0115 3.45 -120.34 0.00
+loot Spinning Staff of Death from Chest @ 0x004A0115 3.45 -120.34 0.00
 give Spinning Staff of Death > Xanda Har @ 0x3F320012 70.12 44.13 0.01
 
 @@ Benek Niffis Kill Task
@@ -82,7 +93,7 @@ talk San Ming @ 0xDA55001D 73.58 98.23 20.00
 
 @@ Bobo's Medicine
 talk Jilna Fullgood @ 0xF6810040 184.68 174.40 63.88
-pickup King's Crown @ 0xEC0F002A 111.92 16.08 235.10
+pickup King's Crown @ 0xEC0F002A 115.00 33.11 235.10
 give King's Crown > Jilna Fullgood @ 0xF6810040 184.68 174.40 63.88
 
 @@ Bronze Gauntlet Trooper Kill Task
@@ -95,15 +106,28 @@ talk Chef Martam @ 0x27EC012D 41.03 138.76 80.00
 collect Great Cave Penguin Egg x1 from Great Cave Penguin @ 0x01CB017A 482.99 -117.99 24.00
 give Great Cave Penguin Egg > Chef Martam @ 0x27EC012D 41.03 138.76 80.00
 
+@@ Collegium Occultus Ring Quest
+talk Olcris, Nuhmudira's Student @ 0x64D50114 84.11 61.41 78.01
+loot Trade Note (100,000) from Black Marrow Reliquary @ 0x08090000 153.06 56.94 31.20
+give Trade Note (100,000) > Olcris, Nuhmudira's Student @ 0x64D50114 84.11 61.41 78.01
+
 @@ Copper Cog Trooper Kill Task
 talk Lieutenant Zin @ 0x87550100 62.91 129.24 9.71
 task Copper Cog Trooper @ 0x8852003B 180.21 60.48 0.06
 talk Lieutenant Zin @ 0x87550100 62.91 129.24 9.71
 
+@@ Copper Golem Kingpin Kill Task
+talk Aun Tiulerea @ 0xCE940000 175.72 7.54 18.00
+give Honorary Windreave Title Token > Aun Tiulerea @ 0xCE940000 175.72 7.54 18.00
+
 @@ Coral Golem Kill Task
 talk Malrin @ 0x33D9010B 90.07 34.15 55.20
 task Coral Golem @ 0x02EC0168 71.32 -90.29 -5.99
 talk Malrin @ 0x33D9010B 90.07 34.15 55.20
+
+@@ Coral Golem Viceroy Kill Task
+talk Aun Aukherea @ 0x11330000 75.40 100.15 66.01
+give Tracker Title Token > Aun Aukherea @ 0x11330000 75.40 100.15 66.01
 
 @@ Corrupted Gravestone Kill Task
 talk Slubbley @ 0x492D0017 55.70 161.67 29.58
@@ -119,6 +143,11 @@ give Blue Coral > Shanrek the Forger @ 0xBDD20101 153.85 117.24 190.00
 talk David @ 0x9F29000D 29.31 119.29 290.00
 collect Blazing Shard x1 from Blazing Crystal @ 0x5861014C 69.62 -0.75 0.02
 give Blazing Shard > David @ 0x9F29000D 29.31 119.29 290.00
+
+@@ Crystal Minds and Shattered Souls
+talk Student @ 0xA1A40000 67.93 146.23 50.01
+loot An unknown crystal from Ancient Chest @ 0x56480116 148.97 -126.42 -11.99
+give An unknown crystal > Student @ 0xA1A40000 67.93 146.23 50.01
 
 @@ Crystalline Killer
 talk Oorjit @ 0x316D003A 177.81 45.87 290.00
@@ -243,8 +272,6 @@ give Halmera's Encoded Notes > Qath al-Haddash @ 0x9722001E 74.19 126.42 102.00
 
 @@ Falatacot Depot Quest
 talk Neelic @ 0xA21E0026 99.35 132.98 569.01
-collect Orders for Zrikux x1 from Zrikux @ 0x585E0189 390.46 -119.85 0.01
-give Orders for Zrikux > Fanzen San the Translator @ 0xE54E010A 81.34 81.23 12.01
 give Translated Orders for Zrikux > Neelic @ 0xA21E0026 99.35 132.98 569.01
 
 @@ Fiun Spellcasting Gloves Quest
@@ -264,6 +291,11 @@ talk George @ 0x7AE80001 15.87 16.59 120.00
 task Frost Golem @ 0x564901CF 131.40 -150.91 0.01
 talk George @ 0x7AE80001 15.87 16.59 120.00
 
+@@ Frozen Fury
+talk Mage Syltyn Rillon @ 0x9EA20100 61.51 31.17 136.00
+collect A Virindi Signet x1 from Virindi Interrogator @ 0x5C4B030C 231.90 -39.33 -11.97
+give A Virindi Signet > Mage Syltyn Rillon @ 0x9EA20100 61.51 31.17 136.00
+
 @@ Frozen Wight Kill Task
 talk Leilah @ 0x7AE80002 18.39 25.71 120.00
 task Frozen Wight, Frozen Wight Archer, Frozen Wight Captain, Frozen Wight Sorcerer @ 0x77E7000F 47.69 144.81 121.70
@@ -278,6 +310,11 @@ give Gardener Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01
 talk Dame Alistra @ 0x87550100 61.26 134.18 9.71
 task Copper Cog Lesser Lord, Gold Gear Lesser Lord, Silver Scope Lesser Lord @ 0x88510004 11.97 84.17 61.57
 talk Dame Alistra @ 0x87550100 61.26 134.18 9.71
+
+@@ Gift Box Quest
+talk Anasha @ 0xC6A901AE 21.33 18.68 42.09
+loot Daichroic Crystal from Mine Storage Chest @ 0x564B0122 176.84 -10.11 -35.99
+give Daichroic Crystal > Anasha @ 0xC6A901AE 21.33 18.68 42.09
 
 @@ Glenden Wood Invaders
 talk Londigul Ellic the Armorer @ 0xA1A40104 66.00 151.08 49.92
@@ -353,6 +390,11 @@ talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
 task Guruk Smasher @ 0x027A01D8 91.15 -128.66 -18.00
 talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
 
+@@ Hamud's Demise
+talk Ivory Crafter @ 0x94D60100 10.45 106.65 140.89
+collect Brass Gromnie Tooth x1 from Brass Gromnie @ 0x00A801CD 48.18 -0.02 -12.00
+give Brass Gromnie Tooth > Ivory Crafter @ 0x94D60100 10.45 106.65 140.89
+
 @@ Harvest Reaper Kill Task
 talk Majestic Pumpkin @ 0xA2A5000F 34.17 160.09 97.51
 task Harvest Reaper @ 0xF45A0032 151.08 25.35 88.48
@@ -377,8 +419,6 @@ give Entemarre's Head > Hashina @ 0x27EC0015 63.14 103.82 80.00
 talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
 collect Hive Eviscerator Pincer x1 from Olthoi Hive Eviscerator @ 0x586D01A1 113.55 -350.96 -18.02
 give Hive Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01
-collect Eviscerator Pincer x1 from Olthoi Eviscerator @ 0x027D0113 148.29 -583.31 -35.99
-give Eviscerator Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01
 
 @@ Hive Warrior Pincer Quest
 talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
@@ -399,8 +439,6 @@ give Infused Amber Shard > Kervim'telek @ 0xB54A002C 143.00 90.00 118.08
 talk Jin Ato @ 0x87550100 58.89 135.00 9.71
 collect Gear Knight Core Fragment x1 from Silver Scope Guardian @ 0x88510005 11.83 108.08 61.57
 give Gear Knight Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
-collect Gold Aetherium Core Fragment x1 from Gold Gear Lesser Lord @ 0x88510004 11.97 84.17 61.57
-give Gold Aetherium Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
 collect Large Gold Aetherium Core Fragment x1 from Gold Gear Lesser Lord @ 0x88510005 11.83 108.08 61.57
 give Large Gold Aetherium Core Fragment > Jin Ato @ 0x87550100 58.89 135.00 9.71
 
@@ -423,6 +461,11 @@ talk Lieutenant Micham @ 0x87550016 57.42 125.94 10.01
 talk Aidene @ 0xF6810040 177.94 184.55 54.76
 task Iron Spined Chittick @ 0x5E440193 48.22 -144.59 -18.00
 talk Aidene @ 0xF6810040 177.94 184.55 54.76
+
+@@ Ishaq's Lost Key Quest
+talk Ishaq the Philosopher @ 0x132C0102 39.68 160.97 9.21
+pickup Ishaq's Lost Key @ 0x02EA010D 37.80 -53.06 -11.95
+give Ishaq's Lost Key > Ishaq the Philosopher @ 0x132C0102 39.68 160.97 9.21
 
 @@ Jacob's Axe Quest
 talk Jacob Durstan @ 0xC6A9001C 88.29 86.72 42.01
@@ -447,12 +490,6 @@ give Champion of Silyun Token > Grand Mother @ 0x27EC0016 63.25 126.11 84.00
 give Ring of Karlun > Grand Knight @ 0x31D60134 71.90 163.69 80.11
 give Champion of Sanamar Token > Grand Knight @ 0x31D60134 71.90 163.69 80.11
 
-@@ Knorr Quiddity Seed Quest
-talk Emissary of Asheron @ 0xD599014C 151.00 185.00 374.00
-talk Asheron @ 0x00D60494 56.15 -53.35 84.06
-give Empyrean Spherule > Emissary of Asheron @ 0xD599014C 151.00 185.00 374.00
-give Quiddity Ingot > Emissary of Asheron @ 0xD599014C 151.00 185.00 374.00
-
 @@ Legionary Pincer Quest
 talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
 collect Legionary Pincer x1 from Olthoi Legionary @ 0x027C015E 224.65 -171.82 -6.00
@@ -468,15 +505,15 @@ talk Xsao Lann @ 0x2581003B 179.12 48.60 225.00
 collect Darling's Collar x1 from Darling @ 0x00310106 188.78 -148.35 -90.00
 give Darling's Collar > Xsao Lann @ 0x2581003B 179.12 48.60 225.00
 
-@@ Lubziklan al-Luq's Stolen Goods
-talk Lubziklan al-Luq @ 0x7D630000 23.56 85.64 11.97
-pickup Cove Apple Wine @ 0x01180107 171.31 -21.03 -24.00
-give Cove Apple Wine > Lubziklan al-Luq @ 0x7D630000 23.56 85.64 11.97
-
 @@ Lugian Assault
 talk Raksaa @ 0x3032001C 77.38 75.95 132.01
 give Sealed Scroll for Commander Presk > Commander Presk @ 0x59510107 27.79 -78.48 0.01
 give Sealed Scroll for Raksaa > Raksaa @ 0x3032001C 77.38 75.95 132.01
+
+@@ Major Prismatic Stone Quest
+talk Josef @ 0x56600165 109.87 -26.87 0.01
+collect Shackles of Obedience x1 from Dirrich, the Warden @ 0x0290010C 70.00 -180.00 -41.99
+give Shackles of Obedience > Josef @ 0x56600165 109.87 -26.87 0.01
 
 @@ Male Tusker Tusk Quest
 talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
@@ -489,32 +526,32 @@ give Enchanted Mana Stone > Cara the Apprentice @ 0x934B012E 33.52 27.81 17.20
 
 @@ Moarsmen on the Shores (Ayan Baqur)
 talk Guard Bey @ 0x1134000E 27.23 134.41 42.01
-pickup Extra Large Tainted Egg @ 0x0F330013 64.00 60.00 5.00
+loot Extra Large Tainted Egg from Coral Encrusted Chest @ 0x0F330013 64.00 60.00 5.00
 give Extra Large Tainted Egg > Guard Bey @ 0x1134000E 27.23 134.41 42.01
 
 @@ Moarsmen on the Shores (Beach Fort)
 talk Guard Al'Zira @ 0x42DE0003 12.81 69.48 4.00
-pickup Large Tainted Egg @ 0x41DD0013 64.00 60.00 5.00
+loot Large Tainted Egg from Coral Encrusted Chest @ 0x41DD0013 64.00 60.00 5.00
 give Large Tainted Egg > Guard Al'Zira @ 0x42DE0003 12.81 69.48 4.00
 
 @@ Moarsmen on the Shores (Danby's Outpost)
 talk Marcus Danby @ 0x5B9C001E 85.30 122.47 18.00
-pickup Medium Tainted Egg @ 0x599B0015 64.00 108.00 5.00
+loot Medium Tainted Egg from Coral Encrusted Chest @ 0x599B0015 64.00 108.00 5.00
 give Medium Tainted Egg > Marcus Danby @ 0x5B9C001E 85.30 122.47 18.00
 
 @@ Moarsmen on the Shores (Eastwatch)
 talk Francisco the Hunter @ 0x49F0002F 136.84 163.09 170.00
-pickup Huge Tainted Egg @ 0x4AF3001B 88.00 60.00 5.00
+loot Huge Tainted Egg from Coral Encrusted Chest @ 0x4AF3001B 88.00 60.00 5.00
 give Huge Tainted Egg > Francisco the Hunter @ 0x49F0002F 136.84 163.09 170.00
 
 @@ Moarsmen on the Shores (Mayoi)
 talk Guard Taizo @ 0xE6320026 108.88 140.84 33.01
-pickup Small Tainted Egg @ 0xE733000D 32.11 108.03 5.00
+loot Small Tainted Egg from Coral Encrusted Chest @ 0xE733000D 32.11 108.03 5.00
 give Small Tainted Egg > Guard Taizo @ 0xE6320026 108.88 140.84 33.01
 
 @@ Moarsmen on the Shores (Redspire)
 talk Guard Liaza @ 0x17B2012B 134.54 81.84 44.01
-pickup Tiny Tainted Egg @ 0x13B20013 64.00 60.00 5.00
+loot Tiny Tainted Egg from Coral Encrusted Chest @ 0x13B20013 64.00 60.00 5.00
 give Tiny Tainted Egg > Guard Liaza @ 0x17B2012B 134.54 81.84 44.01
 
 @@ Moguth Moarsman Kill Task
@@ -542,15 +579,38 @@ talk Algar Oreksun @ 0xD3E00016 52.57 129.95 21.69
 task Mucky Moarsman @ 0x5765032E 30.11 -89.86 -5.95
 talk Algar Oreksun @ 0xD3E00016 52.57 129.95 21.69
 
+@@ Mud Golem Sludge Lord Kill Task
+talk Aun Akuarea @ 0x987C0000 63.88 28.26 0.01
+give Mudslinger Title Token > Aun Akuarea @ 0x987C0000 63.88 28.26 0.01
+
 @@ Mumiyah Hunting: Lost City of Neftet
 talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
 task Mu-miyah Champion, Mu-miyah Grand Vizier, Mu-miyah Guardian, Mu-miyah Lord, Mu-miyah Sentinel, Mu-miyah Vizier @ 0x57560135 36.82 -69.93 0.01
 talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
 
+@@ Mutilator Pincer Quest
+talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
+collect Mutilator Pincer x1 from Olthoi Mutilator @ 0x667A015E 221.05 -172.31 -6.00
+give Mutilator Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01
+
 @@ Naughty Skeleton Kill Task
 talk Taku Yukio @ 0x49F00023 101.82 60.89 170.00
 task Naughty Skeleton @ 0x002C01A1 120.68 -169.65 -6.00
 talk Taku Yukio @ 0x49F00023 101.82 60.89 170.00
+
+@@ Nen Ai's Pet Drudge
+talk Nen Ai @ 0xD8530100 79.45 186.35 36.41
+pickup Greenmire Cheese @ 0x01540178 18.29 -57.02 -5.96
+give Greenmire Cheese > Nen Ai @ 0xD8530100 79.45 186.35 36.41
+pickup Greenmire Cider @ 0x01540115 53.85 -37.39 -23.95
+give Greenmire Cider > Nen Ai @ 0xD8530100 79.45 186.35 36.41
+
+@@ Note of Congratulation
+talk Ahyara @ 0x80640100 152.28 158.10 27.70
+talk Nasun ibn Tifar @ 0x7D680103 130.77 33.26 9.71
+give Congratulations > Ahyara @ 0x80640100 152.28 158.10 27.70
+talk Ahyara @ 0x80640100 152.28 158.10 27.70
+give Congratulations > Nasun ibn Tifar @ 0x7D680103 130.77 33.26 9.71
 
 @@ Olthoi Ripper Kill Task
 talk Marcello @ 0x49F00022 102.99 31.39 178.81
@@ -578,7 +638,7 @@ give Turien Di Furza's Reply > Larinne Kerendova @ 0xB0AB0100 108.65 87.24 58.01
 
 @@ Pheraion's Sanctum Quest
 talk Hassim @ 0x00810110 16.29 -53.96 0.01
-pickup Pheraion's Notes @ 0x0083012F 147.50 -100.00 -36.00
+loot Pheraion's Notes from Diviner Pheraion's Chest @ 0x0083012F 147.50 -100.00 -36.00
 give Pheraion's Notes > Hassim @ 0x00810110 16.29 -53.96 0.01
 
 @@ Phyntos Honey Collector
@@ -601,6 +661,10 @@ talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 collect Plated Tusker Tusk x1 from Plated Tusker @ 0x5D450101 31.80 -113.05 -35.99
 give Plated Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
+@@ Platinum Golem Mountain King Kill Task
+talk Aun Khekierea @ 0x11330000 77.40 102.14 66.01
+give Platinum Prowler Title Token > Aun Khekierea @ 0x11330000 77.40 102.14 66.01
+
 @@ Prickly Pear Collecting
 talk Hammah al Rundik @ 0x8763000E 27.16 136.71 8.01
 collect Prickly Pear x15 from Desert Phyntos Swarm @ 0x8766001A 83.68 26.77 52.30
@@ -610,6 +674,11 @@ give Prickly Pear > Hammah al Rundik @ 0x8763000E 27.16 136.71 8.01
 talk Majestic Pumpkin @ 0xA2A5000F 34.17 160.09 97.51
 task Pumpkin Lord @ 0xF45A0032 151.08 25.35 88.48
 talk Majestic Pumpkin @ 0xA2A5000F 34.17 160.09 97.51
+
+@@ Raeta's Necklace Quest
+talk Aun Papileona @ 0x1FB10000 180.29 35.58 0.01
+loot Aun Papileona's Amulet from Aun Papileona's Chest @ 0x0287011C 70.24 -39.74 -9.23
+give Aun Papileona's Amulet > Aun Papileona @ 0x1FB10000 180.29 35.58 0.01
 
 @@ Rampager Tusk Quest
 talk Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
@@ -657,6 +726,13 @@ talk Asheron @ 0xD599003F 187.97 163.35 373.99
 give A Page of the Book of Eibhil > Avatar of the Deru @ 0x594E0104 90.00 -20.00 -101.99
 give Deru Avatar's Gem > Asheron @ 0xD599003F 187.97 163.35 373.99
 
+@@ Search for Abmim ibn Ibsar & Mad Star Investigation
+talk Ma'yad ibn Ibsar @ 0x7D64013E 89.90 62.07 12.01
+pickup Abmim's Jambiya @ 0x79630000 108.14 116.67 -0.15
+give Abmim's Jambiya > Ma'yad ibn Ibsar @ 0x7D64013E 89.90 62.07 12.01
+pickup A Note to Ma'yad @ 0x7A640000 55.65 114.31 0.08
+give A Note to Ma'yad > Ma'yad ibn Ibsar @ 0x7D64013E 89.90 62.07 12.01
+
 @@ Shadow Aspect of Grael Quest
 talk Abbess Zik'Lir @ 0xF9170002 0.26 25.90 -0.09
 collect Shard of the Black Spear x1 from Shadow Aspect of Grael @ 0x00750485 240.00 -180.00 0.01
@@ -702,6 +778,13 @@ talk Hasin Lin @ 0xC95B0023 119.00 63.00 12.01
 collect Soul Hunter's Untranslated Orders x1 from Soul Hunter @ 0x007C02DB 178.33 -81.03 0.01
 give Soul Hunter's Untranslated Orders > Fanzen San the Translator @ 0xE54E010A 81.34 81.23 12.01
 give Soul Hunter's Orders > Hasin Lin @ 0xC95B0023 119.00 63.00 12.01
+
+@@ Spear of the Given Heart Quest
+talk Astara Duskshield @ 0xC88C0000 61.65 66.56 22.00
+talk Tian Li Quan @ 0xDA3B0120 158.82 89.23 4.41
+give Journal of Tamian Wilmot > Astara Duskshield @ 0xC88C0000 61.65 66.56 22.00
+pickup A Note from Tamian Wilmot @ 0xA9530000 83.70 107.11 148.62
+give A Note from Tamian Wilmot > Astara Duskshield @ 0xC88C0000 61.65 66.56 22.00
 
 @@ Spectral Archer Kill Task
 talk Sergeant Trebuus @ 0x49E4002B 141.30 49.38 12.01
@@ -780,6 +863,18 @@ talk Arialle du Bellenesse @ 0x43F30010 34.66 186.56 158.68
 pickup Black Spear Ice Totem @ 0x004F0114 39.44 -109.61 -83.94
 give Black Spear Ice Totem > Arialle du Bellenesse @ 0x43F30010 34.66 186.56 158.68
 
+@@ The Callous Heart Quest (High)
+talk Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+
+@@ The Callous Heart Quest (Low)
+talk Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+
+@@ The Callous Heart Quest (Medium)
+talk Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter @ 0x69D50100 176.15 179.32 197.21
+
 @@ The Crystal Amulet of the A'nekshay
 talk Bemeth the Gatherer @ 0x87630006 22.45 134.06 8.13
 talk Altar of the Green Crystal @ 0x5754027B 99.96 -69.91 0.06
@@ -807,12 +902,14 @@ give Insignia Badge > Mancanza the Wanderer @ 0x27EC001A 77.17 44.48 80.00
 
 @@ The Mage Academy
 talk Tazal al-Ashfai @ 0x83870000 148.63 3.55 154.00
+collect Black Gem x1 from Lord Kelannik @ 0x013E0108 51.83 -222.54 -18.00
+give Black Gem > Tazal al-Ashfai @ 0x83870000 148.63 3.55 154.00
 loot Lady Jaera's Wand from Lady Jaera's Tomb @ 0x01390216 80.00 -20.00 -42.00
 give Lady Jaera's Wand > Tazal al-Ashfai @ 0x83870000 148.63 3.55 154.00
 
 @@ The Missing Necklace
 talk Lorca Sammel @ 0x33D90013 63.70 66.46 52.01
-pickup Lorca Sammel's Necklace @ 0x02DD010B 10.16 -40.89 -18.00
+loot Lorca Sammel's Necklace from Chest @ 0x02DD010B 10.16 -40.89 -18.00
 give Lorca Sammel's Necklace > Lorca Sammel @ 0x33D90013 63.70 66.46 52.01
 
 @@ The Shadows of Bitter Winter
@@ -874,6 +971,13 @@ give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 collect Tusker Slave Tusk x1 from Tusker Slave @ 0x5B4A010E 124.88 -155.06 -23.95
 give Tusker Slave Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
+@@ Ulgrim's Casting Stein
+talk Ulgrim the Unappreciated @ 0x73080101 52.86 178.10 12.00
+pickup Ulgrim's Home Brew @ 0x61430103 -0.05 -0.18 2.08
+give Ulgrim's Home Brew > Ulgrim the Unappreciated @ 0x73080101 52.86 178.10 12.00
+collect Peppermint Stick x1 from Mosswart Feeder @ 0x01A20444 90.00 -50.00 -11.99
+give Peppermint Stick > Ulgrim the Unappreciated @ 0x73080101 52.86 178.10 12.00
+
 @@ Viamontian Man-at-Arms Kill Task
 talk Robert Gutsmasher @ 0x23B6013A 46.89 40.16 -3.19
 task Viamontian Man-at-Arms @ 0x001801E9 90.00 -400.00 0.01
@@ -904,6 +1008,11 @@ talk Aun Ruperea @ 0x1EB60007 2.86 163.90 120.01
 task Voracious Eater @ 0x01940167 80.06 -39.46 12.01
 talk Aun Ruperea @ 0x1EB60007 2.86 163.90 120.01
 
+@@ Warrior Pincer Quest
+talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
+collect Warrior Pincer x1 from Olthoi Warrior @ 0x66780133 50.34 -77.83 -11.99
+give Warrior Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01
+
 @@ Weeding of the Deru Tree
 talk Valerian McGreggor @ 0x9EE5018A 161.81 -10.52 10.80
 task Tentacle of T'thuun @ 0xF7320015 52.45 110.36 64.20
@@ -923,3 +1032,8 @@ give Letter to Commander Jin Zo > Garmasi @ 0x31D6012D 51.01 122.72 80.11
 talk Ruqaya al Mubarak @ 0x49F00023 103.34 60.73 170.00
 task Wicked Skeleton @ 0x002C0305 157.91 -176.71 6.00
 talk Ruqaya al Mubarak @ 0x49F00023 103.34 60.73 170.00
+
+@@ Worker Pincer Quest
+talk Behdo Yii @ 0x17B20122 62.07 84.84 46.01
+collect Worker Pincer x1 from Olthoi Worker @ 0x66790111 150.63 -561.76 -35.99
+give Worker Pincer > Behdo Yii @ 0x17B20122 62.07 84.84 46.01

@@ -6,6 +6,7 @@
 local C = require("core")
 local WH = require("where")
 local KB = require("kb")
+local QP = require("sheet")
 local WW = { job = nil, row = nil, task_row = nil, typed = "", picking = nil, words = "", filter = KB.FILTERS[1], tab = 1,
 	step = nil, sk = KB.STEPS[1][1], sa = "", sb = "", sn = 1, sat = "No place", facts = {} }
 WW.PLACES = { "No place", "Where I stand", "Keep its place" }
@@ -59,7 +60,7 @@ function WW.for_daily(e)
 	return { key = WH.job_key("daily", e.key), label = e.name, items = items, monsters = monsters, entry = e, kind = "daily", title = e.name }
 end
 function WW.for_quest(title)
-	local items, monsters = named_in(require("qscript").find(title))
+	local items, monsters = named_in(QP.script(title))
 	return { key = WH.job_key("quest", (string.match(title, "^(.-) / ") or title)), label = title, items = items, monsters = monsters, kind = "quest", title = title }
 end
 -- One of the list's (kb.lua's entries).
@@ -98,7 +99,7 @@ end
 
 -- The rows ------------------------------------------------------------------------------------------------
 
-local ONE = { person = "They stand", item = "Collected", monster = "Hunted" }
+local ONE = { person = "They stand", item = "Collected", monster = "Hunted", portal = "Stands" }
 -- A person's, an item's or a monster's own place: where, whose word, and how many (a monster's spots).
 local function own_place()
 	local j = WW.job
@@ -108,6 +109,10 @@ local function own_place()
 	elseif j.kind == "item" then
 		local at, by = WH.item_spot(j.title)
 		return at, by, 1
+	elseif j.kind == "portal" then
+		local at = WH.portal_spot(j.title)
+		local p = WW.sheet ~= nil and WW.sheet.portal or nil
+		return at or p and p.at, at ~= nil and WH.YOU or p and p.by, 1
 	end
 	local list = require("qscript").my_spots(j.title)
 	return list[#list], #list > 0 and WH.YOU or nil, #list
@@ -123,7 +128,7 @@ local function role_now(role)
 		return j.entry.person or j.entry.who, j.entry.npc, WH.DATA, 0
 	end
 	local QS = require("qscript")
-	local sc = j.title ~= nil and QS.find(j.title) or nil
+	local sc = QP.script(j.title)
 	local step = nil
 	for _, st in ipairs(sc and sc.steps or {}) do
 		if role == "giver" and st.op == "talk" and step == nil or role == "turnin" and st.op == "give"
@@ -165,9 +170,16 @@ local function role_rows()
 	if j == nil then
 		return { { "", "Find something above and click it.", "", "" } }
 	end
+	-- (What the quest's page has after them: everyone and everything else its steps go to.)
+	local function more(rows)
+		for _, r in ipairs(WW.sheet and WW.sheet.rows or {}) do
+			rows[#rows + 1] = { r.label, r.name .. (r.more or ""), r.place ~= "" and r.place or r.kind == "info" and "" or "not set", r.by and by_words(r.by) or "-" }
+		end
+		return rows
+	end
 	if ONE[j.kind] ~= nil then
 		local at, by, n = own_place()
-		return { { ONE[j.kind], j.title .. (n > 1 and string.format("  (%d spots)", n) or ""), at and WH.words(at) or "not set", at and by_words(by) or "-" } }
+		return more{ { ONE[j.kind], j.title .. (n > 1 and string.format("  (%d spots)", n) or ""), at and WH.words(at) or "not set", at and by_words(by) or "-" } }
 	end
 	local rows = {}
 	for _, role in ipairs(WH.ROLES) do
@@ -175,7 +187,58 @@ local function role_rows()
 		rows[#rows + 1] = { WH.ROLE_WORDS[role], (what or "-") .. ((n or 0) > 1 and string.format("  (%d spots)", n) or ""),
 			at and WH.words(at) or (role == "collect" and what ~= nil and "off what's hunted") or "not set", at and by_words(by) or "-" }
 	end
-	return rows
+	return more(rows)
+end
+-- The row of the quest's page selected, past the first ones; or nil.
+local function page_row()
+	local j = WW.job
+	local first = j ~= nil and ONE[j.kind] ~= nil and 1 or #WH.ROLES
+	return WW.row ~= nil and WW.row > first and WW.sheet ~= nil and WW.sheet.rows[WW.row - first] or nil
+end
+-- The page, put together in a task (its steps worked out first, where nobody wrote any): the last asked for wins.
+function WW.make_sheet()
+	local j = WW.job
+	WW.sheet_n, WW.sheet_rev, WW.sheet_at = (WW.sheet_n or 0) + 1, KB.rev, os.clock()
+	local mine = WW.sheet_n
+	if j == nil then
+		WW.sheet = nil
+		return
+	end
+	C.spawn("knowledge", function()
+		if ONE[j.kind] == nil and j.title ~= nil and QP.script(j.title) == nil then
+			WW.working = j.title
+			QP.work(j.title)
+			WW.working = nil
+			if mine ~= WW.sheet_n then
+				return
+			end
+			if QP.script(j.title) ~= nil and #j.items == 0 and #j.monsters == 0 then
+				j.items, j.monsters = named_in(QP.script(j.title))
+			end
+		end
+		local have = {}
+		if ONE[j.kind] == nil then
+			for _, role in ipairs(WH.ROLES) do
+				C.breathe(8)
+				if mine ~= WW.sheet_n then
+					return
+				end
+				local what, at = role_now(role)
+				if what ~= nil then
+					have[string.lower(what)] = WH.words(at)
+				end
+			end
+		end
+		local page = QP.build(j, have)
+		if mine == WW.sheet_n then
+			WW.sheet = page
+			if WW.text_for ~= page.text then
+				WW.text_for = page.text
+				put("kb_text", "value", page.text ~= "" and page.text or "No write-up for this one.")
+			end
+			WW.refresh()
+		end
+	end)
 end
 local function found_rows()
 	local rows = {}
@@ -190,17 +253,19 @@ end
 -- The steps of what's open: the script (yours, or Big Brother's), or nil.
 local function script()
 	local j = WW.job
-	return j ~= nil and j.title ~= nil and ONE[j.kind] == nil and require("qscript").find(j.title) or nil
+	return j ~= nil and j.title ~= nil and ONE[j.kind] == nil and QP.script(j.title) or nil
 end
 local function step_rows()
 	local sc = script()
 	local rows = {}
 	for i, st in ipairs(sc and sc.steps or {}) do
 		local w, at = KB.step_words(st)
+		-- (Where it goes, not where the steps were written for.)
+		at = WW.sheet ~= nil and WW.sheet.at[i] or at
 		rows[#rows + 1] = { tostring(i), w, at }
 	end
 	if #rows == 0 then
-		rows[1] = { "", WW.job == nil and "Find something above and click it." or ONE[WW.job.kind] and "Only quests, dailies and guide entries have steps." or "No steps yet: Lazy Mode does it from the places alone. Add the first below.", "" }
+		rows[1] = { "", WW.job == nil and "Find something above and click it." or ONE[WW.job.kind] and "Only quests, dailies and guide entries have steps." or WW.working ~= nil and "Working its steps out from its write-up..." or "No steps yet: Lazy Mode does it from the places alone. Add the first below.", "" }
 	end
 	return rows
 end
@@ -290,12 +355,17 @@ function WW.refresh()
 	put("kb_steps", "rows", step_rows())
 	put("kb_whose", "text", (function()
 		local sc = script()
-		return sc == nil and "" or sc.yours and "These are your steps." or "Big Brother's steps. Change any and they become yours."
+		return sc == nil and "" or sc.yours and "These are your steps." or sc.worked and "Worked out from its write-up; Do It and Guide Me go by them. Change any and they become yours."
+			or "Big Brother's steps. Change any and they become yours."
 	end)())
 	put("wh_tasks", "rows", task_rows())
 	put("wh_note", "text", WW.note or "What you change here is yours alone: it stays on this PC and is always used first.")
 	put("kb_undo", "text", last and ("Undo: " .. (#last > 40 and string.sub(last, 1, 40) .. "..." or last)) or "Undo")
 	WH.changed, KB.changed = false, false
+	-- (Something set or taken back: its page again.)
+	if WW.job ~= nil and WW.sheet ~= nil and KB.rev ~= WW.sheet_rev then
+		WW.make_sheet()
+	end
 end
 
 local function save_notes()
@@ -307,6 +377,7 @@ end
 local function open_job(job)
 	save_notes()
 	WW.job, WW.row, WW.step, WW.note, WW.typed = job, nil, nil, nil, ""
+	WW.sheet = nil
 	put("wh_name", "value", "")
 	-- (A person's or an item's one row needs no picking.)
 	if job ~= nil and ONE[job.kind] ~= nil then
@@ -314,6 +385,7 @@ local function open_job(job)
 	end
 	fill_facts()
 	WW.refresh()
+	WW.make_sheet()
 end
 -- Looks for what's typed, in a task; the last asked for wins.
 local function search()
@@ -381,6 +453,8 @@ function WW.open(job, tab)
 					ui.input{ id = "kb_f_hours", text = "Every (hours)", value = "", width = 10 }, ui.input{ id = "kb_f_reward", text = "Pays", value = "", grow = 1 } },
 				ui.input{ id = "kb_f_note", text = "About it", value = "", grow = 1 },
 				buttons({ "kb_f_save", "Save Facts" }) },
+			ui.group{ title = "Write-up",
+				ui.textbox{ id = "kb_text", value = "", editable = false, height = 12 } },
 			ui.group{ title = "My notes",
 				ui.textbox{ id = "kb_notes", value = "", editable = true, height = 9 } },
 			ui.group{ title = "Kill tasks",
@@ -388,7 +462,7 @@ function WW.open(job, tab)
 				ui.list{ id = "wh_tasks", columns = { { title = "Kill task", width = 24 }, { title = "Killed", width = 16 }, { title = "Hand in to", grow = 1 }, { title = "They stand", width = 30 } }, rows = {}, height = 5 },
 				buttons({ "wh_task_npc", "Selected NPC Takes This Task" }, { "wh_task_now", "Hand In Now" }, { "wh_task_forget", "Forget Task" }) } },
 		ui.label{ id = "wh_note", text = "", color = DIM },
-		buttons({ "kb_do", "Do It" }, { "kb_undo", "Undo" }, { "kb_restore", "Back to Big Brother's" }, { "kb_save_npc", "Save Selected NPC" }, { "kb_share", "Share" }, { "kb_cancel", "Cancel" }),
+		buttons({ "kb_do", "Do It" }, { "kb_undo", "Undo" }, { "kb_restore", "Back to Big Brother's" }, { "kb_save_npc", "Save Selected NPC" }, { "kb_share", "Share" }, { "kb_everyone", "Export for Everyone" }, { "kb_cancel", "Cancel" }),
 	}
 	open_job(job or WW.job)
 	win:show()
@@ -480,12 +554,27 @@ local function set_row(at, how)
 		return
 	end
 	local j = WW.job
+	local r0 = page_row()
+	if r0 ~= nil then
+		if r0.kind == "info" then
+			say("that line is the game's own data. To change where it is, select the first line.")
+			return
+		elseif at.cell == nil and r0.kind ~= "person" then
+			say("stand where it is for that one: a map click isn't exact enough.")
+			return
+		end
+		KB.edit("where " .. r0.name .. " is", function() return QP.set_row(j, r0, at) end)
+		set("%s: set %s (%s). Every way of doing the quest goes there now.", r0.name, how, WH.words(at))
+		return
+	end
 	if ONE[j.kind] ~= nil then
 		local ok = KB.edit("where " .. j.title .. " is", function()
 			if j.kind == "person" then
 				return WH.set_person(j.title, at, WH.YOU)
 			elseif j.kind == "item" then
 				return WH.add_item_spot(j.title, at, WH.YOU)
+			elseif j.kind == "portal" then
+				return at.cell ~= nil and WH.set_portal(j.title, at)
 			end
 			return require("qscript").add_spot(j.title, at)
 		end)
@@ -529,7 +618,9 @@ CLICKS.wh_turnin = function() person_role("turnin") end
 CLICKS.wh_hunt = function() spot_role("hunt") end
 CLICKS.wh_collect = function() spot_role("collect") end
 CLICKS.wh_here = function()
-	local at = here()
+	local j = WW.job
+	local r = page_row() or j ~= nil and j.kind == "portal" and { kind = "portal", name = j.title } or nil
+	local at = QP.here(r)
 	if at ~= nil then
 		set_row(at, "to where you stand")
 	end
@@ -538,7 +629,7 @@ CLICKS.wh_map = function()
 	if not need_job() then
 		return
 	end
-	if ROW_ROLE[WW.row or 0] == nil then
+	if ROW_ROLE[WW.row or 0] == nil and page_row() == nil then
 		say("select a row first (Quest giver, Hand in to, Hunt or Collect).")
 		return
 	end
@@ -547,6 +638,11 @@ CLICKS.wh_map = function()
 end
 CLICKS.wh_go = function()
 	if not need_job() then
+		return
+	end
+	local r0 = page_row()
+	if r0 ~= nil then
+		travel(r0.at, r0.name, r0.kind == "person" and r0.name or nil)
 		return
 	end
 	if ONE[WW.job.kind] ~= nil then
@@ -568,12 +664,22 @@ CLICKS.wh_clear = function()
 		return
 	end
 	local j = WW.job
+	local r0 = page_row()
+	if r0 ~= nil then
+		if r0.kind ~= "info" then
+			KB.edit("where " .. r0.name .. " is", function() return QP.set_row(j, r0, nil) end)
+			set("%s: cleared (Big Brother's own is used again).", r0.name)
+		end
+		return
+	end
 	if ONE[j.kind] ~= nil then
 		KB.edit("where " .. j.title .. " is", function()
 			if j.kind == "person" then
 				WH.forget_person(j.title)
 			elseif j.kind == "item" then
 				WH.forget_item(j.title)
+			elseif j.kind == "portal" then
+				WH.set_portal(j.title, nil)
 			else
 				require("qscript").clear_spots(j.title)
 			end
@@ -636,7 +742,7 @@ local function lines_now()
 	local out = {}
 	local sc = script()
 	for _, st in ipairs(sc and sc.steps or {}) do
-		out[#out + 1] = st.full or st.line
+		out[#out + 1] = KB.full_line(st)
 	end
 	return out
 end
@@ -804,6 +910,24 @@ CLICKS.kb_share = function()
 	local j = WW.job
 	require("sharewin").open(j ~= nil and { { "Quest", j.title or j.label } } or nil, 1)
 end
+-- What you changed of it, as lines CyberChrist can put in the live info: to a file, by your own press, and no notes.
+CLICKS.kb_everyone = function()
+	if not need_job() then
+		return
+	end
+	local j = WW.job
+	C.spawn("knowledge", function()
+		local ok, name, n = pcall(QP.export, j)
+		if not ok then
+			set("Export failed: %s", tostring(name))
+		elseif n == 0 then
+			set("%s: nothing of it changed by you, or found moved, yet.", j.label)
+		else
+			set("%s: what you changed is in %s, in Big Brother's data folder (never your notes). Send it to CyberChrist to have it put right for everyone.", j.label, name)
+		end
+		WW.refresh()
+	end)
+end
 CLICKS.kb_restore = function()
 	if not need_job() then
 		return
@@ -836,6 +960,11 @@ CLICKS.kb_do = function()
 		require("lazy").start(require("quests"), d)
 		return
 	end
+	-- (One of the Quests tab's: as its Do It.)
+	if j.kind == "quest" and j.of ~= nil and j.of.retail ~= nil then
+		QP.do_it(j.of.retail)
+		return
+	end
 	local sc = script()
 	if sc == nil then
 		say("%s has no steps yet: add them under Steps%s.", j.label, j.kind == "guide" and ", or add it to your dailies" or "")
@@ -843,8 +972,10 @@ CLICKS.kb_do = function()
 	end
 	C.spawn("knowledge", function()
 		QS.job_keys = { j.key }
+		-- (You pressed it, so what's yours to do is asked of you.)
+		QS.assist = true
 		pcall(QS.run, sc)
-		QS.job_keys = nil
+		QS.job_keys, QS.assist = nil, nil
 	end)
 end
 
@@ -948,7 +1079,12 @@ function WW.tick()
 	if WW.search_at ~= nil and os.clock() - WW.search_at > 0.4 then
 		search()
 	elseif WH.changed or KB.changed then
+		-- (Someone seen passing by isn't worth the whole page again at once.)
+		local again = KB.rev ~= WW.sheet_rev or WH.changed and os.clock() - (WW.sheet_at or 0) > 10
 		WW.refresh()
+		if again then
+			WW.make_sheet()
+		end
 	end
 end
 

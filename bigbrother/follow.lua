@@ -139,8 +139,9 @@ local function run_points(name, r, i, j)
 		C.spawn("quest script route", function()
 			while going do
 				task.sleep(400)
-				if going and (over() or QS.attacked()) then
-					met = not over() and (QS.why_attacked or true) or nil
+				local corpse = going and not over() and require("needs").due()
+				if going and (over() or corpse or QS.attacked()) then
+					met = not over() and (corpse and "corpse" or QS.why_attacked or true) or nil
 					pcall(nav.stop, p)
 					return
 				end
@@ -160,18 +161,26 @@ local function run_points(name, r, i, j)
 	end
 	return at, ended, met
 end
--- By Pyreal's own planner to one point, where the straight run stuck.
+-- By Pyreal's own planner to one point, where the straight run stuck. Broken off when you're set upon: then what met you, too.
 local function plan_to(name, pt)
-	local ok, why = false, nil
+	local ok, why, met = false, nil, nil
+	local function set_upon()
+		if met == nil and QS.attacked() then
+			met = QS.why_attacked or true
+		end
+		return met ~= nil
+	end
 	C.run("quest script: route " .. name, function()
 		local to = F.place(pt)
-		ok, why = require("step").walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false })
-		if not ok and F.off(pt) > 3 then
-			ok = require("way").past(to, function() return F.off(pt) <= 3 end)
+		ok, why = require("step").walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false, early = set_upon })
+		if met == nil and not ok and F.off(pt) > 3 then
+			local no
+			ok, no = require("way").past(to, function() return F.off(pt) <= 3 or set_upon() end)
+			why = no or why
 		end
 		return "hold"
 	end)
-	return ok or F.off(pt) <= 3, why
+	return F.off(pt) <= 3 or ok and met == nil, why, met
 end
 local function use(name)
 	local ok, list = pcall(function() return game.world:find({ name_contains = name, sort = "distance", within = 30, limit = 5 }) end)
@@ -219,7 +228,7 @@ function F.run(name, r)
 	elseif d > 3 then
 		plan_to(name, r[i])
 	end
-	local tries, falls = 0, 0
+	local tries, falls, doors = 0, 0, 0
 	while i <= #r do
 		F.at = { name = name, i = i, n = #r }
 		if over() then
@@ -237,7 +246,11 @@ function F.run(name, r)
 			end
 			i = math.max(i, at + 1)
 			if met ~= nil and not over() then
-				QS.fight(met == "blocked" and "clearing the way" or "on the route " .. name, met == "blocked")
+				if met == "corpse" then
+					pcall(require("needs").glean)
+				else
+					QS.fight(met == "blocked" and "clearing the way" or "on the route " .. name, met == "blocked")
+				end
 				-- (A fight moves you: on from the nearest point, never one further on than was next.)
 				local k, kd = F.start(r)
 				if k ~= nil and kd <= NEAR and k < i then
@@ -247,12 +260,36 @@ function F.run(name, r)
 					plan_to(name, r[i])
 				end
 			elseif at < j and not over() then
-				tries = tries + 1
+				-- (A locked door the game's data has the key for: got, if you haven't it, and the door opened.)
+				if doors < 4 then
+					local open, no = require("needs").unlock(string.find(tostring(ended), "door", 1, true) and 12 or 5)
+					if open ~= nil then
+						doors = doors + 1
+						if over() then
+							return false, "stopped"
+						elseif not open then
+							return false, string.format("the route %s, at point %d of %d: %s", name, i, #r, tostring(no))
+						end
+						local k, kd = F.start(r)
+						if k ~= nil and kd <= NEAR and k < i then
+							i = k
+						end
+						ended = "door"
+					end
+				end
+				tries = ended == "door" and 0 or tries + 1
 				if tries > F.TRIES then
 					return false, string.format("stuck on the route %s, at point %d of %d (%s)", name, i, #r, tostring(ended))
 				end
-				if plan_to(name, r[i]) then
+				local there, no, set = plan_to(name, r[i])
+				if there then
 					i = i + 1
+				elseif set ~= nil and not over() then
+					-- (Fought where you stand, not stood there under: 1 Jan 08:00.)
+					QS.fight("on the route " .. name, set == "blocked")
+					tries = math.max(0, tries - 1)
+				elseif no ~= nil then
+					ended = no
 				end
 			end
 		elseif s.k == "j" then
@@ -309,7 +346,9 @@ function F.run(name, r)
 				return false, why
 			end
 			-- (Some take you somewhere for it.)
-			C.landing(before, 3)
+			if C.arrivals() <= before then
+				C.landing(before, 3)
+			end
 			i = i + 1
 		else
 			task.sleep(s.ms)

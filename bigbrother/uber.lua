@@ -107,7 +107,7 @@ function UB.join(who, leave)
 	end
 	if fellowship() ~= nil then
 		if not leave then
-			return false, "you're in another fellowship; tick Leave my fellowship for it (Callouts) to go anyway"
+			return false, "you're in another fellowship; tick Leave my fellowship for a group boss (Callouts) to go anyway"
 		end
 		local ok, why = pawait(social.fellowship_quit())
 		if not ok and fellowship() ~= nil then

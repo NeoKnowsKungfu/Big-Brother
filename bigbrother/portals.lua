@@ -109,9 +109,10 @@ function P.export()
 	files.save_data(name, table.concat(out, "\n") .. "\n")
 	return name, #out
 end
+P.rev = 0
 local function save()
 	pcall(function() store.world.bigbrother_portals = list end)
-	P.changed = true
+	P.changed, P.rev = true, P.rev + 1
 end
 local function sort()
 	C.sort(list, function(a, b) return string.lower(a.name) < string.lower(b.name) end)
@@ -207,11 +208,26 @@ function P.put_back(l)
 	list = l
 	save()
 end
+-- A name the server has given a portal or a dungeon, and its old one, either way round; or nil. (knowledge.txt's `renamed`.)
+function P.other_name(name)
+	local t = require("kb").shipped().renamed
+	return t[string.lower(P.short(name or ""))]
+end
 -- Portals the live info has and you haven't learned: added, as the shipped ones were. One you know stays as you know it.
 function P.add_live(new)
 	local n = 0
 	for _, k in ipairs(new or {}) do
-		if known(k.name, k.from) == nil then
+		local have = known(k.name, k.from)
+		if have ~= nil and k.min ~= nil and have.min ~= k.min then
+			-- (The level it takes, changed since.)
+			have.min = k.min
+			n = n + 1
+		end
+		if have ~= nil and (have.to == nil or have.to.cell == nil) and k.to ~= nil then
+			-- (Scanned, never taken: where it leads, now said.)
+			have.to, have.min, have.max = k.to, have.min or k.min, have.max or k.max
+			n = n + 1
+		elseif have == nil then
 			list[#list + 1] = { name = k.name, from = k.from, to = k.to, min = k.min, max = k.max, seed = true }
 			n = n + 1
 		end

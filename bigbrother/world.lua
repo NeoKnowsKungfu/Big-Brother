@@ -58,12 +58,14 @@ end
 local function text_of(n)
 	if n ~= kept_n then
 		C.breathe(math.huge)
-		kept_n, kept_text = n, read("world" .. n .. ".txt")
+		local text = read("world" .. n .. ".txt")
+		kept_n, kept_text = n, text
 		C.breathe(math.huge)
+		return text
 	end
 	return kept_text
 end
-local found = {}
+local found, found_n = {}, 0
 -- Every placing of the creature of just that name: a list (empty when the data has none).
 function W.creature(name)
 	name = low(name)
@@ -81,27 +83,41 @@ function W.creature(name)
 			out = spots(string.sub(text, j + 1, (string.find(text, "\n", j + 1, true) or #text + 1) - 1))
 		end
 	end
+	found_n = found_n + 1
+	if found_n > 150 then
+		found, found_n = {}, 1
+	end
 	found[name] = out
 	return out
+end
+-- What can be read again when it's asked for, let go of (memory.lua).
+function W.slim()
+	found, found_n, kept_n, kept_text = {}, 0, nil, nil
+	W.slim_items()
 end
 -- (`from`, `lies` and `at` below: the creatures' names, where it lies, and where its carriers stand.)
 -- Where a quest's item comes from: { from = { creature names }, lies = { places on the ground } }, or nil.
 local items_text = nil
+function W.slim_items()
+	items_text = nil
+end
 function W.item(name)
 	name = low(name)
 	if name == "" then
 		return nil
 	end
-	if items_text == nil then
+	local text = items_text
+	if text == nil then
 		C.breathe(math.huge)
-		items_text = read("items.txt")
+		text = read("items.txt")
+		items_text = text
 		C.breathe(math.huge)
 	end
-	local i, j = string.find(items_text, "\n" .. name .. "\t", 1, true)
+	local i, j = string.find(text, "\n" .. name .. "\t", 1, true)
 	if i == nil then
 		return nil
 	end
-	local line = string.sub(items_text, j + 1, (string.find(items_text, "\n", j + 1, true) or #items_text + 1) - 1)
+	local line = string.sub(text, j + 1, (string.find(text, "\n", j + 1, true) or #text + 1) - 1)
 	local men, lies, at = string.match(line, "^([^\t]*)\t([^\t]*)\t?(.*)$")
 	-- (`at`: where those that carry it stand, when others of the name don't.)
 	local out = { from = {}, lies = spots(lies), at = spots(at) }
@@ -113,6 +129,9 @@ end
 
 -- The portals into a dungeon ------------------------------------------------------------------------
 
+local function indoors(p)
+	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
+end
 local ways = nil
 local function load_ways()
 	if ways ~= nil then
@@ -133,6 +152,146 @@ local function load_ways()
 	end
 	ways = out
 end
+-- The dungeon portals of just that name: { { name, from, to, b } }.
+local by_portal = nil
+function W.portal_named(name)
+	load_ways()
+	if by_portal == nil then
+		local t = {}
+		for b, list in pairs(ways) do
+			C.breathe(0.5)
+			for _, k in ipairs(list) do
+				local e = { name = k.name, from = k.from, to = k.to, b = b, way = k }
+				local n = low(k.name)
+				-- ("Portal to X", "X Portal" and "The X" are X too.)
+				local bare = string.gsub(string.gsub(string.gsub(n, "^portal to ", ""), " portal$", ""), "^the ", "")
+				t[n] = t[n] or {}
+				table.insert(t[n], e)
+				if bare ~= n and #bare > 3 then
+					t[bare] = t[bare] or {}
+					table.insert(t[bare], e)
+				end
+			end
+		end
+		by_portal = t
+	end
+	return by_portal[low(name)] or {}
+end
+-- Every dungeon portal of the game's data. In a task.
+function W.all_portals()
+	load_ways()
+	local out = {}
+	for b, list in pairs(ways) do
+		C.breathe(0.3)
+		for _, k in ipairs(list) do
+			out[#out + 1] = { name = k.name, from = k.from, to = k.to, b = b }
+		end
+	end
+	return out
+end
+-- Whether an indoor place is in a house on the land: within its landblock's square (0 to 192 m), and no dungeon known to
+-- be in that landblock. (The Abandoned Shops' portal stands in a house by Al-Arqas the place list doesn't have: once out,
+-- there was no way back in, and so for some 200 dungeons.)
+function W.house(p)
+	if ways == nil or p == nil or p.cell == nil or p.x == nil or p.y == nil or not indoors(p) then
+		return false
+	end
+	return p.x > 0 and p.x < 192 and p.y > 0 and p.y < 192 and ways[block(p)] == nil and block(p) ~= require("restock").MARKET
+end
+-- Where a portal leads by the game's data: the one of that name standing by `from`; or nil. Loads the ways: in a task.
+function W.leads(name, from)
+	for _, e in ipairs(W.portal_named(name)) do
+		if from == nil or block(e.from) == block(from) and (e.from.x - (from.x or 0)) ^ 2 + (e.from.y - (from.y or 0)) ^ 2 < 400 then
+			return e.to
+		end
+	end
+	return nil
+end
+-- The dungeon every portal of that name leads to, wherever one stands (a place inside it); nil when they differ.
+function W.leads_all(name)
+	local to = nil
+	for _, e in ipairs(W.portal_named(name)) do
+		if e.to ~= nil then
+			if to ~= nil and block(to) ~= block(e.to) then
+				return nil
+			end
+			to = to or e.to
+		end
+	end
+	return to
+end
+-- The dungeon portal standing at map coordinates as a write-up gives them (a tenth of a degree is 24 m), or nil.
+W.AT_COORDS = 0.25
+function W.portal_at(p)
+	W.portal_named("")
+	local V, best, bd = require("travel"), nil, W.AT_COORDS
+	for _, list in pairs(by_portal) do
+		C.breathe(0.5)
+		for _, e in ipairs(list) do
+			if not indoors(e.from) or require("stalk").is_building(block(e.from)) or W.house(e.from) then
+				local ns, ew = V.reckon(e.from)
+				local d = ns ~= nil and math.max(math.abs(ns - p.ns), math.abs(ew - p.ew)) or 99
+				if d < bd then
+					best, bd = e, d
+				end
+			end
+		end
+	end
+	return best
+end
+-- Where a portal of the game's data stands on this server: yours (the Quest Knowledge Base), else the one of that name Big
+-- Brother has taken, seen or scanned, else the live info's. { name, from, to, min, max, by }, or nil when none of them says
+-- anything else than the data. `to`: where it must lead. (1 Jan 03:39: the Abandoned Shops' portal, found and scanned, has no
+-- destination of its own in a scan, so the way into that dungeon still went to the game's old spot.)
+-- (Your portals by their short names, and by the landblock they stand in: made once for a list, not gone through each time.)
+local idx = { rev = -1 }
+local function indexed()
+	local P = require("portals")
+	local l = P.list()
+	if idx.list ~= l or idx.n ~= #l or idx.rev ~= P.rev then
+		local new = { list = l, n = #l, rev = P.rev, name = {}, at = {} }
+		for _, k in ipairs(l) do
+			C.breathe(1)
+			if k.from ~= nil and k.from.cell ~= nil then
+				local n, b = low(P.short(k.name)), block(k.from)
+				new.name[n], new.at[b] = new.name[n] or {}, new.at[b] or {}
+				table.insert(new.name[n], k)
+				table.insert(new.at[b], k)
+			end
+		end
+		idx = new
+	end
+	return idx
+end
+function W.portal_now(name, to, at)
+	local P, WH = require("portals"), require("where")
+	local short = low(P.short(name))
+	local yours = WH.portal_spot(name)
+	if yours ~= nil and yours.cell ~= nil then
+		return { name = name, from = yours, to = to, by = WH.YOU, data = true }
+	end
+	local best, rank = nil, nil
+	for _, k in ipairs(indexed().name[short] or {}) do
+		C.breathe(0.5)
+		if k.from ~= nil and k.from.cell ~= nil then
+			local known = k.to ~= nil and k.to.cell ~= nil
+			-- (Another of that name, leading elsewhere or the way back out, is not it.)
+			if (not known or to == nil or block(k.to) == block(to)) and (to == nil or block(k.from) ~= block(to)) then
+				-- (One that stands where the data says: first; then one that's known to lead there; then a scanned one.)
+				local near = at ~= nil and at.cell ~= nil and block(at) == block(k.from) and ((at.x or 0) - k.from.x) ^ 2 + ((at.y or 0) - k.from.y) ^ 2 < 900
+				local r = near and 0 or known and to ~= nil and 1 or 2
+				if rank == nil or r < rank then
+					best, rank = k, r
+				end
+			end
+		end
+	end
+	if best == nil then
+		return nil
+	end
+	local leads = best.to ~= nil and best.to.cell ~= nil and best.to or to
+	return { name = best.name, from = best.from, to = leads, min = best.min, max = best.max, by = best.seed and WH.DATA or WH.SEEN, moved = rank > 0 }
+end
 -- The portals known to lead into landblock `b`: Big Brother's own (taken or seen, the most up to date) first, then the
 -- game's data; only those that take your level.
 function W.ways_into(b)
@@ -147,9 +306,35 @@ function W.ways_into(b)
 			out[#out + 1] = k
 		end
 	end
+	-- (Found somewhere else on this server than the data has it: there first. The old spot last, where there may be a second
+	-- one, looked at before it's taken; and never when another portal is known to stand there.)
+	local gone, asked = {}, {}
+	for _, k in ipairs(ways[b] or {}) do
+		C.breathe(2)
+		local n = low(P.short(k.name))
+		if asked[n] == nil and k.to ~= nil then
+			asked[n] = true
+			-- (Of a name that leads to more than one dungeon, a scanned one says nothing of which.)
+			local now = W.leads_all(k.name) ~= nil and W.portal_now(k.name, k.to, k.from) or nil
+			if now ~= nil and (now.moved or now.by == require("where").YOU) and P.lets(now) then
+				gone[n], now.moved = true, true
+				for i = #out, 1, -1 do
+					if P.same(out[i].from, now.from) then
+						table.remove(out, i)
+					end
+				end
+				table.insert(out, 1, now)
+			end
+		end
+	end
 	for _, k in ipairs(ways[b] or {}) do
 		if P.lets(k) then
 			local dup = false
+			if gone[low(P.short(k.name))] then
+				for _, o in ipairs(indexed().at[block(k.from)] or {}) do
+					dup = dup or o.from ~= nil and P.same(o.from, k.from) and low(P.short(o.name)) ~= low(P.short(k.name))
+				end
+			end
 			for _, o in ipairs(out) do
 				dup = dup or P.same(o.from, k.from)
 			end
@@ -160,14 +345,12 @@ function W.ways_into(b)
 	end
 	return out
 end
-local function indoors(p)
-	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
-end
 W.indoors = indoors
 -- The portals to take, in order, into landblock `b` from where you are: the first stands on the land, in the landblock
 -- you're in, or in the Marketplace; each after it where the one before leaves you. Up to five deep. `without`: portals
 -- that failed ([name .. cell] = true). Or nil.
 function W.chain_into(b, without)
+	load_ways()
 	local here = block(game.player.position)
 	local market = require("restock").MARKET
 	local seen, front = { [b] = true }, { { b = b, chain = {} } }
@@ -182,9 +365,9 @@ function W.chain_into(b, without)
 						chain[#chain + 1] = c
 					end
 					local at = block(k.from)
-					if at == here or at == market then
+					if at == here or at == market or at == require("travel").HUB_BLOCK and require("travel").hub_gem() ~= nil then
 						return chain
-					elseif not indoors(k.from) or require("stalk").is_building(at) then
+					elseif not indoors(k.from) or require("stalk").is_building(at) or W.house(k.from) then
 						land = land or chain
 					elseif not seen[at] then
 						seen[at] = true
@@ -199,6 +382,15 @@ function W.chain_into(b, without)
 		front = nxt
 	end
 	return nil
+end
+-- Whether the way into landblock `b` is one found somewhere else than the game's data has it.
+function W.moved_into(b)
+	for _, k in ipairs(W.ways_into(b)) do
+		if k.moved then
+			return true
+		end
+	end
+	return false
 end
 -- Whether there's a way into the dungeon a place is in (or it's outdoors, or where you are).
 function W.open(p)

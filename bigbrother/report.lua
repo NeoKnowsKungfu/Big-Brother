@@ -61,6 +61,7 @@ function Rp.collect()
 	local p = game.player
 	add("Big Brother report, " .. os.date("%Y-%m-%d %H:%M:%S"))
 	add("Big Brother " .. C.VERSION .. ", with Tank " .. C.TANK_VERSION .. " (shipped)")
+	add(require("memory").words())
 	add(string.format("Character: %s, level %s; in world: %s; debug mode: %s", tostring(p.name), tostring(p.level), tostring(C.in_world()), tostring(C.S.debug == true)))
 	local pos = p.coords
 	add("Where: " .. (pos and string.format("%.1f, %.1f", pos.y or 0, pos.x or 0) or "?") .. (p.outside == false and " (indoors)" or ""))
@@ -133,6 +134,17 @@ function Rp.collect()
 	end)
 	head("Idle watchdog")
 	pcall(function() add(require("idle").describe()) end)
+	pcall(function() add(require("hot").describe()) end)
+	pcall(function()
+		local n = require("way").notes
+		if #n > 0 then
+			add("")
+			add("=== The way through dungeons, the last " .. #n .. " notes ===")
+			for _, l in ipairs(n) do
+				add(l)
+			end
+		end
+	end)
 	head("Debuffs")
 	pcall(function() add(require("debuff").describe()) end)
 	head("Big Brother Mode")
@@ -250,6 +262,13 @@ function Rp.collect()
 		end
 		return table.concat(parts, ", ")
 	end)
+	task.sleep(0)
+
+	head("What Conquest has moved, as Big Brother has seen it (lines for the live info file)")
+	do
+		local good, text, n = pcall(function() return require("moved").text() end)
+		add(good and ((n or 0) > 0 and text or "Nothing seen yet.") or "(error) " .. tostring(text))
+	end
 	task.sleep(0)
 
 	head("Portals learned")

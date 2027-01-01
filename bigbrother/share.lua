@@ -207,8 +207,8 @@ local function places(list, most)
 	return out
 end
 local function steps(text)
-	text = type(text) == "string" and string.sub(string.gsub(text, "[%c]", " "), 1, 8000) or ""
-	return trim(text) ~= "" and KB.good_steps(text) ~= nil and trim(text) or nil
+	text = type(text) == "string" and string.sub(string.gsub(text, "[%c]", function(c) return c == "\n" and c or " " end), 1, 20000) or ""
+	return trim(text) ~= "" and KB.good_steps(text) ~= nil and trim(text) .. (string.find(text, "\n", 1, true) and "\n" or "") or nil
 end
 local function names(list, most)
 	local out = {}
@@ -383,7 +383,7 @@ end
 local function said(d)
 	local w = {}
 	if d.steps ~= nil then
-		local _, n = string.gsub(d.steps, "[^;]+", "")
+		local n = #KB.split(d.steps)
 		w[#w + 1] = n .. " steps"
 	end
 	for _, r in ipairs(WH.ROLES) do
