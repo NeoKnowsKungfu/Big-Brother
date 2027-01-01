@@ -311,7 +311,7 @@ function SK.way_line()
 end
 -- An answer of another Big Brother's, never answered in turn (your word could be one in it).
 function SK.ours(words)
-	return string.sub(tostring(words or ""), 1, #WAY) == WAY
+	return string.sub(tostring(words or ""), 1, #WAY) == WAY or string.sub(tostring(words or ""), 1, 5) == "[BB] "
 end
 
 return SK

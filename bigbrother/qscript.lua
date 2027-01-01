@@ -2373,6 +2373,13 @@ function DO.grab(s)
 	end
 	return DO.loot({ op = "loot", a = s.a, b = s.b, line = s.line })
 end
+QS.PICK_TRIES = 3
+local pick_broken = nil
+C.on("chat.line", function(e)
+	if string.find(tostring(e.text or ""), "can't be picked up", 1, true) ~= nil then
+		pick_broken = os.clock()
+	end
+end)
 function DO.pickup(s)
 	if QS.in_pack(s.a) ~= nil then
 		return true
@@ -2388,7 +2395,9 @@ function DO.pickup(s)
 		o = lying(s.a, 80)
 		return o ~= nil or QS.stopping
 	end, 60)
-	if o == nil then
+	if QS.stopping then
+		return false, "stopped"
+	elseif o == nil then
 		return false, s.a .. " isn't lying here (someone may have taken it: it comes back a while later)"
 	end
 	-- (Into a pack with room; none: not picked up, which would start its timer and lose it.)
@@ -2396,10 +2405,49 @@ function DO.pickup(s)
 	if dest == false then
 		return false, "every pack is full: " .. s.a .. " not picked up (it would have started its timer and been lost)"
 	end
-	pawait(items.move(o.id, dest))
-	C.wait_for(function() return QS.in_pack(s.a) ~= nil end, 20)
+	-- Right up to it first, by the way there. (1 Jan, the drudges' Hideout: the Bag of Corn Seed, seen through a wall, was picked
+	-- up from where he stood, and the game walks you at it in a straight line: into the wall, for 20 seconds, then "can't be picked
+	-- up - action cancelled". Each run anew.)
+	local function got()
+		return QS.in_pack(s.a) ~= nil
+	end
+	local why = nil
+	for try = 1, QS.PICK_TRIES do
+		if try > 1 then
+			o = lying(s.a, 80)
+			if got() or o == nil or QS.stopping then
+				break
+			end
+			-- (They're at you: a blow or a push breaks a pickup off.)
+			if QS.struck_lately() and foe_at_hand(8) ~= nil then
+				QS.fight("for room to pick up the " .. s.a, true)
+			end
+		end
+		local by = QS.to_object(o, 1.8)
+		-- (On a shelf or a table: as near as it gets.)
+		if by == nil and (o:distance() or 99) <= 4 then
+			by = o
+		end
+		if QS.stopping then
+			return false, "stopped"
+		elseif by == nil then
+			why = "couldn't get to the " .. s.a
+		else
+			why = nil
+			local off = nil
+			pick_broken = nil
+			off = pawait(items.move(o.id, dest))
+			C.wait_for(function() return got() or QS.stopping or off == false or pick_broken ~= nil end, 8)
+			if not got() then
+				C.wait_for(got, 1)
+			end
+		end
+		if got() then
+			break
+		end
+	end
 	took(s)
-	return QS.in_pack(s.a) ~= nil, "couldn't pick up " .. s.a
+	return got(), why or "couldn't pick up " .. s.a
 end
 function DO.use(s)
 	local o, why = reach(s.a, s.at, 3)

@@ -1380,6 +1380,13 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   answered at most every 30 seconds, and Big Brother tells you each time.
   With **And the way to me from the Marketplace** on, they also get the way from /mp: the portals, which way to run
   and how far (in a straight line), and the dungeon's portal. Never your recalls, mansion or a Gateway.
+- **Help with Kill Quests** (a button in Stalk Me Mode, only when your pack has a help key; both of you need the same one):
+  - **Calling:** type the names, or leave it empty for everyone in your fellowship, and press **Call Them and Start**. You do
+    the quest as with Do It. Without a fellowship, one is made. They're let in when they reach you, and sent home when it's over.
+  - **Coming:** turn on **Come and help when I'm called**. A loop or quest under way is paused, and gone on with after; if you
+    were hunting, you go back to that spot. **Leave my fellowship to help** is off at first: in another fellowship, you don't go.
+  - A kill counts for everyone in the fellowship within 75 m who has that task, so a helper stays close.
+  - **Call Off / Stop Helping** ends it for both. `/bb call Name, Name` calls from chat.
 - **bb report in:** off by default, in the same box, for the same players. They tell you `bb report in` and get one
   line: time, kills, deaths, XP, luminance and coins. `bb report in extended` adds earnings an hour, the items your
   loot profile kept (counted with Tank), what you killed most, and your dailies on cooldown and ready. `/bb report in`

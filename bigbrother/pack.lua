@@ -6,6 +6,8 @@
 --   edition <text>
 --   seen <Creature> = <place>         where a creature stands
 --   john <Quest's title> = <flag>     a Legendary quest of John's it has the steps for, and its timer's flag
+--   helpkey <letters and digits>      calls for help with kill quests, between players whose packs have the same one (helpers.lua)
+--   helpquest <quest's title>         a kill quest that can be called for
 --   keep <route file>                 one of the pack's own files among Tank's routes: never offered for sharing
 --
 -- Nothing of a pack is ever sent, shared or put in a file made with Share.
@@ -27,6 +29,7 @@ end
 function PK.load()
 	routes = {}
 	PK.name, PK.edition, PK.seen, PK.john, PK.keep = nil, nil, {}, {}, {}
+	PK.help_key, PK.help_quests = nil, {}
 	data = nil
 	PK.rev = (PK.rev or 0) + 1
 	PK.changed = true
@@ -44,6 +47,10 @@ function PK.load()
 			PK.name = string.sub(v, 1, 40)
 		elseif word == "edition" then
 			PK.edition = string.sub(v, 1, 20)
+		elseif word == "helpkey" then
+			PK.help_key = #v >= 16 and v or nil
+		elseif word == "helpquest" then
+			PK.help_quests[#PK.help_quests + 1] = v
 		elseif word == "keep" then
 			PK.keep[low(v)] = true
 		elseif word == "john" then

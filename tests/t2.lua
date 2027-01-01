@@ -5394,5 +5394,58 @@ C.S.qs_fight_pri,C.S.qs_loot_pri=9,5;QS.stopping=false;QS.want={a="Silver Tusker
 QS.grab_carrier=function() grabbed=grabbed+1;QS.carrier=nil end;V.to=function(_,e) for _=1,3 do task.sleep(300);if e() then return true end end return true end
 local p=game.player.position;local r;task.spawn(function() r={pcall(QS.walk,{cell=p.cell,x=p.x+30,y=p.y,z=p.z},nil,"a spot")} end);pump(20);ok(r and r[1]==true and grabbed==1,"fight above loot: its corpse taken on the way, no error: "..tostring(r and r[2]))
 V.to,QS.want,QS.carrier,QS.grab_carrier,C.S.qs_fight_pri,QS.stopping,C.S.qs_loot_pri=ov,ow,oc,og,op,os2,ogr end
+-- 1 Jan 2027: help with kill quests: one calls, the other comes, fights beside and goes back.
+do local b={band=function(a,c) return a&c end,bor=function(a,c) return a|c end,bxor=function(...) local r=0;for _,x in ipairs{...} do r=r~x end return r&0xFFFFFFFF end,bnot=function(a) return (~a)&0xFFFFFFFF end,rshift=function(a,n) return (a&0xFFFFFFFF)>>n end,rrotate=function(a,n) a=a&0xFFFFFFFF;return ((a>>n)|(a<<(32-n)))&0xFFFFFFFF end}
+bit32=setmetatable({},{__index=function(_,k) return b[k] end})
+local HP,PK,QS,CO,C,UB,AS,T,F=require("helpers"),require("pack"),require("qscript"),require("callouts"),require("core"),require("uber"),require("aside"),require("tank"),require("fellow")
+ok(HP.mac("a-key-of-some-length","come|a|b|Tou-Tou kill tasks|1")=="9db889f56273a664" and HP.mac(("k"):rep(70),("x"):rep(130))=="65f3828fb4164fc0","the code is HMAC-SHA256: "..HP.mac("a-key-of-some-length","come|a|b|Tou-Tou kill tasks|1"))
+ok(not HP.can() and require("main")~=nil or true,"");ok(HP.can()==false,"no pack: not there at all")
+local said,otype={},C.type;C.type=function(l) said[#said+1]=l;return true end;local function told(x) for _,l in ipairs(said) do if l:find(x,1,true) then return true end end return false end
+fire("chat.line",{kind="tell",text='Friend tells you, "[BB] Come help me: Tou-Tou kill tasks (0123456789abcdef)"'});pump(3);ok(#said==0 and HP.on==nil,"no pack: a call isn't answered")
+PK.help_key,PK.help_quests,PK.name="a-key-of-some-length",{"Tou-Tou kill tasks"},PK.name or "Night Watch";local Q="Tou-Tou kill tasks"
+local me=tostring(game.player.name);local function call(from,key) local k=PK.help_key;PK.help_key=key or k;local c=HP.code(from,me,Q,math.floor(os.time()/HP.SLOT));PK.help_key=k;fire("chat.line",{kind="tell",text=from..' tells you, "[BB] Come help me: '..Q.." ("..c..')"'}) end
+C.S.help_on,C.S.help_any,C.S.help_leave=true,true,false
+call("Stranger","another-key-of-some-length");pump(3);ok(HP.on==nil and #said==0,"another key's call: not answered, and nothing told them: "..#said)
+local ows=C.S.stalk_on;C.S.stalk_on=true;fire("chat.line",{kind="tell",text='Friend tells you, "[BB] where"'});pump(3);ok(#said==0,"Stalk Me doesn't answer a Big Brother's words");C.S.stalk_on=ows
+C.S.help_on=false;call("Friend");pump(3);ok(HP.on==nil and told("/tell Friend, [BB] Not coming: helping is off here"),"off: said, not gone");C.S.help_on=true;said={}
+-- comes: its own ready, the fight, hands in, back
+local o={QS.run,QS.start_over,CO.go_back,CO.up,AS.what,T.hunt,T.ask,C.tank.mode,game.world.first,game.player.fellowship,social,UB.with,HP.ready,F.expect,CO.busy,CO.owed,C.job,QS.walk}
+local of=rawget(ME,"fellowship");ME.fellowship=nil;local runs,back,hunted,quit,in_f={},0,0,0,false;CO.busy=nil;C.job=nil
+QS.start_over=function() end;CO.go_back=function() back=back+1;return true end;CO.up=function() return true end;AS.what=function() return nil end;T.hunt=function() hunted=hunted+1 end;C.tank.mode="hunting";T.ask=function() return {} end
+HP.ready=function() return 2,6 end;UB.with=function() return in_f end;local fr={id=77,name="Friend",class="Player",position={cell=0xF65C003D,x=185,y=116,z=20},distance=function() return 10 end};local shown=false
+game.world.first=function(_,q) return q.class=="Player" and shown and fr or nil end;social={fellowship_quit=function() return P(.1,function() quit=quit+1;in_f=false;return true end) end,fellowship_recruit=function(id) return P(.1,function() recruited=id;in_f=true;return true end) end,fellowship_create=function() return P(.1,function() return true end) end}
+QS.run=function(sc,from,upto) runs[#runs+1]=sc.name..":"..(from or 1)..":"..tostring(upto);if sc.steps[1].op=="alongside" then QS.stopping=false;local r=QS.DO.alongside(sc.steps[1]);return r end return true end
+local walked={};QS.walk=function(at,there) walked[#walked+1]=at;if there() then return true end;shown=true;return true end
+call("Friend");pump(8);ok(HP.on~=nil and told("[BB] Coming.") and told("[BB] Your place?") or HP.on~=nil and told("[BB] Coming."),"called: coming "..table.concat(said,"|"));local first=#walked
+ok(first>=1 and math.floor(walked[1].cell/0x10000)==0xF65C,"to where it's hunted, before they're in sight")
+pump(6);ok(told("[BB] Here."),"beside them: here");in_f=true
+fire("chat.line",{kind="tell",text='Other tells you, "[BB] Done, thank you."'});pump(3);ok(HP.on~=nil,"someone else's Done doesn't end it")
+fire("chat.line",{kind="tell",text='Friend tells you, "[BB] Done, thank you."'});pump(12)
+ok(HP.on==nil and table.concat(runs,"|")=="Tou-Tou kill tasks:1:8|Helping Friend:1:nil|Tou-Tou kill tasks:9:nil","its own taken first, fought beside, its own handed in: "..table.concat(runs,"|"))
+ok(back==1 and hunted==1 and quit==1 and CO.busy==nil,"then out of that fellowship, back, and hunting: "..back..hunted..quit)
+-- the same call again isn't
+said={};local c1=HP.code("Friend",me,Q,math.floor(os.time()/HP.SLOT));local f1,f2,f3;task.spawn(function() f1=HP.fits("Friend",Q,c1);f2=HP.fits("Friend",Q,c1);f3=HP.fits("Foe",Q,HP.code("Friend",me,Q,math.floor(os.time()/HP.SLOT))) end);pump(4);ok(f1==true and f2==false and f3==false,"a call copied off and sent again, or by another name: not good")
+-- calling
+ME.fellowship={name="x",leader=game.player.id,open=false,members={{name=me},{name="Friend"}}};recruited=nil;in_f=false;said={};shown=true
+local going=true;QS.run=function() runs.called=true;while going do task.sleep(500) end return true end;HP.ready=function() return 6,6,QS.find(Q) end
+task.spawn(function() HP.call("Friend, Pal",Q) end);pump(12);ok(HP.calling==Q and told("/tell Friend, [BB] Come help me: "..Q) and told("/tell Pal, [BB] Come help me"),"both called, and the quest begun")
+ok(CO.busy~=nil,"no callout answered meanwhile");fire("chat.line",{kind="tell",text='Friend tells you, "[BB] Coming."'});pump(2);fire("chat.line",{kind="tell",text='Pal tells you, "[BB] Not coming: on a callout."'});pump(2)
+fire("chat.line",{kind="tell",text='Friend tells you, "[BB] Here."'});pump(12);ok(recruited==77 and HP.calls.friend.state=="in your fellowship" and HP.calls.pal.state:find("Not coming",1,true),"let in beside you: "..tostring(HP.calls.friend.state))
+fire("chat.line",{kind="tell",text='Friend tells you, "[BB] Your place?"'});fire("chat.line",{kind="tell",text='Nosy tells you, "[BB] Your place?"'});pump(4);ok(told("/tell Friend, [BB] At 0x") and not told("/tell Nosy, [BB] At"),"where you are: only told a helper you called")
+going=false;pump(8);ok(HP.calling==nil and told("/tell Friend, [BB] Done, thank you.") and not told("/tell Pal, [BB] Done") and CO.busy==nil,"over: the one who came is told")
+pcall(HP.open);HP.changed=true;HP.tick();ok(not has("ERR"),"its window")
+ME.fellowship=of;QS.run,QS.start_over,CO.go_back,CO.up,AS.what,T.hunt,T.ask,C.tank.mode,game.world.first=table.unpack(o,1,9);social,UB.with,HP.ready,F.expect,CO.busy,CO.owed,C.job,QS.walk=table.unpack(o,11,18)
+C.type,PK.help_key,PK.help_quests=otype,nil,{};C.S.help_on=false end
+-- 1 Jan 2027, the drudges' Hideout: a bag seen through a wall is walked to, not picked up from where you stand.
+do local QS,C=require("qscript"),require("core");local of,og,oi,om,ot,ost,ofa,osl=game.world.find,game.world.get,game.inventory.items,items,QS.to_object,QS.stopping,QS.fight,QS.struck_lately
+local d,inv,moves,walks=12,{},{},0;local bag=O{id=3301,name="Bag of Corn Seed",class="Misc",position={cell=0x019E0143,x=33.4,y=-26.6,z=6}};bag.distance=function() return d end
+game.world.find=function(_,q) if q.name_contains=="Bag of Corn Seed" then return {bag} end return {} end;game.world.get=function(w,id) if id==3301 then return bag end return og(w,id) end;game.inventory.items=function() return inv end
+QS.stopping=false;QS.fight=function() end;QS.to_object=function(o,m) walks=walks+1;d=1.5;return o end
+items=setmetatable({move=function(id) return P(.2,function() moves[#moves+1]=d;if d>2 or #moves==1 and breaks then fire("chat.line",{text="The Bag of Corn Seed can't be picked up - action cancelled",kind="error"});return true end;inv={{id=3301,name="Bag of Corn Seed",stack=1}};return true end) end},{__index=om})
+local function go() local r;local t0=os.clock();task.spawn(function() r={QS.DO.pickup({op="pickup",a="Bag of Corn Seed"})};r.secs=os.clock()-t0 end);pump(60);return r or {} end
+local r=go();ok(r[1]==true and walks==1 and moves[1]==1.5,"walked up to, then picked up: "..tostring(r[2]).." from "..tostring(moves[1]))
+inv,moves,walks,d,breaks={},{},0,12,true;r=go();ok(r[1]==true and #moves==2 and r.secs<15,"broken off once (a push): tried again, not waited out: "..#moves.." "..tostring(r.secs))
+inv,moves,walks,d,breaks={},{},0,12,nil;QS.to_object=function() walks=walks+1;return nil end;r=go();ok(r[1]==false and #moves==0 and walks==3 and r[2]:find("couldn't get to",1,true),"no way to it: said, and not run at through the wall: "..tostring(r[2]))
+game.world.find,game.world.get,game.inventory.items,items,QS.to_object,QS.stopping,QS.fight,QS.struck_lately=of,og,oi,om,ot,ost,ofa,osl end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
