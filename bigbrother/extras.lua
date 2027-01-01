@@ -63,7 +63,7 @@ function EX.chat_nodes()
 end
 
 EX.CLICKS = {
-	ses_open = SE.open, vt_open = VT.open, cl_open = CL.open, nb_open = CL.near_open,
+	help_open = function() require("helpers").open() end, ses_open = SE.open, vt_open = VT.open, cl_open = CL.open, nb_open = CL.near_open,
 	trade_open = TB.open, bd_open = BD.open, bd_open2 = BD.open, cant_open = BD.cant_open,
 	xs_go = function() XS.go() end,
 	xs_suggest = function() XS.suggest() end,
@@ -92,7 +92,7 @@ EX.CLICKS = {
 	end,
 }
 function EX.clicked(e)
-	if (e.window == nil or e.window == "main") and RP.clicked_on(e) or SE.clicked(e) or CL.clicked(e) or TB.clicked(e) or BD.clicked(e) then
+	if (e.window == nil or e.window == "main") and RP.clicked_on(e) or SE.clicked(e) or CL.clicked(e) or TB.clicked(e) or BD.clicked(e) or require("helpers").clicked(e) then
 		return true
 	end
 	local fn = (e.window == nil or e.window == "main") and EX.CLICKS[e.id] or nil
@@ -114,7 +114,7 @@ function EX.selected(e)
 	return false
 end
 function EX.change(e)
-	if (e.window == nil or e.window == "main") and (LK.change(e) or RP.change(e)) or SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) then
+	if (e.window == nil or e.window == "main") and (LK.change(e) or RP.change(e)) or SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) or require("helpers").change(e) then
 		return true
 	end
 	local id = e.id
@@ -148,6 +148,7 @@ function EX.closed(e)
 	VT.closed(e)
 	TB.closed(e)
 	BD.closed(e)
+	require("helpers").closed(e)
 end
 local slow = -100
 function EX.tick()
@@ -157,6 +158,7 @@ function EX.tick()
 	CL.tick()
 	TB.tick()
 	BD.tick()
+	require("helpers").tick()
 	CG.tick()
 	LK.tick()
 	RP.tick()

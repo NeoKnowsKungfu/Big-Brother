@@ -950,7 +950,7 @@ local PAGES = {
 			ui.row{ ui.input{ id = "stalk_word", text = "The word", value = C.S.stalk_word or "where", grow = 1 },
 				ui.choice{ id = "stalk_who", text = "Who may ask", options = SK.WHO, value = C.S.stalk_who } },
 			ui.row{ ui.input{ id = "stalk_names", text = "Also these names", value = C.S.stalk_names or "", placeholder = "Friend One, My Mule", grow = 1 },
-				ui.button{ id = "stalk_test", text = "What Would It Say?" } },
+				ui.button{ id = "stalk_test", text = "What Would It Say?" }, require("helpers").can() and ui.button{ id = "help_open", text = "Help with Kill Quests" } or nil },
 			ui.toggle{ id = "stalk_way", text = "And the way to me from the Marketplace", value = C.S.stalk_way ~= false },
 			ui.toggle{ id = "report_on", text = "Answer \"bb report in\" and \"bb report in extended\" with how my session goes", value = C.S.report_on == true },
 			hint("A tell from someone allowed is answered, each player at most every 30 seconds, and you're told. Names you list may always ask. /bb report in (extended) shows your own.")),
@@ -5827,6 +5827,8 @@ function SUP.typed(args, words)
 		if line ~= nil then
 			P.run(line)
 		end
+	elseif w == "call" and require("helpers").can() then
+		C.spawn("help", require("helpers").call, words[2] and table.concat(words, " ", 2) or C.S.help_names, require("helpers").quest)
 	elseif w == "rejoin" or w == "fellow" then
 		F.join("you asked")
 	elseif w == "player" then

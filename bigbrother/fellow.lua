@@ -176,6 +176,9 @@ function F.tick()
 		end
 		return
 	end
+	if require("helpers").on ~= nil then
+		return -- (Between two, on the way to help someone.)
+	end
 	out_since = out_since or os.time()
 	if C.S.fellow_auto and C.S.fellow_keyword ~= "" and not running and C.job == nil
 		and os.time() - out_since >= math.max(10, C.S.fellow_delay) and os.time() >= next_try then

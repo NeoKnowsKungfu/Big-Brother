@@ -1,3 +1,8 @@
+# 3.20.0: help with kill quests (Big Brother 3.20.0, Tank 0.5.0)
+- For players whose packs carry the same help key; without one nothing changes. Settings, Stalk Me Mode, "Help with Kill Quests": type who to call and press Call Them and Start. Their Big Brothers come to you, join your fellowship, fight beside you until your quest is done, then go back to what they were doing. What's ready for them too is taken on the way and handed in.
+- Coming when you're called is off until you turn it on.
+- The first quest that can be called for is the Tou-Tou kill tasks.
+
 # 3.19.0: lighter on memory, and a check of everything (Big Brother 3.19.0, Tank 0.5.0)
 - "Big Brother: stopped: out of memory": Pyreal gives each plugin 64 MB, and Big Brother kept whatever it looked up for a quest for as long as you played. It keeps only the last of it now, and lets go of the rest when the quest is over or when a lot is held.
 - Collect Logs says how much memory Big Brother holds, the most it held, and what it was doing then.
