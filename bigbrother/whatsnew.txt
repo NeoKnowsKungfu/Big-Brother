@@ -1,3 +1,9 @@
+# 3.13.1: looks before it takes a portal it has never seen (Big Brother 3.13.1, Tank 0.4.8)
+- A portal known only from the game's own data is looked at before Big Brother goes in. Conquest's Treasure Vault portal stands where the Abandoned Shops portal should, so the Abandoned Shops Quest went into the Treasure Vault, then to the Marketplace and the lifestone looking for a door in the other dungeon. Now it says which portal is there and hands you the step. With both there, it takes the right one from its own side.
+- Coming out of a portal in the wrong dungeon is noticed at once, and said.
+- Some 200 dungeons have their portal inside a house the place list doesn't have; Big Brother had no way back into those once outside. It has now.
+- Guide Me waits for what a quest giver hands you (Jilsaya's Key) before it moves on, not just for their greeting.
+
 # 3.13.0: Guide Me guides the whole quest (Big Brother 3.13.0, Tank 0.4.8)
 - Guide Me goes by the quest's steps now: it takes you to each one, says what to do there, and goes on once it's done (they've talked to you, the item is in your pack, it's handed in, the monster is dead). Next Step skips ahead. Stopped, it takes up where you left it. It went only by the places a write-up names, so on many quests it took you to the giver and ended there.
 - Do It All does those same steps for you.

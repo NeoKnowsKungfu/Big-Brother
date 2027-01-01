@@ -285,6 +285,8 @@ function M.plain(s)
 	local out
 	if s.op == "give" then
 		out = string.format("Give %s to %s", s.a, s.b)
+	elseif s.op == "portal" then
+		out = string.format("Take the %s portal", (string.gsub(s.a, " [Pp]ortal$", "")))
 	elseif s.op == "useon" then
 		out = string.format("Use %s on the %s", s.a, s.b)
 	elseif s.op == "combine" then
@@ -295,7 +297,7 @@ function M.plain(s)
 		out = string.format(SAYS[s.op] or (s.op .. " %s"), tostring(s.a or "")) .. ((s.n or 1) > 1 and " x" .. s.n or "") .. (s.op == "collect" and (s.b or "") ~= "" and " from " .. s.b or "")
 	end
 	local ok, w = pcall(WH.words, s.at)
-	return out .. (s.at ~= nil and ok and type(w) == "string" and w ~= "" and w ~= "indoors" and " (" .. w .. ")" or "") .. (s.hint ~= nil and ". The write-up: " .. s.hint or "")
+	return out .. (s.at ~= nil and ok and type(w) == "string" and w ~= "" and w ~= "indoors" and " (" .. w .. ")" or "") .. (s.hint ~= nil and ". The write-up: " .. string.gsub(s.hint, "[%. ]+$", "") or "")
 end
 -- Guide Me: every step of the quest's script, in turn: taken to where it is, told what to do there, and on once it's done,
 -- or when Next Step is pressed. What's done there is the player's. (31 Dec, a player in Al-Arqas: Guide Me took him to the
@@ -332,6 +334,29 @@ local function done_sign(st)
 		end
 	elseif op == "talk" then
 		-- (A moment more, for all they have to say and give.)
+		-- And what a later step uses and they hand out, in your pack. (1 Jan 02:36: on to the portal at her greeting, 14 s
+		-- before she gave the key.)
+		local due = {}
+		local who = M.what(st.a)
+		for i = (QS.now_i or 1) + 1, #(QS.steps_now or {}) do
+			local x = QS.steps_now[i]
+			x = x.op == "guide" and x.st or x
+			for _, h in ipairs((x.op == "useon" or x.op == "useitem" or x.op == "give") and who ~= nil and who.person ~= nil and who.person.hands or {}) do
+				if low(h) == low(x.a) and QS.in_pack(x.a) == nil then
+					due[#due + 1] = x.a
+				end
+			end
+		end
+		if #due > 0 then
+			return function()
+				for _, x in ipairs(due) do
+					if QS.in_pack(x) == nil then
+						return false
+					end
+				end
+				return true
+			end
+		end
 		return function() return spoke.at > began and os.clock() - spoke.at > 3 and string.find(spoke.who, low(st.a), 1, true) ~= nil end
 	elseif op == "kill" then
 		local from = #kills
@@ -344,6 +369,11 @@ local function done_sign(st)
 		end
 	elseif op == "use" or op == "portal" or op == "useitem" or op == "recall" then
 		local before = C.arrivals()
+		local to = op == "portal" and W.leads(st.a, st.at) or nil
+		if to ~= nil then
+			-- (There, not just through some portal.)
+			return function() return not C.in_portal_space() and W.block(game.player.position) == W.block(to) end
+		end
 		return function() return C.arrivals() > before and not C.in_portal_space() end
 	end
 	return nil

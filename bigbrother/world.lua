@@ -113,6 +113,9 @@ end
 
 -- The portals into a dungeon ------------------------------------------------------------------------
 
+local function indoors(p)
+	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
+end
 local ways = nil
 local function load_ways()
 	if ways ~= nil then
@@ -158,6 +161,24 @@ function W.portal_named(name)
 	end
 	return by_portal[low(name)] or {}
 end
+-- Whether an indoor place is in a house on the land: within its landblock's square (0 to 192 m), and no dungeon known to
+-- be in that landblock. (The Abandoned Shops' portal stands in a house by Al-Arqas the place list doesn't have: once out,
+-- there was no way back in, and so for some 200 dungeons.)
+function W.house(p)
+	if ways == nil or p == nil or p.cell == nil or p.x == nil or p.y == nil or not indoors(p) then
+		return false
+	end
+	return p.x > 0 and p.x < 192 and p.y > 0 and p.y < 192 and ways[block(p)] == nil and block(p) ~= require("restock").MARKET
+end
+-- Where a portal leads by the game's data: the one of that name standing by `from`; or nil. Loads the ways: in a task.
+function W.leads(name, from)
+	for _, e in ipairs(W.portal_named(name)) do
+		if from == nil or block(e.from) == block(from) and (e.from.x - (from.x or 0)) ^ 2 + (e.from.y - (from.y or 0)) ^ 2 < 400 then
+			return e.to
+		end
+	end
+	return nil
+end
 -- The dungeon portal standing at map coordinates as a write-up gives them (a tenth of a degree is 24 m), or nil.
 W.AT_COORDS = 0.25
 function W.portal_at(p)
@@ -166,7 +187,7 @@ function W.portal_at(p)
 	for _, list in pairs(by_portal) do
 		C.breathe(0.5)
 		for _, e in ipairs(list) do
-			if not (e.from.cell % 0x10000 >= 0x100 and not require("stalk").is_building(block(e.from))) then
+			if not indoors(e.from) or require("stalk").is_building(block(e.from)) or W.house(e.from) then
 				local ns, ew = V.reckon(e.from)
 				local d = ns ~= nil and math.max(math.abs(ns - p.ns), math.abs(ew - p.ew)) or 99
 				if d < bd then
@@ -204,14 +225,12 @@ function W.ways_into(b)
 	end
 	return out
 end
-local function indoors(p)
-	return p ~= nil and p.cell ~= nil and p.cell % 0x10000 >= 0x100
-end
 W.indoors = indoors
 -- The portals to take, in order, into landblock `b` from where you are: the first stands on the land, in the landblock
 -- you're in, or in the Marketplace; each after it where the one before leaves you. Up to five deep. `without`: portals
 -- that failed ([name .. cell] = true). Or nil.
 function W.chain_into(b, without)
+	load_ways()
 	local here = block(game.player.position)
 	local market = require("restock").MARKET
 	local seen, front = { [b] = true }, { { b = b, chain = {} } }
@@ -228,7 +247,7 @@ function W.chain_into(b, without)
 					local at = block(k.from)
 					if at == here or at == market then
 						return chain
-					elseif not indoors(k.from) or require("stalk").is_building(at) then
+					elseif not indoors(k.from) or require("stalk").is_building(at) or W.house(k.from) then
 						land = land or chain
 					elseif not seen[at] then
 						seen[at] = true

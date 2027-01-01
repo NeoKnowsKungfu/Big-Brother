@@ -61,7 +61,7 @@ local function reckon(p)
 		-- (A building stands on the land at its own landblock's spot; a dungeon the list lacks doesn't.)
 		local SK, x, y = require("stalk"), p.x or 0, p.y or 0
 		if p.cell % 0x10000 >= 0x100 and (x < 0 or x > 192 or y < 0 or y > 192
-			or SK.buildings ~= nil and not SK.is_building(block)) then
+			or SK.buildings ~= nil and not SK.is_building(block) and not require("world").house(p)) then
 			return nil
 		end
 		return ((block % 0x100) * 192 + (p.y or 0)) / UNIT - 101.95, (math.floor(block / 0x100) * 192 + (p.x or 0)) / UNIT - 101.95
@@ -580,7 +580,8 @@ end)
 -- Abandoned Mine it went out by the Surface portal and ran for Arwic, and once into the Insatiable Vault, never by
 -- the Augmentation Realm's portal at all.)
 function V.journey_through(k, before)
-	if k.from == nil or k.from.cell == nil or nav == nil or nav.path_to == nil then
+	if k.from == nil or k.from.cell == nil or nav == nil or nav.path_to == nil or k.crowd then
+		-- (Another portal right beside it: never walked up to, only used, from its far side.)
 		return nil
 	end
 	local target = k.from
@@ -643,6 +644,22 @@ function V.landed_wrong(k)
 	local name = ok and type(d) == "table" and d.name or nil
 	return "you came out " .. (name and ("in " .. name) or "somewhere else") .. ", not where " .. k.name .. " leads (another portal took you, or it sent you there)"
 end
+-- Two portals all but in one place: to a spot on this one's side of the two, clear of both, to use it from there.
+function V.far_side(o, k)
+	local _, other = V.at_spot(k)
+	if other == nil or other.position == nil or o.position == nil then
+		return
+	end
+	local a, b = o.position, other.position
+	local dx, dy = a.x - b.x, a.y - b.y
+	local d = math.sqrt(dx * dx + dy * dy)
+	if d < 0.05 then
+		dx, dy, d = 1, 0, 1
+	end
+	local spot = { cell = a.cell, x = a.x + dx / d * 2.5, y = a.y + dy / d * 2.5, z = a.z }
+	local before = C.arrivals()
+	R.walk_to(function() return spot end, function() return C.teleporting(before) end, false, "Travel")
+end
 function V.learned(k)
 	if P.block(game.player.position) ~= P.block(k.from) then
 		local ok, where = V.recall_to(k)
@@ -691,6 +708,9 @@ function V.learned(k)
 	local o = portal()
 	if o == nil and not C.teleporting(before) then
 		return false, k.name .. " is not where it was"
+	end
+	if k.crowd and o ~= nil then
+		V.far_side(o, k)
 	end
 	P.entered = nil
 	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
@@ -800,8 +820,64 @@ end
 -- Through a learned portal, going first to where it stands when that isn't the Marketplace (the Subway, say).
 -- Inside C.run. Answers true, or false and why.
 -- Taken by the wrong portal (one beside it), it goes back and tries again, up to three times.
+-- The portals standing where `k` should: the one of its name, and the nearest of another name within 5 m of it.
+function V.at_spot(k)
+	local named, other = nil, nil
+	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 60, sort = "distance", limit = 20 }) end)
+	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+		local p = o.position
+		if p ~= nil and P.block(p) == P.block(k.from) and (p.x - k.from.x) ^ 2 + (p.y - k.from.y) ^ 2 < 25 then
+			if string.lower(P.short(o.name)) == string.lower(P.short(k.name)) then
+				named = named or o
+			else
+				other = other or o
+			end
+		end
+	end
+	return named, other
+end
 function V.by_portal(k)
 	local why = nil
+	-- Known only from the game's own data, never seen here: looked at before it's walked into. (1 Jan 02:37: Conquest's
+	-- Treasure Vault stands where retail has the Abandoned Shops' portal. Walked onto the spot, it took him there, and then
+	-- by /mp and /ls in search of a door that was in the other dungeon.)
+	if k.unseen then
+		local function look()
+			local named, other = V.at_spot(k)
+			return named ~= nil or other ~= nil and (other:distance() or 99) <= 12
+		end
+		if not look() then
+			local went, w = V.to(k.from, look)
+			if C.cancelled then
+				return false, "cancelled"
+			elseif not went and not look() then
+				return false, "could not get to " .. k.name .. " (" .. tostring(w) .. ")"
+			end
+		end
+		local named, other = nil, nil
+		C.wait_for(function()
+			named, other = V.at_spot(k)
+			return named ~= nil or C.cancelled
+		end, 4)
+		-- (One of another name, not yet known to lead elsewhere: this server's name for it, perhaps. Once, and where it comes
+		-- out is looked at.)
+		local guess = named == nil and other ~= nil and k.to ~= nil and not V.elsewhere(other, P.block(k.to))
+		if guess then
+			named, other = other, nil
+		end
+		if named == nil then
+			nav.stop()
+			if other ~= nil then
+				return false, string.format("on this server the %s portal stands where %s should, and no %s is in sight", P.short(other.name), k.name, k.name), "other"
+			end
+			return false, "no " .. k.name .. " stands where the game's data has it", "other"
+		end
+		local p = named.position
+		k = { name = named.name, from = { cell = p.cell, x = p.x, y = p.y, z = p.z }, to = k.to, crowd = other ~= nil }
+		if guess then
+			return V.learned(k)
+		end
+	end
 	-- Already where it leaves you, or got there meanwhile (a recall of your own partway): nothing to take.
 	local landing = { name = k.name, from = k.from, to = V.landing_of(k) }
 	if V.at_landing(landing) then
@@ -839,13 +915,22 @@ end
 
 -- Into the dungeon `dg` ({ name, at = its entrance }) whose inside is the landblock `block`: travels to the
 -- entrance, and through the portal standing there. Answers true once inside, or false and why.
-local function entrance_portal(dg)
+function V.elsewhere(o, block)
+	for _, l in ipairs(P.list()) do
+		if l.name == o.name and l.to ~= nil and l.to.cell ~= nil and l.to.cell % 0x10000 >= 0x100 and P.same(l.from, o.position) then
+			return P.block(l.to) ~= block
+		end
+	end
+	return false
+end
+local function entrance_portal(dg, block)
 	local best, best_d = nil, nil
 	local ok, list = pcall(function() return game.world:find({ class = "Portal", within = 60, sort = "distance", limit = 20 }) end)
 	for _, o in ipairs(ok and list or {}) do
 		if o.position ~= nil and P.block(o.position) == P.block(dg.at) then
 			local d = math.sqrt((o.position.x - dg.at.x) ^ 2 + (o.position.y - dg.at.y) ^ 2)
-			if d < 6 and (best_d == nil or d < best_d) then
+			-- (Not one learned to lead into another dungeon: this server's own, where the game's data has the entrance.)
+			if d < 6 and (best_d == nil or d < best_d) and not (block ~= nil and V.elsewhere(o, block)) then
 				best, best_d = o, d
 			end
 		end
@@ -942,7 +1027,11 @@ function V.deep(b)
 			end
 			local function seen()
 				local ok, o = pcall(function() return game.world:first({ class = "Portal", name = k.name, sort = "distance", within = 40 }) end)
-				return ok and o ~= nil and P.same(o.position, k.from)
+				if ok and o ~= nil and P.same(o.position, k.from) then
+					return true
+				end
+				local named, other = V.at_spot(k)
+				return named ~= nil or k.data and other ~= nil and (other:distance() or 99) <= 12
 			end
 			if P.block(game.player.position) ~= P.block(k.from) then
 				local _, why = V.to(k.from, seen)
@@ -953,7 +1042,12 @@ function V.deep(b)
 					break
 				end
 			end
-			local took, why = V.learned(k)
+			local took, why
+			if k.data then
+				took, why = V.by_portal({ name = k.name, from = k.from, to = k.to, unseen = true })
+			else
+				took, why = V.learned(k)
+			end
 			if C.cancelled then
 				return false, "cancelled"
 			elseif not took then
@@ -973,7 +1067,7 @@ end
 function V.into(dg, block)
 	C.say("Travel: that's inside %s; going in by its entrance.", dg.name)
 	-- The Facility Hub's portal of the dungeon's name first, where there is one (it drops you at the entrance).
-	if P.block(game.player.position) ~= block and entrance_portal(dg) == nil then
+	if P.block(game.player.position) ~= block and entrance_portal(dg, block) == nil then
 		pcall(V.by_hub, dg, block)
 		if C.cancelled then
 			return false, "cancelled"
@@ -987,8 +1081,8 @@ function V.into(dg, block)
 		if inside() then
 			return true
 		end
-		if entrance_portal(dg) == nil then
-			V.to(dg.at, function() return inside() or entrance_portal(dg) ~= nil end)
+		if entrance_portal(dg, block) == nil then
+			V.to(dg.at, function() return inside() or entrance_portal(dg, block) ~= nil end)
 			if C.cancelled then
 				return false, "cancelled"
 			end
@@ -996,7 +1090,7 @@ function V.into(dg, block)
 				return true
 			end
 		end
-		local o = entrance_portal(dg)
+		local o = entrance_portal(dg, block)
 		if o == nil then
 			return false, "couldn't find the portal at " .. dg.name .. "'s entrance"
 		end

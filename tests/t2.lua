@@ -5141,12 +5141,30 @@ LOG={};local opos=POS;POS={cell=0x90580001,x=1,y=1,z=0};local r;d=nil;task.spawn
 local function said(x) return table.concat(LOG," "):find(x,1,true)~=nil end
 ok(not d and went[1]==0x90580130 and said("step 1 of 5: Talk to Jilsaya bint Dah") and M.guides("Abandoned Shops Quest"),"Guide Me: to the giver, told what to do, and it waits: "..tostring(M.guiding))
 ok(M.status(RQ.by_id[2]):find("Your turn",1,true)~=nil,"shown in the Quests tab")
-fire("chat.line",{text="Jilsaya bint Dah gives you Jilsaya's Key."});pump(12);ok(through==1 and said("step 3 of 5: Use Jilsaya's Key on the Door"),"she gave the key: on by itself, through the portal, to the door: "..tostring(M.guiding))
+fire("chat.line",{text="Jilsaya bint Dah tells you, \"Welcome.\""});pump(12);ok(through==0,"her greeting isn't the key: still with her");have["Jilsaya's Key"]=true;pump(12);ok(through==1 and said("step 3 of 5: Use Jilsaya's Key on the Door"),"she gave the key: on by itself, through the portal, to the door: "..tostring(M.guiding))
 ok(M.pressed(),"Next Step");pump(12);ok(said("step 4 of 5: Take Distillery Ambrosia from the Chest"),"the chest: "..tostring(M.guiding));have["Distillery Ambrosia"]=true;pump(12)
 ok(said("step 5 of 5") or said("Give Distillery Ambrosia to Jilsaya"),"taken: on by itself: "..tostring(M.guiding))
 have["Distillery Ambrosia"]=nil;pump(12);if not d then M.pressed();pump(12) end;ok(d and r==true and said("that was the last step"),"handed in: done: "..tostring(M.guiding));ok(M.guiding==nil and not QS.hands and QS.running==nil,"and it's over")
 -- Stopped, and taken up again where it was.
 LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(20);M.pressed();pump(12);QS.stop();pump(12);ok(d and r==false,"stopped");LOG={};d=nil;task.spawn(function() r=M.guide(RQ.by_id[2]);d=true end);pump(12);ok(said("from step 3"),"again: from where it was left");QS.stop();pump(12)
 QS.walk,QS.in_pack,QS.held,QS.DO.portal,POS,C.S.qs_at,C2.job=ow,oin,oheld,op,opos,oat,oj;QS.stopping=false end
+-- 1 Jan 02:37, the Abandoned Shops: Conquest's Treasure Vault portal stands where retail has theirs.
+do local M,QS,V,W,P2,C2,RS=require("maker"),require("qscript"),require("travel"),require("world"),require("portals"),require("core"),require("restock")
+local function inT(f,n) local d,a,b,c;task.spawn(function() a,b,c=f();d=true end);for _=1,(n or 40) do if d then break end;pump(3) end;return a,b,c,d end
+local oPOS,ofind,oto,olearned=POS,game.world.find,V.to,V.learned;POS={cell=0x8F560001,x=60,y=150,z=20}
+local c=inT(function() return W.chain_into(0x0159) end);ok(type(c)=="table" and c[1].name=="Abandoned Shops Portal","a dungeon whose portal is in a house on the land: a way in is known from anywhere")
+local to=inT(function() return W.leads("Abandoned Shops Portal",{cell=0x8F560102,x=63,y=172.5,z=28.8}) end);ok(to and to.cell==0x0159018F,"and where it leads")
+local function por(n,x,y) return {id=#n,name=n,class="Portal",position={cell=0x8F560102,x=x,y=y,z=28.8},distance=function() return 9 end} end
+local here={};game.world.find=function(_,q) return q.class=="Portal" and here or {} end;local walked,taken=0,nil
+V.to=function(_,stop) walked=walked+1;return stop()==true,"x" end;V.learned=function(k) taken=k;return true end
+local k=function() return {name="Abandoned Shops Portal",from={cell=0x8F560102,x=63,y=172.5,z=28.8},to=to,unseen=true} end
+local olist=P2.list;local vault={name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}};P2.list=function() return {vault} end;here={por("The Treasure Vault",63.29,172.08)};local r,why,raw,d=inT(function() return V.by_portal(k()) end);ok(d and r==false and taken==nil and why:find("The Treasure Vault portal stands where",1,true) or d and r==false and taken==nil and why:find("Treasure Vault",1,true),"another portal in its place: not gone into, and said: "..tostring(why))
+here={por("The Treasure Vault",63.29,172.08),por("Abandoned Shops Portal",63,172.5)};r=inT(function() return V.by_portal(k()) end);ok(r==true and taken and taken.name=="Abandoned Shops Portal" and taken.crowd and taken.to.cell==0x0159018F,"both there: its own taken, from its side, and where it must lead is known")
+taken=nil;here={por("Abandoned Shops",63.4,172)};r=inT(function() return V.by_portal(k()) end);ok(r==true and taken.name=="Abandoned Shops" and not taken.crowd and taken.from.x==63.4,"only its own, as this server names and places it")
+game.world.find,V.to,V.learned,POS=ofind,oto,olearned,oPOS
+P2.list=function() return {} end;V.learned=function(k) taken=k;return false,"you came out somewhere else","stray" end;taken=nil;walked=0
+POS={cell=0x8F560001,x=60,y=150,z=20};game.world.find=function(_,q) return q.class=="Portal" and {por("The Treasure Vault",63.29,172.08)} or {} end;r,why=inT(function() return V.by_portal(k()) end);ok(r==false and taken and taken.name=="The Treasure Vault","one of another name never taken before: tried once, and where it came out is looked at: "..tostring(why))
+P2.list=olist;game.world.find,V.learned,POS=ofind,olearned,oPOS
+ok(M.plain({op="portal",a="Abandoned Shops Portal"})=="Take the Abandoned Shops portal" and M.plain({op="useon",a="K",b="Door",hint="Go left."})=="Use K on the Door. The write-up: Go left","said plainly") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

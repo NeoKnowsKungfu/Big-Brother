@@ -2504,18 +2504,21 @@ function DO.portal(s)
 	if best == nil then
 		local at = s.at ~= nil and s.at.cell ~= nil and s.at or require("places").place(s.a, "\tPortal\t")
 		if at ~= nil then
-			best = { name = s.a, from = at }
+			best = { name = s.a, from = at, unseen = true }
 		end
 	end
 	-- (Its place given, and the one learned is of another name: "Temple" is no "Temple of the Three".)
 	if best ~= nil and s.at ~= nil and s.at.cell ~= nil and low(best.name) ~= low(s.a) and low(require("portals").short(best.name)) ~= low(s.a) then
-		best = { name = s.a, from = s.at }
+		best = { name = s.a, from = s.at, unseen = true }
 	end
 	if best == nil then
 		return false, "no portal called " .. s.a .. " has been learned yet (take it once, or Scan for Portals where it stands)"
 	end
 	local ok, why = false, nil
 	local ran, busy = C.run("quest script: " .. best.name, function()
+		if best.unseen and best.to == nil then
+			best.to = require("world").leads(s.a, best.from)
+		end
 		ok, why = V.by_portal(best)
 		return "hold"
 	end)
