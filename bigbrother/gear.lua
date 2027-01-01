@@ -815,21 +815,63 @@ function G.strict()
 	s.strict = type(s.strict) == "table" and s.strict or {}
 	local t = s.strict
 	t.min, t.setmin, t.work, t.dmg = t.min or 2, t.setmin or 2, t.work or 9, t.dmg or 15
+	t.maxdmg, t.plan = t.maxdmg or 0, t.plan or "both"
+	if t.weapons == nil then
+		t.weapons = true
+	end
 	t.keep = type(t.keep) == "table" and t.keep or {}
 	for _, k in ipairs(G.STRICT_KEEPS) do
 		if t.keep[k[1]] == nil then
 			t.keep[k[1]] = k[3]
 		end
 	end
-	return t, t.set or s.set or (f and SET_FOR[f.role]) or DEFENDER
+	return t, t.set or G.suit_set(), t.set2
+end
+-- The suits it can build towards. First a base suit: every Legendary your build wants, on whatever pieces have them; then a set
+-- suit to go with your way of fighting. (Conquest's players, and 1 Jan: "build a basic suit with all your legendaries covered
+-- for your build and then work on a set suit that matches your build".)
+G.PLANS = { { "base", "1. A base suit: my build's Legendaries, any pieces" }, { "set", "2. A set suit" }, { "both", "Both at once" } }
+-- The set for your way of fighting: Adept's for mages, Dexterous for archers; for melee Hearty to start, and Dedication (its gems
+-- go on pieces with no set) from the level its quest takes.
+function G.suit_set()
+	local f = G.char and G.char.fight
+	if f ~= nil and f.role == "melee" and (G.char.level or 1) >= 225 then
+		return G.DEDICATION
+	end
+	return f ~= nil and SET_FOR[f.role] or DEFENDER
+end
+function G.plan_words(id)
+	for _, p in ipairs(G.PLANS) do
+		if p[1] == id then
+			return p[2]
+		end
+	end
+	return G.PLANS[3][2]
+end
+-- The file's name, each suit its own, so several can be kept and picked from under Loot: "Mad-Base", "Mad-Adepts", "Mad-Base-Adepts".
+function G.strict_file()
+	local t, set = G.strict()
+	if type(t.file) == "string" and string.match(t.file, "%S") then
+		return t.file
+	end
+	local parts = { (string.gsub(game.player.name or "My", "[^%w]", "")) }
+	if t.plan ~= "set" then
+		parts[#parts + 1] = "Base"
+	end
+	if t.plan ~= "base" then
+		parts[#parts + 1] = (string.gsub(N.SETS[set] or ("Set" .. set), "[^%w]", ""))
+	end
+	return table.concat(parts, "-")
 end
 -- The cantrips it counts on armor, clothing and jewelry: those you want that aren't on your Never Loot list. Their names, and
 -- the words their spells start with.
 function G.strict_counts()
 	local want, never = G.wants(), require("loot").never.cantrips
+	-- (Only what's still missing, when asked.)
+	local worn = G.strict().missing and G.worn ~= nil and G.worn_cantrips() or nil
 	local names, words = {}, {}
 	for _, e in ipairs(G.catalog_all()) do
-		if want[e[1]] and not never[e[1]] and e.where ~= "weapon" then
+		if want[e[1]] and not never[e[1]] and e.where ~= "weapon" and not (worn ~= nil and worn[e[1]] ~= nil) then
 			names[#names + 1], words[#words + 1] = e[1], e[2]
 		end
 	end
@@ -846,9 +888,9 @@ function G.strict_rules()
 	elseif not X.known() then
 		return nil, "your loot file is still being read, for your Never Loot list: try again in a moment"
 	end
-	local t, set = G.strict()
+	local t, set, set2 = G.strict()
 	local names, words = G.strict_counts()
-	if #words < t.min then
+	if #words < t.min and (t.plan ~= "set" or set == G.DEDICATION) then
 		return nil, "fewer cantrips are wanted than it has to find on one piece: pick more in the Legendary cantrips list"
 	end
 	local out = {}
@@ -888,14 +930,25 @@ function G.strict_rules()
 		end
 	end
 	local count = { 9, { any_of(words), "", tostring(t.min) } }
-	for _, c in ipairs({ { 2, "Armor" }, { 3, "Clothing" }, { 4, "Jewelry" } }) do
-		usables(string.format("%s with %d+ wanted Legendaries", c[2], t.min), "any", c[1], { count })
+	local work = t.work < 10 and { 4, { tostring(t.work), "167772169" } } or nil
+	local upto = work ~= nil and string.format(", workmanship %d or less", t.work) or ""
+	if t.plan ~= "set" then
+		for _, c in ipairs({ { 2, "Armor" }, { 3, "Clothing" }, { 4, "Jewelry" } }) do
+			usables(string.format("%s with %d+ wanted Legendaries", c[2], t.min), "any", c[1], { count })
+		end
 	end
-	local setname = N.SETS[set] or ("Set " .. set)
-	usables(string.format("%s armor, %d+ Legendaries, workmanship %d or less", setname, t.setmin, t.work), "any", 2,
-		{ exactly(set, 265), { 9, { "^Legendary ", "", tostring(t.setmin) } }, { 4, { tostring(t.work), "167772169" } } })
+	if t.plan ~= "base" then
+		for _, id in ipairs({ set, set2 ~= set and set2 or nil }) do
+			usables(string.format("%s armor, %d+ Legendaries%s", N.SETS[id] or ("Set " .. id), t.setmin, upto), "any", 2,
+				{ exactly(id, 265), { 9, { "^Legendary ", "", tostring(t.setmin) } }, work })
+			if id == G.DEDICATION then
+				-- (Its gems make a piece with no set Dedication: those are what it's built on.)
+				usables(string.format("Armor for a Dedication gem (no set), %d+ wanted Legendaries%s", t.min, upto), "any", 2, { exactly(0, 265), count, work })
+			end
+		end
+	end
 	local f = G.char.fight
-	if f ~= nil then
+	if f ~= nil and t.weapons then
 		-- On a weapon: one you want, or one that's good on any.
 		local w, have = {}, {}
 		local never = X.never.cantrips
@@ -922,7 +975,8 @@ function G.strict_rules()
 				wand(string.format("Caster, %d%%+ damage by its Legendary Spirit Thirst", t.dmg), t.dmg - 7, spell("^Legendary Spirit Thirst"))
 			end
 		else
-			usables("Weapon with a good Legendary", "weapon", nil, { leg })
+			usables(t.maxdmg > 0 and string.format("%s of %d+ damage, with a good Legendary", WEAPON[f.role][2], t.maxdmg) or WEAPON[f.role][2] .. " with a good Legendary",
+				"weapon", nil, { leg, t.maxdmg > 0 and at_least(t.maxdmg, 218103842) or nil })
 		end
 	end
 	return out, names
@@ -1180,12 +1234,31 @@ function G.open()
 				C.ui_number{ id = "gb_value", text = "At least / set", value = typed.n, min = 0, max = 100000000, step = 1 } },
 			ui.row{ ui.choice{ id = "gb_where", text = "On", options = WHERES, value = typed.where }, ui.button{ id = "gb_add", text = "Add" },
 				ui.label{ text = "Property numbers: see Edit Rules' list, e.g. 370 damage rating, 28 armor level.", color = "#A8A29A", grow = 1 } } },
-		ui.group{ title = "Only the best: a short loot file (nothing else is picked up)",
-			ui.row{ C.ui_number{ id = "gs_min", text = "Armor, clothing, jewelry: wanted Legendaries on it, at least", value = G.strict().min, min = 1, max = 5, step = 1 },
-				C.ui_number{ id = "gs_dmg", text = "Casters: damage bonus % at least, and a good Legendary", value = G.strict().dmg, min = 1, max = 40, step = 1 } },
-			ui.row{ ui.choice{ id = "gs_set", text = "And this set", options = names, value = N.SETS[select(2, G.strict())] or names[1] },
-				C.ui_number{ id = "gs_setmin", text = "Legendaries of any kind, at least", value = G.strict().setmin, min = 1, max = 5, step = 1 },
-				C.ui_number{ id = "gs_work", text = "Workmanship, at most", value = G.strict().work, min = 1, max = 10, step = 1 } },
+		ui.group{ title = "Quick loot file for a suit (picks up only what the suit needs)",
+			ui.label{ text = "First a base suit: every Legendary your build wants, on any pieces. Then the set that suits how you fight.", color = "#A8A29A" },
+			ui.row{ ui.choice{ id = "gs_plan", text = "Building", options = (function()
+					local o = {}
+					for k, p in ipairs(G.PLANS) do
+						o[k] = p[2]
+					end
+					return o
+				end)(), value = G.plan_words(G.strict().plan) },
+				ui.choice{ id = "gs_set", text = "Set", options = names, value = N.SETS[select(2, G.strict())] or names[1] },
+				ui.choice{ id = "gs_settwo", text = "And", options = (function()
+					local o = { "No other set" }
+					for _, n in ipairs(names) do
+						o[#o + 1] = n
+					end
+					return o
+				end)(), value = N.SETS[G.strict().set2 or 0] or "No other set" } },
+			ui.row{ C.ui_number{ id = "gs_min", text = "Base: wanted Legendaries on a piece, at least", value = G.strict().min, min = 1, max = 5, step = 1 },
+				ui.toggle{ id = "gs_missing", text = "Count only those I don't wear yet", value = G.strict().missing == true } },
+			ui.row{ C.ui_number{ id = "gs_setmin", text = "Set: Legendaries of any kind on a piece, at least", value = G.strict().setmin, min = 1, max = 5, step = 1 },
+				C.ui_number{ id = "gs_work", text = "Workmanship at most (lower tinkers better; 10: any)", value = G.strict().work, min = 1, max = 10, step = 1 } },
+			ui.row{ ui.toggle{ id = "gs_weapons", text = "Weapons for my build too, with a good Legendary", value = G.strict().weapons == true },
+				(G.char == nil or G.char.fight == nil or G.char.fight.role == "magic")
+					and C.ui_number{ id = "gs_dmg", text = "Damage bonus % at least", value = G.strict().dmg, min = 1, max = 40, step = 1 }
+					or C.ui_number{ id = "gs_maxdmg", text = "Most damage at least (0: any)", value = G.strict().maxdmg, min = 0, max = 500, step = 5 } },
 			ui.row((function()
 				local r = { ui.label{ text = "Also:", color = "#A8A29A" } }
 				for _, k in ipairs(G.STRICT_KEEPS) do
@@ -1194,8 +1267,8 @@ function G.open()
 				return r
 			end)()),
 			ui.label{ id = "gs_words", text = "", color = "#A8A29A" },
-			ui.row{ ui.button{ id = "gs_make", text = "Make Short File and Use It" },
-				ui.label{ text = "Never Loot goes on top of it, with no exceptions. Your other files aren't changed.", color = "#A8A29A", grow = 1 } } },
+			ui.row{ ui.input{ id = "gs_file", text = "File name", value = G.strict_file(), grow = 1 }, ui.button{ id = "gs_make", text = "Make It and Use It" } },
+			ui.label{ text = "Each name is its own file: pick between them on the Loot tab (Loot file). Never Loot goes on top, with no exceptions.", color = "#A8A29A" } },
 		ui.group{ title = "Make a loot profile of what is turned on",
 			ui.row{ ui.input{ id = "gb_file", text = "Profile name", value = G.file_name(), grow = 1 },
 				ui.toggle{ id = "gb_keep", text = "Then your usual loot file's rules", value = s.keep ~= false } },
@@ -1363,7 +1436,9 @@ function G.clicked(e)
 			C.say("Gear Builder: %s.", why)
 			return true
 		end
-		G.make((string.gsub(game.player.name or "My", "[^%w]", "")) .. "-Strict", rules, { only = true })
+		-- (The name as it reads now: typed, it may not have been sent as a change yet.)
+		local name = node("gs_file") and node("gs_file").value
+		G.make(type(name) == "string" and string.match(name, "%S") and name or G.strict_file(), rules, { only = true })
 	elseif id == "gb_close" then
 		win:close()
 		win = nil
@@ -1383,19 +1458,46 @@ function G.change(e)
 		return true
 	end
 	local part = string.match(tostring(id), "^gs_(%a+)$")
-	if part == "min" or part == "dmg" or part == "setmin" or part == "work" then
+	-- (The name goes with the suit until you type your own.)
+	local function renamed()
+		save()
+		G.strict().file = nil
+		if win ~= nil then
+			node("gs_file").value = G.strict_file()
+		end
+		G.changed = true
+		return true
+	end
+	if part == "min" or part == "dmg" or part == "setmin" or part == "work" or part == "maxdmg" then
 		G.strict()[part] = math.floor(tonumber(v) or 2)
 		save()
 		return true
-	elseif part == "set" then
-		local names, ids = set_names()
-		for i, n in ipairs(names) do
-			if n == v then
-				G.strict().set = ids[i]
-			end
-		end
+	elseif part == "missing" or part == "weapons" then
+		G.strict()[part] = v == true
+		save()
+		G.changed = true
+		return true
+	elseif part == "file" then
+		G.strict().file = v
 		save()
 		return true
+	elseif part == "plan" then
+		for _, p in ipairs(G.PLANS) do
+			if p[2] == v then
+				G.strict().plan = p[1]
+			end
+		end
+		return renamed()
+	elseif part == "set" or part == "settwo" then
+		local names, ids = set_names()
+		local id2 = nil
+		for i, n in ipairs(names) do
+			if n == v then
+				id2 = ids[i]
+			end
+		end
+		G.strict()[part == "set" and "set" or "set2"] = id2
+		return renamed()
 	elseif string.find(tostring(id), "^gs_k_") then
 		G.strict().keep[string.sub(id, 6)] = v == true
 		save()

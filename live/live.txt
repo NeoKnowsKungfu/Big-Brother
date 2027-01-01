@@ -13,5 +13,9 @@
 #   off <slide, callouts or uber> <last broken version> <why>
 
 format 1
-serial 2026122701
+serial 2027010101
 notice Live info is working: places, timers and callouts can now be put right without a new version.
+
+# 1 Jan 2027: Conquest's Treasure Vault stands where the Abandoned Shops' portal did; that one is by the Agent of the Arcanum in Al-Arqas.
+portal Abandoned Shops Portal|2421620760,51.35,180.48,27.94|22610319,180.20,-51.20,0.00|40|
+portal The Treasure Vault|2404778242,63.29,172.08,28.74|1498219490,60.00,-50.00,0.01||

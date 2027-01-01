@@ -844,12 +844,19 @@ Five tabs of their own:
     attributes, your trained defenses, your specialized skills, the seven wards). Wanted ones are looked for by the
     loot profile you make (Make Profile and Use It). Any Legendary cantrip you wear that Big Brother doesn't list
     yet is added to the list by itself.
-- **Only the best: a short loot file** (Gear Builder): **Make Short File and Use It** makes a loot file that picks up only
-  armor, clothing and jewelry with at least so many (2) of the Legendaries you want; pieces of the set you choose with so
-  many (2) Legendaries of any kind and workmanship no higher than you say (9); casters of so much damage (15%) with a
-  Legendary that's wanted or good on a weapon; and what you tick beside it (rares, Pyreal peas, essences, legendary keys).
-  Never Loot goes on top with no exceptions. **Want It** and **Don't Want It** change which ones count. Your other loot
-  files aren't changed: pick one again under Loot to go back.
+- **Quick loot file for a suit** (Gear Builder): choose what you're building, then **Make It and Use It**. The file picks up
+  only that.
+  - **A base suit** comes first: armor, clothing and jewelry with at least so many (2) of the Legendaries your build wants,
+    until every one is covered. **Count only those I don't wear yet** narrows it to what's missing.
+  - **A set suit** next: pieces of the set with so many (2) Legendaries of any kind, and workmanship no higher than you say
+    (lower tinkers better). It suggests a set by how you fight: Adept's for mages, Dexterous for archers, Hearty for melee
+    (Dedication from level 225). Choose any other, and a second one to go with it. Dedication comes from gems put on pieces
+    with no set, so for it those are picked up too.
+  - **Weapons for my build too**: your own kind of weapon, with a Legendary that's wanted or good on a weapon; for casters,
+    of so much damage bonus.
+  - **Also**: rares, Pyreal peas, essences, legendary keys, as you tick them.
+  Never Loot goes on top with no exceptions. **Want It** and **Don't Want It** change which Legendaries count. Each suit is a
+  file of its own name: pick between them on the Loot tab.
 - **Item Scan** (by Open Gear Builder): **Scan My Gear** lists everything you wear and carry, worn first: every
   cantrip by tier, the stats that matter (ratings, armor level, a caster's bonuses, set, Arcane Lore and wield
   needs), your loot profile's verdict and whether you can use it. Click a piece for all its numbers; **Save

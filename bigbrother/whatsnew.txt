@@ -1,3 +1,10 @@
+# 3.17.0: a quick loot file for whatever suit you're building (Big Brother 3.17.0, Tank 0.5.0)
+- Gear Builder, "Quick loot file for a suit": say what you're building, and one button makes a loot file that picks up only that. First a base suit (pieces with 2 or more of the Legendaries your build wants), then a set suit, or both at once.
+- It starts from how you fight: Adept's for mages, Dexterous for archers, Hearty for melee and Dedication from level 225; weapons of your own kind. Choose any other set, and a second one (five of Defender's, say).
+- Dedication is built with gems on pieces that have no set, so for it those pieces are picked up too.
+- "Count only those I don't wear yet" looks for just what your suit is missing.
+- Each suit is a file of its own name (Name-Base, Name-Hearty): keep several and pick between them on the Loot tab.
+
 # 3.16.0: a loot file that keeps only the best (Big Brother 3.16.0, Tank 0.5.0)
 - Gear Builder, "Only the best: a short loot file": one button makes a loot file that picks up only armor, clothing and jewelry with 2 or more of the Legendaries you want; pieces of the set you're building with 2 or more Legendaries and workmanship 9 or less; high damage casters with a good Legendary; and rares and Pyreal peas. Each number is yours to change. Your other loot files stay as they are. (The Gear Builder's usual profile keeps anything with just one, which fills your packs.)
 - Never Loot means never: it kept an item that also had a single Legendary you hadn't ticked, whatever else was on it. You now say how many others save an item; 0 is never, and the short file sets that.
