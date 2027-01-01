@@ -2494,15 +2494,30 @@ function DO.give(s)
 		return false, why
 	end
 	require("where").saw(o)
-	local before = held(s.a)
+	local before, trips = held(s.a), C.arrivals()
 	heard, listening = {}, true
 	local ok, err = pawait(items.give(it.id, o.id, s.n))
 	task.sleep(3000)
+	-- (Looked at, and given back: "You allow Subway to examine your Aetheric Resonator.", and the game answers "refused
+	-- (0x04CD)". Some take you somewhere for showing it: a moment for that to begin.)
+	if ok == false and not C.teleporting(trips) then
+		for _, l in ipairs(heard) do
+			if string.find(l, "^You allow .+ to examine your ") ~= nil then
+				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before end, 7)
+				break
+			end
+		end
+	end
 	listening = false
 	for _, l in ipairs(heard) do
 		if string.find(l, tostring(o.name or s.b), 1, true) == 1 then
 			C.info("%s", string.sub(l, 1, 240))
 		end
+	end
+	-- (It took you somewhere: that's what it was shown for. 1 Jan 08:26, Nexus Crawl: taken for a failure, and the quest
+	-- stopped on the other side each time. Through portal space first, so nothing is asked of the game in it.)
+	if C.landing(trips) then
+		return true
 	end
 	-- (Taken and paid for, though the game answers "refused (0x04CD)": it's gone from your pack, so it's handed in.)
 	if ok == false then

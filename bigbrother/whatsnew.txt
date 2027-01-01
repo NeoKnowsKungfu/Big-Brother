@@ -1,3 +1,6 @@
+# 3.18.1: shown an item and taken somewhere (Big Brother 3.18.1, Tank 0.5.0)
+- Someone who looks at an item, gives it back and teleports you (Subway and the Aetheric Resonator, in Nexus Crawl): the game calls that "refused", and the quest stopped there until Do It was pressed again. It waits for you to land now and goes on.
+
 # 3.18.0: quest items off corpses, and locked doors (Big Brother 3.18.0, Tank 0.5.0)
 - While a quest runs, the corpse of a monster that carries something the quest still needs is opened as it falls, whatever step it's on, and only that is taken. That counts the keys of the locked doors in the dungeon you're in. It doesn't need looting to be on. (Nexus Crawl: the Masters' corpses were left, with the vault's key on them.)
 - A locked door that stops a quest: Big Brother knows which key it takes. It uses that one, or hunts the monster that carries it, comes back, opens the door and goes on. A key that belongs to some other door is no longer tried.

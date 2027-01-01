@@ -341,7 +341,9 @@ function F.run(name, r)
 				return false, why
 			end
 			-- (Some take you somewhere for it.)
-			C.landing(before, 3)
+			if C.arrivals() <= before then
+				C.landing(before, 3)
+			end
 			i = i + 1
 		else
 			task.sleep(s.ms)

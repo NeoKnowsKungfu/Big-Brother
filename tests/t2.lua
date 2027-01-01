@@ -5352,5 +5352,15 @@ ND.corpse=function() return left and {id=1} or nil end;ND.glean=function() if le
 local foes=true;QS.struck_lately=function() return foes end;game.world.find=function(_,q) if q.monster then return foes and {{id=9,name="Hollow Minion",class="Monster",position=POS,distance=function() return 3 end}} or {} end return {} end
 local d=false;task.spawn(function() QS.fight("test");d=true end);pump(15);ok(gl==1 and not d,"the corpse looked in, and the fight gone on with: "..gl.." "..tostring(d));foes=false;pump(40);ok(d and not QS.fighting,"then over")
 ND.corpse,ND.glean,QS.struck_lately,game.world.find=oc,og,ost,ofo end
+-- 1 Jan 08:26, Nexus Crawl: Subway looks at the Resonator, the game says "refused", and you're taken on.
+do local QS,Cx=require("qscript"),require("core");local oi,og,oa,ot,ol,oit,ost,orr=game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running
+local res={id=61,name="Aetheric Resonator",stack=1,wielder=0,container=5};local sub=O{id=62,name="Subway",class="Npc"};sub.position=POS;sub.distance=function() return 1 end
+local ofi,ofd=game.world.first,game.world.find;game.world.first=function() return sub end;game.world.find=function(_,q) return {sub} end;game.inventory.items=function() return {res} end;game.world.get=function(_,id) return id==61 and res or sub end
+local n,after,landed=0,4,false;Cx.arrivals=function() return n end;Cx.teleporting=function(b) return n>b end;Cx.landing=function(b,g) if n>b then landed=true;return true end return false end;QS.stopping=false
+items=setmetatable({give=function() return P(.2,function() fire("chat.line",{text="You allow Subway to examine your Aetheric Resonator.",kind="system"});if after then task.spawn(function() task.sleep(after*1000);n=n+1 end) end;return false,"refused (0x04CD)" end) end},{__index=oit})
+local function go() local r;task.spawn(function() r={QS.DO.give({op="give",a="Aetheric Resonator",b="Subway",n=1,line="give"})} end);pump(40);return r or {} end
+local a=go();ok(a[1]==true and landed,"shown, given back and taken on 4 s later: done: "..tostring(a[2]))
+after=1;landed=false;a=go();ok(a[1]==true and landed,"taken on at once: done");after=nil;landed=false;a=go();ok(a[1]==false and tostring(a[2]):find("0x04CD",1,true),"given back and nothing else: not handed in, as before: "..tostring(a[1]))
+game.world.first,game.world.find,game.inventory.items,game.world.get,Cx.arrivals,Cx.teleporting,Cx.landing,items,QS.stopping,QS.running=ofi,ofd,oi,og,oa,ot,ol,oit,ost,orr end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end
