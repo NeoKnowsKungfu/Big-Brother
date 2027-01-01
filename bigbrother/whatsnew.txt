@@ -1,3 +1,9 @@
+# 3.15.0: one Do It button for quests (Big Brother 3.15.0, Tank 0.4.9)
+- The Quests tab has one Do It button in place of Do It (Lazy Mode) and Do It All (Quest Script). It does the whole quest: goes there, talks, fights, loots, uses keys and doors, and hands it in. A kill task is hunted till the game says it's done. Press it again to stop; it goes on from there.
+- Guide Me is as it was: it takes you to each step, and you do it.
+- A Quests tab kill task goes by its page of the Quest Knowledge Base too: who gives it, who takes it in and where it's hunted. (The kill count hunt kept to its own places.)
+- Do It in the Quest Knowledge Base and in the Conquest guide work the same way.
+
 # 3.14.1: the last stretch to a portal (Big Brother 3.14.1, Tank 0.4.9)
 - A trip to a portal near the edge of a map square stopped short once the portal was in sight ("couldn't get to the portal"), or went off to the Marketplace from beside it. It walks the rest and goes in now (the Abandoned Shops portal, from down the hill).
 

@@ -355,7 +355,7 @@ function WW.refresh()
 	put("kb_steps", "rows", step_rows())
 	put("kb_whose", "text", (function()
 		local sc = script()
-		return sc == nil and "" or sc.yours and "These are your steps." or sc.worked and "Worked out from its write-up; Do It All, Guide Me and Lazy Mode go by them. Change any and they become yours."
+		return sc == nil and "" or sc.yours and "These are your steps." or sc.worked and "Worked out from its write-up; Do It and Guide Me go by them. Change any and they become yours."
 			or "Big Brother's steps. Change any and they become yours."
 	end)())
 	put("wh_tasks", "rows", task_rows())
@@ -958,6 +958,11 @@ CLICKS.kb_do = function()
 	local d = j.entry ~= nil and require("quests").find(j.entry.key) or nil
 	if d ~= nil then
 		require("lazy").start(require("quests"), d)
+		return
+	end
+	-- (One of the Quests tab's: as its Do It.)
+	if j.kind == "quest" and j.of ~= nil and j.of.retail ~= nil then
+		QP.do_it(j.of.retail)
 		return
 	end
 	local sc = script()

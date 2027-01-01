@@ -3582,7 +3582,7 @@ function QS.run(sc, from, upto)
 	-- Tank's on the way (Do All Ready asked once for all of them).
 	if not QS.no_ask then
 		local PA = require("pyauto")
-		if not PA.clear("travel", "Do It All") or not PA.clear("tank", "Do It All") then
+		if not PA.clear("travel", "Do It") or not PA.clear("tank", "Do It") then
 			return false
 		end
 	end

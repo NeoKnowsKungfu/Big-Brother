@@ -45,6 +45,75 @@ function QP.work(title)
 	return nil
 end
 
+-- Doing one of the Quests tab's quests -----------------------------------------------------------------------
+-- One button for both engines (1 Jan: "It makes it easier to understand for the users"): a quest's steps, one after
+-- another (qscript.lua), or a kill task hunted till the game's count is done (lazy.lua).
+
+-- A kill task as Lazy Mode takes it, with what the quest's page has for who gives it, who takes it in and where it's hunted.
+function QP.dress(e, title)
+	local jk = { WH.job_key("quest", title), WH.job_key("daily", e.key) }
+	local g, t, h = WH.role(jk, "giver"), WH.role(jk, "turnin"), WH.role(jk, "hunt")
+	if g ~= nil and (g.name or "") ~= "" then
+		e.who, e.person, e.npc = g.name, g.name, WH.role_place(g, "giver") or e.npc
+	elseif e.person ~= nil then
+		-- (Seen standing somewhere else than the data has them, or put there by you.)
+		e.npc = WH.person_known(e.person) or e.npc
+	end
+	if t ~= nil and (t.name or "") ~= "" then
+		e.turnin = { name = t.name, at = WH.role_place(t, "turnin") }
+	end
+	e.spot, e.hunts = h ~= nil and WH.role_place(h, "hunt") or e.spot, h ~= nil and h.what or nil
+	return e
+end
+-- Whether a quest is done by its kill count: a kill task nobody wrote steps for, its giver's place known.
+function QP.counts(q)
+	local SO = require("society")
+	local s = SO.mine()
+	return q.tags ~= nil and q.tags.kill == true and require("qscript").find(q.title, s and s.name or nil) == nil
+		and require("callouts").quest_entry(q).npc ~= nil
+end
+-- The whole of it; pressed again while it's at it: stopped.
+function QP.do_it(q)
+	local QS, Z = require("qscript"), require("lazy")
+	if Z.on then
+		Z.stop()
+		return
+	end
+	local J = require("johnloop")
+	if q.title == "Facility Hub Quests" then
+		-- (The Facility Hub's wardens: every task of theirs not yet done, in turn.)
+		if J.running then
+			J.stop()
+		else
+			C.spawn("john", J.hub)
+		end
+		return
+	elseif QS.running ~= nil then
+		if QP.doing == q.title then
+			C.say("Stopping %s. Do It goes on from there.", q.title)
+			QS.stop()
+		else
+			C.say("%s is running. Cancel stops it; then Do It.", tostring(QS.running))
+		end
+		return
+	elseif QP.counts(q) then
+		local e = require("callouts").quest_entry(q)
+		if e.spot == nil then
+			C.say("No hunting spot is known for %s: where the monsters are known to be, else where it gets the task. Stand where to hunt and press Save This Spot to set one.", q.title)
+		end
+		Z.start(require("quests"), e)
+		return
+	end
+	C.spawn("qscript", function()
+		QP.doing = q.title
+		local fine, err = pcall(require("society").go_quest, q.title, true)
+		QP.doing = nil
+		if not fine then
+			error(err, 0)
+		end
+	end)
+end
+
 -- What a step is about, for the page: { label, kind, name, was, by }.
 local ABOUT = {
 	talk = { "Talk to", "person" }, give = { "Hand in to", "person" }, collect = { "Collect", "item" }, loot = { "Collect", "item" }, grab = { "Collect", "item" },

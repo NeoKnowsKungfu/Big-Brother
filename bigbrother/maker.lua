@@ -1262,7 +1262,7 @@ function M.status(q)
 	elseif #(q.steps or {}) < 1 then
 		return "No quest script and no write-up for this one."
 	end
-	return "No script written for this one: Do It All works its steps out from the write-up, does what it can, and tells you what's yours."
+	return "No steps worked out for this one yet: Do It makes them from the write-up, does what it can, and tells you what's yours."
 end
 -- The steps already worked out for a quest of that title, or nil. (Not in a task.)
 function M.known_script(title)

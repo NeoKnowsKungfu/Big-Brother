@@ -707,7 +707,7 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
-				buttons({ "rq_guide", "Guide Me" }, { "rq_lazy", "Do It (Lazy Mode)" }, { "rq_script", "Do It All (Quest Script)" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
+				buttons({ "rq_do", "Do It" }, { "rq_guide", "Guide Me" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
 				label("rq_script_words", DIM),
 				C.ui_number{ id = "quest_tries", text = "Go back to a quest after dying on it, at most (times; 0: no limit)", value = QS.back_tries(), min = 0, max = 999, step = 1 },
 				ui.row{ C.ui_number{ id = "qs_crowd", text = "Running past: stop and fight once this many are on me (0: never)", value = require("inroad").crowd(), min = 0, max = 60, step = 1 },
@@ -720,7 +720,7 @@ local PAGES = {
 				ui.row{ ui.input{ id = "crier_keep", text = "Never give away from any quest (names with)", value = C.S.crier_keep or "", placeholder = "Healing Kit, Portal Gem", grow = 1 } },
 				SUP.pri_row("qs"),
 				label("rq_mode", ACCENT),
-				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It (Lazy Mode) runs a kill task by itself: gets it from the giver, hunts where the walkthrough says (or a spot you saved), and hands it in. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
+				hint("Go There and the arrow use the selected step: the quest giver, coordinates the walkthrough gives, or a spot you saved. Guide Me takes you to each step in turn, points the arrow and shows its walkthrough; do what the step asks, then press Next Step (Alt+Shift+N). Do It does the whole quest: goes there, talks, fights, loots and hands it in; press it again to stop. Read Timers asks the server (/myquests) which quests you've done and when they're ready again."),
 				label("rq_credit", DIM)),
 			box("Where the monsters stand",
 				ui.choice{ id = "qsp_step", text = "Step", options = SUP.qsp_names or { "(loading)" }, value = SUP.qsp_pick or "(loading)", grow = 1 },
@@ -902,7 +902,7 @@ local PAGES = {
 					ui.toggle{ id = "guide_can", text = "Only what I qualify for", value = G.can } },
 				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 14 },
 				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
-				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It (Lazy Mode)" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
+				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
 			box("Bank and Character",
 				label("prog_figures", ACCENT),
 				ui.row(bank),
@@ -1937,7 +1937,7 @@ local function rq_show_quest()
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
-			or require("maker").status(q))
+			or require("sheet").counts(q) and "A kill task: Do It gets it, hunts till the game says it's done, and hands it in." or require("maker").status(q))
 		if SUP.guiding == nil then
 			set("rq_mode", "text", require("maker").guiding or "")
 		end
@@ -2020,7 +2020,8 @@ local function rq_lazy_entry(q)
 		end
 	end
 	local who = string.match(q.who or "", "^([^,]+)") or q.who
-	return { key = "retail:" .. q.id, name = q.title, who = who or "", person = who, npc = q.place, spot = spot, retail = true }
+	-- (Who gives it, who takes it in and where it's hunted, as its page of the Quest Knowledge Base has them.)
+	return require("sheet").dress({ key = "retail:" .. q.id, name = q.title, who = who or "", person = who, npc = q.place, spot = spot, retail = true }, q.title)
 end
 CO.quest_entry = rq_lazy_entry
 -- A ConQUESTS entry as Lazy Mode takes it: its daily, where it is one, else the entry itself.
@@ -4313,7 +4314,7 @@ local CLICKS = {
 		local q, st = RQ.picked, SUP.rq_steps and SUP.rq_steps[SUP.rq_step]
 		local ok, sc = pcall(function() return require("qscript").find(q.title, st and st.title or nil) end)
 		if ok and sc ~= nil then
-			C.say("This quest has a script: Do It All (Quest Script) does every step, there and back. Go There only takes you to this one.")
+			C.say("Do It does every step of this quest, there and back. Go There only takes you to this one.")
 		end
 	end,
 	rq_arrow = function()
@@ -4422,26 +4423,6 @@ local CLICKS = {
 			end
 		end)
 	end,
-	rq_script = function()
-		local q = RQ.picked
-		if q == nil then
-			C.say("Pick a quest first.")
-			return
-		end
-		-- The Facility Hub's wardens: every scripted task not yet done, in turn (its runner, like the John Loop).
-		if q.title == "Facility Hub Quests" then
-			local J = require("johnloop")
-			if J.running then
-				J.stop()
-			else
-				C.spawn("john", J.hub)
-			end
-			return
-		end
-		local s = SO.mine()
-		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		C.spawn("qscript", function() SO.go_quest(q.title, true) end)
-	end,
 	qsp_add = function()
 		local h = SUP.qsp_by and SUP.qsp_by[SUP.qsp_pick or ""]
 		if h == nil then
@@ -4472,37 +4453,13 @@ local CLICKS = {
 			C.say("%s will start from its first step.", q.title)
 		end
 	end,
-	rq_lazy = function()
-		local q = RQ.picked
-		if q == nil then
+	-- The whole quest, whichever way suits it: its steps, or hunting its kill count (sheet.lua).
+	rq_do = function()
+		if RQ.picked == nil then
 			C.say("Pick a quest first.")
 			return
 		end
-		if Z.on then
-			Z.stop()
-			return
-		end
-		if not q.tags.kill then
-			-- (No kill count to hunt for: its steps, from the Quest Knowledge Base, one after another.)
-			if QS.running ~= nil then
-				C.say("A quest script is running (%s). Cancel stops it.", tostring(QS.running))
-				return
-			end
-			C.say("Lazy Mode: %s has no kill count; doing its steps.", q.title)
-			C.spawn("lazy", function()
-				SO.go_quest(q.title, true)
-			end)
-			return
-		end
-		local e = rq_lazy_entry(q)
-		if e.npc == nil then
-			C.say("Where %s's giver stands isn't known. Go to them once, then Save This Spot on the first step, or use Guide Me.", q.title)
-			return
-		end
-		if e.spot == nil then
-			C.say("No hunting spot is known for %s: Lazy Mode will hunt where it gets the task. Stand where to hunt and press Save This Spot to set one.", q.title)
-		end
-		Z.start(Q, e)
+		require("sheet").do_it(RQ.picked)
 	end,
 	guide_lazy = function()
 		if picked_guide == nil then
