@@ -707,7 +707,7 @@ mf("ui.changed",{id="me_state",value="Fight"});ok(#mn("me_rules").rows==1 and mn
 fire("ui.closed",{window="metas"});LOG={};local w0=WIN.metas;pump(8);ok(WIN.metas==w0 and not has("SHOW metas"),"closed stays closed");click("meta_none");pump(5);ok(S.get("Meta")=="","none in use");start=rs;tabs.selected=oldtab;ok(#errs==0,"no errors "..tostring(errs[1])) end
 -- portals learned
 local of0=game.world.find;game.world.find=function(_,f) local o={};for _,x in ipairs(W) do if f.class and x.class==f.class and (not f.name or x.name==f.name) and (not x.at or x.at==AT) then o[#o+1]=x end end return o end
-local Po=require("portals");local PX;local cell={mp=0x57560200,crater=0xC6A90010,hunt=77,tn=0x00070100,ls=327685};ok(#Po.list()==0,"none yet (those the earlier tests walked by were recalls)")
+local Po=require("portals");do local sp=require("kb").shipped();ok(#sp.portals==4 and #Po.list()==4 and Po.list()[1].to~=nil,"what Conquest moved comes with Big Brother, for those who've had it a while too: "..#Po.list());SHIPPED_PORTALS=sp.portals;sp.portals={};Po.put_back({}) end;local PX;local cell={mp=0x57560200,crater=0xC6A90010,hunt=77,tn=0x00070100,ls=327685};ok(#Po.list()==0,"none yet (those the earlier tests walked by were recalls)")
 local function at(w) AT=w end;local ppos=ME.position;
 W[3]=O{id=71,name="Portal to Crater",class="Portal",at="mp2",position={cell=0x57560199,x=10,y=10,z=12},_d=2}
 local realme=getmetatable(ME) and getmetatable(ME).__index
@@ -1159,7 +1159,7 @@ for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;LOG={};click("
 C.S.items.taper.on=true;C.S.items.taper.low=10;C.S.items.taper.target=3000;INV["Prismatic Taper"]=2000;ok(#R2.needed(nil,nil,true)==1 and #R2.needed(nil,nil,false)==0,"Restock Now fills to target; the automatic trip waits for Low") end
 do local RQ=require("retail");local Zm=require("lazy");files.package=function(p) return slurp(dir.."/"..p) end
 local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});local row;for _=1,8 do pump(5);for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;if row then break end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
-ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_lazy");ok(has("only does kill tasks") and not Zm.on,"Lazy Mode refuses a quest that isn't a kill task")
+ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_lazy");pump(3);ok(has("no kill count; doing its steps") and not Zm.on and require("qscript").running=="Defeat Hoshino Kei","Lazy Mode on a quest that isn't a kill task: its steps, one after another");require("qscript").stop();C.cancel();pump(20);require("qscript").start_over("Defeat Hoshino Kei")
 -- (A quest with no steps to go by: by the places its walkthrough names.)
 local ogs=require("maker").guide_script;require("maker").guide_script=function() return nil,"no steps" end;click("rq_guide");pump(2);ok(N("rq_mode").text:find("step 1 of",1,true),"Guide Me starts at step 1: "..tostring(N("rq_mode").text));C.cancel();pump(3)
 CMD("next");pump(2);ok(N("rq_mode").text:find("step 2 of",1,true),"Next Step goes on to step 2, even without a place");C.cancel();pump(3)
@@ -5176,8 +5176,71 @@ local pd=WH.data();local op=pd.people;pd.people={a={name="Jilsaya bint Dah",at={
 local q=inT(MV.people);ok(q and #q>=1 and #q<=2 and (q[1].line..(q[2] and q[2].line or "")):find("npc Jilsaya bint Dah = 0x22220001",1,true),"moved: someone seen elsewhere; never a place the player set: "..tostring(q and #q))
 local tx,n=inT(MV.text);local dd=LV.parse("format 1\nserial 2027010101\n"..tx);ok(dd and #dd.portals==2 and #(dd.skipped or {})==0,"moved: every line is one the live info takes as it stands: "..tostring(dd and #dd.skipped))
 pd.people=op
-local oby=V.by_portal;local got;V.by_portal=function(k) got=k;return true end;local oc=V.portal_called;V.portal_called=function() return L[2] end
+table.remove(L);local oby=V.by_portal;local got;V.by_portal=function(k) got=k;return true end;local oc=V.portal_called;V.portal_called=function() return L[2] end
 inT(function() return QS.DO.portal(QS.parse_step("portal Abandoned Shops Portal @ 0x8F560102 63.00 172.50 28.80")) end);ok(got and got.from.cell==0x90570011 and got.to and got.to.cell==0x0159018F and not got.unseen,"a portal scanned where Conquest put it: used there, and where it must lead is known")
 V.by_portal,V.portal_called,P2.list=oby,oc,olist end
+-- 1 Jan 03:43: the Knowledge Base is where a quest's page is, and what's set there is where everything goes. Nothing stubbed
+-- between the two.
+do local KB,WH,W,QS,V,P2,M,QP,WWk=require("kb"),require("where"),require("world"),require("qscript"),require("travel"),require("portals"),require("maker"),require("sheet"),require("wherewin")
+local function inT(f,n) local d,a,b,c;task.spawn(function() a,b,c=f();d=true end);for _=1,(n or 80) do if d then break end;pump(3) end;return a,b,c,d end
+local olist,olv,oPOS,oU=P2.list,ME.level,POS,WH.data().portals;ME.level=293;POS={cell=0x90570010,x=40,y=180,z=28}
+local vault={name="The Treasure Vault",from={cell=0x8F560102,x=63.29,y=172.08,z=28.74},to={cell=0x594D03E2,x=60,y=-50,z=0}}
+local scan={name="Abandoned Shops Portal",from={cell=0x90570018,x=51.35,y=180.48,z=27.94},min=40}
+P2.list=function() return {vault,scan} end
+local c=inT(function() return W.chain_into(0x0159) end);ok(c and #c==1 and c[1].from.cell==0x90570018 and c[1].to.cell==0x0159018F and not c[1].data,"a portal scanned, its destination not known: the way into its dungeon is by it, not the game's old spot")
+ok(inT(function() return W.moved_into(0x0159) end)==true,"and the trip knows it was moved")
+P2.list=function() return {vault} end;c=inT(function() return W.chain_into(0x0159) end);ok(c and c[1].from.cell==0x8F560102,"not scanned: where the data has it")
+P2.list=function() return {vault,scan} end
+-- The trip itself: inside, from outside, with the door's own place.
+local legs={};local oby,ol,oto=V.by_portal,V.learned,V.to_rest;V.learned=function(k) legs[#legs+1]=k.name.."@"..string.format("%X",k.from.cell);POS={cell=0x0159018F,x=180,y=-51,z=0};return true end;V.to_rest=function() return true end
+inT(function() return V.to({cell=0x01590150,x=114.8,y=-60,z=-6}) end);ok(legs[1]=="Abandoned Shops Portal@90570018" and #legs==1,"Guide Me from step 3, as at 03:39: in by the scanned portal: "..table.concat(legs,","));V.by_portal,V.learned,V.to_rest=oby,ol,oto;POS={cell=0x90570010,x=40,y=180,z=28}
+-- The page.
+M.forget();QP.none={};WWk.open(WWk.for_quest("Abandoned Shops Quest"));pump(60)
+local RW=function() return WIN.where.wh_roles.rows end
+local function row(l,n) for i,r in ipairs(RW()) do if r[1]==l and (n==nil or string.find(r[2],n,1,true)) then return i,r end end end
+ok(RW()[1][2]=="Jilsaya bint Dah" and RW()[1][3]~="not set","page: who gives it, off its worked-out steps: "..tostring(RW()[1][2]).." "..tostring(RW()[1][3]))
+local pi,pr=row("Portal","Abandoned Shops");ok(pi and pr[4]=="seen in game" and pr[3]:find("31.6S",1,true),"page: its portal, where you found it: "..tostring(pr and pr[3]).." "..tostring(pr and pr[4]))
+local di,dr=row("Use","Door");ok(di and dr[2]:find("Jilsaya's Key",1,true),"page: the door and its key")
+ok(#WIN.where.kb_steps.rows==5 and WIN.where.kb_steps.rows[2][3]:find("31.6S",1,true),"page: the steps, each where it goes: "..#WIN.where.kb_steps.rows.." "..tostring(WIN.where.kb_steps.rows[2] and WIN.where.kb_steps.rows[2][3]))
+ok((WIN.where.kb_text.value or ""):find("Jilsaya",1,true) and WIN.where.kb_whose.text:find("Worked out",1,true),"page: the write-up")
+-- Set the portal and the door where you stand: the steps go there.
+local function kc(id) fire("ui.clicked",{window="where",id=id});pump(12) end
+POS={cell=0x90570022,x=100,y=30,z=5};fire("ui.selected",{window="where",id="wh_roles",rows={pi}});kc("wh_here");pi,pr=row("Portal","Abandoned Shops");ok(pr and pr[4]=="yours" and WH.portal_spot("Abandoned Shops").cell==0x90570022,"page: the portal set where you stand: "..tostring(pr and pr[4]))
+c=inT(function() return W.chain_into(0x0159) end);ok(c and c[1].from.cell==0x90570022,"and every trip goes by yours")
+local sc=QP.script("Abandoned Shops Quest");local AQ;for _,q in ipairs(require("retail").list) do if q.title=="Abandoned Shops Quest" then AQ=q end end;local function at(i) return inT(function() return QS.with_places(sc,i,sc.steps[i]) end).at end
+ok(at(2).cell==0x90570022,"the step too");POS={cell=0x01590160,x=90,y=-60,z=-6};di=row("Use","Door");fire("ui.selected",{window="where",id="wh_roles",rows={di}});kc("wh_here")
+local hit;for i,st in ipairs(sc.steps) do if st.op=="useon" then hit=i;break end end;ok(at(hit).cell==0x01590160 and sc.steps[hit].at.cell~=0x01590160,"a door set where you stand: this quest's step goes there")
+local GS=inT(function() return M.guide_script(AQ) end);ok(GS and GS.steps[hit].of==sc,"Guide Me by the same steps")
+POS={cell=0x0159018F,x=180,y=-51,z=0};local wg;local owl=QS.walk;QS.walk=function(p) wg=p;return false,"stopped" end;local oi=QS.now_i;QS.now_i=hit;inT(function() return QS.DO.guide(GS.steps[hit]) end);QS.walk,QS.now_i=owl,oi;ok(wg and wg.cell==0x01590160,"and to where the page has it")
+-- For everyone: lines the live info takes, no notes.
+KB.set_notes("quest:Abandoned Shops Quest","my secret");local ls=inT(function() return QP.lines(WWk.job) end);local tx=table.concat(ls or {},"\n");local dd=require("live").parse("format 1\nserial 2027010199\n"..tx);ok(dd and #(dd.skipped or {})==0 and #dd.portals==1 and dd.portals[1].from.cell==0x90570022 and dd.portals[1].to.cell==0x0159018F and dd.know["quest:abandoned shops quest"].steps and not tx:find("secret"),"for everyone: "..#(ls or {}).." lines, all read back: "..tostring(dd and dd.skipped and dd.skipped[1]))
+local gs=KB.good_steps(dd.know["quest:abandoned shops quest"].steps);ok(gs and #gs==5 and gs[hit].at.cell==0x01590160 and gs[hit].hint==sc.steps[hit].hint,"the steps whole, with the write-up's words for them")
+-- Clear, and steps of your own kept with them.
+fire("ui.selected",{window="where",id="wh_roles",rows={(row("Portal","Abandoned Shops"))}});kc("wh_clear");ok(WH.portal_spot("Abandoned Shops")==nil,"cleared: as found again")
+fire("ui.selected",{window="where",id="kb_steps",rows={5}});kc("kb_s_del");local mine=QS.find("Abandoned Shops Quest");ok(mine and mine.yours and #mine.steps==4 and mine.steps[hit].hint==sc.steps[hit].hint,"a worked-out step taken off: the rest are yours, whole: "..tostring(mine and #mine.steps));kc("kb_restore");ok(QS.find("Abandoned Shops Quest")==nil and WH.thing({"quest:Abandoned Shops Quest"},"Door",sc.steps[hit].at)==nil,"and Big Brother's own again")
+local rs=QS.parse_step("you: Solve it; then @ the #3 door ~~ look up");ok(rs.op=="you" and rs.a=="Solve it; then @ the #3 door" and rs.hint=="look up","your turn, any words")
+KB.set_steps("Zed Quest",{"round A from B; C from D @ 1.0N 2.0E | 3.0N 4.0E"});ok(#(KB.script("Zed Quest") or {steps={}}).steps==1,"a step with ; of its own stays one");KB.set_steps("Zed Quest",nil)
+-- Items and portals of the game's data are found too.
+inT(function() return KB.search("jilsaya's key",KB.FILTERS[1]) end);local a;for _,e in ipairs(KB.shown) do a=a or e.kind=="item" and e.name end;ok(a=="Jilsaya's Key","an item of the quests: found: "..tostring(a))
+WWk.open(WWk.for_entry({kind="item",name="Jilsaya's Key",jk="item:jilsaya's key"}));pump(20);ok((row("Given by","Jilsaya bint Dah")),"its page: who hands it out");WWk.open(WWk.for_entry({kind="person",name="Jilsaya bint Dah",jk="person:jilsaya bint dah"}));pump(20);ok((row("Hands out","Jilsaya's Key")),"and hers: what she hands out")
+inT(function() return KB.search("abandoned shops","Portals") end);ok(KB.shown[1] and KB.shown[1].kind=="portal" and #KB.shown==1,"a portal: found, once")
+WWk.open(WWk.for_entry(KB.shown[1]));pump(20);ok(RW()[1][1]=="Stands" and RW()[1][3]:find("31.6S",1,true) and RW()[2] and RW()[2][1]=="Leads to","its page: "..tostring(RW()[1][3]))
+WH.job("quest:Abandoned Shops Quest",true).notes=nil
+-- Renamed by the server: found by either name, and its level.
+P2.list=function() return {{name="Creepy Canyons",from={cell=29950449,x=123,y=-17,z=-6},min=80}} end;local rk=V.portal_called("creeper canyons");ok(rk and rk.name=="Creepy Canyons" and P2.other_name("Creeper Canyons")=="Creepy Canyons" and P2.other_name("Creepy Canyons Portal")=="Creeper Canyons","a portal the server renamed: by either name")
+P2.list=function() return {vault,scan} end;c=inT(function() return W.ways_into(0x0159) end);local old=0;for _,k in ipairs(c) do old=old+(k.from.cell==0x8F560102 and 1 or 0) end;ok(c[1].from.cell==0x90570018 and old==0,"the old spot, another portal standing there: no way in");P2.list=function() return {scan} end;c=inT(function() return W.ways_into(0x0159) end);ok(#c==2 and c[1].from.cell==0x90570018 and c[2].data,"nothing known to stand there: still tried, last")
+-- The Facility Hub gem.
+local oitems,ouse,orc=game.inventory.items,act.use,C.recall;local pack={{id=991,name="Facility Hub Portal Gem"}};game.inventory.items=function() return pack end;local used=0;act.use=function(id) used=used+(id==991 and 1 or 0);return P(.1,function() return true end) end
+local lands=0x8A020212;C.recall=function(f) f();POS={cell=lands,x=58,y=-90,z=6};return true end
+local hubp={name="Tusker Burrow",from={cell=0x8A020111,x=20,y=-20,z=0},to={cell=0xF8800010,x=50,y=50,z=10}};local mk={name="Portal to Town Network",from={cell=0x57560199,x=1,y=1,z=0},to={cell=0x00070100,x=1,y=1,z=0}};local tn={name="Portal to Facility Hub",from={cell=0x000700FE,x=53,y=-100,z=0},to={cell=0x8A020212,x=58,y=-90,z=6}}
+P2.list=function() return {hubp,mk,tn} end;V.hub_failed,V.hub_used=-1e9,nil;POS={cell=0x90570010,x=40,y=180,z=28}
+local ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and #ch.chain==2 and ch.chain[1].gem and ch.chain[2]==hubp,"a gem in the pack: the Facility Hub by it first: "..tostring(ch and V.chain_words(ch)))
+local ht=inT(function() return V.by_hub_gem() end);ok(ht==true and used==1 and V.hub_gem()==nil,"used, and there")
+POS={cell=0x90570010,x=40,y=180,z=28};local r=inT(function() return QS.DO.portal(QS.parse_step("portal Portal to Facility Hub")) end);pump(40);ok(used==2 and r==true,"a step to the Hub: by the gem: "..used)
+POS={cell=0x90570010,x=40,y=180,z=28};V.hub_used=nil;C.recall=function(f) f();return false,"didn't take" end;r=inT(function() return V.by_hub_gem() end);ok(r==false and V.hub_gem()==nil,"it doesn't work: said, and not tried again for a while")
+ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and #ch.chain==3 and ch.chain[1]==mk,"and the Town Network's portal is the way, as before");V.hub_failed=-1e9;pack={};ch=inT(function() return V.chain({cell=0xF8800010,x=60,y=60,z=10}) end);ok(ch and ch.chain[1]==mk,"no gem: likewise")
+game.inventory.items,act.use,C.recall=oitems,ouse,orc;P2.list,ME.level,POS=olist,olv,oPOS;WH.data().portals=oU;fire("ui.closed",{window="where"}) end
+-- Pyreal 0.6.5: a creature in the way.
+do local K=require("step");ok(K.reason("blocked: Drudge Slinker")=="stuck" and K.blocker.name=="Drudge Slinker" and K.reason("no_path")=="no_path" and K.blocker==nil,"a walk a creature stopped: as stuck, and who it was known") end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

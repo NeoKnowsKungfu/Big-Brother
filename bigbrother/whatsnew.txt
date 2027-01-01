@@ -1,3 +1,15 @@
+# 3.14.0: the Quest Knowledge Base runs the quests (Big Brother 3.14.0, Tank 0.4.9)
+- Every quest's page in the Quest Knowledge Base is filled in now: who gives it, each portal, person, door, monster and item in it and where they are, all its steps, and the write-up. Quests whose steps Big Brother works out from the write-up are there too (they showed "not set").
+- It works both ways. Do It All, Guide Me, Lazy Mode, loops and trips go by that page. Select a line, stand at the spot and press Selected Row: Where I Stand, and every one of them goes there from then on. Change a step, and that's what runs.
+- A portal you've scanned is used for the trip into its dungeon, even though a scan doesn't say where it leads. (Guide Me still went to the Abandoned Shops' old spot after the new portal was scanned.)
+- The Abandoned Shops portal's new place by the Agent of the Arcanum in Al-Arqas comes with this version, for everyone.
+- Portals can be looked up in the Knowledge Base, and every quest item: who hands it out, what carries it, which chest it's in.
+- Export for Everyone (bottom of the Knowledge Base) writes what you changed of a quest to a small file, never your notes. Send it to CyberChrist and it can be put right for everyone with no new version. Nothing is sent by itself.
+- Facility Hub Portal Gem: with one in your pack, every trip, loop and quest that needs the Facility Hub uses it first. If it's missing or doesn't work, it's the Town Network's portal as before.
+- Lazy Mode on a quest with no kill count does its steps instead of refusing.
+- Checked against Pyreal 0.6.4 and 0.6.5. They say who's in the way when a creature stops a walk; Big Brother and Tank know that now and try again, where a trip would have been given up.
+- From Conquest's patch notes of 28 December: Creepy Canyons is Creeper Canyons (either name works), takes level 80 and up, and is in the Conquest guide with what a Stomper gives.
+
 # 3.13.2: what Conquest has moved (Big Brother 3.13.2, Tank 0.4.8)
 - Big Brother keeps track of portals and quest people it has seen somewhere else than the original game has them. Export What's Moved (next to Export Portals) puts them in a small file; Collect Logs has them too. Nothing is sent: pass it to CyberChrist if you like, and it can be put right for everyone through the live info, with no new version.
 - A portal you have scanned is used where Conquest has put it, and Big Brother knows where it must lead even before you've taken it (the Abandoned Shops portal in Al-Arqas).

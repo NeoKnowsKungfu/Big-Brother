@@ -809,6 +809,15 @@ end
 -- steps down without falling is taken: walked to, stepped off, and the journey made again.
 -- `interrupt()`, when given, stops the journey when something more pressing comes up (a monster
 -- on the way), as walk's does: answered false, "stopped".
+-- (Pyreal 0.6.4 on says "blocked: <name>" when a creature stands in the way: what was "stuck" till then. BigBrother.)
+function E.blocked_is_stuck(r)
+	local who = type(r) == "string" and string.match(r, "^blocked: (.+)$") or nil
+	if who ~= nil then
+		E.note("%s is in the way", who)
+		return "stuck"
+	end
+	return r
+end
 local function travel(where, why, interrupt)
 	if not S.get("NavJourneys") or not host.has("nav.journey") then
 		return false, "no journeys"
@@ -863,6 +872,7 @@ local function travel(where, why, interrupt)
 		E.note("journey stopped")
 	else
 		E.note("journey failed: %s", tostring(r))
+		r = E.blocked_is_stuck(r)
 	end
 	return ok, r
 end
@@ -1209,7 +1219,7 @@ local function route_walk(where, arrived, interrupt)
 	if ok then
 		return false, "walking"
 	end
-	return false, why
+	return false, E.blocked_is_stuck(why)
 end
 E.route_walk = route_walk
 

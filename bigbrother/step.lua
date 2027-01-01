@@ -771,7 +771,19 @@ local function beside_person(to)
 	end
 end
 
+-- (Pyreal 0.6.4 on: a walk a creature stands in the way of ends "blocked: <its name>"; "stuck" till then, which is what
+-- every walk here and the trips know how to go on from. Who it was is kept for what's said.)
+function K.reason(r)
+	local who = string.match(tostring(r), "^blocked: (.+)$")
+	K.blocker = who ~= nil and { name = who, at = os.clock() } or nil
+	return who ~= nil and "stuck" or r
+end
+local go_there
 function K.go(to, opts)
+	local ok, r, more = go_there(to, opts)
+	return ok, ok and r or K.reason(r), more
+end
+function go_there(to, opts)
 	opts = opts or {}
 	-- `opts.early`: a test that ends the walk as soon as it answers true. Not passed on to Pyreal.
 	local was = early

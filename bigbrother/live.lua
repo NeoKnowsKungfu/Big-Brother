@@ -197,6 +197,7 @@ function LV.apply()
 	require("rules").reset()
 	require("callouts").live(LV.data().callout)
 	require("portals").add_live(LV.data().portals)
+	require("portals").add_live(require("kb").shipped().portals)
 	LV.changed = true
 end
 

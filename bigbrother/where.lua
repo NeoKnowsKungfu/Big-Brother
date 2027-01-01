@@ -193,6 +193,49 @@ local function npc_named(name, within)
 end
 WH.npc_named = npc_named
 
+-- Portals and things ------------------------------------------------------------------------------------
+-- Where a portal stands, as you set it (by its name, without "Portal to" and the like: every quest and trip that takes it).
+local function portal_key(name)
+	return key(require("portals").short(name))
+end
+function WH.portal_spot(name)
+	local p = (WH.data().portals or {})[portal_key(name)]
+	return p and p.at or nil
+end
+function WH.set_portal(name, at)
+	local d = WH.data()
+	d.portals = d.portals or {}
+	at = WH.place(at)
+	d.portals[portal_key(name)] = at ~= nil and { name = trim(name), at = at, by = WH.YOU } or nil
+	WH.save()
+	return at ~= nil
+end
+-- A quest's door, lever or chest, as you set where it is: kept by the quest, its name, and where the quest's steps have it
+-- (two doors of one quest are two). `keys`: the job's.
+local function thing_key(name, was)
+	local cell = was ~= nil and was.cell ~= nil and string.format("@%08X:%d:%d", was.cell, math.floor((was.x or 0) + 0.5), math.floor((was.y or 0) + 0.5)) or ""
+	return key(name) .. cell
+end
+function WH.thing(keys, name, was)
+	for _, jk in ipairs(keys or {}) do
+		local j = WH.job(jk)
+		local t = j ~= nil and j.things ~= nil and j.things[thing_key(name, was)] or nil
+		if t ~= nil then
+			return t
+		end
+	end
+	return nil
+end
+function WH.set_thing(jk, name, was, at)
+	local j = WH.job(jk, true)
+	j.things = j.things or {}
+	j.things[thing_key(name, was)] = WH.place(at)
+	if next(j.things) == nil then
+		j.things = nil
+	end
+	WH.save()
+end
+
 -- Items ------------------------------------------------------------------------------------------------
 
 -- Where an item is collected: the best spot (yours, then the newest seen), where it came from, and the item's

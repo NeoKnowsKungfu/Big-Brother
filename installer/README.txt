@@ -3,7 +3,7 @@ Run the "Big Brother Setup N.exe" you downloaded: press I to install or update, 
 (back to what you had before). Close Pyreal first.
 
 Big Brother needs Pyreal 0.5.7 or newer. If the setup finds no Pyreal that new, it
-offers to download Pyreal 0.6.3 from Pyreal's GitHub releases
+offers to download Pyreal 0.6.4 from Pyreal's GitHub releases
 (github.com/jacobjohnston/pyreal/releases), checks it against the release's checksums, unpacks it
 where you choose and puts a shortcut on your desktop. Undo never removes Pyreal. Pyreal is by the
 Dereth contributors (MIT license); its download carries its own notices.

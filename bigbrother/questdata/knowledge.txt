@@ -8,5 +8,16 @@
 #       steps            talk Somebody; kill Something x 5; give Item > Somebody
 #       level, enl, hours, reward, note
 #   called <what an NPC calls it> = <the monster's name in the game>
+#   renamed <old name> = <new name>              a portal or dungeon the server has given another name
+#   portal <Name>|<from>|<to>|<min>|<max>        one Conquest has moved or put there, as Export Portals writes it
 
 called Dragon Eggs = Dragon's Egg
+
+# 1 Jan: Conquest's Treasure Vault stands where the Abandoned Shops' portal did; that one is by the Agent of the Arcanum.
+portal Abandoned Shops Portal|2421620760,51.35,180.48,27.94|22610319,180.20,-51.20,0.00|40|
+portal The Treasure Vault|2404778242,63.29,172.08,28.74|1498219490,60.00,-50.00,0.01||
+
+# Conquest's patch notes, 28 Dec 2026: Creepy Canyons is Creeper Canyons, and takes level 80 and up.
+renamed Creepy Canyons = Creeper Canyons
+portal Creepy Canyons|29950449,123.15,-17.39,-6.06||80|
+portal Creepy Canyons|260374562,116.27,32.45,16.50|3212088,150.50,-200.90,-18.00|80|

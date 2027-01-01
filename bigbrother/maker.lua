@@ -383,6 +383,8 @@ local NEAR = { talk = 4, give = 4, use = 4, useon = 4, pickup = 4, loot = 5 }
 function QS.DO.guide(s)
 	local st = QS.resolve(s.of, s.st)
 	local i, n = QS.now_i or 1, #(QS.steps_now or {})
+	-- (Where the Quest Knowledge Base has it, as Do It All goes: yours, then seen, then Big Brother's.)
+	st = st ~= nil and QS.with_places(s.of, i, st, QS.job_keys_for(s.of)) or s.st
 	local words = M.plain(st)
 	M.guiding = string.format("Guide Me, step %d of %d: %s", i, n, words)
 	QS.changed = true
@@ -485,6 +487,11 @@ local function fact(file, name)
 		f[#f + 1] = x
 	end
 	return f
+end
+-- (The items' file whole, for the Knowledge Base to look names up in.)
+function M.items_text()
+	fact("items", "-")
+	return texts.items
 end
 local function list(text)
 	local out = {}
@@ -1257,6 +1264,15 @@ function M.status(q)
 	end
 	return "No script written for this one: Do It All works its steps out from the write-up, does what it can, and tells you what's yours."
 end
+-- The steps already worked out for a quest of that title, or nil. (Not in a task.)
+function M.known_script(title)
+	for _, sc in pairs(made) do
+		if sc.name == title then
+			return sc
+		end
+	end
+	return nil
+end
 -- The script for a quest of the Quests tab's list. In a task. Or nil and why.
 function M.make(q)
 	if made[q.id] ~= nil then
@@ -1373,7 +1389,7 @@ function M.make(q)
 	local steps, mine, hint = {}, 0, nil
 	local function yours(text)
 		text = string.gsub(string.sub(text, 1, 400), "%.$", "")
-		steps[#steps + 1] = { op = "you", a = text, line = "you: " .. (#text > 90 and string.sub(text, 1, 88) .. "..." or text) }
+		steps[#steps + 1] = { op = "you", a = text, line = "you: " .. (#text > 90 and string.sub(text, 1, 88) .. "..." or text), full = "you " .. text }
 		mine = mine + 1
 	end
 	local hard = false

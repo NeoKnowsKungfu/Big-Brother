@@ -128,6 +128,20 @@ function QS.way_in(sc, i)
 	return nil
 end
 function QS.parse_step(line)
+	-- (use Lever @ place ~~ Go left at the fork: the write-up's own words for it, for Guide Me.)
+	local plain, hint = string.match(line, "^(.-)%s+~~%s+(.+)$")
+	if plain ~= nil then
+		local s = QS.parse_step(plain)
+		if s ~= nil then
+			s.hint = trim(hint)
+		end
+		return s
+	end
+	-- (you <what's yours to do>: words, whatever's in them.)
+	local yours = string.match(line, "^%s*you:?%s+(.+)$")
+	if yours ~= nil then
+		return { op = "you", a = trim(yours), line = "you " .. trim(yours) }
+	end
 	line = trim(string.gsub(line, "%s+#.*$", ""))
 	if line == "" or string.sub(line, 1, 1) == "#" then
 		return nil
@@ -2501,7 +2515,19 @@ local function indoors_to(s)
 end
 function DO.portal(s)
 	local V = require("travel")
-	local best = V.portal_called(s.a)
+	if string.find(low(s.a), "facility hub", 1, true) and V.hub_gem() ~= nil then
+		local there = nil
+		local free = C.run("quest script: Facility Hub", function()
+			there = V.by_hub_gem()
+			return "hold"
+		end)
+		if free and (there or C.cancelled) then
+			return there == true, "cancelled"
+		end
+	end
+	-- (Where it stands on this server: yours, then found; else the step's own.)
+	local now = require("world").portal_now(s.a, indoors_to(s), s.at)
+	local best = now ~= nil and { name = now.name, from = now.from, to = now.to, min = now.min, max = now.max, unseen = now.by == require("where").YOU or nil } or V.portal_called(s.a)
 	-- Not learned yet: where the game's own data puts a portal of that name (places.txt), and Big Brother learns it
 	-- once through (25 Dec: the Books callout's Patriarch's Valley portal, by Eastham's Meeting Hall).
 	if best == nil then
@@ -3212,7 +3238,37 @@ function QS.namesakes(sc, s)
 	return false
 end
 QS.resolve = resolve
+-- What a step is about, for a place of your own for it in this quest: the door, the item, the monster; and where the steps
+-- have it.
+function QS.thing_of(s)
+	if s.op == "useon" then
+		return s.b
+	elseif s.op == "talk" or s.op == "give" or s.op == "portal" or s.op == "go" or s.op == "you" then
+		return nil
+	end
+	return (s.a or "") ~= "" and s.a or nil
+end
+function QS.thing_was(s)
+	return s.at or s.round ~= nil and s.round[1] or nil
+end
 function QS.with_places(sc, i, s, keys)
+	if s == nil then
+		return s
+	end
+	keys = keys or QS.job_keys_for(sc)
+	local name = QS.thing_of(s)
+	local yours = name ~= nil and require("where").thing(keys, name, QS.thing_was(s)) or nil
+	if yours ~= nil then
+		local out = copy(s)
+		out.at = yours
+		if s.round ~= nil and #s.round > 0 then
+			out.at, out.round = s.at ~= nil and yours or nil, { yours }
+		end
+		return out
+	end
+	return QS.known_places(sc, i, s, keys)
+end
+function QS.known_places(sc, i, s, keys)
 	local WH = require("where")
 	-- (A spot inside, by coordinates: the step's own, where a person of that name may stand outside too.)
 	if s == nil or s.at ~= nil and s.at.inside then
@@ -3263,6 +3319,11 @@ function QS.with_places(sc, i, s, keys)
 			if at ~= nil then
 				set("at", at)
 			end
+		end
+	elseif s.op == "portal" then
+		local now = require("world").portal_now(s.a or "", require("world").leads_all(s.a or ""), s.at)
+		if now ~= nil then
+			set("at", now.from)
 		end
 	elseif s.op == "loot" or s.op == "pickup" or s.op == "grab" then
 		local r = WH.role(keys, "collect")

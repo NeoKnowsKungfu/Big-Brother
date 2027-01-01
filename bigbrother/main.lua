@@ -4483,7 +4483,15 @@ local CLICKS = {
 			return
 		end
 		if not q.tags.kill then
-			C.say("Lazy Mode only does kill tasks, and %s isn't one. Do It All does its steps; Guide Me takes you to each and tells you what to do.", q.title)
+			-- (No kill count to hunt for: its steps, from the Quest Knowledge Base, one after another.)
+			if QS.running ~= nil then
+				C.say("A quest script is running (%s). Cancel stops it.", tostring(QS.running))
+				return
+			end
+			C.say("Lazy Mode: %s has no kill count; doing its steps.", q.title)
+			C.spawn("lazy", function()
+				SO.go_quest(q.title, true)
+			end)
 			return
 		end
 		local e = rq_lazy_entry(q)

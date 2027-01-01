@@ -107,6 +107,49 @@ end
 
 -- Seconds: to walk to a portal in the landblock you're in (any floor), and for a recall with the walk after it.
 local TO_PORTAL, MARKET_WALK, HOPS = 25, 45, 3
+-- The Facility Hub by the gem its quests' givers hand out (Facility Hub Portal Gem, used from the pack, over and over): first, before the Marketplace, the Town Network and its portal there. (1 Jan:
+-- "use the gem first when needing to travel to the facility hub and then fallback to the portal in the town network".)
+V.HUB_BLOCK, V.HUB_GEM = 0x8A02, "Facility Hub Portal Gem"
+V.HUB_AT = { cell = 0x8A020212, x = 58.64, y = -89.92, z = 6 }
+V.hub_failed = -1e9 -- (not tried again for five minutes once it didn't work)
+function V.hub_gem()
+	if os.clock() - V.hub_failed < 300 or (game.player.level or 1) < 10 or P.block(game.player.position) == V.HUB_BLOCK then
+		return nil
+	end
+	local ok, list = pcall(game.inventory.items)
+	for _, it in ipairs(ok and type(list) == "table" and list or {}) do
+		if it.name == V.HUB_GEM then
+			return it
+		end
+	end
+	return nil
+end
+-- To the Hub by it. In C.run. True once there; false and why (and the old way is taken).
+function V.by_hub_gem()
+	local it = V.hub_gem()
+	if it == nil then
+		return false, "no " .. V.HUB_GEM
+	end
+	C.info("Travel: using your %s.", V.HUB_GEM)
+	-- (Its cooldown is half a minute: used a moment ago, waited out.)
+	local wait = 31 - (os.clock() - (V.hub_used or -1e9))
+	if wait > 0 then
+		C.wait_for(function() return C.cancelled end, wait)
+	end
+	if C.cancelled then
+		return false, "cancelled"
+	end
+	local ok, why = C.recall(function() return pawait(act.use(it.id)) end, 20)
+	if C.cancelled then
+		return false, "cancelled"
+	elseif ok and P.block(game.player.position) == V.HUB_BLOCK then
+		V.hub_used = os.clock()
+		return true
+	end
+	V.hub_failed = os.clock()
+	C.say("Travel: the %s didn't take you there (%s); going by the Town Network.", V.HUB_GEM, tostring(ok and "it led elsewhere" or why))
+	return false, tostring(why)
+end
 -- The quickest chain of learned portals to `place`: from here, or from the Marketplace (/mp), and on through the
 -- portals where those lead (the Subway's, say), up to HOPS of them. Answers { chain = { portal, ... }, seconds },
 -- or nil.
@@ -124,6 +167,12 @@ function V.chain(place)
 	local mb = V.mansion_block()
 	if mb ~= nil and reach[mb] == nil then
 		reach[mb] = { s = RECALL + MARKET_WALK - TO_PORTAL, chain = {} }
+	end
+	-- (The Facility Hub by its gem, from wherever you are.)
+	if reach[V.HUB_BLOCK] == nil and V.hub_gem() ~= nil then
+		local p = game.player.position
+		local gem = { name = "your " .. V.HUB_GEM, gem = true, from = { cell = p.cell, x = p.x, y = p.y, z = p.z }, to = V.HUB_AT }
+		reach[V.HUB_BLOCK] = { s = RECALL + 5, chain = { gem } }
 	end
 	local ports = {}
 	for _, k in ipairs(P.list()) do
@@ -661,6 +710,9 @@ function V.far_side(o, k)
 	R.walk_to(function() return spot end, function() return C.teleporting(before) end, false, "Travel")
 end
 function V.learned(k)
+	if k.gem then
+		return V.by_hub_gem()
+	end
 	if P.block(game.player.position) ~= P.block(k.from) then
 		local ok, where = V.recall_to(k)
 		-- (Said not to have gone, but landed there anyway, or landing: on from there, not another recall.)
@@ -691,6 +743,13 @@ function V.learned(k)
 				return o
 			end
 		end
+		-- (By the name the server has given it since.)
+		local new = P.other_name(k.name)
+		for _, o in ipairs(new ~= nil and game.world:find({ class = "Portal", name_contains = new, sort = "distance", limit = 20 }) or {}) do
+			if o.position ~= nil and P.same(o.position, k.from) then
+				return o
+			end
+		end
 		return nil
 	end
 	-- To where it stands, until it is in sight: a floor away it is not.
@@ -715,7 +774,7 @@ function V.learned(k)
 	P.entered = nil
 	local took, why = V.through(o or { id = 0, distance = function() return 0 end }, before)
 	local e = P.entered
-	if took and e ~= nil and not e.unsure and e.name ~= k.name then
+	if took and e ~= nil and not e.unsure and e.name ~= k.name and string.lower(P.short(e.name or "")) ~= string.lower(P.other_name(k.name) or "\1") then
 		-- Looked at as it went in: the wrong one. Learned: that portal reaches further than thought, and the way
 		-- in that led to it is marked, so the next try keeps clear and comes another way.
 		pcall(function()
@@ -761,10 +820,14 @@ end
 -- The learned portal best called `word` ("Graveyard"), or nil.
 function V.portal_called(word)
 	local want, best, rank = string.lower(word), nil, nil
+	local other = P.other_name(word)
 	for _, k in ipairs(P.list()) do
 		local short = string.lower(P.short(k.name))
 		local full = string.lower(k.name)
-		if string.find(short, want, 1, true) or string.find(full, want, 1, true) then
+		if other ~= nil and short == string.lower(other) then
+			-- (Under its other name.)
+			best, rank = k, 0
+		elseif string.find(short, want, 1, true) or string.find(full, want, 1, true) then
 			local n = (short == want or full == want) and 0 or #short
 			if rank == nil or n < rank then
 				best, rank = k, n
@@ -940,7 +1003,6 @@ end
 -- The Facility Hub (its landblock) and the dungeons it has a portal of the dungeon's own name to, each dropping you
 -- right outside the entrance. Not yet taken, such a portal wasn't known: Tusker Lacuna's trip took the hub's
 -- Tusker Abode portal (learned, its drop the nearest known) and walked on from there.
-V.HUB_BLOCK = 0x8A02
 V.HUB_DUNGEONS = {}
 for _, n in ipairs({ "Tusker Abode", "Tusker Armory", "Tusker Barracks", "Tusker Burrow", "Tusker Cave", "Tusker Cavern",
 	"Tusker Habitat", "Tusker Holding", "Tusker Honeycombs", "Tusker Lacuna", "Tusker Lodge", "Tusker Pits",
@@ -1154,19 +1216,30 @@ function V.to(goal, stop)
 	-- Inside a dungeon (a stronghold, say) from outside it: to its entrance, through it, then on inside. (Planned
 	-- from outside, a spot within it is no place on the map, and the way there was a long walk to nowhere.)
 	local inside = place.cell ~= nil and place.cell % 0x10000 >= 0x100 and math.floor(place.cell / 0x10000) or nil
+	if inside == V.HUB_BLOCK and P.block(game.player.position) ~= inside and V.hub_gem() ~= nil then
+		V.by_hub_gem()
+		if C.cancelled then
+			return false, "cancelled"
+		end
+	end
 	-- (Never into a dungeon while already on the way into one: an entrance listed inside another dungeon that
 	-- led back to the same one sent a trip round and round, "going in by its entrance" each time.)
 	if inside ~= nil and inside ~= R.MARKET and P.block(game.player.position) ~= inside and V.entering == nil
 		and not require("stalk").is_building(inside) then
 		local ok, dg = pcall(function() return require("stalk").dungeon_of(inside) end)
 		local known = ok and type(dg) == "table" and dg.at ~= nil
+		-- (Its portal found somewhere else on this server than the place list has the entrance: by that one.)
+		local moved = known and require("world").moved_into(inside)
 		if known or require("world").chain_into(inside) ~= nil then
 			V.entering = known and dg.name or "a dungeon"
 			local good, went, why = true, false, nil
-			if known then
+			if moved then
+				good, went, why = pcall(V.deep, inside)
+			end
+			if good and not went and not C.cancelled and known then
 				good, went, why = pcall(V.into, dg, inside)
 			end
-			if good and not went and not C.cancelled and not (known and string.find(tostring(why), "refused", 1, true) ~= nil) then
+			if good and not went and not moved and not C.cancelled and not (known and string.find(tostring(why), "refused", 1, true) ~= nil) then
 				-- (No entrance in the place list, or it didn't get in by it: the portals known to lead there.)
 				local why1 = why
 				good, went, why = pcall(V.deep, inside)
@@ -1395,7 +1468,10 @@ function V.to_rest(goal, place, stop)
 				return false, "cancelled"
 			elseif not went then
 				last = tostring(why)
-				if raw == "stray" and strays < 2 then
+				if type(hub) == "table" and hub.chain ~= nil and hub.chain[1] ~= nil and hub.chain[1].gem and P.block(game.player.position) ~= V.HUB_BLOCK then
+					-- (The gem didn't work: the learned portals again, without it.)
+					tried.chain = nil
+				elseif raw == "stray" and strays < 2 then
 					-- The same way again. (Marked by its key, "chain" for a chain of portals: cleared by the hub itself,
 					-- it never was, and a trip the Augmentation Realm's portal put in the Insatiable Vault went off by the
 					-- Town Network and your lifestone instead.)

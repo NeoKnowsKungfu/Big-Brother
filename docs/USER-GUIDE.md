@@ -28,7 +28,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 
 1. Download the latest **Big Brother Setup** from the [Releases](../../../releases) page and run it. There's nothing to unzip.
 2. Close Pyreal, then press **I** to install or update. **U** undoes the install and puts back what you had before.
-3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.3 from Pyreal's GitHub
+3. If you have no Pyreal 0.5.7 or newer, the setup offers to download 0.6.4 from Pyreal's GitHub
    releases. It checks the download against the release's checksums, unpacks it where you choose and puts a
    shortcut on your desktop.
 4. Start Pyreal and log in. Tank and Big Brother are ticked on Pyreal's Plugins screen the first time Pyreal
@@ -45,7 +45,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.3 is the newest it has been checked against.
+- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.5 is the newest it has been checked against.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -745,7 +745,7 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   steps it made and how many are yours. Quests that are a puzzle, need two teams, or need lockpicking still need
   you. If one goes wrong, stop it with Cancel and send Collect Logs.
 - Big Brother hides the long /myquests list from your chat; Debug mode shows it.
-- Lazy Mode only runs kill tasks. Other quests are pointed to Do It All and Guide Me.
+- Lazy Mode hunts kill tasks to their count. On any other quest it does the quest's steps, as Do It All does.
 - Steps with no known place just show their walkthrough. Save This Spot fills the gap for next time, for all
   your characters on the world.
 - The walkthroughs are the wiki's, so they can be out of date or describe retail rather than Conquest.
@@ -978,6 +978,8 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   (from Pyreal's quest list), told as it goes; at 30 it goes back to John for the reward. A quest that stops
   part-way (a death, a door that won't open) stops the loop where you are: its step is in Quests, and Do It All
   there carries on from it. Lazy Mode again stops the loop.
+- **Facility Hub Portal Gem**: with one in your pack (some quest givers hand it out), every trip, loop and quest that
+  needs the Hub uses it first. Without it, or when it doesn't work, it's the Town Network's portal.
 - **The Facility Hub** (Quests: pick Facility Hub Quests, then Do It All): the Hub's wardens each set a task once
   per character. Big Brother does every one it has a script for that you haven't done (the warden's own flag)
   and are the warden's level for: talks to the warden, goes, gets the piece he wants to see (and has it mended or
@@ -1102,7 +1104,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   nothing runs them by itself. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
-  Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items and monsters.
+  Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items, monsters and portals.
   Type a part of a name in **Find**, or choose **Mine** to see only what you've changed. Click one to open it.
   - **What you change is yours alone.** It stays on this PC, for all your characters on that world. It's never sent,
     never said in chat, and Collect Logs leaves it out. It's always used before anything else.
@@ -1116,7 +1118,17 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   - **My notes**: anything you like. Find looks in them too.
   - **Kill tasks**: every one you've had, how far along it is and who takes it in.
 
-  **Who and where** has four rows (a person, an item or a monster has one: where it is):
+  - **Write-up**: the quest's own.
+  - **Export for Everyone** writes what you changed of it (never your notes) to quest-fixes.txt in Big Brother's data
+    folder. Nothing is sent by itself: pass it to CyberChrist and it can be put right for everyone, with no new version.
+
+  **Everything that runs a quest goes by its page here**: Do It All, Guide Me, Lazy Mode, loops, callouts and trips. Where
+  nobody wrote a quest's steps, Big Brother works them out from its write-up and they're shown here too. Change a
+  place or a step and that's what they all do from then on.
+
+  **Who and where** has four rows first (a person, an item, a monster or a portal has one: where it is), then a row
+  for everything else its steps go to: each portal, person, door, item and monster. Select one, stand at the spot and
+  press **Selected Row: Where I Stand** (by a portal or a door, its own place is taken):
   - **Quest giver** and **Hand in to**: click the NPC in the game and press **Selected NPC Gives It** or
     **Selected NPC Takes It In** (or type their name in the box, standing by them).
   - **Hunt**: stand where its monsters are and press **Hunt Here** (the monster's name in the box, or the

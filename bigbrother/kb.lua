@@ -16,7 +16,7 @@ local C = require("core")
 local WH = require("where")
 local KB = { changed = true, rev = 0, shown = {}, more = 0 }
 
-KB.FILTERS = { "Everything", "Dailies", "Conquest guide", "Quests", "People", "Items and monsters", "Mine" }
+KB.FILTERS = { "Everything", "Dailies", "Conquest guide", "Quests", "People", "Items and monsters", "Portals", "Mine" }
 KB.MOST = 120 -- rows shown; the rest are found by typing
 KB.UNDOS = 20
 -- The facts of a quest that can be set, and whether they're numbers.
@@ -101,10 +101,31 @@ function KB.parse_line(word, rest, into)
 	into.know[k].title = into.know[k].title or string.sub(key, 7)
 	return true
 end
+-- A quest's steps as kept, apart: a line each, or with " || " between (the live info's one line), or the plain ones with ;.
+function KB.split(text)
+	text = tostring(text or "")
+	local sep = string.find(text, "\n", 1, true) and "\n" or string.find(text, "||", 1, true) and "||" or ";"
+	local out, from = {}, 1
+	while true do
+		local i = string.find(text, sep, from, true)
+		local one = trim(string.sub(text, from, (i or #text + 1) - 1))
+		if one ~= "" then
+			out[#out + 1] = one
+		end
+		if i == nil then
+			return out
+		end
+		from = i + #sep
+	end
+end
+-- A step as it's kept and shared: its whole line, and the write-up's words for it.
+function KB.full_line(st)
+	return (st.full or st.line) .. (st.hint ~= nil and " ~~ " .. (string.gsub(st.hint, "[%c]+", " ")) or "")
+end
 -- Whether every step can be done by this version; and the steps.
 function KB.good_steps(text)
 	local QS, out = require("qscript"), {}
-	for line in string.gmatch(text or "", "[^;]+") do
+	for _, line in ipairs(KB.split(text)) do
 		local s = QS.parse_step(line)
 		if s == nil or QS.DO[s.op] == nil then
 			return nil
@@ -117,10 +138,23 @@ end
 local shipped = nil
 function KB.shipped()
 	if shipped == nil then
-		shipped = { know = {}, called = {}, bad = {} }
+		shipped = { know = {}, called = {}, bad = {}, portals = {}, renamed = {} }
 		for line in string.gmatch(files.package("questdata/knowledge.txt") or "", "[^\r\n]+") do
 			local word, rest = string.match(line, "^(%a+)%s+(.+)$")
-			if (word == "know" or word == "called") and not KB.parse_line(word, trim(rest), shipped) then
+			if word == "renamed" then
+				local a, b = string.match(rest, "^(.-)%s*=%s*(.-)%s*$")
+				if a ~= nil and b ~= "" then
+					shipped.renamed[low(a)], shipped.renamed[low(b)] = b, a
+				else
+					shipped.bad[#shipped.bad + 1] = line
+				end
+			elseif word == "portal" then
+				local k = require("portals").parse(trim(rest))
+				shipped.portals[#shipped.portals + 1] = k
+				if k == nil then
+					shipped.bad[#shipped.bad + 1] = line
+				end
+			elseif (word == "know" or word == "called") and not KB.parse_line(word, trim(rest), shipped) then
 				shipped.bad[#shipped.bad + 1] = line
 			end
 		end
@@ -164,7 +198,7 @@ end
 
 local function own()
 	local d = WH.data()
-	d.steps, d.mine, d.undo = d.steps or {}, d.mine or {}, d.undo or {}
+	d.steps, d.mine, d.undo, d.portals = d.steps or {}, d.mine or {}, d.undo or {}, d.portals or {}
 	return d
 end
 -- Something of the knowledge base changed: whatever was made from it is made again.
@@ -180,7 +214,7 @@ function KB.edit(label, fn)
 	local d = own()
 	local function parts()
 		C.S.my_spots = C.S.my_spots or {}
-		return { jobs = d.jobs, people = d.people, items = d.items, steps = d.steps, mine = d.mine, spots = C.S.my_spots }
+		return { jobs = d.jobs, people = d.people, items = d.items, steps = d.steps, mine = d.mine, portals = d.portals, spots = C.S.my_spots }
 	end
 	local before = copy(parts())
 	local r = fn()
@@ -305,7 +339,16 @@ end
 -- Your steps for a quest, a list of lines (nil or none: Big Brother's own again).
 function KB.set_steps(title, lines)
 	local d = own()
-	d.steps[low(title)] = lines ~= nil and #lines > 0 and { title = title, text = table.concat(lines, "; ") } or nil
+	local text = nil
+	if lines ~= nil and #lines > 0 then
+		-- (; between, as always, unless a step has one of its own.)
+		local own_sign = false
+		for _, l in ipairs(lines) do
+			own_sign = own_sign or string.find(l, ";", 1, true) ~= nil or string.find(l, "||", 1, true) ~= nil
+		end
+		text = table.concat(lines, own_sign and "\n" or "; ") .. (own_sign and "\n" or "")
+	end
+	d.steps[low(title)] = text ~= nil and { title = title, text = text } or nil
 	-- (Where the old steps had got to is no place in the new ones.)
 	if C.S.qs_at ~= nil and require("qscript").running ~= title then
 		C.S.qs_at[title] = nil
@@ -369,6 +412,10 @@ function KB.step_line(kind, a, b, n, at)
 	end
 	return line .. (at ~= nil and (" @ " .. KB.place_text(at)) or "")
 end
+-- (The worked-out steps' own kinds, as Guide Me says them, without the place.)
+function KB.said(s)
+	return require("maker").plain({ op = s.op, a = s.a, b = s.b, n = s.n })
+end
 -- A step in plain words, and its place.
 function KB.step_words(s)
 	local a, b, n = s.a or "", s.b or "", s.n or 1
@@ -377,7 +424,8 @@ function KB.step_words(s)
 		or s.op == "pickup" and "Pick up " .. a or s.op == "grab" and "Grab " .. a or s.op == "give" and ("Give " .. a .. " to " .. b) or s.op == "use" and "Use " .. a
 		or s.op == "useon" and ("Use " .. a .. " on " .. b) or s.op == "portal" and "Through the portal: " .. a or s.op == "clear" and "Clear out " .. a
 		or s.op == "recall" and (string.find(low(s.line or ""), "spell", 1, true) and "Lifestone Recall spell" or "Recall to the lifestone (/ls)")
-		or s.op == "wait" and string.format("Wait %d seconds", n) or trim(string.gsub(s.line or s.op, "%s+@%s+.*$", ""))
+		or s.op == "wait" and string.format("Wait %d seconds", n) or s.op == "you" and "You: " .. a
+		or (s.op == "seek" or s.op == "sweep" or s.op == "round" or s.op == "useitem" or s.op == "have" or s.op == "combine") and KB.said(s) or trim(string.gsub(s.line or s.op, "%s+@%s+.*$", ""))
 	return w, s.at ~= nil and WH.words(s.at) or ""
 end
 
@@ -395,7 +443,9 @@ function KB.is_mine(e)
 			return true
 		end
 	elseif e.kind == "monster" then
-		return true
+		return e.part ~= nil or #((C.S.my_spots or {})[low(e.name)] or {}) > 0
+	elseif e.kind == "portal" then
+		return WH.portal_spot(e.name) ~= nil
 	elseif e.kind == "item" then
 		local _, by = WH.item_spot(e.name)
 		if by == WH.YOU then
@@ -405,7 +455,7 @@ function KB.is_mine(e)
 	local j = d.jobs[e.jk]
 	if j == nil then
 		return false
-	elseif j.notes ~= nil or j.facts ~= nil then
+	elseif j.notes ~= nil or j.facts ~= nil or j.things ~= nil then
 		return true
 	end
 	for _, role in ipairs(WH.ROLES) do
@@ -416,8 +466,8 @@ function KB.is_mine(e)
 	end
 	return false
 end
-KB.KIND_WORDS = { daily = "Daily", guide = "Conquest guide", quest = "Quest", person = "Person", item = "Item", monster = "Monster", place = "Place" }
-local FILTER_OF = { daily = "Dailies", guide = "Conquest guide", quest = "Quests", person = "People", item = "Items and monsters", monster = "Items and monsters" }
+KB.KIND_WORDS = { daily = "Daily", guide = "Conquest guide", quest = "Quest", person = "Person", item = "Item", monster = "Monster", portal = "Portal", place = "Place" }
+local FILTER_OF = { daily = "Dailies", guide = "Conquest guide", quest = "Quests", person = "People", item = "Items and monsters", monster = "Items and monsters", portal = "Portals" }
 
 local index, index_rev = nil, -1
 -- The list, made in a task (a little a frame) and kept until something changes.
@@ -494,6 +544,21 @@ function KB.build()
 			add({ kind = "monster", name = (string.gsub(k, "%f[%a]%a", string.upper)), jk = "monster:" .. k, part = k })
 		end
 	end
+	-- (Every portal seen, scanned or set.)
+	local P = require("portals")
+	local function portal(name)
+		local short = P.short(name)
+		if #short > 2 and not by["portal " .. low(short)] then
+			by["portal " .. low(short)] = true
+			add({ kind = "portal", name = name, jk = "portal:" .. low(short), words = "portal" })
+		end
+	end
+	for _, k in ipairs(P.list()) do
+		portal(k.name)
+	end
+	for _, p in pairs(own().portals) do
+		portal(p.name)
+	end
 	index, index_rev = out, rev
 	return out
 end
@@ -511,8 +576,38 @@ function KB.find_name(name)
 	end
 	return nil
 end
--- People Big Brother's own data places (places.txt), by a part of their name.
-local function placed(words, have, out)
+-- Quest items of the game's data (facts_items.txt), by a part of their name.
+local function items_like(words, have, out)
+	local text, from, n = require("maker").items_text(), 1, 0
+	while n < 40 do
+		local i = string.find(text, words, from, true)
+		if i == nil then
+			return
+		end
+		C.breathe(2)
+		local a = i
+		while a > 1 and string.byte(text, a - 1) ~= 10 do
+			a = a - 1
+			if i - a > 80 then
+				break
+			end
+		end
+		local eol = string.find(text, "\n", i, true) or #text
+		local tab = string.find(text, "\t", a, true) or eol
+		if i < tab and i - a <= 80 then
+			local name = string.sub(text, a, tab - 1)
+			if not have[name] and string.sub(name, 1, 1) ~= "#" then
+				have[name] = true
+				n = n + 1
+				name = string.match(string.sub(text, tab + 1, eol), "^([^\t\n]+)") or name
+				out[#out + 1] = { kind = "item", name = name, jk = "item:" .. low(name) }
+			end
+		end
+		from = eol
+	end
+end
+-- People and portals Big Brother's own data places (places.txt), by a part of their name.
+local function placed(words, have, out, want)
 	local PL = require("places")
 	local text, from, n, looked = PL.text(), 1, 0, 0
 	while n < 40 and looked < 600 do
@@ -528,10 +623,12 @@ local function placed(words, have, out)
 		local eol = string.find(text, "\n", i, true) or #text
 		if tab < eol and not string.find(tail, "\t", 1, true) then
 			local name, kind = string.match(string.sub(text, tab + 1, eol), "^([^\t]+)\t([^\t]+)\t")
-			if name ~= nil and kind == "NPC" and not have[low(name)] then
-				have[low(name)] = true
+			local portal = kind == "Portal"
+			local id = portal and "portal " .. low(require("portals").short(name or "")) or low(name or "")
+			if name ~= nil and (kind == "NPC" or portal) and (want == nil or want == kind) and not have[id] then
+				have[id] = true
 				n = n + 1
-				out[#out + 1] = { kind = "person", name = name, jk = "person:" .. low(name) }
+				out[#out + 1] = portal and { kind = "portal", name = name, jk = "portal:" .. string.sub(id, 8) } or { kind = "person", name = name, jk = "person:" .. low(name) }
 			end
 		end
 		from = eol
@@ -545,8 +642,10 @@ function KB.search(words, filter)
 	filter = filter or KB.FILTERS[1]
 	local first, rest, n, have = {}, {}, 0, {}
 	for i, e in ipairs(list) do
-		if e.kind == "person" then
+		if e.kind == "person" or e.kind == "item" then
 			have[low(e.name)] = true
+		elseif e.kind == "portal" then
+			have["portal " .. string.sub(e.jk, 8)] = true
 		end
 		local mine = nil
 		local hit = words == "" or string.find(e.low, words, 1, true) ~= nil
@@ -575,9 +674,14 @@ function KB.search(words, filter)
 	for _, e in ipairs(rest) do
 		first[#first + 1] = e
 	end
-	if #words >= 3 and (filter == KB.FILTERS[1] or filter == "People") then
+	if #words >= 3 and (filter == KB.FILTERS[1] or filter == "People" or filter == "Portals" or filter == "Items and monsters") then
 		local had = #first
-		placed(words, have, first)
+		if filter == KB.FILTERS[1] or filter == "Items and monsters" then
+			items_like(words, have, first)
+		end
+		if filter ~= "Items and monsters" then
+			placed(words, have, first, filter == "People" and "NPC" or filter == "Portals" and "Portal" or nil)
+		end
 		n = n + #first - had
 	end
 	while #first > KB.MOST do
@@ -613,6 +717,12 @@ function KB.restore(e)
 		if j ~= nil then
 			d.jobs[e.jk] = j.notes ~= nil and { notes = j.notes } or nil
 		end
+		-- (The portals its steps go by, too: set on its page, they're put back from it.)
+		for _, st in ipairs(j ~= nil and (require("sheet").script(e.script_name or e.name) or {}).steps or {}) do
+			if st.op == "portal" then
+				WH.set_portal(st.a, nil)
+			end
+		end
 		KB.set_steps(e.script_name or e.name, nil)
 		if e.kind == "person" then
 			d.people[WH.key(e.name)] = nil
@@ -621,6 +731,8 @@ function KB.restore(e)
 		elseif e.kind == "monster" then
 			C.S.my_spots[e.part or low(e.name)] = nil
 			C.save()
+		elseif e.kind == "portal" then
+			WH.set_portal(e.name, nil)
 		end
 		if e.mine then
 			d.mine[e.mine] = nil

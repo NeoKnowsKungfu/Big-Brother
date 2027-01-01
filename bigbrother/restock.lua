@@ -233,7 +233,7 @@ function R.walk_to(target, there, far, label, early)
 			return false, "the way from here went nowhere", why
 		end
 		if try < TRIES then
-			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", why, try + 1, TRIES)
+			C.info((label or "Restock") .. ": the walk broke off (%s); trying again (%d of %d).", require("step").blocker ~= nil and require("step").blocker.name .. " in the way" or why, try + 1, TRIES)
 			if why == "stuck" then
 				-- Not the same way into the same corner: out of it first.
 				stuck = (stuck or 0) + 1
