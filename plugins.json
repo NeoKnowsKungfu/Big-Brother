@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.19.0",
+      "version": "3.20.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.19.0.zip",
-      "sha256": "5b535f8831c81b3f189e4ee54c64c92ade4deffadda9835c67dbb40de3b0b67f",
-      "notes": "The Quest Knowledge Base runs every quest with one Do It button; quests loot what they need, open locked doors with their own key, and go on by themselves; quick loot files for a suit; lighter on memory.",
+      "zip": "com.cyberchrist.bigbrother-3.20.0.zip",
+      "sha256": "fd62a8f2691f201ae5c91514bd8aeef4ba821e903d808f26254d0972c276e8f8",
+      "notes": "Help with kill quests, for players whose packs carry the same help key.",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.0.zip",
       "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "The Quest Knowledge Base runs every quest with one Do It button; quests loot what they need, open locked doors with their own key, and go on by themselves; quick loot files for a suit; lighter on memory.",
+      "notes": "Help with kill quests, for players whose packs carry the same help key.",
       "released": "2027-01-01"
     }
   ]
