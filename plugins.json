@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.14.0",
+      "version": "3.14.1",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.14.0.zip",
-      "sha256": "4703417da5effaa25ebd07d7952f651e1cdb089e62d7cd89983c262daf763d5a",
-      "notes": "3.14.0: the Quest Knowledge Base runs the quests: every quest's page filled in, and what you set there is where everything goes. Facility Hub gem first. Checked with Pyreal 0.6.5",
+      "zip": "com.cyberchrist.bigbrother-3.14.1.zip",
+      "sha256": "2568e5ea1f2ccbe3a3e5bdd6a9ba72ee6d59f5bee7aa220932aa7a1068e5970f",
+      "notes": "3.14.1: walks the last stretch to a portal over a map square's edge, and goes in",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.4.9.zip",
       "sha256": "c1b78e59d0b41095b6759fd97b4deb6e41dee45374fc916e48b3b87c611fd164",
-      "notes": "3.14.0: the Quest Knowledge Base runs the quests: every quest's page filled in, and what you set there is where everything goes. Facility Hub gem first. Checked with Pyreal 0.6.5",
+      "notes": "3.14.1: walks the last stretch to a portal over a map square's edge, and goes in",
       "released": "2027-01-01"
     }
   ]
