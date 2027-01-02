@@ -93,7 +93,9 @@ Hide the tab under Settings > Extra Settings once you're set up.
   buttons and figures:
   - **Button rail:** every main button in one column down the left, grouped as Play, Quick Actions and Open. Beside it: your
     bars, XP, next level, kills and items kept, then what's going on, line by line.
-  - **My Dashboard:** Home as you set it out yourself. Press **Customize Home** (beside Layout): drag anything to move it,
+  - **Customize Home** (beside Layout) changes the layout you're looking at; each keeps its own changes, and Start Over, then
+    Done, gives you Big Brother's own back. Cards can be taken off and put back (Add..., Cards). A box moves with what's on it.
+  - **My Dashboard:** one more, to set out from nothing but the Button rail. In any of them: drag anything to move it,
     drag its corner to size it, click it to remove or rename it. **Add...** lists every button and setting in Big Brother's
     window, its tabs, figures and pictures (health, XP graph, timers, supplies, fellowship), your loops, your places and every
     quest; find one by typing. You can add headings and buttons that type a command (/hom). Undo goes back up to 30 steps, Start

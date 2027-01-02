@@ -1,3 +1,9 @@
+# 3.27.2: customize every Home layout (Big Brother 3.27.2, Tank 0.5.2)
+- Customize Home changes the layout you're looking at: Cards, Classic, the Button rail or My Dashboard, each with changes of its own. It used to switch to My Dashboard, which starts from the Button rail.
+- Cards come off and go on one by one (Add..., Cards), on any layout.
+- Boxes: Add Box puts a frame with a heading on Home, and moving it moves what's on it. Classic's boxes do the same.
+- Start Hunting and Cancel All stay as long as they're the only one on that layout.
+
 # 3.27.1: the pet element you picked (Big Brother 3.27.1, Tank 0.5.2)
 - With Tank hunting, Pet element (Hunt tab, Pets) did nothing: it was only used when RynthAI hunted. Tank is told it now.
 - On auto, Tank summons what the monster is weakest to, as it does with RynthAI. Void mages got fire for everything. Hell Bovines get lightning.

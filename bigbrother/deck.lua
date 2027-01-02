@@ -368,12 +368,15 @@ LAY["Button rail"] = function(p, n, x, y, w)
 	return math.max(rail, cy - y)
 end
 
--- E: a card for each thing, its buttons under it.
-LAY["Cards"] = function(p, n, x, y, w)
+-- The cards: { key, name, light, words, under them, its buttons }. Read anew twice a second at most: each is drawn by itself on a
+-- layout of your own.
+DK.CARDS = { { "hunting", "Hunting" }, { "buffs", "Buffs" }, { "supplies", "Supplies" }, { "loot", "Loot" }, { "fellowship", "Fellowship" }, { "bank", "Bank" }, { "dailies", "Dailies" }, { "body", "Your body" } }
+local cards_at, cards_kept = -100, nil
+function DK.cards()
+	if cards_kept ~= nil and os.clock() - cards_at < 0.5 then
+		return cards_kept
+	end
 	local R, F = require("restock"), require("fellow")
-	local cy = headline(p, x, y, w - 110)
-	p.button(n, "cancel_all", "Cancel All", x + w - 100, y - 3, 100, 26)
-	cy = vitals(p, x, cy, w) + 14
 	local play, t = play_buttons(), C.tank or {}
 	local s = {}
 	for _, r in ipairs(DK.status()) do
@@ -384,26 +387,45 @@ LAY["Cards"] = function(p, n, x, y, w)
 	local fs = game.player.fellowship
 	local body, lying = DK.body_words()
 	local free = DK.free
-	local cards = {
-		{ "Hunting", DK.v.color or GREY, t.running and tostring(t.state or "Hunting") or "Stopped", t.target and "Target: " .. tostring(t.target) or t.why_not and tostring(t.why_not) or "", { play[1], play[2] } },
-		{ "Buffs", COL.green, string.match(s.Buffs[2], "^(%d+ up, %d+ off)") or s.Buffs[2], string.match(s.Buffs[2], "^%d+ up, %d+ off,%s*(.+)$") or "", { { "buff_full", "Full Buff" }, { "buff_refresh", "Refresh" } } },
-		{ "Supplies", low and COL.amber or COL.green, C.job == "resupplying" and "On a supply trip" or low and "Running low" or "All stocked", low and sup or bare(R.status, "Restock"), { { "restock_now", "Resupply" }, { "go_restock", "Edit List" } } },
-		{ "Loot", s.Loot[3], tostring(DK.v.loot or "?"), (free and free .. " pack slots free, " or "") .. RL.took .. " kept", { { "go_loot", "Profiles" }, { "sifter_home", "Loot Sifter" } } },
-		{ "Fellowship", fs ~= nil and COL.green or GREY, fs ~= nil and tostring(fs.name) or "Not in one", fs ~= nil and #(fs.members or {}) .. (#(fs.members or {}) == 1 and " member" or " members") or bare(F.status, "Fellowship"), { { "fellow_now", "LFG" } } },
-		{ "Bank", COL.green, C.S.bank_auto and "Deposits by itself" or "Only when you press", bare(R.bank_status, "Bank"), { { "bank_deposit", "Deposit" } } },
-		{ "Dailies", ready > 0 and BLUE or GREY, daily, ready > 0 and worth or soon or "", { { "lazy_all", s.Dailies[5] }, { "w_conquest", "Pick One" } } },
-		{ "Your body", lying and COL.amber or GREY, body, lying and where_body() or "", { { "body_go2", "Recover Body" } } },
+	local out = {
+		{ "hunting", "Hunting", DK.v.color or GREY, t.running and tostring(t.state or "Hunting") or "Stopped", t.target and "Target: " .. tostring(t.target) or t.why_not and tostring(t.why_not) or "", { play[1], play[2] } },
+		{ "buffs", "Buffs", COL.green, string.match(s.Buffs[2], "^(%d+ up, %d+ off)") or s.Buffs[2], string.match(s.Buffs[2], "^%d+ up, %d+ off,%s*(.+)$") or "", { { "buff_full", "Full Buff" }, { "buff_refresh", "Refresh" } } },
+		{ "supplies", "Supplies", low and COL.amber or COL.green, C.job == "resupplying" and "On a supply trip" or low and "Running low" or "All stocked", low and sup or bare(R.status, "Restock"), { { "restock_now", "Resupply" }, { "go_restock", "Edit List" } } },
+		{ "loot", "Loot", s.Loot[3], tostring(DK.v.loot or "?"), (free and free .. " pack slots free, " or "") .. RL.took .. " kept", { { "go_loot", "Profiles" }, { "sifter_home", "Loot Sifter" } } },
+		{ "fellowship", "Fellowship", fs ~= nil and COL.green or GREY, fs ~= nil and tostring(fs.name) or "Not in one", fs ~= nil and #(fs.members or {}) .. (#(fs.members or {}) == 1 and " member" or " members") or bare(F.status, "Fellowship"), { { "fellow_now", "LFG" } } },
+		{ "bank", "Bank", COL.green, C.S.bank_auto and "Deposits by itself" or "Only when you press", bare(R.bank_status, "Bank"), { { "bank_deposit", "Deposit" } } },
+		{ "dailies", "Dailies", ready > 0 and BLUE or GREY, daily, ready > 0 and worth or soon or "", { { "lazy_all", s.Dailies[5] }, { "w_conquest", "Pick One" } } },
+		{ "body", "Your body", lying and COL.amber or GREY, body, lying and where_body() or "", { { "body_go2", "Recover Body" } } },
 	}
+	cards_at, cards_kept = os.clock(), out
+	return out
+end
+local function card(p, n, a, bx, by, cw, ch)
+	panel(p, bx, by, cw, ch)
+	p.cv:rect(bx + PAD, by + 13, 7, 7, a[3])
+	p.cv:text(bx + PAD + 14, by + 8, DR.fit(a[2], "body", cw - 2 * PAD - 14), "body", COL.dim)
+	p.cv:text(bx + PAD, by + 28, DR.fit(a[4], "head", cw - 2 * PAD), "head", COL.text)
+	p.cv:text(bx + PAD, by + 52, DR.fit(a[5], "body", cw - 2 * PAD), "body", COL.dim)
+	flow(p, n, a[6], bx + PAD, by + ch - 34, cw - 2 * PAD, 24, 6)
+end
+function DK.card_at(p, n, key, x, y, w, h)
+	for _, a in ipairs(DK.cards()) do
+		if a[1] == key then
+			card(p, n, a, x, y, w, h)
+		end
+	end
+end
+
+-- E: a card for each thing, its buttons under it.
+LAY["Cards"] = function(p, n, x, y, w)
+	local cy = headline(p, x, y, w - 110)
+	p.button(n, "cancel_all", "Cancel All", x + w - 100, y - 3, 100, 26)
+	cy = vitals(p, x, cy, w) + 14
+	local cards = DK.cards()
 	local across = w >= 860 and 4 or w >= 500 and 2 or 1
 	local cw, ch = math.floor((w - (across - 1) * G) / across), 112
 	for i, a in ipairs(cards) do
-		local bx, by = x + (i - 1) % across * (cw + G), cy + math.floor((i - 1) / across) * (ch + G)
-		panel(p, bx, by, cw, ch)
-		p.cv:rect(bx + PAD, by + 13, 7, 7, a[2])
-		p.cv:text(bx + PAD + 14, by + 8, a[1], "body", COL.dim)
-		p.cv:text(bx + PAD, by + 28, DR.fit(a[3], "head", cw - 2 * PAD), "head", COL.text)
-		p.cv:text(bx + PAD, by + 52, DR.fit(a[4], "body", cw - 2 * PAD), "body", COL.dim)
-		flow(p, n, a[5], bx + PAD, by + ch - 34, cw - 2 * PAD, 24, 6)
+		card(p, n, a, x + (i - 1) % across * (cw + G), cy + math.floor((i - 1) / across) * (ch + G), cw, ch)
 	end
 	cy = cy + math.ceil(#cards / across) * (ch + G)
 	-- The loops, when there are any, and the run in one line.
@@ -427,6 +449,32 @@ LAY["Cards"] = function(p, n, x, y, w)
 	return flow(p, n, DK.OPEN, x, cy, w, 24, 6) - y
 end
 
+function DK.session_panel(p, rx, ry, cw, h)
+	local inner = cw - 2 * PAD
+	panel(p, rx, ry, cw, h, "THIS SESSION")
+	local next_in, level = next_words()
+	local rate = P.round(P.xp.rate or 0)
+	p.cv:text(rx + PAD, ry + 28, rate, "figure", COL.text)
+	local fw = DR.measure(rate, "figure")
+	p.cv:text(rx + PAD + fw + 8, ry + 37, "XP an hour", "body", COL.dim)
+	p.cv:text(rx + PAD, ry + 60, level .. ", next in " .. next_in, "body", COL.dim)
+	local room = inner - fw - 100
+	if room > 60 then
+		spark(p, rate_line(), rx + cw - PAD - math.min(190, room), ry + 30, math.min(190, room), 42, COL.green)
+	end
+	local acts, all = RL.time_rows()
+	table.sort(acts, function(a, b) return a[2] > b[2] end)
+	local spent = {}
+	for i = 1, math.min(3, #acts) do
+		spent[i] = string.format("%s %d%%", acts[i][1], math.floor(acts[i][2] * 100 / math.max(1, all) + 0.5))
+	end
+	local kept = RL.kept[#RL.kept]
+	for i, a in ipairs({ { "Kills", string.format("%d, %d %s", RL.kills, RL.deaths, RL.deaths == 1 and "death" or "deaths") }, { "Kept", RL.took .. (kept and ", last a " .. kept.name or "") },
+		{ "Time", #spent > 0 and table.concat(spent, ", ") or "Counts while you hunt" }, { "Since", P.clock(RL.since) } }) do
+		p.cv:text(rx + PAD, ry + 64 + i * 20, a[1], "body", COL.dim)
+		p.cv:text(rx + PAD + 76, ry + 64 + i * 20, DR.fit(a[2], "body", inner - 76), "body", COL.text)
+	end
+end
 -- F: the boxes Home always had, in two columns, the buttons first.
 LAY["Classic"] = function(p, n, x, y, w)
 	local cy = headline(p, x, y, w)
@@ -465,29 +513,7 @@ LAY["Classic"] = function(p, n, x, y, w)
 	local open = { { "report_open", "Session Report", { on = true } }, { "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" }, { "open_portable", "Lil Brother" }, { "update_check", "Check for Updates" } }
 	local bh = flow(nil, nil, open, 0, 0, inner, 24, 6)
 	h = 170 + bh + PAD
-	panel(p, rx, ry, cw, h, "THIS SESSION")
-	local next_in, level = next_words()
-	local rate = P.round(P.xp.rate or 0)
-	p.cv:text(rx + PAD, ry + 28, rate, "figure", COL.text)
-	local fw = DR.measure(rate, "figure")
-	p.cv:text(rx + PAD + fw + 8, ry + 37, "XP an hour", "body", COL.dim)
-	p.cv:text(rx + PAD, ry + 60, level .. ", next in " .. next_in, "body", COL.dim)
-	local room = inner - fw - 100
-	if room > 60 then
-		spark(p, rate_line(), rx + cw - PAD - math.min(190, room), ry + 30, math.min(190, room), 42, COL.green)
-	end
-	local acts, all = RL.time_rows()
-	table.sort(acts, function(a, b) return a[2] > b[2] end)
-	local spent = {}
-	for i = 1, math.min(3, #acts) do
-		spent[i] = string.format("%s %d%%", acts[i][1], math.floor(acts[i][2] * 100 / math.max(1, all) + 0.5))
-	end
-	local kept = RL.kept[#RL.kept]
-	for i, a in ipairs({ { "Kills", string.format("%d, %d %s", RL.kills, RL.deaths, RL.deaths == 1 and "death" or "deaths") }, { "Kept", RL.took .. (kept and ", last a " .. kept.name or "") },
-		{ "Time", #spent > 0 and table.concat(spent, ", ") or "Counts while you hunt" }, { "Since", P.clock(RL.since) } }) do
-		p.cv:text(rx + PAD, ry + 64 + i * 20, a[1], "body", COL.dim)
-		p.cv:text(rx + PAD + 76, ry + 64 + i * 20, DR.fit(a[2], "body", inner - 76), "body", COL.text)
-	end
+	DK.session_panel(p, rx, ry, cw, h)
 	flow(p, n, open, rx + PAD, ry + 170, inner, 24, 6)
 	ry = ry + h + G
 	local most = 6
@@ -502,13 +528,34 @@ DK.PC = { panel = panel, bar = bar, spark = spark, thin = thin, headline = headl
 LAY["My Dashboard"] = function(p, n, x, y, w)
 	return require("dash").paint(p, n, x, y, w)
 end
+-- What's going on, in a box, the loops under it.
+function DK.doing_panel(p, n, x, y, w, h)
+	panel(p, x, y, w, h, "WHAT BIG BROTHER IS DOING")
+	local ty = y + 28
+	for _, s in ipairs(DK.status()) do
+		if ty + 31 > y + h + 2 then
+			return
+		end
+		ty = line(p, n, x + PAD, ty, w - 2 * PAD, s[3], s[1], s[2], s[4], s[5])
+	end
+	local room = math.min(4, math.floor((y + h - ty) / 31))
+	if room > 0 then
+		loop_lines(p, n, x + PAD, ty, w - 2 * PAD, room)
+	end
+end
+function DK.button_width(words)
+	return math.ceil(DR.measure(words, "body")) + 24
+end
 
 -- The height each came to when last drawn, at that width (the page scrolls by it).
 local tall = {}
 local function home(p, n, x, y, w, h)
 	local l = DK.layout()
 	local key = l .. math.floor(w)
-	local came = math.ceil(LAY[l](p, n, x, y + 4, l == "My Dashboard" and w or math.min(w, DK.WIDEST))) + 10
+	-- (A layout you've changed is drawn from what you made of it.)
+	local D = require("dash")
+	D.wide = w
+	local came = math.ceil(D.mine(l) and D.paint(p, n, x, y + 4, w) or LAY[l](p, n, x, y + 4, math.min(w, DK.WIDEST))) + 10
 	if tall[l] ~= came then
 		tall[l] = came
 		DK.again = true
@@ -745,6 +792,7 @@ function DK.change(e)
 	if e.id ~= "home_layout" and e.id ~= "home_layout2" then
 		return false
 	end
+	require("dash").leave()
 	C.S.home_layout = tostring(e.value)
 	C.save()
 	for _, id in ipairs({ "home_layout", "home_layout2" }) do

@@ -2,9 +2,13 @@
 -- buttons of your own (a quest, a loop, a trip, a command), put where you like, at the size you like.
 -- (2 Jan 05:40: "make a button for each in Big Brother so its as customizable as someone wants ... I would like to be able to
 -- move any of the elements or buttons around anywhere in the Big Brother window I want".)
--- What's kept (C.S.dash): { { k = kind, id, t = words, x, y, w, h }, ... }, in the window's own pixels, by character.
+-- Each layout is changed by itself: Cards, Classic and the Button rail as you made them (C.S.dashes, by name), and My Dashboard
+-- (C.S.dash). One you never changed is drawn as it always was. (2 Jan 06:00: "when I swap to a different layout (lets say
+-- classic) and try to customize that one, it automatically swaps back to the rail layout".)
+-- What's kept: { { k = kind, id, t = words, x, y, w, h }, ... }, in the window's own pixels, by character.
 --   btn  a button of Big Brother's (its id)     set  one of its settings     panel  a picture or figures
 --   tab  a tab opened      quest / loop / trip / cmd  run by name          text  a heading of yours
+--   box  a frame with a heading: what's in it moves with it
 local C = require("core")
 local DR = require("draw")
 local D = { edit = false, picked = nil, undo = {}, find = "", kind = "Everything", words = "", cmd = "", changed = true }
@@ -13,7 +17,7 @@ D.NAME = "My Dashboard"
 D.SNAP, D.MOST, D.SHOWN = 8, 250, 250
 -- (Never taken off: what starts and stops everything.)
 D.FIXED = { hunt_toggle = true, cancel_all = true }
-D.KINDS = { "Everything", "Buttons", "Settings", "Panels", "Tabs", "Quests", "Loops", "Trips" }
+D.KINDS = { "Everything", "Cards", "Buttons", "Settings", "Panels", "Tabs", "Quests", "Loops", "Trips" }
 
 local function low(s)
 	return string.lower(tostring(s or ""))
@@ -24,8 +28,18 @@ end
 local function BU()
 	return require("bbui")
 end
-function D.on()
-	return DK().layout() == D.NAME
+-- Whether a layout is drawn from what you made of it.
+function D.mine(l)
+	return l == D.NAME or type(C.S.dashes) == "table" and type(C.S.dashes[l]) == "table" and #C.S.dashes[l] > 0
+end
+local function store(list)
+	local l = DK().layout()
+	if l == D.NAME then
+		C.S.dash = list
+	else
+		C.S.dashes = type(C.S.dashes) == "table" and C.S.dashes or {}
+		C.S.dashes[l] = list
+	end
 end
 
 -- What can be put on it -----------------------------------------------------------------------------------------
@@ -160,6 +174,13 @@ add_panel("loot", "Loot kept lately", 320, 180, 160, 60, function(p, _, _, x, y,
 	rows_panel(p, x, y, w, h, "LOOT KEPT LATELY", rows, "Nothing kept yet")
 end)
 add_panel("clock", "Clock", 110, 40, 60, 40, function(p, _, _, x, y, w) figure(p, x, y, w, os.date("%a %d %b"), require("progress").clock(os.time())) end)
+for _, c in ipairs(require("deck").CARDS) do
+	local key = c[1]
+	add_panel("card_" .. key, c[2] .. " card", 272, 112, 130, 96, function(p, n, _, x, y, w, h) DK().card_at(p, n, key, x, y, w, h) end)
+	D.PANEL["card_" .. key].card = true
+end
+add_panel("session", "This session, in a box", 420, 176, 260, 170, function(p, _, _, x, y, w, h) DK().session_panel(p, x, y, w, h) end)
+add_panel("doing", "What Big Brother is doing, in a box", 540, 224, 300, 60, function(p, n, _, x, y, w, h) DK().doing_panel(p, n, x, y, w, h) end)
 add_panel("rule", "A line across", 300, 8, 16, 8, function(p, _, _, x, y, w, h) p.cv:rect(x, y + math.floor(h / 2), w, 1, COL.line) end)
 
 -- Every button and setting in Big Brother's window, by where it is: read off the window itself, so none is left out.
@@ -265,13 +286,92 @@ end
 -- The layout ---------------------------------------------------------------------------------------------------
 
 function D.items()
-	if type(C.S.dash) ~= "table" or #C.S.dash == 0 then
-		C.S.dash = D.start()
+	local l = DK().layout()
+	local list = l == D.NAME and C.S.dash or type(C.S.dashes) == "table" and C.S.dashes[l] or nil
+	if type(list) ~= "table" or #list == 0 then
+		list = D.start(l)
+		store(list)
 	end
-	return C.S.dash
+	return list
 end
--- As it starts: the Button rail's own.
-function D.start()
+-- As it starts: the layout's own (My Dashboard: the Button rail's).
+local START = {}
+function D.start(l)
+	local f = START[l]
+	if f == nil then
+		return D.start_rail()
+	end
+	local out = {}
+	local w = math.min(DK().WIDEST, math.max(320, D.wide or 1000))
+	f(function(k, id, t, x, y, iw, ih)
+		out[#out + 1] = { k = k, id = id, t = t, x = math.floor(x), y = math.floor(y), w = math.floor(iw), h = math.floor(ih) }
+	end, w)
+	return out
+end
+-- Buttons side by side; answers how far down they went.
+local function flowed(put, list, x, y, w, h)
+	local cx, cy = x, y
+	for _, b in ipairs(list) do
+		local bw = math.min(w, DK().button_width(b[2]))
+		if cx > x and cx + bw > x + w then
+			cx, cy = x, cy + h + 6
+		end
+		put("btn", b[1], b[2], cx, cy, bw, h)
+		cx = cx + bw + 6
+	end
+	return cy + h
+end
+START["Cards"] = function(put, w)
+	put("panel", "headline", nil, 0, 0, w - 112, 28)
+	put("btn", "cancel_all", "Cancel All", w - 100, 0, 100, 26)
+	put("panel", "vitals", nil, 0, 32, w, 30)
+	local across = w >= 860 and 4 or w >= 500 and 2 or 1
+	local cw = math.floor((w - (across - 1) * 10) / across)
+	local y = 76
+	for i, c in ipairs(DK().CARDS) do
+		put("panel", "card_" .. c[1], nil, (i - 1) % across * (cw + 10), y + math.floor((i - 1) / across) * 122, cw, 112)
+	end
+	y = y + math.ceil(#DK().CARDS / across) * 122
+	put("panel", "loops", nil, 0, y, w, 124)
+	y = y + 132
+	local two = w >= 560 and 4 or 2
+	for i, id in ipairs({ "xp", "next", "kills", "deaths" }) do
+		put("panel", id, nil, (i - 1) % two * (w / two), y + math.floor((i - 1) / two) * 74, w / two - 12, 64)
+	end
+	flowed(put, DK().OPEN, 0, y + 74 * (4 / two) + 6, w, 24)
+end
+START["Classic"] = function(put, w)
+	put("panel", "headline", nil, 0, 0, w, 28)
+	put("panel", "vitals", nil, 0, 32, w, 30)
+	local two = w >= 740
+	local cw = two and math.floor((w - 10) / 2) or w
+	local K = DK()
+	local quick = { { "hunt_toggle", "Start Hunting" }, { "monitor_toggle", "Monitor Only" }, { "cancel_all", "Cancel All" } }
+	for _, b in ipairs(K.CARE) do
+		quick[#quick + 1] = b
+	end
+	for _, b in ipairs({ { "buff_refresh", "Refresh Buffs" }, { "go_loot", "Loot Profiles" }, { "sifter_home", "Loot Sifter" } }) do
+		quick[#quick + 1] = b
+	end
+	-- (A box, its buttons on it; as tall as they come to.)
+	local function boxed(title, list, x, y, h, from, panel)
+		local low_ = flowed(function() end, list, x + 10, y + from, cw - 20, h)
+		if panel then
+			put("panel", panel, nil, x, y, cw, low_ + 10 - y)
+		else
+			put("box", "b" .. x .. "_" .. y, title, x, y, cw, low_ + 10 - y)
+		end
+		return flowed(put, list, x + 10, y + from, cw - 20, h) + 10
+	end
+	local ly = boxed("QUICK ACTIONS", quick, 0, 76, 28, 30) + 10
+	local doing = 32 + 6 * 31 + math.min(4, #K.loops(4)) * 31 + 4
+	put("panel", "doing", nil, 0, ly, cw, doing)
+	ly = ly + doing + 10
+	local rx, ry = two and cw + 10 or 0, two and 76 or ly
+	ry = boxed(nil, { { "report_open", "Session Report" }, { "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" }, { "open_portable", "Lil Brother" }, { "update_check", "Check for Updates" } }, rx, ry, 24, 170, "session") + 10
+	put("panel", "supplies", nil, rx, ry, cw, 182)
+end
+function D.start_rail()
 	local out = {}
 	local function put(k, id, t, x, y, w, h)
 		out[#out + 1] = { k = k, id = id, t = t, x = x, y = y, w = w, h = h }
@@ -310,6 +410,7 @@ local function copy(list)
 end
 -- What it was, before something's done to it.
 function D.mark()
+	D.came = nil
 	D.undo[#D.undo + 1] = copy(D.items())
 	if #D.undo > 30 then
 		table.remove(D.undo, 1)
@@ -323,14 +424,17 @@ end
 function D.back()
 	local u = table.remove(D.undo)
 	if u ~= nil then
-		C.S.dash, D.picked = u, nil
+		store(u)
+		D.came = nil
+		D.picked = nil
 		done()
 	end
 	return u ~= nil
 end
 function D.reset()
 	D.mark()
-	C.S.dash, D.picked = D.start(), nil
+	store(D.start(DK().layout()))
+	D.picked = nil
 	done()
 end
 local function least(it)
@@ -338,7 +442,7 @@ local function least(it)
 	if a ~= nil then
 		return a.lw, a.lh
 	end
-	return it.k == "set" and 90 or 32, it.k == "text" and 16 or 20
+	return it.k == "set" and 90 or it.k == "box" and 80 or 32, it.k == "text" and 16 or it.k == "box" and 40 or 20
 end
 local function extent(list)
 	local r, b = 0, 0
@@ -365,6 +469,9 @@ function D.add(a)
 		end
 	end
 	local h = pa and pa.h or a.k == "text" and 16 or 24
+	if a.k == "box" then
+		w, h = 320, 160
+	end
 	local it = { k = a.k, id = a.id, t = a.t, w = w, h = h }
 	D.mark()
 	local _, bottom = extent(list)
@@ -382,14 +489,30 @@ function D.add(a)
 	done()
 	return it
 end
+-- What starts the hunt, and what stops everything: one of each stays. (The Hunting card has Start Hunting on it.)
+function D.stays(it)
+	local function gives(x)
+		return x.k == "btn" and D.FIXED[x.id] and x.id or x.k == "panel" and x.id == "card_hunting" and "hunt_toggle" or nil
+	end
+	local what = it ~= nil and gives(it) or nil
+	if what == nil then
+		return false
+	end
+	for _, x in ipairs(D.items()) do
+		if x ~= it and gives(x) == what then
+			return false
+		end
+	end
+	return true
+end
 function D.remove(it)
-	if it == nil or D.FIXED[it.id] and it.k == "btn" then
+	if it == nil or D.stays(it) then
 		return false
 	end
 	for i, x in ipairs(D.items()) do
 		if x == it then
 			D.mark()
-			table.remove(C.S.dash, i)
+			table.remove(D.items(), i)
 			D.picked = nil
 			done()
 			return true
@@ -437,6 +560,8 @@ local function draw_one(p, n, it, i, x, y, w, h)
 		if a ~= nil then
 			a.draw(p, n, it, x, y, w, h)
 		end
+	elseif it.k == "box" then
+		DK().PC.panel(p, x, y, w, h, DR.fit(tostring(it.t or ""), "title", w - 20, 1.2))
 	elseif it.k == "text" then
 		p.cv:text(x, y, DR.fit(tostring(it.t or ""), "title", w, 1.2), "title", COL.blue, 1.2)
 	elseif it.k == "set" then
@@ -462,7 +587,7 @@ function D.paint(p, n, x, y, w)
 		local pick = D.picked
 		local l = { { "dash_done", "Done", { on = true } }, { "dash_add", "Add..." }, { "dash_undo", "Undo" } }
 		if pick ~= nil then
-			if not (D.FIXED[pick.id] and pick.k == "btn") then
+			if not D.stays(pick) then
 				l[#l + 1] = { "dash_remove", "Remove" }
 			end
 			if pick.k ~= "panel" and pick.k ~= "set" then
@@ -486,13 +611,24 @@ function D.paint(p, n, x, y, w)
 	local lap = {}
 	if D.edit and D.picked ~= nil then
 		for _, b in ipairs(list) do
-			if over(D.picked, b) then
+			-- (On a box is where things go; so are the buttons on the session's.)
+			if b.k ~= "box" and D.picked.k ~= "box" and b.id ~= "session" and D.picked.id ~= "session" and over(D.picked, b) then
 				lap[b] = true
 				lap[D.picked] = true
 			end
 		end
 	end
-	for i, it in ipairs(list) do
+	-- (Boxes and pictures first, then what goes on them: the pointer finds the ones on top.)
+	local order = {}
+	for layer = 1, 3 do
+		for i, it in ipairs(list) do
+			if (it.k == "box" and 1 or it.k == "panel" and 2 or 3) == layer then
+				order[#order + 1] = i
+			end
+		end
+	end
+	for _, i in ipairs(order) do
+		local it = list[i]
 		local ix, iy, iw = x + math.floor(it.x * f), cy + it.y, math.floor(it.w * f)
 		local ok, err = pcall(draw_one, p, n, it, i, ix, iy, iw, it.h)
 		if not ok then
@@ -530,7 +666,15 @@ function D.dragged(what, i, dx, dy, size)
 		if it == nil then
 			return
 		end
-		D.picked, D.holding = it, { it = it, was = { x = it.x, y = it.y, w = it.w, h = it.h } }
+		D.picked, D.holding = it, { it = it, was = { x = it.x, y = it.y, w = it.w, h = it.h }, with = {} }
+		-- (What's on a box goes where it goes.)
+		if (it.k == "box" or it.id == "session") and not size then
+			for _, b in ipairs(D.items()) do
+				if b ~= it and b.x >= it.x and b.y >= it.y and b.x + b.w <= it.x + it.w and b.y + b.h <= it.y + it.h then
+					D.holding.with[#D.holding.with + 1] = { it = b, x = b.x - it.x, y = b.y - it.y }
+				end
+			end
+		end
 		return
 	end
 	local o = D.holding
@@ -543,6 +687,9 @@ function D.dragged(what, i, dx, dy, size)
 		end
 		if o.marked then
 			D.moved(o.it, o.was, dx / (D.f or 1), dy, size)
+			for _, b in ipairs(o.with) do
+				b.it.x, b.it.y = o.it.x + b.x, o.it.y + b.y
+			end
 		end
 	elseif what == "drop" then
 		D.holding = nil
@@ -617,7 +764,7 @@ local ONE = { btn = "Button", set = "Setting", panel = "Panel", tab = "Tab", que
 function D.choices()
 	local all = {}
 	for _, a in ipairs(D.PANELS) do
-		all[#all + 1] = { k = "panel", id = a.id, t = a.name, where = "Figures and pictures" }
+		all[#all + 1] = { k = "panel", id = a.id, t = a.name, card = a.card, where = a.card and "A card, with its buttons" or "Figures and pictures" }
 	end
 	for _, a in ipairs(D.catalog()) do
 		all[#all + 1] = a
@@ -637,7 +784,7 @@ function D.choices()
 	local want, words = D.kind, low(D.find)
 	for _, a in ipairs(all) do
 		C.breathe(0.3)
-		if (want == "Everything" or KIND_OF[a.k] == want) and (words == "" or string.find(low(a.t), words, 1, true) or string.find(low(a.where), words, 1, true)) then
+		if (want == "Everything" or (a.card and "Cards" or KIND_OF[a.k]) == want) and (words == "" or string.find(low(a.t), words, 1, true) or string.find(low(a.where), words, 1, true)) then
 			if #out < D.SHOWN then
 				out[#out + 1] = a
 			else
@@ -655,12 +802,12 @@ function D.open_add()
 			D.changed = true
 		end)
 	end
-	win = win or C.ui_window{ id = "dash_add", title = "Add to My Dashboard", width = 96, height = 34, resizable = true,
+	win = win or C.ui_window{ id = "dash_add", title = "Add to Home", width = 96, height = 34, resizable = true,
 		ui.row{ ui.input{ id = "da_find", text = "Find", value = D.find, placeholder = "gear builder, timers, a quest...", grow = 1 }, ui.choice{ id = "da_kind", text = "", options = D.KINDS, value = D.kind } },
 		ui.list{ id = "da_list", columns = { { title = "Name", grow = 2 }, { title = "Kind", width = 9 }, { title = "Where it is now", grow = 2 } }, rows = {}, height = 16, grow = 1 },
 		ui.row{ ui.button{ id = "da_add", text = "Add Selected" }, ui.label{ id = "da_note", text = "", color = "#A8A29A", grow = 1 } },
 		ui.row{ ui.input{ id = "da_words", text = "Words", value = D.words, placeholder = "a heading, or the button's words", grow = 1 }, ui.input{ id = "da_cmd", text = "Command", value = D.cmd, placeholder = "/hom", width = 24 } },
-		ui.row{ ui.button{ id = "da_text", text = "Add Heading" }, ui.button{ id = "da_cmd_add", text = "Add Command Button" }, ui.button{ id = "da_name", text = "Rename Selected One on Home" } },
+		ui.row{ ui.button{ id = "da_text", text = "Add Heading" }, ui.button{ id = "da_box", text = "Add Box" }, ui.button{ id = "da_cmd_add", text = "Add Command Button" }, ui.button{ id = "da_name", text = "Rename Selected One on Home" } },
 	}
 	win:show()
 	D.tick(true)
@@ -674,13 +821,13 @@ local function added(it, why)
 end
 D.CLICKS = {
 	home_edit = function()
-		if D.edit and D.on() then
+		if D.edit then
 			D.stop()
 		else
-			if not D.on() then
-				DK().change({ id = "home_layout", value = D.NAME })
-			end
-			D.edit, D.picked, D.undo = true, nil, {}
+			-- (The layout you're looking at, whichever it is.)
+			D.fresh = not D.mine(DK().layout())
+			D.items()
+			D.edit, D.picked, D.undo, D.last = true, nil, {}, nil
 		end
 	end,
 	dash_done = function() D.stop() end,
@@ -698,6 +845,8 @@ D.CLICKS = {
 		if D.sure ~= nil and os.clock() - D.sure < 6 then
 			D.sure = nil
 			D.reset()
+			-- (As it came: Done now leaves the layout Big Brother's own again. Undo still brings yours back.)
+			D.came = true
 		else
 			D.sure = os.clock()
 		end
@@ -716,6 +865,9 @@ D.CLICKS = {
 			return
 		end
 		added(D.add({ k = "text", id = "t" .. os.time(), t = D.words }))
+	end,
+	da_box = function()
+		added(D.add({ k = "box", id = "b" .. os.time(), t = string.match(D.words, "%S") and string.upper(D.words) or "" }))
 	end,
 	da_cmd_add = function()
 		local cmd = string.match(D.cmd, "^%s*(/%S.-)%s*$")
@@ -739,7 +891,12 @@ D.CLICKS = {
 		end
 	end,
 }
+-- Done with it. A layout nothing was changed on stays as it came.
 function D.stop()
+	if D.edit and (D.came or D.fresh and #D.undo == 0) and DK().layout() ~= D.NAME then
+		C.S.dashes[DK().layout()] = nil
+	end
+	D.fresh, D.came = nil, nil
 	D.edit, D.picked, D.holding = false, nil, nil
 	C.save()
 	if win ~= nil then
@@ -748,6 +905,14 @@ function D.stop()
 		pcall(function() w:close() end)
 	end
 	DK().stamp(true)
+end
+-- Another layout chosen: done with this one.
+function D.leave()
+	if D.edit then
+		D.stop()
+		pcall(function() C.WINS.main:get("home_edit").text = "Customize Home" end)
+	end
+	D.undo, D.last, D.picked = {}, nil, nil
 end
 function D.clicked(e)
 	local i = string.match(e.id or "", "^dash_go_(%d+)$")
@@ -813,7 +978,7 @@ function D.tick()
 		end
 		local shown = {}
 		for i, a in ipairs(rows) do
-			shown[i] = { a.t, ONE[a.k] or "", a.where }
+			shown[i] = { a.t, a.card and "Card" or ONE[a.k] or "", a.where }
 		end
 		D.rows = rows
 		put("da_list", "rows", shown)
