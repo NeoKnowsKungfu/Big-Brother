@@ -5447,5 +5447,56 @@ local r=go();ok(r[1]==true and walks==1 and moves[1]==1.5,"walked up to, then pi
 inv,moves,walks,d,breaks={},{},0,12,true;r=go();ok(r[1]==true and #moves==2 and r.secs<15,"broken off once (a push): tried again, not waited out: "..#moves.." "..tostring(r.secs))
 inv,moves,walks,d,breaks={},{},0,12,nil;QS.to_object=function() walks=walks+1;return nil end;r=go();ok(r[1]==false and #moves==0 and walks==3 and r[2]:find("couldn't get to",1,true),"no way to it: said, and not run at through the wall: "..tostring(r[2]))
 game.world.find,game.world.get,game.inventory.items,items,QS.to_object,QS.stopping,QS.fight,QS.struck_lately=of,og,oi,om,ot,ost,ofa,osl end
+-- 1 Jan 19:45, Hamud's Demise (and Gift Box Quest, two hours before): the walk into a house ended in its yard, and the trip recalled to the
+-- Marketplace, the lifestone and the Facility Hub, and came back to the same yard each time
+do local V=require("travel");local Rr=require("restock");local SK=require("stalk");local ow,opl,opos,oh,opa,of,ofi,og,ou,oarr=Rr.walk_to,PLAN,POS,V.hubs,nav.path,game.world.find,game.world.first,game.world.get,act.use,C.arrived_at
+ok(SK.is_building(0x94D6) and SK.is_building(0xC6A9),"the Ivory Crafter's house and Anasha's are buildings, not dungeons")
+local ivory={cell=0x94D60100,x=10.45,y=106.65,z=140.89};local yard={cell=0x94D6000C,x=30,y=100,z=132}
+local who,left,ids,spots,gate;local function start() POS=yard;C.arrived_at=os.clock()-60;left,ids,spots={},0,{};LOG={} end
+PLAN=function() return true,{seconds=20,legs={{kind="walk"}}} end
+V.hubs=function(g,tried) local o={} for _,k in ipairs({"network","lifestone"}) do if not tried[k] then o[#o+1]=k end end return o,500 end
+C.cancelled=false
+local omp=C.type;C.type=function(l) if l=="/mp" or l=="/ls" then left[#left+1]=l end;return omp(l) end
+game.world.find=function(_,q) if who and q and (q.class==nil or q.class==who.class) and (q.name==nil or q.name==who.name) then return {who} end;return {} end
+game.world.first=function(s,q) return game.world.find(s,q)[1] end
+game.world.get=function(_,id) if who and id==who.id then return who end end
+local function d() local p=who.position;return math.sqrt((POS.x-p.x)^2+(POS.y-p.y)^2) end
+Rr.walk_to=function(t,there) local to=t();if type(to)=="number" then ids=ids+1;if gate then POS=gate else POS={cell=0x94D60100,x=12,y=106,z=140.9} end;return true end
+ spots[#spots+1]=to;if to==ivory then return false,"no way there is known from here","no_route" end;POS={cell=to.cell,x=to.x,y=to.y,z=to.z};return true end
+nav.path=function(t,o) return P(.1,function() if o.near<10 then return false,"no_route" end;return true,{points={yard,{cell=0x94D60102,x=18,y=108,z=132}},doors={},complete=true} end) end
+local function go(stop) local r=nil;task.spawn(function() r={V.to_rest(ivory,ivory,stop)} end);pump(90);return r or {} end
+-- She stands there, in sight: up to her
+who=O{id=7701,name="Ivory Crafter",class="Npc",position=ivory,_d=2};who.distance=d;start();local r=go(function() return d()<=3 end)
+ok(r[1]==true and ids==1 and #left==0,"by the house, no way to the spot she stands on: up to her, and no recall: "..tostring(r[1]).." "..tostring(r[2]).." recalls "..#left)
+-- Nobody in sight: as near as a walk gets, then it says so and stays
+who=nil;start();r=go(function() return false end)
+ok(r[1]==false and r[3]=="near" and tostring(r[2]):find("last stretch",1,true) and #left==0 and POS.cell==0x94D60102,"no way in at all: as near as it gets, said, and never off by a recall: "..tostring(r[2]).." recalls "..#left)
+-- She comes into sight once nearer
+start();local owk=Rr.walk_to;Rr.walk_to=function(t,th) local a,b,c=owk(t,th);if POS.cell==0x94D60102 then who=O{id=7701,name="Ivory Crafter",class="Npc",position=ivory,_d=2};who.distance=d end;return a,b,c end
+r=go(function() return who~=nil and d()<=3 end);ok(r[1]==true and #left==0,"in sight only from the door: on up to her");Rr.walk_to=owk
+-- Well above you (a plateau): another way in may be the one, once
+who=nil;yard={cell=0x94D6000C,x=30,y=100,z=100};nav.path=function() return P(.1,function() return false,"no_route" end) end;start();local oHUB=Rr.market
+r=go(function() return false end);ok(r[1]==false and #left<=1,"40 m above you: one other way tried, not round and round: "..#left.." "..tostring(r[2]))
+-- Timaru's Gate Keeper: known as a portal, but asked
+local Pp=require("portals");local ol=Pp.list;Pp.list=function() return {{name="Aun Firanauri the Gate Keeper",from={cell=0x1DB6001E,x=76.62,y=134.65,z=90},to={cell=0x1DB60025,x=98.5,y=98.1,z=120}}} end
+POS={cell=0x1DB6001E,x=71,y=134,z=90};C.arrived_at=os.clock()-60;gate={cell=0x1DB6001E,x=75,y=134,z=90};who=O{id=7702,name="Aun Firanauri the Gate Keeper",class="Npc",position={cell=0x1DB6001E,x=76.62,y=134.65,z=90},_d=2};who.distance=d
+local used=0;act.use=function(id) used=used+(id==7702 and 1 or 0);return P(.1,function() task.after(1500,function() POS={cell=0x1DB60025,x=98.5,y=98.1,z=120};fire("session.portal_exit") end);return true end) end
+local kr;task.spawn(function() kr=V.ask_keeper() end);pump(25);ok(kr==true and used==1 and POS.z==120,"a gate keeper is asked, once, and lets you through: "..tostring(kr).." "..used)
+POS={cell=0xA9B40010,x=5,y=5,z=90};kr=nil;task.spawn(function() kr=V.ask_keeper() end);pump(3);ok(kr==false and used==1,"and nobody is asked far from one")
+Pp.list=ol;C.type=omp;Rr.walk_to,PLAN,POS,V.hubs,nav.path,game.world.find,game.world.first,game.world.get,act.use,C.arrived_at=ow,opl,opos,oh,opa,of,ofi,og,ou,oarr;click("cancel_all");pump(5) end
+-- 1 Jan 16:54: The Queen's Missive comes into the pack a moment after Jin Ghao says so
+do local QS=require("qscript");local oi,ost=QS.in_pack,QS.stopping;QS.stopping=false;C.cancelled=false;local t0=os.clock();local r
+QS.in_pack=function(n) if n=="The Queen's Missive" and os.clock()-t0>2 then return {id=5,name=n,wielder=9} end end
+task.spawn(function() r={QS.DO.give({a="The Queen's Missive",b="Arwyth Margyle"})} end);pump(5);ok(r and tostring(r[2]):find("is a pack",1,true),"an item just handed over is waited for a moment: "..tostring(r and r[2]))
+t0=os.clock()+999;r=nil;task.spawn(function() r={QS.DO.give({a="The Queen's Missive",b="Arwyth Margyle"})} end);pump(10);ok(r and tostring(r[2]):find("in your pack",1,true),"and one that never comes is said")
+-- The Ivory Crafter looks at the Brass Knuckles, gives them back, and gives the note for them
+local of,ofi,og,oig,oinv=game.world.find,game.world.first,game.world.get,items.give,game.inventory.items;local kn={id=61,name="Brass Knuckles",container=1,stack=1};QS.in_pack=function() return kn end
+local ic=O{id=62,name="Ivory Crafter",class="Npc",_d=2,position={cell=1,x=1,y=1,z=0}};game.world.find=function() return {ic} end;game.world.first=function() return ic end;game.world.get=function(_,id) return id==62 and ic or id==61 and kn or nil end;game.inventory.items=function() return {kn} end
+local pays;items.give=function() return P(.1,function() fire("chat.line",{text="You allow Ivory Crafter to examine your Brass Knuckles.",kind="default"});if pays then fire("chat.line",{text="Ivory Crafter gives you Introduction to Devana.",kind="default"}) end;return false,"refused (0x04CD)" end) end
+pays=true;r=nil;task.spawn(function() r={QS.DO.give({a="Brass Knuckles",b="Ivory Crafter"})} end);pump(20);ok(r and r[1]==true,"looked at, given back, and paid for: done: "..tostring(r and r[2]))
+pays=false;r=nil;task.spawn(function() r={QS.DO.give({a="Brass Knuckles",b="Ivory Crafter"})} end);pump(20);ok(r and r[1]==false,"looked at and nothing given: not done")
+game.world.find,game.world.first,game.world.get,items.give,game.inventory.items=of,ofi,og,oig,oinv
+local sc=QS.find("Hamud's Demise");ok(sc~=nil and #sc.steps==8,"Hamud's Demise goes all the way to Devana's reward: "..tostring(sc and #sc.steps))
+QS.in_pack,QS.stopping=oi,ost end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

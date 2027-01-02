@@ -2540,8 +2540,26 @@ function QS.hand_in_held()
 	return n
 end
 
+QS.HANDED_WAIT = 6
+-- Whether what was heard has this person giving you something.
+function QS.paid_by(said, name)
+	for _, l in ipairs(said) do
+		if string.find(l, tostring(name) .. " gives you ", 1, true) == 1 then
+			return true
+		end
+	end
+	return false
+end
 function DO.give(s)
 	local it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
+	-- (Just handed over by the last step's person, it comes into your pack a moment after they've said so. 1 Jan 16:54, Fort
+	-- Tethana Tug of War: stopped for want of The Queen's Missive in the same second Jin Ghao gave it.)
+	if it == nil and not QS.dash then
+		C.wait_for(function()
+			it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
+			return it ~= nil or QS.stopping or C.cancelled
+		end, QS.HANDED_WAIT)
+	end
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
 	end
@@ -2564,10 +2582,12 @@ function DO.give(s)
 	task.sleep(3000)
 	-- (Looked at, and given back: "You allow Subway to examine your Aetheric Resonator.", and the game answers "refused
 	-- (0x04CD)". Some take you somewhere for showing it: a moment for that to begin.)
+	local looked = false
 	if ok == false and not C.teleporting(trips) then
 		for _, l in ipairs(heard) do
 			if string.find(l, "^You allow .+ to examine your ") ~= nil then
-				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before end, 7)
+				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before or QS.paid_by(heard, o.name or s.b) end, 7)
+				looked = true
 				break
 			end
 		end
@@ -2581,6 +2601,10 @@ function DO.give(s)
 	-- (It took you somewhere: that's what it was shown for. 1 Jan 08:26, Nexus Crawl: taken for a failure, and the quest
 	-- stopped on the other side each time. Through portal space first, so nothing is asked of the game in it.)
 	if C.landing(trips) then
+		return true
+	end
+	-- (Looked at, given back, and something else given for it: done. The Ivory Crafter and the Brass Knuckles, Hamud's Demise.)
+	if looked and QS.paid_by(heard, o.name or s.b) then
 		return true
 	end
 	-- (Taken and paid for, though the game answers "refused (0x04CD)": it's gone from your pack, so it's handed in.)

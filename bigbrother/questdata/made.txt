@@ -391,9 +391,14 @@ task Guruk Smasher @ 0x027A01D8 91.15 -128.66 -18.00
 talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
 
 @@ Hamud's Demise
-talk Ivory Crafter @ 0x94D60100 10.45 106.65 140.89
 collect Brass Gromnie Tooth x1 from Brass Gromnie @ 0x00A801CD 48.18 -0.02 -12.00
 give Brass Gromnie Tooth > Ivory Crafter @ 0x94D60100 10.45 106.65 140.89
+give Brass Knuckles > Ivory Crafter @ 0x94D60100 10.45 106.65 140.89
+give Introduction to Devana > Devana bint Hamudi @ 0x7F8F003D 168.10 110.70 124.00
+give Devana's Note > Hamud ibn Rafik @ 0x011C010F 91.69 -108.34 -41.99
+pickup Ancient Pyreal Dagger @ 0x01360184 112.06 -190.45 -41.93
+give Ancient Pyreal Dagger > Hamud ibn Rafik @ 0x011C010F 91.69 -108.34 -41.99
+give Hamud's Last Testament > Devana bint Hamudi @ 0x7F8F003D 168.10 110.70 124.00
 
 @@ Harvest Reaper Kill Task
 talk Majestic Pumpkin @ 0xA2A5000F 34.17 160.09 97.51

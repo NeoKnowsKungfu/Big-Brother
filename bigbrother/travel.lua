@@ -1305,7 +1305,121 @@ V.SETTLE = 4
 -- How much longer than the straight line a walk may be before the other ways are tried first; and how much
 -- quicker a fresh plan, partway, must be to change to it.
 V.DETOUR, V.BETTER = 3, 0.7
+-- By the place a trip goes to, on the same land: how far off it stands (flat), and how far above or below; nil when it's
+-- further than V.CLOSE, or one of the two is in a dungeon.
+V.CLOSE, V.STOREY = 150, 15
+function V.off_by(place)
+	local here = game.player.position
+	if here == nil or here.x == nil or place == nil or place.cell == nil or place.x == nil then
+		return nil
+	end
+	local ST, W = require("stalk"), require("world")
+	local function land(p)
+		local b = P.block(p)
+		if b == R.MARKET or b == V.HUB_BLOCK then
+			return nil
+		elseif p.cell % 0x10000 >= 0x100 and not ST.is_building(b) and not W.house(p) then
+			return nil
+		end
+		return math.floor(b / 256) * 192 + p.x, b % 256 * 192 + p.y
+	end
+	local ax, ay = land(here)
+	local bx, by = land(place)
+	if ax == nil or bx == nil then
+		return nil
+	end
+	local d = math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2)
+	return d <= V.CLOSE and d or nil, math.abs((here.z or 0) - (place.z or 0))
+end
+-- The last stretch, when the walk to the very spot has no way: up to the person standing there (a walk to a person ends
+-- beside them, a walk to a spot only on it: someone at a counter, or on a spot nobody else can stand on), else to the nearest
+-- place to it a walk does reach. Answers true once there. (1 Jan 19:45, Hamud's Demise: a house's upper floor. The walk ended
+-- in the yard, and the trip recalled to the Marketplace and came back to the same yard, round and round.)
+function V.close_in(place, stop)
+	local function there()
+		if stop ~= nil then
+			return stop() == true
+		end
+		local d, up = V.off_by(place)
+		return d ~= nil and d <= 3 and up < 3
+	end
+	local function up_to_them()
+		local o = require("step").person_at(place)
+		if o == nil then
+			return false
+		end
+		local id = o.id
+		local function by()
+			local ok, x = pcall(function() return game.world:get(id) end)
+			return there() or ok and x ~= nil and V.off(x) <= 3
+		end
+		if by() then
+			return true
+		end
+		C.info("Travel: %s is in sight; up to them.", tostring(o.name))
+		R.walk_to(function() return id end, by, false, "Travel", true)
+		return by()
+	end
+	if there() or up_to_them() then
+		return true
+	end
+	if nav.path == nil then
+		return false
+	end
+	for _, near in ipairs({ 3, 10, 25, 50 }) do
+		if C.cancelled then
+			return false
+		end
+		local was = V.off_by(place) or math.huge
+		local ok, way = require("way").await(nav.path(place, { near = near }), 10, there)
+		if there() then
+			return true
+		end
+		local last = ok == true and type(way) == "table" and type(way.points) == "table" and way.points[#way.points] or nil
+		if last ~= nil and last.cell ~= nil then
+			R.walk_to(function() return last end, there, false, "Travel", true)
+			if there() or not C.cancelled and up_to_them() then
+				return true
+			end
+			-- (As near as a walk gets: a wider look ends no nearer.)
+			if (V.off_by(place) or math.huge) >= was - 1 or near >= 10 then
+				break
+			end
+		end
+	end
+	return false
+end
+-- One who lets you through (Timaru's Gate Keeper): known as a portal, but a person, and asked. Pyreal's own journey stood
+-- before him till it was stopped (28 Dec 06:01; 1 Jan 17:48, three times). Answers true once he has sent you on.
+function V.ask_keeper()
+	for _, k in ipairs(P.list()) do
+		if k.from ~= nil and V.beside(k) then
+			local ok, o = pcall(function() return game.world:first({ name = k.name, sort = "distance", within = 60 }) end)
+			if ok and o ~= nil and o.class ~= "Portal" and o.class ~= "Player" and o.class ~= "Monster" then
+				local id, before = o.id, C.arrivals()
+				C.info("Travel: asking %s to let you through.", tostring(k.name))
+				if V.off(o) > 3 then
+					R.walk_to(function() return id end, function() return V.off(o) <= 3 or C.teleporting(before) end, false, "Travel", true)
+				end
+				for _ = 1, 2 do
+					if C.cancelled or C.teleporting(before) or C.arrivals() > before then
+						break
+					end
+					pawait(act.use(id))
+					C.wait_for(function() return C.teleporting(before) or C.arrivals() > before or C.cancelled end, 8)
+				end
+				if not C.cancelled and (C.teleporting(before) or C.arrivals() > before) then
+					C.landing(before)
+					return true
+				end
+				return false
+			end
+		end
+	end
+	return false
+end
 function V.to_rest(goal, place, stop)
+	local asked, left_near, walked_out = 0, false, nil
 	local tried, last, strays = {}, "no way there is known", 0
 	local stalled, raw_stalled = false, false
 	local replans = 0
@@ -1313,6 +1427,7 @@ function V.to_rest(goal, place, stop)
 	while rounds < 10 do
 		rounds = rounds + 1
 		local replanned = false
+		walked_out = nil
 		if C.cancelled then
 			return false, "cancelled"
 		end
@@ -1430,6 +1545,7 @@ function V.to_rest(goal, place, stop)
 			end
 			last = err or last
 			raw_stalled = raw == "stalled"
+			walked_out = raw ~= "replan" and tostring(raw) or nil
 			if C.arrivals() > arrivals and strays < 2 then
 				-- A portal on the way took the character: every way is open again.
 				strays = strays + 1
@@ -1440,6 +1556,32 @@ function V.to_rest(goal, place, stop)
 			end
 		elseif not ok then
 			last = plan == "no_path" and "no way there is known from here" or tostring(plan)
+		end
+		if raw_stalled and asked < 2 then
+			asked = asked + 1
+			if V.ask_keeper() then
+				raw_stalled, replanned = false, true
+				rounds = rounds - 1
+			elseif C.cancelled then
+				return false, "cancelled"
+			end
+		end
+		-- By it already, and the walk found no way: the last stretch another way, and never off by a recall that only comes back
+		-- to the same spot. (Once all the same when it's well above or below: up on a plateau, another way in may be the one.)
+		if not replanned and V.off_by(place) ~= nil and (walked_out or not ok) then
+			C.info("Travel: %d m from it, and no way for the walk (%s).", math.floor(V.off_by(place) + 0.5), tostring(walked_out or plan))
+			if V.close_in(place, stop) then
+				return true
+			elseif C.cancelled then
+				return false, "cancelled"
+			end
+			local off, up = V.off_by(place)
+			if off ~= nil then
+				if left_near or up < V.STOREY and not raw_stalled then
+					return false, string.format("%d m from it, and no way is found for the last stretch: walk up to it yourself first", math.floor(off + 0.5)), "near"
+				end
+				left_near = true
+			end
 		end
 		local hub = hubs[1]
 		if raw_stalled then

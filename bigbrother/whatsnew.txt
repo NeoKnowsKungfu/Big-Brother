@@ -1,3 +1,10 @@
+# 3.20.2: no more recalling round and round next to a house (Big Brother 3.20.2, Tank 0.5.0)
+- Hamud's Demise, Gift Box Quest and others: when the walk couldn't get the last stretch to someone inside a house, the trip recalled to the Marketplace, your lifestone or the Facility Hub, and came back to the same spot, again and again. Now it walks up to the person if they're in sight, or as close as it can get. If there's still no way in, it stops there and says so.
+- Timaru's Gate Keeper is asked to let you through. Trips used to stand in front of him, then recall.
+- Something a quest's person has just handed you gets a moment to arrive in your pack (Fort Tethana Tug of War stopped for The Queen's Missive in the same second it was given).
+- An item that's only looked at and given back, with something else given for it, counts as handed in.
+- Hamud's Demise has all its steps now, through to Devana's reward. It had only the first three.
+
 # 3.20.1: walks to what it picks up (Big Brother 3.20.1, Tank 0.5.0)
 - A quest item lying on the ground was picked up from wherever you stood once it was in sight, even through a wall, and the game ran you straight into that wall ("can't be picked up - action cancelled"). It's walked to by the real way now, then picked up, and tried again if a monster breaks it off. (Alfrin's Stolen Supplies, the seed bags in the Drudge Hideout.)
 - Stopping a quest during a pickup works at once.
