@@ -1,3 +1,9 @@
+# 3.25.0: three Home screens to choose from (Big Brother 3.25.0, Tank 0.5.1)
+- Home comes in three layouts: Button rail (every main button in one column down the left), Cards (one card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it) and Classic (the boxes Home always had, in two columns). Choose at the top of Home, or under Settings, Extra Settings, Home screen layout.
+- Home isn't stretched across a wide window any more, and the big XP graph is off it. The graph is in the Session Report: point at any minute there for XP, kills and mana.
+- Home lists your own loops, those ready first, with a Run button each, and how many of all your dailies are ready. It said none were when none was one Big Brother finishes by itself.
+- Kills, deaths and items kept on Home, in the Session Report and in At a Glance are counted from when the report began. They used to go back over every quick relog, for days.
+
 # 3.24.0: a new Home screen, the Session Report, and no more round trips off a cliff (Big Brother 3.24.0, Tank 0.5.1)
 - Home is new: what it's doing and the main buttons along the top, four figures with small graphs, the XP graph with levels, deaths and supply trips marked on it, what's going on right now, supplies as bars, dailies ready with a Do It button, and where the time went. On a big window it all fits without scrolling. Find a setting is a small box at the top; its list shows only when you type.
 - New: Session Report (a button on Home). XP, kills and mana on one timeline with what happened marked, XP by place, loot kept lately, and a list of what happened. It carries on through a reload or a quick relog.

@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.24.0"
+C.VERSION = "3.25.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.5.1"
 C.TANK = "com.cyberchrist.tank"
@@ -105,7 +105,7 @@ C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "
 	-- Marketplace's hand-in NPCs stand, the quest timers the game told of, your saved spots and gear sets, Callouts,
 	-- the hunting engine you chose, Lil Brother's place, and the rest.)
 	"uber_portals", "uber_story", "rp_now", "rp_want", "rp_skills", "rp_price", "loops", "spot_hunts", "npc_at", "quest_wait", "quest_flag", "lil_pos", "lil_drawn", "engine", "my_spots", "gear_sets", "marks",
-	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "telemetry", "ess_unnumbered", "build",
+	"callouts", "daily_fight", "daily_xp", "enl_cost", "enl_kit", "rb_set", "tank_cache", "win_pos", "vulned_first", "debuffs_only", "lil_w", "lil_wc", "task_handin", "qs_corpse_wait", "bank_5min", "bb_color", "home_layout", "telemetry", "ess_unnumbered", "build",
 	-- (27 Dec: Edric's task taken by hand, the monsters' names learned, and the essence limit put right once.)
 	"kill_first", "task_names", "ess_capped",
 	"crier_for", "crier_keep_for", "fights_as" }

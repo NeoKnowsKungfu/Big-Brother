@@ -82,12 +82,12 @@ local function marks_of(t0, t1)
 	end
 	return out
 end
-local function graph_view()
-	local v = P.view()
-	if v.t0 ~= nil then
-		v.marks = marks_of(v.t0, v.t1)
+local function width_of(list)
+	local w = 0
+	for _, b in ipairs(list) do
+		w = w + math.max(b[4] or 0, math.ceil(DR.measure(b[2], "body")) + 24) + 6
 	end
-	return v
+	return w - 6
 end
 local function spans(p, n, xr, y)
 	local x = xr
@@ -124,100 +124,163 @@ function DK.supplies()
 	C.sort(out, function(a, b) return a[2] / a[3] < b[2] / b[3] end)
 	return out
 end
--- The dailies Big Brother can do now, by itself.
-function DK.ready(most)
-	local Q, Z = require("quests"), require("lazy")
-	local out = {}
-	for _, e in ipairs(Q.list()) do
-		if #out >= most then
-			break
-		end
-		C.breathe(0.5)
-		if e.status == "READY" and Z.alone(e) then
-			out[#out + 1] = e
+-- The Home screen ---------------------------------------------------------------------------------------------
+-- Three layouts to choose from (Home itself, or Settings, Extra Settings): the same buttons and figures, set out another way.
+-- None of them is stretched over a wide window, and the graph is the Session Report's. (2 Jan 01:59: "having all the buttons
+-- all the way over to the right and having the XP meter take a good third of the home page is very very distracting". 02:05:
+-- "could we make a few different options for the Home screen and allow the player to change it".)
+
+DK.LAYOUTS = { "Button rail", "Cards", "Classic" }
+DK.WIDEST = 1120
+function DK.layout()
+	for _, l in ipairs(DK.LAYOUTS) do
+		if l == C.S.home_layout then
+			return l
 		end
 	end
-	return out
+	return DK.LAYOUTS[1]
 end
-function DK.now_rows()
-	local R, F, B = require("restock"), require("fellow"), require("buffs")
-	local v = DK.v
-	local function of(s, head)
-		return (string.gsub(tostring(s or ""), "^" .. head .. ": ", ""))
+
+-- What there is to say: { name, words, colour, button id, its words } each, and the same for every layout.
+local function bare(s, head)
+	return (string.gsub(tostring(s or ""), "^" .. head .. ": ", ""))
+end
+function DK.supply_words()
+	local low = {}
+	for _, s in ipairs(DK.supplies()) do
+		if s[4] ~= COL.green then
+			low[#low + 1] = s[1] .. " " .. P.round(s[2])
+		end
 	end
-	local waiting = R.waiting()
-	local out = {
-		{ "Loot", tostring(v.loot or "?"), (C.tank or {}).loot_off and COL.red or COL.green },
-		{ "Supplies", waiting or of(R.status, "Restock"), waiting and COL.amber or COL.green },
-		{ "Bank", of(R.bank_status, "Bank"), COL.green },
-		{ "Fellowship", of(F.status, "Fellowship"), game.player.fellowship ~= nil and COL.green or GREY },
-		{ "Buffing others", of(B.status, "Buffing"), #(B.queue or {}) > 0 and COL.amber or GREY },
-	}
+	return #low > 0 and "Low: " .. table.concat(low, ", ") or "All above their marks", #low > 0
+end
+-- The dailies off their timers, and the next to come: words, and how many are ready.
+function DK.daily_words()
 	local Q = require("quests")
+	local list = Q.list()
+	local ready, all = Q.count(list)
 	local next_e = nil
-	for _, e in ipairs(Q.list()) do
+	for _, e in ipairs(list) do
 		if e.left ~= nil and e.left > 0 and (next_e == nil or e.left < next_e.left) then
 			next_e = e
 		end
 	end
-	if next_e ~= nil then
-		out[#out + 1] = { "Next daily", next_e.name .. " " .. string.lower(next_e.status), GREY }
+	if all == 0 then
+		return "Press Read Timers on the Conquest tab", 0, nil, nil
+	end
+	-- (What they pay, added up now and then: it reads every reward.)
+	if DK.worth_of ~= ready or os.clock() - (DK.worth_at or -100) > 30 then
+		DK.worth_of, DK.worth_at, DK.worth = ready, os.clock(), Q.worth(list)
+	end
+	return string.format("%d of %d ready", ready, all), ready, DK.worth, next_e and "Next: " .. next_e.name .. " " .. string.lower(next_e.status) or nil
+end
+-- Your loops, those ready first: { { loop, words, ready } }.
+function DK.loops(most)
+	local L = require("loops")
+	local out = {}
+	for i, lp in ipairs(L.cfg().list or {}) do
+		local all, n, of = L.all_ready(lp)
+		if of > 0 then
+			out[#out + 1] = { lp = lp, i = i, words = L.running == lp.name and "Running now" or L.ready_text(lp), all = all, n = n, running = L.running == lp.name }
+		end
+	end
+	C.sort(out, function(a, b)
+		local x, y = (a.running and 2 or 0) + (a.all and 1 or 0), (b.running and 2 or 0) + (b.all and 1 or 0)
+		return x > y or x == y and a.i < b.i
+	end)
+	for i = #out, most + 1, -1 do
+		out[i] = nil
 	end
 	return out
 end
-
--- The Home screen ---------------------------------------------------------------------------------------------
-
-local function top_buttons()
-	local T = require("tank")
-	return {
-		{ "hunt_toggle", T.hunt_label(), { main = true }, 120 },
-		{ "monitor_toggle", T.monitor_label(), nil, 110 },
-		{ "buff_full", "Full Buff" }, { "restock_now", "Resupply" }, { "body_go2", "Recover Body" }, { "cancel_all", "Cancel All" },
+local function where_body()
+	local ok, words = pcall(function() return require("stalk").where(C.S.body) end)
+	return ok and tostring(words) or ""
+end
+function DK.body_words()
+	local b = C.S.body
+	local lying = b ~= nil and (C.S.body_done or "") == "" and C.died_at ~= nil
+	return lying and "Not recovered yet" or "Nothing to recover", lying
+end
+function DK.status()
+	local R, F, B, M = require("restock"), require("fellow"), require("buffs"), require("mybuffs")
+	local t = C.tank or {}
+	local free = DK.free
+	local sup, low = DK.supply_words()
+	local waiting = C.job == "resupplying" and bare(R.status, "Restock") or nil
+	local daily, ready, worth, next_words = DK.daily_words()
+	local fs = game.player.fellowship
+	local out = {
+		{ "Buffs", tostring(M.status), COL.green, "buff_refresh", "Refresh" },
+		{ "Supplies", waiting or sup, low and COL.amber or COL.green, "go_restock", "Edit List" },
+		{ "Loot", tostring(DK.v.loot or "?") .. (t.loot_off and ", packs full: looting is off" or free and ", " .. free .. " pack slots free" or ""), t.loot_off and COL.red or free and free <= 5 and COL.amber or COL.green,
+			"go_loot", "Profiles" },
+		{ "Bank", bare(R.bank_status, "Bank"), COL.green, "bank_deposit", "Deposit" },
+		{ "Fellowship", fs ~= nil and string.format("%s (%d)", tostring(fs.name), #(fs.members or {})) or bare(F.status, "Fellowship"), fs ~= nil and COL.green or GREY },
+		{ "Dailies", daily .. (ready > 0 and worth and ": " .. worth or ""), ready > 0 and BLUE or GREY, "lazy_all", require("lazy").all_on and "Stop" or "Do All Ready" },
 	}
-end
-DK.TOOLS = { { "report_open", "Session Report", { on = true } }, { "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" },
-	{ "sifter_home", "Loot Sifter" }, { "go_loot", "Loot Profiles" }, { "fellow_now", "LFG" }, { "buff_refresh", "Refresh Buffs" }, { "open_portable", "Lil Brother" },
-	{ "update_check", "Check for Updates" } }
-local function width_of(list)
-	local w = 0
-	for _, b in ipairs(list) do
-		w = w + math.max(b[4] or 0, math.ceil(DR.measure(b[2], "body")) + 24) + 6
+	if #(B.queue or {}) > 0 then
+		table.insert(out, 2, { "Buffing others", bare(B.status, "Buffing"), COL.amber })
 	end
-	return w - 6
+	out.next_daily = next_words
+	return out
 end
--- Where everything goes, `w` wide: the heights, and whether it's stacked.
-local function plan(w)
-	local L = {}
-	local bw = width_of(top_buttons())
-	L.one = w >= bw + 220                     -- the state and its buttons on one line
-	L.head = L.one and 32 or 32 + 6 + (flow(nil, nil, top_buttons(), 0, 0, w, 28, 6))
-	L.tiles = w >= 760 and 4 or 2
-	L.tile_h = 78
-	L.side = w >= 900                         -- the graph and what's going on side by side
-	L.three = w >= 760
-	L.now_h = 34 + 6 * 20
-	L.low_h = 34 + 4 * 24 + 4
-	L.tools = flow(nil, nil, DK.TOOLS, 0, 0, w, 24, 6)
-	local rest = L.head + G + 20 + G + (4 / L.tiles) * (L.tile_h + G) + L.tools + G
-	L.graph_h = math.max(200, L.side and L.now_h or 200)
-	L.least = rest + L.graph_h + G + (L.side and 0 or L.now_h + G) + (L.three and L.low_h or 3 * L.low_h + 2 * G)
-	return L
-end
-DK.plan = plan
 
-local function tile(p, x, y, w, h, name, value, note, vals, c, share)
-	panel(p, x, y, w, h)
-	p.cv:text(x + PAD, y + 7, name, "body", COL.dim)
-	p.cv:text(x + PAD, y + 23, value, "figure", COL.text)
-	p.cv:text(x + PAD, y + h - 21, DR.fit(note, "body", w - 2 * PAD), "body", COL.dim)
-	local vw = DR.measure(value, "figure")
-	local room = math.min(150, w - 3 * PAD - vw - 6)
-	if vals ~= nil and room > 40 then
-		spark(p, vals, x + w - PAD - room, y + 14, room, 36, c)
-	elseif share ~= nil and room > 40 then
-		bar(p, x + w - PAD - room, y + 34, room, 8, share, c)
+local function play_buttons()
+	local T = require("tank")
+	return { { "hunt_toggle", T.hunt_label(), { main = true } }, { "monitor_toggle", T.monitor_label() }, { "cancel_all", "Cancel All" } }
+end
+DK.CARE = { { "buff_full", "Full Buff" }, { "restock_now", "Resupply" }, { "body_go2", "Recover Body" }, { "fellow_now", "LFG" } }
+DK.OPEN = { { "report_open", "Session Report" }, { "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" }, { "sifter_home", "Loot Sifter" },
+	{ "go_loot", "Loot Profiles" }, { "open_portable", "Lil Brother" }, { "update_check", "Check for Updates" } }
+
+local function headline(p, x, y, w)
+	p.cv:rect(x, y + 6, 9, 9, DK.v.color or COL.dim)
+	p.cv:text(x + 17, y, DR.fit(DK.v.head or "Waiting for Tank", "head", w - 17), "head", COL.text)
+	return y + 30
+end
+local function vitals(p, x, y, w)
+	local vw = (w - 2 * 20) / 3
+	for i, a in ipairs({ { "health", "Health", COL.health }, { "stamina", "Stamina", COL.stamina }, { "mana", "Mana", COL.mana } }) do
+		local m = game.player[a[1]] or {}
+		local bx = x + (i - 1) * (vw + 20)
+		p.cv:text(bx, y, a[2], "body", COL.dim)
+		p.cv:text_right(bx + vw, y, string.format("%d / %d", m.current or 0, m.max or 0), "body", COL.text)
+		bar(p, bx, y + 19, vw, 8, (m.max or 0) > 0 and (m.current or 0) / m.max or 0, a[3])
 	end
+	return y + 27
+end
+local function rate_line()
+	return thin(P.view().points, "v", 30)
+end
+local function next_words()
+	local xp = P.xp
+	return xp.seconds and P.time(xp.seconds) or "--", string.format("Level %s", tostring(xp.level or game.player.level or "?"))
+end
+local function section(p, x, y, words)
+	p.cv:text(x, y, words, "title", COL.blue, 1.2)
+	return y + 20
+end
+-- A line of what's going on: a light, its name, the words, and its button.
+local function line(p, n, x, y, w, c, name, words, id, label)
+	local bw = id ~= nil and math.ceil(DR.measure(label, "body")) + 22 or 0
+	p.cv:rect(x, y + 11, 7, 7, c)
+	p.cv:text(x + 15, y + 6, DR.fit(name, "body", 142), "body", COL.dim)
+	p.cv:text(x + 165, y + 6, DR.fit(words, "body", w - 165 - bw - 10), "body", COL.text)
+	if id ~= nil then
+		p.button(n, id, label, x + w - bw, y + 3, bw, 22)
+	end
+	p.cv:rect(x, y + 29, w, 1, COL.line)
+	C.breathe(0.3)
+	return y + 31
+end
+local function loop_lines(p, n, x, y, w)
+	local list = DK.loops(4)
+	DK.loops_shown = list
+	for i, l in ipairs(list) do
+		y = line(p, n, x, y, w, (l.all or l.running) and BLUE or GREY, l.lp.name, l.words, "home_loop_" .. i, l.running and "Stop" or "Run")
+	end
+	return y
 end
 
 function DK.supply_panel(p, x, y, w, h)
@@ -245,139 +308,206 @@ function DK.supply_panel(p, x, y, w, h)
 		p.cv:text(x + PAD, cy, DR.fit("Nothing is set to be restocked (Supplies tab)", "body", w - 2 * PAD), "body", COL.dim)
 	end
 end
-function DK.ready_panel(p, n, x, y, w, h)
-	panel(p, x, y, w, h, "READY TO DO")
-	local most = math.max(1, math.floor((h - 34) / 24))
-	local list = DK.ready(most)
-	DK.ready_shown = list
-	local cy = y + 30
-	for i, e in ipairs(list) do
-		p.cv:text(x + PAD, cy + 3, DR.fit(e.name, "body", w - 2 * PAD - 62), "body", COL.text)
-		p.button(n, "home_do_" .. i, "Do It", x + w - PAD - 52, cy, 52, 20)
-		cy = cy + 24
-	end
-	if #list == 0 then
-		p.cv:text(x + PAD, cy + 3, DR.fit("No dailies ready that Big Brother does by itself", "body", w - 2 * PAD), "body", COL.dim)
-	end
-end
-function DK.time_panel(p, x, y, w, h)
-	panel(p, x, y, w, h, "WHERE THE TIME WENT")
-	local rows, all = RL.time_rows()
-	local bx, bw = x + PAD, w - 2 * PAD
-	if all < 1 then
-		p.cv:text(bx, y + 33, DR.fit("Nothing yet: it counts while you hunt or a job runs", "body", bw), "body", COL.dim)
-		return
-	end
-	local cx = bx
-	for _, r in ipairs(rows) do
-		local rw = bw * r[2] / all
-		p.cv:rect(cx, y + 32, math.max(1, rw - 2), 22, DK.ACT[r[3]])
-		cx = cx + rw
-	end
-	local two = w >= 330
-	for i, r in ipairs(rows) do
-		local col, line = two and (i - 1) % 2 or 0, two and math.floor((i - 1) / 2) or i - 1
-		local lx, ly = bx + col * bw / 2, y + 62 + line * 20
-		if ly + 18 <= y + h then
-			p.cv:rect(lx, ly + 3, 9, 9, DK.ACT[r[3]])
-			p.cv:text(lx + 15, ly, DR.fit(r[1] .. "  " .. P.time(r[2]), "body", (two and bw / 2 or bw) - 20), "body", COL.text)
-		end
-	end
-end
 
-local function home(p, n, x, y, w, h)
-	local L = plan(w)
-	local v, t, xp = DK.v, C.tank or {}, P.xp
-	local cy = y
-	-- What it's doing, and the buttons.
-	local buttons = top_buttons()
-	p.cv:rect(x, cy + 11, 10, 10, v.color or COL.dim)
-	local room = L.one and w - width_of(buttons) - 34 or w - 20
-	p.cv:text(x + 18, cy + 6, DR.fit(v.head or "Waiting for Tank", "head", room), "head", COL.text)
-	if L.one then
-		flow(p, n, buttons, x + w - width_of(buttons), cy + 2, w, 28, 6)
+local LAY = {}
+-- D: every button in one column at the left, grouped by what it's for; the rest read from top to bottom.
+LAY["Button rail"] = function(p, n, x, y, w)
+	local side = w >= 620
+	local rw = 176
+	local cy, rail = y, 0
+	local groups = { { "PLAY", play_buttons(), 30 }, { "TAKE CARE OF ME", DK.CARE, 26 }, { "OPEN", DK.OPEN, 24 } }
+	if side then
+		for g, a in ipairs(groups) do
+			cy = section(p, x, cy, a[1])
+			for i, b in ipairs(a[2]) do
+				local h = g == 1 and i == 1 and 36 or a[3]
+				p.button(n, b[1], b[2], x, cy, rw, h, b[3])
+				cy = cy + h + 5
+			end
+			cy = cy + 9
+		end
+		rail = cy - y
+		p.cv:rect(x + rw + 14, y, 1, rail - 12, COL.line)
+		x, w, cy = x + rw + 30, w - rw - 30, y
 	else
-		flow(p, n, buttons, x, cy + 38, w, 28, 6)
-	end
-	cy = cy + L.head + G
-	-- The vitals.
-	local vw = (w - 2 * G) / 3
-	for i, a in ipairs({ { "health", "Health", COL.health }, { "stamina", "Stamina", COL.stamina }, { "mana", "Mana", COL.mana } }) do
-		local m = game.player[a[1]] or {}
-		local bx = x + (i - 1) * (vw + G)
-		bar(p, bx, cy, vw, 20, (m.max or 0) > 0 and (m.current or 0) / m.max or 0, a[3])
-		p.cv:text_center(bx + vw / 2, cy + 2, string.format("%s %d / %d", a[2], m.current or 0, m.max or 0), "bold", WHITE)
-	end
-	cy = cy + 20 + G
-	-- The figures.
-	local tw = (w - (L.tiles - 1) * G) / L.tiles
-	local track = P.view()
-	local hour = {}
-	for _, r in ipairs(RL.track) do
-		if r.t >= os.time() - 3600 then
-			hour[#hour + 1] = r
+		for _, a in ipairs(groups) do
+			cy = flow(p, n, a[2], x, cy, w, 26, 6) + 8
 		end
 	end
-	local SE = require("session")
-	local level = tonumber(xp.level or game.player.level)
+	cy = headline(p, x, cy, w)
+	cy = vitals(p, x, cy, w) + 18
+	-- Four figures, no boxes.
+	local across = w >= 560 and 4 or 2
+	local cw = (w - (across - 1) * 20) / across
+	local next_in, level = next_words()
 	local share = DK.level_share()
 	local kept = RL.kept[#RL.kept]
-	local kills_hour = #hour > 0 and hour or {}
-	local per = 0
-	for i = math.max(1, #kills_hour - 4), #kills_hour do
-		per = per + kills_hour[i].k / math.min(5, #kills_hour)
-	end
-	local tiles = {
-		{ "XP an hour", P.round(xp.rate or 0), track.best and string.format("Best %s at %s", P.round(track.best.v), P.clock(track.best.t)) or "Measuring", thin(track.points, "v", 40), COL.green },
-		{ "Next level", xp.seconds and P.time(xp.seconds) or "--", string.format("Level %s", tostring(level or "?")) .. (share and string.format(", %d%% there", math.floor(share * 100))
-			or xp.to_level and (", " .. P.round(xp.to_level) .. " XP to go") or ""), nil, COL.amber, share },
-		{ "Kills an hour", P.round(per), string.format("%d this session, %d %s", SE.all.kills, SE.deaths, SE.deaths == 1 and "death" or "deaths"), thin(hour, "k", 40), COL.red },
-		{ "Kept loot", tostring(SE.kept or 0), kept and ("Last: " .. kept.name) or "Nothing kept yet", nil, BLUE },
+	local secs = math.max(1, os.time() - RL.since)
+	local figures = {
+		{ "XP an hour", P.round(P.xp.rate or 0), nil, rate_line() },
+		{ "Next level", next_in, level .. (share and string.format(", %d%% there", math.floor(share * 100)) or "") },
+		{ "Kills", P.round(RL.kills), secs > 120 and P.round(RL.kills * 3600 / secs) .. " an hour" or "since " .. P.clock(RL.since) },
+		{ "Kept", tostring(RL.took), kept and "Last: " .. kept.name or "Nothing yet" },
 	}
-	for i, a in ipairs(tiles) do
-		local col, line = (i - 1) % L.tiles, math.floor((i - 1) / L.tiles)
-		tile(p, math.floor(x + col * (tw + G)), cy + line * (L.tile_h + G), math.floor(tw), L.tile_h, a[1], a[2], a[3], a[4], a[5], a[6])
+	for i, f in ipairs(figures) do
+		local fx, fy = math.floor(x + (i - 1) % across * (cw + 20)), cy + math.floor((i - 1) / across) * 74
+		p.cv:text(fx, fy, f[1], "body", COL.dim)
+		p.cv:text(fx, fy + 15, f[2], "figure", COL.text)
+		if f[4] ~= nil then
+			spark(p, f[4], fx, fy + 44, math.min(cw, 150), 18, COL.green)
+		else
+			p.cv:text(fx, fy + 45, DR.fit(f[3], "body", cw), "body", COL.dim)
+		end
 	end
-	cy = cy + (4 / L.tiles) * (L.tile_h + G)
-	-- The graph, what's going on; then the three below, and the tools. What's over goes to the graph first.
-	local over = math.max(0, h - L.least)
-	local more = L.three and math.min(72, math.floor(over * 0.35)) or 0
-	local gh, lh = L.graph_h + over - more, L.low_h + more
-	local gw = L.side and math.floor(w * 0.66) or w
-	panel(p, x, cy, gw, gh, "XP AN HOUR")
-	p.button(n, "xp_reset", "Reset", x + gw - PAD - 52, cy + 6, 52, 20, { tip = "Starts the XP figures and the graph again" })
-	spans(p, n, x + gw - PAD - 58, cy + 6)
-	local g = p.node(n, "xp_chart", "chart")
-	local view = graph_view()
-	if #view.points < 2 then
-		p.cv:text_center(x + gw / 2, cy + gh / 2 - 8, view.none, "body", COL.dim)
-	else
-		p.timeline(g, view, x + 2, cy + 32, gw - 6, gh - 36)
+	cy = cy + (4 / across) * 74 + 8
+	cy = section(p, x, cy, "WHAT BIG BROTHER IS DOING")
+	for _, s in ipairs(DK.status()) do
+		cy = line(p, n, x, cy, w, s[3], s[1], s[2], s[4], s[5])
 	end
-	local nx, ny, nw = x + gw + G, cy, w - gw - G
-	if not L.side then
-		nx, ny, nw = x, cy + gh + G, w
+	cy = loop_lines(p, n, x, cy, w)
+	return math.max(rail, cy - y)
+end
+
+-- E: a card for each thing, its buttons under it.
+LAY["Cards"] = function(p, n, x, y, w)
+	local R, F = require("restock"), require("fellow")
+	local cy = headline(p, x, y, w - 110)
+	p.button(n, "cancel_all", "Cancel All", x + w - 100, y - 3, 100, 26)
+	cy = vitals(p, x, cy, w) + 14
+	local play, t = play_buttons(), C.tank or {}
+	local s = {}
+	for _, r in ipairs(DK.status()) do
+		s[r[1]] = r
 	end
-	panel(p, nx, ny, nw, L.side and gh or L.now_h, "RIGHT NOW")
-	for i, r in ipairs(DK.now_rows()) do
-		local ry = ny + 32 + (i - 1) * 20
-		p.cv:rect(nx + PAD, ry + 4, 7, 7, r[3])
-		p.cv:text(nx + PAD + 14, ry, r[1], "body", COL.dim)
-		p.cv:text(nx + PAD + 112, ry, DR.fit(r[2], "body", nw - 2 * PAD - 112), "body", COL.text)
+	local sup, low = DK.supply_words()
+	local daily, ready, worth, soon = DK.daily_words()
+	local fs = game.player.fellowship
+	local body, lying = DK.body_words()
+	local free = DK.free
+	local cards = {
+		{ "Hunting", DK.v.color or GREY, t.running and tostring(t.state or "Hunting") or "Stopped", t.target and "Target: " .. tostring(t.target) or t.why_not and tostring(t.why_not) or "", { play[1], play[2] } },
+		{ "Buffs", COL.green, string.match(s.Buffs[2], "^(%d+ up, %d+ off)") or s.Buffs[2], string.match(s.Buffs[2], "^%d+ up, %d+ off,%s*(.+)$") or "", { { "buff_full", "Full Buff" }, { "buff_refresh", "Refresh" } } },
+		{ "Supplies", low and COL.amber or COL.green, C.job == "resupplying" and "On a supply trip" or low and "Running low" or "All stocked", low and sup or bare(R.status, "Restock"), { { "restock_now", "Resupply" }, { "go_restock", "Edit List" } } },
+		{ "Loot", s.Loot[3], tostring(DK.v.loot or "?"), (free and free .. " pack slots free, " or "") .. RL.took .. " kept", { { "go_loot", "Profiles" }, { "sifter_home", "Loot Sifter" } } },
+		{ "Fellowship", fs ~= nil and COL.green or GREY, fs ~= nil and tostring(fs.name) or "Not in one", fs ~= nil and #(fs.members or {}) .. (#(fs.members or {}) == 1 and " member" or " members") or bare(F.status, "Fellowship"), { { "fellow_now", "LFG" } } },
+		{ "Bank", COL.green, C.S.bank_auto and "Deposits by itself" or "Only when you press", bare(R.bank_status, "Bank"), { { "bank_deposit", "Deposit" } } },
+		{ "Dailies", ready > 0 and BLUE or GREY, daily, ready > 0 and worth or soon or "", { { "lazy_all", s.Dailies[5] }, { "w_conquest", "Pick One" } } },
+		{ "Your body", lying and COL.amber or GREY, body, lying and where_body() or "", { { "body_go2", "Recover Body" } } },
+	}
+	local across = w >= 860 and 4 or w >= 500 and 2 or 1
+	local cw, ch = math.floor((w - (across - 1) * G) / across), 112
+	for i, a in ipairs(cards) do
+		local bx, by = x + (i - 1) % across * (cw + G), cy + math.floor((i - 1) / across) * (ch + G)
+		panel(p, bx, by, cw, ch)
+		p.cv:rect(bx + PAD, by + 13, 7, 7, a[2])
+		p.cv:text(bx + PAD + 14, by + 8, a[1], "body", COL.dim)
+		p.cv:text(bx + PAD, by + 28, DR.fit(a[3], "head", cw - 2 * PAD), "head", COL.text)
+		p.cv:text(bx + PAD, by + 52, DR.fit(a[4], "body", cw - 2 * PAD), "body", COL.dim)
+		flow(p, n, a[5], bx + PAD, by + ch - 34, cw - 2 * PAD, 24, 6)
 	end
-	cy = cy + gh + G + (L.side and 0 or L.now_h + G)
-	local lw = L.three and math.floor((w - 2 * G) / 3) or w
-	local function spot(i)
-		return L.three and x + (i - 1) * (lw + G) or x, L.three and cy or cy + (i - 1) * (lh + G)
+	cy = cy + math.ceil(#cards / across) * (ch + G)
+	-- The loops, when there are any, and the run in one line.
+	cy = loop_lines(p, n, x, cy, w) + 8
+	local next_in, level = next_words()
+	local words = { { "XP an hour", P.round(P.xp.rate or 0) }, { level .. ", next in", next_in }, { "Kills", P.round(RL.kills) }, { "Deaths", tostring(RL.deaths) } }
+	local cx = x
+	for _, a in ipairs(words) do
+		local a1, a2 = DR.measure(a[1], "body"), DR.measure(a[2], "bold")
+		if cx > x and cx + a1 + a2 + 6 > x + w then
+			break
+		end
+		p.cv:text(cx, cy + 2, a[1], "body", COL.dim)
+		p.cv:text(cx + a1 + 6, cy + 2, a[2], "bold", COL.text)
+		cx = cx + a1 + a2 + 30
 	end
-	local a, b = spot(1)
-	DK.supply_panel(p, a, b, lw, lh)
-	a, b = spot(2)
-	DK.ready_panel(p, n, a, b, lw, lh)
-	a, b = spot(3)
-	DK.time_panel(p, a, b, lw, lh)
-	cy = cy + (L.three and lh or 3 * lh + 2 * G) + G
-	flow(p, n, DK.TOOLS, x, cy, w, 24, 6)
+	if x + w - cx > 120 then
+		spark(p, rate_line(), cx, cy, math.min(150, x + w - cx), 20, COL.green)
+	end
+	cy = cy + 30
+	return flow(p, n, DK.OPEN, x, cy, w, 24, 6) - y
+end
+
+-- F: the boxes Home always had, in two columns, the buttons first.
+LAY["Classic"] = function(p, n, x, y, w)
+	local cy = headline(p, x, y, w)
+	cy = vitals(p, x, cy, w) + 14
+	local two = w >= 740
+	local cw = two and math.floor((w - G) / 2) or w
+	local inner = cw - 2 * PAD
+	local quick = {}
+	for _, b in ipairs(play_buttons()) do
+		quick[#quick + 1] = b
+	end
+	for _, b in ipairs(DK.CARE) do
+		quick[#quick + 1] = b
+	end
+	for _, b in ipairs({ { "buff_refresh", "Refresh Buffs" }, { "go_loot", "Loot Profiles" }, { "sifter_home", "Loot Sifter" } }) do
+		quick[#quick + 1] = b
+	end
+	local ly, ry = cy, cy
+	-- Left: the buttons, and what's going on.
+	local h = flow(nil, nil, quick, 0, 0, inner, 28, 6) + 32 + PAD
+	panel(p, x, ly, cw, h, "QUICK ACTIONS")
+	flow(p, n, quick, x + PAD, ly + 30, inner, 28, 6)
+	ly = ly + h + G
+	local rows = DK.status()
+	h = 32 + #rows * 31 + #DK.loops(4) * 31 + 4
+	panel(p, x, ly, cw, h, "WHAT BIG BROTHER IS DOING")
+	local ty = ly + 28
+	for _, s in ipairs(rows) do
+		ty = line(p, n, x + PAD, ty, inner, s[3], s[1], s[2], s[4], s[5])
+	end
+	loop_lines(p, n, x + PAD, ty, inner)
+	ly = ly + h
+	-- Right: the session, and the supplies.
+	local rx = two and x + cw + G or x
+	ry = two and ry or ly + G
+	local open = { { "report_open", "Session Report", { on = true } }, { "ses_open", "Combat and Earnings" }, { "vt_open", "Timers" }, { "bd_open", "Server Lists" }, { "open_portable", "Lil Brother" }, { "update_check", "Check for Updates" } }
+	local bh = flow(nil, nil, open, 0, 0, inner, 24, 6)
+	h = 170 + bh + PAD
+	panel(p, rx, ry, cw, h, "THIS SESSION")
+	local next_in, level = next_words()
+	local rate = P.round(P.xp.rate or 0)
+	p.cv:text(rx + PAD, ry + 28, rate, "figure", COL.text)
+	local fw = DR.measure(rate, "figure")
+	p.cv:text(rx + PAD + fw + 8, ry + 37, "XP an hour", "body", COL.dim)
+	p.cv:text(rx + PAD, ry + 60, level .. ", next in " .. next_in, "body", COL.dim)
+	local room = inner - fw - 100
+	if room > 60 then
+		spark(p, rate_line(), rx + cw - PAD - math.min(190, room), ry + 30, math.min(190, room), 42, COL.green)
+	end
+	local acts, all = RL.time_rows()
+	table.sort(acts, function(a, b) return a[2] > b[2] end)
+	local spent = {}
+	for i = 1, math.min(3, #acts) do
+		spent[i] = string.format("%s %d%%", acts[i][1], math.floor(acts[i][2] * 100 / math.max(1, all) + 0.5))
+	end
+	local kept = RL.kept[#RL.kept]
+	for i, a in ipairs({ { "Kills", string.format("%d, %d %s", RL.kills, RL.deaths, RL.deaths == 1 and "death" or "deaths") }, { "Kept", RL.took .. (kept and ", last a " .. kept.name or "") },
+		{ "Time", #spent > 0 and table.concat(spent, ", ") or "Counts while you hunt" }, { "Since", P.clock(RL.since) } }) do
+		p.cv:text(rx + PAD, ry + 64 + i * 20, a[1], "body", COL.dim)
+		p.cv:text(rx + PAD + 76, ry + 64 + i * 20, DR.fit(a[2], "body", inner - 76), "body", COL.text)
+	end
+	flow(p, n, open, rx + PAD, ry + 170, inner, 24, 6)
+	ry = ry + h + G
+	local most = 6
+	h = 34 + math.max(1, math.min(most, #DK.supplies() + 1)) * 24 + 4
+	DK.supply_panel(p, rx, ry, cw, h)
+	ry = ry + h
+	return math.max(ly, ry) - y
+end
+
+-- The height each came to when last drawn, at that width (the page scrolls by it).
+local tall = {}
+local function home(p, n, x, y, w, h)
+	local l = DK.layout()
+	local key = l .. math.floor(w)
+	local came = math.ceil(LAY[l](p, n, x, y + 4, math.min(w, DK.WIDEST))) + 10
+	if tall[l] ~= came then
+		tall[l] = came
+		DK.again = true
+	end
+	tall[key] = came
 end
 
 -- The Session Report ------------------------------------------------------------------------------------------
@@ -395,7 +525,7 @@ local function report(p, n, x, y, w, h)
 	local bw = width_of(buttons)
 	p.cv:text(x, y + 2, DR.fit(string.format("%s XP earned since %s", P.short(all), P.clock(RL.since)), "head", w - bw - 20), "head", COL.text)
 	p.cv:text(x, y + 26, DR.fit(string.format("%s, %s an hour. Level %s. %d kills, %d %s, %d kept.", P.time(secs), P.short(all * 3600 / secs), tostring(game.player.level or "?"),
-		SE.all.kills, SE.deaths, SE.deaths == 1 and "death" or "deaths", SE.kept or 0), "body", w - bw - 20), "body", COL.dim)
+		RL.kills, RL.deaths, RL.deaths == 1 and "death" or "deaths", RL.took), "body", w - bw - 20), "body", COL.dim)
 	flow(p, n, buttons, x + w - bw, y + 6, bw + 10, 26, 6)
 	local cy = y + RW.head
 	local three = w >= 760
@@ -476,6 +606,29 @@ local function report(p, n, x, y, w, h)
 				clear = tx + tw + 14
 			end
 		end
+		-- The minute pointed at: when, and each figure then.
+		local g = p.node(n, "xp_chart", "chart")
+		for i, q in ipairs(v.points) do
+			local a = v.points[i - 1] and (px(v.points[i - 1].t) + px(q.t)) / 2 or px(q.t) - 6
+			local z = v.points[i + 1] and (px(v.points[i + 1].t) + px(q.t)) / 2 or px(q.t) + 6
+			p.hit(a, top, math.max(1, z - a), room, g, "point", i)
+			if p.hover(g, "point", i) then
+				local near = nil
+				for _, r in ipairs(runs) do
+					if near == nil or math.abs(r.t - q.t) < math.abs(near.t - q.t) then
+						near = r
+					end
+				end
+				local words = string.format("%s   %s an hour%s", v.clock(q.t), P.round(q.v), near and string.format("   %s kills an hour   mana %d%%", P.round(near.k), near.m) or "")
+				local tw = DR.measure(words, "body") + 14
+				local hx = math.floor(px(q.t))
+				local bx = hx + 8 + tw > left + gw and hx - 8 - tw or hx + 8
+				p.cv:rect(hx, top, 1, room - 4, COL.text)
+				p.cv:rect(bx, top + 4, tw, 22, { 9, 12, 16, 245 })
+				p.cv:outline(bx, top + 4, tw, 22, COL.line_hi)
+				p.cv:text(bx + 7, top + 7, words, "body", COL.text)
+			end
+		end
 	end
 	cy = cy + gh + G
 	local lw = three and math.floor((w - 2 * G) / 3) or w
@@ -525,8 +678,8 @@ end
 
 local BU = require("bbui")
 BU.PAINT.home_deck = home
-BU.HIDE_EMPTY.search_results = true
-BU.PAINT_H.home_deck = function(w) return plan(w).least end
+BU.HIDE_EMPTY.search_results, BU.HIDE_EMPTY.home_update = true, true
+BU.PAINT_H.home_deck = function() return tall[DK.layout()] or 620 end
 BU.PAINT.report_deck = report
 BU.PAINT_H.report_deck = function(w) return RW.head + 300 + G + (w >= 760 and RW.low or 3 * RW.low + 2 * G) end
 
@@ -551,10 +704,10 @@ function DK.clicked(e)
 	elseif e.id == "rep_reset" then
 		RL.reset()
 		RL.save()
-	elseif string.find(tostring(e.id), "^home_do_%d+$") then
-		local d = (DK.ready_shown or {})[tonumber(string.match(e.id, "%d+"))]
-		if d ~= nil then
-			DK.do_daily(d)
+	elseif string.find(tostring(e.id), "^home_loop_%d+$") then
+		local l = (DK.loops_shown or {})[tonumber(string.match(e.id, "%d+"))]
+		if l ~= nil then
+			DK.run_loop(l.lp)
 		end
 	else
 		return false
@@ -562,14 +715,37 @@ function DK.clicked(e)
 	DK.stamp(true)
 	return true
 end
-function DK.do_daily(e)
-	local Q, Z = require("quests"), require("lazy")
-	if Z.on or C.job ~= nil or require("qscript").running ~= nil then
-		C.say("Big Brother is busy with %s: Cancel All first.", tostring(C.job or require("qscript").running or Z.name()))
+function DK.run_loop(lp)
+	local L = require("loops")
+	if L.running ~= nil then
+		if L.running == lp.name then
+			return L.stop()
+		end
+		C.say("Loops: %s is running; stop it first.", tostring(L.running))
 		return
 	end
-	Q.chosen = e.key
-	Z.start(Q, Q.chosen_entry() or e)
+	local no = L.busy()
+	if no ~= nil then
+		C.say("Loops: %s can't run now: %s.", lp.name, no)
+		return
+	end
+	lp.paused = nil
+	L.running = lp.name
+	local was = C.tank.mode
+	C.spawn("loop", function() L.run(lp, nil, was, nil) end)
+end
+-- The layout chosen, from Home or from Settings.
+function DK.change(e)
+	if e.id ~= "home_layout" and e.id ~= "home_layout2" then
+		return false
+	end
+	C.S.home_layout = tostring(e.value)
+	C.save()
+	for _, id in ipairs({ "home_layout", "home_layout2" }) do
+		pcall(function() C.WINS.main:get(id).value = DK.layout() end)
+	end
+	DK.stamp(true)
+	return true
 end
 function DK.closed(e)
 	if e.window == "report" then
@@ -595,6 +771,10 @@ end
 function DK.tick()
 	if os.clock() - (last or -100) >= 1 then
 		last = os.clock()
+		DK.stamp(true)
+	elseif DK.again then
+		-- (Its height was another than thought: the page drawn again by it.)
+		DK.again = nil
 		DK.stamp(true)
 	end
 end

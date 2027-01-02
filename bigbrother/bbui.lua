@@ -199,7 +199,7 @@ BU.PAINT, BU.PAINT_H = {}, {}
 -- (Lists that aren't there while they have nothing to show, by id, on a page with a painted part.)
 BU.HIDE_EMPTY = {}
 local function gone(n)
-	return n.kind == "list" and BU.HIDE_EMPTY[n.id or ""] == true and #(n.rows or {}) == 0
+	return BU.HIDE_EMPTY[n.id or ""] == true and (n.kind == "list" and #(n.rows or {}) == 0 or n.kind == "label" and not has_text(n.text))
 end
 -- The width a page of the window being drawn has.
 local function page_w()

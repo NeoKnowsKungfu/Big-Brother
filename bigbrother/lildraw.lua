@@ -138,14 +138,14 @@ end
 -- great for Lil Brother".) Answers how far down it went.
 LD.BARS_H = 74
 local function glance(x, y, w)
-	local P, RL, SE = require("progress"), require("runlog"), require("session")
+	local P, RL = require("progress"), require("runlog")
 	local xp = P.xp or {}
 	local rate = P.round(xp.rate or 0)
 	y = y + 4
 	text(x, y, "XP AN HOUR", "title", COL.dim, 0.8)
 	text(x, y + 12, rate, "huge", COL.text)
 	-- The rest of the figures: beside it, or under it where it's narrow.
-	local list = { { "Next level", xp.seconds and P.time(xp.seconds) or "--" }, { "Kills", P.round(SE.all.kills) }, { "Kept", tostring(SE.kept or 0) }, { "Deaths", tostring(SE.deaths) } }
+	local list = { { "Next level", xp.seconds and P.time(xp.seconds) or "--" }, { "Kills", P.round(RL.kills) }, { "Kept", tostring(RL.took) }, { "Deaths", tostring(RL.deaths) } }
 	local cy = y + 12 + line_h("huge") + 2
 	local cw = 78
 	local beside = w >= LD.measure(rate, "huge") + 24 + #list * cw

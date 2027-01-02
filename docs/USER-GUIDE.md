@@ -89,20 +89,16 @@ Hide the tab under Settings > Extra Settings once you're set up.
   Brother asks GitHub whether a newer release is out.
   When one is, the top of the Home tab and the chat say so, with what to do: log out to the sign-in screen,
   **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
-- **Along the top:** what it's doing, and the main buttons: **Start/Stop Hunting**, **Start/Stop Monitor**, Full Buff, Resupply,
-  Recover Body and **Cancel All**. Under them, your health, stamina and mana.
-- **The four figures:** XP an hour, time to the next level (and how far through this one you are), kills an hour, and items
-  your loot profile kept.
-- **XP an hour:** a point a minute, over the last hour, 4 hours or 12 hours (**1h**, **4h**, **12h**). Its scale is up the side
-  and the time of day along the foot; the dashed line is your average. Levels, deaths and supply trips are marked where they
-  happened. Point at it to read any minute. **Reset** starts it over.
-- **Right now:** loot profile, supplies, bank, fellowship, buffing others, and the next daily to come off its timer.
-- **Supplies:** your packs, and each thing you restock against its target, those running low first.
-- **Ready to do:** dailies off their timers that Big Brother does by itself. **Do It** runs one.
-- **Where the time went:** fighting, looting, travel, buffs and healing, or waiting for monsters.
-- **Along the foot:** **Session Report**, Combat and Earnings, Timers, Server Lists, Loot Sifter, Loot Profiles, LFG, Refresh
-  Buffs, Lil Brother and Check for Updates.
-- **Session Report** opens a window of its own: XP, kills and mana on one timeline with what happened marked on it, XP by
+- **Layout** (at the top of Home, or Settings > Extra Settings, **Home screen layout**) sets Home out your way. Each has the same
+  buttons and figures:
+  - **Button rail:** every main button in one column down the left, grouped as Play, Take care of me and Open. Beside it: your
+    bars, XP, next level, kills and items kept, then what's going on, line by line.
+  - **Cards:** a card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it.
+  - **Classic:** boxes in two columns: Quick actions, What Big Brother is doing, This session and Supplies.
+- **What's going on:** buffs, supplies, loot profile and pack space, bank, fellowship, and how many dailies are ready (**Do All
+  Ready** runs those Big Brother does by itself). Your own loops are under them, those ready first; **Run** starts one.
+- **Session Report** opens a window of its own: XP, kills and mana on one timeline (the last 1, 4 or
+  12 hours) with what happened marked on it; point at any minute to read it. Then XP by
   place, the loot kept lately and a list of what happened. **Start Over** begins it again. It carries on through a reload or
   a relog within half an hour. Items kept are listed when Tank hunts; RynthAI doesn't tell which it kept.
 - With Big Brother's own look turned off, Home is the plainer page of buttons and lines it used to be.

@@ -15,6 +15,10 @@ function RL.reset()
 	RL.places = {}           -- name -> { xp, secs }
 	RL.kept = {}             -- { t, name, why }, the newest last
 	RL.since = os.time()
+	-- (Counted from the report's own start, not the Session window's: that one goes on over every quick relog, for days. 2 Jan
+	-- 01:59: "1191 this session, 42 deaths", seven minutes in.)
+	RL.kills, RL.deaths, RL.took = 0, 0, 0
+	RL.seen_kills, RL.seen_kept = nil, nil
 	RL.kills0, RL.minute, RL.level, RL.best = nil, 0, nil, nil
 	RL.xp0, RL.died, RL.job = nil, C.died_at, nil
 	RL.changed = true
@@ -45,7 +49,7 @@ function RL.save()
 		out[i] = string.format("%d,%.0f,%.0f,%d,%d", r.t, p and p.v or -1, p and p.xp or 0, r.k or 0, r.m or 0)
 	end
 	pcall(function()
-		store.character.bigbrother_runlog = { at = os.time(), since = RL.since, track = table.concat(out, ";"), acts = RL.acts, events = RL.events, places = RL.places, kept = RL.kept }
+		store.character.bigbrother_runlog = { at = os.time(), since = RL.since, track = table.concat(out, ";"), acts = RL.acts, events = RL.events, places = RL.places, kept = RL.kept, kills = RL.kills, deaths = RL.deaths, took = RL.took }
 	end)
 	RL.saved = os.clock()
 end
@@ -60,6 +64,7 @@ function RL.load()
 			RL[k] = s[k]
 		end
 	end
+	RL.kills, RL.deaths, RL.took = tonumber(s.kills) or 0, tonumber(s.deaths) or 0, tonumber(s.took) or 0
 	local track, xp = {}, {}
 	for t, v, all, k, m in string.gmatch(tostring(s.track or ""), "(%d+),(%-?%d+),(%d+),(%d+),(%d+)") do
 		C.breathe(0.5)
@@ -159,6 +164,7 @@ function RL.tick()
 	if C.died_at ~= RL.died then
 		RL.died = C.died_at
 		if C.died_at ~= nil then
+			RL.deaths = RL.deaths + 1
 			RL.event("death", "Died")
 		end
 	end
@@ -168,6 +174,10 @@ function RL.tick()
 		end
 		RL.job = C.job
 	end
+	local kills, kept = SE.all.kills, SE.kept or 0
+	RL.kills = RL.kills + (RL.seen_kills ~= nil and math.max(0, kills - RL.seen_kills) or 0)
+	RL.took = RL.took + (RL.seen_kept ~= nil and math.max(0, kept - RL.seen_kept) or 0)
+	RL.seen_kills, RL.seen_kept = kills, kept
 	-- What the loot profile kept (Tank tells the last few of them).
 	local t = C.tank
 	for _, k in ipairs(t ~= nil and type(t.kept_last) == "table" and t.kept_last or {}) do

@@ -342,8 +342,9 @@ local PAGES = {
 		-- (Painted by Big Brother, deck.lua; what follows is for Pyreal's own look.)
 		require("deck")
 		return {
-			ui.row{ ui.label{ id = "home_update", text = "", color = WARN, grow = 1 },
-				ui.input{ id = "search_q", text = "Find a setting", value = "", placeholder = "debug, vendor, lifestone...", width = 34 } },
+			ui.row{ ui.input{ id = "search_q", text = "Find a setting", value = "", placeholder = "debug, vendor, lifestone...", width = 32 },
+				ui.choice{ id = "home_layout", text = "Layout", options = require("deck").LAYOUTS, value = require("deck").layout() } },
+			ui.label{ id = "home_update", text = "", color = WARN },
 			ui.list{ id = "search_results", columns = { { title = "Setting or button (click one to go there)", grow = 3 }, { title = "Where", grow = 2 } }, rows = {}, height = 6 },
 			ui.chart{ id = "home_deck", width = 620, height = 170, style = "line", min = 0, series = { { values = { 0, 0 }, color = GOOD, label = "XP" } } } }
 	end return {
@@ -940,6 +941,8 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
+			ui.row{ ui.choice{ id = "home_layout2", text = "Home screen layout", options = require("deck").LAYOUTS, value = require("deck").layout() },
+				ui.label{ text = "How the Home tab is set out, in Big Brother's own look: the same buttons and figures in each. Home has this choice at its top too.", color = DIM, grow = 1 } },
 			ui.row{ ui.choice{ id = "bb_color", text = "Big Brother's colour", options = require("draw").THEME_NAMES, value = C.S.bb_color or "Blue" },
 				ui.label{ text = "What's live, selected and outlined in Big Brother's own look (with it off, Pyreal's windows use Pyreal's colours)", color = DIM, grow = 1 } },
 			ui.row{ ui.toggle{ id = "telemetry", text = "Keep telemetry: what Big Brother does and how it goes, the last 8 days, in its data folder (nothing said in chat)", value = C.S.telemetry ~= false, grow = 1 },

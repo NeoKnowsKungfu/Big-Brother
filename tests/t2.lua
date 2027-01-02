@@ -3485,10 +3485,9 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  local v=P.view();ok(#v.points>=60 and #v.points<=62 and v.best.v>3.5e9 and v.average>1.5e9,"graph: the last hour of it: "..#v.points.." "..P.round(v.average));local tk=v.ticks(9);ok(#tk>=4 and #tk<=9 and tonumber(os.date("%M",tk[1]))%10==0 and tonumber(os.date("%S",tk[1]))==0,"graph: round times along its foot: "..#tk.." "..P.clock(tk[1]))
  ok(P.round(2e9)=="2B" and P.round(2.5e9)=="2.5B" and P.round(0)=="0" and P.round(5e8)=="500M","graph: figures short: "..P.round(5e8));local st=BUt.round_step(4.3e9,4);ok(st==2e9 and BUt.round_step(3.1e6,4)==1e6,"graph: round steps: "..st)
  C.S.xp_span="Last 4 hours";ok(#P.view().points==75,"graph: four hours: all of it");C.S.xp_span="Last hour";ok(P.graph_words():find("Best: %d") and P.graph_words():find("Since"),P.graph_words())
- local t0=mw.nodes.tabs.selected;tab_to(mw,"Home");pump(4);local hs;local function look() for _,h in ipairs(mw.hits or {}) do if h.what=="point" and h.extra==40 then hs=h end end end;look()
+ local t0=mw.nodes.tabs.selected;require("deck").open();pump(4);local gw=BUt.wins.report;local hs;local function look() for _,h in ipairs(gw.hits or {}) do if h.what=="point" and h.extra==40 then hs=h end end end;look()
  for _=1,30 do if hs then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1);look() end
- ok(hs~=nil,"graph: drawn, each minute to point at")
- if os.getenv("WINDUMP") and hs then table.remove(P.track);P.track[30].t=P.track[30].t;for _=1,20 do fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end;look();mw.hover=hs;BUt.redraw(mw);pump(1);dumpw(mw,os.getenv("WINDUMP").."/graph.bin");mw.hover=nil end
+ ok(hs~=nil,"graph: drawn, each minute to point at (the Session Report)");gw.hover=hs;BUt.redraw(gw);pump(1);if os.getenv("WINDUMP") then dumpw(gw,os.getenv("WINDUMP").."/hover.bin") end;gw.hover=nil;BUt.close(gw);pump(1)
  mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;tab_to(mw,mw.nodes.tabs.children[t0].title);pump(2);P.track,P.history,C.S.xp_span=ok_,ot,os_ end
  -- 2 Jan: the Home screen painted (deck.lua), the Session Report, and Lil Brother's At a Glance.
  do local RL,DK,P,SE,C=require("runlog"),require("deck"),require("progress"),require("session"),require("core")
@@ -3501,20 +3500,25 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  RL.kept={{t=now-900,name="Legendary Adept's Coat",why="Gear Builder: 2 cantrips you want"},{t=now-300,name="Mana Forge Key",why="Keys"}};SE.all.kills=1541;SE.kept=14
  DK.have={["Prismatic Taper"]=240,["Platinum Scarab"]=88,["Mana Scarab"]=71,["Pyreal Scarab"]=60,["Gold Scarab"]=95};DK.free,DK.cap=13,102
  tab_to(mw,"Home");pump(3)
- ok(hitof(mw,"hunt_toggle","button") and hitof(mw,"cancel_all","button") and hitof(mw,"restock_now","button"),"Home: painted, its buttons there to press")
- ok(hitof(mw,"search_results","row",1)==nil and mw.nodes.search_results.rows~=nil,"Home: the search's list shown only while it has something")
- C.S.win_pos=C.S.win_pos or {};local sizes={{1805,1020},{1100,760},{742,620},{520,700}};local osz=C.S.win_pos.main and {w=C.S.win_pos.main.w,h=C.S.win_pos.main.h,x=C.S.win_pos.main.x,y=C.S.win_pos.main.y}
- for i,s in ipairs(sizes) do C.S.win_pos.main={w=s[1],h=s[2],x=10,y=10};IM.screen=IM.screen;local os1=IMt.screen;IMt.screen={width=2560,height=1440,scale=1};BUt.redraw(mw);pump(2)
-  local x=IMt.wins[mw.num];ok(hitof(mw,"hunt_toggle","button")~=nil and x~=nil and not has("Big Brother's window main"),"Home: drawn at "..s[1].."x"..s[2])
-  if s[1]>=1100 then ok(hitof(mw,"report_open","button") and hitof(mw,"update_check","button"),"Home: all of it in sight at "..s[1].."x"..s[2]..", nothing to scroll") end
-  for _,h in ipairs(mw.hits) do if h.x<mw.rect[1]-1 or h.x+h.w>mw.rect[1]+mw.rect[3]+1 then ok(false,"Home: something past the edge at "..s[1]..": "..tostring(h.node and h.node.id)) end end
-  if os.getenv("WINDUMP") then dumpw(mw,os.getenv("WINDUMP").."/home-"..s[1]..".bin") end;IMt.screen=os1 end
- C.S.win_pos.main=osz;BUt.redraw(mw);pump(2)
- C.S.xp_span="Last hour";for _=1,40 do if hitof(mw,"xp_span_2","button") then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end
- if hitof(mw,"xp_span_2","button") then press(mw,hitof(mw,"xp_span_2","button"));pump(2) end;ok(C.S.xp_span=="Last 4 hours","Home: 4h pressed: four hours shown: "..tostring(C.S.xp_span));C.S.xp_span="Last hour"
- -- A daily from Ready to Do.
- local Zz,Qq=require("lazy"),require("quests");local ost,orq,did=Zz.start,Qq.chosen_entry,nil;Zz.start=function(_,e) did=e end;Qq.chosen_entry=function() return {key=Qq.chosen} end;DK.ready_shown={{key="test:one",name="One"}};local oj,ozn,oq=C.job,Zz.on,Qq.chosen;C.job=nil;Zz.on=false
- fire("ui.clicked",{window="main",id="home_do_1"});ok(did and did.key=="test:one","Home: Do It runs that daily");did=nil;C.job="resupplying";fire("ui.clicked",{window="main",id="home_do_1"});ok(did==nil,"Home: Do It waits while something else runs");C.job,Zz.on,Qq.chosen,Zz.start,Qq.chosen_entry=oj,ozn,oq,ost,orq
+ RL.kills,RL.deaths,RL.took=612,1,14;local Lp=require("loops");local oar,ocfg,obz,orl2=Lp.all_ready,Lp.cfg,Lp.busy,Lp.run
+ Lp.cfg=function() return {list={{name="Rynthid kill tasks",items={"a"}},{name="Kill tasks: four places",items={"a"}},{name="Coin run",items={"a"}}}} end;Lp.all_ready=function(l) if l.name=="Coin run" then return false,23,24,65000 end;return true,6,6,0 end
+ C.S.win_pos=C.S.win_pos or {};local osz=C.S.win_pos.main and {w=C.S.win_pos.main.w,h=C.S.win_pos.main.h,x=C.S.win_pos.main.x,y=C.S.win_pos.main.y}
+ ok(DK.layout()=="Button rail" and mw.nodes.home_layout~=nil and mw.nodes.home_layout2~=nil,"Home: the button rail to begin with; the layout chosen on Home and in Settings")
+ local os1=IMt.screen;IMt.screen={width=2560,height=1440,scale=1}
+ for _,l in ipairs(DK.LAYOUTS) do fire("ui.changed",{window="main",id="home_layout",value=l});pump(2);ok(C.S.home_layout==l and mw.nodes.home_layout.value==l and mw.nodes.home_layout2.value==l,"Home: "..l.." chosen, and both choices say so")
+  for _,s in ipairs({{2560,1018},{1100,760},{742,620},{460,700}}) do C.S.win_pos.main={w=s[1],h=s[2],x=10,y=10};mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;BUt.redraw(mw);DK.again=nil;BUt.redraw(mw);pump(1)
+   if s[1]==2560 then for _,id in ipairs({"hunt_toggle","monitor_toggle","cancel_all","buff_full","restock_now","body_go2","fellow_now","report_open","ses_open","vt_open","bd_open","sifter_home","go_loot","open_portable","update_check","lazy_all","home_loop_1"}) do ok(hitof(mw,id,"button")~=nil,"Home, "..l..": "..id.." there") end
+    for _,h in ipairs(mw.hits) do if h.what=="button" and h.x+h.w>mw.rect[1]+DK.WIDEST+30 then ok(false,"Home, "..l..": a button far off at the right: "..tostring(h.node.id)) end end end
+   for _,h in ipairs(mw.hits) do if h.x<mw.rect[1]-1 or h.x+h.w>mw.rect[1]+mw.rect[3]+1 then ok(false,"Home, "..l..": something past the edge at "..s[1]..": "..tostring(h.node and h.node.id)) end end
+   if os.getenv("WINDUMP") then dumpw(mw,os.getenv("WINDUMP").."/home-"..l:sub(1,4).."-"..s[1]..".bin") end end end
+ fire("ui.changed",{window="main",id="home_layout2",value="Button rail"});pump(1);ok(DK.layout()=="Button rail" and mw.nodes.home_layout.value=="Button rail","Home: chosen in Settings too");C.S.home_layout="No such";ok(DK.layout()=="Button rail","Home: a layout there isn't: the first");C.S.home_layout=nil
+ ok(hitof(mw,"search_results","row",1)==nil,"Home: the search's list shown only while it has something")
+ IMt.screen=os1;C.S.win_pos.main=osz;BUt.redraw(mw);pump(2)
+ -- A loop run from Home.
+ local ran,oj,or2=nil,C.job,Lp.running;Lp.run=function(lp) ran=lp.name end;Lp.busy=function() return nil end;Lp.running=nil;DK.loops_shown={{lp={name="Rynthid kill tasks"}}};fire("ui.clicked",{window="main",id="home_loop_1"});pump(1);ok(ran=="Rynthid kill tasks","Home: Run runs that loop")
+ Lp.running=nil;ran=nil;Lp.busy=function() return "busy with resupplying" end;fire("ui.clicked",{window="main",id="home_loop_1"});pump(1);ok(ran==nil and Lp.running==nil,"Home: not while something else runs");Lp.running,Lp.all_ready,Lp.cfg,Lp.busy,Lp.run=or2,oar,ocfg,obz,orl2
+ -- Kills and deaths counted from the report's own start, whatever the Session window's go back to.
+ do local k0,d0,sk=RL.kills,RL.deaths,SE.all.kills;RL.seen_kills=sk;SE.all.kills=sk+5;RL.tick();ok(RL.kills==k0+5,"report: five more kills: "..RL.kills-k0);local od=C.died_at;C.died_at=os.clock()+1;RL.tick();ok(RL.deaths==d0+1,"report: one death more");C.died_at=od;RL.died=od;RL.seen_kills=nil;SE.all.kills=9999;RL.tick();ok(RL.kills==k0+5,"report: the Session window's own, carried over for days, aren't added");SE.all.kills=sk;RL.seen_kills=sk end
  -- The Session Report.
  fire("ui.clicked",{window="main",id="report_open"});pump(3);local rw=BUt.wins.report;ok(rw and rw.open and hitof(rw,"rep_reset","button")~=nil,"Session Report: opens in a window of its own")
  if os.getenv("WINDUMP") and rw then local os1=IMt.screen;IMt.screen={width=2560,height=1440,scale=1};BUt.redraw(rw);pump(1);dumpw(rw,os.getenv("WINDUMP").."/report.bin");C.S.win_pos.report={w=600,h=900,x=5,y=5};BUt.redraw(rw);pump(1);dumpw(rw,os.getenv("WINDUMP").."/report-600.bin");C.S.win_pos.report=nil;IMt.screen=os1 end
