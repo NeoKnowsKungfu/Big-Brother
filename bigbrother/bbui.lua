@@ -67,6 +67,7 @@ local FILLS_ROW = { list = true, textbox = true, separator = true, row = true, c
 
 -- The natural width and height of a node, and its least width.
 local size
+local W             -- the window being drawn
 local function clamp_w(n, w, least)
 	if n.width ~= nil and not CONTAINER[n.kind] then
 		w = cells(n.width)
@@ -192,6 +193,21 @@ function BU.short(text)
 	end
 	return string.sub(text, 1, i - 1)
 end
+-- Pages Big Brother paints itself (deck.lua): BU.PAINT[a chart's id](pen, node, x, y, w, h), in all the width there is, and
+-- BU.PAINT_H[its id](width) the least height it does with.
+BU.PAINT, BU.PAINT_H = {}, {}
+-- (Lists that aren't there while they have nothing to show, by id, on a page with a painted part.)
+BU.HIDE_EMPTY = {}
+local function gone(n)
+	return BU.HIDE_EMPTY[n.id or ""] == true and (n.kind == "list" and #(n.rows or {}) == 0 or n.kind == "label" and not has_text(n.text))
+end
+-- The width a page of the window being drawn has.
+local function page_w()
+	local s = W ~= nil and W.spec or nil
+	local saved = W ~= nil and C.S.win_pos and C.S.win_pos[W.id] or nil
+	local ww = s ~= nil and s.resizable and saved and tonumber(saved.w) or s ~= nil and s.width and cells(s.width) or 742
+	return math.min(ww, IM.screen.width - 20) - 2 * BODY_PAD - SB - GAP
+end
 local raw_size
 function size(n)
 	if n._szp == pass then
@@ -205,6 +221,11 @@ end
 function raw_size(n)
 	local k = n.kind
 	local w, h, least
+	if gone(n) then
+		return 0, 0, 0
+	elseif k == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		return 160, BU.PAINT_H[n.id](page_w()), 160
+	end
 	if k == "label" then
 		local lines = 1
 		w = 0
@@ -326,6 +347,11 @@ BU.size = size
 
 -- Whether a node takes room down its column (a list or text box that grows, or a container holding one).
 local function grows_down(n)
+	if gone(n) then
+		return nil
+	elseif n.kind == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		return 1
+	end
 	if (n.kind == "list" or n.kind == "textbox") and (n.grow or 0) > 0 then
 		return n.grow
 	end
@@ -368,7 +394,6 @@ end
 
 -- ---------------------------------------------------------------- drawing a window
 local cv            -- the canvas being drawn into
-local W             -- the window being drawn
 local clips = {}
 local function push_clip(l, t, r, b)
 	local cur = clips[#clips]
@@ -656,7 +681,128 @@ local function draw_textbox(n, x, y, w, h)
 	n._shown = shown
 	hit(x, y, w - room, h, n, "textbox")
 end
+-- A figure over time, with its scale and the clock: what BU.CHARTS[its id]() answers, { t0, t1, points = { { t, v } },
+-- average, words(v), clock(t) }. The point under the pointer is read out. (2 Jan 00:24: "some sort of measurement on it like
+-- time stamps... and is there any way we can make graph look a bit better and easier to read?")
+BU.CHARTS = {}
+-- The step between the lines across: a round figure, `most` of them at most.
+function BU.round_step(top, most)
+	local raw = math.max(1, top) / most
+	local p = 10 ^ math.floor(math.log10(raw))
+	for _, m in ipairs({ 1, 2, 2.5, 5, 10 }) do
+		if m * p >= raw then
+			return m * p
+		end
+	end
+	return 10 * p
+end
+local function with_alpha(c, a)
+	return { c[1], c[2], c[3], a }
+end
+local function draw_timeline(n, v, x, y, w, h)
+	local c = DR.color(n.series and n.series[1] and n.series[1].color, COL.green)
+	local left, right, top, foot = x + 58, x + w - 14, y + 12, y + h - LINE - 6
+	local gw, gh = right - left, foot - top
+	local best = 0
+	for _, p in ipairs(v.points) do
+		best = math.max(best, p.v)
+	end
+	local step = BU.round_step(best, 4)
+	local high = math.max(step, math.ceil(best / step - 1e-9) * step)
+	local function px(t) return left + gw * math.max(0, math.min(1, (t - v.t0) / math.max(1, v.t1 - v.t0))) end
+	local function py(a) return foot - gh * a / high end
+	-- The figures up the side, a faint line across at each.
+	for a = 0, high + step / 2, step do
+		local ly = math.floor(py(a))
+		cv:rect(left, ly, gw, 1, a == 0 and COL.line_hi or with_alpha(COL.line, 130))
+		cv:text_right(left - 8, ly - LINE / 2, v.words(a), FONT, COL.dim)
+	end
+	-- The clock along the foot, at round times.
+	local room = 92
+	for _, t in ipairs(v.ticks(math.max(2, math.floor(gw / room)))) do
+		local tx = math.floor(px(t))
+		cv:rect(tx, top, 1, gh, with_alpha(COL.line, 90))
+		cv:rect(tx, foot, 1, 4, COL.line_hi)
+		local words = v.clock(t)
+		local tw = DR.measure(words, FONT)
+		cv:text(math.max(x + 2, math.min(x + w - tw - 4, tx - tw / 2)), foot + 5, words, FONT, COL.dim)
+	end
+	-- What happened, and when (v.marks: { t, words, color }): the words where there's room for them.
+	local clear = left
+	for _, m in ipairs(v.marks or {}) do
+		if m.t >= v.t0 and m.t <= v.t1 then
+			local mx = math.floor(px(m.t))
+			for dy = 0, gh - 1, 8 do
+				cv:rect(mx, top + dy, 1, math.min(3, gh - dy), m.color)
+			end
+			cv:rect(mx - 3, top - 3, 7, 7, m.color)
+			local mw = DR.measure(m.words, FONT)
+			if mx + 8 >= clear and mx + 8 + mw < right then
+				cv:text(mx + 8, top - 6, m.words, FONT, COL.text)
+				clear = mx + 16 + mw
+			end
+		end
+	end
+	-- The line, and the ground under it; broken where nothing was measured.
+	local fill = with_alpha(c, 46)
+	for i = 2, #v.points do
+		local a, b = v.points[i - 1], v.points[i]
+		if not b.gap then
+			local x0, x1, y0, y1 = px(a.t), px(b.t), py(a.v), py(b.v)
+			if x1 > x0 then
+				cv:slope(x0, x1, y0, y1, foot, foot, fill)
+				-- (As thick on a steep stretch as on a flat one.)
+				local th = math.min(14, 1.2 * math.sqrt(1 + ((y1 - y0) / (x1 - x0)) ^ 2))
+				cv:slope(x0, x1, y0 - th, y1 - th, y0 + th, y1 + th, c)
+			end
+		end
+	end
+	-- The average, in dashes.
+	if (v.average or 0) > 0 and v.average <= high then
+		local ay = math.floor(py(v.average))
+		for dx = 0, gw - 1, 12 do
+			cv:rect(left + dx, ay, math.min(6, gw - dx), 1, COL.amber)
+		end
+		local words = "average " .. v.words(v.average)
+		local ty = ay > top + LINE + 4 and ay - LINE - 3 or ay + 3
+		cv:rect(left + 3, ty, DR.measure(words, FONT) + 8, LINE, { 7, 10, 13, 215 })
+		cv:text(left + 7, ty, words, FONT, COL.amber)
+	end
+	local last = v.points[#v.points]
+	if last ~= nil then
+		cv:rect(px(last.t) - 3, py(last.v) - 3, 6, 6, c)
+	end
+	-- The one pointed at: when, and how much.
+	for i, p in ipairs(v.points) do
+		local a = v.points[i - 1] and (px(v.points[i - 1].t) + px(p.t)) / 2 or px(p.t) - 6
+		local b = v.points[i + 1] and (px(v.points[i + 1].t) + px(p.t)) / 2 or px(p.t) + 6
+		hit(a, top, math.max(1, b - a), gh, n, "point", i)
+		if is_hover(n, "point", i) then
+			local hx, hy = math.floor(px(p.t)), py(p.v)
+			cv:rect(hx, top, 1, gh, COL.text)
+			cv:rect(hx - 3, hy - 3, 7, 7, COL.text)
+			local words = v.clock(p.t) .. "   " .. v.words(p.v) .. " an hour"
+			local tw = DR.measure(words, FONT) + 14
+			local bx = hx + 8 + tw > right and hx - 8 - tw or hx + 8
+			cv:rect(bx, top + 2, tw, LINE + 6, { 9, 12, 16, 245 })
+			cv:outline(bx, top + 2, tw, LINE + 6, COL.line_hi)
+			cv:text(bx + 7, top + 5, words, FONT, COL.text)
+		end
+	end
+end
 local function draw_chart(n, x, y, w, h)
+	local own = n.id ~= nil and BU.CHARTS[n.id] or nil
+	local v = own ~= nil and own() or nil
+	if v ~= nil and w > 200 and h > 70 then
+		cv:rect(x, y, w, h, COL.field)
+		cv:outline(x, y, w, h, COL.line)
+		if #v.points < 2 then
+			cv:text_center(x + w / 2, mid_y(y, h), v.none or "Nothing measured yet", FONT, COL.dim)
+		else
+			draw_timeline(n, v, x, y, w, h)
+		end
+		return
+	end
 	cv:rect(x, y, w, h, COL.field)
 	cv:outline(x, y, w, h, COL.line)
 	local lo, hi = tonumber(n.min), tonumber(n.max)
@@ -792,7 +938,9 @@ local function draw_children_column(n, x, y, w, h)
 	for i, c in ipairs(kids) do
 		local cw = w
 		local cx = x
-		if c.kind == "image" or c.kind == "chart" or c.kind == "canvas" then
+		if BU.PAINT[c.id or ""] ~= nil and c.kind == "chart" then
+			cw = w
+		elseif c.kind == "image" or c.kind == "chart" or c.kind == "canvas" then
 			cw = math.min(w, (size(c)))
 		elseif n.align == "start" or n.align == "center" or n.align == "end" then
 			local nw = size(c)
@@ -935,8 +1083,40 @@ local function draw_row(n, x, y, w, h)
 	end
 end
 
+-- What a painted page draws with: the canvas, the places for the pointer, and buttons that press as any other's.
+local pen = { hit = hit, hover = is_hover, timeline = draw_timeline, mid_y = mid_y, alpha = with_alpha }
+function pen.node(owner, id, kind)
+	owner._own = owner._own or {}
+	local b = owner._own[id]
+	if b == nil then
+		b = { kind = kind or "button", id = id }
+		owner._own[id] = b
+	end
+	return b
+end
+function pen.button(owner, id, text, x, y, w, h, opts)
+	local b = pen.node(owner, id)
+	b.tooltip = opts and opts.tip or nil
+	local hov = is_hover(b, "button")
+	local main = opts ~= nil and opts.main
+	local on = opts ~= nil and opts.on
+	local bg = is_pressed(b, "button") and COL.press or main and (hov and COL.blue or with_alpha(COL.blue, 200)) or on and COL.select or hov and COL.hover or COL.btn
+	cv:rect(x, y, w, h, bg)
+	cv:outline(x, y, w, h, (main or on) and COL.blue or hov and COL.line_hi or COL.line)
+	cv:text_center(x + w / 2, mid_y(y, h, opts and opts.font or FONT), DR.fit(text, opts and opts.font or FONT, w - 6), opts and opts.font or FONT, main and { 255, 255, 255, 255 } or COL.text)
+	hit(x, y, w, h, b, "button")
+end
 function place(n, x, y, w, h)
 	local k = n.kind
+	if gone(n) then
+		return
+	elseif k == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		n._rect = { x, y, w, h }
+		W.seen[n] = true
+		pen.cv = cv
+		BU.PAINT[n.id](pen, n, x, y, w, h)
+		return
+	end
 	n._rect = { x, y, w, h }
 	W.seen[n] = true
 	if k == "label" then
@@ -1507,7 +1687,9 @@ local function on_input(w, e)
 			end
 		elseif h.what == "row" then
 			local n = h.node
-			if n.selected ~= h.extra then
+			-- (The row already marked too: the list may have changed under the mark. 2 Jan 00:01: "Hamud's Demise" typed, its
+			-- row marked from the quest before, and no click on it was ever heard.)
+			do
 				n.selected = h.extra
 				fire("ui.selected", { window = w.id, id = n.id, rows = { h.extra } })
 			end

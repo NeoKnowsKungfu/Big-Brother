@@ -108,6 +108,11 @@ function Get-PyrealVersion($exe) {
     $dir = Split-Path -Leaf (Split-Path -Parent $exe)
     $m = [regex]::Match($dir, '\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?')
     if ($m.Success) { return $m.Value }
+    # (Pyreal 0.6.6 on unpacks as just "Pyreal", and updates itself in place: the version is the program's own.)
+    try {
+        $m = [regex]::Match([string](Get-Item -LiteralPath $exe).VersionInfo.ProductVersion, '\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?')
+        if ($m.Success) { return $m.Value }
+    } catch { }
     return ''
 }
 

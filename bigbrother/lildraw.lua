@@ -134,6 +134,67 @@ function LD.width(compact)
 	local want = tonumber(compact and C.S.lil_wc or C.S.lil_w) or (compact and LD.COMPACT_W or LD.FULL_W)
 	return math.floor(math.max(compact and LD.MIN_COMPACT or LD.MIN_FULL, math.min(want, (IM.screen.width or 1920) - 20)))
 end
+-- At a Glance: how the run goes in one look, in place of Lil Brother's lines. (2 Jan 00:53: "I think B's at a glance would be
+-- great for Lil Brother".) Answers how far down it went.
+LD.BARS_H = 74
+local function glance(x, y, w)
+	local P, RL = require("progress"), require("runlog")
+	local xp = P.xp or {}
+	local rate = P.round(xp.rate or 0)
+	y = y + 4
+	text(x, y, "XP AN HOUR", "title", COL.dim, 0.8)
+	text(x, y + 12, rate, "huge", COL.text)
+	-- The rest of the figures: beside it, or under it where it's narrow.
+	local list = { { "Next level", xp.seconds and P.time(xp.seconds) or "--" }, { "Kills", P.round(RL.kills) }, { "Kept", tostring(RL.took) }, { "Deaths", tostring(RL.deaths) } }
+	local cy = y + 12 + line_h("huge") + 2
+	local cw = 78
+	local beside = w >= LD.measure(rate, "huge") + 24 + #list * cw
+	local sy = beside and y + 14 or cy
+	if not beside then
+		cw = w / #list
+		cy = cy + 40
+	end
+	for i, s in ipairs(list) do
+		local sx = beside and x + w - (#list - i) * cw or x + (i - 1) * cw
+		if beside then
+			text_right(sx, sy, s[1], "body", COL.dim)
+			text_right(sx, sy + 16, s[2], "head", COL.text)
+		else
+			text(sx, sy, s[1], "body", COL.dim)
+			text(sx, sy + 16, s[2], "head", COL.text)
+		end
+	end
+	-- The last hour, in bars.
+	local now = os.time()
+	local n = math.max(12, math.min(30, math.floor(w / 18)))
+	local bars, most = RL.bars(P.track, now - 3600, now, n, "v"), 0
+	for _, b in ipairs(bars) do
+		most = math.max(most, b.v)
+	end
+	local bw = w / n
+	for i, b in ipairs(bars) do
+		local h = most > 0 and math.floor((LD.BARS_H - 2) * b.v / most) or 0
+		rect(x + (i - 1) * bw + 1, cy + LD.BARS_H - h, bw - 2, h, i == n and COL.text or COL.green)
+	end
+	rect(x, cy + LD.BARS_H, w, 1, COL.line_hi)
+	cy = cy + LD.BARS_H + 4
+	text(x, cy, P.clock(now - 3600), "body", COL.dim)
+	text_right(x + w, cy, "now", "body", COL.dim)
+	cy = cy + line_h("body") + 8
+	text(x, cy, "NEEDS YOU", "title", COL.blue, 1.2)
+	cy = cy + line_h("title") + 5
+	local needs = RL.needs()
+	if #needs == 0 then
+		needs = { { "Nothing: all is fine", false, true } }
+	end
+	for i = 1, math.min(4, #needs) do
+		local a = needs[i]
+		rect(x, cy + 4, 7, 7, a[3] and COL.green or a[2] and COL.red or COL.amber)
+		text(x + 14, cy, LD.fit(i == 4 and #needs > 4 and string.format("and %d more", #needs - 3) or a[1], "body", w - 14), "body", COL.text)
+		cy = cy + line_h("body") + 4
+	end
+	return cy + 4
+end
 -- The window's whole drawing, from its top left.
 local function layout(x, y)
 	cv, hits = DR.canvas(), {}
@@ -151,7 +212,8 @@ local function layout(x, y)
 	text(tx, cy + (th - line_h("title")) / 2, word, "title", wc, 1.6)
 	button("lil_close", x + W - pad - 18, cy + 4, 18, 18, nil, { icon = "✕", tip = "Close Lil Brother" })
 	button("p_compact", x + W - pad - 18 - 4 - 18, cy + 4, 18, 18, nil, { icon = compact and "+" or "−", tip = compact and "More" or "Less" })
-	hits[#hits + 1] = { id = "@drag", x = x, y = y, w = W - pad - 44, h = th }
+	button("lil_glance", x + W - pad - 18 - 4 - 18 - 4 - 18, cy + 4, 18, 18, nil, { icon = "☰", on = C.S.lil_glance == true, tip = C.S.lil_glance and "Lil Brother's lines" or "At a Glance" })
+	hits[#hits + 1] = { id = "@drag", x = x, y = y, w = W - pad - 66, h = th }
 	rect(x, y + th, W, 1, COL.line)
 	cy = cy + th + pad
 	-- What it's doing, in a box.
@@ -187,6 +249,9 @@ local function layout(x, y)
 		button("p_cancel", x + pad + 2 * (bwid + gap), cy, bwid, bh, nil, { icon = "⊘", tip = "Cancel All: everything stops" })
 		button("p_dashboard", x + pad + 3 * (bwid + gap), cy, bwid, bh, nil, { icon = "⌂", tip = "Big Brother" })
 		cy = cy + bh + pad
+		if C.S.lil_glance == true then
+			cy = glance(x + pad, cy, W - 2 * pad)
+		end
 	else
 		local big = math.max(92, math.floor(W * 0.16))
 		button("p_hunt", x + pad, cy, big, bh, hunting and "STOP" or "HUNT", { icon = hunting and "■" or "▶", on = hunting, tip = val("p_hunt", "text", "Start Hunt") })
@@ -207,6 +272,10 @@ local function layout(x, y)
 			{ val("p_doing", "text", ""), COL.blue },
 			{ val("p_arrow", "text", ""), COL.dim },
 		}
+		if C.S.lil_glance == true then
+			cy = glance(x + pad, cy, W - 2 * pad)
+			lines = {}
+		end
 		for _, l in ipairs(lines) do
 			for _, row in ipairs(LD.wrap(tostring(l[1] or ""), "body", W - 2 * pad, 3)) do
 				text(x + pad, cy, row, "body", l[2])
@@ -215,7 +284,10 @@ local function layout(x, y)
 		end
 		cy = cy + 3
 		-- The wide one.
-		button("p_dashboard", x + pad, cy, W - 2 * pad, 24, "OPEN BIG BROTHER", { icon = "⌂" })
+		local half = (W - 2 * pad - gap) / 2
+		local is = C.S.lil_glance == true
+		button("lil_glance", x + pad, cy, half, 24, is and "SHOW LINES" or "AT A GLANCE", { icon = "☰", on = is, tip = is and "Lil Brother's lines again" or "XP, kills, a graph and what needs you" })
+		button("p_dashboard", x + pad + half + gap, cy, half, 24, W >= 420 and "OPEN BIG BROTHER" or "OPEN", { icon = "⌂", tip = "Opens Big Brother" })
 		cy = cy + 24 + 6
 	end
 	-- What a button does, while the pointer's over it; else the footer.
@@ -337,7 +409,7 @@ function LD.tick()
 	if not LD.open then
 		return
 	end
-	if dirty or os.clock() - drawn_at >= 30 then
+	if dirty or os.clock() - drawn_at >= (C.S.lil_glance == true and 5 or 30) then
 		LD.draw()
 	end
 end
@@ -445,6 +517,9 @@ function LD.input(e)
 					if LD.on_closed ~= nil then
 						LD.on_closed()
 					end
+				elseif was == "lil_glance" then
+					C.S.lil_glance = not (C.S.lil_glance == true)
+					C.save()
 				elseif LD.on_click ~= nil then
 					LD.on_click(was)
 				end

@@ -134,6 +134,18 @@ local function vendor_bank_on()
 end
 
 
+-- Which stretches of land you and a place stand on, as Pyreal tells them apart (cliffs and water part them), for the log.
+function R.land_words(to)
+	if type(to) ~= "table" or nav.where == nil then
+		return
+	end
+	local W = require("way")
+	local ok1, a = W.await(nav.where(game.player.position), 3)
+	local ok2, b = W.await(nav.where(to), 3)
+	if ok1 == true and ok2 == true and type(a) == "table" and type(b) == "table" and a.area ~= nil and b.area ~= nil then
+		C.info("The land here is %s; where the walk goes is %s%s.", tostring(a.area), tostring(b.area), a.area == b.area and " too: there's a way on foot" or ": cliffs or water between")
+	end
+end
 -- Walks to what `target()` answers until `there()` (`far`: by any way there is), trying again when the walk is broken off: the
 -- server taking over the character's movement (as it does about a landing), or a world not yet all
 -- loaded, ends a walk after a step or two. Answers true, or false and why.
@@ -147,6 +159,8 @@ function R.walk_to(target, there, far, label, early)
 	-- would cast the same recall to the same spot again and again.
 	local no_recall = R.in_trip and R.no_recall or false
 	local dropped, passed = false, nil
+	-- (Off a cliff on the way: how many times, and the tries without a way since.)
+	local downs, nones = 0, 0
 	for try = 1, TRIES do
 		if C.cancelled then
 			return false, "cancelled"
@@ -166,7 +180,14 @@ function R.walk_to(target, there, far, label, early)
 		local arrived = C.arrivals()
 		-- After sticking twice, Pyreal's own walk alone: Big Brother's way round portals led into the same corner.
 		opts.plain = (stuck or 0) >= 2 or nil
-		local ok, r = require("step").go(to, opts)
+		local ok, r = nil, nil
+		-- (A shut door it ends at is seen to here, its key used or its lever pulled, and the same walk goes on.)
+		for _ = 1, 20 do
+			ok, r = require("step").go(to, opts)
+			if ok or string.find(tostring(r), "^door_shut") == nil or C.cancelled or C.hold ~= nil or there() or require("way").at_door(there) ~= true then
+				break
+			end
+		end
 		if C.cancelled then
 			return false, "cancelled"
 		end
@@ -206,22 +227,32 @@ function R.walk_to(target, there, far, label, early)
 		local none = why == "no_path" or why == "no_route" or why == "no_target"
 		local named = string.find(why, "^only_by_drop") ~= nil or string.find(why, "^door_shut") ~= nil
 			or string.find(why, "^drop_") ~= nil or why == "too_many_replans"
-		if (none and try >= 2) or named or (why == "stuck" and (stuck or 0) >= 2) then
+		-- (Stood still in the very dungeon it goes to: something there is in the way. Never the way out of it.)
+		local W = require("way")
+		named = named or why == "stalled" and W.same_dungeon(to)
+		nones = none and nones + 1 or 0
+		if nones >= 2 or named or (why == "stuck" and (stuck or 0) >= 2) then
 			if dropped then
 				return false, passed or "no way there is known from here", none and why or "no_path"
 			end
 			dropped = true
-			local ok2, w2 = require("way").past(to, there)
+			local ok2, w2, down = require("way").past(to, there)
 			if ok2 or there() then
 				return true
 			elseif C.cancelled then
 				return false, "cancelled"
 			end
 			passed = w2
+			if down and downs < 2 and C.alive() then
+				-- Down off it: on from the foot of it on foot alone (a recall or a portal would only lead back up).
+				downs, nones, dropped = downs + 1, 0, false
+				far, before = false, C.arrivals()
+				pcall(R.land_words, to)
+			end
 			-- (Off any edge straight toward it only where the dungeon's rooms aren't known: the way there knows its own drops.
 			-- 31 Dec 06:40: stepped off 3, 6 and 10 m toward a spot 100 m off, by Tusker Abode's pit.)
 			local blind = w2 == nil or string.find(tostring(w2), "aren't known", 1, true) ~= nil
-			if not (blind and require("step").drop_toward(to)) and not (why == "stuck") then
+			if not down and not (blind and require("step").drop_toward(to)) and not (why == "stuck") then
 				return false, passed or "no way there is known from here", none and why or "no_path"
 			end
 		end
@@ -229,7 +260,7 @@ function R.walk_to(target, there, far, label, early)
 			return false, "you died"
 		end
 		-- (Stood still, going nowhere: not the same journey again from the same spot. The trip takes another way.)
-		if why == "stalled" and far then
+		if why == "stalled" and far and not W.same_dungeon(to) then
 			return false, "the way from here went nowhere", why
 		end
 		if try < TRIES then
@@ -419,6 +450,7 @@ function cast_recall(spell, seconds)
 		if not ok then
 			return false, why
 		end
+		require("recallhelp").casting()
 		return pawait(magic.cast(spell))
 	end, seconds)
 end

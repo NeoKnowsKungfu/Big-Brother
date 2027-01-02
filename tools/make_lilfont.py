@@ -12,6 +12,10 @@ FONTS = [
 	("body", "/usr/share/fonts/opentype/inter/Inter-Medium.otf", 12),
 	("bold", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 12),
 	("icon", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15),
+	# (Figures: the Home screen's, and Lil Brother's At a Glance.)
+	("head", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 16),
+	("figure", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 22),
+	("huge", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 40),
 ]
 TEXT = [chr(c) for c in range(32, 127)] + list("●■▶✕⟳⌂☰…·—–°•’‘“”éèêàáâöüñç×±→←↑↓")
 ICONS = list("●■▶✕⟳⚔⌂☰✚⚙↻⇄⏸◆◇✦⚑☗⛨⊕⊘⇢⇆♺♥◉−▾▴▸✓") + list("+-?!")
@@ -30,7 +34,7 @@ out = ["-- Made by tools/make_lilfont.py: Lil Brother's font sheet (lilfont.txt,
 for name, path, size in FONTS:
 	f = ImageFont.truetype(path, size * SCALE)
 	asc, desc = f.getmetrics()
-	chars = ICONS if name == "icon" else TEXT
+	chars = ICONS if name == "icon" else list("?0123456789.,:%+-/ BMKThmds") if name in ("figure", "huge") else TEXT
 	out.append("\t%s = { size = %d, ascent = %.2f, descent = %.2f, glyphs = {" % (name, size, asc / SCALE, desc / SCALE))
 	for ch in chars:
 		adv = f.getlength(ch)

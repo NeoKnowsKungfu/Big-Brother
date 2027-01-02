@@ -1041,7 +1041,9 @@ function Z.all(Q)
 		local todo = {}
 		for _, e in ipairs(Q.list(false)) do
 			C.breathe(2)
-			if e.ready and Z.alone(e) then
+			-- (Steps worked out and never yet run to their end: started by you the first time, not by this.)
+			local QS = require("qscript")
+			if e.ready and Z.alone(e) and not QS.untried(QS.find(e.script or e.name or "")) then
 				todo[#todo + 1] = e
 			end
 		end

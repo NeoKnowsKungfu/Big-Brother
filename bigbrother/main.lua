@@ -338,7 +338,16 @@ local PAGES = {
 			} }),
 		wrapped("You can hide this tab under Settings > Extra Settings. The User Guide on GitHub (NeoKnowsKungfu/Big-Brother) explains every feature. Questions or bugs: CyberChrist on Discord.", DIM),
 	} end },
-	{ "home", "Home", function() return {
+	{ "home", "Home", function() if require("bbui").active() then
+		-- (Painted by Big Brother, deck.lua; what follows is for Pyreal's own look.)
+		require("deck")
+		return {
+			ui.row{ ui.input{ id = "search_q", text = "Find a setting", value = "", placeholder = "debug, vendor, lifestone...", width = 32 },
+				ui.choice{ id = "home_layout", text = "Layout", options = require("deck").LAYOUTS, value = require("deck").layout() } },
+			ui.label{ id = "home_update", text = "", color = WARN },
+			ui.list{ id = "search_results", columns = { { title = "Setting or button (click one to go there)", grow = 3 }, { title = "Where", grow = 2 } }, rows = {}, height = 6 },
+			ui.chart{ id = "home_deck", width = 620, height = 170, style = "line", min = 0, series = { { values = { 0, 0 }, color = GOOD, label = "XP" } } } }
+	end return {
 		label("home_update", WARN),
 		ui.row{ ui.meter{ id = "m_health", style = "health", value = 0, max = 1, text = "", grow = 1 },
 			ui.meter{ id = "m_stamina", style = "stamina", value = 0, max = 1, text = "", grow = 1 },
@@ -357,8 +366,9 @@ local PAGES = {
 		box("Supplies", label("home_stock"), label("home_marks", DIM)),
 		box("What Big Brother is doing", label("home_restock"), label("home_bank"), label("home_fellow"), label("home_buffs"), label("home_daily")),
 		box("Progress",
-			ui.row{ ui.label{ id = "xp_line", text = "", grow = 1 }, ui.button{ id = "xp_reset", text = "Reset XP" } },
-			ui.chart{ id = "xp_chart", width = 620, height = 56, style = "line", min = 0,
+			ui.row{ ui.label{ id = "xp_line", text = "", grow = 1 }, ui.choice{ id = "xp_span", text = "", options = P.SPANS, value = P.SPAN_MIN[C.S.xp_span] and C.S.xp_span or P.SPANS[1] }, ui.button{ id = "xp_reset", text = "Reset XP" } },
+			label("xp_words", DIM),
+			ui.chart{ id = "xp_chart", width = 620, height = 170, style = "line", min = 0,
 				series = { { values = { 0, 0 }, color = GOOD, label = "Million XP an hour, the last hour" } } }),
 	} end },
 	{ "buffs", "Buffs", function()
@@ -637,7 +647,8 @@ local PAGES = {
 				hint("Never in PvP: it does nothing while you're PK or PK Lite, when the target isn't a monster, or for ten minutes after a player hits you. Tank or RynthAI still cast the spells; Big Brother only moves you during the cast, never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
-				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: back to your route, whoever you follow, or where you were hunting. Get my body: back to your body first; skipped if nothing was left on it. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
+				ui.label{ id = "death_needs", text = "", color = WARN },
+				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: back to your route, whoever you follow, or where you were hunting. Get my body: back to your body first; skipped if nothing was left on it. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one. With RynthAI hunting, RynthSuite has a Recall On Death of its own (its Settings, General tab): leave that Off and use this one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
 			box("DAFUQ: what just killed me",
@@ -708,6 +719,7 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
+				ui.choice{ id = "rq_way", text = "Done this way", options = { "The one way" }, value = "The one way" },
 				buttons({ "rq_do", "Do It" }, { "rq_guide", "Guide Me" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
 				label("rq_script_words", DIM),
 				C.ui_number{ id = "quest_tries", text = "Go back to a quest after dying on it, at most (times; 0: no limit)", value = QS.back_tries(), min = 0, max = 999, step = 1 },
@@ -904,7 +916,9 @@ local PAGES = {
 				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 14 },
 				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
 				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
-			box("Bank and Character",
+			box("Bank and Characters",
+				ui.row{ ui.input{ id = "hd_find", text = "Who has", value = "", placeholder = "mana forge key, legendary, MMD", grow = 1 }, ui.button{ id = "hd_open", text = "Characters' Packs" }, ui.button{ id = "hd_read_now", text = "Read This One Now" } },
+				label("hd_words", DIM),
 				label("prog_figures", ACCENT),
 				ui.row(bank),
 				ui.row{ ui.choice{ id = "currency", text = "", options = names, value = currency }, ui.input{ id = "bank_amount", text = "How many", value = "", grow = 1 },
@@ -929,6 +943,8 @@ local PAGES = {
 		box("Extra Settings",
 			ui.toggle{ id = "show_welcome", text = "Show the Welcome tab", value = C.S.show_welcome },
 			ui.toggle{ id = "lil_drawn", text = "Big Brother's own look for every window and Lil Brother (black and blue, drawn by Big Brother); off for Pyreal's usual windows", value = C.S.lil_drawn ~= false },
+			ui.row{ ui.choice{ id = "home_layout2", text = "Home screen layout", options = require("deck").LAYOUTS, value = require("deck").layout() },
+				ui.label{ text = "How the Home tab is set out, in Big Brother's own look: the same buttons and figures in each. Home has this choice at its top too.", color = DIM, grow = 1 } },
 			ui.row{ ui.choice{ id = "bb_color", text = "Big Brother's colour", options = require("draw").THEME_NAMES, value = C.S.bb_color or "Blue" },
 				ui.label{ text = "What's live, selected and outlined in Big Brother's own look (with it off, Pyreal's windows use Pyreal's colours)", color = DIM, grow = 1 } },
 			ui.row{ ui.toggle{ id = "telemetry", text = "Keep telemetry: what Big Brother does and how it goes, the last 8 days, in its data folder (nothing said in chat)", value = C.S.telemetry ~= false, grow = 1 },
@@ -1414,6 +1430,10 @@ local function refresh_home()
 	local tally = string.format("Kills %d     Corpses %d     Kept %d     Deaths %d", t.kills or 0, t.looted or 0, t.kept or 0, t.deaths or 0)
 	set("home_run", "text", tally)
 	set("hunt_tally", "text", tally)
+	do
+		local v = require("deck").v
+		v.head, v.color, v.loot = text, require("draw").color(color), loot_name()
+	end
 	set("hunt_status", "text", text)
 	set("hunt_why", "text", t.why_not and ("Not fighting: " .. t.why_not) or "")
 	set("follow_now", "text", t.following == nil and "" or t.mode == "monitoring" and "Following and healing, not fighting. Press Follow and Hunt to fight."
@@ -1635,6 +1655,7 @@ local function refresh()
 		return n and string.format("%.1f%s %.1f%s", math.abs(n), n < 0 and "S" or "N", math.abs(e), e < 0 and "W" or "E") or "indoors"
 	end
 	set("bbm_fallback", "text", "Fallback spot: " .. at(C.S.bb_fallback))
+	set("death_needs", "text", require("recallhelp").needs(C.S.death) or "")
 	set("ls_where", "text", "You come back to life at: " .. at(C.S.respawn) .. ".   Lifestone Recall spell: " .. at(C.S.ls_tie) .. ".")
 	set("way_set", "text", V.waypoint and ("Your waypoint: " .. V.waypoint.words) or "No waypoint set yet")
 	set("way_told", "text", V.told and string.format("Last told to you: %s (%s)", V.told.words, V.told.who) or "No coordinates told to you yet")
@@ -1712,9 +1733,11 @@ local function refresh()
 		lines_shown = mark
 		win:get("prog_lines").rows = P.lines
 	end
-	if #P.history >= 2 then
-		set("xp_chart", "series", { { values = P.history, color = GOOD, label = "Million XP an hour, the last hour" } },
-			tostring(P.history) .. #P.history .. "/" .. P.history[#P.history] .. "/" .. P.history[1])
+	require("bbui").CHARTS.xp_chart = P.view
+	set("xp_words", "text", P.graph_words())
+	if #P.history >= 2 or #P.track == 0 then
+		set("xp_chart", "series", { { values = #P.history >= 2 and P.history or { 0, 0 }, color = GOOD, label = "Million XP an hour, the last hour" } },
+			tostring(P.history) .. #P.track .. "/" .. tostring(P.history[#P.history]) .. "/" .. tostring(P.history[1]) .. tostring(C.S.xp_span))
 	end
 end
 
@@ -1937,8 +1960,11 @@ local function rq_show_quest()
 	do
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
+		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and (sc.part and "Part of it, worked out from the wiki and the game's data (read the write-up too), not tried yet" or "Quest script, worked out from the wiki and the game's data, not tried yet") or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or require("sheet").counts(q) and "A kill task: Do It gets it, hunts till the game says it's done, and hands it in." or require("maker").status(q))
+		local ways = QS.way(q.title) ~= nil and QS.ways(q.title) or { "The one way" }
+		set("rq_way", "options", ways, table.concat(ways, "\n"))
+		set("rq_way", "value", QS.way(q.title) or ways[1])
 		if SUP.guiding == nil then
 			set("rq_mode", "text", require("maker").guiding or "")
 		end
@@ -1985,10 +2011,19 @@ local function refresh_quests()
 			at = i
 		end
 	end
-	set_rows("rq_list", rows)
-	if at ~= nil then
-		set("rq_list", "selected", at)
+	-- (Typed, or another list chosen, and the quest picked before isn't in it: let go of, or the one quest found is picked.
+	-- What's marked, what's shown below and what Do It does are always the same quest.)
+	if SUP.rq_typed then
+		SUP.rq_typed = false
+		if at == nil then
+			at = #list == 1 and 1 or nil
+			RQ.picked, SUP.rq_step = list[at or 0], 1
+			rq_show_quest()
+		end
 	end
+	set_rows("rq_list", rows)
+	shown["main.rq_list.selected"] = nil
+	set("rq_list", "selected", at or 0)
 	set("rq_count", "text", n > #list and string.format("%d quests match; the first %d are shown. Type to narrow it.", n, #list)
 		or string.format("%d quests match.", n))
 	set("rq_credit", "text", "Quest text: Asheron's Call Community Wiki (asheron.fandom.com), CC BY-SA. Places and quest names: ACE world data.")
@@ -3039,10 +3074,11 @@ local function refresh_counts()
 		set("item_have_" .. i.key, "text", tostring(have[i.name]))
 		set("item_have_" .. i.key, "color", not row.on and DIM or have[i.name] <= row.low and BAD or GOOD)
 	end
-	local free = 0
+	local free, cap = 0, 0
 	for _, p in ipairs(game.inventory.packs()) do
-		free = free + math.max(0, (p.capacity or 0) - (p.used or 0))
+		free, cap = free + math.max(0, (p.capacity or 0) - (p.used or 0)), cap + (p.capacity or 0)
 	end
+	require("deck").have, require("deck").free, require("deck").cap = have, free, cap
 	stock = string.format("Tapers %d     Platinum Scarabs %d     Mana Scarabs %d     Pack space %d", have["Prismatic Taper"],
 		have["Platinum Scarab"], have["Mana Scarab"], free)
 end
@@ -3136,6 +3172,7 @@ local ELSEWHERE = {
 	{ "Cantrips I Wear: best of each, duplicates", "Progression > Gear Builder", function() require("boards").cant_open() end },
 	{ "Timers: void spells, rares, drinks, surges, buffs left", "Home > This session", function() require("voidtime").open() end },
 	{ "Loot Sifter: all your gear and your mules' in one list to search and filter", "Progression > Gear Builder", function() SF.open() end },
+	{ "Characters' Packs: which of your characters has an item, mules, inventory, search every pack", "Conquest > Bank and Characters", function() require("holdings").open() end },
 	{ "Outfit Suggestions: best gear from worn, packs and mules; pieces worth tinkering", "Progression > Gear Builder", function() OF.open() end },
 	{ "Never Loot: cantrips, weapon types, names never picked up", "Loot > Never Loot", function() SUP.open_never() end },
 	{ "Hunt where you stand: Route none, no route, stand still, don't walk", "Nav > Hunting route (Route: none)", function() SUP.page("nav"); C.say("Find: on the Nav tab, Hunting route: set Route to \"none (hunt where you stand)\", or untick Walk the route while hunting.") end },
@@ -3943,7 +3980,7 @@ local CLICKS = {
 	why_hunt = function() WY.open() end,
 	ls_tie_here = function()
 		require("travel").learn_tie()
-		C.say("Saved: your Lifestone Recall spell comes here. Corpse recovery and travel will cast it when it's the quicker way.")
+		C.say("Noted: your Lifestone Recall spell comes here. This only tells Big Brother where the spell goes; it ties nothing. To change where it goes, cast Lifestone Tie by another lifestone. Portal recalls go by the portal you tied, not by this.")
 	end,
 	ess_drop = function() C.spawn("essences", function() require("summon").drop_now() end) end,
 	lq_open = open_ticks,
@@ -5019,7 +5056,7 @@ local function clicked(e)
 	if C.num_step(e, on_changed) then
 		return
 	end
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or require("holdings").clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -5055,7 +5092,7 @@ end
 C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or require("holdings").selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -5177,7 +5214,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
+local SETTINGS = { xp_span = true, quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_heal = true, bb_range = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 
@@ -5223,7 +5260,7 @@ local function full_pack()
 			end
 			if out then
 				task.sleep(2000)
-				require("death").logout()
+				require("death").logout("Your packs filled up: logged out")
 			else
 				C.say("At the Marketplace with a full pack. Empty it, then press Start Hunting.")
 			end
@@ -5310,6 +5347,7 @@ C.on("ui.closed", function(e)
 	SC.closed(e)
 	OF.closed(e)
 	SF.closed(e)
+	require("holdings").closed(e)
 	WY.closed(e)
 	TMORE.closed(e)
 	VW.closed(e)
@@ -5318,7 +5356,7 @@ on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
 	end
-	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or require("holdings").change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -5336,14 +5374,28 @@ on_changed = function(e)
 		end
 		return
 	end
+	if id == "rq_way" then
+		-- (Both sides of a quest, or one of several: which Do It and Guide Me go by.)
+		if RQ.picked ~= nil and QS.way(RQ.picked.title) ~= nil and e.value ~= QS.way(RQ.picked.title) then
+			QS.set_way(RQ.picked.title, e.value)
+			SUP.rq_dirty = true
+			C.say("%s: done by %s.", RQ.picked.title, tostring(e.value))
+		end
+		return
+	end
 	if id == "rq_find" or id == "rq_filter" or id == "rq_retired" then
 		shown["main." .. id .. ".value"] = e.value
+		SUP.rq_typed = true
 		if id == "rq_find" then
 			RQ.words = tostring(e.value or "")
 		elseif id == "rq_filter" then
 			RQ.filter = e.value
 		else
 			RQ.hide_retired = e.value == true
+		end
+		-- (At once, before the list is made again: Do It never runs a quest that's no longer in it.)
+		if RQ.picked ~= nil and not RQ.fits(RQ.picked) then
+			RQ.picked = nil
 		end
 		SUP.rq_dirty = true
 		return
@@ -5759,6 +5811,10 @@ on_changed = function(e)
 			T.set("RebuffAfterDeath", e.value == true)
 		elseif id == "death" then
 			C.death_synced = false
+			local need = require("recallhelp").needs(tostring(e.value))
+			if need ~= nil then
+				C.say("After you die, %s: %s", tostring(e.value), need)
+			end
 		elseif id == "so_mode" then
 			SO.set(e.value == true)
 		elseif id == "enl_auto" then
@@ -5929,6 +5985,8 @@ function SUP.typed(args, words)
 		SC.open()
 	elseif w == "outfit" then
 		OF.open()
+	elseif w == "packs" or w == "whohas" then
+		require("holdings").open(words[2] and table.concat(words, " ", 2) or nil)
 	elseif w == "sifter" then
 		SF.open()
 	elseif w == "unfollow" then
@@ -6103,16 +6161,17 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("After enlightening", RB.tick)
-				if SUP.qsp_names == nil then
+				if SUP.qsp_names == nil or SUP.qsp_for ~= (RQ.picked and RQ.picked.title) then
 					try("Spots list", function()
-						local list = QS.hunt_steps()
+						SUP.qsp_for = RQ.picked and RQ.picked.title
+						local list = QS.hunt_steps(SUP.qsp_for)
 						local names, by = {}, {}
 						for _, h in ipairs(list) do
 							names[#names + 1] = h.label
 							by[h.label] = h
 						end
 						SUP.qsp_by, SUP.qsp_names = by, names
-						SUP.qsp_pick = SUP.qsp_pick or names[1]
+						SUP.qsp_pick = by[SUP.qsp_pick or ""] and SUP.qsp_pick or names[1]
 						set("qsp_step", "options", names, table.concat(names, "\n"))
 						set("qsp_step", "value", SUP.qsp_pick)
 						set("qsp_info", "text", QS.spot_words(by[SUP.qsp_pick or ""]))
@@ -6183,6 +6242,7 @@ C.spawn("main", function()
 				try("Item Scan", SC.tick)
 				try("Outfit Suggestions", OF.tick)
 				try("Loot Sifter", SF.tick)
+				try("Characters' packs", require("holdings").tick)
 				try("Loops", LP.tick)
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)

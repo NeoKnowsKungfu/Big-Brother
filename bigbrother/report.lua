@@ -329,9 +329,18 @@ function Rp.collect()
 	local who = string.gsub(tostring(p.name), "[^%w]", "")
 	local name = "big-brother-report-" .. who .. "-" .. os.date("%Y%m%d-%H%M") .. ".txt"
 	files.save_data(name, table.concat(out, "\n") .. "\n")
-	local long = C.S.long_log == true and require("longlog").export(who, os.date("%Y%m%d-%H%M")) or {}
-	if #long > 0 then
-		name = name .. " and " .. table.concat(long, ", ")
+	-- (The report's done: the long log after it, by itself, so nothing that goes wrong there looks like there's no report.)
+	if C.S.long_log == true then
+		local stamp = os.date("%Y%m%d-%H%M")
+		C.spawn("long log", function()
+			task.sleep(500)
+			local good, long = pcall(require("longlog").export, who, stamp)
+			if good and #long > 0 then
+				C.say("The long log is there too, in %d file%s: big-brother-long-log-%s-%s-1.txt%s.", #long, #long == 1 and "" or "s", who, stamp, #long > 1 and " to -" .. #long .. ".txt" or "")
+			elseif not good then
+				C.say("The long log couldn't be written (%s). The report is fine without it.", tostring(long))
+			end
+		end)
 	end
 	return string.format("Logs collected in %s, in %%APPDATA%%\\Pyreal\\plugin-data\\com.cyberchrist.bigbrother. Send it to CyberChrist on Discord%s.", name,
 		ok and type(log) == "table" and (", with " .. tostring(log.file) .. " from ...\\plugin-data\\com.cyberchrist.tank") or "")

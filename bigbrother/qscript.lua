@@ -198,6 +198,9 @@ function QS.parse_step(line)
 		-- collect <Item> x N from <Monster words>
 		local item, n, from = string.match(rest, "^(.-)%s+x%s*(%d+)%s+from%s+(.+)$")
 		s.a, s.n, s.b = trim(item or rest), tonumber(n) or 1, trim(from or "")
+	elseif op == "pickup" then
+		local item, n = string.match(rest, "^(.-)%s+x(%d+)$")
+		s.a, s.n = trim(item or rest), tonumber(n)
 	elseif op == "kill" then
 		local m, n = string.match(rest, "^(.-)%s+x%s*(%d+)$")
 		s.a, s.n = trim(m or rest), tonumber(n) or 1
@@ -214,12 +217,14 @@ function QS.parse_step(line)
 	return s
 end
 local all_made = nil -- QS.all's, with the knowledge base's steps
+local ways_of = {}   -- title -> { "Ler Rhan's side", "Isin Dule's side" }
 function QS.load(text)
 	-- (questdata/made.txt: the quests worked out from the wiki's walkthroughs and the game's data (tools/mkworld.py); one
 	-- written by hand comes first.)
 	local made = text == nil and files.package("questdata/made.txt") or nil
 	text = text or files.package("questdata/scripts.txt") or ""
 	local out, cur = {}, nil
+	ways_of = {}
 	local function read(all, is_made)
 	cur = nil
 	for line in string.gmatch(all .. "\n", "([^\n]*)\n") do
@@ -232,7 +237,16 @@ function QS.load(text)
 			cur = { name = name, steps = {}, made = is_made or nil }
 			if not is_made or out[name] == nil then
 				out[name] = cur
+				-- (Ler Rhan's side, Isin Dule's side: a quest of more than one way, its ways in order.)
+				local title, way = string.match(name, "^(.-) / (.+)$")
+				if title ~= nil then
+					ways_of[title] = ways_of[title] or {}
+					ways_of[title][#ways_of[title] + 1] = way
+				end
 			end
+		elseif cur ~= nil and line == "# (part)" then
+			-- (Its write-up names more than these steps cover.)
+			cur.part = true
 		elseif cur ~= nil then
 			local s = QS.parse_step(line)
 			if s ~= nil then
@@ -244,10 +258,37 @@ function QS.load(text)
 	read(text)
 	if made ~= nil then
 		read(made, true)
+		QS.made_mark = #made
 	end
 	scripts, all_made = out, nil
 	QS.scripts_ready = true
 	return out
+end
+-- A quest done more than one way: its ways, in order (empty for most), and the one it's done by: the one you chose in the
+-- Quests tab, else the first. A society's own (Radiant Blood, ...) goes by your society, not by this: nil then.
+QS.SOCIETIES = { ["Radiant Blood"] = true, ["Celestial Hand"] = true, ["Eldrytch Web"] = true }
+function QS.ways(title)
+	scripts = scripts or QS.load()
+	return ways_of[title or ""] or {}
+end
+function QS.way(title)
+	local l = QS.ways(title)
+	if l[1] == nil or QS.SOCIETIES[l[1]] then
+		return nil
+	end
+	local mine = type(C.S.quest_ways) == "table" and C.S.quest_ways[title] or nil
+	for _, w in ipairs(l) do
+		if w == mine then
+			return w
+		end
+	end
+	return l[1]
+end
+function QS.set_way(title, way)
+	C.S.quest_ways = type(C.S.quest_ways) == "table" and C.S.quest_ways or {}
+	C.S.quest_ways[title] = way
+	C.save()
+	QS.changed = true
 end
 -- The script for a quest: "Radiant Blood Initiation", or "Investigating the Societies / Radiant Blood" for a
 -- quest of more than one way (`way`).
@@ -257,6 +298,12 @@ function QS.find(title, way)
 	local KB = require("kb")
 	local made = way ~= nil and KB.script(title .. " / " .. way) or KB.script(title)
 	local shipped = way ~= nil and scripts[title .. " / " .. way] or scripts[title]
+	if shipped == nil and made == nil then
+		local one = QS.way(title)
+		if one ~= nil then
+			return KB.script(title .. " / " .. one) or scripts[title .. " / " .. one]
+		end
+	end
 	-- (A pack's steps, or the live info's: not over Big Brother's own that work for you.)
 	if made ~= nil and (made.yours or shipped == nil or not require("learn").works(shipped.name)) then
 		-- (A pack's or the live info's, where there are steps written here too: what theirs leave out, added.)
@@ -556,13 +603,17 @@ local function stuck()
 	return QS.dist(trail[1].p, p) < QS.STUCK_M
 end
 QS.stuck = stuck
+-- (In sight, that is: 2 Jan 02:56, the Empyrean Foundry: Zealots striking through the walls of the rooms beside you. Each time
+-- you stood at a lever's door for a moment that was a fight to be had, with nobody Tank could reach, and the levers begun
+-- again from the last door.)
 local function close_count()
 	local ok, list = pcall(function() return game.world:find({ monster = true, within = QS.CROWD_AT }) end)
 	local me = low(tostring(game.player.name or "")) .. "'s "
 	local n = 0
 	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
-		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me then
+		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me and QS.in_sight(o) then
 			n = n + 1
+			break
 		end
 	end
 	return n
@@ -1389,11 +1440,12 @@ function QS.spots_for(part, at, item)
 	end
 	return out, known
 end
--- Every hunting step of every script, for Where the monsters stand: { { label, key, part, item, at } }, by label.
-function QS.hunt_steps()
+-- Every hunting step of every script, for Where the monsters stand: { { label, key, part, item, at } }, by label. Of the
+-- worked-out ones (hundreds: too many for one list, and for Pyreal's window) only `also`'s, the quest picked above it.
+function QS.hunt_steps(also)
 	local out, seen = {}, {}
 	for name, sc in pairs(QS.all()) do
-		for _, st in ipairs(sc.steps or {}) do
+		for _, st in ipairs((not sc.made or name == also) and sc.steps or {}) do
 			local part, item = nil, nil
 			if st.op == "collect" then
 				part, item = st.b, st.a
@@ -2381,7 +2433,11 @@ C.on("chat.line", function(e)
 	end
 end)
 function DO.pickup(s)
-	if QS.in_pack(s.a) ~= nil then
+	-- (pickup Enchanted Decanter x3: till you hold three.)
+	local function got()
+		return QS.in_pack(s.a) ~= nil and ((s.n or 1) <= 1 or QS.held_exact(s.a) >= s.n)
+	end
+	if got() then
 		return true
 	end
 	if lying(s.a, 60) == nil and s.at ~= nil then
@@ -2408,9 +2464,6 @@ function DO.pickup(s)
 	-- Right up to it first, by the way there. (1 Jan, the drudges' Hideout: the Bag of Corn Seed, seen through a wall, was picked
 	-- up from where he stood, and the game walks you at it in a straight line: into the wall, for 20 seconds, then "can't be picked
 	-- up - action cancelled". Each run anew.)
-	local function got()
-		return QS.in_pack(s.a) ~= nil
-	end
 	local why = nil
 	for try = 1, QS.PICK_TRIES do
 		if try > 1 then
@@ -2540,8 +2593,26 @@ function QS.hand_in_held()
 	return n
 end
 
+QS.HANDED_WAIT = 6
+-- Whether what was heard has this person giving you something.
+function QS.paid_by(said, name)
+	for _, l in ipairs(said) do
+		if string.find(l, tostring(name) .. " gives you ", 1, true) == 1 then
+			return true
+		end
+	end
+	return false
+end
 function DO.give(s)
 	local it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
+	-- (Just handed over by the last step's person, it comes into your pack a moment after they've said so. 1 Jan 16:54, Fort
+	-- Tethana Tug of War: stopped for want of The Queen's Missive in the same second Jin Ghao gave it.)
+	if it == nil and not QS.dash then
+		C.wait_for(function()
+			it = QS.in_pack(s.a, s.exact or QS.exact_items(QS.running))
+			return it ~= nil or QS.stopping or C.cancelled
+		end, QS.HANDED_WAIT)
+	end
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
 	end
@@ -2564,10 +2635,12 @@ function DO.give(s)
 	task.sleep(3000)
 	-- (Looked at, and given back: "You allow Subway to examine your Aetheric Resonator.", and the game answers "refused
 	-- (0x04CD)". Some take you somewhere for showing it: a moment for that to begin.)
+	local looked = false
 	if ok == false and not C.teleporting(trips) then
 		for _, l in ipairs(heard) do
 			if string.find(l, "^You allow .+ to examine your ") ~= nil then
-				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before end, 7)
+				C.wait_for(function() return C.teleporting(trips) or QS.stopping or held(s.a) < before or QS.paid_by(heard, o.name or s.b) end, 7)
+				looked = true
 				break
 			end
 		end
@@ -2581,6 +2654,10 @@ function DO.give(s)
 	-- (It took you somewhere: that's what it was shown for. 1 Jan 08:26, Nexus Crawl: taken for a failure, and the quest
 	-- stopped on the other side each time. Through portal space first, so nothing is asked of the game in it.)
 	if C.landing(trips) then
+		return true
+	end
+	-- (Looked at, given back, and something else given for it: done. The Ivory Crafter and the Brass Knuckles, Hamud's Demise.)
+	if looked and QS.paid_by(heard, o.name or s.b) then
 		return true
 	end
 	-- (Taken and paid for, though the game answers "refused (0x04CD)": it's gone from your pack, so it's handed in.)
@@ -3213,8 +3290,10 @@ end
 -- A hunting step whose place can't be got to: another place its monsters are known to be, twice at most, before it's
 -- given up on. Not for one that got there and was stopped by you, a death, a timer or a full pack.
 QS.OTHERS = 2
+-- Landblocks no way led to this session.
+QS.shut = {}
 local NO_WAY = { "no way", "couldn't get into", "couldn't get to", "could not get to", "couldn't find the portal", "^not in ", "no portal into",
-	"which room", "isn't in any room", "drop, more than" }
+	"which room", "isn't in any room", "drop, more than", "could not walk there" }
 function QS.no_way(why)
 	why = tostring(why or "")
 	for _, w in ipairs(NO_WAY) do
@@ -3227,7 +3306,38 @@ end
 for _, op in ipairs({ "kill", "collect", "task" }) do
 	local plain = DO[op]
 	DO[op] = function(s)
-		local ok, why = plain(s)
+		local V, W0 = require("travel"), require("world")
+		local function go(st, without, n)
+			-- (Whether there's another place to hunt them, once this one can't be got to.)
+			local more = {}
+			for b in pairs(without) do
+				more[b] = true
+			end
+			if st.at ~= nil and st.at.cell ~= nil then
+				more[W0.block(st.at)] = true
+			end
+			local was = V.others
+			V.others = n < QS.OTHERS and st.at ~= nil and st.at.cell ~= nil and QS.best_place(st, more) ~= nil
+			local good, a, b = pcall(plain, st)
+			V.others = was
+			if not good then
+				error(a, 0)
+			end
+			if not a and st.at ~= nil and st.at.cell ~= nil and not QS.stopping and C.alive() and QS.no_way(b) then
+				QS.shut[W0.block(st.at)] = true
+			end
+			return a, b
+		end
+		-- (A place no way led to earlier this session: the other one first.)
+		if s.at ~= nil and s.at.cell ~= nil and QS.shut[W0.block(s.at)] then
+			local at = QS.best_place(s, QS.shut)
+			if at ~= nil then
+				tell("no way was found to %s earlier; going where else they're known to be: %s.", require("stalk").where(s.at), require("stalk").where(at))
+				s = setmetatable({ at = at }, { __index = s })
+				QS.step_spot = at
+			end
+		end
+		local ok, why = go(s, {}, 0)
 		local without, tried, first_why = {}, 0, why
 		while not ok and not QS.stopping and C.alive() and tried < QS.OTHERS and s.at ~= nil and s.at.cell ~= nil and QS.no_way(why) do
 			tried = tried + 1
@@ -3239,13 +3349,16 @@ for _, op in ipairs({ "kill", "collect", "task" }) do
 			end
 			tell("%s; trying another place they're known to be: %s.", tostring(why), require("stalk").where(at))
 			local s2 = {}
+			for _, k in ipairs({ "op", "a", "b", "n", "line", "part" }) do
+				s2[k] = s[k]
+			end
 			for k, v in pairs(s) do
 				s2[k] = v
 			end
 			s2.at, s2.script_at = at, nil
 			QS.give_up, QS.step_spot = nil, at
 			s = s2
-			ok, why = plain(s2)
+			ok, why = go(s2, without, tried)
 		end
 		if not ok and tried > 0 and why ~= first_why then
 			return false, string.format("%s (and elsewhere: %s)", tostring(first_why), tostring(why))
@@ -3259,6 +3372,17 @@ QS.DO = DO
 
 local function at_of(name)
 	C.S.qs_at = C.S.qs_at or {}
+	-- (Worked-out steps written anew by an update: step 4 of the old ones is some other step of the new, so those begin
+	-- again.)
+	if QS.made_mark ~= nil and C.loaded and C.S.made_mark ~= QS.made_mark then
+		for n in pairs(C.S.qs_at) do
+			if scripts ~= nil and scripts[n] ~= nil and scripts[n].made then
+				C.S.qs_at[n] = nil
+			end
+		end
+		C.S.made_mark = QS.made_mark
+		C.save()
+	end
 	return tonumber(C.S.qs_at[name]) or 1
 end
 local function set_at(name, i)
@@ -3270,6 +3394,7 @@ function QS.step_of(name)
 	return at_of(name)
 end
 function QS.start_over(name)
+	QS.shut = {}
 	set_at(name, 1)
 	QS.changed = true
 end
@@ -3428,6 +3553,8 @@ function QS.known_places(sc, i, s, keys)
 		if now ~= nil then
 			set("at", now.from)
 		end
+	elseif s.op == "pickup" and (s.n or 1) > 1 and s.at ~= nil then
+		return s -- (One of several, each lying somewhere else.)
 	elseif s.op == "loot" or s.op == "pickup" or s.op == "grab" then
 		local r = WH.role(keys, "collect")
 		if r ~= nil and (r.what == nil or name_has(s.a or "", low(r.what)) or name_has(r.what, low(s.a or ""))) then
@@ -3747,7 +3874,8 @@ function QS.run(sc, from, upto)
 	if QS.untried(sc) and not (QS.made_said or {})[sc.name] then
 		QS.made_said = QS.made_said or {}
 		QS.made_said[sc.name] = true
-		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
+		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base."
+			.. (sc.part and " Its write-up has more to it than these steps do: read it as well." or ""))
 	end
 	local done, ins, doors = false, {}, {}
 	if astray ~= nil and not QS.stopping then
@@ -3815,9 +3943,10 @@ function QS.run(sc, from, upto)
 				why, ok = tostring(ok), false
 			end
 		end
-		-- Stopped by a locked door whose key is known: the key got, the door opened, and the step again.
-		if s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled and string.find(tostring(why), "locked", 1, true)
-			and (doors[i] or 0) < 2 then
+		-- Stopped by a locked door whose key is known, or the lever that works it: opened, and the step again; and so at the
+		-- next door on its way.
+		while s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled
+			and (string.find(tostring(why), "locked", 1, true) or string.find(tostring(why), "door_shut", 1, true)) and (doors[i] or 0) < 6 do
 			doors[i] = (doors[i] or 0) + 1
 			local okd, open, no = pcall(require("needs").unlock)
 			if okd and open and not QS.stopping then
@@ -3825,8 +3954,9 @@ function QS.run(sc, from, upto)
 				if not good then
 					why, ok = tostring(ok), false
 				end
-			elseif okd and no ~= nil then
-				why = no
+			else
+				why = okd and no or why
+				break
 			end
 		end
 		s = s or sc.steps[i]

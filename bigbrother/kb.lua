@@ -421,7 +421,7 @@ function KB.step_words(s)
 	local a, b, n = s.a or "", s.b or "", s.n or 1
 	local w = s.op == "talk" and "Talk to " .. a or s.op == "go" and "Go there" or s.op == "kill" and ("Kill " .. (n > 1 and (n .. " ") or "") .. a)
 		or s.op == "collect" and string.format("Collect %d %s from %s", n, a, b) or s.op == "loot" and ("Loot " .. a .. (b ~= "" and (" from " .. b) or ""))
-		or s.op == "pickup" and "Pick up " .. a or s.op == "grab" and "Grab " .. a or s.op == "give" and ("Give " .. a .. " to " .. b) or s.op == "use" and "Use " .. a
+		or s.op == "pickup" and "Pick up " .. a .. (n > 1 and string.format(" (number %d)", n) or "") or s.op == "grab" and "Grab " .. a or s.op == "give" and ("Give " .. a .. " to " .. b) or s.op == "use" and "Use " .. a
 		or s.op == "useon" and ("Use " .. a .. " on " .. b) or s.op == "portal" and "Through the portal: " .. a or s.op == "clear" and "Clear out " .. a
 		or s.op == "recall" and (string.find(low(s.line or ""), "spell", 1, true) and "Lifestone Recall spell" or "Recall to the lifestone (/ls)")
 		or s.op == "wait" and string.format("Wait %d seconds", n) or s.op == "you" and "You: " .. a

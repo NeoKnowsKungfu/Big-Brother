@@ -1,5 +1,4 @@
-# Builds questdata/world.txt (where every creature and quest item is), and questdata/made.txt (quests worked out from the
-# world data) from the ACEmulator world data (AGPL-3.0). ACE_WORLD: the folder with patches/ and base/.
+# Builds questdata/world*.txt (where every creature and quest item is; tools/mkchains.py works the quests out) from the ACEmulator world data (AGPL-3.0). ACE_WORLD: the folder with patches/ and base/.
 import os,re,glob,collections,pickle,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACE=os.environ.get("ACE_WORLD",os.path.join(ROOT,"..","ace-world"))
@@ -9,6 +8,9 @@ LROOTS=[ACE+'/base/Database/3-Core/6 LandBlockExtendedData/SQL',ACE+'/patches/Da
 def un(s): return s.replace("''","'")
 def rows(text,table):
     for m in re.finditer(r"INSERT INTO `%s` .*?\nVALUES (.*?);\s*(?:\n|$)"%table,text,re.S): yield m.group(1)
+def bits(rest):
+    f=[x.strip() for x in rest.split(',')]
+    return int(f[9]) if len(f)>9 and re.fullmatch(r'-?\d+',f[9]) else None
 def load():
     if os.path.exists(CACHE): return pickle.load(open(CACHE,'rb'))
     path={}
@@ -41,7 +43,7 @@ def load():
             for a in re.finditer(r"\(@parent_id,\s*\d+,\s*(\d+) /\* \w+ \*/,\s*[-\d.]+,\s*[-\d.]+,\s*(?:NULL|0x[0-9A-Fa-f]+(?: /\*.*?\*/)?),\s*(NULL|'(?:[^']|'')*'),\s*(NULL|'(?:[^']|'')*')([^\n]*)",m[4]):
                 rest=a[4]; it=re.search(r"\b(\d+) /\* ([^*]+) \*/, (-?\d+),",rest)
                 nums=re.match(r",\s*(NULL|-?\d+),\s*(NULL|-?\d+)",rest)
-                acts.append((int(a[1]),un(a[2][1:-1]) if a[2]!='NULL' else None,un(a[3][1:-1]) if a[3]!='NULL' else None,(int(it[1]),int(it[3])) if it else None,(nums[1],nums[2]) if nums else None))
+                acts.append((int(a[1]),un(a[2][1:-1]) if a[2]!='NULL' else None,un(a[3][1:-1]) if a[3]!='NULL' else None,(int(it[1]),int(it[3])) if it else None,(nums[1],nums[2]) if nums else None,bits(rest) if a[1] in('102','103','104','105','106','107','108','109') else None))
             d['emotes'].append((int(m[1]),int(m[2]) if m[2]!='NULL' else None,un(m[3][1:-1]) if m[3]!='NULL' else None,acts))
         W[w]=d
     lb={}
@@ -158,7 +160,18 @@ def co(p):
     b=p[0]>>16; return ((b&255)*192+p[2])/240-101.95,((b>>8)*192+p[1])/240-101.95
 CO=re.compile(r'(\d{1,3}(?:\.\d+)?)\s*([ns])\s*[, ]\s*(\d{1,3}(?:\.\d+)?)\s*([ew])')
 def coords(t): return [(float(a)*(1 if b=='n' else -1),float(c)*(1 if d=='e' else -1)) for a,b,c,d in CO.findall(t)]
-def pick(ps,text,cs):
+NET=[(float(m[1]),float(m[2])) for m in re.finditer(r'", (-?[\d.]+), (-?[\d.]+) \}',open(QD+'../towns.lua',encoding='utf8').read())]
+_far={}
+def far(p,d=0):
+    "kilometres from the nearest place the Town Network puts you; a dungeon's by its way in, each portal on the way two more"
+    if not dung(p):
+        n,e=co(p); return min(((n-a)**2+(e-c)**2)**.5 for a,c in NET)*.24
+    b=p[0]>>16
+    if d>3 or b not in ways: return 12
+    if b not in _far:
+        _far[b]=12; _far[b]=min([2+far(y[1],d+1)+(4 if y[5] else 0) for y in ways[b]] or [12])
+    return _far[b]
+def pick(ps,text,cs,easy=True):
     "the best spot of many: in a dungeon or by coordinates the walkthrough names, else where most of them are"
     by=collections.defaultdict(list)
     for p in ps: by[p[0]>>16].append(p)
@@ -176,6 +189,9 @@ def pick(ps,text,cs):
                 d=min([max(abs(co(p)[0]-n),abs(co(p)[1]-e)) for p in g[:40] for n,e in cs] or [99])
                 if d<1.5: s+=4; why='coords'
                 elif d<5: s+=2; why='coords'
+            # Nothing said of where: the one that's easiest got to, of those with enough of them. (Hamud's Demise, 2 Jan: a
+            # gromnie in the deepest corner of an island, when they stand outside Eastwatch too.)
+            if easy and not why and len(by)>1: s-=min(far(g[0]),12)*.25
             # its middle: the placing with most others near
             c=max(g[:60],key=lambda p:sum(1 for q in g[:60] if (p[1]-q[1])**2+(p[2]-q[2])**2<900))
             if best is None or s>best[0]: best=(s,c,why,ins)
@@ -397,11 +413,4 @@ if __name__=='__main__':
         for b in sorted(ways):
             for n,p,q,lo,hi,qr in sorted(set(ways[b]))[:8]: f.write('%04X|%s|%s|%s|%s|%s|%s\n'%(b,n,pt(p),pt(q),lo or '',hi if 0<hi<999 else '',qr))
     open(QD+'worldindex.txt','w',encoding='utf8').write('\n'.join(first)+'\n')
-    hand=set(re.findall(r'^@@ (.+?)(?: / .*)?$',open(QD+'scripts.txt').read(),re.M))
-    with open(QD+'made.txt','w',encoding='utf8') as f:
-        f.write('# Quest scripts worked out by tools/mkworld.py: each where the wiki\'s walkthrough and the ACE world data agree on\n# who takes what (or counts which kills). None tried by hand. One in scripts.txt, or steps of your own, comes first.\n')
-        n=0
-        for t,kind,st in out:
-            if t in hand: continue
-            n+=1; f.write('\n@@ %s\n%s\n'%(t,'\n'.join(st)))
-    print(k,'world files',len(L),'creatures;',len(D),'items;',sum(map(len,ways.values())),'ways into',len(ways),'dungeons,',len(open_to),'reached from the land;',n,'quests worked out',dict(stat)); print(why)
+    print(k,'world files',len(L),'creatures;',len(D),'items;',sum(map(len,ways.values())),'ways into',len(ways),'dungeons,',len(open_to),'reached from the land'); print('made.txt: run mkchains.py --write')

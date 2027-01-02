@@ -203,6 +203,15 @@ function QS.DO.useitem(s)
 	if it == nil then
 		return false, "no " .. s.a .. " in your pack"
 	end
+	-- (Used at a place: the Enchanted Mana Stone in a mana field, the Strange Jewel at each grave.)
+	if s.at ~= nil then
+		local there, why = QS.walk(s.at, function() return QS.in_place(s.at) and QS.dist(game.player.position, s.at) <= 2 end, s.a)
+		if over() then
+			return false, "stopped"
+		elseif not there then
+			return false, why
+		end
+	end
 	local before = C.arrivals()
 	local ok, err = pawait(act.use(it.id))
 	task.sleep(2500)
@@ -593,6 +602,15 @@ end
 function M.door_keys(name, at)
 	if at == nil or at.cell == nil then
 		return {}
+	end
+	-- (By the door itself: most are only called "Door", and the names' list doesn't hold them all.)
+	local lock = require("locks").of_place(at)
+	if lock ~= nil and #lock.keys > 0 then
+		local out = {}
+		for _, k in ipairs(lock.keys) do
+			out[#out + 1] = k.name
+		end
+		return out
 	end
 	for _, o in ipairs(M.doors_in(W.block(at))) do
 		if low(o.name) == low(name) and math.abs(o.at.x - at.x) < 4 and math.abs(o.at.y - at.y) < 4 and math.abs((o.at.z or 0) - (at.z or 0)) < 4 then

@@ -45,7 +45,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.5 is the newest it has been checked against.
+- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.6-preview.3 is the newest it has been checked against.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -89,11 +89,19 @@ Hide the tab under Settings > Extra Settings once you're set up.
   Brother asks GitHub whether a newer release is out.
   When one is, the top of the Home tab and the chat say so, with what to do: log out to the sign-in screen,
   **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
-- **Bars:** health, stamina and mana.
-- **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
-- **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,
-  Resupply, Loot Sifter, Profiles, LFG, Recover Body and Lil Brother.
-- **What Big Brother is doing:** restock, bank, fellowship and buffing status, and the next daily.
+- **Layout** (at the top of Home, or Settings > Extra Settings, **Home screen layout**) sets Home out your way. Each has the same
+  buttons and figures:
+  - **Button rail:** every main button in one column down the left, grouped as Play, Quick Actions and Open. Beside it: your
+    bars, XP, next level, kills and items kept, then what's going on, line by line.
+  - **Cards:** a card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it.
+  - **Classic:** boxes in two columns: Quick actions, What Big Brother is doing, This session and Supplies.
+- **What's going on:** buffs, supplies, loot profile and pack space, bank, fellowship, and how many dailies are ready (**Do All
+  Ready** runs those Big Brother does by itself). Your own loops are under them, those ready first; **Run** starts one.
+- **Session Report** opens a window of its own: XP, kills and mana on one timeline (the last 1, 4 or
+  12 hours) with what happened marked on it; point at any minute to read it. Then XP by
+  place, the loot kept lately and a list of what happened. **Start Over** begins it again. It carries on through a reload or
+  a relog within half an hour. Items kept are listed when Tank hunts; RynthAI doesn't tell which it kept.
+- With Big Brother's own look turned off, Home is the plainer page of buttons and lines it used to be.
 - **Find a Setting:** type a word ("brain", "lifestone", "loot") to list every matching setting and button
   and the tab it's on. Click a result to go there.
 
@@ -192,6 +200,11 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - your bars and what's going on
 - where the arrow points and how far
 - Hunt, Monitor, Buff, Resupply, LFG and Cancel buttons
+
+**At a Glance** (the button at its foot, or ☰ at its top) puts a picture of the run in place of its lines: XP an hour in large
+figures, time to the next level, kills, items kept, deaths, the last hour in bars, and **Needs you**, which speaks up only
+when something does (packs nearly full, supplies low, an update). The same button puts the lines back. It works in the small
+panel too.
 
 **Big Brother's own look.** Where Pyreal lets a plugin draw its own windows, every window of Big Brother's (the
 main window, its tabs, Vitals, the loot windows and the rest) is drawn by Big Brother itself, in RynthAI's style in
@@ -344,7 +357,7 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   from more than**) it backs off the way it came and fights them there. 0 turns either off.
 - **Long log** (Settings, Extra Settings; off to start with): for overnight runs. Keeps what Big Brother, Tank and the game
   say, and how you are every 5 minutes, for 7 days on your PC, through logouts and restarts. What players say isn't in it,
-  nor each blow and kill. With it on, Collect Logs adds the last 24 hours in files of their own.
+  nor each blow and kill. With it on, Collect Logs writes the report first, then the last 24 hours in up to ten files of 400 KB beside it.
 - **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.
@@ -367,6 +380,10 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   standing ones (how many landed, how long they took), so you can tune them.
 
 **When you die**
+- **"Recall after death skipped because no portal destination is available"** is Pyreal's, not Big Brother's: RynthSuite's
+  Settings, General tab, On Death, **Recall On Death** is set to cast a portal recall, and no portal is tied on that
+  character. Set it to Off and use Big Brother's After you die, or tie a portal (Primary Portal Tie, cast at the portal).
+  Big Brother says so when it happens, and says under After you die when what you chose still needs something.
 - **After you die** is one choice:
   - **Keep hunting:** Tank gets ready and goes back to what you were doing (below). It's for hunting sessions: a
     death during a loop or quest script stops hunting where you come back to life instead (a loop then hands in
@@ -703,7 +720,11 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   **Fight everything on the way**, below the buttons, fights the rest too.
 - **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
   as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
-  door that stops you has its key hunted, if you haven't it, and is opened.
+  door that stops you has its key hunted, if you haven't it, and is opened. One that only a lever or a button opens has
+  that gone to and pulled; when the lever is itself behind such a door, that door's lever first. The
+  first door in your way is always dealt with before anything past it: its key if you hold it; your lockpicks, when your
+  Lockpick is up to it; its key fetched, when it lies, is in a chest or is carried in that dungeon; else Big Brother says
+  which key it takes and who has it.
 - **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
@@ -743,6 +764,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     lines each; see the top of that file.
 
 **Good to know**
+- **Done this way:** some quests can be done more than one way (Ler Rhan's side or Isin Dule's, one of several stones).
+  Pick which in the Quests tab; Do It and Guide Me go by it. A society's own way goes by your society.
 - **Do It on a quest nobody wrote steps for:** Big Brother works the steps out from the write-up and its world data,
   does what it can, and hands you the rest: chat says **Your turn** and what to do. It goes on when you press
   **Next Step**, or by itself when what comes next is in front of you. The line above the buttons says how many
@@ -976,7 +999,14 @@ Five tabs of their own:
 ## Conquest
 
 Conquest's own content, kept up to date by hand as the server changes. The tab has pages of its own, each a
-tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and **Bank and Character**.
+tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and **Bank and Characters**.
+
+- **Characters' Packs** (Bank and Characters; or `/bb packs mana forge key`): what each of your characters on this server
+  wears and carries, looked through from any of them. Log in on a character once: it's read by itself about half a minute
+  after, and again when its packs change. Search by words (MMD works), by character or by kind; **Add up each item** counts
+  an item over all of a character's packs; click one to see who else has it and where. Cantrips show for gear the Loot
+  Sifter has read. What's shown is as of when you were last on that character. It's kept on this PC only, never said in
+  chat and left out of Collect Logs. **Keep each character's packs** turns it off.
 
 - **Dailies and timers:** tracks Conquest's timed quests and stipends from /myquests (kill tasks, Edric Thane,
   Ice Giants, Bellas gems, treasure maps, the Anti Parazi and Monroe stipends and more), shows what's ready
@@ -1117,7 +1147,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   ledges that cost up to this much health" allows, and another way round tried when one is shut. What stopped it is said.
 - **Big Brother can do it** (the Quests tab's Show list): the quests with steps to run. Most were worked out from the
   wiki's walkthroughs and the game's data and say "not tried yet" until they have finished once for you; until then
-  nothing runs them by itself. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
+  nothing runs them by itself. A few cover only part of their write-up, and say so: read it as well. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
   Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items, monsters and portals.
@@ -1359,7 +1389,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   - The rank numbers are retail's (tests due at 98, 298, 598 and 998; Master at 1001; 50, 100, 150 and 200
     ribbons per 20 hours). **Show Hand-ins** lists each hand-in with the rank before and after, to check them
     against the server.
-- **Bank and character:** your balance and the server's character commands.
+- **Bank and characters:** your balance and the server's character commands.
 
 ---
 

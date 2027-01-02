@@ -836,7 +836,7 @@ local function after(origin)
 		require("travel").to(origin)
 	elseif how == "log out" then
 		task.sleep(2000)
-		pcall(function() require("death").logout() end)
+		pcall(function() require("death").logout("Enlightened, and logged out as you chose") end)
 	end
 	if C.S.so_after_enl then
 		require("society").set(true)

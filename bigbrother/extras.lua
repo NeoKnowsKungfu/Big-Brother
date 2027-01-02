@@ -92,7 +92,7 @@ EX.CLICKS = {
 	end,
 }
 function EX.clicked(e)
-	if (e.window == nil or e.window == "main") and RP.clicked_on(e) or SE.clicked(e) or CL.clicked(e) or TB.clicked(e) or BD.clicked(e) or require("helpers").clicked(e) then
+	if (e.window == nil or e.window == "main") and RP.clicked_on(e) or SE.clicked(e) or require("deck").clicked(e) or CL.clicked(e) or TB.clicked(e) or BD.clicked(e) or require("helpers").clicked(e) then
 		return true
 	end
 	local fn = (e.window == nil or e.window == "main") and EX.CLICKS[e.id] or nil
@@ -114,7 +114,7 @@ function EX.selected(e)
 	return false
 end
 function EX.change(e)
-	if (e.window == nil or e.window == "main") and (LK.change(e) or RP.change(e)) or SE.change(e) or CL.change(e) or TB.change(e) or BD.change(e) or require("helpers").change(e) then
+	if (e.window == nil or e.window == "main") and (LK.change(e) or RP.change(e)) or SE.change(e) or require("deck").change(e) or CL.change(e) or TB.change(e) or BD.change(e) or require("helpers").change(e) then
 		return true
 	end
 	local id = e.id
@@ -144,6 +144,7 @@ function EX.change(e)
 end
 function EX.closed(e)
 	SE.closed(e)
+	require("deck").closed(e)
 	CL.closed(e)
 	VT.closed(e)
 	TB.closed(e)
@@ -153,6 +154,8 @@ end
 local slow = -100
 function EX.tick()
 	SE.tick()
+	require("runlog").tick()
+	require("deck").tick()
 	VT.tick()
 	CF.tick()
 	CL.tick()

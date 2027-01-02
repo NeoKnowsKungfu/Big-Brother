@@ -265,6 +265,16 @@ function CV:rect(x, y, w, h, c)
 		self:quad(x, y, x + w, y + h, WU, WV, WU, WV, c)
 	end
 end
+-- A piece with a sloping top and bottom (a graph's line, or the ground under it): from x0 to x1, its top going from `t0` to
+-- `t1` and its bottom from `b0` to `b1`.
+function CV:slope(x0, x1, t0, t1, b0, b1, c)
+	local n = #self.q
+	self:quad(x0, math.min(t0, t1), x1, math.max(b0, b1), WU, WV, WU, WV, c)
+	local q = self.q[#self.q]
+	if #self.q > n then
+		q[10], q[11], q[12], q[13] = t0, t1, b1, b0
+	end
+end
 function CV:outline(x, y, w, h, c, t)
 	t = t or 1
 	self:rect(x, y, w, t, c)
@@ -308,6 +318,9 @@ end
 function CV:shift(dx, dy)
 	for _, q in ipairs(self.q) do
 		q[1], q[2], q[3], q[4] = q[1] + dx, q[2] + dy, q[3] + dx, q[4] + dy
+		if q[10] ~= nil then
+			q[10], q[11], q[12], q[13] = q[10] + dy, q[11] + dy, q[12] + dy, q[13] + dy
+		end
 	end
 	for _, c in ipairs(self.cmds) do
 		local k = c.clip
@@ -329,19 +342,19 @@ function CV:pack()
 		local r, g, b, a = c[1], c[2], c[3], c[4]
 		local x0, y0, x1, y1, u0, v0, u1, v1 = q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]
 		buffer.writef32(data, o, x0)
-		buffer.writef32(data, o + 4, y0)
+		buffer.writef32(data, o + 4, q[10] or y0)
 		buffer.writef32(data, o + 8, u0)
 		buffer.writef32(data, o + 12, v0)
 		buffer.writef32(data, o + 20, x1)
-		buffer.writef32(data, o + 24, y0)
+		buffer.writef32(data, o + 24, q[11] or y0)
 		buffer.writef32(data, o + 28, u1)
 		buffer.writef32(data, o + 32, v0)
 		buffer.writef32(data, o + 40, x1)
-		buffer.writef32(data, o + 44, y1)
+		buffer.writef32(data, o + 44, q[12] or y1)
 		buffer.writef32(data, o + 48, u1)
 		buffer.writef32(data, o + 52, v1)
 		buffer.writef32(data, o + 60, x0)
-		buffer.writef32(data, o + 64, y1)
+		buffer.writef32(data, o + 64, q[13] or y1)
 		buffer.writef32(data, o + 68, u0)
 		buffer.writef32(data, o + 72, v1)
 		for k = 0, 3 do

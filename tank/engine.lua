@@ -3146,6 +3146,12 @@ function take_from(corpse, c)
 				if took then
 					kept = kept + 1
 					E.tally.kept = E.tally.kept + 1
+					-- (BigBrother: the last few, with the rule that kept each, for its Session Report.)
+					E.kept_last = E.kept_last or {}
+					table.insert(E.kept_last, { n = E.tally.kept, name = tostring(item.name), why = tostring(hit.name or "") })
+					if #E.kept_last > 6 then
+						table.remove(E.kept_last, 1)
+					end
 					E.logk("Loot", "%s %s (%s)", hit.action == "salvage" and "took to salvage" or hit.action == "sell"
 						and "took to sell" or hit.action == "read" and "took to read" or "kept", item.name, hit.name)
 					if hit.action == "salvage" and not own_body then

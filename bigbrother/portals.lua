@@ -311,14 +311,17 @@ end)
 C.on("session.portal_exit", function()
 	local p = taken
 	taken, last = nil, nil
+	-- (The server's "is recalling" line can come after the recall has begun: kept past it, the next portal taken passed for
+	-- the recall. 1 Jan 23:11: /mp, then the Marketplace's Yaraq portal, never counted as the last one taken.)
+	recalled_at = -100
 	if p == nil or not C.loaded then
 		return
 	end
 	C.spawn("portals", function()
 		task.sleep(1500)
 		local to = plain(game.player.position)
-		if to ~= nil and not p.unsure then
-			-- Where Portal Recall now takes the character.
+		if to ~= nil then
+			-- Where Portal Recall now takes the character. (Two portals side by side: which it was isn't sure, where it led is.)
 			store.character.bigbrother_through = { name = p.name, to = to, when = os.time() }
 		end
 		if to == nil or not C.in_world() or C.S.learn_portals == false then
