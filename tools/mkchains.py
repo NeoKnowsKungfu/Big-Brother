@@ -414,10 +414,10 @@ class Planner:
                         if n>1: t.cost+=2
                     elif k=='chest':
                         b=s.spot(None,{p for w in x for p in spots[w]}); w=next(w for w in x if b[1] in spots[w])
-                        t=s.enter(t,b[1],stack); k=None
-                        if lock(w): t,k=s.key(t,lock(w),stack)
+                        t=s.enter(t,b[1],stack); ky=None
+                        if lock(w): t,ky=s.key(t,lock(w),stack)
                         t=t.copy()
-                        if k: t.steps.append(Step(('open',NAME(k),NAME(w),at(b[1])),[NM(k)]))
+                        if ky: t.steps.append(Step(('open',NAME(ky),NAME(w),at(b[1])),[NM(ky)]))
                         t.steps.append(Step(('loot',NAME(i),NAME(w),at(b[1])),asks(i),[NM(i)])); t.cost+=(6 if b[0]<=-1 else 0)
                     elif k=='mix':
                         a,bb,sk=x; t=s.item(s.item(t,a,1,stack),bb,1,stack).copy(); t.items[a]=t.items.get(a,1)-1; t.items[bb]=t.items.get(bb,1)-1
@@ -692,9 +692,20 @@ def line(s):
 # The script for each quest: the plan from its reward back, or mkworld's own where that's the better one.
 OLD={t:(k,st) for t,k,st in M.out}
 bare=lambda l: re.sub(r' @ .*','',l)
+FLAGS={}
+def timers(f,q,st):
+    "the game's own timers on what its steps do: what /myquests shows while it can't be done again"
+    timed=sorted(M.Q[x][0] for x in st.stamps if x in M.Q and M.Q[x][1]>0)
+    ws=[x for x in re.findall(r'[a-z]{4,}',q.title.lower().replace("'",'')) if x not in('quest','kill','task','high','test','with','from','the')]
+    own=[x for x in f[12].split(',') if x and any(w in x.lower() for w in ws)]
+    l=[]
+    for x in timed+own:
+        if x.lower() not in [y.lower() for y in l]: l.append(x)
+    return l[:8] if timed else []
 def choose(f):
     "steps, how they came by, grade, what's left over"
-    q,st,notes,missed=solve(f); g,left=grade(q,st,notes,missed); new=lines(q,st) if st else None
+    q,st,notes,missed=solve(f); g,left=grade(q,st,notes,missed); FLAGS[q.title]=timers(f,q,st) if st and g in 'ABC' else []
+    new=lines(q,st) if st else None
     k,old=OLD.get(q.title,(None,None))
     if old and any(re.match(r"give .*(Title Token|Reward Gem) >",l) for l in old): k=old=None
     if old and not any(l.startswith(('collect','pickup','loot','task','kill')) for l in old) and k!='kill task' and new and g in 'AB': old=None
@@ -726,4 +737,7 @@ if __name__=='__main__':
         with open(QD+'made.txt','w',encoding='utf8') as o:
             o.write("# Quest scripts worked out by tools/mkchains.py from what each person in the ACE world data asks, takes, gives and pays, for the\n# people and things each wiki walkthrough names: from the reward back to the start. None tried by hand. One in scripts.txt,\n# or steps of your own, comes first. (part): its write-up names more than these steps cover.\n")
             for t,g,st in out: o.write('\n@@ %s\n%s%s\n'%(t,'# (part)\n' if g=='P' else '','\n'.join(st)))
-        print('written',len(out))
+        fl=[(t,l) for t,l in FLAGS.items() if l and t not in hand]
+        with open(QD+'timers.txt','w',encoding='utf8') as o:
+            o.write("# The timers each quest's steps run into, by /myquests' names (tools/mkchains.py, from the ACE world data, AGPL-3.0).\n"+''.join('%s\t%s\n'%(t,','.join(l)) for t,l in sorted(fl)))
+        print('written',len(out),'timers',len(fl))

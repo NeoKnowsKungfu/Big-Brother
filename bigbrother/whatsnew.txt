@@ -1,3 +1,9 @@
+# 3.22.1: Do It runs the quest you see (Big Brother 3.22.1, Tank 0.5.0)
+- Quests tab: after typing another quest in Find, its row could look picked while the one picked before was still the one shown below and run by Do It. Now a quest that drops out of the list is let go of at once, and when only one is found it's picked for you.
+- Every list: a click on a row that's already marked counts. (It was ignored, so a row marked from before couldn't be picked.)
+- The quest list begins with Everything, not Around my level.
+- The You column shows the server's own timer for hundreds more quests (Abandoned Shops said "Not started" hours after it was done). Press Read Timers; there's no need to read /myquests in chat, which cuts off the top of a long list.
+
 # 3.22.0: every character's packs in one list, and shorter trips (Big Brother 3.22.0, Tank 0.5.0)
 - New: Characters' Packs (Conquest, Bank and Characters; or /bb packs <words>). Look through what every one of your characters wears and carries, from whichever you're on. Log in on each once and it's read by itself. Kept on this PC only.
 - Trips no longer run across the map after a Portal Recall that lands somewhere else. The last portal you took is always remembered now (one taken soon after /mp wasn't), a plan that counts on an old one isn't used, and after each landing the way left is reckoned from where you really are.

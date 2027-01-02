@@ -1347,6 +1347,7 @@ collect Hulking Rabbit Pelt x1 from Hulking Bunny @ 21.10N 67.30E
 give Hulking Rabbit Pelt > William Witty @ 0xC07F0102 31.11 150.69 47.20
 
 @@ Gaerlan's Citadel (Extreme)
+# (part)
 portal Citadel Valley @ 0x5A44015A 102.97 -6.72 -18.00
 talk Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Pyreal Nugget > Platinum Golem @ 0x574603BA 21.88 -16.15 84.01
@@ -1358,7 +1359,6 @@ talk Tribunal @ 0x5A4401A0 30.00 -120.00 0.01
 talk Tomorrow @ 0x5A4401A1 26.76 -133.85 0.01
 combine Seal Fragment > Seal Fragment
 combine Combined Seal Fragment > Combined Seal Fragment
-loot Seal Fragment from Chest @ 0x5A44015B 100.11 -20.51 -18.00
 give Ornate Seal > Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Ornate Seal > Ornate Pillar @ 0xBBC7001C 77.85 89.32 71.00
 kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
@@ -1373,6 +1373,7 @@ kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
 talk Gaerlan's Phylacteric Prison @ 0x56540129 20.00 -20.00 24.00
 
 @@ Gaerlan's Citadel (High)
+# (part)
 portal Citadel Valley @ 0x5A44015A 102.97 -6.72 -18.00
 talk Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Pyreal Nugget > Platinum Golem @ 0x584603BA 20.76 -18.23 84.01
@@ -1384,7 +1385,6 @@ talk Tribunal @ 0x594401A0 30.00 -120.00 0.01
 talk Tomorrow @ 0x5A4401A1 26.76 -133.85 0.01
 combine Seal Fragment > Seal Fragment
 combine Combined Seal Fragment > Combined Seal Fragment
-loot Seal Fragment from Chest @ 0x5A44015B 100.11 -20.51 -18.00
 give Ornate Seal > Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Ornate Seal > Ornate Pillar @ 0xBBC7001C 77.85 89.32 71.00
 kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
@@ -1399,6 +1399,7 @@ kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
 talk Gaerlan's Phylacteric Prison @ 0x56540129 20.00 -20.00 24.00
 
 @@ Gaerlan's Citadel (Low)
+# (part)
 portal Citadel Valley @ 0x5A44015A 102.97 -6.72 -18.00
 talk Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Pyreal Nugget > Platinum Golem @ 0x584603BA 20.76 -18.23 84.01
@@ -1410,7 +1411,6 @@ talk Tribunal @ 0x574401A0 30.00 -120.00 0.01
 talk Tomorrow @ 0x574401A1 26.77 -134.16 0.01
 combine Seal Fragment > Seal Fragment
 combine Combined Seal Fragment > Combined Seal Fragment
-loot Seal Fragment from Chest @ 0x5744015B 99.84 -19.98 -18.00
 give Ornate Seal > Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Ornate Seal > Ornate Pillar @ 0xBBC7001C 77.85 89.32 71.00
 kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
@@ -1425,6 +1425,7 @@ kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
 talk Gaerlan's Phylacteric Prison @ 0x56540129 20.00 -20.00 24.00
 
 @@ Gaerlan's Citadel (Mid)
+# (part)
 portal Citadel Valley @ 0x5A44015A 102.97 -6.72 -18.00
 talk Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Pyreal Nugget > Platinum Golem @ 0x584603BA 20.76 -18.23 84.01
@@ -1436,7 +1437,6 @@ talk Tribunal @ 0x584401A0 30.00 -120.00 0.01
 talk Tomorrow @ 0x5A4401A1 26.76 -133.85 0.01
 combine Seal Fragment > Seal Fragment
 combine Combined Seal Fragment > Combined Seal Fragment
-loot Seal Fragment from Chest @ 0x5A44015B 100.11 -20.51 -18.00
 give Ornate Seal > Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Ornate Seal > Ornate Pillar @ 0xBBC7001C 77.85 89.32 71.00
 kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
@@ -1451,6 +1451,7 @@ kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00
 talk Gaerlan's Phylacteric Prison @ 0x56540129 20.00 -20.00 24.00
 
 @@ Gaerlan's Citadel (Uber)
+# (part)
 portal Citadel Valley @ 0x5A44015A 102.97 -6.72 -18.00
 talk Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Pyreal Nugget > Platinum Golem @ 0x584603BA 20.76 -18.23 84.01
@@ -1462,7 +1463,6 @@ talk Tribunal @ 0x585201A0 30.00 -120.00 0.01
 talk Tomorrow @ 0x5A4401A1 26.76 -133.85 0.01
 combine Seal Fragment > Seal Fragment
 combine Combined Seal Fragment > Combined Seal Fragment
-loot Seal Fragment from Chest @ 0x5852015B 100.11 -20.51 -18.00
 give Ornate Seal > Asheron's Platinum Golem @ 0xBBC7003E 180.23 120.86 60.01
 give Imbued Ornate Seal > Ornate Pillar @ 0xBBC7001C 77.85 89.32 71.00
 kill Gaerlan @ 0x5A450164 53.75 -176.94 6.00

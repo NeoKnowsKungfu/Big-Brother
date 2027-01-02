@@ -1198,6 +1198,18 @@ C.S.debug=true;fire("chat.line",{kind="system",text='ghostdencompleted - 2 solve
 for _,i in ipairs(C.all_items()) do C.S.items[i.key].on=false end;LOG={};click("restock_now");pump(5);ok(has("nothing to buy") and not has("CMD /mp"),"Restock Now with everything full: no trip")
 C.S.items.taper.on=true;C.S.items.taper.low=10;C.S.items.taper.target=3000;INV["Prismatic Taper"]=2000;ok(#R2.needed(nil,nil,true)==1 and #R2.needed(nil,nil,false)==0,"Restock Now fills to target; the automatic trip waits for Low") end
 do local RQ=require("retail");local Zm=require("lazy");files.package=function(p) return slurp(dir.."/"..p) end
+-- 2 Jan 00:01: "Hamud's Demise" typed and its row marked, and Do It ran Abandoned Shops, picked before.
+do local RQ=require("retail");local wf,ww,wp=RQ.filter,RQ.words,RQ.picked;N("tabs").selected=9
+local function typed(x) fire("ui.changed",{id="rq_find",value=x}) end
+local function row(n) for i,r in ipairs(N("rq_list").rows) do if r[1]==n then return i end end end
+fire("ui.changed",{id="rq_filter",value="Everything"});typed("abandoned shops");pump(12);ok(RQ.picked and RQ.picked.title=="Abandoned Shops Quest" and N("rq_title").text=="Abandoned Shops Quest","the one quest found is picked: "..tostring(N("rq_title").text))
+typed("hamud's demise");ok(RQ.picked==nil,"typed on: the old one is let go at once");LOG={};click("rq_do");pump(3);ok(require("qscript").running==nil,"and Do It doesn't run it")
+pump(12);ok(RQ.picked and RQ.picked.title=="Hamud's Demise" and N("rq_title").text=="Hamud's Demise" and N("rq_list").selected==1,"Hamud's Demise found: marked, shown and picked: "..tostring(N("rq_title").text))
+typed("quest");pump(12);ok(RQ.picked==nil and (N("rq_list").selected or 0)==0 and N("rq_title").text:find("Pick a quest",1,true),"many found: none marked, none picked: "..tostring(N("rq_title").text).." "..tostring(N("rq_list").selected))
+fire("ui.selected",{id="rq_list",rows={2}});pump(4);local t=RQ.picked.title;typed(t:lower():sub(1,#t-1));pump(12);ok(RQ.picked and RQ.picked.title==t,"the picked one still listed: kept");typed("");pump(12);ok(RQ.picked and RQ.picked.title==t,"and with the box cleared")
+local src=io.open(dir.."/retail.lua"):read("a");ok(src:find('RQ.filter, RQ.words, RQ.hide_retired = "Everything"',1,true),"the list begins with Everything")
+local ab;for _,q in ipairs(RQ.list) do if q.title=="Abandoned Shops Quest" then ab=q end end;ok(ab.flags[1]=="DistilleryAmbrosiaQuest","Abandoned Shops: its timer known")
+RQ.filter,RQ.words,RQ.picked,RQ.changed=wf,ww,wp,true;pump(5) end
 local function pick(name) N("tabs").selected=9;fire("ui.changed",{id="rq_filter",value="Everything"});fire("ui.changed",{id="rq_find",value=name:lower()});local row;for _=1,8 do pump(5);for i,r in ipairs(N("rq_list").rows) do if r[1]==name then row=i end end;if row then break end end;fire("ui.selected",{id="rq_list",rows={row}});pump(2);return row end
 ok(pick("Defeat Hoshino Kei"),"picked Hoshino");LOG={};click("rq_do");pump(3);ok(not Zm.on and require("qscript").running=="Defeat Hoshino Kei","Do It on a quest that isn't a kill task: its steps, one after another");click("rq_do");ok(has("Stopping Defeat Hoshino Kei"),"pressed again: stopped");C.cancel();pump(20);require("qscript").start_over("Defeat Hoshino Kei")
 -- (A quest with no steps to go by: by the places its walkthrough names.)

@@ -1507,7 +1507,9 @@ local function on_input(w, e)
 			end
 		elseif h.what == "row" then
 			local n = h.node
-			if n.selected ~= h.extra then
+			-- (The row already marked too: the list may have changed under the mark. 2 Jan 00:01: "Hamud's Demise" typed, its
+			-- row marked from the quest before, and no click on it was ever heard.)
+			do
 				n.selected = h.extra
 				fire("ui.selected", { window = w.id, id = n.id, rows = { h.extra } })
 			end

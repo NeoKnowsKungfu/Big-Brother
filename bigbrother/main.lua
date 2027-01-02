@@ -1987,10 +1987,19 @@ local function refresh_quests()
 			at = i
 		end
 	end
-	set_rows("rq_list", rows)
-	if at ~= nil then
-		set("rq_list", "selected", at)
+	-- (Typed, or another list chosen, and the quest picked before isn't in it: let go of, or the one quest found is picked.
+	-- What's marked, what's shown below and what Do It does are always the same quest.)
+	if SUP.rq_typed then
+		SUP.rq_typed = false
+		if at == nil then
+			at = #list == 1 and 1 or nil
+			RQ.picked, SUP.rq_step = list[at or 0], 1
+			rq_show_quest()
+		end
 	end
+	set_rows("rq_list", rows)
+	shown["main.rq_list.selected"] = nil
+	set("rq_list", "selected", at or 0)
 	set("rq_count", "text", n > #list and string.format("%d quests match; the first %d are shown. Type to narrow it.", n, #list)
 		or string.format("%d quests match.", n))
 	set("rq_credit", "text", "Quest text: Asheron's Call Community Wiki (asheron.fandom.com), CC BY-SA. Places and quest names: ACE world data.")
@@ -5342,12 +5351,17 @@ on_changed = function(e)
 	end
 	if id == "rq_find" or id == "rq_filter" or id == "rq_retired" then
 		shown["main." .. id .. ".value"] = e.value
+		SUP.rq_typed = true
 		if id == "rq_find" then
 			RQ.words = tostring(e.value or "")
 		elseif id == "rq_filter" then
 			RQ.filter = e.value
 		else
 			RQ.hide_retired = e.value == true
+		end
+		-- (At once, before the list is made again: Do It never runs a quest that's no longer in it.)
+		if RQ.picked ~= nil and not RQ.fits(RQ.picked) then
+			RQ.picked = nil
 		end
 		SUP.rq_dirty = true
 		return

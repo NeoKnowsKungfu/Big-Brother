@@ -356,6 +356,7 @@ function F.tick()
 		F.changed = false
 		win:get("sf_status").text = F.status
 		win:get("sf_list").rows = F.built or {}
+		win:get("sf_list").selected = F.picked or 0
 		win:get("sf_detail").rows = F.detail
 	end
 end

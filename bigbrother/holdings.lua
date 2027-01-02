@@ -309,6 +309,7 @@ function H.show()
 		win:get("hd_status").text = H.status
 		win:get("hd_chars").rows = H.who_rows or {}
 		win:get("hd_list").rows = H.built or {}
+		win:get("hd_list").selected = H.picked or 0
 		win:get("hd_detail").rows = H.detail
 	end
 end

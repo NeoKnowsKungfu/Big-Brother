@@ -8,7 +8,7 @@ local RQ = { list = {}, by_id = {}, ready = false, loading = false, shown = {}, 
 
 RQ.FILTERS = { "Everything", "Around my level", "Ready now", "Not done yet", "Kill tasks", "Group", "Solo", "Society",
 	"Flagging", "Luminance", "Augmentation gems", "Has a walkthrough", "Big Brother can do it" }
-RQ.filter, RQ.words, RQ.hide_retired = "Around my level", "", true
+RQ.filter, RQ.words, RQ.hide_retired = "Everything", "", true
 -- The most rows a list shows (a window's text is limited): the rest are found by typing.
 RQ.MOST = 120
 
@@ -136,11 +136,23 @@ function RQ.load_now()
 		RQ.loading = false
 		return
 	end
+	-- The timers a quest's own steps run into, by /myquests' names, where they're known (questdata/timers.txt).
+	local timers = {}
+	for title, names in string.gmatch("\n" .. (files.package("questdata/timers.txt") or ""), "\n([^\t\n#]+)\t([^\n]+)") do
+		C.breathe(0.2)
+		timers[title] = names
+	end
 	local list, n = {}, 0
 	for line in string.gmatch(text, "[^\n]+") do
 		if string.sub(line, 1, 1) ~= "#" then
 			local q = RQ.read_line(line)
 			if q ~= nil then
+				if timers[q.title] ~= nil then
+					q.flags = {}
+					for fl in string.gmatch(timers[q.title], "[^,]+") do
+						q.flags[#q.flags + 1] = fl
+					end
+				end
 				list[#list + 1] = q
 				RQ.by_id[q.id] = q
 			end
@@ -204,6 +216,10 @@ local function my_level()
 	return ok and tonumber(l) or nil
 end
 
+-- Whether the quest is one the boxes as they stand would list.
+function RQ.fits(q)
+	return RQ.passes(q, RQ.filter, string.lower(RQ.words or ""), my_level())
+end
 -- Whether a quest passes the filter and the words.
 function RQ.passes(q, filter, words, level)
 	if RQ.hide_retired and q.tags.retired then
