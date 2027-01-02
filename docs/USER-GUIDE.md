@@ -703,7 +703,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
   **Fight everything on the way**, below the buttons, fights the rest too.
 - **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
   as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
-  door that stops you has its key hunted, if you haven't it, and is opened.
+  door that stops you has its key hunted, if you haven't it, and is opened. One that only a lever or a button opens has
+  that gone to and pulled.
 - **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
@@ -1117,7 +1118,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   ledges that cost up to this much health" allows, and another way round tried when one is shut. What stopped it is said.
 - **Big Brother can do it** (the Quests tab's Show list): the quests with steps to run. Most were worked out from the
   wiki's walkthroughs and the game's data and say "not tried yet" until they have finished once for you; until then
-  nothing runs them by itself. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
+  nothing runs them by itself. A few cover only part of their write-up, and say so: read it as well. Conquest may have changed some: set a wrong step right in the Quest Knowledge Base.
 - **Quest Knowledge Base** (**Open Quest Knowledge Base** at the top of the Quests tab, and the **Knowledge Base** button
   in Dailies, Quests, Callouts and ConQUESTS): everything Big
   Brother knows, in one list you can search: dailies, the Conquest guide, retail quests, people, items, monsters and portals.

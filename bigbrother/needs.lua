@@ -4,6 +4,7 @@
 --   * ND.list(): the items the running quest still needs that monsters carry: its steps' own, and the keys of the doors in the
 --     dungeon you're in. Taken off those monsters' corpses as they fall, whatever step it's on (ND.glean).
 --   * ND.unlock(): the door that stopped you, when the game's data knows its key: the key used on it; not held, got first.
+--     Or the lever or button that works it (questdata/levers.txt), gone to and used.
 local C = require("core")
 local QS = require("qscript")
 local ND = { looked = {} }
@@ -183,11 +184,69 @@ local function opened(id)
 	local ok, o = pcall(function() return game.world:get(id) end)
 	return not ok or o == nil or o.open == true
 end
+-- The shut door by you that a lever or a button works, and those: { { name, at } }, nearest first. Or nil.
+function ND.lever_door(within, not_id)
+	local me = game.player.position
+	local b = block(me)
+	local ok, list = pcall(function() return game.world:find({ class = "Door", within = within or 12, sort = "distance" }) end)
+	if b == nil or not ok or type(list) ~= "table" or #list == 0 then
+		return nil
+	end
+	local text = files.package("questdata/levers.txt") or ""
+	local W = require("world")
+	for _, o in ipairs(list) do
+		local p = o.position
+		if o.open ~= true and o.id ~= not_id and p ~= nil then
+			for door, levers in string.gmatch(text, string.format("\n(%04X%%x%%x%%x%%x [^|\n]+)|([^\n]+)", b)) do
+				C.breathe(1)
+				local at = W.spot(door)
+				if at ~= nil and math.abs(at.x - p.x) < 3 and math.abs(at.y - p.y) < 3 and math.abs((at.z or 0) - (p.z or 0)) < 4 then
+					local out = {}
+					for name, place in string.gmatch(levers, "([^=;]+)=([^;]+)") do
+						out[#out + 1] = { name = name, at = W.spot(place) }
+					end
+					table.sort(out, function(x, y) return QS.dist(me, x.at) < QS.dist(me, y.at) end)
+					return o, out
+				end
+			end
+		end
+	end
+	return nil
+end
 -- Past the locked door by you (within `within` m): answers true once it's open; false and why; nil when there's no such door.
-function ND.unlock(within)
-	local d, keys = ND.door(within)
+local pulling = 0
+local function pull(within, not_id)
+	local d, levers = ND.lever_door(within, not_id)
 	if d == nil then
 		return nil
+	end
+	local id, name, why = d.id, tostring(d.name), nil
+	pulling = pulling + 1
+	for _, l in ipairs(levers) do
+		if QS.stopping or not C.alive() then
+			why = "stopped"
+			break
+		end
+		C.say("Quest script: %s opens with the %s: going to it.", name, string.lower(l.name))
+		local done, no = QS.DO.use({ op = "use", a = l.name, at = l.at, line = "use " .. l.name })
+		-- (The way to it is shut by a door of its own: that one first.)
+		if not done and pulling < 3 and string.find(tostring(no), "door", 1, true) and not QS.stopping and ND.unlock(within, id) then
+			done, no = QS.DO.use({ op = "use", a = l.name, at = l.at, line = "use " .. l.name })
+		end
+		if done and C.wait_for(function() return opened(id) end, 3) then
+			pulling = pulling - 1
+			require("way").reopen()
+			return true
+		end
+		why = done and "the " .. string.lower(l.name) .. " didn't open it" or tostring(no)
+	end
+	pulling = pulling - 1
+	return false, string.format("%s is locked, and is worked by a lever (%s)", name, tostring(why))
+end
+function ND.unlock(within, not_id)
+	local d, keys = ND.door(within)
+	if d == nil or d.id == not_id then
+		return pull(within, not_id)
 	end
 	local id, name = d.id, tostring(d.name)
 	local function held()

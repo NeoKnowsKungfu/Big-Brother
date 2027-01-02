@@ -127,6 +127,27 @@ function QP.build(j, have)
 	local out = { rows = {}, at = {}, text = "" }
 	local sc = QP.script(j.title)
 	local seen = {}
+	-- (Steps worked out from the game's data say where a thing is, and the trip finds its own way in: that way in, here to
+	-- see and to set right.)
+	local ways_told, in_block = sc ~= nil and sc.made == true, nil
+	for _, st in ipairs(ways_told and sc.steps or {}) do
+		ways_told = ways_told and st.op ~= "portal"
+	end
+	local function way_in(at, i)
+		local b = at ~= nil and at.cell ~= nil and at.cell % 0x10000 >= 0x100 and math.floor(at.cell / 0x10000) or nil
+		if b == nil or b == in_block then
+			return
+		end
+		in_block = b
+		local W = require("world")
+		local k = W.ways_into(b)[1]
+		local id = k ~= nil and "portal:" .. low(k.name) .. ":" or ""
+		if k ~= nil and not seen[id] then
+			seen[id] = true
+			local now = W.portal_now(k.name, k.to, k.from) or k
+			out.rows[#out.rows + 1] = { label = "Portal", kind = "portal", name = k.name, more = "", was = k.from, at = now.from, by = now.by or WH.DATA, place = WH.words(now.from), step = i }
+		end
+	end
 	for i, st in ipairs(sc and sc.steps or {}) do
 		C.breathe(4)
 		local r = QS.resolve(sc, st) or st
@@ -138,6 +159,9 @@ function QP.build(j, have)
 			out.at[i] = "in the dungeon"
 		else
 			out.at[i] = at ~= nil and WH.words(at) .. (round > 1 and string.format(" and %d more", round - 1) or "") or ""
+		end
+		if ways_told and at ~= nil then
+			way_in(at, i)
 		end
 		local a = ABOUT[st.op]
 		local name = a ~= nil and trim(st.op == "give" and s.b or st.op == "useon" and s.b or s.a) or ""

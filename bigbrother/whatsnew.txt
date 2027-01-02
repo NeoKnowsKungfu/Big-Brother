@@ -1,3 +1,12 @@
+# 3.21.0: steps for three quarters of the quests, and locked doors (Big Brother 3.21.0, Tank 0.5.0)
+- 576 quests have steps worked out from who asks for, takes, gives and pays what in the game's data, checked against the people and things each wiki walkthrough names (197 before, and many of those stopped partway). Each goes from its start to the reward where the data allows. With the ones written by hand, that's 601 of 779.
+- 51 of them cover only part of their walkthrough, and say so. The other 178 quests go by their walkthrough, as before: removed or event quests, pages that are lists of many small errands, and ones the data can't settle.
+- None of these has been tried in game. They say "not tried yet" until they've finished once for you. Do All Ready leaves those alone; start one yourself the first time. If one is wrong, set it right in the Quest Knowledge Base, or send the log.
+- Keys: when a quest's door or chest needs a key from someone, the steps get it first.
+- Doors that only a lever or a button opens: Big Brother knows which lever works which door (929 doors), goes to it, pulls it and carries on. That's for every quest and dungeon trip it runs steps for.
+- A worked-out quest's Knowledge Base page shows the way into its dungeon again, to check or to set.
+- A worked-out quest you'd left partway begins from its first step once, since its steps are new.
+
 # 3.20.2: no more recalling round and round next to a house (Big Brother 3.20.2, Tank 0.5.0)
 - Hamud's Demise, Gift Box Quest and others: when the walk couldn't get the last stretch to someone inside a house, the trip recalled to the Marketplace, your lifestone or the Facility Hub, and came back to the same spot, again and again. Now it walks up to the person if they're in sight, or as close as it can get. If there's still no way in, it stops there and says so.
 - Timaru's Gate Keeper is asked to let you through. Trips used to stand in front of him, then recall.

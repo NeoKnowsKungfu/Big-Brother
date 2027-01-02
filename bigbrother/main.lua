@@ -1937,7 +1937,7 @@ local function rq_show_quest()
 	do
 		local s = SO.mine()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
-		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and "Quest script, worked out from the wiki and the game's data, not tried yet" or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
+		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and (sc.part and "Part of it, worked out from the wiki and the game's data (read the write-up too), not tried yet" or "Quest script, worked out from the wiki and the game's data, not tried yet") or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or require("sheet").counts(q) and "A kill task: Do It gets it, hunts till the game says it's done, and hands it in." or require("maker").status(q))
 		if SUP.guiding == nil then
 			set("rq_mode", "text", require("maker").guiding or "")
@@ -6103,16 +6103,17 @@ C.spawn("main", function()
 				try("Restock", R.tick)
 				try("Enlightenment", EN.tick)
 				try("After enlightening", RB.tick)
-				if SUP.qsp_names == nil then
+				if SUP.qsp_names == nil or SUP.qsp_for ~= (RQ.picked and RQ.picked.title) then
 					try("Spots list", function()
-						local list = QS.hunt_steps()
+						SUP.qsp_for = RQ.picked and RQ.picked.title
+						local list = QS.hunt_steps(SUP.qsp_for)
 						local names, by = {}, {}
 						for _, h in ipairs(list) do
 							names[#names + 1] = h.label
 							by[h.label] = h
 						end
 						SUP.qsp_by, SUP.qsp_names = by, names
-						SUP.qsp_pick = SUP.qsp_pick or names[1]
+						SUP.qsp_pick = by[SUP.qsp_pick or ""] and SUP.qsp_pick or names[1]
 						set("qsp_step", "options", names, table.concat(names, "\n"))
 						set("qsp_step", "value", SUP.qsp_pick)
 						set("qsp_info", "text", QS.spot_words(by[SUP.qsp_pick or ""]))

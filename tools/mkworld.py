@@ -1,5 +1,4 @@
-# Builds questdata/world.txt (where every creature and quest item is), and questdata/made.txt (quests worked out from the
-# world data) from the ACEmulator world data (AGPL-3.0). ACE_WORLD: the folder with patches/ and base/.
+# Builds questdata/world*.txt (where every creature and quest item is; tools/mkchains.py works the quests out) from the ACEmulator world data (AGPL-3.0). ACE_WORLD: the folder with patches/ and base/.
 import os,re,glob,collections,pickle,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACE=os.environ.get("ACE_WORLD",os.path.join(ROOT,"..","ace-world"))
@@ -9,6 +8,9 @@ LROOTS=[ACE+'/base/Database/3-Core/6 LandBlockExtendedData/SQL',ACE+'/patches/Da
 def un(s): return s.replace("''","'")
 def rows(text,table):
     for m in re.finditer(r"INSERT INTO `%s` .*?\nVALUES (.*?);\s*(?:\n|$)"%table,text,re.S): yield m.group(1)
+def bits(rest):
+    f=[x.strip() for x in rest.split(',')]
+    return int(f[9]) if len(f)>9 and re.fullmatch(r'-?\d+',f[9]) else None
 def load():
     if os.path.exists(CACHE): return pickle.load(open(CACHE,'rb'))
     path={}
@@ -41,7 +43,7 @@ def load():
             for a in re.finditer(r"\(@parent_id,\s*\d+,\s*(\d+) /\* \w+ \*/,\s*[-\d.]+,\s*[-\d.]+,\s*(?:NULL|0x[0-9A-Fa-f]+(?: /\*.*?\*/)?),\s*(NULL|'(?:[^']|'')*'),\s*(NULL|'(?:[^']|'')*')([^\n]*)",m[4]):
                 rest=a[4]; it=re.search(r"\b(\d+) /\* ([^*]+) \*/, (-?\d+),",rest)
                 nums=re.match(r",\s*(NULL|-?\d+),\s*(NULL|-?\d+)",rest)
-                acts.append((int(a[1]),un(a[2][1:-1]) if a[2]!='NULL' else None,un(a[3][1:-1]) if a[3]!='NULL' else None,(int(it[1]),int(it[3])) if it else None,(nums[1],nums[2]) if nums else None))
+                acts.append((int(a[1]),un(a[2][1:-1]) if a[2]!='NULL' else None,un(a[3][1:-1]) if a[3]!='NULL' else None,(int(it[1]),int(it[3])) if it else None,(nums[1],nums[2]) if nums else None,bits(rest) if a[1] in('102','103','104','105','106','107','108','109') else None))
             d['emotes'].append((int(m[1]),int(m[2]) if m[2]!='NULL' else None,un(m[3][1:-1]) if m[3]!='NULL' else None,acts))
         W[w]=d
     lb={}
@@ -397,11 +399,4 @@ if __name__=='__main__':
         for b in sorted(ways):
             for n,p,q,lo,hi,qr in sorted(set(ways[b]))[:8]: f.write('%04X|%s|%s|%s|%s|%s|%s\n'%(b,n,pt(p),pt(q),lo or '',hi if 0<hi<999 else '',qr))
     open(QD+'worldindex.txt','w',encoding='utf8').write('\n'.join(first)+'\n')
-    hand=set(re.findall(r'^@@ (.+?)(?: / .*)?$',open(QD+'scripts.txt').read(),re.M))
-    with open(QD+'made.txt','w',encoding='utf8') as f:
-        f.write('# Quest scripts worked out by tools/mkworld.py: each where the wiki\'s walkthrough and the ACE world data agree on\n# who takes what (or counts which kills). None tried by hand. One in scripts.txt, or steps of your own, comes first.\n')
-        n=0
-        for t,kind,st in out:
-            if t in hand: continue
-            n+=1; f.write('\n@@ %s\n%s\n'%(t,'\n'.join(st)))
-    print(k,'world files',len(L),'creatures;',len(D),'items;',sum(map(len,ways.values())),'ways into',len(ways),'dungeons,',len(open_to),'reached from the land;',n,'quests worked out',dict(stat)); print(why)
+    print(k,'world files',len(L),'creatures;',len(D),'items;',sum(map(len,ways.values())),'ways into',len(ways),'dungeons,',len(open_to),'reached from the land'); print('made.txt: run mkchains.py --write')

@@ -233,6 +233,9 @@ function QS.load(text)
 			if not is_made or out[name] == nil then
 				out[name] = cur
 			end
+		elseif cur ~= nil and line == "# (part)" then
+			-- (Its write-up names more than these steps cover.)
+			cur.part = true
 		elseif cur ~= nil then
 			local s = QS.parse_step(line)
 			if s ~= nil then
@@ -244,6 +247,7 @@ function QS.load(text)
 	read(text)
 	if made ~= nil then
 		read(made, true)
+		QS.made_mark = #made
 	end
 	scripts, all_made = out, nil
 	QS.scripts_ready = true
@@ -1389,11 +1393,12 @@ function QS.spots_for(part, at, item)
 	end
 	return out, known
 end
--- Every hunting step of every script, for Where the monsters stand: { { label, key, part, item, at } }, by label.
-function QS.hunt_steps()
+-- Every hunting step of every script, for Where the monsters stand: { { label, key, part, item, at } }, by label. Of the
+-- worked-out ones (hundreds: too many for one list, and for Pyreal's window) only `also`'s, the quest picked above it.
+function QS.hunt_steps(also)
 	local out, seen = {}, {}
 	for name, sc in pairs(QS.all()) do
-		for _, st in ipairs(sc.steps or {}) do
+		for _, st in ipairs((not sc.made or name == also) and sc.steps or {}) do
 			local part, item = nil, nil
 			if st.op == "collect" then
 				part, item = st.b, st.a
@@ -3283,6 +3288,17 @@ QS.DO = DO
 
 local function at_of(name)
 	C.S.qs_at = C.S.qs_at or {}
+	-- (Worked-out steps written anew by an update: step 4 of the old ones is some other step of the new, so those begin
+	-- again.)
+	if QS.made_mark ~= nil and C.loaded and C.S.made_mark ~= QS.made_mark then
+		for n in pairs(C.S.qs_at) do
+			if scripts ~= nil and scripts[n] ~= nil and scripts[n].made then
+				C.S.qs_at[n] = nil
+			end
+		end
+		C.S.made_mark = QS.made_mark
+		C.save()
+	end
 	return tonumber(C.S.qs_at[name]) or 1
 end
 local function set_at(name, i)
@@ -3771,7 +3787,8 @@ function QS.run(sc, from, upto)
 	if QS.untried(sc) and not (QS.made_said or {})[sc.name] then
 		QS.made_said = QS.made_said or {}
 		QS.made_said[sc.name] = true
-		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base.")
+		C.say("These steps were worked out from the wiki's walkthrough and the game's data, and nobody has tried them yet. If one is wrong, set it right in the Quest Knowledge Base."
+			.. (sc.part and " Its write-up has more to it than these steps do: read it as well." or ""))
 	end
 	local done, ins, doors = false, {}, {}
 	if astray ~= nil and not QS.stopping then
@@ -3839,9 +3856,10 @@ function QS.run(sc, from, upto)
 				why, ok = tostring(ok), false
 			end
 		end
-		-- Stopped by a locked door whose key is known: the key got, the door opened, and the step again.
-		if s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled and string.find(tostring(why), "locked", 1, true)
-			and (doors[i] or 0) < 2 then
+		-- Stopped by a locked door whose key is known, or the lever that works it: opened, and the step again; and so at the
+		-- next door on its way.
+		while s ~= nil and not ok and not QS.fell and C.alive() and not QS.stopping and not C.cancelled
+			and (string.find(tostring(why), "locked", 1, true) or string.find(tostring(why), "door_shut", 1, true)) and (doors[i] or 0) < 6 do
 			doors[i] = (doors[i] or 0) + 1
 			local okd, open, no = pcall(require("needs").unlock)
 			if okd and open and not QS.stopping then
@@ -3849,8 +3867,9 @@ function QS.run(sc, from, upto)
 				if not good then
 					why, ok = tostring(ok), false
 				end
-			elseif okd and no ~= nil then
-				why = no
+			else
+				why = okd and no or why
+				break
 			end
 		end
 		s = s or sc.steps[i]

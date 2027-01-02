@@ -102,4 +102,21 @@ for (n,k,_l),(g,ky,_) in O.items():
     if len(n)<3: continue
     L.append('%s\t%s\t%s\t%s\t%s'%(n.lower(),n,k,';'.join(sorted(ky)[:4]),';'.join(pt(p) for p in thin(g,8,45))))
 save('facts_objects.txt',L)
-print(collections.Counter(k for _,k,_l in O))
+# Doors no hand or key of yours opens, but a lever or a button somewhere: "door's place|lever=its place;...".
+import glob
+f={}
+for root in M.LROOTS:
+    for p in glob.glob(root+'/*.sql'): f[os.path.basename(p)[:4].upper()]=p
+L=[]
+for b,p in sorted(f.items()):
+    t=open(p,encoding='utf-8',errors='replace').read(); g={}; by={}
+    for m in re.finditer(r"\((0x[0-9A-Fa-f]+),\s*(\d+),\s*(0x[0-9A-Fa-f]+),\s*([-\d.eE]+),\s*([-\d.eE]+),\s*([-\d.eE]+),",t):
+        g[m[1].lower()]=(int(m[2]),(int(m[3],16),float(m[4]),float(m[5]),float(m[6])))
+    for a,c in re.findall(r"\((0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+), '",t):
+        a,c=g.get(a.lower()),g.get(c.lower())
+        if not a or not c or a[0] not in W or c[0] not in W or W[c[0]]['type']!=26: continue
+        d=W[a[0]]
+        if d['type']==19 and (d['ints'].get(16)==1 or d['bools'].get(3)) and re.search(r'lever|button|switch|plate|crank|wheel|chain|handle',nm(c[0]),re.I): by.setdefault(a[1],[]).append('%s=%s'%(nm(c[0]),pt(c[1])))
+    for a,l in by.items(): L.append('%s|%s'%(pt(a),';'.join(sorted(set(l))[:6])))
+save('levers.txt',L)
+print(len(L),'doors worked by levers'); print(collections.Counter(k for _,k,_l in O))

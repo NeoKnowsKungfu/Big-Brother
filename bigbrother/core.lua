@@ -2,7 +2,7 @@
 
 local C = {}
 
-C.VERSION = "3.20.2"
+C.VERSION = "3.21.0"
 -- The Tank that comes with this Big Brother.
 C.TANK_VERSION = "0.5.0"
 C.TANK = "com.cyberchrist.tank"
@@ -97,7 +97,7 @@ end
 
 -- Settings and records with no default, kept between logins as they are.
 C.KEPT = { "update_every", "enl_seer", "enl_after", "enl_history", "enl_seen", "enl_resume_due", "so_join", "so_society", "so_after_enl",
-	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "qs_left", "mule_decide", "mule_full", "aug_told", "tink",
+	"so_log", "so_window", "so_promoted_try", "so_done", "pyauto_mode", "mansion", "qs_at", "made_mark", "qs_left", "mule_decide", "mule_full", "aug_told", "tink",
 	-- (29 Dec: your augmentation counts were forgotten at each login; and the Chat and Spend XP settings.)
 	"cq_augs", "pr_save", "cf_tasks", "cf_lum", "cf_heal0", "cf_pk", "cf_words", "cf_rules", "xp_weights", "xp_keep", "chat_log",
 	"pet_mastery",
@@ -144,7 +144,7 @@ function C.reset_settings()
 	end
 	s.tank_set_up = true
 	-- The enlightenment record is kept, not a setting.
-	s.enl_history, s.enl_seen, s.so_society, s.so_log, s.qs_at = C.S.enl_history, C.S.enl_seen, C.S.so_society, C.S.so_log, C.S.qs_at
+	s.enl_history, s.enl_seen, s.so_society, s.so_log, s.qs_at, s.made_mark = C.S.enl_history, C.S.enl_seen, C.S.so_society, C.S.so_log, C.S.qs_at, C.S.made_mark
 	C.S = s
 	C.save()
 end
