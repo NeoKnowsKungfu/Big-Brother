@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.22.1",
+      "version": "3.23.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.22.1.zip",
-      "sha256": "1e3ab010682a782038949f21f7fd3443705e2b37b8a06448df406962ab3c7305",
-      "notes": "Quests tab: Do It runs the quest you see; the list begins with Everything",
+      "zip": "com.cyberchrist.bigbrother-3.23.0.zip",
+      "sha256": "a4ee2812ca3ff5eb7abb24499ff4c3a7e478069200d3143d8db024e9e3082d27",
+      "notes": "An XP graph you can read; the Town Network by /mp; hunting spots that are easy to reach",
       "released": "2027-01-02"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.0.zip",
       "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "Quests tab: Do It runs the quest you see; the list begins with Everything",
+      "notes": "An XP graph you can read; the Town Network by /mp; hunting spots that are easy to reach",
       "released": "2027-01-02"
     }
   ]
