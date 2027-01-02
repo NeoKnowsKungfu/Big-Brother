@@ -3866,7 +3866,7 @@ nav.path_to,PLAN,Vs.hubs,Cs2.recall=np,pl,oh,orec
 -- The watchdog's giving up is heard by a trip.
 nav.path_to=function(t) return P(400,function() return false,"x" end) end;STs.STALL=99;local w;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(3);STs.break_off=true;pump(5);ok(w=="stalled","travel: the watchdog's nudge breaks a trip's walk off: "..tostring(w));STs.STALL=15;
 -- 2 Jan 03:14: Pyreal's journey at a shut door that only a lever opens: told after 2 seconds, not "standing still" after 15.
- local nd=require("needs");local ld=nd.lever_door;nd.lever_door=function() return {id=6},{} end;w=nil;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(9);ok(w~=nil and tostring(w):find("^door_shut")~=nil,"walk: a door only a lever opens isn't waited out: "..tostring(w));nd.lever_door=ld;nav.path_to=np end
+ local sd=STs.shut_door;STs.shut_door=function() return {id=6,name="Door"} end;w=nil;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(9);ok(w~=nil and tostring(w):find("^door_shut")~=nil,"walk: a shut door isn't waited out: "..tostring(w));STs.shut_door=sd;nav.path_to=np end
 -- 28 Dec 05:33: Behdo takes the pincer and pays, and the game says refused (0x04CD): handed in. And room for what's paid.
 do local LPr,QSr,PRr,Cr=require("loops"),require("qscript"),require("packroom"),require("core");local og,ohe,omf,omr,ona,opl2,orr=QSr.DO.give,QSr.held_exact,PRr.main_free,PRr.make_room,LPr.npc_at,game.player,LPr.REWARD_ROOM
 local HAVE,FREE,moved=1,20,0;QSr.held_exact=function() return HAVE end;QSr.DO.give=function() HAVE=0;return false,"refused (0x04CD)" end;LPr.npc_at=function() return {cell=0x57560150,x=1,y=1,z=0} end;PRr.main_free=function() return FREE end;PRr.make_room=function(n) moved=moved+1;return FREE end
@@ -4337,6 +4337,16 @@ do local ow,op,ofi2,oge,ous=require("step").walk,nav.plan,game.world.find,game.w
  for _,k in ipairs(LINKS) do local a,b=Q(k[1]),Q(k[2]);ways[#ways+1]={a=k[1],b=k[2],at=k[3] and D[k[3]].position or {cell=b.cell,x=(a.x+b.x)/2,y=(a.y+b.y)/2,z=0},width=3,door=k[3]} end
  local sub=require("needs").levers_of;require("needs").levers_of=real;
  r=go(11);ok(r[1]==true and table.concat(used,",")=="51,41,33,22,12,62","levers: the whole Foundry, five behind one another and the next door's: "..table.concat(used,",").." "..tostring(r[2]))
+ -- 2 Jan 04:00: before the Foundry's own door, locked, its key (one use left) in the pack: the key used on it, once, before any lever's
+ -- thought of; and that door open but shut to: no use of the key spent.
+ do local oi,ou=game.inventory.items,act.use_on;F[12]={30,-100,0x2AA};rooms[12]={id=12,cells={Q(12).cell},middle=Q(12),size=40};D[7]=dr(7,34.85,-100,12,2);D[7].position.cell=0x013602AA;LINKS[11]={12,2,7};ways[#ways+1]={a=12,b=2,at=D[7].position,width=3,door=7}
+ local keys,locked=0,true;game.inventory.items=function() return {O{id=900,name="Key to Hamud's Chambers"},O{id=901,name="Foundry Key"}} end;act.use_on=function(k,d) return P(.2,function() if d==7 then keys=keys+(k==901 and 1 or 100);locked=false;used[#used+1]="key" end;return true end) end
+ local ause=act.use;act.use=function(id) if id==7 then return P(.1,function() if not locked then D[7].open=true end;return true end) end;return ause(id) end
+ local function try() Wy.forget();POS=Q(12);used={};for _,d in ipairs(D) do d.open=false end;return run(function() return Wy.past(Q(11),function() return at(POS.x,POS.y)==11 end) end,150) end
+ r=try();ok(r[1]==true and keys==1 and table.concat(used,",")=="key,51,41,33,22,12,62","doors: the locked one with its key first, then the levers: "..table.concat(used,",").." "..tostring(r[2]))
+ locked=false;keys=0;r=try();ok(r[1]==true and keys==0,"doors: one that isn't locked costs no key: "..keys.." "..tostring(r[2]))
+ locked=true;game.inventory.items=function() return {O{id=900,name="Key to Hamud's Chambers"}} end;r=try();ok(r[1]==false and keys==0 and tostring(r[2]):find("takes the Foundry Key",1,true),"doors: no key for it: said which: "..tostring(r[2]))
+ game.inventory.items,act.use_on,act.use=oi,ou,ause;F[12],rooms[12],D[7],LINKS[11]=nil,nil,nil,nil;ways[#ways]=nil end
  -- 2 Jan 03:14: in the corridor between the two doors, the next one shut, its lever on the wall where no walk ends: pulled, not left.
  for _,d in ipairs(D) do d.open=d.id==1 end;Wy.forget();POS=Q(10);used={};local ww=require("step").walk;require("step").walk=function(t) if t.x==68.75 then task.sleep(300);POS={cell=0x013602C4,x=70.6,y=-99.8,z=0};return false,"no_path" end;return ww(t) end
  r=run(function() return Wy.past(Q(11),function() return at(POS.x,POS.y)==11 end) end,60);ok(r[1]==true and table.concat(used,",")=="62","levers: one on the wall beside its door: "..table.concat(used,",").." "..tostring(r[2]));require("step").walk=ww

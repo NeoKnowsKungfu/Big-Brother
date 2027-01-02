@@ -317,8 +317,20 @@ local function portal_ahead(to, most)
 	return nil
 end
 -- (Ended as soon as `there` answers true: there, or something to be fought first.)
+-- A shut door it ends at is seen to, and the walk goes on through it.
 local function walk(to, there)
-	local ok, r = K().walk_till({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false }, there)
+	local ok, r = nil, nil
+	for _ = 1, 6 do
+		ok, r = K().walk_till({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false }, there)
+		if ok == true or string.find(tostring(r), "^door_shut") == nil or C.cancelled or there ~= nil and there() == true then
+			break
+		end
+		local opened, why = Y.at_door(there)
+		if not opened then
+			r = why or r
+			break
+		end
+	end
 	return ok == true, tostring(r)
 end
 local function reachable(to)
@@ -434,7 +446,9 @@ function Y.open_door(d, there)
 	end
 	for try = 1, 2 do
 		pawait(act.use(id))
-		if C.wait_for(function() return open() or C.cancelled end, 3) and open() then
+		-- (With its own key in hand, a moment is enough to see it's locked. The key isn't used before that: it has only so
+		-- many uses.)
+		if C.wait_for(function() return open() or C.cancelled end, try == 1 and sure and 1.5 or 3) and open() then
 			return true
 		end
 		if try == 1 then
@@ -460,6 +474,22 @@ end
 -- Down a drop, as a player does it: walked to its edge, and a small hop off it at a walk, only as strong as it takes to
 -- come down on `land`. (At a run, or with a longer jump, you clear Tusker Abode's 10 m pit altogether, or come down past
 -- the bridge in it. 31 Dec 06:39.) Answers true once down.
+-- The shut door you stand at, whatever opens it: its key, its lever, your hand. True once it's open; false and why; nil
+-- when there's none there.
+function Y.at_door(there)
+	local d = door_near(game.player.position)
+	if d == nil or d.open == true then
+		return nil
+	end
+	K().doors_tried[d.id] = os.clock()
+	local ok, why = Y.open_door(d, there)
+	Y.note("the door at %s: %s", spot(d.position), ok and "open" or tostring(why))
+	if ok then
+		K().doors_tried[d.id] = nil
+	end
+	return ok == true, why
+end
+
 Y.WALK, Y.HOPS = 3.12, { 50, 100, 150, 200, 300 } -- (metres a second at a walk; how long the jump is held, ms)
 function Y.hop_far(ms, drop)
 	local h = math.max(0.35, Y.jump_up() * ms / 1000)
@@ -676,7 +706,8 @@ function Y.climb(m, to, tried, there)
 	return false
 end
 
--- The first shut door on a route that a lever works: nil when there's none, or it's been seen to (`but`: by id).
+-- The first shut door on a route that no hand opens, one a lever works or one that takes a key: nil when there's none, or
+-- it's been seen to (`but`: by id). Also: the way it's in, and "lever" or "key".
 function Y.lever_ahead(m, route, but)
 	local ok, list = pcall(function() return game.world:find({ class = "Door", within = 80 }) end)
 	local shut_ones = {}
@@ -692,10 +723,14 @@ function Y.lever_ahead(m, route, but)
 		C.breathe(1)
 		for _, d in ipairs(shut_ones) do
 			local at = s.way.at
-			if (s.way.door == d.id or at ~= nil and gap(at, d.position) < 3) and require("needs").levers_of(d) ~= nil then
-				local _, sure = key_for(d)
-				if not sure then
-					return d, s.way
+			if s.way.door == d.id or at ~= nil and gap(at, d.position) < 3 then
+				local _, sure, takes = key_for(d)
+				if sure then
+					return d, s.way, "key"
+				elseif require("needs").levers_of(d) ~= nil then
+					return d, s.way, "lever"
+				elseif takes ~= nil then
+					return d, s.way, "key"
 				end
 			end
 		end
@@ -711,7 +746,7 @@ function Y.levers_before(at)
 	end
 	local from, to = Y.room_of(m, game.player.position), Y.room_of(m, at)
 	local route = from ~= nil and to ~= nil and from ~= to and Y.route(m, from, to) or nil
-	return route ~= nil and Y.lever_ahead(m, route) ~= nil
+	return route ~= nil and Y.lever_ahead(m, route, {}) ~= nil
 end
 
 -- To `goal` (a place inside the dungeon you're in), whatever it takes of the above. Inside a job (C.run). `there` ends it
@@ -814,12 +849,31 @@ function Y.through(goal, there)
 		-- The first door on it that only a lever opens: its lever first, from here. (Each door was run to before its lever was
 		-- looked for, and Pyreal asked for a way through it, which took 10 seconds to say there's none.)
 		for _ = 1, 8 do
-			local ahead, by = Y.lever_ahead(m, route, pulled)
+			local ahead, by, how = Y.lever_ahead(m, route, pulled)
 			if ahead == nil then
 				break
 			end
 			pulled[ahead.id] = true
-			local ok, w = Y.pull(ahead, require("needs").levers_of(ahead), there)
+			local ok, w = nil, nil
+			if how == "lever" then
+				ok, w = Y.pull(ahead, require("needs").levers_of(ahead), there)
+			else
+				-- (Up to it, and its key used. 2 Jan 04:00: the lever doors past a locked one were looked at first.)
+				if gap(game.player.position, ahead.position) > 3 then
+					K().doors_tried[ahead.id] = os.clock()
+					walk(by.at or ahead.position, function()
+						return gap(game.player.position, ahead.position) <= 2.5 and math.abs((game.player.position.z or 0) - (ahead.position.z or 0)) < 3
+							or there ~= nil and there() == true
+					end)
+				end
+				if done() then
+					return true
+				elseif over() then
+					return false, C.cancelled and "cancelled" or "stopped on the way"
+				end
+				ok, w = Y.open_door(ahead, there)
+				Y.note("the door at %s: %s", spot(ahead.position), ok and "open" or tostring(w))
+			end
 			if done() then
 				return true
 			elseif over() then

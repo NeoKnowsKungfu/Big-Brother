@@ -1,3 +1,8 @@
+# 3.25.4: locked doors and their keys (Big Brother 3.25.4, Tank 0.5.1)
+- At a shut door, Big Brother sees to it after 2 seconds, on any walk: its key if you have it, its lever, or your hand. It used to leave that to Pyreal and stand there.
+- On the way through a dungeon, a locked door whose key you carry is opened before any lever past it is thought about. At the Empyrean Foundry it looked at the lever doors first and stood before the locked one with the key in the pack.
+- A key with few uses left isn't spent on a door that's only shut.
+
 # 3.25.3: not out of the dungeon at a lever door, and Collect Logs (Big Brother 3.25.3, Tank 0.5.1)
 - Standing at a shut door that only a lever opens, Big Brother goes to its lever after 2 seconds. It waited 15, took the door for a dead end, and recalled to the Marketplace from inside the dungeon it was going to (the second lever door in the Empyrean Foundry).
 - It never recalls out of the dungeon it's going to because a walk stood still there: it looks for what's in the way.

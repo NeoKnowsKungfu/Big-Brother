@@ -180,7 +180,14 @@ function R.walk_to(target, there, far, label, early)
 		local arrived = C.arrivals()
 		-- After sticking twice, Pyreal's own walk alone: Big Brother's way round portals led into the same corner.
 		opts.plain = (stuck or 0) >= 2 or nil
-		local ok, r = require("step").go(to, opts)
+		local ok, r = nil, nil
+		-- (A shut door it ends at is seen to here, its key used or its lever pulled, and the same walk goes on.)
+		for _ = 1, 20 do
+			ok, r = require("step").go(to, opts)
+			if ok or string.find(tostring(r), "^door_shut") == nil or C.cancelled or C.hold ~= nil or there() or require("way").at_door(there) ~= true then
+				break
+			end
+		end
 		if C.cancelled then
 			return false, "cancelled"
 		end

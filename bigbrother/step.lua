@@ -337,6 +337,26 @@ local early = nil
 -- K.STALL seconds in one spot (K.STALL_RECALL while a recall is being cast), "stalled". K.break_off: asked for by the
 -- idle watchdog.
 K.STALL, K.STALL_RECALL, K.break_off, K.AT_DOOR = 15, 30, false, 2
+-- The shut door you stand at (`id`: the one Pyreal says it's at), but for one just tried: nil when there's none.
+K.doors_tried = {}
+function K.shut_door(id)
+	local function shut(o, by)
+		local d = o ~= nil and o.open ~= true and o.position ~= nil and type(o.distance) == "function" and o:distance() or nil
+		return d ~= nil and d <= by and os.clock() - (K.doors_tried[o.id] or -1e9) > 60
+	end
+	local ok, best = pcall(function()
+		local o = id ~= nil and game.world:get(id) or nil
+		if shut(o, 5) then
+			return o
+		end
+		for _, x in ipairs(game.world:find({ class = "Door", within = 3.5, sort = "distance" })) do
+			if shut(x, 3.5) then
+				return x
+			end
+		end
+	end)
+	return ok and best or nil
+end
 local function watch(promise, to, look_goal)
 	local still_at, still_since = nil, os.clock()
 	local looked = nil
@@ -367,14 +387,15 @@ local function watch(promise, to, look_goal)
 			-- (Pyreal uses a shut door four times, 4 s apart, before it says so: the watch gave up first, and a door looked like
 			-- a dead end. 2 Jan 03:14, the Empyrean Foundry: out to the Marketplace from before a door with its lever beside it.)
 			local most = type(leg) == "table" and (leg.kind == "recall" or leg.kind == "hand_back" or leg.kind == "door") and K.STALL_RECALL or K.STALL
-			-- At a door only a lever opens, it isn't waited out at all: the lever's gone to (way.lua).
+			-- Two seconds at a shut door that hasn't opened: it isn't waited out at all. Its key is used, or its lever gone to
+			-- (way.lua). (2 Jan 04:00: stood before the Foundry's door with its key in the pack.)
 			if still_at ~= looked and os.clock() - still_since > K.AT_DOOR and here ~= nil and not C.in_portal_space() then
 				looked = still_at
-				local good, d = pcall(function() return require("needs").lever_door(4) end)
-				if good and d ~= nil then
+				local d = K.shut_door(type(leg) == "table" and leg.kind == "door" and leg.object or nil)
+				if d ~= nil then
 					nav.stop()
 					C.wait_for(function() return done end, 3)
-					return "done", false, "door_shut: it's worked by a lever"
+					return "done", false, "door_shut: " .. tostring(d.name or "a door")
 				end
 			end
 			if K.break_off or os.clock() - still_since > most then
