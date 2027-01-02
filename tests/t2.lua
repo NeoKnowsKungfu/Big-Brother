@@ -3864,7 +3864,9 @@ local ok1,why;LOG={};t0=now;local at={cell=0x7D64001D,x=1,y=1,z=0};RSs.in_trip=t
 ok(mps>=1 and t1-t0<30 and has("out by /mp"),"travel: stood still with no way on: out by /mp in under half a minute, not three: "..mps.." "..tostring(t1 and t1-t0).." "..tostring(why))
 nav.path_to,PLAN,Vs.hubs,Cs2.recall=np,pl,oh,orec
 -- The watchdog's giving up is heard by a trip.
-nav.path_to=function(t) return P(400,function() return false,"x" end) end;STs.STALL=99;local w;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(3);STs.break_off=true;pump(5);ok(w=="stalled","travel: the watchdog's nudge breaks a trip's walk off: "..tostring(w));STs.STALL=15;nav.path_to=np end
+nav.path_to=function(t) return P(400,function() return false,"x" end) end;STs.STALL=99;local w;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(3);STs.break_off=true;pump(5);ok(w=="stalled","travel: the watchdog's nudge breaks a trip's walk off: "..tostring(w));STs.STALL=15;
+-- 2 Jan 03:14: Pyreal's journey at a shut door that only a lever opens: told after 2 seconds, not "standing still" after 15.
+ local nd=require("needs");local ld=nd.lever_door;nd.lever_door=function() return {id=6},{} end;w=nil;task.spawn(function() local _,r=STs.walk({ns=1,ew=1},{});w=r end);pump(9);ok(w~=nil and tostring(w):find("^door_shut")~=nil,"walk: a door only a lever opens isn't waited out: "..tostring(w));nd.lever_door=ld;nav.path_to=np end
 -- 28 Dec 05:33: Behdo takes the pincer and pays, and the game says refused (0x04CD): handed in. And room for what's paid.
 do local LPr,QSr,PRr,Cr=require("loops"),require("qscript"),require("packroom"),require("core");local og,ohe,omf,omr,ona,opl2,orr=QSr.DO.give,QSr.held_exact,PRr.main_free,PRr.make_room,LPr.npc_at,game.player,LPr.REWARD_ROOM
 local HAVE,FREE,moved=1,20,0;QSr.held_exact=function() return HAVE end;QSr.DO.give=function() HAVE=0;return false,"refused (0x04CD)" end;LPr.npc_at=function() return {cell=0x57560150,x=1,y=1,z=0} end;PRr.main_free=function() return FREE end;PRr.make_room=function(n) moved=moved+1;return FREE end
@@ -4335,12 +4337,17 @@ do local ow,op,ofi2,oge,ous=require("step").walk,nav.plan,game.world.find,game.w
  for _,k in ipairs(LINKS) do local a,b=Q(k[1]),Q(k[2]);ways[#ways+1]={a=k[1],b=k[2],at=k[3] and D[k[3]].position or {cell=b.cell,x=(a.x+b.x)/2,y=(a.y+b.y)/2,z=0},width=3,door=k[3]} end
  local sub=require("needs").levers_of;require("needs").levers_of=real;
  r=go(11);ok(r[1]==true and table.concat(used,",")=="51,41,33,22,12,62","levers: the whole Foundry, five behind one another and the next door's: "..table.concat(used,",").." "..tostring(r[2]))
+ -- 2 Jan 03:14: in the corridor between the two doors, the next one shut, its lever on the wall where no walk ends: pulled, not left.
+ for _,d in ipairs(D) do d.open=d.id==1 end;Wy.forget();POS=Q(10);used={};local ww=require("step").walk;require("step").walk=function(t) if t.x==68.75 then task.sleep(300);POS={cell=0x013602C4,x=70.6,y=-99.8,z=0};return false,"no_path" end;return ww(t) end
+ r=run(function() return Wy.past(Q(11),function() return at(POS.x,POS.y)==11 end) end,60);ok(r[1]==true and table.concat(used,",")=="62","levers: one on the wall beside its door: "..table.concat(used,",").." "..tostring(r[2]));require("step").walk=ww
+ -- Pyreal's journey stands at that door: taken for what it is after 2 seconds, not for a dead end after 15.
+ D[6].open=false;POS=Q(10);ok(Wy.same_dungeon(Q(11)) and not Wy.same_dungeon({cell=0x01370102,x=1,y=1,z=0}),"way: the same dungeon");
  require("needs").levers_of=sub;F,D,L,LINKS,rooms,ways=of_,od,ol,olk,orm,owy end
  -- Round and round (the lever behind the very door it opens): given up, and said.
  require("needs").levers_of=function(o) if o.id==1 then return {{name="Lever",at=Q(4)}} end return real(o) end;r=go(3);ok(r.done and r[1]==false and tostring(r[2]):find("lever",1,true),"levers: behind the very door it opens: given up: "..tostring(r[2]))
  require("needs").levers_of=real;L[2].opens=1
  -- Something to fight on the way to it: the way ends there, the fight is had, and it's gone on with.
- local n=0;crowd=function() n=n+1;return n==3 end;local hit=false;r=go(4,function() hit=hit or n==3;return hit or at(POS.x,POS.y)==4 end);ok(r[1]==true and #used<2 and hit,"levers: stopped for a fight on the way");crowd=nil;r=go(4);ok(r[1]==true,"and then gone on with")
+ local n=0;crowd=function() n=n+1;return n==2 end;local hit=false;r=go(4,function() hit=hit or n==2;return hit or at(POS.x,POS.y)==4 end);ok(r[1]==true and #used<2 and hit,"levers: stopped for a fight on the way");crowd=nil;r=go(4);ok(r[1]==true,"and then gone on with")
  require("step").walk,nav.plan,game.world.find,game.world.get,act.use=ow,op,ofi2,oge,ous end
 -- 31 Dec 06:08, Tusker Abode: jumped down to the bridge, as it should, then off the bridge to the pit's bottom: it had
 -- landed past the level it was going to, took the jump for one that hadn't worked, and jumped again.
@@ -4618,7 +4625,7 @@ got=PR.words({name="Fire Baton",class="WandStaffOrb",ints={[131]=73,[179]=512},f
 got=PR.words({name="War Bow",class="MissileWeapon",mod=2.4,offense=1,ints={[131]=77,[204]=22},floats={[29]=1.15},spells={}});ok(got=="Teak War Bow, +22, +140%, 15%md, (68.7 15.0)","a bow: "..got)
 ok(PR.words({name="Rock",class="Misc",ints={},floats={},spells={}})=="Rock","nothing to say of it but its name")
 -- By the buttons: the selected item, what's worn, a set with a piece that isn't on you.
-local osel,oget,oap,oinv,opr,osv=game.selection,game.world.get,act.appraise,game.inventory.items,chat.print,files.save_data;local OUT,SAVED={},nil;chat.print=function(t) OUT[#OUT+1]=t end;files.save_data=function(n,t) SAVED=n.."|"..t end
+local osel,oget,oap,oinv,opr,osv=game.selection,game.world.get,act.appraise,game.inventory.items,chat.print,files.save_data;local OUT,SAVED={},nil;chat.print=function(t) OUT[#OUT+1]=t end;files.save_data=function(n,t) if n:find("^gear") then SAVED=n.."|"..t end end
 local me=game.player.id;local function mk(id,nm,slot) local o=O{id=id,name=nm,class="Armor",wielder=me,slot=slot};o.int=function() return nil end;o.float=function() return nil end;return o end
 local A1,A2=mk(71,"Helm",1),mk(72,"Boots",256);game.world.get=function(_,id) return id==71 and A1 or id==72 and A2 or nil end;game.selection=function() return A1 end;act.appraise=function() return P(0.1,function() return true,{ints={[28]=300},floats={},spells={}} end) end
 game.inventory.items=function() return {A2,A1} end;PR.selected();pump(2);ok(OUT[#OUT]:find("Helm, AL 300",1,true),"selected: "..tostring(OUT[#OUT]));OUT={};PR.worn();pump(4)
@@ -5047,6 +5054,10 @@ fire("ui.changed",{id="long_log",value=true});C.say("kept one");fire("chat.line"
 local all="";for n,t in pairs(F) do if n:find("longlog/.-part") then all=all..t end end
 ok(all:find("BB kept one",1,true) and all:find("game Helsing gives you",1,true) and all:find("state level",1,true),"long log: what was said, the game's lines, how you are: "..all:sub(1,600));ok(not all:find("says hi",1,true) and not all:find("Tell:",1,true) and not all:find("Hell Bovines! You",1,true),"long log: not what players say, nor each kill")
 local names,er;local odt=os.date;os.date=function(f,t) return t~=nil and "2000-01-01 00:00:00" or odt(f) end;task.spawn(function() local g;g,names=pcall(LL.export,"Me","x") end);pump(12);os.date=odt;ok(type(names)=="table" and #names==1 and F[names[1]]:find("kept one",1,true),"long log: the last day in one file for Collect Logs")
+-- 2 Jan 03:12, "Collect Logs failed: ... ran past its time budget (at longlog:163 in export": files of 400 KB at most, the newest ten.
+do local big=string.rep(string.rep("x",99).."\n",1900);local day=math.floor(os.time()/86400);for p=1,40 do F[string.format("longlog/day%d/part%02d.txt",day%7,p)]="2099-01-01 00:00:00 "..big.."2099-01-01 00:00:00 last of "..p.."\n" end;F["longlog/day"..(day%7).."/index.txt"]=string.format("day %d parts 40\n",day);names=nil;local err;task.spawn(function() local g;g,names=pcall(LL.export,"Me","y");if not g then err=names end end);pump(60)
+local most,newest=0,false;for n,x in pairs(F) do if n:find("long%-log%-Me%-y") then most=math.max(most,#x);newest=newest or x:find("last of 40\n",1,true)~=nil end end
+ok(err==nil and type(names)=="table" and #names==10 and most<=400000 and newest,"long log: a day's worth in small files, the newest kept: "..tostring(err).." "..tostring(names and #names).." "..most);for p=1,40 do F[string.format("longlog/day%d/part%02d.txt",day%7,p)]=nil end end
 fire("ui.changed",{id="long_log",value=false});pump(5);LL.buffer={};C.say("after");ok(#LL.buffer==0,"long log: off again");files.data,files.save_data=od,osv end
 -- 30 Dec 08:16: trinkets in the Tinkering Guide.
 do local TK,W=require("tinker"),require("tinkwin");local you={["Item Tinkering"]=400,lum=0,smith=1}

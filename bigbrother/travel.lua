@@ -1752,6 +1752,10 @@ function V.to_rest(goal, place, stop)
 			end
 		end
 		local hub = V.hubs_alive(dead, hubs)[1]
+		if raw_stalled and V.inside_goal(place) then
+			-- (In the dungeon it's going to: never out of it.)
+			raw_stalled = false
+		end
 		if raw_stalled then
 			-- Shut in where a recall or a portal left you: out by /mp (else /ls), and no more of Pyreal's recalls this trip.
 			raw_stalled, stalled = false, true

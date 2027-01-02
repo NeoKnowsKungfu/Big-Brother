@@ -357,7 +357,7 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   from more than**) it backs off the way it came and fights them there. 0 turns either off.
 - **Long log** (Settings, Extra Settings; off to start with): for overnight runs. Keeps what Big Brother, Tank and the game
   say, and how you are every 5 minutes, for 7 days on your PC, through logouts and restarts. What players say isn't in it,
-  nor each blow and kill. With it on, Collect Logs adds the last 24 hours in files of their own.
+  nor each blow and kill. With it on, Collect Logs writes the report first, then the last 24 hours in up to ten files of 400 KB beside it.
 - **Get out of a fight I'm losing** (in the Big Brother Mode box, works with Big Brother Mode on or off): when
   your health drops below the mark you set (default 35%) that many times within 2 minutes (default 2) while
   hunting, Big Brother gets you out by **/ls**, the **Lifestone Recall spell** or the **Portal Recall spell**.
@@ -717,7 +717,7 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 - **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
   as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
   door that stops you has its key hunted, if you haven't it, and is opened. One that only a lever or a button opens has
-  that gone to and pulled.
+  that gone to and pulled; when the lever is itself behind such a door, that door's lever first.
 - **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it

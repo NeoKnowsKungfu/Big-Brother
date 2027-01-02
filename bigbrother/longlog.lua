@@ -5,7 +5,8 @@
 local C = require("core")
 local LL = { buffer = {}, left = 0 }
 LL.DAYS, LL.PART, LL.PARTS, LL.EVERY, LL.STATE = 7, 200000, 60, 60, 300
-LL.FILE, LL.HOURS = 1500000, 24
+-- (A file of 1.5 MB in one go ran past Pyreal's time budget: 2 Jan 03:12, "Collect Logs failed". Each of its own frame now.)
+LL.FILE, LL.HOURS, LL.FILES = 400000, 24, 10
 local cur = { day = nil, part = 1, text = "" }
 
 function LL.on()
@@ -137,19 +138,25 @@ C.on("session.logout", function()
 	pcall(LL.flush)
 end)
 
--- The last day's, for Collect Logs, in files of up to 1.5 MB beside the report. Inside a task. Answers their names.
+-- The last day's, for Collect Logs, in files of up to 400 KB (the newest ten) beside the report. Inside a task. Answers their names.
 function LL.export(who, stamp)
 	LL.flush()
-	local out, size, names = {}, 0, {}
+	local out, size, names, n = {}, 0, {}, 0
 	local function save()
 		if #out == 0 then
 			return
 		end
-		local name = string.format("big-brother-long-log-%s-%s-%d.txt", who, stamp, #names + 1)
-		if pcall(files.save_data, name, table.concat(out)) then
+		-- (The oldest written over by the newest, past so many.)
+		n = n + 1
+		local name = string.format("big-brother-long-log-%s-%s-%d.txt", who, stamp, (n - 1) % LL.FILES + 1)
+		C.breathe(math.huge)
+		local text = table.concat(out)
+		out, size = {}, 0
+		C.breathe(math.huge)
+		if pcall(files.save_data, name, text) and n <= LL.FILES then
 			names[#names + 1] = name
 		end
-		out, size = {}, 0
+		text = nil
 		C.breathe(math.huge)
 	end
 	local today = math.floor(os.time() / 86400)

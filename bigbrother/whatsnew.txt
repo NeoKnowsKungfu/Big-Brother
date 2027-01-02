@@ -1,3 +1,9 @@
+# 3.25.3: not out of the dungeon at a lever door, and Collect Logs (Big Brother 3.25.3, Tank 0.5.1)
+- Standing at a shut door that only a lever opens, Big Brother goes to its lever after 2 seconds. It waited 15, took the door for a dead end, and recalled to the Marketplace from inside the dungeon it was going to (the second lever door in the Empyrean Foundry).
+- It never recalls out of the dungeon it's going to because a walk stood still there: it looks for what's in the way.
+- Doors behind levers behind doors: the whole chain is worked out first, and it goes straight to the first lever it can reach. It used to run to each door, and wait up to 10 seconds there, before it looked for that door's lever.
+- Collect Logs failed with "ran past its time budget" when Long log was on. The report is written first now, and the long log after it in smaller files (up to 400 KB each, the newest ten).
+
 # 3.25.2: levers behind levers (Big Brother 3.25.2, Tank 0.5.1)
 - Doors worked by levers that are behind more such doors: as many as it takes. The Empyrean Foundry has five in a ring, and Big Brother gave up at the fifth, the only one whose lever stands open.
 - Monsters striking at you through a wall no longer stop a walk for a fight with nobody you can reach. At the Foundry that broke off the round of levers every time.

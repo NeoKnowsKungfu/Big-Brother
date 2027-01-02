@@ -220,6 +220,9 @@ function R.walk_to(target, there, far, label, early)
 		local none = why == "no_path" or why == "no_route" or why == "no_target"
 		local named = string.find(why, "^only_by_drop") ~= nil or string.find(why, "^door_shut") ~= nil
 			or string.find(why, "^drop_") ~= nil or why == "too_many_replans"
+		-- (Stood still in the very dungeon it goes to: something there is in the way. Never the way out of it.)
+		local W = require("way")
+		named = named or why == "stalled" and W.same_dungeon(to)
 		nones = none and nones + 1 or 0
 		if nones >= 2 or named or (why == "stuck" and (stuck or 0) >= 2) then
 			if dropped then
@@ -250,7 +253,7 @@ function R.walk_to(target, there, far, label, early)
 			return false, "you died"
 		end
 		-- (Stood still, going nowhere: not the same journey again from the same spot. The trip takes another way.)
-		if why == "stalled" and far then
+		if why == "stalled" and far and not W.same_dungeon(to) then
 			return false, "the way from here went nowhere", why
 		end
 		if try < TRIES then

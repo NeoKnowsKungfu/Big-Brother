@@ -274,7 +274,7 @@ function SE.spot_name()
 	end
 	-- (Out of doors: your route, while it's walked; else the coordinates, to the nearest whole ones.)
 	local V = require("tank").values
-	if V.EnableNav == true and tostring(V.Route or "") ~= "" then
+	if V ~= nil and V.EnableNav == true and tostring(V.Route or "") ~= "" then
 		return "Route " .. tostring(V.Route)
 	end
 	local c = game.player.outside ~= false and game.player.coords or nil

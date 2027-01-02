@@ -14,7 +14,7 @@
 local C = require("core")
 local Y = { status = "" }
 
-Y.STEPS, Y.MOST = 14, 360          -- hindrances dealt with, and seconds, for one walk
+Y.STEPS, Y.MOST = 24, 360          -- hindrances dealt with, and seconds, for one walk
 Y.SAFE_DROP = 4.5                  -- metres anyone lands from unhurt
 Y.SHUT_FOR = 600                   -- seconds a way that couldn't be passed is left out
 
@@ -370,7 +370,7 @@ function Y.pull(d, levers, there)
 			end
 			C.info("The way: %s opens with the %s at %s; going to it.", tostring(d.name or "a door"), string.lower(l.name), spot(l.at))
 			Y.note("the door at %s: its %s at %s", spot(d.position), string.lower(l.name), spot(l.at))
-			if not near() then
+			if not near() and not Y.levers_before(l.at) then
 				walk(l.at, till)
 			end
 			if not till() then
@@ -387,6 +387,10 @@ function Y.pull(d, levers, there)
 				if q ~= nil and block(q) == block(l.at) and gap(q, l.at) < bd then
 					best, bd = o, gap(q, l.at)
 				end
+			end
+			-- (One on a wall, which no walk ends at: up to it where it can be seen, and the use goes the last step.)
+			if best ~= nil and not near() and flat(game.player.position, l.at) > 8 then
+				best = nil
 			end
 			if best ~= nil and not open() then
 				for _ = 1, 2 do
@@ -672,6 +676,44 @@ function Y.climb(m, to, tried, there)
 	return false
 end
 
+-- The first shut door on a route that a lever works: nil when there's none, or it's been seen to (`but`: by id).
+function Y.lever_ahead(m, route, but)
+	local ok, list = pcall(function() return game.world:find({ class = "Door", within = 80 }) end)
+	local shut_ones = {}
+	for _, d in ipairs(ok and type(list) == "table" and list or {}) do
+		if d.open ~= true and d.position ~= nil and block(d.position) == m.block and not (but ~= nil and but[d.id]) and not pulling[d.id] then
+			shut_ones[#shut_ones + 1] = d
+		end
+	end
+	if #shut_ones == 0 then
+		return nil
+	end
+	for _, s in ipairs(route) do
+		C.breathe(1)
+		for _, d in ipairs(shut_ones) do
+			local at = s.way.at
+			if (s.way.door == d.id or at ~= nil and gap(at, d.position) < 3) and require("needs").levers_of(d) ~= nil then
+				local _, sure = key_for(d)
+				if not sure then
+					return d, s.way
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- Whether such a door is in the way to a place: no use asking Pyreal for a walk there.
+function Y.levers_before(at)
+	local m = Y.map(nil)
+	if m == nil or not indoors(at) then
+		return false
+	end
+	local from, to = Y.room_of(m, game.player.position), Y.room_of(m, at)
+	local route = from ~= nil and to ~= nil and from ~= to and Y.route(m, from, to) or nil
+	return route ~= nil and Y.lever_ahead(m, route) ~= nil
+end
+
 -- To `goal` (a place inside the dungeon you're in), whatever it takes of the above. Inside a job (C.run). `there` ends it
 -- as soon as it answers true. Answers true, or false and what stopped it, in words.
 function Y.through(goal, there)
@@ -703,6 +745,7 @@ function Y.through(goal, there)
 		return false, "that spot isn't in any room of this dungeon"
 	end
 	local said, tried_door, climbed, reopened = false, nil, {}, false
+	local pulled = {}
 	for _ = 1, Y.STEPS do
 		if done() then
 			return true
@@ -767,6 +810,38 @@ function Y.through(goal, there)
 		if not said then
 			said = true
 			C.info("The way: Pyreal has none planned; finding one through the dungeon's rooms (%d).", #route)
+		end
+		-- The first door on it that only a lever opens: its lever first, from here. (Each door was run to before its lever was
+		-- looked for, and Pyreal asked for a way through it, which took 10 seconds to say there's none.)
+		for _ = 1, 8 do
+			local ahead, by = Y.lever_ahead(m, route, pulled)
+			if ahead == nil then
+				break
+			end
+			pulled[ahead.id] = true
+			local ok, w = Y.pull(ahead, require("needs").levers_of(ahead), there)
+			if done() then
+				return true
+			elseif over() then
+				return false, C.cancelled and "cancelled" or "stopped on the way"
+			end
+			if not ok then
+				last = w or last
+				shut[way_key(m.block, by)] = os.clock()
+			end
+			-- (Somewhere else by now: the way from here.)
+			here = Y.room_of(m, game.player.position)
+			route = here ~= nil and Y.route(m, here, to) or nil
+			if route == nil or #route == 0 then
+				break
+			end
+		end
+		if route == nil then
+			return false, last
+		elseif #route == 0 then
+			-- (In the goal's own room.)
+			local ok, r = walk(goal, there)
+			return ok or done(), r
 		end
 		-- As far along it as Pyreal's planner goes: the furthest room first, halving.
 		local lo, hi = 0, #route
@@ -922,6 +997,16 @@ function Y.search(there, stop, most)
 		C.breathe(1)
 	end
 	return true
+end
+-- Whether a place, or an object by its id, is in the dungeon you're in.
+function Y.same_dungeon(to)
+	local p = to
+	if type(to) == "number" then
+		local ok, o = pcall(function() return game.world:get(to) end)
+		p = ok and o and o.position or nil
+	end
+	local here = game.player.position
+	return type(p) == "table" and here ~= nil and indoors(p) and indoors(here) and block(p) == block(here)
 end
 -- After a walk to `to` (a place, or an object's id) that Pyreal had no way for: through the dungeon as above, or, on the
 -- land with the place well below you, off the cliff toward it (when your setting allows falls). Answers true once there.

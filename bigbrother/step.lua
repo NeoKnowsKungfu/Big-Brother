@@ -336,9 +336,10 @@ local early = nil
 -- in a walled town with a gatekeeper; its journey waited there three minutes, and so did Big Brother): stopped after
 -- K.STALL seconds in one spot (K.STALL_RECALL while a recall is being cast), "stalled". K.break_off: asked for by the
 -- idle watchdog.
-K.STALL, K.STALL_RECALL, K.break_off = 15, 30, false
+K.STALL, K.STALL_RECALL, K.break_off, K.AT_DOOR = 15, 30, false, 2
 local function watch(promise, to, look_goal)
 	local still_at, still_since = nil, os.clock()
+	local looked = nil
 	K.break_off = false
 	local done, ok, r = false, nil, nil
 	C.spawn("step", function()
@@ -363,7 +364,19 @@ local function watch(promise, to, look_goal)
 				still_at, still_since = here, os.clock()
 			end
 			local leg = j ~= nil and type(j.legs) == "table" and j.legs[j.leg or 0] or nil
-			local most = type(leg) == "table" and (leg.kind == "recall" or leg.kind == "hand_back") and K.STALL_RECALL or K.STALL
+			-- (Pyreal uses a shut door four times, 4 s apart, before it says so: the watch gave up first, and a door looked like
+			-- a dead end. 2 Jan 03:14, the Empyrean Foundry: out to the Marketplace from before a door with its lever beside it.)
+			local most = type(leg) == "table" and (leg.kind == "recall" or leg.kind == "hand_back" or leg.kind == "door") and K.STALL_RECALL or K.STALL
+			-- At a door only a lever opens, it isn't waited out at all: the lever's gone to (way.lua).
+			if still_at ~= looked and os.clock() - still_since > K.AT_DOOR and here ~= nil and not C.in_portal_space() then
+				looked = still_at
+				local good, d = pcall(function() return require("needs").lever_door(4) end)
+				if good and d ~= nil then
+					nav.stop()
+					C.wait_for(function() return done end, 3)
+					return "done", false, "door_shut: it's worked by a lever"
+				end
+			end
 			if K.break_off or os.clock() - still_since > most then
 				K.break_off = false
 				nav.stop()
