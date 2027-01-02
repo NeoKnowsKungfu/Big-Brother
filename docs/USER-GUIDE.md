@@ -45,7 +45,7 @@ Shares and distances (a health percentage, how far to keep from someone) are sli
 **Good to know**
 - Windows SmartScreen may warn that the setup is from an unknown publisher, because it isn't code-signed.
   Click **More info**, then **Run anyway**.
-- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.5 is the newest it has been checked against.
+- Big Brother needs **Pyreal 0.5.7 or newer**; 0.6.6-preview.3 is the newest it has been checked against.
 - Use the Tank that comes with Big Brother. Another Tank lacks the parts Big Brother uses to set it up,
   pause it and resume it, and Big Brother will say "Tank needs updating".
 - Undo never removes Pyreal itself. Backups are kept in the "Pyreal plugin backups" folder in your user
@@ -977,7 +977,14 @@ Five tabs of their own:
 ## Conquest
 
 Conquest's own content, kept up to date by hand as the server changes. The tab has pages of its own, each a
-tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and **Bank and Character**.
+tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and **Bank and Characters**.
+
+- **Characters' Packs** (Bank and Characters; or `/bb packs mana forge key`): what each of your characters on this server
+  wears and carries, looked through from any of them. Log in on a character once: it's read by itself about half a minute
+  after, and again when its packs change. Search by words (MMD works), by character or by kind; **Add up each item** counts
+  an item over all of a character's packs; click one to see who else has it and where. Cantrips show for gear the Loot
+  Sifter has read. What's shown is as of when you were last on that character. It's kept on this PC only, never said in
+  chat and left out of Collect Logs. **Keep each character's packs** turns it off.
 
 - **Dailies and timers:** tracks Conquest's timed quests and stipends from /myquests (kill tasks, Edric Thane,
   Ice Giants, Bellas gems, treasure maps, the Anti Parazi and Monroe stipends and more), shows what's ready
@@ -1360,7 +1367,7 @@ tab inside it: **Society**, **Enlightenment**, **Dailies**, **ConQUESTS**, and *
   - The rank numbers are retail's (tests due at 98, 298, 598 and 998; Master at 1001; 50, 100, 150 and 200
     ribbons per 20 hours). **Show Hand-ins** lists each hand-in with the rank before and after, to check them
     against the server.
-- **Bank and character:** your balance and the server's character commands.
+- **Bank and characters:** your balance and the server's character commands.
 
 ---
 

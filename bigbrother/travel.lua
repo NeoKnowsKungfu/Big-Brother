@@ -292,6 +292,39 @@ function V.plan_seconds(plan)
 	return math.max(said, own)
 end
 
+-- What's left of a walk under way, reckoned from where you stand, once every portal and recall of its plan is behind it:
+-- seconds, or nil. (1 Jan 23:12: Portal Recall "to 1.3 km from the pet shop" put him back in Yaraq, 16 km off. By the
+-- clock there were five minutes left of it, and every other way looked slower.)
+function V.left_from_here(plan, arrivals, place)
+	local hops = 0
+	for _, leg in ipairs(plan and plan.legs or {}) do
+		hops = hops + ((leg.kind == "portal" or leg.kind == "recall" or leg.kind == "hand_back") and 1 or 0)
+	end
+	local been = C.arrivals() - arrivals
+	return been > 0 and been >= hops and walk_far(game.player.position, place) or nil
+end
+-- Whether a plan counts on Portal Recall landing somewhere other than where the last portal you took left you.
+function V.recall_off(plan)
+	local last = P.through and P.through() or nil
+	if last == nil or last.to == nil then
+		return false
+	end
+	for _, leg in ipairs(plan and plan.legs or {}) do
+		local said = string.lower(tostring(leg.name or "") .. " " .. tostring(leg.recall or ""))
+		if leg.kind == "recall" and string.find(said, "portal recall", 1, true) and not string.find(said, "primary", 1, true) and not string.find(said, "secondary", 1, true) then
+			local to = type(leg.to) == "table" and (leg.to.position or leg.to) or nil
+			if to ~= nil and to.cell ~= nil and P.block(to) ~= P.block(last.to) then
+				return true
+			end
+		end
+		if leg.kind == "portal" then
+			-- (One taken on the way first: the recall goes there by then.)
+			return false
+		end
+	end
+	return false
+end
+
 -- The ways to a better place to start from, the quickest first: names of HUB's, or portals the player has
 -- shown. `tried` holds those already used. Answers them, and the seconds the best is reckoned at.
 local GUESS = { network = 500, lifestone = 600 }
@@ -1456,6 +1489,11 @@ function V.to_rest(goal, place, stop)
 			return { max_fall_health_share = share, recalls = not R.no_recall and true or false }
 		end
 		local ok, plan = pawait(nav.plan(place, how()))
+		if ok and type(plan) == "table" and not R.no_recall and V.recall_off(plan) then
+			C.info("Travel: that way counts on Portal Recall landing where it no longer does; planned without it.")
+			R.no_recall = true
+			ok, plan = pawait(nav.plan(place, how()))
+		end
 		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
 		-- before anything else. Taken at once for "no way", it recalled you to the Marketplace from 20 m outside
 		-- Tusker Abode's entrance, where the Facility Hub's portal had put you.
@@ -1516,6 +1554,12 @@ function V.to_rest(goal, place, stop)
 							local left = seconds - (os.clock() - started)
 							local good, fresh = pawait(nav.plan(place, how()))
 							local now_s = good and type(fresh) == "table" and tonumber(fresh.seconds) or nil
+							-- (Landed: what's left is what it is from here, not what the plan hoped.)
+							local here_s = V.left_from_here(plan, arrivals, place)
+							if here_s ~= nil and here_s > math.max(left, 60) * 2 then
+								left = here_s
+								now_s = now_s ~= nil and V.plan_seconds(fresh) or nil
+							end
 							local hubs2, better2 = V.hubs(goal, tried)
 							if walking and ((now_s ~= nil and left > 30 and now_s < left * V.BETTER and left - now_s > 20)
 								or (#hubs2 > 0 and left > 60 and better2 < left * 0.6)) then

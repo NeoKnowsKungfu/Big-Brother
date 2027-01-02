@@ -34,15 +34,17 @@ local function report(fmt, ...)
 	C.save()
 end
 
--- Logs out, tried again while the server is not ready to. Inside a task.
-function D.logout()
+-- Logs out, tried again while the server is not ready to. Inside a task. `why`: shown on the character screen you come back
+-- to (Pyreal 0.6.6 on; an older one shows nothing).
+function D.logout(why_said)
+	local notice = why_said or C.S.death_report ~= "" and C.S.death_report or nil
 	T.ask("bb_do", { what = "stop" })
 	local why = nil
 	for try = 1, 4 do
 		if not C.in_world() and try > 1 then
 			return true
 		end
-		local made, p = pcall(session.logout)
+		local made, p = pcall(session.logout, notice ~= nil and { notice = string.sub(notice, 1, 200) } or nil)
 		if made then
 			local ok, r = pawait(p)
 			if ok then

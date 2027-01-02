@@ -138,11 +138,11 @@ def _ways(d,e,depth,seen):
     return outs
 
 class Ev: 
-    __slots__=('w','how','item','conds','gives','takes','stamps','erases','pays','n')
-EV=[]
+    __slots__=('w','how','item','conds','gives','takes','stamps','erases','pays','n','nots','moves')
+EV=[]; DUMB=[]     # (DUMB: takes a thing and gives nothing for it, as a guard who opens a door.)
 def add(w,how,item,c,f):
     e=Ev(); e.w,e.how,e.item=w,how,item
-    nots={x[1] for x in c if x[0]=='not'}
+    nots={x[1] for x in c if x[0]=='not'}; e.nots=nots; e.moves=any(x[0]=='spell' for x in f)
     # (Asked both ways on one path: can't be.)
     if any(x[0] in('has','solves') and x[1] in nots for x in c): return
     e.conds=tuple(dict.fromkeys(x for x in c if x[0] in('has','solves','own'))); e.n=len(nots)+3*sum(1 for x in c if x[0]=='fail')
@@ -158,6 +158,7 @@ def add(w,how,item,c,f):
     if how=='give' and not any(x[0]==item for x in e.takes) : e.takes.append((item,1))
     if how=='show' and not any(x[0]==item for x in e.takes) and not(e.gives or e.stamps or e.pays): return
     if e.gives or e.stamps or e.pays: EV.append(e)
+    elif how=='give': DUMB.append(e)
 SKIPT={7}
 for w,d in W.items():
     if w not in spots or not d['emotes'] or d['type'] in SKIPT: continue
@@ -177,12 +178,12 @@ for w,d in W.items():
 # A portal that stamps you as you take it.
 for w,d in W.items():
     if w in spots and d['type']==7 and d['strs'].get(33):
-        e=Ev(); e.w,e.how,e.item,e.conds,e.gives,e.takes,e.erases,e.pays,e.n=w,'portal',None,(),[],[],set(),False,0; e.stamps={qn(d['strs'][33])}
+        e=Ev(); e.w,e.how,e.item,e.conds,e.gives,e.takes,e.erases,e.pays,e.n=w,'portal',None,(),[],[],set(),False,0; e.nots,e.moves=set(),True; e.stamps={qn(d['strs'][33])}
         if d['strs'].get(37): e.conds=(('has',qn(d['strs'][37])),)
         EV.append(e)
 for w,i in CREATE.items():
     if w in spots and i in W and W[w]['type']!=M.CREA and W[w]['bools'].get(1):
-        e=Ev(); e.w,e.how,e.item,e.conds,e.gives,e.takes,e.stamps,e.erases,e.pays,e.n=w,'use',None,(),[(i,1)],[],set(),set(),False,0; EV.append(e)
+        e=Ev(); e.w,e.how,e.item,e.conds,e.gives,e.takes,e.stamps,e.erases,e.pays,e.n=w,'use',None,(),[(i,1)],[],set(),set(),False,0; e.nots,e.moves=set(),False; EV.append(e)
 GIVES=collections.defaultdict(list); STAMPS=collections.defaultdict(list); BYW=collections.defaultdict(list)
 for e in EV:
     for i,_ in e.gives: GIVES[i].append(e)
@@ -198,6 +199,12 @@ PICK=collections.defaultdict(set)
 for w,d in W.items():
     q=d['strs'].get(33)
     if q and d['type'] not in(M.CREA,7,20): PICK[qn(q)].add(w)
+_who=collections.defaultdict(set)
+for e in EV+DUMB:
+    if e.item: _who[NM(e.item)].add(NM(e.w))
+for e in DUMB:
+    if len(_who[NM(e.item)])==1: BYW[e.w].append(e)
+DUMB=set(map(id,DUMB))
 TAKEN=collections.defaultdict(set)
 for e in EV:
     for i,_ in e.takes: TAKEN[i].add(e.w)
@@ -210,6 +217,12 @@ def told(q,e):
     "whether its write-up says outright to hand it to them"
     a,b=NM(e.w),NM(e.item); short=a.split(',')[0]
     return any((has(l,a)>=0 or len(short)>5 and has(l,short)>=0) and has(l,b)>=0 and not MAYBE.search(l) for l in q.lines)
+def spoils(q,e):
+    "its own reward handed on, for something else you may rather have: yours to choose"
+    if not e.item: return False
+    a,b=NM(e.w),NM(e.item)
+    if any(has(l,b)>=0 and re.search(r"(don't|do not) want|rather have|undesired|unwanted",l) and has(l,a)>=0 for l in q.lines): return True
+    return len(b)>5 and has(q.rew,b)>=0 and any(g.pays for g in GIVES.get(e.item,())) and not told(q,e)
 def bare_title(q): return re.sub(r'\s+',' ',re.sub(r'\b(quest|the)\b|\(.*?\)',' ',q.title.lower())).strip()
 names=collections.defaultdict(list)
 for w,d in W.items():
@@ -265,6 +278,30 @@ def settle(q):
 PEOPLE=[w for w in BYW if len(NAME(w))>=4]
 
 class Fail(Exception): pass
+class Step(tuple):
+    "a step that knows what it needs, and what comes of it: things by name, stamps by 'q:' and theirs"
+    def __new__(c,t,needs=(),makes=(),nots=(),takes=(),moves=False):
+        x=super().__new__(c,t); x.needs,x.makes,x.nots,x.takes,x.moves=set(needs),set(makes),set(nots),set(takes),moves; return x
+def asks(i):
+    "what an item asks of you before you may take it"
+    q=W[i]['strs'].get(37); return ['q:'+qn(q)] if q else []
+def one_trip(steps):
+    "handed in to the same one again and again with errands between: all of it on one trip, where nothing between needs what came of it"
+    st=list(steps)
+    def door(x):
+        m=re.search(r'0x([0-9A-F]{4})',str(x[-1])); ws=M.ways.get(int(m[1],16),()) if m else ()
+        return {'q:'+qn(y[5]) for y in ws if y[5]}
+    for i in range(len(st)-1,-1,-1):
+        g=st[i]
+        if g[0]!='give' or not isinstance(g,Step) or g.moves: continue
+        for j in range(i+1,len(st)):
+            x=st[j]
+            if x[0]=='give' and x[2]==g[2] and x[-1]==g[-1]:
+                if j>i+1: st.insert(j-1,st.pop(i))
+                break
+            if not isinstance(x,Step) or x.moves or x[0] in('task','kill','portal','use') and g.makes: break
+            if g.makes&(x.needs|door(x)) or g.nots&x.makes or g.takes&(x.needs|x.makes): break
+    return st
 class St:
     __slots__=('items','stamps','steps','cost','done','did','won')
     def copy(s):
@@ -335,7 +372,7 @@ class Planner:
             t2,k=s.key(t,code,stack|{('b',b)})
             if k is None: continue
             t=t2.copy(); t.done.add(('door',b,code)); t.cost-=(t.cost-st.cost)*.7
-            if len(l)==1: t.steps.append(('unlock',NAME(k),NAME(l[0][0]),at(l[0][1])))
+            if len(l)==1: t.steps.append(Step(('unlock',NAME(k),NAME(l[0][0]),at(l[0][1])),[NM(k)]))
         return t
     def admit(s,st,p,stack):
         b=p[0]>>16
@@ -368,11 +405,11 @@ class Planner:
                         here=[w for w in x if any(p[0]>>16==blk for p in spots[w])]
                         c2=M.common({NAME(w) for w in here})
                         if not c2 or len(c2)<4: c2=NAME(max(here,key=lambda w:sum(1 for p in spots[w] if p[0]>>16==blk)))
-                        t.steps.append(('collect',NAME(i),n,c2,at(b[1]))); t.cost+=(4 if b[0]<=-1 else 0)
+                        t.steps.append(Step(('collect',NAME(i),n,c2,at(b[1])),asks(i),[NM(i)])); t.cost+=(4 if b[0]<=-1 else 0)
                     elif k=='lie':
                         b=s.spot(None,x); t=s.enter(t,b[1],stack).copy(); near=sorted((p for p in x if p[0]>>16==b[1][0]>>16),key=lambda p:(p[1]-b[1][1])**2+(p[2]-b[1][2])**2+9*(p[3]-b[1][3])**2)
                         if n>len(near): raise Fail('too few of '+NAME(i)+' lie about')
-                        for p in near[:n]: t.steps.append(('pickup',NAME(i),at(p)))
+                        for p in near[:n]: t.steps.append(Step(('pickup',NAME(i),at(p)),asks(i),[NM(i)]))
                         t.cost+=(6 if b[0]<=-1 else 0)
                         if n>1: t.cost+=2
                     elif k=='chest':
@@ -380,11 +417,11 @@ class Planner:
                         t=s.enter(t,b[1],stack); k=None
                         if lock(w): t,k=s.key(t,lock(w),stack)
                         t=t.copy()
-                        if k: t.steps.append(('open',NAME(k),NAME(w),at(b[1])))
-                        t.steps.append(('loot',NAME(i),NAME(w),at(b[1]))); t.cost+=(6 if b[0]<=-1 else 0)
+                        if k: t.steps.append(Step(('open',NAME(k),NAME(w),at(b[1])),[NM(k)]))
+                        t.steps.append(Step(('loot',NAME(i),NAME(w),at(b[1])),asks(i),[NM(i)])); t.cost+=(6 if b[0]<=-1 else 0)
                     elif k=='mix':
                         a,bb,sk=x; t=s.item(s.item(t,a,1,stack),bb,1,stack).copy(); t.items[a]=t.items.get(a,1)-1; t.items[bb]=t.items.get(bb,1)-1
-                        t.steps.append(('combine',NAME(a),NAME(bb)))
+                        t.steps.append(Step(('combine',NAME(a),NAME(bb)),[NM(a),NM(bb)],[NM(i)]))
                     elif k=='buy':
                         b=s.spot(None,{p for w in x for p in spots[w]}); w=next(w for w in x if b[1] in spots[w]); t=t.copy(); t.steps.append(('buy',NAME(i),n,NAME(w),at(b[1])))
                     for q2 in [W[i]['strs'].get(33)] if k in('lie','drop','chest') else []:
@@ -436,6 +473,7 @@ class Planner:
         return best
     def event(s,st,e,stack):
         key=('e',id(e))
+        if spoils(s.q,e): raise Fail('your own reward')
         if key in stack: raise Fail('round')
         if key in st.done: 
             raise Fail('done already')
@@ -453,11 +491,9 @@ class Planner:
         if e.item and e.how=='show': need.setdefault(e.item,1)
         for i,n in need.items(): t=s.item(t,i,n,stack)
         t=s.enter(t,b[1],stack).copy()
-        if e.how in('give','show'): t.steps.append(('give',NAME(e.item),NAME(e.w),at(b[1])))
-        elif e.how=='portal': t.steps.append(('portal',NAME(e.w),at(b[1])))
-        elif e.how=='kill': t.steps.append(('kill',NAME(e.w),at(b[1])))
-        elif e.how=='use': t.steps.append(('use',NAME(e.w),at(b[1])))
-        else: t.steps.append(('talk',NAME(e.w),at(b[1])))
+        kind={'give':'give','show':'give','portal':'portal','kill':'kill','use':'use'}.get(e.how,'talk')
+        name=(kind,NAME(e.item),NAME(e.w),at(b[1])) if kind=='give' else (kind,NAME(e.w),at(b[1]))
+        t.steps.append(Step(name,[NM(x) for x in need]+[('q:'+c[1]) if c[0]!='own' else NM(c[1]) for c in e.conds],[NM(x) for x,_ in e.gives]+['q:'+x for x in e.stamps|e.erases],['q:'+x for x in e.nots],[NM(x) for x in need],e.moves))
         for i,n in e.takes: t.items[i]=t.items.get(i,0)-n
         for i,n in e.gives: t.items[i]=t.items.get(i,0)+n
         t.stamps|=e.stamps; t.stamps-=(e.erases-e.stamps); t.cost+=1; t.done.add(key); t.did.add(namekey(e))
@@ -538,7 +574,7 @@ def solve(f):
             # (Never the quest's own reward handed on, nor what a trader of many things gives for it: that's yours to choose.)
             mine=e.w==q.giver or q.start and NM(e.w) in q.start
             if e.item and (not mine and (len(TAKES_OF[e.w])>12 or NM(e.item)==bare_title(q)) or len(NAME(e.item))>5 and has(q.rew,NM(e.item))>=0 and (not mine or any(g.pays for g in GIVES.get(e.item,())))) and not told(q,e): continue
-            useful=e.pays or any(i in q.said or has(q.rew,NM(i))>=0 for i,_ in e.gives) or e.item and (e.gives or e.stamps)
+            useful=id(e) in DUMB and e.item in q.said or e.pays or any(i in q.said or has(q.rew,NM(i))>=0 for i,_ in e.gives) or e.item and (e.gives or e.stamps)
             if r>=3 and useful and e.how!='kill': goals.append((e,r))
     if not goals: return things(q)
     # One way of each errand: the one that asks least.
@@ -553,6 +589,8 @@ def solve(f):
         a=NM(e.w); it=[NM(x) for x in [e.item]+[c[1] for c in e.conds if c[0]=='own'] if x]
         for n,l in enumerate(q.lines):
             if has(l,a)>=0 and all(has(l,x)>=0 for x in it): return n*1000
+        for n,l in enumerate(q.lines):
+            if it and has(l,a)>=0 and all(len(x.split()[-1])>3 and has(l,x.split()[-1])>=0 for x in it): return n*1000
         return 500000+max(ps)
     order=sorted((x[1] for x in best.values()),key=when)
     # (The same errand from each society's own: one of them, whoever gives it in yours.)
@@ -590,7 +628,7 @@ def solve(f):
         if t.cost-st.cost>26+4*len(extra): missed.append((e,'far-fetched (%d)'%(t.cost-st.cost))); continue
         st=t; got.append(e); notes+=list(p.lack)
     if got and len(st.steps)>40: return q,None,'a list of errands, not one',missed
-    if got: begin(q,st)
+    if got: begin(q,st); st.steps=one_trip(st.steps)
     if not got: return q,None,'; '.join(sorted({m for _,m in missed}))[:200],missed
     return q,st,notes,missed
 def placed(a):
@@ -611,7 +649,7 @@ def grade(q,st,notes,missed):
         if w in spots and d['type'] in(10,12) and not M.foe(w) and any(e.pays or e.gives or e.stamps for e in BYW.get(w,())): left.append(NAME(w))
         elif d['type'] not in(10,7,12) and (any(t in q.said for t in TAKEN.get(w,())) ) : left.append(NAME(w))
     left=sorted(set(left)); ops=[s[0] for s in st.steps]
-    if all(o in('talk','use') for o in ops): return 'D',left
+    if all(o in('talk','use') for o in ops) and len({tuple(x) for x in st.steps})<2 or len(ops)<3 and all(o in('talk','use') for o in ops): return 'D',left
     if notes and 'ends at a thing' in notes: return 'C',left
     return ('B' if left or [m for _,m in missed or [] if 'done already' not in m] else 'A'),left
 def lines(q,st):

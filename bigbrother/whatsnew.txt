@@ -1,3 +1,11 @@
+# 3.22.0: every character's packs in one list, and shorter trips (Big Brother 3.22.0, Tank 0.5.0)
+- New: Characters' Packs (Conquest, Bank and Characters; or /bb packs <words>). Look through what every one of your characters wears and carries, from whichever you're on. Log in on each once and it's read by itself. Kept on this PC only.
+- Trips no longer run across the map after a Portal Recall that lands somewhere else. The last portal you took is always remembered now (one taken soon after /mp wasn't), a plan that counts on an old one isn't used, and after each landing the way left is reckoned from where you really are.
+- Quest hand-ins to the same person are made on one trip: the Pet Shop's four letters are all delivered, then the four replies handed in together. 81 quests go quicker for it.
+- Rescuing Mouf P: Tiny's head is got and handed to the Security Station first.
+- A reward is no longer handed on for another (Glenden Wood Invasion's bow and gauntlets): that's yours to choose.
+- Checked against Pyreal 0.6.6-preview.3. When Big Brother logs you out, the character screen says why (Pyreal 0.6.6 on), and the setup recognises a Pyreal that updates itself.
+
 # 3.21.0: steps for three quarters of the quests, and locked doors (Big Brother 3.21.0, Tank 0.5.0)
 - 576 quests have steps worked out from who asks for, takes, gives and pays what in the game's data, checked against the people and things each wiki walkthrough names (197 before, and many of those stopped partway). Each goes from its start to the reward where the data allows. With the ones written by hand, that's 601 of 779.
 - 51 of them cover only part of their walkthrough, and say so. The other 178 quests go by their walkthrough, as before: removed or event quests, pages that are lists of many small errands, and ones the data can't settle.

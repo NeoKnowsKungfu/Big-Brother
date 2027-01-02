@@ -591,7 +591,7 @@ function MU.run(reason, full_pack)
 			elseif how == "marketplace" or how == "marketplace, log out" then
 				C.recall(function() return C.type("/mp") end)
 				if how == "marketplace, log out" then
-					pcall(function() require("death").logout() end)
+					pcall(function() require("death").logout("Your packs filled up: at the Marketplace, and logged out") end)
 				end
 				return "stay"
 			end

@@ -4681,7 +4681,7 @@ fire("ui.selected",{id="lp_list",rows={mi}});pump(4);fire("ui.selected",{id="lq_
 click("lq_out");ok(#my.items==2 and my.items[2]=="Neftet kill tasks","taken out: "..table.concat(my.items,","))
 fire("ui.changed",{id="lk_kind",value="Everything"});fire("ui.changed",{id="lk_find",value="darsh"});rows();ok(#LK.rows>0 and #LK.rows<6 and LK.rows[1].name:lower():find("darsh"),"found by a word: "..#LK.rows)
 LK.picked=1;local was=LK.rows[1].name;rows();ok(LK.picked==1 and LK.rows[1].name==was,"the pick stays when the timers go on")
-fire("ui.changed",{id="lk_find",value=""});fire("ui.changed",{id="lk_kind",value="Big Brother does it"});rows();local allr=#LK.rows;ok(allr>40 and at("Rynthid Foothold (Rynthid Recall)")==nil,"only those it does: "..allr)
+fire("ui.changed",{id="lk_find",value=""});fire("ui.changed",{id="lk_kind",value="Big Brother does it"});rows();local allr=#LK.rows;ok(allr>40 and at("Curator of Torment")==nil,"only those it does: "..allr.." "..tostring(at("Rynthid Foothold (Rynthid Recall)")).." "..tostring(at("Rynthid Foothold (Rynthid Recall)") and LK.rows[at("Rynthid Foothold (Rynthid Recall)")].name))
 -- The Dailies list found by a word, and no "ready" said for it.
 local ot,said=C.toast,0;C.toast=function() said=said+1 end
 fire("ui.changed",{id="daily_find",value="frozen valley"});pump(60);local hit=0;for _,k in ipairs(Q.shown) do if k=="fvkt" then hit=1 end end;ok(hit==1 and #Q.shown<4,"Dailies found: "..#Q.shown)
@@ -5528,5 +5528,39 @@ local n,first=0,nil;for i,r in ipairs(out and out.rows or {}) do if r.kind=="por
 -- Do All Ready leaves steps nobody has tried.
 do local Z,QS,C=require("lazy"),require("qscript"),require("core");local nm="Rescuing Mouf P";local osd=C.S.so_done;C.S.so_done={};Z.all_on=false;local ran;local oq=QS.run;QS.run=function() ran=true;return true end
 LOG={};Z.all({list=function() return {{name=nm,key="moufp",ready=true}} end});pump(10);ok(not ran,"Do All Ready: an untried one isn't run by itself");Z.all_on=false;pump(5);C.S.so_done=osd;QS.run=oq end
+-- 1 Jan 23:12: Portal Recall put him back in Yaraq, and it ran 16 km to the pet shop.
+do local V,P,Rx,C=require("travel"),require("portals"),require("restock"),require("core");local YAR={cell=0x7D64002D,x=103,y=106,z=12};local SHOP={cell=0xB0AB0100,x=108.65,y=87.24,z=58.01};local HILL={cell=0xAAA80034,x=152,y=82,z=171}
+local opos,oth,oplan,oarr,owalk,onr=POS,P.through,nav.plan,C.arrivals,Rx.walk_to,Rx.no_recall;local n=5;C.arrivals=function() return n end
+local plan={seconds=340,legs={{kind="recall",name="Portal Recall",to=HILL},{kind="walk",to=SHOP}}};POS=YAR
+P.through=function() return {name="Portal to Yaraq",to=YAR} end;ok(V.recall_off(plan)==true,"a plan whose Portal Recall lands where it no longer does: seen")
+P.through=function() return {name="Hilltop",to=HILL} end;ok(V.recall_off(plan)==false,"one that lands where the last portal led: as planned")
+ok(V.left_from_here(plan,5,SHOP)==nil,"not landed yet: as planned");n=6;local l=V.left_from_here(plan,5,SHOP);ok(l and l>3000,"landed in Yaraq: what's left is the 16 km: "..tostring(l))
+POS=HILL;ok(V.left_from_here(plan,5,SHOP)<600,"landed on the hill: the short run it said");C.arrivals=oarr
+P.through,POS,Rx.walk_to,Rx.no_recall=oth,opos,owalk,onr end
+-- The last portal taken counts, though the server's "is recalling" came after the recall had begun.
+do local P,C=require("portals"),require("core");local opos,ofirst,ofind=POS,game.world.first,game.world.find;local was=store.character.bigbrother_through
+fire("session.portal_enter",{});fire("chat.line",{kind="recall",text=game.player.name.." is recalling to the marketplace."});POS={cell=0x5756012F,x=90,y=-60,z=0};fire("session.portal_exit",{});pump(4)
+local por={id=881,name="Portal to Yaraq",class="Portal",position={cell=0x5756012F,x=91,y=-60,z=0},distance=function() return 1 end};game.world.first=function() return por end;game.world.find=function() return {por} end
+fire("session.portal_enter",{});POS={cell=0x7D64002D,x=103,y=106,z=12};fire("session.portal_exit",{});pump(4);local t=P.through();ok(t and t.to.cell==0x7D64002D,"the Marketplace's Yaraq portal is the last one taken: "..tostring(t and string.format("%X",t.to.cell)))
+game.world.first,game.world.find,POS=ofirst,ofind,opos;store.character.bigbrother_through=was end
+-- Characters' Packs.
+do local H,C,O=require("holdings"),require("core"),require("outfit");local oinv,oname=game.inventory,game.player.name;local IT
+local function it(id,n,c,k,cont,w,v) return {id=id,name=n,stack=c,class=k,container=cont,wielder=w,value=v} end
+local function as(name,items) IT=items;game.inventory=setmetatable({packs=function() return {{id=ME.id,name="x",capacity=102,used=50},{id=71,name="Pack",capacity=24,used=4},{id=72,name="Pack",capacity=24,used=24}} end,items=function() return IT end},{__index=oinv});ME.name=name end
+local function inT(f) local d,a,b;task.spawn(function() a,b=f();d=true end);for _=1,80 do if d then break end;pump(1) end;return a,b,d end
+for _,n in ipairs(H.names()) do H.forget(n) end
+as("Mule One",{it(1,"Trade Note (250,000)",7,"TradeNote",ME.id),it(2,"Trade Note (250,000)",3,"TradeNote",71),it(3,"Mana Forge Key",2,"Key",72),it(4,"Ring of Woe",1,"Jewelry",ME.id,nil,900)})
+ok(inT(function() return H.read(true) end)==true and #H.names()==1,"packs: a mule read")
+as("Main Guy",{it(5,"Mana Forge Key",1,"Key",ME.id),it(6,"Ring of Woe",1,"Jewelry",nil,ME.id),it(7,"Ring of Woe",1,"Jewelry",ME.id),it(8,"Pyreal",25000,"Money",ME.id)})
+local d;task.spawn(function() H.read();d=true end);pump(1);IT[#IT+1]=it(9,"Late Thing",1,"Misc",ME.id);pump(12);ok(d and H.of("Main Guy")==nil,"packs: still coming in after login: a part never kept")
+ok(inT(function() return H.read() end)==true and #H.names()==2 and #H.of("Main Guy").list==5,"packs: whole, kept beside the mule's")
+H.open("forge key");pump(10);local W=WIN.holdings;ok(W and #W.hd_list.rows==2 and #W.hd_chars.rows==2,"packs: who has a forge key, from your main: "..tostring(W and #W.hd_list.rows))
+fire("ui.changed",{window="holdings",id="hd_q",value="MMD"});pump(8);ok(#W.hd_list.rows==1 and W.hd_list.rows[1][2]=="10" and W.hd_list.rows[1][4]:find("Main pack, Pack",1,true),"packs: MMDs added up over a mule's packs: "..tostring(W.hd_list.rows[1] and W.hd_list.rows[1][1]).." "..tostring(W.hd_list.rows[1] and W.hd_list.rows[1][2]).." "..tostring(W.hd_list.rows[1] and W.hd_list.rows[1][4]))
+fire("ui.changed",{window="holdings",id="hd_q",value="ring"});pump(8);ok(#W.hd_list.rows==3,"packs: gear each by itself: "..#W.hd_list.rows);fire("ui.selected",{window="holdings",id="hd_list",rows={1}});pump(6);local t="";for _,r in ipairs(W.hd_detail.rows) do t=t..(type(r[1])=="table" and r[1].text or r[1]).."="..tostring(r[2]).."|" end;ok(t:find("On all your characters=3",1,true) and t:find("Mule One=1 in Main pack",1,true) and t:find("worn",1,true),"packs: who has how many, and where: "..t)
+fire("ui.changed",{window="holdings",id="hd_q",value=""});fire("ui.selected",{window="holdings",id="hd_chars",rows={2}});pump(8);ok(#W.hd_list.rows==3 and W.hd_who.value=="Mule One","packs: one character's alone: "..#W.hd_list.rows)
+LOG={};fire("ui.selected",{window="holdings",id="hd_list",rows={1}});pump(4);fire("ui.clicked",{window="holdings",id="hd_select"});pump(2);ok(has("is on Mule One"),"packs: told where it is")
+fire("ui.clicked",{window="holdings",id="hd_forget"});pump(8);ok(#H.names()==1 and H.of("Mule One")==nil and #W.hd_chars.rows==1,"packs: forgotten");fire("ui.clicked",{window="holdings",id="hd_close"});pump(2)
+C.S.hold_on=false;H.dirty,H.read_at,H.changed_at=true,-1000,-1000;ok(not H.due(),"packs: off: not read by itself");C.S.hold_on=true;ok(H.due(),"packs: on: read")
+for _,n in ipairs(H.names()) do H.forget(n) end;game.inventory,ME.name=oinv,oname end
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

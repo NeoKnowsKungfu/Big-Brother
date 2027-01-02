@@ -904,7 +904,9 @@ local PAGES = {
 				ui.list{ id = "guide", columns = { { title = "What", grow = 1 }, { title = "Needs", width = 14 }, { title = "Pays", width = 28 } }, rows = {}, height = 14 },
 				ui.list{ id = "guide_note", columns = { { title = "About it", grow = 1 } }, rows = {}, height = 5 },
 				buttons({ "guide_go", "Go There" }, { "guide_lazy", "Do It" }, { "guide_add", "Add to Dailies" }, { "guide_kb", "Knowledge Base" }, { "guide_edit", "Edit Entry" }, { "cancel9", "Cancel" })),
-			box("Bank and Character",
+			box("Bank and Characters",
+				ui.row{ ui.input{ id = "hd_find", text = "Who has", value = "", placeholder = "mana forge key, legendary, MMD", grow = 1 }, ui.button{ id = "hd_open", text = "Characters' Packs" }, ui.button{ id = "hd_read_now", text = "Read This One Now" } },
+				label("hd_words", DIM),
 				label("prog_figures", ACCENT),
 				ui.row(bank),
 				ui.row{ ui.choice{ id = "currency", text = "", options = names, value = currency }, ui.input{ id = "bank_amount", text = "How many", value = "", grow = 1 },
@@ -3136,6 +3138,7 @@ local ELSEWHERE = {
 	{ "Cantrips I Wear: best of each, duplicates", "Progression > Gear Builder", function() require("boards").cant_open() end },
 	{ "Timers: void spells, rares, drinks, surges, buffs left", "Home > This session", function() require("voidtime").open() end },
 	{ "Loot Sifter: all your gear and your mules' in one list to search and filter", "Progression > Gear Builder", function() SF.open() end },
+	{ "Characters' Packs: which of your characters has an item, mules, inventory, search every pack", "Conquest > Bank and Characters", function() require("holdings").open() end },
 	{ "Outfit Suggestions: best gear from worn, packs and mules; pieces worth tinkering", "Progression > Gear Builder", function() OF.open() end },
 	{ "Never Loot: cantrips, weapon types, names never picked up", "Loot > Never Loot", function() SUP.open_never() end },
 	{ "Hunt where you stand: Route none, no route, stand still, don't walk", "Nav > Hunting route (Route: none)", function() SUP.page("nav"); C.say("Find: on the Nav tab, Hunting route: set Route to \"none (hunt where you stand)\", or untick Walk the route while hunting.") end },
@@ -5019,7 +5022,7 @@ local function clicked(e)
 	if C.num_step(e, on_changed) then
 		return
 	end
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or require("holdings").clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -5055,7 +5058,7 @@ end
 C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or require("holdings").selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -5223,7 +5226,7 @@ local function full_pack()
 			end
 			if out then
 				task.sleep(2000)
-				require("death").logout()
+				require("death").logout("Your packs filled up: logged out")
 			else
 				C.say("At the Marketplace with a full pack. Empty it, then press Start Hunting.")
 			end
@@ -5310,6 +5313,7 @@ C.on("ui.closed", function(e)
 	SC.closed(e)
 	OF.closed(e)
 	SF.closed(e)
+	require("holdings").closed(e)
 	WY.closed(e)
 	TMORE.closed(e)
 	VW.closed(e)
@@ -5318,7 +5322,7 @@ on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
 	end
-	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or require("holdings").change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -5929,6 +5933,8 @@ function SUP.typed(args, words)
 		SC.open()
 	elseif w == "outfit" then
 		OF.open()
+	elseif w == "packs" or w == "whohas" then
+		require("holdings").open(words[2] and table.concat(words, " ", 2) or nil)
 	elseif w == "sifter" then
 		SF.open()
 	elseif w == "unfollow" then
@@ -6184,6 +6190,7 @@ C.spawn("main", function()
 				try("Item Scan", SC.tick)
 				try("Outfit Suggestions", OF.tick)
 				try("Loot Sifter", SF.tick)
+				try("Characters' packs", require("holdings").tick)
 				try("Loops", LP.tick)
 				try("Why window", WY.tick)
 				try("Every other Tank setting", TMORE.tick)
