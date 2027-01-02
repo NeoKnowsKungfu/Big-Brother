@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.26.1",
+      "version": "3.26.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.26.1.zip",
-      "sha256": "a14458d7878276e10c761d41e7c0cef6035b81ed8fff4efe204d4076ace8a82d",
-      "notes": "Steps for every quest, and the first door dealt with first",
+      "zip": "com.cyberchrist.bigbrother-3.26.2.zip",
+      "sha256": "cec0721cc8b2306a094716759a86f59a316394a224e6c96ee8e70728468747ec",
+      "notes": "A recall that can't work says why, and where it's set",
       "released": "2027-01-02"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.1.zip",
       "sha256": "51caa0395dddcd7461e8977ad3b45bbee4785e5921e3fd19f60e050fc23cd5a6",
-      "notes": "Steps for every quest, and the first door dealt with first",
+      "notes": "A recall that can't work says why, and where it's set",
       "released": "2027-01-02"
     }
   ]
