@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.25.2",
+      "version": "3.25.3",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.25.2.zip",
-      "sha256": "cca7434069ba0cfccca6ef44b83d74bf78339819c7287997cdb77f57dec20582",
-      "notes": "Levers behind levers; no fights through walls",
+      "zip": "com.cyberchrist.bigbrother-3.25.3.zip",
+      "sha256": "2b0443f1e513cae5a19f221f1a176e83018afb4d3b3581edceb6ef67bbf152ad",
+      "notes": "Lever doors: goes to the lever, never out of the dungeon; Collect Logs fixed",
       "released": "2027-01-02"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.1.zip",
       "sha256": "51caa0395dddcd7461e8977ad3b45bbee4785e5921e3fd19f60e050fc23cd5a6",
-      "notes": "Levers behind levers; no fights through walls",
+      "notes": "Lever doors: goes to the lever, never out of the dungeon; Collect Logs fixed",
       "released": "2027-01-02"
     }
   ]
