@@ -91,7 +91,7 @@ Hide the tab under Settings > Extra Settings once you're set up.
   **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
 - **Layout** (at the top of Home, or Settings > Extra Settings, **Home screen layout**) sets Home out your way. Each has the same
   buttons and figures:
-  - **Button rail:** every main button in one column down the left, grouped as Play, Take care of me and Open. Beside it: your
+  - **Button rail:** every main button in one column down the left, grouped as Play, Quick Actions and Open. Beside it: your
     bars, XP, next level, kills and items kept, then what's going on, line by line.
   - **Cards:** a card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it.
   - **Classic:** boxes in two columns: Quick actions, What Big Brother is doing, This session and Supplies.

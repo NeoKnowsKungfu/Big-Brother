@@ -1,3 +1,6 @@
+# 3.26.3: Quick Actions (Big Brother 3.26.3, Tank 0.5.1)
+- Home's button rail: Take Care of Me is now Quick Actions.
+
 # 3.26.2: a recall that can't work says why, and where it's set (Big Brother 3.26.2, Tank 0.5.1)
 - "Recall after death skipped because no portal destination is available" comes from RynthSuite's own Recall On Death, when no portal is tied. Big Brother now says whose setting it is, where it is, what's missing and how to put it right. The same goes for a recall refused because you aren't linked to a lifestone.
 - After you die (Hunt tab) says under it when what you chose still needs something.

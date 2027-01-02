@@ -315,7 +315,7 @@ LAY["Button rail"] = function(p, n, x, y, w)
 	local side = w >= 620
 	local rw = 176
 	local cy, rail = y, 0
-	local groups = { { "PLAY", play_buttons(), 30 }, { "TAKE CARE OF ME", DK.CARE, 26 }, { "OPEN", DK.OPEN, 24 } }
+	local groups = { { "PLAY", play_buttons(), 30 }, { "QUICK ACTIONS", DK.CARE, 26 }, { "OPEN", DK.OPEN, 24 } }
 	if side then
 		for g, a in ipairs(groups) do
 			cy = section(p, x, cy, a[1])
