@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.25.3",
+      "version": "3.25.4",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.25.3.zip",
-      "sha256": "2b0443f1e513cae5a19f221f1a176e83018afb4d3b3581edceb6ef67bbf152ad",
-      "notes": "Lever doors: goes to the lever, never out of the dungeon; Collect Logs fixed",
+      "zip": "com.cyberchrist.bigbrother-3.25.4.zip",
+      "sha256": "92c74e368e7e360cc4baebc668def7960e4ed8b2df1e109ab5f6d2eec583a760",
+      "notes": "Locked doors: the key in your pack is used at once",
       "released": "2027-01-02"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.1.zip",
       "sha256": "51caa0395dddcd7461e8977ad3b45bbee4785e5921e3fd19f60e050fc23cd5a6",
-      "notes": "Lever doors: goes to the lever, never out of the dungeon; Collect Logs fixed",
+      "notes": "Locked doors: the key in your pack is used at once",
       "released": "2027-01-02"
     }
   ]
