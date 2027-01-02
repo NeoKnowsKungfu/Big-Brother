@@ -1,3 +1,7 @@
+# 3.25.1: doors worked by levers (Big Brother 3.25.1, Tank 0.5.1)
+- A door that no hand or key opens: Big Brother goes to the lever (or button) that works it, pulls that one, and goes on through. It knew which lever worked which door, but only looked once a quest's step had given up, so it ran back and forth at the door instead (the Empyrean Foundry, on Hamud's Demise). Levers beside the right one are often traps; those are left alone. This goes for over 900 doors, on any trip.
+- On the way through a dungeon whose way Big Brother works out itself, monsters that block you are fought there and then. It used to push at them until the walk gave up.
+
 # 3.25.0: three Home screens to choose from (Big Brother 3.25.0, Tank 0.5.1)
 - Home comes in three layouts: Button rail (every main button in one column down the left), Cards (one card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it) and Classic (the boxes Home always had, in two columns). Choose at the top of Home, or under Settings, Extra Settings, Home screen layout.
 - Home isn't stretched across a wide window any more, and the big XP graph is off it. The graph is in the Session Report: point at any minute there for XP, kills and mana.

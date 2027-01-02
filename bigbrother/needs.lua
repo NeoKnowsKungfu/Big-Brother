@@ -184,6 +184,28 @@ local function opened(id)
 	local ok, o = pcall(function() return game.world:get(id) end)
 	return not ok or o == nil or o.open == true
 end
+-- What works a door that no hand opens, by where it stands: { { name, at } }, nearest to you first; or nil.
+function ND.levers_of(o)
+	local p = o ~= nil and o.position or nil
+	local b = block(p)
+	if b == nil then
+		return nil
+	end
+	local W, me = require("world"), game.player.position
+	for door, levers in string.gmatch(files.package("questdata/levers.txt") or "", string.format("\n(%04X%%x%%x%%x%%x [^|\n]+)|([^\n]+)", b)) do
+		C.breathe(1)
+		local at = W.spot(door)
+		if at ~= nil and math.abs(at.x - p.x) < 3 and math.abs(at.y - p.y) < 3 and math.abs((at.z or 0) - (p.z or 0)) < 4 then
+			local out = {}
+			for name, place in string.gmatch(levers, "([^=;]+)=([^;]+)") do
+				out[#out + 1] = { name = name, at = W.spot(place) }
+			end
+			table.sort(out, function(x, y) return QS.dist(me, x.at) < QS.dist(me, y.at) end)
+			return out
+		end
+	end
+	return nil
+end
 -- The shut door by you that a lever or a button works, and those: { { name, at } }, nearest first. Or nil.
 function ND.lever_door(within, not_id)
 	local me = game.player.position
@@ -192,22 +214,11 @@ function ND.lever_door(within, not_id)
 	if b == nil or not ok or type(list) ~= "table" or #list == 0 then
 		return nil
 	end
-	local text = files.package("questdata/levers.txt") or ""
-	local W = require("world")
 	for _, o in ipairs(list) do
-		local p = o.position
-		if o.open ~= true and o.id ~= not_id and p ~= nil then
-			for door, levers in string.gmatch(text, string.format("\n(%04X%%x%%x%%x%%x [^|\n]+)|([^\n]+)", b)) do
-				C.breathe(1)
-				local at = W.spot(door)
-				if at ~= nil and math.abs(at.x - p.x) < 3 and math.abs(at.y - p.y) < 3 and math.abs((at.z or 0) - (p.z or 0)) < 4 then
-					local out = {}
-					for name, place in string.gmatch(levers, "([^=;]+)=([^;]+)") do
-						out[#out + 1] = { name = name, at = W.spot(place) }
-					end
-					table.sort(out, function(x, y) return QS.dist(me, x.at) < QS.dist(me, y.at) end)
-					return o, out
-				end
+		if o.open ~= true and o.id ~= not_id then
+			local levers = ND.levers_of(o)
+			if levers ~= nil then
+				return o, levers
 			end
 		end
 	end

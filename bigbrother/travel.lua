@@ -1763,7 +1763,7 @@ function V.to_rest(goal, place, stop)
 			-- Inside the dungeon and no way planned there (or the walk failed): straight there by the client's own
 			-- route; failing that, the other ways next round (out and in by the entrance).
 			C.info("Travel: no way planned inside the dungeon from here; walking there directly.")
-			local there, not_why = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, false, "Travel")
+			local there, not_why = R.walk_to(function() return place end, function() return stop ~= nil and stop() == true end, false, "Travel", true)
 			if there or (stop ~= nil and stop() == true) then
 				return true
 			end

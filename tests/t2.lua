@@ -4300,6 +4300,35 @@ Wy.forget();doors[1].open=false;pack={};POS=P0(0,0);log={};r=run(function() retu
 -- The first way shut: the longer way round is taken.
 Wy.forget();world{rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,-12)},ways={{a=1,b=2,at=P0(10,0),width=3,door=77},{a=2,b=4,at=P0(30,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3,drop=12,one_way=true}},doors={O{id=77,name="Iron Door",_d=2,open=false,locked=true}},comp=function(i) return i==2 and 3 or i==4 and 2 or 1 end};doors[1].position=P0(10,0)
 r=run(function() return Wy.past(P0(-40,-12),function() return POS.x<=-38 end) end,90);ok(r[1]==true,"one way locked: the other way round is found: "..table.concat(log,","))
+-- 2 Jan 02:41, the Empyrean Foundry (Hamud's Demise): a door no hand opens, its lever two rooms back with a trap's lever either
+-- side; behind it another whose lever is in the room you've come into; and a lever that's itself behind such a door.
+do local ow,op,ofi2,oge,ous=require("step").walk,nav.plan,game.world.find,game.world.get,act.use
+ local F={{40,-100,0x2B2},{60,-100,0x2BE},{70,-100,0x2C4},{80,-100,0x2C8},{40,-110,0x2B3},{40,-90,0x2AF},{50,-110,0x2B7}}
+ local function Q(i) return {cell=0x01360000+F[i][3],x=F[i][1],y=F[i][2],z=0} end
+ local function at(x,y) for i,f in ipairs(F) do if math.abs(f[1]-x)<=5.1 and math.abs(f[2]-y)<=5.1 then return i end end end
+ local function dr(id,x,y,a,b) local d=O{id=id,name="Door",open=false};d.position={cell=0x01360000+F[b][3],x=x,y=y,z=0};d.a,d.b=a,b;return d end
+ local D={dr(1,65.15,-100,2,3),dr(2,72.5,-100,3,4),dr(3,44.85,-110,5,7)}
+ local L={};local function lv(id,x,y,opens) local l=O{id=id,name="Lever"};l.position={cell=0x01360000+F[at(x,y)][3],x=x,y=y,z=x==68.75 and 1.9 or 0};l.opens=opens;L[#L+1]=l end
+ lv(11,40,-108,"trap");lv(12,40,-110,1);lv(13,40,-112,"trap");lv(14,70.4,-98.43,"trap");lv(15,68.75,-98.43,2);lv(16,67.1,-98.43,"trap");lv(17,40,-90,3);lv(18,42,-90,"trap")
+ local LINKS={{1,2},{1,5},{1,6},{2,3,1},{3,4,2},{5,7,3}};local used,crowd={},nil
+ local function joined(a) local seen,list={[a]=true},{a};while #list>0 do local u=table.remove(list);for _,k in ipairs(LINKS) do if not k[3] or D[k[3]].open then local v=k[1]==u and k[2] or k[2]==u and k[1];if v and not seen[v] then seen[v]=true;list[#list+1]=v end end end end;return seen end
+ rooms,ways={},{};for i in ipairs(F) do rooms[i]={id=i,cells={Q(i).cell},middle=Q(i),size=40} end
+ for _,k in ipairs(LINKS) do local a,b=Q(k[1]),Q(k[2]);ways[#ways+1]={a=k[1],b=k[2],at=k[3] and D[k[3]].position or {cell=b.cell,x=(a.x+b.x)/2,y=(a.y+b.y)/2,z=0},width=3,door=k[3] and k[3] or nil} end
+ nav.plan=function(t) return P(.05,function() if joined(at(POS.x,POS.y))[at(t.x,t.y) or 0] then return true,{seconds=5,legs={}} end;return false,"no_path" end) end
+ require("step").walk=function(t) if crowd and crowd() then return true end;task.sleep(500);if joined(at(POS.x,POS.y))[at(t.x,t.y) or 0] then POS={cell=0x01360000+F[at(t.x,t.y)][3],x=t.x,y=t.y,z=0};return true end;return false,"no_path" end
+ game.world.find=function(_,f) if f.class=="Door" then return D elseif f.name=="Lever" then return L end return {} end
+ game.world.get=function(_,id) for _,d in ipairs(D) do if d.id==id then return d end end;for _,l in ipairs(L) do if l.id==id then return l end end end
+ act.use=function(id) return P(.2,function() for _,l in ipairs(L) do if l.id==id then used[#used+1]=id;if l.opens~="trap" then D[l.opens].open=not D[l.opens].open end end end;return true end) end
+ local function go(to,there) Wy.forget();POS=Q(1);used={};for _,d in ipairs(D) do d.open=false end;return run(function() return Wy.past(Q(to),there or function() return at(POS.x,POS.y)==to end) end,120) end
+ r=go(4);ok(r[1]==true and table.concat(used,",")=="12,15","levers: the Foundry's two doors, each by its own lever, no trap's: "..table.concat(used,",").." "..tostring(r[2]))
+ local real=require("needs").levers_of;require("needs").levers_of=function(o) if o.id==1 then return {{name="Lever",at={cell=0x013602B7,x=50,y=-110,z=0}}} end return real(o) end;lv(19,50,-110,1);L[2].opens="trap"
+ r=go(3);ok(r[1]==true and table.concat(used,",")=="17,19","levers: one behind a door of its own: that door's lever first: "..table.concat(used,",").." "..tostring(r[2]))
+ -- Round and round (the lever behind the very door it opens): given up, and said.
+ require("needs").levers_of=function(o) if o.id==1 then return {{name="Lever",at=Q(4)}} end return real(o) end;r=go(3);ok(r.done and r[1]==false and tostring(r[2]):find("lever",1,true),"levers: behind the very door it opens: given up: "..tostring(r[2]))
+ require("needs").levers_of=real;L[2].opens=1
+ -- Something to fight on the way to it: the way ends there, the fight is had, and it's gone on with.
+ local n=0;crowd=function() n=n+1;return n==3 end;local hit=false;r=go(4,function() hit=hit or n==3;return hit or at(POS.x,POS.y)==4 end);ok(r[1]==true and #used<2 and hit,"levers: stopped for a fight on the way");crowd=nil;r=go(4);ok(r[1]==true,"and then gone on with")
+ require("step").walk,nav.plan,game.world.find,game.world.get,act.use=ow,op,ofi2,oge,ous end
 -- 31 Dec 06:08, Tusker Abode: jumped down to the bridge, as it should, then off the bridge to the pit's bottom: it had
 -- landed past the level it was going to, took the jump for one that hadn't worked, and jumped again.
 do local BR={R0(1,0,0),R0(2,20,0),{id=3,cells={0x09990131},size=1},{id=4,cells={0x09990132},middle={cell=0x09990132,x=40,y=0,z=-12},size=9},{id=5,cells={0x09990133},middle={cell=0x09990133,x=40,y=0,z=-18},size=50},{id=6,cells={0x09990134},middle={cell=0x09990134,x=60,y=0,z=-12},size=50},{id=7,cells={0x09990135},middle={cell=0x09990135,x=20,y=0,z=-18},size=50}}

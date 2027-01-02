@@ -900,6 +900,17 @@ function K.falls(to)
 	local ok, plan = require("way").await(nav.plan(to, { portals = false, recalls = false, max_fall_health_share = 0 }), 8)
 	return ok == true and type(plan) == "table" and 0 or share
 end
+-- K.walk, ended as soon as `there` answers true.
+function K.walk_till(to, opts, there)
+	local was = early
+	early = there
+	local good, ok, r, more = pcall(K.walk, to, opts)
+	early = was
+	if not good then
+		error(ok, 0)
+	end
+	return ok, r, more
+end
 function K.walk(to, opts)
 	C.gone()
 	-- Drops off ledges that cost some health, up to the share Settings allows (0: only unhurt ones); walks with no

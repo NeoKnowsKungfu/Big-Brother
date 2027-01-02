@@ -316,8 +316,9 @@ local function portal_ahead(to, most)
 	end
 	return nil
 end
+-- (Ended as soon as `there` answers true: there, or something to be fought first.)
 local function walk(to, there)
-	local ok, r = K().walk({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false })
+	local ok, r = K().walk_till({ cell = to.cell, x = to.x, y = to.y, z = to.z }, { portals = false, recalls = false }, there)
 	return ok == true, tostring(r)
 end
 local function reachable(to)
@@ -336,8 +337,81 @@ local function door_near(at)
 	end
 	return best
 end
--- Opens a door you're by. Answers true once it's open, or false and why.
-function Y.open_door(d)
+-- A door no hand opens, by what works it: its lever gone to (by whatever way leads there: one behind another such door, that
+-- door's lever first), the very one that the game's data ties to it, used, and back to the door. The ones beside it are
+-- often traps. (2 Jan 02:41, the Empyrean Foundry: "I think it needs to pull a lever to go through a door, but its just stuck
+-- at the door running back and forth into it". The lever was two rooms back, in the middle of three.)
+Y.LEVER_AT, Y.LEVERS_DEEP = 1.8, 4
+local pulling, deep = {}, 0
+function Y.pull(d, levers, there)
+	local id, name = d.id, string.lower(tostring(d.name or "door"))
+	local function open()
+		local ok, o = pcall(function() return game.world:get(id) end)
+		return not ok or o == nil or o.open == true
+	end
+	local function stop()
+		return C.cancelled or not C.alive() or C.in_portal_space() or there ~= nil and there() == true
+	end
+	if pulling[id] or deep >= Y.LEVERS_DEEP then
+		return false, "a " .. name .. " worked by a lever there's no way to"
+	end
+	pulling[id], deep = true, deep + 1
+	local good, done, why = pcall(function()
+		local last = nil
+		for _, l in ipairs(levers) do
+			local function near()
+				local p = game.player.position
+				return p ~= nil and block(p) == block(l.at) and flat(p, l.at) <= Y.LEVER_AT and math.abs((p.z or 0) - (l.at.z or 0)) < 4
+			end
+			local function till()
+				return near() or stop()
+			end
+			C.info("The way: %s opens with the %s at %s; going to it.", tostring(d.name or "a door"), string.lower(l.name), spot(l.at))
+			Y.note("the door at %s: its %s at %s", spot(d.position), string.lower(l.name), spot(l.at))
+			if not near() then
+				walk(l.at, till)
+			end
+			if not till() then
+				local _, w = Y.through(l.at, till)
+				last = w
+			end
+			if stop() then
+				return false, "stopped"
+			end
+			local best, bd = nil, 2
+			local ok, list = pcall(function() return game.world:find({ name = l.name, within = 12 }) end)
+			for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+				local q = o.position
+				if q ~= nil and block(q) == block(l.at) and gap(q, l.at) < bd then
+					best, bd = o, gap(q, l.at)
+				end
+			end
+			if best ~= nil and not open() then
+				for _ = 1, 2 do
+					pawait(act.use(best.id))
+					if C.wait_for(function() return open() or stop() end, 4) and open() then
+						break
+					elseif stop() then
+						return open(), "stopped"
+					end
+				end
+			end
+			if open() then
+				C.info("The way: the %s opened it; on.", string.lower(l.name))
+				return true
+			end
+			last = best ~= nil and "its " .. string.lower(l.name) .. " didn't open it" or last or "no way to its " .. string.lower(l.name)
+		end
+		return false, string.format("a %s worked by a lever (%s)", name, tostring(last))
+	end)
+	pulling[id], deep = nil, deep - 1
+	if not good then
+		error(done, 0)
+	end
+	return done, why
+end
+-- Opens a door you're by. Answers true once it's open (and true again when it took its lever), or false and why.
+function Y.open_door(d, there)
 	local id = d.id
 	local function open()
 		local ok, o = pcall(function() return game.world:get(id) end)
@@ -345,6 +419,12 @@ function Y.open_door(d)
 	end
 	if open() then
 		return true
+	end
+	local _, sure = key_for(d)
+	local levers = not sure and require("needs").levers_of(d) or nil
+	if levers ~= nil and #levers > 0 then
+		local done, why = Y.pull(d, levers, there)
+		return done, why, done
 	end
 	for try = 1, 2 do
 		pawait(act.use(id))
@@ -436,11 +516,14 @@ function Y.pass(m, s, there, route)
 			if (d:distance() or 99) > 3 then
 				require("step").go(d.id, { portals = false, recalls = false, early = function() return (d:distance() or 99) <= 2.5 end })
 			end
-			local ok, why = Y.open_door(d)
+			local ok, why, pulled = Y.open_door(d, there)
 			if not ok then
 				return false, why
 			end
 			if next_mid ~= nil and walk(next_mid, there) then
+				return true
+			elseif pulled then
+				-- (At the lever, not the door: the way on worked out from here.)
 				return true
 			end
 		end
@@ -641,7 +724,7 @@ function Y.through(goal, there)
 				return false, last ~= "no way there" and last or r
 			end
 			tried_door = d.id
-			local opened, w = Y.open_door(d)
+			local opened, w = Y.open_door(d, there)
 			if not opened then
 				return false, w
 			end
