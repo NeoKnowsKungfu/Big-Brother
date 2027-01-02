@@ -3242,8 +3242,10 @@ end
 -- A hunting step whose place can't be got to: another place its monsters are known to be, twice at most, before it's
 -- given up on. Not for one that got there and was stopped by you, a death, a timer or a full pack.
 QS.OTHERS = 2
+-- Landblocks no way led to this session.
+QS.shut = {}
 local NO_WAY = { "no way", "couldn't get into", "couldn't get to", "could not get to", "couldn't find the portal", "^not in ", "no portal into",
-	"which room", "isn't in any room", "drop, more than" }
+	"which room", "isn't in any room", "drop, more than", "could not walk there" }
 function QS.no_way(why)
 	why = tostring(why or "")
 	for _, w in ipairs(NO_WAY) do
@@ -3256,7 +3258,38 @@ end
 for _, op in ipairs({ "kill", "collect", "task" }) do
 	local plain = DO[op]
 	DO[op] = function(s)
-		local ok, why = plain(s)
+		local V, W0 = require("travel"), require("world")
+		local function go(st, without, n)
+			-- (Whether there's another place to hunt them, once this one can't be got to.)
+			local more = {}
+			for b in pairs(without) do
+				more[b] = true
+			end
+			if st.at ~= nil and st.at.cell ~= nil then
+				more[W0.block(st.at)] = true
+			end
+			local was = V.others
+			V.others = n < QS.OTHERS and st.at ~= nil and st.at.cell ~= nil and QS.best_place(st, more) ~= nil
+			local good, a, b = pcall(plain, st)
+			V.others = was
+			if not good then
+				error(a, 0)
+			end
+			if not a and st.at ~= nil and st.at.cell ~= nil and not QS.stopping and C.alive() and QS.no_way(b) then
+				QS.shut[W0.block(st.at)] = true
+			end
+			return a, b
+		end
+		-- (A place no way led to earlier this session: the other one first.)
+		if s.at ~= nil and s.at.cell ~= nil and QS.shut[W0.block(s.at)] then
+			local at = QS.best_place(s, QS.shut)
+			if at ~= nil then
+				tell("no way was found to %s earlier; going where else they're known to be: %s.", require("stalk").where(s.at), require("stalk").where(at))
+				s = setmetatable({ at = at }, { __index = s })
+				QS.step_spot = at
+			end
+		end
+		local ok, why = go(s, {}, 0)
 		local without, tried, first_why = {}, 0, why
 		while not ok and not QS.stopping and C.alive() and tried < QS.OTHERS and s.at ~= nil and s.at.cell ~= nil and QS.no_way(why) do
 			tried = tried + 1
@@ -3268,13 +3301,16 @@ for _, op in ipairs({ "kill", "collect", "task" }) do
 			end
 			tell("%s; trying another place they're known to be: %s.", tostring(why), require("stalk").where(at))
 			local s2 = {}
+			for _, k in ipairs({ "op", "a", "b", "n", "line", "part" }) do
+				s2[k] = s[k]
+			end
 			for k, v in pairs(s) do
 				s2[k] = v
 			end
 			s2.at, s2.script_at = at, nil
 			QS.give_up, QS.step_spot = nil, at
 			s = s2
-			ok, why = plain(s2)
+			ok, why = go(s2, without, tried)
 		end
 		if not ok and tried > 0 and why ~= first_why then
 			return false, string.format("%s (and elsewhere: %s)", tostring(first_why), tostring(why))
@@ -3310,6 +3346,7 @@ function QS.step_of(name)
 	return at_of(name)
 end
 function QS.start_over(name)
+	QS.shut = {}
 	set_at(name, 1)
 	QS.changed = true
 end

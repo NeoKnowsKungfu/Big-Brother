@@ -89,14 +89,23 @@ Hide the tab under Settings > Extra Settings once you're set up.
   Brother asks GitHub whether a newer release is out.
   When one is, the top of the Home tab and the chat say so, with what to do: log out to the sign-in screen,
   **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
-- **Bars:** health, stamina and mana.
-- **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
-- **Progress:** a graph of your XP an hour, a point a minute, over the last hour, 4 hours or 12 hours. Its scale is up the
-  side and the time of day along the foot; the dashed line is your average. Point at it to read any minute. The line above
-  says what you've earned since it began, your average, and your best and when. **Reset XP** starts it over.
-- **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,
-  Resupply, Loot Sifter, Profiles, LFG, Recover Body and Lil Brother.
-- **What Big Brother is doing:** restock, bank, fellowship and buffing status, and the next daily.
+- **Along the top:** what it's doing, and the main buttons: **Start/Stop Hunting**, **Start/Stop Monitor**, Full Buff, Resupply,
+  Recover Body and **Cancel All**. Under them, your health, stamina and mana.
+- **The four figures:** XP an hour, time to the next level (and how far through this one you are), kills an hour, and items
+  your loot profile kept.
+- **XP an hour:** a point a minute, over the last hour, 4 hours or 12 hours (**1h**, **4h**, **12h**). Its scale is up the side
+  and the time of day along the foot; the dashed line is your average. Levels, deaths and supply trips are marked where they
+  happened. Point at it to read any minute. **Reset** starts it over.
+- **Right now:** loot profile, supplies, bank, fellowship, buffing others, and the next daily to come off its timer.
+- **Supplies:** your packs, and each thing you restock against its target, those running low first.
+- **Ready to do:** dailies off their timers that Big Brother does by itself. **Do It** runs one.
+- **Where the time went:** fighting, looting, travel, buffs and healing, or waiting for monsters.
+- **Along the foot:** **Session Report**, Combat and Earnings, Timers, Server Lists, Loot Sifter, Loot Profiles, LFG, Refresh
+  Buffs, Lil Brother and Check for Updates.
+- **Session Report** opens a window of its own: XP, kills and mana on one timeline with what happened marked on it, XP by
+  place, the loot kept lately and a list of what happened. **Start Over** begins it again. It carries on through a reload or
+  a relog within half an hour. Items kept are listed when Tank hunts; RynthAI doesn't tell which it kept.
+- With Big Brother's own look turned off, Home is the plainer page of buttons and lines it used to be.
 - **Find a Setting:** type a word ("brain", "lifestone", "loot") to list every matching setting and button
   and the tab it's on. Click a result to go there.
 
@@ -195,6 +204,11 @@ Hide the tab under Settings > Extra Settings once you're set up.
 - your bars and what's going on
 - where the arrow points and how far
 - Hunt, Monitor, Buff, Resupply, LFG and Cancel buttons
+
+**At a Glance** (the button at its foot, or ☰ at its top) puts a picture of the run in place of its lines: XP an hour in large
+figures, time to the next level, kills, items kept, deaths, the last hour in bars, and **Needs you**, which speaks up only
+when something does (packs nearly full, supplies low, an update). The same button puts the lines back. It works in the small
+panel too.
 
 **Big Brother's own look.** Where Pyreal lets a plugin draw its own windows, every window of Big Brother's (the
 main window, its tabs, Vitals, the loot windows and the rest) is drawn by Big Brother itself, in RynthAI's style in

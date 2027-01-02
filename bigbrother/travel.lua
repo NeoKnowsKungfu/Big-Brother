@@ -442,6 +442,54 @@ function V.hubs(place, tried)
 	return keys, better
 end
 
+-- Where a portal has put you and no way led on to the place from there (a town on a mountain top, say): a way that ends there
+-- again is no way. `dead`: those spots. Of a plan's legs, a chain of portals or the Portal Recall.
+V.DEAD_NEAR = 80
+function V.dead_end(dead, p)
+	if #dead == 0 or p == nil or p.cell == nil then
+		return false
+	end
+	local ST = require("step")
+	local a = ST.meters(p)
+	for _, q in ipairs(dead) do
+		local b = ST.meters(q)
+		if P.block(p) == P.block(q) or a ~= nil and b ~= nil and p.cell % 0x10000 < 0x100 and q.cell % 0x10000 < 0x100
+			and (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 < V.DEAD_NEAR ^ 2 then
+			return true
+		end
+	end
+	return false
+end
+function V.plan_dead(dead, plan)
+	local last = nil
+	for _, leg in ipairs(#dead > 0 and plan and plan.legs or {}) do
+		if leg.kind == "portal" or leg.kind == "recall" then
+			last = type(leg.to) == "table" and (leg.to.position or leg.to) or nil
+		end
+	end
+	return V.dead_end(dead, last)
+end
+function V.hubs_alive(dead, hubs)
+	if #dead == 0 then
+		return hubs
+	end
+	local out = {}
+	for _, h in ipairs(hubs) do
+		local to = nil
+		if type(h) == "table" then
+			local k = h.chain ~= nil and h.chain[#h.chain] or h
+			to = k.to
+		elseif h == "portal_recall" then
+			local last = P.through and P.through() or nil
+			to = last and last.to
+		end
+		if not V.dead_end(dead, to) then
+			out[#out + 1] = h
+		end
+	end
+	return out
+end
+
 local HUB = {}
 function HUB.lifestone()
 	C.info("Travel: recalling to your lifestone first.")
@@ -1367,8 +1415,8 @@ V.SETTLE = 4
 V.DETOUR, V.BETTER = 3, 0.7
 -- By the place a trip goes to, on the same land: how far off it stands (flat), and how far above or below; nil when it's
 -- further than V.CLOSE, or one of the two is in a dungeon.
-V.CLOSE, V.STOREY = 150, 15
-function V.off_by(place)
+V.CLOSE, V.STOREY, V.ABOUT = 150, 15, 600
+function V.off_by(place, most)
 	local here = game.player.position
 	if here == nil or here.x == nil or place == nil or place.cell == nil or place.x == nil then
 		return nil
@@ -1389,7 +1437,7 @@ function V.off_by(place)
 		return nil
 	end
 	local d = math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2)
-	return d <= V.CLOSE and d or nil, math.abs((here.z or 0) - (place.z or 0))
+	return d <= (most or V.CLOSE) and d or nil, math.abs((here.z or 0) - (place.z or 0))
 end
 -- The last stretch, when the walk to the very spot has no way: up to the person standing there (a walk to a person ends
 -- beside them, a walk to a spot only on it: someone at a counter, or on a spot nobody else can stand on), else to the nearest
@@ -1485,6 +1533,7 @@ function V.to_rest(goal, place, stop)
 	local stalled, raw_stalled = false, false
 	local replans = 0
 	local rounds = 0
+	local dead = {}
 	while rounds < 10 do
 		rounds = rounds + 1
 		local replanned = false
@@ -1561,7 +1610,11 @@ function V.to_rest(goal, place, stop)
 			-- A recall on this trip already led nowhere: not another (it lands where the last one did).
 			tried.portal_recall, tried.ls_spell = true, true
 		end
+		if ok and V.plan_dead(dead, plan) then
+			ok, plan = false, "no way on from where its portal lands"
+		end
 		local hubs, better = V.hubs(goal, tried)
+		hubs = V.hubs_alive(dead, hubs)
 		local seconds = ok and type(plan) == "table" and V.plan_seconds(plan) or nil
 		-- (A recall known to land near counts as soon as it is a fifth quicker; other ways must be much quicker.)
 		local recall_first = hubs[1] == "ls_spell" or hubs[1] == "portal_recall"
@@ -1659,6 +1712,28 @@ function V.to_rest(goal, place, stop)
 				return false, "cancelled"
 			end
 		end
+		-- No way on foot from where a portal put you, close by it on the map: looked about from here for the nearest a walk gets
+		-- (from the foot of the cliff, when it came down one); else that portal is a dead end for this place, and is never taken
+		-- again for it. (2 Jan 00:45: round and round by Eastwatch's.)
+		if not replanned and (walked_out == "no_route" or walked_out == "no_path") and V.off_by(place) == nil and V.off_by(place, V.ABOUT) ~= nil then
+			C.info("Travel: %d m from it, and no way for the walk; looking about for one.", math.floor(V.off_by(place, V.ABOUT) + 0.5))
+			if V.close_in(place, stop) then
+				return true
+			elseif C.cancelled then
+				return false, "cancelled"
+			end
+			if V.off_by(place) == nil then
+				local by = P.through and P.through() or nil
+				if by ~= nil and by.to ~= nil and by.to.cell ~= nil then
+					dead[#dead + 1] = { cell = by.to.cell, x = by.to.x, y = by.to.y, z = by.to.z }
+				end
+				C.info("Travel: no way on to it from where %s lands.", by and tostring(by.name) or "the trip")
+				if V.others then
+					-- (A hunt with other places to go to: one of those, rather than every other way to this one.)
+					return false, "no way to it from where its portal lands"
+				end
+			end
+		end
 		-- By it already, and the walk found no way: the last stretch another way, and never off by a recall that only comes back
 		-- to the same spot. (Once all the same when it's well above or below: up on a plateau, another way in may be the one.)
 		if not replanned and V.off_by(place) ~= nil and (walked_out or not ok) then
@@ -1676,7 +1751,7 @@ function V.to_rest(goal, place, stop)
 				left_near = true
 			end
 		end
-		local hub = hubs[1]
+		local hub = V.hubs_alive(dead, hubs)[1]
 		if raw_stalled then
 			-- Shut in where a recall or a portal left you: out by /mp (else /ls), and no more of Pyreal's recalls this trip.
 			raw_stalled, stalled = false, true

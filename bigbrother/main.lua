@@ -338,7 +338,15 @@ local PAGES = {
 			} }),
 		wrapped("You can hide this tab under Settings > Extra Settings. The User Guide on GitHub (NeoKnowsKungfu/Big-Brother) explains every feature. Questions or bugs: CyberChrist on Discord.", DIM),
 	} end },
-	{ "home", "Home", function() return {
+	{ "home", "Home", function() if require("bbui").active() then
+		-- (Painted by Big Brother, deck.lua; what follows is for Pyreal's own look.)
+		require("deck")
+		return {
+			ui.row{ ui.label{ id = "home_update", text = "", color = WARN, grow = 1 },
+				ui.input{ id = "search_q", text = "Find a setting", value = "", placeholder = "debug, vendor, lifestone...", width = 34 } },
+			ui.list{ id = "search_results", columns = { { title = "Setting or button (click one to go there)", grow = 3 }, { title = "Where", grow = 2 } }, rows = {}, height = 6 },
+			ui.chart{ id = "home_deck", width = 620, height = 170, style = "line", min = 0, series = { { values = { 0, 0 }, color = GOOD, label = "XP" } } } }
+	end return {
 		label("home_update", WARN),
 		ui.row{ ui.meter{ id = "m_health", style = "health", value = 0, max = 1, text = "", grow = 1 },
 			ui.meter{ id = "m_stamina", style = "stamina", value = 0, max = 1, text = "", grow = 1 },
@@ -1417,6 +1425,10 @@ local function refresh_home()
 	local tally = string.format("Kills %d     Corpses %d     Kept %d     Deaths %d", t.kills or 0, t.looted or 0, t.kept or 0, t.deaths or 0)
 	set("home_run", "text", tally)
 	set("hunt_tally", "text", tally)
+	do
+		local v = require("deck").v
+		v.head, v.color, v.loot = text, require("draw").color(color), loot_name()
+	end
 	set("hunt_status", "text", text)
 	set("hunt_why", "text", t.why_not and ("Not fighting: " .. t.why_not) or "")
 	set("follow_now", "text", t.following == nil and "" or t.mode == "monitoring" and "Following and healing, not fighting. Press Follow and Hunt to fight."
@@ -3053,10 +3065,11 @@ local function refresh_counts()
 		set("item_have_" .. i.key, "text", tostring(have[i.name]))
 		set("item_have_" .. i.key, "color", not row.on and DIM or have[i.name] <= row.low and BAD or GOOD)
 	end
-	local free = 0
+	local free, cap = 0, 0
 	for _, p in ipairs(game.inventory.packs()) do
-		free = free + math.max(0, (p.capacity or 0) - (p.used or 0))
+		free, cap = free + math.max(0, (p.capacity or 0) - (p.used or 0)), cap + (p.capacity or 0)
 	end
+	require("deck").have, require("deck").free, require("deck").cap = have, free, cap
 	stock = string.format("Tapers %d     Platinum Scarabs %d     Mana Scarabs %d     Pack space %d", have["Prismatic Taper"],
 		have["Platinum Scarab"], have["Mana Scarab"], free)
 end

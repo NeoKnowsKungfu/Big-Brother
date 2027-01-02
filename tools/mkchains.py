@@ -215,8 +215,19 @@ for i,ws in TAKEN.items():
 MAYBE=re.compile(r"\b(if|optional|optionally|either|instead|exchange|trade|undesired|unwanted|can also|alternatively|may)\b|you can ")
 def told(q,e):
     "whether its write-up says outright to hand it to them"
-    a,b=NM(e.w),NM(e.item); short=a.split(',')[0]
-    return any((has(l,a)>=0 or len(short)>5 and has(l,short)>=0) and has(l,b)>=0 and not MAYBE.search(l) for l in q.lines)
+    # (By the first name alone, too, and the thing by its last words: "Give the Last Testament to Devana back in Zaikhal". A
+    # Trade Note paid for it is no "trade".)
+    a,b=NM(e.w),NM(e.item); short=a.split(',')[0]; first=a.split()[0]; last=' '.join(b.split()[1:])
+    if first in TITLES or len(first)<5: first=None
+    for l in q.lines:
+        l=re.sub(r'trade notes?','',l)
+        if MAYBE.search(l): continue
+        if (has(l,a)>=0 or len(short)>5 and has(l,short)>=0) and has(l,b)>=0: return True
+        # (The short names only where it's plainly handed over: the thing, then whom to.)
+        i=has(l,b) if has(l,b)>=0 else has(l,last) if b.split()[0].endswith("'s") and ' ' in last else -1
+        if first and i>=0 and has(l,first)>i and re.search(r'\b(give|hand|take|bring|deliver|return|present)\b',l[:i]): return True
+    return False
+TITLES={'olthoi','academy','agent','captain','master','guard','royal','ancient','lady','lord','queen','king','scout','collector','town','society','nuhmudira','elder','archmage','brother','sister','the','sergeant','commander','general','professor','aetherium','ivory','arcanum'}
 def spoils(q,e):
     "its own reward handed on, for something else you may rather have: yours to choose"
     if not e.item: return False

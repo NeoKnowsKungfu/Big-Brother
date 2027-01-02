@@ -856,7 +856,10 @@ function Y.past(to, there)
 	local a, b = K().meters(here), K().meters(p)
 	if not indoors(here) and not indoors(p) and share() > 0 and a ~= nil and b ~= nil and a.z ~= nil and b.z ~= nil
 		and b.z < a.z - 8 and flat(a, b) <= 600 then
-		return K().leap_toward(p, there) == true and there ~= nil and there() == true, "a cliff with no way down it"
+		-- (Down, and not there yet: the third answer. The walk goes on from below. 2 Jan 00:45, Eastwatch: "down (170 m); on
+		-- from here", and the trip took it for no way at all: back to the Marketplace, the same portal, the same cliff.)
+		local down = K().leap_toward(p, there) == true
+		return down and there ~= nil and there() == true, "a cliff with no way down it", down
 	end
 	return false, nil
 end

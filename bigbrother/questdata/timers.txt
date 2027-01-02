@@ -210,7 +210,7 @@ Guruk Monstrosity Kill Task	GurukMonstrosityKillTask,gurukmonstrositykillcount
 Guruk Smasher Kill Task	GurukSmasherKillTask,guruksmasherkillcount
 Halaetan Beach Camps	FineMetalScrapsPickup,IceCampLeatherMaterialsPickedUp0805
 Halt Dericost Ritual Quest	RitualTimeCompleted_0411,SealedTomePickupTimer,RitualTimeStarted_0411
-Hamud's Demise	OldManMountainQuest,HamudsDemiseCompleted_0511,HamudsDemiseStarted_0511
+Hamud's Demise	HamudsDemiseCompleted_0511,OldManMountainQuest,HamudsDemiseStarted_0511
 Harlune's Diplomacy	CHDSFalatacotCharm0608
 Harvester Pincer Quest	OlthoiHunting1,HarvesterInitialQuest
 Harvesting the Bulb of Twilight	ThirdSisterCompleted_1212

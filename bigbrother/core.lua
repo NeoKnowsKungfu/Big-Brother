@@ -2,9 +2,9 @@
 
 local C = {}
 
-C.VERSION = "3.23.0"
+C.VERSION = "3.24.0"
 -- The Tank that comes with this Big Brother.
-C.TANK_VERSION = "0.5.0"
+C.TANK_VERSION = "0.5.1"
 C.TANK = "com.cyberchrist.tank"
 
 -- What Big Brother said (and would have said, out of Debug mode), and what went wrong: for Collect Logs.

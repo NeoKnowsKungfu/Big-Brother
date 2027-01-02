@@ -3387,7 +3387,7 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  local g=FNT.fonts.body.glyphs[65];local most=0;for yy=g[2],g[2]+g[4]-1 do for xx=g[1],g[1]+g[3]-1 do most=math.max(most,a_at(xx,yy)) end end
  ok(most>=250,"drawn Lil Brother: a letter's pixels are in the sheet where its table says ("..most..")")
  -- Switched on, opened by the player: drawn, not the usual one.
- fire("ui.changed",{id="lil_drawn",value=true});LOG={};IM.frames={};click("open_portable");pump(3)
+ fire("ui.changed",{id="lil_drawn",value=true});LOG={};IM.frames={};click("open_portable");pump(8)
  ok(not has("SHOW portable") and IM.tex[1] and IM.tex[1].w==FNT.width and IM.regions==FNT.height,"drawn Lil Brother: opened, its letters uploaded whole ("..IM.regions.." rows)")
  local same=IM.reg and IM.reg[0] and buffer.readu8(IM.reg[0],(FNT.white[2]*FNT.width+FNT.white[1])*4+3)==255
  for _,yy in ipairs({g[2],g[2]+3}) do local top=yy-yy%16;local r=IM.reg and IM.reg[top];for xx=g[1],g[1]+g[3]-1 do same=same and r~=nil and buffer.readu8(r,((yy-top)*FNT.width+xx)*4+3)==a_at(xx,yy) end end
@@ -3490,6 +3490,48 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  ok(hs~=nil,"graph: drawn, each minute to point at")
  if os.getenv("WINDUMP") and hs then table.remove(P.track);P.track[30].t=P.track[30].t;for _=1,20 do fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end;look();mw.hover=hs;BUt.redraw(mw);pump(1);dumpw(mw,os.getenv("WINDUMP").."/graph.bin");mw.hover=nil end
  mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;tab_to(mw,mw.nodes.tabs.children[t0].title);pump(2);P.track,P.history,C.S.xp_span=ok_,ot,os_ end
+ -- 2 Jan: the Home screen painted (deck.lua), the Session Report, and Lil Brother's At a Glance.
+ do local RL,DK,P,SE,C=require("runlog"),require("deck"),require("progress"),require("session"),require("core")
+ local otr,orl,oxp,oev,opl,oac,oke,ohave,ofree,ocap,ot,osince=P.track,RL.track,P.xp,RL.events,RL.places,RL.acts,RL.kept,DK.have,DK.free,DK.cap,C.tank,RL.since
+ local now=os.time();P.track,RL.track={},{};local tot=2e11
+ for i=1,62 do local v=2.9e9+1.1e9*math.sin(i/6)+(i%7)*1.2e8;if i>28 and i<33 then v=3e8 end;tot=tot+v/60;P.track[i]={t=now-(62-i)*60,v=v,xp=tot};RL.track[i]={t=now-(62-i)*60,k=math.floor(v/2.6e6),m=60+math.floor(25*math.sin(i*.8))} end
+ P.xp={level=296,rate=3.17e9,earned=3.1e9,seconds=2100};RL.since=now-62*60
+ RL.events={{t=now-50*60,kind="level",words="Level 296"},{t=now-33*60,kind="death",words="Died"},{t=now-20*60,kind="supply",words="Resupply"}}
+ RL.places={["Hell Bovines"]={xp=2.4e9,secs=2900},["Crater Village"]={xp=6e8,secs=700},["Travel and errands"]={xp=1e8,secs=300}};RL.acts={fight=2500,loot=420,travel=380,buff=200,wait=90}
+ RL.kept={{t=now-900,name="Legendary Adept's Coat",why="Gear Builder: 2 cantrips you want"},{t=now-300,name="Mana Forge Key",why="Keys"}};SE.all.kills=1541;SE.kept=14
+ DK.have={["Prismatic Taper"]=240,["Platinum Scarab"]=88,["Mana Scarab"]=71,["Pyreal Scarab"]=60,["Gold Scarab"]=95};DK.free,DK.cap=13,102
+ tab_to(mw,"Home");pump(3)
+ ok(hitof(mw,"hunt_toggle","button") and hitof(mw,"cancel_all","button") and hitof(mw,"restock_now","button"),"Home: painted, its buttons there to press")
+ ok(hitof(mw,"search_results","row",1)==nil and mw.nodes.search_results.rows~=nil,"Home: the search's list shown only while it has something")
+ C.S.win_pos=C.S.win_pos or {};local sizes={{1805,1020},{1100,760},{742,620},{520,700}};local osz=C.S.win_pos.main and {w=C.S.win_pos.main.w,h=C.S.win_pos.main.h,x=C.S.win_pos.main.x,y=C.S.win_pos.main.y}
+ for i,s in ipairs(sizes) do C.S.win_pos.main={w=s[1],h=s[2],x=10,y=10};IM.screen=IM.screen;local os1=IMt.screen;IMt.screen={width=2560,height=1440,scale=1};BUt.redraw(mw);pump(2)
+  local x=IMt.wins[mw.num];ok(hitof(mw,"hunt_toggle","button")~=nil and x~=nil and not has("Big Brother's window main"),"Home: drawn at "..s[1].."x"..s[2])
+  if s[1]>=1100 then ok(hitof(mw,"report_open","button") and hitof(mw,"update_check","button"),"Home: all of it in sight at "..s[1].."x"..s[2]..", nothing to scroll") end
+  for _,h in ipairs(mw.hits) do if h.x<mw.rect[1]-1 or h.x+h.w>mw.rect[1]+mw.rect[3]+1 then ok(false,"Home: something past the edge at "..s[1]..": "..tostring(h.node and h.node.id)) end end
+  if os.getenv("WINDUMP") then dumpw(mw,os.getenv("WINDUMP").."/home-"..s[1]..".bin") end;IMt.screen=os1 end
+ C.S.win_pos.main=osz;BUt.redraw(mw);pump(2)
+ C.S.xp_span="Last hour";for _=1,40 do if hitof(mw,"xp_span_2","button") then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end
+ if hitof(mw,"xp_span_2","button") then press(mw,hitof(mw,"xp_span_2","button"));pump(2) end;ok(C.S.xp_span=="Last 4 hours","Home: 4h pressed: four hours shown: "..tostring(C.S.xp_span));C.S.xp_span="Last hour"
+ -- A daily from Ready to Do.
+ local Zz,Qq=require("lazy"),require("quests");local ost,orq,did=Zz.start,Qq.chosen_entry,nil;Zz.start=function(_,e) did=e end;Qq.chosen_entry=function() return {key=Qq.chosen} end;DK.ready_shown={{key="test:one",name="One"}};local oj,ozn,oq=C.job,Zz.on,Qq.chosen;C.job=nil;Zz.on=false
+ fire("ui.clicked",{window="main",id="home_do_1"});ok(did and did.key=="test:one","Home: Do It runs that daily");did=nil;C.job="resupplying";fire("ui.clicked",{window="main",id="home_do_1"});ok(did==nil,"Home: Do It waits while something else runs");C.job,Zz.on,Qq.chosen,Zz.start,Qq.chosen_entry=oj,ozn,oq,ost,orq
+ -- The Session Report.
+ fire("ui.clicked",{window="main",id="report_open"});pump(3);local rw=BUt.wins.report;ok(rw and rw.open and hitof(rw,"rep_reset","button")~=nil,"Session Report: opens in a window of its own")
+ if os.getenv("WINDUMP") and rw then local os1=IMt.screen;IMt.screen={width=2560,height=1440,scale=1};BUt.redraw(rw);pump(1);dumpw(rw,os.getenv("WINDUMP").."/report.bin");C.S.win_pos.report={w=600,h=900,x=5,y=5};BUt.redraw(rw);pump(1);dumpw(rw,os.getenv("WINDUMP").."/report-600.bin");C.S.win_pos.report=nil;IMt.screen=os1 end
+ if rw then fire("ui.clicked",{window="report",id="ses_open"});pump(2);ok(BUt.wins.session and BUt.wins.session.open,"Session Report: Combat and Earnings from it");BUt.close(BUt.wins.session);BUt.close(rw) end
+ -- What's kept over a reload.
+ local before=#RL.track;local px=game.player.xp;local ptot=px.total;px.total=9e12;RL.save();local ev=#RL.events;RL.track,RL.events,P.track={},{},{};local got=RL.load();ok(got and #RL.track==before and #RL.events==ev and #P.track==before and P.track[5].v>1e9,"the session is carried over a reload: "..#RL.track.." "..#P.track);px.total=ptot
+ ok(RL.place_rows(2)[1][1]=="Hell Bovines" and #RL.place_rows(2)==2,"by place, the most first");local tr,all=RL.time_rows();ok(tr[1][1]=="Fighting" and math.abs(all-3590)<30,"where the time went: "..all)
+ local ba=RL.bars({{t=10,v=4},{t=20,v=8},{t=95,v=2}},0,100,10,"v");ok(#ba==10 and ba[2].v==4 and ba[3].v==8 and ba[10].v==2 and ba[5].v==0,"bars over time")
+ -- Lil Brother's.
+ local LD=require("lildraw");local ow,oo,op=C.S.lil_w,LD.open,C.S.lil_compact;LD.show();pump(1)
+ C.S.lil_compact=false
+ for _,w in ipairs({672,300}) do C.S.lil_w=w;C.S.lil_glance=true;LD.changed();LD.draw();pump(1);local b;for _,h in ipairs(LD.hits_now()) do if h.id=="lil_glance" then b=h end end;ok(b~=nil,"Lil Brother: At a Glance at "..w.." wide")
+  if os.getenv("WINDUMP") then dumpw({num=1},os.getenv("WINDUMP").."/lil-"..w..".bin") end end
+ local b;for _,h in ipairs(LD.hits_now()) do if h.id=="lil_glance" then b=h end end
+ fire("ui.immediate.input",{window=1,kind="down",x=b.x+5,y=b.y+5,button="left"});fire("ui.immediate.input",{window=1,kind="up",x=b.x+5,y=b.y+5,button="left"});pump(1);ok(C.S.lil_glance==false,"Lil Brother: its button puts the lines back")
+ C.S.lil_w,C.S.lil_compact=ow,op;if not oo then LD.close() end
+ P.track,RL.track,P.xp,RL.events,RL.places,RL.acts,RL.kept,DK.have,DK.free,DK.cap,C.tank,RL.since=otr,orl,oxp,oev,opl,oac,oke,ohave,ofree,ocap,ot,osince;SE.all.kills=0;SE.kept=nil;tab_to(mw,mw.nodes.tabs.children[1].title) end
  if os.getenv("WINDUMP") then local dir=os.getenv("WINDUMP");for i,g in ipairs(mw.nodes.tabs.children) do tab_to(mw,g.title);pump(2);dumpw(mw,dir.."/main-"..i..".bin") end;tab_to(mw,mw.nodes.tabs.children[1].title) end
  -- A tab chosen: that page, and Big Brother hears it (ui.selected), as from Pyreal's.
  local tabs=mw.nodes.tabs;local hunt_i;for i,g in ipairs(tabs.children) do if g.title=="Hunt" then hunt_i=i end end
@@ -5531,7 +5573,7 @@ local pays;items.give=function() return P(.1,function() fire("chat.line",{text="
 pays=true;r=nil;task.spawn(function() r={QS.DO.give({a="Brass Knuckles",b="Ivory Crafter"})} end);pump(20);ok(r and r[1]==true,"looked at, given back, and paid for: done: "..tostring(r and r[2]))
 pays=false;r=nil;task.spawn(function() r={QS.DO.give({a="Brass Knuckles",b="Ivory Crafter"})} end);pump(20);ok(r and r[1]==false,"looked at and nothing given: not done")
 game.world.find,game.world.first,game.world.get,items.give,game.inventory.items=of,ofi,og,oig,oinv
-local sc=QS.find("Hamud's Demise");ok(sc~=nil and #sc.steps==9,"Hamud's Demise goes all the way to Devana's reward: "..tostring(sc and #sc.steps))
+local sc=QS.find("Hamud's Demise");ok(sc~=nil and #sc.steps==10,"Hamud's Demise goes all the way to Devana's reward: "..tostring(sc and #sc.steps))
 QS.in_pack,QS.stopping=oi,ost end
 -- Every quest's steps (questdata/made.txt): each line one Big Brother can read, each hand-in's item got before it
 do local QS,KB=require("qscript"),require("kb");local n,bad,part,long=0,{},0,0;local cur
@@ -5601,5 +5643,38 @@ LOG={};fire("ui.selected",{window="holdings",id="hd_list",rows={1}});pump(4);fir
 fire("ui.clicked",{window="holdings",id="hd_forget"});pump(8);ok(#H.names()==1 and H.of("Mule One")==nil and #W.hd_chars.rows==1,"packs: forgotten");fire("ui.clicked",{window="holdings",id="hd_close"});pump(2)
 C.S.hold_on=false;H.dirty,H.read_at,H.changed_at=true,-1000,-1000;ok(not H.due(),"packs: off: not read by itself");C.S.hold_on=true;ok(H.due(),"packs: on: read")
 for _,n in ipairs(H.names()) do H.forget(n) end;game.inventory,ME.name=oinv,oname end
+-- 2 Jan 00:45, Hamud's Demise: Eastwatch stands on a mountain top. Off the cliff toward the gromnies, "down (170 m); on from
+-- here", and back to the Marketplace, the same portal and the same cliff, twice, then /ls.
+do local V=require("travel");local St=require("step");local Rr=require("restock");local Pp=require("portals");local Qs=require("qscript");local Cc=require("core")
+local opt,opl,opos,ohubs,ole,othr,omp,osh,onp,obest=nav.path_to,PLAN,POS,V.hubs,St.leap_toward,Pp.through,Rr.in_trip,Cc.S.fall_share,nav.path,Qs.best_place
+local TOP,FOOT={cell=0x49F00013,x=70,y=70,z=170},{cell=0x49F1003D,x=180,y=110,z=0.1};local GOAL={cell=0x4AF2002D,x=120.53,y=101.05,z=45.96}
+local leaps,walks,foot_way=0,{},true
+local K={name="Portal to Eastwatch",from={cell=0x0007011B,x=86,y=-170,z=0},to=TOP}
+Cc.S.fall_share=50;Cc.cancelled=false;Rr.in_trip=true
+PLAN=function() return true,{seconds=170,legs={{kind="walk"}}} end
+V.hubs=function(g,tr) if tr.chain then return {},math.huge end return {{chain={K},seconds=200,key="chain"}},200 end
+Pp.through=function() return K end
+St.leap_toward=function() leaps=leaps+1;POS=FOOT;return true end
+nav.path=function() return P(.1,function() return false,"no_route" end) end
+nav.path_to=function(t,o) return P(1,function() walks[#walks+1]=(POS==FOOT and "foot" or "top")..(o.recalls==false and "-" or "+");if POS==FOOT and foot_way then POS={cell=GOAL.cell,x=GOAL.x,y=GOAL.y,z=GOAL.z};return true,{} end;return false,"no_route" end) end
+POS=TOP;LOG={};local r,why;task.spawn(function() r,why=V.to_rest(GOAL,GOAL,nil) end);pump(60)
+ok(r==true and leaps==1 and not has("CMD /mp") and not has("CMD /ls"),"travel: down off the cliff, and on from the foot of it: "..tostring(r).." "..tostring(why).." leaps "..leaps.." "..table.concat(walks," "))
+ok(walks[#walks]=="foot-","travel: from the foot on foot, with no recall back up: "..tostring(walks[#walks]))
+-- No way from the foot either: that portal isn't taken again for it.
+foot_way=false;leaps=0;walks={};POS=TOP;LOG={};r=nil;local took=0;local olr=V.learned;V.learned=function() took=took+1;POS=TOP;return true end
+Rr.in_trip=true;task.spawn(function() r,why=V.to_rest(GOAL,GOAL,nil) end);pump(160)
+ok(r==false and took==0 and leaps<=2,"travel: no way from the foot: not round again by the same portal (taken "..took..", off the cliff "..leaps.."): "..tostring(why))
+-- A hunt, with somewhere else they're known to be: there instead.
+local went={};local owalk=Qs.walk;local ELSE={cell=0xEC0E002D,x=1,y=1,z=0};Qs.best_place=function(s,w) return not (w and w[0xEC0E]) and ELSE or nil end
+ok(Qs.no_way("no way to it from where its portal lands") and Qs.no_way("could not walk there (no_route)"),"a hunt's place no walk gets to counts as no way there")
+Qs.walk=function(at) went[#went+1]=at.cell;return false,"no way to it from where its portal lands" end
+local st={op="collect",a="Brass Gromnie Tooth",b="Brass Gromnie",n=1,at=GOAL,line="x"};Qs.stopping=false;Qs.shut={}
+task.spawn(function() r,why=Qs.DO.collect(st) end);pump(20)
+ok(went[1]==GOAL.cell and went[2]==ELSE.cell,"and the other place they're known to be is gone to")
+ok(Qs.shut[0x4AF2]==true,"the place with no way to it is remembered for the session");went={}
+Qs.shut={[0x4AF2]=true};task.spawn(function() Qs.DO.collect(st) end);pump(20);ok(went[1]==ELSE.cell,"and next time the other one is first")
+Qs.shut={};Qs.walk,Qs.best_place,V.learned=owalk,obest,olr
+nav.path_to,PLAN,POS,V.hubs,St.leap_toward,Pp.through,Rr.in_trip,Cc.S.fall_share,nav.path=opt,opl,opos,ohubs,ole,othr,omp,osh,onp;Rr.no_recall=nil;V.others=nil;Cc.job=nil end
+
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

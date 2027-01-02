@@ -1848,6 +1848,7 @@ give Devana's Note > Hamud ibn Rafik @ 0x011C010F 91.69 -108.34 -41.99
 try useon Foundry Key > Door @ 0x013602AA 34.85 -100.00 0.01
 pickup Ancient Pyreal Dagger @ 0x01360184 112.06 -190.45 -41.93
 give Ancient Pyreal Dagger > Hamud ibn Rafik @ 0x011C010F 91.69 -108.34 -41.99
+give Hamud's Last Testament > Devana bint Hamudi @ 0x7F8F003D 168.13 110.71 124.00
 
 @@ Harlune's Diplomacy
 talk Roderick @ 0x01F80374 93.00 -12.00 6.00

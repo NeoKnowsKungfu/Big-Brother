@@ -67,6 +67,7 @@ local FILLS_ROW = { list = true, textbox = true, separator = true, row = true, c
 
 -- The natural width and height of a node, and its least width.
 local size
+local W             -- the window being drawn
 local function clamp_w(n, w, least)
 	if n.width ~= nil and not CONTAINER[n.kind] then
 		w = cells(n.width)
@@ -192,6 +193,21 @@ function BU.short(text)
 	end
 	return string.sub(text, 1, i - 1)
 end
+-- Pages Big Brother paints itself (deck.lua): BU.PAINT[a chart's id](pen, node, x, y, w, h), in all the width there is, and
+-- BU.PAINT_H[its id](width) the least height it does with.
+BU.PAINT, BU.PAINT_H = {}, {}
+-- (Lists that aren't there while they have nothing to show, by id, on a page with a painted part.)
+BU.HIDE_EMPTY = {}
+local function gone(n)
+	return n.kind == "list" and BU.HIDE_EMPTY[n.id or ""] == true and #(n.rows or {}) == 0
+end
+-- The width a page of the window being drawn has.
+local function page_w()
+	local s = W ~= nil and W.spec or nil
+	local saved = W ~= nil and C.S.win_pos and C.S.win_pos[W.id] or nil
+	local ww = s ~= nil and s.resizable and saved and tonumber(saved.w) or s ~= nil and s.width and cells(s.width) or 742
+	return math.min(ww, IM.screen.width - 20) - 2 * BODY_PAD - SB - GAP
+end
 local raw_size
 function size(n)
 	if n._szp == pass then
@@ -205,6 +221,11 @@ end
 function raw_size(n)
 	local k = n.kind
 	local w, h, least
+	if gone(n) then
+		return 0, 0, 0
+	elseif k == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		return 160, BU.PAINT_H[n.id](page_w()), 160
+	end
 	if k == "label" then
 		local lines = 1
 		w = 0
@@ -326,6 +347,11 @@ BU.size = size
 
 -- Whether a node takes room down its column (a list or text box that grows, or a container holding one).
 local function grows_down(n)
+	if gone(n) then
+		return nil
+	elseif n.kind == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		return 1
+	end
 	if (n.kind == "list" or n.kind == "textbox") and (n.grow or 0) > 0 then
 		return n.grow
 	end
@@ -368,7 +394,6 @@ end
 
 -- ---------------------------------------------------------------- drawing a window
 local cv            -- the canvas being drawn into
-local W             -- the window being drawn
 local clips = {}
 local function push_clip(l, t, r, b)
 	local cur = clips[#clips]
@@ -702,6 +727,22 @@ local function draw_timeline(n, v, x, y, w, h)
 		local tw = DR.measure(words, FONT)
 		cv:text(math.max(x + 2, math.min(x + w - tw - 4, tx - tw / 2)), foot + 5, words, FONT, COL.dim)
 	end
+	-- What happened, and when (v.marks: { t, words, color }): the words where there's room for them.
+	local clear = left
+	for _, m in ipairs(v.marks or {}) do
+		if m.t >= v.t0 and m.t <= v.t1 then
+			local mx = math.floor(px(m.t))
+			for dy = 0, gh - 1, 8 do
+				cv:rect(mx, top + dy, 1, math.min(3, gh - dy), m.color)
+			end
+			cv:rect(mx - 3, top - 3, 7, 7, m.color)
+			local mw = DR.measure(m.words, FONT)
+			if mx + 8 >= clear and mx + 8 + mw < right then
+				cv:text(mx + 8, top - 6, m.words, FONT, COL.text)
+				clear = mx + 16 + mw
+			end
+		end
+	end
 	-- The line, and the ground under it; broken where nothing was measured.
 	local fill = with_alpha(c, 46)
 	for i = 2, #v.points do
@@ -897,7 +938,9 @@ local function draw_children_column(n, x, y, w, h)
 	for i, c in ipairs(kids) do
 		local cw = w
 		local cx = x
-		if c.kind == "image" or c.kind == "chart" or c.kind == "canvas" then
+		if BU.PAINT[c.id or ""] ~= nil and c.kind == "chart" then
+			cw = w
+		elseif c.kind == "image" or c.kind == "chart" or c.kind == "canvas" then
 			cw = math.min(w, (size(c)))
 		elseif n.align == "start" or n.align == "center" or n.align == "end" then
 			local nw = size(c)
@@ -1040,8 +1083,40 @@ local function draw_row(n, x, y, w, h)
 	end
 end
 
+-- What a painted page draws with: the canvas, the places for the pointer, and buttons that press as any other's.
+local pen = { hit = hit, hover = is_hover, timeline = draw_timeline, mid_y = mid_y, alpha = with_alpha }
+function pen.node(owner, id, kind)
+	owner._own = owner._own or {}
+	local b = owner._own[id]
+	if b == nil then
+		b = { kind = kind or "button", id = id }
+		owner._own[id] = b
+	end
+	return b
+end
+function pen.button(owner, id, text, x, y, w, h, opts)
+	local b = pen.node(owner, id)
+	b.tooltip = opts and opts.tip or nil
+	local hov = is_hover(b, "button")
+	local main = opts ~= nil and opts.main
+	local on = opts ~= nil and opts.on
+	local bg = is_pressed(b, "button") and COL.press or main and (hov and COL.blue or with_alpha(COL.blue, 200)) or on and COL.select or hov and COL.hover or COL.btn
+	cv:rect(x, y, w, h, bg)
+	cv:outline(x, y, w, h, (main or on) and COL.blue or hov and COL.line_hi or COL.line)
+	cv:text_center(x + w / 2, mid_y(y, h, opts and opts.font or FONT), DR.fit(text, opts and opts.font or FONT, w - 6), opts and opts.font or FONT, main and { 255, 255, 255, 255 } or COL.text)
+	hit(x, y, w, h, b, "button")
+end
 function place(n, x, y, w, h)
 	local k = n.kind
+	if gone(n) then
+		return
+	elseif k == "chart" and BU.PAINT[n.id or ""] ~= nil then
+		n._rect = { x, y, w, h }
+		W.seen[n] = true
+		pen.cv = cv
+		BU.PAINT[n.id](pen, n, x, y, w, h)
+		return
+	end
 	n._rect = { x, y, w, h }
 	W.seen[n] = true
 	if k == "label" then

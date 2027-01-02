@@ -1,3 +1,12 @@
+# 3.24.0: a new Home screen, the Session Report, and no more round trips off a cliff (Big Brother 3.24.0, Tank 0.5.1)
+- Home is new: what it's doing and the main buttons along the top, four figures with small graphs, the XP graph with levels, deaths and supply trips marked on it, what's going on right now, supplies as bars, dailies ready with a Do It button, and where the time went. On a big window it all fits without scrolling. Find a setting is a small box at the top; its list shows only when you type.
+- New: Session Report (a button on Home). XP, kills and mana on one timeline with what happened marked, XP by place, loot kept lately, and a list of what happened. It carries on through a reload or a quick relog.
+- New: Lil Brother's At a Glance. A large XP figure, the last hour in bars, and a "Needs you" list that only speaks up when something does.
+- Trips: when the only way on is down a cliff, Big Brother goes on from the foot of it. It used to take the drop for a dead end, go back to the Marketplace, take the same portal and jump off the same cliff again (Eastwatch, on Hamud's Demise).
+- Trips: with no way straight on from where a portal lands, it looks about for the nearest place a walk does reach. If there's none, that portal isn't used again for that trip.
+- Quests: a hunting step whose place can't be reached goes to another place those monsters are known to be, and remembers that for the session.
+- Hamud's Demise has its last step: Hamud's Last Testament, to Devana, for the reward.
+
 # 3.23.0: an XP graph you can read, and the Town Network by /mp (Big Brother 3.23.0, Tank 0.5.0)
 - Home, Progress: the XP graph has a scale up its side, the time of day along its foot, your average as a dashed line, and is three times as tall. Point at it to read any minute. Choose the last hour, 4 hours or 12 hours. Above it: what you've earned since it began, your average, and your best and when.
 - Trips that go through the Town Network get there by /mp and the portal behind its drop, unless a Town Network portal is nearer than that. They used to run to one in some other city.
