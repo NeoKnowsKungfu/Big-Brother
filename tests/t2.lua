@@ -3514,6 +3514,42 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  fire("ui.changed",{window="main",id="home_layout2",value="Button rail"});pump(1);ok(DK.layout()=="Button rail" and mw.nodes.home_layout.value=="Button rail","Home: chosen in Settings too");C.S.home_layout="No such";ok(DK.layout()=="Button rail","Home: a layout there isn't: the first");C.S.home_layout=nil
  ok(hitof(mw,"search_results","row",1)==nil,"Home: the search's list shown only while it has something")
  IMt.screen=os1;C.S.win_pos.main=osz;BUt.redraw(mw);pump(2)
+ -- 2 Jan 05:40: My Dashboard: set out by dragging, added to, taken from, and sized.
+ ;(function() local D=require("dash");local sz=C.S.win_pos.main;C.S.win_pos.main={w=1300,h=900,x=10,y=10};local os3=IMt.screen;IMt.screen={width=2560,height=1440,scale=1};C.S.dash=nil;D.undo={}
+ local function dr() DK.again=nil;BUt.redraw(mw);pump(1) end
+ local function bh(id,what,ex) for _,h in ipairs(mw.hits or {}) do if h.node and h.node.id==id and h.what==what and (ex==nil or h.extra==ex) then return h end end end
+ local function inp(k,x,y) fire("ui.immediate.input",{window=mw.num,kind=k,x=x,y=y,button="left"}) end
+ local function drag(h,dx,dy,fx,fy) local x,y=h.x+(fx or 5),h.y+(fy or 5);inp("move",x,y);inp("down",x,y);inp("move",x+dx/2,y+dy/2);inp("move",x+dx,y+dy);inp("up",x+dx,y+dy);pump(1);dr() end
+ fire("ui.clicked",{window="main",id="home_edit"});pump(2);dr();ok(DK.layout()==D.NAME and D.edit and mw.nodes.home_edit.text=="Done Customizing" and bh("dash_done","button")~=nil,"dashboard: Customize Home opens it to be set out")
+ local function at(id) for i,it in ipairs(D.items()) do if it.id==id then return i,it end end end
+ local n0=#D.items();local i,it=at("vt_open");local x0,y0=it.x,it.y;drag(bh("dash_it_"..i,"drag"),400,203);ok(it.x==x0+400 and it.y==y0+200,"dashboard: dragged, to the grid: "..it.x-x0..","..it.y-y0)
+ ok(hitof(mw,"vt_open","button")==nil or D.edit and BUt.find_hit(mw,bh("dash_it_"..i,"drag").x+8,bh("dash_it_"..i,"drag").y+8).what=="drag","dashboard: nothing's pressed while it's set out")
+ local _,hunt=at("status");local si=at("status");local w0,h0=hunt.w,hunt.h;local g=bh("dash_it_"..si,"drag_size");ok(g~=nil,"dashboard: a corner to size by");drag(g,-160,-64,3,3);ok(hunt.w==w0-160 and hunt.h==h0-64,"dashboard: sized by its corner: "..hunt.w-w0..","..hunt.h-h0)
+ drag(bh("dash_it_"..si,"drag_size"),-3000,-3000,3,3);ok(hunt.w==260 and hunt.h==51,"dashboard: no smaller than it can be read: "..hunt.w.."x"..hunt.h)
+ drag(bh("dash_it_"..i,"drag"),-5000,-5000);ok(it.x==0 and it.y==0,"dashboard: never off the edge");fire("ui.clicked",{window="main",id="dash_undo"});dr();i,it=at("vt_open");ok(it.x==x0+400,"dashboard: Undo")
+ -- Timers off, Gear Builder on: his own example.
+ D.picked=it;fire("ui.clicked",{window="main",id="dash_remove"});pump(1);ok(at("vt_open")==nil and #D.items()==n0-1,"dashboard: Timers taken off")
+ local _,cn=at("cancel_all");D.picked=cn;fire("ui.clicked",{window="main",id="dash_remove"});ok(at("cancel_all")~=nil,"dashboard: Cancel All stays")
+ fire("ui.clicked",{window="main",id="dash_add"});pump(20);local aw=BUt.wins.dash_add;ok(aw and aw.open and #aw.nodes.da_list.rows>200,"dashboard: what can be added, all listed: "..tostring(aw and #aw.nodes.da_list.rows))
+ local cat=D.catalog();local nb,ns,nt,ids=0,0,0,{};for _,a in ipairs(cat) do if a.k=="btn" then nb=nb+1 elseif a.k=="set" then ns=ns+1 else nt=nt+1 end;ids[a.k..":"..a.id]=a end;print("DASH catalog",nb,"buttons",ns,"settings",nt,"tabs",#D.PANELS,"panels")
+ ok(nb>200 and ns>100 and nt>=10 and ids["set:quest_tries"] and ids["set:qs_loot"],"dashboard: every button and setting of the window: "..nb.." "..ns.." "..nt)
+ fire("ui.changed",{window="dash_add",id="da_find",value="gear builder"});pump(20);local ri;for k,r in ipairs(D.rows) do if r.id=="w_gear" then ri=k end end;ok(ri~=nil,"dashboard: found by typing");fire("ui.selected",{window="dash_add",id="da_list",rows={ri}});fire("ui.clicked",{window="dash_add",id="da_add"});pump(3);local gi,gb=at("w_gear");ok(gb~=nil and gb.t=="Gear Builder","dashboard: Gear Builder put on")
+ D.add(ids["set:qs_loot"]);D.add(ids["set:quest_tries"]);D.add({k="tab",id="Quests",t="Quests tab"});D.add({k="quest",id="Pet Shop Quest",t="Pet Shop"});D.words="My stuff";fire("ui.clicked",{window="dash_add",id="da_text"});D.cmd="hom";local nn=#D.items();fire("ui.clicked",{window="dash_add",id="da_cmd_add"});ok(#D.items()==nn,"dashboard: a command starts with /");D.cmd="/hom";fire("ui.clicked",{window="dash_add",id="da_cmd_add"});ok(#D.items()==nn+1,"dashboard: a command of your own")
+ for _,a in ipairs(D.PANELS) do D.add({k="panel",id=a.id}) end;pump(2);dr();dr();if os.getenv("WINDUMP") then mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;dr();dumpw(mw,os.getenv("WINDUMP").."/dash-edit.bin") end
+ fire("ui.clicked",{window="main",id="dash_done"});pump(2);mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;dr();ok(not D.edit and mw.nodes.home_edit.text=="Customize Home" and bh("dash_it_1","drag")==nil and hitof(mw,"hunt_toggle","button")~=nil,"dashboard: done: its buttons press again")
+ if os.getenv("WINDUMP") then dumpw(mw,os.getenv("WINDUMP").."/dash-done.bin") end
+ -- Pressed: a setting changes, a tab opens, a command is typed.
+ local function show(id) local _,t=at(id);local pg=mw.nodes.tabs.children[mw.nodes.tabs.selected];pg._scroll=math.max(0,t.y-100);dr();return t end
+ show("qs_loot");local v0=C.S.qs_loot;press(mw,bh("qs_loot","toggle"));ok(C.S.qs_loot==not v0,"dashboard: a setting set from Home");dr();press(mw,bh("qs_loot","toggle"));ok(C.S.qs_loot==v0,"and back")
+ show("quest_tries");local qr=select(2,at("quest_tries"));for _,z in ipairs({"quest_tries_dn","quest_tries_up"}) do local b=bh(z,"button");ok(b and b.x+b.w<=mw.rect[1]+8+qr.x+qr.w+2,"dashboard: a number's "..z.." inside it") end;ok(bh("quest_tries_up","button")~=nil or bh("quest_tries","num_up")~=nil,"dashboard: a number with its steps")
+ local typed_,oty={},C.type;C.type=function(l) typed_[#typed_+1]=l;return true end;local ci=at("/hom");fire("ui.clicked",{window="main",id="dash_go_"..ci});pump(3);ok(typed_[1]=="/hom","dashboard: a command button types it");C.type=oty
+ local qi=at("Pet Shop Quest");local SHt=require("sheet");local odi,did=SHt.do_it,nil;SHt.do_it=function(q) did=q.title end;fire("ui.clicked",{window="main",id="dash_go_"..qi});pump(20);ok(did=="Pet Shop Quest","dashboard: a quest button does the quest: "..tostring(did));SHt.do_it=odi
+ local ti=at("Quests");fire("ui.clicked",{window="main",id="dash_go_"..ti});pump(2);ok(mw.nodes.tabs.children[mw.nodes.tabs.selected].title=="Quests","dashboard: a tab opened from Home");tab_to(mw,"Home");pump(2)
+ -- A narrow window: all of it narrower, none of it off the edge; and no more than it holds.
+ C.S.win_pos.main={w=520,h=700,x=10,y=10};mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;dr();dr();local off;for _,h in ipairs(mw.hits) do if h.x+h.w>mw.rect[1]+mw.rect[3]+1 then off=h.node and h.node.id end end;ok(off==nil,"dashboard: in a narrow window too: "..tostring(off))
+ local most=D.MOST;D.MOST=#D.items();local r1,r2=D.add({k="text",id="z",t="Z"});ok(r1==nil and r2:find("most"),"dashboard: as many as it holds, and said");D.MOST=most
+ D.edit=true;fire("ui.clicked",{window="main",id="dash_reset"});local many=#D.items();ok(many>n0,"dashboard: Start Over asks once more");fire("ui.clicked",{window="main",id="dash_reset"});ok(#D.items()==n0,"dashboard: Start Over");D.stop()
+ C.S.dash=nil;C.S.home_layout=nil;C.S.win_pos.main=sz;IMt.screen=os3;if aw and aw.open then BUt.close(aw) end;dr() end)();
  -- A loop run from Home.
  local ran,oj,or2=nil,C.job,Lp.running;Lp.run=function(lp) ran=lp.name end;Lp.busy=function() return nil end;Lp.running=nil;DK.loops_shown={{lp={name="Rynthid kill tasks"}}};fire("ui.clicked",{window="main",id="home_loop_1"});pump(1);ok(ran=="Rynthid kill tasks","Home: Run runs that loop")
  Lp.running=nil;ran=nil;Lp.busy=function() return "busy with resupplying" end;fire("ui.clicked",{window="main",id="home_loop_1"});pump(1);ok(ran==nil and Lp.running==nil,"Home: not while something else runs");Lp.running,Lp.all_ready,Lp.cfg,Lp.busy,Lp.run=or2,oar,ocfg,obz,orl2

@@ -1626,6 +1626,9 @@ local function on_input(w, e)
 				local t = d.extra
 				local f = (e.y - (w.rect and w.rect[2] or 0) - d.grab - t.y) / math.max(1, t.h - t.th)
 				d.node._scroll = math.floor(math.max(0, math.min(1, f)) * math.max(0, t.total - t.shown) + 0.5)
+			elseif d.what == "own" then
+				-- (A painted page's own thing, held: My Dashboard.)
+				d.node.on_drag("move", d.extra, e.x - d.mx, e.y - d.my, d.size)
 			elseif d.what == "slider" then
 				if set_slider(d.node, e.x, w) then
 					changed(w, d.node, d.node.value)
@@ -1670,6 +1673,9 @@ local function on_input(w, e)
 		end
 		if h.what == "title" then
 			w.drag = { what = "title", mx = e.x, my = e.y, x0 = w.rect[1], y0 = w.rect[2] }
+		elseif (h.what == "drag" or h.what == "drag_size") and h.node.on_drag ~= nil then
+			w.drag = { what = "own", node = h.node, extra = h.extra, size = h.what == "drag_size", mx = e.x, my = e.y }
+			h.node.on_drag("start", h.extra, 0, 0, w.drag.size)
 		elseif h.what == "resize" then
 			w.drag = { what = "resize", mx = e.x, my = e.y, w0 = w.rect[3], h0 = w.rect[4] }
 		elseif string.sub(h.what, 1, 6) == "thumb_" then
@@ -1704,6 +1710,10 @@ local function on_input(w, e)
 		local d = w.drag
 		w.drag = nil
 		if d ~= nil then
+			if d.what == "own" then
+				w.pressed = nil
+				d.node.on_drag("drop", d.extra, e.x - d.mx, e.y - d.my, d.size)
+			end
 			if d.what == "title" or d.what == "resize" then
 				C.S.win_pos = C.S.win_pos or {}
 				local s = C.S.win_pos[w.id] or {}

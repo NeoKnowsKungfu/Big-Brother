@@ -130,7 +130,7 @@ end
 -- all the way over to the right and having the XP meter take a good third of the home page is very very distracting". 02:05:
 -- "could we make a few different options for the Home screen and allow the player to change it".)
 
-DK.LAYOUTS = { "Button rail", "Cards", "Classic" }
+DK.LAYOUTS = { "Button rail", "Cards", "Classic", "My Dashboard" }
 DK.WIDEST = 1120
 function DK.layout()
 	for _, l in ipairs(DK.LAYOUTS) do
@@ -274,8 +274,8 @@ local function line(p, n, x, y, w, c, name, words, id, label)
 	C.breathe(0.3)
 	return y + 31
 end
-local function loop_lines(p, n, x, y, w)
-	local list = DK.loops(4)
+local function loop_lines(p, n, x, y, w, most)
+	local list = DK.loops(most or 4)
 	DK.loops_shown = list
 	for i, l in ipairs(list) do
 		y = line(p, n, x, y, w, (l.all or l.running) and BLUE or GREY, l.lp.name, l.words, "home_loop_" .. i, l.running and "Stop" or "Run")
@@ -497,12 +497,18 @@ LAY["Classic"] = function(p, n, x, y, w)
 	return math.max(ly, ry) - y
 end
 
+-- The one you set out yourself (dash.lua), of these pieces.
+DK.PC = { panel = panel, bar = bar, spark = spark, thin = thin, headline = headline, vitals = vitals, rate_line = rate_line, next_words = next_words, section = section, line = line, loop_lines = loop_lines }
+LAY["My Dashboard"] = function(p, n, x, y, w)
+	return require("dash").paint(p, n, x, y, w)
+end
+
 -- The height each came to when last drawn, at that width (the page scrolls by it).
 local tall = {}
 local function home(p, n, x, y, w, h)
 	local l = DK.layout()
 	local key = l .. math.floor(w)
-	local came = math.ceil(LAY[l](p, n, x, y + 4, math.min(w, DK.WIDEST))) + 10
+	local came = math.ceil(LAY[l](p, n, x, y + 4, l == "My Dashboard" and w or math.min(w, DK.WIDEST))) + 10
 	if tall[l] ~= came then
 		tall[l] = came
 		DK.again = true

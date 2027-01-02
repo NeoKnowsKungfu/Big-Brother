@@ -1,3 +1,8 @@
+# 3.27.0: make your own Home tab (Big Brother 3.27.0, Tank 0.5.1)
+- Customize Home (Home tab, beside Layout): drag anything to move it, drag its corner to size it, and click it to remove or rename it. Your layout is called My Dashboard, and is kept per character.
+- Add... puts on any button or setting in Big Brother's window, its tabs, 20 figures and pictures, your loops, your places, and every quest. Also headings, and buttons that type a command of yours.
+- Undo, and Start Over. Start Hunting and Cancel All can be moved, not removed. Up to 250 things; in a narrower window they all shrink to fit.
+
 # 3.26.3: Quick Actions (Big Brother 3.26.3, Tank 0.5.1)
 - Home's button rail: Take Care of Me is now Quick Actions.
 

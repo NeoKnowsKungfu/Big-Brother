@@ -93,6 +93,12 @@ Hide the tab under Settings > Extra Settings once you're set up.
   buttons and figures:
   - **Button rail:** every main button in one column down the left, grouped as Play, Quick Actions and Open. Beside it: your
     bars, XP, next level, kills and items kept, then what's going on, line by line.
+  - **My Dashboard:** Home as you set it out yourself. Press **Customize Home** (beside Layout): drag anything to move it,
+    drag its corner to size it, click it to remove or rename it. **Add...** lists every button and setting in Big Brother's
+    window, its tabs, figures and pictures (health, XP graph, timers, supplies, fellowship), your loops, your places and every
+    quest; find one by typing. You can add headings and buttons that type a command (/hom). Undo goes back up to 30 steps, Start
+    Over brings back the Button rail's layout. Start Hunting and Cancel All can be moved, not removed. It holds up to 250
+    things, is kept per character, and needs Big Brother's own look.
   - **Cards:** a card each for hunting, buffs, supplies, loot, fellowship, bank, dailies and your body, with its buttons under it.
   - **Classic:** boxes in two columns: Quick actions, What Big Brother is doing, This session and Supplies.
 - **What's going on:** buffs, supplies, loot profile and pack space, bank, fellowship, and how many dailies are ready (**Do All

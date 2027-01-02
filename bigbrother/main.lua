@@ -343,7 +343,8 @@ local PAGES = {
 		require("deck")
 		return {
 			ui.row{ ui.input{ id = "search_q", text = "Find a setting", value = "", placeholder = "debug, vendor, lifestone...", width = 32 },
-				ui.choice{ id = "home_layout", text = "Layout", options = require("deck").LAYOUTS, value = require("deck").layout() } },
+				ui.choice{ id = "home_layout", text = "Layout", options = require("deck").LAYOUTS, value = require("deck").layout() },
+				ui.button{ id = "home_edit", text = require("dash").edit and "Done Customizing" or "Customize Home" } },
 			ui.label{ id = "home_update", text = "", color = WARN },
 			ui.list{ id = "search_results", columns = { { title = "Setting or button (click one to go there)", grow = 3 }, { title = "Where", grow = 2 } }, rows = {}, height = 6 },
 			ui.chart{ id = "home_deck", width = 620, height = 170, style = "line", min = 0, series = { { values = { 0, 0 }, color = GOOD, label = "XP" } } } }
@@ -5056,7 +5057,7 @@ local function clicked(e)
 	if C.num_step(e, on_changed) then
 		return
 	end
-	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or require("holdings").clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("extras").clicked(e) then
+	if K.clicked(e) or X.clicked(e) or GB.clicked(e) or SC.clicked(e) or OF.clicked(e) or SF.clicked(e) or require("holdings").clicked(e) or TW.clicked(e) or require("wherewin").clicked(e) or require("sharewin").clicked(e) or require("dash").clicked(e) or require("extras").clicked(e) then
 		return
 	end
 	local fn = CLICKS[e.id]
@@ -5092,7 +5093,7 @@ end
 C.on("ui.clicked", clicked)
 
 C.on("ui.selected", function(e)
-	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or require("holdings").selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("extras").selected(e) then
+	if K.selected(e) or X.selected(e) or GB.selected(e) or SC.selected(e) or OF.selected(e) or SF.selected(e) or require("holdings").selected(e) or TW.selected(e) or require("wherewin").selected(e) or require("sharewin").selected(e) or require("dash").selected(e) or require("extras").selected(e) then
 		return
 	end
 	local row = e.rows and e.rows[1]
@@ -5343,6 +5344,7 @@ C.on("ui.closed", function(e)
 	TW.closed(e)
 	require("wherewin").closed(e)
 	require("sharewin").closed(e)
+	require("dash").closed(e)
 	require("extras").closed(e)
 	SC.closed(e)
 	OF.closed(e)
@@ -5356,7 +5358,7 @@ on_changed = function(e)
 	if C.typed_number(e, on_changed) then
 		return
 	end
-	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or require("holdings").change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("extras").change(e) then
+	if K.change(e) or X.change(e) or GB.change(e) or OF.change(e) or SF.change(e) or require("holdings").change(e) or TW.change(e) or require("wherewin").change(e) or require("sharewin").change(e) or require("dash").change(e) or require("extras").change(e) then
 		return
 	end
 	local id = e.id or ""
@@ -6236,6 +6238,7 @@ C.spawn("main", function()
 				try("Tinkering Guide", TW.tick)
 				try("Quest Knowledge Base", require("wherewin").tick)
 				try("Share", require("sharewin").tick)
+				try("Dashboard", require("dash").tick)
 				try("Session", require("extras").tick)
 				try("Kill task hand-ins", require("where").tick)
 				try("Telemetry", require("telemetry").tick)
