@@ -560,13 +560,17 @@ local function stuck()
 	return QS.dist(trail[1].p, p) < QS.STUCK_M
 end
 QS.stuck = stuck
+-- (In sight, that is: 2 Jan 02:56, the Empyrean Foundry: Zealots striking through the walls of the rooms beside you. Each time
+-- you stood at a lever's door for a moment that was a fight to be had, with nobody Tank could reach, and the levers begun
+-- again from the last door.)
 local function close_count()
 	local ok, list = pcall(function() return game.world:find({ monster = true, within = QS.CROWD_AT }) end)
 	local me = low(tostring(game.player.name or "")) .. "'s "
 	local n = 0
 	for _, o in ipairs(ok and type(list) == "table" and list or {}) do
-		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me then
+		if string.sub(low(tostring(o.name or "")), 1, #me) ~= me and QS.in_sight(o) then
 			n = n + 1
+			break
 		end
 	end
 	return n

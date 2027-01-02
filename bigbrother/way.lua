@@ -341,7 +341,9 @@ end
 -- door's lever first), the very one that the game's data ties to it, used, and back to the door. The ones beside it are
 -- often traps. (2 Jan 02:41, the Empyrean Foundry: "I think it needs to pull a lever to go through a door, but its just stuck
 -- at the door running back and forth into it". The lever was two rooms back, in the middle of three.)
-Y.LEVER_AT, Y.LEVERS_DEEP = 1.8, 4
+-- (Five, one behind the other, in that Foundry; 2 Jan 02:56: given up at the fifth, the only one that stood open. A door
+-- already being seen to ends a round of them.)
+Y.LEVER_AT, Y.LEVERS_DEEP = 1.8, 12
 local pulling, deep = {}, 0
 function Y.pull(d, levers, there)
 	local id, name = d.id, string.lower(tostring(d.name or "door"))

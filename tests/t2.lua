@@ -3665,6 +3665,8 @@ for i=1,7 do now=now+1;POS={cell=0x5C430101,x=60+i*4,y=-82,z=-24};fire("combat.d
 ok(not QSx.attacked(),"crowding: four by you striking at you, but you're getting somewhere: run past")
 for i=1,7 do now=now+1;fire("combat.damage",{side="taken",name="Goldenback Tusker",amount=5});QSx.attacked() end
 ok(QSx.attacked() and QSx.why_attacked=="blocked","crowding: held up by them: fight (just enough to get by)")
+-- striking at you through a wall (2 Jan 02:56): nobody to fight there; on with what you were at
+do local os_=QSx.in_sight;QSx.in_sight=function() return false end;for i=1,7 do now=now+1;fire("combat.evaded",{side="taken",name="Enthralled Zealot",id=7701});QSx.attacked() end;ok(not QSx.attacked(),"crowding: struck at through a wall: no fight");QSx.in_sight=os_;now=now+1;fire("combat.evaded",{side="taken",name="Enthralled Zealot",id=7701});ok(QSx.attacked(),"crowding: and in sight: a fight") end
 -- your own pets don't crowd you
 game.world.find=function(w,f) if f.monster and (f.within or 99)<=6 then local p={};for i=1,4 do p[i]=O{id=7800+i,name=tostring(ME.name).."'s Skeleton"} end return p end return {} end
 now=now+10;QSx.attacked();now=now+0.5;POS={cell=0x5C430101,x=70,y=-82,z=-24};fire("combat.damage",{side="taken",name="x",amount=5})
@@ -4323,6 +4325,17 @@ do local ow,op,ofi2,oge,ous=require("step").walk,nav.plan,game.world.find,game.w
  r=go(4);ok(r[1]==true and table.concat(used,",")=="12,15","levers: the Foundry's two doors, each by its own lever, no trap's: "..table.concat(used,",").." "..tostring(r[2]))
  local real=require("needs").levers_of;require("needs").levers_of=function(o) if o.id==1 then return {{name="Lever",at={cell=0x013602B7,x=50,y=-110,z=0}}} end return real(o) end;lv(19,50,-110,1);L[2].opens="trap"
  r=go(3);ok(r[1]==true and table.concat(used,",")=="17,19","levers: one behind a door of its own: that door's lever first: "..table.concat(used,",").." "..tostring(r[2]))
+ -- The Foundry as it is: five doors in a ring, each one's lever behind the next, and only the last one's lever standing open.
+ do local of_,od,ol,olk,orm,owy=F,D,L,LINKS,rooms,ways
+ F={{50,-100,0x2B8},{40,-100,0x2B2},{60,-100,0x2BE},{50,-90,0x2B7},{50,-110,0x2BA},{40,-90,0x2AF},{60,-90,0x2BB},{40,-110,0x2B3},{60,-110,0x2BF},{70,-100,0x2C4},{80,-100,0x2C8}}
+ D={dr(1,65.15,-100,3,10),dr(2,44.85,-110,5,8),dr(3,40,-94.85,2,6),dr(4,55.15,-90,4,7),dr(5,60,-105.15,3,9),dr(6,72.5,-100,10,11)};L={}
+ lv(11,40,-108,"trap");lv(12,40,-110,1);lv(13,40,-112,"trap");lv(21,38,-90,"trap");lv(22,40,-90,2);lv(23,42,-90,"trap");lv(31,60,-92,"trap");lv(32,60,-90,"trap");lv(33,60,-88,3);lv(41,58,-110,4);lv(42,60,-110,"trap");lv(43,62,-110,"trap");lv(51,50,-97.5,5);lv(52,50,-102.5,"trap");lv(61,70.4,-98.43,"trap");lv(62,68.75,-98.43,6)
+ LINKS={{1,2},{1,3},{1,4},{1,5},{3,10,1},{5,8,2},{2,6,3},{4,7,4},{3,9,5},{10,11,6}};rooms,ways={},{}
+ for k in ipairs(F) do rooms[k]={id=k,cells={Q(k).cell},middle=Q(k),size=40} end
+ for _,k in ipairs(LINKS) do local a,b=Q(k[1]),Q(k[2]);ways[#ways+1]={a=k[1],b=k[2],at=k[3] and D[k[3]].position or {cell=b.cell,x=(a.x+b.x)/2,y=(a.y+b.y)/2,z=0},width=3,door=k[3]} end
+ local sub=require("needs").levers_of;require("needs").levers_of=real;
+ r=go(11);ok(r[1]==true and table.concat(used,",")=="51,41,33,22,12,62","levers: the whole Foundry, five behind one another and the next door's: "..table.concat(used,",").." "..tostring(r[2]))
+ require("needs").levers_of=sub;F,D,L,LINKS,rooms,ways=of_,od,ol,olk,orm,owy end
  -- Round and round (the lever behind the very door it opens): given up, and said.
  require("needs").levers_of=function(o) if o.id==1 then return {{name="Lever",at=Q(4)}} end return real(o) end;r=go(3);ok(r.done and r[1]==false and tostring(r[2]):find("lever",1,true),"levers: behind the very door it opens: given up: "..tostring(r[2]))
  require("needs").levers_of=real;L[2].opens=1
@@ -4366,7 +4379,7 @@ do local BR={R0(1,0,0),R0(2,20,0),{id=3,cells={0x09990131},size=1},{id=4,cells={
 Wy.forget();local MANY={rooms={R0(1,0,0),R0(2,20,0),R0(3,-20,0),R0(4,-40,0),R0(5,40,0),R0(6,60,0)},ways={{a=1,b=2,at=P0(10,0),width=3},{a=1,b=3,at=P0(-10,0),width=3},{a=3,b=4,at=P0(-30,0),width=3},{a=2,b=5,at=P0(30,0),width=3},{a=5,b=6,at=P0(50,0),width=3}},comp=function() return 1 end}
 world(MANY);r=run(function() return Wy.search(function() return POS.x>=55 end) end,60);ok(r[1]==true and POS.x==60,"search: found in the far room: "..table.concat(log,","))
 world(MANY);r=run(function() return Wy.search(function() return false end) end,60);ok(r[1]==false and tostring(r[2]):find("all 5 rooms",1,true),"search: not there: every room once, then said: "..tostring(r[2]).." "..table.concat(log,","))
-world(MANY);r=run(function() return Wy.search(function() return false end,function() return #log>=2 end) end,60);ok(r[1]==false and #log==2,"search: ended when told")
+world(MANY);r=run(function() return Wy.search(function() return false end,function() return #log>=2 end) end,60);ok(r[1]==false and #log==2,"search: ended when told: "..tostring(r[1]).." "..tostring(r[2]).." "..table.concat(log,",").." "..tostring(r.done))
 -- The callout itself: its own steps, through its portal, to the body wherever it lies, the head taken, out by /mp, to Helsing.
 do local CO,QF,Cc,RSf,Tf,Vf=require("callouts"),require("qscript"),require("core"),require("restock"),require("tank"),require("travel")
  local keep=Cc.S.callouts;Cc.S.callouts={on=true,channels="General",general=true,darsh_spell=true,books_steps2=true,uber_bellas=true,rules={{name="FO down",words="fo down",daily="denofghosts",steps="",on=true}}}
