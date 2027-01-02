@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.20.1",
+      "version": "3.20.2",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.20.1.zip",
-      "sha256": "c948ed7d8396f01f7501fc9677743492be19162d6ba617719fecf7b69cde3d33",
-      "notes": "Quest items on the ground are walked to by the real way, not straight at them through a wall.",
+      "zip": "com.cyberchrist.bigbrother-3.20.2.zip",
+      "sha256": "9c13dc0f9fc7c6b8baaf9591f64ab835de2710de5c6ba3bbf6c17791337c4a0d",
+      "notes": "No more recalling round and round next to a house; Hamud's Demise has all its steps",
       "released": "2027-01-01"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.0.zip",
       "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "Quest items on the ground are walked to by the real way, not straight at them through a wall.",
+      "notes": "No more recalling round and round next to a house; Hamud's Demise has all its steps",
       "released": "2027-01-01"
     }
   ]
