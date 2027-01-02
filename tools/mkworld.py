@@ -160,7 +160,18 @@ def co(p):
     b=p[0]>>16; return ((b&255)*192+p[2])/240-101.95,((b>>8)*192+p[1])/240-101.95
 CO=re.compile(r'(\d{1,3}(?:\.\d+)?)\s*([ns])\s*[, ]\s*(\d{1,3}(?:\.\d+)?)\s*([ew])')
 def coords(t): return [(float(a)*(1 if b=='n' else -1),float(c)*(1 if d=='e' else -1)) for a,b,c,d in CO.findall(t)]
-def pick(ps,text,cs):
+NET=[(float(m[1]),float(m[2])) for m in re.finditer(r'", (-?[\d.]+), (-?[\d.]+) \}',open(QD+'../towns.lua',encoding='utf8').read())]
+_far={}
+def far(p,d=0):
+    "kilometres from the nearest place the Town Network puts you; a dungeon's by its way in, each portal on the way two more"
+    if not dung(p):
+        n,e=co(p); return min(((n-a)**2+(e-c)**2)**.5 for a,c in NET)*.24
+    b=p[0]>>16
+    if d>3 or b not in ways: return 12
+    if b not in _far:
+        _far[b]=12; _far[b]=min([2+far(y[1],d+1)+(4 if y[5] else 0) for y in ways[b]] or [12])
+    return _far[b]
+def pick(ps,text,cs,easy=True):
     "the best spot of many: in a dungeon or by coordinates the walkthrough names, else where most of them are"
     by=collections.defaultdict(list)
     for p in ps: by[p[0]>>16].append(p)
@@ -178,6 +189,9 @@ def pick(ps,text,cs):
                 d=min([max(abs(co(p)[0]-n),abs(co(p)[1]-e)) for p in g[:40] for n,e in cs] or [99])
                 if d<1.5: s+=4; why='coords'
                 elif d<5: s+=2; why='coords'
+            # Nothing said of where: the one that's easiest got to, of those with enough of them. (Hamud's Demise, 2 Jan: a
+            # gromnie in the deepest corner of an island, when they stand outside Eastwatch too.)
+            if easy and not why and len(by)>1: s-=min(far(g[0]),12)*.25
             # its middle: the placing with most others near
             c=max(g[:60],key=lambda p:sum(1 for q in g[:60] if (p[1]-q[1])**2+(p[2]-q[2])**2<900))
             if best is None or s>best[0]: best=(s,c,why,ins)

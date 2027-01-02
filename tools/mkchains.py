@@ -322,11 +322,11 @@ for w,ps in I.items():
         for p in ps: DOORS[p[0]>>16][lock(w)].append((w,p))
 class Planner:
     def __init__(s,q): s.q=q; s.calls=0; s.lack=collections.Counter()
-    def spot(s,w,ps=None):
+    def spot(s,w,ps=None,easy=True):
         if ps is not None:
             # (Not where a quest of its own has to let you in, when they're anywhere else.)
             free={p for p in ps if not dung(p) or (p[0]>>16 in M.open_to or p[0]>>16 in M.blocks) and any(not y[5] for y in M.ways.get(p[0]>>16,[(0,)*6]))}
-            return pick(free or ps,s.q.text,s.q.cs)
+            return pick(free or ps,s.q.text,s.q.cs,easy)
         # (Of several of one name, the same one all through; the quest's own giver where the quest list has them.)
         k=NM(w); h=s.q.home.get(k)
         if h and (h in spots[w] or any(h in spots[x] for x in names[k])): return (9,h,'',dung(h))
@@ -459,7 +459,7 @@ class Planner:
                     t.steps.append(('task' if n>1 or len(nm)>1 else 'kill',', '.join(nm) if n>1 else nm[0],(n_,e_)))
                 elif k=='pick': t=s.item(st,x,1,stack).copy()
                 else:
-                    ks,said=x; b=s.spot(None,{p for w in ks for p in spots[w]})
+                    ks,said=x; b=s.spot(None,{p for w in ks for p in spots[w]},n<=1 and not(q in M.Q and M.Q[q][2]>1))   # (Many to kill: where most of them are.)
                     if not b: raise Fail('nowhere for the kills of '+q)
                     t=s.enter(st,b[1],stack).copy(); blk=b[1][0]>>16
                     nm=sorted({NAME(w) for w in ks if any(p[0]>>16==blk for p in spots[w])})

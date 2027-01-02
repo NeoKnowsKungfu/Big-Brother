@@ -292,6 +292,33 @@ function V.plan_seconds(plan)
 	return math.max(said, own)
 end
 
+-- Seconds a plan takes to get into the Town Network, or nil when it doesn't go through it (or you're in it). (2 Jan 00:27:
+-- "BB ran to a couple of places including running to redspire only to take a town network portal? It's always going to be
+-- faster to do a /mp and take the town network portal directly behind the MP portal drop".)
+V.NETWORK_BLOCK, V.MP_NETWORK = 7, RECALL + 25
+function V.network_reach(plan)
+	local from, own = game.player.position, 0
+	local here = P.block(from)
+	if here == nil or here == V.NETWORK_BLOCK then
+		return nil
+	end
+	for _, leg in ipairs(plan and plan.legs or {}) do
+		local to = type(leg.to) == "table" and (leg.to.position or leg.to) or nil
+		if leg.kind == "portal" then
+			own = own + 10
+			if to ~= nil and P.block(to) == V.NETWORK_BLOCK or string.find(tostring(leg.name or ""), "Town Network", 1, true) then
+				return own
+			end
+		elseif leg.kind == "recall" then
+			own = own + RECALL
+		else
+			-- (Between places that can't be reckoned: as if on foot for a while.)
+			own = own + (to ~= nil and from ~= nil and (walk_far(from, to) or (P.block(from) == P.block(to) and 10)) or 30)
+		end
+		from = to or from
+	end
+	return nil
+end
 -- What's left of a walk under way, reckoned from where you stand, once every portal and recall of its plan is behind it:
 -- seconds, or nil. (1 Jan 23:12: Portal Recall "to 1.3 km from the pet shop" put him back in Yaraq, 16 km off. By the
 -- clock there were five minutes left of it, and every other way looked slower.)
@@ -1453,6 +1480,7 @@ function V.ask_keeper()
 end
 function V.to_rest(goal, place, stop)
 	local asked, left_near, walked_out = 0, false, nil
+	local cut = false
 	local tried, last, strays = {}, "no way there is known", 0
 	local stalled, raw_stalled = false, false
 	local replans = 0
@@ -1493,6 +1521,27 @@ function V.to_rest(goal, place, stop)
 			C.info("Travel: that way counts on Portal Recall landing where it no longer does; planned without it.")
 			R.no_recall = true
 			ok, plan = pawait(nav.plan(place, how()))
+		end
+		-- By way of the Town Network: into it by /mp and the portal behind its drop, unless one is nearer than that.
+		if ok and type(plan) == "table" and not cut and not tried.network and P.block(game.player.position) ~= R.MARKET then
+			local reach = V.network_reach(plan)
+			if reach ~= nil and reach > V.MP_NETWORK then
+				cut = true
+				C.info("Travel: the way goes through the Town Network; into it by /mp.")
+				local went, why = HUB.network()
+				if C.cancelled then
+					return false, "cancelled"
+				elseif went then
+					task.sleep(math.floor(V.SETTLE * 1000))
+					if stop ~= nil and stop() == true then
+						return true
+					end
+				else
+					C.info("Travel: %s.", tostring(why))
+					tried.network = true
+				end
+				ok, plan = pawait(nav.plan(place, how()))
+			end
 		end
 		-- No way planned to somewhere close by (just off a portal, the land still loading): asked again a few times
 		-- before anything else. Taken at once for "no way", it recalled you to the Marketplace from 20 m outside

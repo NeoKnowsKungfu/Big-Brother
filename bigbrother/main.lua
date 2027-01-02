@@ -357,8 +357,9 @@ local PAGES = {
 		box("Supplies", label("home_stock"), label("home_marks", DIM)),
 		box("What Big Brother is doing", label("home_restock"), label("home_bank"), label("home_fellow"), label("home_buffs"), label("home_daily")),
 		box("Progress",
-			ui.row{ ui.label{ id = "xp_line", text = "", grow = 1 }, ui.button{ id = "xp_reset", text = "Reset XP" } },
-			ui.chart{ id = "xp_chart", width = 620, height = 56, style = "line", min = 0,
+			ui.row{ ui.label{ id = "xp_line", text = "", grow = 1 }, ui.choice{ id = "xp_span", text = "", options = P.SPANS, value = P.SPAN_MIN[C.S.xp_span] and C.S.xp_span or P.SPANS[1] }, ui.button{ id = "xp_reset", text = "Reset XP" } },
+			label("xp_words", DIM),
+			ui.chart{ id = "xp_chart", width = 620, height = 170, style = "line", min = 0,
 				series = { { values = { 0, 0 }, color = GOOD, label = "Million XP an hour, the last hour" } } }),
 	} end },
 	{ "buffs", "Buffs", function()
@@ -1714,9 +1715,11 @@ local function refresh()
 		lines_shown = mark
 		win:get("prog_lines").rows = P.lines
 	end
-	if #P.history >= 2 then
-		set("xp_chart", "series", { { values = P.history, color = GOOD, label = "Million XP an hour, the last hour" } },
-			tostring(P.history) .. #P.history .. "/" .. P.history[#P.history] .. "/" .. P.history[1])
+	require("bbui").CHARTS.xp_chart = P.view
+	set("xp_words", "text", P.graph_words())
+	if #P.history >= 2 or #P.track == 0 then
+		set("xp_chart", "series", { { values = #P.history >= 2 and P.history or { 0, 0 }, color = GOOD, label = "Million XP an hour, the last hour" } },
+			tostring(P.history) .. #P.track .. "/" .. tostring(P.history[#P.history]) .. "/" .. tostring(P.history[1]) .. tostring(C.S.xp_span))
 	end
 end
 
@@ -5189,7 +5192,7 @@ C.on("ui.selected", function(e)
 end)
 
 -- Controls whose id is the setting they change.
-local SETTINGS = { quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
+local SETTINGS = { xp_span = true, quest_tries = true, qs_crowd = true, qs_most = true, crier_on = true, crier_keep = true, ess_drop_used = true, ess_drop_extra = true, live_on = true, telemetry = true, long_log = true, bb_color = true, vulned_first = true, debuffs_only = true, lil_drawn = true, anchor_on = true, anchor_leash = true, keep_combat = true, pyauto_mode = true, qs_loot = true, qs_fight_all = true, qs_hurt = true, update_every = true, so_join = true, so_after_enl = true, enl_auto = true, enl_hold = true, enl_seer = true, enl_after = true, enl_resume = true, rb_on = true, rb_gear = true, rb_set = true, rb_skills = true, rb_train = true, rb_spec = true, rb_home = true, mule_decide = true, mule_full = true, restock_ask = true, toasts = true, map_click = true, fall_share = true, stalk_on = true, stalk_way = true, report_on = true, stalk_word = true, stalk_who = true, stalk_names = true, restock_auto = true, vendor_bank = true, return_by = true, walk_back = true, big_brain = true, bank_auto = true, bank_stack = true, bb_watchdog = true, hot_out = true,
 	bank_seconds = true, fellow_auto = true, fellow_keyword = true, fellow_delay = true, buff_answer = true, buff_keyword = true,
 	buff_access = true, buff_profile = true, death = true, vendor = true, bb_mode = true, bb_heal = true, bb_range = true, bb_stick = true, bb_move = true, bb_escape = true, bb_escape_pct = true, bb_escape_times = true, bb_escape_how = true, slide_on = true, slide_dir = true, slide_ms = true, slide_delay = true, slide_every = true, slide_pause = true, slide_turn = true, slide_defend = true, slide_debug = true, corpse_recovery = true, corpse_buff = true, show_welcome = true, auto_waypoint = true, learn_portals = true, quiet = true, debug = true, follow_distance = true }
 

@@ -4,7 +4,7 @@ local function slurp(p) local f=io.open(p,"rb");if not f then return nil end;loc
 -- BUDGET=1: slow-PC test mode (tests/budget.lua): every entry metered against Pyreal's 4 ms budget; a full-size character at the end.
 BUD=os.getenv("BUDGET") and dofile(ROOT.."/tests/budget.lua") or nil;if BUD then BUD.watch_strings() end
 local now,c0=1000,1000;local q,errs={},{}
-local rd=os.date;os.clock=function()return now-c0 end;os.time=function()return math.floor(1796760000+now)end;os.date=function(f)return rd(f,os.time())end
+local rd=os.date;os.clock=function()return now-c0 end;os.time=function()return math.floor(1796760000+now)end;os.date=function(f,t)return rd(f,t or os.time())end
 local function sched(co,at) q[#q+1]={co=co,at=at} end
 local function res(co,...) local ok,e=(BUD and BUD.resume or coroutine.resume)(co,...);if not ok then errs[#errs+1]=debug.traceback(co,tostring(e)) end end
 task={sleep=function(ms) assert(coroutine.isyieldable(),"sleep outside task");sched(coroutine.running(),now+math.max(16,ms)/1000);coroutine.yield() end,
@@ -3479,6 +3479,17 @@ do if C.cancel() then pump(10) end;C.job=nil;C.S.lil_compact=false;C.S.lil_pos=n
  do local helped,lines=0,0;local function walk(n) if type(n)~="table" then return end;if n.kind=="group" and n.help then helped=helped+1 end;if n.kind=="label" and n._help and n.text and tostring(n.text):find("^%(%?%)") then lines=lines+1 end;for _,c in ipairs(n.children or {}) do walk(c) end end;walk(mw.spec)
   ok(helped>=15 and lines==0,"help in each section's ?: "..helped.." sections, "..lines.." help lines left in them")
   local al=nil;local function find(n) if type(n)~="table" then return end;if n.kind=="group" and n.title=="Allegiance" then al=n end;for _,c in ipairs(n.children or {}) do find(c) end end;find(mw.spec);ok(al and tostring(al.help):find("Your monarch, patron and vassals",1,true),"Allegiance's ?: its help") end
+ -- The XP graph: its figures, its clock, and the one pointed at.
+ do local P,C=require("progress"),require("core");local ok_,ot,os_=P.track,P.history,C.S.xp_span;local now=os.time();P.track={};local tot=2e11
+ for i=1,75 do local v=2.9e9+1.1e9*math.sin(i/6)+(i%7)*1.2e8;if i<10 then v=v*i/10 end;tot=tot+v/60;P.track[i]={t=now-(75-i)*60,v=v,xp=tot} end;P.history={1,2,3}
+ local v=P.view();ok(#v.points>=60 and #v.points<=62 and v.best.v>3.5e9 and v.average>1.5e9,"graph: the last hour of it: "..#v.points.." "..P.round(v.average));local tk=v.ticks(9);ok(#tk>=4 and #tk<=9 and tonumber(os.date("%M",tk[1]))%10==0 and tonumber(os.date("%S",tk[1]))==0,"graph: round times along its foot: "..#tk.." "..P.clock(tk[1]))
+ ok(P.round(2e9)=="2B" and P.round(2.5e9)=="2.5B" and P.round(0)=="0" and P.round(5e8)=="500M","graph: figures short: "..P.round(5e8));local st=BUt.round_step(4.3e9,4);ok(st==2e9 and BUt.round_step(3.1e6,4)==1e6,"graph: round steps: "..st)
+ C.S.xp_span="Last 4 hours";ok(#P.view().points==75,"graph: four hours: all of it");C.S.xp_span="Last hour";ok(P.graph_words():find("Best: %d") and P.graph_words():find("Since"),P.graph_words())
+ local t0=mw.nodes.tabs.selected;tab_to(mw,"Home");pump(4);local hs;local function look() for _,h in ipairs(mw.hits or {}) do if h.what=="point" and h.extra==40 then hs=h end end end;look()
+ for _=1,30 do if hs then break end;fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1);look() end
+ ok(hs~=nil,"graph: drawn, each minute to point at")
+ if os.getenv("WINDUMP") and hs then table.remove(P.track);P.track[30].t=P.track[30].t;for _=1,20 do fire("ui.immediate.input",{window=mw.num,kind="wheel",x=mw.rect[1]+100,y=mw.rect[2]+300,wheel=-1});pump(1) end;look();mw.hover=hs;BUt.redraw(mw);pump(1);dumpw(mw,os.getenv("WINDUMP").."/graph.bin");mw.hover=nil end
+ mw.nodes.tabs.children[mw.nodes.tabs.selected]._scroll=0;tab_to(mw,mw.nodes.tabs.children[t0].title);pump(2);P.track,P.history,C.S.xp_span=ok_,ot,os_ end
  if os.getenv("WINDUMP") then local dir=os.getenv("WINDUMP");for i,g in ipairs(mw.nodes.tabs.children) do tab_to(mw,g.title);pump(2);dumpw(mw,dir.."/main-"..i..".bin") end;tab_to(mw,mw.nodes.tabs.children[1].title) end
  -- A tab chosen: that page, and Big Brother hears it (ui.selected), as from Pyreal's.
  local tabs=mw.nodes.tabs;local hunt_i;for i,g in ipairs(tabs.children) do if g.title=="Hunt" then hunt_i=i end end
@@ -5549,6 +5560,22 @@ P.through=function() return {name="Hilltop",to=HILL} end;ok(V.recall_off(plan)==
 ok(V.left_from_here(plan,5,SHOP)==nil,"not landed yet: as planned");n=6;local l=V.left_from_here(plan,5,SHOP);ok(l and l>3000,"landed in Yaraq: what's left is the 16 km: "..tostring(l))
 POS=HILL;ok(V.left_from_here(plan,5,SHOP)<600,"landed on the hill: the short run it said");C.arrivals=oarr
 P.through,POS,Rx.walk_to,Rx.no_recall=oth,opos,owalk,onr end
+-- 2 Jan 00:27, Hamud's Demise: run to Redspire for its Town Network portal. By /mp, unless one is near.
+do local V,P,Rx,C=require("travel"),require("portals"),require("restock"),require("core");local opos,oplan=POS,nav.plan
+local RED={cell=0x17B2001B,x=77,y=58,z=45};local TN={cell=0x00070145,x=70,y=-80,z=0};local GOAL={cell=0x7F8F003D,x=168,y=110,z=124};POS={cell=0x20B20010,x=40,y=180,z=20}
+local far={seconds=300,legs={{kind="walk",to=RED},{kind="portal",name="Portal to Town Network",to=TN},{kind="walk",to={cell=0x00070120,x=10,y=-54,z=0}},{kind="portal",name="Portal to Zaikhal",to={cell=0x80900013,x=65,y=56,z=124}},{kind="walk",to=GOAL}}}
+local rr=V.network_reach(far);ok(rr and rr>V.MP_NETWORK,"Redspire's Town Network portal, kilometres off: /mp is nearer: "..tostring(rr))
+POS={cell=0x17B2001B,x=70,y=50,z=45};local rn=V.network_reach(far);ok(rn and rn<V.MP_NETWORK,"stood by it: that one: "..tostring(rn));POS=TN;ok(V.network_reach(far)==nil,"in the network already: nothing to do")
+POS={cell=0x20B20010,x=40,y=180,z=20};ok(V.network_reach({legs={{kind="walk",to=GOAL}}})==nil,"a way without it: as it is")
+local orec,ofirst,othr,owalk,oth,osl=C.recall,game.world.first,V.through,Rx.walk_to,P.through,V.SETTLE;V.SETTLE=0;P.through=function() return nil end
+local log,from={}, {};local mp=false;C.recall=function(f) log[#log+1]="mp";mp=true;POS={cell=0x5756012F,x=90,y=-60,z=0};return true end
+game.world.first=function(_,q) return mp and q.name_contains=="Town Network" and {id=9,name="Portal to Town Network",class="Portal",position=POS} or nil end
+V.through=function() log[#log+1]="tn";POS=TN;return true end;Rx.walk_to=function(t) log[#log+1]="walk from "..string.format("%X",P.block(POS));POS=GOAL;return true end
+PLAN=function() from[#from+1]=string.format("%X",P.block(POS));return true,P.block(POS)==7 and {seconds=60,legs={{kind="portal",name="Portal to Zaikhal",to={cell=0x80900013,x=65,y=56,z=124}},{kind="walk",to=GOAL}}} or far end
+local d,r;task.spawn(function() r=V.to(GOAL,function() return POS==GOAL end);d=true end);for _=1,40 do if d then break end;pump(2) end
+ok(d and r==true and table.concat(log,",")=="mp,tn,walk from 7","the trip: /mp, the portal behind the drop, and on from the network: "..table.concat(log,","))
+C.recall,game.world.first,V.through,Rx.walk_to,P.through,V.SETTLE,PLAN=orec,ofirst,othr,owalk,oth,osl,nil
+POS=opos end
 -- The last portal taken counts, though the server's "is recalling" came after the recall had begun.
 do local P,C=require("portals"),require("core");local opos,ofirst,ofind=POS,game.world.first,game.world.find;local was=store.character.bigbrother_through
 fire("session.portal_enter",{});fire("chat.line",{kind="recall",text=game.player.name.." is recalling to the marketplace."});POS={cell=0x5756012F,x=90,y=-60,z=0};fire("session.portal_exit",{});pump(4)

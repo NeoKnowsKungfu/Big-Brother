@@ -258,7 +258,7 @@ give Armored Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.6
 
 @@ Armoredillo Hunting: Lost City of Neftet
 talk Dame Tularin @ 0x87630017 50.95 145.59 8.25
-task Guardian Armoredillo, Tamed Armoredillo, War Armoredillo @ 0x5760024D 156.21 -221.23 -17.98
+task Guardian Armoredillo, Tamed Armoredillo, War Armoredillo @ 0x8766001A 83.68 26.77 52.30
 talk Dame Tularin @ 0x87630017 50.95 145.59 8.25
 
 @@ Artifact Collection
@@ -302,9 +302,9 @@ give Assailer Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 talk Instructions @ 0x016002AC 90.00 -30.00 0.01
 collect Mud Golem Heart x1 from Mud Golem @ 0xC55A002C 133.39 89.89 6.01
 give Mud Golem Heart > Stone Collector @ 0x80900017 52.75 161.43 127.61
-collect Green Phyntos Wasp Wing x1 from Green Phyntos Wasp @ 0x01B7013D 60.80 -14.48 -23.99
+collect Green Phyntos Wasp Wing x1 from Green Phyntos Wasp @ 0x96D60033 157.47 62.34 103.21
 give Green Phyntos Wasp Wing > Collector @ 0xA9B4001F 87.27 156.12 66.00
-collect Green Phyntos Wasp Wing x1 from Green Phyntos Wasp @ 0x01B7013D 60.80 -14.48 -23.99
+collect Green Phyntos Wasp Wing x1 from Green Phyntos Wasp @ 0x96D60033 157.47 62.34 103.21
 give Green Phyntos Wasp Wing > Wing Collector @ 0xC95B0026 110.41 122.58 12.01
 collect Contact Instructions x1 from Bandit @ 0x5E4D0175 122.00 -43.25 0.01
 talk Sign @ 0xC95B0040 190.28 179.82 12.00
@@ -388,7 +388,7 @@ collect Oily Stone x1 from Banderling Ancient Spirit @ 0x000B013A 10.71 -30.28 -
 give Oily Stone > Cyphis Suldow @ 0x64D5001C 92.11 75.62 78.00
 
 @@ Bandit Hilt Quest
-collect Idol Gem x1 from Idol @ 0x02B6023A 227.85 -248.64 -6.00
+collect Idol Gem x1 from Idol @ 0xE51D002E 122.62 128.97 20.08
 give Idol Gem > MacNiall the Unruled @ 0xF2220030 143.74 175.37 18.00
 
 @@ Bandit Shield Quest
@@ -716,13 +716,13 @@ give Radiant Blood Commendation Ribbon > Commendations Officer @ 0x00B701E5 96.3
 @@ Composite Weapons Quest
 collect Great Mattekar Horn x1 from Great Mattekar @ 0x75CE0022 110.63 45.55 302.58
 give Great Mattekar Horn > Yuan Hanzu @ 0x11340023 103.42 66.33 42.01
-collect Wood Heart x1 from Small Wood Golem @ 0x72090017 71.84 157.23 2.90
+collect Wood Heart x1 from Wood Golem @ 0xF45A0032 151.08 25.35 88.48
 collect Great Mattekar Horn x1 from Great Mattekar @ 0x75CE0022 110.63 45.55 302.58
 give Great Mattekar Horn > Havala bint Mylos @ 0x11340023 99.00 67.00 42.01
 collect Great Mattekar Horn x1 from Great Mattekar @ 0x75CE0022 110.63 45.55 302.58
 give Wood Heart > Barnar the Tinker @ 0xBC9F011C 150.26 14.29 35.01
 give Great Mattekar Horn > Barnar the Tinker @ 0xBC9F011C 150.26 14.29 35.01
-collect Wood Heart x1 from Small Wood Golem @ 0x72090017 71.84 157.23 2.90
+collect Wood Heart x1 from Wood Golem @ 0xF45A0032 151.08 25.35 88.48
 give Wood Heart > Yuan Hanzu @ 0x11340023 103.42 66.33 42.01
 
 @@ Composite Weapons Upgrade
@@ -757,7 +757,7 @@ talk Aun Tiulerea @ 0xCE940039 175.72 7.54 18.00
 
 @@ Coral Golem Kill Task
 talk Malrin @ 0x33D9010B 90.07 34.15 55.20
-task Coral Golem @ 0x02EC0168 71.32 -90.29 -5.99
+task Coral Golem @ 0x39860000 43.16 94.49 180.01
 talk Malrin @ 0x33D9010B 90.07 34.15 55.20
 
 @@ Coral Tower Destroyer
@@ -778,7 +778,7 @@ talk Slubbley @ 0x492D0017 55.70 161.67 29.58
 @@ Counterfeit Writ
 collect Blue Coral x1 from Guardian Blue Coral Golem @ 0xBADD0008 13.38 179.04 -0.90
 give Blue Coral > Shanrek the Forger @ 0xBDD20101 153.85 117.24 190.00
-give Fake Niffis Pearl > Agent of the Arcanum @ 0x5B9C0026 101.51 136.20 14.01
+give Fake Niffis Pearl > Agent of the Arcanum @ 0x25810025 110.97 115.55 220.00
 give Official Agents of the Arcanum Notice > Shanrek the Forger @ 0xBDD20101 153.85 117.24 190.00
 
 @@ Crafting Golems
@@ -1177,14 +1177,14 @@ collect Female Tusker Tusk x1 from Female Tusker @ 0x57480109 107.40 -150.40 -23
 give Female Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
 @@ Fetish of the Dark Idols Quest
-collect Warding Ring x1 from Blood Fiend @ 82.80S 94.40E
+collect Warding Ring x1 from Blood Fiend @ 77.40S 85.40E
 give Warding Ring > Kleeoh @ 0xEB7C0102 73.52 58.50 11.21
 collect Infected Assailer Fur x1 from Infected Assailer @ 3.00S 87.50E
 give Infected Assailer Fur > Loom @ 0x95D6010A 92.70 66.96 110.00
 combine Vial of Black Blood > Woven Assailer Fur
-collect Ancient Diamond Idol x1 from Ancient Diamond Golem @ 0xBCEE0002 14.47 32.08 170.36
+collect Ancient Diamond Idol x1 from Ancient Diamond Golem @ 0xB6EE002E 128.58 137.29 171.46
 combine Blood-soaked Cord > Ancient Diamond Idol
-collect Great Elariwood Idol x1 from Great Elariwood Golem @ 54.60N 72.20W
+collect Great Elariwood Idol x1 from Great Elariwood Golem @ 53.20N 78.90W
 combine Incomplete Fetish of the Dark Idols > Great Elariwood Idol
 give Unfinished Fetish of the Dark Idols > Lighthouse Hermit @ 0x445F0100 153.70 33.78 126.00
 
@@ -1487,7 +1487,7 @@ give Watcher Token > Devastated Watcher @ 0xBFEC001C 82.14 93.45 -0.10
 collect Yellow Jewel x1 from Virindi @ 0x5C4B01DF 130.00 -340.00 -17.97
 give Yellow Jewel > Shemza @ 0x79110040 169.73 188.26 200.00
 collect Radiant Shard x1 from Radiant Crystal @ 0x003B01BF 70.18 -171.32 -35.99
-collect Sezzherei's Lair x1 from Fallen @ 34.80S 67.20W
+collect Sezzherei's Lair x1 from Fallen @ 31.60S 65.60W
 give Radiant Shard > Lurza @ 0x79110040 180.13 179.86 200.00
 give Sezzherei's Lair > Lurza @ 0x79110040 180.13 179.86 200.00
 collect Dazzling Shard x1 from Dazzling Crystal @ 0x003B01F7 170.18 -260.58 -35.99
@@ -1585,7 +1585,7 @@ talk Anasha @ 0xC6A901AE 21.33 18.68 42.09
 give Iolite Gem > Aun Paritea @ 0x5BA0002E 136.34 132.19 30.35
 loot Chrysoberyl compound from An Ancient Chest @ 0x564A016C 93.70 -19.28 0.01
 give Chrysoberyl compound > Aun Paritea @ 0x5BA0002E 136.34 132.19 30.35
-loot Daichroic Crystal from Mine Storage Chest @ 0x564B0122 176.84 -10.11 -35.99
+loot Daichroic Crystal from Mine Storage Chest @ 0x564E0122 176.28 -7.23 -35.99
 give Daichroic Crystal > Anasha @ 0xC6A901AE 21.33 18.68 42.09
 talk Gift Box @ 0xC3800105 35.39 132.05 37.01
 
@@ -1618,7 +1618,7 @@ talk Captain Sovano @ 0xA1A40111 102.82 160.86 50.05
 @@ Glowing Jungle Lily Collector
 talk @giver
 talk Atsuko @ 0x00B9026E 155.42 -29.03 -18.00
-collect Glowing Jungle Lily x20 from Ashris Niffis @ 59.90S 96.60E
+collect Glowing Jungle Lily x20 from Ashris Niffis @ 65.10S 97.60E
 give Glowing Jungle Lily > @giver
 
 @@ Glowing Moar Gland Collector
@@ -1643,7 +1643,7 @@ give Goldenback Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 6
 
 @@ Golem Hunting: Lost City of Neftet
 talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.16 8.01
-task Burning Sands Golem, Dust Golem @ 0x57600447 170.00 -50.00 6.01
+task Burning Sands Golem, Dust Golem @ 0x87660037 152.66 151.22 52.30
 talk Sir Ibreh bin Kassim @ 0x8763000E 34.32 136.16 8.01
 
 @@ Golem Samurai Kill Task
@@ -1815,7 +1815,7 @@ talk Borsh @ 0x009C01A3 338.44 -62.89 -23.96
 
 @@ Guruk Smasher Kill Task
 talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
-task Guruk Smasher @ 0x027A01D8 91.15 -128.66 -18.00
+task Guruk Smasher @ 0x356F0033 164.90 63.56 36.01
 talk Kushuk @ 0x009C01A3 335.78 -61.50 -23.97
 
 @@ Halaetan Beach Camps
@@ -1839,7 +1839,7 @@ give Broken Shield > Lady Daenerah @ 0x7AE80002 5.71 34.13 120.01
 collect Hammer of Lightning x1 from Revenant @ 0x01D401FA 57.40 -30.41 78.01
 
 @@ Hamud's Demise
-collect Brass Gromnie Tooth x1 from Brass Gromnie @ 0x00A801CD 48.18 -0.02 -12.00
+collect Brass Gromnie Tooth x1 from Brass Gromnie @ 0x4AF2002D 120.53 101.05 45.96
 give Brass Gromnie Tooth > Ivory Crafter @ 0xA260010A 187.37 36.17 20.00
 give Brass Knuckles > Ivory Crafter @ 0xA260010A 187.37 36.17 20.00
 give Introduction to Devana > Devana bint Hamudi @ 0x7F8F003D 168.13 110.71 124.00
@@ -1901,7 +1901,7 @@ give Head of Big Chief Hagra > Hea Kassoka @ 0x0EBA0035 152.51 105.23 -0.10
 # (part)
 collect Rubble x1 from Olthoi Noble @ 0x02890108 80.00 -100.00 -78.00
 give Rubble > Aun Ngationa @ 0x1DB60106 187.66 137.36 120.00
-collect Hea Totem x1 from Hea Temenua @ 47.50N 81.40W
+collect Hea Totem x1 from Hea Temenua @ 43.90N 79.90W
 give Hea Totem > Aun Hareltah @ 0x1DB60106 174.33 128.68 120.00
 
 @@ Hea Windreave Kill Task
@@ -1927,12 +1927,12 @@ give Letter to Ro Bi-Jor > Ro Bi-Jor, Apprentice Tailor @ 0xC95B0113 77.54 149.9
 
 @@ Heritage Regalia Masks
 collect Virindi Mask x1 from Shroud Cabal @ 0x00EC0222 19.64 -50.75 18.00
-collect Broken Virindi Inquisitor Mask x1 from Virindi Inquisitor @ 0x2B12001F 76.96 155.88 27.29
-collect Broken Virindi Profatrix Mask x1 from Virindi Profatrix @ 0x000502E3 80.00 -215.98 24.03
-give Broken Virindi Inquisitor Mask > Leopold @ 0x11350100 9.90 83.65 71.73
+collect Broken Virindi Observer Mask x1 from Apostate Virindi Aggressor @ 0x95E9001B 74.61 69.06 72.03
+collect Broken Virindi Profatrix Mask x1 from Virindi Profatrix @ 0x001901C5 80.00 -220.00 12.03
+give Broken Virindi Observer Mask > Leopold @ 0x11350100 9.90 83.65 71.73
 give Broken Virindi Profatrix Mask > Leopold @ 0x11350100 9.90 83.65 71.73
-collect Broken Virindi Consul Mask x1 from Virindi Consul @ 0x0291015D 59.95 -216.10 -17.97
-collect Broken Virindi Desecrator Mask x1 from Virindi Desecrator @ 0x00ED0198 154.80 -27.91 -11.97
+collect Broken Virindi Consul Mask x1 from Virindi Consul @ 0xF1730001 17.91 16.67 36.94
+collect Broken Virindi Desecrator Mask x1 from Virindi Desecrator @ 0x00A4030C 38.74 -43.84 12.03
 give Broken Virindi Consul Mask > Vincadi @ 0xB96F0036 149.15 134.57 10.03
 give Broken Virindi Desecrator Mask > Vincadi @ 0xB96F0036 149.15 134.57 10.03
 give Virindi Mask > Trilaine di Ricard @ 0x32D9003D 175.30 100.34 52.01
@@ -2045,7 +2045,7 @@ loot Orange Monster Seed from Gauntlet Magic Chest @ 0x596B0101 102.47 -11.45 0.
 give Orange Monster Seed > Drozer @ 0x64D5010D 130.53 106.32 78.00
 pickup Yellow Monster Seed @ 0xF45A0032 151.08 25.35 88.48
 give Yellow Monster Seed > Sara Sen @ 0xE632001D 76.48 105.27 28.00
-kill Olthoi Eviscerator @ 0x0288010D 59.91 -87.08 -89.99
+kill Olthoi Eviscerator @ 0x03A70157 47.12 -180.00 -71.97
 collect Olthoi Egg x1 from Olthoi Queen @ 0x0288010B 60.00 -70.00 -90.00
 combine Yellow Monster Sprout > Olthoi Egg
 give Monster Pitcher Plant > Sara Sen @ 0xE632001D 76.48 105.27 28.00
@@ -2057,8 +2057,8 @@ combine Red Monster Sprout > Olthoi Egg
 give Monster Fly Trap > Dionaea @ 0x1134001F 90.66 161.57 42.01
 
 @@ Hunting Aun Ralirea
-kill Aun Ralirea @ 47.50N 81.40W
-collect Clay Figurine x1 from Aun Ralirea @ 47.50N 81.40W
+kill Aun Ralirea @ 43.90N 79.90W
+collect Clay Figurine x1 from Aun Ralirea @ 43.90N 79.90W
 give Clay Figurine > Hea Arantah @ 0x0EBA0023 105.17 67.75 2.00
 
 @@ Ice Tachi Quest
@@ -2236,7 +2236,7 @@ give Lady Aerfalle's Charm > Ghost of Galaeral @ 0x01F50101 183.09 -5.67 -41.99
 
 @@ Lady Mhoire Quest
 loot Lady Tairla's Ancient Emblem of Mhoire from Sealed Vault @ 0x482E011F 59.64 51.10 -10.78
-give Lady Tairla's Ancient Emblem of Mhoire > Arcanum Mana-smith @ 0xBB9F0035 160.65 105.20 70.00
+give Lady Tairla's Ancient Emblem of Mhoire > Arcanum Mana-smith @ 0x80900002 14.61 40.48 124.00
 
 @@ Larry's Ruined Garden
 collect Lucky Rabbit's Foot x1 from Bleached Boss Rabbit @ 0x02990131 13.52 -129.67 6.00
@@ -2428,7 +2428,7 @@ talk @giver
 @@ Major Prismatic Stone Quest
 you Buy 1 Singularity Key from Jeeves
 give Singularity Key > Josef @ 0x56600165 109.87 -26.87 0.01
-kill Narrow Rift @ 0x0290030B 90.82 -186.84 0.01
+kill Narrow Rift @ 0xBE89001C 75.36 86.15 43.67
 collect Shackles of Obedience x1 from Dirrich, the Warden @ 0x0290010C 70.00 -180.00 -41.99
 give Shackles of Obedience > Josef @ 0x56600165 109.87 -26.87 0.01
 
@@ -2475,7 +2475,7 @@ give Mi Krau-Li's Jitte > Mi Krau-Li @ 0x02E50151 210.00 -10.00 -23.99
 give Cartilage of Old Scratchy > Mi Krau-Li @ 0x02E50151 210.00 -10.00 -23.99
 give Mi Krau-Li's Improved Jitte > Mi Krau-Li @ 0x02E50151 210.00 -10.00 -23.99
 use Rotten Egg @ 0x00AF0165 291.57 -39.80 0.11
-collect Dark Revenant Thighbone x1 from Dark Revenant @ 0x5645021A 98.27 -44.49 -11.95
+collect Dark Revenant Thighbone x1 from Dark Revenant @ 0xD2400018 53.86 183.28 275.77
 give Pyreal Bar > Mi Krau-Li @ 0x02E50151 210.00 -10.00 -23.99
 give Dark Revenant Thighbone > Mi Krau-Li @ 0x02E50151 210.00 -10.00 -23.99
 
@@ -2580,9 +2580,9 @@ loot Tiny Tainted Egg from Coral Encrusted Chest @ 0x13B20013 64.00 60.00 5.00
 give Tiny Tainted Egg > Guard Liaza @ 0x17B2012B 134.54 81.84 44.01
 
 @@ Moguth Moarsman Kill Task
-talk Marconi di Bellenesse @ 0x00B7026F 160.36 -39.84 -18.00
+talk @giver
 task Moguth Moarsman @ 0x410B003A 171.45 45.30 -0.04
-talk Marconi di Bellenesse @ 0x00B7026F 160.36 -39.84 -18.00
+talk @giver
 
 @@ Monouga Feeding Pit Quest
 # (part)
@@ -2645,7 +2645,7 @@ give Barbaric Mukkir Nest-lord's Head > Qath al-Haddash @ 0x9722001E 74.19 126.4
 
 @@ Mumiyah Hunting: Lost City of Neftet
 talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
-task Mu-miyah Champion, Mu-miyah Grand Vizier, Mu-miyah Guardian, Mu-miyah Lord, Mu-miyah Sentinel, Mu-miyah Vizier @ 0x57560135 36.82 -69.93 0.01
+task Mu-miyah Champion, Mu-miyah Guardian, Mu-miyah Lord, Mu-miyah Sentinel, Mu-miyah Vizier @ 0x87660037 152.66 151.22 52.30
 talk Sir Adarl @ 0x87630016 61.48 131.33 9.13
 
 @@ Musansayn's Library
@@ -2682,7 +2682,7 @@ task Naughty Skeleton @ 0x002C01A1 120.68 -169.65 -6.00
 talk Taku Yukio @ 0x49F00023 101.82 60.89 170.00
 
 @@ Necklace of the Elemental Adepts Quest
-talk Royal Guard @ 0x7E65001A 73.71 45.40 14.01
+talk Royal Guard @ 0xAAB3000C 25.94 93.66 116.00
 pickup Key to Dardante's Chest @ 0x0048059E 139.88 -16.19 24.00
 useon Key to Dardante's Chest > Count Dardante's Chest @ 0x004805E0 149.87 -47.19 30.00
 loot Count Dardante's Notes from Count Dardante's Chest @ 0x004805E0 149.87 -47.19 30.00
@@ -2741,7 +2741,7 @@ give Gumshoe Token > Dame Brinna O'Shea @ 0xBF800114 57.10 132.52 54.01
 
 @@ Northern Shroud Cabal
 talk Nomendar al-Rakh @ 0xC95B001E 78.00 121.00 12.01
-collect Raider Captain's Resonator x1 from Shroud Cabal Raider Captain @ 53.50N 23.30W
+collect Raider Captain's Resonator x1 from Shroud Cabal Raider Captain @ 66.20N 21.60W
 give Raider Captain's Resonator > Northern Resonating Crystal @ 0xA8BF000F 36.00 156.00 86.06
 collect Node Leech's Medallion x1 from Shroud Cabal Node-Leech @ 0x00EC0275 490.00 -30.00 18.00
 give Node Leech's Medallion > Nomendar al-Rakh @ 0xC95B001E 78.00 121.00 12.01
@@ -2764,11 +2764,11 @@ pickup Unimbued Red Pyreal Gorget @ 0x545C0198 31.02 -63.95 -23.99
 give Unimbued Green Pyreal Gorget > Hiro, Arcanum Artificer @ 0x934B0102 30.78 84.09 16.00
 give Unimbued Blue Pyreal Gorget > Hiro, Arcanum Artificer @ 0x934B0102 30.78 84.09 16.00
 give Unimbued Red Pyreal Gorget > Hiro, Arcanum Artificer @ 0x934B0102 30.78 84.09 16.00
-collect Ruined Amulet of Finesse Weapons x1 from Virulent Grievver @ 0x65DE000F 35.66 163.06 75.59
-collect Ruined Amulet of Heavy Weapons x1 from Drudge Stalker @ 0x029B0327 286.69 -449.92 6.00
+collect Ruined Amulet of Finesse Weapons x1 from Virulent Grievver @ 0xF45A0032 151.08 25.35 88.48
+collect Ruined Amulet of Heavy Weapons x1 from Drudge Stalker @ 0x01E10181 40.27 -61.92 -11.99
 collect Ruined Amulet of the Arm x1 from Mosswart Idolator @ 0x013F0149 30.00 -50.00 -17.99
 collect Ruined Amulet of the Left Hand x1 from Mosswart Fanatic @ 0x013F0190 31.90 -59.89 -5.95
-collect Ruined Amulet of the Heart x1 from Mosswart Soul Trapper @ 0x0178010D 15.23 -81.66 -5.95
+collect Ruined Amulet of the Heart x1 from Mosswart Soul Trapper @ 0xEC230034 156.52 90.91 18.86
 collect Ruined Amulet of the Right Hand x1 from Mosswart Zealot @ 0x02B60158 22.40 -413.44 -17.99
 collect Ruined Amulet of the Void x1 from Shadow @ 0x596B0101 102.47 -11.45 0.00
 give Ruined Amulet of Finesse Weapons > Balthazar, Royal Guardian @ 0xDC3A0100 83.41 187.43 6.80
@@ -2903,7 +2903,7 @@ give Totem of Volkama > Aun Shimauri @ 0x27B90100 16.01 168.35 16.81
 
 @@ Paradox-touched Grub Kill Task
 talk Alicia Swiftblade @ 0xC4B60101 14.21 34.50 317.70
-task Paradox-touched Olthoi Eviscerator Grub, Paradox-touched Olthoi Noble Grub @ 0x5E45021F 38.88 -151.82 -5.99
+task Paradox-touched Olthoi Eviscerator Grub, Paradox-touched Olthoi Noble Grub @ 0x5E450227 41.52 -155.47 -5.99
 talk Alicia Swiftblade @ 0xC4B60101 14.21 34.50 317.70
 
 @@ Paradox-touched Nymph Kill Task
@@ -3003,7 +3003,7 @@ give Plated Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
 @@ Platinum Golem Mountain King Kill Task
 talk Aun Khekierea @ 0x1133001D 77.40 102.14 66.01
-kill Platinum Golem Mountain King @ 34.80S 67.20W
+kill Platinum Golem Mountain King @ 31.60S 65.60W
 talk Aun Khekierea @ 0x1133001D 77.40 102.14 66.01
 
 @@ Polar Ursuin Kill Task
@@ -3118,11 +3118,15 @@ give Rampager Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
 @@ Ranger Lord Mhoire
 loot Lord Grymar's Ancient Emblem of Mhoire from Burnt and Twisted Stump @ 0x472C001D 75.51 108.79 6.00
-give Lord Grymar's Ancient Emblem of Mhoire > Arcanum Mana-smith @ 0xBB9F0035 160.65 105.20 70.00
+give Lord Grymar's Ancient Emblem of Mhoire > Arcanum Mana-smith @ 0x80900002 14.61 40.48 124.00
 
 @@ Rare Game Kill Task
 talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
-task Dark Myrmidon, Dark Sorcerer @ 0x2B120000 76.96 155.88 27.29
+task Banished Banderling, Banished Drudge, Banished Grievver, Banished Lugian, Banished Monouga, Banished Mu-miyah, Banished Olthoi, Banished Phyntos Wasp, Banished Shadow, Banished Tumerok, Banished Tusker @ 39.40N 34.60W
+talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
+task Fallen Crystal Shard, Fallen Drudge, Fallen Grievver, Fallen Lugian, Fallen Shadow, Fallen Tumerok, Fallen Doll, Fallen Margul, Fallen Marionette, Fallen Mite, Fallen Rift @ 34.80S 67.20W
+talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
+task Cold One, Swamp King, Basalt Golem, Dark Myrmidon, Dark Sorcerer, Lord of Decay, Lugian Warlord, Master of the Pack, Pure One, Sentient Fragment, Tundra Mattekar @ 42.10S 48.40W
 talk Belinda du Loc @ 0x64D50107 84.86 111.03 78.00
 
 @@ Rare Island Trophies
@@ -3155,7 +3159,7 @@ talk Guliant @ 0x8C0307CC 188.00 -10.00 24.01
 
 @@ Reedshark Hunting: Lost City of Neftet
 talk Sir Hassim bin Tamarek @ 0x87630015 63.11 113.12 10.41
-task Reedshark Hunter, Reedshark Seeker, Tamed Reaper, War Reaper @ 0x594E02D3 60.00 -60.00 -66.00
+task Reedshark Hunter, Reedshark Seeker, Tamed Reaper, War Reaper @ 0x87660037 152.66 151.22 52.30
 talk Sir Hassim bin Tamarek @ 0x87630015 63.11 113.12 10.41
 
 @@ Releasing Jester
@@ -3265,7 +3269,7 @@ give Tattered Verdant Moarsman Ritual > Captain Warner @ 0xE6320103 109.03 136.5
 @@ Rumuba's Jade Spear Quest
 collect Idol Gem x1 from Idol @ 0x02B6023A 227.85 -248.64 -6.00
 give Idol Gem > Rumuba the Mosswart @ 0x02B80101 3.86 -87.35 -35.99
-collect Wood Heart x1 from Small Wood Golem @ 0x72090017 71.84 157.23 2.90
+collect Wood Heart x1 from Wood Golem @ 0xF45A0032 151.08 25.35 88.48
 give Wood Heart > Trophy Smith @ 0x977B0038 152.68 174.32 3.60
 
 @@ Ruschk Aspect of Grael Quest
@@ -3388,7 +3392,7 @@ give Bone Fragment from Shikken Moriyaki > Kraytuss Nallah @ 0x64D50014 65.89 92
 @@ Sezzherei's Lair Quest
 collect Salvager's Helm x1 from Sezzherei @ 0x00230108 9.60 -29.17 -18.00
 collect Sezzherei Slayer Token x1 from Sezzherei @ 0x00230108 9.60 -29.17 -18.00
-collect Sezzherei's Lair x1 from Fallen @ 34.80S 67.20W
+collect Sezzherei's Lair x1 from Fallen @ 31.60S 65.60W
 
 @@ Shadow Aspect of Grael Quest
 talk Abbess Zik'Lir @ 0xF9170002 0.26 25.90 -0.09
@@ -3465,7 +3469,7 @@ collect Shendolain Gem x1 from Shendolain Crystal @ 0x02D7010C 40.00 -30.00 -84.
 give Shendolain Gem > Gerloc the Defender @ 0x90580013 55.56 54.79 8.80
 
 @@ Shield of Yanshi Quest
-talk Royal Guard @ 0x7E65001A 73.71 45.40 14.01
+talk Royal Guard @ 0xAAB3000C 25.94 93.66 116.00
 collect Underminer Notes x1 from Underminer Leader @ 0xB0700153 136.89 155.23 4.41
 give Underminer Notes > Royal Guard Adrana @ 0xB4700019 80.64 19.85 42.01
 collect Yanshi Swarm Matron's Claw x1 from Yanshi Swarm Matron @ 0x004603D4 549.93 -36.97 42.00
@@ -3527,7 +3531,7 @@ give Virindi Essence > Broken Virindi @ 0x02A30106 10.00 -20.00 0.03
 
 @@ Sishalti Slithis Kill Task
 talk Zava bint Laurma @ 0x8090000F 35.84 149.01 127.61
-task Sishalti Eye Stalk, Sishalti Tendril, Sishalti Tentacle @ 0x004D01AB 90.36 -339.69 -78.02
+task Sishalti Eye Stalk, Sishalti Tendril, Sishalti Tentacle @ 0xC3E3002D 123.36 113.22 11.99
 talk Zava bint Laurma @ 0x8090000F 35.84 149.01 127.61
 
 @@ Skull of High Acolyte Quest
@@ -3547,7 +3551,7 @@ give Snow Lily > Fiun Gaya @ 0x43EE003F 176.81 163.58 93.27
 
 @@ Snow Tusker Blood Collection
 talk Archmage Ichihiri @ 0x7AE80001 16.52 23.46 120.00
-collect Snow Tusker Blood Sample x10 from Snow Tusker @ 83.40N 5.80W
+collect Snow Tusker Blood Sample x10 from Snow Tusker @ 85.00N 7.40W
 give Snow Tusker Blood Sample > Archmage Ichihiri @ 0x7AE80001 16.52 23.46 120.00
 
 @@ Snow Tusker Kill Task
@@ -3595,7 +3599,7 @@ give Burial Urn > Nuhmudira @ 0x019502C4 223.95 -241.70 0.01
 
 @@ Southern Shroud Cabal
 talk Nomendar al-Rakh @ 0xC95B001E 78.00 121.00 12.01
-collect Forager Captain's Resonator x1 from Shroud Cabal Forager Captain @ 73.50S 72.30E
+collect Forager Captain's Resonator x1 from Shroud Cabal Forager Captain @ 81.70S 48.80E
 give Forager Captain's Resonator > Southern Resonating Crystal @ 0xB93D0035 156.00 108.00 54.05
 collect Ley Leech's Medallion x1 from Shroud Cabal Ley-Leech @ 0x00EC0222 19.64 -50.75 18.00
 give Ley Leech's Medallion > Nomendar al-Rakh @ 0xC95B001E 78.00 121.00 12.01
@@ -3824,15 +3828,15 @@ talk Solange @ 0x09050102 35.79 122.68 72.00
 @@ Tentacles of T'thuun
 talk Merwart Mundagurg @ 0x1134000F 31.31 163.33 42.01
 collect Hand of Blightfinger x1 from Blightfinger @ 0x00D90102 276.62 -144.34 -17.99
-collect Platinum Golem Heart x1 from Platinum Golem @ 0xBCEE0002 14.47 32.08 170.36
+collect Platinum Golem Heart x1 from Platinum Golem @ 0x564B011B 159.54 -36.31 -35.99
 give Hand of Blightfinger > Merwart Mundagurg @ 0x1134000F 31.31 163.33 42.01
 give Platinum Golem Heart > Merwart Mundagurg @ 0x1134000F 31.31 163.33 42.01
 combine Carved Platinum Heart > Club of Surprising Cunning
 give Club of Remarkable Cunning > Merwart Mundagurg @ 0x1134000F 31.31 163.33 42.01
 
 @@ Tesserae
-collect Alchemy Tessera x1 from Olthoi Noble @ 0x2399000B 36.00 60.18 130.00
-collect War Magic Tessera x1 from Olthoi Noble @ 0x2399000B 36.00 60.18 130.00
+collect Alchemy Tessera x1 from Olthoi Noble @ 0x269B003F 179.30 156.18 106.06
+collect War Magic Tessera x1 from Olthoi Noble @ 0x269B003F 179.30 156.18 106.06
 give Alchemy Tessera > Aun Hareltah @ 0x1DB60106 174.33 128.68 120.00
 give War Magic Tessera > Aun Hareltah @ 0x1DB60106 174.33 128.68 120.00
 
@@ -4050,7 +4054,7 @@ give Wax Mould > Tai Wo @ 0xE6320133 88.57 32.04 32.80
 talk Blind Snowman @ 0xBCB90027 105.93 148.94 479.18
 task Three Eyed Snowman @ 7.10N 66.10W
 talk Blind Snowman @ 0xBCB90027 105.93 148.94 479.18
-collect A Perfect Snowman Eye x1 from Three Eyed Snowman @ 7.10N 66.10W
+collect A Perfect Snowman Eye x1 from Three Eyed Snowman @ 2.40N 68.50W
 give A Perfect Snowman Eye > Blind Snowman @ 0xBCB90027 105.93 148.94 479.18
 
 @@ Tibri's Fire Spear Quest
@@ -4060,7 +4064,7 @@ give Tibri's Fire Spear > Mosswart Warden @ 0x8A0201FF 113.87 -68.39 0.01
 
 @@ Torgash's Tasks
 talk Torgash @ 0x46F40008 19.05 179.64 170.15
-task Viamontian Knight @ 0x001E0126 468.59 -372.98 -18.00
+task Viamontian Knight @ 0x00190116 78.09 -138.79 6.00
 talk Torgash @ 0x46F40008 19.05 179.64 170.15
 
 @@ Tou-Tou Blockade
@@ -4219,7 +4223,7 @@ give Male Tusker Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 give Tusker Slave Tusk > Brighteyes, the Tailor @ 0xF682011C 175.99 30.97 63.60
 
 @@ Ulgrim's Bathrobe Quest
-collect Splinter of Wood x1 from Villainous Scarecrow @ 57.90N 14.50E
+collect Splinter of Wood x1 from Villainous Scarecrow @ 71.90N 18.30E
 give Splinter of Wood > Ulgrim the Unpleasant @ 0x1134001F 79.20 145.96 42.01
 
 @@ Ulgrim's Casting Stein
@@ -4237,7 +4241,7 @@ give Hangover Cure > Ulgrim the Unappreciated @ 0x73080101 52.86 178.10 12.00
 give Peppermint Stick > Ulgrim the Unappreciated @ 0x73080101 52.86 178.10 12.00
 
 @@ Ulgrim's Drinking Contest
-collect Ulgrim's Contest Mug x1 from Small Sandstone Golem @ 0x2918003C 168.02 88.51 56.01
+collect Ulgrim's Contest Mug x1 from Small @ 0xEF0D0009 43.30 14.22 107.56
 give Ulgrim's Contest Mug > Ulgrim the Unpleasant @ 0x1134001F 79.20 145.96 42.01
 
 @@ Ulgrim's Hatch
@@ -4294,10 +4298,10 @@ task Zefir Thorn Poisoner, Zefir Thorn Ranger, Zefir Thorn Reaver, Zefir Thorn S
 talk Swift @ 0xB54A0035 149.00 98.50 118.01
 
 @@ Virindi Masks
-collect Broken Virindi Mask x1 from Virindi Master @ 0x02950164 10.10 -19.27 -11.97
+collect Broken Virindi Mask x1 from Virindi Master @ 0x02AA013F 259.77 -110.23 0.03
 collect Broken Virindi Observer Mask x1 from Apostate Virindi Aggressor @ 0x95E9001B 74.61 69.06 72.03
 collect Broken Virindi Inquisitor Mask x1 from Virindi Inquisitor @ 0x2B12001F 76.96 155.88 27.29
-collect Broken Virindi Profatrix Mask x1 from Virindi Profatrix @ 0x000502E3 80.00 -215.98 24.03
+collect Broken Virindi Profatrix Mask x1 from Virindi Profatrix @ 0x001901C5 80.00 -220.00 12.03
 give Broken Virindi Mask > Leopold @ 0x11350100 9.90 83.65 71.73
 give Broken Virindi Observer Mask > Leopold @ 0x11350100 9.90 83.65 71.73
 give Broken Virindi Inquisitor Mask > Leopold @ 0x11350100 9.90 83.65 71.73
@@ -4310,7 +4314,7 @@ talk Guard Taziq @ 0x9722014C 55.38 102.90 102.00
 
 @@ Virindi Quidiox Kill Task
 talk Guard Q'alia @ 0x1134001C 90.14 82.76 42.01
-task Virindi Quidiox @ 0x00ED011C 44.44 -99.94 -11.97
+task Virindi Quidiox @ 0x00ED0176 110.04 -179.96 -11.97
 talk Guard Q'alia @ 0x1134001C 90.14 82.76 42.01
 
 @@ Virindi Rescue
@@ -4410,7 +4414,7 @@ talk Valerian McGreggor @ 0x9EE5018A 161.81 -10.52 10.80
 @@ Well-Balanced Lugian Greataxe Quest
 pickup Well-Balanced Lugian Greataxe @ 0x1203001C 92.54 85.07 30.00
 give Well-Balanced Lugian Greataxe > Mine Chamberlain @ 0x200F0A66 67.86 8.55 -35.59
-collect Rusty Lugian Axe x1 from Abhorrent Eater @ 0x004803C3 117.90 -21.37 0.00
+collect Rusty Lugian Axe x1 from Eater @ 0x02FE0178 10.45 -78.38 -35.99
 give Rusty Lugian Axe > Collector @ 0x33D9000C 33.13 77.31 52.01
 
 @@ Whispering Blade Infiltration
@@ -4457,4 +4461,4 @@ give Fragment of Yaja's Arm > Sarkin Killcrane @ 0x3F320129 6.40 7.92 7.80
 collect Key to Yaruldi's Hoard x1 from Ya'ruldi @ 0x6548011A 90.00 -150.00 -84.00
 useon Key to Yaruldi's Hoard > Yaruldi's Hoard @ 0x6548010D 83.75 -150.00 -84.00
 loot Shadow Gem from Yaruldi's Hoard @ 0x6548010D 83.75 -150.00 -84.00
-give Shadow Gem > Agent of the Arcanum @ 0x5B9C0026 101.51 136.20 14.01
+give Shadow Gem > Agent of the Arcanum @ 0x25810025 110.97 115.55 220.00

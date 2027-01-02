@@ -91,6 +91,9 @@ Hide the tab under Settings > Extra Settings once you're set up.
   **Plugins**, **Refresh**, then **Update to...** by Big Brother and by Tank. **Check for Updates** asks now.
 - **Bars:** health, stamina and mana.
 - **This session:** level, XP an hour and time to the next level; kills, corpses, items kept and deaths.
+- **Progress:** a graph of your XP an hour, a point a minute, over the last hour, 4 hours or 12 hours. Its scale is up the
+  side and the time of day along the foot; the dashed line is your average. Point at it to read any minute. The line above
+  says what you've earned since it began, your average, and your best and when. **Reset XP** starts it over.
 - **Quick actions:** Refresh, Full Buff, **Start/Stop Hunting**, **Start/Stop Monitor**, **Cancel All**,
   Resupply, Loot Sifter, Profiles, LFG, Recover Body and Lil Brother.
 - **What Big Brother is doing:** restock, bank, fellowship and buffing status, and the next daily.

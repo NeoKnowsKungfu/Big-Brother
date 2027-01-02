@@ -7,12 +7,16 @@ local WINDOW = 300
 local samples, start = {}, nil
 -- Experience an hour, a figure a minute, the last hour of them.
 P.history = {}
+-- And the last 12 hours of them with their times, for the graph: { t, v (an hour), xp (your total then) }.
+P.track = {}
+P.SPANS = { "Last hour", "Last 4 hours", "Last 12 hours" }
+P.SPAN_MIN = { ["Last hour"] = 60, ["Last 4 hours"] = 240, ["Last 12 hours"] = 720 }
 local minute = 0
 P.xp = {}
 
 function P.reset_xp()
 	samples, start = {}, nil
-	P.history, minute = {}, 0
+	P.history, P.track, minute = {}, {}, 0
 end
 
 function P.tick()
@@ -22,6 +26,8 @@ function P.tick()
 	end
 	local now = os.time()
 	if start == nil or xp.total < start.xp then
+		-- (Another character, or enlightened: a graph of its own.)
+		P.history, P.track, minute = {}, {}, 0
 		start = { t = now, xp = xp.total }
 		samples = { start }
 	end
@@ -31,8 +37,13 @@ function P.tick()
 	end
 	local first = samples[1]
 	local rate = now > first.t and (xp.total - first.xp) * 3600 / (now - first.t) or 0
-	if now - minute >= 60 then
+	-- (Not in the first half minute: nothing's been measured yet, and the graph began at nought.)
+	if now - minute >= 60 and now - start.t >= 30 then
 		minute = now
+		table.insert(P.track, { t = now, v = rate, xp = xp.total })
+		if #P.track > 720 then
+			table.remove(P.track, 1)
+		end
 		table.insert(P.history, math.floor(rate / 1e6 * 10) / 10)
 		if #P.history > 60 then
 			table.remove(P.history, 1)
@@ -82,6 +93,89 @@ function P.short(n)
 		return string.format("%.1fK", n / 1e3)
 	end
 	return string.format("%.0f", n)
+end
+
+-- As P.short, without noughts after the point: "2B", "2.5B".
+function P.round(n)
+	return (string.gsub(string.gsub(P.short(n), "(%.%d-)0+(%a?)$", "%1%2"), "%.(%a?)$", "%1"))
+end
+-- "12:24 AM".
+function P.clock(t)
+	return (string.gsub(os.date("%I:%M %p", t), "^0", ""))
+end
+-- The graph's own: what's shown of the track, over the time chosen.
+local seen, seen_of = nil, nil
+function P.view()
+	local last = P.track[#P.track]
+	local of = tostring(P.track) .. #P.track .. tostring(last and last.t) .. tostring(C.S.xp_span)
+	if seen_of ~= of then
+		seen, seen_of = P.look(), of
+	end
+	return seen
+end
+function P.look()
+	local span = (P.SPAN_MIN[C.S.xp_span] or 60) * 60
+	local now = os.time()
+	local all = {}
+	for _, p in ipairs(P.track) do
+		if p.t >= now - span then
+			all[#all + 1] = p
+		end
+	end
+	local out = { points = {}, words = P.round, clock = P.clock, none = "Measuring: the graph starts in a minute or two" }
+	if #all < 2 then
+		return out
+	end
+	-- (At most 120 points: several minutes to one, averaged.)
+	local each = math.ceil(#all / 120)
+	for i = 1, #all, each do
+		local t, v, k = 0, 0, 0
+		for j = i, math.min(#all, i + each - 1) do
+			t, v, k = all[j].t, v + all[j].v, k + 1
+		end
+		local was = out.points[#out.points]
+		out.points[#out.points + 1] = { t = t, v = v / k, gap = was ~= nil and t - was.t > 60 * each + 120 or nil }
+	end
+	local first, last = all[1], all[#all]
+	-- (A young one: ten minutes wide at least, filling from the left.)
+	out.t0 = first.t
+	out.t1 = math.max(last.t, first.t + 600)
+	out.earned = math.max(0, last.xp - first.xp)
+	out.average = last.t > first.t and out.earned * 3600 / (last.t - first.t) or 0
+	for _, p in ipairs(all) do
+		if out.best == nil or p.v > out.best.v then
+			out.best = p
+		end
+	end
+	-- Round times by the clock, `most` of them at most.
+	out.ticks = function(most)
+		local step = 720
+		for _, m in ipairs({ 1, 2, 5, 10, 15, 30, 60, 120, 180 }) do
+			if (out.t1 - out.t0) / 60 / m <= most then
+				step = m
+				break
+			end
+		end
+		local mins = tonumber(os.date("%H", out.t0)) * 60 + tonumber(os.date("%M", out.t0))
+		local at = out.t0 - tonumber(os.date("%S", out.t0)) + (math.ceil(mins / step) * step - mins) * 60
+		local l = {}
+		while at <= out.t1 do
+			if at >= out.t0 then
+				l[#l + 1] = at
+			end
+			at = at + step * 60
+		end
+		return l
+	end
+	return out
+end
+-- The line over it, in words.
+function P.graph_words()
+	local v = P.view()
+	if v.best == nil then
+		return v.none
+	end
+	return string.format("Since %s: %s earned, %s an hour on average. Best: %s an hour at %s.", P.clock(v.t0), P.short(v.earned), P.round(v.average), P.round(v.best.v), P.clock(v.best.t))
 end
 
 function P.time(s)

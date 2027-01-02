@@ -1,3 +1,8 @@
+# 3.23.0: an XP graph you can read, and the Town Network by /mp (Big Brother 3.23.0, Tank 0.5.0)
+- Home, Progress: the XP graph has a scale up its side, the time of day along its foot, your average as a dashed line, and is three times as tall. Point at it to read any minute. Choose the last hour, 4 hours or 12 hours. Above it: what you've earned since it began, your average, and your best and when.
+- Trips that go through the Town Network get there by /mp and the portal behind its drop, unless a Town Network portal is nearer than that. They used to run to one in some other city.
+- A worked-out quest whose write-up doesn't say where its monster or person is goes to the one that's easiest to reach. Hamud's Demise set off for a gromnie in a dungeon at the far end of an island, a 15 minute trip, when they also stand just outside Eastwatch.
+
 # 3.22.1: Do It runs the quest you see (Big Brother 3.22.1, Tank 0.5.0)
 - Quests tab: after typing another quest in Find, its row could look picked while the one picked before was still the one shown below and run by Do It. Now a quest that drops out of the list is let go of at once, and when only one is found it's picked for you.
 - Every list: a click on a row that's already marked counts. (It was ignored, so a row marked from before couldn't be picked.)

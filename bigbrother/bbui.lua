@@ -656,7 +656,112 @@ local function draw_textbox(n, x, y, w, h)
 	n._shown = shown
 	hit(x, y, w - room, h, n, "textbox")
 end
+-- A figure over time, with its scale and the clock: what BU.CHARTS[its id]() answers, { t0, t1, points = { { t, v } },
+-- average, words(v), clock(t) }. The point under the pointer is read out. (2 Jan 00:24: "some sort of measurement on it like
+-- time stamps... and is there any way we can make graph look a bit better and easier to read?")
+BU.CHARTS = {}
+-- The step between the lines across: a round figure, `most` of them at most.
+function BU.round_step(top, most)
+	local raw = math.max(1, top) / most
+	local p = 10 ^ math.floor(math.log10(raw))
+	for _, m in ipairs({ 1, 2, 2.5, 5, 10 }) do
+		if m * p >= raw then
+			return m * p
+		end
+	end
+	return 10 * p
+end
+local function with_alpha(c, a)
+	return { c[1], c[2], c[3], a }
+end
+local function draw_timeline(n, v, x, y, w, h)
+	local c = DR.color(n.series and n.series[1] and n.series[1].color, COL.green)
+	local left, right, top, foot = x + 58, x + w - 14, y + 12, y + h - LINE - 6
+	local gw, gh = right - left, foot - top
+	local best = 0
+	for _, p in ipairs(v.points) do
+		best = math.max(best, p.v)
+	end
+	local step = BU.round_step(best, 4)
+	local high = math.max(step, math.ceil(best / step - 1e-9) * step)
+	local function px(t) return left + gw * math.max(0, math.min(1, (t - v.t0) / math.max(1, v.t1 - v.t0))) end
+	local function py(a) return foot - gh * a / high end
+	-- The figures up the side, a faint line across at each.
+	for a = 0, high + step / 2, step do
+		local ly = math.floor(py(a))
+		cv:rect(left, ly, gw, 1, a == 0 and COL.line_hi or with_alpha(COL.line, 130))
+		cv:text_right(left - 8, ly - LINE / 2, v.words(a), FONT, COL.dim)
+	end
+	-- The clock along the foot, at round times.
+	local room = 92
+	for _, t in ipairs(v.ticks(math.max(2, math.floor(gw / room)))) do
+		local tx = math.floor(px(t))
+		cv:rect(tx, top, 1, gh, with_alpha(COL.line, 90))
+		cv:rect(tx, foot, 1, 4, COL.line_hi)
+		local words = v.clock(t)
+		local tw = DR.measure(words, FONT)
+		cv:text(math.max(x + 2, math.min(x + w - tw - 4, tx - tw / 2)), foot + 5, words, FONT, COL.dim)
+	end
+	-- The line, and the ground under it; broken where nothing was measured.
+	local fill = with_alpha(c, 46)
+	for i = 2, #v.points do
+		local a, b = v.points[i - 1], v.points[i]
+		if not b.gap then
+			local x0, x1, y0, y1 = px(a.t), px(b.t), py(a.v), py(b.v)
+			if x1 > x0 then
+				cv:slope(x0, x1, y0, y1, foot, foot, fill)
+				-- (As thick on a steep stretch as on a flat one.)
+				local th = math.min(14, 1.2 * math.sqrt(1 + ((y1 - y0) / (x1 - x0)) ^ 2))
+				cv:slope(x0, x1, y0 - th, y1 - th, y0 + th, y1 + th, c)
+			end
+		end
+	end
+	-- The average, in dashes.
+	if (v.average or 0) > 0 and v.average <= high then
+		local ay = math.floor(py(v.average))
+		for dx = 0, gw - 1, 12 do
+			cv:rect(left + dx, ay, math.min(6, gw - dx), 1, COL.amber)
+		end
+		local words = "average " .. v.words(v.average)
+		local ty = ay > top + LINE + 4 and ay - LINE - 3 or ay + 3
+		cv:rect(left + 3, ty, DR.measure(words, FONT) + 8, LINE, { 7, 10, 13, 215 })
+		cv:text(left + 7, ty, words, FONT, COL.amber)
+	end
+	local last = v.points[#v.points]
+	if last ~= nil then
+		cv:rect(px(last.t) - 3, py(last.v) - 3, 6, 6, c)
+	end
+	-- The one pointed at: when, and how much.
+	for i, p in ipairs(v.points) do
+		local a = v.points[i - 1] and (px(v.points[i - 1].t) + px(p.t)) / 2 or px(p.t) - 6
+		local b = v.points[i + 1] and (px(v.points[i + 1].t) + px(p.t)) / 2 or px(p.t) + 6
+		hit(a, top, math.max(1, b - a), gh, n, "point", i)
+		if is_hover(n, "point", i) then
+			local hx, hy = math.floor(px(p.t)), py(p.v)
+			cv:rect(hx, top, 1, gh, COL.text)
+			cv:rect(hx - 3, hy - 3, 7, 7, COL.text)
+			local words = v.clock(p.t) .. "   " .. v.words(p.v) .. " an hour"
+			local tw = DR.measure(words, FONT) + 14
+			local bx = hx + 8 + tw > right and hx - 8 - tw or hx + 8
+			cv:rect(bx, top + 2, tw, LINE + 6, { 9, 12, 16, 245 })
+			cv:outline(bx, top + 2, tw, LINE + 6, COL.line_hi)
+			cv:text(bx + 7, top + 5, words, FONT, COL.text)
+		end
+	end
+end
 local function draw_chart(n, x, y, w, h)
+	local own = n.id ~= nil and BU.CHARTS[n.id] or nil
+	local v = own ~= nil and own() or nil
+	if v ~= nil and w > 200 and h > 70 then
+		cv:rect(x, y, w, h, COL.field)
+		cv:outline(x, y, w, h, COL.line)
+		if #v.points < 2 then
+			cv:text_center(x + w / 2, mid_y(y, h), v.none or "Nothing measured yet", FONT, COL.dim)
+		else
+			draw_timeline(n, v, x, y, w, h)
+		end
+		return
+	end
 	cv:rect(x, y, w, h, COL.field)
 	cv:outline(x, y, w, h, COL.line)
 	local lo, hi = tonumber(n.min), tonumber(n.max)
