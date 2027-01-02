@@ -717,7 +717,10 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
 - **Quest items and keys:** while a quest runs, the corpse of a monster that carries something it still needs is opened
   as it falls, and only that is taken, whether looting is on or not. The keys of locked doors in the dungeon count too: a
   door that stops you has its key hunted, if you haven't it, and is opened. One that only a lever or a button opens has
-  that gone to and pulled; when the lever is itself behind such a door, that door's lever first.
+  that gone to and pulled; when the lever is itself behind such a door, that door's lever first. The
+  first door in your way is always dealt with before anything past it: its key if you hold it; your lockpicks, when your
+  Lockpick is up to it; its key fetched, when it lies, is in a chest or is carried in that dungeon; else Big Brother says
+  which key it takes and who has it.
 - **A quest's steps:** Big Brother does the whole thing: travels, talks to
   the givers, hunts what the quest needs, loots and picks up its items, uses keys on doors, goes through the
   dungeon (fighting what attacks on the way), recalls, and hands it in. Where it stopped is kept, so pressing it
@@ -757,6 +760,8 @@ The **Quests** tab covers retail quests. Conquest's own are on the Conquest tab.
     lines each; see the top of that file.
 
 **Good to know**
+- **Done this way:** some quests can be done more than one way (Ler Rhan's side or Isin Dule's, one of several stones).
+  Pick which in the Quests tab; Do It and Guide Me go by it. A society's own way goes by your society.
 - **Do It on a quest nobody wrote steps for:** Big Brother works the steps out from the write-up and its world data,
   does what it can, and hands you the rest: chat says **Your turn** and what to do. It goes on when you press
   **Next Step**, or by itself when what comes next is in front of you. The line above the buttons says how many

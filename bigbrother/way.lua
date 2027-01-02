@@ -355,7 +355,7 @@ end
 -- at the door running back and forth into it". The lever was two rooms back, in the middle of three.)
 -- (Five, one behind the other, in that Foundry; 2 Jan 02:56: given up at the fifth, the only one that stood open. A door
 -- already being seen to ends a round of them.)
-Y.LEVER_AT, Y.LEVERS_DEEP = 1.8, 12
+Y.LEVER_AT, Y.PLATE_AT, Y.LEVERS_DEEP = 1.8, 0.7, 12
 local pulling, deep = {}, 0
 function Y.pull(d, levers, there)
 	local id, name = d.id, string.lower(tostring(d.name or "door"))
@@ -373,9 +373,11 @@ function Y.pull(d, levers, there)
 	local good, done, why = pcall(function()
 		local last = nil
 		for _, l in ipairs(levers) do
+			-- (A pressure plate works by being stood on.)
+			local plate = string.find(string.lower(l.name), "plate", 1, true) ~= nil
 			local function near()
 				local p = game.player.position
-				return p ~= nil and block(p) == block(l.at) and flat(p, l.at) <= Y.LEVER_AT and math.abs((p.z or 0) - (l.at.z or 0)) < 4
+				return p ~= nil and block(p) == block(l.at) and flat(p, l.at) <= (plate and Y.PLATE_AT or Y.LEVER_AT) and math.abs((p.z or 0) - (l.at.z or 0)) < 4
 			end
 			local function till()
 				return near() or stop()
@@ -391,6 +393,9 @@ function Y.pull(d, levers, there)
 			end
 			if stop() then
 				return false, "stopped"
+			end
+			if plate and not open() then
+				C.wait_for(function() return open() or stop() end, 3)
 			end
 			local best, bd = nil, 2
 			local ok, list = pcall(function() return game.world:find({ name = l.name, within = 12 }) end)
@@ -453,8 +458,13 @@ function Y.open_door(d, there)
 		end
 		if try == 1 then
 			local key, sure, takes = key_for(d)
-			if takes ~= nil then
-				return false, string.format("a locked door (%s, which takes the %s)", tostring(d.name or "Door"), takes)
+			-- (Not its key, but your lockpicks, when your skill is up to it.)
+			if not sure and require("locks").pick(d) then
+				return true
+			end
+			local wants = not sure and require("locks").wants(d) or nil
+			if takes ~= nil or wants ~= nil then
+				return false, string.format("a locked door (%s, which takes %s)", tostring(d.name or "Door"), wants or "the " .. takes)
 			end
 			if key ~= nil then
 				C.info("The way: %s is locked; trying %s on it.", tostring(d.name or "a door"), tostring(key.name))
@@ -729,7 +739,7 @@ function Y.lever_ahead(m, route, but)
 					return d, s.way, "key"
 				elseif require("needs").levers_of(d) ~= nil then
 					return d, s.way, "lever"
-				elseif takes ~= nil then
+				elseif takes ~= nil or require("locks").of(d) ~= nil then
 					return d, s.way, "key"
 				end
 			end

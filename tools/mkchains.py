@@ -735,10 +735,33 @@ if __name__=='__main__':
     import json
     show=[a for a in sys.argv[1:] if a[0]!='-']; write='--write' in sys.argv; res=collections.defaultdict(list); out=[]
     hand=set(re.findall(r'^@@ (.+?)(?: / .*)?$',open(QD+'scripts.txt',encoding='utf8').read(),re.M))
+    # (Written from the walkthroughs where nothing could be worked out, or it came out wrong: byhand.txt.)
+    import byhand
+    HAND=collections.defaultdict(list); BEFORE={}; AFTER={}
+    for t,ls in byhand.read().items():
+        if t[0]=='<': BEFORE[t[1:].strip()]=ls
+        elif t[0]=='>': AFTER[t[1:].strip()]=ls
+        else: HAND[t.split(' / ')[0]].append((t,ls))
     for f in M.idx:
         if show and not any(x.lower() in f[1].lower() for x in show): continue
         if f[1] in hand and not show: res['by hand'].append(f[1]); continue
-        q,st,how,g,left,missed=choose(f); res[g if st else 'none'].append((f[1],how,left,[(NAME(e.w),e.how,e.item and NAME(e.item),m) for e,m in missed or []],len(st or [])))
+        if f[1] in HAND:
+            for t,ls in HAND[f[1]]:
+                out.append((t,'H',ls))
+                if show: print('##',t,'| written'); print('\n'.join('   '+l for l in ls))
+            res['written'].append(f[1])
+            # (Its timer from what worked-out steps there were.)
+            q,st,how,g,left,missed=choose(f); continue
+        q,st,how,g,left,missed=choose(f)
+        if st:
+            # (Nobody starts at the way out of someone else's quest.)
+            st=[l for l in st if not l.startswith("portal Emissary's Return Portal")]
+        if st and f[1] in BEFORE: st=BEFORE[f[1]]+st
+        if st and f[1] in AFTER:
+            a=AFTER[f[1]]; d=[int(l.split()[1]) for l in a if l.startswith('DROPLAST')]
+            st=(st[:-d[0]] if d else st)+[l for l in a if not l.startswith('DROPLAST')]
+        if f[1] in BEFORE or f[1] in AFTER: g='A'
+        res[g if st else 'none'].append((f[1],how,left,[(NAME(e.w),e.how,e.item and NAME(e.item),m) for e,m in missed or []],len(st or [])))
         if st: out.append((f[1],g,st))
         if show:
             print('##',f[1],'|',how,g,'| left',left); print('\n'.join('   '+l for l in st or ['none']))

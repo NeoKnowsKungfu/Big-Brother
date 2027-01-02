@@ -239,7 +239,12 @@ local function pull(within, not_id)
 			break
 		end
 		C.say("Quest script: %s opens with the %s: going to it.", name, string.lower(l.name))
-		local done, no = QS.DO.use({ op = "use", a = l.name, at = l.at, line = "use " .. l.name })
+		local done, no
+		if string.find(low(l.name), "plate", 1, true) then
+			done, no = require("way").pull(d, { l }, nil)
+		else
+			done, no = QS.DO.use({ op = "use", a = l.name, at = l.at, line = "use " .. l.name })
+		end
 		-- (The way to it is shut by a door of its own: that one first.)
 		if not done and pulling < 3 and string.find(tostring(no), "door", 1, true) and not QS.stopping and ND.unlock(within, id) then
 			done, no = QS.DO.use({ op = "use", a = l.name, at = l.at, line = "use " .. l.name })
@@ -291,8 +296,17 @@ function ND.unlock(within, not_id)
 				break
 			end
 		end
+		-- (Lying there, in a chest there, or on a monster the list above hasn't.)
+		if held() == nil and not QS.stopping then
+			local _, no = require("locks").fetch(d)
+			why = no or why
+		end
+		if held() == nil and not QS.stopping and QS.to_object(d, 2.5) ~= nil and require("locks").pick(d) then
+			require("way").reopen()
+			return true
+		end
 		if held() == nil then
-			return false, string.format("%s is locked and takes the %s (%s)", name, table.concat(keys, " or "), tostring(why))
+			return false, string.format("%s is locked and takes %s (%s)", name, require("locks").wants(d) or "the " .. table.concat(keys, " or "), tostring(why))
 		end
 	end
 	require("way").reopen()

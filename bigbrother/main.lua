@@ -718,6 +718,7 @@ local PAGES = {
 				ui.textbox{ id = "rq_text", value = "", editable = false, height = 9 },
 				buttons({ "rq_go", "Go There" }, { "rq_arrow", "Point the Arrow" }, { "rq_map", "Mark on Map" }, { "rq_next", "Next Step" },
 					{ "rq_save", "Save This Spot" }, { "rq_clear", "Clear Marks" }, { "cancel10", "Cancel" }),
+				ui.choice{ id = "rq_way", text = "Done this way", options = { "The one way" }, value = "The one way" },
 				buttons({ "rq_do", "Do It" }, { "rq_guide", "Guide Me" }, { "rq_restart", "Start Script Over" }, { "rq_callout", "Add to Callouts" }, { "rq_where", "Knowledge Base" }),
 				label("rq_script_words", DIM),
 				C.ui_number{ id = "quest_tries", text = "Go back to a quest after dying on it, at most (times; 0: no limit)", value = QS.back_tries(), min = 0, max = 999, step = 1 },
@@ -1959,6 +1960,9 @@ local function rq_show_quest()
 		local sc = QS.find(q.title, s and s.name or C.S.so_join or C.S.so_society)
 		set("rq_script_words", "text", sc and string.format("%s: %d steps, at step %d. %s", QS.untried(sc) and (sc.part and "Part of it, worked out from the wiki and the game's data (read the write-up too), not tried yet" or "Quest script, worked out from the wiki and the game's data, not tried yet") or "Quest script", #sc.steps, QS.step_of(sc.name), QS.running and QS.status or "")
 			or require("sheet").counts(q) and "A kill task: Do It gets it, hunts till the game says it's done, and hands it in." or require("maker").status(q))
+		local ways = QS.way(q.title) ~= nil and QS.ways(q.title) or { "The one way" }
+		set("rq_way", "options", ways, table.concat(ways, "\n"))
+		set("rq_way", "value", QS.way(q.title) or ways[1])
 		if SUP.guiding == nil then
 			set("rq_mode", "text", require("maker").guiding or "")
 		end
@@ -5365,6 +5369,15 @@ on_changed = function(e)
 			C.S.hotkeys[hk] = k
 			C.save()
 			SUP.hotkeys_changed = os.clock()
+		end
+		return
+	end
+	if id == "rq_way" then
+		-- (Both sides of a quest, or one of several: which Do It and Guide Me go by.)
+		if RQ.picked ~= nil and QS.way(RQ.picked.title) ~= nil and e.value ~= QS.way(RQ.picked.title) then
+			QS.set_way(RQ.picked.title, e.value)
+			SUP.rq_dirty = true
+			C.say("%s: done by %s.", RQ.picked.title, tostring(e.value))
 		end
 		return
 	end

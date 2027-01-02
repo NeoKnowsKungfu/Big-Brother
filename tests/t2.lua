@@ -542,7 +542,31 @@ X.set_never("cantrip","Strength",true);X.set_never("weapon",2,true);X.set_never(
 -- A login: nothing read yet; then a pet setting, the way the Hunt tab saves one.
 X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_tick("maps",true);pump(10)
 ok(has1("[BB] Never: these Legendaries") and has1("[BB] Never: these weapons") and has1("(Lorica)") and has1("[BB] Treasure maps"),"another tick saved before the file was read leaves Never Loot be")
-if NLONLY then print("pass",pass,"fail",fail);os.exit(0) end
+if NLONLY then -- 2 Jan 04:19: every locked door, from the game's own data; the key got in that dungeon wherever it is there.
+do local LK,QS=require("locks"),require("qscript");local out={};local done=false
+task.spawn(function()
+ local rat=LK.of_place({cell=0x01E2014D,x=27.4,y=-50,z=-12});out.rat=rat and rat.keys[1] and rat.keys[1].name=="Key" and rat.keys[1].here[1].how=="M" and rat.keys[1].here[1].who=="Giant White Rat"
+ local f=LK.of_place({cell=0x013602AA,x=34.9,y=-100,z=0});out.foundry=f and f.keys[1].name=="Foundry Key" and f.keys[1].here[1]==nil and f.keys[1].from=="Hamud ibn Rafik"
+ out.keys=require("maker").door_keys("Door",{cell=0x013602AA,x=34.9,y=-100,z=0})[1]
+ local n,lies,chest,mob=0,0,0,0;for l in string.gmatch(files.package("questdata/locks.txt"),"[^\n]+") do if l:sub(1,1)~="#" then n=n+1;if l:find("[=,]L@") then lies=lies+1 end;if l:find("[=,]C:") then chest=chest+1 end;if l:find("[=,]M:") then mob=mob+1 end end end;out.n,out.lies,out.chest,out.mob=n,lies,chest,mob
+ -- Lying first, then a chest's, then a monster's; each tried once round, one in hand ends it.
+ local oi,pk,lt,cl,of=game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place;local did,inv={},{};game.inventory.items=function() return inv end
+ LK.of_place=function() return {at={},pick=0,keys={{name="Odd Key",here={{how="M",who="Rat",at={cell=1}},{how="C",who="Oak Chest",at={cell=2}},{how="L",who="",at={cell=3}}}}}} end
+ QS.DO.pickup=function(s) did[#did+1]="lies "..s.at.cell;return false,"gone" end;QS.DO.loot=function(s) did[#did+1]="chest "..s.b;inv={{id=5,name="Odd Key"}};return true end;QS.DO.collect=function() did[#did+1]="mob";return true end
+ local k=LK.fetch({id=1,name="Door",position={cell=1,x=0,y=0,z=0}});out.fetch=k and k.id==5 and table.concat(did,",")
+ game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place=oi,pk,lt,cl,of;done=true end);pump(200)
+ok(done and out.rat and out.foundry and out.keys=="Foundry Key","locks: which key, and whose: "..tostring(out.keys));ok(done and out.n>1200 and out.lies>20 and out.chest>20 and out.mob>100,"locks: "..tostring(out.n).." doors, keys lying "..tostring(out.lies)..", in chests "..tostring(out.chest)..", on monsters "..tostring(out.mob));ok(out.fetch=="lies 3,chest Oak Chest","locks: the key got there: what lies first, then the chest: "..tostring(out.fetch)) end
+-- A quest of more than one way: the first till you choose, yours after; a society's by your society.
+do local QS=require("qscript");local w;local done=false;task.spawn(function() QS.load();w=QS.ways("Fate of Bael'Zharon");done=true end);pump(60)
+local a=QS.find("Fate of Bael'Zharon");ok(done and #w==2 and a and a.name=="Fate of Bael'Zharon / "..w[1],"ways: the first till one is chosen: "..tostring(a and a.name))
+QS.set_way("Fate of Bael'Zharon",w[2]);a=QS.find("Fate of Bael'Zharon");ok(a and a.name=="Fate of Bael'Zharon / "..w[2] and QS.can("Fate of Bael'Zharon"),"ways: the one you chose: "..tostring(a and a.name));QS.set_way("Fate of Bael'Zharon",nil)
+ok(QS.find("Palm Fort")==nil and QS.find("Palm Fort","Radiant Blood")~=nil and QS.way("Pet Shop Quest")==nil and QS.find("Pet Shop Quest")~=nil,"ways: a society's goes by your society")
+local s=QS.parse_step("try pickup Enchanted Decanter x3 @ 0x545B0100 1 2 3");ok(s.try and s.a=="Enchanted Decanter" and s.n==3 and s.at~=nil and QS.parse_step("pickup Halaetan Magic Page 1").a=="Halaetan Magic Page 1","pickup: a third one of a kind") end
+-- Every quest in the list has steps, but for those the game's data has nothing of.
+do local RQ,QS=require("retail"),require("qscript");local none={};local done=false;task.spawn(function() RQ.load();for _,q in ipairs(RQ.list) do if not QS.can(q.title) then none[#none+1]=q.title end;C.breathe(1) end;done=true end);pump(200)
+ok(done and #RQ.list>=779 and #none<=10,"every quest: steps for all but "..#none..": "..table.concat(none,", ")) end
+
+print("pass",pass,"fail",fail);os.exit(0) end
 -- One picked before the file was read adds to what's there.
 X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_never("cantrip","Healing",true);pump(10);ok(X.never.cantrips.Strength and X.never.cantrips.Healing and X.never.weapons[2] and X.never.names=="Lorica","added to the picks, not in place of them")
 -- The file can't be read for a moment: the picks still show.
@@ -4346,6 +4370,12 @@ do local ow,op,ofi2,oge,ous=require("step").walk,nav.plan,game.world.find,game.w
  r=try();ok(r[1]==true and keys==1 and table.concat(used,",")=="key,51,41,33,22,12,62","doors: the locked one with its key first, then the levers: "..table.concat(used,",").." "..tostring(r[2]))
  locked=false;keys=0;r=try();ok(r[1]==true and keys==0,"doors: one that isn't locked costs no key: "..keys.." "..tostring(r[2]))
  locked=true;game.inventory.items=function() return {O{id=900,name="Key to Hamud's Chambers"}} end;r=try();ok(r[1]==false and keys==0 and tostring(r[2]):find("takes the Foundry Key",1,true),"doors: no key for it: said which: "..tostring(r[2]))
+ -- No key, but lockpicks and the skill for it: tried on it, a go at a time. The skill not up to it: not one wasted.
+ do local LK,osk=require("locks"),game.player.skills;local goes=0;game.inventory.items=function() return {O{id=910,name="Plain Lockpick"}} end;act.use_on=function(k,d) return P(.2,function() if k==910 and d==7 then goes=goes+1;if goes==3 then locked=false end end;return true end) end
+ local of=LK.of_place;LK.of_place=function(p) local d=of(p);if d~=nil and math.abs(p.x-34.9)<1 then return {at=d.at,pick=300,keys=d.keys} end return d end
+ locked=true;goes=0;game.player.skills={{name="Lockpick",training="trained",current=320}};r=try();ok(r[1]==true and goes==3,"doors: no key, lockpicks: picked at the third go: "..goes.." "..tostring(r[2]))
+ locked=true;goes=0;game.player.skills={{name="Lockpick",training="trained",current=100}};r=try();ok(r[1]==false and goes==0 and tostring(r[2]):find("Lockpick 300 (yours 100)",1,true),"doors: a skill not up to it: none wasted, and said: "..tostring(r[2]))
+ LK.of_place,game.player.skills=of,osk end
  game.inventory.items,act.use_on,act.use=oi,ou,ause;F[12],rooms[12],D[7],LINKS[11]=nil,nil,nil,nil;ways[#ways]=nil end
  -- 2 Jan 03:14: in the corridor between the two doors, the next one shut, its lever on the wall where no walk ends: pulled, not left.
  for _,d in ipairs(D) do d.open=d.id==1 end;Wy.forget();POS=Q(10);used={};local ww=require("step").walk;require("step").walk=function(t) if t.x==68.75 then task.sleep(300);POS={cell=0x013602C4,x=70.6,y=-99.8,z=0};return false,"no_path" end;return ww(t) end

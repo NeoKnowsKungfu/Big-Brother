@@ -1,3 +1,11 @@
+# 3.26.0: steps for every quest, and the first door dealt with first (Big Brother 3.26.0, Tank 0.5.1)
+- Steps for every quest in the list but ten, which the game data Big Brother goes by has nothing of (retired, by the look of it). 169 had none, and many had only some. They're in the Quest Knowledge Base, Do It and Guide Me. What only you can do is a step that says so, and it waits for you. Worked out from the write-ups and the game's data: most have not been tried in the game yet.
+- The first door in your way is dealt with before anything past it, in every dungeon: its key if you hold it; your lockpicks, when your Lockpick is up to it; its key fetched, when it lies, is in a chest or is carried in that dungeon. Otherwise Big Brother says which key it takes and who has it.
+- Big Brother knows some 1,360 locked doors, each by its own place, and about 120 more doors that levers, plates and the like open. It used to know most of them only as "Door".
+- Every quest's steps were checked for what they hand over, use or open without getting it first. Keys and items left out were put in (Sword of Lost Light's seventh key, Save Karul's Iron Key and more).
+- Quests done more than one way: "Done this way" in the Quests tab picks which.
+- An item used at a place (Menhir Research, the Mhoire graves) is used there, and several of one item are picked up till you hold them all.
+
 # 3.25.4: locked doors and their keys (Big Brother 3.25.4, Tank 0.5.1)
 - At a shut door, Big Brother sees to it after 2 seconds, on any walk: its key if you have it, its lever, or your hand. It used to leave that to Pyreal and stand there.
 - On the way through a dungeon, a locked door whose key you carry is opened before any lever past it is thought about. At the Empyrean Foundry it looked at the lever doors first and stood before the locked one with the key in the pack.

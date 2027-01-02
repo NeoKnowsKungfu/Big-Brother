@@ -198,6 +198,9 @@ function QS.parse_step(line)
 		-- collect <Item> x N from <Monster words>
 		local item, n, from = string.match(rest, "^(.-)%s+x%s*(%d+)%s+from%s+(.+)$")
 		s.a, s.n, s.b = trim(item or rest), tonumber(n) or 1, trim(from or "")
+	elseif op == "pickup" then
+		local item, n = string.match(rest, "^(.-)%s+x(%d+)$")
+		s.a, s.n = trim(item or rest), tonumber(n)
 	elseif op == "kill" then
 		local m, n = string.match(rest, "^(.-)%s+x%s*(%d+)$")
 		s.a, s.n = trim(m or rest), tonumber(n) or 1
@@ -214,12 +217,14 @@ function QS.parse_step(line)
 	return s
 end
 local all_made = nil -- QS.all's, with the knowledge base's steps
+local ways_of = {}   -- title -> { "Ler Rhan's side", "Isin Dule's side" }
 function QS.load(text)
 	-- (questdata/made.txt: the quests worked out from the wiki's walkthroughs and the game's data (tools/mkworld.py); one
 	-- written by hand comes first.)
 	local made = text == nil and files.package("questdata/made.txt") or nil
 	text = text or files.package("questdata/scripts.txt") or ""
 	local out, cur = {}, nil
+	ways_of = {}
 	local function read(all, is_made)
 	cur = nil
 	for line in string.gmatch(all .. "\n", "([^\n]*)\n") do
@@ -232,6 +237,12 @@ function QS.load(text)
 			cur = { name = name, steps = {}, made = is_made or nil }
 			if not is_made or out[name] == nil then
 				out[name] = cur
+				-- (Ler Rhan's side, Isin Dule's side: a quest of more than one way, its ways in order.)
+				local title, way = string.match(name, "^(.-) / (.+)$")
+				if title ~= nil then
+					ways_of[title] = ways_of[title] or {}
+					ways_of[title][#ways_of[title] + 1] = way
+				end
 			end
 		elseif cur ~= nil and line == "# (part)" then
 			-- (Its write-up names more than these steps cover.)
@@ -253,6 +264,32 @@ function QS.load(text)
 	QS.scripts_ready = true
 	return out
 end
+-- A quest done more than one way: its ways, in order (empty for most), and the one it's done by: the one you chose in the
+-- Quests tab, else the first. A society's own (Radiant Blood, ...) goes by your society, not by this: nil then.
+QS.SOCIETIES = { ["Radiant Blood"] = true, ["Celestial Hand"] = true, ["Eldrytch Web"] = true }
+function QS.ways(title)
+	scripts = scripts or QS.load()
+	return ways_of[title or ""] or {}
+end
+function QS.way(title)
+	local l = QS.ways(title)
+	if l[1] == nil or QS.SOCIETIES[l[1]] then
+		return nil
+	end
+	local mine = type(C.S.quest_ways) == "table" and C.S.quest_ways[title] or nil
+	for _, w in ipairs(l) do
+		if w == mine then
+			return w
+		end
+	end
+	return l[1]
+end
+function QS.set_way(title, way)
+	C.S.quest_ways = type(C.S.quest_ways) == "table" and C.S.quest_ways or {}
+	C.S.quest_ways[title] = way
+	C.save()
+	QS.changed = true
+end
 -- The script for a quest: "Radiant Blood Initiation", or "Investigating the Societies / Radiant Blood" for a
 -- quest of more than one way (`way`).
 function QS.find(title, way)
@@ -261,6 +298,12 @@ function QS.find(title, way)
 	local KB = require("kb")
 	local made = way ~= nil and KB.script(title .. " / " .. way) or KB.script(title)
 	local shipped = way ~= nil and scripts[title .. " / " .. way] or scripts[title]
+	if shipped == nil and made == nil then
+		local one = QS.way(title)
+		if one ~= nil then
+			return KB.script(title .. " / " .. one) or scripts[title .. " / " .. one]
+		end
+	end
 	-- (A pack's steps, or the live info's: not over Big Brother's own that work for you.)
 	if made ~= nil and (made.yours or shipped == nil or not require("learn").works(shipped.name)) then
 		-- (A pack's or the live info's, where there are steps written here too: what theirs leave out, added.)
@@ -2390,7 +2433,11 @@ C.on("chat.line", function(e)
 	end
 end)
 function DO.pickup(s)
-	if QS.in_pack(s.a) ~= nil then
+	-- (pickup Enchanted Decanter x3: till you hold three.)
+	local function got()
+		return QS.in_pack(s.a) ~= nil and ((s.n or 1) <= 1 or QS.held_exact(s.a) >= s.n)
+	end
+	if got() then
 		return true
 	end
 	if lying(s.a, 60) == nil and s.at ~= nil then
@@ -2417,9 +2464,6 @@ function DO.pickup(s)
 	-- Right up to it first, by the way there. (1 Jan, the drudges' Hideout: the Bag of Corn Seed, seen through a wall, was picked
 	-- up from where he stood, and the game walks you at it in a straight line: into the wall, for 20 seconds, then "can't be picked
 	-- up - action cancelled". Each run anew.)
-	local function got()
-		return QS.in_pack(s.a) ~= nil
-	end
 	local why = nil
 	for try = 1, QS.PICK_TRIES do
 		if try > 1 then
@@ -3509,6 +3553,8 @@ function QS.known_places(sc, i, s, keys)
 		if now ~= nil then
 			set("at", now.from)
 		end
+	elseif s.op == "pickup" and (s.n or 1) > 1 and s.at ~= nil then
+		return s -- (One of several, each lying somewhere else.)
 	elseif s.op == "loot" or s.op == "pickup" or s.op == "grab" then
 		local r = WH.role(keys, "collect")
 		if r ~= nil and (r.what == nil or name_has(s.a or "", low(r.what)) or name_has(r.what, low(s.a or ""))) then

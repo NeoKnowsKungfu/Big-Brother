@@ -1,0 +1,2248 @@
+# Quest steps written from the wiki's walkthroughs (asheron.fandom.com, CC BY-SA 3.0) where mkchains can't work them out. No
+# places here: tools/byhand.py puts them in from the ACE world data, and checks every name. "#0136": the landblock meant.
+
+@@ Access to the Viridian Rise
+use Scattered Notes
+talk Guardian of Oak #B349
+talk Guardian of Hickory #B349
+talk Guardian of Birch #B349
+talk Guardian of Willow #B349
+talk Guardian of Maple #B349
+talk Guardian of Cedar #B349
+talk Guardian of Pine #B349
+talk Guardian of Spruce #B349
+talk Guardian of Yew #B349
+talk Guardian of Ash #B349
+talk Ancient Statue of the Viridian Rise #B349
+
+@@ Adept Test
+talk @giver
+unless [Donnarion's Key] collect Donnarion's Key x1 from Captain Donnarion
+unless [Haroush's Key] collect Haroush's Key x1 from Captain Haroush
+unless [Joroshi's Key] collect Joroshi's Key x1 from Captain Joroshi
+try use Silver-Locked Door
+try use Gold-Locked Door
+try use Copper-Locked Door
+collect Lens of the Filinuvekta x1 from Benedino
+give Lens of the Filinuvekta > @giver
+
+@@ Advanced Colosseum Arena
+you Buy a Colosseum Ticket from the Colosseum Ticket Vendor (five 250,000 notes)
+give Colosseum Ticket > Master Arbitrator #00AF
+use Advanced Colosseum Arena #00AF
+you Clear each room and go out by its exit door, with your fellowship; an hour at most
+talk Master Arbitrator #00AF
+
+@@ Aetheria Quest
+talk Cypher the Apprentice
+sweep Wisp @ BY EF Upper Level North Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Upper Level East Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Upper Level South Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Upper Level West Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Middle Level North Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Middle Level East Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Middle Level South Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Middle Level West Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Lower Level North Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Lower Level East Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Lower Level South Wisp N Controller
+useitem Aligned Mana Stone
+sweep Wisp @ BY EF Lower Level West Wisp N Controller
+useitem Aligned Mana Stone
+
+@@ Aetherium Raid (High)
+talk Sir Durnstad
+kill Bright Aetherium Ore Stockpile
+pickup Bright Aetherium Ore Fragment @ BY Bright Aetherium Ore Stockpile
+give Bright Aetherium Ore Fragment > Sir Durnstad
+
+@@ Aetherium Raid (Low)
+talk Sir Oakley
+kill Dull Aetherium Ore Stockpile
+pickup Dull Aetherium Ore Fragment @ BY Dull Aetherium Ore Stockpile
+give Dull Aetherium Ore Fragment > Sir Oakley
+
+@@ Altar of Bael'Zharon Quest / Grilhud the Hermit
+pickup Broken Sigil
+give Broken Sigil > Grilhud the Hermit
+use Altar of Bael'Zharon #0139 ~~ This makes you a Player Killer
+
+@@ Altar of Bael'Zharon Quest / Drunken Madman
+you Buy Red Wine (or Sake) from Kiun Baicho the Barkeeper in Baishi
+give Red Wine > Drunken Madman
+try portal Walled Portals
+try portal Outside Accursed Halls
+use Altar of Bael'Zharon #01EA ~~ This makes you a Player Killer
+
+@@ Amelia's Lost Toys
+talk Amelia #482E
+each talk Dirt Pile
+give Amelia's Red Ball > Amelia #482E
+give Amelia's Green Ball > Amelia #482E
+give Amelia's Doll House > Amelia #482E
+give Amelia's Snowman Doll > Amelia #482E
+give Amelia's Toy Sword > Amelia #482E
+give Amelia's Golem Doll > Amelia #482E
+
+@@ Asheron's Raiment Quest (Extreme)
+collect Brood Matron Carapace x1 from Olthoi Brood Matron #6146
+give Brood Matron Carapace > Olthoi Hunter
+
+@@ Asheron's Raiment Quest (High)
+collect Brood Matron Crest x1 from Olthoi Brood Matron #6145
+give Brood Matron Crest > Olthoi Hunter
+
+@@ Asheron's Raiment Quest (Low)
+collect Brood Matron Claw x1 from Olthoi Brood Matron #6346
+give Brood Matron Claw > Olthoi Hunter
+
+@@ Asheron's Raiment Quest (Mid)
+collect Brood Matron Pincer x1 from Olthoi Brood Matron #6347
+give Brood Matron Pincer > Olthoi Hunter
+
+@@ Asheron's Tower Guardian
+collect Pyreal Nugget x10 from Magma Golem Exarch
+give Pyreal Nugget x10 > Asheron's Servant
+
+@@ Assault on Frost Haven
+collect Frozen Present x1 from Abominable Snowman
+kill Scold #9F29
+kill Scold Chunk #9F29
+collect Hot Coal x1 from Scold Lump #9F29
+combine Hot Coal > Frozen Present
+
+@@ Atlan Weapons Quest
+collect Pyreal Mote x16 from Magma Golem
+you Put the motes together by twos until you have a Quality Pyreal Ingot (Alchemy)
+you Buy the glyph you want from Silencia the Archmage, and use it on the ingot
+give Superb Infused Pyreal Ingot > Silencia's Magma Golem
+
+@@ Bestowers' Guild of Dereth
+pickup Skill Puzzle Base Piece
+you Buy a puzzle skill piece from the Bestower Representative beside you, use the base piece on it, and give the finished puzzle to the Bestower Examiner
+
+@@ Black Coral Collection
+talk @giver
+you Pick up 10 Black Coral from the ground on Dark Isle, in the coral forests by the Ruschk Iceberg
+give Black Coral x10 > @giver
+
+@@ Black Death Catacombs Quiddity Ingot Purification
+have Quiddity Ingot
+give Quiddity Ingot > Vat of Olthoi Jelly
+
+@@ Bleeargh's Gratitude / Spear of Kreerg
+collect A Musty Key x1 from Drudge Prowler
+useon A Musty Key > Mosswart Chest
+loot Spear of Kreerg from Mosswart Chest
+give Spear of Kreerg > Bleeargh, Mosswart Swamp Lord
+
+@@ Bleeargh's Gratitude / Hand of Vagurat
+pickup Hand of Vagurat
+give Hand of Vagurat > Bleeargh, Mosswart Swamp Lord
+
+@@ Bleeargh's Gratitude / Necklace of Leerargh
+collect A Smelly Key x1 from Burun Ruuk Scamp #0177
+useon A Smelly Key > An old Chest
+loot Necklace of Leerargh from An old Chest
+give Necklace of Leerargh > Bleeargh, Mosswart Swamp Lord
+
+@@ Bleeargh's Gratitude / Eye of Drageerg
+pickup Eye of Drageerg
+give Eye of Drageerg > Bleeargh, Mosswart Swamp Lord
+
+@@ Bleeargh's Gratitude / Mire Witch Loincloth
+pickup Mire Witch Loincloth
+give Mire Witch Loincloth > Bleeargh, Mosswart Swamp Lord
+
+@@ Bleeargh's Gratitude / Mosswart War Paint
+pickup Mosswart War Paint
+give Mosswart War Paint > Bleeargh, Mosswart Swamp Lord
+
+@@ Blessed Moarsman Kill Task
+talk @giver
+task Blessed Moarsman x50 #F838
+talk @giver
+
+@@ Carenzi Plague
+talk Aun Teriona
+you Hunt the Carenzi it named and use each diseased liver that drops beside one, before 2 hours are up
+talk Aun Teriona
+
+@@ Carlo di Cenza's Journal
+pickup Empty Book Binding
+pickup Halaetan Magic Page 1
+collect Halaetan Magic Page 2 x1 from Tumerok Champion
+collect Halaetan Magic Page 3 x1 from Rufous Grievver
+collect Halaetan Magic Page 4 x1 from Acidic Coral Golem #5943
+collect Halaetan Magic Page 5 x1 from Stasis Wisp
+collect Halaetan Magic Page 6 x1 from Diamond Golem
+pickup Halaetan Magic Page 7
+collect Halaetan Magic Page 8 x1 from Banderling Enforcer
+collect Halaetan Magic Page 9 x1 from Banderling Thrasher
+collect Halaetan Magic Page 10 x1 from Gloom Drudge
+combine Halaetan Magic Page 1 > Empty Book Binding
+
+@@ Caul Flagging
+kill Guardian of the Singularity
+portal Singularity Caul
+
+@@ Caulnalain Vestibule Quest
+collect Caulnalain Key x1 from Shadow Lieutenant #02DC
+useon Caulnalain Key > Caulnalain Gate
+useitem Caulnalain Portal Gem
+collect Caulnalain Gem x1 from Caulnalain Crystal
+give Caulnalain Gem > Gersan the Sureshot
+
+@@ Climbing the Viridian Deru Tree
+you Cross the Viridian Rise to the Deru tree and jump up its platforms to the top (Jump about 630)
+talk Doriathazaar
+
+@@ Clutch of Kings
+pickup Reeshan's Hide
+pickup Kiree's Hide
+pickup Broodu's Hide
+pickup Keerik's Hide
+pickup Rehir's Hide
+pickup Browerk's Hide
+combine Kiree's Hide > Reeshan's Hide
+give Combined Kukuur Hides > Guard Devon
+talk Guard Devon
+
+@@ Coarse Hide Shirt and Distilled Mana Potions
+pickup Strong Iron Key #654A
+useon Strong Iron Key > Renegade Chest #6549
+loot Mana Oil from Renegade Chest #6549
+loot Distilled Mana Potion from Renegade Chest #6549
+
+@@ Coral Golem Viceroy Kill Task
+talk Aun Aukherea
+task Coral Golem Viceroy x5 #5943
+talk Aun Aukherea
+task Coral Golem Viceroy x5 #5943
+talk Aun Aukherea
+
+@@ Count Phainor's Amulet
+talk Grularr Wa'ydo #BA17
+talk Grularr Wa'ydo #5862
+collect Phainor's Chamber Key x1 from Spirit of Protection
+try talk Grularr Wa'ydo #5862
+useon Phainor's Chamber Key > Phainor's Chamber
+kill Count Phainor
+talk Grularr Wa'ydo #5862
+
+@@ Cow Tipping
+talk Dwennon
+you Use 300 cows, any cow (the field by Holtburg has some)
+talk Dwennon
+
+@@ Crafter Quest
+you Make (or buy) a Frost Infusion, and take it to the Apprentice Alchemist in Holtburg; each crafter there wants one thing of its trade
+give Frost Infusion > Apprentice Alchemist #A9B4
+
+@@ Crafting Forges (High)
+collect Western Forge Essence x1 from Western Overseer
+give Western Forge Essence > Agent of the Arcanum
+
+@@ Crafting Forges (Low)
+collect Northern Forge Essence x1 from Northern Overseer
+give Northern Forge Essence > Agent of the Arcanum
+
+@@ Crafting Forges (Mid)
+collect Southern Forge Essence x1 from Southern Overseer
+give Southern Forge Essence > Agent of the Arcanum
+
+@@ Crystalline Bound Wisp
+go 15.8S 61.9W
+you Jump from platform to platform to the Bound Wisp (Jump 325 or more)
+talk Bound Wisp
+
+@@ Dark Isle Flagging
+talk Lanaith
+collect Locked Gate Key x1 from Fanatical Mukkir Ward Guardian
+useon Locked Gate Key > Locked Gate #0054
+use Dark Crystal Spire
+
+@@ Dark Isle Scouting
+talk @giver
+talk Rock #CAEC
+talk Rock #C6EC
+talk Rock #C3F7
+talk @giver
+
+@@ Dark Monolith Quest
+you Use a Dark Monolith Caverns Portal Gem (high Virindi and Raven Hand drop it) and go in
+each use Lever #008A
+collect Title Token: Guardian of the Dark x1 from Guardian of the Monolith
+talk Dark Monolith #008A
+give Title Token: Guardian of the Dark > Ulgrim the Unpleasant
+
+@@ Dark Recordings
+talk Isin Dule #C6A9
+talk Black Ferah
+pickup Piece of Recording Device (Top)
+pickup Piece of Recording Device (Middle)
+pickup Piece of Recording Device (Bottom)
+combine Piece of Recording Device (Middle) > Piece of Recording Device (Bottom)
+combine Pieces of Recording Device > Piece of Recording Device (Top)
+give Recording Device > Dark Rock #F85D
+wait 20
+talk Recording Device #F85D
+give Recording Device > Dark Rock #F85C
+wait 20
+talk Recording Device #F85C
+give Recording Device > Black Ferah
+
+@@ Dereth Exploration
+talk Sean the Speedy
+each talk Exploration Marker
+talk Sean the Speedy
+
+@@ Dericost Ritual Investigation
+talk Sir Learth
+each talk Enchanted Mnemosyne -654C
+talk Sir Learth
+
+@@ Dire Champions
+collect Dire Champion Token x1 from Dire Champion Drudge
+you Give the token to Aun Javhalrea, south of Ayan Baqur by the Uziz portal
+
+@@ Drudge Fight
+you Use a Drudge Fight portal gem (Drudge Lurkers and Stalkers drop it) and go in
+collect Drudge Championship Belt x1 from Kerthump the Ear Taker
+
+@@ Elari Wood Bow
+collect Greenwood Haft x1 from Hea Temenua
+loot Gromnie Sinew Bowstring from Hea Temenua
+combine Greenwood Haft > Gromnie Sinew Bowstring
+
+@@ Elemental Caverns Quest
+have Trade Note (250,000)
+give Trade Note (250,000) > Hemmik the Sly
+go @ BY Electric Elemental Pool
+you Give your Weeping Weapon to the pool of the element you want: Electric northeast, Freezing northwest, Flaming southeast, Acidic southwest
+
+@@ Elysa's Favor Quest
+talk Sir Tenshin
+loot Folded Guard's Uniform from Storage Chest #010B
+give Folded Guard's Uniform > Sir Tenshin
+give Sir Tenshin's Letter to Dame Tsaya > Dame Tsaya
+talk Stranger in Town
+talk Dame Tsaya
+collect Storage Key x1 from Hollow Minion #0144
+useon Storage Key > Storage Chest #0144
+loot Human Husk from Storage Chest #0144
+give Human Husk > Dame Tsaya
+give Dame Tsaya's Letter to Sir Rylanan > Sir Rylanan
+kill Hollow Minion #A4B4
+loot A Cryptic Note from Hollow Minion #A4B4
+give A Cryptic Note > Sir Rylanan
+collect Storage Key x1 from Hollow Minion #010B
+useon Storage Key > Storage Chest #010B
+loot Glass Spherule from Storage Chest #010B
+give Glass Spherule > Sir Rylanan
+give Sir Rylanan's Letter to Sir Tenshin > Sir Tenshin
+collect Menacet's Orders x1 from Dranith Menacet
+give Menacet's Orders > Sir Tenshin
+
+@@ Empowered Harbinger Quest
+collect Wood Heart x1 from Wood Golem
+give Wood Heart > Issk
+talk Tunnels to the Harbinger
+kill Harbinger #005D
+loot Harbinger Arm Token from Harbinger #005D
+talk Issk
+
+@@ Essenceless Harbinger Quest
+collect Wood Heart x1 from Wood Golem
+give Wood Heart > Issk
+talk Tunnels to the Harbinger
+kill Essence of Strife #008C
+kill Essence of Enchantment #008C
+kill Essence of Artifice #008C
+kill Essence of Verdancy #008C
+kill Harbinger #0070
+talk Issk
+
+@@ Essence Recovery
+talk Talar the Apprentice
+each pickup Enchanted Decanter *4
+collect Wood Heart x1 from Wood Golem
+give Wood Heart > Issk
+talk Tunnels to the Harbinger
+collect Crystallized Essence of Strife x1 from Essence of Strife #008C
+collect Crystallized Essence of Enchantment x1 from Essence of Enchantment #008C
+collect Crystallized Essence of Artifice x1 from Essence of Artifice #008C
+collect Crystallized Essence of Verdancy x1 from Essence of Verdancy #008C
+combine Enchanted Decanter > Crystallized Essence of Strife
+combine Enchanted Decanter > Crystallized Essence of Enchantment
+combine Enchanted Decanter > Crystallized Essence of Artifice
+combine Enchanted Decanter > Crystallized Essence of Verdancy
+give Decanter of Essence of Strife > Talar the Apprentice
+give Decanter of Essence of Enchantment > Talar the Apprentice
+give Decanter of Essence of Artifice > Talar the Apprentice
+give Decanter of Essence of Verdancy > Talar the Apprentice
+
+@@ Empyrean Acid Propylaeum Quest
+pickup Hammer of Acid
+useon Hammer of Acid > Prism of Acid
+loot Fragment of the Acid Prism from Prism of Acid
+give Fragment of the Acid Prism > Agent of the Arcanum
+
+@@ Empyrean Fire Propylaeum Quest
+pickup Hammer of Fire
+useon Hammer of Fire > Prism of Fire
+loot Fragment of the Fire Prism from Prism of Fire
+give Fragment of the Fire Prism > Agent of the Arcanum
+
+@@ Empyrean Ice Propylaeum Quest
+pickup Hammer of Ice
+useon Hammer of Ice > Prism of Ice
+loot Fragment of the Ice Prism from Prism of Ice
+give Fragment of the Ice Prism > Agent of the Arcanum
+
+@@ Empyrean Lightning Propylaeum Quest
+pickup Hammer of Lightning
+useon Hammer of Lightning > Prism of Lightning
+loot Fragment of the Lightning Prism from Prism of Lightning
+give Fragment of the Lightning Prism > Agent of the Arcanum
+
+@@ Enlightenment
+portal Temple of the Font
+you Read what it takes away first (every level, all your XP and luminance). If you're sure, use the Font of Enlightenment and Rebirth
+
+@@ Exploration Society Letters
+collect Scarlet Red Letter x1 from Umbris Shadow
+give Scarlet Red Letter > Celcynd the Dour
+
+@@ Falatacot Medallion (Extreme)
+collect Ornate Falatacot Medallion x1 from Matriarch Mirta'kir
+give Ornate Falatacot Medallion > Gruuk'lar
+
+@@ Falatacot Medallion (High)
+collect Engraved Falatacot Medallion x1 from Matriarch Vik'Liri Di
+give Engraved Falatacot Medallion > Gruuk'lar
+
+@@ Falatacot Medallion (Mid)
+collect Enameled Falatacot Medallion x1 from Abbess Tir'Livik
+give Enameled Falatacot Medallion > Gruuk'lar
+
+@@ Falatacot Medallion (Low)
+collect Decorated Falatacot Medallion x1 from Abbess Kivit
+give Decorated Falatacot Medallion > Gruuk'lar
+
+@@ Falatacot Report Collector
+talk @giver
+collect Falatacot Battle Report x10 from Falatacot Blood Prophetess
+give Falatacot Battle Report x10 > @giver
+
+@@ Fear Factory Quest
+talk Geilla
+each talk Shadow Captive
+talk Geilla
+
+@@ Fenmalain Vestibule Quest
+collect Fenmalain Key x1 from Devious Shadow #02DB
+useon Fenmalain Key > Fenmalain Gate
+useitem Fenmalain Portal Gem
+collect Fenmalain Gem x1 from Fenmalain Crystal
+give Fenmalain Gem > Gersan the Sureshot
+
+@@ Feud of Neydisa and Bandit Castle
+you Buy two mugs of Nelvaine's Olde Ispar Stout from Nelvaine the Brewer in Neydisa Castle
+give Nelvaine's Olde Ispar Stout > Gormling the Sneaky Seneschal
+talk Lady Tallial
+give Gormling's Note > Jourgensson
+give Nelvaine's Olde Ispar Stout > Jourgensson
+give Jourgensson's Letter > MacDugal
+pickup Gwillim's Alchemy Bag
+pickup Gwillim's Alchemy Notes
+give Gwillim's Alchemy Bag > Gwillim, the Apprentice
+give Gwillim's Alchemy Notes > Lady Tallial
+
+@@ First Contact
+kill Commander Kamenua
+talk A Cluttered Table
+give Aerbax's Valley > Translator Aun Laokhe
+give Fortress Construction > Translator Aun Laokhe
+give Orders to Contact the Burun > Translator Aun Laokhe
+
+@@ Forgotten Tunnels of Nyr'leha / Celestial Hand
+talk Jin Kyong
+portal Forgotten Tunnels
+you With your group: kill the guardian in each room for its key, take the four energy crystals behind their doors, jump to the field generators with them, take the Energy Ring, then kill The Secret Keeper and loot a Glimmering Shard
+give Glimmering Shard > Jin Kyong
+
+@@ Forgotten Tunnels of Nyr'leha / Eldrytch Web
+talk Chun Hei
+portal Forgotten Tunnels
+you With your group: kill the guardian in each room for its key, take the four energy crystals behind their doors, jump to the field generators with them, take the Energy Ring, then kill The Secret Keeper and loot a Glimmering Shard
+give Glimmering Shard > Chun Hei
+
+@@ Forgotten Tunnels of Nyr'leha / Radiant Blood
+talk Myung Hee
+portal Forgotten Tunnels
+you With your group: kill the guardian in each room for its key, take the four energy crystals behind their doors, jump to the field generators with them, take the Energy Ring, then kill The Secret Keeper and loot a Glimmering Shard
+give Glimmering Shard > Myung Hee
+
+@@ Four Stones of Jojii
+pickup Stone of Compassion
+pickup Stone of Humility
+pickup Stone of Discipline
+pickup Stone of Detachment
+give Stone of Compassion > Oi-Tong Ye
+give Stone of Humility > Oi-Tong Ye
+give Stone of Discipline > Oi-Tong Ye
+give Stone of Detachment > Oi-Tong Ye
+
+@@ Frozen Fortress Laboratory Quest
+collect Frozen Fortress Laboratory Attunement Shard x1 from Gurog #77E7
+useitem Frozen Fortress Laboratory Attunement Shard
+collect Experimental Bloodstone Shard x1 from Experimental Bloodstone
+give Experimental Bloodstone Shard > Sir Donovan
+
+@@ Frozen Fortress Testing Grounds Quest
+collect Frozen Fortress Testing Grounds Attunement Shard x1 from Gurog #77E7
+useitem Frozen Fortress Testing Grounds Attunement Shard
+talk Prototype Bloodstone
+task Guardian x20 @ BY Gurog Guardian Minion
+talk Prototype Bloodstone
+give Prototype Bloodstone Shard > Sir Donovan
+
+@@ Gauntlet
+you Buy a Gauntlet Ticket from the Gauntlet Ticket Vendor, and go in with your fellowship (no rares in your packs)
+you Clear each stage and go out by its exit door
+talk Master of the Gauntlet
+
+@@ Gauntlet Bosses
+you From the Gauntlet, once you've cleared its rooms 8 and 10: kill the boss and loot its trophy, then give that to the Master of the Gauntlet
+talk Master of the Gauntlet
+
+@@ Gear Crossbow Quest
+kill Frozen Glacial Golem
+talk Ordas Myr
+
+@@ Gelidite Library Quest
+talk Kai Mallan, Sho Enchanter
+pickup Empty Binding
+each pickup A Hastily Scrawled Note #5463
+you Put the eight notes into the binding, first to eighth (each says which comes next), until it's an Unreadable Tome
+give Unreadable Tome > Oubliette Gatekeeper
+portal Oubliette
+you Choose, for good: the Skull lever saves Nuhmudira (you die and lose 5%), the other one damns her
+
+@@ Ghost Hunter Quest
+talk Sharia Blackmist
+you By the pit at 64.4S 45.1W: use the Crystal of Spectral Blood every few steps, and where it says a spirit is close, the Skull of One Thousand Torments, until you have 3 Spectral Hearts
+give Spectral Heart > Sharia Blackmist
+
+@@ Glacial Golem Margrave Kill Task
+talk Aun Maerirea
+task Glacial Golem Margrave x5 #5743
+talk Aun Maerirea
+
+@@ Greater Olthoi Armor
+collect Brood Matron Elder Tail x1 from Olthoi Elder Brood Matron #584B
+collect Brood Matron Elder Tarsus x1 from Olthoi Elder Brood Matron #584B
+collect Brood Matron Elder Tibia x1 from Olthoi Elder Brood Matron #584B
+collect Brood Queen Elder Carapace x1 from Olthoi Brood Queen Elder #584B
+collect Brood Queen Elder Claw x1 from Olthoi Brood Queen Elder #584B
+collect Brood Queen Elder Crest x1 from Olthoi Brood Queen Elder #584B
+collect Brood Queen Elder Femur x1 from Olthoi Brood Queen Elder #584B
+collect Brood Queen Elder Head x1 from Olthoi Brood Queen Elder #584B
+collect Brood Queen Elder Metathorax x1 from Olthoi Brood Queen Elder #584B
+give Brood Matron Elder Tail > Olthoi Hunter
+give Brood Matron Elder Tarsus > Olthoi Hunter
+give Brood Matron Elder Tibia > Olthoi Hunter
+give Brood Queen Elder Carapace > Olthoi Hunter
+give Brood Queen Elder Claw > Olthoi Hunter
+give Brood Queen Elder Crest > Olthoi Hunter
+give Brood Queen Elder Femur > Olthoi Hunter
+give Brood Queen Elder Head > Olthoi Hunter
+give Brood Queen Elder Metathorax > Olthoi Hunter
+
+@@ Lesser Olthoi Armor
+collect Brood Matron Nymph Tail x1 from Olthoi Brood Matron Nymph #5772
+collect Brood Matron Nymph Tarsus x1 from Olthoi Brood Matron Nymph #5772
+collect Brood Matron Nymph Tibia x1 from Olthoi Brood Matron Nymph #5772
+collect Brood Queen Nymph Carapace x1 from Olthoi Brood Queen Nymph #5772
+collect Brood Queen Nymph Claw x1 from Olthoi Brood Queen Nymph #5772
+collect Brood Queen Nymph Crest x1 from Olthoi Brood Queen Nymph #5772
+collect Brood Queen Nymph Femur x1 from Olthoi Brood Queen Nymph #5772
+collect Brood Queen Nymph Head x1 from Olthoi Brood Queen Nymph #5772
+collect Brood Queen Nymph Metathorax x1 from Olthoi Brood Queen Nymph #5772
+give Brood Matron Nymph Tail > Olthoi Hunter
+give Brood Matron Nymph Tarsus > Olthoi Hunter
+give Brood Matron Nymph Tibia > Olthoi Hunter
+give Brood Queen Nymph Carapace > Olthoi Hunter
+give Brood Queen Nymph Claw > Olthoi Hunter
+give Brood Queen Nymph Crest > Olthoi Hunter
+give Brood Queen Nymph Femur > Olthoi Hunter
+give Brood Queen Nymph Head > Olthoi Hunter
+give Brood Queen Nymph Metathorax > Olthoi Hunter
+
+@@ Green Mire Grave Quest
+talk Hiro Ishigame
+collect Key x1 from Drudge Slave Keyholder
+collect Key x1 from Braggart Mosswart
+collect Key x1 from Ravenous Mosswart
+useon Key > Chest @ LOCK 01E5 chestgreenmire 102.5
+loot Green Mire Yari from Chest
+useon Key > Door @ LOCK 01E5 greenmireprison
+useon Key > Chest @ LOCK 01E5 chestgreenmire 20.2
+loot Key from Chest
+useon Key > Door @ LOCK 01E5 keygreenmireresist58
+collect Key x1 from Mosswart Overchief
+useon Key > Chest @ LOCK 01E5 chestgreenmire4
+loot Green Mire Yoroi Cuirass from Chest
+give Green Mire Yari > Hiro Ishigame
+give Green Mire Yoroi Cuirass > Hiro Ishigame
+
+@@ Gurog Present Raids
+you During the festival only: go to the town the server names and fight off the raid before the present is destroyed
+talk Holiday Present
+
+@@ Halls of Knorr
+have Trade Note (100,000)
+give Trade Note (100,000) > Olcris, Nuhmudira's Student
+useitem Knorr Portal Gem
+you Give the Guardian the Book, then in the next room the Mead, then the Kite Shield
+talk Arikas, Warden of Knorr
+pickup Key to the Defender Cache
+pickup Key to the Elder Cache
+pickup Key to the Sentinel Cache
+useon Key to the Elder Cache > Chest of the Elders
+loot Crescent Moons from Chest of the Elders
+useon Key to the Sentinel Cache > Chest of the Sentinels
+loot Scepter of Thunderous Might from Chest of the Sentinels
+useon Key to the Defender Cache > Chest of the Defender
+loot Runic Helm of Knorr from Chest of the Defender
+
+@@ Harvesting the Bulb of Harvests
+talk Adrenkus
+talk Sanctum Guardian Spirit #3150
+you Jump up the platforms to the Enchanted Seedling at the top and take it (about 600 Jump), then take the hallway on
+pickup Bloodroot Vine
+talk Bulb of Harvests
+give Seed of Essence > Adrenkus
+
+@@ Hidden Presents
+each talk Gift Box
+
+@@ Hunt for Hea Tuperea
+collect Crop End x1 from Hea Tuperea #18B9
+loot Crop Handle from Hea Tuperea
+combine Crop End > Crop Handle
+
+@@ Isparian Weapons Quest
+talk Alaine the Apprentice
+pickup Enchanted Decanter
+you In the Fathomless Chasm (36.9S 63.4E), fill the decanter at the pool at the end of the sub-dungeon for your level
+you With an alchemist: the full decanter and Diamond Powder make Thick Diamond Oil; that on a Quality Pyreal Ingot makes the infused ingot; then the New Glyph of your weapon from Silencia the Archmage on that
+you Give the glyphed ingot to Silencia's Magma Golem
+
+@@ Ithaenc Quiddity Ingot Purification
+have Quiddity Ingot
+give Quiddity Ingot > Well of Blood #00A9
+
+@@ Jester's Cards
+you Collect one suit, Ace to King, of Eyes or of Hands: undead in the Graveyard drop them, and the quests Jester Released and Jester's Lost Marbles give them
+you Put them together in order from the Ace up until it's a whole deck
+talk Jester #482E
+
+@@ Killing Bosh Bosh
+talk Kuuru
+kill Bosh Bosh
+try loot Greater Unstable Bosh Bosh Slayer Token from Bosh Bosh
+try loot Unstable Bosh Bosh Slayer Token from Bosh Bosh
+give Unstable Bosh Bosh Slayer Token > Kuuru
+
+@@ Knight Test
+talk @giver
+pickup Leatherbound Journal
+you Give the Leatherbound Journal to the Inspector of Knights in your stronghold, then talk to the Promotions Officer in its south wing
+
+@@ Loyalty Reset Quest / Ordina Rossu Morta
+talk Lydda
+collect Inner Burial Chamber Portal Sending Gem x1 from Ruschk Crypt Guardian
+useitem Inner Burial Chamber Portal Sending Gem
+collect Ruschk Funerary Fetish x1 from Ruschk Grave Keeper
+give Ruschk Funerary Fetish > Lydda
+
+@@ Loyalty Reset Quest / Whispering Blade
+talk Giordonni
+collect Aste Soul Renderer's Key x1 from Aste Soul Renderer
+useon Aste Soul Renderer's Key > Aste Soul Renderer's Chest
+loot Umbral Crucible Top from Aste Soul Renderer's Chest
+collect Essa Soul Renderer's Key x1 from Essa Soul Renderer
+useon Essa Soul Renderer's Key > Essa Soul Renderer's Chest
+loot Umbral Crucible Base from Essa Soul Renderer's Chest
+combine Umbral Crucible Top > Umbral Crucible Base
+give Umbral Crucible > Giordonni
+
+@@ Machinist's Gloves Quest
+talk Kaywin #8804
+try pickup Alloy Device
+try pickup Alloy Apparatus
+try pickup Alloy Instrument
+try pickup Alloy Tool
+try pickup Alloy Contraption
+try pickup Alloy Implement
+try pickup Alloy Utensil
+try pickup Alloy Mechanism
+try pickup Alloy Cogwheel
+try pickup Alloy Contrivance
+try pickup Alloy Sprocket
+try pickup Alloy Cylinder
+try pickup Alloy Dynamo
+try pickup Alloy Piston
+try pickup Alloy Fan
+try pickup Alloy Pinion
+try pickup Alloy Engine
+try pickup Alloy Motor
+try pickup Alloy Generator
+try pickup Alloy Turbine
+GIVEALL Alloy > Kaywin #8804
+
+@@ Mana-Infused Jungle Flower Collector
+talk @giver
+you Pick up 20 Mana-Infused Jungle Flowers from the ground on Freebooter Isle
+give Mana-Infused Jungle Flower x20 > @giver
+
+@@ Marauder's Lair Quest
+talk Grand Mother
+collect Marauder's Jaw x1 from Marauder
+give Marauder's Jaw > Grand Mother
+
+@@ Mausoleum of Anger Quest
+talk Gatekeeper of Anger
+talk Pillar of Anger
+talk Effigy of Anger
+
+@@ Mausoleum of Bitterness Quest
+talk Gatekeeper of Bitterness
+talk Pillar of Bitterness
+talk Effigy of Bitterness
+
+@@ Mausoleum of Cruelty Quest
+talk Gatekeeper of Cruelty
+talk Pillar of Cruelty
+talk Effigy of Cruelty
+
+@@ Mausoleum of Slaughter Quest
+talk Gatekeeper of Slaughter
+talk Pillar of Slaughter #0027
+talk Effigy of Slaughter
+
+@@ Glenden Wood Crafters
+collect Rust Gromnie Tooth x3 from Rust Gromnie
+you Make Rust Gromnie Tooth Paste (Mortar and Pestle, Alchemy), a Tooth Brush (Carving Knife, Cooking) and a Tooth Pick (Whittling Knife, Fletching)
+try give Rust Gromnie Tooth Paste > Tiffany Comfore
+try give Rust Gromnie Tooth Brush > Copper Vanurp
+try give Rust Gromnie Tooth Pick > Wils Morrem
+
+@@ Liberation of Uziz
+collect Door Key x1 from Simulacrum Shifter
+useon Door Key > Door @ BY Simulacrum Shifter
+you Jump the pit beyond the door and go on to the townsfolk
+talk Virindi Delegate #5867
+
+@@ Miyako's Moonstone Quest
+pickup Reflections of a Portal
+give Reflections of a Portal > Miyako Nujou-Wah
+
+@@ Monthly Explorer Society Quests
+talk Ansar El-Kerdany
+talk Esmond Fielding
+talk Niccolo De Luca
+you Do the quest each of them named, then come back to them
+talk Ansar El-Kerdany
+talk Esmond Fielding
+talk Niccolo De Luca
+
+@@ Monthly Game Hunter
+talk Rand, Game Hunter
+you Kill ten of each creature Rand named (/myquests shows the counts)
+talk Rand, Game Hunter
+
+@@ Nyr'leha Moarsman Kill Task
+talk Kagami
+task Moarsman x20 @ 92.5S 52.5W
+talk Kagami
+
+@@ Nyr'leha Sclavus Kill Task
+talk Bayani
+task Sclavus x20 @ 92.5S 52.5W
+talk Bayani
+
+@@ Ornate Tumerok Breastplate and Horned Lugian Helm
+collect Horned Lugian Helm x1 from General Fostok
+collect Ornate Tumerok Breastplate x1 from War Chief Amanua
+
+@@ Oubliette Quest
+collect Oubliette x1 from Virindi Consul
+useitem Oubliette
+portal Oubliette
+collect Gibbering Claw x1 from The Gibbering
+
+@@ Package Delivery / First list
+talk Raymond
+give Undelivered Package > Marcia
+give Undelivered Package > Joanne
+give Undelivered Package > Kim
+give Undelivered Package > Jenny
+talk Raymond
+
+@@ Package Delivery / Second list
+talk Raymond
+give Undelivered Package > Jan
+give Undelivered Package > Natalie
+give Undelivered Package > Michelle
+give Undelivered Package > Chrissy
+talk Raymond
+
+@@ Package Delivery / Third list
+talk Raymond
+give Undelivered Package > Cindy
+give Undelivered Package > Blair
+give Undelivered Package > Stephanie
+give Undelivered Package > Janet
+talk Raymond
+
+@@ Pages of Salt and Ash
+talk Hassha
+talk Black Book of Salt and Ash
+
+@@ Palm Fort / Celestial Hand
+talk Fort Commander #400C
+sweep Moarsman Attacker/Sclavus Attacker @ BY Fort Commander #400C
+talk Fort Commander #400C
+
+@@ Palm Fort / Eldrytch Web
+talk Fort Commander #3C0D
+sweep Moarsman Attacker/Sclavus Attacker @ BY Fort Commander #3C0D
+talk Fort Commander #3C0D
+
+@@ Palm Fort / Radiant Blood
+talk Fort Commander #3E0A
+sweep Moarsman Attacker/Sclavus Attacker @ BY Fort Commander #3E0A
+talk Fort Commander #3E0A
+
+@@ Preparation for the Ritus
+talk Representative of the Singularity
+talk Magically Sealed Dais
+talk Living Tome
+
+@@ Rat Catcher
+talk Lo Raen
+you Finish the seven kill tasks on Lo Raen's list: Blood Shreth, Polardillo, Dire Mattekar, Littoral Siraluun, Olthoi Nettler, Olthoi Nymph, Olthoi Drone
+talk Lo Raen
+collect Rat King's Tail x1 from Rat King
+give Rat King's Tail > Lo Raen
+
+@@ Renegade Living Weapons
+collect Vault Key x1 from Renegade Elite Trooper
+useon Vault Key > Tumerok Vault #00CC
+loot Ritual Spear from Tumerok Vault #00CC
+useon Ritual Spear > Living Vault #00CC
+loot Nutrient Oil Soaked Totem from Living Vault #00CC
+
+@@ Rescue Fiona Woron
+go 65.8S 77.2E
+you In the Thug Hideout: use the Strange Stone at the dead-end wall past the throne room, kill every thug by the cages, then make the Black Potion (bottles A+C, then C+D, in the mixing bowl; both into a cooking vat), pick Fiona's lock (350) and give it to her
+talk Fiona Woron #7E04
+
+@@ Researching the Lost Rituals / Lady Dan'eel Trianna (Alb'arean Ore)
+talk Lady Dan'eel Trianna
+each pickup Alb'arean Ore *10
+give Alb'arean Ore x10 > Lady Dan'eel Trianna
+
+@@ Researching the Lost Rituals / Lady Sherath Trianna (Bloodroot Vines)
+talk Lady Sherath Trianna
+each pickup Bloodroot Vine *10
+give Bloodroot Vine x10 > Lady Sherath Trianna
+
+@@ Researching the Lost Rituals / Lady Kiara Trianna (Rez'arean Ore)
+talk Lady Kiara Trianna
+you Gather 10 Rez'arean Ore in the Direlands Gear Knight area (about 10.4S 75.2W)
+give Rez'arean Ore x10 > Lady Kiara Trianna
+
+@@ Researching the Lost Rituals / Lady Mashal Trianna (Desert Flowers)
+talk Lady Mashal Trianna
+each pickup Desert Flower *10
+give Desert Flower x10 > Lady Mashal Trianna
+
+@@ Rossu Morta Chapterhouse Access
+talk Melaverre
+give Elder Spirits Seal Fragment > Broken Seal of the Elder Spirits
+collect Shonossoar Fragment x1 from Shonossoar the Song-Keeper
+collect Koihoatai Fragment x1 from Kaihoatai the Monitor
+collect Parfarrail Fragment x1 from Parfarrail the Seer
+combine Shonossoar Fragment > Koihoatai Fragment
+combine Partial Elder Spirits Tablet > Parfarrail Fragment
+give Elder Spirits Tablet > Melaverre
+
+@@ Rynthid Foundry Quest
+talk Ilte Krongal
+each give Tainted Aetherium Oil x1 > Aetherium Ore
+try kill Rynthid Taskmaster #5876
+try talk Pile of Spare Parts
+talk Ilte Krongal
+
+@@ Rynthid Training
+talk Rynthid Assessment Crystal #2C31
+you Go through the five tests, each to its coloured portal, and note the colours in order; then pull the levers of those colours in the same order
+talk Rynthid Assessment Crystal #5953
+
+@@ Sanguinary Aegis Quest
+talk Leandra
+kill Extas Raider #02E7
+loot Lugian Pick Axe from Extas Raider #02E7
+useon Lugian Pick Axe > Deposit of High-Grade Chorizite Ore
+give Chunk of High-Grade Chorizite > Feruza ibn Salaq
+give Refined High-Grade Chorizite > Leandra
+pickup Deteriorated Aegis
+combine Chorizite Formula > Deteriorated Aegis
+
+@@ Save Karul
+talk Lieutenant Roothe
+kill Clay Golem Kachi
+kill Bronze Golem Kachi @ BY Clay Golem Kachi
+kill Iron Golem Kachi @ BY Clay Golem Kachi
+talk Lieutenant Karul
+
+@@ Shackles of Obedience Quest
+kill Rift @ 8.0N 50.4E
+collect Shackles of Obedience x1 from Dirrich, the Warden
+give Shackles of Obedience > Josef
+
+@@ Shade Iron
+talk Mekhmet
+collect Shade Iron Ore Hammer x1 from Viamontian Ore Collector
+useon Shade Iron Ore Hammer > Shade Iron Ore Deposit
+give Shade Iron Ore Sample > Mekhmet
+
+@@ Shadow Statues
+you In the Valley of Death, use each Shadowy Statue of the Hopeslayer you find and kill what comes, until you have 3 Small Shadow Statues of the Hopeslayer
+give Small Shadow Statue of the Hopeslayer > Riordin Nightbane
+
+@@ Shield of Isin Dule Quest
+kill Lieutenant Beraxis
+kill Lieutenant Yezusthule
+kill Lieutenant Shenza
+kill Captain Faalx
+try portal Spire's Head
+collect Boney Lump of Flesh x1 from Shadow Cyst #0B0C
+useon Boney Lump of Flesh > Fleshy Trove
+loot Shield of Isin Dule from Fleshy Trove
+
+@@ Shivering Stone Quest / Major stone
+pickup Major Shivering Stone
+
+@@ Shivering Stone Quest / Minor stone
+pickup Minor Shivering Stone
+
+@@ Smoldering Stone Quest / Major stone
+pickup Major Smoldering Stone
+
+@@ Smoldering Stone Quest / Minor stone
+pickup Minor Smoldering Stone
+
+@@ Sparking Stone Quest / Major stone
+pickup Major Sparking Stone
+
+@@ Sparking Stone Quest / Minor stone
+pickup Minor Sparking Stone
+
+@@ Stinging Stone Quest / Major stone
+pickup Major Stinging Stone
+
+@@ Stinging Stone Quest / Minor stone
+pickup Minor Stinging Stone
+
+@@ Shroud of Emotion
+talk Rinne Gorber
+portal Spirited Halls
+collect Shroud of Bloodlust x1 from Apparition of Bloodlust
+collect Shroud of Apathy x1 from Apparition of Apathy
+collect Shroud of Envy x1 from Apparition of Envy
+collect Shroud of Spite x1 from Apparition of Spite
+give Shroud of Bloodlust > Ruby Annex
+give Shroud of Spite > Amethyst Annex
+give Shroud of Envy > Jade Annex
+give Shroud of Apathy > Sapphire Annex
+give Spirit Crystal > Rinne Gorber
+
+@@ Singularity Recall
+collect Asylum Chest Key x1 from The Gatekeeper #6045
+useon Asylum Chest Key > Asylum Chest
+loot Asylum Key from Asylum Chest
+portal Caul Athenaeum
+collect Athenaeum Key x1 from The Sage
+portal Caul Sanitorium
+you Of the portals here, all named Caul Sanitorium, only one leads on: the second on the left, off the long straight hallway
+collect Asylum Chest Key x1 from The Auditor
+loot Key from The Auditor
+useon Asylum Chest Key > Sanatorium Chest
+loot Recall to the Singularity Caul from Sanatorium Chest
+
+@@ Snowman Village
+kill Scold #6448
+kill Scold Chunk #6448
+collect Scold's Heart x1 from Scold Lump #6448
+give Scold's Heart > The Mayor
+
+@@ Son of Pooky Quest
+collect Son of Pooky's Den x1 from White Rabbit #1246
+useitem Son of Pooky's Den
+collect Rabbit Hutch Key x1 from Son of Pooky
+useon Rabbit Hutch Key > Rabbit Hutch
+
+@@ Staff of the Nomads Quest
+pickup Splintered Staff #3B42
+pickup Splintered Staff #019B
+combine Splintered Staff > Splintered Staff
+
+@@ Swamp Temple Quest
+pickup Carved Key #BD61
+collect Skull-shaped key x1 from Mosswart Shaman #01A2
+pickup Grotesquely Carved Key #01A2
+portal Swamp Temple
+you With the Grotesquely Carved Key open the locked door east of the drop and go down; the chests are in the last rooms
+
+@@ Bronze Statue Weapons
+kill Bronze Statue of a Drudge
+you Loot the bronze weapons, and take them to an Arcanum Researcher
+give Bronze Dagger > Arcanum Researcher
+
+@@ Sword of Lost Hope Quest
+have Dark Crucible
+give Dark Crucible > Chosen of Asheron #BC9C
+useitem Sepulcher of the Hopeslayer Portal Gem
+kill A Shadow of Black Ferah #02B0
+pickup Blood of the Hopeslayer
+combine Blood of the Hopeslayer > Sword of Lost Light
+
+@@ Sylsfear Quest
+you Buy the Zalphoos' Key from Zalphoos the Shopkeeper (19.3N 17.6E), or have Lockpick
+collect Worn Key x1 from Banderling Captain #01D6
+collect Laboratory Key x1 from Revenant Antiquary
+useon Laboratory Key > Laboratory Supply Chest
+
+@@ Tainted Ley Line Nodes / Linvak (64.8S 59.3E)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Dire Ursuin @ 64.8S 59.3E
+give Blighted Mana Crystal x10 > Node Golem @ 64.8S 59.3E
+
+@@ Tainted Ley Line Nodes / A'mun (38.2S 12.0E)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Sotiris Hollow Minion @ 38.2S 12.0E
+give Blighted Mana Crystal x10 > Node Golem @ 38.2S 12.0E
+
+@@ Tainted Ley Line Nodes / Halaetan (93.8N 67.4W)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Hoary Armoredillo @ 93.8N 67.4W
+give Blighted Mana Crystal x10 > Node Golem @ 93.8N 67.4W
+
+@@ Tainted Ley Line Nodes / Esper (62.0N 18.0E)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Oak Golem @ 62.0N 18.0E
+give Blighted Mana Crystal x10 > Node Golem @ 62.0N 18.0E
+
+@@ Tainted Ley Line Nodes / Aerlinthe (84.1N 44.1E)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Pyreal Golem @ 84.1N 44.1E
+give Blighted Mana Crystal x10 > Node Golem @ 84.1N 44.1E
+
+@@ Tainted Ley Line Nodes / Obsidian (68.0S 62.2W)
+talk Laedron the Geomancer
+collect Blighted Mana Crystal x10 from Blighted Bane Grievver @ 68.0S 62.2W
+give Blighted Mana Crystal x10 > Node Golem @ 68.0S 62.2W
+
+@@ Tanada Hunting Parties
+you Around Kara, or by Glystaene Cottages in the north: kill Acolytes of Breath, Wind or Storms until one of their Masters comes, and loot its Tanada Clan Master's Medallion
+give Tanada Clan Master's Medallion > Sayuji Jina
+
+@@ Tanada Intercept
+talk Kinchou
+kill Tanada Nanjou Jogensha
+loot Coded Tanada Scroll from Tanada Nanjou Jogensha
+try loot Legendary Key from Tanada Nanjou Jogensha
+give Coded Tanada Scroll > Kinchou
+
+@@ Tanada Temple of Black Water Quest
+talk Pau Yajin
+collect Black Water Key x1 from Black Water Gatekeeper
+useon Black Water Key > Black Water Threshold
+collect Jade Medallion of the Depths x1 from Master of the Depths
+give Jade Medallion of the Depths > Pau Yajin
+talk Shrine of Black Water
+collect Mask of the Watcher of Black Water x1 from Watcher of the Black Water
+loot Black Water Watcher's Shard from Watcher of the Black Water
+give Mask of the Watcher of Black Water > Pau Yajin
+give Black Water Watcher's Shard > Diyas al-Yat
+
+@@ The Archivist Quest
+talk Ennio di Cinghalle
+collect Virindi Message Shard x1 from The Archivist
+give Virindi Message Shard > Diyas al-Yat
+give Observations: Harraag > Ennio di Cinghalle
+
+@@ The Callous Heart Quest (High)
+talk Kai Mallan, Sho Enchanter
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter
+useitem Portal Gem to the Callous Heart
+pickup A Bright Silver Key
+you Take the 45+ portal
+useon A Bright Silver Key > Locked Rewards Chest
+loot Encrusted Bloodstone Jewel from Locked Rewards Chest
+
+@@ The Callous Heart Quest (Medium)
+talk Kai Mallan, Sho Enchanter
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter
+useitem Portal Gem to the Callous Heart
+pickup A Bright Silver Key
+you Take the 30+ portal
+useon A Bright Silver Key > Locked Rewards Chest
+loot Encrusted Bloodstone Jewel from Locked Rewards Chest
+
+@@ The Callous Heart Quest (Low)
+talk Kai Mallan, Sho Enchanter
+give Kai's Reward Gem > Kai Mallan, Sho Enchanter
+useitem Portal Gem to the Callous Heart
+pickup A Bright Silver Key
+you Take the 15+ portal
+useon A Bright Silver Key > Locked Rewards Chest
+loot Encrusted Bloodstone Jewel from Locked Rewards Chest
+
+@@ The Crystal Sword of the A'nekshay
+talk Ancient Portal #8865
+collect Mu-Miyah Sacrificial Dagger x20 from Mu-miyah #5754
+talk Altar of the White Crystal
+give Sword of the White Crystal > Bemeth the Gatherer
+
+@@ The Forbidden Catacombs
+you Player Killers only. Have a Shadow Fragment or a Pyreal Bar
+give Pyreal Bar > Guardian of the Forbidden
+collect Forbidden Key x1 from Gotrok Juggernaut #604B
+useon Forbidden Key > Forbidden Chest
+
+@@ The Temple of Izji Qo
+go 12.8S 58.9W
+you Jump into the pit and use the Guardian Statue, then the statue for your level: left 100+, middle 80 to 99, right 60 to 79
+you Use the statue at the end of the trials, then the one past the stone heads, and take your scroll from a dais
+
+@@ The Temple of Kivik Lir
+go 38.1S 47.3W
+talk Odd Looking Vine #444F
+pickup Fragment of Charred Wood
+pickup Fragment of Solidified Blood
+combine Fragment of Charred Wood > Fragment of Solidified Blood
+give Emblem of Blackened Blood > Guardian #0272
+you With your fellowship, and not by talking to the Watcher of the Dead: use the four eyes once each, quickly, then the Strange Device; one of you does the three trials in 15 minutes
+kill Plocagruuk
+talk Sarcophagus of High Matriarch, Kivik Lir
+
+@@ The Temple of Liazk Itzi
+go 40.7S 11.8E
+talk Odd Looking Vine #8E4C
+you In a fellowship, even alone. Give the statue a Dragonsblood, then use the statue for your level: northwest 40 to 59, southwest 60 to 79, northeast 80 to 99, southeast 100+
+you Use the statue at the end, go past the Slithis to the next statue, then use the three eyes fast and the Strange Device
+talk Sarcophagus of High Matriarch, Liazk Itzi
+
+@@ Thrungus Hovels
+talk Portal Guardian #33D9
+pickup Stolen Necklace
+pickup Stolen Platter
+pickup Stolen Ring
+pickup Stolen Brew Kettle
+pickup Stolen Amulet
+pickup Stolen Ewer
+pickup Stolen Bracelet
+pickup Stolen Frying Pan
+give Stolen Necklace > Portal Guardian #33D9
+give Stolen Platter > Portal Guardian #33D9
+give Stolen Ring > Portal Guardian #33D9
+give Stolen Brew Kettle > Portal Guardian #33D9
+give Stolen Amulet > Portal Guardian #33D9
+give Stolen Ewer > Portal Guardian #33D9
+give Stolen Bracelet > Portal Guardian #33D9
+give Stolen Frying Pan > Portal Guardian #33D9
+
+@@ Town Founder
+talk Aun Teverea
+talk Caelis Renning
+talk Kreavon
+you Give them 100 bags of salvage between them, full or not: cloth and leather to Aun Teverea, metal and wood to Caelis Renning, gems to Kreavon
+
+@@ Trothyr's Rest Quest
+you Buy Trothyr's Rest Key from Ringoshu the Apple Seller (13.6N 50.7E), or have Lockpick 125
+pickup Trothyr's Shield
+pickup Trothyr's War Hammer
+
+@@ Virindi Scalpel Quest
+collect Habitat Portal Gem x1 from Virindi Collector @ 43.3N 82.5W
+useitem Habitat Portal Gem
+you Kill the Virindi Observers in the main room until a portal up appears and take it; pick a Habitat Cache (350 Lockpick or more)
+loot Glittering Blade from Habitat Cache
+loot Flimsy Hilt from Habitat Cache
+combine Glittering Blade > Flimsy Hilt
+
+@@ Virindi Spells Quest
+collect Esard's Life Magic Scroll x1 from Esard the Legate
+collect Geraux's Life Magic Scroll x1 from Geraux the Legate
+collect Nelamar's War Magic Scroll x1 from Nelamar the Legate
+give Esard's Life Magic Scroll > Diyas al-Yat
+give Geraux's Life Magic Scroll > Diyas al-Yat
+give Nelamar's War Magic Scroll > Diyas al-Yat
+
+@@ Whispering Blade Chapterhouse Access
+talk Harkwull the Discreet
+collect Ring of the Summoning Adepts x1 from Summoning Chamber Adept
+you Wear the Ring of the Summoning Adepts
+collect Untranslated Bound Falatacot Fragment x1 from Bound Falatacot
+give Untranslated Bound Falatacot Fragment > Harkwull the Discreet
+
+@@ Withered Weapons
+collect Wretched Crossbow x1 from Withered Raider Prefect #1C1A
+collect Barren Bow x1 from Withered Banderling Hierophant #1A13
+collect Lifeless Knuckles x1 from Withered Banderling Hierophant #1A1E
+collect Soulless Staff x1 from Withered Revered Tumerok Shaman #2111
+collect Anemic Atlatl x1 from Withered Raider Prefect #0017
+collect Insensate Axe x1 from Withered Revered Tumerok Shaman #0016
+collect Sterile Sword x1 from Withered Drudge Seraph #0015
+
+@@ Zombie Butler Quest
+you Use Old Gravestones on the land and kill the Old Zombies that rise, until you have 2 Fresh Zombie Arms, 2 Legs, a Head and a Torso
+give Fresh Zombie Arm > Ungrim the Unpleasant Smelling
+give Fresh Zombie Arm > Ungrim the Unpleasant Smelling
+give Fresh Zombie Leg > Ungrim the Unpleasant Smelling
+give Fresh Zombie Leg > Ungrim the Unpleasant Smelling
+give Fresh Zombie Head > Ungrim the Unpleasant Smelling
+give Fresh Zombie Torso > Ungrim the Unpleasant Smelling
+you Use a Mnemosyne on the Inanimate Zombie Butler: tiny, small or large, the larger the cleverer
+
+@@ Undead Mechanic Quest
+talk Undead Mechanic
+try pickup Alloy Device
+try pickup Alloy Apparatus
+try pickup Alloy Instrument
+try pickup Alloy Tool
+try pickup Alloy Contraption
+try pickup Alloy Implement
+try pickup Alloy Utensil
+try pickup Alloy Mechanism
+try pickup Alloy Cogwheel
+try pickup Alloy Contrivance
+try pickup Alloy Sprocket
+try pickup Alloy Cylinder
+try pickup Alloy Dynamo
+try pickup Alloy Piston
+try pickup Alloy Fan
+try pickup Alloy Pinion
+try pickup Alloy Engine
+try pickup Alloy Motor
+try pickup Alloy Generator
+try pickup Alloy Turbine
+GIVEALL Alloy > Undead Mechanic
+
+# What follows replaces steps mkchains worked out that stop short of, or go past, what the write-up says. "@@< Title": before its
+# own steps; "@@> Title": after them.
+
+@@< Apostate Excavation Investigation
+talk Felizio Calmasi
+collect Apostate Excavation Laboratory Key x1 from Apostate Excavation Foreman
+
+@@ Bandit Shield Quest
+collect Key x1 from Giant White Rat #01E2
+useon Key > Chest @ LOCK 01E2 keybanditprison 57.0
+loot Key from Chest
+useon Key > Chest @ LOCK 01E2 keybanditprison2 53.5
+loot Key from Chest
+useon Key > Chest @ LOCK 01E2 keybanditprison3 126.4
+loot Silver Key from Chest
+useon Silver Key > Large Chest #01E2
+loot Bandit Shield from Large Chest #01E2
+
+@@ Baron's Amulet of Life Giving Quest
+collect Small Rusted Key x1 from Banderling Raider Guardian
+collect Cell Key x1 from Heavy Drudge Prowler
+collect Scratched Key x1 from Undead Curator #01AE
+useon Scratched Key > Chest @ IN Treasure Chest Key #01AE
+loot Treasure Chest Key from Chest @ IN Treasure Chest Key #01AE
+loot The Baron's Key from Chest @ IN Treasure Chest Key #01AE
+useon Treasure Chest Key > Treasure Chest #01AE
+loot Baron's Amulet of Life Giving from Treasure Chest #01AE
+
+@@> Blackmire Lore
+try collect Etched Fleshy Journal x1 from Burun Ruuk #BB64
+try give Etched Fleshy Journal > Translator Aun Laokhe
+try collect Marked Fleshy Journal x1 from Burun Ruuk #BB64
+try give Marked Fleshy Journal > Translator Aun Laokhe
+try collect Scarred Fleshy Journal x1 from Burun Ruuk #BB64
+try give Scarred Fleshy Journal > Translator Aun Laokhe
+try collect Foul-Smelling Hide x1 from Burun Ruuk #BB64
+try give Foul-Smelling Hide > Translator Aun Laokhe
+try collect Smelly Hide x1 from Burun Ruuk #BB64
+try give Smelly Hide > Translator Aun Laokhe
+
+@@ Burun History
+talk Ydnew
+pickup Blueprints for a Burun Fortress
+each pickup Report to Niarltah
+
+@@ Carved Gemstone Lockpicks Quest
+talk Royal Guard Gabrielle
+pickup Map to Burun Lair
+pickup Campfire
+pickup Carved Bone Key
+useon Carved Bone Key > Burun Mud-packed Chest
+loot Carved Gemstone Lockpicks from Burun Mud-packed Chest
+
+@@ Dark Towers
+collect Dark Towers x1 from Shadow Spectre #594B
+useitem Dark Towers
+kill Shadow Phantom Leader
+kill Shadow Nightmare Leader
+collect Shadow Stone Necklace x1 from Consumed Wraith #1F2A
+
+@@> Disturbance in the Ley Lines
+give Rytheran's Mnemosyne > Lacarra Avanthi
+
+@@ Drudge Present Raids
+you During the festival only: go to the town the server names and kill the Drudge Pilferers before they reach the presents
+talk Holiday Present
+
+@@< Glenden Wood Dungeon Quest
+collect Key x1 from Drudge Hoarder
+collect Key x1 from Banderling Bloodblade
+collect Key x1 from Large Silver Rat
+
+@@> Messenger's Collar Quest
+you Wear the Messenger's Collar
+pickup Falatacot Tome #0087
+give Falatacot Tome > Fanzen San the Translator
+
+@@ Mountain Sewer Quest
+pickup Inscribed Purple Gem
+pickup Ancient Arbalest
+give Inscribed Purple Gem > Bretself the Translator
+
+@@< Radiant Mana Infusion Quest
+collect Reinforced Door Key x1 from Sclavus Acolyte of T'thuun #C4F2
+
+@@< Resting Place Quest
+collect Resting Place x1 from Phantasm
+useitem Resting Place
+
+@@ Sezzherei's Lair Quest
+collect Sezzherei's Lair x1 from Fallen @ 31.60S 65.60W
+useitem Sezzherei's Lair
+collect Sezzherei Slayer Token x1 from Sezzherei
+loot Salvager's Helm from Sezzherei
+give Sezzherei Slayer Token > Agent of the Arcanum
+
+@@ Simulacra Infiltrators
+collect Northern Infiltrator Message Shard x1 from Northern Infiltrator Master
+loot Shield of the Simulacra from Northern Infiltrator Master
+give Northern Infiltrator Message Shard > Diyas al-Yat
+collect Southern Infiltrator Message Shard x1 from Southern Infiltrator Master
+loot Helm of the Simulacra from Southern Infiltrator Master
+give Southern Infiltrator Message Shard > Diyas al-Yat
+collect Asteliary Crafter's Message Shard x1 from The Crafter
+loot Asteliary Orb from The Crafter
+try loot Asteliary Gem from The Crafter
+give Asteliary Crafter's Message Shard > Diyas al-Yat
+
+@@> Snow Tusker Leader Tusk Quest
+you Take the tusk to Brighteyes the Tailor in Oolutanga's Refuge, 2.2N 95.6E
+
+@@< Tanada Battle Burrows Quest
+collect Invitation to the Battle Burrows x1 from Zharalim #AC7A
+useitem Invitation to the Battle Burrows
+
+@@< The Moars (No Restriction)
+pickup Adjanite Gem
+pickup Labyrinthine Necklace
+useitem Adjanite Gem
+
+@@> Tumerok Vanguard Outposts
+collect Southern Tumerok Insignia x1 from Tumerok South Vanguard Leader
+give Northern Tumerok Insignia > Ufet, Prophet of Blades
+give Southern Tumerok Insignia > Ufet, Prophet of Blades
+
+@@ Aerbax's Prodigal Harbinger
+pickup Elemental Talisman
+talk Tunnels to the Harbinger
+give Elemental Talisman > Hollow #008C
+collect Corrupted Harbinger Blood x1 from Harbinger #00BC
+give Corrupted Harbinger Blood > Issk
+
+@@ Apostate Finale
+talk Emissary of Asheron #95D6
+portal Mysterious Portal
+collect Sparkling Apostate Shard x1 from Apostate Nexus Master #8B03
+you In the Direlands Gear Knight Dungeon (10.4S 75.2W): use the Sparkling shard at the Virindi mask on the wall; the portal leads to the next Nexus Master and its Scintillating shard; use that in the Iron Blade Warmaster's room for the third (Shimmering), and that one at the mask by the tunnel down to him
+collect Shard of the Apostate Grand Director's Broken Mask x1 from Apostate Grand Director
+give Shard of the Apostate Grand Director's Broken Mask > Emissary of Asheron #95D6
+
+@@ Asheron's Trail
+talk Shan Zhen
+talk Portal Servitor
+talk Shan Zhen
+go 52.5N 39.1E
+you Inside, take the Ancient Necklace that tells of a crown studded with emeralds: southwest pedestal, west side
+give Ancient Necklace > Portal Servitor
+talk Shan Zhen
+go 75.8N 4.3E
+you Inside, take the Ancient Ring that tells of a sword ringed in purple fire: middle pedestal, south side
+give Ancient Ring > Portal Servitor
+talk Shan Zhen
+go 58.0N 20.8W
+you Inside, take the Ancient Goblet with an alternating pattern of diamonds and engraved leaves: southeast pedestal, north side
+give Ancient Goblet > Portal Servitor
+give Asheron's Departure Journal > Shan Zhen
+
+@@ Gear Knight Construction
+collect Aetherium Power Core x10 from Invading Copper Cog Squire #2172
+give Aetherium Power Core x10 > Kaytin
+collect Aetherium Power Core x10 from Invading Copper Cog Squire #2172
+give Aetherium Power Core x10 > Master Craftsman Takahume
+try pickup Storage Box
+try give Storage Box > Kaytin
+
+@@ Gear Knight Construction (Server Quest)
+talk Master Craftsman Takahume
+collect Aetherium Power Core x10 from Invading Copper Cog Squire #2172
+give Aetherium Power Core x10 > Master Craftsman Takahume
+
+@@ Geraine's Hosts
+talk Mhoire Soldier
+collect Geraine's Tome (1) x1 from Geraine #5769
+give Geraine's Tome (1) > Mhoire Soldier
+collect Geraine's Tome (2) x1 from Geraine #576A
+give Geraine's Tome (2) > Mhoire Soldier
+collect Geraine's Tome (3) x1 from Geraine #5770
+give Geraine's Tome (3) > Mhoire Soldier
+collect Geraine's Tome (4) x1 from Geraine #576C
+give Geraine's Tome (4) > Mhoire Soldier
+collect Geraine's Tome (5) x1 from Geraine #576D
+give Geraine's Tome (5) > Mhoire Soldier
+collect Geraine's Tome (6) x1 from Geraine #576E
+give Geraine's Tome (6) > Mhoire Soldier
+collect Geraine's Tome (7) x1 from Geraine #576F
+give Geraine's Tome (7) > Mhoire Soldier
+
+@@ Glenden Wood Invaders
+talk Londigul Ellic the Armorer
+task Viamontian x20 @ 31.7N 27.9E
+talk Londigul Ellic the Armorer
+kill Blockade Guard @ 29.2N 29.3E
+kill Blockade Guard @ 31.7N 27.9E
+kill Blockade Guard @ 30.3N 25.5E
+talk Londigul Ellic the Armorer
+
+@@ Hea Totem Quest
+collect Hea Totem x1 from Hea Temenua @ 43.90N 79.90W
+talk Aun Hareltah
+give Hea Totem > Aun Hareltah
+try collect Rubble x3 from Olthoi Noble #0289
+try give Rubble > Aun Ngationa
+
+@@ Knorr Quiddity Seed Quest
+talk Emissary of Asheron #D599
+have Trade Note (100,000)
+give Trade Note (100,000) > Olcris, Nuhmudira's Student
+useitem Knorr Portal Gem
+you If the Guardians ask: the Book, then the Mead, then the Kite Shield
+talk Arikas, Warden of Knorr
+portal Collegium Planar Abstraction Conveyance
+you Pull the torch and the levers that open the bookcases, go up to the Lecture Hall and on to the Headmaster's Rooms, and use the Quiddity Seed. Destroy the four Virindi Portals, then the Cleaner
+talk Asheron #00D6
+give Empyrean Spherule > Emissary of Asheron #D599
+
+@@> Magma Golem Exarch Kill Task
+task Magma Golem Exarch x5 #5843
+talk Aun Autuorea
+
+@@ Mnemosyne Quest
+collect A Tiny Mnemosyne x1 from Skeleton Captain #0113
+collect A Small Mnemosyne x1 from Dread Mu-miyah #01D2
+collect A Large Mnemosyne x1 from Great Revenant #0117
+give A Tiny Mnemosyne > Gabal Feteh
+give A Small Mnemosyne > Gabal Feteh
+give A Large Mnemosyne > Gabal Feteh
+
+@@ Monouga Feeding Pit Quest
+talk Corporal Liao Chen
+go 9.8S 81.0W
+you Take the way for your level from the crossing (80+ south, 120+ east, 150+ north), pick up the Instructions and ring the bell
+collect Large Monouga Rib x1 from Large Imprisoned Monouga #1A73
+give Large Monouga Rib > Jarvis Hammerstone
+
+@@< Olthoi Queen Quest
+you First, with Lockpick and five people: make five Pyreal Bells (curved metal from the three hives by the dam) and have five different characters hand one each to the five ring keepers on the Marescent Plateau
+
+@@> Palenqual's Living Weapons
+you Buy the weapon you want from Aun Kerehanua at the bottom of Palenqual's Cavern (48.9N 72.5W, 10,000 pyreals), put three totems together in the order you want and that on the weapon
+
+@@ Paragon Weapons
+talk Summercrown
+you Do the challenge Summercrown gives (the first: 100 Infused Amber Shards), then come back to him; 50 in all
+talk Summercrown
+
+@@ Seed of Power
+talk Virindi Delegate
+kill Disciple of Anger
+grab Splinter of Anger @ BY Disciple of Anger
+kill Disciple of Misery
+grab Splinter of Misery @ BY Disciple of Misery
+kill Disciple of Hatred
+grab Splinter of Hatred @ BY Disciple of Hatred
+give Splinter of Anger > Virindi Delegate
+give Splinter of Misery > Virindi Delegate
+give Splinter of Hatred > Virindi Delegate
+give Focused Splinter of Anger > Rynthid Crystal Access Device
+you Work through the puzzle rooms; in the last, walk only where the lightning runs, slowly
+talk Virindi Delegate
+
+@@ Sepulcher of Nightmares
+collect Twilight Fragment x1 from Xaa Xiil
+collect Raven Fragment x1 from Greater Void Lord #0A09
+collect Iniquitous Fragment x1 from Greater Penumbral Horror #0408
+combine Twilight Fragment > Raven Fragment
+combine Combined Artifact Fragment > Iniquitous Fragment
+give Vestibule Lock > Sarkin Killcrane
+give Vestibule Lock > Nightmare Gate
+pickup Unreadable Dericost Tome
+pickup Journal of High Archon Kraest
+give Unreadable Dericost Tome > Kuyiza bint Zayi the Translator
+give Translated Dericost Tome > Sarkin Killcrane
+give Journal of High Archon Kraest > Sarkin Killcrane
+
+@@> Shadowfire Stone Quest
+have Decanter of Essence
+give Repaired Shadow Stone > Shade of Farelaith
+give Decanter of Essence > Shade of Farelaith
+combine Decanter of Essence > Repaired Stone Infuser
+combine Charged Stone Infuser > Dormant Shadowfire Stone
+
+@@< Shendolain Vestibule Quest
+collect Shendolain Key x1 from Grievver
+you With someone at the levers at the top, go down the Shendolain Vestibule and through its gate (Lockpick is needed in the Chamber)
+
+@@ Singularity Weapons Quest
+you Have a Tattered Virindi Cloak (from a group of five Mosswart Mire-Witches by the lake at Kara) and a Sturdy Iron Key
+useon Sturdy Iron Key > Chest @ IN Virindi Essence #02B4
+loot Virindi Essence from Chest @ IN Virindi Essence #02B4
+combine Virindi Essence > Tattered Virindi Cloak
+collect Torn Mosswart Shroud x1 from Gragghk
+give Torn Mosswart Shroud > Broken Virindi
+give Glowing Virindi Cloak > Broken Virindi
+you Talk to the minion of the weapon you want
+
+@@ Society Infiltration
+talk @giver
+talk Operations Specialist #8A03
+collect Supply Room Key x1 from Master Soldier #8A03
+you Unlock the supply room and use the Lantern in it
+collect Main Key x2 from Master Soldier #8A03
+pickup Well Crafted Sword
+pickup Well Crafted Wand
+pickup Well Crafted Bow
+collect Prison Key x1 from Master Soldier #8A03
+each talk Captive #8A03
+talk Smelting Vat #8A03
+kill Commander #8A03
+talk Documents #8A03
+talk Operations Specialist #8A03
+
+@@> The Legend of the Tusker Paw
+DROPLAST 2
+
+@@< Castle of Lord Mhoire Quest
+you Use the west gargoyle statue (64.6S 44.1W) for the portal to the castle
+
+@@ Virindi Servant's Amulet Quest
+pickup Fragment of the Singularity
+collect Virindi Servant's Amulet x1 from Chakron Flux Virindi Servant
+give Fragment of the Singularity > Chosen of Asheron #BC9C
+
+@@ Weakened Harbinger Quest
+you Buy a Decanter of Nullified Essence from Beldin the Gem Dealer in Old Yanshi
+give Decanter of Nullified Essence > Stone of Yanshi
+kill Reflection of the Harbinger
+pickup Reflective Shard
+collect Wood Heart x1 from Wood Golem
+give Wood Heart > Issk
+talk Tunnels to the Harbinger
+kill Harbinger #6447
+give Reflective Shard > Issk
+talk Issk
+
+@@ Assassin's Roost Quest
+collect Contact Instructions x1 from Bandit #5E4D
+you Read it at once, it's gone in 8 minutes: it says Knowledge, Sign or Bottle. Each trail's clues are in the write-up (Walkthrough button); Knowledge starts at the Open Book in Hebian-To's library, top floor
+
+@@ Crystalline Markers
+talk Jyotsana
+you From 15.8S 61.9W jump the floating platforms to the hilltop with the first Crystal (Jump 325 or more), and use it
+each talk Crystal #00C7
+each talk Crystal #8803
+each talk Crystal #8704
+talk Jyotsana
+
+@@ Deewain's Dark Cavern
+go 87.9N 9.3W
+you It's a maze, and you land anywhere in it: up and north to the big room with the pit, down to its invisible floor and through the portal; then the three Defenders, and the portal room
+pickup Energy Infused Rock
+give Energy Infused Rock > Fayza
+
+@@ Drudge Plan
+collect Torn Cloth Scrap x1 from Drudge Prowler #B89E
+give Torn Cloth Scrap > Jarvis Hammerstone
+collect Spire Chunk x1 from Drudge #BC9D
+give Spire Chunk > Jarvis Hammerstone
+
+@@ Enhancing Mucor
+talk Torgluuk, High Shaman of Kor-Gursha
+talk Ley Line #0062
+give Enhanced Mucor > Torgluuk, High Shaman of Kor-Gursha
+
+@@ Fate of Bael'Zharon / Ler Rhan's side
+talk Isin Dule #C6A9
+talk Ler Rhan
+give Message from Ler Rhan to Ter Shen > Ter Shen #575E
+each talk Gatekeeper #575E
+each talk Strange Crystal #575E
+you Give each Bael'Zharon Summoner a crystal, and defend them until the Void of Bael'Zharon is gone
+pickup Energy Scintilla
+give Energy Scintilla > Ler Rhan
+
+@@ Fate of Bael'Zharon / Isin Dule's side
+talk Isin Dule #C6A9
+talk Ler Rhan
+talk Isin Dule #C6A9
+collect Door Key x1 from Quaron
+you Open both locked doors with it, press the button behind each, and stop the summoning
+pickup Energy Scintilla
+give Energy Scintilla > Isin Dule #C6A9
+
+@@ Gear Knight Parts
+talk Nurino
+talk Ries Woron
+pickup Pile of random parts
+give Pile of random parts > Nurino
+pickup North Cloister Key Half
+pickup South Cloister Key Half
+combine North Cloister Key Half > South Cloister Key Half
+try useon Key to the Lord's Sanctum > Lord's Sanctum
+loot Strange Mana Gem from Ancient Chest #00D8
+give Strange Mana Gem > Nurino
+pickup Large Empyrean Tome
+give Large Empyrean Tome > Nurino
+
+@@ Glenden Wood Invasion (High)
+talk Captain Anrayl
+kill Portal Pillar x3 @ 27.2N 27.9E
+collect Viamont Staging Area Key x1 from Unchained Knight #005A
+kill Royal Vivimancer #005A
+talk Captive #005A
+talk Captain Anrayl
+
+@@ Glenden Wood Invasion (Mid)
+talk Captain Sovano
+kill Portal Pillar x3 @ 27.2N 27.9E
+collect Viamont Staging Area Key x1 from Unchained Knight #0059
+kill Master Vivimancer #0059
+talk Captive #0059
+talk Captain Sovano
+
+@@ Glenden Wood Invasion (Low)
+talk Captain Nyino
+kill Portal Pillar x3 @ 27.2N 27.9E
+collect Viamont Staging Area Key x1 from Unchained Knight #0058
+kill Vivimancer Adept #0058
+talk Captive #0058
+talk Captain Nyino
+
+@@ Hive Queen Assault
+talk Virindi Delegate #2CB5
+you With Lockpick 500 and lightning protection: loot five Metal Pipes and five Bars of Curved Metal from the two Galvanic Chests (45.0N 73.5W), and make five Tuning Forks
+you Five different characters hand one fork each, in this order: Aun Kahmaula, Aun Gehaua, Aun Tanaua, Aun Laiaua, Aun Aanaua
+go 49.1N 80.0W
+you Go down the hive and kill the Hive Queen; loot her carapace
+give Olthoi Hive Queen Carapace > Virindi Delegate #2CB5
+
+@@ Hollow Weapons Quest
+collect Lugian Pick Axe x1 from Amploth Raider #02E9
+useon Lugian Pick Axe > Deposit of Low-Grade Chorizite Ore
+give Chunk of Low-Grade Chorizite > Feruza ibn Salaq
+you Buy the glyph of your weapon from Silencia the Archmage and use it on the refined ore
+give Infused Low-Grade Chorizite Ore > Silencia's Magma Golem
+
+@@ Phantom Weapons Quest
+collect Lugian Pick Axe x1 from Gigas Raider #02E7
+useon Lugian Pick Axe > Deposit of High-Grade Chorizite Ore
+give Chunk of High-Grade Chorizite > Feruza ibn Salaq
+you Buy the glyph of your weapon from Silencia the Archmage and use it on the refined ore
+give Infused High-Grade Chorizite Ore > Silencia's Magma Golem
+
+@@ Hoshino Fortress Infiltration
+talk Mareeno Donn
+collect Broken Key x1 from Bushi Gatekeeper
+collect Broken Key x2 from Samurai Gatekeeper
+collect Broken Key x3 from Claw Master Gatekeeper
+combine Broken Key > Broken Key
+give Main Gate Key > Lock #4BE2
+collect Ancient Skull x1 from Ronin Hirachi
+collect Shaped Arm Bone x1 from Ronin Ginmura
+collect Ancient Arm Bone x1 from Ronin Shimakawa
+combine Ancient Skull > Ancient Arm Bone
+combine Ancient Skull and Bone > Shaped Arm Bone
+give Ancient Skull and Bones > Ancient Altar
+talk Freed Temple Exarch
+give Final Gate Key > Lock #4BE2
+
+@@ Jester Focuses
+talk Jester #00D7
+collect Piece of K'nath Core x1 from K'nath Mother
+give Piece of K'nath Core > Jester #482E
+loot Rytheran's Master Seal from Ancient Chest #482D
+give Rytheran's Master Seal > Master's Sentinel
+pickup North Cloister Key Half
+pickup South Cloister Key Half
+combine North Cloister Key Half > South Cloister Key Half
+try useon Key to the Lord's Sanctum > Lord's Sanctum
+give K'nath Core > Master's Lectern
+give K'nath Core > Strange Pillar
+give Empowered K'nath Core > Jester #482E
+
+@@ Jester Released
+talk Jailer #482E
+portal Jester's Prison
+you Light the Brazier with a fire attack, kill the guardians, then the Jester with the Balls of Fire
+talk Jester #00D7
+talk Jester #00D7
+
+@@ Lord Mhoire Quest
+collect Ornate Bone Key x1 from Pyre Champion #482E
+talk Laylana
+talk Jailer #482E
+talk Wall #00D7
+talk Laylana
+give Pleading Letter > Lord Cynreft Mhoire
+talk Shade of Parieth
+you Beat the five waves
+kill Lord Cynreft Mhoire
+talk Lord Cynreft Mhoire
+
+@@ Menhir Research
+talk Cara the Apprentice
+you A mana field counts once you use the Enchanted Mana Stone inside it; 20 is all it takes, and 5 is enough to hand in
+each useitem Enchanted Mana Stone > Menhir Mana Field
+give Enchanted Mana Stone > Cara the Apprentice
+
+@@ Nuhmudira's Boon Quest
+talk Agent of the Arcanum #CE95
+talk Balthazar, Royal Guardian
+pickup Unimbued Red Pyreal Gorget
+give Unimbued Red Pyreal Gorget > Hiro, Arcanum Artificer
+you Hunt the creatures on Balthazar's list for a Ruined Amulet of the Left Hand first, and give it to him; use the elixir on the gorget
+
+@@ Olthoi Chasm Quest
+each pickup Untranslated Note
+give Untranslated Note > Xavier, Royal Guard
+talk Xavier, Royal Guard
+
+@@ Portal Space Research
+go 14.6S 62.2W
+talk Resonant Portal
+pickup Scrap of Paper #00CA
+give Scrap of Paper > Kaywin #8804
+
+@@ Portal Space Rifts
+talk Marcus Manfried #8804
+you By each kind of Portalspace Rift in Mar'uun (fire, frost, acid, electric) use the Rift Opening Device; inside, the Rift Closing Device, then kill what comes and its Zenith
+talk Marcus Manfried #8804
+
+@@ Portal Space Time Travel
+pickup Scrap of Paper #00CA
+talk Resonant Portal
+talk Wren the Curious #8804
+talk Marcus Manfried #8804
+you That was the first of four days. Come back through a Resonant Portal after 20 hours, and talk to them again each time
+give Scrap of Paper > Kaywin #8804
+
+@@ Premonitions of the Fourth Sending of Darkness
+pickup Dusty Volume
+give Dusty Volume > Bretself the Translator
+pickup Silvery Key #01A6
+pickup Slimy Note
+give Slimy Note > Kuyiza bint Zayi the Translator
+pickup Dark Note
+give Dark Note > Fanzen San the Translator
+you Have a bowl of Carol's Carrot Soup
+give Carol's Carrot Soup > Karwin, the Lunatic
+pickup An Old Volume
+give An Old Volume > Bretself the Translator
+
+@@ Protecting Picketed Pets
+talk Colton Reeyan
+give Sealed Letter > Mosswart Messenger
+you Fight the Mosswart Workers and Grunts, and talk to ten of them when they get up again
+give Drugged Meat x1 > Shady
+talk Shady
+useon Sleeping Armoredillo > Shady's Cage
+give Drugged Meat x1 > Bubba
+talk Bubba
+useon Sleeping Tusker > Bubba's Cage
+give Drugged Meat x1 > Spot
+talk Spot
+talk Colton Reeyan
+
+@@ Queen Elysa in Danger
+talk Lord Dargeth
+talk Yuudai
+collect Aleesa's Longbow x1 from Aleesa Stateler
+give Aleesa's Longbow > Yuudai
+talk Elysa Strathelar #C88C
+talk Lord Dargeth
+
+@@ Ries Woron's Story
+talk Ries Woron
+collect First Gate Key x1 from Thug Boss
+useon First Gate Key > First Gate
+loot Second Gate Key from Chest #7E04
+useon Second Gate Key > Second Gate
+you Free the townspeople, cure Fiona with the Black Potion (bottles A+C, then C+D, in the mixing bowl; both into a cooking vat)
+talk Fiona Woron #7E04
+talk Ries Woron
+
+@@ Saving Asheron
+talk Collector Golem
+talk Scout Leader Tmauruk
+collect 1st Locked Gate Key x1 from Gate Guardian
+talk Crystal Array
+kill General Tain'Kivix
+kill High Acolyte of Sacrifice
+kill High Acolyte of the Blood
+kill High Acolyte of the Spirit
+pickup Glowing Statue Shard
+give Glowing Statue Shard > Collector Golem
+
+@@ Search for Gareth Dain
+talk Talira Dain
+pickup Book of Memories
+kill Sister Vitriaka
+pickup Falatacot Tome #604A
+give Falatacot Tome > Fanzen San the Translator
+give Book of Memories > Talira Dain
+
+@@ Shadow Communication
+talk Isin Dule #C6A9
+talk Ler Rhan
+give Message from Ler Rhan to Black Ferah > Black Ferah
+
+@@ Strange Crystal Quest
+talk Isin Dule #C6A9
+talk Strange Crystal #5761
+give Message from Isin Dule to Asheron > Emissary of Asheron #B96F
+
+@@ Tou-Tou Blockade / Isin Dule
+talk Isin Dule #C6A9
+you Go in by the Shadow Vortex at 28.1S 95.5E: kill 5 townsfolk and 10 shadows
+talk Isin Dule #C6A9
+
+@@ Tou-Tou Blockade / Black Ferah
+talk Black Ferah
+task Soldier x15 #F65C
+talk Black Ferah
+
+@@ Stop the Rebuilding / Ler Rhan
+talk Ler Rhan
+pickup Attunement Device Bolt
+pickup Attunement Device Spring
+pickup Attunement Device Gear
+pickup Attunement Crystal
+give Attunement Device Bolt > Ler Rhan
+
+@@ Stop the Rebuilding / Isin Dule
+talk Isin Dule #C6A9
+talk Isin Dule #C6A9
+each kill Shadow Engineer
+talk Isin Dule #C6A9
+
+@@ Strathelar Royal Cloak Quest
+pickup Large Tome #8B04
+give Large Tome > Kuyiza bint Zayi the Translator
+give Book 2: The Gurogs and the beginnings of the Plan > Sir Daeglan
+
+@@ Tanada House of Fire Quest
+talk Tanada Sajo
+collect Scroll of Air x1 from Air Stasis Resonator
+collect Scroll of Earth x1 from Earth Stasis Resonator
+collect Scroll of Water x1 from Water Stasis Resonator
+talk Tanada Sajo
+talk Tanada Han-Tu
+
+@@ The Temple of Ixir Zi
+talk Odd Looking Vine
+you In a fellowship: one waits at the southeast door while two press the buttons, takes a Bloodstone Gem above the entrance and gives it to the statue; then use the guardian for your level (green 40 to 69, yellow 70 to 99, red 100+)
+talk Guardian of the Crypt #6547
+talk Arbiter #6545
+give Heart of the Temple > High Matron Arbiter #6545
+you Do the other two trials (the four Gems of Appeasement, then the Matriarch's Gaze)
+talk Sarcophagus of High Matriarch, Ixir Zi
+
+@@ Virindi Masks / Virindi Mask
+collect Broken Virindi Mask x1 from Virindi Master #02AA
+give Broken Virindi Mask > Leopold
+
+@@ Virindi Masks / Observer
+collect Broken Virindi Observer Mask x1 from Apostate Virindi Aggressor #95E9
+give Broken Virindi Observer Mask > Leopold
+
+@@ Virindi Masks / Inquisitor
+collect Broken Virindi Inquisitor Mask x1 from Virindi Inquisitor #2B12
+give Broken Virindi Inquisitor Mask > Leopold
+
+@@ Virindi Masks / Profatrix
+collect Broken Virindi Profatrix Mask x1 from Virindi Profatrix #0019
+give Broken Virindi Profatrix Mask > Leopold
+
+@@ Virindi Masks / Consul
+collect Broken Virindi Consul Mask x1 from Virindi Consul #F173
+give Broken Virindi Consul Mask > Vincadi
+
+@@ Virindi Masks / Desecrator
+collect Broken Virindi Desecrator Mask x1 from Virindi Desecrator #00A4
+give Broken Virindi Desecrator Mask > Vincadi
+
+@@ The Moars
+pickup Adjanite Gem
+pickup Labyrinthine Necklace
+pickup Emerald Clasp
+pickup Amethyst Cradle
+pickup Aquamarine Prisms
+pickup Jade Dais
+useitem Adjanite Gem
+pickup Muddy Tome
+give Muddy Tome > Fanzen San the Translator
+combine Emerald Clasp > Adjanite Gem
+useitem Decorated Adjanite Gem
+pickup Decaying Tome
+give Decaying Tome > Fanzen San the Translator
+combine Amethyst Cradle > Decorated Adjanite Gem
+useitem Entrancing Adjanite Gem
+pickup Filthy Tome
+give Filthy Tome > Fanzen San the Translator
+combine Aquamarine Prisms > Entrancing Adjanite Gem
+useitem Beholding Adjanite Gem
+pickup Rotting Tome
+give Rotting Tome > Fanzen San the Translator
+combine Jade Dais > Beholding Adjanite Gem
+useitem Eye of the Depths
+pickup Blackened Tome
+give Blackened Tome > Fanzen San the Translator
+
+@@ Renegade Mace Quest
+talk Renegade's Pack
+give Travel Log > Sergeant Maloth
+give Letter to General Garsh > Sergeant Maloth
+have Trade Note (100,000)
+give Trade Note (100,000) > Sergeant Maloth
+collect Smelly Olthoi Gland x1 from Royal Olthoi Guardian
+useon Smelly Olthoi Gland > Olthoi Door #6049
+collect Olthoi Chitin x1 from Young Olthoi Queen #6049
+give Olthoi Chitin > Sergeant Maloth
+
+@@ Supply Saboteur / Celestial Hand
+talk Fort Commander #400C
+collect Eldrytch Web Supply Cage Key x1 from Master Soldier #3C0D
+pickup Eldrytch Web Supplies
+collect Radiant Blood Supply Cage Key x1 from Master Soldier #3E0A
+pickup Radiant Blood Supplies
+give Eldrytch Web Supplies > Fort Commander #400C
+give Radiant Blood Supplies > Fort Commander #400C
+
+@@ Supply Saboteur / Eldrytch Web
+talk Fort Commander #3C0D
+collect Celestial Hand Supply Cage Key x1 from Master Soldier #400C
+pickup Celestial Hand Supplies
+collect Radiant Blood Supply Cage Key x1 from Master Soldier #3E0A
+pickup Radiant Blood Supplies
+give Celestial Hand Supplies > Fort Commander #3C0D
+give Radiant Blood Supplies > Fort Commander #3C0D
+
+@@ Supply Saboteur / Radiant Blood
+talk Fort Commander #3E0A
+collect Celestial Hand Supply Cage Key x1 from Master Soldier #400C
+pickup Celestial Hand Supplies
+collect Eldrytch Web Supply Cage Key x1 from Master Soldier #3C0D
+pickup Eldrytch Web Supplies
+give Celestial Hand Supplies > Fort Commander #3E0A
+give Eldrytch Web Supplies > Fort Commander #3E0A
+
+@@ Aerbax's Prodigal Shadow
+pickup Pulsating Bony Lump
+pickup Pandemic Key
+give Pulsating Bony Lump > Statue of Bael'Zharon, the Hopeslayer
+collect Scrap of Shadow Essence x1 from Kirienne Palacost
+give Scrap of Shadow Essence > Riordin Nightbane
+
+@@ Gateway to the Deep
+talk Shuthoth
+give Watcher Token > Devastated Watcher
+collect Yellow Jewel x1 from Virindi #5C4B
+give Yellow Jewel > Shemza
+collect Radiant Shard x1 from Radiant Crystal
+collect Sezzherei's Lair x1 from Fallen @ 31.60S 65.60W
+give Radiant Shard > Lurza
+give Sezzherei's Lair > Lurza
+collect Dazzling Shard x1 from Dazzling Crystal
+have Pyreal Bar
+give Dazzling Shard > Dmesne
+give Pyreal Bar > Dmesne
+collect Brilliant Shard x1 from Brilliant Crystal
+collect Swamp Stone x1 from Mosswart Muck Stalker #01DB
+give Brilliant Shard > Rhujun
+give Swamp Stone > Rhujun
+talk Water Guardian #1E09
+task Fire Golem #1F09
+talk Water Guardian #1E09
+give Watery Token > Watcher of the Deep
+talk Shuthoth
+
+@@ Guardians of Mhoire Castle
+talk Ancient Stones
+useitem Strange Jewel @ 66.6S 45.2W
+collect Lord Hendrel's Brand x1 from Lord Hendrel
+useitem Strange Jewel @ 65.0S 44.2W
+collect Lady Saliane's Brand x1 from Lady Saliane
+useitem Strange Jewel @ 65.1S 45.5W
+collect Lord Trimere's Brand x1 from Lord Trimere
+give Lady Saliane's Brand > Guardian Statue @ 64.6S 44.1W
+give Lord Hendrel's Brand > Guardian Statue @ 64.6S 44.1W
+give Lord Trimere's Brand > Guardian Statue @ 64.6S 44.1W
+you The portal behind the statue, while it's open, goes on to the Castle of Lord Mhoire Quest
+
+@@ Halt Dericost Ritual Quest
+talk Lady Daenerah
+go 21.7S 9.4E
+you Go in by the west Menhir
+each talk Enchanted Mnemosyne #5652
+go 21.7S 9.4E
+you Go in by the east Menhir
+talk Bloody Breastplate
+collect Sealed Tome x1 from Lord Winstead
+give Sealed Tome > Lady Daenerah
+
+@@ Summoning T'thuun
+collect Summoning Rituals x1 from Kazyk Ri's Raid Commander
+collect Summoning Rituals x2 from Minik Ra's Raid Commander
+collect Summoning Rituals x3 from Nivinizk's Raid Commander
+give Summoning Rituals x3 > Captain Tulmada #72C8
+you Jump down into the valley with your group and kill the three named bosses
+talk Captain Tulmada #72C9
+
+@@ Lunnum's Disappearance
+talk Fiun Gaya
+pickup Ruschk Totem
+give Ruschk Totem > Ruschk Camp Leader
+give Thief's List > Janda Sulifiya
+give Sketch of a Viamontian > Fabian Strinjelli
+collect Worn Token x1 from Andrilos ~~ Kill him, or talk to him and leave him be: the last quest's bonus is for letting him live
+give Worn Token > Fiun Gaya
+
+@@ Heart of Innocence Quest
+you Get into Heart of Innocence: it opens at a random spot on the road between Cragstone and Holtburg (around 34.0N 38.6E), and its doors take Lockpick 402
+pickup Key to Jaleh's Chest
+pickup Jaleh's Silk Shirt
+pickup Jaleh's Turban
+talk Body of Jaleh al-Thani
+pickup Jaleh's Slippers
+pickup Jaleh's Wedding Ring
+give Jaleh's Slippers > Aaminah
+give Jaleh's Silk Shirt > Aaminah
+give Jaleh's Turban > Aaminah
+give Jaleh's Wedding Ring > Aaminah
+give Letter to Ro Bi-Jor > Ro Bi-Jor, Apprentice Tailor
+
+@@ Captain K'rank's Errands
+talk Captain K'rank
+try give Treated Herbs > MacNiall the Unruled
+try give Refined Ore > Feruza ibn Salaq #42DE
+try give Well-Balanced Lugian Axe > Gorak
+try give Wheel Cart > Kreavon
+you Hides, golem hearts or sclavus to collect instead? Fill the bag or crate he gave you
+try give Sealed Missive > Captain K'rank
+try give Lugian Coins > Captain K'rank
+try give Full Wheel Cart > Captain K'rank
+
+@@ Reception Games / Candle Race
+talk Hoshino Kiri
+you Answer yes, then use the First, Second and Third Enchanted Candle up the platforms, 30 seconds each, and back to her
+talk Hoshino Kiri
+
+@@ Reception Games / Hidden Egg Search
+talk Game Coordinator
+you Jump into the castle and search the Rock Piles for eggs: 5 for the hat, 8 for the special reward, in 3 minutes
+talk Game Coordinator
+
+@@ Path of the Jojii Adherent
+talk Han Rin-Jo, Jojii Adherent
+talk Miko Li, Jojii Adherent
+talk Smoldering Brazier #6449
+talk Smooth Rocks #6449
+talk Crystal Formation #6449
+talk Honshu Takeda
+
+@@ Arcane Pedestal Quest
+talk Slithe Tradittor
+pickup Gelidite Dais
+collect Bronze Gear from a Statue x1 from Bronze Statue of a Reedshark #545A
+collect Bronze Coil from a Statue x1 from Bronze Statue of a Sclavus #5459
+collect Bronze Spring from a Statue x1 from Bronze Statue of a Skeleton #5458
+talk Alatar Locke
+give Unframed map of Dereth > Jordan Ibn'Ikia
+pickup An Empyrean device
+combine Imaging Crystal > An Empyrean device
+give Gelidite Dais > Slithe Tradittor
+give Bronze Gear from a Statue > Slithe Tradittor
+give Bronze Coil from a Statue > Slithe Tradittor
+give Bronze Spring from a Statue > Slithe Tradittor
+give Imaging Crystal- Arcane Pedestal imprinted > Slithe Tradittor
+
+# What the door check (doors.py) found left out.
+@@< Dagger of Tikola Quest
+talk Raxanza Folthid
+
+@@> Dagger of Tikola Quest
+collect Dagger of Tikola x1 from Aste Sclavus #013B
+
+@@ Noir Assassination Investigation
+you Read one of the three signs: 25.4N 49.2E (Cragstone), 39.0S 82.9E (Hebian-To) or 13.5N 0.7E (Zaikhal)
+talk Dame Brinna O'Shea
+go 47.3S 83.4E
+you Take the right one of the tree portals (a wrong one only says you feel foolish) to La Casa del Noir
+talk Gentleman Jake Hawkins
+useitem Portal Gem
+talk Bookcase #5E4C
+talk Graven Idol
+pickup Broken Fishing Pole
+you Wield the Broken Fishing Pole
+talk Key Ring #5E4D
+useon Gate Key > Prison Door #5E4D
+pickup Bandit Mask
+you Put the Bandit Mask on and use the Torch on the north pillar; the west door opens for a moment
+have Trade Note (100)
+give Trade Note (100) > Klaus #5E4D
+give Clean Towel > Encrusted Scroll Case
+give Odd Scroll Case > Dame Brinna O'Shea
+give Confession > Dame Brinna O'Shea
+give Broken Fishing Pole > Dame Brinna O'Shea
+give Bandit Mask > Dame Brinna O'Shea
+give Gumshoe Token > Dame Brinna O'Shea
+
+@@ Banderling Haunt
+talk Cyphis Suldow
+collect Crude Carving x1 from Banderling Spirit Dancer
+give Crude Carving > Crude Statue
+collect Ring of Vines x1 from Banderling Spirit Seeker #000B
+collect Stone Emblem x1 from Banderling Spirit Seeker #000B
+combine Ring of Vines > Stone Emblem
+collect Murky Gem x1 from Banderling Spirit Seeker #000B
+combine Murky Gem > Ringed Emblem
+useon Banderling Holy Symbol > Shrine Door
+talk Banderling Idol #000B
+collect Oily Stone x1 from Banderling Ancient Spirit
+give Oily Stone > Cyphis Suldow
+
+@@< Decrepit Tower Quest
+you Loot a Crest of the Shagar Zharala from a Shreth-Gnawed Corpse: they lie about outdoors where Malus Shreths pack
+give Crest of the Shagar Zharala > Yalik Ibn Ujsef
+useon Skeleton Key > Sturdy Door #644A
+
+@@ Save Karul
+talk Lieutenant Roothe
+kill Clay Golem Kachi
+kill Bronze Golem Kachi @ BY Clay Golem Kachi
+kill Iron Golem Kachi @ BY Clay Golem Kachi
+loot Iron Key from Iron Golem Kachi @ BY Clay Golem Kachi
+useon Iron Key > Iron Door #5864
+talk Lieutenant Karul
+
+@@< The Hunt for Muldaveus
+try collect Tumerok Major's Key x1 from Tumerok Major #394A
+
+@@> Crafting Golems
+you Buy the Sigils you want from the Sigil Keeper there
+pickup Imprinting Mote
+you Use a Sigil on the mote, then the mote on the Inactive Blank Golem; the next mote only goes on a golem that has the one before
+pickup Quality Imprinting Mote
+pickup Superb Imprinting Mote
+
+@@ Renegade Weapons
+collect Quadruple-bladed Axe x1 from General Garsh
+collect Renegade Bow x1 from Renegade Commander Kianar
+collect Tumerok Hunting Brace x1 from Renegade Commander Walanawa
+collect Renegade Crossbow x1 from Renegade Commander Walanawa
+
+@@ Broker Contracts
+you Buy contracts from a Contract Broker (Holtburg, Sanamar, Shoushi or Yaraq) and do those quests: each is in the quest list. Every 5 pay a bonus, 35 in all
+talk Gawain Cooper
+
+@@ Colosseum Bosses
+you Each boss's statue in the Colosseum lets you in once you've done its arena: Stone Fists 3, Azaxis 5, Killagurg 7, the Demon Swarm Matron 8, The Master 18
+you Kill the boss and what's with it, loot its token, and leave by the door that comes up
+talk Master Arbitrator #00AF
+
+@@ Copper Golem Kingpin Kill Task
+talk Aun Tiulerea
+task Copper Golem Kingpin
+talk Aun Tiulerea
+task Copper Golem Kingpin
+talk Aun Tiulerea
+
+@@ Mud Golem Sludge Lord Kill Task
+talk Aun Akuarea
+task Mud Golem Sludge Lord
+talk Aun Akuarea
+task Mud Golem Sludge Lord
+talk Aun Akuarea
+
+@@ Platinum Golem Mountain King Kill Task
+talk Aun Khekierea
+task Platinum Golem Mountain King @ 31.60S 65.60W
+talk Aun Khekierea
+task Platinum Golem Mountain King @ 31.60S 65.60W
+talk Aun Khekierea
+
+@@ Frozen Fury
+talk Mage Syltyn Rillon
+go 73.8N 25.1E
+you The portal maze, by Atlas' way: drop to the bottom, south, then portals west, west, east (middle), last to the east, a middle one, west, east; then the one in the middle of the room
+collect A Virindi Signet x1 from Virindi Interrogator #5C4B
+give A Virindi Signet > Mage Syltyn Rillon
+talk Sword of Frozen Fury
+
+@@> Sword of Lost Light Quest
+DROPLAST 2
+pickup A silvery, mysterious key
+portal Halls of the Lost Light
+collect Sword of Lost Light x1 from Guardian of the Lost Light
+loot Superior Shield from Guardian of the Lost Light
+
+@@< Crafting Golems
+collect Skull of High Acolyte x1 from High Acolyte #02EF
+give Skull of High Acolyte > Le-Ai Rea

@@ -114,9 +114,9 @@ for b,p in sorted(f.items()):
         g[m[1].lower()]=(int(m[2]),(int(m[3],16),float(m[4]),float(m[5]),float(m[6])))
     for a,c in re.findall(r"\((0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+), '",t):
         a,c=g.get(a.lower()),g.get(c.lower())
-        if not a or not c or a[0] not in W or c[0] not in W or W[c[0]]['type']!=26: continue
+        if not a or not c or a[0] not in W or c[0] not in W or W[c[0]]['type'] not in(10,24,26): continue
         d=W[a[0]]
-        if d['type']==19 and (d['ints'].get(16)==1 or d['bools'].get(3)) and re.search(r'lever|button|switch|plate|crank|wheel|chain|handle',nm(c[0]),re.I): by.setdefault(a[1],[]).append('%s=%s'%(nm(c[0]),pt(c[1])))
+        if d['type']==19 and (d['ints'].get(16)==1 or d['bools'].get(3)) and (W[c[0]]['type']!=10 and not re.search(r'trap',nm(c[0]),re.I) or nm(c[0]) in('Lock','Lever Box','Security Station')): by.setdefault(a[1],[]).append('%s=%s'%(nm(c[0]),pt(c[1])))
     for a,l in by.items(): L.append('%s|%s'%(pt(a),';'.join(sorted(set(l))[:6])))
 save('levers.txt',L)
 print(len(L),'doors worked by levers'); print(collections.Counter(k for _,k,_l in O))
