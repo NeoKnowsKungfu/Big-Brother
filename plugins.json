@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.26.3",
+      "version": "3.27.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,9 +33,9 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.26.3.zip",
-      "sha256": "07cca209ce154b23aea6bdc3cddbca8d4a70a6602faa012e4eff5759ebe603ae",
-      "notes": "Home: Quick Actions",
+      "zip": "com.cyberchrist.bigbrother-3.27.0.zip",
+      "sha256": "f78e7d679731a5cc77a39800023446d004333a11cd678e2abded4d708fb4c372",
+      "notes": "Make your own Home tab",
       "released": "2027-01-02"
     },
     {
@@ -67,7 +67,7 @@
       "domains": [],
       "zip": "com.cyberchrist.tank-0.5.1.zip",
       "sha256": "51caa0395dddcd7461e8977ad3b45bbee4785e5921e3fd19f60e050fc23cd5a6",
-      "notes": "Home: Quick Actions",
+      "notes": "Make your own Home tab",
       "released": "2027-01-02"
     }
   ]
