@@ -84,5 +84,17 @@ local F=function(id,n,u,el) return { id=id, name=n, uses=u, int=function(_,k) re
 local d={F(1,"Acid Zombie Essence (150)",50,"acid"),F(2,"Acid Zombie Essence (180)",50,"acid"),F(3,"Acid Spectre Essence (180)",7,"acid")}
 local it=P.choose(d,{petdmg="fire"},nil);ok(it~=nil,"no fire essence: another is summoned")
 it=P.choose(d,{petdmg="acid"},nil);ok(it and it.id==3,"the highest level, and of those the one nearest used up")
+-- 2 Jan 05:57: the Pet element picked in Big Brother, told to Tank; a void mage on Hell Bovines got fire every time.
+d={F(1,"Fire Maiden Essence",50,"fire"),{id=2,name="Lightning Maiden Essence",uses=50,appraised=true,int=function(_,k) return k==0x0D000010 and 0x40 or nil end}};d[1].appraised=true
+package.loaded.spells.auto_order=function() return {"nether","fire","lightning"} end
+local cow={name="Hell Bovine"}
+set.PetElement="lightning";local e;it,e=P.choose(d,{petdmg="pauto"},"auto",{name="Drudge"});ok(e=="lightning","the element picked, whatever the monster: "..tostring(e))
+it,e=P.choose(d,{petdmg="fire"},"auto",{name="Drudge"});ok(e=="fire","a monster's own row comes first: "..tostring(e))
+set.PetElement="auto";it,e=P.choose(d,{petdmg="pauto"},"auto",cow);ok(e=="lightning","auto: Hell Bovines get lightning: "..tostring(e))
+__acx.weakness=function() return {0.1,0.1,0.1,0.2,0.3,0.1,0.9,0.1} end;it,e=P.choose(d,{petdmg="pauto"},"auto",{name="Drudge"});ok(e=="lightning","auto: what it's weakest to: "..tostring(e))
+__acx.weakness=function() return nil end;it,e=P.choose(d,{petdmg="pauto"},"auto",{name="Unknown"});ok(e=="fire","auto, its weakness not known: as before: "..tostring(e))
+-- All the lightning cooling down: waited for. None of it usable: another.
+set.PetElement="lightning";P.forget();P.cooling,P.used_at={},{};pet=nil;now=3000;two=d;d[2].cooldown=30;ok(tostring((P.test(nil,nil))):find("every lightning essence"),"the element picked cooling down: waited for: "..tostring((P.test(nil,nil))))
+d[2].cooldown=0;local w_,i_=P.test(nil,nil);ok(w_==nil and i_.id==2,"and used once it's ready");d[2].uses=0;w_,i_=P.test(nil,nil);ok(w_==nil and i_.id==1,"none left of it: the next best, not no pet")
 print(pass .. " pass, " .. fail .. " fail")
 os.exit(fail == 0 and 0 or 1)

@@ -313,7 +313,8 @@ function SU.held_words()
 	for _, x in ipairs(list) do
 		words[#words + 1] = x[2] .. " " .. x[1]
 	end
-	held_kept = total == 0 and "Carrying no essences." or string.format("Carrying %d: %s.", total, table.concat(words, ", "))
+	local none = total > 0 and SU.none_of(tostring(C.S.pet_element or "auto")) or nil
+	held_kept = total == 0 and "Carrying no essences." or string.format("Carrying %d: %s.", total, table.concat(words, ", ")) .. (none ~= nil and " Pet element: " .. none or "")
 	return held_kept
 end
 
@@ -353,10 +354,16 @@ end
 
 -- What of each damage type gets through to monster `o` (its weenie's row, else its name's), or nil: not in the table
 -- (a server's own creature, as Conquest's Hell Bovines).
+-- (What those are weakest to, as its players know it.)
+SU.WEAKEST = { ["hell bovine"] = { lightning = 1 } }
 function SU.weakness(o)
 	SU.read_weakness()
 	if o == nil then
 		return nil
+	end
+	local own = SU.WEAKEST[string.lower(tostring(o.name or ""))]
+	if own ~= nil then
+		return own
 	end
 	local w = tonumber(o.wcid)
 	return (w ~= nil and rows_by_wcid[w]) or rows_by_name[string.lower(tostring(o.name or ""))]
@@ -496,7 +503,7 @@ end
 
 -- The essences you may summon from now, the highest level first: of your mastery (Hunt tab, Pets: Mastery; golems
 -- are anyone's), your Summoning skill enough, with charges, not refused before.
-function SU.devices()
+function SU.devices(all)
 	local X = require("loot")
 	local m = X.mastery_of(X.summon_choice())
 	if m == nil then
@@ -527,7 +534,7 @@ function SU.devices()
 		if it.wielder == nil and SU.is_cooling(it) and of_mastery(name) then
 			cooling = cooling + 1
 		end
-		if it.wielder == nil and not SU.refused[it.id] and not SU.is_cooling(it) and of_mastery(name) then
+		if it.wielder == nil and not SU.refused[it.id] and (all or not SU.is_cooling(it)) and of_mastery(name) then
 			local okn, needs = pcall(function() return it:int(MASTERY) end)
 			local okl, level = pcall(function() return it:int(NEEDS_LEVEL) end)
 			needs, level = okn and tonumber(needs) or nil, okl and tonumber(level) or nil
@@ -561,6 +568,26 @@ function SU.devices()
 		return devices, "no essence of your mastery, with charges, that your Summoning skill uses"
 	end
 	return devices
+end
+
+function SU.has(devices, element)
+	local n = 0
+	for _, it in ipairs(devices) do
+		n = n + (SU.element(it) == element and 1 or 0)
+	end
+	return n
+end
+-- Why no essence of an element can be summoned from, or nil: one can.
+function SU.none_of(element)
+	if element == nil or element == "auto" or SU.has((SU.devices(true)), element) > 0 then
+		return nil
+	end
+	local n = 0
+	for _, it in ipairs(game.inventory.items()) do
+		n = n + (SU.is_essence(it) and SU.element(it) == element and 1 or 0)
+	end
+	return n == 0 and string.format("you carry no %s essence, so your next best is summoned.", element)
+		or string.format("you can't use any of your %d %s essences (another mastery's, used up, or too high for your Summoning), so your next best is summoned.", n, element)
 end
 
 -- Turns to face the monster (or, `away`, the other way).
@@ -608,6 +635,12 @@ function SU.step()
 		return false
 	end
 	SU.said_why = nil
+	-- The element picked, all of it cooling down: waited for, not another element instead.
+	local want = tostring(C.S.pet_element or "auto")
+	if want ~= "auto" and SU.has(devices, want) == 0 and SU.has((SU.devices(true)), want) > 0 then
+		wait_until = os.clock() + 2
+		return false
+	end
 	local monster = targets[1]
 	local it, element, because = SU.pick(devices, monster)
 	SU.last_element = element
@@ -656,7 +689,17 @@ function SU.describe()
 	for i = 1, math.min(4, #devices) do
 		names[i] = string.format("%s (%s)", tostring(devices[i].name), tostring(SU.element(devices[i]) or "?"))
 	end
-	return string.format("Summons now: %s (RynthAI hunting and Summon pets on). Mastery picked: %s, read as %s. Pet out: %s. "
+	local by, usable = {}, {}
+	for _, it in ipairs((SU.devices(true))) do
+		local e = SU.element(it) or "other"
+		by[e] = (by[e] or 0) + 1
+	end
+	for e, k in pairs(by) do
+		usable[#usable + 1] = k .. " " .. e
+	end
+	table.sort(usable)
+	return string.format("Usable, cooling ones too: %s. Tank summons for: element %s, mastery %s. ", #usable > 0 and table.concat(usable, ", ") or "none",
+		tostring((C.tank or {}).pet_element or "not told"), tostring((C.tank or {}).pet_mastery or "?")) .. string.format("Summons now: %s (RynthAI hunting and Summon pets on). Mastery picked: %s, read as %s. Pet out: %s. "
 		.. "Pet range %.0f m, %d monster(s) in it (needs %s). Pet element: %s. Last pick: %s. Essences: %s.",
 		tostring(SU.wanted()), tostring(X.summon_choice()), tostring(X.mastery_of(X.summon_choice())), tostring(SU.pet_out()),
 		SU.range(), #SU.targets(), tostring(value("PetMonsterDensity", 1)), tostring(C.S.pet_element or "auto"), tostring(SU.last_pick or "none yet"),

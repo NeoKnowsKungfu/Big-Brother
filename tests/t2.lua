@@ -2593,14 +2593,15 @@ game.world.find,game.inventory.items,act.use,QS.in_sight,automation,T.values,ME.
 do local SU=require("summon");local DB=require("debuff");local R=require("rynth");local T=require("tank")
 local ostate,otv,ofind,omagic,odeb,oel=automation,T.values,game.world.find,magic,T.debuffs,C.S.pet_element
 local row=SU.weakness({wcid=236,name="Female Tusker"});ok(row and row.fire and row.lightning and row.fire>row.lightning,"pets: the weakness table read (Female Tusker lets more fire through than lightning)")
-ok(SU.weakness({wcid=999999,name="Hell Bovine"})==nil,"pets: Hell Bovines (Conquest's own) aren't in the table")
+ok(SU.weakness({wcid=999999,name="Hell Bovine"}).lightning==1 and SU.weakness({wcid=999999,name="No Such Cow"})==nil,"pets: Hell Bovines (Conquest's own, in no table): lightning")
 local function ess(id,name,fx) return {id=id,name=name,int=function(_,p) if p==0x0D000010 then return fx end;return nil end} end
 local lit,fir,cold=ess(7401,"Lightning Child Essence (200)",0x40),ess(7402,"Fire Child Essence (180)",0x20),ess(7403,"Frost Child Essence (180)",0x80)
 ok(SU.element(lit)=="lightning" and SU.element(fir)=="fire" and SU.element({name="Frost K'nath Essence (180)",int=function() return nil end})=="cold","pets: an essence's element from its effects, else its name")
 C.S.pet_element="auto"
 local it,e,why=SU.pick({lit,fir,cold},{wcid=236,name="Female Tusker"});ok(it==fir and e=="fire","pets: auto: the essence whose element gets the most through to a Female Tusker (fire, not the higher-level lightning): "..tostring(e).." "..tostring(why))
-it,e,why=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==lit and why:find("isn't known",1,true),"pets: a monster not in the table: your highest level: "..tostring(why))
+it,e,why=SU.pick({fir,cold,lit},{wcid=999999,name="Hell Bovine"});ok(it==lit and e=="lightning","pets: auto: Hell Bovines get lightning");it,e,why=SU.pick({lit,fir,cold},{wcid=999999,name="No Such Cow"});ok(it==lit and why:find("isn't known",1,true),"pets: a monster not in the table: your highest level: "..tostring(why))
 C.S.pet_element="cold";it,e=SU.pick({lit,fir,cold},{wcid=999999,name="Hell Bovine"});ok(it==cold and e=="cold","pets: Pet element cold: a cold essence, whatever the monster")
+do local X,os_=require("loot"),T.set;local told={};T.set=function(k,v) told[k]=v end;X.sync_mastery({pet_element="auto",pet_mastery=X.pet_mastery()});ok(told.PetElement=="cold","pets: Tank told the Pet element");told={};X.sync_mastery({pet_element="cold",pet_mastery=X.pet_mastery()});ok(told.PetElement==nil,"pets: and not again");T.set=os_ end
 -- Debuffs: the switches on, RynthAI hunting and fighting, the monster it fights selected.
 C.S.engine=require("rynth").RYNTH;R.mode,R.paused="hunting",false;local fighting="Running"
 automation={state=function(k) return {gate="allowed",on=true,state=k=="combat" and fighting or "Idle"} end,set=function() return {ok=true} end}

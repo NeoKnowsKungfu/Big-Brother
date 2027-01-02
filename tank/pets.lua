@@ -164,12 +164,13 @@ end
 
 -- The devices the character may summon from now: of its mastery (by the device's appraisal, and by
 -- its name), its skill enough, with charges left, not refused before. Each is appraised once.
-function P.devices()
+function P.devices(all)
+	-- (`all`: those cooling down too.)
 	local out = {}
 	local mine = P.my_mastery()
 	local skill = summoning()
 	for _, it in __acx.ipairs(__acx.items()) do
-		if is_device(it) and not P.refused[it.id] and not cooling(it) then
+		if is_device(it) and not P.refused[it.id] and (all or not cooling(it)) then
 			local by_name = P.mastery_by_name(it.name)
 			if mine == nil or by_name == nil or by_name == mine then
 				if not it.appraised then
@@ -231,7 +232,38 @@ end
 
 -- The device to summon for a monster's row: its PetDmg's element (pauto: the element the
 -- character fights it with), else the first of the auto list a device has.
-function P.choose(devices, row, damage)
+-- (2 Jan 05:57: "see why BB is not summoning lightening pets even though I have them and even though I have it selected". The
+-- Pet element picked in Big Brother was only kept for RynthAI; Tank was never told, and a void mage, whose own element no
+-- essence has, got the first of the auto list every time: fire.)
+-- A server's own creatures, which no table has: what they're weakest to.
+P.WEAKEST = { ["hell bovine"] = "lightning" }
+local TYPES = { "slash", "pierce", "blunt", "cold", "fire", "acid", "lightning", "nether" }
+-- The element picked, or nil for auto.
+function P.element_set()
+	local e = string.lower(tostring(S.get("PetElement") or "auto"))
+	e = e == "bludgeon" and "blunt" or e
+	return ELEMENT_BITS[e] ~= nil and e or nil
+end
+-- Of the elements carried (`by`), the one that gets the most through to monster `o`, or nil: not known.
+function P.weakest(o, by)
+	if o == nil then
+		return nil
+	end
+	local own = P.WEAKEST[string.lower(tostring(o.name or ""))]
+	if own ~= nil then
+		return by[own] ~= nil and own or nil
+	end
+	local ok, shares = pcall(function() return __acx.weakness(o) end)
+	local best, most = nil, -1
+	for i, e in __acx.ipairs(TYPES) do
+		local v = ok and type(shares) == "table" and tonumber(shares[i]) or nil
+		if v ~= nil and by[e] ~= nil and v > most then
+			best, most = e, v
+		end
+	end
+	return best
+end
+function P.choose(devices, row, damage, o)
 	local by = {}
 	-- Of an element, the highest level; of those, the one with the fewest charges left, so one is used up at a time.
 	local best = nil
@@ -252,6 +284,17 @@ function P.choose(devices, row, damage)
 		end
 	end
 	local want = row.petdmg or "pauto"
+	-- (A monster's own row first, then the element picked for all, then what it's weakest to.)
+	if want == "pauto" or want == "auto" then
+		local set = P.element_set()
+		if set ~= nil and by[set] ~= nil then
+			return by[set], set
+		end
+		local weak = P.weakest(o, by)
+		if weak ~= nil then
+			return by[weak], weak
+		end
+	end
 	if want == "pauto" then
 		if damage ~= nil and by[damage] ~= nil then
 			return by[damage], damage
@@ -270,7 +313,7 @@ function P.choose(devices, row, damage)
 		return by[want], want
 	end
 	-- None of the element the row asks for: the next best, not no pet at all. (27 Dec 23:35.)
-	return P.choose(devices, { petdmg = "auto" }, damage)
+	return P.choose(devices, { petdmg = "auto" }, damage, o)
 end
 
 -- Why no pet would be summoned now, or nil and the device and element that would be (`damage`, the
@@ -292,7 +335,23 @@ function P.test(meta_state, damage_of)
 		return "no summoning device of your mastery, with charges, that your skill uses"
 	end
 	local first = targets[1]
-	local it, element = P.choose(devices, first.row, damage_of and damage_of(first.o, first.row) or nil)
+	-- The element picked, all of it cooling down: waited for, not another element instead. (None of it you can use: the next best.)
+	local set, own = P.element_set(), first.row.petdmg or "pauto"
+	if set ~= nil and (own == "pauto" or own == "auto") then
+		local ready, later = false, false
+		for _, d in __acx.ipairs(devices) do
+			ready = ready or P.element(d) == set
+		end
+		if not ready then
+			for _, d in __acx.ipairs(P.devices(true)) do
+				later = later or P.element(d) == set
+			end
+			if later then
+				return "every " .. set .. " essence you can use is cooling down"
+			end
+		end
+	end
+	local it, element = P.choose(devices, first.row, damage_of and damage_of(first.o, first.row) or nil, first.o)
 	if it == nil then
 		return "no device of the element " .. tostring(first.row.petdmg) .. " for " .. tostring(first.o.name)
 	end

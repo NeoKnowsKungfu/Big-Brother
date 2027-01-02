@@ -1,3 +1,8 @@
+# 3.27.1: the pet element you picked (Big Brother 3.27.1, Tank 0.5.2)
+- With Tank hunting, Pet element (Hunt tab, Pets) did nothing: it was only used when RynthAI hunted. Tank is told it now.
+- On auto, Tank summons what the monster is weakest to, as it does with RynthAI. Void mages got fire for everything. Hell Bovines get lightning.
+- With an element picked and all of it cooling down, the next one is waited for instead of another element being summoned. When you can't use any of it, Big Brother says why under Pets and summons your next best.
+
 # 3.27.0: make your own Home tab (Big Brother 3.27.0, Tank 0.5.1)
 - Customize Home (Home tab, beside Layout): drag anything to move it, drag its corner to size it, and click it to remove or rename it. Your layout is called My Dashboard, and is kept per character.
 - Add... puts on any button or setting in Big Brother's window, its tabs, 20 figures and pictures, your loops, your places, and every quest. Also headings, and buttons that type a command of yours.

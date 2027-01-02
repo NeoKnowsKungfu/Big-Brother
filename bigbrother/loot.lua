@@ -830,6 +830,10 @@ function X.sync_mastery(st)
 	if type(st) == "table" and st.pet_mastery ~= nil and st.pet_mastery ~= X.pet_mastery() then
 		T.set("PetMastery", X.pet_mastery())
 	end
+	-- (And the Pet element, which Tank was never told till 2 Jan.)
+	if type(st) == "table" and st.pet_element ~= nil and st.pet_element ~= tostring(C.S.pet_element or "auto") then
+		T.set("PetElement", tostring(C.S.pet_element or "auto"))
+	end
 end
 function X.set_choice(id, s)
 	local on = X.tick(id)

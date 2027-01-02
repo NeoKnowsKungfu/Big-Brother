@@ -271,6 +271,7 @@ S.defaults = {
 	Offhand = "", -- the shield or offhand weapon taken up beside a melee weapon, where a monster's row names none
 	Weapons = "", -- the weapons a monster row's `auto` weapon is chosen from, by name, comma separated (VTank's Items tab; empty: every weapon in the pack)
 	PetMastery = "", -- the summoning mastery to summon for (Primalist, Necromancer, Naturalist; empty: the character's own, as the game tells it)
+	PetElement = "auto", -- the element to summon (fire, lightning, cold, acid, blunt, slash, pierce, nether; auto: what the monster is weakest to, where that's known)
 	Pets = "", -- the summoning devices summoned from, by name, comma separated (VTank's Items tab's pets; empty: any the pack holds of the character's mastery)
 	PeerFellow = "", -- the name of the Tank's own fellow over this machine's clients (VTank's VI2 fellow); empty: none
 	AttackPower = 60, -- percent of the power bar for a swing or shot

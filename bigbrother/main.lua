@@ -5628,6 +5628,11 @@ on_changed = function(e)
 		shown["main.pet_element.value"] = e.value
 		C.S.pet_element = string.match(tostring(e.value or ""), "^(%a+)") or "auto"
 		C.save()
+		T.set("PetElement", C.S.pet_element)
+		local none = SU.none_of(C.S.pet_element)
+		if none ~= nil then
+			C.say("Pets: %s", none)
+		end
 		C.say("Pets: element %s.", C.S.pet_element == "auto" and "auto: the one that gets the most through to the monster, where it's known" or C.S.pet_element)
 	elseif id == "pet_mastery" then
 		shown["main.pet_mastery.value"] = e.value
