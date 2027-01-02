@@ -5,7 +5,7 @@
     {
       "id": "com.cyberchrist.bigbrother",
       "name": "Big Brother",
-      "version": "3.23.0",
+      "version": "3.24.0",
       "api": "0.17",
       "description": "One window for everything: hunts, loots, heals and buffs through Tank or RynthAI (Pyreal's own automation), and itself restocks, banks, rejoins your fellowship, buffs other players, answers a death and tracks experience.",
       "authors": [
@@ -33,15 +33,15 @@
       "domains": [
         "api.github.com"
       ],
-      "zip": "com.cyberchrist.bigbrother-3.23.0.zip",
-      "sha256": "a4ee2812ca3ff5eb7abb24499ff4c3a7e478069200d3143d8db024e9e3082d27",
-      "notes": "An XP graph you can read; the Town Network by /mp; hunting spots that are easy to reach",
+      "zip": "com.cyberchrist.bigbrother-3.24.0.zip",
+      "sha256": "d7ffcab98626fd0896d82f9d4573c681d3c9500336e27f7a9a313ed046b5529c",
+      "notes": "New Home screen, Session Report, Lil Brother At a Glance, and trips go on from the foot of a cliff",
       "released": "2027-01-02"
     },
     {
       "id": "com.cyberchrist.tank",
       "name": "Tank",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "api": "0.7",
       "description": "An unattended macro in the manner of VTank: walks a route, fights what it meets, loots by a loot profile, salvages and sells what the profile says, heals and rests, gets itself unstuck, and stops, recalls or goes to the vendor when it should.",
       "authors": [
@@ -65,9 +65,9 @@
         "peers.local"
       ],
       "domains": [],
-      "zip": "com.cyberchrist.tank-0.5.0.zip",
-      "sha256": "ab0e831e95659b0cfb74e8a3aae8b7819084d9398f1388a12af6ed7b6be01210",
-      "notes": "An XP graph you can read; the Town Network by /mp; hunting spots that are easy to reach",
+      "zip": "com.cyberchrist.tank-0.5.1.zip",
+      "sha256": "51caa0395dddcd7461e8977ad3b45bbee4785e5921e3fd19f60e050fc23cd5a6",
+      "notes": "New Home screen, Session Report, Lil Brother At a Glance, and trips go on from the foot of a cliff",
       "released": "2027-01-02"
     }
   ]
