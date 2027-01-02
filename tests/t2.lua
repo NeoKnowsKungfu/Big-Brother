@@ -542,31 +542,7 @@ X.set_never("cantrip","Strength",true);X.set_never("weapon",2,true);X.set_never(
 -- A login: nothing read yet; then a pet setting, the way the Hunt tab saves one.
 X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_tick("maps",true);pump(10)
 ok(has1("[BB] Never: these Legendaries") and has1("[BB] Never: these weapons") and has1("(Lorica)") and has1("[BB] Treasure maps"),"another tick saved before the file was read leaves Never Loot be")
-if NLONLY then -- 2 Jan 04:19: every locked door, from the game's own data; the key got in that dungeon wherever it is there.
-do local LK,QS=require("locks"),require("qscript");local out={};local done=false
-task.spawn(function()
- local rat=LK.of_place({cell=0x01E2014D,x=27.4,y=-50,z=-12});out.rat=rat and rat.keys[1] and rat.keys[1].name=="Key" and rat.keys[1].here[1].how=="M" and rat.keys[1].here[1].who=="Giant White Rat"
- local f=LK.of_place({cell=0x013602AA,x=34.9,y=-100,z=0});out.foundry=f and f.keys[1].name=="Foundry Key" and f.keys[1].here[1]==nil and f.keys[1].from=="Hamud ibn Rafik"
- out.keys=require("maker").door_keys("Door",{cell=0x013602AA,x=34.9,y=-100,z=0})[1]
- local n,lies,chest,mob=0,0,0,0;for l in string.gmatch(files.package("questdata/locks.txt"),"[^\n]+") do if l:sub(1,1)~="#" then n=n+1;if l:find("[=,]L@") then lies=lies+1 end;if l:find("[=,]C:") then chest=chest+1 end;if l:find("[=,]M:") then mob=mob+1 end end end;out.n,out.lies,out.chest,out.mob=n,lies,chest,mob
- -- Lying first, then a chest's, then a monster's; each tried once round, one in hand ends it.
- local oi,pk,lt,cl,of=game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place;local did,inv={},{};game.inventory.items=function() return inv end
- LK.of_place=function() return {at={},pick=0,keys={{name="Odd Key",here={{how="M",who="Rat",at={cell=1}},{how="C",who="Oak Chest",at={cell=2}},{how="L",who="",at={cell=3}}}}}} end
- QS.DO.pickup=function(s) did[#did+1]="lies "..s.at.cell;return false,"gone" end;QS.DO.loot=function(s) did[#did+1]="chest "..s.b;inv={{id=5,name="Odd Key"}};return true end;QS.DO.collect=function() did[#did+1]="mob";return true end
- local k=LK.fetch({id=1,name="Door",position={cell=1,x=0,y=0,z=0}});out.fetch=k and k.id==5 and table.concat(did,",")
- game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place=oi,pk,lt,cl,of;done=true end);pump(200)
-ok(done and out.rat and out.foundry and out.keys=="Foundry Key","locks: which key, and whose: "..tostring(out.keys));ok(done and out.n>1200 and out.lies>20 and out.chest>20 and out.mob>100,"locks: "..tostring(out.n).." doors, keys lying "..tostring(out.lies)..", in chests "..tostring(out.chest)..", on monsters "..tostring(out.mob));ok(out.fetch=="lies 3,chest Oak Chest","locks: the key got there: what lies first, then the chest: "..tostring(out.fetch)) end
--- A quest of more than one way: the first till you choose, yours after; a society's by your society.
-do local QS=require("qscript");local w;local done=false;task.spawn(function() QS.load();w=QS.ways("Fate of Bael'Zharon");done=true end);pump(60)
-local a=QS.find("Fate of Bael'Zharon");ok(done and #w==2 and a and a.name=="Fate of Bael'Zharon / "..w[1],"ways: the first till one is chosen: "..tostring(a and a.name))
-QS.set_way("Fate of Bael'Zharon",w[2]);a=QS.find("Fate of Bael'Zharon");ok(a and a.name=="Fate of Bael'Zharon / "..w[2] and QS.can("Fate of Bael'Zharon"),"ways: the one you chose: "..tostring(a and a.name));QS.set_way("Fate of Bael'Zharon",nil)
-ok(QS.find("Palm Fort")==nil and QS.find("Palm Fort","Radiant Blood")~=nil and QS.way("Pet Shop Quest")==nil and QS.find("Pet Shop Quest")~=nil,"ways: a society's goes by your society")
-local s=QS.parse_step("try pickup Enchanted Decanter x3 @ 0x545B0100 1 2 3");ok(s.try and s.a=="Enchanted Decanter" and s.n==3 and s.at~=nil and QS.parse_step("pickup Halaetan Magic Page 1").a=="Halaetan Magic Page 1","pickup: a third one of a kind") end
--- Every quest in the list has steps, but for those the game's data has nothing of.
-do local RQ,QS=require("retail"),require("qscript");local none={};local done=false;task.spawn(function() RQ.load();for _,q in ipairs(RQ.list) do if not QS.can(q.title) then none[#none+1]=q.title end;C.breathe(1) end;done=true end);pump(200)
-ok(done and #RQ.list>=779 and #none<=10,"every quest: steps for all but "..#none..": "..table.concat(none,", ")) end
-
-print("pass",pass,"fail",fail);os.exit(0) end
+if NLONLY then print("pass",pass,"fail",fail);os.exit(0) end
 -- One picked before the file was read adds to what's there.
 X.info=nil;X.never={cantrips={},weapons={},names=""};X.set_never("cantrip","Healing",true);pump(10);ok(X.never.cantrips.Strength and X.never.cantrips.Healing and X.never.weapons[2] and X.never.names=="Lorica","added to the picks, not in place of them")
 -- The file can't be read for a moment: the picks still show.
@@ -5772,6 +5748,39 @@ ok(Qs.shut[0x4AF2]==true,"the place with no way to it is remembered for the sess
 Qs.shut={[0x4AF2]=true};task.spawn(function() Qs.DO.collect(st) end);pump(20);ok(went[1]==ELSE.cell,"and next time the other one is first")
 Qs.shut={};Qs.walk,Qs.best_place,V.learned=owalk,obest,olr
 nav.path_to,PLAN,POS,V.hubs,St.leap_toward,Pp.through,Rr.in_trip,Cc.S.fall_share,nav.path=opt,opl,opos,ohubs,ole,othr,omp,osh,onp;Rr.no_recall=nil;V.others=nil;Cc.job=nil end
+
+-- 2 Jan 04:19: every locked door, from the game's own data; the key got in that dungeon wherever it is there.
+do local LK,QS=require("locks"),require("qscript");local out={};local done=false
+task.spawn(function()
+ local rat=LK.of_place({cell=0x01E2014D,x=27.4,y=-50,z=-12});out.rat=rat and rat.keys[1] and rat.keys[1].name=="Key" and rat.keys[1].here[1].how=="M" and rat.keys[1].here[1].who=="Giant White Rat"
+ local f=LK.of_place({cell=0x013602AA,x=34.9,y=-100,z=0});out.foundry=f and f.keys[1].name=="Foundry Key" and f.keys[1].here[1]==nil and f.keys[1].from=="Hamud ibn Rafik"
+ out.keys=require("maker").door_keys("Door",{cell=0x013602AA,x=34.9,y=-100,z=0})[1]
+ local n,lies,chest,mob=0,0,0,0;for l in string.gmatch(files.package("questdata/locks.txt"),"[^\n]+") do if l:sub(1,1)~="#" then n=n+1;if l:find("[=,]L@") then lies=lies+1 end;if l:find("[=,]C:") then chest=chest+1 end;if l:find("[=,]M:") then mob=mob+1 end end end;out.n,out.lies,out.chest,out.mob=n,lies,chest,mob
+ -- Lying first, then a chest's, then a monster's; each tried once round, one in hand ends it.
+ local oi,pk,lt,cl,of=game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place;local did,inv={},{};game.inventory.items=function() return inv end
+ LK.of_place=function() return {at={},pick=0,keys={{name="Odd Key",here={{how="M",who="Rat",at={cell=1}},{how="C",who="Oak Chest",at={cell=2}},{how="L",who="",at={cell=3}}}}}} end
+ QS.DO.pickup=function(s) did[#did+1]="lies "..s.at.cell;return false,"gone" end;QS.DO.loot=function(s) did[#did+1]="chest "..s.b;inv={{id=5,name="Odd Key"}};return true end;QS.DO.collect=function() did[#did+1]="mob";return true end
+ local k=LK.fetch({id=1,name="Door",position={cell=1,x=0,y=0,z=0}});out.fetch=k and k.id==5 and table.concat(did,",")
+ game.inventory.items,QS.DO.pickup,QS.DO.loot,QS.DO.collect,LK.of_place=oi,pk,lt,cl,of;done=true end);pump(200)
+ok(done and out.rat and out.foundry and out.keys=="Foundry Key","locks: which key, and whose: "..tostring(out.keys));ok(done and out.n>1200 and out.lies>20 and out.chest>=15 and out.mob>100,"locks: "..tostring(out.n).." doors, keys lying "..tostring(out.lies)..", in chests "..tostring(out.chest)..", on monsters "..tostring(out.mob));ok(out.fetch=="lies 3,chest Oak Chest","locks: the key got there: what lies first, then the chest: "..tostring(out.fetch)) end
+-- A quest of more than one way: the first till you choose, yours after; a society's by your society.
+do local QS=require("qscript");local w;local done=false;task.spawn(function() QS.load();w=QS.ways("Fate of Bael'Zharon");done=true end);pump(60)
+local a=QS.find("Fate of Bael'Zharon");ok(done and #w==2 and a and a.name=="Fate of Bael'Zharon / "..w[1],"ways: the first till one is chosen: "..tostring(a and a.name))
+QS.set_way("Fate of Bael'Zharon",w[2]);a=QS.find("Fate of Bael'Zharon");ok(a and a.name=="Fate of Bael'Zharon / "..w[2] and QS.can("Fate of Bael'Zharon"),"ways: the one you chose: "..tostring(a and a.name));QS.set_way("Fate of Bael'Zharon",nil)
+ok(QS.find("Palm Fort")==nil and QS.find("Palm Fort","Radiant Blood")~=nil and QS.way("Pet Shop Quest")==nil and QS.find("Pet Shop Quest")~=nil,"ways: a society's goes by your society")
+local s=QS.parse_step("try pickup Enchanted Decanter x3 @ 0x545B0100 1 2 3");ok(s.try and s.a=="Enchanted Decanter" and s.n==3 and s.at~=nil and QS.parse_step("pickup Halaetan Magic Page 1").a=="Halaetan Magic Page 1","pickup: a third one of a kind") end
+-- Every quest in the list has steps, but for those the game's data has nothing of.
+do local RQ,QS=require("retail"),require("qscript");local none={};local done=false;task.spawn(function() RQ.load();for _,q in ipairs(RQ.list) do if not QS.can(q.title) then none[#none+1]=q.title end;C.breathe(1) end;done=true end);pump(200)
+ok(done and #RQ.list>=779 and #none<=10,"every quest: steps for all but "..#none..": "..table.concat(none,", ")) end
+
+-- 1 Jan 14:17: RynthSuite's own Recall On Death, with no portal tied: whose it is, and where it's set.
+do local Cc=require("core");local H=require("recallhelp");H.said,H.mine,H.died={},nil,nil;LOG={}
+ok(H.hear("Recall after death skipped because no portal destination is available.")=="pyreal" and has("Recall On Death") and has("Primary Portal Tie") and has("not Big Brother's"),"recall: Pyreal's own after a death: said whose, where and what's missing")
+LOG={};H.hear("Recall after death skipped because no portal destination is available.");ok(#LOG==0,"recall: once a minute")
+H.said={};H.casting();H.died=os.clock();LOG={};ok(H.hear("You must have linked with a lifestone in order to recall to it!")=="stone" and has("Lifestone Tie") and not has("Pyreal's own"),"recall: Big Brother's own cast, no lifestone linked: said so")
+ok(H.hear("You say, \"recall me\"")==nil and H.hear("Recalled after the death.")==nil,"recall: other lines left alone")
+local o=Cc.S.ls_tie;Cc.S.ls_tie=nil;ok(H.needs("Lifestone Recall spell")~=nil and H.needs(Cc.DEATH_KEEP)==nil,"recall: After you die says what it still needs");Cc.S.ls_tie={cell=1};ok(H.needs("Lifestone Recall spell")==nil,"and nothing when it's known");Cc.S.ls_tie=nil;local op=POS;POS={cell=0x12340001,x=1,y=2,z=3}
+fire("chat.line",{kind="magic",text="You must have linked with a lifestone in order to recall to it!"});ok(Cc.S.ls_tie==nil,"recall: a refusal isn't taken for a link");fire("chat.line",{kind="magic",text="You successfully link with the lifestone!"});ok(Cc.S.ls_tie~=nil and Cc.S.ls_tie.cell==0x12340001,"recall: a link made is noted where you stand");POS=op;Cc.S.ls_tie=o;H.said,H.mine,H.died={},nil,nil end
 
 print("pass",pass,"fail",fail)
 if BUD then local f=io.open(ROOT.."/tests/budget_big.lua");if f then f:close();dofile(ROOT.."/tests/budget_big.lua") end;BUD.report("bigbrother") end

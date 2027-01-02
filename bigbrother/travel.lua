@@ -532,7 +532,10 @@ C.on("chat.line", function(e)
 		return
 	end
 	local here = { cell = p.cell, x = p.x, y = p.y, z = p.z }
-	if string.find(t, "linked with") or string.find(t, "tied to") or string.find(t, "link your") then
+	-- ("You must have linked with a lifestone in order to recall to it!": a refusal, not a link.)
+	if string.find(t, "must have", 1, true) then
+		return
+	elseif string.find(t, "successfully link with", 1, true) or string.find(t, "linked with") or string.find(t, "tied to") or string.find(t, "link your") then
 		C.S.ls_tie = here
 		C.save()
 		C.info("Travel: your Lifestone Recall spot is noted (you linked here).")

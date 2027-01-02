@@ -450,6 +450,7 @@ function cast_recall(spell, seconds)
 		if not ok then
 			return false, why
 		end
+		require("recallhelp").casting()
 		return pawait(magic.cast(spell))
 	end, seconds)
 end

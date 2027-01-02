@@ -40,8 +40,10 @@ def quests():
 def src(k,b):
     "where a key is, in that dungeon; else who has it elsewhere"
     pt=lambda p:'%08X %s %s %s'%(p[0],*('%g'%round(v,1) for v in p[1:]))
-    o=['L@'+pt(p) for p in sorted(spots.get(k,())) if block(p)==b][:2]
-    o+=['C:%s@%s'%(NAME(w),pt(p)) for w,p in CH.get(k,()) if block(p)==b][:2]
+    # (What's in a chest doesn't lie there.)
+    chests=sorted({(w,p) for w in M.chest.get(k,()) for p in spots.get(w,())})
+    o=['L@'+pt(p) for p in sorted(set(spots.get(k,()))-{p for _,p in chests}) if block(p)==b][:2]
+    o+=['C:%s@%s'%(NAME(w),pt(p)) for w,p in chests if block(p)==b][:2]
     for d in M.dropper.get(k,{}):
         ps=sorted(p for p in spots.get(d,()) if block(p)==b)
         if ps: o.append('M:%s@%s'%(NAME(d),pt(ps[0])))

@@ -380,6 +380,10 @@ lines can only pop up a message. **Warn me when a player killer comes near** say
   standing ones (how many landed, how long they took), so you can tune them.
 
 **When you die**
+- **"Recall after death skipped because no portal destination is available"** is Pyreal's, not Big Brother's: RynthSuite's
+  Settings, General tab, On Death, **Recall On Death** is set to cast a portal recall, and no portal is tied on that
+  character. Set it to Off and use Big Brother's After you die, or tie a portal (Primary Portal Tie, cast at the portal).
+  Big Brother says so when it happens, and says under After you die when what you chose still needs something.
 - **After you die** is one choice:
   - **Keep hunting:** Tank gets ready and goes back to what you were doing (below). It's for hunting sessions: a
     death during a loop or quest script stops hunting where you come back to life instead (a loop then hands in

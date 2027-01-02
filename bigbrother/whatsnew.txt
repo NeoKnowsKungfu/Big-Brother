@@ -1,3 +1,9 @@
+# 3.26.2: a recall that can't work says why, and where it's set (Big Brother 3.26.2, Tank 0.5.1)
+- "Recall after death skipped because no portal destination is available" comes from RynthSuite's own Recall On Death, when no portal is tied. Big Brother now says whose setting it is, where it is, what's missing and how to put it right. The same goes for a recall refused because you aren't linked to a lifestone.
+- After you die (Hunt tab) says under it when what you chose still needs something.
+- A Lifestone Recall refused for want of a linked lifestone was taken for a link made where you stood, and trips went by that spot. Fixed; and a real link is noted as you make it.
+- My Lifestone Recall Comes Here says what it does: it tells Big Brother where that spell goes, and ties nothing.
+
 # 3.26.1: steps for every quest, and the first door dealt with first (Big Brother 3.26.1, Tank 0.5.1)
 - Steps for every quest in the list but ten, which the game data Big Brother goes by has nothing of (retired, by the look of it). 169 had none, and many had only some. They're in the Quest Knowledge Base, Do It and Guide Me. What only you can do is a step that says so, and it waits for you. Worked out from the write-ups and the game's data: most have not been tried in the game yet.
 - The first door in your way is dealt with before anything past it, in every dungeon: its key if you hold it; your lockpicks, when your Lockpick is up to it; its key fetched, when it lies, is in a chest or is carried in that dungeon. Otherwise Big Brother says which key it takes and who has it.

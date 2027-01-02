@@ -647,7 +647,8 @@ local PAGES = {
 				hint("Never in PvP: it does nothing while you're PK or PK Lite, when the target isn't a monster, or for ten minutes after a player hits you. Tank or RynthAI still cast the spells; Big Brother only moves you during the cast, never into a wall or off a drop. Adaptive slides away from the last bolt it saw, else alternates.")),
 			box("When you die",
 				ui.choice{ id = "death", text = "After you die", options = C.DEATHS, value = C.S.death },
-				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: back to your route, whoever you follow, or where you were hunting. Get my body: back to your body first; skipped if nothing was left on it. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one."),
+				ui.label{ id = "death_needs", text = "", color = WARN },
+				hint("After a death Big Brother always heals you and casts every buff before going back out. Keep hunting: back to your route, whoever you follow, or where you were hunting. Get my body: back to your body first; skipped if nothing was left on it. The recalls and Log out stop hunting. /ls takes you to the lifestone you last used; the Lifestone Recall spell to the one it's tied to, which can be a different one. With RynthAI hunting, RynthSuite has a Recall On Death of its own (its Settings, General tab): leave that Off and use this one."),
 				ui.row{ ui.label{ id = "ls_where", text = "", color = DIM, grow = 1 }, ui.button{ id = "ls_tie_here", text = "My Lifestone Recall Comes Here" } },
 				ui.row{ ui.label{ id = "death_status", text = "", color = DIM, grow = 1 }, ui.button{ id = "body_go", text = "Recover Body" }, ui.button{ id = "cancel8", text = "Cancel" } }),
 			box("DAFUQ: what just killed me",
@@ -1654,6 +1655,7 @@ local function refresh()
 		return n and string.format("%.1f%s %.1f%s", math.abs(n), n < 0 and "S" or "N", math.abs(e), e < 0 and "W" or "E") or "indoors"
 	end
 	set("bbm_fallback", "text", "Fallback spot: " .. at(C.S.bb_fallback))
+	set("death_needs", "text", require("recallhelp").needs(C.S.death) or "")
 	set("ls_where", "text", "You come back to life at: " .. at(C.S.respawn) .. ".   Lifestone Recall spell: " .. at(C.S.ls_tie) .. ".")
 	set("way_set", "text", V.waypoint and ("Your waypoint: " .. V.waypoint.words) or "No waypoint set yet")
 	set("way_told", "text", V.told and string.format("Last told to you: %s (%s)", V.told.words, V.told.who) or "No coordinates told to you yet")
@@ -3978,7 +3980,7 @@ local CLICKS = {
 	why_hunt = function() WY.open() end,
 	ls_tie_here = function()
 		require("travel").learn_tie()
-		C.say("Saved: your Lifestone Recall spell comes here. Corpse recovery and travel will cast it when it's the quicker way.")
+		C.say("Noted: your Lifestone Recall spell comes here. This only tells Big Brother where the spell goes; it ties nothing. To change where it goes, cast Lifestone Tie by another lifestone. Portal recalls go by the portal you tied, not by this.")
 	end,
 	ess_drop = function() C.spawn("essences", function() require("summon").drop_now() end) end,
 	lq_open = open_ticks,
@@ -5809,6 +5811,10 @@ on_changed = function(e)
 			T.set("RebuffAfterDeath", e.value == true)
 		elseif id == "death" then
 			C.death_synced = false
+			local need = require("recallhelp").needs(tostring(e.value))
+			if need ~= nil then
+				C.say("After you die, %s: %s", tostring(e.value), need)
+			end
 		elseif id == "so_mode" then
 			SO.set(e.value == true)
 		elseif id == "enl_auto" then
